@@ -1,4 +1,7 @@
-"""Build French C1/C2 lesson decks from the curriculum plus the COSYmanuals topic pages.
+"""Build French lesson decks from a curriculum plus the COSYmanuals topic pages.
+
+Serves every French track: the general course (the default, C1 and C2) and the exam, professional, spoken and
+travelling courses, chosen with --track.
 
 Each lesson already names two grammar points; those pages supply the rule, the examples, the traps
 and the exercise, so the deck presents authored material rather than placeholders. Only the
@@ -27,6 +30,29 @@ TRACK_TITLE = {'c1': 'General French C1', 'c2': 'General French C2'}
 FOLDER = {'c1': 'general-french-c1', 'c2': 'general-french-c2'}
 PREVIOUS = {'c1': 'le niveau B2 du parcours général', 'c2': 'le niveau C1 du parcours général'}
 
+TRACKS = ('general', 'exam', 'professional', 'spoken', 'travelling')
+TRACK_LABEL = {'general': 'Français général', 'exam': 'Français — préparation à l’examen',
+               'professional': 'Français professionnel', 'spoken': 'Français oral',
+               'travelling': 'Français du voyage'}
+LEVELS = ('a1', 'a2', 'b1', 'b2', 'c1', 'c2')
+LEVEL_BEFORE = {'a1': 'le niveau A0', 'a2': 'le niveau A1', 'b1': 'le niveau A2',
+                'b2': 'le niveau B1', 'c1': 'le niveau B2', 'c2': 'le niveau C1'}
+
+
+def cfg_for(track, lvl):
+    """The four names a course needs: its id, its folder, its deck prefix and its code prefix."""
+    general = track == 'general'
+    return {
+        'general': general,
+        'course_id': f'general-fr-{lvl}' if general else f'{track}-fr-{lvl}',
+        'folder': f'general-french-{lvl}' if general else f'{track}-french-{lvl}',
+        'id_prefix': f'fr-{lvl}' if general else f'fr-{track}-{lvl}',
+        'code_prefix': f'FR-{lvl.upper()}' if general else f'FR-{track[:3].upper()}-{lvl.upper()}',
+        'title': (TRACK_TITLE[lvl] if general else f'{track.capitalize()} French {lvl.upper()}'),
+        'label': TRACK_LABEL[track],
+        'previous': PREVIOUS[lvl] if general else f'Reprise de {LEVEL_BEFORE[lvl]} du parcours général',
+    }
+
 
 def slug(text):
     s = unicodedata.normalize('NFD', text.lower())
@@ -47,17 +73,20 @@ def teacher_note(notes, key):
     return m.group(1).strip() if m else ''
 
 
-def build_deck(lesson, unit, lvl, next_title, code, unit_vocab=None):
+def build_deck(lesson, unit, lvl, next_title, code, unit_vocab=None, cfg=None):
     ids = lesson['grammarIds']
-    primary_topic, page = page_for(lvl, ids[0])
-    second_topic, page2 = page_for(lvl, ids[1])
+    # the spoken and travelling courses cite one to three pages per lesson, so the deck follows the list
+    pages = [page_for(lvl, grammar_id) for grammar_id in ids]
+    primary_topic, page = pages[0]
+    second_topic, page2 = pages[1] if len(pages) > 1 else pages[0]
     vocab = lesson.get('vocabulary') or unit_vocab or [r['element'] for r in page['table'][:8]]
     notes = lesson.get('teacher_notes') or ''
     cando = teacher_note(notes, 'cando') or page['outcome'] or page['subtitle']
     homework_note = teacher_note(notes, 'hw')
-    recycled = lesson.get('recycled') or f'Reprise de {PREVIOUS[lvl]}.'
+    cfg = cfg or cfg_for('general', lvl)
+    recycled = lesson.get('recycled') or f'Reprise de {cfg["previous"]}.'
 
-    deck_id = f'fr-{lvl}-{slug(lesson["title"])}'
+    deck_id = f'{cfg["id_prefix"]}-{slug(lesson["title"])}'
     duration = lesson.get('duration_minutes', 60)
 
     ex = page['examples']
@@ -85,7 +114,7 @@ def build_deck(lesson, unit, lvl, next_title, code, unit_vocab=None):
         'elements': [
             {'type': 'instruction', 'content': f'Objectif communicatif : {cando}'},
             {'type': 'blockquote', 'content':
-                f"Vue d’ensemble du cours :\n- Niveau : {lvl.upper()} Français général\n"
+                f"Vue d’ensemble du cours :\n- Niveau : {lvl.upper()}{'' if cfg['general'] else ' —'} {cfg['label']}\n"
                 f"- Unité : {unit}\n- Durée : {duration} minutes\n- Code : {code}"},
             {'type': 'instruction', 'content': f'À deux, en trois minutes : que dit déjà cette phrase ? {ex[0]["text"]}' if ex else
                 f'À deux, en trois minutes : reformulez l’objectif avec vos mots.'},
@@ -139,8 +168,7 @@ def build_deck(lesson, unit, lvl, next_title, code, unit_vocab=None):
     practice_elements = [
         {'type': 'instruction', 'content': f'Point de grammaire : {page["title"]}.'},
         {'type': 'blockquote', 'content': grammar_rule + ('\n\n' + '\n'.join(table_lines) if table_lines else '')},
-        {'type': 'grammar-focus', 'grammarId': ids[0]},
-        {'type': 'grammar-focus', 'grammarId': ids[1]},
+        *({'type': 'grammar-focus', 'grammarId': grammar_id} for grammar_id in ids),
         {'type': 'instruction', 'content': 'Pratique guidée : choisissez la bonne option.'},
     ]
     for q in practice:
@@ -271,8 +299,8 @@ def build_deck(lesson, unit, lvl, next_title, code, unit_vocab=None):
         'links': {
             'vocabulary': vocab,
             'grammar': [
-                {'topic_id': primary_topic, 'manual_url': f'{MANUALS_URL}manuals/fr/grammar/{lvl}/topics/{primary_topic}.html'},
-                {'topic_id': second_topic, 'manual_url': f'{MANUALS_URL}manuals/fr/grammar/{lvl}/topics/{second_topic}.html'},
+                {'topic_id': topic, 'manual_url': f'{MANUALS_URL}manuals/fr/grammar/{lvl}/topics/{topic}.html'}
+                for topic, _ in pages
             ],
             'phonetics': page['pron'] or '',
         },
@@ -280,8 +308,8 @@ def build_deck(lesson, unit, lvl, next_title, code, unit_vocab=None):
     }
 
 
-def lessons_of(lvl):
-    path = os.path.join(REPO, 'curriculums', 'fr', 'general', lvl.upper() + '.json')
+def lessons_of(lvl, track='general'):
+    path = os.path.join(REPO, 'curriculums', 'fr', track, lvl.upper() + '.json')
     data = json.load(open(path, encoding='utf-8'))
     flat = []
     for section, unit in enumerate(data['units']):
@@ -290,11 +318,12 @@ def lessons_of(lvl):
     return flat
 
 
-def main(write=False, levels=('c1', 'c2')):
+def main(write=False, levels=('c1', 'c2'), track='general'):
     roadmap_written = []
     for lvl in levels:
-        flat = lessons_of(lvl)
-        folder = os.path.join(REPO, 'lessons', FOLDER[lvl])
+        cfg = cfg_for(track, lvl)
+        flat = lessons_of(lvl, track)
+        folder = os.path.join(REPO, 'lessons', cfg['folder'])
         os.makedirs(folder, exist_ok=True)
         sequence = []
         seen = {}
@@ -303,9 +332,9 @@ def main(write=False, levels=('c1', 'c2')):
             if u_lesson.get('vocabulary') and u_title not in unit_vocab:
                 unit_vocab[u_title] = u_lesson['vocabulary']
         for i, (unit, lesson, section) in enumerate(flat):
-            code = f'FR-{lvl.upper()}-{i + 1:03d}'
+            code = f'{cfg["code_prefix"]}-{i + 1:03d}'
             next_title = flat[i + 1][1]['title'] if i + 1 < len(flat) else 'la révision générale du niveau'
-            deck = build_deck(lesson, unit, lvl, next_title, code, unit_vocab.get(unit))
+            deck = build_deck(lesson, unit, lvl, next_title, code, unit_vocab.get(unit), cfg)
             base = deck['id']
             if base in seen:
                 seen[base] += 1
@@ -326,23 +355,24 @@ def main(write=False, levels=('c1', 'c2')):
                 'unit': unit,
                 'isOptional': False,
                 'status': 'drafted',
-                'lessonFile': f'lessons/{FOLDER[lvl]}/{deck["id"]}.json',
+                'lessonFile': f'lessons/{cfg["folder"]}/{deck["id"]}.json',
             })
-        roadmap = {'curriculumId': f'general-fr-{lvl}', 'title': TRACK_TITLE[lvl],
+        roadmap = {'curriculumId': cfg['course_id'], 'title': cfg['title'],
                    'totalLessons': len(sequence), 'sequence': sequence}
         if write:
-            path = os.path.join(REPO, 'roadmaps', f'general-fr-{lvl}.json')
+            path = os.path.join(REPO, 'roadmaps', cfg['course_id'] + '.json')
             with open(path, 'w', encoding='utf-8') as fh:
                 fh.write(json.dumps(roadmap, ensure_ascii=False, indent=2) + '\n')
             roadmap_written.append(path)
-        print(f'{lvl}: {len(sequence)} decks')
+        print(f"{cfg['course_id']}: {len(sequence)} decks")
 
     if write:
         for p in roadmap_written:
             print('wrote', os.path.relpath(p, REPO))
     else:
-        unit, lesson, _ = lessons_of(levels[0])[0]
-        deck = build_deck(lesson, unit, levels[0], lessons_of(levels[0])[1][1]['title'], 'FR-C1-001')
+        unit, lesson, _ = lessons_of(levels[0], track)[0]
+        deck = build_deck(lesson, unit, levels[0], lessons_of(levels[0], track)[1][1]['title'],
+                          'FR-C1-001', cfg=cfg_for(track, levels[0]))
         print(json.dumps(deck, ensure_ascii=False, indent=1)[:3000])
 
 
@@ -350,5 +380,6 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--write', action='store_true')
     ap.add_argument('--levels', default='c1,c2')
+    ap.add_argument('--track', default='general', choices=TRACKS)
     a = ap.parse_args()
-    main(write=a.write, levels=tuple(x.strip().lower() for x in a.levels.split(',')))
+    main(write=a.write, levels=tuple(x.strip().lower() for x in a.levels.split(',')), track=a.track)

@@ -45,6 +45,101 @@ with no roadmap, so all six entries are hidden. English also carries the entry b
 `general-en-a1` (180, from `curriculums/en/general/A1.json`) and `general-en-a0-a1` (48 decks under
 `lessons/general-english-a0`, from a curriculum id with no JSON file).
 
+## Russian A1 and the monolingual rule
+`build_decks.py --lang ru --level a1 --write` builds the 142 decks of `lessons/general-russian-a1/` and
+`roadmaps/general-ru-a1.json`; see `docs/RUSSIAN_A1_BUILD.md`. **Published** after two content passes:
+`scripts/content/fill_ru_a1_vocabulary.py` replaced 102 English vocabulary lists (module 6 listed
+`supermarket, bakery, pharmacy`; the curriculum now holds 868 Russian words) and
+`scripts/content/normalize_ru_a1_titles.py` turned `Раздел 0: Первые шаги (A0)`, `MODULE 1. ...` and
+`МОДУЛЬ 2. ...` into `Модуль N. Sentence case`. Both scripts are idempotent. The 142 decks carry no empty
+element; six still print an English quiz prompt, `Переведите «I like this book»:`, which lives in
+COSYmanuals and should become a Russian sentence.
+
+Russian A2 is published too: 65 decks, 13 modules, `docs/RUSSIAN_A2_BUILD.md`. The curriculum already read in
+Russian, but 25 lessons had no `grammarIds`, 40 cited the **A1** shelf (`ru-a1-proshedshee-vremya` for a
+lesson the A2 shelf answers with `ru-a2-proshedshee-vremya-i-vid`), the titles used three numbering schemes,
+381 vocabulary items were Title Case where A1 is lowercase, 16 can-do lines were bare infinitives and 15
+homework notes said `ты`. `scripts/grammar-ids/wire_ru_a2.py` and `scripts/content/normalize_ru_a2.py` fix
+all of it; the result is 131 ids over 57 pages (52 of the 55 A2 pages).
+Ten A2 pages carry no checklist block, which used to leave the cool-down slide empty: `build_decks.py` now
+falls back to three scaffold sentences (`check_1..check_3`, added for it, el and ru) when `page['checklist']`
+is empty, and its `recycled_default` no longer repeats the label that `prior` already prints.
+
+Russian B1 is published as well: 65 decks, `docs/RUSSIAN_B1_BUILD.md`. Most of its ids pointed a level down
+(the participles lesson cited `ru-a1-prilagatelnye`), so `scripts/grammar-ids/wire_ru_b1.py` gives all 65
+lessons 136 ids over 45 of the 47 B1 pages plus ten A2 spirals.
+`scripts/content/normalize_ru_level.py --level <A1|B1|...>` now carries the mechanical passes for every
+Russian level: unit titles to `Модуль N.`, vocabulary to lowercase, can-do to the third person (`Я могу X`
+and bare infinitives both), homework to the formal imperative, the English `recycled:` line, and the
+final-exam "vocabulary" that was really a description of the exam. It is idempotent; A2 is already clean.
+`build_decks.py` picks the Russian numeral form for the objectives line (1 слово, 3 слова, 6 слов), which
+`использовать 3 новых слов` had hard-coded wrong for A1's first unit.
+Russian B2 is published too: 65 decks, `docs/RUSSIAN_B2_BUILD.md`. 34 lessons had no ids and the rest
+pointed at B1 or A1; `wire_ru_b2.py` gives 131 ids over 57 points, using all 36 B2 pages. `build_decks.py`
+now takes `--level` up to c2 and carries a `previous` phrase per level (a B2 lesson without `recycled:`
+would have raised `KeyError`).
+Russian C1 and C2 are published as well: 130 decks, `docs/RUSSIAN_C1_C2_BUILD.md`. That completes the shelf:
+A1 142, A2 65, B1 65, B2 65, C1 65, C2 65 = 467 decks, 56/169 courses.
+C1 arrived with zero ids and one `grammar` string per lesson; `wire_ru_c1.py` gives each lesson the C1 page
+that *reframes* its point (the passive becomes agent removal and distancing syntax) plus the B2/B1 page that
+teaches the grammar underneath — 130 ids, all 28 C1 pages used. Its single-string `grammar` field is left as
+it is, so the curriculum still records one point while the deck shows two.
+C2 had ten lessons with no `grammar` and nine with no `vocabulary` at all (the device lessons); the nine now
+carry the metalanguage of their device (`инверсия, ритм, каденция`), added through
+`VOCABULARY_OVERRIDES` in `normalize_ru_level.py`. `wire_ru_c2.py` uses all 20 C2 pages.
+Reuse is the C1 weakness: 65 lessons over 28 pages means two pages carry eight lessons each.
+
+English general C1 and C2 are published too: 159 decks, `docs/ENGLISH_C1_C2_BUILD.md`, 58/169 courses.
+C1's roadmap was the legacy 65-entry course (one built deck, `.xml` paths) while the curriculum had moved to 94
+lessons with the old topics folded into unit 8; `build_en_b2_decks.py --level c1` now rebuilds roadmap and
+decks from the curriculum, and the legacy files stay in `lessons/english-c1/`. 29 C1 lessons had a `grammar`
+phrase and no id — `wire_en_c1.py` fixes them, mostly literally. C2 had no ids and no roadmap at all:
+`wire_en_c2.py` gives 130 ids over all 20 pages.
+`manual_page.parse` now falls back to `<div class="examples">`: 18 of the 26 English C1 pages use that wrapper
+instead of a section, which is why the first C1 build had 55 empty reading blocks while B1/B2 never did. The
+builder also falls back to examples when a page has no readable table, and to the checklist for an index page
+such as `confusing-grammar-guide`.
+English tracks are published too: exam B1-C2 (100 decks), professional B1-C2 (112), travelling A1-B1 (60) and
+spoken C2 (30) — 309 decks, `docs/ENGLISH_TRACKS_BUILD.md`, 87/169 courses. What blocked them was the ids: 300
+lessons carried a `grammar` phrase list and no `grammarIds`, and the phrases are not the shelf's words
+(`Cardinal and ordinal numbers / dates` matched *Would Rather and Would Sooner*), so
+`scripts/grammar-ids/en_track_concepts.py` is a 147-entry ordered concept table, not a matcher, with a nearest-level
+fallback. 433 of 617 phrases resolve; the remaining 184 describe an exam skill and land on the level's grammar map
+(`b1/confusing-grammar-guide`, `b2/master-review-and-examination`) — 30 of 309 lessons, mostly the mock exams.
+Short words in the table must be anchored: `sport` matched inside *passport* and `can` inside *American*.
+Spoken A1-C1 and discussion A1-C1 are wired too, but their published decks predate the wiring. `build_en_b2_decks.py` now takes `--track`
+and rebuilding general C2 through it is byte-identical.
+`scripts/content/normalize_en_vocabulary.py` lowercases 1712 items in the built tracks (exam/professional/travelling
+list every word capitalised); English capitalises nationalities, days and brands, so its allowlist is 60 words plus
+`Use of English`. Spoken A1-C1 and discussion A2-C1 are published from their own decks and were left alone on
+purpose, so discussion vocabulary is still Title Case (`Synaptic Plasticity`) and needs a deck-and-curriculum pass.
+Relocation (7 lessons over 4 courses) is built but stays hidden rather than adding four near-empty entries.
+
+French is published in all five tracks: general (467 decks), exam (100), professional (96), spoken (180) and
+travelling (60) — 903 decks, `docs/FRENCH_TRACKS_BUILD.md`, 75/169 courses. `build_fr_c1_c2_decks.py` now takes
+`--track` and derives the course id, folder and deck prefix; rebuilding general C1/C2 through it is byte-identical.
+It also emits one `grammar-focus` per id, because spoken cites a single page in 33 lessons and travelling in 3 —
+`grammarIds[1]` was an assumption, not a rule. `wire_fr_exam_b1_b2.py` wires the 50 lessons of exam B1/B2, which
+shipped with a `grammar` phrase list and no ids.
+`scripts/content/normalize_fr_vocabulary.py` lowercases the first character of 3938 vocabulary items (French
+writes `centre de langue`, not `Centre de langue`) and keeps a capital only for a place, festival, institution,
+product or acronym — the list is built from the words the curricula use. Three entries were not words
+(`FONDAMENTAL`, `PITCH`, `TOUT le lexique encyclopédique C2`) and are overridden.
+The general A1-B2 decks predate that pass and their builder is gone (`build_decks.py` serves it/el/ru only), so
+`normalize_fr_deck_vocabulary.py` edits the four places a deck copies vocabulary into — 1669 edits in 153 decks,
+vocabulary lines and nothing else.
+French pronunciation A1-B2 still have no grammar ids (38 lessons); the old `lessons/spoken-fr/` folder has decks
+with no roadmap and is left untouched. Supporting changes: the Russian page frame in `manual_page.py`
+(`ul.gv-lines`, `p.gv-formula`, `section.examples`, `box mint` headings, `wrong-line`/`right-line`, and
+two-column reference tables) takes page coverage from 11 to 38 of the 39 ids the curriculum uses; a
+Cyrillic table in `slug()` (without it every deck id was `ru-a1----`); a 70-string `ru` scaffold; and
+`in_language()` so an English `recycled:` field cannot land on slide 2.
+
+`npm run audit:monolingual` -> `docs/MONOLINGUAL_AUDIT.md` measures the rule platform-wide: **111 of 5,149
+lessons** still have a fully foreign vocabulary list (hy A1 55/55 and ka A1 55/55 as complete English
+shells, ru C2 1). A list counts as foreign only when every item is foreign, so a half-translated lesson
+still reads as clean.
+
 ## Chunk registry and retrieval plan
 `npm run chunks:build -- --course general-it-b1` -> `data/chunks/<course>.json` plus
 `docs/CHUNK_REGISTRY_<course>.md`; `npm run chunks:plan -- --course general-it-b1` ->
