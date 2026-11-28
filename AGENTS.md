@@ -244,7 +244,16 @@ courses are fully themed, 8 partly, 57 carry no theme at all. `scripts/apply-the
 in `scripts/data/theme-tags.json` and never rewrites a unit that already has one; it tagged 28 units in Italian
 A1/A2, Greek A1 and the legacy or revision units of English A1/B1/B2/C1, English A2 and Russian A1/A2. Adding a
 theme to a B1 course also means re-running `scripts/slot-alignment.py --write`, because `tests/unit-slots.test.js`
-checks the committed report against the curricula. Most untagged courses are skills tracks (professional, spoken, pronunciation, exam,
+checks the committed report against the curricula.
+
+`scripts/propose-recut.py` (npm run audit:recut) writes `docs/RECUT_PROPOSAL_IT_EL.md`, which reads all 325
+lesson titles of Italian A1-B1 and Greek A1-A2 and counts how many name a situation: Italian A1 18 of 65,
+Italian A2 15, Italian B1 11, Greek A2 9, Greek A1 2. Greek A1 is a grammar syllabus end to end and needs new
+situational lessons; Italian is interleaved, so a recut there means renaming units around lessons that already
+are situational, not rewriting them. The classifier folds accents, because `ρημάτων` has to match the grammar
+keyword `ρήμα`: before that fix "Οι οικογένειες των ρημάτων" (verb families) counted as a family lesson.
+Data files written by this script must not start with `recut-`, because `tests/apply-recut.test.js` treats every
+`scripts/data/recut-*.json` as a shipped recut spec and checks it against `unit-metadata.json`. Most untagged courses are skills tracks (professional, spoken, pronunciation, exam,
 travelling, discussion) whose units are organised by skill. `scripts/data/course-frames.json` records, per
 course, how its syllabus is organised, because inventing a theme for a grammar unit would send a learner who
 filters on "Food and drink" to the subjunctive. Tagging is only honest after a recut, as the French B1/B2 recuts
