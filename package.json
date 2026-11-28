@@ -27,7 +27,9 @@
     "chunks:build": "python3 scripts/build-chunk-registry.py",
     "chunks:plan": "python3 scripts/plan-retrieval.py",
     "seed:workbooks": "node scripts/seed-workbooks.js",
-    "validate": "npm run check:content && npm run check:languages && npm run check:protected && npm run stats:check && npm test"
+    "validate": "npm run check:content && npm run check:languages && npm run check:protected && npm run stats:check && npm test",
+    "audit:cross-level": "python3 scripts/grammar-ids/report_cross_level.py --manuals \"${COSYMANUALS:-/workspace/COSYmanuals}\" --write",
+    "audit:grammar-ids": "python3 scripts/grammar-ids/check_grammar_ids.py --manuals \"${COSYMANUALS:-/workspace/COSYmanuals}\" --curricula curriculums"
   },
   "devDependencies": {
     "jsdom": "^29.1.1"

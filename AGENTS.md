@@ -208,6 +208,17 @@ is created by copying a boilerplate page first. It also rewrites the `<main>` id
 Every lesson needs two grammar links, or slide 5 loses its `grammar-focus` element. Units 10 to 12
 of the French B1 curriculum shipped with `grammarIds: null`; they were filled in by hand.
 
+## Grammar link levels
+
+`scripts/grammar-ids/report_cross_level.py` (`npm run audit:cross-level`) separates two directions that used to
+read the same. 5481 grammar links resolve to a real page; 548 point **down** a level and are the intended
+revisits (B2 reworking the B1 passive), so nothing flags them. 37 point **up**: en A1 1, en A2 3, en B1 14,
+it A1 11, it A2 8. For all 37 the manual has no page with that slug at the lesson's own level, so none is a
+wiring mistake -- the choice is to write the own-level page or to accept that the curriculum introduces the
+topic early (Italian A1 really does introduce the future tense). The list is `docs/grammar-id-review/cross-level-links.md`.
+
+`npm run audit:grammar-ids` needs the COSYmanuals checkout and reports 0 unknown ids across every curriculum.
+
 ## Status (last update)
 - French: A1 142 lessons, A2 65, B1 65, B2 65, C1 65 and C2 65 lessons, all six published in the
   manifest. General French C1 and C2 were published last: 130 decks under `lessons/general-french-c1`
