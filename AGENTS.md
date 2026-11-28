@@ -208,6 +208,21 @@ is created by copying a boilerplate page first. It also rewrites the `<main>` id
 Every lesson needs two grammar links, or slide 5 loses its `grammar-focus` element. Units 10 to 12
 of the French B1 curriculum shipped with `grammarIds: null`; they were filled in by hand.
 
+## Vocabulary level drift
+
+`scripts/audit-vocabulary-level.py` (`npm run audit:vocabulary-level`) asks a question the resolution count
+cannot: the words a lesson teaches, are they at the lesson's level? 8 634 of 16 062 general-track items resolve
+to a COSYdata entry, and each entry names the band it is filed under.
+
+The two drifts it finds are opposite. At the entry band the curriculum reaches past the dictionary: 34 % of
+French A1 items are filed at A2 or above, 30 % of Russian, 18 % of English and Italian. Above B2 the direction
+flips for English: 79 % of B2 items are filed below B2, 85 % of C1, 88 % of C2, so the advanced course reviews
+the lexicon of the intermediate one. French, Russian, Italian and Greek cannot be judged there yet because too
+few of their B1+ items resolve to any entry (French B2: 53 of 520).
+
+Read the report with the denominators: a share computed on 50 resolved items is not evidence, which is why the
+script refuses to draw a conclusion below 100.
+
 ## Monolingual decks
 
 `scripts/content/monolingual_ru_decks.py` removed the English from 54 Russian A1 practice items: the prompt was
