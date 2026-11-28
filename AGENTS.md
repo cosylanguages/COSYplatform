@@ -215,13 +215,18 @@ coursebook with different titles. Building the curriculum over the published fol
 course learners are on, so `build_en_b2_decks.py` grew four output overrides and the syllabus was built beside
 it: `--course-id general-en-a2-curriculum --folder general-english-a2-curriculum --id-prefix en-a2c`.
 
-Result: 136 decks in `lessons/general-english-a2-curriculum/`, a roadmap, and a manifest entry with
-`status: not_yet_available` so nothing changes on the site until someone switches it on. Five lessons are
-skipped because they carry no grammar ids and are vocabulary-led rather than grammar-led: Chat Language, Sms
-English, Office Slang, Common Food Idioms, Animal Idioms. They need a vocabulary frame before they can ship.
+Result: all **141 decks** in `lessons/general-english-a2-curriculum/`, a roadmap, and a manifest entry with
+`status: not_yet_available` so nothing changes on the site until someone switches it on.
 
-Flipping the course visible is a one-line change to the manifest plus a `data/course-plan.json` entry; the
-scoreboard keeps reporting the coursebook as A2 until that happens.
+136 of those decks come from the two manual pages each lesson links to. The other five carry vocabulary but no
+grammar ids, so a grammar-page builder has nothing to copy; they are built by a vocabulary-led path in the same
+file (`build_vocab_deck`) from `scripts/lesson-build/data/en-a2-vocab-lessons.json`, which holds the authored
+meanings, register notes, examples, tests and corrections for Chat Language, Sms English, Office Slang, Common
+Food Idioms and Animal Idioms. Same ten-slide frame and stages; slide 5 becomes "Register and usage focus" and
+there is no `grammar-focus` element because there is no grammar id.
+
+Flipping the course visible is a one-line manifest change plus a `data/course-plan.json` entry; the scoreboard
+keeps reporting the coursebook as A2 until that happens.
 
 ## Target programme scoreboard
 

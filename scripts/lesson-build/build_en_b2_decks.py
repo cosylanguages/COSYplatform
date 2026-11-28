@@ -25,6 +25,7 @@ import manual_page
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 MANUALS = os.environ.get('COSY_MANUALS', '/workspace/COSYmanuals')
+VOCAB_LESSONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'en-a2-vocab-lessons.json')
 MANUALS_URL = 'https://cosylanguages.github.io/COSYManuals/'
 
 LEVEL = 'b2'
@@ -319,6 +320,222 @@ def build_deck(lesson, unit, next_title, code, unit_vocab=None, cfg=None):
     }
 
 
+def load_vocab_lessons():
+    if not os.path.exists(VOCAB_LESSONS):
+        return {}
+    data = json.load(open(VOCAB_LESSONS, encoding='utf-8'))
+    return {k: v for k, v in data.items() if not k.startswith('_')}
+
+
+def build_vocab_deck(lesson, unit, next_title, code, cfg, data, unit_vocab=None):
+    """Ten-slide deck for a lesson that teaches vocabulary rather than a grammar point.
+
+    The grammar builder cannot serve these lessons: there is no manual page to copy, so the material comes
+    from the authored table in scripts/lesson-build/data/en-a2-vocab-lessons.json and keeps the same frame,
+    stages and element types as the grammar decks.
+    """
+    items = data['items']
+    vocab = lesson.get('vocabulary') or [i['form'] for i in items]
+    deck_id = f'{cfg["id_prefix"]}-{slug(lesson["title"])}'
+    duration = lesson.get('duration_minutes', 60)
+    cando = data.get('cando') or teacher_note(lesson.get('teacher_notes') or '', 'cando') or f'I can use {lesson["title"].lower()}.'
+    recycled = lesson.get('recycled') or f'Revision of {PREVIOUS}.'
+    errors = data.get('errors') or []
+    tests = data.get('tests') or []
+    check = data.get('check') or []
+    reading = data.get('reading') or []
+    register = data.get('register_note') or ''
+    pron = data.get('pron') or ''
+    hw = data.get('hw') or (f'Write ten lines using {lesson["title"].lower()}.')
+    speaking = data.get('speaking') or 'Pair task: use five of the expressions in a short dialogue.'
+
+    def gloss(item):
+        if item.get('standard'):
+            return f"{item['form']} — {item['standard']} ({item['meaning']})"
+        return f"{item['form']} — {item['meaning']}"
+
+    slides = [
+        {
+            'id': f'{deck_id}-slide-1',
+            'title': '1. Objective and overview',
+            'stage': 'warm-up',
+            'duration': duration,
+            'mode': 'all',
+            'elements': [
+                {'type': 'instruction', 'content': f'Can-do objective: {cando}'},
+                {'type': 'blockquote', 'content':
+                    f"Course overview:\n- Level: {LEVEL.upper()} {cfg['label']}\n- Unit: {unit}\n"
+                    f"- Duration: {duration} minutes\n- Code: {code}"},
+                {'type': 'instruction', 'content':
+                    f"In pairs, three minutes: what do you already understand in this line? {items[0]['example']}"},
+                {'type': 'input', 'placeholder': 'Your version of the objective…'},
+            ],
+        },
+        {
+            'id': f'{deck_id}-slide-2',
+            'title': '2. Recycling and link to what you know',
+            'stage': 'recycling',
+            'duration': duration,
+            'mode': 'all',
+            'elements': [
+                {'type': 'instruction', 'content': f'Already in place: {recycled}'},
+                {'type': 'blockquote', 'content': 'Expressions to recycle: ' + ', '.join(vocab[:3])},
+                {'type': 'instruction', 'content': 'From memory: where would you meet these expressions, and who would use them?'},
+                {'type': 'input', 'placeholder': f'{vocab[0]} — who uses it and where' if vocab else 'Your answer…'},
+            ],
+        },
+        {
+            'id': f'{deck_id}-slide-3',
+            'title': '3. Core vocabulary and expressions',
+            'stage': 'input',
+            'duration': duration,
+            'mode': 'all',
+            'elements': [
+                {'type': 'instruction', 'content': f'Active expressions for this lesson ({len(items)} items):'},
+                {'type': 'blockquote', 'content': '\n'.join(gloss(i) for i in items)},
+                {'type': 'instruction', 'content': 'Sort them into two columns: expressions you would use with a friend, and expressions you would use at work.'},
+                {'type': 'input', 'placeholder': 'Friends: … / Work: …'},
+                {'type': 'instruction', 'content': 'Use three of them in a short exchange of four lines.'},
+            ],
+        },
+        {
+            'id': f'{deck_id}-slide-4',
+            'title': '4. Pronunciation and rhythm',
+            'stage': 'pronunciation',
+            'duration': duration,
+            'mode': 'all',
+            'elements': [
+                {'type': 'instruction', 'content': 'Pronunciation note for these expressions:'},
+                {'type': 'blockquote', 'content': pron or f'Say this clearly: {items[0]["example"]}'},
+                {'type': 'instruction', 'content': 'Read the list aloud twice, then record yourself saying two expressions in a full sentence.'},
+                {'type': 'input', 'placeholder': 'The sentence you read (transcription or IPA)…'},
+            ],
+        },
+        {
+            'id': f'{deck_id}-slide-5',
+            'title': '5. Register and usage focus',
+            'stage': 'grammar',
+            'duration': duration,
+            'mode': 'all',
+            'elements': (
+                [{'type': 'instruction', 'content': 'What you observe: the same meaning has a relaxed form and a neutral form.'},
+                 {'type': 'blockquote', 'content': register}]
+                + [{'type': 'blockquote', 'content': '\n'.join(
+                    f"{i['form']} → {i['standard']}" for i in items if i.get('standard'))}]
+                if any(i.get('standard') for i in items) else
+                [{'type': 'instruction', 'content': 'What you observe: the words do not mean what they say.'},
+                 {'type': 'blockquote', 'content': register}]
+            ) + [
+                {'type': 'instruction', 'content': 'Guided practice: choose the correct option.'},
+            ] + [{'type': 'test', 'content': t['q'], 'options': t['options']} for t in tests],
+        },
+        {
+            'id': f'{deck_id}-slide-6',
+            'title': '6. Reading, listening and comprehension',
+            'stage': 'reading-listening',
+            'duration': duration,
+            'mode': 'all',
+            'elements': [
+                {'type': 'instruction', 'content': 'Read and listen: the expressions in context.'},
+                {'type': 'blockquote', 'content': '\n'.join(reading)},
+                {'type': 'instruction', 'content': 'Underline every expression you recognise, then say what the writer wanted to communicate.'},
+                {'type': 'input', 'placeholder': 'What the writer wanted to say…'},
+                {'type': 'instruction', 'content': 'Say the rule in one sentence, without looking at the previous slide.'},
+                {'type': 'input', 'placeholder': 'The rule in one sentence…'},
+            ],
+        },
+        {
+            'id': f'{deck_id}-slide-7',
+            'title': '7. Freer practice',
+            'stage': 'freer-practice',
+            'duration': duration,
+            'mode': 'all',
+            'elements': [
+                {'type': 'instruction', 'content': f'Freer production: {cando}'},
+                {'type': 'blockquote', 'content': 'Success criteria:\n' + '\n'.join(f'- {c}' for c in check)},
+                {'type': 'instruction', 'content': speaking},
+                {'type': 'input', 'placeholder': 'Your production (ten lines)…'},
+            ],
+        },
+        {
+            'id': f'{deck_id}-slide-8',
+            'title': '8. Frequent errors and correction',
+            'stage': 'adaptation',
+            'duration': duration,
+            'mode': 'all',
+            'elements': [
+                {'type': 'instruction', 'content': 'Frequent errors and correction:'},
+                {'type': 'blockquote', 'content': '\n'.join(f"❌ {e['wrong']} → ✅ {e['right']}" for e in errors)},
+                {'type': 'instruction', 'content': 'Correct these, then say why the first version fails: '
+                                                  + (errors[0]['why'] if errors else 'say what is wrong.')},
+                {'type': 'input', 'placeholder': 'Correction and explanation…'},
+            ],
+        },
+        {
+            'id': f'{deck_id}-slide-9',
+            'title': '9. Adapting the task',
+            'stage': 'adaptation',
+            'duration': duration,
+            'mode': 'all',
+            'elements': [
+                {'type': 'instruction', 'content': 'Adapt the same task to the group:'},
+                {'type': 'blockquote', 'content':
+                    '- Individual: five sentences with five expressions, on the topic of the lesson.\n'
+                    '- Pair: a ten-line dialogue in which three expressions carry the meaning.\n'
+                    '- Group: a six-minute discussion, one expression required in every turn.\n'
+                    '- Professional audience: transpose the expressions into a short email.\n'
+                    '- Academic audience: transpose them into a paragraph of description.'},
+                {'type': 'instruction', 'content': 'Which expressions would you never use in the professional version, and why?'},
+                {'type': 'input', 'placeholder': 'Your adaptation…'},
+            ],
+        },
+        {
+            'id': f'{deck_id}-slide-10',
+            'title': '10. Review and homework',
+            'stage': 'cool-down',
+            'duration': duration,
+            'mode': 'all',
+            'elements': [
+                {'type': 'instruction', 'content': 'Can you already use this?'},
+                {'type': 'blockquote', 'content': '\n'.join(f'- {c}' for c in check)},
+                {'type': 'instruction', 'content': f'Homework: {hw}'},
+                {'type': 'instruction', 'content': f'Next lesson: {next_title}.'},
+            ],
+        },
+    ]
+
+    return {
+        'id': deck_id,
+        'title': lesson['title'],
+        'level': LEVEL.upper(),
+        'language': 'en',
+        'unit': unit,
+        'canDo': cando,
+        'defaultDuration': duration,
+        'defaultMode': 'all',
+        'objectives': [
+            f'use {len(items)} expressions in the right register',
+            'explain each expression in plain English',
+        ],
+        'materials': f'Authored expression list for {lesson["title"].lower()}; register cards; short message extracts.',
+        'assessment': f'Check accurate use of the expressions and a register that fits the reader.',
+        'homework': hw,
+        'recycling': recycled,
+        'differentiation': {
+            'children': 'Six expressions only, with pictures.',
+            'teens': 'A short chat exchange rewritten twice, once for a friend and once for a teacher.',
+            'adults': 'The same exchange transposed to a workplace message.',
+            'seniors': 'A printed card of expressions with plain-English equivalents to keep.',
+        },
+        'links': {
+            'vocabulary': vocab,
+            'grammar': [],
+            'phonetics': pron,
+        },
+        'slides': slides,
+    }
+
+
 def lessons_of(track='general'):
     path = os.path.join(REPO, 'curriculums', 'en', track, LEVEL.upper() + '.json')
     data = json.load(open(path, encoding='utf-8'))
@@ -333,10 +550,16 @@ def main(write=False, track='general', overrides=None):
     cfg = cfg_for(track, LEVEL)
     cfg.update({k: v for k, v in (overrides or {}).items() if v})
     flat = lessons_of(track)
+    vocab_lessons = load_vocab_lessons()
     without_ids = [l['title'] for _, l, _ in flat if not l.get('grammarIds')]
-    flat = [t for t in flat if t[1].get('grammarIds')]
-    if without_ids:
-        print(f"skipped {len(without_ids)} lessons with no grammar ids: {'; '.join(without_ids[:5])}")
+    unbuildable = [t for t in without_ids if t not in vocab_lessons]
+    flat = [t for t in flat if t[1].get('grammarIds') or t[1]['title'] in vocab_lessons]
+    if unbuildable:
+        print(f"skipped {len(unbuildable)} lessons with no grammar ids and no authored content: "
+              f"{'; '.join(unbuildable[:5])}")
+    if len(without_ids) - len(unbuildable):
+        print(f"vocabulary-led decks: {len(without_ids) - len(unbuildable)} "
+              f"({'; '.join(t for t in without_ids if t in vocab_lessons)})")
     folder = os.path.join(REPO, 'lessons', cfg['folder'])
     os.makedirs(folder, exist_ok=True)
     unit_vocab = {}
@@ -348,7 +571,10 @@ def main(write=False, track='general', overrides=None):
     for i, (unit, lesson, section) in enumerate(flat):
         code = f"{cfg['code_prefix']}-{i + 1:03d}"
         next_title = flat[i + 1][1]['title'] if i + 1 < len(flat) else 'the end-of-course review'
-        deck = build_deck(lesson, unit, next_title, code, unit_vocab.get(unit), cfg)
+        if lesson.get('grammarIds'):
+            deck = build_deck(lesson, unit, next_title, code, unit_vocab.get(unit), cfg)
+        else:
+            deck = build_vocab_deck(lesson, unit, next_title, code, cfg, vocab_lessons[lesson['title']])
         base = deck['id']
         if base in seen:
             seen[base] += 1
