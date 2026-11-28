@@ -17,11 +17,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CURRICULA = ROOT / "curriculums/en"
-# the spoken course below C2 and the discussion course are already published from their own decks; their
-# vocabulary is left alone so that the curriculum keeps describing what those decks contain
 TRACK_LEVELS = {"exam": ("b1", "b2", "c1", "c2"), "professional": ("b1", "b2", "c1", "c2"),
                 "travelling": ("a1", "a2", "b1"), "relocation": ("a2", "b1", "b2", "c1"),
-                "spoken": ("c2",)}
+                "spoken": ("a1", "a2", "b1", "b2", "c1", "c2"),
+                "discussion": ("a2", "b1", "b2", "c1")}
+# a word that must never lose its capital even mid-item
+KEEP_WORDS = {"I", "I'm", "I've", "I'd", "I'll", "LinkedIn", "ChatGPT", "YouTube", "TikTok",
+              "Wi-Fi", "WiFi"}
 KEEP_AS_IS = {"Use of English"}
 
 PROPER_FIRST = {
@@ -47,16 +49,53 @@ PROPER_FIRST = {
     "Mr", "Mrs", "Ms", "Dr",
 }
 
+# place names made of several words: protected before the word pass so that "Park" is not lowered
+PROTECT_PHRASES = ("Central Park", "Hyde Park", "Regent's Park", "Silicon Valley", "Wall Street",
+                   "New York", "New Zealand", "New Delhi", "Hong Kong", "Los Angeles", "San Francisco",
+                   "Great Britain", "United States", "United Kingdom")
+
 ACRONYM = re.compile(r"^[A-Z0-9&.\-]{2,}$")
+WORD = re.compile(r"[A-Za-z][A-Za-z'’\-]*")
+
+
+def _fix_word(match, item):
+    word = match.group(0)
+    if word[0].islower():
+        return word
+    base = re.split(r"['’]", word)[0]
+    if word in KEEP_WORDS or base in KEEP_WORDS or base in PROPER_FIRST:
+        return word
+    if ACRONYM.match(word) or any(ch.isdigit() for ch in word):
+        return word
+    # a lone capital inside a symbol cluster is a label, not an article ("Q&A", "Q/A", "vitamin A")
+    if len(word) == 1:
+        # a lone capital is a label ("vitamin A", "plan B", "Q&A") unless it is the article that opens the item
+        before = item[match.start() - 1] if match.start() else ""
+        after = item[match.end()] if match.end() < len(item) else ""
+        if match.start() > 0 or " " not in item or (before and before in "&/") or (after and after in "&/"):
+            return word
+    return word[0].lower() + word[1:]
 
 
 def normalise(item):
-    if not item or item in KEEP_AS_IS or not item[0].isupper():
+    """Sentence case for the whole item.
+
+    The exam, professional and travelling lists only capitalise the first word, so lowering one character was
+    enough there. The discussion and spoken lists capitalise every word (`Synaptic Plasticity`), so each word is
+    considered on its own and proper nouns, acronyms and the pronoun I are left alone.
+    """
+    if not item or item in KEEP_AS_IS:
         return item
-    first = re.split(r"[\s'’\-]", item, maxsplit=1)[0]
-    if first in PROPER_FIRST or ACRONYM.match(first):
-        return item
-    return item[0].lower() + item[1:]
+    held = {}
+    for i, phrase in enumerate(PROTECT_PHRASES):
+        if phrase in item:
+            token = f"\x00{i}\x00"
+            held[token] = phrase
+            item = item.replace(phrase, token)
+    fixed = WORD.sub(lambda m: _fix_word(m, item), item)
+    for token, phrase in held.items():
+        fixed = fixed.replace(token, phrase)
+    return fixed
 
 
 def main(write=False):

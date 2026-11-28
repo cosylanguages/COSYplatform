@@ -107,7 +107,17 @@ lessons carried a `grammar` phrase list and no `grammarIds`, and the phrases are
 fallback. 433 of 617 phrases resolve; the remaining 184 describe an exam skill and land on the level's grammar map
 (`b1/confusing-grammar-guide`, `b2/master-review-and-examination`) — 30 of 309 lessons, mostly the mock exams.
 Short words in the table must be anchored: `sport` matched inside *passport* and `can` inside *American*.
-Spoken A1-C1 and discussion A1-C1 are wired too, but their published decks predate the wiring. `build_en_b2_decks.py` now takes `--track`
+Spoken A1-C1 and discussion A1-C1 are wired too, but their published decks predate the wiring.
+
+Spoken and discussion vocabulary is now in sentence case on both sides: 1342 curriculum items by
+`scripts/content/normalize_en_vocabulary.py` (word-level, since those lists capitalise every word) and 3845
+headwords in the XML decks by `scripts/content/normalize_en_deck_vocabulary.py`, which only rewrites
+`<cosy-text type="strong">head</cosy-text> –` pairs, never definitions or examples. English-specific protections
+the pass needs: the pronoun I, acronyms, brands (`WiFi` splits into `Wi` + `Fi`), lone capitals that are labels
+(`vitamin A`, `Q&A`), and multiword place names held as phrases (`Central Park`).
+Spoken A1-C1 roadmaps are wired to 336 XML decks (song and episode lessons) while the spoken curricula describe
+382 different lessons -- 0 of 336 titles match, so they are two syllabi, not one. That is a curriculum decision,
+not a mapping one. English A2 leaves 48 of 141 lessons unscheduled, 46 of them the draft unit. `build_en_b2_decks.py` now takes `--track`
 and rebuilding general C2 through it is byte-identical.
 `scripts/content/normalize_en_vocabulary.py` lowercases 1712 items in the built tracks (exam/professional/travelling
 list every word capitalised); English capitalises nationalities, days and brands, so its allowlist is 60 words plus
