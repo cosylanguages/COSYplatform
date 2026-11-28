@@ -115,6 +115,16 @@ headwords in the XML decks by `scripts/content/normalize_en_deck_vocabulary.py`,
 `<cosy-text type="strong">head</cosy-text> –` pairs, never definitions or examples. English-specific protections
 the pass needs: the pronoun I, acronyms, brands (`WiFi` splits into `Wi` + `Fi`), lone capitals that are labels
 (`vitamin A`, `Q&A`), and multiword place names held as phrases (`Central Park`).
+`data/course-plan.json` now declares every published language and track (86 course families), not just the
+five general ones, so `python3 scripts/audit-coverage.py` reports 0 gaps and 0 courses visible outside the
+plan. It also carries `visible_outside_ok` for entries that are deliberately visible without a CEFR band
+(the six-lesson `introductory-english` diagnostic set), so a real drift is not lost among known ones.
+
+The audit now separates two things the roadmap shape used to conflate: an entry with no `lessonFile` is an
+announced slot (`upcoming`) and counts as planned in the stats, while an entry naming a file that does not
+exist is a broken link and is the only thing that fails the audit. Five English spoken courses announce 235
+slots that are not built yet; that is by design, not drift.
+
 Spoken A1-C1 roadmaps are wired to 336 XML decks (song and episode lessons) while the spoken curricula describe
 382 different lessons -- 0 of 336 titles match, so they are two syllabi, not one. That is a curriculum decision,
 not a mapping one. English A2 leaves 48 of 141 lessons unscheduled, 46 of them the draft unit. `build_en_b2_decks.py` now takes `--track`

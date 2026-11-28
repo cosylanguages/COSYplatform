@@ -11,8 +11,8 @@ There is no standalone A0 level: the entry band is one A1 course covering A0-A1.
 | en/general | A2 | general-en-a2 | A2 | yes | 93/93 | visible, complete |
 | en/general | B1 | general-en-b1 | B1 | yes | 120/120 | visible, complete |
 | en/general | B2 | general-en-b2 | B2 | yes | 121/121 | visible, complete |
-| en/general | C1 | general-en-c1 | C1 | no | 1/65 | hidden |
-| en/general | C2 | general-en-c2 | C2 | no | — | hidden |
+| en/general | C1 | general-en-c1 | C1 | yes | 94/94 | visible, complete |
+| en/general | C2 | general-en-c2 | C2 | yes | 65/65 | visible, complete |
 | fr/general | A1 | general-fr-a1 | A1 | yes | 142/142 | visible, complete |
 | fr/general | A2 | general-fr-a2 | A2 | yes | 65/65 | visible, complete |
 | fr/general | B1 | general-fr-b1 | B1 | yes | 65/65 | visible, complete |
@@ -21,15 +21,78 @@ There is no standalone A0 level: the entry band is one A1 course covering A0-A1.
 | fr/general | C2 | general-fr-c2 | C2 | yes | 65/65 | visible, complete |
 | ru/general | A1 | general-ru-a1 | A1 | yes | 142/142 | visible, complete |
 | ru/general | A2 | general-ru-a2 | A2 | yes | 65/65 | visible, complete |
-| ru/general | B1 | general-ru-b1 | B1 | no | — | hidden |
-| ru/general | B2 | general-ru-b2 | B2 | no | — | hidden |
-| ru/general | C1 | general-ru-c1 | C1 | no | — | hidden |
-| ru/general | C2 | general-ru-c2 | C2 | no | — | hidden |
+| ru/general | B1 | general-ru-b1 | B1 | yes | 65/65 | visible, complete |
+| ru/general | B2 | general-ru-b2 | B2 | yes | 65/65 | visible, complete |
+| ru/general | C1 | general-ru-c1 | C1 | yes | 65/65 | visible, complete |
+| ru/general | C2 | general-ru-c2 | C2 | yes | 65/65 | visible, complete |
 | it/general | A1 | general-it-a1 | A1 | yes | 65/65 | visible, complete |
 | it/general | A2 | general-it-a2 | A2 | yes | 65/65 | visible, complete |
 | it/general | B1 | general-it-b1 | B1 | yes | 65/65 | visible, complete |
 | el/general | A1 | general-el-a1 | A1 | yes | 65/65 | visible, complete |
 | el/general | A2 | general-el-a2 | A2 | yes | 65/65 | visible, complete |
+| de/general | A1 | general-de-a1 | A1 | yes | 65/65 | visible, complete |
+| en/cinema | B1 | cinema-en-b1 | B1 | yes | 106/106 | visible, complete |
+| en/discussion | A2 | discussion-en-a2 | A2 | yes | 8/8 | visible, complete |
+| en/discussion | B1 | discussion-en-b1 | B1 | yes | 28/28 | visible, complete |
+| en/discussion | B2 | discussion-en-b2 | B2 | yes | 15/15 | visible, complete |
+| en/discussion | C1 | discussion-en-c1 | C1 | yes | 7/7 | visible, complete |
+| en/exam | B1 | exam-en-b1 | B1 | yes | 25/25 | visible, complete |
+| en/exam | B2 | exam-en-b2 | B2 | yes | 25/25 | visible, complete |
+| en/exam | C1 | exam-en-c1 | C1 | yes | 25/25 | visible, complete |
+| en/exam | C2 | exam-en-c2 | C2 | yes | 25/25 | visible, complete |
+| en/professional | B1 | professional-en-b1 | B1 | yes | 32/32 | visible, complete |
+| en/professional | B2 | professional-en-b2 | B2 | yes | 32/32 | visible, complete |
+| en/professional | C1 | professional-en-c1 | C1 | yes | 24/24 | visible, complete |
+| en/professional | C2 | professional-en-c2 | C2 | yes | 24/24 | visible, complete |
+| en/pronunciation | A1 | pronunciation-en-a1 | A1 | yes | 8/8 | visible, complete |
+| en/pronunciation | A2 | pronunciation-en-a2 | A2 | yes | 6/6 | visible, complete |
+| en/pronunciation | B1 | pronunciation-en-b1 | B1 | yes | 6/6 | visible, complete |
+| en/pronunciation | B2 | pronunciation-en-b2 | B2 | yes | 5/5 | visible, complete |
+| en/pronunciation | C1 | pronunciation-en-c1 | C1 | yes | 3/3 | visible, complete |
+| en/pronunciation | C2 | pronunciation-en-c2 | C2 | yes | 2/2 | visible, complete |
+| en/spoken | A1 | spoken-en-a1 | A1 | yes | 27/49 | visible, 27/49 lessons ready (22 announced, not built) |
+| en/spoken | A2 | spoken-en-a2 | A2 | yes | 6/74 | visible, 6/74 lessons ready (68 announced, not built) |
+| en/spoken | B1 | spoken-en-b1 | B1 | yes | 226/306 | visible, 226/306 lessons ready (80 announced, not built) |
+| en/spoken | B2 | spoken-en-b2 | B2 | yes | 36/69 | visible, 36/69 lessons ready (33 announced, not built) |
+| en/spoken | C1 | spoken-en-c1 | C1 | yes | 43/75 | visible, 43/75 lessons ready (32 announced, not built) |
+| en/spoken | C2 | spoken-en-c2 | C2 | yes | 30/30 | visible, complete |
+| en/travelling | A1 | travelling-en-a1 | A1 | yes | 20/20 | visible, complete |
+| en/travelling | A2 | travelling-en-a2 | A2 | yes | 20/20 | visible, complete |
+| en/travelling | B1 | travelling-en-b1 | B1 | yes | 20/20 | visible, complete |
+| es/general | A1 | general-es-a1 | A1 | yes | 65/65 | visible, complete |
+| fr/cinema | B1 | cinema-fr-b1 | B1 | yes | 4/4 | visible, complete |
+| fr/exam | B1 | exam-fr-b1 | B1 | yes | 25/25 | visible, complete |
+| fr/exam | B2 | exam-fr-b2 | B2 | yes | 25/25 | visible, complete |
+| fr/exam | C1 | exam-fr-c1 | C1 | yes | 25/25 | visible, complete |
+| fr/exam | C2 | exam-fr-c2 | C2 | yes | 25/25 | visible, complete |
+| fr/professional | B1 | professional-fr-b1 | B1 | yes | 24/24 | visible, complete |
+| fr/professional | B2 | professional-fr-b2 | B2 | yes | 24/24 | visible, complete |
+| fr/professional | C1 | professional-fr-c1 | C1 | yes | 24/24 | visible, complete |
+| fr/professional | C2 | professional-fr-c2 | C2 | yes | 24/24 | visible, complete |
+| fr/pronunciation | A1 | pronunciation-fr-a1 | A1 | yes | 18/18 | visible, complete |
+| fr/pronunciation | A2 | pronunciation-fr-a2 | A2 | yes | 10/10 | visible, complete |
+| fr/pronunciation | B1 | pronunciation-fr-b1 | B1 | yes | 10/10 | visible, complete |
+| fr/pronunciation | B2 | pronunciation-fr-b2 | B2 | yes | 10/10 | visible, complete |
+| fr/pronunciation | C1 | pronunciation-fr-c1 | C1 | yes | 5/5 | visible, complete |
+| fr/pronunciation | C2 | pronunciation-fr-c2 | C2 | yes | 6/6 | visible, complete |
+| fr/spoken | A1 | spoken-fr-a1 | A1 | yes | 30/30 | visible, complete |
+| fr/spoken | A2 | spoken-fr-a2 | A2 | yes | 30/30 | visible, complete |
+| fr/spoken | B1 | spoken-fr-b1 | B1 | yes | 30/30 | visible, complete |
+| fr/spoken | B2 | spoken-fr-b2 | B2 | yes | 30/30 | visible, complete |
+| fr/spoken | C1 | spoken-fr-c1 | C1 | yes | 30/30 | visible, complete |
+| fr/spoken | C2 | spoken-fr-c2 | C2 | yes | 30/30 | visible, complete |
+| fr/travelling | A1 | travelling-fr-a1 | A1 | yes | 20/20 | visible, complete |
+| fr/travelling | A2 | travelling-fr-a2 | A2 | yes | 20/20 | visible, complete |
+| fr/travelling | B1 | travelling-fr-b1 | B1 | yes | 20/20 | visible, complete |
+| pt/general | A1 | general-pt-a1 | A1 | yes | 65/65 | visible, complete |
+| ru/cinema | B1 | cinema-ru-b1 | B1 | yes | 3/3 | visible, complete |
+| ru/pronunciation | A1 | pronunciation-ru-a1 | A1 | yes | 5/5 | visible, complete |
+| ru/pronunciation | A2 | pronunciation-ru-a2 | A2 | yes | 5/5 | visible, complete |
+| ru/pronunciation | B1 | pronunciation-ru-b1 | B1 | yes | 3/3 | visible, complete |
+| ru/pronunciation | B2 | pronunciation-ru-b2 | B2 | yes | 1/1 | visible, complete |
+| ru/pronunciation | C1 | pronunciation-ru-c1 | C1 | yes | 1/1 | visible, complete |
+| ru/pronunciation | C2 | pronunciation-ru-c2 | C2 | yes | 1/1 | visible, complete |
+| ru/spoken | B1 | spoken-ru-b1 | B1 | yes | 1/1 | visible, complete |
 
 ## Decisions already applied
 
@@ -38,12 +101,7 @@ There is no standalone A0 level: the entry band is one A1 course covering A0-A1.
 
 ### Planned courses that are not fully delivered
 
-- **en/general C1** — hidden
-- **en/general C2** — hidden
-- **ru/general B1** — hidden
-- **ru/general B2** — hidden
-- **ru/general C1** — hidden
-- **ru/general C2** — hidden
+None: every planned course is visible and complete.
 
 ## The entry band has two names
 
@@ -68,20 +126,12 @@ that does not exist. They are the strongest candidates for removal.
 
 ## Written but unbuilt
 
-**69** hidden entries have a curriculum and no roadmap, so the syllabus exists
+**36** hidden entries have a curriculum and no roadmap, so the syllabus exists
 and the course cannot be opened. This is the largest real gap in the plan, and the cheapest to
 start closing: the thinking is done, only the decks are missing.
 
 | course | level | curriculum |
 |---|---|---|
-| exam-en-b1 | B1 | yes |
-| exam-en-b2 | B2 | yes |
-| exam-en-c1 | C1 | yes |
-| exam-en-c2 | C2 | yes |
-| exam-fr-b1 | B1 | yes |
-| exam-fr-b2 | B2 | yes |
-| exam-fr-c1 | C1 | yes |
-| exam-fr-c2 | C2 | yes |
 | general-ba-a1 | A1 | yes |
 | general-ba-b2 | B2 | yes |
 | general-br-a1 | A1 | yes |
@@ -106,40 +156,15 @@ start closing: the thinking is done, only the decks are missing.
 | general-pt-c1 | C1 | yes |
 | general-tt-a1 | A1 | yes |
 | general-tt-b2 | B2 | yes |
-| professional-en-b1 | B1 | yes |
-| professional-en-b2 | B2 | yes |
-| professional-en-c1 | C1 | yes |
-| professional-en-c2 | C2 | yes |
-| professional-fr-b1 | B1 | yes |
-| professional-fr-b2 | B2 | yes |
-| professional-fr-c1 | C1 | yes |
-| professional-fr-c2 | C2 | yes |
 | professional-ru-b1 | B1 | yes |
 | professional-ru-b2 | B2 | yes |
 | professional-ru-c1 | C1 | yes |
 | professional-ru-c2 | C2 | yes |
-| relocation-en-a2 | A2 | yes |
-| relocation-en-b1 | B1 | yes |
-| relocation-en-b2 | B2 | yes |
-| relocation-en-c1 | C1 | yes |
-| spoken-en-c2 | C2 | yes |
-| spoken-fr-a1 | A1 | yes |
-| spoken-fr-a2 | A2 | yes |
-| spoken-fr-b1 | B1 | yes |
-| spoken-fr-b2 | B2 | yes |
-| spoken-fr-c1 | C1 | yes |
-| spoken-fr-c2 | C2 | yes |
 | spoken-ru-a1 | A1 | yes |
 | spoken-ru-a2 | A2 | yes |
 | spoken-ru-b2 | B2 | yes |
 | spoken-ru-c1 | C1 | yes |
 | spoken-ru-c2 | C2 | yes |
-| travelling-en-a1 | A1 | yes |
-| travelling-en-a2 | A2 | yes |
-| travelling-en-b1 | B1 | yes |
-| travelling-fr-a1 | A1 | yes |
-| travelling-fr-a2 | A2 | yes |
-| travelling-fr-b1 | B1 | yes |
 | travelling-ru-a1 | A1 | yes |
 | travelling-ru-a2 | A2 | yes |
 | travelling-ru-b1 | B1 | yes |
@@ -151,65 +176,26 @@ not decided either: each should be either added to the plan or hidden.
 
 | course | level | lessons |
 |---|---|---|
-| spoken-en-b1 | B1 | 226/306 |
-| cinema-en-b1 | B1 | 106/106 |
-| general-de-a1 | A1 | 65/65 |
-| general-es-a1 | A1 | 65/65 |
-| general-pt-a1 | A1 | 65/65 |
-| spoken-en-c1 | C1 | 43/75 |
-| spoken-en-b2 | B2 | 36/69 |
-| discussion-en-b1 | B1 | 28/28 |
-| spoken-en-a1 | A1 | 27/49 |
-| pronunciation-fr-a1 | A1 | 18/18 |
-| discussion-en-b2 | B2 | 15/15 |
-| pronunciation-fr-a2 | A2 | 10/10 |
-| pronunciation-fr-b1 | B1 | 10/10 |
-| pronunciation-fr-b2 | B2 | 10/10 |
-| discussion-en-a2 | A2 | 8/8 |
-| pronunciation-en-a1 | A1 | 8/8 |
-| discussion-en-c1 | C1 | 7/7 |
-| pronunciation-en-a2 | A2 | 6/6 |
-| pronunciation-en-b1 | B1 | 6/6 |
-| pronunciation-fr-c2 | C2 | 6/6 |
-| spoken-en-a2 | A2 | 6/74 |
-| pronunciation-en-b2 | B2 | 5/5 |
-| pronunciation-fr-c1 | C1 | 5/5 |
-| pronunciation-ru-a1 | A1 | 5/5 |
-| pronunciation-ru-a2 | A2 | 5/5 |
-| cinema-fr-b1 | B1 | 4/4 |
-| cinema-ru-b1 | B1 | 3/3 |
-| pronunciation-en-c1 | C1 | 3/3 |
-| pronunciation-ru-b1 | B1 | 3/3 |
-| pronunciation-en-c2 | C2 | 2/2 |
-| introductory-english | INTRODUCTORY-ENGLISH | 1/6 |
-| pronunciation-ru-b2 | B2 | 1/1 |
-| pronunciation-ru-c1 | C1 | 1/1 |
-| pronunciation-ru-c2 | C2 | 1/1 |
-| spoken-ru-b1 | B1 | 1/1 |
+| — | — | — |
 
 ## Hidden, outside the plan
 
-111 entries are not yet available and outside the plan. That is the intended
+82 entries are not yet available and outside the plan. That is the intended
 default for work not started, so nothing here needs a decision.
 
 Languages with a hidden general track: ba, br, de, el, en, es, hy, it, ka, pt, tt
 
 ## Decisions taken, and what is left
 
-Taken: the A0 level is gone. Thirteen A0 placeholders were removed (twelve `general-*-a0` plus
-`grammar-en-a0`), because no language has an A0 curriculum. The only A0-named entry left is the
-retired `general-en-a0-a1` starter, hidden and kept for its 48 decks. The English entry band is
-now the 180-lesson `general-en-a1`, and `general-en-c1` is hidden until built - which removed 65
-lesson slots from the "available" count that never had files behind them.
+Taken: the A0 level is gone, because no language has an A0 curriculum. The one A0-named entry
+left is the retired `general-en-a0-a1` starter, hidden and kept for its decks. Every published
+language and track is now declared in the plan, so the visible catalogue and the plan agree.
 
 Left open:
 
-1. **Russian is written and invisible.** Six curricula exist (A1 has 142 lessons) and none has a
-   roadmap, so all six entries are hidden. This is the biggest planned gap with the least work
-   left in front of it: the syllabus is done.
-2. **35 visible courses sit outside the plan** (pronunciation, spoken, cinema, discussion, and
-   the single-level German, Spanish, Portuguese courses). Each is either added to the plan or
-   hidden; leaving them visible-but-unplanned is how the manifest drifted in the first place.
+1. **36 hidden entries have a syllabus and no roadmap** (ba, br, de, es, hy, ka, pt, ru, tt): the thinking is done, only the decks are missing.
+
+2. **235 announced slots across 5 courses are not built yet** (en/spoken A1 22, en/spoken A2 68, en/spoken B1 80, en/spoken B2 33, en/spoken C1 32). They are counted as planned in `data/platform-stats.json`, not as available.
 
 ## What this cannot tell you
 
