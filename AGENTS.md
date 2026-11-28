@@ -268,8 +268,14 @@ metalanguage (the words a grammar syllabus uses about itself) and content (a rea
 The result is not a matcher problem. Inflection accounts for 36 items across five courses; the gaps are content:
 1 325 items, including 378 of Italian B1's 520 and 357 of Greek A2's. COSYdata holds 13 473 English entries, 3 728
 Italian and 1 684 Greek -- and the Greek dictionary lacks even *άλφα* and *ήχος*. No rule matches a word that was
-never written, so the fix is authoring entries, not tightening the matcher. 105 of the gaps are grammar
-metalanguage shared by every course in the language, which makes them the cheapest block to write first.
+never written, so the fix is authoring entries, not tightening the matcher.
+
+105 of the gap items are grammar metalanguage (87 in Greek A1, 13 in Greek A2, 5 in Italian A1/A2). They do not
+belong in the learner dictionary: no COSYdata language has an entry for *conjugaison* or *πτώση*, and an A1 word
+list that offers *υποτακτική* is not an A1 word list. They are scaffolding, their home is the glossary of the
+grammar manual page that teaches the term, and the report therefore also gives `resolved of linkable`, which
+leaves them out of the denominator (Greek A1 48 % instead of 40 %). The rest -- 1 325 content items -- is the
+real dictionary backlog.
 
 An earlier version of this audit matched on stems and called *tema* a form of *tempo* and *μόλις* a form of
 *μολύβι*. It now strips a known ending, tries the lemma endings, and accepts only an exact dictionary headword.
