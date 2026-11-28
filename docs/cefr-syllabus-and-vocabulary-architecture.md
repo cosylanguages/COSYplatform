@@ -112,9 +112,10 @@ Other measured defects:
 
 ### 1.3 COSYplatform: courses, lessons and per-lesson load
 
-- `data/platform-stats.json`: 52/182 courses available, 2 470/2 859 lesson slots, 2 167 lesson
-  files on disk, 6 unlinked files.
-- 48 lesson files are already referenced by two roadmaps (all in `general-en-a0` ↔
+- `data/platform-stats.json`: 87/169 courses available, 3 721/4 165 lesson slots, 3 538 lesson
+  files on disk, 7 unlinked files. (Measured 2026-11-28, after Russian, Italian and the English
+  tracks shipped; the earlier figure of 52/182 predates them.)
+- 47 lesson files are already referenced by two roadmaps (all in `general-en-a0` ↔
   `general-en-a0-a1`), so cross-course reuse exists but only as an A0 duplicate.
 - Course sizes are not comparable across languages: English A1 180 lessons, A2 141, B1 120,
   B2 121, C1 94, C2 65; French and Russian 142 at A1 and 65 at every level above; Italian and
@@ -129,31 +130,37 @@ Other measured defects:
 
 | lang | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
-| en | 97 % | 84 % | 83 % | 80 % | 74 % | 61 % |
-| fr | 74 % | 38 % | 19 % | 6 % | 12 % | 9 % |
-| ru | 25 % | 25 % | 14 % | 6 % | 11 % | 7 % |
-| it | 69 % | 51 % | 25 % | – | – | – |
+| en | 97 % | 84 % | 84 % | 82 % | 76 % | 63 % |
+| fr | 76 % | 41 % | 23 % | 11 % | 17 % | 11 % |
+| ru | 69 % | 27 % | 16 % | 8 % | 13 % | 9 % |
+| it | 69 % | 52 % | 25 % | – | – | – |
 | el | 39 % | 28 % | – | – | – | – |
 
-Across every track and every level, 13 226 of 26 530 curriculum vocabulary items resolve (50 %).
+Across every track and every level, 14 237 of 26 695 curriculum vocabulary items resolve (53 %).
+(Measured 2026-11-28 with `scripts/audit-lexicon.py`; the figures above replace an earlier run that
+read 13 226 / 26 530 (50 %), taken before Russian A1 and the new tracks were wired.)
 
-Russian figures survive a crude 5-character stem match (26 / 29 / 18 / 8 / 12 / 9 %), so they are
-not an artefact of inflection. In plain terms: a French B2 lesson teaches 15 of every 16 items
-that the dictionary does not contain, and one that it does. English is the only language where the
-curriculum and the dictionary describe nearly the same lexicon, and even there the match decays
-to 61 % at C2.
-- Grammar references are healthy in one direction: all 3 556 `grammarIds` used across all tracks
-  (3 361 of them in the five languages in scope) resolve to an existing manual page. In the other
-  direction the manuals are under-used: 300 of the 1 878 pages in the five languages are
-  referenced by no curriculum (English 84, French 73, Russian 143, Italian 0, Greek 0).
-  English C2 is the worst case: 65 lessons, 0 grammar ids, 20 orphan pages.
+Russian figures survive a crude 5-character stem match (78 / 48 / 33 / 29 / 43 / 27 % against the
+whole Russian dictionary, where exact matching gives 65 / 25 / 15 / 8 / 13 / 9 %), so inflection
+explains part of the gap but not the gap: at B1 and above, two thirds of the items a lesson teaches
+are absent from the dictionary in every form. Russian A1 is the opposite case — 65 % exact, 78 %
+stem — because A1 was wired to the dictionary first. In plain terms: a French B2 lesson teaches
+about nine of every ten items that the dictionary does not contain. English is the only language
+where the curriculum and the dictionary describe nearly the same lexicon, and even there the match
+decays to 63 % at C2.
+- Grammar references are healthy in one direction: all 5 481 `grammarIds` used across all tracks
+  resolve to an existing manual page (`npm run audit:grammar-ids`, 0 unknown). In the other
+  direction the manuals are under-used: 183 of the 1 878 pages in the five languages are
+  referenced by no curriculum (English 45, French 73, Russian 65, Italian 0, Greek 0). The
+  earlier note that English C2 had 65 lessons and 0 grammar ids is no longer true: English C1 and
+  C2 were wired, and the orphan count for English fell from 84 to 45.
 - Recycling is declared but not wired. Every lesson carries a `recycled` string (100 % of lessons
   in all five languages), but it is templated: 51 distinct strings across 65 French B1 lessons,
   mostly one identical "Carried over from A2: …" sentence, and 21 across 120 English B1 lessons.
-  Measured by ids, distinct grammar ids repeated from the previous level are English 12 (A2) /
-  9 / 18 / 0 / 0; Russian 21 / 9 / 12 / 0 / 0; Italian 23 / 13; Greek 15; **French 1 / 0 / 0 / 0 /
-  0**. So the prose claims recycling, the ids do not, and nobody revisits a point with a
-  *deeper* rule.
+  Measured by ids, distinct grammar ids repeated from the previous level are English 12 / 9 / 18 /
+  7 / 14; Russian 4 / 10 / 19 / 29 / 26; Italian 23 / 13; Greek 15; **French 1 / 0 / 0 / 0 / 0**.
+  So the prose claims recycling, the ids mostly do not: Russian spirals strongly at C1 and C2,
+  English recycles a seventh to a fifth of each level, and French never revisits a point above A2.
 - Naming is inconsistent between languages at the same level: French A2/B1 unit titles are
   can-do sentences ("Raconter ses souvenirs et événements passés"), English A2/B1 are topic noun
   phrases ("Personal Profiles, Upbringing & Life History"), Italian and Greek B-level units are
@@ -169,9 +176,10 @@ to 61 % at C2.
 Four breakages, in order of impact:
 
 1. **COSYdata stops being a thematic dictionary after A2** for FR/RU/IT/EL. B1+ is a POS dump
-   plus an idiom quota.
-2. **The curriculum and the dictionary are two parallel lexicons** (6–38 % overlap in FR/RU/IT/EL,
-   decaying in EN).
+   plus an idiom quota. The supply table says the same thing in counts: French B1 holds 246
+   non-idiom entries for a curriculum teaching 520 items, and French C1 holds 31.
+2. **The curriculum and the dictionary are two parallel lexicons** (8–25 % overlap above A2 in
+   FR/RU/IT/EL, decaying in EN).
 3. **The vocabulary manual is a copy, not a link** — no id, no theme contract, no per-unit mapping.
 4. **Grammar is single-assignment**, so the courses cannot spiral, and the curriculum's only
    recycling is accidental cross-level references.
