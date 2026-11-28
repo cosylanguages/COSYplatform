@@ -355,6 +355,17 @@ remaining items are mostly **phrases** built on those forms (`che io sia`, `avre
 a form map cannot match a phrase. Paradigms are still the right investment -- every drill and comparison reads
 them -- but the audit number will not show it, so do not judge a table by the percentage it moves.
 
+Italian B1 then went 42 -> 68 % in one round of 123 entries (COSYdata 1a5a40f), because the 293 gaps turned out to be
+thirteen units of ordinary thematic vocabulary: degree words (`piuttosto`, `alquanto`, `notevole`), the alterati the
+u07 lesson teaches as word formation (`librone`, `gattino`, `giornataccia` -- each entry noting its suffix), the
+work-application lexicon, the news lexicon, the environment and heritage lexicon, the study and writing lexicon, and
+the debate frames. All of it went into theme pairs the target files already used.
+
+Four validator traps in that round, worth having in one place: `plural_form` is refused on an `invariable` noun;
+`domain` is a closed enum that does not include `media`; an id may not carry an accent (`disponibilita`,
+`biodiversita`, `poiche`); and an apostrophe is refused in an id (`non-ce-nessuno-che`). A duplicate id inside one
+file is reported as such, which caught a doubled `riassunto` from two inconsistent tuples in my own script.
+
 An earlier version of this audit matched on stems and called *tema* a form of *tempo* and *μόλις* a form of
 *μολύβι*. It now strips a known ending, tries the lemma endings, and accepts only an exact dictionary headword.
 
