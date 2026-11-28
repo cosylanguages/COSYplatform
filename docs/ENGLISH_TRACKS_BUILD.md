@@ -80,6 +80,47 @@ The pass covers the tracks built here only. Spoken A1–C1 and discussion A2–C
 own decks, and rewriting their curricula would leave those decks describing text that no longer matches, so their
 vocabulary is untouched and the curriculum still describes what is on the shelf.
 
+## The spoken and discussion vocabulary
+
+Exam, professional and travelling only capitalise the first word, so lowering one character was enough there.
+The spoken and discussion lists capitalise **every** word — `Synaptic Plasticity`, `Cognitive Reserve ≠ Cognitive
+Vulnerability`, `Active ≠ Passive` — so the pass now considers each word on its own: **1342 curriculum items**.
+
+What keeps its capital:
+
+| kept | why | example |
+|---|---|---|
+| the pronoun `I` and its contractions | always capital in English | `I think` |
+| acronyms and anything with a digit | they are not words | `AI`, `PIN`, `ROI`, `KPI` |
+| nationalities, languages, days, months, places | proper nouns | `global English`, `May` |
+| brands | trade names | `LinkedIn`, `WiFi`, `ChatGPT` |
+| lone capitals that are labels, not articles | `vitamin A`, `plan B`, `Q&A` | kept, because lowercasing breaks the term |
+| multiword place names | `Central Park`, `New York` | protected as a phrase, so `Park` is not lowered |
+
+The 22 capitals left in the spoken and discussion curricula are exactly those cases, and re-running the pass
+changes nothing.
+
+### The decks are XML, and only the headword moved
+
+The spoken and discussion decks are hand-authored XML, not the JSON the builders emit, and each vocabulary entry
+is a headword–definition pair:
+
+```xml
+<cosy-text type="strong">diagnosis</cosy-text> – The identification of the nature of an illness...
+```
+
+`normalize_en_deck_vocabulary.py` rewrites **3845 headwords** across 424 files, and only when the tag is followed
+by a dash — a `<cosy-text>` used for emphasis inside a sentence is left alone, and no definition or example was
+touched. Every file still parses as XML and `npm run validate` stays at 127 tests.
+
+Three rules the pass needed, each found by a wrong output first:
+
+- `WiFi` became `wiFi`, because the word pass split it at the first capital. Brand spellings are now protected.
+- `Q&A session` became `q&A session`, because `Q` and `A` are separate tokens for the regex. A lone capital inside
+  a symbol cluster is a label.
+- `Vitamin A` became `vitamin a`, and `A walk in Central Park` became `a walk in central park`. A lone capital is
+  a label unless it opens the item; place names are protected as phrases.
+
 ## What was left hidden
 
 **Relocation** (A2 2 lessons, B1 2, B2 2, C1 1) is built but not published. Seven lessons spread over four
@@ -127,16 +168,22 @@ page, not a C1 page that does not carry the structure.
 
 ## What is still open
 
-1. **The 30 lessons that still land on a grammar map** are mostly mock exams and reviews, where that is the
+1. **The spoken A1–C1 roadmaps and curricula are two different syllabi.** 336 XML decks are wired (song and
+   episode lessons: *California Dreaming*, *It's Getting Better*), while the curricula describe 382 lessons about
+   opinions, monologues and debate tasks. **0 of 336 titles match.** The vocabulary pass had to fix both sides
+   because they are both live: the decks are what learners see, the curricula are what a rebuild would use.
+   Reconciling them is a curriculum decision, not a mapping one.
+2. **The 30 lessons that still land on a grammar map** are mostly mock exams and reviews, where that is the
    right link; the handful that are not (*Error categories and rubric self-audit*, *Self-repair and clarification
    formulas*) would need a page about proofreading that the shelf does not have yet — a COSYmanuals page, not a
    mapping.
-2. **Spoken A1–C1 and discussion A1–C1 are now wired but not rebuilt.** Their curricula carry ids (the same table
+3. **Spoken A1–C1 and discussion A1–C1 are now wired but not rebuilt.** Their curricula carry ids (the same table
    applies), while the published decks were built by an earlier pipeline and keep their own grammar links. A
    rebuild would change both the links and the template, so it is a separate decision.
-3. **English A2 leaves 81 of its 141 curriculum lessons unscheduled**, and its shelf has 25 stub pages — 6 of the
+4. **English A2 leaves 48 of its 141 curriculum lessons unscheduled** (46 of them the *Additional Legacy Topics &
+   Draft Lessons* unit), and the shelf pages that used to be stubs are now written — 6 of the
    travelling A2 lessons would improve if those pages were written.
-4. **Discussion's vocabulary is still in Title Case** (`Synaptic Plasticity`, `Energy Efficiency`), since the pass
+5. **Discussion's shared science decks embed vocabulary in prose** (`Synaptic Plasticity`, `Energy Efficiency`), since the pass
    skipped it deliberately. Its decks are published, so it needs a deck-and-curriculum pass like the French A1–B2
    one.
 5. **Relocation** stays hidden until the curriculum has more than two lessons per level.
