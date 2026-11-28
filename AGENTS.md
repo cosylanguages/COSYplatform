@@ -230,6 +230,21 @@ deck for deck: manifest entry visible, `general-en-a2-curriculum` added to `visi
 `data/course-plan.json` with the reason, stats 88 courses and 3 862 available slots. `visibility` is the only
 thing that separates the two A2 courses now, so retiring the coursebook is a manifest change and nothing else.
 
+## Themes
+
+The theme id registry is `cefr/data/themes.json`: 22 themes, `t01` (Identity and personal details) to `t22`
+(Language and communication). Curricula use exactly those 22 ids, none missing and none unused — the earlier
+doubt about `t15`, `t17`, `t19` and `t22` came from looking them up in COSYdata, which numbers a *different*
+taxonomy the same way: its `macro_domains` run `t01`-`t13` and mean other things (`t05` is Food on the platform
+and SOCIETY there). Never join the two repositories by theme id; go through the name or a written mapping.
+
+`scripts/audit-themes.py` writes `docs/THEME_COVERAGE.md`: 11 of 83 visible courses are fully themed, 9 partly,
+63 carry no theme at all. Most untagged courses are skills tracks (professional, spoken, pronunciation, exam,
+travelling, discussion) whose units are organised by skill. `scripts/data/course-frames.json` records, per
+course, how its syllabus is organised, because inventing a theme for a grammar unit would send a learner who
+filters on "Food and drink" to the subjunctive. Tagging is only honest after a recut, as the French B1/B2 recuts
+did.
+
 ## Target programme scoreboard
 
 `scripts/audit-target-programme.py` (`npm run audit:programme`) scores the platform against the programme it is
