@@ -1,0 +1,188 @@
+{
+  "_note": "Authored teaching content for the five English A2 lessons that carry vocabulary but no grammar ids. Each entry is keyed by the lesson title in curriculums/en/general/A2.json. Meanings and examples are written for A2 learners; standard forms are the neutral English equivalents the lesson asks learners to produce.",
+  "Chat Language": {
+    "cando": "I can understand common chat abbreviations and rewrite a message in neutral English.",
+    "register_note": "Chat abbreviations are for quick, private messages. In a message to a teacher, an office or a stranger, write the words in full. The test is simple: would you be happy if your boss read it?",
+    "pron": "Abbreviations are read letter by letter when they came from initials (B-T-W, I-D-K) and as a word when the letters form one (lol, omg). Say the full phrase when you speak: 'by the way', not 'B T W'.",
+    "items": [
+      {"form": "lol", "standard": "laugh out loud", "meaning": "something is funny", "example": "lol, that photo of your dog is brilliant."},
+      {"form": "brb", "standard": "be right back", "meaning": "I am leaving for a moment", "example": "brb, someone is at the door."},
+      {"form": "btw", "standard": "by the way", "meaning": "this is a second, less important point", "example": "btw, the meeting starts at nine."},
+      {"form": "idk", "standard": "I don't know", "meaning": "I have no answer", "example": "idk where my keys are."},
+      {"form": "omg", "standard": "oh my God", "meaning": "surprise", "example": "omg, I forgot my passport."},
+      {"form": "tbh", "standard": "to be honest", "meaning": "this is my honest opinion", "example": "tbh, I prefer the first song."},
+      {"form": "afk", "standard": "away from keyboard", "meaning": "not at the computer now", "example": "afk for ten minutes, lunch."},
+      {"form": "g2g", "standard": "got to go", "meaning": "I must leave now", "example": "g2g, my bus is here."},
+      {"form": "np", "standard": "no problem", "meaning": "that is fine", "example": "np, I can wait."},
+      {"form": "thx", "standard": "thanks", "meaning": "thank you", "example": "thx for the help yesterday."}
+    ],
+    "reading": [
+      "Ana: brb, the teacher is asking something.",
+      "Tom: np. btw, idk if the homework is due today.",
+      "Ana: tbh, I think it is tomorrow. omg, I have to check."
+    ],
+    "tests": [
+      {"q": "Ana writes 'brb'. What is she doing?", "options": ["Leaving for a moment", "Asking a question", "Saying thank you"], "answer": 0},
+      {"q": "Which message is appropriate for an email to a school office?", "options": ["hi, idk when the course starts, thx", "Hello, I would like to know when the course starts. Thank you.", "omg when does it start"], "answer": 1}
+    ],
+    "errors": [
+      {"wrong": "Dear Sir, lol I cannot come tomorrow.", "right": "Dear Sir, I am afraid I cannot come tomorrow.", "why": "lol signals a joke and never appears in a formal message."},
+      {"wrong": "I will brb at six.", "right": "I will be back at six.", "why": "brb is a whole message, not a verb; write the full phrase when you use it in a sentence."}
+    ],
+    "check": [
+      "you expand ten abbreviations into full phrases",
+      "you choose the register that fits the reader",
+      "you rewrite one chat message as a formal note"
+    ],
+    "speaking": "Pair task: one learner reads a chat message aloud, the other rewrites it in neutral English within thirty seconds.",
+    "hw": "Write five chat messages between friends, then rewrite the same five for a school office."
+  },
+  "Sms English": {
+    "cando": "I can read and write simple SMS English, and translate it into standard spelling.",
+    "register_note": "SMS spelling saves letters and space. It is correct between friends and wrong in an exam, a form or a job application. Standard spelling is always the safe choice when you are not sure.",
+    "pron": "Read SMS forms as the word they stand for: 'gr8' is said 'great', 'b4' is said 'before', 'l8r' is said 'later'. The number eight sounds like 'ate', which is why gr8 and l8r work.",
+    "items": [
+      {"form": "u", "standard": "you", "meaning": "the person you write to", "example": "see u at the station."},
+      {"form": "r", "standard": "are", "meaning": "the verb be", "example": "where r u now?"},
+      {"form": "gr8", "standard": "great", "meaning": "very good", "example": "gr8 news about your exam!"},
+      {"form": "c u", "standard": "see you", "meaning": "goodbye for now", "example": "c u tomorrow at eight."},
+      {"form": "l8r", "standard": "later", "meaning": "at a later time", "example": "I will call you l8r."},
+      {"form": "pls", "standard": "please", "meaning": "polite request", "example": "pls send me the address."},
+      {"form": "thx", "standard": "thanks", "meaning": "thank you", "example": "thx for waiting."},
+      {"form": "msg", "standard": "message", "meaning": "a written note sent by phone", "example": "I got your msg this morning."},
+      {"form": "txt", "standard": "text", "meaning": "a written message", "example": "send me a txt when you arrive."},
+      {"form": "b4", "standard": "before", "meaning": "earlier than", "example": "call me b4 you leave."}
+    ],
+    "reading": [
+      "Hi, r u coming b4 eight? pls bring the tickets.",
+      "gr8, I will be there. c u l8r.",
+      "thx! I sent u a txt with the address."
+    ],
+    "tests": [
+      {"q": "What does 'c u l8r' mean?", "options": ["See you later", "Call you later", "Close your letter"], "answer": 0},
+      {"q": "Where is SMS spelling acceptable?", "options": ["In a job application", "In a message to a friend", "In a school essay"], "answer": 1}
+    ],
+    "errors": [
+      {"wrong": "pls find attached my CV, thx.", "right": "Please find my CV attached. Thank you.", "why": "short forms read as careless in applications."},
+      {"wrong": "I am gr8 today.", "right": "I am great today.", "why": "write the word in full inside a sentence; gr8 is a message habit, not a spelling."}
+    ],
+    "check": [
+      "you read ten SMS forms without help",
+      "you rewrite three messages in standard English",
+      "you explain when short forms are acceptable"
+    ],
+    "speaking": "Pair task: send each other three SMS forms on paper; the partner reads them aloud in full sentences.",
+    "hw": "Write a message to a friend using six SMS forms, then translate it into standard English."
+  },
+  "Office Slang": {
+    "cando": "I can understand common office slang and say the same thing in plain English.",
+    "register_note": "Office slang saves time inside a team and hides meaning from everyone else. Use it with colleagues you know; use plain English with customers, in writing to managers, and in interviews.",
+    "pron": "Slang expressions carry one strong stress: ASAP is said 'ay-ess-ay-PEE', FYI is 'eff-why-EYE', 'touch BASE', 'circle BACK', 'LOW-hanging fruit'. Say the plain-English version in full when you speak to a customer.",
+    "items": [
+      {"form": "ASAP", "standard": "as soon as possible", "meaning": "without delay", "example": "send the report ASAP."},
+      {"form": "FYI", "standard": "for your information", "meaning": "this is information you may need", "example": "FYI, the meeting moved to Tuesday."},
+      {"form": "deadline", "standard": "due date", "meaning": "the day work must be finished", "example": "the deadline for the budget is Friday."},
+      {"form": "brainstorm", "standard": "share ideas freely", "meaning": "produce many ideas quickly", "example": "let us brainstorm for ten minutes."},
+      {"form": "touch base", "standard": "talk briefly", "meaning": "a short update contact", "example": "I will touch base with you on Monday."},
+      {"form": "circle back", "standard": "return to the topic later", "meaning": "come back to something", "example": "let us circle back to the prices."},
+      {"form": "ping", "standard": "send a short message", "meaning": "contact someone quickly", "example": "ping me when the file is ready."},
+      {"form": "ballpark", "standard": "approximate figure", "meaning": "a rough number", "example": "give me a ballpark for the cost."},
+      {"form": "low-hanging fruit", "standard": "easy options", "meaning": "the quickest wins", "example": "start with the low-hanging fruit."},
+      {"form": "burn out", "standard": "become exhausted", "meaning": "lose energy through overwork", "example": "she worked every weekend and burned out."}
+    ],
+    "reading": [
+      "FYI, the client wants the ballpark costs before Friday's deadline.",
+      "Can we circle back to the low-hanging fruit on Monday? I need to touch base with the design team.",
+      "Ping me if the report is ready. Do not burn out over it."
+    ],
+    "tests": [
+      {"q": "A colleague says 'let us circle back'. What will happen?", "options": ["They will finish now", "They will return to the topic later", "They will cancel the meeting"], "answer": 1},
+      {"q": "Which sentence is right for a customer?", "options": ["FYI, your order ships ASAP.", "For your information, your order ships as soon as possible.", "Order ships b4 Friday, thx."], "answer": 1}
+    ],
+    "errors": [
+      {"wrong": "Dear customer, FYI the invoice is late.", "right": "Dear customer, for your information, the invoice is late.", "why": "FYI is internal shorthand; a customer sees it as dismissive."},
+      {"wrong": "I will touch base the client.", "right": "I will touch base with the client.", "why": "the expression takes with."}
+    ],
+    "check": [
+      "you explain six slang expressions in plain English",
+      "you choose the right register for the reader",
+      "you give an update without using any slang"
+    ],
+    "speaking": "Pair task: one learner gives a two-minute update in office slang, the other repeats it in plain English.",
+    "hw": "Write a short update to a customer, then the same update to your team using four slang expressions."
+  },
+  "Common Food Idioms": {
+    "cando": "I can understand common food idioms and use them in short dialogues.",
+    "register_note": "An idiom means something different from its words, so you cannot translate it word by word. Learn the whole phrase with one example, and use idioms in speaking and informal writing rather than in reports.",
+    "pron": "Stress the content word, not the food: 'a piece of CAKE', 'spill the BEANS', 'the apple of my EYE'. Say the phrase as one group, without a pause in the middle.",
+    "items": [
+      {"form": "piece of cake", "meaning": "very easy", "example": "The driving test was a piece of cake."},
+      {"form": "spill the beans", "meaning": "tell a secret", "example": "Do not spill the beans about the party."},
+      {"form": "butter someone up", "meaning": "flatter someone to get something", "example": "He buttered up the manager before asking for a day off."},
+      {"form": "take with a pinch of salt", "meaning": "not believe completely", "example": "Take his numbers with a pinch of salt."},
+      {"form": "bread and butter", "meaning": "the main income", "example": "Teaching is her bread and butter."},
+      {"form": "cool as a cucumber", "meaning": "very calm", "example": "She was cool as a cucumber before the interview."},
+      {"form": "egg on", "meaning": "encourage someone to do something risky", "example": "His friends egged him on to sing."},
+      {"form": "big cheese", "meaning": "an important person", "example": "The big cheese from head office is visiting."},
+      {"form": "hard nut", "meaning": "a difficult problem or person", "example": "The last question was a hard nut to crack."},
+      {"form": "apple of my eye", "meaning": "the person you love most", "example": "My little sister is the apple of my eye."}
+    ],
+    "reading": [
+      "The exam was a piece of cake, but the speaking part was a hard nut to crack.",
+      "Take his story with a pinch of salt: he likes to spill the beans.",
+      "She was cool as a cucumber while everyone else was nervous."
+    ],
+    "tests": [
+      {"q": "'The test was a piece of cake.' What does it mean?", "options": ["There was cake in the test", "The test was easy", "The test was long"], "answer": 1},
+      {"q": "Which idiom means 'tell a secret'?", "options": ["spill the beans", "bread and butter", "egg on"], "answer": 0}
+    ],
+    "errors": [
+      {"wrong": "The test was a cake.", "right": "The test was a piece of cake.", "why": "the phrase is fixed; half of it means nothing."},
+      {"wrong": "I take it with a salt.", "right": "I take it with a pinch of salt.", "why": "the article and the measure word are part of the idiom."}
+    ],
+    "check": [
+      "you match eight idioms to their meanings",
+      "you use three idioms in one short dialogue",
+      "you avoid translating an idiom word by word"
+    ],
+    "speaking": "Pair task: choose three food idioms and build a dialogue about a difficult day at work.",
+    "hw": "Write six sentences using six food idioms, each about a real situation from your week."
+  },
+  "Animal Idioms": {
+    "cando": "I can understand common animal idioms and use them in a short story.",
+    "register_note": "Animal idioms describe people and situations, not animals. They belong to relaxed, spoken English; in formal writing say the plain meaning instead.",
+    "pron": "Stress the key word: 'let the cat out of the BAG', 'it is raining CATS and dogs', 'hold your HORSES'. Keep the phrase together; a pause in the middle breaks the meaning.",
+    "items": [
+      {"form": "let the cat out of the bag", "meaning": "reveal a secret by accident", "example": "He let the cat out of the bag about the surprise."},
+      {"form": "rain cats and dogs", "meaning": "rain very heavily", "example": "Take an umbrella: it is raining cats and dogs."},
+      {"form": "a dark horse", "meaning": "someone whose ability is a surprise", "example": "She won the race; nobody expected it, a real dark horse."},
+      {"form": "hold your horses", "meaning": "wait and be patient", "example": "Hold your horses, the shop opens at nine."},
+      {"form": "monkey business", "meaning": "dishonest or silly behaviour", "example": "There is no monkey business in these accounts."},
+      {"form": "black sheep", "meaning": "the family member who is different", "example": "He is the black sheep of the family."},
+      {"form": "busy as a bee", "meaning": "very busy", "example": "She has been busy as a bee all morning."},
+      {"form": "fish out of water", "meaning": "uncomfortable in a new situation", "example": "At the formal dinner I felt like a fish out of water."},
+      {"form": "wild goose chase", "meaning": "a search that leads nowhere", "example": "Looking for that address was a wild goose chase."},
+      {"form": "elephant in the room", "meaning": "an obvious problem nobody mentions", "example": "The missing money is the elephant in the room."}
+    ],
+    "reading": [
+      "It was raining cats and dogs when I arrived, so I felt like a fish out of water at the dinner.",
+      "My cousin is the black sheep of the family: he left the village and opened a bakery.",
+      "Everybody was busy as a bee before the visit of the big client."
+    ],
+    "tests": [
+      {"q": "'It is raining cats and dogs.' What is the weather like?", "options": ["Sunny", "Raining heavily", "Snowing lightly"], "answer": 1},
+      {"q": "Which idiom means 'wait and be patient'?", "options": ["hold your horses", "a dark horse", "monkey business"], "answer": 0}
+    ],
+    "errors": [
+      {"wrong": "It rains cats and dogs every day here.", "right": "It is raining cats and dogs.", "why": "the idiom describes a moment, so it rarely takes a routine present."},
+      {"wrong": "He is a black horse of the family.", "right": "He is the black sheep of the family.", "why": "the animal is fixed; a different animal gives a different meaning."}
+    ],
+    "check": [
+      "you match ten animal idioms to their meanings",
+      "you tell a short story with three idioms",
+      "you give the plain meaning of an idiom when asked"
+    ],
+    "speaking": "Pair task: take turns telling a two-line story that uses two animal idioms.",
+    "hw": "Write a short story of eight lines with three animal idioms, then underline and explain each one."
+  }
+}
