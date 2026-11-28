@@ -12,28 +12,28 @@ silently mix them up.
 
 | id | theme | units |
 |---|---|---|
-| t01 | Identity and personal details | 23 |
-| t02 | Family and relationships | 5 |
-| t03 | Home and living | 8 |
-| t04 | Daily routine and time | 2 |
-| t05 | Food and drink | 3 |
+| t01 | Identity and personal details | 24 |
+| t02 | Family and relationships | 6 |
+| t03 | Home and living | 9 |
+| t04 | Daily routine and time | 3 |
+| t05 | Food and drink | 4 |
 | t06 | Shopping and money | 8 |
 | t07 | Clothing and appearance | 3 |
-| t08 | Health and body | 11 |
+| t08 | Health and body | 13 |
 | t09 | Weather, nature, animals | 3 |
-| t10 | Travel and transport | 8 |
+| t10 | Travel and transport | 10 |
 | t11 | Places and directions | 6 |
 | t12 | Education and learning | 5 |
-| t13 | Work and careers | 15 |
-| t14 | Leisure, hobbies, sport | 6 |
+| t13 | Work and careers | 17 |
+| t14 | Leisure, hobbies, sport | 7 |
 | t15 | Media and technology | 18 |
-| t16 | Culture, arts, literature | 23 |
-| t17 | Society, politics, law | 27 |
+| t16 | Culture, arts, literature | 24 |
+| t17 | Society, politics, law | 28 |
 | t18 | Economy and business | 10 |
 | t19 | Environment and sustainability | 10 |
 | t20 | Science and ideas | 18 |
 | t21 | Values, ethics, beliefs | 7 |
-| t22 | Language and communication | 36 |
+| t22 | Language and communication | 50 |
 
 ## 2. The same ids mean different things in the two repositories
 
@@ -62,16 +62,18 @@ is Shopping on the platform and WORLD in COSYdata.
 
 ## 3. Which courses carry themes
 
-The table lists curriculum files, not manifest entries: two courses can share one file (the A2
-coursebook and the A2 curriculum edition both read `curriculums/en/general/A2.json`).
+The programme is English, French, Italian, Greek and Russian; rows for other languages are kept as
+reference and are not work. The table lists curriculum files, not manifest entries: two courses can
+share one file (the A2 coursebook and the A2 curriculum edition both read
+`curriculums/en/general/A2.json`).
 
 | course | visible | units | tagged | share |
 |---|---|---|---|---|
-| general-en-a1 | yes | 23 | 20 | 87 % |
+| general-en-a1 | yes | 23 | 23 | 100 % |
 | general-fr-a1 | yes | 23 | 23 | 100 % |
-| general-ru-a1 | yes | 23 | 21 | 91 % |
+| general-ru-a1 | yes | 23 | 23 | 100 % |
 | general-de-a1 | yes | 13 | 0 | 0 % |
-| general-el-a1 | yes | 13 | 0 | 0 % |
+| general-el-a1 | yes | 13 | 3 | 23 % |
 | general-el-a2 | yes | 13 | 6 | 46 % |
 | general-en-c2 | yes | 13 | 13 | 100 % |
 | general-es-a1 | yes | 13 | 0 | 0 % |
@@ -80,19 +82,19 @@ coursebook and the A2 curriculum edition both read `curriculums/en/general/A2.js
 | general-fr-b2 | yes | 13 | 13 | 100 % |
 | general-fr-c1 | yes | 13 | 13 | 100 % |
 | general-fr-c2 | yes | 13 | 13 | 100 % |
-| general-it-a1 | yes | 13 | 0 | 0 % |
-| general-it-a2 | yes | 13 | 0 | 0 % |
+| general-it-a1 | yes | 13 | 10 | 77 % |
+| general-it-a2 | yes | 13 | 5 | 38 % |
 | general-it-b1 | yes | 13 | 6 | 46 % |
 | general-pt-a1 | yes | 13 | 0 | 0 % |
-| general-ru-a2 | yes | 13 | 12 | 92 % |
+| general-ru-a2 | yes | 13 | 13 | 100 % |
 | general-ru-b1 | yes | 13 | 13 | 100 % |
 | general-ru-b2 | yes | 13 | 13 | 100 % |
 | general-ru-c1 | yes | 13 | 13 | 100 % |
 | general-ru-c2 | yes | 13 | 13 | 100 % |
-| general-en-a2 | yes | 11 | 10 | 91 % |
-| general-en-b1 | yes | 11 | 10 | 91 % |
-| general-en-b2 | yes | 11 | 10 | 91 % |
-| general-en-c1 | yes | 8 | 7 | 88 % |
+| general-en-a2 | yes | 11 | 11 | 100 % |
+| general-en-b1 | yes | 11 | 11 | 100 % |
+| general-en-b2 | yes | 11 | 11 | 100 % |
+| general-en-c1 | yes | 8 | 8 | 100 % |
 | professional-en-b1 | yes | 8 | 0 | 0 % |
 | professional-en-b2 | yes | 8 | 0 | 0 % |
 | spoken-en-a1 | yes | 7 | 0 | 0 % |
@@ -195,7 +197,7 @@ coursebook and the A2 curriculum edition both read `curriculums/en/general/A2.js
 
 ## 4. What stands out
 
-- **11** visible courses are fully themed, **9** partly, and **63** carry no theme at all.
+- **18** visible courses are fully themed, **5** partly, and **60** carry no theme at all.
 - The untagged courses are not one problem. Each was inspected and sorted by how its syllabus is
   organised, because a theme only fits a situation-led unit:
 
@@ -212,20 +214,16 @@ coursebook and the A2 curriculum edition both read `curriculums/en/general/A2.js
 
 ### grammar-organised
 
-- `general-el-a1` (0/13 tagged) — sounds, articles, adjectives, verbs and adverbs; only unit 11-12 are topical. First untagged units: Ενότητα 1: Ήχοι, γράμματα και πρώτη επαφή; Ενότητα 2: Είμαι, έχω, εγώ
+- `general-el-a1` (3/13 tagged) — sounds, articles, adjectives, verbs and adverbs; units 11-13 are tagged, the rest is grammar. First untagged units: Ενότητα 1: Ήχοι, γράμματα και πρώτη επαφή; Ενότητα 2: Είμαι, έχω, εγώ
 
 ### grammar-organised inside a themed frame
 
 - `general-el-a2` (6/13 tagged) — units 1, 9-13 are themed; 2-8 are tense and mood. First untagged units: Ενότητα 2: Παρακείμενος και εμπειρίες; Ενότητα 3: Μέλλοντας και σχέδια
 
-### inspects as thematic
-
-- `general-en-a2` (10/11 tagged) — unit titles are situations, so the tags are simply missing. First untagged units: Additional Legacy Topics & Draft Lessons
-
 ### mixed
 
-- `general-it-a1` (0/13 tagged) — units 1-9 are situations (casa, cibo, salute, lavoro), units 10-13 are grammar and consolidation. First untagged units: Unità 1: Primi passi; Unità 2: Persone e famiglia
-- `general-it-a2` (0/13 tagged) — units 1-8 are grammar (passato, pronomi, comparativi), units 9-13 are situations. First untagged units: Unità 1: Raccontare il passato; Unità 2: Descrivere persone e luoghi
+- `general-it-a1` (10/13 tagged) — units 1-9 and 13 are themed; 10-12 are grammar functions (passato, futuro, confronti). First untagged units: Unità 10: Raccontare il passato; Unità 11: Parlare del futuro
+- `general-it-a2` (5/13 tagged) — units 9-13 are themed; 1-8 are grammar (passato, pronomi, comparativi). First untagged units: Unità 1: Raccontare il passato; Unità 2: Descrivere persone e luoghi
 - `general-it-b1` (6/13 tagged) — units 1-7 are grammar, units 8-13 are themed. First untagged units: Unità 1: Raccontare e collegare; Unità 2: Il congiuntivo presente
 
 ### pronunciation track
@@ -294,12 +292,6 @@ coursebook and the A2 curriculum edition both read `curriculums/en/general/A2.js
 - `general-de-a1` (0/13 tagged) — units are situations (Mein Alltag, Familie und Freunde); only the tags were never written. First untagged units: Erste Schritte (A0); Mein Alltag
 - `general-es-a1` (0/13 tagged) — units are situations; only the tags were never written. First untagged units: Unidad 0: Primeros Pasos (A0); Unidad 1: Mi Vida Diaria
 - `general-pt-a1` (0/13 tagged) — units are situations; only the tags were never written. First untagged units: Unidade 0: Primeiros Passos (A0); Unidade 1: A Minha Vida
-- `general-en-a1` (20/23 tagged) — modules 21-23 are survival skills, projects and legacy topics rather than situations. First untagged units: MODULE 21. FINAL A1 SURVIVAL SKILLS; MODULE 22. A1 INTEGRATED PROJECTS
-- `general-en-b1` (10/11 tagged) — unit 11 collects legacy topics and drafts. First untagged units: Additional Legacy Topics & Draft Lessons
-- `general-en-b2` (10/11 tagged) — unit 11 collects legacy topics and drafts. First untagged units: Additional Legacy Topics & Draft Lessons
-- `general-en-c1` (7/8 tagged) — unit 8 collects legacy topics and drafts. First untagged units: Additional Legacy Topics & Draft Lessons
-- `general-ru-a1` (21/23 tagged) — modules 21-22 are survival skills and final projects rather than situations. First untagged units: Модуль 21. Навыки выживания; Модуль 22. Итоговые проекты
-- `general-ru-a2` (12/13 tagged) — module 13 is revision and final assessment. First untagged units: Модуль 13. Повторение, обобщение и итоговый контроль
 
 
 - Where a unit is grammar-organised, inventing a theme would break the filter it feeds: a learner who

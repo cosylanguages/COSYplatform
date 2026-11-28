@@ -20,13 +20,12 @@ A cell shows the unit number whose **primary** theme matches the slot; `—` mea
 | 10 | t21 | Values, ethics, beliefs | 10 | 1 | — | 5 |
 | 11 | t17 | Society, politics, law | — | 6 | — | 11 |
 | 12 | t18 | Economy and business | — | 8 | — | 7 |
-| 13 | t22 | Language and communication | — | 13 | 13 | 1, 9, 13 |
+| 13 | t22 | Language and communication | 11 | 13 | 13 | 1, 9, 13 |
 
 ## Findings
 
-### general-en-b1 — 10/13 slots, 10 themed units, 1 unthemed
-- missing slots: t17 (Society, politics, law), t18 (Economy and business), t22 (Language and communication)
-- unthemed unit 11: Additional Legacy Topics & Draft Lessons (40 lessons)
+### general-en-b1 — 11/13 slots, 11 themed units, 0 unthemed
+- missing slots: t17 (Society, politics, law), t18 (Economy and business)
 
 ### general-fr-b1 — 13/13 slots, 13 themed units, 0 unthemed
 

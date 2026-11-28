@@ -238,8 +238,13 @@ doubt about `t15`, `t17`, `t19` and `t22` came from looking them up in COSYdata,
 taxonomy the same way: its `macro_domains` run `t01`-`t13` and mean other things (`t05` is Food on the platform
 and SOCIETY there). Never join the two repositories by theme id; go through the name or a written mapping.
 
-`scripts/audit-themes.py` writes `docs/THEME_COVERAGE.md`: 11 of 83 visible courses are fully themed, 9 partly,
-63 carry no theme at all. Most untagged courses are skills tracks (professional, spoken, pronunciation, exam,
+The five languages we ship are English, French, Italian, Greek and Russian; German, Portuguese, Spanish and the
+rest are reference rows, not work. `scripts/audit-themes.py` writes `docs/THEME_COVERAGE.md`: 18 of 83 visible
+courses are fully themed, 8 partly, 57 carry no theme at all. `scripts/apply-theme-tags.py` adds the tags declared
+in `scripts/data/theme-tags.json` and never rewrites a unit that already has one; it tagged 28 units in Italian
+A1/A2, Greek A1 and the legacy or revision units of English A1/B1/B2/C1, English A2 and Russian A1/A2. Adding a
+theme to a B1 course also means re-running `scripts/slot-alignment.py --write`, because `tests/unit-slots.test.js`
+checks the committed report against the curricula. Most untagged courses are skills tracks (professional, spoken, pronunciation, exam,
 travelling, discussion) whose units are organised by skill. `scripts/data/course-frames.json` records, per
 course, how its syllabus is organised, because inventing a theme for a grammar unit would send a learner who
 filters on "Food and drink" to the subjunctive. Tagging is only honest after a recut, as the French B1/B2 recuts
