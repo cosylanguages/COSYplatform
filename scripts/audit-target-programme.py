@@ -78,6 +78,32 @@ def curriculum_vs_roadmap(lang: str, band: str, course_id: str | None) -> dict:
             "shared": len(written & published)}
 
 
+def readiness(manuals: str | None, lang: str, band: str, course_id: str | None) -> dict:
+    """How far the written-but-unpublished lessons are from being buildable.
+
+    A lesson needs its grammar ids to resolve to a manual page, because the deck builder copies the page text
+    into the deck at build time. Ids that do not resolve are a content problem, not a builder problem.
+    """
+    path = os.path.join(ROOT, "curriculums", lang, "general", f"{band.upper()}.json")
+    if not manuals or not course_id or not os.path.exists(path):
+        return {}
+    registry = os.path.join(manuals, "data", "grammar-points.json")
+    if not os.path.exists(registry):
+        return {}
+    known = {p["id"] for p in json.load(open(registry, encoding="utf-8")).get("points", [])}
+    roadmap_path = os.path.join(ROOT, "roadmaps", f"{course_id}.json")
+    published = {norm_title(e.get("title")) for e in json.load(open(roadmap_path, encoding="utf-8")).get("sequence") or []}
+    lessons = [l for u in json.load(open(path, encoding="utf-8")).get("units", [])
+               for l in u.get("lessons") or [] if norm_title(l.get("title")) not in published]
+    return {
+        "lessons": len(lessons),
+        "with_ids": sum(1 for l in lessons if l.get("grammarIds")),
+        "with_two": sum(1 for l in lessons if len(l.get("grammarIds") or []) >= 2),
+        "unresolved": sum(1 for l in lessons for g in l.get("grammarIds") or [] if g not in known),
+        "vocabulary": sum(len(l.get("vocabulary") or []) for l in lessons),
+    }
+
+
 def cell(entry: dict | None) -> dict:
     if entry is None:
         return {"state": "missing", "id": None}
@@ -93,7 +119,7 @@ def cell(entry: dict | None) -> dict:
     return {"state": f"complete {stats['files']}/{stats['slots']}", "id": entry["id"], **stats}
 
 
-def collect() -> dict:
+def collect(manuals: str | None = None) -> dict:
     manifest = load_manifest()
     general = [e for e in manifest if (e.get("track") or "").lower() == "general"]
     rows = {}
@@ -106,6 +132,7 @@ def collect() -> dict:
             chosen = candidates[0] if candidates else None
             cells[band] = cell(chosen)
             cells[band].update(curriculum_vs_roadmap(lang, band, (chosen or {}).get("id")))
+            cells[band].update(readiness(manuals, lang, band, (chosen or {}).get("id")))
         rows[lang] = cells
     return rows
 
@@ -161,6 +188,18 @@ def render(rows: dict) -> str:
                   "syllabus that was written for it. The main table counts what a learner can walk through;",
                   "this table counts what the curriculum says should be there.", ""]
 
+    ready = [(lang, band, c) for lang, cells in rows.items() for band, c in cells.items() if c.get("lessons")]
+    if ready:
+        lines += ["## Is the gap buildable?", "",
+                  "A written-but-unpublished lesson is buildable when its grammar ids resolve to a manual page,",
+                  "because the deck builder copies the page text in at build time.", "",
+                  "| language | band | unpublished | with ids | with 2+ ids | unresolved ids | vocabulary items |",
+                  "|---|---|---|---|---|---|---|"]
+        for lang, band, c in ready:
+            lines.append(f"| {lang} | {band.upper()} | {c['lessons']} | {c['with_ids']} | {c['with_two']} | "
+                         f"{c['unresolved']} | {c['vocabulary']} |")
+        lines.append("")
+
     gaps = [(lang, band, c) for lang, cells in rows.items() for band, c in cells.items()
             if not c["state"].startswith("complete")]
     if gaps:
@@ -181,9 +220,11 @@ def render(rows: dict) -> str:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--manuals", default="/workspace/COSYmanuals",
+                        help="COSYmanuals checkout, for the buildable-gap check")
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
-    rows = collect()
+    rows = collect(args.manuals if os.path.isdir(args.manuals) else None)
     done = sum(1 for cells in rows.values() for c in cells.values() if c["state"].startswith("complete"))
     promised = sum(len(c) for c in rows.values())
     print(f"{done}/{promised} promised level courses complete")
