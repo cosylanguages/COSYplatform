@@ -150,9 +150,10 @@ def main():
         spread = ', '.join(f'{lvl} {levels[lvl]}' for lvl in sorted(levels) if lvl)
         lines.append(f'| {lang} | {count} | {spread} |')
     lines += ['',
-              'English holds 13 500 entries and covers its curricula; Greek holds 1 700 and cannot. Greek A1 uses',
-              '219 content words the dictionary does not have, and its metalanguage is absent too: *άλφα*, *ήχος*',
-              'and *πολιτισμός* are not entries. No matching rule finds a word that was never written.',
+              'English holds 13 605 entries and covers its curricula; Greek holds 1 814 and now covers most of A1.',
+              'What is left is genuine vocabulary that was never written: *καταλήξεις*, *χρόνια*, the person forms of',
+              'verbs outside the 40 conjugation tables, and the metalanguage a grammar syllabus talks about itself with.',
+              'No matching rule finds a word that was never written.',
               '', '## What the three mean', '',
               '- **inflected** — the dictionary has the lemma, the course uses an inflected form. The link works;',
               '  the item needs its lemma written down, not a new entry.',

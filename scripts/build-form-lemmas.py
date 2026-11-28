@@ -59,8 +59,53 @@ def forms_of(entry: dict) -> list[tuple[str, str]]:
     return found
 
 
+def lemma_rows(cosydata: str, language: str) -> dict[str, dict]:
+    rows = {}
+    for path in sorted(language_files(cosydata, language)):
+        for entry in entries_of(path):
+            word = entry.get("word") or ""
+            if word and fold(word) not in rows:
+                rows[fold(word)] = entry
+    return rows
+
+
+def claim(row: dict, field: str) -> dict:
+    return {
+        "lemmaId": row["id"],
+        "lemma": row.get("word") or "",
+        "level": row.get("level") or "",
+        "form": row.get("form") or "",
+        "field": field,
+    }
+
+
+def conjugation_claims(cosydata: str, language: str, lemmas: dict[str, dict]) -> dict[str, list[dict]]:
+    path = os.path.join(cosydata, "shared", "conjugation-index.json")
+    if not os.path.isfile(path):
+        return {}
+    with open(path, encoding="utf-8") as handle:
+        index = json.load(handle)
+    claims: dict[str, list[dict]] = {}
+    for key, table in index.items():
+        parts = key.split(":")
+        if len(parts) < 2 or parts[1] != language:
+            continue
+        row = lemmas.get(fold(table.get("infinitive") or ""))
+        if not row:
+            continue
+        for form in (table.get("table") or {}).values():
+            if not isinstance(form, str) or not form.strip():
+                continue
+            folded = fold(form)
+            if folded == fold(row.get("word") or ""):
+                continue
+            claims.setdefault(folded, []).append(claim(row, "conjugation"))
+    return claims
+
+
 def build_language(cosydata: str, language: str) -> dict:
     claims: dict[str, list[dict]] = {}
+    lemmas = lemma_rows(cosydata, language)
     for path in sorted(language_files(cosydata, language)):
         for entry in entries_of(path):
             head = fold(entry.get("word") or "")
@@ -68,15 +113,9 @@ def build_language(cosydata: str, language: str) -> dict:
                 key = fold(form)
                 if not key or key == head:
                     continue
-                claims.setdefault(key, []).append(
-                    {
-                        "lemmaId": entry["id"],
-                        "lemma": entry.get("word") or "",
-                        "level": entry.get("level") or "",
-                        "form": entry.get("form") or "",
-                        "field": field,
-                    }
-                )
+                claims.setdefault(key, []).append(claim(entry, field))
+    for key, rows in conjugation_claims(cosydata, language, lemmas).items():
+        claims.setdefault(key, []).extend(rows)
     resolved, ambiguous = {}, []
     for key, rows in claims.items():
         ids = {row["lemmaId"] for row in rows}
