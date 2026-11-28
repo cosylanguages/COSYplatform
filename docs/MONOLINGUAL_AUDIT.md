@@ -134,14 +134,15 @@ another script is a defect, not a style choice. A vocabulary list counts as fore
 
 ### What the flagged lists actually contain
 
-- **hy/general/A1.json**: 55/55 lessons fully foreign
-  - Hello & Welcome — Hello, Hi, Good morning, Good afternoon
-  - What is your name? — Name, What, How, Nice to meet you
-- **ka/general/A1.json**: 55/55 lessons fully foreign
-  - Hello & Welcome — Hello, Hi, Good morning, Good afternoon
-  - What is your name? — Name, What, How, Nice to meet you
-- **ru/general/C2.json**: 1/65 lessons fully foreign
-  - Латинские крылатые выражения и высочайши — Prima facie, De facto, Raison d'être, Statu quo
+No curriculum pairs a language with vocabulary in another script.
+
+## Reviewed curriculum exceptions
+
+Recorded in `data/monolingual-exceptions.json`, with the reason each other script belongs.
+
+- **hy/general/A1.json** (55/55 lessons): English shell. The course is hidden and Armenian content has not been started; the file is a placeholder for the syllabus, not a translated lesson.
+- **ka/general/A1.json** (55/55 lessons): English shell, same as Armenian: hidden, not started.
+- **ru/general/C2.json** (1/65 lessons): Unit 13 teaches Latin and French loanwords in Russian rhetoric (Prima facie, De facto, Raison d'etre). One lesson of 65, and the loanwords are its subject.
 
 ## Decks
 
@@ -152,14 +153,16 @@ written in Latin script. One leak is enough to flag the deck.
 |---|---|---|
 | de | 65 | 0 |
 | el | 130 | 0 |
-| en | 717 | 0 |
+| en | 1026 | 0 |
 | es | 65 | 0 |
-| fr | 467 | 0 |
+| fr | 903 | 0 |
 | it | 195 | 0 |
 | pt | 65 | 0 |
-| ru | 467 | 8 |
-- ru `general-russian-a1` — grammar: 1. Переведите «I like this book»:
-- ru `general-russian-a1` — grammar: 1. Переведите «I like this book»:
+| ru | 467 | 2 |
+
+Reviewed deck exceptions:
+
+- `general-russian-c2` — The legal-register lessons are about Latin terms inside Russian legal style (Amicus curiae, Prima facie). The Latin is the lesson's subject, not a leak.
 
 ## What this cannot tell you
 

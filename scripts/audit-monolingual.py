@@ -104,7 +104,17 @@ def deck_rows():
     return rows
 
 
-def render(rows, decks):
+def load_exceptions():
+    path = os.path.join(ROOT, 'data', 'monolingual-exceptions.json')
+    if not os.path.exists(path):
+        return set(), {}
+    data = json.load(open(path, encoding='utf-8'))
+    deck_courses = {entry['course']: entry['reason'] for entry in data.get('decks', [])}
+    curricula = {entry['course']: entry['reason'] for entry in data.get('curricula', [])}
+    return deck_courses, curricula
+
+
+def render(rows, decks, deck_ok=None, curriculum_ok=None):
     lines = ['# Monolingual audit', '',
              'Every language on the platform is taught in itself, so a curriculum field or a slide written in',
              'another script is a defect, not a style choice. A vocabulary list counts as foreign only when',
@@ -114,7 +124,12 @@ def render(rows, decks):
              '|---|---|---|---|']
     for row in sorted(rows, key=lambda r: (-r['all_foreign_vocab'], r['course'])):
         lines.append(f"| {row['course']} | {row['lessons']} | {row['all_foreign_vocab']} | {row['foreign_cando']} |")
-    flagged = [r for r in rows if r['all_foreign_vocab'] or r['foreign_cando']]
+    deck_ok = deck_ok or {}
+    curriculum_ok = curriculum_ok or {}
+    flagged = [r for r in rows if (r['all_foreign_vocab'] or r['foreign_cando'])
+               and r['course'] not in curriculum_ok]
+    reviewed = [r for r in rows if (r['all_foreign_vocab'] or r['foreign_cando'])
+                and r['course'] in curriculum_ok]
     lines += ['', '### What the flagged lists actually contain', '']
     if not flagged:
         lines.append('No curriculum pairs a language with vocabulary in another script.')
@@ -123,15 +138,30 @@ def render(rows, decks):
         for title, sample in row['samples']:
             lines.append(f"  - {title} — {sample}")
 
+    if reviewed:
+        lines += ['', '## Reviewed curriculum exceptions', '',
+                  'Recorded in `data/monolingual-exceptions.json`, with the reason each other script belongs.', '']
+        for row in reviewed:
+            lines.append(f"- **{row['course']}** ({row['all_foreign_vocab']}/{row['lessons']} lessons): "
+                         f"{curriculum_ok[row['course']]}")
+
     lines += ['', '## Decks', '',
               'A deck leaks when a slide carries three or more Latin-script words in a language that is not',
               'written in Latin script. One leak is enough to flag the deck.', '',
               '| language | decks | decks with a Latin leak |', '|---|---|---|']
     for lang, data in sorted(decks.items()):
         lines.append(f"| {lang} | {data['decks']} | {data['leaky']} |")
+    reviewed_decks = set()
     for lang, data in sorted(decks.items()):
         for folder, example in data['examples']:
+            if folder in deck_ok:
+                reviewed_decks.add(folder)
+                continue
             lines.append(f"- {lang} `{folder}` — {example}")
+    if deck_ok:
+        lines += ['', 'Reviewed deck exceptions:', '']
+        for course, reason in sorted(deck_ok.items()):
+            lines.append(f"- `{course}` — {reason}")
 
     lines += ['', '## What this cannot tell you', '',
               '- A vocabulary list written half in the target language and half in English is not counted;',
@@ -147,17 +177,21 @@ def main():
     args = parser.parse_args()
     rows = curriculum_rows()
     decks = deck_rows()
-    total = sum(r['all_foreign_vocab'] for r in rows)
+    deck_ok, curriculum_ok = load_exceptions()
+    total = sum(r['all_foreign_vocab'] for r in rows if r['course'] not in curriculum_ok)
     lessons = sum(r['lessons'] for r in rows)
+    leaky = sum(d['leaky'] for d in decks.values())
+    reviewed_decks = sum(1 for d in decks.values() for folder, _ in d['examples'] if folder in deck_ok)
     print(f"curricula {len(rows)} · {total}/{lessons} lessons with fully foreign vocabulary "
-          f"· decks flagged {sum(d['leaky'] for d in decks.values())}/{sum(d['decks'] for d in decks.values())}")
+          f"· decks flagged {leaky - reviewed_decks}/{sum(d['decks'] for d in decks.values())} "
+          f"({len(curriculum_ok)} curricula and {len(deck_ok)} deck sets reviewed)")
     for row in sorted(rows, key=lambda r: -r['all_foreign_vocab'])[:6]:
-        if row['all_foreign_vocab'] or row['foreign_cando']:
+        if (row['all_foreign_vocab'] or row['foreign_cando']) and row['course'] not in curriculum_ok:
             print(f"  {row['course']}: vocab {row['all_foreign_vocab']}/{row['lessons']} · cando {row['foreign_cando']}")
     if args.write:
         path = os.path.join(ROOT, 'docs', 'MONOLINGUAL_AUDIT.md')
         with open(path, 'w', encoding='utf-8') as handle:
-            handle.write(render(rows, decks) + '\n')
+            handle.write(render(rows, decks, deck_ok, curriculum_ok) + '\n')
         print(f'wrote {path}')
     return 0
 
