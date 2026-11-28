@@ -6,9 +6,9 @@ things they are, because only one of them is dictionary backlog.
 
 | course | items | resolved | linkable | resolved of linkable | inflected | metalanguage | content |
 |---|---|---|---|---|---|---|---|
-| general-it-a1 | 520 | 78 % | 519 | 78 % | 7 | 1 | 107 |
-| general-it-a2 | 520 | 66 % | 516 | 67 % | 4 | 4 | 168 |
-| general-it-b1 | 520 | 42 % | 520 | 42 % | 6 | 0 | 293 |
+| general-it-a1 | 520 | 78 % | 519 | 78 % | 7 | 1 | 105 |
+| general-it-a2 | 520 | 69 % | 516 | 69 % | 4 | 4 | 155 |
+| general-it-b1 | 520 | 68 % | 520 | 68 % | 6 | 0 | 160 |
 | general-el-a1 | 520 | 77 % | 437 | 91 % | 2 | 83 | 37 |
 | general-el-a2 | 520 | 46 % | 507 | 47 % | 0 | 13 | 270 |
 
@@ -21,7 +21,7 @@ COSYdata entry counts in the checkout this ran against:
 | en | 13605 | A0 476, A1 1264, A2 3171, B1 3102, B2 2515, C1 1914, C2 1163 |
 | fr | 3843 | A0 1061, A1 611, A2 984, B1 410, B2 285, C1 191, C2 301 |
 | ru | 3152 | A0 212, A1 570, A2 1286, B1 323, B2 281, C1 190, C2 290 |
-| it | 3802 | A0 275, A1 1003, A2 977, B1 835, B2 230, C1 186, C2 296 |
+| it | 3926 | A0 275, A1 1003, A2 977, B1 959, B2 230, C1 186, C2 296 |
 | el | 1838 | A0 154, A1 969, A2 321, B1 137, B2 89, C1 27, C2 141 |
 
 English holds 13 605 entries and covers its curricula; Greek holds 1 814 and now covers most of A1.
