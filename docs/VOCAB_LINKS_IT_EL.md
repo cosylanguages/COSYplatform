@@ -9,8 +9,8 @@ things they are, because only one of them is dictionary backlog.
 | general-it-a1 | 520 | 77 % | 519 | 77 % | 7 | 1 | 112 |
 | general-it-a2 | 520 | 63 % | 516 | 64 % | 4 | 4 | 184 |
 | general-it-b1 | 520 | 29 % | 520 | 29 % | 6 | 0 | 364 |
-| general-el-a1 | 520 | 72 % | 437 | 85 % | 2 | 83 | 63 |
-| general-el-a2 | 520 | 42 % | 507 | 43 % | 0 | 13 | 289 |
+| general-el-a1 | 520 | 74 % | 437 | 88 % | 2 | 83 | 50 |
+| general-el-a2 | 520 | 44 % | 507 | 45 % | 0 | 13 | 279 |
 
 ## The dictionary is the gap, not the matcher
 
@@ -78,5 +78,5 @@ declared plurals in COSYdata.
 ## general-el-a2
 
 - **metalanguage**: στόχος; πρόταση; κανόνας; στόχος; στόχος; αόριστος
-- **content**: ξαφνικά; πήγα; είδα; ήρθα; έκανα; πήρα
+- **content**: ξαφνικά; είδα; ήρθα; έκανα; πήρα; έμαθα
 
