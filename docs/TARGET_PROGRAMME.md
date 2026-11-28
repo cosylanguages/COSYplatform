@@ -30,6 +30,15 @@ A level can therefore be complete by its own roadmap and still deliver a fractio
 syllabus that was written for it. The main table counts what a learner can walk through;
 this table counts what the curriculum says should be there.
 
+## Is the gap buildable?
+
+A written-but-unpublished lesson is buildable when its grammar ids resolve to a manual page,
+because the deck builder copies the page text in at build time.
+
+| language | band | unpublished | with ids | with 2+ ids | unresolved ids | vocabulary items |
+|---|---|---|---|---|---|---|
+| en | A2 | 83 | 78 | 22 | 0 | 823 |
+
 ## What sits outside the programme
 
 The programme is the general course. The platform also publishes exam, professional, spoken,
