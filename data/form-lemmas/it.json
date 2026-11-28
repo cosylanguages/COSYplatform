@@ -3,8 +3,8 @@
   "language": "it",
   "generatedBy": "scripts/build-form-lemmas.py",
   "source": "COSYdata form fields",
-  "forms": 1141,
-  "ambiguousDropped": 7,
+  "forms": 1353,
+  "ambiguousDropped": 8,
   "ambiguous": [
    {
     "form": "pesci",
@@ -49,6 +49,13 @@
     ]
    },
    {
+    "form": "ricordi",
+    "lemmas": [
+     "it:ricordare:verb",
+     "it:ricordo:noun"
+    ]
+   },
+   {
     "form": "conoscenze",
     "lemmas": [
      "it:conoscenza-persona:noun",
@@ -58,7 +65,28 @@
   ]
  },
  "forms": {
+  "abbia": {
+   "lemmaId": "it:avere:verb",
+   "lemma": "avere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
   "abbiamo": {
+   "lemmaId": "it:avere:verb",
+   "lemma": "avere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "abbiano": {
+   "lemmaId": "it:avere:verb",
+   "lemma": "avere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "abbiate": {
    "lemmaId": "it:avere:verb",
    "lemma": "avere",
    "level": "A0",
@@ -317,6 +345,41 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "andasse": {
+   "lemmaId": "it:andare:verb",
+   "lemma": "andare",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "andassero": {
+   "lemmaId": "it:andare:verb",
+   "lemma": "andare",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "andassi": {
+   "lemmaId": "it:andare:verb",
+   "lemma": "andare",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "andassimo": {
+   "lemmaId": "it:andare:verb",
+   "lemma": "andare",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "andaste": {
+   "lemmaId": "it:andare:verb",
+   "lemma": "andare",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
   "andate": {
    "lemmaId": "it:andare:verb",
    "lemma": "andare",
@@ -325,6 +388,55 @@
    "field": "conjugation"
   },
   "andiamo": {
+   "lemmaId": "it:andare:verb",
+   "lemma": "andare",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "andiate": {
+   "lemmaId": "it:andare:verb",
+   "lemma": "andare",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "andrebbe": {
+   "lemmaId": "it:andare:verb",
+   "lemma": "andare",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "andrebbero": {
+   "lemmaId": "it:andare:verb",
+   "lemma": "andare",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "andrei": {
+   "lemmaId": "it:andare:verb",
+   "lemma": "andare",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "andremmo": {
+   "lemmaId": "it:andare:verb",
+   "lemma": "andare",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "andreste": {
+   "lemmaId": "it:andare:verb",
+   "lemma": "andare",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "andresti": {
    "lemmaId": "it:andare:verb",
    "lemma": "andare",
    "level": "A0",
@@ -653,7 +765,84 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "avesse": {
+   "lemmaId": "it:avere:verb",
+   "lemma": "avere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "avessero": {
+   "lemmaId": "it:avere:verb",
+   "lemma": "avere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "avessi": {
+   "lemmaId": "it:avere:verb",
+   "lemma": "avere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "avessimo": {
+   "lemmaId": "it:avere:verb",
+   "lemma": "avere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "aveste": {
+   "lemmaId": "it:avere:verb",
+   "lemma": "avere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
   "avete": {
+   "lemmaId": "it:avere:verb",
+   "lemma": "avere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "avrebbe": {
+   "lemmaId": "it:avere:verb",
+   "lemma": "avere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "avrebbero": {
+   "lemmaId": "it:avere:verb",
+   "lemma": "avere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "avrei": {
+   "lemmaId": "it:avere:verb",
+   "lemma": "avere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "avremmo": {
+   "lemmaId": "it:avere:verb",
+   "lemma": "avere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "avreste": {
+   "lemmaId": "it:avere:verb",
+   "lemma": "avere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "avresti": {
    "lemmaId": "it:avere:verb",
    "lemma": "avere",
    "level": "A0",
@@ -1906,6 +2095,48 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "conosce": {
+   "lemmaId": "it:conoscere:verb",
+   "lemma": "conoscere",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "conoscete": {
+   "lemmaId": "it:conoscere:verb",
+   "lemma": "conoscere",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "conosci": {
+   "lemmaId": "it:conoscere:verb",
+   "lemma": "conoscere",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "conosciamo": {
+   "lemmaId": "it:conoscere:verb",
+   "lemma": "conoscere",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "conosco": {
+   "lemmaId": "it:conoscere:verb",
+   "lemma": "conoscere",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "conoscono": {
+   "lemmaId": "it:conoscere:verb",
+   "lemma": "conoscere",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
   "consegne": {
    "lemmaId": "it:consegna:noun",
    "lemma": "consegna",
@@ -2165,6 +2396,48 @@
    "form": "verb",
    "field": "conjugation"
   },
+  "darebbe": {
+   "lemmaId": "it:dare:verb",
+   "lemma": "dare",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "darebbero": {
+   "lemmaId": "it:dare:verb",
+   "lemma": "dare",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "darei": {
+   "lemmaId": "it:dare:verb",
+   "lemma": "dare",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "daremmo": {
+   "lemmaId": "it:dare:verb",
+   "lemma": "dare",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "dareste": {
+   "lemmaId": "it:dare:verb",
+   "lemma": "dare",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "daresti": {
+   "lemmaId": "it:dare:verb",
+   "lemma": "dare",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
   "date": {
    "lemmaId": "it:dare:verb",
    "lemma": "dare",
@@ -2178,6 +2451,20 @@
    "level": "A0",
    "form": "noun",
    "field": "plural_form"
+  },
+  "debba": {
+   "lemmaId": "it:dovere:verb",
+   "lemma": "dovere",
+   "level": "A2",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "debbano": {
+   "lemmaId": "it:dovere:verb",
+   "lemma": "dovere",
+   "level": "A2",
+   "form": "verb",
+   "field": "conjugation"
   },
   "debiti": {
    "lemmaId": "it:debito:noun",
@@ -2277,6 +2564,41 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "desse": {
+   "lemmaId": "it:dare:verb",
+   "lemma": "dare",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "dessero": {
+   "lemmaId": "it:dare:verb",
+   "lemma": "dare",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "dessi": {
+   "lemmaId": "it:dare:verb",
+   "lemma": "dare",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "dessimo": {
+   "lemmaId": "it:dare:verb",
+   "lemma": "dare",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "deste": {
+   "lemmaId": "it:dare:verb",
+   "lemma": "dare",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
   "destinazioni": {
    "lemmaId": "it:destinazione:noun",
    "lemma": "destinazione",
@@ -2326,6 +2648,13 @@
    "form": "verb",
    "field": "conjugation"
   },
+  "dia": {
+   "lemmaId": "it:dare:verb",
+   "lemma": "dare",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
   "dialetti": {
    "lemmaId": "it:dialetto:noun",
    "lemma": "dialetto",
@@ -2354,12 +2683,117 @@
    "form": "verb",
    "field": "conjugation"
   },
+  "diano": {
+   "lemmaId": "it:dare:verb",
+   "lemma": "dare",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "diate": {
+   "lemmaId": "it:dare:verb",
+   "lemma": "dare",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
   "dibattiti": {
    "lemmaId": "it:dibattito:noun",
    "lemma": "dibattito",
    "level": "B1",
    "form": "noun",
    "field": "plural_form"
+  },
+  "dica": {
+   "lemmaId": "it:dire:verb",
+   "lemma": "dire",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "dicano": {
+   "lemmaId": "it:dire:verb",
+   "lemma": "dire",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "dice": {
+   "lemmaId": "it:dire:verb",
+   "lemma": "dire",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "dicesse": {
+   "lemmaId": "it:dire:verb",
+   "lemma": "dire",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "dicessero": {
+   "lemmaId": "it:dire:verb",
+   "lemma": "dire",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "dicessi": {
+   "lemmaId": "it:dire:verb",
+   "lemma": "dire",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "dicessimo": {
+   "lemmaId": "it:dire:verb",
+   "lemma": "dire",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "diceste": {
+   "lemmaId": "it:dire:verb",
+   "lemma": "dire",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "dici": {
+   "lemmaId": "it:dire:verb",
+   "lemma": "dire",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "diciamo": {
+   "lemmaId": "it:dire:verb",
+   "lemma": "dire",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "diciate": {
+   "lemmaId": "it:dire:verb",
+   "lemma": "dire",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "dico": {
+   "lemmaId": "it:dire:verb",
+   "lemma": "dire",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "dicono": {
+   "lemmaId": "it:dire:verb",
+   "lemma": "dire",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
   },
   "diete": {
    "lemmaId": "it:dieta:noun",
@@ -2473,6 +2907,48 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "direbbe": {
+   "lemmaId": "it:dire:verb",
+   "lemma": "dire",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "direbbero": {
+   "lemmaId": "it:dire:verb",
+   "lemma": "dire",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "direi": {
+   "lemmaId": "it:dire:verb",
+   "lemma": "dire",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "diremmo": {
+   "lemmaId": "it:dire:verb",
+   "lemma": "dire",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "direste": {
+   "lemmaId": "it:dire:verb",
+   "lemma": "dire",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "diresti": {
+   "lemmaId": "it:dire:verb",
+   "lemma": "dire",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
   "direttori": {
    "lemmaId": "it:direttore:noun",
    "lemma": "direttore",
@@ -2543,6 +3019,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "dite": {
+   "lemmaId": "it:dire:verb",
+   "lemma": "dire",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
   "divani": {
    "lemmaId": "it:divano:noun",
    "lemma": "divano",
@@ -2579,6 +3062,13 @@
    "field": "conjugation"
   },
   "dobbiamo": {
+   "lemmaId": "it:dovere:verb",
+   "lemma": "dovere",
+   "level": "A2",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "dobbiate": {
    "lemmaId": "it:dovere:verb",
    "lemma": "dovere",
    "level": "A2",
@@ -2655,7 +3145,84 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "dovesse": {
+   "lemmaId": "it:dovere:verb",
+   "lemma": "dovere",
+   "level": "A2",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "dovessero": {
+   "lemmaId": "it:dovere:verb",
+   "lemma": "dovere",
+   "level": "A2",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "dovessi": {
+   "lemmaId": "it:dovere:verb",
+   "lemma": "dovere",
+   "level": "A2",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "dovessimo": {
+   "lemmaId": "it:dovere:verb",
+   "lemma": "dovere",
+   "level": "A2",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "doveste": {
+   "lemmaId": "it:dovere:verb",
+   "lemma": "dovere",
+   "level": "A2",
+   "form": "verb",
+   "field": "conjugation"
+  },
   "dovete": {
+   "lemmaId": "it:dovere:verb",
+   "lemma": "dovere",
+   "level": "A2",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "dovrebbe": {
+   "lemmaId": "it:dovere:verb",
+   "lemma": "dovere",
+   "level": "A2",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "dovrebbero": {
+   "lemmaId": "it:dovere:verb",
+   "lemma": "dovere",
+   "level": "A2",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "dovrei": {
+   "lemmaId": "it:dovere:verb",
+   "lemma": "dovere",
+   "level": "A2",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "dovremmo": {
+   "lemmaId": "it:dovere:verb",
+   "lemma": "dovere",
+   "level": "A2",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "dovreste": {
+   "lemmaId": "it:dovere:verb",
+   "lemma": "dovere",
+   "level": "A2",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "dovresti": {
    "lemmaId": "it:dovere:verb",
    "lemma": "dovere",
    "level": "A2",
@@ -2886,6 +3453,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "faccia": {
+   "lemmaId": "it:fare:verb",
+   "lemma": "fare",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
   "facciamo": {
    "lemmaId": "it:fare:verb",
    "lemma": "fare",
@@ -2893,7 +3467,56 @@
    "form": "verb",
    "field": "conjugation"
   },
+  "facciano": {
+   "lemmaId": "it:fare:verb",
+   "lemma": "fare",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "facciate": {
+   "lemmaId": "it:fare:verb",
+   "lemma": "fare",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
   "faccio": {
+   "lemmaId": "it:fare:verb",
+   "lemma": "fare",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "facesse": {
+   "lemmaId": "it:fare:verb",
+   "lemma": "fare",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "facessero": {
+   "lemmaId": "it:fare:verb",
+   "lemma": "fare",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "facessi": {
+   "lemmaId": "it:fare:verb",
+   "lemma": "fare",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "facessimo": {
+   "lemmaId": "it:fare:verb",
+   "lemma": "fare",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "faceste": {
    "lemmaId": "it:fare:verb",
    "lemma": "fare",
    "level": "A0",
@@ -2915,6 +3538,48 @@
    "field": "plural_form"
   },
   "fanno": {
+   "lemmaId": "it:fare:verb",
+   "lemma": "fare",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "farebbe": {
+   "lemmaId": "it:fare:verb",
+   "lemma": "fare",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "farebbero": {
+   "lemmaId": "it:fare:verb",
+   "lemma": "fare",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "farei": {
+   "lemmaId": "it:fare:verb",
+   "lemma": "fare",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "faremmo": {
+   "lemmaId": "it:fare:verb",
+   "lemma": "fare",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "fareste": {
+   "lemmaId": "it:fare:verb",
+   "lemma": "fare",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "faresti": {
    "lemmaId": "it:fare:verb",
    "lemma": "fare",
    "level": "A0",
@@ -3172,6 +3837,41 @@
    "level": "A1",
    "form": "noun",
    "field": "plural_form"
+  },
+  "fosse": {
+   "lemmaId": "it:essere:verb",
+   "lemma": "essere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "fossero": {
+   "lemmaId": "it:essere:verb",
+   "lemma": "essere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "fossi": {
+   "lemmaId": "it:essere:verb",
+   "lemma": "essere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "fossimo": {
+   "lemmaId": "it:essere:verb",
+   "lemma": "essere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "foste": {
+   "lemmaId": "it:essere:verb",
+   "lemma": "essere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
   },
   "fotocamere": {
    "lemmaId": "it:fotocamera:noun",
@@ -4167,6 +4867,48 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "manda": {
+   "lemmaId": "it:mandare:verb",
+   "lemma": "mandare",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "mandano": {
+   "lemmaId": "it:mandare:verb",
+   "lemma": "mandare",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "mandate": {
+   "lemmaId": "it:mandare:verb",
+   "lemma": "mandare",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "mandi": {
+   "lemmaId": "it:mandare:verb",
+   "lemma": "mandare",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "mandiamo": {
+   "lemmaId": "it:mandare:verb",
+   "lemma": "mandare",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "mando": {
+   "lemmaId": "it:mandare:verb",
+   "lemma": "mandare",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
   "mangi": {
    "lemmaId": "it:mangiare:verb",
    "lemma": "mangiare",
@@ -4832,6 +5574,48 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "ottenete": {
+   "lemmaId": "it:ottenere:verb",
+   "lemma": "ottenere",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "ottengo": {
+   "lemmaId": "it:ottenere:verb",
+   "lemma": "ottenere",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "ottengono": {
+   "lemmaId": "it:ottenere:verb",
+   "lemma": "ottenere",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "otteniamo": {
+   "lemmaId": "it:ottenere:verb",
+   "lemma": "ottenere",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "ottiene": {
+   "lemmaId": "it:ottenere:verb",
+   "lemma": "ottenere",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "ottieni": {
+   "lemmaId": "it:ottenere:verb",
+   "lemma": "ottenere",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
   "pacchetti": {
    "lemmaId": "it:pacchetto:noun",
    "lemma": "pacchetto",
@@ -5035,6 +5819,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "passa": {
+   "lemmaId": "it:passare:verb",
+   "lemma": "passare",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
   "passaggi": {
    "lemmaId": "it:passaggio:noun",
    "lemma": "passaggio",
@@ -5042,12 +5833,47 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "passano": {
+   "lemmaId": "it:passare:verb",
+   "lemma": "passare",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
   "passaporti": {
    "lemmaId": "it:passaporto:noun",
    "lemma": "passaporto",
    "level": "A2",
    "form": "noun",
    "field": "plural_form"
+  },
+  "passate": {
+   "lemmaId": "it:passare:verb",
+   "lemma": "passare",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "passi": {
+   "lemmaId": "it:passare:verb",
+   "lemma": "passare",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "passiamo": {
+   "lemmaId": "it:passare:verb",
+   "lemma": "passare",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "passo": {
+   "lemmaId": "it:passare:verb",
+   "lemma": "passare",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
   },
   "pasti": {
    "lemmaId": "it:pasto:noun",
@@ -5483,7 +6309,28 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "possa": {
+   "lemmaId": "it:potere:verb",
+   "lemma": "potere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "possano": {
+   "lemmaId": "it:potere:verb",
+   "lemma": "potere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
   "possiamo": {
+   "lemmaId": "it:potere:verb",
+   "lemma": "potere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "possiate": {
    "lemmaId": "it:potere:verb",
    "lemma": "potere",
    "level": "A0",
@@ -5511,7 +6358,84 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "potesse": {
+   "lemmaId": "it:potere:verb",
+   "lemma": "potere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "potessero": {
+   "lemmaId": "it:potere:verb",
+   "lemma": "potere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "potessi": {
+   "lemmaId": "it:potere:verb",
+   "lemma": "potere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "potessimo": {
+   "lemmaId": "it:potere:verb",
+   "lemma": "potere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "poteste": {
+   "lemmaId": "it:potere:verb",
+   "lemma": "potere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
   "potete": {
+   "lemmaId": "it:potere:verb",
+   "lemma": "potere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "potrebbe": {
+   "lemmaId": "it:potere:verb",
+   "lemma": "potere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "potrebbero": {
+   "lemmaId": "it:potere:verb",
+   "lemma": "potere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "potrei": {
+   "lemmaId": "it:potere:verb",
+   "lemma": "potere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "potremmo": {
+   "lemmaId": "it:potere:verb",
+   "lemma": "potere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "potreste": {
+   "lemmaId": "it:potere:verb",
+   "lemma": "potere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "potresti": {
    "lemmaId": "it:potere:verb",
    "lemma": "potere",
    "level": "A0",
@@ -6050,12 +6974,40 @@
    "form": "noun",
    "field": "plural_form"
   },
-  "ricordi": {
-   "lemmaId": "it:ricordo:noun",
-   "lemma": "ricordo",
-   "level": "A2",
-   "form": "noun",
-   "field": "plural_form"
+  "ricorda": {
+   "lemmaId": "it:ricordare:verb",
+   "lemma": "ricordare",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "ricordano": {
+   "lemmaId": "it:ricordare:verb",
+   "lemma": "ricordare",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "ricordate": {
+   "lemmaId": "it:ricordare:verb",
+   "lemma": "ricordare",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "ricordiamo": {
+   "lemmaId": "it:ricordare:verb",
+   "lemma": "ricordare",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "ricordo": {
+   "lemmaId": "it:ricordare:verb",
+   "lemma": "ricordare",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
   },
   "rifugi": {
    "lemmaId": "it:rifugio:noun",
@@ -6204,6 +7156,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "sa": {
+   "lemmaId": "it:sapere:verb",
+   "lemma": "sapere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
   "sabati": {
    "lemmaId": "it:sabato:noun",
    "lemma": "sabato",
@@ -6224,6 +7183,13 @@
    "level": "B1",
    "form": "noun",
    "field": "plural_form"
+  },
+  "sai": {
+   "lemmaId": "it:sapere:verb",
+   "lemma": "sapere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
   },
   "salami": {
    "lemmaId": "it:salame:noun",
@@ -6253,6 +7219,55 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "sanno": {
+   "lemmaId": "it:sapere:verb",
+   "lemma": "sapere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "sapesse": {
+   "lemmaId": "it:sapere:verb",
+   "lemma": "sapere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "sapessero": {
+   "lemmaId": "it:sapere:verb",
+   "lemma": "sapere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "sapessi": {
+   "lemmaId": "it:sapere:verb",
+   "lemma": "sapere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "sapessimo": {
+   "lemmaId": "it:sapere:verb",
+   "lemma": "sapere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "sapeste": {
+   "lemmaId": "it:sapere:verb",
+   "lemma": "sapere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "sapete": {
+   "lemmaId": "it:sapere:verb",
+   "lemma": "sapere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
   "saponi": {
    "lemmaId": "it:sapone:noun",
    "lemma": "sapone",
@@ -6266,6 +7281,118 @@
    "level": "A2",
    "form": "noun",
    "field": "plural_form"
+  },
+  "sappia": {
+   "lemmaId": "it:sapere:verb",
+   "lemma": "sapere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "sappiamo": {
+   "lemmaId": "it:sapere:verb",
+   "lemma": "sapere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "sappiano": {
+   "lemmaId": "it:sapere:verb",
+   "lemma": "sapere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "sappiate": {
+   "lemmaId": "it:sapere:verb",
+   "lemma": "sapere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "saprebbe": {
+   "lemmaId": "it:sapere:verb",
+   "lemma": "sapere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "saprebbero": {
+   "lemmaId": "it:sapere:verb",
+   "lemma": "sapere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "saprei": {
+   "lemmaId": "it:sapere:verb",
+   "lemma": "sapere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "sapremmo": {
+   "lemmaId": "it:sapere:verb",
+   "lemma": "sapere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "sapreste": {
+   "lemmaId": "it:sapere:verb",
+   "lemma": "sapere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "sapresti": {
+   "lemmaId": "it:sapere:verb",
+   "lemma": "sapere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "sarebbe": {
+   "lemmaId": "it:essere:verb",
+   "lemma": "essere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "sarebbero": {
+   "lemmaId": "it:essere:verb",
+   "lemma": "essere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "sarei": {
+   "lemmaId": "it:essere:verb",
+   "lemma": "essere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "saremmo": {
+   "lemmaId": "it:essere:verb",
+   "lemma": "essere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "sareste": {
+   "lemmaId": "it:essere:verb",
+   "lemma": "essere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "saresti": {
+   "lemmaId": "it:essere:verb",
+   "lemma": "essere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
   },
   "sbagli": {
    "lemmaId": "it:sbaglio:noun",
@@ -6582,12 +7709,54 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "sente": {
+   "lemmaId": "it:sentire:verb",
+   "lemma": "sentire",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "senti": {
+   "lemmaId": "it:sentire:verb",
+   "lemma": "sentire",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "sentiamo": {
+   "lemmaId": "it:sentire:verb",
+   "lemma": "sentire",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
   "sentieri": {
    "lemmaId": "it:sentiero:noun",
    "lemma": "sentiero",
    "level": "A1",
    "form": "noun",
    "field": "plural_form"
+  },
+  "sentite": {
+   "lemmaId": "it:sentire:verb",
+   "lemma": "sentire",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "sento": {
+   "lemmaId": "it:sentire:verb",
+   "lemma": "sentire",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "sentono": {
+   "lemmaId": "it:sentire:verb",
+   "lemma": "sentire",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
   },
   "sere": {
    "lemmaId": "it:sera:noun",
@@ -6652,6 +7821,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "sia": {
+   "lemmaId": "it:essere:verb",
+   "lemma": "essere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
   "siamo": {
    "lemmaId": "it:essere:verb",
    "lemma": "essere",
@@ -6664,6 +7840,20 @@
    "lemma": "essere d'accordo",
    "level": "A2",
    "form": "phrase",
+   "field": "conjugation"
+  },
+  "siano": {
+   "lemmaId": "it:essere:verb",
+   "lemma": "essere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "siate": {
+   "lemmaId": "it:essere:verb",
+   "lemma": "essere",
+   "level": "A0",
+   "form": "verb",
    "field": "conjugation"
   },
   "siete": {
@@ -6770,6 +7960,13 @@
    "level": "B1",
    "form": "noun",
    "field": "plural_form"
+  },
+  "so": {
+   "lemmaId": "it:sapere:verb",
+   "lemma": "sapere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
   },
   "soffi": {
    "lemmaId": "it:soffio:noun",
@@ -7169,6 +8366,48 @@
    "level": "A2",
    "form": "noun",
    "field": "plural_form"
+  },
+  "suona": {
+   "lemmaId": "it:suonare:verb",
+   "lemma": "suonare",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "suonano": {
+   "lemmaId": "it:suonare:verb",
+   "lemma": "suonare",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "suonate": {
+   "lemmaId": "it:suonare:verb",
+   "lemma": "suonare",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "suoni": {
+   "lemmaId": "it:suonare:verb",
+   "lemma": "suonare",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "suoniamo": {
+   "lemmaId": "it:suonare:verb",
+   "lemma": "suonare",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "suono": {
+   "lemmaId": "it:suonare:verb",
+   "lemma": "suonare",
+   "level": "A1",
+   "form": "verb",
+   "field": "conjugation"
   },
   "supermercati": {
    "lemmaId": "it:supermercato:noun",
@@ -7702,6 +8941,20 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "vada": {
+   "lemmaId": "it:andare:verb",
+   "lemma": "andare",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "vadano": {
+   "lemmaId": "it:andare:verb",
+   "lemma": "andare",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
   "vado": {
    "lemmaId": "it:andare:verb",
    "lemma": "andare",
@@ -7778,6 +9031,146 @@
    "level": "A1",
    "form": "noun",
    "field": "plural_form"
+  },
+  "veda": {
+   "lemmaId": "it:vedere:verb",
+   "lemma": "vedere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "vedano": {
+   "lemmaId": "it:vedere:verb",
+   "lemma": "vedere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "vede": {
+   "lemmaId": "it:vedere:verb",
+   "lemma": "vedere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "vedesse": {
+   "lemmaId": "it:vedere:verb",
+   "lemma": "vedere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "vedessero": {
+   "lemmaId": "it:vedere:verb",
+   "lemma": "vedere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "vedessi": {
+   "lemmaId": "it:vedere:verb",
+   "lemma": "vedere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "vedessimo": {
+   "lemmaId": "it:vedere:verb",
+   "lemma": "vedere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "vedeste": {
+   "lemmaId": "it:vedere:verb",
+   "lemma": "vedere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "vedete": {
+   "lemmaId": "it:vedere:verb",
+   "lemma": "vedere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "vedi": {
+   "lemmaId": "it:vedere:verb",
+   "lemma": "vedere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "vediamo": {
+   "lemmaId": "it:vedere:verb",
+   "lemma": "vedere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "vediate": {
+   "lemmaId": "it:vedere:verb",
+   "lemma": "vedere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "vedo": {
+   "lemmaId": "it:vedere:verb",
+   "lemma": "vedere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "vedono": {
+   "lemmaId": "it:vedere:verb",
+   "lemma": "vedere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "vedrebbe": {
+   "lemmaId": "it:vedere:verb",
+   "lemma": "vedere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "vedrebbero": {
+   "lemmaId": "it:vedere:verb",
+   "lemma": "vedere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "vedrei": {
+   "lemmaId": "it:vedere:verb",
+   "lemma": "vedere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "vedremmo": {
+   "lemmaId": "it:vedere:verb",
+   "lemma": "vedere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "vedreste": {
+   "lemmaId": "it:vedere:verb",
+   "lemma": "vedere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "vedresti": {
+   "lemmaId": "it:vedere:verb",
+   "lemma": "vedere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
   },
   "vendite": {
    "lemmaId": "it:vendita:noun",
@@ -7940,7 +9333,28 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "voglia": {
+   "lemmaId": "it:volere:verb",
+   "lemma": "volere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
   "vogliamo": {
+   "lemmaId": "it:volere:verb",
+   "lemma": "volere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "vogliano": {
+   "lemmaId": "it:volere:verb",
+   "lemma": "volere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "vogliate": {
    "lemmaId": "it:volere:verb",
    "lemma": "volere",
    "level": "A0",
@@ -7955,6 +9369,41 @@
    "field": "conjugation"
   },
   "vogliono": {
+   "lemmaId": "it:volere:verb",
+   "lemma": "volere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "volesse": {
+   "lemmaId": "it:volere:verb",
+   "lemma": "volere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "volessero": {
+   "lemmaId": "it:volere:verb",
+   "lemma": "volere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "volessi": {
+   "lemmaId": "it:volere:verb",
+   "lemma": "volere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "volessimo": {
+   "lemmaId": "it:volere:verb",
+   "lemma": "volere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "voleste": {
    "lemmaId": "it:volere:verb",
    "lemma": "volere",
    "level": "A0",
@@ -7988,6 +9437,48 @@
    "level": "A1",
    "form": "noun",
    "field": "plural_form"
+  },
+  "vorrebbe": {
+   "lemmaId": "it:volere:verb",
+   "lemma": "volere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "vorrebbero": {
+   "lemmaId": "it:volere:verb",
+   "lemma": "volere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "vorrei": {
+   "lemmaId": "it:volere:verb",
+   "lemma": "volere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "vorremmo": {
+   "lemmaId": "it:volere:verb",
+   "lemma": "volere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "vorreste": {
+   "lemmaId": "it:volere:verb",
+   "lemma": "volere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
+  },
+  "vorresti": {
+   "lemmaId": "it:volere:verb",
+   "lemma": "volere",
+   "level": "A0",
+   "form": "verb",
+   "field": "conjugation"
   },
   "voti": {
    "lemmaId": "it:voto:noun",

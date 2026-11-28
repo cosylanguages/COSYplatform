@@ -343,6 +343,18 @@ what the course teaches the mood through.
 Two more validator rules: an id may not carry an apostrophe (`non-ce-nessuno-che`), and a transcription with a
 double consonant must spell it (`sopraˈttutto`), which the pseudo-transcription check catches.
 
+`shared/top10-verbs.json` now allows `languages[<lang>].variants`, a list of single-verb tables beside the merged one,
+because a shared concept often merges two verbs of a language (`parlare / dire`, `guardare / vedere`,
+`κοιτάζω / βλέπω`). Twenty variants landed in COSYdata b813a94 and cleared exactly the four items the merged tables
+had blocked (Greek *είδα, είπα, κοίτα, πες*). The registry carries six form slots: `present`, `past`, `imperative`,
+`congiuntivo_presente`, `congiuntivo_imperfetto`, `condizionale` -- 634 tables after COSYdata c1e7bc0 gave eleven
+Italian verbs their moods.
+
+The Italian mood round moved B1 only 40 -> 42 % for thirty-three tables, and the reason is worth keeping: B1's
+remaining items are mostly **phrases** built on those forms (`che io sia`, `avrei potuto`, `se avessi studiato`), and
+a form map cannot match a phrase. Paradigms are still the right investment -- every drill and comparison reads
+them -- but the audit number will not show it, so do not judge a table by the percentage it moves.
+
 An earlier version of this audit matched on stems and called *tema* a form of *tempo* and *μόλις* a form of
 *μολύβι*. It now strips a known ending, tries the lemma endings, and accepts only an exact dictionary headword.
 

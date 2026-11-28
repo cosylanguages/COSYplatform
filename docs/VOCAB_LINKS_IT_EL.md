@@ -6,11 +6,11 @@ things they are, because only one of them is dictionary backlog.
 
 | course | items | resolved | linkable | resolved of linkable | inflected | metalanguage | content |
 |---|---|---|---|---|---|---|---|
-| general-it-a1 | 520 | 77 % | 519 | 77 % | 7 | 1 | 110 |
-| general-it-a2 | 520 | 65 % | 516 | 66 % | 4 | 4 | 173 |
-| general-it-b1 | 520 | 40 % | 520 | 40 % | 6 | 0 | 308 |
-| general-el-a1 | 520 | 76 % | 437 | 90 % | 2 | 83 | 41 |
-| general-el-a2 | 520 | 45 % | 507 | 46 % | 0 | 13 | 274 |
+| general-it-a1 | 520 | 78 % | 519 | 78 % | 7 | 1 | 107 |
+| general-it-a2 | 520 | 66 % | 516 | 67 % | 4 | 4 | 168 |
+| general-it-b1 | 520 | 42 % | 520 | 42 % | 6 | 0 | 293 |
+| general-el-a1 | 520 | 77 % | 437 | 91 % | 2 | 83 | 37 |
+| general-el-a2 | 520 | 46 % | 507 | 47 % | 0 | 13 | 270 |
 
 ## The dictionary is the gap, not the matcher
 
@@ -56,7 +56,7 @@ declared plurals in COSYdata.
 
 - **inflected**: amica → amico; questa → questo; quella → quello; questi → questo; quelli → quello; così → cosa
 - **metalanguage**: sillaba
-- **content**: mi chiamo; italiano; che cosa; suono; come si scrive; con la doppia
+- **content**: mi chiamo; italiano; che cosa; come si scrive; con la doppia; compagno
 
 ## general-it-a2
 
@@ -78,5 +78,5 @@ declared plurals in COSYdata.
 ## general-el-a2
 
 - **metalanguage**: στόχος; πρόταση; κανόνας; στόχος; στόχος; αόριστος
-- **content**: ξαφνικά; είδα; ήρθα; έκανα; πήρα; έμαθα
+- **content**: ξαφνικά; ήρθα; έκανα; πήρα; έμαθα; κατάλαβα
 
