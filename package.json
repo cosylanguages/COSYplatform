@@ -32,7 +32,8 @@
     "audit:grammar-ids": "python3 scripts/grammar-ids/check_grammar_ids.py --manuals \"${COSYMANUALS:-/workspace/COSYmanuals}\" --curricula curriculums",
     "audit:vocabulary-level": "python3 scripts/audit-vocabulary-level.py --cosydata \"${COSYDATA:-/workspace/COSYdata}\" --write",
     "audit:programme": "python3 scripts/audit-target-programme.py --write",
-    "audit:themes": "python3 scripts/audit-themes.py --write"
+    "audit:themes": "python3 scripts/audit-themes.py --write",
+    "audit:recut": "python3 scripts/propose-recut.py --write"
   },
   "devDependencies": {
     "jsdom": "^29.1.1"
