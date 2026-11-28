@@ -142,8 +142,23 @@ def lesson_code(lesson: dict) -> str:
     return match.group(1) if match else ""
 
 
+def load_form_lemmas(directory: str, language: str) -> dict:
+    path = os.path.join(directory, f"{language}.json")
+    if not os.path.isfile(path):
+        return {}
+    with open(path, encoding="utf-8") as handle:
+        return json.load(handle).get("forms", {})
+
+
+def fold_form(text: str) -> str:
+    decomposed = unicodedata.normalize("NFD", (text or "").strip().lower())
+    folded = "".join(char for char in decomposed if unicodedata.category(char) != "Mn")
+    return folded.replace("ς", "σ").replace("\u2019", "'")
+
+
 def match_item(item: str, exact: dict, bare: dict, plain: dict, entries: list[dict],
-               level_rank: dict[str, int], course_level: str, max_candidates: int) -> dict:
+               level_rank: dict[str, int], course_level: str, max_candidates: int,
+               form_lemmas: dict | None = None) -> dict:
     key = headword(item)
     if key in exact:
         return {"status": "exact", "entry": exact[key], "candidates": []}
@@ -153,6 +168,11 @@ def match_item(item: str, exact: dict, bare: dict, plain: dict, entries: list[di
     plain_key = strip_accents(key)
     if plain_key in plain:
         return {"status": "normalized", "entry": plain[plain_key], "candidates": []}
+
+    linked = (form_lemmas or {}).get(fold_form(item))
+    if linked:
+        entry = {"id": linked["lemmaId"], "word": linked["lemma"], "level": linked.get("level") or ""}
+        return {"status": "form", "entry": entry, "candidates": [], "form_field": linked.get("field")}
 
     scored = []
     first = plain_key[:1]
@@ -178,6 +198,8 @@ def main() -> int:
     parser.add_argument("--lang", help="language code; derived from the course id when omitted")
     parser.add_argument("--out-dir", default=os.path.join(ROOT, "docs", "vocab-id-map"))
     parser.add_argument("--max-candidates", type=int, default=3)
+    parser.add_argument("--form-lemmas", default=os.path.join(ROOT, "data", "form-lemmas"),
+                        help="form -> lemma maps built by scripts/build-form-lemmas.py")
     parser.add_argument("--write", action="store_true")
     parser.add_argument("--backlog-out", help="also write the items with no COSYdata entry, grouped by unit")
     args = parser.parse_args()
@@ -205,14 +227,16 @@ def main() -> int:
 
     data = json.load(open(path, encoding="utf-8"))
     lessons_out, csv_rows = {}, []
-    counts = {"exact": 0, "normalized": 0, "related": 0, "missing": 0}
+    form_lemmas = load_form_lemmas(args.form_lemmas, lang)
+    counts = {"exact": 0, "normalized": 0, "form": 0, "related": 0, "missing": 0}
     level_shift = 0
     for unit in data.get("units", []):
         for lesson in unit.get("lessons") or []:
             key = f"{lang}/{track}/{level}/u{int(unit.get('unit', 0)):02d}-l{int(lesson.get('lesson', 0)):02d}"
             items = []
             for item in lesson.get("vocabulary") or []:
-                result = match_item(item, exact, bare, plain, entries, level_rank, level, args.max_candidates)
+                result = match_item(item, exact, bare, plain, entries, level_rank, level,
+                                    args.max_candidates, form_lemmas)
                 counts[result["status"]] += 1
                 entry = result["entry"]
                 if entry and entry.get("level") and entry["level"] != level:
@@ -247,9 +271,10 @@ def main() -> int:
         "items": total,
         "exact": counts["exact"],
         "normalized": counts["normalized"],
+        "form": counts["form"],
         "related": counts["related"],
         "missing": counts["missing"],
-        "resolved_pct": round(100 * (counts["exact"] + counts["normalized"]) / total) if total else 0,
+        "resolved_pct": round(100 * (counts["exact"] + counts["normalized"] + counts["form"]) / total) if total else 0,
         "different_level": level_shift,
     }
     payload = {

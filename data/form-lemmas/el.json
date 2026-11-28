@@ -1,0 +1,4388 @@
+{
+ "meta": {
+  "language": "el",
+  "generatedBy": "scripts/build-form-lemmas.py",
+  "source": "COSYdata form fields",
+  "forms": 621,
+  "ambiguousDropped": 4,
+  "ambiguous": [
+   {
+    "form": "ψαρια",
+    "lemmas": [
+     "el:psari-animal:noun",
+     "el:psari:noun"
+    ]
+   },
+   {
+    "form": "κοτοπουλα",
+    "lemmas": [
+     "el:kotopoylo-animal:noun",
+     "el:kotopoylo:noun"
+    ]
+   },
+   {
+    "form": "συζυγοι",
+    "lemmas": [
+     "el:syzygos-andras:noun",
+     "el:syzygos-gynaika:noun"
+    ]
+   },
+   {
+    "form": "πρωινα",
+    "lemmas": [
+     "el:proi:noun",
+     "el:proino:noun"
+    ]
+   }
+  ]
+ },
+ "forms": {
+  "αγγλοι": {
+   "lemmaId": "el:agglos:noun",
+   "lemma": "Άγγλος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αγελαδεσ": {
+   "lemmaId": "el:agelada:noun",
+   "lemma": "αγελάδα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αγκαλιεσ": {
+   "lemmaId": "el:agkalia:noun",
+   "lemma": "αγκαλιά",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αγορεσ": {
+   "lemmaId": "el:agora:noun",
+   "lemma": "αγορά",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αγροτεσ": {
+   "lemmaId": "el:agrotis:noun",
+   "lemma": "αγρότης",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αγροτοσπιτα": {
+   "lemmaId": "el:agrotospito:noun",
+   "lemma": "αγροτόσπιτο",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αγωνεσ ποδοσφαιρου": {
+   "lemmaId": "el:agonas-podosfairou:noun",
+   "lemma": "αγώνας ποδοσφαίρου",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αδελφεσ": {
+   "lemmaId": "el:adelfi:noun",
+   "lemma": "αδελφή",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αδελφοι": {
+   "lemmaId": "el:adelfos:noun",
+   "lemma": "αδελφός",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αδυναμιεσ": {
+   "lemmaId": "el:adynamia:noun",
+   "lemma": "αδυναμία",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αεροδρομια": {
+   "lemmaId": "el:aerodromio:noun",
+   "lemma": "αεροδρόμιο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αεροπλανα": {
+   "lemmaId": "el:aeroplano:noun",
+   "lemma": "αεροπλάνο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αιτιεσ": {
+   "lemmaId": "el:aitia:noun",
+   "lemma": "αιτία",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αλγοριθμοι": {
+   "lemmaId": "el:algorithmos:noun",
+   "lemma": "αλγόριθμος",
+   "level": "C1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αλεπουδεσ": {
+   "lemmaId": "el:alepoy:noun",
+   "lemma": "αλεπού",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αλλαγεσ": {
+   "lemmaId": "el:allagi:noun",
+   "lemma": "αλλαγή",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αλογα": {
+   "lemmaId": "el:alogo:noun",
+   "lemma": "άλογο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αναγκεσ": {
+   "lemmaId": "el:anagki:noun",
+   "lemma": "ανάγκη",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ανακαινισεισ": {
+   "lemmaId": "el:anakainisi:noun",
+   "lemma": "ανακαίνιση",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αναμνησεισ": {
+   "lemmaId": "el:anamnisi:noun",
+   "lemma": "ανάμνηση",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ανανεωσεισ": {
+   "lemmaId": "el:ananeosi:noun",
+   "lemma": "ανανέωση",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ανδρεσ": {
+   "lemmaId": "el:andras:noun",
+   "lemma": "άνδρας",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ανελκυστηρεσ": {
+   "lemmaId": "el:anelkystiras:noun",
+   "lemma": "ανελκυστήρας",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ανεμοι": {
+   "lemmaId": "el:anemos:noun",
+   "lemma": "άνεμος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ανθρωποι": {
+   "lemmaId": "el:anthropos:noun",
+   "lemma": "άνθρωπος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ανοιξεισ": {
+   "lemmaId": "el:anoixi:noun",
+   "lemma": "άνοιξη",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ανταλλαγεσ σπιτιων": {
+   "lemmaId": "el:antallagi-spition:noun",
+   "lemma": "ανταλλαγή σπιτιών",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ανωμαλα": {
+   "lemmaId": "el:anomalo:adjective",
+   "lemma": "ανώμαλο",
+   "level": "A1",
+   "form": "adjective",
+   "field": "plural_form"
+  },
+  "ανωμαλη": {
+   "lemmaId": "el:anomalo:adjective",
+   "lemma": "ανώμαλο",
+   "level": "A1",
+   "form": "adjective",
+   "field": "feminine_form"
+  },
+  "αξιεσ ακινητων": {
+   "lemmaId": "el:axia-akinitoy:noun",
+   "lemma": "αξία ακινήτου",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "απαντησεισ": {
+   "lemmaId": "el:apantisi:noun",
+   "lemma": "απάντηση",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "απεντομωσεισ": {
+   "lemmaId": "el:apentomosi:noun",
+   "lemma": "απεντόμωση",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "απογευματα": {
+   "lemmaId": "el:apogeyma:noun",
+   "lemma": "απόγευμα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αποδειξεισ": {
+   "lemmaId": "el:apodixi:noun",
+   "lemma": "απόδειξη",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αποδειξεισ αγορασ": {
+   "lemmaId": "el:apodeixi-agoras:noun",
+   "lemma": "απόδειξη αγοράς",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αποσκευεσεσ": {
+   "lemmaId": "el:aposkeyes:noun",
+   "lemma": "αποσκευές",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αποτελεσματα": {
+   "lemmaId": "el:apotelesma:noun",
+   "lemma": "αποτέλεσμα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "απριλιοι": {
+   "lemmaId": "el:aprilios:noun",
+   "lemma": "Απρίλιος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αριθμοι": {
+   "lemmaId": "el:arithmos:noun",
+   "lemma": "αριθμός",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αρκουδεσ": {
+   "lemmaId": "el:arkoyda:noun",
+   "lemma": "αρκούδα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αρνησεισ": {
+   "lemmaId": "el:arnisi:noun",
+   "lemma": "άρνηση",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αρχιτεκτονεσ": {
+   "lemmaId": "el:architektonas:noun",
+   "lemma": "αρχιτέκτονας",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αρχοντικα": {
+   "lemmaId": "el:archontiko:noun",
+   "lemma": "αρχοντικό",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αστερια": {
+   "lemmaId": "el:asteri:noun",
+   "lemma": "αστέρι",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αστικεσ μονοκατοικιεσ": {
+   "lemmaId": "el:astiki-monokatoikia:noun",
+   "lemma": "αστική μονοκατοικία",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αστυνομικοι": {
+   "lemmaId": "el:astynomikos:noun",
+   "lemma": "αστυνομικός",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αυγα": {
+   "lemmaId": "el:avgo:noun",
+   "lemma": "αυγό",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αυγουστοι": {
+   "lemmaId": "el:avgoustos:noun",
+   "lemma": "Αύγουστος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αυλεσ": {
+   "lemmaId": "el:ayli:noun",
+   "lemma": "αυλή",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αυξησεισ": {
+   "lemmaId": "el:afxisi:noun",
+   "lemma": "αύξηση",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αυτια": {
+   "lemmaId": "el:avti:noun",
+   "lemma": "αυτί",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αυτοκινητα": {
+   "lemmaId": "el:aytokinito:noun",
+   "lemma": "αυτοκίνητο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αυτοματα πλυντηρια": {
+   "lemmaId": "el:aytomato-plyntirio:noun",
+   "lemma": "αυτόματο πλυντήριο",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "βαζα": {
+   "lemmaId": "el:vazo:noun",
+   "lemma": "βάζο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "βαλιτσεσ": {
+   "lemmaId": "el:valitsa:noun",
+   "lemma": "βαλίτσα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "βαρκεσ": {
+   "lemmaId": "el:varka:noun",
+   "lemma": "βάρκα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "βεραντεσ": {
+   "lemmaId": "el:veranta:noun",
+   "lemma": "βεράντα",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "βιβλια": {
+   "lemmaId": "el:vivlio:noun",
+   "lemma": "βιβλίο",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "βιβλιοθηκεσ": {
+   "lemmaId": "el:vivliothiki:noun",
+   "lemma": "βιβλιοθήκη",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "βιλεσ": {
+   "lemmaId": "el:vila:noun",
+   "lemma": "βίλα",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "βιταμινηεσ": {
+   "lemmaId": "el:vitamini:noun",
+   "lemma": "βιταμίνη",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "βουνα": {
+   "lemmaId": "el:voyno:noun",
+   "lemma": "βουνό",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "βουρτσεσ": {
+   "lemmaId": "el:vourtsa:noun",
+   "lemma": "βούρτσα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "βραδια": {
+   "lemmaId": "el:vready:noun",
+   "lemma": "βράδυ",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "βραδινα": {
+   "lemmaId": "el:vradino:noun",
+   "lemma": "βραδινό",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "βραστηρεσ": {
+   "lemmaId": "el:vrastiras:noun",
+   "lemma": "βραστήρας",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "βραχιονεσ": {
+   "lemmaId": "el:vrachionas:noun",
+   "lemma": "βραχίονας",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "βραχυχρονιεσ μισθωσεισ": {
+   "lemmaId": "el:vrachychronia-misthosi:noun",
+   "lemma": "βραχυχρόνια μίσθωση",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "βρυσεσ": {
+   "lemmaId": "el:vrysi:noun",
+   "lemma": "βρύση",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "γαλλοι": {
+   "lemmaId": "el:gallos:noun",
+   "lemma": "Γάλλος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "γαμπροι": {
+   "lemmaId": "el:gampros:noun",
+   "lemma": "γαμπρός",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "γατεσ": {
+   "lemmaId": "el:gata:noun",
+   "lemma": "γάτα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "γατοι": {
+   "lemmaId": "el:gatos:noun",
+   "lemma": "γάτος",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "γειτονιεσ": {
+   "lemmaId": "el:geitonia:noun",
+   "lemma": "γειτονιά",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "γεμιστεσ": {
+   "lemmaId": "el:gemista:noun",
+   "lemma": "γεμιστά",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "γηπεδα τενισ": {
+   "lemmaId": "el:gipedo-tenis:noun",
+   "lemma": "γήπεδο τένις",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "γηροκομεια": {
+   "lemmaId": "el:girokomeio:noun",
+   "lemma": "γηροκομείο",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "γιαγιαδεσ": {
+   "lemmaId": "el:giagia:noun",
+   "lemma": "γιαγιά",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "γιαουρτια": {
+   "lemmaId": "el:giaoyrti:noun",
+   "lemma": "γιαούρτι",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "γιατροι": {
+   "lemmaId": "el:giatros:noun",
+   "lemma": "γιατρός",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "γιοι": {
+   "lemmaId": "el:gios:noun",
+   "lemma": "γιος",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "γιορτεσ": {
+   "lemmaId": "el:giorti:noun",
+   "lemma": "γιορτή",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "γκαρσονιερεσ": {
+   "lemmaId": "el:gkarsoniera:noun",
+   "lemma": "γκαρσονιέρα",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "γλωσσεσ": {
+   "lemmaId": "el:glossa:noun",
+   "lemma": "γλώσσα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "γονατα": {
+   "lemmaId": "el:gonato:noun",
+   "lemma": "γόνατο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "γουρουνια": {
+   "lemmaId": "el:goyroyni:noun",
+   "lemma": "γουρούνι",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "γραμμαρια": {
+   "lemmaId": "el:grammario:noun",
+   "lemma": "γραμμάριο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "γραμματα": {
+   "lemmaId": "el:gramma:noun",
+   "lemma": "γράμμα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "γραμματεισ": {
+   "lemmaId": "el:grammateas:noun",
+   "lemma": "γραμματέας",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "γραμματοκιβωτια": {
+   "lemmaId": "el:grammatokivotio:noun",
+   "lemma": "γραμματοκιβώτιο",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "γραμμεσ": {
+   "lemmaId": "el:grammi:noun",
+   "lemma": "γραμμή",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "γραφεια": {
+   "lemmaId": "el:grafeio:noun",
+   "lemma": "γραφείο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "γυαλιεσ": {
+   "lemmaId": "el:gyalia:noun",
+   "lemma": "γυαλιά",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "γυαλινα ποτηρια": {
+   "lemmaId": "el:gyalino-potiri:noun",
+   "lemma": "γυάλινο ποτήρι",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "γυμναστηρια": {
+   "lemmaId": "el:gyminastirio:noun",
+   "lemma": "γυμναστήριο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "γυναικεσ": {
+   "lemmaId": "el:gynaika:noun",
+   "lemma": "γυναίκα",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "δανεια": {
+   "lemmaId": "el:daneio:noun",
+   "lemma": "δάνειο",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "δαση": {
+   "lemmaId": "el:dasos:noun",
+   "lemma": "δάσος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "δασκαλοι": {
+   "lemmaId": "el:daskalos:noun",
+   "lemma": "δάσκαλος",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "δαχτυλα": {
+   "lemmaId": "el:dachtylo:noun",
+   "lemma": "δάχτυλο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "δεικτεσ": {
+   "lemmaId": "el:diktis:noun",
+   "lemma": "δείκτης",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "δεκεμβριοι": {
+   "lemmaId": "el:dekembrios:noun",
+   "lemma": "Δεκέμβριος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "δεντρα": {
+   "lemmaId": "el:dentro:noun",
+   "lemma": "δέντρο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "δερματα": {
+   "lemmaId": "el:derma:noun",
+   "lemma": "δέρμα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "δερματινα πορτοφολια": {
+   "lemmaId": "el:dermatino-portofoli:noun",
+   "lemma": "δερμάτινο πορτοφόλι",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "δευτερεσ": {
+   "lemmaId": "el:deytera:noun",
+   "lemma": "Δευτέρα",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "δημοσιογραφοι": {
+   "lemmaId": "el:dimosiografos:noun",
+   "lemma": "δημοσιογράφος",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "διαβασεισ πεζων": {
+   "lemmaId": "el:diavasi-pezon:noun",
+   "lemma": "διάβαση πεζών",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "διαδρομοι προσπελασησ": {
+   "lemmaId": "el:diadromos-prospelasis:noun",
+   "lemma": "διάδρομος προσπέλασης",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "διαλεκτικεσ": {
+   "lemmaId": "el:dialektiki:noun",
+   "lemma": "διαλεκτική",
+   "level": "C1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "διαμερισματα": {
+   "lemmaId": "el:diamerisma:noun",
+   "lemma": "διαμέρισμα",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "διαρκειεσ": {
+   "lemmaId": "el:diarkeia:noun",
+   "lemma": "διάρκεια",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "διαρκειεσ αναμονησ": {
+   "lemmaId": "el:diarkeia-anamonis:noun",
+   "lemma": "διάρκεια αναμονής",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "διαρροεσ": {
+   "lemmaId": "el:diarroi:noun",
+   "lemma": "διαρροή",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "διαρρυθμισεισ": {
+   "lemmaId": "el:diarrythmisi:noun",
+   "lemma": "διαρρύθμιση",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "διασπορεσ": {
+   "lemmaId": "el:diaspora:noun",
+   "lemma": "διασπορά",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "διασταυρωσεισ": {
+   "lemmaId": "el:diasravrosi:noun",
+   "lemma": "διασταύρωση",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "διατροφηεσ": {
+   "lemmaId": "el:diatrofi:noun",
+   "lemma": "διατροφή",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "διαχειριστεσ ακινητων": {
+   "lemmaId": "el:diacheiristis-akiniton:noun",
+   "lemma": "διαχειριστής ακινήτων",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "δικηγοροι": {
+   "lemmaId": "el:dikigoros:noun",
+   "lemma": "δικηγόρος",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "διπλοκατοικιεσ": {
+   "lemmaId": "el:diplokatoikia:noun",
+   "lemma": "διπλοκατοικία",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "δοντια": {
+   "lemmaId": "el:donti:noun",
+   "lemma": "δόντι",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "δουλειεσ": {
+   "lemmaId": "el:doulia:noun",
+   "lemma": "δουλειά",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "δρομοι": {
+   "lemmaId": "el:dromos:noun",
+   "lemma": "δρόμος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "δυνατοτητεσ": {
+   "lemmaId": "el:dynatotita:noun",
+   "lemma": "δυνατότητα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "δωματια": {
+   "lemmaId": "el:domatio:noun",
+   "lemma": "δωμάτιο",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "δωρα": {
+   "lemmaId": "el:doro:noun",
+   "lemma": "δώρο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "δωρεαν αναβαθμισεισ": {
+   "lemmaId": "el:dorean-anavathmisi:noun",
+   "lemma": "δωρεάν αναβάθμιση",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "εβδομαδεσ": {
+   "lemmaId": "el:evdomada:noun",
+   "lemma": "εβδομάδα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "εγγυησεισ μισθωσησ": {
+   "lemmaId": "el:eggyisi-misthosis:noun",
+   "lemma": "εγγύηση μίσθωσης",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "εγκαταστασεισ": {
+   "lemmaId": "el:egkatastasi:noun",
+   "lemma": "εγκατάσταση",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "εγχρωμεσ τηλεορασεισ": {
+   "lemmaId": "el:chromatisti-tileorasi:noun",
+   "lemma": "έγχρωμη τηλεόραση",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "εθιμα": {
+   "lemmaId": "el:ethimo:noun",
+   "lemma": "έθιμο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "εικονεσ": {
+   "lemmaId": "el:eikona:noun",
+   "lemma": "εικόνα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "εισιτηρια": {
+   "lemmaId": "el:eisitirio:noun",
+   "lemma": "εισιτήριο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "εκατοστα": {
+   "lemmaId": "el:ekatosto:noun",
+   "lemma": "εκατοστό",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "εκκλησιεσ": {
+   "lemmaId": "el:ekklisia:noun",
+   "lemma": "εκκλησία",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "εκμισθουμενα ακινητα": {
+   "lemmaId": "el:ekmisthoymeno-akinito:noun",
+   "lemma": "εκμισθούμενο ακίνητο",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "εκπτωσεισ τιμησ": {
+   "lemmaId": "el:ekptosi-timis:noun",
+   "lemma": "έκπτωση τιμής",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "εκτυπωτεσ": {
+   "lemmaId": "el:ektypotis:noun",
+   "lemma": "εκτυπωτής",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ελαχιστοι χρονοι ανταποκρισησ": {
+   "lemmaId": "el:elachistos-chronos-antapokrisis:noun",
+   "lemma": "ελάχιστος χρόνος ανταπόκρισης",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ελεφαντεσ": {
+   "lemmaId": "el:elefantas:noun",
+   "lemma": "ελέφαντας",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ελληνεσ": {
+   "lemmaId": "el:ellinas:noun",
+   "lemma": "Έλληνας",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "εμμονεσ": {
+   "lemmaId": "el:emmoni:noun",
+   "lemma": "εμμονή",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "εμπειριεσ": {
+   "lemmaId": "el:empeiria:noun",
+   "lemma": "εμπειρία",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "εμπιστοσυνηεσ": {
+   "lemmaId": "el:empistosyni:noun",
+   "lemma": "εμπιστοσύνη",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ενοικια": {
+   "lemmaId": "el:enoikio:noun",
+   "lemma": "ενοίκιο",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ενοικοι": {
+   "lemmaId": "el:enoikos:noun",
+   "lemma": "ένοικος",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "εντολεσ εισαγωγησ": {
+   "lemmaId": "el:entoli-eisagogis:noun",
+   "lemma": "εντολή εισαγωγής",
+   "level": "C1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "εξοδοι κινδυνου": {
+   "lemmaId": "el:exodos-kindynoy:noun",
+   "lemma": "έξοδος κινδύνου",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "εξοχικα": {
+   "lemmaId": "el:exochiko:noun",
+   "lemma": "εξοχικό",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "εξυπνα κινητα": {
+   "lemmaId": "el:smartphone-siskevi:noun",
+   "lemma": "έξυπνο κινητό",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "επαυλεισ": {
+   "lemmaId": "el:epayli:noun",
+   "lemma": "έπαυλη",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "επεκτασεισ": {
+   "lemmaId": "el:epektasi:noun",
+   "lemma": "επέκταση",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "επιθεωρησεισ": {
+   "lemmaId": "el:epitheorisi:noun",
+   "lemma": "επιθεώρηση",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "επιπλα": {
+   "lemmaId": "el:epiplo:noun",
+   "lemma": "έπιπλο",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "εποχεσ": {
+   "lemmaId": "el:epochi:noun",
+   "lemma": "εποχή",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "εργασιεσ": {
+   "lemmaId": "el:ergasia:noun",
+   "lemma": "εργασία",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "εργατεσ": {
+   "lemmaId": "el:ergatis:noun",
+   "lemma": "εργάτης",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ερευνητεσ": {
+   "lemmaId": "el:erevnitis:noun",
+   "lemma": "ερευνητής",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ερωτεσ": {
+   "lemmaId": "el:erotas:noun",
+   "lemma": "έρωτας",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ερωτησεισ": {
+   "lemmaId": "el:erotisi:noun",
+   "lemma": "ερώτηση",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "εστιατορια": {
+   "lemmaId": "el:estiatorio:noun",
+   "lemma": "εστιατόριο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "εστιεσ": {
+   "lemmaId": "el:estia:noun",
+   "lemma": "εστία",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "εσωτερικοι χωροι": {
+   "lemmaId": "el:esoterikos-choros:noun",
+   "lemma": "εσωτερικός χώρος",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ετοιμη": {
+   "lemmaId": "el:etoimos:adjective",
+   "lemma": "έτοιμος",
+   "level": "A1",
+   "form": "adjective",
+   "field": "feminine_form"
+  },
+  "ετοιμο": {
+   "lemmaId": "el:etoimos:adjective",
+   "lemma": "έτοιμος",
+   "level": "A1",
+   "form": "adjective",
+   "field": "neuter_form"
+  },
+  "ετοιμοι": {
+   "lemmaId": "el:etoimos:adjective",
+   "lemma": "έτοιμος",
+   "level": "A1",
+   "form": "adjective",
+   "field": "plural_form"
+  },
+  "ζωγραφικηεσ": {
+   "lemmaId": "el:zografiki:noun",
+   "lemma": "ζωγραφική",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ζωεσ": {
+   "lemmaId": "el:zoi:noun",
+   "lemma": "ζωή",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ζωνεσ": {
+   "lemmaId": "el:zoni:noun",
+   "lemma": "ζώνη",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ηλεκτρικεσ καλωδιωσεισ": {
+   "lemmaId": "el:ilektriki-kalodiosi:noun",
+   "lemma": "ηλεκτρική καλωδίωση",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ηλεκτρικεσ κουζινεσ": {
+   "lemmaId": "el:ilektriki-koyzina:noun",
+   "lemma": "ηλεκτρική κουζίνα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ηλεκτρικεσ σκουπεσ": {
+   "lemmaId": "el:ilektriki-skoypa:noun",
+   "lemma": "ηλεκτρική σκούπα",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ηλεκτρολογοι": {
+   "lemmaId": "el:ilektrologos:noun",
+   "lemma": "ηλεκτρολόγος",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ηλικιεσ": {
+   "lemmaId": "el:ilikia:noun",
+   "lemma": "ηλικία",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ηλιοι": {
+   "lemmaId": "el:ilios:noun",
+   "lemma": "ήλιος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ημερεσ": {
+   "lemmaId": "el:imera:noun",
+   "lemma": "ημέρα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ηχοι": {
+   "lemmaId": "el:ichos:noun",
+   "lemma": "ήχος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "θαλασσεσ": {
+   "lemmaId": "el:thalassa:noun",
+   "lemma": "θάλασσα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "θαυματα": {
+   "lemmaId": "el:thayma:noun",
+   "lemma": "θαύμα",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "θεατρα": {
+   "lemmaId": "el:theatro:noun",
+   "lemma": "θέατρο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "θειεσ": {
+   "lemmaId": "el:theia:noun",
+   "lemma": "θεία",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "θειοι": {
+   "lemmaId": "el:theios:noun",
+   "lemma": "θείος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "θερμανσεισ": {
+   "lemmaId": "el:thermansi:noun",
+   "lemma": "θέρμανση",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "θεσεισ": {
+   "lemmaId": "el:thesi:noun",
+   "lemma": "θέση",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ιανουαριοι": {
+   "lemmaId": "el:ianouarios:noun",
+   "lemma": "Ιανουάριος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ιδεεσ": {
+   "lemmaId": "el:idea:noun",
+   "lemma": "ιδέα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ιδιοκτησιεσ": {
+   "lemmaId": "el:idioktisia:noun",
+   "lemma": "ιδιοκτησία",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ιδιοκτητεσ": {
+   "lemmaId": "el:idioktitis:noun",
+   "lemma": "ιδιοκτήτης",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ιδιοκτητεσ σπιτιου": {
+   "lemmaId": "el:idioktitis-spitioy:noun",
+   "lemma": "ιδιοκτήτης σπιτιού",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ιματιοθηκεσ": {
+   "lemmaId": "el:imatiothiki:noun",
+   "lemma": "ιματιοθήκη",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ιουλιοι": {
+   "lemmaId": "el:ioulios:noun",
+   "lemma": "Ιούλιος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ιουνιοι": {
+   "lemmaId": "el:iounios:noun",
+   "lemma": "Ιούνιος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ιστοριεσ": {
+   "lemmaId": "el:istoria:noun",
+   "lemma": "ιστορία",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ιστοσελιδεσ": {
+   "lemmaId": "el:istoselida:noun",
+   "lemma": "ιστοσελίδα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "καδοι": {
+   "lemmaId": "el:kados:noun",
+   "lemma": "κάδος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "καδοι ανακυκλωσησ": {
+   "lemmaId": "el:kados-anakyklosis:noun",
+   "lemma": "κάδος ανακύκλωσης",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "καδοι απορριμματων": {
+   "lemmaId": "el:kados-aporrimmaton:noun",
+   "lemma": "κάδος απορριμμάτων",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "καθαριστεσ": {
+   "lemmaId": "el:katharistis:noun",
+   "lemma": "καθαριστής",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "καθισματα": {
+   "lemmaId": "el:kathisma:noun",
+   "lemma": "κάθισμα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "καθρεφτεσ μπανιου": {
+   "lemmaId": "el:kathreftis-mpaniou:noun",
+   "lemma": "καθρέφτης μπάνιου",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "καλαθια αγορων": {
+   "lemmaId": "el:kalathi-agoron:noun",
+   "lemma": "καλάθι αγορών",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "καλλιτεχνεσ": {
+   "lemmaId": "el:kallitechnis:noun",
+   "lemma": "καλλιτέχνης",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "καλογεροι": {
+   "lemmaId": "el:kalogeros:noun",
+   "lemma": "καλόγερος",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "καλοκαιρια": {
+   "lemmaId": "el:kalokairi:noun",
+   "lemma": "καλοκαίρι",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "καλυβεσ": {
+   "lemmaId": "el:kalyva:noun",
+   "lemma": "καλύβα",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "καλωδια": {
+   "lemmaId": "el:kalodio:noun",
+   "lemma": "καλώδιο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "καμιναδεσ": {
+   "lemmaId": "el:kaminada:noun",
+   "lemma": "καμινάδα",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "καναπεδεσ": {
+   "lemmaId": "el:kanapes:noun",
+   "lemma": "καναπές",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κανω ντοεισ": {
+   "lemmaId": "el:kano-ntoys:noun",
+   "lemma": "κάνω ντους",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "καπελα": {
+   "lemmaId": "el:kapelo:noun",
+   "lemma": "καπέλο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "καρδιεσ": {
+   "lemmaId": "el:kardia:noun",
+   "lemma": "καρδιά",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "καρεκλεσ": {
+   "lemmaId": "el:karekla:noun",
+   "lemma": "καρέκλα",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "καρτεσ": {
+   "lemmaId": "el:karta:noun",
+   "lemma": "κάρτα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "καστρα": {
+   "lemmaId": "el:kastro:noun",
+   "lemma": "κάστρο",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "καταγγελιεσ για θορυβο": {
+   "lemmaId": "el:kataggelia-gia-thoryvo:noun",
+   "lemma": "καταγγελία για θόρυβο",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "καταστηματα": {
+   "lemmaId": "el:katastima:noun",
+   "lemma": "κατάστημα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "καταστηματα ρουχων": {
+   "lemmaId": "el:katastima-roychon:noun",
+   "lemma": "κατάστημα ρούχων",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "καταφυγια": {
+   "lemmaId": "el:katafygio:noun",
+   "lemma": "καταφύγιο",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "καταψυκτεσ": {
+   "lemmaId": "el:katapsyktis:noun",
+   "lemma": "καταψύκτης",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κατηγορικεσ προσταγεσ": {
+   "lemmaId": "el:katigoriki-prostagi:noun",
+   "lemma": "κατηγορική προσταγή",
+   "level": "C2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κατσαρολεσ": {
+   "lemmaId": "el:katsarola:noun",
+   "lemma": "κατσαρόλα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "καφεδεσ": {
+   "lemmaId": "el:kafes:noun",
+   "lemma": "καφές",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "καφετιερεσ": {
+   "lemmaId": "el:kafetiera:noun",
+   "lemma": "καφετιέρα",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κελαρια": {
+   "lemmaId": "el:kelari:noun",
+   "lemma": "κελάρι",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κεντρικεσ πλατειεσ": {
+   "lemmaId": "el:kentriki-plateia:noun",
+   "lemma": "κεντρική πλατεία",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κεντρικοι δρομοι": {
+   "lemmaId": "el:kentrikos-dromos:noun",
+   "lemma": "κεντρικός δρόμος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κεραμιδεσ": {
+   "lemmaId": "el:keramida:noun",
+   "lemma": "κεραμίδα",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κεφαλια": {
+   "lemmaId": "el:kefali:noun",
+   "lemma": "κεφάλι",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κηποι": {
+   "lemmaId": "el:kipos:noun",
+   "lemma": "κήπος",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κιλα": {
+   "lemmaId": "el:kilo:noun",
+   "lemma": "κιλό",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κινηματογραφοι": {
+   "lemmaId": "el:kinimatografos:noun",
+   "lemma": "κινηματογράφος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κινητα τηλεφωνα": {
+   "lemmaId": "el:kinito-tilefono:noun",
+   "lemma": "κινητό τηλέφωνο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κλειδαριεσ": {
+   "lemmaId": "el:kleidaria:noun",
+   "lemma": "κλειδαριά",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κλειδια": {
+   "lemmaId": "el:kleidi:noun",
+   "lemma": "κλειδί",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κλειδια σπιτιου": {
+   "lemmaId": "el:kleidi-spitiou:noun",
+   "lemma": "κλειδί σπιτιού",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κληρονομιεσ": {
+   "lemmaId": "el:klironomia:noun",
+   "lemma": "κληρονομιά",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κλιματιστικα": {
+   "lemmaId": "el:klimatistiko:noun",
+   "lemma": "κλιματιστικό",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κοινοτητεσ": {
+   "lemmaId": "el:koinotita:noun",
+   "lemma": "κοινότητα",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κοινωνικεσ κατοικιεσ": {
+   "lemmaId": "el:koinoniki-katoikia:noun",
+   "lemma": "κοινωνική κατοικία",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κομβικα σημεια": {
+   "lemmaId": "el:komviko-simeio:noun",
+   "lemma": "κομβικό σημείο",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κομμωτεσ": {
+   "lemmaId": "el:kommotis:noun",
+   "lemma": "κομμωτής",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κομοδινα": {
+   "lemmaId": "el:komodino:noun",
+   "lemma": "κομοδίνο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κορεσ": {
+   "lemmaId": "el:kori:noun",
+   "lemma": "κόρη",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κουβαδεσ": {
+   "lemmaId": "el:koyvas:noun",
+   "lemma": "κουβάς",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κουβερτεσ": {
+   "lemmaId": "el:koyverta:noun",
+   "lemma": "κουβέρτα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κουδουνια": {
+   "lemmaId": "el:koydoyni:noun",
+   "lemma": "κουδούνι",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κουζινεσ": {
+   "lemmaId": "el:koyzina:noun",
+   "lemma": "κουζίνα",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κουζινεσ μαγειρεματοσ": {
+   "lemmaId": "el:koyzina-mageirematos:noun",
+   "lemma": "κουζίνα μαγειρέματος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κουκετεσ": {
+   "lemmaId": "el:koyketa:noun",
+   "lemma": "κουκέτα",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κουνελια": {
+   "lemmaId": "el:koyneli:noun",
+   "lemma": "κουνέλι",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κουνιαδεσ": {
+   "lemmaId": "el:koyniada:noun",
+   "lemma": "κουνιάδα",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κουνιαδοι": {
+   "lemmaId": "el:koyniados:noun",
+   "lemma": "κουνιάδος",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κουρτινεσ": {
+   "lemmaId": "el:koyrtina:noun",
+   "lemma": "κουρτίνα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κουταλια": {
+   "lemmaId": "el:koytali:noun",
+   "lemma": "κουτάλι",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κρασια": {
+   "lemmaId": "el:krasi:noun",
+   "lemma": "κρασί",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κρεβατια": {
+   "lemmaId": "el:krevati:noun",
+   "lemma": "κρεβάτι",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κρεμμυδια": {
+   "lemmaId": "el:kremmydi:noun",
+   "lemma": "κρεμμύδι",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κρισεισ προσιτησ στεγησ": {
+   "lemmaId": "el:krisi-prositis-stegis:noun",
+   "lemma": "κρίση προσιτής στέγης",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κριτικεσ": {
+   "lemmaId": "el:kritiki:noun",
+   "lemma": "κριτική",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κτηνιατροι": {
+   "lemmaId": "el:ktiniatros:noun",
+   "lemma": "κτηνίατρος",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κτιρια": {
+   "lemmaId": "el:ktirio:noun",
+   "lemma": "κτίριο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κυνηγια": {
+   "lemmaId": "el:kynigi:noun",
+   "lemma": "κυνήγι",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κυριακεσ": {
+   "lemmaId": "el:kyriaki:noun",
+   "lemma": "Κυριακή",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "κωμικεσ ταινιεσ": {
+   "lemmaId": "el:kormiki-tainia:noun",
+   "lemma": "κωμική ταινία",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "λαδια": {
+   "lemmaId": "el:ladi:noun",
+   "lemma": "λάδι",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "λαθη": {
+   "lemmaId": "el:lathos:noun",
+   "lemma": "λάθος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "λαιμοι": {
+   "lemmaId": "el:laimos:noun",
+   "lemma": "λαιμός",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "λαμπεσ": {
+   "lemmaId": "el:lampa:noun",
+   "lemma": "λάμπα",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "λαμπεσ φωτισμου": {
+   "lemmaId": "el:lampa-fotismoy:noun",
+   "lemma": "λάμπα φωτισμού",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "λαχανικα": {
+   "lemmaId": "el:lachaniko:noun",
+   "lemma": "λαχανικό",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "λεβητεσ θερμανσησ": {
+   "lemmaId": "el:levitas-thermansis:noun",
+   "lemma": "λέβητας θέρμανσης",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "λεμονια": {
+   "lemmaId": "el:lemoni:noun",
+   "lemma": "λεμόνι",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "λεξεισ": {
+   "lemmaId": "el:lexi:noun",
+   "lemma": "λέξη",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "λεπτα": {
+   "lemmaId": "el:lepto:noun",
+   "lemma": "λεπτό",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "λεωφορεια": {
+   "lemmaId": "el:leoforeio:noun",
+   "lemma": "λεωφορείο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ληθεσ": {
+   "lemmaId": "el:lithi:noun",
+   "lemma": "λήθη",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "λιμανια": {
+   "lemmaId": "el:limani:noun",
+   "lemma": "λιμάνι",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "λιονταρια": {
+   "lemmaId": "el:liontari:noun",
+   "lemma": "λιοντάρι",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "λιτρα": {
+   "lemmaId": "el:litro:noun",
+   "lemma": "λίτρο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "λογαριασμοι": {
+   "lemmaId": "el:logariasmos:noun",
+   "lemma": "λογαριασμός",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "λογαριασμοι κοινησ ωφελειασ": {
+   "lemmaId": "el:logariasmos-koinis-ofeleias:noun",
+   "lemma": "λογαριασμός κοινής ωφέλειας",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "λογικεσ πλανεσ": {
+   "lemmaId": "el:logiki-plani:noun",
+   "lemma": "λογική πλάνη",
+   "level": "C1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "λουλουδια": {
+   "lemmaId": "el:loyloydi:noun",
+   "lemma": "λουλούδι",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "λυκοι": {
+   "lemmaId": "el:lykos:noun",
+   "lemma": "λύκος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μαγαζια": {
+   "lemmaId": "el:magazi:noun",
+   "lemma": "μαγαζί",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μαγειρεσ": {
+   "lemmaId": "el:mageiras:noun",
+   "lemma": "μάγειρας",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μαγειρικηεσ": {
+   "lemmaId": "el:mageiriki:noun",
+   "lemma": "μαγειρική",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μαθητεσ": {
+   "lemmaId": "el:mathitis:noun",
+   "lemma": "μαθητής",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μαιμουδεσ": {
+   "lemmaId": "el:maimoy:noun",
+   "lemma": "μαϊμού",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μαιοι": {
+   "lemmaId": "el:maios:noun",
+   "lemma": "Μάιος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μακροχρονιεσ μισθωσεισ": {
+   "lemmaId": "el:makrochronia-misthosi:noun",
+   "lemma": "μακροχρόνια μίσθωση",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μαμαδεσ": {
+   "lemmaId": "el:mama:noun",
+   "lemma": "μαμά",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μαρτιοι": {
+   "lemmaId": "el:martios:noun",
+   "lemma": "Μάρτιος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ματια": {
+   "lemmaId": "el:mati:noun",
+   "lemma": "μάτι",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μαχαιρια": {
+   "lemmaId": "el:machairi:noun",
+   "lemma": "μαχαίρι",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μεγαλεσ προσφορεσ": {
+   "lemmaId": "el:megali-prosfora:noun",
+   "lemma": "μεγάλη προσφορά",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μεγεθη": {
+   "lemmaId": "el:megethos:noun",
+   "lemma": "μέγεθος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μεζονετεσ": {
+   "lemmaId": "el:mezoneta:noun",
+   "lemma": "μεζονέτα",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μεσημεριανα": {
+   "lemmaId": "el:mesimeriano:noun",
+   "lemma": "μεσημεριανό",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μεσιτεσ ακινητων": {
+   "lemmaId": "el:mesitis-akiniton:noun",
+   "lemma": "μεσίτης ακινήτων",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μεσιτικα γραφεια": {
+   "lemmaId": "el:mesitiko-grafeio:noun",
+   "lemma": "μεσιτικό γραφείο",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μετακομισεισ": {
+   "lemmaId": "el:metakomisi:noun",
+   "lemma": "μετακόμιση",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μετακομισεισ εισοδου": {
+   "lemmaId": "el:metakomisi-eisodoy:noun",
+   "lemma": "μετακόμιση εισόδου",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μετακομισεισ εξοδου": {
+   "lemmaId": "el:metakomisi-exodoy:noun",
+   "lemma": "μετακόμιση εξόδου",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μεταναστεσ": {
+   "lemmaId": "el:metanastis:noun",
+   "lemma": "μετανάστης",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μηκη": {
+   "lemmaId": "el:mikos:noun",
+   "lemma": "μήκος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μηλα": {
+   "lemmaId": "el:milo:noun",
+   "lemma": "μήλο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μηνεσ": {
+   "lemmaId": "el:minas:noun",
+   "lemma": "μήνας",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μηνυματα": {
+   "lemmaId": "el:minima:noun",
+   "lemma": "μήνυμα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μητερεσ": {
+   "lemmaId": "el:mitera:noun",
+   "lemma": "μητέρα",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μηχανεσ": {
+   "lemmaId": "el:michani:noun",
+   "lemma": "μηχανή",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μηχανικεσ βλαβεσ": {
+   "lemmaId": "el:michaniki-vlavi:noun",
+   "lemma": "μηχανική βλάβη",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μηχανικοι": {
+   "lemmaId": "el:michanikos:noun",
+   "lemma": "μηχανικός",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μηχανικοι αυτοκινητων": {
+   "lemmaId": "el:michanikos-aftokiniton:noun",
+   "lemma": "μηχανικός αυτοκινήτων",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μικρα χαλια": {
+   "lemmaId": "el:mikro-chali:noun",
+   "lemma": "μικρό χαλί",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μικροσκοπικα σπιτια": {
+   "lemmaId": "el:mikroskopiko-spiti:noun",
+   "lemma": "μικροσκοπικό σπίτι",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μισεσ": {
+   "lemmaId": "el:misi:adjective",
+   "lemma": "μισή",
+   "level": "A1",
+   "form": "adjective",
+   "field": "plural_form"
+  },
+  "μισθωτηρια": {
+   "lemmaId": "el:misthotirio:noun",
+   "lemma": "μισθωτήριο",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μισο": {
+   "lemmaId": "el:misi:adjective",
+   "lemma": "μισή",
+   "level": "A1",
+   "form": "adjective",
+   "field": "neuter_form"
+  },
+  "μολυβια": {
+   "lemmaId": "el:molyvi:noun",
+   "lemma": "μολύβι",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μονοκατοικιεσ": {
+   "lemmaId": "el:monokatoikia:noun",
+   "lemma": "μονοκατοικία",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μοντελα τν": {
+   "lemmaId": "el:montelo-tn:noun",
+   "lemma": "μοντέλο ΤΝ",
+   "level": "C2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μοτοσικλετεσ": {
+   "lemmaId": "el:motosikleta:noun",
+   "lemma": "μοτοσικλέτα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μουσακαδεσ": {
+   "lemmaId": "el:moysakas:noun",
+   "lemma": "μουσακάς",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μουσεια": {
+   "lemmaId": "el:moyseio:noun",
+   "lemma": "μουσείο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μπαλκονια": {
+   "lemmaId": "el:mpalkoni:noun",
+   "lemma": "μπαλκόνι",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μπαμπαδεσ": {
+   "lemmaId": "el:mpampas:noun",
+   "lemma": "μπαμπάς",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μπανανεσ": {
+   "lemmaId": "el:mpanana:noun",
+   "lemma": "μπανάνα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μπανια": {
+   "lemmaId": "el:mpanio:noun",
+   "lemma": "μπάνιο",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μπανιερεσ": {
+   "lemmaId": "el:mpaniera:noun",
+   "lemma": "μπανιέρα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μπιρεσ": {
+   "lemmaId": "el:mpira:noun",
+   "lemma": "μπίρα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μπλουζακια": {
+   "lemmaId": "el:mployzaki:noun",
+   "lemma": "μπλουζάκι",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μπουκαλια νερου": {
+   "lemmaId": "el:mpoukali-nerou:noun",
+   "lemma": "μπουκάλι νερού",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μυτεσ": {
+   "lemmaId": "el:myti:noun",
+   "lemma": "μύτη",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "μωρα": {
+   "lemmaId": "el:moro:noun",
+   "lemma": "μωρό",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "νεροχυτεσ": {
+   "lemmaId": "el:nerochytis:noun",
+   "lemma": "νεροχύτης",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "νευρωνικα δικτυα": {
+   "lemmaId": "el:nevroniko-diktyo:noun",
+   "lemma": "νευρωνικό δίκτυο",
+   "level": "C2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "νιαουρισμεσ": {
+   "lemmaId": "el:niaoyrisma:noun",
+   "lemma": "νιαούρισμα",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "νοεμβριοι": {
+   "lemmaId": "el:noembrios:noun",
+   "lemma": "Νοέμβριος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "νοηματα": {
+   "lemmaId": "el:noima:noun",
+   "lemma": "νόημα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "νοικοκυρια": {
+   "lemmaId": "el:noikokyrio:noun",
+   "lemma": "νοικοκυριό",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "νοσοκομεια": {
+   "lemmaId": "el:nosokomeio:noun",
+   "lemma": "νοσοκομείο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "νοσοκομεσ": {
+   "lemmaId": "el:nosokoma:noun",
+   "lemma": "νοσοκόμα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "νουμενα": {
+   "lemmaId": "el:noumeno:noun",
+   "lemma": "νούμενο",
+   "level": "C2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ντιβανια": {
+   "lemmaId": "el:ntivani:noun",
+   "lemma": "ντιβάνι",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ντοματεσ": {
+   "lemmaId": "el:ntomata:noun",
+   "lemma": "ντομάτα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ντουζιερεσ": {
+   "lemmaId": "el:ntoyziera:noun",
+   "lemma": "ντουζιέρα",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ντουλαπεσ": {
+   "lemmaId": "el:ntoylapa:noun",
+   "lemma": "ντουλάπα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ντουλαπια": {
+   "lemmaId": "el:ntoylapi:noun",
+   "lemma": "ντουλάπι",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "νυφεσ": {
+   "lemmaId": "el:nyfi:noun",
+   "lemma": "νύφη",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "νυχτεσ": {
+   "lemmaId": "el:nychta:noun",
+   "lemma": "νύχτα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ξαδελφοι": {
+   "lemmaId": "el:xadelfos:noun",
+   "lemma": "ξάδελφος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ξενοδοχεια": {
+   "lemmaId": "el:xenodocheio:noun",
+   "lemma": "ξενοδοχείο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ξυπνητηρια": {
+   "lemmaId": "el:xypnitiri:noun",
+   "lemma": "ξυπνητήρι",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ογκοι": {
+   "lemmaId": "el:onkos:noun",
+   "lemma": "όγκος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "οδηγοι": {
+   "lemmaId": "el:odigos:noun",
+   "lemma": "οδηγός",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "οδοι": {
+   "lemmaId": "el:odos:noun",
+   "lemma": "οδός",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "οδοντιατροι": {
+   "lemmaId": "el:odontiatros:noun",
+   "lemma": "οδοντίατρος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "οδοντοβουρτσεσ": {
+   "lemmaId": "el:odontovoyrtsa:noun",
+   "lemma": "οδοντόβουρτσα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "οθονεσ υπολογιστη": {
+   "lemmaId": "el:othoni-ypologisti:noun",
+   "lemma": "οθόνη υπολογιστή",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "οικιακεσ συσκευεσ": {
+   "lemmaId": "el:oikiaki-syskeyi:noun",
+   "lemma": "οικιακή συσκευή",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "οικογενειεσ": {
+   "lemmaId": "el:oikogeneia:noun",
+   "lemma": "οικογένεια",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "οικοδομοι": {
+   "lemmaId": "el:oikodomos:noun",
+   "lemma": "οικοδόμος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "οικοπεδα": {
+   "lemmaId": "el:oikopedo:noun",
+   "lemma": "οικόπεδο",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "οκτωβριοι": {
+   "lemmaId": "el:oktovrios:noun",
+   "lemma": "Οκτώβριος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ομαδεσ": {
+   "lemmaId": "el:omada:noun",
+   "lemma": "ομάδα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ομογενειεσ": {
+   "lemmaId": "el:omogenia:noun",
+   "lemma": "ομογένεια",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ομορφιεσ": {
+   "lemmaId": "el:omorfia:noun",
+   "lemma": "ομορφιά",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ομπρελεσ βροχησ": {
+   "lemmaId": "el:omprela-vrochis:noun",
+   "lemma": "ομπρέλα βροχής",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ονειρα": {
+   "lemmaId": "el:oneiro:noun",
+   "lemma": "όνειρο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ονοματα": {
+   "lemmaId": "el:onoma:noun",
+   "lemma": "όνομα",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ορθογωνια": {
+   "lemmaId": "el:orthogonio:noun",
+   "lemma": "ορθογώνιο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ουρανοι": {
+   "lemmaId": "el:oyranos:noun",
+   "lemma": "ουρανός",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ουρανοξυστεσ": {
+   "lemmaId": "el:oyranoxystis:noun",
+   "lemma": "ουρανοξύστης",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "παγκακια": {
+   "lemmaId": "el:pagkaki:noun",
+   "lemma": "παγκάκι",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "παγωτα": {
+   "lemmaId": "el:pagoto:noun",
+   "lemma": "παγωτό",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "παθη": {
+   "lemmaId": "el:pathos:noun",
+   "lemma": "πάθος",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "παιδια": {
+   "lemmaId": "el:paidi:noun",
+   "lemma": "παιδί",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "παιδικα κρεβατακια": {
+   "lemmaId": "el:paidiko-krevataki:noun",
+   "lemma": "παιδικό κρεβατάκι",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "παιδικοι σταθμοι": {
+   "lemmaId": "el:paidikos-stathmos:noun",
+   "lemma": "παιδικός σταθμός",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "παιχνιδια": {
+   "lemmaId": "el:paichnidi:noun",
+   "lemma": "παιχνίδι",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πακετα": {
+   "lemmaId": "el:paketo:noun",
+   "lemma": "πακέτο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "παλτα": {
+   "lemmaId": "el:palto:noun",
+   "lemma": "παλτό",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πανεπιστημια": {
+   "lemmaId": "el:panepistimio:noun",
+   "lemma": "πανεπιστήμιο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πανιερεσ": {
+   "lemmaId": "el:paniera:noun",
+   "lemma": "πανιέρα",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "παντελονια": {
+   "lemmaId": "el:panteloni:noun",
+   "lemma": "παντελόνι",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "παπιεσ": {
+   "lemmaId": "el:papia:noun",
+   "lemma": "πάπια",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "παππουδεσ": {
+   "lemmaId": "el:pappoys:noun",
+   "lemma": "παππούς",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "παραβιασεισ δεδομενων": {
+   "lemmaId": "el:paraviasi-dedomenon:noun",
+   "lemma": "παραβίαση δεδομένων",
+   "level": "C2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "παραγγελιεσ": {
+   "lemmaId": "el:parangelia:noun",
+   "lemma": "παραγγελία",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "παραδοξα": {
+   "lemmaId": "el:paradoxo:noun",
+   "lemma": "παράδοξο",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "παραδοσεισ": {
+   "lemmaId": "el:paradosi:noun",
+   "lemma": "παράδοση",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "παραθυρα": {
+   "lemmaId": "el:parathyro:noun",
+   "lemma": "παράθυρο",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "παρασκευεσ": {
+   "lemmaId": "el:paraskevi:noun",
+   "lemma": "Παρασκευή",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "παρεεσ": {
+   "lemmaId": "el:parea:noun",
+   "lemma": "παρέα",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "παρκα": {
+   "lemmaId": "el:parko:noun",
+   "lemma": "πάρκο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "παρουσιασεισ": {
+   "lemmaId": "el:parousiasi:noun",
+   "lemma": "παρουσίαση",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πατατεσ": {
+   "lemmaId": "el:patata:noun",
+   "lemma": "πατάτα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πατερεσ": {
+   "lemmaId": "el:pateras:noun",
+   "lemma": "πατέρας",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πατωματα": {
+   "lemmaId": "el:patoma:noun",
+   "lemma": "πάτωμα",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πεθερεσ": {
+   "lemmaId": "el:pethera:noun",
+   "lemma": "πεθερά",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πεθεροι": {
+   "lemmaId": "el:petheros:noun",
+   "lemma": "πεθερός",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πελματα": {
+   "lemmaId": "el:pelma:noun",
+   "lemma": "πέλμα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πεμπτεσ": {
+   "lemmaId": "el:pempti:noun",
+   "lemma": "Πέμπτη",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "περιφραγμενεσ κοινοτητεσ": {
+   "lemmaId": "el:perifragmeni-koinotita:noun",
+   "lemma": "περιφραγμένη κοινότητα",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πεταλουδεσ": {
+   "lemmaId": "el:petaloyda:noun",
+   "lemma": "πεταλούδα",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πετρεσ": {
+   "lemmaId": "el:petra:noun",
+   "lemma": "πέτρα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πιατα": {
+   "lemmaId": "el:piato:noun",
+   "lemma": "πιάτο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πιλοτοι": {
+   "lemmaId": "el:pilotos:noun",
+   "lemma": "πιλότος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πιρουνια": {
+   "lemmaId": "el:pironi:noun",
+   "lemma": "πιρούνι",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πιστεισ": {
+   "lemmaId": "el:pisti:noun",
+   "lemma": "πίστη",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πλατεσ": {
+   "lemmaId": "el:plati:noun",
+   "lemma": "πλάτη",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πλενω τα δοντιεσ": {
+   "lemmaId": "el:pleno-ta-dontia:noun",
+   "lemma": "πλένω τα δόντια",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πλοια": {
+   "lemmaId": "el:ploio:noun",
+   "lemma": "πλοίο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πλυντηρια πιατων": {
+   "lemmaId": "el:plyntirio-piaton:noun",
+   "lemma": "πλυντήριο πιάτων",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πλυντηρια ρουχων": {
+   "lemmaId": "el:plyntirio-roychon:noun",
+   "lemma": "πλυντήριο ρούχων",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πλωτα σπιτια": {
+   "lemmaId": "el:ploto-spiti:noun",
+   "lemma": "πλωτό σπίτι",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ποδηλατα": {
+   "lemmaId": "el:podilato:noun",
+   "lemma": "ποδήλατο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ποδια": {
+   "lemmaId": "el:podi:noun",
+   "lemma": "πόδι",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ποιησεισ": {
+   "lemmaId": "el:piisi:noun",
+   "lemma": "ποίηση",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πολεισ": {
+   "lemmaId": "el:poli:noun",
+   "lemma": "πόλη",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πολιτικεσ υπερκρατησησ": {
+   "lemmaId": "el:politiki-yperkratisis:noun",
+   "lemma": "πολιτική υπερκράτησης",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πολιτισμοι": {
+   "lemmaId": "el:politismos:noun",
+   "lemma": "πολιτισμός",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πολυθρονεσ": {
+   "lemmaId": "el:polythrona:noun",
+   "lemma": "πολυθρόνα",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πολυκατοικιεσ": {
+   "lemmaId": "el:polykatoikia:noun",
+   "lemma": "πολυκατοικία",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πολυκατοικιεσ διαμερισματων": {
+   "lemmaId": "el:polykatoikia-diamerismaton:noun",
+   "lemma": "πολυκατοικία διαμερισμάτων",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πονοι": {
+   "lemmaId": "el:ponos:noun",
+   "lemma": "πόνος",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ποντικια": {
+   "lemmaId": "el:pontiki:noun",
+   "lemma": "ποντίκι",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πορτεσ": {
+   "lemmaId": "el:porta:noun",
+   "lemma": "πόρτα",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πορτοκαλια": {
+   "lemmaId": "el:portokali-fruit:noun",
+   "lemma": "πορτοκάλι",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πορτοφολια": {
+   "lemmaId": "el:portofoli:noun",
+   "lemma": "πορτοφόλι",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ποσοτητεσ": {
+   "lemmaId": "el:posotita:noun",
+   "lemma": "ποσότητα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ποταμια": {
+   "lemmaId": "el:potami:noun",
+   "lemma": "ποτάμι",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ποτηρια": {
+   "lemmaId": "el:potiri:noun",
+   "lemma": "ποτήρι",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πουκαμισα": {
+   "lemmaId": "el:poykamiso:noun",
+   "lemma": "πουκάμισο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πουλια": {
+   "lemmaId": "el:poyli:noun",
+   "lemma": "πουλί",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "προαγωγηεσ": {
+   "lemmaId": "el:proagogi:noun",
+   "lemma": "προαγωγή",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "προαστια": {
+   "lemmaId": "el:proastio:noun",
+   "lemma": "προάστιο",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "προβατα": {
+   "lemmaId": "el:provato:noun",
+   "lemma": "πρόβατο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "προβλεψεισ": {
+   "lemmaId": "el:provlepsi:noun",
+   "lemma": "πρόβλεψη",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "προβληματα": {
+   "lemmaId": "el:provlima:noun",
+   "lemma": "πρόβλημα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "προβληματα συντηρησησ": {
+   "lemmaId": "el:provlima-syntirisis:noun",
+   "lemma": "πρόβλημα συντήρησης",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "προγραμματα": {
+   "lemmaId": "el:programma:noun",
+   "lemma": "πρόγραμμα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "προγραμματιστεσ λογισμικου": {
+   "lemmaId": "el:programmatistis-logismikou:noun",
+   "lemma": "προγραμματιστής λογισμικού",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "προθεσμιεσ": {
+   "lemmaId": "el:prothesmia:noun",
+   "lemma": "προθεσμία",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "προορισμοι": {
+   "lemmaId": "el:proorismos:noun",
+   "lemma": "προορισμός",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "προσιτεσ κατοικιεσ": {
+   "lemmaId": "el:prositi-katoikia:noun",
+   "lemma": "προσιτή κατοικία",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "προσμονησ": {
+   "lemmaId": "el:prosmoni:noun",
+   "lemma": "προσμονή",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "προσωπα": {
+   "lemmaId": "el:prosopo:noun",
+   "lemma": "πρόσωπο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "προσωρινεσ αδειεσ οδηγησησ": {
+   "lemmaId": "el:prosorini-adeia-odigisis:noun",
+   "lemma": "προσωρινή άδεια οδήγησης",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "προτιμησεισ": {
+   "lemmaId": "el:protimisi:noun",
+   "lemma": "προτίμηση",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "προυπολογισμοι": {
+   "lemmaId": "el:proypologismos:noun",
+   "lemma": "προϋπολογισμός",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πτησηεσ": {
+   "lemmaId": "el:ptisi:noun",
+   "lemma": "πτήση",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πυργοι": {
+   "lemmaId": "el:pyrgos:noun",
+   "lemma": "πύργος",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πυροσβεστεσ": {
+   "lemmaId": "el:pyrosvestis:noun",
+   "lemma": "πυροσβέστης",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "πωλητεσ": {
+   "lemmaId": "el:politis:noun",
+   "lemma": "πωλητής",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ραντεβουεσ": {
+   "lemmaId": "el:rantevoy:noun",
+   "lemma": "ραντεβού",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ραφια": {
+   "lemmaId": "el:rafi:noun",
+   "lemma": "ράφι",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ραφια βιβλιων": {
+   "lemmaId": "el:rafi-vivlion:noun",
+   "lemma": "ράφι βιβλίων",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ρεστα": {
+   "lemmaId": "el:resto:noun",
+   "lemma": "ρεστό",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ριζεσ": {
+   "lemmaId": "el:riza:noun",
+   "lemma": "ρίζα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ρολογια": {
+   "lemmaId": "el:roloi:noun",
+   "lemma": "ρολόι",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ρολογια χεριου": {
+   "lemmaId": "el:roloi-cheriou:noun",
+   "lemma": "ρολόι χεριού",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ρολοι": {
+   "lemmaId": "el:rolos:noun",
+   "lemma": "ρόλος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ρουτινεσ": {
+   "lemmaId": "el:rutina:noun",
+   "lemma": "ρούτινα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ρυπανσηεσ": {
+   "lemmaId": "el:rypansi:noun",
+   "lemma": "ρύπανση",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "σαββατα": {
+   "lemmaId": "el:sabbato:noun",
+   "lemma": "Σάββατο",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "σακακια": {
+   "lemmaId": "el:sakaki:noun",
+   "lemma": "σακάκι",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "σαλατεσ": {
+   "lemmaId": "el:salata:noun",
+   "lemma": "σαλάτα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "σαλονια": {
+   "lemmaId": "el:saloni:noun",
+   "lemma": "σαλόνι",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "σαπουνια": {
+   "lemmaId": "el:sapoyni:noun",
+   "lemma": "σαπούνι",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "σειρεσ": {
+   "lemmaId": "el:seira:noun",
+   "lemma": "σειρά",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "σειρεσ μονοκατοικιων": {
+   "lemmaId": "el:seira-monokatoikion:noun",
+   "lemma": "σειρά μονοκατοικιών",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "σεπτεμβριοι": {
+   "lemmaId": "el:septembrios:noun",
+   "lemma": "Σεπτέμβριος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "σερβιτοροι": {
+   "lemmaId": "el:servitoros:noun",
+   "lemma": "σερβιτόρος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "σεφεσ": {
+   "lemmaId": "el:sef:noun",
+   "lemma": "σεφ",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "σημεια": {
+   "lemmaId": "el:simeio:noun",
+   "lemma": "σημείο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "σιδερα": {
+   "lemmaId": "el:sidero:noun",
+   "lemma": "σίδερο",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "σκορδα": {
+   "lemmaId": "el:skordo:noun",
+   "lemma": "σκόρδο",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "σκοταδια": {
+   "lemmaId": "el:skotadi:noun",
+   "lemma": "σκοτάδι",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "σκουπεσ": {
+   "lemmaId": "el:skoypa:noun",
+   "lemma": "σκούπα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "σκουπιδοτενεκεδεσ": {
+   "lemmaId": "el:skoypidotenekes:noun",
+   "lemma": "σκουπιδοτενεκές",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "σκυλοι": {
+   "lemmaId": "el:skylos:noun",
+   "lemma": "σκύλος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "σοκολατεσ": {
+   "lemmaId": "el:sokolata:noun",
+   "lemma": "σοκολάτα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "σομπεσ": {
+   "lemmaId": "el:sompa:noun",
+   "lemma": "σόμπα",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "σουπερ μαρκετεσ": {
+   "lemmaId": "el:soyper-market:noun",
+   "lemma": "σούπερ μάρκετ",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "σουπεσ": {
+   "lemmaId": "el:soypa:noun",
+   "lemma": "σούπα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "σοφιτεσ": {
+   "lemmaId": "el:sofita:noun",
+   "lemma": "σοφίτα",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "σπιτια": {
+   "lemmaId": "el:spiti:noun",
+   "lemma": "σπίτι",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "σταθερεσ τιμεσ": {
+   "lemmaId": "el:statheri-timi:noun",
+   "lemma": "σταθερή τιμή",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "σταθμοι": {
+   "lemmaId": "el:stathmos:noun",
+   "lemma": "σταθμός",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "στασεισ λεωφορειου": {
+   "lemmaId": "el:stasi-leoforeiou:noun",
+   "lemma": "στάση λεωφορείου",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "στεγαστικο δανεια": {
+   "lemmaId": "el:stegastiko-daneio:noun",
+   "lemma": "στεγαστικό δάνειο",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "στεγεσ": {
+   "lemmaId": "el:stegi:noun",
+   "lemma": "στέγη",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "στεγνωτηρια": {
+   "lemmaId": "el:stegnotirio:noun",
+   "lemma": "στεγνωτήριο",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "στοματα": {
+   "lemmaId": "el:stoma:noun",
+   "lemma": "στόμα",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "στομαχια": {
+   "lemmaId": "el:stomachi:noun",
+   "lemma": "στομάχι",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "στρωματα": {
+   "lemmaId": "el:stroma:noun",
+   "lemma": "στρώμα",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "συγκρισεισ": {
+   "lemmaId": "el:sygkrisi:noun",
+   "lemma": "σύγκριση",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "συλλογοι ιδιοκτητων": {
+   "lemmaId": "el:syllogos-idioktiton:noun",
+   "lemma": "σύλλογος ιδιοκτητών",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "συμβασεισ μισθωσησ": {
+   "lemmaId": "el:symvasi-misthosis:noun",
+   "lemma": "σύμβαση μίσθωσης",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "συμβιβασμοι": {
+   "lemmaId": "el:symvivasmos:noun",
+   "lemma": "συμβιβασμός",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "συμβολαια": {
+   "lemmaId": "el:symvolaio:noun",
+   "lemma": "συμβόλαιο",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "συμβολαια ενοικιασησ": {
+   "lemmaId": "el:symvolaio-enoikiasis:noun",
+   "lemma": "συμβόλαιο ενοικίασης",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "συμφωνητικα μισθωσησ": {
+   "lemmaId": "el:symfonitiko-misthosis:noun",
+   "lemma": "συμφωνητικό μίσθωσης",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "συμφωνιεσ": {
+   "lemmaId": "el:symfonia:noun",
+   "lemma": "συμφωνία",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "συναγερμοι πυρκαγιασ": {
+   "lemmaId": "el:synagermos-pyrkagias:noun",
+   "lemma": "συναγερμός πυρκαγιάς",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "συναντησεισ για παιχνιδι": {
+   "lemmaId": "el:synantisi-gia-paichnidi:noun",
+   "lemma": "συνάντηση για παιχνίδι",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "συνεντευξηεσ": {
+   "lemmaId": "el:synenteyxi:noun",
+   "lemma": "συνέντευξη",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "συνεπειεσ": {
+   "lemmaId": "el:synepia:noun",
+   "lemma": "συνέπεια",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "συνηθειεσ": {
+   "lemmaId": "el:synitheia:noun",
+   "lemma": "συνήθεια",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "συννεφα": {
+   "lemmaId": "el:synnefo:noun",
+   "lemma": "σύννεφο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "συνολα δεδομενων": {
+   "lemmaId": "el:synolo-dedomenon:noun",
+   "lemma": "σύνολο δεδομένων",
+   "level": "C2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "συντηρησεισ": {
+   "lemmaId": "el:syntirisi:noun",
+   "lemma": "συντήρηση",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "συρταρια": {
+   "lemmaId": "el:syrtari:noun",
+   "lemma": "συρτάρι",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "συρταριερεσ": {
+   "lemmaId": "el:syrtariera:noun",
+   "lemma": "συρταριέρα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "σχεδια": {
+   "lemmaId": "el:schedio:noun",
+   "lemma": "σχέδιο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "σχεδιαστεσ": {
+   "lemmaId": "el:schediastis:noun",
+   "lemma": "σχεδιαστής",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "σχηματα": {
+   "lemmaId": "el:schima:noun",
+   "lemma": "σχήμα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "σχολεια": {
+   "lemmaId": "el:scholeio:noun",
+   "lemma": "σχολείο",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ταβανια": {
+   "lemmaId": "el:tavani:noun",
+   "lemma": "ταβάνι",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ταινιεσ": {
+   "lemmaId": "el:tainia:noun",
+   "lemma": "ταινία",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ταμεια": {
+   "lemmaId": "el:tameio:noun",
+   "lemma": "ταμείο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ταξιδια": {
+   "lemmaId": "el:taxidi:noun",
+   "lemma": "ταξίδι",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ταυτοτητεσ": {
+   "lemmaId": "el:taftotita:noun",
+   "lemma": "ταυτότητα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "τειχη προστασιασ": {
+   "lemmaId": "el:teichos-prostasias:noun",
+   "lemma": "τείχος προστασίας",
+   "level": "C1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "τεταρτα": {
+   "lemmaId": "el:tetarto:noun",
+   "lemma": "τέταρτο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "τεταρτεσ": {
+   "lemmaId": "el:tetarti:noun",
+   "lemma": "Τετάρτη",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "τετραγωνα": {
+   "lemmaId": "el:tetragono:noun",
+   "lemma": "τετράγωνο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "τετραδια": {
+   "lemmaId": "el:tetradio:noun",
+   "lemma": "τετράδιο",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "τηγανια": {
+   "lemmaId": "el:tigani:noun",
+   "lemma": "τηγάνι",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "τηλεφωνικεσ κλησεισ": {
+   "lemmaId": "el:tilefoniki-klisi:noun",
+   "lemma": "τηλεφωνική κλήση",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "τιγρεσ": {
+   "lemmaId": "el:tigris:noun",
+   "lemma": "τίγρης",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "τιμεσ": {
+   "lemmaId": "el:timi:noun",
+   "lemma": "τιμή",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "τοιχοι": {
+   "lemmaId": "el:toichos:noun",
+   "lemma": "τοίχος",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "τολμεσ": {
+   "lemmaId": "el:tolmi:noun",
+   "lemma": "τόλμη",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "τοπικη κουζινεσ": {
+   "lemmaId": "el:topiki-koyzina:noun",
+   "lemma": "τοπική κουζίνα",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "τοστιερεσ": {
+   "lemmaId": "el:tostiera:noun",
+   "lemma": "τοστιέρα",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "τουαλετεσ": {
+   "lemmaId": "el:toyaleta:noun",
+   "lemma": "τουαλέτα",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "τουαλετεσ με καθρεφτη": {
+   "lemmaId": "el:toyaleta-me-kathrefti:noun",
+   "lemma": "τουαλέτα με καθρέφτη",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "τουβλα": {
+   "lemmaId": "el:toyvlo:noun",
+   "lemma": "τούβλο",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "τραγουδια": {
+   "lemmaId": "el:tragoudi:noun",
+   "lemma": "τραγούδι",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "τραπεζακια σαλονιου": {
+   "lemmaId": "el:trapezaki-salonioy:noun",
+   "lemma": "τραπεζάκι σαλονιού",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "τραπεζαριεσ": {
+   "lemmaId": "el:trapezaria:noun",
+   "lemma": "τραπεζαρία",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "τραπεζεσ": {
+   "lemmaId": "el:trapeza:noun",
+   "lemma": "τράπεζα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "τραπεζια": {
+   "lemmaId": "el:trapezi:noun",
+   "lemma": "τραπέζι",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "τραπεζικεσ καρτεσ": {
+   "lemmaId": "el:trapeziki-karta:noun",
+   "lemma": "τραπεζική κάρτα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "τρενα": {
+   "lemmaId": "el:treno:noun",
+   "lemma": "τρένο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "τριτεσ": {
+   "lemmaId": "el:triti:noun",
+   "lemma": "Τρίτη",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "τροχοσπιτα": {
+   "lemmaId": "el:trochospito:noun",
+   "lemma": "τροχόσπιτο",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "τρυπεσ": {
+   "lemmaId": "el:trypa:noun",
+   "lemma": "τρύπα",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "τσαντεσ": {
+   "lemmaId": "el:tsanta:noun",
+   "lemma": "τσάντα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "τσαντεσ αγορων": {
+   "lemmaId": "el:tsanta-agoron:noun",
+   "lemma": "τσάντα αγορών",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "τυρια": {
+   "lemmaId": "el:tyri:noun",
+   "lemma": "τυρί",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "υδραυλικοι": {
+   "lemmaId": "el:ydravlikos:noun",
+   "lemma": "υδραυλικός",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "υπαρξεισ": {
+   "lemmaId": "el:yparxi:noun",
+   "lemma": "ύπαρξη",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "υπερωριεσεσ": {
+   "lemmaId": "el:yperories:noun",
+   "lemma": "υπερωρίες",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "υπευθυνοι προσληψεων": {
+   "lemmaId": "el:ypefthynos-proslipseon:noun",
+   "lemma": "υπεύθυνος προσλήψεων",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "υπηρεσιεσ κοινησ ωφελειασ": {
+   "lemmaId": "el:ypiresia-koinis-ofeleias:noun",
+   "lemma": "υπηρεσία κοινής ωφέλειας",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "υπνοδωματια": {
+   "lemmaId": "el:ypnodomatio:noun",
+   "lemma": "υπνοδωμάτιο",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "υπογεια": {
+   "lemmaId": "el:ypogeio:noun",
+   "lemma": "υπόγειο",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "υποστηριζομενεσ διαβιωσεισ": {
+   "lemmaId": "el:ypostirizomeni-diaviosi:noun",
+   "lemma": "υποστηριζόμενη διαβίωση",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "υποστηριξηεσ": {
+   "lemmaId": "el:ypostirixi:noun",
+   "lemma": "υποστήριξη",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "υποχρεωσεισ": {
+   "lemmaId": "el:ypochreosi:noun",
+   "lemma": "υποχρέωση",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "υψη": {
+   "lemmaId": "el:ypsos:noun",
+   "lemma": "ύψος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "φαγητα": {
+   "lemmaId": "el:fagito:noun",
+   "lemma": "φαγητό",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "φακελοι": {
+   "lemmaId": "el:fakelos:noun",
+   "lemma": "φάκελος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "φαρμακοποιοι": {
+   "lemmaId": "el:farmakopoios:noun",
+   "lemma": "φαρμακοποιός",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "φαροι": {
+   "lemmaId": "el:faros:noun",
+   "lemma": "φάρος",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "φεβρουαριοι": {
+   "lemmaId": "el:fevrouarios:noun",
+   "lemma": "Φεβρουάριος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "φεγγαρια": {
+   "lemmaId": "el:feggari:noun",
+   "lemma": "φεγγάρι",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "φθινοπωρα": {
+   "lemmaId": "el:fthinoporo:noun",
+   "lemma": "φθινόπωρο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "φιδια": {
+   "lemmaId": "el:fidi:noun",
+   "lemma": "φίδι",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "φιλοι": {
+   "lemmaId": "el:filos:noun",
+   "lemma": "φίλος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "φλιτζανια": {
+   "lemmaId": "el:flitzani:noun",
+   "lemma": "φλιτζάνι",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "φοβοι": {
+   "lemmaId": "el:fovos:noun",
+   "lemma": "φόβος",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "φοιτητικεσ εστιεσ": {
+   "lemmaId": "el:foititiki-estia:noun",
+   "lemma": "φοιτητική εστία",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "φορεματα": {
+   "lemmaId": "el:forema:noun",
+   "lemma": "φόρεμα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "φορητοι υπολογιστεσ": {
+   "lemmaId": "el:foritos-ypologistis:noun",
+   "lemma": "φορητός υπολογιστής",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "φορτιστεσ": {
+   "lemmaId": "el:fortistis:noun",
+   "lemma": "φορτιστής",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "φουρναρηδεσ": {
+   "lemmaId": "el:fournaris:noun",
+   "lemma": "φούρναρης",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "φουρνοι": {
+   "lemmaId": "el:foyrnos:noun",
+   "lemma": "φούρνος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "φουρνοι μικροκυματων": {
+   "lemmaId": "el:foyrnos-mikrokymaton:noun",
+   "lemma": "φούρνος μικροκυμάτων",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "φουστεσ": {
+   "lemmaId": "el:foysta:noun",
+   "lemma": "φούστα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "φραχτεσ": {
+   "lemmaId": "el:frachtis:noun",
+   "lemma": "φράχτης",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "φρουτα": {
+   "lemmaId": "el:froyto:noun",
+   "lemma": "φρούτο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "φυγησ": {
+   "lemmaId": "el:fygi:noun",
+   "lemma": "φυγή",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "φωτεινοι σηματοδοτεσ": {
+   "lemmaId": "el:fotinos-simatodotis:noun",
+   "lemma": "φωτεινός σηματοδότης",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "φωτιεσ": {
+   "lemmaId": "el:fotia:noun",
+   "lemma": "φωτιά",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "φωτογραφοι": {
+   "lemmaId": "el:fotografos:noun",
+   "lemma": "φωτογράφος",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "χαιρετισμοι": {
+   "lemmaId": "el:chairetismos:noun",
+   "lemma": "χαιρετισμός",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "χαλια": {
+   "lemmaId": "el:chali:noun",
+   "lemma": "χαλί",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "χαμενεσ ανταποκρισεισ": {
+   "lemmaId": "el:chameni-antapokrisi:noun",
+   "lemma": "χαμένη ανταπόκριση",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "χαμογελα": {
+   "lemmaId": "el:chamogelo:noun",
+   "lemma": "χαμόγελο",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "χαρτεσ": {
+   "lemmaId": "el:chartis:noun",
+   "lemma": "χάρτης",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "χαρτια": {
+   "lemmaId": "el:charti:noun",
+   "lemma": "χαρτί",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "χαρτοκουτα": {
+   "lemmaId": "el:chartokouti:noun",
+   "lemma": "χαρτόκουτο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "χαρτομαντιλα": {
+   "lemmaId": "el:chartomantilo:noun",
+   "lemma": "χαρτομάντιλο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "χαρτοπετσετεσ": {
+   "lemmaId": "el:chartopetseta:noun",
+   "lemma": "χαρτοπετσέτα",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "χειμωνεσ": {
+   "lemmaId": "el:cheimonas:noun",
+   "lemma": "χειμώνας",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "χερια": {
+   "lemmaId": "el:cheri:noun",
+   "lemma": "χέρι",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "χιλιομετρα": {
+   "lemmaId": "el:chiliometro:noun",
+   "lemma": "χιλιόμετρο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "χοροι": {
+   "lemmaId": "el:choros:noun",
+   "lemma": "χορός",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "χρεοι": {
+   "lemmaId": "el:chreos:noun",
+   "lemma": "χρέος",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "χρησεισ": {
+   "lemmaId": "el:chrisi:noun",
+   "lemma": "χρήση",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "χρονοι": {
+   "lemmaId": "el:chronos:noun",
+   "lemma": "χρόνος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "χρονοι ανταποκρισησ": {
+   "lemmaId": "el:chronos-antapokrisis:noun",
+   "lemma": "χρόνος ανταπόκρισης",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "χρωματα": {
+   "lemmaId": "el:chroma:noun",
+   "lemma": "χρώμα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "χτενεσ": {
+   "lemmaId": "el:chtena:noun",
+   "lemma": "χτένα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "χυμοι": {
+   "lemmaId": "el:chymos:noun",
+   "lemma": "χυμός",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "χωρεσ": {
+   "lemmaId": "el:chora:noun",
+   "lemma": "χώρα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "χωρια": {
+   "lemmaId": "el:chorio:noun",
+   "lemma": "χωριό",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "χωριατικη σαλατεσ": {
+   "lemmaId": "el:choriatiki-salata:noun",
+   "lemma": "χωριάτικη σαλάτα",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ψυγεια": {
+   "lemmaId": "el:psygeio:noun",
+   "lemma": "ψυγείο",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ψυχολογοι": {
+   "lemmaId": "el:psychologos:noun",
+   "lemma": "ψυχολόγος",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ψωμια": {
+   "lemmaId": "el:psomi:noun",
+   "lemma": "ψωμί",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ωμοι": {
+   "lemmaId": "el:omos:noun",
+   "lemma": "ώμος",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ωρεσ": {
+   "lemmaId": "el:ora:noun",
+   "lemma": "ώρα",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ωσεισ": {
+   "lemmaId": "el:exosi:noun",
+   "lemma": "έξωση",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  }
+ }
+}

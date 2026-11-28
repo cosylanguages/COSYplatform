@@ -6,11 +6,11 @@ things they are, because only one of them is dictionary backlog.
 
 | course | items | resolved | linkable | resolved of linkable | inflected | metalanguage | content |
 |---|---|---|---|---|---|---|---|
-| general-it-a1 | 520 | 70 % | 519 | 70 % | 17 | 1 | 137 |
+| general-it-a1 | 520 | 72 % | 519 | 72 % | 7 | 1 | 137 |
 | general-it-a2 | 520 | 53 % | 516 | 54 % | 4 | 4 | 234 |
-| general-it-b1 | 520 | 26 % | 520 | 26 % | 7 | 0 | 378 |
-| general-el-a1 | 520 | 64 % | 433 | 77 % | 8 | 87 | 92 |
-| general-el-a2 | 520 | 41 % | 507 | 42 % | 1 | 13 | 292 |
+| general-it-b1 | 520 | 26 % | 520 | 26 % | 6 | 0 | 378 |
+| general-el-a1 | 520 | 65 % | 433 | 78 % | 3 | 87 | 91 |
+| general-el-a2 | 520 | 41 % | 507 | 42 % | 1 | 13 | 291 |
 
 ## The dictionary is the gap, not the matcher
 
@@ -32,6 +32,17 @@ and *πολιτισμός* are not entries. No matching rule finds a word that w
 
 - **inflected** — the dictionary has the lemma, the course uses an inflected form. The link works;
   the item needs its lemma written down, not a new entry.
+
+## What resolves through a recorded form
+
+`scripts/build-form-lemmas.py` turns the form fields COSYdata already carries (`plural_form`,
+`feminine_form`, `related_forms`) into a form-to-lemma map, and the matcher now accepts those links:
+φίλοι resolves to φίλος, πόλεις to πόλη, βιβλία to βιβλίο. Nothing is guessed -- the dictionary itself
+states the relation -- and a form two lemmas both claim is dropped.
+
+The lever is real but small, because the dictionary records few forms: 621 Greek and 946 Italian. The
+remaining gap is therefore not a matcher gap and not a link gap; it is missing lemmas and missing
+declared plurals in COSYdata.
 - **metalanguage** — the words a grammar syllabus uses about itself: 105 items, 100 of them Greek.
   These do not belong in the learner dictionary. No language in COSYdata has an entry for *conjugaison*
   or *πτώση*, and none should: an A1 word list that offers *υποτακτική* is not an A1 word list. They are
@@ -42,7 +53,7 @@ and *πολιτισμός* are not entries. No matching rule finds a word that w
 
 ## general-it-a1
 
-- **inflected**: anni → anno; anni → anno; libri → libro; case → casa; amica → amico; occhi → occhio
+- **inflected**: amica → amico; questa → questo; quella → quello; questi → questo; quelli → quello; così → cosa
 - **metalanguage**: sillaba
 - **content**: mi chiamo; sono; ho; italiano; che cosa; suono
 
@@ -59,7 +70,7 @@ and *πολιτισμός* are not entries. No matching rule finds a word that w
 
 ## general-el-a1
 
-- **inflected**: φίλοι → φίλος; βιβλία → βιβλίο; παιδιά → παιδί; υπάρχει → υπάρχω; υπάρχουν → υπάρχω; άνθρωποι → άνθρωπος
+- **inflected**: υπάρχει → υπάρχω; υπάρχουν → υπάρχω; μπορείς → μπορώ
 - **metalanguage**: φωνήεν; σύμφωνο; τόνος; συλλαβή; υποκείμενο; ρήμα
 - **content**: δίψηφο; είσαι; είναι; είμαστε; είστε; έχεις
 

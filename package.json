@@ -34,7 +34,8 @@
     "audit:programme": "python3 scripts/audit-target-programme.py --write",
     "audit:themes": "python3 scripts/audit-themes.py --write",
     "audit:recut": "python3 scripts/propose-recut.py --write",
-    "audit:vocab-links": "python3 scripts/audit-vocab-links.py --write"
+    "audit:vocab-links": "python3 scripts/audit-vocab-links.py --write",
+    "forms:build": "python3 scripts/build-form-lemmas.py --cosydata \"${COSYDATA:-/workspace/COSYdata}\" --write"
   },
   "devDependencies": {
     "jsdom": "^29.1.1"
