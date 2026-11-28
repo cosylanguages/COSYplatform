@@ -311,6 +311,16 @@ uncountable noun may not carry `plural_form`, `aspect` is `imperfective|perfecti
 Writing into an existing theme file is cheaper than inventing one: the pair is already valid, and the file's
 `domain` convention comes along for free.
 
+The conjugation registry now carries three forms per verb, not one: `present` from `info.conjugation`, `past` and
+`imperative` from `info.past` / `info.imperative`, declared per language in `shared/top10-verbs.json`. The builder
+walks a `FORMS` table, so a language may carry any subset. Greek declares 17 extra tables (nine past, eight
+imperatives) and went 72 -> 74 % resolved, 85 -> 88 % of linkable, gaps 63 -> 50 with no platform code change --
+`scripts/build-form-lemmas.py` already read every table the registry offers. That is the pattern to reach for:
+extend the registry, re-run the form build, and the matcher follows.
+
+Remaining Greek A1 gaps are metalanguage (`κτήση`, `υπερθετικός`, `μόριο`) and combinations (`δικός μου`,
+`μου αρέσουν`, `ποιος από`), plus *έλα*, whose verb *έρχομαι* is not in the top-40 concepts.
+
 An earlier version of this audit matched on stems and called *tema* a form of *tempo* and *μόλις* a form of
 *μολύβι*. It now strips a known ending, tries the lemma endings, and accepts only an exact dictionary headword.
 
