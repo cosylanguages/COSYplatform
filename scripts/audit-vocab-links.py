@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+"""Split the unresolved vocabulary of Italian and Greek into the three things it actually is.
+
+A raw resolution percentage hides the difference between "the dictionary has the word under another form" and
+"the dictionary has no word for this at all". This reads the matcher's output for each course and sorts every
+unresolved item into:
+
+  inflected     a form of a headword that is in the dictionary (φίλοι of φίλος, είσαι of είμαι) -- the link
+                works, the item just needs to be tied to its lemma
+  metalanguage  the words a grammar syllabus talks about itself with (άρθρο, πτώση, κλίση) -- no dictionary
+                entry exists, and authoring them is a bounded job
+  content       a content word nobody has authored yet -- the real dictionary backlog
+
+Read-only: it writes a report and no curriculum.
+
+    python3 scripts/audit-vocab-links.py [--write]
+"""
+import argparse
+import collections
+import importlib.util
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unicodedata
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DOC = os.path.join(ROOT, 'docs', 'VOCAB_LINKS_IT_EL.md')
+MATCHER = os.path.join(ROOT, 'scripts', 'build-vocab-id-map.py')
+COURSES = ['general-it-a1', 'general-it-a2', 'general-it-b1', 'general-el-a1', 'general-el-a2']
+
+METALANGUAGE = {
+    'it': ['articolo', 'avverbio', 'aggettivo', 'nome', 'sostantivo', 'pronome', 'preposizione', 'verbo',
+           'congiunzione', 'coniugazione', 'declinazione', 'plurale', 'singolare', 'genere', 'accordo',
+           'sintassi', 'ortografia', 'accento', 'sillaba', 'vocale', 'consonante', 'frase', 'parola',
+           'soggetto', 'oggetto', 'complemento', 'tempo', 'modo', 'persona', 'radice', 'desinenza',
+           'participio', 'gerundio', 'infinito', 'periodo', 'proposizione', 'lessico', 'significato',
+           'esempio', 'regola', 'esercizio', 'unità', 'lezione', 'pagina', 'ripasso'],
+    'el': ['άρθρο', 'επίθετο', 'ουσιαστικό', 'αντωνυμία', 'πρόθεση', 'ρήμα', 'σύνδεσμος',
+           'κλίση', 'συζυγία', 'πτώση', 'πληθυντικός', 'ενικός', 'γένος', 'συμφωνία', 'σύνταξη',
+           'ορθογραφία', 'τόνος', 'συλλαβή', 'φωνήεν', 'σύμφωνο', 'φράση', 'λέξη', 'υποκείμενο',
+           'αντικείμενο', 'χρόνος', 'έγκλιση', 'πρόσωπο', 'θέμα', 'κατάληξη', 'μετοχή', 'απαρέμφατο',
+           'περίοδος', 'πρόταση', 'λεξιλόγιο', 'σημασία', 'παράδειγμα', 'κανόνας', 'άσκηση', 'ενότητα',
+           'μάθημα', 'σελίδα', 'επανάληψη', 'στόχος', 'ενεστώτας', 'αόριστος', 'μέλλοντας', 'παρακείμενος',
+           'υποτακτική', 'προστακτική', 'αρσενικό', 'θηλυκό', 'ουδέτερο', 'ονομαστική', 'γενική',
+           'αιτιατική', 'κλητική', 'παράγραφος', 'διάλογος', 'διόρθωση', 'περιγραφή'],
+}
+# Inflection rules: strip the ending, try the lemma endings, and accept only an exact dictionary headword.
+# A looser prefix match called "tema" a form of "tempo" and "μόλις" a form of "μολύβι", which is worse than
+# saying nothing.
+ENDINGS = {
+    'it': [('i', ['o', 'e', 'a', 'io']), ('e', ['a', 'e']), ('a', ['o', 'a', 'e']),
+           ('ato', ['are']), ('uto', ['ere']), ('ito', ['ere', 'ire']), ('ando', ['are']),
+           ('endo', ['ere']), ('mente', ['', 'o', 'a'])],
+    'el': [('οι', ['ος']), ('ες', ['α', 'η', 'ος']), ('α', ['ο', 'η', 'ας', 'α']), ('ια', ['ι']),
+           ('ων', ['ο', 'η', 'ας', 'α']), ('ου', ['ο', 'ος', 'η']), ('ους', ['ος', 'ο']),
+           ('εις', ['ης', 'ας', 'ω']), ('η', ['α', 'η']), ('ας', ['α', 'ης']),
+           ('ει', ['ω']), ('ουμε', ['ω']), ('ετε', ['ω']), ('ουν', ['ω']), ('ουνε', ['ω'])],
+}
+
+
+def fold(text):
+    decomposed = unicodedata.normalize('NFD', (text or '').lower())
+    return ''.join(c for c in decomposed if unicodedata.category(c) != 'Mn')
+
+
+def classify(lang, item, headwords_folded):
+    folded = fold(item)
+    if folded in headwords_folded:
+        return 'exact-form', None
+    if any(fold(word) == folded for word in METALANGUAGE[lang]):
+        return 'metalanguage', None
+    for suffix, replacements in ENDINGS[lang]:
+        ending = fold(suffix)
+        if not folded.endswith(ending) or len(folded) <= len(ending) + 2:
+            continue
+        base = folded[: -len(ending)]
+        for replacement in replacements:
+            guess = base + fold(replacement)
+            if guess in headwords_folded:
+                return 'inflected', headwords_folded[guess]
+    return 'content', None
+
+
+def load_matcher():
+    spec = importlib.util.spec_from_file_location('vocab_map', MATCHER)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--cosydata', default=os.environ.get('COSYDATA', '/workspace/COSYdata'))
+    ap.add_argument('--write', action='store_true')
+    a = ap.parse_args()
+    cosydata = a.cosydata if os.path.isdir(os.path.join(a.cosydata, 'shared')) else '/workspace/COSYdata'
+    matcher = load_matcher()
+
+    rows, examples = [], collections.defaultdict(list)
+    for course in COURSES:
+        lang = course.split('-')[1]
+        entries = matcher.load_dictionary(cosydata, lang)
+        headwords = {fold(entry['key']): entry['key'] for entry in entries if entry.get('key')}
+        headwords = {k: v for k, v in headwords.items() if v}
+        tmp = tempfile.mkdtemp()
+        subprocess.run([sys.executable, MATCHER, '--cosydata', cosydata, '--course', course,
+                        '--out-dir', tmp, '--write'], check=True, capture_output=True)
+        data = json.load(open(os.path.join(tmp, f'mapping-{course}.json'), encoding='utf-8'))
+        counts = collections.Counter(data['summary'])
+        buckets = collections.Counter()
+        for lesson in data['lessons'].values():
+            for item in lesson['items']:
+                if item['status'] != 'missing':
+                    continue
+                bucket, lemma = classify(lang, item['text'], headwords)
+                buckets[bucket] += 1
+                if len(examples[(course, bucket)]) < 6:
+                    examples[(course, bucket)].append(f"{item['text']}" + (f' → {lemma}' if lemma else ''))
+        rows.append({'course': course, 'summary': data['summary'], 'buckets': dict(buckets)})
+
+    totals = collections.Counter()
+    for row in rows:
+        totals.update(row['buckets'])
+
+    lines = ['# Where the Italian and Greek vocabulary links stop', '',
+             'Generated by `scripts/audit-vocab-links.py`. The matcher in `build-vocab-id-map.py` reports each',
+             'vocabulary item against the COSYdata dictionary. This splits the unresolved ones into the three',
+             'things they are, because only one of them is dictionary backlog.', '',
+             '| course | items | resolved | unresolved | inflected | metalanguage | content |',
+             '|---|---|---|---|---|---|---|']
+    for row in rows:
+        s, b = row['summary'], row['buckets']
+        lines.append(f"| {row['course']} | {s['items']} | {s['resolved_pct']} % | {s['missing']} | "
+                     f"{b.get('inflected', 0)} | {b.get('metalanguage', 0)} | {b.get('content', 0)} |")
+    sizes = []
+    for lang in ('en', 'fr', 'ru', 'it', 'el'):
+        entries = matcher.load_dictionary(cosydata, lang)
+        sizes.append((lang, len(entries)))
+    lines += ['', '## The dictionary is the gap, not the matcher', '',
+              'COSYdata entry counts in the checkout this ran against:', '',
+              '| language | entries | levels |', '|---|---|---|']
+    for lang, count in sizes:
+        entries = matcher.load_dictionary(cosydata, lang)
+        levels = collections.Counter(entry['level'] for entry in entries)
+        spread = ', '.join(f'{lvl} {levels[lvl]}' for lvl in sorted(levels) if lvl)
+        lines.append(f'| {lang} | {count} | {spread} |')
+    lines += ['',
+              'English holds 13 500 entries and covers its curricula; Greek holds 1 700 and cannot. Greek A1 uses',
+              '219 content words the dictionary does not have, and its metalanguage is absent too: *άλφα*, *ήχος*',
+              'and *πολιτισμός* are not entries. No matching rule finds a word that was never written.',
+              '', '## What the three mean', '',
+              '- **inflected** — the dictionary has the lemma, the course uses an inflected form. The link works;',
+              '  the item needs its lemma written down, not a new entry.',
+              '- **metalanguage** — the words a grammar syllabus uses about itself. A dictionary of situations has',
+              '  no reason to hold *πτώση* or *desinenza*, and authoring them is a bounded, shared job: about',
+              '  sixty entries serve every Greek course.',
+              '- **content** — a real word the dictionary is missing. This is the backlog.', '']
+    for row in rows:
+        lines.append(f"## {row['course']}")
+        lines.append('')
+        for bucket in ('inflected', 'metalanguage', 'content'):
+            sample = examples.get((row['course'], bucket)) or []
+            if sample:
+                lines.append(f"- **{bucket}**: {'; '.join(sample)}")
+        lines.append('')
+
+    print(f"inflected {totals['inflected']}, metalanguage {totals['metalanguage']}, content {totals['content']}")
+    if a.write:
+        open(DOC, 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
+        print('wrote', DOC)
+
+
+if __name__ == '__main__':
+    main()

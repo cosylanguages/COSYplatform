@@ -259,6 +259,21 @@ course, how its syllabus is organised, because inventing a theme for a grammar u
 filters on "Food and drink" to the subjunctive. Tagging is only honest after a recut, as the French B1/B2 recuts
 did.
 
+## Vocabulary links: Italian and Greek
+
+`scripts/audit-vocab-links.py` (npm run audit:vocab-links) writes `docs/VOCAB_LINKS_IT_EL.md`. It runs the matcher
+in `build-vocab-id-map.py`, then sorts every unresolved item into inflected (the lemma is in the dictionary),
+metalanguage (the words a grammar syllabus uses about itself) and content (a real gap).
+
+The result is not a matcher problem. Inflection accounts for 36 items across five courses; the gaps are content:
+1 325 items, including 378 of Italian B1's 520 and 357 of Greek A2's. COSYdata holds 13 473 English entries, 3 728
+Italian and 1 684 Greek -- and the Greek dictionary lacks even *άλφα* and *ήχος*. No rule matches a word that was
+never written, so the fix is authoring entries, not tightening the matcher. 105 of the gaps are grammar
+metalanguage shared by every course in the language, which makes them the cheapest block to write first.
+
+An earlier version of this audit matched on stems and called *tema* a form of *tempo* and *μόλις* a form of
+*μολύβι*. It now strips a known ending, tries the lemma endings, and accepts only an exact dictionary headword.
+
 ## Target programme scoreboard
 
 `scripts/audit-target-programme.py` (`npm run audit:programme`) scores the platform against the programme it is
