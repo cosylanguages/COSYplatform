@@ -295,6 +295,14 @@ under the other spelling (`άνδρας` in `vocabulary/el/a0_a1/family.json`, s
 they sit in the quality baseline rather than carrying false IPA. Writing entries changes resolution only: the
 course vocabulary count stays at 520 items per level, so the percentages move while the basis does not.
 
+A third Greek batch (COSYdata 38cc50) added the quantifiers, `δικός`, `κατάληξη`, `χρόνος`' neighbourhood and
+the feminine/neuter forms of `εύκολος`/`δύσκολος`: Greek A1 is now 72 % resolved and 85 % of linkable, 63
+content gaps, after 40 % at the start. COSYdata schema traps, each one a wasted validation cycle: `theme` and
+`sub_theme` must be a pair listed in `schemas/themes.json` (not invented sub-themes such as `grammar/quantifiers`);
+`plural_form` is rejected on a determiner, which keeps its plural in `related_forms`; an entry needs `antonyms`
+unless it carries `status: needs_review` or `no_antonym`; and the `a0_a1` shelf is easy to miss -- `χρόνος`
+lived there with the regular plural `χρόνοι`, so the course form `χρόνια` belongs in `related_forms`.
+
 An earlier version of this audit matched on stems and called *tema* a form of *tempo* and *μόλις* a form of
 *μολύβι*. It now strips a known ending, tries the lemma endings, and accepts only an exact dictionary headword.
 
