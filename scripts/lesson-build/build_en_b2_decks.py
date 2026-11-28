@@ -7,6 +7,11 @@ templated.
     python3 scripts/lesson-build/build_en_b2_decks.py [--level b1] [--write]
 
 Without --write it prints a summary and the first deck it would emit.
+
+A course can be built beside the published one instead of over it, which is how a written syllabus
+that never shipped becomes a reviewable deck set without touching the course learners are using:
+
+    --course-id general-en-a2-curriculum --folder general-english-a2-curriculum --id-prefix en-a2c
 """
 import argparse
 import json
@@ -324,9 +329,14 @@ def lessons_of(track='general'):
     return flat
 
 
-def main(write=False, track='general'):
+def main(write=False, track='general', overrides=None):
     cfg = cfg_for(track, LEVEL)
+    cfg.update({k: v for k, v in (overrides or {}).items() if v})
     flat = lessons_of(track)
+    without_ids = [l['title'] for _, l, _ in flat if not l.get('grammarIds')]
+    flat = [t for t in flat if t[1].get('grammarIds')]
+    if without_ids:
+        print(f"skipped {len(without_ids)} lessons with no grammar ids: {'; '.join(without_ids[:5])}")
     folder = os.path.join(REPO, 'lessons', cfg['folder'])
     os.makedirs(folder, exist_ok=True)
     unit_vocab = {}
@@ -377,6 +387,11 @@ if __name__ == '__main__':
     ap.add_argument('--write', action='store_true')
     ap.add_argument('--level', default=LEVEL, choices=sorted(PREVIOUS_BY_LEVEL))
     ap.add_argument('--track', default='general', choices=TRACKS)
+    ap.add_argument('--course-id', help='build beside the published course, e.g. general-en-a2-curriculum')
+    ap.add_argument('--folder', help='deck folder under lessons/, e.g. general-english-a2-curriculum')
+    ap.add_argument('--id-prefix', help='deck id prefix, e.g. en-a2c, to keep ids unique across folders')
+    ap.add_argument('--code-prefix', help='lesson code prefix printed on slide 1')
+    ap.add_argument('--title', help='course title')
     a = ap.parse_args()
     if a.level != LEVEL:
         LEVEL = a.level
@@ -384,4 +399,10 @@ if __name__ == '__main__':
         TRACK_TITLE = f'General English {LEVEL.upper()}'
         FOLDER = f'general-english-{LEVEL}'
         PREVIOUS = PREVIOUS_BY_LEVEL[LEVEL]
-    main(write=a.write, track=a.track)
+    main(write=a.write, track=a.track, overrides={
+        'course_id': a.course_id,
+        'folder': a.folder,
+        'id_prefix': a.id_prefix,
+        'code_prefix': a.code_prefix,
+        'title': a.title,
+    })

@@ -208,6 +208,21 @@ is created by copying a boilerplate page first. It also rewrites the `<main>` id
 Every lesson needs two grammar links, or slide 5 loses its `grammar-focus` element. Units 10 to 12
 of the French B1 curriculum shipped with `grammarIds: null`; they were filled in by hand.
 
+## English A2 curriculum edition
+
+The 141-lesson English A2 curriculum was written but never built: the published A2 course is a 93-lesson
+coursebook with different titles. Building the curriculum over the published folder would have overwritten a
+course learners are on, so `build_en_b2_decks.py` grew four output overrides and the syllabus was built beside
+it: `--course-id general-en-a2-curriculum --folder general-english-a2-curriculum --id-prefix en-a2c`.
+
+Result: 136 decks in `lessons/general-english-a2-curriculum/`, a roadmap, and a manifest entry with
+`status: not_yet_available` so nothing changes on the site until someone switches it on. Five lessons are
+skipped because they carry no grammar ids and are vocabulary-led rather than grammar-led: Chat Language, Sms
+English, Office Slang, Common Food Idioms, Animal Idioms. They need a vocabulary frame before they can ship.
+
+Flipping the course visible is a one-line change to the manifest plus a `data/course-plan.json` entry; the
+scoreboard keeps reporting the coursebook as A2 until that happens.
+
 ## Target programme scoreboard
 
 `scripts/audit-target-programme.py` (`npm run audit:programme`) scores the platform against the programme it is
