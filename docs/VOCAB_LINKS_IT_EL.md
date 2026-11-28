@@ -11,6 +11,7 @@ things they are, because only one of them is dictionary backlog.
 | general-it-b1 | 520 | 68 % | 520 | 68 % | 6 | 0 | 160 |
 | general-el-a1 | 520 | 77 % | 437 | 91 % | 2 | 83 | 37 |
 | general-el-a2 | 520 | 46 % | 507 | 47 % | 0 | 13 | 270 |
+| general-ru-a1 | 868 | 83 % | 866 | 83 % | 6 | 2 | 138 |
 
 ## The dictionary is the gap, not the matcher
 
@@ -20,7 +21,7 @@ COSYdata entry counts in the checkout this ran against:
 |---|---|---|
 | en | 13605 | A0 476, A1 1264, A2 3171, B1 3102, B2 2515, C1 1914, C2 1163 |
 | fr | 3843 | A0 1061, A1 611, A2 984, B1 410, B2 285, C1 191, C2 301 |
-| ru | 3152 | A0 212, A1 570, A2 1286, B1 323, B2 281, C1 190, C2 290 |
+| ru | 3248 | A0 212, A1 666, A2 1286, B1 323, B2 281, C1 190, C2 290 |
 | it | 3926 | A0 275, A1 1003, A2 977, B1 959, B2 230, C1 186, C2 296 |
 | el | 1838 | A0 154, A1 969, A2 321, B1 137, B2 89, C1 27, C2 141 |
 
@@ -79,4 +80,10 @@ declared plurals in COSYdata.
 
 - **metalanguage**: στόχος; πρόταση; κανόνας; στόχος; στόχος; αόριστος
 - **content**: ξαφνικά; ήρθα; έκανα; πήρα; έμαθα; κατάλαβα
+
+## general-ru-a1
+
+- **inflected**: родители → родитель; волосы → волос; глаза → глаз; ванная → ванна; лекарства → лекарство; гости → гость
+- **metalanguage**: урок; значение
+- **content**: уголь; нет; гласная; согласная; точка; лет
 
