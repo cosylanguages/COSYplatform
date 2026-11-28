@@ -99,9 +99,19 @@ phrase and no id — `wire_en_c1.py` fixes them, mostly literally. C2 had no ids
 instead of a section, which is why the first C1 build had 55 empty reading blocks while B1/B2 never did. The
 builder also falls back to examples when a page has no readable table, and to the checklist for an index page
 such as `confusing-grammar-guide`.
-Open on the English side: vocabulary case is mixed (194/1203 B2 items capitalised, some are proper nouns, so a
-blanket lowercase pass would damage *Shakespearean*); A2 leaves 81 of its 141 curriculum lessons unscheduled;
-exam, professional, relocation, travelling and spoken C2 are still hidden and unbuilt.
+English tracks are published too: exam B1-C2 (100 decks), professional B1-C2 (112), travelling A1-B1 (60) and
+spoken C2 (30) — 309 decks, `docs/ENGLISH_TRACKS_BUILD.md`, 87/169 courses. What blocked them was the ids: 300
+lessons carried a `grammar` phrase list and no `grammarIds`, and the phrases are not the shelf's words
+(`Cardinal and ordinal numbers / dates` matched *Would Rather and Would Sooner*), so
+`scripts/grammar-ids/en_track_concepts.py` is a 97-entry ordered concept table, not a matcher, with a nearest-level
+fallback. 356 of 617 phrases resolve; the rest describe an exam skill and land on the level's grammar map
+(`b1/confusing-grammar-guide`, `b2/master-review-and-examination`). `build_en_b2_decks.py` now takes `--track`
+and rebuilding general C2 through it is byte-identical.
+`scripts/content/normalize_en_vocabulary.py` lowercases 1712 items in the built tracks (exam/professional/travelling
+list every word capitalised); English capitalises nationalities, days and brands, so its allowlist is 60 words plus
+`Use of English`. Spoken A1-C1 and discussion A2-C1 are published from their own decks and were left alone on
+purpose, so discussion vocabulary is still Title Case (`Synaptic Plasticity`) and needs a deck-and-curriculum pass.
+Relocation (7 lessons over 4 courses) is built but stays hidden rather than adding four near-empty entries.
 
 French is published in all five tracks: general (467 decks), exam (100), professional (96), spoken (180) and
 travelling (60) — 903 decks, `docs/FRENCH_TRACKS_BUILD.md`, 75/169 courses. `build_fr_c1_c2_decks.py` now takes
