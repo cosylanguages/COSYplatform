@@ -69,6 +69,7 @@ window.CosyAuth.FULL_MANIFEST = [
   {"id":"general-en-a1","title":"General English A1","track":"General","lang":"en","level":"a1"},
   {"id":"vocabulary-en-a1","title":"Vocabulary Practice A1 - Elementary","track":"General","lang":"en","level":"a1","status":"not_yet_available"},
   {"id":"general-en-a2","title":"General English A2","track":"General","lang":"en","level":"a2"},
+  {"id":"general-en-a2-curriculum","title":"General English A2 — Curriculum Edition","track":"General","lang":"en","level":"a2","status":"not_yet_available"},
   {"id":"phrasal-verbs-en-a2","title":"Phrasal Verbs A2 - Pre-Intermediate","track":"General","lang":"en","level":"a2","status":"not_yet_available"},
   {"id":"vocabulary-en-a2","title":"Vocabulary Practice A2 - Pre-Intermediate","track":"General","lang":"en","level":"a2","status":"not_yet_available"},
   {"id":"general-en-b1","title":"General English B1","track":"General","lang":"en","level":"b1"},
