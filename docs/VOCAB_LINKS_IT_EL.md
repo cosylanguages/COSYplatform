@@ -9,8 +9,8 @@ things they are, because only one of them is dictionary backlog.
 | general-it-a1 | 520 | 70 % | 519 | 70 % | 17 | 1 | 137 |
 | general-it-a2 | 520 | 53 % | 516 | 54 % | 4 | 4 | 234 |
 | general-it-b1 | 520 | 26 % | 520 | 26 % | 7 | 0 | 378 |
-| general-el-a1 | 520 | 40 % | 433 | 48 % | 7 | 87 | 219 |
-| general-el-a2 | 520 | 29 % | 507 | 29 % | 1 | 13 | 357 |
+| general-el-a1 | 520 | 43 % | 433 | 52 % | 8 | 87 | 201 |
+| general-el-a2 | 520 | 30 % | 507 | 31 % | 1 | 13 | 351 |
 
 ## The dictionary is the gap, not the matcher
 
@@ -22,7 +22,7 @@ COSYdata entry counts in the checkout this ran against:
 | fr | 3844 | A0 1062, A1 611, A2 984, B1 410, B2 285, C1 191, C2 301 |
 | ru | 3152 | A0 212, A1 570, A2 1286, B1 323, B2 281, C1 190, C2 290 |
 | it | 3728 | A0 275, A1 1005, A2 942, B1 794, B2 230, C1 186, C2 296 |
-| el | 1684 | A0 154, A1 815, A2 321, B1 137, B2 89, C1 27, C2 141 |
+| el | 1718 | A0 154, A1 849, A2 321, B1 137, B2 89, C1 27, C2 141 |
 
 English holds 13 500 entries and covers its curricula; Greek holds 1 700 and cannot. Greek A1 uses
 219 content words the dictionary does not have, and its metalanguage is absent too: *άλφα*, *ήχος*
@@ -59,9 +59,9 @@ and *πολιτισμός* are not entries. No matching rule finds a word that w
 
 ## general-el-a1
 
-- **inflected**: φίλοι → φίλος; βιβλία → βιβλίο; παιδιά → παιδί; υπάρχει → υπάρχω; υπάρχουν → υπάρχω; μπορείς → μπορώ
+- **inflected**: φίλοι → φίλος; βιβλία → βιβλίο; παιδιά → παιδί; υπάρχει → υπάρχω; υπάρχουν → υπάρχω; άνθρωποι → άνθρωπος
 - **metalanguage**: φωνήεν; σύμφωνο; τόνος; συλλαβή; υποκείμενο; ρήμα
-- **content**: άλφα; βήτα; γάμμα; δέλτα; δίψηφο; ήχος
+- **content**: δίψηφο; είσαι; είναι; είμαστε; είστε; έχεις
 
 ## general-el-a2
 
