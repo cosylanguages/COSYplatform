@@ -6,9 +6,9 @@ things they are, because only one of them is dictionary backlog.
 
 | course | items | resolved | linkable | resolved of linkable | inflected | metalanguage | content |
 |---|---|---|---|---|---|---|---|
-| general-it-a1 | 520 | 75 % | 519 | 75 % | 7 | 1 | 124 |
-| general-it-a2 | 520 | 54 % | 516 | 55 % | 4 | 4 | 230 |
-| general-it-b1 | 520 | 27 % | 520 | 27 % | 6 | 0 | 376 |
+| general-it-a1 | 520 | 77 % | 519 | 77 % | 7 | 1 | 112 |
+| general-it-a2 | 520 | 63 % | 516 | 64 % | 4 | 4 | 184 |
+| general-it-b1 | 520 | 29 % | 520 | 29 % | 6 | 0 | 364 |
 | general-el-a1 | 520 | 72 % | 437 | 85 % | 2 | 83 | 63 |
 | general-el-a2 | 520 | 42 % | 507 | 43 % | 0 | 13 | 289 |
 
@@ -21,7 +21,7 @@ COSYdata entry counts in the checkout this ran against:
 | en | 13605 | A0 476, A1 1264, A2 3171, B1 3102, B2 2515, C1 1914, C2 1163 |
 | fr | 3843 | A0 1061, A1 611, A2 984, B1 410, B2 285, C1 191, C2 301 |
 | ru | 3152 | A0 212, A1 570, A2 1286, B1 323, B2 281, C1 190, C2 290 |
-| it | 3725 | A0 275, A1 1003, A2 941, B1 794, B2 230, C1 186, C2 296 |
+| it | 3761 | A0 275, A1 1003, A2 977, B1 794, B2 230, C1 186, C2 296 |
 | el | 1829 | A0 154, A1 960, A2 321, B1 137, B2 89, C1 27, C2 141 |
 
 English holds 13 605 entries and covers its curricula; Greek holds 1 814 and now covers most of A1.
@@ -62,12 +62,12 @@ declared plurals in COSYdata.
 
 - **inflected**: partito → partire; così → cosa; quanti → quanto; notizia → notizie
 - **metalanguage**: oggetto; oggetto; oggetto; oggetto
-- **content**: l'altro giorno; appena; nascere; arrivata; tornati; usciti
+- **content**: l'altro giorno; arrivata; tornati; usciti; rimasti; nati
 
 ## general-it-b1
 
 - **inflected**: essendo → essere; finito → finire; considerato → considerare; passato → passare; normativa → normativo; consigliato → consigliare
-- **content**: racconto; sfondo; episodio; improvviso; intanto; frattempo
+- **content**: racconto; sfondo; improvviso; frattempo; svolta; ancora non
 
 ## general-el-a1
 
