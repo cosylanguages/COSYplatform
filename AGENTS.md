@@ -277,7 +277,7 @@ grammar manual page that teaches the term, and the report therefore also gives `
 leaves them out of the denominator (Greek A1 52 % instead of 43 %). The rest -- 1 325 content items -- is the
 real dictionary backlog.
 
-The first batch of that backlog is written: 34 Greek A1 entries in COSYdata (`vocabulary/el/a1/{education,general,
+Two batches of that backlog are written: 34 Greek A1 entries in COSYdata (`vocabulary/el/a1/{education,general,
 communication,descriptors,grammar}`, commit 9014162) -- the 24 letters plus ήχος, θέση, νόημα, ρόλος, σειρά,
 άνθρωπος, ομάδα, λέγομαι, έτοιμος, καλά. That moved Greek A1 from 40 % to 43 % resolved and 48 % to 52 % of
 linkable, and cut its content gap from 219 to 201. Two COSYdata rules cost a round trip each: a countable noun at
@@ -285,6 +285,15 @@ A0-A1 must carry `plural_form` and an invariable noun must not, and a transcript
 flagged as pseudo-transcription (Greek letter names take a stress mark anyway: `/ˈmi/`). Any branch that
 regenerates the indexes must be cut from current main -- a branch built on stale indexes conflicts on every
 generated file.
+
+The second batch (COSYdata d0e58df) added 96 more Greek A1 entries -- the particles να θα δεν μην ας and the
+pronoun τίποτα, the connectors, 20 adverbs, the time words, the abstract nouns the units name, the culture
+shelf and the everyday words -- and moved Greek A1 from 43 % to 64 % resolved, 48 % to 77 % of linkable, and
+its content gap from 201 to 92; Greek A2 went from 30 % to 41 %. Two traps: a Greek lemma may already exist
+under the other spelling (`άνδρας` in `vocabulary/el/a0_a1/family.json`, so `άντρας` was a duplicate id), and
+`να` `μην` `ας` are unstressed clitics whose true transcription `/na/` is flagged as pseudo-transcription --
+they sit in the quality baseline rather than carrying false IPA. Writing entries changes resolution only: the
+course vocabulary count stays at 520 items per level, so the percentages move while the basis does not.
 
 An earlier version of this audit matched on stems and called *tema* a form of *tempo* and *μόλις* a form of
 *μολύβι*. It now strips a known ending, tries the lemma endings, and accepts only an exact dictionary headword.
