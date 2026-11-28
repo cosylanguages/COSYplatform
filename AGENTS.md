@@ -318,8 +318,19 @@ imperatives) and went 72 -> 74 % resolved, 85 -> 88 % of linkable, gaps 63 -> 50
 `scripts/build-form-lemmas.py` already read every table the registry offers. That is the pattern to reach for:
 extend the registry, re-run the form build, and the matcher follows.
 
-Remaining Greek A1 gaps are metalanguage (`κτήση`, `υπερθετικός`, `μόριο`) and combinations (`δικός μου`,
-`μου αρέσουν`, `ποιος από`), plus *έλα*, whose verb *έρχομαι* is not in the top-40 concepts.
+A fifth round (COSYdata 32 997 entries) added the comparison words (`πιο`, `τόσο`, `όσο`, `καλύτερος`,
+`χειρότερος`), `εκείνος` with its forms, `αρχαίος`/`σύγχρονος` and `απαγορεύω`: Greek A1 is 76 % resolved, 90 %
+of linkable, 41 content gaps, against 40 % and 219 gaps at the start.
+
+Two Greek tables carry a compound infinitive -- `κοιτάζω / βλέπω` and `μιλάω / λέω` -- because the shared concept
+merges two English verbs into one table. Both parts are separate headwords and the aorist in that table (`είδα`,
+`είπα`) belongs to the second verb only, so recording it against both would be wrong; the registry holds one table
+per language per concept, so the pair cannot be split without a data-model change. Those four items stay
+unresolved on purpose.
+
+Remaining Greek A1 gaps are metalanguage (`κτήση`, `υπερθετικός`, `μόριο`, `μετρήσιμο`) and combinations
+(`δικός μου`, `μου αρέσουν`, `ποιος από`, `θέλω να`), the article and pronoun forms (`τον`, `την`, `σας`, `τους`),
+and `έλα`, whose verb `έρχομαι` is not in the top-40 concepts.
 
 An earlier version of this audit matched on stems and called *tema* a form of *tempo* and *μόλις* a form of
 *μολύβι*. It now strips a known ending, tries the lemma endings, and accepts only an exact dictionary headword.
