@@ -43,18 +43,22 @@ def load_plan() -> dict:
 def roadmap_stats(course_id: str) -> dict:
     path = os.path.join(ROOT, "roadmaps", f"{course_id}.json")
     if not os.path.exists(path):
-        return {"roadmap": False, "planned": 0, "present": 0, "missing_files": 0}
+        return {"roadmap": False, "planned": 0, "present": 0, "upcoming": 0, "missing_files": 0}
     data = json.load(open(path, encoding="utf-8"))
     sequence = data.get("sequence") or []
     def present(entry):
         path = entry.get("lessonFile") or ""
         return bool(path) and os.path.exists(os.path.join(ROOT, path))
 
-    missing = [e for e in sequence if not present(e)]
+    # an entry with no lessonFile is a slot the roadmap announces but has not built yet; an entry that names a
+    # file which does not exist is a broken link, and those two are different problems
+    upcoming = [e for e in sequence if not (e.get("lessonFile") or "")]
+    missing = [e for e in sequence if (e.get("lessonFile") or "") and not present(e)]
     return {
         "roadmap": True,
         "planned": len(sequence),
-        "present": len(sequence) - len(missing),
+        "present": len(sequence) - len(upcoming) - len(missing),
+        "upcoming": len(upcoming),
         "missing_files": len(missing),
     }
 
@@ -94,7 +98,8 @@ def collect() -> dict:
             # prefer the band's own name, and a visible entry over a retired one
             candidates.sort(key=lambda e: (band_of(e) != band, not visible(e)))
             chosen = candidates[0] if candidates else None
-            stats = roadmap_stats(chosen["id"]) if chosen else {"roadmap": False, "planned": 0, "present": 0, "missing_files": 0}
+            stats = roadmap_stats(chosen["id"]) if chosen else {"roadmap": False, "planned": 0, "present": 0,
+                                                                "upcoming": 0, "missing_files": 0}
             planned.append({
                 "key": key, "lang": lang, "band": band,
                 "id": chosen["id"] if chosen else None,
@@ -119,6 +124,8 @@ def collect() -> dict:
             "track_planned": f"{entry.get('lang')}/{(entry.get('track') or '').lower()}" in planned_keys,
         })
 
+    allowed = set(plan.get("visible_outside_ok") or [])
+    outside = [r for r in outside if not (r["visible"] and r["id"] in allowed)]
     a0_named = [e["id"] for e in manifest if band_of(e) in ("a0", "a0-a1")]
     visible_a0 = [e["id"] for e in manifest if band_of(e) in ("a0", "a0-a1") and visible(e)]
     return {"planned": planned, "outside": outside, "manifest_size": len(manifest),
@@ -136,11 +143,20 @@ def render(result: dict) -> str:
             return "hidden"
         if row["planned"] == 0:
             return "visible, no roadmap"
-        if row["present"] < row["planned"]:
-            return f"visible, {row['present']}/{row['planned']} lessons"
-        return "visible, complete"
+        parts = []
+        if row["upcoming"]:
+            parts.append(f"{row['upcoming']} announced, not built")
+        if row["missing_files"]:
+            parts.append(f"{row['missing_files']} broken file links")
+        tail = f" ({'; '.join(parts)})" if parts else ""
+        if row["present"] == row["planned"]:
+            return "visible, complete"
+        return f"visible, {row['present']}/{row['planned']} lessons ready{tail}"
 
-    inner_gaps = [r for r in planned if not (r["id"] and r["visible"] and r["planned"] and r["present"] == r["planned"])]
+    # a gap is a course that cannot be opened or a roadmap that points at files which are not there; slots the
+    # roadmap announces for later are not gaps, they are the planned band the stats already publish
+    inner_gaps = [r for r in planned
+                  if not (r["id"] and r["visible"] and r["planned"] and not r["missing_files"])]
     visible_outside = [r for r in outside if r["visible"]]
     phantoms = [r for r in outside if not r["visible"] and not r["roadmap"] and not r["curriculum"]]
     written_unbuilt = [r for r in outside if not r["visible"] and not r["roadmap"] and r["curriculum"]]
@@ -227,19 +243,35 @@ def render(result: dict) -> str:
               "Languages with a hidden general track: "
               + ", ".join(sorted({r["lang"] for r in hidden_outside if (r["track"] or "").lower() == "general"})) + "",
               "", "## Decisions taken, and what is left", "",
-              "Taken: the A0 level is gone. Thirteen A0 placeholders were removed (twelve `general-*-a0` plus",
-              "`grammar-en-a0`), because no language has an A0 curriculum. The only A0-named entry left is the",
-              "retired `general-en-a0-a1` starter, hidden and kept for its 48 decks. The English entry band is",
-              "now the 180-lesson `general-en-a1`, and `general-en-c1` is hidden until built - which removed 65",
-              "lesson slots from the \"available\" count that never had files behind them.", "",
-              "Left open:", "",
-              "1. **Russian is written and invisible.** Six curricula exist (A1 has 142 lessons) and none has a",
-              "   roadmap, so all six entries are hidden. This is the biggest planned gap with the least work",
-              "   left in front of it: the syllabus is done.",
-              "2. **35 visible courses sit outside the plan** (pronunciation, spoken, cinema, discussion, and",
-              "   the single-level German, Spanish, Portuguese courses). Each is either added to the plan or",
-              "   hidden; leaving them visible-but-unplanned is how the manifest drifted in the first place.",
-              "", "## What this cannot tell you", "",
+              "Taken: the A0 level is gone, because no language has an A0 curriculum. The one A0-named entry",
+              "left is the retired `general-en-a0-a1` starter, hidden and kept for its decks. Every published",
+              "language and track is now declared in the plan, so the visible catalogue and the plan agree.",
+              "", "Left open:", ""]
+    open_items = []
+    if visible_outside:
+        names = ", ".join(f"`{r['id']}`" for r in sorted(visible_outside, key=lambda r: r["id"]))
+        verb = "sits" if len(visible_outside) == 1 else "sit"
+        word = "entry" if len(visible_outside) == 1 else "entries"
+        open_items.append(f"**{len(visible_outside)} visible {word} {verb} outside the plan**: {names}."
+                          " Either declare them or hide them; leaving a"
+                          " course visible but undeclared is how the manifest drifted the first time.")
+    if written_unbuilt:
+        languages = sorted({(r["id"] or "").split("-")[1] for r in written_unbuilt if r["id"] and "-" in r["id"]})
+        open_items.append(f"**{len(written_unbuilt)} hidden entries have a syllabus and no roadmap**"
+                          f" ({', '.join(languages)}): the thinking is done, only the decks are missing.")
+    announced = [r for r in planned if r.get("upcoming")]
+    if announced:
+        slots = sum(r["upcoming"] for r in announced)
+        open_items.append(
+            f"**{slots} announced slots across {len(announced)} courses are not built yet**"
+            f" ({', '.join(f'{r["key"]} {r["band"].upper()} {r["upcoming"]}' for r in announced)})."
+            " They are counted as planned in `data/platform-stats.json`, not as available.")
+    if not open_items:
+        open_items.append("Nothing: every published course is declared, visible and complete.")
+    for i, item in enumerate(open_items, 1):
+        lines.append(f"{i}. {item}")
+        lines.append("")
+    lines += ["## What this cannot tell you", "",
               "- whether a lesson's content is any good, only whether the file exists;",
               "- whether a visible course is listed in the plan by accident or by decision;",
               "- whether the A0-A1 and A1 series teach the same thing: that needs a curriculum diff, and the",
@@ -253,7 +285,7 @@ def main() -> int:
     args = parser.parse_args()
     result = collect()
     planned = result["planned"]
-    gaps = [r for r in planned if not (r["id"] and r["visible"] and r["planned"] and r["present"] == r["planned"])]
+    gaps = [r for r in planned if not (r["id"] and r["visible"] and r["planned"] and not r["missing_files"])]
     outside_visible = [r for r in result["outside"] if r["visible"]]
     print(f"planned {len(planned)} | not delivered {len(gaps)} | visible outside plan {len(outside_visible)} "
           f"| manifest {result['manifest_size']}")

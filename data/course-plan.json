@@ -2,13 +2,149 @@
   "note": "The declared course plan. The platform has no standalone A0 level: the entry band is a single A1 course that covers A0 and A1 descriptors. Where a manifest entry is named a0-a1 it is the same band as a1, and only one of the two should be visible per language.",
   "entry_band": {
     "name": "a1",
-    "covers": ["a0", "a1"]
+    "covers": [
+      "a0",
+      "a1"
+    ]
   },
   "courses": {
-    "en/general": ["a1", "a2", "b1", "b2", "c1", "c2"],
-    "fr/general": ["a1", "a2", "b1", "b2", "c1", "c2"],
-    "ru/general": ["a1", "a2", "b1", "b2", "c1", "c2"],
-    "it/general": ["a1", "a2", "b1"],
-    "el/general": ["a1", "a2"]
-  }
+    "en/general": [
+      "a1",
+      "a2",
+      "b1",
+      "b2",
+      "c1",
+      "c2"
+    ],
+    "fr/general": [
+      "a1",
+      "a2",
+      "b1",
+      "b2",
+      "c1",
+      "c2"
+    ],
+    "ru/general": [
+      "a1",
+      "a2",
+      "b1",
+      "b2",
+      "c1",
+      "c2"
+    ],
+    "it/general": [
+      "a1",
+      "a2",
+      "b1"
+    ],
+    "el/general": [
+      "a1",
+      "a2"
+    ],
+    "de/general": [
+      "a1"
+    ],
+    "en/cinema": [
+      "b1"
+    ],
+    "en/discussion": [
+      "a2",
+      "b1",
+      "b2",
+      "c1"
+    ],
+    "en/exam": [
+      "b1",
+      "b2",
+      "c1",
+      "c2"
+    ],
+    "en/professional": [
+      "b1",
+      "b2",
+      "c1",
+      "c2"
+    ],
+    "en/pronunciation": [
+      "a1",
+      "a2",
+      "b1",
+      "b2",
+      "c1",
+      "c2"
+    ],
+    "en/spoken": [
+      "a1",
+      "a2",
+      "b1",
+      "b2",
+      "c1",
+      "c2"
+    ],
+    "en/travelling": [
+      "a1",
+      "a2",
+      "b1"
+    ],
+    "es/general": [
+      "a1"
+    ],
+    "fr/cinema": [
+      "b1"
+    ],
+    "fr/exam": [
+      "b1",
+      "b2",
+      "c1",
+      "c2"
+    ],
+    "fr/professional": [
+      "b1",
+      "b2",
+      "c1",
+      "c2"
+    ],
+    "fr/pronunciation": [
+      "a1",
+      "a2",
+      "b1",
+      "b2",
+      "c1",
+      "c2"
+    ],
+    "fr/spoken": [
+      "a1",
+      "a2",
+      "b1",
+      "b2",
+      "c1",
+      "c2"
+    ],
+    "fr/travelling": [
+      "a1",
+      "a2",
+      "b1"
+    ],
+    "pt/general": [
+      "a1"
+    ],
+    "ru/cinema": [
+      "b1"
+    ],
+    "ru/pronunciation": [
+      "a1",
+      "a2",
+      "b1",
+      "b2",
+      "c1",
+      "c2"
+    ],
+    "ru/spoken": [
+      "b1"
+    ]
+  },
+  "visible_outside_ok": [
+    "introductory-english"
+  ],
+  "visible_outside_note": "Entries that are deliberately visible without a CEFR band of their own. introductory-english is a six-lesson diagnostic set, not a course level."
 }
