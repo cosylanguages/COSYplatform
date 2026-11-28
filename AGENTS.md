@@ -101,7 +101,23 @@ builder also falls back to examples when a page has no readable table, and to th
 such as `confusing-grammar-guide`.
 Open on the English side: vocabulary case is mixed (194/1203 B2 items capitalised, some are proper nouns, so a
 blanket lowercase pass would damage *Shakespearean*); A2 leaves 81 of its 141 curriculum lessons unscheduled;
-exam, professional, relocation, travelling and spoken C2 are still hidden and unbuilt. Supporting changes: the Russian page frame in `manual_page.py`
+exam, professional, relocation, travelling and spoken C2 are still hidden and unbuilt.
+
+French is published in all five tracks: general (467 decks), exam (100), professional (96), spoken (180) and
+travelling (60) — 903 decks, `docs/FRENCH_TRACKS_BUILD.md`, 75/169 courses. `build_fr_c1_c2_decks.py` now takes
+`--track` and derives the course id, folder and deck prefix; rebuilding general C1/C2 through it is byte-identical.
+It also emits one `grammar-focus` per id, because spoken cites a single page in 33 lessons and travelling in 3 —
+`grammarIds[1]` was an assumption, not a rule. `wire_fr_exam_b1_b2.py` wires the 50 lessons of exam B1/B2, which
+shipped with a `grammar` phrase list and no ids.
+`scripts/content/normalize_fr_vocabulary.py` lowercases the first character of 3938 vocabulary items (French
+writes `centre de langue`, not `Centre de langue`) and keeps a capital only for a place, festival, institution,
+product or acronym — the list is built from the words the curricula use. Three entries were not words
+(`FONDAMENTAL`, `PITCH`, `TOUT le lexique encyclopédique C2`) and are overridden.
+The general A1-B2 decks predate that pass and their builder is gone (`build_decks.py` serves it/el/ru only), so
+`normalize_fr_deck_vocabulary.py` edits the four places a deck copies vocabulary into — 1669 edits in 153 decks,
+vocabulary lines and nothing else.
+French pronunciation A1-B2 still have no grammar ids (38 lessons); the old `lessons/spoken-fr/` folder has decks
+with no roadmap and is left untouched. Supporting changes: the Russian page frame in `manual_page.py`
 (`ul.gv-lines`, `p.gv-formula`, `section.examples`, `box mint` headings, `wrong-line`/`right-line`, and
 two-column reference tables) takes page coverage from 11 to 38 of the 39 ids the curriculum uses; a
 Cyrillic table in `slug()` (without it every deck id was `ru-a1----`); a 70-string `ru` scaffold; and
