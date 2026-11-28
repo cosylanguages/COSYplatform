@@ -6,11 +6,11 @@ things they are, because only one of them is dictionary backlog.
 
 | course | items | resolved | linkable | resolved of linkable | inflected | metalanguage | content |
 |---|---|---|---|---|---|---|---|
-| general-it-a1 | 520 | 72 % | 519 | 72 % | 7 | 1 | 137 |
-| general-it-a2 | 520 | 53 % | 516 | 54 % | 4 | 4 | 234 |
-| general-it-b1 | 520 | 26 % | 520 | 26 % | 6 | 0 | 378 |
-| general-el-a1 | 520 | 65 % | 433 | 78 % | 3 | 87 | 91 |
-| general-el-a2 | 520 | 41 % | 507 | 42 % | 1 | 13 | 291 |
+| general-it-a1 | 520 | 75 % | 519 | 75 % | 7 | 1 | 124 |
+| general-it-a2 | 520 | 54 % | 516 | 55 % | 4 | 4 | 230 |
+| general-it-b1 | 520 | 27 % | 520 | 27 % | 6 | 0 | 376 |
+| general-el-a1 | 520 | 67 % | 433 | 81 % | 2 | 87 | 82 |
+| general-el-a2 | 520 | 42 % | 507 | 43 % | 0 | 13 | 291 |
 
 ## The dictionary is the gap, not the matcher
 
@@ -24,9 +24,10 @@ COSYdata entry counts in the checkout this ran against:
 | it | 3725 | A0 275, A1 1003, A2 941, B1 794, B2 230, C1 186, C2 296 |
 | el | 1814 | A0 154, A1 945, A2 321, B1 137, B2 89, C1 27, C2 141 |
 
-English holds 13 500 entries and covers its curricula; Greek holds 1 700 and cannot. Greek A1 uses
-219 content words the dictionary does not have, and its metalanguage is absent too: *άλφα*, *ήχος*
-and *πολιτισμός* are not entries. No matching rule finds a word that was never written.
+English holds 13 605 entries and covers its curricula; Greek holds 1 814 and now covers most of A1.
+What is left is genuine vocabulary that was never written: *καταλήξεις*, *χρόνια*, the person forms of
+verbs outside the 40 conjugation tables, and the metalanguage a grammar syllabus talks about itself with.
+No matching rule finds a word that was never written.
 
 ## What the three mean
 
@@ -55,7 +56,7 @@ declared plurals in COSYdata.
 
 - **inflected**: amica → amico; questa → questo; quella → quello; questi → questo; quelli → quello; così → cosa
 - **metalanguage**: sillaba
-- **content**: mi chiamo; sono; ho; italiano; che cosa; suono
+- **content**: mi chiamo; italiano; che cosa; suono; come si scrive; con la doppia
 
 ## general-it-a2
 
@@ -70,13 +71,12 @@ declared plurals in COSYdata.
 
 ## general-el-a1
 
-- **inflected**: υπάρχει → υπάρχω; υπάρχουν → υπάρχω; μπορείς → μπορώ
+- **inflected**: υπάρχει → υπάρχω; υπάρχουν → υπάρχω
 - **metalanguage**: φωνήεν; σύμφωνο; τόνος; συλλαβή; υποκείμενο; ρήμα
-- **content**: δίψηφο; είσαι; είναι; είμαστε; είστε; έχεις
+- **content**: δίψηφο; χρόνια; ποιος από; χρόνια; καταλήξεις; κτήση
 
 ## general-el-a2
 
-- **inflected**: περιμένετε → περιμένω
 - **metalanguage**: στόχος; πρόταση; κανόνας; στόχος; στόχος; αόριστος
 - **content**: ξαφνικά; πήγα; είδα; ήρθα; έκανα; πήρα
 
