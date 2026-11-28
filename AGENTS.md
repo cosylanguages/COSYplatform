@@ -274,8 +274,17 @@ never written, so the fix is authoring entries, not tightening the matcher.
 belong in the learner dictionary: no COSYdata language has an entry for *conjugaison* or *πτώση*, and an A1 word
 list that offers *υποτακτική* is not an A1 word list. They are scaffolding, their home is the glossary of the
 grammar manual page that teaches the term, and the report therefore also gives `resolved of linkable`, which
-leaves them out of the denominator (Greek A1 48 % instead of 40 %). The rest -- 1 325 content items -- is the
+leaves them out of the denominator (Greek A1 52 % instead of 43 %). The rest -- 1 325 content items -- is the
 real dictionary backlog.
+
+The first batch of that backlog is written: 34 Greek A1 entries in COSYdata (`vocabulary/el/a1/{education,general,
+communication,descriptors,grammar}`, commit 9014162) -- the 24 letters plus ήχος, θέση, νόημα, ρόλος, σειρά,
+άνθρωπος, ομάδα, λέγομαι, έτοιμος, καλά. That moved Greek A1 from 40 % to 43 % resolved and 48 % to 52 % of
+linkable, and cut its content gap from 219 to 201. Two COSYdata rules cost a round trip each: a countable noun at
+A0-A1 must carry `plural_form` and an invariable noun must not, and a transcription equal to the id slug is
+flagged as pseudo-transcription (Greek letter names take a stress mark anyway: `/ˈmi/`). Any branch that
+regenerates the indexes must be cut from current main -- a branch built on stale indexes conflicts on every
+generated file.
 
 An earlier version of this audit matched on stems and called *tema* a form of *tempo* and *μόλις* a form of
 *μολύβι*. It now strips a known ending, tries the lemma endings, and accepts only an exact dictionary headword.
