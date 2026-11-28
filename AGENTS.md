@@ -225,8 +225,10 @@ meanings, register notes, examples, tests and corrections for Chat Language, Sms
 Food Idioms and Animal Idioms. Same ten-slide frame and stages; slide 5 becomes "Register and usage focus" and
 there is no `grammar-focus` element because there is no grammar id.
 
-Flipping the course visible is a one-line manifest change plus a `data/course-plan.json` entry; the scoreboard
-keeps reporting the coursebook as A2 until that happens.
+The course was published on 2026-11-28 as a second A2 option beside the coursebook, after the two were compared
+deck for deck: manifest entry visible, `general-en-a2-curriculum` added to `visible_outside_ok` in
+`data/course-plan.json` with the reason, stats 88 courses and 3 862 available slots. `visibility` is the only
+thing that separates the two A2 courses now, so retiring the coursebook is a manifest change and nothing else.
 
 ## Target programme scoreboard
 
