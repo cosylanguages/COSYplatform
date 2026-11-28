@@ -332,6 +332,17 @@ Remaining Greek A1 gaps are metalanguage (`κτήση`, `υπερθετικός`
 (`δικός μου`, `μου αρέσουν`, `ποιος από`, `θέλω να`), the article and pronoun forms (`τον`, `την`, `σας`, `τους`),
 and `έλα`, whose verb `έρχομαι` is not in the top-40 concepts.
 
+The first Italian B1 batch (COSYdata 6edd0ec, 42 entries) took B1 from 29 % to 40 % resolved and from 364 to 308
+content gaps; A2 followed to 65 %. Reading B1's 364 items before writing was the useful step: they were not a
+random hole but three groups -- the vocabulary of narration (`racconto`, `sfondo`, `svolta`, `antefatto`), the
+vocabulary of the press (`conferma`, `smentita`, `indiscrezione`, `secondo le fonti`), and the connectors that hold
+a B1 argument together (`nonostante`, `benche`, `affinche`, `purche`, `dunque`, `pertanto`). The congiuntivo frames
+(`penso che`, `credo che`, `come se`, `non c'e nessuno che`) had to be written as phrase entries, because they are
+what the course teaches the mood through.
+
+Two more validator rules: an id may not carry an apostrophe (`non-ce-nessuno-che`), and a transcription with a
+double consonant must spell it (`sopraˈttutto`), which the pseudo-transcription check catches.
+
 An earlier version of this audit matched on stems and called *tema* a form of *tempo* and *μόλις* a form of
 *μολύβι*. It now strips a known ending, tries the lemma endings, and accepts only an exact dictionary headword.
 

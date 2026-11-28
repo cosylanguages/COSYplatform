@@ -3,7 +3,7 @@
   "language": "it",
   "generatedBy": "scripts/build-form-lemmas.py",
   "source": "COSYdata form fields",
-  "forms": 1122,
+  "forms": 1141,
   "ambiguousDropped": 7,
   "ambiguous": [
    {
@@ -366,12 +366,26 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "antefatti": {
+   "lemmaId": "it:antefatto:noun",
+   "lemma": "antefatto",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "antenati": {
    "lemmaId": "it:antenato:noun",
    "lemma": "antenato",
    "level": "B1",
    "form": "noun",
    "field": "plural_form"
+  },
+  "anteriori": {
+   "lemmaId": "it:anteriore:adjective",
+   "lemma": "anteriore",
+   "level": "B1",
+   "form": "adjective",
+   "field": "related_forms"
   },
   "aperitivi": {
    "lemmaId": "it:aperitivo:noun",
@@ -1822,6 +1836,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "conclusioni": {
+   "lemmaId": "it:conclusione:noun",
+   "lemma": "conclusione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "condizionatori": {
    "lemmaId": "it:condizionatore:noun",
    "lemma": "condizionatore",
@@ -1847,6 +1868,13 @@
    "lemmaId": "it:conducente:noun",
    "lemma": "conducente",
    "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "conferme": {
+   "lemmaId": "it:conferma:noun",
+   "lemma": "conferma",
+   "level": "B1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -1898,6 +1926,20 @@
    "level": "A1",
    "form": "noun",
    "field": "plural_form"
+  },
+  "contemporanea": {
+   "lemmaId": "it:contemporaneo:adjective",
+   "lemma": "contemporaneo",
+   "level": "B1",
+   "form": "adjective",
+   "field": "feminine_form"
+  },
+  "contemporanei": {
+   "lemmaId": "it:contemporaneo:adjective",
+   "lemma": "contemporaneo",
+   "level": "B1",
+   "form": "adjective",
+   "field": "related_forms"
   },
   "conti": {
    "lemmaId": "it:conto:noun",
@@ -2619,6 +2661,13 @@
    "level": "A2",
    "form": "verb",
    "field": "conjugation"
+  },
+  "dubbi": {
+   "lemmaId": "it:dubbio:noun",
+   "lemma": "dubbio",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
   },
   "e": {
    "lemmaId": "it:essere:verb",
@@ -3516,6 +3565,20 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "improvvisa": {
+   "lemmaId": "it:improvviso:adjective",
+   "lemma": "improvviso",
+   "level": "B1",
+   "form": "adjective",
+   "field": "feminine_form"
+  },
+  "improvvisi": {
+   "lemmaId": "it:improvviso:adjective",
+   "lemma": "improvviso",
+   "level": "B1",
+   "form": "adjective",
+   "field": "related_forms"
+  },
   "incanti": {
    "lemmaId": "it:incanto:noun",
    "lemma": "incanto",
@@ -3590,6 +3653,13 @@
    "lemmaId": "it:indirizzo:noun",
    "lemma": "indirizzo",
    "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "indiscrezioni": {
+   "lemmaId": "it:indiscrezione:noun",
+   "lemma": "indiscrezione",
+   "level": "B1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -4626,6 +4696,13 @@
    "lemmaId": "it:nuvola:noun",
    "lemma": "nuvola",
    "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "occasioni": {
+   "lemmaId": "it:occasione:noun",
+   "lemma": "occasione",
+   "level": "B1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -5742,6 +5819,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "racconti": {
+   "lemmaId": "it:racconto:noun",
+   "lemma": "racconto",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "radici": {
    "lemmaId": "it:radice:noun",
    "lemma": "radice",
@@ -5987,6 +6071,20 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "rilievi": {
+   "lemmaId": "it:rilievo:noun",
+   "lemma": "rilievo",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "rimpianti": {
+   "lemmaId": "it:rimpianto:noun",
+   "lemma": "rimpianto",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "rinnovi": {
    "lemmaId": "it:rinnovo:noun",
    "lemma": "rinnovo",
@@ -6215,6 +6313,13 @@
    "lemmaId": "it:scatola-di-cartone:noun",
    "lemma": "scatola di cartone",
    "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "scelte": {
+   "lemmaId": "it:scelta:noun",
+   "lemma": "scelta",
+   "level": "B1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -6533,6 +6638,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "sfondi": {
+   "lemmaId": "it:sfondo:noun",
+   "lemma": "sfondo",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "sfratti": {
    "lemmaId": "it:sfratto:noun",
    "lemma": "sfratto",
@@ -6649,6 +6761,13 @@
    "lemmaId": "it:sito-web:noun",
    "lemma": "sito web",
    "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "smentite": {
+   "lemmaId": "it:smentita:noun",
+   "lemma": "smentita",
+   "level": "B1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -7093,6 +7212,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "svolte": {
+   "lemmaId": "it:svolta:noun",
+   "lemma": "svolta",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "tabaccherie": {
    "lemmaId": "it:tabaccheria:noun",
    "lemma": "tabaccheria",
@@ -7188,6 +7314,13 @@
    "lemmaId": "it:televisione-a-colori:noun",
    "lemma": "televisione a colori",
    "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "temi": {
+   "lemmaId": "it:tema:noun",
+   "lemma": "tema",
+   "level": "B1",
    "form": "noun",
    "field": "plural_form"
   },
