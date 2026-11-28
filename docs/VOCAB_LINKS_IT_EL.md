@@ -9,8 +9,8 @@ things they are, because only one of them is dictionary backlog.
 | general-it-a1 | 520 | 75 % | 519 | 75 % | 7 | 1 | 124 |
 | general-it-a2 | 520 | 54 % | 516 | 55 % | 4 | 4 | 230 |
 | general-it-b1 | 520 | 27 % | 520 | 27 % | 6 | 0 | 376 |
-| general-el-a1 | 520 | 67 % | 433 | 81 % | 2 | 87 | 82 |
-| general-el-a2 | 520 | 42 % | 507 | 43 % | 0 | 13 | 291 |
+| general-el-a1 | 520 | 72 % | 437 | 85 % | 2 | 83 | 63 |
+| general-el-a2 | 520 | 42 % | 507 | 43 % | 0 | 13 | 289 |
 
 ## The dictionary is the gap, not the matcher
 
@@ -22,7 +22,7 @@ COSYdata entry counts in the checkout this ran against:
 | fr | 3843 | A0 1061, A1 611, A2 984, B1 410, B2 285, C1 191, C2 301 |
 | ru | 3152 | A0 212, A1 570, A2 1286, B1 323, B2 281, C1 190, C2 290 |
 | it | 3725 | A0 275, A1 1003, A2 941, B1 794, B2 230, C1 186, C2 296 |
-| el | 1814 | A0 154, A1 945, A2 321, B1 137, B2 89, C1 27, C2 141 |
+| el | 1829 | A0 154, A1 960, A2 321, B1 137, B2 89, C1 27, C2 141 |
 
 English holds 13 605 entries and covers its curricula; Greek holds 1 814 and now covers most of A1.
 What is left is genuine vocabulary that was never written: *καταλήξεις*, *χρόνια*, the person forms of
@@ -73,7 +73,7 @@ declared plurals in COSYdata.
 
 - **inflected**: υπάρχει → υπάρχω; υπάρχουν → υπάρχω
 - **metalanguage**: φωνήεν; σύμφωνο; τόνος; συλλαβή; υποκείμενο; ρήμα
-- **content**: δίψηφο; χρόνια; ποιος από; χρόνια; καταλήξεις; κτήση
+- **content**: ποιος από; κτήση; εκείνος; εκείνη; δικός μου; δικός σου
 
 ## general-el-a2
 

@@ -3,7 +3,7 @@
   "language": "el",
   "generatedBy": "scripts/build-form-lemmas.py",
   "source": "COSYdata form fields",
-  "forms": 766,
+  "forms": 797,
   "ambiguousDropped": 4,
   "ambiguous": [
    {
@@ -117,6 +117,13 @@
   "αγωνεσ ποδοσφαιρου": {
    "lemmaId": "el:agonas-podosfairou:noun",
    "lemma": "αγώνας ποδοσφαίρου",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "αδειεσ": {
+   "lemmaId": "el:adeia:noun",
+   "lemma": "άδεια",
    "level": "A1",
    "form": "noun",
    "field": "plural_form"
@@ -414,6 +421,27 @@
    "level": "A1",
    "form": "noun",
    "field": "plural_form"
+  },
+  "αρκετη": {
+   "lemmaId": "el:arketos:determiner",
+   "lemma": "αρκετός",
+   "level": "A1",
+   "form": "determiner",
+   "field": "feminine_form"
+  },
+  "αρκετο": {
+   "lemmaId": "el:arketos:determiner",
+   "lemma": "αρκετός",
+   "level": "A1",
+   "form": "determiner",
+   "field": "neuter_form"
+  },
+  "αρκετοι": {
+   "lemmaId": "el:arketos:determiner",
+   "lemma": "αρκετός",
+   "level": "A1",
+   "form": "determiner",
+   "field": "related_forms"
   },
   "αρκουδεσ": {
    "lemmaId": "el:arkoyda:noun",
@@ -1080,12 +1108,33 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "δικη": {
+   "lemmaId": "el:dikos:determiner",
+   "lemma": "δικός",
+   "level": "A1",
+   "form": "determiner",
+   "field": "feminine_form"
+  },
   "δικηγοροι": {
    "lemmaId": "el:dikigoros:noun",
    "lemma": "δικηγόρος",
    "level": "A0",
    "form": "noun",
    "field": "plural_form"
+  },
+  "δικο": {
+   "lemmaId": "el:dikos:determiner",
+   "lemma": "δικός",
+   "level": "A1",
+   "form": "determiner",
+   "field": "neuter_form"
+  },
+  "δικοι": {
+   "lemmaId": "el:dikos:determiner",
+   "lemma": "δικός",
+   "level": "A1",
+   "form": "determiner",
+   "field": "related_forms"
   },
   "δινει": {
    "lemmaId": "el:dino:verb",
@@ -1126,6 +1175,13 @@
    "lemmaId": "el:diplokatoikia:noun",
    "lemma": "διπλοκατοικία",
    "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "διψηφα": {
+   "lemmaId": "el:dipsifo:noun",
+   "lemma": "δίψηφο",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -1191,6 +1247,20 @@
    "level": "A1",
    "form": "noun",
    "field": "plural_form"
+  },
+  "δυσκολη": {
+   "lemmaId": "el:dyskolos:adjective",
+   "lemma": "δύσκολος",
+   "level": "A1",
+   "form": "adjective",
+   "field": "feminine_form"
+  },
+  "δυσκολο": {
+   "lemmaId": "el:dyskolos:adjective",
+   "lemma": "δύσκολος",
+   "level": "A1",
+   "form": "adjective",
+   "field": "neuter_form"
   },
   "δωματια": {
    "lemmaId": "el:domatio:noun",
@@ -1520,6 +1590,20 @@
    "level": "A1",
    "form": "adjective",
    "field": "plural_form"
+  },
+  "ευκολη": {
+   "lemmaId": "el:eykolos:adjective",
+   "lemma": "εύκολος",
+   "level": "A1",
+   "form": "adjective",
+   "field": "feminine_form"
+  },
+  "ευκολο": {
+   "lemmaId": "el:eykolos:adjective",
+   "lemma": "εύκολος",
+   "level": "A1",
+   "form": "adjective",
+   "field": "neuter_form"
   },
   "εχει": {
    "lemmaId": "el:echo:verb",
@@ -1906,6 +1990,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "καμια": {
+   "lemmaId": "el:kanenas:determiner",
+   "lemma": "κανένας",
+   "level": "A1",
+   "form": "determiner",
+   "field": "feminine_form"
+  },
   "καμιναδεσ": {
    "lemmaId": "el:kaminada:noun",
    "lemma": "καμινάδα",
@@ -1933,6 +2024,13 @@
    "level": "A0",
    "form": "verb",
    "field": "conjugation"
+  },
+  "κανενα": {
+   "lemmaId": "el:kanenas:determiner",
+   "lemma": "κανένας",
+   "level": "A1",
+   "form": "determiner",
+   "field": "neuter_form"
   },
   "κανετε": {
    "lemmaId": "el:kano:verb",
@@ -2038,6 +2136,13 @@
    "level": "A1",
    "form": "verb",
    "field": "conjugation"
+  },
+  "καταληξεισ": {
+   "lemmaId": "el:katalixi:noun",
+   "lemma": "κατάληξη",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
   },
   "καταστηματα": {
    "lemmaId": "el:katastima:noun",
@@ -2466,6 +2571,27 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "λιγη": {
+   "lemmaId": "el:ligos:determiner",
+   "lemma": "λίγος",
+   "level": "A1",
+   "form": "determiner",
+   "field": "feminine_form"
+  },
+  "λιγο": {
+   "lemmaId": "el:ligos:determiner",
+   "lemma": "λίγος",
+   "level": "A1",
+   "form": "determiner",
+   "field": "neuter_form"
+  },
+  "λιγοι": {
+   "lemmaId": "el:ligos:determiner",
+   "lemma": "λίγος",
+   "level": "A1",
+   "form": "determiner",
+   "field": "related_forms"
+  },
   "λιμανια": {
    "lemmaId": "el:limani:noun",
    "lemma": "λιμάνι",
@@ -2619,6 +2745,20 @@
    "level": "B1",
    "form": "noun",
    "field": "plural_form"
+  },
+  "μερικα": {
+   "lemmaId": "el:meriki:determiner",
+   "lemma": "μερικοί",
+   "level": "A1",
+   "form": "determiner",
+   "field": "neuter_form"
+  },
+  "μερικεσ": {
+   "lemmaId": "el:meriki:determiner",
+   "lemma": "μερικοί",
+   "level": "A1",
+   "form": "determiner",
+   "field": "feminine_form"
   },
   "μεσημεριανα": {
    "lemmaId": "el:mesimeriano:noun",
@@ -2857,6 +2997,27 @@
    "level": "A1",
    "form": "noun",
    "field": "plural_form"
+  },
+  "μπολικη": {
+   "lemmaId": "el:bolikos:determiner",
+   "lemma": "μπόλικος",
+   "level": "A1",
+   "form": "determiner",
+   "field": "feminine_form"
+  },
+  "μπολικο": {
+   "lemmaId": "el:bolikos:determiner",
+   "lemma": "μπόλικος",
+   "level": "A1",
+   "form": "determiner",
+   "field": "neuter_form"
+  },
+  "μπολικοι": {
+   "lemmaId": "el:bolikos:determiner",
+   "lemma": "μπόλικος",
+   "level": "A1",
+   "form": "determiner",
+   "field": "related_forms"
   },
   "μπορει": {
    "lemmaId": "el:mporo:verb",
@@ -3158,6 +3319,27 @@
    "level": "A1",
    "form": "noun",
    "field": "plural_form"
+  },
+  "ολη": {
+   "lemmaId": "el:olos:determiner",
+   "lemma": "όλος",
+   "level": "A1",
+   "form": "determiner",
+   "field": "feminine_form"
+  },
+  "ολο": {
+   "lemmaId": "el:olos:determiner",
+   "lemma": "όλος",
+   "level": "A1",
+   "form": "determiner",
+   "field": "neuter_form"
+  },
+  "ολοι": {
+   "lemmaId": "el:olos:determiner",
+   "lemma": "όλος",
+   "level": "A1",
+   "form": "determiner",
+   "field": "related_forms"
   },
   "ομαδεσ": {
    "lemmaId": "el:omada:noun",
@@ -3537,6 +3719,13 @@
    "form": "verb",
    "field": "conjugation"
   },
+  "περιοχεσ": {
+   "lemmaId": "el:periochi:noun",
+   "lemma": "περιοχή",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "περιφραγμενεσ κοινοτητεσ": {
    "lemmaId": "el:perifragmeni-koinotita:noun",
    "lemma": "περιφραγμένη κοινότητα",
@@ -3809,6 +3998,27 @@
    "level": "A1",
    "form": "noun",
    "field": "plural_form"
+  },
+  "πολλη": {
+   "lemmaId": "el:polis:determiner",
+   "lemma": "πολύς",
+   "level": "A1",
+   "form": "determiner",
+   "field": "feminine_form"
+  },
+  "πολλοι": {
+   "lemmaId": "el:polis:determiner",
+   "lemma": "πολύς",
+   "level": "A1",
+   "form": "determiner",
+   "field": "related_forms"
+  },
+  "πολυ": {
+   "lemmaId": "el:polis:determiner",
+   "lemma": "πολύς",
+   "level": "A1",
+   "form": "determiner",
+   "field": "neuter_form"
   },
   "πολυθρονεσ": {
    "lemmaId": "el:polythrona:noun",
@@ -5300,6 +5510,13 @@
    "level": "A1",
    "form": "noun",
    "field": "plural_form"
+  },
+  "χρονια": {
+   "lemmaId": "el:chronos:noun",
+   "lemma": "χρόνος",
+   "level": "A1",
+   "form": "noun",
+   "field": "related_forms"
   },
   "χρονοι": {
    "lemmaId": "el:chronos:noun",
