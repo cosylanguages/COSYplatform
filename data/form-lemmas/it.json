@@ -1,0 +1,6670 @@
+{
+ "meta": {
+  "language": "it",
+  "generatedBy": "scripts/build-form-lemmas.py",
+  "source": "COSYdata form fields",
+  "forms": 946,
+  "ambiguousDropped": 5,
+  "ambiguous": [
+   {
+    "form": "pesci",
+    "lemmas": [
+     "it:pesce-animale:noun",
+     "it:pesce:noun"
+    ]
+   },
+   {
+    "form": "strade",
+    "lemmas": [
+     "it:strada-modo:noun",
+     "it:strada:noun"
+    ]
+   },
+   {
+    "form": "orologi",
+    "lemmas": [
+     "it:orologio-polso:noun",
+     "it:orologio:noun"
+    ]
+   },
+   {
+    "form": "bilanci",
+    "lemmas": [
+     "it:bilancio-budget:noun",
+     "it:bilancio:noun"
+    ]
+   },
+   {
+    "form": "conoscenze",
+    "lemmas": [
+     "it:conoscenza-persona:noun",
+     "it:conoscenza-sapere:noun"
+    ]
+   }
+  ]
+ },
+ "forms": {
+  "abbonamenti": {
+   "lemmaId": "it:abbonamento:noun",
+   "lemma": "abbonamento",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "abbracci": {
+   "lemmaId": "it:abbraccio:noun",
+   "lemma": "abbraccio",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "abitudini": {
+   "lemmaId": "it:abitudine:noun",
+   "lemma": "abitudine",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "accenti": {
+   "lemmaId": "it:accento:noun",
+   "lemma": "accento",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "accordi": {
+   "lemmaId": "it:accordo:noun",
+   "lemma": "accordo",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "accordi di affitto": {
+   "lemmaId": "it:accordo-di-affitto:noun",
+   "lemma": "accordo di affitto",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "aceti": {
+   "lemmaId": "it:aceto:noun",
+   "lemma": "aceto",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "acquisti": {
+   "lemmaId": "it:acquisto:noun",
+   "lemma": "acquisto",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "addetti alle pulizie": {
+   "lemmaId": "it:addetto-alle-pulizie:noun",
+   "lemma": "addetto alle pulizie",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "aerei": {
+   "lemmaId": "it:aereo:noun",
+   "lemma": "aereo",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "aeroporti": {
+   "lemmaId": "it:aeroporto:noun",
+   "lemma": "aeroporto",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "affitti": {
+   "lemmaId": "it:affitto:noun",
+   "lemma": "affitto",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "affitti a breve termine": {
+   "lemmaId": "it:affitto-a-breve-termine:noun",
+   "lemma": "affitto a breve termine",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "affitti a lungo termine": {
+   "lemmaId": "it:affitto-a-lungo-termine:noun",
+   "lemma": "affitto a lungo termine",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "agenti immobiliari": {
+   "lemmaId": "it:agente-immobiliare:noun",
+   "lemma": "agente immobiliare",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "agenzie immobiliari": {
+   "lemmaId": "it:agenzia-immobiliare:noun",
+   "lemma": "agenzia immobiliare",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "aggettivi": {
+   "lemmaId": "it:aggettivo:noun",
+   "lemma": "aggettivo",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "aggiornamenti": {
+   "lemmaId": "it:aggiornamento:noun",
+   "lemma": "aggiornamento",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "aiuti": {
+   "lemmaId": "it:aiuto:noun",
+   "lemma": "aiuto",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "alberghi": {
+   "lemmaId": "it:albergo:noun",
+   "lemma": "albergo",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "alberi": {
+   "lemmaId": "it:albero:noun",
+   "lemma": "albero",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "alfabeti": {
+   "lemmaId": "it:alfabeto:noun",
+   "lemma": "alfabeto",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "allarmi antincendio": {
+   "lemmaId": "it:allarme-antincendio:noun",
+   "lemma": "allarme antincendio",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "allergie": {
+   "lemmaId": "it:allergia:noun",
+   "lemma": "allergia",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "alloggi": {
+   "lemmaId": "it:alloggio:noun",
+   "lemma": "alloggio",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "alloggi economici": {
+   "lemmaId": "it:alloggio-economico:noun",
+   "lemma": "alloggio economico",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "alluvioni": {
+   "lemmaId": "it:alluvione:noun",
+   "lemma": "alluvione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "altezze": {
+   "lemmaId": "it:altezza:noun",
+   "lemma": "altezza",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "alunni": {
+   "lemmaId": "it:alunno:noun",
+   "lemma": "alunno",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "amaretti": {
+   "lemmaId": "it:amaretto:noun",
+   "lemma": "amaretto",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ambasciate": {
+   "lemmaId": "it:ambasciata:noun",
+   "lemma": "ambasciata",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ambienti": {
+   "lemmaId": "it:ambiente:noun",
+   "lemma": "ambiente",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ambulanze": {
+   "lemmaId": "it:ambulanza:noun",
+   "lemma": "ambulanza",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "amici": {
+   "lemmaId": "it:amico:noun",
+   "lemma": "amico",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "amori": {
+   "lemmaId": "it:amore:noun",
+   "lemma": "amore",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "anatre": {
+   "lemmaId": "it:anatra:noun",
+   "lemma": "anatra",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "anelli": {
+   "lemmaId": "it:anello:noun",
+   "lemma": "anello",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "angoli": {
+   "lemmaId": "it:angolo:noun",
+   "lemma": "angolo",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "angurie": {
+   "lemmaId": "it:anguria:noun",
+   "lemma": "anguria",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "animali": {
+   "lemmaId": "it:animale:noun",
+   "lemma": "animale",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "anni": {
+   "lemmaId": "it:anno:noun",
+   "lemma": "anno",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "antenati": {
+   "lemmaId": "it:antenato:noun",
+   "lemma": "antenato",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "aperitivi": {
+   "lemmaId": "it:aperitivo:noun",
+   "lemma": "aperitivo",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "api": {
+   "lemmaId": "it:ape:noun",
+   "lemma": "ape",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "appartamenti": {
+   "lemmaId": "it:appartamento:noun",
+   "lemma": "appartamento",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "applicazioni": {
+   "lemmaId": "it:applicazione:noun",
+   "lemma": "applicazione",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "appuntamenti": {
+   "lemmaId": "it:appuntamento:noun",
+   "lemma": "appuntamento",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "appuntamenti ufficiali": {
+   "lemmaId": "it:appuntamento-ufficiale:noun",
+   "lemma": "appuntamento ufficiale",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "arance": {
+   "lemmaId": "it:arancia:noun",
+   "lemma": "arancia",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "architetti": {
+   "lemmaId": "it:architetto:noun",
+   "lemma": "architetto",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "argomenti": {
+   "lemmaId": "it:argomento:noun",
+   "lemma": "argomento",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "armadi a muro": {
+   "lemmaId": "it:armadio-a-muro:noun",
+   "lemma": "armadio a muro",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "armadietti": {
+   "lemmaId": "it:armadietto:noun",
+   "lemma": "armadietto",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "arrivi": {
+   "lemmaId": "it:arrivo:noun",
+   "lemma": "arrivo",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "arti": {
+   "lemmaId": "it:arte:noun",
+   "lemma": "arte",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "articoli": {
+   "lemmaId": "it:articolo:noun",
+   "lemma": "articolo",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "artisti": {
+   "lemmaId": "it:artista:noun",
+   "lemma": "artista",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ascensori": {
+   "lemmaId": "it:ascensore:noun",
+   "lemma": "ascensore",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "asciugatrici": {
+   "lemmaId": "it:asciugatrice:noun",
+   "lemma": "asciugatrice",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "asili": {
+   "lemmaId": "it:asilo:noun",
+   "lemma": "asilo",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "asili nido": {
+   "lemmaId": "it:asilo-nido:noun",
+   "lemma": "asilo nido",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "assicurazioni": {
+   "lemmaId": "it:assicurazione:noun",
+   "lemma": "assicurazione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "associazioni dei proprietari": {
+   "lemmaId": "it:associazione-dei-proprietari:noun",
+   "lemma": "associazione dei proprietari",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "astucci": {
+   "lemmaId": "it:astuccio:noun",
+   "lemma": "astuccio",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "atomi": {
+   "lemmaId": "it:atomo:noun",
+   "lemma": "atomo",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "atteggiamenti": {
+   "lemmaId": "it:atteggiamento:noun",
+   "lemma": "atteggiamento",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "atterraggi": {
+   "lemmaId": "it:atterraggio:noun",
+   "lemma": "atterraggio",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "attese": {
+   "lemmaId": "it:attesa:noun",
+   "lemma": "attesa",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "attici": {
+   "lemmaId": "it:attico:noun",
+   "lemma": "attico",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "attimi": {
+   "lemmaId": "it:attimo:noun",
+   "lemma": "attimo",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "attori": {
+   "lemmaId": "it:attore:noun",
+   "lemma": "attore",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "aule": {
+   "lemmaId": "it:aula:noun",
+   "lemma": "aula",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "autisti": {
+   "lemmaId": "it:autista:noun",
+   "lemma": "autista",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "autunni": {
+   "lemmaId": "it:autunno:noun",
+   "lemma": "autunno",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "avverbi": {
+   "lemmaId": "it:avverbio:noun",
+   "lemma": "avverbio",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "avvocati": {
+   "lemmaId": "it:avvocato:noun",
+   "lemma": "avvocato",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "aziende": {
+   "lemmaId": "it:azienda:noun",
+   "lemma": "azienda",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "baci": {
+   "lemmaId": "it:bacio:noun",
+   "lemma": "bacio",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "bagagli": {
+   "lemmaId": "it:valigia-da-viaggio:noun",
+   "lemma": "bagaglio",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "bagni": {
+   "lemmaId": "it:bagno:noun",
+   "lemma": "bagno",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "balconi": {
+   "lemmaId": "it:balcone:noun",
+   "lemma": "balcone",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "balene": {
+   "lemmaId": "it:balena:noun",
+   "lemma": "balena",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "balli": {
+   "lemmaId": "it:ballo:noun",
+   "lemma": "ballo",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "bambini": {
+   "lemmaId": "it:bambino:noun",
+   "lemma": "bambino",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "bambole": {
+   "lemmaId": "it:bambola:noun",
+   "lemma": "bambola",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "banane": {
+   "lemmaId": "it:banana:noun",
+   "lemma": "banana",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "banche": {
+   "lemmaId": "it:banca:noun",
+   "lemma": "banca",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "banchine": {
+   "lemmaId": "it:banchina:noun",
+   "lemma": "banchina",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "banconote": {
+   "lemmaId": "it:banconota:noun",
+   "lemma": "banconota",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "barche": {
+   "lemmaId": "it:barca:noun",
+   "lemma": "barca",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "batterie": {
+   "lemmaId": "it:batteria:noun",
+   "lemma": "batteria",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "battiti": {
+   "lemmaId": "it:battito:noun",
+   "lemma": "battito",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "benzinai": {
+   "lemmaId": "it:benzinaio:noun",
+   "lemma": "benzinaio",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "berretti": {
+   "lemmaId": "it:berretto:noun",
+   "lemma": "berretto",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "bevande": {
+   "lemmaId": "it:bevanda:noun",
+   "lemma": "bevanda",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "biblioteche": {
+   "lemmaId": "it:biblioteca:noun",
+   "lemma": "biblioteca",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "bicchieri": {
+   "lemmaId": "it:bicchiere:noun",
+   "lemma": "bicchiere",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "bicchieri di vetro": {
+   "lemmaId": "it:bicchiere-di-vetro:noun",
+   "lemma": "bicchiere di vetro",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "biciclette": {
+   "lemmaId": "it:bicicletta:noun",
+   "lemma": "bicicletta",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "bidoni del riciclaggio": {
+   "lemmaId": "it:bidone-del-riciclaggio:noun",
+   "lemma": "bidone del riciclaggio",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "bidoni dell'immondizia": {
+   "lemmaId": "it:bidone-dell-immondizia:noun",
+   "lemma": "bidone dell'immondizia",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "biglietti": {
+   "lemmaId": "it:biglietto:noun",
+   "lemma": "biglietto",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "binari": {
+   "lemmaId": "it:binario:noun",
+   "lemma": "binario",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "birre": {
+   "lemmaId": "it:birra:noun",
+   "lemma": "birra",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "bocche": {
+   "lemmaId": "it:bocca:noun",
+   "lemma": "bocca",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "bollette": {
+   "lemmaId": "it:bolletta:noun",
+   "lemma": "bolletta",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "bollitori": {
+   "lemmaId": "it:bollitore:noun",
+   "lemma": "bollitore",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "borse": {
+   "lemmaId": "it:borsa:noun",
+   "lemma": "borsa",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "borse di studio": {
+   "lemmaId": "it:borsa-di-studio:noun",
+   "lemma": "borsa di studio",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "borse valori": {
+   "lemmaId": "it:borsa-valori:noun",
+   "lemma": "borsa valori",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "bottiglie": {
+   "lemmaId": "it:bottiglia:noun",
+   "lemma": "bottiglia",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "bottiglie d'acqua": {
+   "lemmaId": "it:bottiglia-d-acqua:noun",
+   "lemma": "bottiglia d'acqua",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "braccia": {
+   "lemmaId": "it:braccio:noun",
+   "lemma": "braccio",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "buchi": {
+   "lemmaId": "it:buco:noun",
+   "lemma": "buco",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "bugie": {
+   "lemmaId": "it:bugia:noun",
+   "lemma": "bugia",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "buste": {
+   "lemmaId": "it:busta:noun",
+   "lemma": "busta",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cablaggi elettrici": {
+   "lemmaId": "it:cablaggio-elettrico:noun",
+   "lemma": "cablaggio elettrico",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "calci di rigore": {
+   "lemmaId": "it:calcio-di-rigore:noun",
+   "lemma": "calcio di rigore",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "caldaie": {
+   "lemmaId": "it:caldaia:noun",
+   "lemma": "caldaia",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cambi": {
+   "lemmaId": "it:cambio:noun",
+   "lemma": "cambio",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cambiamenti climatici": {
+   "lemmaId": "it:cambiamento-climatico:noun",
+   "lemma": "cambiamento climatico",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "camere d'albergo": {
+   "lemmaId": "it:camera-dalbergo:noun",
+   "lemma": "camera d'albergo",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "camere da letto": {
+   "lemmaId": "it:camera-da-letto:noun",
+   "lemma": "camera da letto",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "camerieri": {
+   "lemmaId": "it:cameriere:noun",
+   "lemma": "cameriere",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "camicie": {
+   "lemmaId": "it:camicia:noun",
+   "lemma": "camicia",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "camini": {
+   "lemmaId": "it:camino:noun",
+   "lemma": "camino",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cammini": {
+   "lemmaId": "it:cammino:noun",
+   "lemma": "cammino",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "campanelli": {
+   "lemmaId": "it:campanello:noun",
+   "lemma": "campanello",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "campeggi": {
+   "lemmaId": "it:campeggio:noun",
+   "lemma": "campeggio",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "campi da tennis": {
+   "lemmaId": "it:campo-da-tennis:noun",
+   "lemma": "campo da tennis",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "canali": {
+   "lemmaId": "it:canale:noun",
+   "lemma": "canale",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cani": {
+   "lemmaId": "it:cane:noun",
+   "lemma": "cane",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cantine": {
+   "lemmaId": "it:cantina:noun",
+   "lemma": "cantina",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "canzoni": {
+   "lemmaId": "it:canzone:noun",
+   "lemma": "canzone",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "capanne": {
+   "lemmaId": "it:capanna:noun",
+   "lemma": "capanna",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "capi": {
+   "lemmaId": "it:capo:noun",
+   "lemma": "capo",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "capitali": {
+   "lemmaId": "it:capitale:noun",
+   "lemma": "capitale",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cappelli": {
+   "lemmaId": "it:cappello:noun",
+   "lemma": "cappello",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cappotti": {
+   "lemmaId": "it:cappotto:noun",
+   "lemma": "cappotto",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cappuccini": {
+   "lemmaId": "it:cappuccino:noun",
+   "lemma": "cappuccino",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "carote": {
+   "lemmaId": "it:carota:noun",
+   "lemma": "carota",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "carrelli": {
+   "lemmaId": "it:carrello:noun",
+   "lemma": "carrello",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "carriere": {
+   "lemmaId": "it:carriera:noun",
+   "lemma": "carriera",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "carte d'identita": {
+   "lemmaId": "it:carta-d-identita:noun",
+   "lemma": "carta d'identità",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "carte d'imbarco": {
+   "lemmaId": "it:carta-d-imbarco:noun",
+   "lemma": "carta d'imbarco",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "carte di credito": {
+   "lemmaId": "it:carta-di-credito:noun",
+   "lemma": "carta di credito",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "carte di debito": {
+   "lemmaId": "it:carta-di-debito:noun",
+   "lemma": "carta di debito",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cartoline": {
+   "lemmaId": "it:cartolina:noun",
+   "lemma": "cartolina",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cascate": {
+   "lemmaId": "it:cascata:noun",
+   "lemma": "cascata",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "case": {
+   "lemmaId": "it:casa:noun",
+   "lemma": "casa",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "case a schiera": {
+   "lemmaId": "it:casa-a-schiera:noun",
+   "lemma": "casa a schiera",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "case bifamiliari": {
+   "lemmaId": "it:casa-bifamiliare:noun",
+   "lemma": "casa bifamiliare",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "case di riposo": {
+   "lemmaId": "it:casa-di-riposo:noun",
+   "lemma": "casa di riposo",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "case galleggianti": {
+   "lemmaId": "it:casa-galleggiante:noun",
+   "lemma": "casa galleggiante",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "case indipendenti": {
+   "lemmaId": "it:casa-indipendente:noun",
+   "lemma": "casa indipendente",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "case minuscole": {
+   "lemmaId": "it:casa-minuscola:noun",
+   "lemma": "casa minuscola",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "case mobili": {
+   "lemmaId": "it:casa-mobile:noun",
+   "lemma": "casa mobile",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "casette": {
+   "lemmaId": "it:casetta:noun",
+   "lemma": "casetta",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "casolari": {
+   "lemmaId": "it:casolare:noun",
+   "lemma": "casolare",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "casse": {
+   "lemmaId": "it:cassa:noun",
+   "lemma": "cassa",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cassette delle lettere": {
+   "lemmaId": "it:cassetta-delle-lettere:noun",
+   "lemma": "cassetta delle lettere",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cassetti": {
+   "lemmaId": "it:cassetto:noun",
+   "lemma": "cassetto",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cassettiere": {
+   "lemmaId": "it:cassettiera:noun",
+   "lemma": "cassettiera",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cassieri": {
+   "lemmaId": "it:cassiere:noun",
+   "lemma": "cassiere",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "castelli": {
+   "lemmaId": "it:castello:noun",
+   "lemma": "castello",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cavalli": {
+   "lemmaId": "it:cavallo:noun",
+   "lemma": "cavallo",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cavi": {
+   "lemmaId": "it:cavo:noun",
+   "lemma": "cavo",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cavoli": {
+   "lemmaId": "it:cavolo:noun",
+   "lemma": "cavolo",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cellulari": {
+   "lemmaId": "it:cellulare:noun",
+   "lemma": "cellulare",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cellule": {
+   "lemmaId": "it:cellula:noun",
+   "lemma": "cellula",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cene": {
+   "lemmaId": "it:cena:noun",
+   "lemma": "cena",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "centimetri": {
+   "lemmaId": "it:centimetro:noun",
+   "lemma": "centimetro",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "centri": {
+   "lemmaId": "it:centro:noun",
+   "lemma": "centro",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "centri commerciali": {
+   "lemmaId": "it:centro-commerciale:noun",
+   "lemma": "centro commerciale",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cerchi": {
+   "lemmaId": "it:cerchio:noun",
+   "lemma": "cerchio",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cerimonie": {
+   "lemmaId": "it:cerimonia:noun",
+   "lemma": "cerimonia",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cestini": {
+   "lemmaId": "it:cestino:noun",
+   "lemma": "cestino",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cestini della spazzatura": {
+   "lemmaId": "it:cestino-della-spazzatura:noun",
+   "lemma": "Cestino della spazzatura",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cetrioli": {
+   "lemmaId": "it:cetriolo:noun",
+   "lemma": "cetriolo",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "chiamate": {
+   "lemmaId": "it:chiamata:noun",
+   "lemma": "chiamata",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "chiavi": {
+   "lemmaId": "it:chiave:noun",
+   "lemma": "chiave",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "chiavi di casa": {
+   "lemmaId": "it:chiave-di-casa:noun",
+   "lemma": "chiave di casa",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "chiese": {
+   "lemmaId": "it:chiesa:noun",
+   "lemma": "chiesa",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "chilogrammi": {
+   "lemmaId": "it:chilogrammo:noun",
+   "lemma": "chilogrammo",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "chilometri": {
+   "lemmaId": "it:chilometro:noun",
+   "lemma": "chilometro",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "chitarre": {
+   "lemmaId": "it:chitarra:noun",
+   "lemma": "chitarra",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cibi": {
+   "lemmaId": "it:cibo:noun",
+   "lemma": "cibo",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cieli": {
+   "lemmaId": "it:cielo:noun",
+   "lemma": "cielo",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ciliegie": {
+   "lemmaId": "it:ciliegia:noun",
+   "lemma": "ciliegia",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cinture": {
+   "lemmaId": "it:cintura:noun",
+   "lemma": "cintura",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ciotole": {
+   "lemmaId": "it:ciotola:noun",
+   "lemma": "ciotola",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cipolle": {
+   "lemmaId": "it:cipolla:noun",
+   "lemma": "cipolla",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "citofoni": {
+   "lemmaId": "it:citofono:noun",
+   "lemma": "citofono",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cittadini": {
+   "lemmaId": "it:cittadino:noun",
+   "lemma": "cittadino",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "classi": {
+   "lemmaId": "it:classe:noun",
+   "lemma": "classe",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "clienti": {
+   "lemmaId": "it:cliente:noun",
+   "lemma": "cliente",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "climi": {
+   "lemmaId": "it:clima:noun",
+   "lemma": "clima",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "codici": {
+   "lemmaId": "it:codice:noun",
+   "lemma": "codice",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cognate": {
+   "lemmaId": "it:cognata:noun",
+   "lemma": "cognata",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cognati": {
+   "lemmaId": "it:cognato:noun",
+   "lemma": "cognato",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cognomi": {
+   "lemmaId": "it:cognome:noun",
+   "lemma": "cognome",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "coincidenze perse": {
+   "lemmaId": "it:coincidenza-persa:noun",
+   "lemma": "coincidenza persa",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "coinquilini": {
+   "lemmaId": "it:coinquilino:noun",
+   "lemma": "coinquilino",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "colazioni": {
+   "lemmaId": "it:colazione:noun",
+   "lemma": "colazione",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "collane": {
+   "lemmaId": "it:collana:noun",
+   "lemma": "collana",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "colleghi": {
+   "lemmaId": "it:collega:noun",
+   "lemma": "collega",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "colli": {
+   "lemmaId": "it:collo:noun",
+   "lemma": "collo",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "colloqui": {
+   "lemmaId": "it:colloquio:noun",
+   "lemma": "colloquio",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "colori": {
+   "lemmaId": "it:colore:noun",
+   "lemma": "colore",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "coltelli": {
+   "lemmaId": "it:coltello:noun",
+   "lemma": "coltello",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "commenti": {
+   "lemmaId": "it:commento:noun",
+   "lemma": "commento",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "commessi": {
+   "lemmaId": "it:commesso:noun",
+   "lemma": "commesso",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "comodini": {
+   "lemmaId": "it:comodino:noun",
+   "lemma": "comodino",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "compagni di classe": {
+   "lemmaId": "it:compagno-di-classe:noun",
+   "lemma": "compagno di classe",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "compagnie": {
+   "lemmaId": "it:compagnia:noun",
+   "lemma": "compagnia",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "compleanni": {
+   "lemmaId": "it:compleanno:noun",
+   "lemma": "compleanno",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "completi": {
+   "lemmaId": "it:completo:noun",
+   "lemma": "completo",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "comportamenti": {
+   "lemmaId": "it:comportamento:noun",
+   "lemma": "comportamento",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "compromessi": {
+   "lemmaId": "it:compromesso:noun",
+   "lemma": "compromesso",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "computer portatili": {
+   "lemmaId": "it:computer-portatile:noun",
+   "lemma": "computer portatile",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "comuni": {
+   "lemmaId": "it:comune-municipio:noun",
+   "lemma": "comune",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "concerti": {
+   "lemmaId": "it:concerto:noun",
+   "lemma": "concerto",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "condizionatori": {
+   "lemmaId": "it:condizionatore:noun",
+   "lemma": "condizionatore",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "condizioni": {
+   "lemmaId": "it:condizione:noun",
+   "lemma": "condizione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "condomini": {
+   "lemmaId": "it:condominio:noun",
+   "lemma": "condominio",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "conducenti": {
+   "lemmaId": "it:conducente:noun",
+   "lemma": "conducente",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "confini": {
+   "lemmaId": "it:confine:noun",
+   "lemma": "confine",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "conflitti": {
+   "lemmaId": "it:conflitto:noun",
+   "lemma": "conflitto",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "congelatori": {
+   "lemmaId": "it:congelatore:noun",
+   "lemma": "congelatore",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "conigli": {
+   "lemmaId": "it:coniglio:noun",
+   "lemma": "coniglio",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "consegne": {
+   "lemmaId": "it:consegna:noun",
+   "lemma": "consegna",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "conseguenze": {
+   "lemmaId": "it:conseguenza:noun",
+   "lemma": "conseguenza",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "contadini": {
+   "lemmaId": "it:contadino:noun",
+   "lemma": "contadino",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "conti": {
+   "lemmaId": "it:conto:noun",
+   "lemma": "conto",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "contratti": {
+   "lemmaId": "it:contratto:noun",
+   "lemma": "contratto",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "contratti di affitto": {
+   "lemmaId": "it:contratto-di-affitto:noun",
+   "lemma": "contratto di affitto",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "contratti di locazione": {
+   "lemmaId": "it:contratto-di-locazione:noun",
+   "lemma": "contratto di locazione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "contratti locativi": {
+   "lemmaId": "it:contratto-locativo:noun",
+   "lemma": "contratto locativo",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "conversazioni": {
+   "lemmaId": "it:conversazione:noun",
+   "lemma": "conversazione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "convinzioni": {
+   "lemmaId": "it:convinzione:noun",
+   "lemma": "convinzione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "coperte": {
+   "lemmaId": "it:coperta:noun",
+   "lemma": "coperta",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cornetti": {
+   "lemmaId": "it:cornetto:noun",
+   "lemma": "cornetto",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "corpi": {
+   "lemmaId": "it:corpo:noun",
+   "lemma": "corpo",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "corridoi": {
+   "lemmaId": "it:corridoio:noun",
+   "lemma": "corridoio",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "corse": {
+   "lemmaId": "it:corsa:noun",
+   "lemma": "corsa",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "corsi di laurea": {
+   "lemmaId": "it:corso-di-laurea:noun",
+   "lemma": "corso di laurea",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cortili": {
+   "lemmaId": "it:cortile:noun",
+   "lemma": "cortile",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "coste": {
+   "lemmaId": "it:costa:noun",
+   "lemma": "costa",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "costi": {
+   "lemmaId": "it:costo:noun",
+   "lemma": "costo",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "costumi da bagno": {
+   "lemmaId": "it:costume-da-bagno:noun",
+   "lemma": "costume da bagno",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "costumi tradizionali": {
+   "lemmaId": "it:costume-tradizionale:noun",
+   "lemma": "costume tradizionale",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cravatte": {
+   "lemmaId": "it:cravatta:noun",
+   "lemma": "cravatta",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "credenze": {
+   "lemmaId": "it:credenza:noun",
+   "lemma": "credenza",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "crimini": {
+   "lemmaId": "it:crimine:noun",
+   "lemma": "crimine",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "crisi abitative": {
+   "lemmaId": "it:crisi-abitativa:noun",
+   "lemma": "crisi abitativa",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "crostate": {
+   "lemmaId": "it:crostata:noun",
+   "lemma": "crostata",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cucchiai": {
+   "lemmaId": "it:cucchiaio:noun",
+   "lemma": "cucchiaio",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cucine": {
+   "lemmaId": "it:cucina:noun",
+   "lemma": "cucina",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cugini": {
+   "lemmaId": "it:cugino:noun",
+   "lemma": "cugino",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cuochi": {
+   "lemmaId": "it:cuoco:noun",
+   "lemma": "cuoco",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "cuori": {
+   "lemmaId": "it:cuore:noun",
+   "lemma": "cuore",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "date di nascita": {
+   "lemmaId": "it:data-di-nascita:noun",
+   "lemma": "data di nascita",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "debiti": {
+   "lemmaId": "it:debito:noun",
+   "lemma": "debito",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "decolli": {
+   "lemmaId": "it:decollo:noun",
+   "lemma": "decollo",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "delfini": {
+   "lemmaId": "it:delfino:noun",
+   "lemma": "delfino",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "denti": {
+   "lemmaId": "it:dente:noun",
+   "lemma": "dente",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "dentisti": {
+   "lemmaId": "it:dentista:noun",
+   "lemma": "dentista",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "depositi cauzionali": {
+   "lemmaId": "it:deposito-cauzionale:noun",
+   "lemma": "deposito cauzionale",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "deserti": {
+   "lemmaId": "it:deserto:noun",
+   "lemma": "deserto",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "destinazioni": {
+   "lemmaId": "it:destinazione:noun",
+   "lemma": "destinazione",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "destini": {
+   "lemmaId": "it:destino:noun",
+   "lemma": "destino",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "destre": {
+   "lemmaId": "it:destra:noun",
+   "lemma": "destra",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "dialetti": {
+   "lemmaId": "it:dialetto:noun",
+   "lemma": "dialetto",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "dialettiche": {
+   "lemmaId": "it:dialettica:noun",
+   "lemma": "dialettica",
+   "level": "C1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "dialoghi": {
+   "lemmaId": "it:dialogo:noun",
+   "lemma": "dialogo",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "dibattiti": {
+   "lemmaId": "it:dibattito:noun",
+   "lemma": "dibattito",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "diete": {
+   "lemmaId": "it:dieta:noun",
+   "lemma": "dieta",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "dimore": {
+   "lemmaId": "it:dimora:noun",
+   "lemma": "dimora",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "dipinti": {
+   "lemmaId": "it:dipinto:noun",
+   "lemma": "dipinto",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "diplomi": {
+   "lemmaId": "it:diploma:noun",
+   "lemma": "diploma",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "direttori": {
+   "lemmaId": "it:direttore:noun",
+   "lemma": "direttore",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "direzioni": {
+   "lemmaId": "it:direzione:noun",
+   "lemma": "direzione",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "diritti": {
+   "lemmaId": "it:diritto:noun",
+   "lemma": "diritto",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "disastri naturali": {
+   "lemmaId": "it:disastro-naturale:noun",
+   "lemma": "disastro naturale",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "disinfestazioni": {
+   "lemmaId": "it:disinfestazione:noun",
+   "lemma": "disinfestazione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "dispositivi": {
+   "lemmaId": "it:dispositivo:noun",
+   "lemma": "dispositivo",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "disposizioni": {
+   "lemmaId": "it:disposizione:noun",
+   "lemma": "disposizione",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "distributori di benzina": {
+   "lemmaId": "it:distributore-di-benzina:noun",
+   "lemma": "distributore di benzina",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "dita": {
+   "lemmaId": "it:dito:noun",
+   "lemma": "dito",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "dita dei piedi": {
+   "lemmaId": "it:dito-del-piede:noun",
+   "lemma": "dito del piede",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "divani": {
+   "lemmaId": "it:divano:noun",
+   "lemma": "divano",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "divari generazionali": {
+   "lemmaId": "it:divario-generazionale:noun",
+   "lemma": "divario generazionale",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "divorzi": {
+   "lemmaId": "it:divorzio:noun",
+   "lemma": "divorzio",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "dizionari": {
+   "lemmaId": "it:dizionario:noun",
+   "lemma": "dizionario",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "docce": {
+   "lemmaId": "it:doccia:noun",
+   "lemma": "doccia",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "documenti": {
+   "lemmaId": "it:documento:noun",
+   "lemma": "documento",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "dogane": {
+   "lemmaId": "it:dogana:noun",
+   "lemma": "dogana",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "dolori": {
+   "lemmaId": "it:dolore:noun",
+   "lemma": "dolore",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "domande": {
+   "lemmaId": "it:domanda:noun",
+   "lemma": "domanda",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "domande di iscrizione": {
+   "lemmaId": "it:domanda-iscrizione:noun",
+   "lemma": "domanda di iscrizione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "domande di mercato": {
+   "lemmaId": "it:domanda-mercato:noun",
+   "lemma": "domanda di mercato",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "domeniche": {
+   "lemmaId": "it:domenica:noun",
+   "lemma": "domenica",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "donne": {
+   "lemmaId": "it:donna:noun",
+   "lemma": "donna",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "dottori": {
+   "lemmaId": "it:dottore:noun",
+   "lemma": "dottore",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ecosistemi": {
+   "lemmaId": "it:ecosistema:noun",
+   "lemma": "ecosistema",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "edicole": {
+   "lemmaId": "it:edicola:noun",
+   "lemma": "edicola",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "edifici": {
+   "lemmaId": "it:edificio:noun",
+   "lemma": "edificio",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "edilizie popolari": {
+   "lemmaId": "it:edilizia-popolare:noun",
+   "lemma": "edilizia popolare",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "elefanti": {
+   "lemmaId": "it:elefante:noun",
+   "lemma": "elefante",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "elettricisti": {
+   "lemmaId": "it:elettricista:noun",
+   "lemma": "elettricista",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "elettrodomestici": {
+   "lemmaId": "it:elettrodomestico:noun",
+   "lemma": "elettrodomestico",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "elezioni": {
+   "lemmaId": "it:elezione:noun",
+   "lemma": "elezione",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "emozioni": {
+   "lemmaId": "it:emozione:noun",
+   "lemma": "emozione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "energie rinnovabili": {
+   "lemmaId": "it:energia-rinnovabile:noun",
+   "lemma": "energia rinnovabile",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "errori": {
+   "lemmaId": "it:errore:noun",
+   "lemma": "errore",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "esami": {
+   "lemmaId": "it:esame:noun",
+   "lemma": "esame",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "esempi": {
+   "lemmaId": "it:esempio:noun",
+   "lemma": "esempio",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "eserciti": {
+   "lemmaId": "it:esercito:noun",
+   "lemma": "esercito",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "esercizi": {
+   "lemmaId": "it:esercizio:noun",
+   "lemma": "esercizio",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "esperienze": {
+   "lemmaId": "it:esperienza:noun",
+   "lemma": "esperienza",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "esperimenti": {
+   "lemmaId": "it:esperimento:noun",
+   "lemma": "esperimento",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "esportazioni": {
+   "lemmaId": "it:esportazione:noun",
+   "lemma": "esportazione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "espressi": {
+   "lemmaId": "it:caffe-espresso:noun",
+   "lemma": "espresso",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "espressioni": {
+   "lemmaId": "it:espressione:noun",
+   "lemma": "espressione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "estati": {
+   "lemmaId": "it:estate:noun",
+   "lemma": "estate",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "estensioni": {
+   "lemmaId": "it:estensione:noun",
+   "lemma": "estensione",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "estinzioni": {
+   "lemmaId": "it:estinzione:noun",
+   "lemma": "estinzione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "etnie": {
+   "lemmaId": "it:etnia:noun",
+   "lemma": "etnia",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "evoluzioni": {
+   "lemmaId": "it:evoluzione:noun",
+   "lemma": "evoluzione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "fabbriche": {
+   "lemmaId": "it:fabbrica:noun",
+   "lemma": "fabbrica",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "facce": {
+   "lemmaId": "it:faccia:noun",
+   "lemma": "faccia",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "famiglie": {
+   "lemmaId": "it:famiglia:noun",
+   "lemma": "famiglia",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "farfalle": {
+   "lemmaId": "it:farfalla:noun",
+   "lemma": "farfalla",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "farmacie": {
+   "lemmaId": "it:farmacia:noun",
+   "lemma": "farmacia",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "farmacisti": {
+   "lemmaId": "it:farmacista:noun",
+   "lemma": "farmacista",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "fascini": {
+   "lemmaId": "it:fascino:noun",
+   "lemma": "fascino",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "fatti": {
+   "lemmaId": "it:fatto:noun",
+   "lemma": "fatto",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "fattorie": {
+   "lemmaId": "it:fattoria:noun",
+   "lemma": "fattoria",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "fatture": {
+   "lemmaId": "it:fattura:noun",
+   "lemma": "fattura",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "fazzoletti": {
+   "lemmaId": "it:fazzoletto:noun",
+   "lemma": "fazzoletto",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "femminili": {
+   "lemmaId": "it:femminile:noun",
+   "lemma": "femminile",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ferite": {
+   "lemmaId": "it:ferita:noun",
+   "lemma": "ferita",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "fermate": {
+   "lemmaId": "it:fermata:noun",
+   "lemma": "fermata",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "fermate del tram": {
+   "lemmaId": "it:fermata-del-tram:noun",
+   "lemma": "fermata del tram",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "fermate dell'autobus": {
+   "lemmaId": "it:fermata-dellautobus:noun",
+   "lemma": "fermata dell'autobus",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ferri da stiro": {
+   "lemmaId": "it:ferro-da-stiro:noun",
+   "lemma": "ferro da stiro",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "feste": {
+   "lemmaId": "it:festa:noun",
+   "lemma": "festa",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "feste di compleanno": {
+   "lemmaId": "it:festa-di-compleanno:noun",
+   "lemma": "festa di compleanno",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "fidanzamenti": {
+   "lemmaId": "it:fidanzamento:noun",
+   "lemma": "fidanzamento",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "figli": {
+   "lemmaId": "it:figlio:noun",
+   "lemma": "figlio",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "figlie": {
+   "lemmaId": "it:figlia:noun",
+   "lemma": "figlia",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "finestre": {
+   "lemmaId": "it:finestra:noun",
+   "lemma": "finestra",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "fiori": {
+   "lemmaId": "it:fiore:noun",
+   "lemma": "fiore",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "firme": {
+   "lemmaId": "it:firma:noun",
+   "lemma": "firma",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "fiumi": {
+   "lemmaId": "it:fiume:noun",
+   "lemma": "fiume",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "flauti": {
+   "lemmaId": "it:flauto:noun",
+   "lemma": "flauto",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "fogli rosa": {
+   "lemmaId": "it:foglio-rosa:noun",
+   "lemma": "foglio rosa",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "foglie": {
+   "lemmaId": "it:foglia:noun",
+   "lemma": "foglia",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "fonti": {
+   "lemmaId": "it:fonte:noun",
+   "lemma": "fonte",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "forchette": {
+   "lemmaId": "it:forchetta:noun",
+   "lemma": "forchetta",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "foreste": {
+   "lemmaId": "it:foresta:noun",
+   "lemma": "foresta",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "formaggi": {
+   "lemmaId": "it:formaggio:noun",
+   "lemma": "formaggio",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "forme": {
+   "lemmaId": "it:forma:noun",
+   "lemma": "forma",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "formule": {
+   "lemmaId": "it:formula:noun",
+   "lemma": "formula",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "fornai": {
+   "lemmaId": "it:fornaio:noun",
+   "lemma": "fornaio",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "fornelli": {
+   "lemmaId": "it:fornello:noun",
+   "lemma": "fornello",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "forni": {
+   "lemmaId": "it:forno:noun",
+   "lemma": "forno",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "fotocamere": {
+   "lemmaId": "it:fotocamera:noun",
+   "lemma": "fotocamera",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "fotografi": {
+   "lemmaId": "it:fotografo:noun",
+   "lemma": "fotografo",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "fragole": {
+   "lemmaId": "it:fragola:noun",
+   "lemma": "fragola",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "francobolli": {
+   "lemmaId": "it:francobollo:noun",
+   "lemma": "francobollo",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "frasi": {
+   "lemmaId": "it:frase:noun",
+   "lemma": "frase",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "fratelli": {
+   "lemmaId": "it:fratello:noun",
+   "lemma": "fratello",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "frigoriferi": {
+   "lemmaId": "it:frigorifero:noun",
+   "lemma": "frigorifero",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "frullatori": {
+   "lemmaId": "it:frullatore:noun",
+   "lemma": "frullatore",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "fulmini": {
+   "lemmaId": "it:fulmine:noun",
+   "lemma": "fulmine",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "funghi": {
+   "lemmaId": "it:fungo:noun",
+   "lemma": "fungo",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "fuochi": {
+   "lemmaId": "it:fuoco:noun",
+   "lemma": "fuoco",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "futuri": {
+   "lemmaId": "it:futuro:noun",
+   "lemma": "futuro",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "gabinetti": {
+   "lemmaId": "it:gabinetto:noun",
+   "lemma": "gabinetto",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "galline": {
+   "lemmaId": "it:gallina:noun",
+   "lemma": "gallina",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "gambe": {
+   "lemmaId": "it:gamba:noun",
+   "lemma": "gamba",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "gatti": {
+   "lemmaId": "it:gatto:noun",
+   "lemma": "gatto",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "gelaterie": {
+   "lemmaId": "it:gelateria:noun",
+   "lemma": "gelateria",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "gelati": {
+   "lemmaId": "it:gelato:noun",
+   "lemma": "gelato",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "generazioni": {
+   "lemmaId": "it:generazione:noun",
+   "lemma": "generazione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "generi": {
+   "lemmaId": "it:genero:noun",
+   "lemma": "genero",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "genitori": {
+   "lemmaId": "it:genitore:noun",
+   "lemma": "genitore",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "gestori immobiliari": {
+   "lemmaId": "it:gestore-immobiliare:noun",
+   "lemma": "gestore immobiliare",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "giacche": {
+   "lemmaId": "it:giacca:noun",
+   "lemma": "giacca",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "giardini": {
+   "lemmaId": "it:giardino:noun",
+   "lemma": "giardino",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ginocchia": {
+   "lemmaId": "it:ginocchio:noun",
+   "lemma": "ginocchio",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "giochi": {
+   "lemmaId": "it:gioco:noun",
+   "lemma": "gioco",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "giornali": {
+   "lemmaId": "it:giornale:noun",
+   "lemma": "giornale",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "giornalisti": {
+   "lemmaId": "it:giornalista:noun",
+   "lemma": "giornalista",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "giorni": {
+   "lemmaId": "it:giorno:noun",
+   "lemma": "giorno",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "giorni feriali": {
+   "lemmaId": "it:giorno-feriale:noun",
+   "lemma": "giorno feriale",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "gomme": {
+   "lemmaId": "it:gomma:noun",
+   "lemma": "gomma",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "gonne": {
+   "lemmaId": "it:gonna:noun",
+   "lemma": "gonna",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "governi": {
+   "lemmaId": "it:governo:noun",
+   "lemma": "governo",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "gradi": {
+   "lemmaId": "it:grado:noun",
+   "lemma": "grado",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "grammi": {
+   "lemmaId": "it:grammo:noun",
+   "lemma": "grammo",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "grattacieli": {
+   "lemmaId": "it:grattacielo:noun",
+   "lemma": "grattacielo",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "grattugie": {
+   "lemmaId": "it:grattugia:noun",
+   "lemma": "grattugia",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "guarigioni": {
+   "lemmaId": "it:guarigione:noun",
+   "lemma": "guarigione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "guasti meccanici": {
+   "lemmaId": "it:guasto-meccanico:noun",
+   "lemma": "guasto meccanico",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "guide": {
+   "lemmaId": "it:guida:noun",
+   "lemma": "guida",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "idee": {
+   "lemmaId": "it:idea:noun",
+   "lemma": "idea",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "idraulici": {
+   "lemmaId": "it:idraulico:noun",
+   "lemma": "idraulico",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "immaginazioni": {
+   "lemmaId": "it:immaginazione:noun",
+   "lemma": "immaginazione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "immigrati": {
+   "lemmaId": "it:immigrato:noun",
+   "lemma": "immigrato",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "immobili in affitto": {
+   "lemmaId": "it:immobile-in-affitto:noun",
+   "lemma": "immobile in affitto",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "impatti": {
+   "lemmaId": "it:impatto:noun",
+   "lemma": "impatto",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "imperativi categorici": {
+   "lemmaId": "it:imperativo-categorico:noun",
+   "lemma": "imperativo categorico",
+   "level": "C2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "impieghi": {
+   "lemmaId": "it:impiego:noun",
+   "lemma": "impiego",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "importazioni": {
+   "lemmaId": "it:importazione:noun",
+   "lemma": "importazione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "imprenditori": {
+   "lemmaId": "it:imprenditore:noun",
+   "lemma": "imprenditore",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "impronte di carbonio": {
+   "lemmaId": "it:impronta-di-carbonio:noun",
+   "lemma": "impronta di carbonio",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "incanti": {
+   "lemmaId": "it:incanto:noun",
+   "lemma": "incanto",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "incontri di gioco": {
+   "lemmaId": "it:incontro-di-gioco:noun",
+   "lemma": "incontro di gioco",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "incostanze": {
+   "lemmaId": "it:incostanza:noun",
+   "lemma": "incostanza",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "incroci": {
+   "lemmaId": "it:incrocio:noun",
+   "lemma": "incrocio",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "indirizzi": {
+   "lemmaId": "it:indirizzo:noun",
+   "lemma": "indirizzo",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "industrie": {
+   "lemmaId": "it:industria:noun",
+   "lemma": "industria",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "infermieri": {
+   "lemmaId": "it:infermiere:noun",
+   "lemma": "infermiere",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "infezioni": {
+   "lemmaId": "it:infezione:noun",
+   "lemma": "infezione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "infiniti": {
+   "lemmaId": "it:infinito:noun",
+   "lemma": "infinito",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "influenze": {
+   "lemmaId": "it:influenza:noun",
+   "lemma": "influenza",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "inganni": {
+   "lemmaId": "it:inganno:noun",
+   "lemma": "inganno",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ingegneri": {
+   "lemmaId": "it:ingegnere:noun",
+   "lemma": "ingegnere",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ingredienti": {
+   "lemmaId": "it:ingrediente:noun",
+   "lemma": "ingrediente",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "inquilini": {
+   "lemmaId": "it:inquilino:noun",
+   "lemma": "inquilino",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "insalate": {
+   "lemmaId": "it:insalata:noun",
+   "lemma": "insalata",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "insegnanti": {
+   "lemmaId": "it:insegnante:noun",
+   "lemma": "insegnante",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "insiemi di dati": {
+   "lemmaId": "it:insieme-di-dati:noun",
+   "lemma": "insieme di dati",
+   "level": "C2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "interni": {
+   "lemmaId": "it:interno:noun",
+   "lemma": "interno",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "interpreti": {
+   "lemmaId": "it:interprete:noun",
+   "lemma": "interprete",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "interviste": {
+   "lemmaId": "it:intervista:noun",
+   "lemma": "intervista",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "inverni": {
+   "lemmaId": "it:inverno:noun",
+   "lemma": "inverno",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "investimenti": {
+   "lemmaId": "it:investimento:noun",
+   "lemma": "investimento",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ironie": {
+   "lemmaId": "it:ironia:noun",
+   "lemma": "ironia",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "isole": {
+   "lemmaId": "it:isola:noun",
+   "lemma": "isola",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ispezioni": {
+   "lemmaId": "it:ispezione:noun",
+   "lemma": "ispezione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "istinti": {
+   "lemmaId": "it:istinto:noun",
+   "lemma": "istinto",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "laboratori": {
+   "lemmaId": "it:laboratorio:noun",
+   "lemma": "laboratorio",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "lacrime": {
+   "lemmaId": "it:lacrima:noun",
+   "lemma": "lacrima",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "laghi": {
+   "lemmaId": "it:lago:noun",
+   "lemma": "lago",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "lampade": {
+   "lemmaId": "it:lampada:noun",
+   "lemma": "lampada",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "lampadine": {
+   "lemmaId": "it:lampadina:noun",
+   "lemma": "lampadina",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "lasagne": {
+   "lemmaId": "it:lasagna:noun",
+   "lemma": "lasagna",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "lauree": {
+   "lemmaId": "it:laurea:noun",
+   "lemma": "laurea",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "lavanderie a gettoni": {
+   "lemmaId": "it:lavanderia-a-gettoni:noun",
+   "lemma": "lavanderia a gettoni",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "lavandini": {
+   "lemmaId": "it:lavandino:noun",
+   "lemma": "lavandino",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "lavatrici": {
+   "lemmaId": "it:lavatrice:noun",
+   "lemma": "lavatrice",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "lavori": {
+   "lemmaId": "it:lavoro:noun",
+   "lemma": "lavoro",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "leggi": {
+   "lemmaId": "it:legge:noun",
+   "lemma": "legge",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "leoni": {
+   "lemmaId": "it:leone:noun",
+   "lemma": "leone",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "lettere": {
+   "lemmaId": "it:lettera:noun",
+   "lemma": "lettera",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "letti": {
+   "lemmaId": "it:letto:noun",
+   "lemma": "letto",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "letti a castello": {
+   "lemmaId": "it:letto-a-castello:noun",
+   "lemma": "letto a castello",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "lettini": {
+   "lemmaId": "it:lettino:noun",
+   "lemma": "lettino",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "lezioni": {
+   "lemmaId": "it:lezione:noun",
+   "lemma": "lezione",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "lezioni scolastiche": {
+   "lemmaId": "it:lezione-scolastica:noun",
+   "lemma": "lezione scolastica",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "librerie": {
+   "lemmaId": "it:libreria:noun",
+   "lemma": "libreria",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "libri": {
+   "lemmaId": "it:libro:noun",
+   "lemma": "libro",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "limoni": {
+   "lemmaId": "it:limone:noun",
+   "lemma": "limone",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "linee": {
+   "lemmaId": "it:linea:noun",
+   "lemma": "linea",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "lingue": {
+   "lemmaId": "it:lingua:noun",
+   "lemma": "lingua",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "litigi": {
+   "lemmaId": "it:litigio:noun",
+   "lemma": "litigio",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "litri": {
+   "lemmaId": "it:litro:noun",
+   "lemma": "litro",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "lune": {
+   "lemmaId": "it:luna:noun",
+   "lemma": "luna",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "lunghezze": {
+   "lemmaId": "it:lunghezza:noun",
+   "lemma": "lunghezza",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "luoghi di nascita": {
+   "lemmaId": "it:luogo-di-nascita:noun",
+   "lemma": "luogo di nascita",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "lupi": {
+   "lemmaId": "it:lupo:noun",
+   "lemma": "lupo",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "macchine": {
+   "lemmaId": "it:macchina:noun",
+   "lemma": "macchina",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "macchine del caffe": {
+   "lemmaId": "it:macchina-del-caffe:noun",
+   "lemma": "macchina del caffè",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "macchine fotografiche": {
+   "lemmaId": "it:macchina-fotografica:noun",
+   "lemma": "macchina fotografica",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "macellerie": {
+   "lemmaId": "it:macelleria:noun",
+   "lemma": "macelleria",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "madri": {
+   "lemmaId": "it:madre:noun",
+   "lemma": "madre",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "magliette": {
+   "lemmaId": "it:maglietta:noun",
+   "lemma": "maglietta",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "maglioni": {
+   "lemmaId": "it:maglione:noun",
+   "lemma": "maglione",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "maiali": {
+   "lemmaId": "it:maiale:noun",
+   "lemma": "maiale",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "malattie": {
+   "lemmaId": "it:malattia:noun",
+   "lemma": "malattia",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "mali di testa": {
+   "lemmaId": "it:mal-di-testa:noun",
+   "lemma": "mal di testa",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "malinconie": {
+   "lemmaId": "it:malinconia:noun",
+   "lemma": "malinconia",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "mamme": {
+   "lemmaId": "it:mamma:noun",
+   "lemma": "mamma",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "mani": {
+   "lemmaId": "it:mano:noun",
+   "lemma": "mano",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "manutenzioni": {
+   "lemmaId": "it:manutenzione:noun",
+   "lemma": "manutenzione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "manzi": {
+   "lemmaId": "it:manzo:noun",
+   "lemma": "manzo",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "mappe": {
+   "lemmaId": "it:mappa:noun",
+   "lemma": "mappa",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "marche": {
+   "lemmaId": "it:marca:noun",
+   "lemma": "marca",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "marciapiedi": {
+   "lemmaId": "it:marciapiede:noun",
+   "lemma": "marciapiede",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "mari": {
+   "lemmaId": "it:mare:noun",
+   "lemma": "mare",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "mariti": {
+   "lemmaId": "it:marito:noun",
+   "lemma": "marito",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "maschili": {
+   "lemmaId": "it:maschile:noun",
+   "lemma": "maschile",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "materassi": {
+   "lemmaId": "it:materasso:noun",
+   "lemma": "materasso",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "materie": {
+   "lemmaId": "it:materia:noun",
+   "lemma": "materia",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "matite": {
+   "lemmaId": "it:matita:noun",
+   "lemma": "matita",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "matrimoni": {
+   "lemmaId": "it:matrimonio:noun",
+   "lemma": "matrimonio",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "mattine": {
+   "lemmaId": "it:mattina:noun",
+   "lemma": "mattina",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "mattoni": {
+   "lemmaId": "it:mattone:noun",
+   "lemma": "mattone",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "meccanici": {
+   "lemmaId": "it:meccanico:noun",
+   "lemma": "meccanico",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "medici": {
+   "lemmaId": "it:medico:noun",
+   "lemma": "medico",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "medicine": {
+   "lemmaId": "it:medicina:noun",
+   "lemma": "medicina",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "mele": {
+   "lemmaId": "it:mela:noun",
+   "lemma": "mela",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "memorie": {
+   "lemmaId": "it:memoria:noun",
+   "lemma": "memoria",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "mense": {
+   "lemmaId": "it:mensa:noun",
+   "lemma": "mensa",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "mercati": {
+   "lemmaId": "it:mercato:noun",
+   "lemma": "mercato",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "merende": {
+   "lemmaId": "it:merenda:noun",
+   "lemma": "merenda",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "mesi": {
+   "lemmaId": "it:mese:noun",
+   "lemma": "mese",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "messaggi": {
+   "lemmaId": "it:messaggio:noun",
+   "lemma": "messaggio",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "mestieri": {
+   "lemmaId": "it:mestiere:noun",
+   "lemma": "mestiere",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "metropolitane": {
+   "lemmaId": "it:metropolitana:noun",
+   "lemma": "metropolitana",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "minuti": {
+   "lemmaId": "it:minuto:noun",
+   "lemma": "minuto",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "misure": {
+   "lemmaId": "it:misura:noun",
+   "lemma": "misura",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "miti": {
+   "lemmaId": "it:mito:noun",
+   "lemma": "mito",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "mobili": {
+   "lemmaId": "it:mobile:noun",
+   "lemma": "mobile",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "modelli di ia": {
+   "lemmaId": "it:modello-di-ia:noun",
+   "lemma": "modello di IA",
+   "level": "C2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "moduli": {
+   "lemmaId": "it:modulo:noun",
+   "lemma": "modulo",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "mogli": {
+   "lemmaId": "it:moglie:noun",
+   "lemma": "moglie",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "molecole": {
+   "lemmaId": "it:molecola:noun",
+   "lemma": "molecola",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "mondi": {
+   "lemmaId": "it:mondo:noun",
+   "lemma": "mondo",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "monete": {
+   "lemmaId": "it:moneta:noun",
+   "lemma": "moneta",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "monolocali": {
+   "lemmaId": "it:monolocale:noun",
+   "lemma": "monolocale",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "montagne": {
+   "lemmaId": "it:montagna:noun",
+   "lemma": "montagna",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "mostre": {
+   "lemmaId": "it:mostra:noun",
+   "lemma": "mostra",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "motivazioni": {
+   "lemmaId": "it:motivazione:noun",
+   "lemma": "motivazione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "motociclette": {
+   "lemmaId": "it:motocicletta:noun",
+   "lemma": "motocicletta",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "mucche": {
+   "lemmaId": "it:mucca:noun",
+   "lemma": "mucca",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "multe": {
+   "lemmaId": "it:multa:noun",
+   "lemma": "multa",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "muratori": {
+   "lemmaId": "it:muratore:noun",
+   "lemma": "muratore",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "muri": {
+   "lemmaId": "it:muro:noun",
+   "lemma": "muro",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "musei": {
+   "lemmaId": "it:museo:noun",
+   "lemma": "museo",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "mutui": {
+   "lemmaId": "it:mutuo:noun",
+   "lemma": "mutuo",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "nasi": {
+   "lemmaId": "it:naso:noun",
+   "lemma": "naso",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "navi": {
+   "lemmaId": "it:nave:noun",
+   "lemma": "nave",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "negozi": {
+   "lemmaId": "it:negozio:noun",
+   "lemma": "negozio",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "negozi di abbigliamento": {
+   "lemmaId": "it:negozio-di-abbigliamento:noun",
+   "lemma": "negozio di abbigliamento",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "neonati": {
+   "lemmaId": "it:neonato:noun",
+   "lemma": "neonato",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "nipoti": {
+   "lemmaId": "it:nipote:noun",
+   "lemma": "nipote",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "noci": {
+   "lemmaId": "it:noce:noun",
+   "lemma": "noce",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "nodi di scambio": {
+   "lemmaId": "it:nodo-di-scambio:noun",
+   "lemma": "nodo di scambio",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "nomi": {
+   "lemmaId": "it:nome:noun",
+   "lemma": "nome",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "nonne": {
+   "lemmaId": "it:nonna:noun",
+   "lemma": "nonna",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "nonni": {
+   "lemmaId": "it:nonno:noun",
+   "lemma": "nonno",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "notti": {
+   "lemmaId": "it:notte:noun",
+   "lemma": "notte",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "nuclei familiari": {
+   "lemmaId": "it:nucleo-familiare:noun",
+   "lemma": "nucleo familiare",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "numeri": {
+   "lemmaId": "it:numero:noun",
+   "lemma": "numero",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "numeri di telefono": {
+   "lemmaId": "it:numero-di-telefono:noun",
+   "lemma": "numero di telefono",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "nuore": {
+   "lemmaId": "it:nuora:noun",
+   "lemma": "nuora",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "nuvole": {
+   "lemmaId": "it:nuvola:noun",
+   "lemma": "nuvola",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "occhi": {
+   "lemmaId": "it:occhio:noun",
+   "lemma": "occhio",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "offerte": {
+   "lemmaId": "it:offerta:noun",
+   "lemma": "offerta",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "offertissime": {
+   "lemmaId": "it:offertissima:noun",
+   "lemma": "offertissima",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ombrelli": {
+   "lemmaId": "it:ombrello:noun",
+   "lemma": "ombrello",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ombrelli da pioggia": {
+   "lemmaId": "it:ombrello-da-pioggia:noun",
+   "lemma": "ombrello da pioggia",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "operai": {
+   "lemmaId": "it:operaio:noun",
+   "lemma": "operaio",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "opinioni": {
+   "lemmaId": "it:opinione:noun",
+   "lemma": "opinione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "orari": {
+   "lemmaId": "it:orario:noun",
+   "lemma": "orario",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ordini": {
+   "lemmaId": "it:ordine:noun",
+   "lemma": "ordine",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ore": {
+   "lemmaId": "it:ora:noun",
+   "lemma": "ora",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "orecchi": {
+   "lemmaId": "it:orecchio:noun",
+   "lemma": "orecchio",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "orecchini": {
+   "lemmaId": "it:orecchino:noun",
+   "lemma": "orecchino",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "orgogli": {
+   "lemmaId": "it:orgoglio:noun",
+   "lemma": "orgoglio",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "orologi da polso": {
+   "lemmaId": "it:orologio-da-polso:noun",
+   "lemma": "orologio da polso",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "orsi": {
+   "lemmaId": "it:orso:noun",
+   "lemma": "orso",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ospedali": {
+   "lemmaId": "it:ospedale:noun",
+   "lemma": "ospedale",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ospiti": {
+   "lemmaId": "it:ospite:noun",
+   "lemma": "ospite",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "osterie": {
+   "lemmaId": "it:osteria:noun",
+   "lemma": "osteria",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "pacchetti": {
+   "lemmaId": "it:pacchetto:noun",
+   "lemma": "pacchetto",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "pacchi": {
+   "lemmaId": "it:pacco:noun",
+   "lemma": "pacco",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "padelle": {
+   "lemmaId": "it:padella:noun",
+   "lemma": "padella",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "padri": {
+   "lemmaId": "it:padre:noun",
+   "lemma": "padre",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "paesi": {
+   "lemmaId": "it:paese:noun",
+   "lemma": "paese",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "pagamenti": {
+   "lemmaId": "it:pagamento:noun",
+   "lemma": "pagamento",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "pagine": {
+   "lemmaId": "it:pagina:noun",
+   "lemma": "pagina",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "palazzine": {
+   "lemmaId": "it:palazzina:noun",
+   "lemma": "palazzina",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "palestre": {
+   "lemmaId": "it:palestra:noun",
+   "lemma": "palestra",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "palle": {
+   "lemmaId": "it:palla:noun",
+   "lemma": "palla",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "pance": {
+   "lemmaId": "it:pancia:noun",
+   "lemma": "pancia",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "panchine": {
+   "lemmaId": "it:panchina:noun",
+   "lemma": "panchina",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "pandori": {
+   "lemmaId": "it:pandoro:noun",
+   "lemma": "pandoro",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "panetterie": {
+   "lemmaId": "it:panetteria:noun",
+   "lemma": "panetteria",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "panettoni": {
+   "lemmaId": "it:panettone:noun",
+   "lemma": "panettone",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "panini": {
+   "lemmaId": "it:panino:noun",
+   "lemma": "panino",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "panne cotte": {
+   "lemmaId": "it:panna-cotta:noun",
+   "lemma": "panna cotta",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "parcheggi": {
+   "lemmaId": "it:parcheggio:noun",
+   "lemma": "parcheggio",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "parchi": {
+   "lemmaId": "it:parco:noun",
+   "lemma": "parco",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "parole": {
+   "lemmaId": "it:parola:noun",
+   "lemma": "parola",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "parrucchieri": {
+   "lemmaId": "it:parrucchiere:noun",
+   "lemma": "parrucchiere",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "partenze": {
+   "lemmaId": "it:partenza:noun",
+   "lemma": "partenza",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "partite": {
+   "lemmaId": "it:partita:noun",
+   "lemma": "partita",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "passaggi": {
+   "lemmaId": "it:passaggio:noun",
+   "lemma": "passaggio",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "passaporti": {
+   "lemmaId": "it:passaporto:noun",
+   "lemma": "passaporto",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "pasti": {
+   "lemmaId": "it:pasto:noun",
+   "lemma": "pasto",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "pasticcerie": {
+   "lemmaId": "it:pasticceria:noun",
+   "lemma": "pasticceria",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "patate": {
+   "lemmaId": "it:patata:noun",
+   "lemma": "patata",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "patenti": {
+   "lemmaId": "it:patente:noun",
+   "lemma": "patente",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "patrimoni": {
+   "lemmaId": "it:patrimonio:noun",
+   "lemma": "patrimonio",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "pause": {
+   "lemmaId": "it:pausa:noun",
+   "lemma": "pausa",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "pavimenti": {
+   "lemmaId": "it:pavimento:noun",
+   "lemma": "pavimento",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "pecore": {
+   "lemmaId": "it:pecora:noun",
+   "lemma": "pecora",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "penne": {
+   "lemmaId": "it:penna:noun",
+   "lemma": "penna",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "pentole": {
+   "lemmaId": "it:pentola:noun",
+   "lemma": "pentola",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "peperoni": {
+   "lemmaId": "it:peperone:noun",
+   "lemma": "peperone",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "percezioni": {
+   "lemmaId": "it:percezione:noun",
+   "lemma": "percezione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "percorsi": {
+   "lemmaId": "it:percorso:noun",
+   "lemma": "percorso",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "perdite": {
+   "lemmaId": "it:perdita:noun",
+   "lemma": "perdita",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "pere": {
+   "lemmaId": "it:pera:noun",
+   "lemma": "pera",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "periferie": {
+   "lemmaId": "it:periferia:noun",
+   "lemma": "periferia",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "permessi": {
+   "lemmaId": "it:permesso:noun",
+   "lemma": "permesso",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "persone": {
+   "lemmaId": "it:persona:noun",
+   "lemma": "persona",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "pesche": {
+   "lemmaId": "it:pesca:noun",
+   "lemma": "pesca",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "pesi": {
+   "lemmaId": "it:peso:noun",
+   "lemma": "peso",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "pettegolezzi": {
+   "lemmaId": "it:pettegolezzo:noun",
+   "lemma": "pettegolezzo",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "pettini": {
+   "lemmaId": "it:pettine:noun",
+   "lemma": "pettine",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "pianerottoli": {
+   "lemmaId": "it:pianerottolo:noun",
+   "lemma": "pianerottolo",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "pianeti": {
+   "lemmaId": "it:pianeta:noun",
+   "lemma": "pianeta",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "piante": {
+   "lemmaId": "it:pianta:noun",
+   "lemma": "pianta",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "piantine": {
+   "lemmaId": "it:piantina:noun",
+   "lemma": "piantina",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "piatti": {
+   "lemmaId": "it:piatto:noun",
+   "lemma": "piatto",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "piatti fondi": {
+   "lemmaId": "it:piatto-fondo:noun",
+   "lemma": "piatto fondo",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "piazze": {
+   "lemmaId": "it:piazza:noun",
+   "lemma": "piazza",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "piazze centrali": {
+   "lemmaId": "it:piazza-centrale:noun",
+   "lemma": "piazza centrale",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "piedi": {
+   "lemmaId": "it:piede:noun",
+   "lemma": "piede",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "pietre": {
+   "lemmaId": "it:pietra:noun",
+   "lemma": "pietra",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "pillole": {
+   "lemmaId": "it:pillola:noun",
+   "lemma": "pillola",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "piloti": {
+   "lemmaId": "it:pilota:noun",
+   "lemma": "pilota",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "pizze margherite": {
+   "lemmaId": "it:pizza-margherita:noun",
+   "lemma": "pizza margherita",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "pizzerie": {
+   "lemmaId": "it:pizzeria:noun",
+   "lemma": "pizzeria",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "plurali": {
+   "lemmaId": "it:plurale:noun",
+   "lemma": "plurale",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "politiche di overbooking": {
+   "lemmaId": "it:politica-di-overbooking:noun",
+   "lemma": "politica di overbooking",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "poliziotti": {
+   "lemmaId": "it:poliziotto:noun",
+   "lemma": "poliziotto",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "polli": {
+   "lemmaId": "it:pollo:noun",
+   "lemma": "pollo",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "poltrone": {
+   "lemmaId": "it:poltrona:noun",
+   "lemma": "poltrona",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "pomeriggi": {
+   "lemmaId": "it:pomeriggio:noun",
+   "lemma": "pomeriggio",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "pomodori": {
+   "lemmaId": "it:pomodoro:noun",
+   "lemma": "pomodoro",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ponti": {
+   "lemmaId": "it:ponte:noun",
+   "lemma": "ponte",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "popolazioni": {
+   "lemmaId": "it:popolazione:noun",
+   "lemma": "popolazione",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "portafogli": {
+   "lemmaId": "it:portafoglio:noun",
+   "lemma": "portafoglio",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "portafogli di pelle": {
+   "lemmaId": "it:portafoglio-di-pelle:noun",
+   "lemma": "portafoglio di pelle",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "portatili": {
+   "lemmaId": "it:portatile:noun",
+   "lemma": "portatile",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "porte": {
+   "lemmaId": "it:porta:noun",
+   "lemma": "porta",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "posizioni": {
+   "lemmaId": "it:posizione:noun",
+   "lemma": "posizione",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "posti a sedere": {
+   "lemmaId": "it:posto-a-sedere:noun",
+   "lemma": "posto a sedere",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "pranzi": {
+   "lemmaId": "it:pranzo:noun",
+   "lemma": "pranzo",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "prenotazioni": {
+   "lemmaId": "it:prenotazione:noun",
+   "lemma": "prenotazione",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "preposizioni": {
+   "lemmaId": "it:preposizione:noun",
+   "lemma": "preposizione",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "presidenti": {
+   "lemmaId": "it:presidente:noun",
+   "lemma": "presidente",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "presidi": {
+   "lemmaId": "it:preside:noun",
+   "lemma": "preside",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "prestiti": {
+   "lemmaId": "it:prestito:noun",
+   "lemma": "prestito",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "prezzi": {
+   "lemmaId": "it:prezzo:noun",
+   "lemma": "prezzo",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "prezzi fissi": {
+   "lemmaId": "it:prezzo-fisso:noun",
+   "lemma": "prezzo fisso",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "primavere": {
+   "lemmaId": "it:primavera:noun",
+   "lemma": "primavera",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "problemi": {
+   "lemmaId": "it:problema:noun",
+   "lemma": "problema",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "problemi di manutenzione": {
+   "lemmaId": "it:problema-di-manutenzione:noun",
+   "lemma": "problema di manutenzione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "prodotti": {
+   "lemmaId": "it:prodotto:noun",
+   "lemma": "prodotto",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "produzioni": {
+   "lemmaId": "it:produzione:noun",
+   "lemma": "produzione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "professori": {
+   "lemmaId": "it:professore:noun",
+   "lemma": "professore",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "profitti": {
+   "lemmaId": "it:profitto:noun",
+   "lemma": "profitto",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "progetti": {
+   "lemmaId": "it:progetto:noun",
+   "lemma": "progetto",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "programmi": {
+   "lemmaId": "it:programma:noun",
+   "lemma": "programma",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "progressi": {
+   "lemmaId": "it:progresso:noun",
+   "lemma": "progresso",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "promesse": {
+   "lemmaId": "it:promessa:noun",
+   "lemma": "promessa",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "promozioni": {
+   "lemmaId": "it:promozione:noun",
+   "lemma": "promozione",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "pronomi": {
+   "lemmaId": "it:pronome:noun",
+   "lemma": "pronome",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "pronuncie": {
+   "lemmaId": "it:pronuncia:noun",
+   "lemma": "pronuncia",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "proprietari": {
+   "lemmaId": "it:proprietario:noun",
+   "lemma": "proprietario",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "proprietari di casa": {
+   "lemmaId": "it:proprietario-di-casa:noun",
+   "lemma": "proprietario di casa",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "prove": {
+   "lemmaId": "it:prova:noun",
+   "lemma": "prova",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "psicologi": {
+   "lemmaId": "it:psicologo:noun",
+   "lemma": "psicologo",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "punti": {
+   "lemmaId": "it:punto:noun",
+   "lemma": "punto",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "punti di vista": {
+   "lemmaId": "it:punto-di-vista:noun",
+   "lemma": "punto di vista",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "quaderni": {
+   "lemmaId": "it:quaderno:noun",
+   "lemma": "quaderno",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "quaderni degli appunti": {
+   "lemmaId": "it:quaderno-degli-appunti:noun",
+   "lemma": "quaderno degli appunti",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "quadrati": {
+   "lemmaId": "it:quadrato:noun",
+   "lemma": "quadrato",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "quartieri": {
+   "lemmaId": "it:quartiere:noun",
+   "lemma": "quartiere",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "quartieri chiusi": {
+   "lemmaId": "it:quartiere-chiuso:noun",
+   "lemma": "quartiere chiuso",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "radici": {
+   "lemmaId": "it:radice:noun",
+   "lemma": "radice",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "radiografie": {
+   "lemmaId": "it:radiografia:noun",
+   "lemma": "radiografia",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "raffreddori": {
+   "lemmaId": "it:raffreddore:noun",
+   "lemma": "raffreddore",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ragazze": {
+   "lemmaId": "it:ragazza:noun",
+   "lemma": "ragazza",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ragazzi": {
+   "lemmaId": "it:ragazzo:noun",
+   "lemma": "ragazzo",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "raggi": {
+   "lemmaId": "it:raggio:noun",
+   "lemma": "raggio",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ragioni": {
+   "lemmaId": "it:ragione:noun",
+   "lemma": "ragione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ragni": {
+   "lemmaId": "it:ragno:noun",
+   "lemma": "ragno",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "rapporti": {
+   "lemmaId": "it:rapporto:noun",
+   "lemma": "rapporto",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "reazioni": {
+   "lemmaId": "it:reazione:noun",
+   "lemma": "reazione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "recinzioni": {
+   "lemmaId": "it:recinzione:noun",
+   "lemma": "recinzione",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "reclami per rumore": {
+   "lemmaId": "it:reclamo-per-rumore:noun",
+   "lemma": "reclamo per rumore",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "reclutatori": {
+   "lemmaId": "it:reclutatore:noun",
+   "lemma": "reclutatore",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "redditi": {
+   "lemmaId": "it:reddito:noun",
+   "lemma": "reddito",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "regali": {
+   "lemmaId": "it:regalo:noun",
+   "lemma": "regalo",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "regolamenti": {
+   "lemmaId": "it:regolamento:noun",
+   "lemma": "regolamento",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "regole": {
+   "lemmaId": "it:regola:noun",
+   "lemma": "regola",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "relazioni": {
+   "lemmaId": "it:relazione:noun",
+   "lemma": "relazione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "religioni": {
+   "lemmaId": "it:religione:noun",
+   "lemma": "religione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "residenze assistite": {
+   "lemmaId": "it:residenza-assistita:noun",
+   "lemma": "residenza assistita",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "residenze d'epoca": {
+   "lemmaId": "it:residenza-d-epoca:noun",
+   "lemma": "residenza d'epoca",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "residenze universitarie": {
+   "lemmaId": "it:residenza-universitaria:noun",
+   "lemma": "residenza universitaria",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "resti": {
+   "lemmaId": "it:resto:noun",
+   "lemma": "resto",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "reti": {
+   "lemmaId": "it:rete:noun",
+   "lemma": "rete",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "reti neurali": {
+   "lemmaId": "it:rete-neurale:noun",
+   "lemma": "rete neurale",
+   "level": "C2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "rettangoli": {
+   "lemmaId": "it:rettangolo:noun",
+   "lemma": "rettangolo",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ricercatori": {
+   "lemmaId": "it:ricercatore:noun",
+   "lemma": "ricercatore",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ricerche": {
+   "lemmaId": "it:ricerca:noun",
+   "lemma": "ricerca",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ricette": {
+   "lemmaId": "it:ricetta:noun",
+   "lemma": "ricetta",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ricette mediche": {
+   "lemmaId": "it:ricetta-medica:noun",
+   "lemma": "ricetta medica",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ricevute": {
+   "lemmaId": "it:ricevuta:noun",
+   "lemma": "ricevuta",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ricordi": {
+   "lemmaId": "it:ricordo:noun",
+   "lemma": "ricordo",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "rifugi": {
+   "lemmaId": "it:rifugio:noun",
+   "lemma": "rifugio",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "righelli": {
+   "lemmaId": "it:righello:noun",
+   "lemma": "righello",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "rinnovi": {
+   "lemmaId": "it:rinnovo:noun",
+   "lemma": "rinnovo",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "riscaldamenti": {
+   "lemmaId": "it:riscaldamento:noun",
+   "lemma": "riscaldamento",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "rischi": {
+   "lemmaId": "it:rischio:noun",
+   "lemma": "rischio",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "riserve naturali": {
+   "lemmaId": "it:riserva-naturale:noun",
+   "lemma": "riserva naturale",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "risorse": {
+   "lemmaId": "it:risorsa:noun",
+   "lemma": "risorsa",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "risotti": {
+   "lemmaId": "it:risotto:noun",
+   "lemma": "risotto",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "risparmi": {
+   "lemmaId": "it:risparmio:noun",
+   "lemma": "risparmio",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "risposte": {
+   "lemmaId": "it:risposta:noun",
+   "lemma": "risposta",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ristoranti": {
+   "lemmaId": "it:ristorante:noun",
+   "lemma": "ristorante",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ristrutturazioni": {
+   "lemmaId": "it:ristrutturazione:noun",
+   "lemma": "ristrutturazione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "risultati": {
+   "lemmaId": "it:risultato:noun",
+   "lemma": "risultato",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ritardi": {
+   "lemmaId": "it:ritardo:noun",
+   "lemma": "ritardo",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "rituali": {
+   "lemmaId": "it:rituale:noun",
+   "lemma": "rituale",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "riunioni": {
+   "lemmaId": "it:riunione:noun",
+   "lemma": "riunione",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "riunioni di famiglia": {
+   "lemmaId": "it:riunione-famiglia:noun",
+   "lemma": "riunione di famiglia",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "riviste": {
+   "lemmaId": "it:rivista:noun",
+   "lemma": "rivista",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "rubinetti": {
+   "lemmaId": "it:rubinetto:noun",
+   "lemma": "rubinetto",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "sabati": {
+   "lemmaId": "it:sabato:noun",
+   "lemma": "sabato",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "sacchetti": {
+   "lemmaId": "it:sacchetto:noun",
+   "lemma": "sacchetto",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "saggi": {
+   "lemmaId": "it:saggio:noun",
+   "lemma": "saggio",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "salami": {
+   "lemmaId": "it:salame:noun",
+   "lemma": "salame",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "saldi": {
+   "lemmaId": "it:saldo:noun",
+   "lemma": "saldo",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "sale da pranzo": {
+   "lemmaId": "it:sala-da-pranzo:noun",
+   "lemma": "sala da pranzo",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "saluti": {
+   "lemmaId": "it:saluto:noun",
+   "lemma": "saluto",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "saponi": {
+   "lemmaId": "it:sapone:noun",
+   "lemma": "sapone",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "sapori": {
+   "lemmaId": "it:sapore:noun",
+   "lemma": "sapore",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "sbagli": {
+   "lemmaId": "it:sbaglio:noun",
+   "lemma": "sbaglio",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "scadenze": {
+   "lemmaId": "it:scadenza:noun",
+   "lemma": "scadenza",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "scaffali": {
+   "lemmaId": "it:scaffale:noun",
+   "lemma": "scaffale",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "scaffali per libri": {
+   "lemmaId": "it:scaffale-per-libri:noun",
+   "lemma": "scaffale per libri",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "scalinate": {
+   "lemmaId": "it:scalinata:noun",
+   "lemma": "scalinata",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "scambi di casa": {
+   "lemmaId": "it:scambio-di-casa:noun",
+   "lemma": "scambio di casa",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "scatole di cartone": {
+   "lemmaId": "it:scatola-di-cartone:noun",
+   "lemma": "scatola di cartone",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "schermi": {
+   "lemmaId": "it:schermo:noun",
+   "lemma": "schermo",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "schermi computer": {
+   "lemmaId": "it:schermo-computer:noun",
+   "lemma": "schermo computer",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "schiene": {
+   "lemmaId": "it:schiena:noun",
+   "lemma": "schiena",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "sciarpe": {
+   "lemmaId": "it:sciarpa:noun",
+   "lemma": "sciarpa",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "scienziati": {
+   "lemmaId": "it:scienziato:noun",
+   "lemma": "scienziato",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "scimmie": {
+   "lemmaId": "it:scimmia:noun",
+   "lemma": "scimmia",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "scintille": {
+   "lemmaId": "it:scintilla:noun",
+   "lemma": "scintilla",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "scogli": {
+   "lemmaId": "it:scoglio:noun",
+   "lemma": "scoglio",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "sconosciuti": {
+   "lemmaId": "it:sconosciuto:noun",
+   "lemma": "sconosciuto",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "sconti": {
+   "lemmaId": "it:sconto:noun",
+   "lemma": "sconto",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "scontrini": {
+   "lemmaId": "it:scontrino:noun",
+   "lemma": "scontrino",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "scontrini fiscali": {
+   "lemmaId": "it:scontrino-fiscale:noun",
+   "lemma": "scontrino fiscale",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "scontrini negozio": {
+   "lemmaId": "it:scontrino-negozio:noun",
+   "lemma": "scontrino negozio",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "scope": {
+   "lemmaId": "it:scopa:noun",
+   "lemma": "scopa",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "scoperte": {
+   "lemmaId": "it:scoperta:noun",
+   "lemma": "scoperta",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "scopi": {
+   "lemmaId": "it:scopo:noun",
+   "lemma": "scopo",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "scrittori": {
+   "lemmaId": "it:scrittore:noun",
+   "lemma": "scrittore",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "scrivanie": {
+   "lemmaId": "it:scrivania:noun",
+   "lemma": "scrivania",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "scuole": {
+   "lemmaId": "it:scuola:noun",
+   "lemma": "scuola",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "secchi": {
+   "lemmaId": "it:secchio:noun",
+   "lemma": "secchio",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "secondi": {
+   "lemmaId": "it:secondo:noun",
+   "lemma": "secondo",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "sedie": {
+   "lemmaId": "it:sedia:noun",
+   "lemma": "sedia",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "seduttori": {
+   "lemmaId": "it:seduttore:noun",
+   "lemma": "seduttore",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "segnali": {
+   "lemmaId": "it:segnale:noun",
+   "lemma": "segnale",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "segretari": {
+   "lemmaId": "it:segretario:noun",
+   "lemma": "segretario",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "semafori": {
+   "lemmaId": "it:semaforo:noun",
+   "lemma": "semaforo",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "semestri": {
+   "lemmaId": "it:semestre:noun",
+   "lemma": "semestre",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "semi": {
+   "lemmaId": "it:seme:noun",
+   "lemma": "seme",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "sentieri": {
+   "lemmaId": "it:sentiero:noun",
+   "lemma": "sentiero",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "sere": {
+   "lemmaId": "it:sera:noun",
+   "lemma": "sera",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "serpenti": {
+   "lemmaId": "it:serpente:noun",
+   "lemma": "serpente",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "serrature": {
+   "lemmaId": "it:serratura:noun",
+   "lemma": "serratura",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "servizi": {
+   "lemmaId": "it:servizio:noun",
+   "lemma": "servizio",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "servizi aziendali": {
+   "lemmaId": "it:servizio-aziendale:noun",
+   "lemma": "servizio aziendale",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "settimane": {
+   "lemmaId": "it:settimana:noun",
+   "lemma": "settimana",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "sfide": {
+   "lemmaId": "it:sfida:noun",
+   "lemma": "sfida",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "sfratti": {
+   "lemmaId": "it:sfratto:noun",
+   "lemma": "sfratto",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "significati": {
+   "lemmaId": "it:significato:noun",
+   "lemma": "significato",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "signore": {
+   "lemmaId": "it:signora:noun",
+   "lemma": "signora",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "signori": {
+   "lemmaId": "it:signore:noun",
+   "lemma": "signore",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "signorine": {
+   "lemmaId": "it:signorina:noun",
+   "lemma": "signorina",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "silenzi": {
+   "lemmaId": "it:silenzio:noun",
+   "lemma": "silenzio",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "simboli": {
+   "lemmaId": "it:simbolo:noun",
+   "lemma": "simbolo",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "singolari": {
+   "lemmaId": "it:singolare:noun",
+   "lemma": "singolare",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "sinistre": {
+   "lemmaId": "it:sinistra:noun",
+   "lemma": "sinistra",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "sintomi": {
+   "lemmaId": "it:sintomo:noun",
+   "lemma": "sintomo",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "sistemazioni": {
+   "lemmaId": "it:sistemazione:noun",
+   "lemma": "sistemazione",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "siti": {
+   "lemmaId": "it:sito:noun",
+   "lemma": "sito",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "siti web": {
+   "lemmaId": "it:sito-web:noun",
+   "lemma": "sito web",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "soffi": {
+   "lemmaId": "it:soffio:noun",
+   "lemma": "soffio",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "soffitte": {
+   "lemmaId": "it:soffitta:noun",
+   "lemma": "soffitta",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "soffitti": {
+   "lemmaId": "it:soffitto:noun",
+   "lemma": "soffitto",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "soggiorni": {
+   "lemmaId": "it:soggiorno:noun",
+   "lemma": "soggiorno",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "sogni": {
+   "lemmaId": "it:sogno:noun",
+   "lemma": "sogno",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "soldati": {
+   "lemmaId": "it:soldato:noun",
+   "lemma": "soldato",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "soluzioni": {
+   "lemmaId": "it:soluzione:noun",
+   "lemma": "soluzione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "sondaggi": {
+   "lemmaId": "it:sondaggio:noun",
+   "lemma": "sondaggio",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "sorelle": {
+   "lemmaId": "it:sorella:noun",
+   "lemma": "sorella",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "sostantivi": {
+   "lemmaId": "it:sostantivo:noun",
+   "lemma": "sostantivo",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "sostanze chimiche": {
+   "lemmaId": "it:sostanza-chimica:noun",
+   "lemma": "sostanza chimica",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "sostegni": {
+   "lemmaId": "it:sostegno:noun",
+   "lemma": "sostegno",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "spalle": {
+   "lemmaId": "it:spalla:noun",
+   "lemma": "spalla",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "spazzole": {
+   "lemmaId": "it:spazzola:noun",
+   "lemma": "spazzola",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "spazzolini da denti": {
+   "lemmaId": "it:spazzolino-da-denti:noun",
+   "lemma": "spazzolino da denti",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "specchi da bagno": {
+   "lemmaId": "it:specchio-da-bagno:noun",
+   "lemma": "specchio da bagno",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "spese": {
+   "lemmaId": "it:spesa:noun",
+   "lemma": "spesa",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "spiagge": {
+   "lemmaId": "it:spiaggia:noun",
+   "lemma": "spiaggia",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "spremute": {
+   "lemmaId": "it:spremuta:noun",
+   "lemma": "spremuta",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "spuntini": {
+   "lemmaId": "it:spuntino:noun",
+   "lemma": "spuntino",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "squadre": {
+   "lemmaId": "it:squadra:noun",
+   "lemma": "squadra",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "squali": {
+   "lemmaId": "it:squalo:noun",
+   "lemma": "squalo",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "stagioni": {
+   "lemmaId": "it:stagione:noun",
+   "lemma": "stagione",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "stampanti": {
+   "lemmaId": "it:stampante:noun",
+   "lemma": "stampante",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "stanze": {
+   "lemmaId": "it:stanza:noun",
+   "lemma": "stanza",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "stati civili": {
+   "lemmaId": "it:stato-civile:noun",
+   "lemma": "stato civile",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "stazioni": {
+   "lemmaId": "it:stazione:noun",
+   "lemma": "stazione",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "stazioni degli autobus": {
+   "lemmaId": "it:stazione-degli-autobus:noun",
+   "lemma": "stazione degli autobus",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "stelle": {
+   "lemmaId": "it:stella:noun",
+   "lemma": "stella",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "stipendi": {
+   "lemmaId": "it:stipendio:noun",
+   "lemma": "stipendio",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "stivali": {
+   "lemmaId": "it:stivale:noun",
+   "lemma": "stivale",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "stomaci": {
+   "lemmaId": "it:stomaco:noun",
+   "lemma": "stomaco",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "strade principali": {
+   "lemmaId": "it:strada-principale:noun",
+   "lemma": "strada principale",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "straordinari": {
+   "lemmaId": "it:straordinario:noun",
+   "lemma": "straordinario",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "strategie": {
+   "lemmaId": "it:strategia:noun",
+   "lemma": "strategia",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "studenti": {
+   "lemmaId": "it:studente:noun",
+   "lemma": "studente",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "stufe": {
+   "lemmaId": "it:stufa:noun",
+   "lemma": "stufa",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "stufe da cucina": {
+   "lemmaId": "it:stufa-da-cucina:noun",
+   "lemma": "stufa da cucina",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "successi": {
+   "lemmaId": "it:successo:noun",
+   "lemma": "successo",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "succi": {
+   "lemmaId": "it:succo:noun",
+   "lemma": "succo",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "suocere": {
+   "lemmaId": "it:suocera:noun",
+   "lemma": "suocera",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "suoceri": {
+   "lemmaId": "it:suocero:noun",
+   "lemma": "suocero",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "supermercati": {
+   "lemmaId": "it:supermercato:noun",
+   "lemma": "supermercato",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "supermercati centrali": {
+   "lemmaId": "it:supermercato-centrale:noun",
+   "lemma": "supermercato centrale",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "svantaggi": {
+   "lemmaId": "it:svantaggio:noun",
+   "lemma": "svantaggio",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "sveglie": {
+   "lemmaId": "it:sveglia:noun",
+   "lemma": "sveglia",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "sviluppatori software": {
+   "lemmaId": "it:sviluppatore-software:noun",
+   "lemma": "sviluppatore software",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "sviluppi": {
+   "lemmaId": "it:sviluppo:noun",
+   "lemma": "sviluppo",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "tabaccherie": {
+   "lemmaId": "it:tabaccheria:noun",
+   "lemma": "tabaccheria",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "taglie": {
+   "lemmaId": "it:taglia:noun",
+   "lemma": "taglia",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "tappeti": {
+   "lemmaId": "it:tappeto:noun",
+   "lemma": "tappeto",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "tappetini": {
+   "lemmaId": "it:tappetino:noun",
+   "lemma": "tappetino",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "tasse": {
+   "lemmaId": "it:tassa:noun",
+   "lemma": "tassa",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "tassi di cambio": {
+   "lemmaId": "it:tasso-di-cambio:noun",
+   "lemma": "tasso di cambio",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "tassi di interesse": {
+   "lemmaId": "it:tasso-di-interesse:noun",
+   "lemma": "tasso di interesse",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "tastiere": {
+   "lemmaId": "it:tastiera:noun",
+   "lemma": "tastiera",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "tavoli": {
+   "lemmaId": "it:tavolo:noun",
+   "lemma": "tavolo",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "tavolini da salotto": {
+   "lemmaId": "it:tavolino-da-salotto:noun",
+   "lemma": "tavolino da salotto",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "tazzine": {
+   "lemmaId": "it:tazzina:noun",
+   "lemma": "tazzina",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "teatri": {
+   "lemmaId": "it:teatro:noun",
+   "lemma": "teatro",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "telefoni cellulari": {
+   "lemmaId": "it:telefono-cellulare:noun",
+   "lemma": "telefono cellulare",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "televisioni a colori": {
+   "lemmaId": "it:televisione-a-colori:noun",
+   "lemma": "televisione a colori",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "temperamenti": {
+   "lemmaId": "it:temperamento:noun",
+   "lemma": "temperamento",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "temperature": {
+   "lemmaId": "it:temperatura:noun",
+   "lemma": "temperatura",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "tempi di coincidenza": {
+   "lemmaId": "it:tempo-di-coincidenza:noun",
+   "lemma": "tempo di coincidenza",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "tempi di scalo": {
+   "lemmaId": "it:tempo-di-scalo:noun",
+   "lemma": "tempo di scalo",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "tempi minimi di coincidenza": {
+   "lemmaId": "it:tempo-minimo-di-coincidenza:noun",
+   "lemma": "tempo minimo di coincidenza",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "tempo meteorologici": {
+   "lemmaId": "it:tempo-meteorologico:noun",
+   "lemma": "tempo meteorologico",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "temporali": {
+   "lemmaId": "it:temporale:noun",
+   "lemma": "temporale",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "tende": {
+   "lemmaId": "it:tenda:noun",
+   "lemma": "tenda",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "teorie": {
+   "lemmaId": "it:teoria:noun",
+   "lemma": "teoria",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "terrazze": {
+   "lemmaId": "it:terrazza:noun",
+   "lemma": "terrazza",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "terreni": {
+   "lemmaId": "it:terreno:noun",
+   "lemma": "terreno",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "teste": {
+   "lemmaId": "it:testa:noun",
+   "lemma": "testa",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "tetti": {
+   "lemmaId": "it:tetto:noun",
+   "lemma": "tetto",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "tigri": {
+   "lemmaId": "it:tigre:noun",
+   "lemma": "tigre",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "timbri": {
+   "lemmaId": "it:timbro:noun",
+   "lemma": "timbro",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "titoli": {
+   "lemmaId": "it:titolo:noun",
+   "lemma": "titolo",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "toni": {
+   "lemmaId": "it:tono:noun",
+   "lemma": "tono",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "topi": {
+   "lemmaId": "it:topo:noun",
+   "lemma": "topo",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "torri": {
+   "lemmaId": "it:torre:noun",
+   "lemma": "torre",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "torte": {
+   "lemmaId": "it:torta:noun",
+   "lemma": "torta",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "tovaglioli": {
+   "lemmaId": "it:tovagliolo:noun",
+   "lemma": "tovagliolo",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "tradizioni": {
+   "lemmaId": "it:tradizione:noun",
+   "lemma": "tradizione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "traduzioni": {
+   "lemmaId": "it:traduzione:noun",
+   "lemma": "traduzione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "tragitti": {
+   "lemmaId": "it:tragitto:noun",
+   "lemma": "tragitto",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "tramezzini": {
+   "lemmaId": "it:tramezzino:noun",
+   "lemma": "tramezzino",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "transazioni": {
+   "lemmaId": "it:transazione:noun",
+   "lemma": "transazione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "traslochi": {
+   "lemmaId": "it:trasloco:noun",
+   "lemma": "trasloco",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "traslochi in entrata": {
+   "lemmaId": "it:trasloco-in-entrata:noun",
+   "lemma": "trasloco in entrata",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "traslochi in uscita": {
+   "lemmaId": "it:trasloco-in-uscita:noun",
+   "lemma": "trasloco in uscita",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "trasmissioni": {
+   "lemmaId": "it:trasmissione:noun",
+   "lemma": "trasmissione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "trattamenti": {
+   "lemmaId": "it:trattamento:noun",
+   "lemma": "trattamento",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "trattorie": {
+   "lemmaId": "it:trattoria:noun",
+   "lemma": "trattoria",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "treni": {
+   "lemmaId": "it:treno:noun",
+   "lemma": "treno",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "triangoli": {
+   "lemmaId": "it:triangolo:noun",
+   "lemma": "triangolo",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "tribunali": {
+   "lemmaId": "it:tribunale:noun",
+   "lemma": "tribunale",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "tuoni": {
+   "lemmaId": "it:tuono:noun",
+   "lemma": "tuono",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "turisti": {
+   "lemmaId": "it:turista:noun",
+   "lemma": "turista",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "uccelli": {
+   "lemmaId": "it:uccello:noun",
+   "lemma": "uccello",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "uffici": {
+   "lemmaId": "it:ufficio:noun",
+   "lemma": "ufficio",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "umori": {
+   "lemmaId": "it:umore:noun",
+   "lemma": "umore",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "unioni": {
+   "lemmaId": "it:unione:noun",
+   "lemma": "unione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "universi": {
+   "lemmaId": "it:universo:noun",
+   "lemma": "universo",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "uomini": {
+   "lemmaId": "it:uomo:noun",
+   "lemma": "uomo",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "uova": {
+   "lemmaId": "it:uovo:noun",
+   "lemma": "uovo",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "upgrade gratuiti": {
+   "lemmaId": "it:upgrade-gratuito:noun",
+   "lemma": "upgrade gratuito",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "usanze": {
+   "lemmaId": "it:usanza:noun",
+   "lemma": "usanza",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "uscite di emergenza": {
+   "lemmaId": "it:uscita-di-emergenza:noun",
+   "lemma": "uscita di emergenza",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "utenze pubbliche": {
+   "lemmaId": "it:utenza-pubblica:noun",
+   "lemma": "utenza pubblica",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "vacanze": {
+   "lemmaId": "it:vacanza:noun",
+   "lemma": "vacanza",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "vaccini": {
+   "lemmaId": "it:vaccino:noun",
+   "lemma": "vaccino",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "valigie": {
+   "lemmaId": "it:valigia:noun",
+   "lemma": "valigia",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "valli": {
+   "lemmaId": "it:valle:noun",
+   "lemma": "valle",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "valori": {
+   "lemmaId": "it:valore:noun",
+   "lemma": "valore",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "valori immobiliari": {
+   "lemmaId": "it:valore-immobiliare:noun",
+   "lemma": "valore immobiliare",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "valute": {
+   "lemmaId": "it:valuta:noun",
+   "lemma": "valuta",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "vantaggi": {
+   "lemmaId": "it:vantaggio:noun",
+   "lemma": "vantaggio",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "vasche da bagno": {
+   "lemmaId": "it:vasca-da-bagno:noun",
+   "lemma": "vasca da bagno",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "vasi": {
+   "lemmaId": "it:vaso:noun",
+   "lemma": "vaso",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "vendite": {
+   "lemmaId": "it:vendita:noun",
+   "lemma": "vendita",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "venditori": {
+   "lemmaId": "it:venditore:noun",
+   "lemma": "venditore",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "verbi": {
+   "lemmaId": "it:verbo:noun",
+   "lemma": "verbo",
+   "level": "A0",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "verdure": {
+   "lemmaId": "it:verdura:noun",
+   "lemma": "verdura",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "vestiti": {
+   "lemmaId": "it:vestito:noun",
+   "lemma": "vestito",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "veterinari": {
+   "lemmaId": "it:veterinario:noun",
+   "lemma": "veterinario",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "viaggi": {
+   "lemmaId": "it:viaggio:noun",
+   "lemma": "viaggio",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "viaggiatori": {
+   "lemmaId": "it:viaggiatore:noun",
+   "lemma": "viaggiatore",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "viali": {
+   "lemmaId": "it:viale:noun",
+   "lemma": "viale",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "vie": {
+   "lemmaId": "it:via:noun",
+   "lemma": "via",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "vigili del fuoco": {
+   "lemmaId": "it:vigile-del-fuoco:noun",
+   "lemma": "vigile del fuoco",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "villaggi": {
+   "lemmaId": "it:villaggio:noun",
+   "lemma": "villaggio",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ville": {
+   "lemmaId": "it:villa:noun",
+   "lemma": "villa",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "villini cittadini": {
+   "lemmaId": "it:villino-cittadino:noun",
+   "lemma": "villino cittadino",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "vini": {
+   "lemmaId": "it:vino:noun",
+   "lemma": "vino",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "violazioni dei dati": {
+   "lemmaId": "it:violazione-dei-dati:noun",
+   "lemma": "violazione dei dati",
+   "level": "C2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "violini": {
+   "lemmaId": "it:violino:noun",
+   "lemma": "violino",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "visi": {
+   "lemmaId": "it:viso:noun",
+   "lemma": "viso",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "visti": {
+   "lemmaId": "it:visto:noun",
+   "lemma": "visto",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "vitamine": {
+   "lemmaId": "it:vitamina:noun",
+   "lemma": "vitamina",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "vite": {
+   "lemmaId": "it:vita:noun",
+   "lemma": "vita",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "vocabolari": {
+   "lemmaId": "it:vocabolario:noun",
+   "lemma": "vocabolario",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "voci": {
+   "lemmaId": "it:voce:noun",
+   "lemma": "voce",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "voli": {
+   "lemmaId": "it:volo:noun",
+   "lemma": "volo",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "volpi": {
+   "lemmaId": "it:volpe:noun",
+   "lemma": "volpe",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "volumi": {
+   "lemmaId": "it:volume:noun",
+   "lemma": "volume",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "voti": {
+   "lemmaId": "it:voto:noun",
+   "lemma": "voto",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "zaini": {
+   "lemmaId": "it:zaino:noun",
+   "lemma": "zaino",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "zie": {
+   "lemmaId": "it:zia:noun",
+   "lemma": "zia",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "zii": {
+   "lemmaId": "it:zio:noun",
+   "lemma": "zio",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "zuccotti": {
+   "lemmaId": "it:zuccotto:noun",
+   "lemma": "zuccotto",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "zuppe": {
+   "lemmaId": "it:zuppa:noun",
+   "lemma": "zuppa",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  }
+ }
+}
