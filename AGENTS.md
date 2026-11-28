@@ -208,6 +208,19 @@ is created by copying a boilerplate page first. It also rewrites the `<main>` id
 Every lesson needs two grammar links, or slide 5 loses its `grammar-focus` element. Units 10 to 12
 of the French B1 curriculum shipped with `grammarIds: null`; they were filled in by hand.
 
+## Monolingual decks
+
+`scripts/content/monolingual_ru_decks.py` removed the English from 54 Russian A1 practice items: the prompt was
+`1. Переведите «I like this book»:` while the options were already Russian, so the English only framed them. The
+stems now ask which Russian sentence is correct, and the two cues that carried meaning survived in Russian
+(`(читать)`, `(движение)`). `сlogan` in a management vocabulary list was a Latin letter inside a Cyrillic word and
+became `слоган`. Latin that is the subject of the lesson stays: `Amicus curiae` and `Prima facie` in the C2 legal
+register.
+
+`data/monolingual-exceptions.json` holds the reviewed exceptions with a reason each (the C2 loanword lesson, the
+two English shells for the hidden hy/ka courses, the C2 legal decks), so `npm`-free `python3
+scripts/audit-monolingual.py` now reads 0/5149 lessons and 0/2916 decks instead of re-flagging them every run.
+
 ## Grammar link levels
 
 `scripts/grammar-ids/report_cross_level.py` (`npm run audit:cross-level`) separates two directions that used to
