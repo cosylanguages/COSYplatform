@@ -8,12 +8,12 @@
   "defaultDuration": 60,
   "defaultMode": "all",
   "objectives": [
-    "use the target structure: past perfect: had + past participle",
+    "use the target structure: narrative tenses",
     "use 6 new words: behavioral, competency, situation, action, result, overcome"
   ],
-  "materials": "COSYmanuals B2 grammar pages on past perfect: had + past participle and clauses of contrast, purpose, reason and result; vocabulary cards, audio extracts, reading handout.",
-  "assessment": "Check accurate use of past perfect: had + past participle and clear delivery in the spoken task.",
-  "homework": "Write ten lines using past perfect: had + past participle, with at least two sentences you have checked against the manual page.",
+  "materials": "COSYmanuals B2 grammar pages on narrative tenses and clauses of contrast, purpose, reason and result; vocabulary cards, audio extracts, reading handout.",
+  "assessment": "Check accurate use of narrative tenses and clear delivery in the spoken task.",
+  "homework": "Write ten lines using narrative tenses, with at least two sentences you have checked against the manual page.",
   "recycling": {
     "prior": "Strong action verbs and concise bullet constructions, Accomplishment",
     "next": "The next lesson deals with negotiating salary, academic tenure terms & job offers."
@@ -37,15 +37,15 @@
     ],
     "grammar": [
       {
-        "topic_id": "past-perfect",
-        "manual_url": "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/b1/topics/past-perfect.html"
+        "topic_id": "narrative-tenses",
+        "manual_url": "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/b2/topics/narrative-tenses.html"
       },
       {
         "topic_id": "clauses-of-contrast-purpose-reason-and-result",
         "manual_url": "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/b2/topics/clauses-of-contrast-purpose-reason-and-result.html"
       }
     ],
-    "phonetics": "The auxiliary is contracted in speech (they'd left), and the participle is stressed when the order is the point: the train had LEFT before we arrived."
+    "phonetics": "The past perfect is usually contracted in speech (she'd already left), which is why the auxiliary carries the stress when the order is the point: she HAD already left."
   },
   "slides": [
     {
@@ -65,7 +65,7 @@
         },
         {
           "type": "instruction",
-          "content": "In pairs, three minutes: what does this sentence already tell you? Leaving came first."
+          "content": "In pairs, three minutes: what does this sentence already tell you? Background, past continuous."
         },
         {
           "type": "input",
@@ -123,7 +123,7 @@
         },
         {
           "type": "instruction",
-          "content": "Use three of them in a sentence that could appear in a text about past perfect: had + past participle."
+          "content": "Use three of them in a sentence that could appear in a text about narrative tenses."
         }
       ]
     },
@@ -140,7 +140,7 @@
         },
         {
           "type": "blockquote",
-          "content": "The auxiliary is contracted in speech (they'd left), and the participle is stressed when the order is the point: the train had LEFT before we arrived."
+          "content": "The past perfect is usually contracted in speech (she'd already left), which is why the auxiliary carries the stress when the order is the point: she HAD already left."
         },
         {
           "type": "instruction",
@@ -161,15 +161,15 @@
       "elements": [
         {
           "type": "instruction",
-          "content": "Grammar focus: Past Perfect: Had + Past Participle."
+          "content": "Grammar focus: Narrative Tenses."
         },
         {
           "type": "blockquote",
-          "content": "Place the two events on a line, choose the reference point, and give the earlier one had plus the participle. If the order is already carried by before or after, the simple past is acceptable and often better, especially in speech and in narrative with then.\n\nhad + participle — earlier past action: the train had left\nbefore / after — explicit order: after he had signed\nby the time — deadline in the past: by the time we arrived, it had closed\nalready / never / just — position with the perfect: she had already left\nnegative — had not + participle: we had not seen the memo\npast simple for clear sequence — avoid overusing the perfect: he opened the door and walked in"
+          "content": "Set the scene in the past continuous, tell the events in the past simple in order, and reach back with the past perfect when the reader needs to know what came before. Use when for an interruption after a continuous clause, and while for two simultaneous actions.\n\npast continuous — scene and action in progress: we were waiting when the call came\npast simple — events in sequence: he walked in, sat down and said nothing\npast perfect — earlier event, explains the scene: someone had cut the cable\npast perfect continuous — state continuing before an event: they had been arguing for an hour\nused to / would — repeated past behaviour: they used to meet on Fridays\nwhen / while — interruption or simultaneity: while we were waiting, the line failed"
         },
         {
           "type": "grammar-focus",
-          "grammarId": "en-b1-past-perfect"
+          "grammarId": "en-b2-narrative-tenses"
         },
         {
           "type": "grammar-focus",
@@ -181,29 +181,28 @@
         },
         {
           "type": "test",
-          "content": "1. Complete: 'The film ___ when we got there.'",
+          "content": "1. Complete: 'The train ___ when we reached the platform.'",
           "options": [
-            "had started",
-            "started",
-            "has started"
+            "had left",
+            "left",
+            "was leaving"
           ]
         },
         {
           "type": "test",
-          "content": "2. Complete: 'She ___ the file before the meeting began.'",
+          "content": "2. Complete: 'We ___ dinner when the power failed.'",
           "options": [
-            "has sent",
-            "had sent",
-            "sent"
+            "have had",
+            "were having",
+            "had"
           ]
         },
         {
           "type": "test",
-          "content": "3. Complete: 'By the time he called, we ___ the decision.'",
+          "content": "3. Which form marks a repeated past habit?",
           "options": [
-            "took",
-            "take",
-            "had taken"
+            "used to",
+            "was used to"
           ]
         }
       ]
@@ -221,7 +220,7 @@
         },
         {
           "type": "blockquote",
-          "content": "The train had left before we arrived. — Leaving came first. (Had left, then arrived.)\nShe had finished by noon. — Completed before a past point. (Had + participle with by.)\nAfter he had signed, the terms changed. — After marks the earlier clause. (Had signed, then changed.)"
+          "content": "The rain was falling and the streets were empty. — Background, past continuous. (Sets the scene.)\nThen the lights went out. — Event, past simple. (Moves the story.)\nSomeone had cut the cable. — Earlier event, past perfect. (Explains what we found.)"
         },
         {
           "type": "instruction",
@@ -229,22 +228,22 @@
         },
         {
           "type": "blockquote",
-          "content": "The past perfect marks an action completed before another past action or before a past moment. The reference point stays in the past simple: had left before we arrived, had finished by noon. It is used with before, after, by the time, already, never and until. In a sequence where the order is already clear, the past simple is enough and the past perfect can sound heavy."
+          "content": "A narrative uses three layers. Past continuous for the scene and the action in progress; past simple for the events that move the story forward, in order; past perfect for what happened before the moment being told. Used to and would mark repeated past behaviour, and the past perfect continuous marks a state that had been going on before an event."
         },
         {
           "type": "test",
-          "content": "1. Which action does the past perfect describe?",
+          "content": "1. Which tense moves the story forward?",
           "options": [
-            "The earlier one.",
-            "The later one."
+            "Past simple.",
+            "Past perfect."
           ]
         },
         {
           "type": "test",
-          "content": "2. Which tense is the reference point?",
+          "content": "2. What does the past perfect mark?",
           "options": [
-            "Past simple.",
-            "Past perfect."
+            "Something earlier than the point being told.",
+            "Something later."
           ]
         },
         {
@@ -270,7 +269,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Success criteria:\n- I can use had + participle for the earlier event.\n- I can keep the reference point in the past simple.\n- I can use before, after and by the time correctly."
+          "content": "Success criteria:\n- I can set a scene in the past continuous.\n- I can order events with the past simple and the past perfect.\n- I can use used to and would for past habits."
         },
         {
           "type": "instruction",
@@ -295,7 +294,7 @@
         },
         {
           "type": "blockquote",
-          "content": "❌ When I arrived, she already left (past simple where the earlier event needs the perfect) → ✅ When I arrived, she had already left\n❌ After he has signed, the terms changed (present perfect in a past narrative) → ✅ After he had signed, the terms changed"
+          "content": "❌ When I arrived, she already left (past simple for an earlier event) → ✅ When I arrived, she had already left\n❌ While we waited, the line failed (past simple where an action in progress is meant) → ✅ While we were waiting, the line failed"
         },
         {
           "type": "instruction",
@@ -311,7 +310,7 @@
         },
         {
           "type": "blockquote",
-          "content": "The file had already been deleted when the auditor asked for it.\nBy Friday, the panel had received only two replies.\nI had never seen the annex before that meeting."
+          "content": "The office was emptying and the phones had stopped ringing.\nHe opened the file, read the first page and closed it again.\nBy the time the auditors arrived, the records had disappeared."
         }
       ]
     },
@@ -353,11 +352,11 @@
         },
         {
           "type": "blockquote",
-          "content": "- I can use had + participle for the earlier event.\n- I can keep the reference point in the past simple.\n- I can use before, after and by the time correctly."
+          "content": "- I can set a scene in the past continuous.\n- I can order events with the past simple and the past perfect.\n- I can use used to and would for past habits."
         },
         {
           "type": "instruction",
-          "content": "Homework: Write ten lines using past perfect: had + past participle, with at least two sentences you have checked against the manual page."
+          "content": "Homework: Write ten lines using narrative tenses, with at least two sentences you have checked against the manual page."
         },
         {
           "type": "instruction",

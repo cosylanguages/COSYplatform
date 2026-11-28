@@ -103,9 +103,11 @@ English tracks are published too: exam B1-C2 (100 decks), professional B1-C2 (11
 spoken C2 (30) — 309 decks, `docs/ENGLISH_TRACKS_BUILD.md`, 87/169 courses. What blocked them was the ids: 300
 lessons carried a `grammar` phrase list and no `grammarIds`, and the phrases are not the shelf's words
 (`Cardinal and ordinal numbers / dates` matched *Would Rather and Would Sooner*), so
-`scripts/grammar-ids/en_track_concepts.py` is a 97-entry ordered concept table, not a matcher, with a nearest-level
-fallback. 356 of 617 phrases resolve; the rest describe an exam skill and land on the level's grammar map
-(`b1/confusing-grammar-guide`, `b2/master-review-and-examination`). `build_en_b2_decks.py` now takes `--track`
+`scripts/grammar-ids/en_track_concepts.py` is a 147-entry ordered concept table, not a matcher, with a nearest-level
+fallback. 433 of 617 phrases resolve; the remaining 184 describe an exam skill and land on the level's grammar map
+(`b1/confusing-grammar-guide`, `b2/master-review-and-examination`) — 30 of 309 lessons, mostly the mock exams.
+Short words in the table must be anchored: `sport` matched inside *passport* and `can` inside *American*.
+Spoken A1-C1 and discussion A1-C1 are wired too, but their published decks predate the wiring. `build_en_b2_decks.py` now takes `--track`
 and rebuilding general C2 through it is byte-identical.
 `scripts/content/normalize_en_vocabulary.py` lowercases 1712 items in the built tracks (exam/professional/travelling
 list every word capitalised); English capitalises nationalities, days and brands, so its allowlist is 60 words plus

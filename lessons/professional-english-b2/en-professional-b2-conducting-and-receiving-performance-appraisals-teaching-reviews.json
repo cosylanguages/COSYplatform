@@ -8,12 +8,12 @@
   "defaultDuration": 60,
   "defaultMode": "all",
   "objectives": [
-    "use the target structure: verb patterns: infinitive vs -ing",
+    "use the target structure: future forms",
     "use 6 new words: appraisal, evaluation, benchmark, KPI, objective, growth"
   ],
-  "materials": "COSYmanuals B2 grammar pages on verb patterns: infinitive vs -ing and future forms; vocabulary cards, audio extracts, reading handout.",
-  "assessment": "Check accurate use of verb patterns: infinitive vs -ing and clear delivery in the spoken task.",
-  "homework": "Write ten lines using verb patterns: infinitive vs -ing, with at least two sentences you have checked against the manual page.",
+  "materials": "COSYmanuals B2 grammar pages on future forms; vocabulary cards, audio extracts, reading handout.",
+  "assessment": "Check accurate use of future forms and clear delivery in the spoken task.",
+  "homework": "Write ten lines using future forms, with at least two sentences you have checked against the manual page.",
   "recycling": {
     "prior": "Conditionals and hedging in compensation discussions, Remuneration",
     "next": "The next lesson deals with describing system architecture & infrastructure."
@@ -37,15 +37,11 @@
     ],
     "grammar": [
       {
-        "topic_id": "verb-patterns-infinitive-ing",
-        "manual_url": "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a1/topics/verb-patterns-infinitive-ing.html"
-      },
-      {
         "topic_id": "future-forms-expressing-future-time",
         "manual_url": "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/b2/topics/future-forms-expressing-future-time.html"
       }
     ],
-    "phonetics": ""
+    "phonetics": "Will contracts to /əl/ or /l/ in fast speech (we'll, I'll), and going to reduces to gonna. The reduced form is normal in speech and wrong in writing except in dialogue."
   },
   "slides": [
     {
@@ -65,7 +61,7 @@
         },
         {
           "type": "instruction",
-          "content": "In pairs, three minutes: say the objective again in your own words."
+          "content": "In pairs, three minutes: what does this sentence already tell you? I am seeing the minister on Tuesday."
         },
         {
           "type": "input",
@@ -123,7 +119,7 @@
         },
         {
           "type": "instruction",
-          "content": "Use three of them in a sentence that could appear in a text about verb patterns: infinitive vs -ing."
+          "content": "Use three of them in a sentence that could appear in a text about future forms."
         }
       ]
     },
@@ -140,7 +136,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Say this clearly."
+          "content": "Will contracts to /əl/ or /l/ in fast speech (we'll, I'll), and going to reduces to gonna. The reduced form is normal in speech and wrong in writing except in dialogue."
         },
         {
           "type": "instruction",
@@ -161,15 +157,11 @@
       "elements": [
         {
           "type": "instruction",
-          "content": "Grammar focus: Verb Patterns: Infinitive vs -ing."
+          "content": "Grammar focus: Future Forms."
         },
         {
           "type": "blockquote",
-          "content": "Master Summary: • Future / Decisions / Goals: want to, need to, hope to, plan to, decide to . • Activities / Experience / Habits: enjoy -ing, finish -ing, stop -ing, keep -ing . • Modals: can, must, should + base verb (NO 'to'!).\n\nVerb + TO + Infinitive — want, need, decide, hope, plan, learn, agree, promise, try: Verb + TO + Base Verb I want to learn . He decided to leave .\nVerb + -ING — enjoy, finish, stop, avoid, keep (continue), mind, suggest: Verb + Gerund (-ING) She enjoys reading . They finished eating .\nModal + Bare Infinitive — can, could, must, should, may, might: Modal + Base Verb (No 'to') I can drive . You must study ."
-        },
-        {
-          "type": "grammar-focus",
-          "grammarId": "en-a1-verb-patterns-infinitive-ing"
+          "content": "Ask three questions: is the future fixed by a schedule, agreed with someone, or decided as I speak? Is my prediction based on evidence I can see, or on opinion? Will the action be in progress, or complete, at the reference time? Each answer picks a different form, and mixing them changes what the listener understands about how firm the plan is.\n\npresent simple — timetable, programme, schedule: the train leaves at 07:40\npresent continuous — arrangement with a time and a person: we are meeting the board on Thursday\ngoing to — intention or evidence-based prediction: it is going to rain\nwill — decision now, offer, promise: I will send it today\nwill be + -ing — activity in progress at a future time: at ten we will be presenting\nwill have + participle — completed before a future point: by June we will have finished"
         },
         {
           "type": "grammar-focus",
@@ -181,29 +173,28 @@
         },
         {
           "type": "test",
-          "content": "1. We decided ___ a new house.",
+          "content": "1. Complete: 'By next year the company ___ three new plants.'",
           "options": [
-            "buying",
-            "to buy",
-            "buy"
+            "will have opened",
+            "opens",
+            "will open"
           ]
         },
         {
           "type": "test",
-          "content": "2. Did you finish ___ your report?",
+          "content": "2. Complete: 'We ___ the client at ten tomorrow, so the file must be ready.'",
           "options": [
-            "writing",
-            "to write",
-            "write"
+            "meet",
+            "are meeting",
+            "will have met"
           ]
         },
         {
           "type": "test",
-          "content": "3. You must ___ your passport.",
+          "content": "3. Which sentence predicts from visible evidence?",
           "options": [
-            "to show",
-            "showing",
-            "show"
+            "Look at the sky: it is going to rain.",
+            "I think it will rain."
           ]
         }
       ]
@@ -221,22 +212,30 @@
         },
         {
           "type": "blockquote",
-          "content": "I can connect verbs with 'to' for decisions and goals (want to, decide to).\nI use '-ing' after verbs like enjoy, finish, and stop.\nI never use 'to' after modal verbs (can, must)."
+          "content": "Arrangement — I am seeing the minister on Tuesday. (Fixed in a diary.)\nPrediction from evidence — Costs are going to rise. (Visible now.)\nDecision made now — I will send it today. (Announced at the moment of speaking.)\nDeadline — By Friday we will have sent the file. (Completed before a future point.)"
+        },
+        {
+          "type": "instruction",
+          "content": "What do you observe?"
+        },
+        {
+          "type": "blockquote",
+          "content": "The form follows the evidence. Present simple for timetables and programmes. Present continuous for arrangements already made with other people. Going to for intentions and for predictions with present evidence. Will for decisions taken at the moment of speaking, offers and promises. Will be + -ing for an activity in progress at a future time, and will have + participle for what is complete before a future point."
         },
         {
           "type": "test",
-          "content": "1. Which pattern follows verbs of future intention or decision (want, decide, hope, need, plan)?",
+          "content": "1. Which form fits a train timetable?",
           "options": [
-            "to + Infinitive (e.g. want to go)",
-            "-ing gerund (e.g. want going)"
+            "The present simple.",
+            "Will."
           ]
         },
         {
           "type": "test",
-          "content": "2. What pattern follows modal verbs like 'can', 'could', 'must', 'should'?",
+          "content": "2. What does 'I'll send it today' usually signal?",
           "options": [
-            "to + Infinitive (can to go)",
-            "Bare Infinitive without 'to' (can go)"
+            "A decision taken at the moment of speaking.",
+            "A long-standing plan."
           ]
         },
         {
@@ -262,7 +261,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Success criteria:\n- I can connect verbs with 'to' for decisions and goals (want to, decide to).\n- I use '-ing' after verbs like enjoy, finish, and stop.\n- I never use 'to' after modal verbs (can, must)."
+          "content": "Success criteria:\n- I can choose a future form by evidence and commitment.\n- I can use the present simple for schedules and the continuous for arrangements.\n- I can use will have + participle for deadlines."
         },
         {
           "type": "instruction",
@@ -287,7 +286,7 @@
         },
         {
           "type": "blockquote",
-          "content": "No recorded error for this point."
+          "content": "❌ We will meet the board on Thursday (will for an arrangement already made) → ✅ We are meeting the board on Thursday\n❌ By June we will finish the audit (will + base for a completed action before a deadline) → ✅ By June we will have finished the audit"
         },
         {
           "type": "instruction",
@@ -296,6 +295,14 @@
         {
           "type": "input",
           "placeholder": "Correction and explanation…"
+        },
+        {
+          "type": "instruction",
+          "content": "Acceptable variants:"
+        },
+        {
+          "type": "blockquote",
+          "content": "The hearing starts at nine and ends at noon.\nWe are signing the contract on Friday.\nBy the end of March we will have trained every team."
         }
       ]
     },
@@ -337,11 +344,11 @@
         },
         {
           "type": "blockquote",
-          "content": "- I can connect verbs with 'to' for decisions and goals (want to, decide to).\n- I use '-ing' after verbs like enjoy, finish, and stop.\n- I never use 'to' after modal verbs (can, must)."
+          "content": "- I can choose a future form by evidence and commitment.\n- I can use the present simple for schedules and the continuous for arrangements.\n- I can use will have + participle for deadlines."
         },
         {
           "type": "instruction",
-          "content": "Homework: Write ten lines using verb patterns: infinitive vs -ing, with at least two sentences you have checked against the manual page."
+          "content": "Homework: Write ten lines using future forms, with at least two sentences you have checked against the manual page."
         },
         {
           "type": "instruction",

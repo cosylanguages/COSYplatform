@@ -8,12 +8,12 @@
   "defaultDuration": 60,
   "defaultMode": "all",
   "objectives": [
-    "use the target structure: i'd like / would you like…?",
+    "use the target structure: could: past ability & polite requests",
     "use 6 new words: rental car, driver's license, insurance coverage, deposit, mileage, fuel policy"
   ],
-  "materials": "COSYmanuals A2 grammar pages on i'd like / would you like…?; vocabulary cards, audio extracts, reading handout.",
-  "assessment": "Check accurate use of i'd like / would you like…? and clear delivery in the spoken task.",
-  "homework": "Write ten lines using i'd like / would you like…?, with at least two sentences you have checked against the manual page.",
+  "materials": "COSYmanuals A2 grammar pages on could: past ability & polite requests; vocabulary cards, audio extracts, reading handout.",
+  "assessment": "Check accurate use of could: past ability & polite requests and clear delivery in the spoken task.",
+  "homework": "Write ten lines using could: past ability & polite requests, with at least two sentences you have checked against the manual page.",
   "recycling": {
     "prior": "I missed my connecting flight, Are there any open seats on...?, Rebook",
     "next": "The next lesson deals with long-distance rail & intercity bus travel."
@@ -37,11 +37,11 @@
     ],
     "grammar": [
       {
-        "topic_id": "id-like",
-        "manual_url": "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a1/topics/id-like.html"
+        "topic_id": "could",
+        "manual_url": "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a2/topics/could.html"
       }
     ],
-    "phonetics": "Focus on natural sentence rhythm: emphasize the main content words when expressing I'd Like / Would You Like…?, while keeping grammatical function words unstressed."
+    "phonetics": "Regular '-ed' endings have 3 distinct sounds: /t/ after voiceless consonants (stopped), /d/ after voiced sounds (played), and /ɪd/ after /t/ or /d/ (needed)."
   },
   "slides": [
     {
@@ -61,7 +61,7 @@
         },
         {
           "type": "instruction",
-          "content": "In pairs, three minutes: what does this sentence already tell you? I would like a coffee, please."
+          "content": "In pairs, three minutes: what does this sentence already tell you? could speak"
         },
         {
           "type": "input",
@@ -119,7 +119,7 @@
         },
         {
           "type": "instruction",
-          "content": "Use three of them in a sentence that could appear in a text about i'd like / would you like…?."
+          "content": "Use three of them in a sentence that could appear in a text about could: past ability & polite requests."
         }
       ]
     },
@@ -136,7 +136,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Focus on natural sentence rhythm: emphasize the main content words when expressing I'd Like / Would You Like…?, while keeping grammatical function words unstressed."
+          "content": "Regular '-ed' endings have 3 distinct sounds: /t/ after voiceless consonants (stopped), /d/ after voiced sounds (played), and /ɪd/ after /t/ or /d/ (needed)."
         },
         {
           "type": "instruction",
@@ -157,15 +157,15 @@
       "elements": [
         {
           "type": "instruction",
-          "content": "Grammar focus: I'd Like / Would You Like…?."
+          "content": "Grammar focus: Could: Past Ability & Polite Requests."
         },
         {
           "type": "blockquote",
-          "content": "I'd = I would. Use I'd like (not I want ) to sound polite in shops, cafés and restaurants.\n\nPolite request — : Polite request\nOffer — : Offer\nPositive answer — : Positive answer\nNegative answer — : Negative answer"
+          "content": "Rule: Could is the past form of can for general abilities ( I could swim ). In present requests, Could you...? is more polite than Can you...?\n\nPast Ability — subject + could + verb: When I was five, I could swim .\nPolite Request — Could you + verb...?: Could you pass the salt, please?\nPossibility — subject + could + verb: We could go to the cinema tonight if you like."
         },
         {
           "type": "grammar-focus",
-          "grammarId": "en-a1-id-like"
+          "grammarId": "en-a2-could"
         },
         {
           "type": "instruction",
@@ -173,29 +173,20 @@
         },
         {
           "type": "test",
-          "content": "1. Polite way to order: '___ a coffee, please.'",
+          "content": "1. '___ you please speak a little slower?'",
           "options": [
-            "I like",
-            "I'd like",
-            "I want"
-          ]
-        },
-        {
-          "type": "test",
-          "content": "2. Making an offer: '___ you like some tea?'",
-          "options": [
-            "Do",
-            "Would",
+            "Could",
+            "Did",
             "Are"
           ]
         },
         {
           "type": "test",
-          "content": "3. 'I'd' is short for:",
+          "content": "2. 'When he was young, he ___ run very fast.'",
           "options": [
-            "I did",
-            "I would",
-            "I had only"
+            "can",
+            "could",
+            "could to"
           ]
         }
       ]
@@ -213,11 +204,11 @@
         },
         {
           "type": "blockquote",
-          "content": "I would like a coffee, please.\nAnna would like the menu.\nWould you like some tea?\nWe would like the bill, please."
+          "content": "could speak (four languages.)\nCould you open (the window, please?)"
         },
         {
           "type": "test",
-          "content": "1. Function check: What is the primary purpose of using I'd Like / Would You Like…??",
+          "content": "1. Function check: What is the primary purpose of using Could: Past Ability & Polite Requests?",
           "options": [
             "To express clear, level-appropriate meaning in structured context",
             "To translate sentences word-for-word from another language",
@@ -226,7 +217,7 @@
         },
         {
           "type": "test",
-          "content": "2. Form check: Does correct usage of I'd Like / Would You Like…? require matching subject, verb, and modifier agreements?",
+          "content": "2. Form check: Does correct usage of Could: Past Ability & Polite Requests require matching subject, verb, and modifier agreements?",
           "options": [
             "No, agreement rules are optional in English",
             "Yes, matching grammatical forms ensures natural, accurate communication",
@@ -256,7 +247,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Success criteria:\n- Order food or drink politely\n- Make a polite offer"
+          "content": "Success criteria:\n- Use could for general past skills and abilities\n- Make polite requests using 'Could you...?'"
         },
         {
           "type": "instruction",
@@ -306,11 +297,11 @@
         },
         {
           "type": "blockquote",
-          "content": "- Individual: five sentences with the structure, on the topic of the lesson.\n- Pair: a ten-line dialogue where i'd like / would you like…? carries the argument.\n- Group: a six-minute debate, two sides, the structure required in every turn.\n- Professional audience: transpose the structure into a memo.\n- Academic audience: transpose it into a paragraph of analysis."
+          "content": "- Individual: five sentences with the structure, on the topic of the lesson.\n- Pair: a ten-line dialogue where could: past ability & polite requests carries the argument.\n- Group: a six-minute debate, two sides, the structure required in every turn.\n- Professional audience: transpose the structure into a memo.\n- Academic audience: transpose it into a paragraph of analysis."
         },
         {
           "type": "instruction",
-          "content": "Second grammar point of the lesson: I'd Like / Would You Like…?. I'd = I would. Use I'd like (not I want ) to sound polite in shops, cafés and restaurants."
+          "content": "Second grammar point of the lesson: Could: Past Ability & Polite Requests. Rule: Could is the past form of can for general abilities ( I could swim ). In present requests, Could you...? is more polite than Can you...?"
         },
         {
           "type": "input",
@@ -331,11 +322,11 @@
         },
         {
           "type": "blockquote",
-          "content": "- Order food or drink politely\n- Make a polite offer"
+          "content": "- Use could for general past skills and abilities\n- Make polite requests using 'Could you...?'"
         },
         {
           "type": "instruction",
-          "content": "Homework: Write ten lines using i'd like / would you like…?, with at least two sentences you have checked against the manual page."
+          "content": "Homework: Write ten lines using could: past ability & polite requests, with at least two sentences you have checked against the manual page."
         },
         {
           "type": "instruction",

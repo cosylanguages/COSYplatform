@@ -8,12 +8,12 @@
   "defaultDuration": 60,
   "defaultMode": "all",
   "objectives": [
-    "use the target structure: complex conditionality in statutory drafting",
+    "use the target structure: extraposition of clausal subjects",
     "use 5 new words: treatise, epistemology, discourse, hypothesis, critique"
   ],
-  "materials": "COSYmanuals C2 grammar pages on complex conditionality in statutory drafting; vocabulary cards, audio extracts, reading handout.",
-  "assessment": "Check accurate use of complex conditionality in statutory drafting and clear delivery in the spoken task.",
-  "homework": "Write ten lines using complex conditionality in statutory drafting, with at least two sentences you have checked against the manual page.",
+  "materials": "COSYmanuals C2 grammar pages on extraposition of clausal subjects and complex conditionality in statutory drafting; vocabulary cards, audio extracts, reading handout.",
+  "assessment": "Check accurate use of extraposition of clausal subjects and clear delivery in the spoken task.",
+  "homework": "Write ten lines using extraposition of clausal subjects, with at least two sentences you have checked against the manual page.",
   "recycling": {
     "prior": "Macro-textual cohesion, Ellipsis and substitution, Architecture, Continuity",
     "next": "The next lesson deals with c2 reading: multiple matching & fine shades of meaning."
@@ -36,11 +36,15 @@
     ],
     "grammar": [
       {
+        "topic_id": "extraposition-of-clausal-subjects",
+        "manual_url": "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/c2/topics/extraposition-of-clausal-subjects.html"
+      },
+      {
         "topic_id": "complex-conditionality-in-statutory-drafting",
         "manual_url": "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/c2/topics/complex-conditionality-in-statutory-drafting.html"
       }
     ],
-    "phonetics": "Stress the legal connective phrase ('Sub-ject to', 'Pro-vi-ded al-ways that')."
+    "phonetics": "Keep 'It is' unstressed and emphasize the predicate adjective or passive verb ( widely main-TAINED , es-SEN-tial )."
   },
   "slides": [
     {
@@ -60,7 +64,7 @@
         },
         {
           "type": "instruction",
-          "content": "In pairs, three minutes: what does this sentence already tell you? Subject to shareholder approval"
+          "content": "In pairs, three minutes: what does this sentence already tell you? It is clear that he lied."
         },
         {
           "type": "input",
@@ -118,7 +122,7 @@
         },
         {
           "type": "instruction",
-          "content": "Use three of them in a sentence that could appear in a text about complex conditionality in statutory drafting."
+          "content": "Use three of them in a sentence that could appear in a text about extraposition of clausal subjects."
         }
       ]
     },
@@ -135,7 +139,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Stress the legal connective phrase ('Sub-ject to', 'Pro-vi-ded al-ways that')."
+          "content": "Keep 'It is' unstressed and emphasize the predicate adjective or passive verb ( widely main-TAINED , es-SEN-tial )."
         },
         {
           "type": "instruction",
@@ -156,11 +160,15 @@
       "elements": [
         {
           "type": "instruction",
-          "content": "Grammar focus: Complex Conditionality in Statutory Drafting."
+          "content": "Grammar focus: Extraposition of Clausal Subjects."
         },
         {
           "type": "blockquote",
-          "content": "Core Rule: Incorporate statutory proviso clauses: Subject to + Noun , Provided always that + Clause , Save in the case of + Noun .\n\nSubject to — Subordination to overriding rule: Subject to Section 4, the licensee may transfer rights.\nProvided always that — Binding exception / qualification: Provided always that written notice is delivered within ten days.\nSave as provided in — Exclusive exception: Save as provided in Article 2, no refunds shall be issued."
+          "content": "Core Rule: Move heavy clausal subjects to the end of the sentence and insert dummy It in subject position: It + Passive / Adjectival Predicate + That-Clause / Infinitive Clause .\n\nThat-Clause Extraposition — It is + Adj/V3 + that...: It is widely maintained that cybernetic governance requires ethical oversight.\nInfinitive Extraposition — It is + Adj + to + Base: It is essential to verify raw telemetry prior to algorithmic training.\nWh-Clause Extraposition — It remains + Adj + Wh-clause: It remains unclear whether market liquidity will recover in Q4."
+        },
+        {
+          "type": "grammar-focus",
+          "grammarId": "en-c2-extraposition-of-clausal-subjects"
         },
         {
           "type": "grammar-focus",
@@ -172,18 +180,18 @@
         },
         {
           "type": "test",
-          "content": "1. Which phrase introduces a binding legal exception in statutory drafting?",
+          "content": "1. Which sentence correctly applies clausal subject extraposition?",
           "options": [
-            "Provided always that the licensee maintains insurance...",
-            "If maybe the licensee maintains insurance..."
+            "It is generally accepted that renewable energy transition is urgent.",
+            "That renewable energy transition is urgent is generally accepted."
           ]
         },
         {
           "type": "test",
-          "content": "2. What does 'Subject to' mean in legal drafting?",
+          "content": "2. What dummy element occupies the subject position in extraposed sentences?",
           "options": [
-            "Conditional upon / Subordinate to another rule or clause",
-            "In spite of"
+            "It",
+            "There"
           ]
         }
       ]
@@ -201,22 +209,22 @@
         },
         {
           "type": "blockquote",
-          "content": "Subject to shareholder approval (, the dividend distribution shall proceed.)\nProvided always that (the indemnity clause remains in full force.)"
+          "content": "It is clear that he lied.\nIt surprised me that she left.\nIt is a pity that you missed it.\nIt is likely that prices will rise."
         },
         {
           "type": "test",
-          "content": "1. Which phrase introduces a binding legal exception in statutory drafting?",
+          "content": "1. Which sentence correctly applies clausal subject extraposition?",
           "options": [
-            "Provided always that the licensee maintains insurance...",
-            "If maybe the licensee maintains insurance..."
+            "It is generally accepted that renewable energy transition is urgent.",
+            "That renewable energy transition is urgent is generally accepted."
           ]
         },
         {
           "type": "test",
-          "content": "2. What does 'Subject to' mean in legal drafting?",
+          "content": "2. What dummy element occupies the subject position in extraposed sentences?",
           "options": [
-            "Conditional upon / Subordinate to another rule or clause",
-            "In spite of"
+            "It",
+            "There"
           ]
         },
         {
@@ -242,7 +250,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Success criteria:\n- Use 'Subject to' to subordinate statutory provisions\n- Apply 'Provided always that' for contractual qualification clauses"
+          "content": "Success criteria:\n- Extrapose heavy 'that-clauses' using dummy 'It'\n- Apply extraposed infinitive clauses in formal stance statements"
         },
         {
           "type": "instruction",
@@ -317,11 +325,11 @@
         },
         {
           "type": "blockquote",
-          "content": "- Use 'Subject to' to subordinate statutory provisions\n- Apply 'Provided always that' for contractual qualification clauses"
+          "content": "- Extrapose heavy 'that-clauses' using dummy 'It'\n- Apply extraposed infinitive clauses in formal stance statements"
         },
         {
           "type": "instruction",
-          "content": "Homework: Write ten lines using complex conditionality in statutory drafting, with at least two sentences you have checked against the manual page."
+          "content": "Homework: Write ten lines using extraposition of clausal subjects, with at least two sentences you have checked against the manual page."
         },
         {
           "type": "instruction",

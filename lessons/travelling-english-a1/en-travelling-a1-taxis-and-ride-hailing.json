@@ -8,12 +8,12 @@
   "defaultDuration": 60,
   "defaultMode": "all",
   "objectives": [
-    "use the target structure: how much is it? prices and cost",
+    "use the target structure: imperatives",
     "use 6 new words: taxi, driver, address, destination, meter, fare"
   ],
-  "materials": "COSYmanuals A1 grammar pages on how much is it? prices and cost; vocabulary cards, audio extracts, reading handout.",
-  "assessment": "Check accurate use of how much is it? prices and cost and clear delivery in the spoken task.",
-  "homework": "Write ten lines using how much is it? prices and cost, with at least two sentences you have checked against the manual page.",
+  "materials": "COSYmanuals A1 grammar pages on imperatives and how much is it? prices and cost; vocabulary cards, audio extracts, reading handout.",
+  "assessment": "Check accurate use of imperatives and clear delivery in the spoken task.",
+  "homework": "Write ten lines using imperatives, with at least two sentences you have checked against the manual page.",
   "recycling": {
     "prior": "Go straight, Turn left / right, It is next to..., Corner",
     "next": "The next lesson deals with buying train & bus tickets."
@@ -37,11 +37,15 @@
     ],
     "grammar": [
       {
+        "topic_id": "imperatives",
+        "manual_url": "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a1/topics/imperatives.html"
+      },
+      {
         "topic_id": "how-much-cost",
         "manual_url": "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a1/topics/how-much-cost.html"
       }
     ],
-    "phonetics": ""
+    "phonetics": "Focus on natural sentence rhythm: emphasize the main content words when expressing Imperatives, while keeping grammatical function words unstressed."
   },
   "slides": [
     {
@@ -61,7 +65,7 @@
         },
         {
           "type": "instruction",
-          "content": "In pairs, three minutes: what does this sentence already tell you? How much is the bread? — Two euros."
+          "content": "In pairs, three minutes: what does this sentence already tell you? Open the window, please."
         },
         {
           "type": "input",
@@ -119,7 +123,7 @@
         },
         {
           "type": "instruction",
-          "content": "Use three of them in a sentence that could appear in a text about how much is it? prices and cost."
+          "content": "Use three of them in a sentence that could appear in a text about imperatives."
         }
       ]
     },
@@ -136,7 +140,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Say this clearly: How much is the bread? — Two euros."
+          "content": "Focus on natural sentence rhythm: emphasize the main content words when expressing Imperatives, while keeping grammatical function words unstressed."
         },
         {
           "type": "instruction",
@@ -157,11 +161,15 @@
       "elements": [
         {
           "type": "instruction",
-          "content": "Grammar focus: How Much Is It? Prices and Cost."
+          "content": "Grammar focus: Imperatives."
         },
         {
           "type": "blockquote",
-          "content": "Rule: Ask with How much + is/are + thing or How much + does/do + thing + cost . Use is / does for one thing and are / do for more than one. After does or do , the verb is cost (no -s). The number is plural: one euro , two euros .\n\nQuestion 1 — How much is the bag?: How much are the bags?\nQuestion 2 — How much does the bag cost ?: How much do the bags cost ?\nAnswer 1 — It’s twenty pounds.: They’re twenty pounds.\nAnswer 2 — It costs twenty pounds.: They cost twenty pounds."
+          "content": "Form: base verb (no subject) for instructions, directions, rules and recipes. Add don't for the negative. Sit down. Don't touch that. Please wait here.\n\ninstruction — : instruction\nrule / warning — : rule / warning\ndirection — : direction\nrecipe / order — : recipe / order"
+        },
+        {
+          "type": "grammar-focus",
+          "grammarId": "en-a1-imperatives"
         },
         {
           "type": "grammar-focus",
@@ -173,29 +181,29 @@
         },
         {
           "type": "test",
-          "content": "1. How much ___ the apples?",
+          "content": "1. Which is a correct instruction?",
           "options": [
-            "is",
-            "are",
-            "does"
+            "You close the door.",
+            "Close the door.",
+            "Closing the door."
           ]
         },
         {
           "type": "test",
-          "content": "2. How much does the ticket ___?",
+          "content": "2. Negative imperative: '___ touch that.'",
           "options": [
-            "cost",
-            "costs",
-            "costing"
+            "Not",
+            "Don't",
+            "No"
           ]
         },
         {
           "type": "test",
-          "content": "3. ‘How much is the book?’ → ‘___ twelve pounds.’",
+          "content": "3. Imperatives are mainly used for:",
           "options": [
-            "It’s",
-            "They’re",
-            "It cost"
+            "describing feelings",
+            "instructions, rules and directions",
+            "talking about the past"
           ]
         }
       ]
@@ -213,22 +221,24 @@
         },
         {
           "type": "blockquote",
-          "content": "How much is the bread? — Two euros.\nHow many apples do you want? — Six.\nHow much milk do you need? — A litre.\nHow many eggs? — Ten."
+          "content": "Open the window, please.\nTurn off the light.\nWash the dishes.\nDon't sleep on the sofa."
         },
         {
           "type": "test",
-          "content": "1. You want the price of ONE hat. Which question is correct?",
+          "content": "1. Function check: What is the primary purpose of using Imperatives?",
           "options": [
-            "How much is this hat?",
-            "How much are this hat?"
+            "To express clear, level-appropriate meaning in structured context",
+            "To translate sentences word-for-word from another language",
+            "It is an obsolete form never used by native speakers"
           ]
         },
         {
           "type": "test",
-          "content": "2. ‘How much does it cost?’ Are you asking about the price or about the number of things?",
+          "content": "2. Form check: Does correct usage of Imperatives require matching subject, verb, and modifier agreements?",
           "options": [
-            "The price",
-            "The number of things"
+            "No, agreement rules are optional in English",
+            "Yes, matching grammatical forms ensures natural, accurate communication",
+            "Agreement only matters in formal academic writing"
           ]
         },
         {
@@ -254,7 +264,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Success criteria:\n- Ask the price of one thing\n- Ask the price of more than one thing\n- Say a price with It’s / They’re"
+          "content": "Success criteria:\n- Give simple instructions\n- Give a warning or rule"
         },
         {
           "type": "instruction",
@@ -329,11 +339,11 @@
         },
         {
           "type": "blockquote",
-          "content": "- Ask the price of one thing\n- Ask the price of more than one thing\n- Say a price with It’s / They’re"
+          "content": "- Give simple instructions\n- Give a warning or rule"
         },
         {
           "type": "instruction",
-          "content": "Homework: Write ten lines using how much is it? prices and cost, with at least two sentences you have checked against the manual page."
+          "content": "Homework: Write ten lines using imperatives, with at least two sentences you have checked against the manual page."
         },
         {
           "type": "instruction",

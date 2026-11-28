@@ -8,12 +8,12 @@
   "defaultDuration": 60,
   "defaultMode": "all",
   "objectives": [
-    "use the target structure: wh-questions in the past",
+    "use the target structure: discourse markers",
     "use 5 new words: monologue, elaborate, coherent, perspective, fluency"
   ],
-  "materials": "COSYmanuals B2 grammar pages on wh-questions in the past and mixed conditionals; vocabulary cards, audio extracts, reading handout.",
-  "assessment": "Check accurate use of wh-questions in the past and clear delivery in the spoken task.",
-  "homework": "Write ten lines using wh-questions in the past, with at least two sentences you have checked against the manual page.",
+  "materials": "COSYmanuals B2 grammar pages on discourse markers and mixed conditionals; vocabulary cards, audio extracts, reading handout.",
+  "assessment": "Check accurate use of discourse markers and clear delivery in the spoken task.",
+  "homework": "Write ten lines using discourse markers, with at least two sentences you have checked against the manual page.",
   "recycling": {
     "prior": "Comparative structures with modifiers, Speculative language, Comparison, Contrast",
     "next": "The next lesson deals with b2 speaking: collaborative task & decision making."
@@ -36,15 +36,15 @@
     ],
     "grammar": [
       {
-        "topic_id": "wh-questions-in-the-past",
-        "manual_url": "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/b1/topics/wh-questions-in-the-past.html"
+        "topic_id": "discourse-markers",
+        "manual_url": "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/b2/topics/discourse-markers.html"
       },
       {
         "topic_id": "mixed-conditionals",
         "manual_url": "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/b2/topics/mixed-conditionals.html"
       }
     ],
-    "phonetics": "Did carries the stress in a real question: WHERE did you PUT it? In a follow-up, the wh-word is stressed instead."
+    "phonetics": "Most markers of two syllables or more are unstressed except the one that carries the contrast, so however /haʊˈev.ə/ keeps the stress on the second syllable while moreover /mɔːrˈəʊ.və/ keeps it on the second as well."
   },
   "slides": [
     {
@@ -64,7 +64,7 @@
         },
         {
           "type": "instruction",
-          "content": "In pairs, three minutes: what does this sentence already tell you? Wh-word, did, subject, base verb."
+          "content": "In pairs, three minutes: what does this sentence already tell you? Moreover, the sample was too small to generalise."
         },
         {
           "type": "input",
@@ -122,7 +122,7 @@
         },
         {
           "type": "instruction",
-          "content": "Use three of them in a sentence that could appear in a text about wh-questions in the past."
+          "content": "Use three of them in a sentence that could appear in a text about discourse markers."
         }
       ]
     },
@@ -139,7 +139,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Did carries the stress in a real question: WHERE did you PUT it? In a follow-up, the wh-word is stressed instead."
+          "content": "Most markers of two syllables or more are unstressed except the one that carries the contrast, so however /haʊˈev.ə/ keeps the stress on the second syllable while moreover /mɔːrˈəʊ.və/ keeps it on the second as well."
         },
         {
           "type": "instruction",
@@ -160,15 +160,15 @@
       "elements": [
         {
           "type": "instruction",
-          "content": "Grammar focus: Wh-Questions in the Past."
+          "content": "Grammar focus: Discourse Markers."
         },
         {
           "type": "blockquote",
-          "content": "Decide whether the question is about an action or a state. An action takes did plus the base verb. A state with be takes was or were plus the subject. If who or what is the subject, drop the auxiliary and keep the past verb.\n\nwh + did + subject + base — most past questions: where did you put the file\nbe: wh + was / were + subject — no did with be: why was the meeting cancelled\nwho as subject — no auxiliary, past verb: who told the client\nwho as object — did plus base: who did you tell\nnegative — didn't plus base: why didn't you call?\nshort answer — did or didn't alone: yes, I did"
+          "content": "Choose the marker by the relation, then check the punctuation and the register. However and in contrast start a new sentence with a comma after them; although and whereas join clauses inside one sentence. On the contrary contradicts a previous statement, while on the other hand balances two sides, and confusing the two is the most common marker error at this level.\n\naddition — adds a supporting point: furthermore, moreover, in addition\ncontrast — sets two points against each other: however, in contrast, by comparison\nconcession — admits a point, keeps the case: admittedly, granted that, even so\nsequence — orders the parts: first, subsequently, finally\nresult — states the consequence: consequently, as a result, therefore\nstance — marks the writer's position: arguably, in fact, on the contrary"
         },
         {
           "type": "grammar-focus",
-          "grammarId": "en-b1-wh-questions-in-the-past"
+          "grammarId": "en-b2-discourse-markers"
         },
         {
           "type": "grammar-focus",
@@ -180,29 +180,27 @@
         },
         {
           "type": "test",
-          "content": "1. Complete: 'When ___ the audit start?'",
+          "content": "1. Complete: 'The evidence is weak. ___, the conclusion may still hold.'",
           "options": [
-            "did",
-            "does",
-            "was"
+            "However",
+            "Therefore",
+            "Moreover"
           ]
         },
         {
           "type": "test",
-          "content": "2. Complete: 'Why ___ the meeting cancelled?'",
+          "content": "2. Which marker contradicts the previous statement?",
           "options": [
-            "were",
-            "was",
-            "did"
+            "On the other hand",
+            "On the contrary"
           ]
         },
         {
           "type": "test",
-          "content": "3. Complete: 'Who ___ the client?'",
+          "content": "3. Which punctuation is correct?",
           "options": [
-            "did tell",
-            "tells",
-            "told"
+            "The cost is high; nevertheless, the case is sound.",
+            "The cost is high nevertheless the case is sound."
           ]
         }
       ]
@@ -220,7 +218,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Where did you put the file? — Wh-word, did, subject, base verb. (Did carries the past.)\nWhy was the meeting cancelled? — Be takes no did. (Was plus subject.)\nWho told the client? — Who as subject takes no auxiliary. (Who + past verb.)"
+          "content": "Addition — Moreover, the sample was too small to generalise. (Adds a second point.)\nConcession — Admittedly, the cost is high; nevertheless, the case is sound. (Concedes, then holds.)\nConclusion — In conclusion, the policy needs an owner. (Signals the end.)\nReframing — As far as staffing is concerned, the picture is different. (Limits the topic.)"
         },
         {
           "type": "instruction",
@@ -228,22 +226,22 @@
         },
         {
           "type": "blockquote",
-          "content": "Past wh-questions use did plus the base verb, and the past is carried by did alone: where did you put it, not where did you putted it. With be, the past form moves to the front and no did is used: why was the meeting cancelled. When who or what is the subject of the question, there is no auxiliary and the verb stays in the past: who told the client."
+          "content": "A discourse marker names the relation between two sentences: addition (furthermore, moreover, in addition), contrast (however, nevertheless, in contrast), concession (admittedly, granted that, even so), sequence (first, subsequently, finally), result (consequently, as a result), and stance (arguably, in fact, roughly speaking). Most take a comma, and fronted ones usually take a comma after them."
         },
         {
           "type": "test",
-          "content": "1. Which word carries the past tense in 'where did you put it'?",
+          "content": "1. Which marker concedes a point and then continues to argue?",
           "options": [
-            "did.",
-            "put."
+            "Admittedly.",
+            "Moreover."
           ]
         },
         {
           "type": "test",
-          "content": "2. Which question takes no auxiliary?",
+          "content": "2. Which order is right for however?",
           "options": [
-            "Who told the client?",
-            "Who did you tell?"
+            "Sentence. However, sentence.",
+            "Sentence. However sentence."
           ]
         },
         {
@@ -269,7 +267,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Success criteria:\n- I can use did plus the base verb in past questions.\n- I can question with was and were without did.\n- I can drop the auxiliary when who is the subject."
+          "content": "Success criteria:\n- I can name the relation before I choose the marker.\n- I can punctuate however and therefore correctly.\n- I can tell on the contrary from on the other hand."
         },
         {
           "type": "instruction",
@@ -294,7 +292,7 @@
         },
         {
           "type": "blockquote",
-          "content": "❌ Where did you putted the file (past form after did) → ✅ Where did you put the file\n❌ Why the meeting was cancelled? (missing auxiliary and inversion) → ✅ Why was the meeting cancelled?"
+          "content": "❌ The plans were ambitious, however the funding never appeared (comma splice before however) → ✅ The plans were ambitious. However, the funding never appeared\n❌ On the other hand, the report says the opposite (opposition instead of contradiction) → ✅ On the contrary, the report says the opposite"
         },
         {
           "type": "instruction",
@@ -310,7 +308,7 @@
         },
         {
           "type": "blockquote",
-          "content": "When did the panel publish the minutes?\nWhere were the files before the audit?\nWho signed the contract?"
+          "content": "Exports rose; in contrast, domestic demand fell.\nGranted that the sample is small, the pattern is consistent.\nOn the contrary, the evidence points the other way."
         }
       ]
     },
@@ -352,11 +350,11 @@
         },
         {
           "type": "blockquote",
-          "content": "- I can use did plus the base verb in past questions.\n- I can question with was and were without did.\n- I can drop the auxiliary when who is the subject."
+          "content": "- I can name the relation before I choose the marker.\n- I can punctuate however and therefore correctly.\n- I can tell on the contrary from on the other hand."
         },
         {
           "type": "instruction",
-          "content": "Homework: Write ten lines using wh-questions in the past, with at least two sentences you have checked against the manual page."
+          "content": "Homework: Write ten lines using discourse markers, with at least two sentences you have checked against the manual page."
         },
         {
           "type": "instruction",

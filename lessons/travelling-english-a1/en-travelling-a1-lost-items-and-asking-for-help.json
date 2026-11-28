@@ -8,12 +8,12 @@
   "defaultDuration": 60,
   "defaultMode": "all",
   "objectives": [
-    "use the target structure: can / can't",
+    "use the target structure: past simple: regular verbs",
     "use 6 new words: lost and found, wallet, phone, bag, police station, help"
   ],
-  "materials": "COSYmanuals A1 grammar pages on can / can't; vocabulary cards, audio extracts, reading handout.",
-  "assessment": "Check accurate use of can / can't and clear delivery in the spoken task.",
-  "homework": "Write ten lines using can / can't, with at least two sentences you have checked against the manual page.",
+  "materials": "COSYmanuals A1 grammar pages on past simple: regular verbs and can / can't; vocabulary cards, audio extracts, reading handout.",
+  "assessment": "Check accurate use of past simple: regular verbs and clear delivery in the spoken task.",
+  "homework": "Write ten lines using past simple: regular verbs, with at least two sentences you have checked against the manual page.",
   "recycling": {
     "prior": "I need medicine for..., I have a headache / stomachache, Pharmacy",
     "next": "The next lesson deals with currency exchange & atm usage."
@@ -37,11 +37,15 @@
     ],
     "grammar": [
       {
+        "topic_id": "past-simple-regular",
+        "manual_url": "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a1/topics/past-simple-regular.html"
+      },
+      {
         "topic_id": "can-cant",
         "manual_url": "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a1/topics/can-cant.html"
       }
     ],
-    "phonetics": "Focus on natural sentence rhythm: emphasize the main content words when expressing Can / Can't, while keeping grammatical function words unstressed."
+    "phonetics": "Past tense -ed is pronounced /ɪd/ after /t/ or /d/ ( wanted, needed ), /t/ after unvoiced sounds ( worked, stopped ), and /d/ after voiced sounds ( played, lived )."
   },
   "slides": [
     {
@@ -61,7 +65,7 @@
         },
         {
           "type": "instruction",
-          "content": "In pairs, three minutes: what does this sentence already tell you? I can speak English well. ✓"
+          "content": "In pairs, three minutes: what does this sentence already tell you? I watched a film yesterday. (watch)"
         },
         {
           "type": "input",
@@ -119,7 +123,7 @@
         },
         {
           "type": "instruction",
-          "content": "Use three of them in a sentence that could appear in a text about can / can't."
+          "content": "Use three of them in a sentence that could appear in a text about past simple: regular verbs."
         }
       ]
     },
@@ -136,7 +140,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Focus on natural sentence rhythm: emphasize the main content words when expressing Can / Can't, while keeping grammatical function words unstressed."
+          "content": "Past tense -ed is pronounced /ɪd/ after /t/ or /d/ ( wanted, needed ), /t/ after unvoiced sounds ( worked, stopped ), and /d/ after voiced sounds ( played, lived )."
         },
         {
           "type": "instruction",
@@ -157,11 +161,15 @@
       "elements": [
         {
           "type": "instruction",
-          "content": "Grammar focus: Can / Can't."
+          "content": "Grammar focus: Past Simple: Regular Verbs."
         },
         {
           "type": "blockquote",
-          "content": "I · you · he · she · we · they → CAN + verb ✗ → CAN'T + verb\n\nI/You/He/She/We/They can swim. — I/You/He/She/We/They can't swim.: Can you swim?\nability — : ability\npermission — : permission\npossibility — : possibility"
+          "content": "watch → WATCHED like → LIKED\n\nmost verbs: + ed — : most verbs: + ed\nends in -e: + d — : ends in -e: + d\nconsonant + y: y → ied — : consonant + y: y → ied\n1 vowel + consonant: double — : 1 vowel + consonant: double"
+        },
+        {
+          "type": "grammar-focus",
+          "grammarId": "en-a1-past-simple-regular"
         },
         {
           "type": "grammar-focus",
@@ -173,29 +181,29 @@
         },
         {
           "type": "test",
-          "content": "1. Which is correct?",
+          "content": "1. Past of 'study'?",
           "options": [
-            "She can to swim.",
-            "She can swims.",
-            "She can swim."
+            "studyed",
+            "studied",
+            "studdied"
           ]
         },
         {
           "type": "test",
-          "content": "2. '___ I open the window, please?' (permission)",
+          "content": "2. Past of 'stop'?",
           "options": [
-            "Can",
-            "Do",
-            "Am"
+            "stoped",
+            "stopped",
+            "stopeed"
           ]
         },
         {
           "type": "test",
-          "content": "3. Negative contraction of 'can not'?",
+          "content": "3. Past of 'live'?",
           "options": [
-            "can't",
-            "cann't",
-            "cant't"
+            "lived",
+            "liveed",
+            "livved"
           ]
         }
       ]
@@ -213,24 +221,24 @@
         },
         {
           "type": "blockquote",
-          "content": "I can speak English well. ✓\nTanya can understand French a little. ✓\nJames can't speak Chinese. ✗\nWe can write emails in English. ✓"
+          "content": "I watched a film yesterday. (watch)\nAnna cooked dinner on Saturday. (cook)\nWe played football at the weekend. (play)\nAs a child, I lived in a small town. (live)"
         },
         {
           "type": "test",
-          "content": "1. Function check: What is the primary purpose of using Can / Can't?",
+          "content": "1. \"I visited Paris in 2019.\" — Is the trip to Paris completely finished?",
           "options": [
-            "To express clear, level-appropriate meaning in structured context",
-            "To translate sentences word-for-word from another language",
-            "It is an obsolete form never used by native speakers"
+            "Yes, the action finished at a specific completed time in the past",
+            "No, the speaker is still in Paris right now",
+            "The trip will happen next year"
           ]
         },
         {
           "type": "test",
-          "content": "2. Form check: Does correct usage of Can / Can't require matching subject, verb, and modifier agreements?",
+          "content": "2. \"She lived in Rome for two years.\" — Does she live in Rome now?",
           "options": [
-            "No, agreement rules are optional in English",
-            "Yes, matching grammatical forms ensures natural, accurate communication",
-            "Agreement only matters in formal academic writing"
+            "Yes, she still lives in Rome",
+            "No, she does not live in Rome anymore",
+            "She is moving to Rome tomorrow"
           ]
         },
         {
@@ -256,7 +264,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Success criteria:\n- Say what I'm able to do\n- Ask for permission"
+          "content": "Success criteria:\n- Talk about last weekend\n- Describe a finished action"
         },
         {
           "type": "instruction",
@@ -331,11 +339,11 @@
         },
         {
           "type": "blockquote",
-          "content": "- Say what I'm able to do\n- Ask for permission"
+          "content": "- Talk about last weekend\n- Describe a finished action"
         },
         {
           "type": "instruction",
-          "content": "Homework: Write ten lines using can / can't, with at least two sentences you have checked against the manual page."
+          "content": "Homework: Write ten lines using past simple: regular verbs, with at least two sentences you have checked against the manual page."
         },
         {
           "type": "instruction",

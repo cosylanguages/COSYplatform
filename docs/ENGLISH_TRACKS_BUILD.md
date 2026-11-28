@@ -18,20 +18,40 @@ would appreciate a refund)`, `Where is...?` — a title matcher scores these aga
 shelf and confidently returns *Would Rather and Would Sooner* for the first. On the exam set it put 145 of 181
 phrases below 0.34 with plainly wrong answers.
 
-So `scripts/grammar-ids/en_track_concepts.py` is a **concept table, not a matcher**: 97 ordered patterns, each
+So `scripts/grammar-ids/en_track_concepts.py` is a **concept table, not a matcher**: 147 ordered patterns, each
 with the page that carries the concept at each level. A course cites the page at its own level and falls back to
 the nearest level below, so a B2 lesson about hedging cites `b2/hedging-and-diplomatic-stance`, and a C1 lesson
 about nominalisation cites the C2 page, because that is where nominalisation lives.
 
-- **356 of 617 phrases** resolve through the table; the rest describe an exam skill rather than a structure
-  (`Error categories and rubric self-audit`, `Connected speech patterns`) and land on the level's grammar map —
-  `b1/confusing-grammar-guide`, `b2/master-review-and-examination`, that kind of page. The count per course is
-  in the table at the end.
+- **433 of 617 phrases** resolve through the table. The 184 that do not describe an exam skill rather than a
+  structure (`Error categories and rubric self-audit`, `Connected speech patterns`, `Comprehensive review of C1
+  listening structures`) and land on the level's grammar map — `b1/confusing-grammar-guide`,
+  `b2/master-review-and-examination`, that kind of page. **30 of the 309 lessons** end up there, and most of them
+  are the mock-exam and review lessons, where the map is the right link.
 - Patterns are anchored where a short word would otherwise match inside a longer one: the first draft had
   `can` matching *American*, and `all` matching *small*.
 
 The table is ordered, so the narrow entries come first: `present perfect continuous` before `present perfect`,
 `mixed conditional` before `conditional`, `ego`-free `polite request` before the bare `question`.
+
+## The second pass
+
+The first wiring left 41 lessons on a grammar map. A second pass added forty patterns for the phrases that were
+addressable after all — the A-level function formulas (`Demonstratives`, `Possessive 's`, `Play + sports / Do +
+activities`, `Days of the week`, `by + transport`, `Going to`, `Have got`), the B-level ones (`If I were you, I
+would...`, `Past narrative`, `Would like`), and the C-level register vocabulary (`Concessive clauses`, `Theme and
+rheme`, `Dense Nominal Structures`, `Golden Parachute, Clawback, and Non-Compete Clauses`).
+
+Two things that pass caught:
+
+- `sport` matched inside **passport**, so *Ticket / Passport / Luggage* cited the page about `play / do / go`.
+  Anchored, and the phrase now falls where it belongs.
+- `would like` had a B1 target only, so at A2 the nearest-level search found nothing and four travel lessons
+  (car rental, billing disputes, photography etiquette, lost property) dropped to the map. The entry now covers
+  A1, A2 and B1, and the request and complaint patterns moved in front of it — `Would you mind taking a picture
+  of us?` is a request, not a preference.
+
+Travelling A2 went from 2 lessons on the map to none; the total is 30 of 309.
 
 ## Three to five pages per course, not two
 
@@ -89,17 +109,17 @@ npm run stats:build && npm run validate
 
 | course | lessons | pages used | lessons on the grammar map | ids below level |
 |---|---|---|---|---|
-| exam B1 | 25 | 22 | 4 | 7 |
-| exam B2 | 25 | 23 | 5 | 6 |
-| exam C1 | 25 | 23 | 7 | 10 |
-| exam C2 | 25 | 16 | 5 | 8 |
-| professional B1 | 32 | 22 | 1 | 5 |
+| exam B1 | 25 | 21 | 4 | 7 |
+| exam B2 | 25 | 24 | 5 | 6 |
+| exam C1 | 25 | 21 | 7 | 10 |
+| exam C2 | 25 | 18 | 4 | 8 |
+| professional B1 | 32 | 21 | 0 | 5 |
 | professional B2 | 32 | 22 | 2 | 10 |
-| professional C1 | 24 | 14 | 3 | 18 |
-| professional C2 | 24 | 16 | 6 | 5 |
-| travelling A1 | 20 | 10 | 2 | 0 |
-| travelling A2 | 20 | 10 | 2 | 15 |
-| travelling B1 | 20 | 11 | 3 | 1 |
+| professional C1 | 24 | 13 | 2 | 18 |
+| professional C2 | 24 | 16 | 3 | 5 |
+| travelling A1 | 20 | 12 | 1 | 0 |
+| travelling A2 | 20 | 9 | 0 | 15 |
+| travelling B1 | 20 | 14 | 1 | 1 |
 | spoken C2 | 30 | 18 | 1 | 10 |
 
 "Ids below level" are deliberate spirals — a C1 professional lesson that re-uses a B1 passive page cites the B1
@@ -107,12 +127,16 @@ page, not a C1 page that does not carry the structure.
 
 ## What is still open
 
-1. **The 261 phrases that land on a grammar map** deserve a second pass, phrase by phrase, the way the French
-   rule file works. The page is honest but general: a learner who clicks *Error categories and rubric self-audit*
-   gets the B2 grammar map, not a page about proofreading.
-2. **English A2 leaves 81 of its 141 curriculum lessons unscheduled**, and its shelf has 25 stub pages — 6 of the
+1. **The 30 lessons that still land on a grammar map** are mostly mock exams and reviews, where that is the
+   right link; the handful that are not (*Error categories and rubric self-audit*, *Self-repair and clarification
+   formulas*) would need a page about proofreading that the shelf does not have yet — a COSYmanuals page, not a
+   mapping.
+2. **Spoken A1–C1 and discussion A1–C1 are now wired but not rebuilt.** Their curricula carry ids (the same table
+   applies), while the published decks were built by an earlier pipeline and keep their own grammar links. A
+   rebuild would change both the links and the template, so it is a separate decision.
+3. **English A2 leaves 81 of its 141 curriculum lessons unscheduled**, and its shelf has 25 stub pages — 6 of the
    travelling A2 lessons would improve if those pages were written.
-3. **Discussion's vocabulary is still in Title Case** (`Synaptic Plasticity`, `Energy Efficiency`), since the pass
+4. **Discussion's vocabulary is still in Title Case** (`Synaptic Plasticity`, `Energy Efficiency`), since the pass
    skipped it deliberately. Its decks are published, so it needs a deck-and-curriculum pass like the French A1–B2
    one.
-4. **Relocation** stays hidden until the curriculum has more than two lessons per level.
+5. **Relocation** stays hidden until the curriculum has more than two lessons per level.
