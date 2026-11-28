@@ -366,6 +366,16 @@ Four validator traps in that round, worth having in one place: `plural_form` is 
 `biodiversita`, `poiche`); and an apostrophe is refused in an id (`non-ce-nessuno-che`). A duplicate id inside one
 file is reported as such, which caught a doubled `riassunto` from two inconsistent tuples in my own script.
 
+The audit now covers Russian A1 (`general-ru-a1`), which had never been measured: 868 items, 69 % resolved, 262
+content gaps at the first run, 83 % and 138 gaps after 96 entries (COSYdata b364968). Russian needed three things in
+`scripts/audit-vocab-links.py`: a `METALANGUAGE['ru']` list, a `ENDINGS['ru']` table (nominal plurals and cases,
+adjective endings, verb present and past) and the course id in `COURSES`. Russian entries live in the flat
+`vocabulary/ru/a0_a1/` folder, not in per-theme directories like Italian and Greek.
+
+The retired-id check earned its keep there: `ru:otkryt:verb` and `ru:zakryt:verb` are in `shared/id-aliases.json` as
+renamed to the imperfective `otkryvat` / `zakryvat`, so writing the perfective as a new headword is a validation
+error, and the perfective pair belongs in `related_forms` of the entry that already exists.
+
 An earlier version of this audit matched on stems and called *tema* a form of *tempo* and *μόλις* a form of
 *μολύβι*. It now strips a known ending, tries the lemma endings, and accepts only an exact dictionary headword.
 
