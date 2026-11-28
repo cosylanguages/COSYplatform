@@ -303,6 +303,14 @@ content gaps, after 40 % at the start. COSYdata schema traps, each one a wasted 
 unless it carries `status: needs_review` or `no_antonym`; and the `a0_a1` shelf is easy to miss -- `χρόνος`
 lived there with the regular plural `χρόνοι`, so the course form `χρόνια` belongs in `related_forms`.
 
+The first Italian batch (COSYdata bfd1d0d, 36 entries) went into the existing `vocabulary/it/a2/*.json` files, one
+theme pair per file, and took Italian A2 from 54 % to 63 % resolved and from 230 to 184 content gaps; Italian A1
+rose with it, 75 % to 77 %, because A1 recycles A2 words. Italian adds three rules to the Greek list: an
+uncountable noun may not carry `plural_form`, `aspect` is `imperfective|perfective|biaspectual|stative|action|both`
+(`dynamic` is rejected), and an id slug may not carry accents -- `it:possibilita:noun`, never with a grave accent.
+Writing into an existing theme file is cheaper than inventing one: the pair is already valid, and the file's
+`domain` convention comes along for free.
+
 An earlier version of this audit matched on stems and called *tema* a form of *tempo* and *μόλις* a form of
 *μολύβι*. It now strips a known ending, tries the lemma endings, and accepts only an exact dictionary headword.
 
