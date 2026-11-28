@@ -208,6 +208,18 @@ is created by copying a boilerplate page first. It also rewrites the `<main>` id
 Every lesson needs two grammar links, or slide 5 loses its `grammar-focus` element. Units 10 to 12
 of the French B1 curriculum shipped with `grammarIds: null`; they were filled in by hand.
 
+## Target programme scoreboard
+
+`scripts/audit-target-programme.py` (`npm run audit:programme`) scores the platform against the programme it is
+meant to deliver: English, French and Russian from the entry band to C2, Italian to B1, Greek to A2, with A0
+folded into the A1 course. Today: **23 of 23 promised level courses complete**, 3 721 lesson slots published.
+
+It also compares the written syllabus with the published roadmap by title, and that is where the one real
+divergence sits: **English A2 is two syllabi**. The curriculum holds 141 lessons; the roadmap publishes 93, of
+which 58 share a curriculum title and 35 come from an older A2 coursebook. So 83 written A2 lessons have no
+deck, at the level where English is the platform's flagship course. Every other language and level matches
+lesson for lesson.
+
 ## Vocabulary level drift
 
 `scripts/audit-vocabulary-level.py` (`npm run audit:vocabulary-level`) asks a question the resolution count
