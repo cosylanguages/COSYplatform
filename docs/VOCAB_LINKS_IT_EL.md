@@ -9,8 +9,8 @@ things they are, because only one of them is dictionary backlog.
 | general-it-a1 | 520 | 70 % | 519 | 70 % | 17 | 1 | 137 |
 | general-it-a2 | 520 | 53 % | 516 | 54 % | 4 | 4 | 234 |
 | general-it-b1 | 520 | 26 % | 520 | 26 % | 7 | 0 | 378 |
-| general-el-a1 | 520 | 43 % | 433 | 52 % | 8 | 87 | 201 |
-| general-el-a2 | 520 | 30 % | 507 | 31 % | 1 | 13 | 351 |
+| general-el-a1 | 520 | 64 % | 433 | 77 % | 8 | 87 | 92 |
+| general-el-a2 | 520 | 41 % | 507 | 42 % | 1 | 13 | 292 |
 
 ## The dictionary is the gap, not the matcher
 
@@ -18,11 +18,11 @@ COSYdata entry counts in the checkout this ran against:
 
 | language | entries | levels |
 |---|---|---|
-| en | 13473 | A0 478, A1 1266, A2 3125, B1 3021, B2 2506, C1 1914, C2 1163 |
-| fr | 3844 | A0 1062, A1 611, A2 984, B1 410, B2 285, C1 191, C2 301 |
+| en | 13605 | A0 476, A1 1264, A2 3171, B1 3102, B2 2515, C1 1914, C2 1163 |
+| fr | 3843 | A0 1061, A1 611, A2 984, B1 410, B2 285, C1 191, C2 301 |
 | ru | 3152 | A0 212, A1 570, A2 1286, B1 323, B2 281, C1 190, C2 290 |
-| it | 3728 | A0 275, A1 1005, A2 942, B1 794, B2 230, C1 186, C2 296 |
-| el | 1718 | A0 154, A1 849, A2 321, B1 137, B2 89, C1 27, C2 141 |
+| it | 3725 | A0 275, A1 1003, A2 941, B1 794, B2 230, C1 186, C2 296 |
+| el | 1814 | A0 154, A1 945, A2 321, B1 137, B2 89, C1 27, C2 141 |
 
 English holds 13 500 entries and covers its curricula; Greek holds 1 700 and cannot. Greek A1 uses
 219 content words the dictionary does not have, and its metalanguage is absent too: *άλφα*, *ήχος*
@@ -67,5 +67,5 @@ and *πολιτισμός* are not entries. No matching rule finds a word that w
 
 - **inflected**: περιμένετε → περιμένω
 - **metalanguage**: στόχος; πρόταση; κανόνας; στόχος; στόχος; αόριστος
-- **content**: πέρσι; ανάμνηση; ξαφνικά; πήγα; είδα; ήρθα
+- **content**: ξαφνικά; πήγα; είδα; ήρθα; έκανα; πήρα
 
