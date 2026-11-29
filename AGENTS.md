@@ -498,6 +498,15 @@ compound names the failure), Speaking Up When It Costs You (it is time + hedging
 the request), The Argument You Cannot Win (phrasal verbs and discourse markers; find the floor you both stand on).
 Codes EN-GEN-B2-D130 to D133. B2 went 11/13 to 12/13; identity (t01) is the only slot left.
 
+`Identity, and the self you present` (t01, "talk about who I am now") is unit 19 and completes the grid: **B2 is the
+first course on the platform at 13/13 slots**. The Day That Changed My Life came from the bucket; four lessons are
+written - Where I Come From (possessive 's with time expressions and used to vs would; belonging is having somebody
+there who expects you), The Self You Present (reflexives and cleft sentences; the mask is a draft you show
+yourself), The Name You Are Given (generic pronouns and agreement; a form was designed by somebody who had never met
+you), The Labels Other People Use (passives with two objects and get; the question is who benefits from you
+accepting it). Codes EN-GEN-B2-D134 to D137. Identity closes the course on purpose: at B2 the question is no longer
+what is your name but which self you present, and to whom.
+
 B2 is still 7/13 slots because t13 was already
 claimed by unit 8, so this change buys coherence, not coverage - which is the point of a recut and the reason
 the slot count is the wrong instrument for judging one.
