@@ -339,7 +339,10 @@ About Yourself` (EN-GEN-B2-D102), is the only authored one: register and hedging
 `hedging-and-diplomatic-stance`. Six lessons is the A1 shape, used here because the frame's skills moment is a
 lesson of its own. Rebuilding B2 afterwards changed 63 decks, and every one of those edits was a consequence of
 the recut - the positional code on slide 1 (`EN-B2-061`) and the "next lesson" pointer - so the builder is still
-idempotent on content. B2 is still 7/13 slots because t13 was already
+idempotent on content. The rebuild also caught a templating defect: the builder wrote "The next lesson deals
+with {title.lower()}.", so every deck said "deals with jump off the career ladder". It now writes
+"Next lesson: Jump Off the Career Ladder.", which is what the cool-down slide already said. Any builder that
+puts a title inside a sentence must not lowercase it. B2 is still 7/13 slots because t13 was already
 claimed by unit 8, so this change buys coherence, not coverage - which is the point of a recut and the reason
 the slot count is the wrong instrument for judging one.
 
