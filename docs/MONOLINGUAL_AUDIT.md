@@ -35,7 +35,7 @@ another script is a defect, not a style choice. A vocabulary list counts as fore
 | en/general/A1.json | 180 | 0 | 0 |
 | en/general/A2.json | 141 | 0 | 0 |
 | en/general/B1.json | 120 | 0 | 0 |
-| en/general/B2.json | 121 | 0 | 0 |
+| en/general/B2.json | 160 | 0 | 0 |
 | en/general/C1.json | 94 | 0 | 0 |
 | en/general/C2.json | 65 | 0 | 0 |
 | en/professional/B1.json | 32 | 0 | 0 |
@@ -149,16 +149,20 @@ Recorded in `data/monolingual-exceptions.json`, with the reason each other scrip
 A deck leaks when a slide carries three or more Latin-script words in a language that is not
 written in Latin script. One leak is enough to flag the deck.
 
-| language | decks | decks with a Latin leak |
-|---|---|---|
-| de | 65 | 0 |
-| el | 130 | 0 |
-| en | 1026 | 0 |
-| es | 65 | 0 |
-| fr | 903 | 0 |
-| it | 195 | 0 |
-| pt | 65 | 0 |
-| ru | 467 | 2 |
+An element counts as mixed when its Latin letters outnumber the ones in the deck's own
+script: that is an English cue inside a Russian or Greek exercise, which the three-word test
+above cannot see.
+
+| language | decks | decks with a Latin leak | decks with a mixed-script element |
+|---|---|---|---|
+| de | 65 | 0 | 0 |
+| el | 130 | 0 | 0 |
+| en | 1206 | 0 | 0 |
+| es | 65 | 0 | 0 |
+| fr | 903 | 0 | 0 |
+| it | 195 | 0 | 0 |
+| pt | 65 | 0 | 0 |
+| ru | 467 | 2 | 1 |
 
 Reviewed deck exceptions:
 

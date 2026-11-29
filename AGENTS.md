@@ -809,6 +809,15 @@ stems now ask which Russian sentence is correct, and the two cues that carried m
 became `слоган`. Latin that is the subject of the lesson stays: `Amicus curiae` and `Prima facie` in the C2 legal
 register.
 
+The Russian A1 quizzes had the same defect one level up: **21 practice questions on 19 pages opened with an
+English sentence** - `Переведите «I live in Moscow»:` - while the options underneath were Russian. The audit could not
+see them: it flags a slide element carrying three or more Latin words, and `Как сказать «I am a student»?` carries
+one. The prompts now state the situation the options discriminate (`Я живу ... (Москва). Какая форма правильная?`),
+options and answer index untouched, and `scripts/audit-monolingual.py` grew the measure that would have caught them:
+an element is **mixed-script** when its Latin letters outnumber the ones in the deck's own script. The shelf reads
+**1** mixed-script deck, the Russian C2 lesson whose subject *is* Latin (`Prima facie, De facto, Raison d'être`), and
+that one is already in the exceptions file. `Какое окончание у «ты» в II спряжении?` stays: `II` is a Roman numeral.
+
 `data/monolingual-exceptions.json` holds the reviewed exceptions with a reason each (the C2 loanword lesson, the
 two English shells for the hidden hy/ka courses, the C2 legal decks), so `npm`-free `python3
 scripts/audit-monolingual.py` now reads 0/5149 lessons and 0/2916 decks instead of re-flagging them every run.
