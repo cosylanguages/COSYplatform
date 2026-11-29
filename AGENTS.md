@@ -229,6 +229,12 @@ with 0 deletions in `lessons/` -- the fix adds, it never reformats. The 75 that 
 neither a link nor a grammar-focus element (nothing to infer from) and one real gap: French B2 cites
 `rhetorical-devices-in-youth-advocacy`, which does not exist in the manual.
 
+Every one of the 65 French A2 decks told the learner `Niveau : A1 Français général` on slide 1. The unit name was
+right -- unit 9 of `curriculums/fr/general/A2.json` really is "Culture, loisirs et sorties" -- so the generator had
+copied the level line from A1 and nothing checked it against the deck's own `level` field. Corrected in place;
+a scan for `Niveau:`/`Level:` against `level` now finds 0 contradictions. Worth re-running after any deck batch:
+the check is three lines and catches the copy-paste class of error that a diff cannot see.
+
 ## Lesson generation
 `/tmp/cosy_build.py` holds the shared `Spec` class: it writes the ten-slide deck from a per-lesson
 dict (`cando`, `chunks`, `reading`, `listen`, `pron`, `adapt`, `practice`, `rule`, `prior`, `next`,
