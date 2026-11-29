@@ -12,7 +12,7 @@ name to a file, reads the page, and compares it with the grammar the slides teac
 | url-wrong-topic | 0 |
 | thin-page | 222 |
 | stub-page | 25 |
-| slide-mismatch | 572 |
+| slide-mismatch | 75 |
 
 ## By course
 
@@ -28,19 +28,19 @@ name to a file, reads the page, and compares it with the grammar the slides teac
 | exam-french-b2 | 25 | 25 | 0 | 0 | 0 | 0 | 0 |
 | exam-french-c1 | 25 | 25 | 0 | 0 | 0 | 0 | 0 |
 | exam-french-c2 | 25 | 25 | 0 | 0 | 0 | 0 | 0 |
-| general-english-a0 | 32 | 0 | 0 | 0 | 0 | 0 | 48 |
-| general-english-a0-a1-inspired | 8 | 0 | 0 | 0 | 0 | 0 | 24 |
-| general-english-a1 | 181 | 34 | 0 | 0 | 0 | 0 | 174 |
-| general-english-a2 | 93 | 79 | 0 | 0 | 0 | 3 | 54 |
+| general-english-a0 | 32 | 32 | 0 | 0 | 0 | 0 | 0 |
+| general-english-a0-a1-inspired | 8 | 8 | 0 | 0 | 0 | 0 | 0 |
+| general-english-a1 | 181 | 181 | 0 | 0 | 0 | 0 | 0 |
+| general-english-a2 | 93 | 90 | 0 | 0 | 0 | 3 | 0 |
 | general-english-a2-curriculum | 141 | 132 | 5 | 0 | 0 | 4 | 5 |
 | general-english-b1 | 120 | 120 | 0 | 0 | 0 | 0 | 0 |
 | general-english-b2 | 121 | 121 | 0 | 0 | 0 | 0 | 0 |
 | general-english-c1 | 94 | 87 | 0 | 0 | 0 | 7 | 0 |
 | general-english-c2 | 65 | 58 | 0 | 0 | 0 | 7 | 0 |
-| general-french-a1 | 142 | 135 | 0 | 0 | 0 | 0 | 7 |
-| general-french-a2 | 65 | 0 | 5 | 0 | 0 | 0 | 65 |
-| general-french-b1 | 65 | 1 | 0 | 0 | 0 | 0 | 66 |
-| general-french-b2 | 65 | 1 | 0 | 1 | 0 | 0 | 65 |
+| general-french-a1 | 142 | 142 | 0 | 0 | 0 | 0 | 0 |
+| general-french-a2 | 65 | 60 | 5 | 0 | 0 | 0 | 5 |
+| general-french-b1 | 65 | 65 | 0 | 0 | 0 | 0 | 0 |
+| general-french-b2 | 65 | 64 | 0 | 1 | 0 | 0 | 1 |
 | general-french-c1 | 65 | 65 | 0 | 0 | 0 | 0 | 0 |
 | general-french-c2 | 65 | 65 | 0 | 0 | 0 | 0 | 0 |
 | general-german-a1 | 65 | 8 | 0 | 0 | 57 | 0 | 0 |
@@ -91,12 +91,12 @@ The courses where fewest decks are clean:
 
 | course | clean of | decks |
 |---|---|---|
-| general-french-a2 | 0 | 65 |
 | science-en | 0 | 62 |
-| general-english-a0 | 0 | 32 |
-| general-english-a0-a1-inspired | 0 | 8 |
 | english-b2 | 0 | 1 |
 | english-c1 | 0 | 1 |
+| introductory | 0 | 1 |
+| general-german-a1 | 8 | 65 |
+| general-spanish-a1 | 8 | 65 |
 
 The pattern is not random: the courses whose decks were produced by the newest builders
 (French C1 and C2, English B1 and B2, Greek, Italian, Russian A2 to C2) are clean, and the
@@ -125,42 +125,6 @@ cannot disagree with itself, and a deck whose links were attached afterwards can
 
 - en-exam-c1-c1-reading-gapped-text-and-complex-paragraph-cohesion.json: https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/c1/topics/advanced-discourse-connectors-and-subordinators.html
 - en-exam-c1-c1-speaking-2-minute-structured-monologue.json: https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/c1/topics/advanced-discourse-connectors-and-subordinators.html
-
-### general-english-a0 — slide-mismatch
-
-- a-man-of-100-faces.json: links cite question-words, no slide teaches it
-- all-sorts-of-diets.json: links cite id-like, no slide teaches it
-- all-sorts-of-diets.json: links cite countable-uncountable, no slide teaches it
-- difficulties-of-house-move.json: links cite can-cant, no slide teaches it
-- difficulties-of-house-move.json: links cite present-simple, no slide teaches it
-- furnish-it.json: links cite prepositions-place, no slide teaches it
-
-### general-english-a0-a1-inspired — slide-mismatch
-
-- inspired-01-first-contact.json: links cite pronouns, no slide teaches it
-- inspired-01-first-contact.json: links cite question-words, no slide teaches it
-- inspired-01-first-contact.json: links cite articles, no slide teaches it
-- inspired-02-everyday-spaces.json: links cite demonstratives, no slide teaches it
-- inspired-02-everyday-spaces.json: links cite articles, no slide teaches it
-- inspired-02-everyday-spaces.json: links cite imperatives, no slide teaches it
-
-### general-english-a1 — slide-mismatch
-
-- a-room-for-two.json: links cite prepositions-place, no slide teaches it
-- air-or-water.json: links cite adjectives, no slide teaches it
-- amazing-water.json: links cite comparative-adjectives, no slide teaches it
-- are-you-ok.json: links cite adjectives, no slide teaches it
-- at-a-shop.json: links cite demonstratives, no slide teaches it
-- best-present-ever.json: links cite superlative-adjectives, no slide teaches it
-
-### general-english-a2 — slide-mismatch
-
-- ge-a2-final-exam-prep.json: no grammar-focus element in any slide
-- ge-a2-final-exam-prep.json: links cite defining-relative-clauses, no slide teaches it
-- ge-a2-final-exam-prep.json: links cite second-conditional, no slide teaches it
-- ge-a2-final-exam-prep.json: links cite present-perfect-vs-past-simple, no slide teaches it
-- ge-a2-final-exam-prep.json: links cite first-conditional, no slide teaches it
-- ge-a2-final-exam.json: no grammar-focus element in any slide
 
 ### general-english-a2 — stub-page
 
@@ -209,15 +173,6 @@ cannot disagree with itself, and a deck whose links were attached afterwards can
 - en-c2-revision-and-quality-control.json: https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/c2/topics/near-native-information-packaging-and-focal-adjustments.html
 - en-c2-the-synthesis-essay.json: https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/c2/topics/near-native-information-packaging-and-focal-adjustments.html
 
-### general-french-a1 — slide-mismatch
-
-- fr-a1-bonjour-premier-contact.json: links cite verbe-sappeler-present, no slide teaches it
-- fr-a1-decrire-la-famille-age-metiers.json: links cite avoir, no slide teaches it
-- fr-a1-decrire-le-logement-confort-prix.json: links cite adjectifs-position, no slide teaches it
-- fr-a1-hier-passe-recent.json: links cite indicateurs-de-temps-passes-hier-hier-soir-la-semaine-derniere, no slide teaches it
-- fr-a1-l-heure-l-horloge.json: links cite a-quelle-heure-est, no slide teaches it
-- fr-a1-les-nombres-de-0-a-20.json: links cite pluriel-des-noms, no slide teaches it
-
 ### general-french-a2 — no-links
 
 - fr-a2-comprendre-et-expliquer-une-consigne.json: deck cites no manual page
@@ -228,21 +183,11 @@ cannot disagree with itself, and a deck whose links were attached afterwards can
 
 ### general-french-a2 — slide-mismatch
 
-- fr-a2-adjectifs-et-pronoms-indefinis-tout-chaque-plusieurs-certains.json: links cite emploi-de-chaque-singulier-vs-tous-les-pluriel, no slide teaches it
-- fr-a2-adverbes-de-frequence-et-de-maniere-en-ment.json: links cite place-des-adverbes-par-rapport-au-verbe, no slide teaches it
-- fr-a2-articles-contractes-et-prepositions-de-pays-villes.json: links cite provenance-venir-de-du-de-la-des, no slide teaches it
-- fr-a2-articles-partitifs-et-expressions-de-quantite.json: links cite omission-du-partitif-a-la-forme-negative-pas-de, no slide teaches it
-- fr-a2-bien-etre-mental-et-gestion-du-stress.json: links cite adverbes-dintensite-trop-tellement-extremement, no slide teaches it
-- fr-a2-chercher-un-logement-et-negocier-le-loyer.json: links cite questions-formelles-inversees, no slide teaches it
-
-### general-french-b1 — slide-mismatch
-
-- fr-b1-alimentation-et-sante.json: links cite pronom-en-de-quantite-et-de-provenance-environnementale, no slide teaches it
-- fr-b1-analyser-un-article-de-presse-et-deceler-le-parti-pris.json: links cite vocabulaire-de-la-nuance-et-de-la-subjectivite, no slide teaches it
-- fr-b1-artisanat-d-art-et-savoir-faire-traditionnel.json: links cite subjonctif-pour-la-preservation-des-traditions, no slide teaches it
-- fr-b1-cinema-series-et-critiques-culturelles.json: links cite adverbes-dopinion-et-de-jugement, no slide teaches it
-- fr-b1-commerce-equitable-et-consommation-ethique.json: links cite slogan-et-persuasion, no slide teaches it
-- fr-b1-conflits-au-travail-et-negociation.json: links cite structures-de-concession-je-comprends-votre-point-de-vue-toutefois, no slide teaches it
+- fr-a2-comprendre-et-expliquer-une-consigne.json: no grammar-focus element in any slide
+- fr-a2-etudier-a-l-etranger.json: no grammar-focus element in any slide
+- fr-a2-le-systeme-scolaire-et-les-diplomes.json: no grammar-focus element in any slide
+- fr-a2-parler-de-ses-etudes.json: no grammar-focus element in any slide
+- fr-a2-s-inscrire-a-une-formation.json: no grammar-focus element in any slide
 
 ### general-french-b2 — registry-miss
 
@@ -250,12 +195,7 @@ cannot disagree with itself, and a deck whose links were attached afterwards can
 
 ### general-french-b2 — slide-mismatch
 
-- fr-b2-apprentissage-tout-au-long-de-la-vie-et-reconversion.json: links cite expressions-de-transition-de-carriere, no slide teaches it
-- fr-b2-architecture-bioclimatique-et-ecoquartiers.json: links cite conditionnel-de-conception-architecturale, no slide teaches it
-- fr-b2-archives-et-sources-historiques.json: links cite exprimer-les-chaines-de-cause-a-effet-economiques, no slide teaches it
-- fr-b2-argot-verlan-et-francais-parle-des-jeunes.json: links cite passage-du-registre-familier-au-registre-soutenu, no slide teaches it
-- fr-b2-bioethique-clonage-et-edition-genomique.json: links cite formes-verbales-passives-et-pronominales-de-responsabilite, no slide teaches it
-- fr-b2-campagnes-et-communication-politique.json: links cite adverbes-et-prepositions-de-modalisation-apparemment-en-principe-a-premiere-vue, no slide teaches it
+- fr-b2-la-jeunesse-face-a-l-engagement-politique-et-climatique.json: links cite rhetorical-devices-in-youth-advocacy, no slide teaches it
 
 ### general-french-b2 — url-missing
 

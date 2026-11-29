@@ -212,6 +212,13 @@ afterwards. French B2 cites `rhetorical-devices-in-youth-advocacy`, which does n
 English C1/C2 and the A2 curriculum rest on 25 stub pages, `do-vs-make` and
 `advanced-discourse-connectors-and-subordinators` among them.
 
+`scripts/fix-manual-links.py` repairs the disagreement additively: a link without a slide gets the
+`grammar-focus` element the generator would have written, a slide without a link gets the link resolved to the
+page that exists, and nothing is deleted. One run repaired 300 decks and took slide-mismatch from 572 to 75,
+with 0 deletions in `lessons/` -- the fix adds, it never reformats. The 75 that remain are 74 decks with
+neither a link nor a grammar-focus element (nothing to infer from) and one real gap: French B2 cites
+`rhetorical-devices-in-youth-advocacy`, which does not exist in the manual.
+
 ## Lesson generation
 `/tmp/cosy_build.py` holds the shared `Spec` class: it writes the ten-slide deck from a per-lesson
 dict (`cando`, `chunks`, `reading`, `listen`, `pron`, `adapt`, `practice`, `rule`, `prior`, `next`,
