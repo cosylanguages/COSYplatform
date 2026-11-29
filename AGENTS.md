@@ -523,8 +523,23 @@ reading text by adding one JSON entry and rebuilding - no builder change. The En
 shared module is byte-identical, which is the check that the extraction changed nothing. `tests/authored-context.test.js`
 now walks the whole directory: it maps each course id to its curriculum and deck folder, and checks that every entry
 belongs to a lesson, carries a title, a text of real length and one question with two options, that the built deck
-carries both, and that each builder imports the module. Two of the five languages have no authored texts yet; the
-mechanism is there for them.
+carries both, and that each builder imports the module. The JavaScript slug in that test transliterates Cyrillic and
+Greek like the Python one, and a parity test runs the Python slug over every lesson title of every course with
+authored texts, because a silent disagreement between the two would attach a text to the wrong lesson.
+
+**Rebuild reproducibility, measured before adding the first Russian texts**: `--write` on Russian A2 and English B2
+leaves every deck byte-identical, so those two courses can be regenerated safely. Italian B1 and Greek A2 do not:
+`--write` changed all 65 decks of each. For Italian the change is a loss, not a gain - the published decks carry
+authored guidance (`In coppia, tre minuti: ripeti l'obiettivo con parole tue`, `Formula / regola: Prepara tre
+risposte...`) while the current manual pages now return section headings (`IMPERATIVO DI CORTESIA NELLE DOMANDE ·
+CONDIZIONALE NELLE RISPOSTE · mi descriva, sarei`), so the builder can no longer reproduce what is published. Never
+rebuild Italian B1 or Greek A2 without reading the diff first; the decks are ahead of their builder.
+
+Russian A2 now carries five authored texts, the first outside English:
+`data/authored-context/general-ru-a2.json` holds a childhood memory, a flat hunt, a faulty kettle, a lost suitcase and
+a Monday email, one per situational lesson of the A2 curriculum, each with a Russian comprehension question. The
+rebuild changed exactly those five decks and nothing else. They are written by a non-native hand and belong in the
+same native review as the English texts.
 
 `Working life, and the room where it is decided` (t13, "survive a difficult meeting") is unit 9 and closes block 1.
 It was `Corporate Strategy, Management & Negotiations`, two lessons and both form-titled; Flexible Workplace and Soft
