@@ -7,8 +7,8 @@ name to a file, reads the page, and compares it with the grammar the slides teac
 | defect | decks |
 |---|---|
 | no-links | 74 |
-| registry-miss | 1 |
-| url-missing | 4 |
+| registry-miss | 0 |
+| url-missing | 0 |
 | url-wrong-topic | 0 |
 | thin-page | 222 |
 | stub-page | 25 |
@@ -40,7 +40,7 @@ name to a file, reads the page, and compares it with the grammar the slides teac
 | general-french-a1 | 142 | 142 | 0 | 0 | 0 | 0 | 0 |
 | general-french-a2 | 65 | 60 | 5 | 0 | 0 | 0 | 5 |
 | general-french-b1 | 65 | 65 | 0 | 0 | 0 | 0 | 0 |
-| general-french-b2 | 65 | 64 | 0 | 1 | 0 | 0 | 1 |
+| general-french-b2 | 65 | 64 | 0 | 0 | 0 | 0 | 1 |
 | general-french-c1 | 65 | 65 | 0 | 0 | 0 | 0 | 0 |
 | general-french-c2 | 65 | 65 | 0 | 0 | 0 | 0 | 0 |
 | general-german-a1 | 65 | 8 | 0 | 0 | 57 | 0 | 0 |
@@ -56,7 +56,7 @@ name to a file, reads the page, and compares it with the grammar the slides teac
 | general-russian-b2 | 65 | 65 | 0 | 0 | 0 | 0 | 0 |
 | general-russian-c1 | 65 | 65 | 0 | 0 | 0 | 0 | 0 |
 | general-russian-c2 | 65 | 65 | 0 | 0 | 0 | 0 | 0 |
-| general-spanish-a1 | 65 | 8 | 0 | 3 | 54 | 0 | 0 |
+| general-spanish-a1 | 65 | 11 | 0 | 0 | 54 | 0 | 0 |
 | introductory | 1 | 0 | 1 | 0 | 0 | 0 | 1 |
 | professional-english-b1 | 32 | 32 | 0 | 0 | 0 | 0 | 0 |
 | professional-english-b2 | 32 | 32 | 0 | 0 | 0 | 0 | 0 |
@@ -96,7 +96,7 @@ The courses where fewest decks are clean:
 | english-c1 | 0 | 1 |
 | introductory | 0 | 1 |
 | general-german-a1 | 8 | 65 |
-| general-spanish-a1 | 8 | 65 |
+| general-spanish-a1 | 11 | 65 |
 
 The pattern is not random: the courses whose decks were produced by the newest builders
 (French C1 and C2, English B1 and B2, Greek, Italian, Russian A2 to C2) are clean, and the
@@ -189,17 +189,9 @@ cannot disagree with itself, and a deck whose links were attached afterwards can
 - fr-a2-parler-de-ses-etudes.json: no grammar-focus element in any slide
 - fr-a2-s-inscrire-a-une-formation.json: no grammar-focus element in any slide
 
-### general-french-b2 — registry-miss
-
-- fr-b2-la-jeunesse-face-a-l-engagement-politique-et-climatique.json: rhetorical-devices-in-youth-advocacy
-
 ### general-french-b2 — slide-mismatch
 
-- fr-b2-la-jeunesse-face-a-l-engagement-politique-et-climatique.json: links cite rhetorical-devices-in-youth-advocacy, no slide teaches it
-
-### general-french-b2 — url-missing
-
-- fr-b2-la-jeunesse-face-a-l-engagement-politique-et-climatique.json: https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/b2/topics/rhetorical-devices-in-youth-advocacy.html
+- fr-b2-la-jeunesse-face-a-l-engagement-politique-et-climatique.json: links cite procedes-rhetoriques-du-plaidoyer-de-jeunesse, no slide teaches it
 
 ### general-german-a1 — thin-page
 
@@ -248,12 +240,6 @@ cannot disagree with itself, and a deck whose links were attached afterwards can
 - es-a1-cambios-y-devoluciones.json: https://cosylanguages.github.io/COSYmanuals/manuals/es/grammar/a1/topics/es-presente-reg.html (940 chars)
 - es-a1-cocinar-en-casa.json: https://cosylanguages.github.io/COSYmanuals/manuals/es/grammar/a1/topics/imperativo.html (1185 chars)
 - es-a1-como-te-llamas.json: https://cosylanguages.github.io/COSYmanuals/manuals/es/grammar/a1/topics/verbos-reflexivos.html (1300 chars)
-
-### general-spanish-a1 — url-missing
-
-- es-a1-la-enfermedad.json: https://cosylanguages.github.io/COSYmanuals/manuals/es/grammar/a1/topics/pretérito-perfecto.html
-- es-a1-la-solicitud-de-empleo.json: https://cosylanguages.github.io/COSYmanuals/manuals/es/grammar/a1/topics/pretérito-perfecto.html
-- es-a1-preterito-perfecto.json: https://cosylanguages.github.io/COSYmanuals/manuals/es/grammar/a1/topics/pretérito-perfecto.html
 
 ### introductory — no-links
 
