@@ -190,6 +190,28 @@ manufacture variety the curriculum has not produced - a curriculum fact, not a p
 Domains are a keyword list; "Gerundio presente e passato" matched the past domain until manner was
 tested first.
 
+The other half of the brief had no instrument until `scripts/audit-manual-links.py`
+(`npm run audit:manual-links`, needs the COSYmanuals checkout). It resolves every deck's `links.grammar[]`
+to a file, reads the page, and compares it with the `grammar-focus` elements in the slides. Seven defects:
+`no-links`, `registry-miss`, `url-missing`, `url-wrong-topic`, `thin-page` (under 1500 characters of visible
+text), `stub-page`, `slide-mismatch`. First run over 3 119 decks in 66 courses: 74 no-links, 1 registry-miss,
+4 url-missing, 222 thin, 25 stub, 572 slide-mismatch. Report: `docs/MANUAL_LINKS.md`.
+
+Three false alarms had to be removed before the numbers meant anything, and each one is a lesson about this
+codebase rather than about the script: the published host is `COSYManuals` with a capital M, so a
+case-sensitive marker reported 2 589 missing files that all existed; some decks carry `links` as a list and
+one lesson file (`lessons/science-en/manifest.json`) is a manifest, not a deck; and a topic id may be
+`en-a2-zero-conditional`, `en-b1-zero-conditional` or bare `zero-conditional` while naming the same page, so
+comparison is always on the bare slug. After the three fixes the registry-miss count fell from 541 to 1.
+
+The remaining 572 slide mismatches are real and concentrated: every general French A2 deck (0 of 65 clean),
+every English A0 deck, 308 English and 203 French decks in total. A deck is clean when links, slides and pages
+agree; the decks built by the newest generators (French C1/C2, English B1/B2, Greek, Italian, Russian A2-C2)
+are clean because one source writes both the link and the slide, and the older decks attached their links
+afterwards. French B2 cites `rhetorical-devices-in-youth-advocacy`, which does not exist in the manual.
+English C1/C2 and the A2 curriculum rest on 25 stub pages, `do-vs-make` and
+`advanced-discourse-connectors-and-subordinators` among them.
+
 ## Lesson generation
 `/tmp/cosy_build.py` holds the shared `Spec` class: it writes the ten-slide deck from a per-lesson
 dict (`cando`, `chunks`, `reading`, `listen`, `pron`, `adapt`, `practice`, `rule`, `prior`, `next`,
