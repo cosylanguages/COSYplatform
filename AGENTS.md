@@ -333,8 +333,13 @@ three in the legacy bucket (Second Career, Jobs That Are Hard to Explain, Jump O
 in the AI-ethics unit (Does Life Coaching Work, Does Everybody Have a Calling). Nothing was written and nothing
 was deleted: the 121 lessons only changed unit, the units after 5 shifted up by one, the legacy bucket went
 40 to 37 and the AI unit 6 to 4, and 62 decks had their `unit` string rewritten. `Flexible Workplace` stays in
-the bucket because it is about work organisation, not about applying. The interview lesson the macro-function
-names does not exist yet; it is the next thing to author. B2 is still 7/13 slots because t13 was already
+the bucket because it is about work organisation, not about applying. A sixth lesson, `The Interview: Talking
+About Yourself` (EN-GEN-B2-D102), is the only authored one: register and hedging, ten interview words, built by
+`build_en_b2_decks.py --level b2 --write` from `formal-vs-informal-register` and
+`hedging-and-diplomatic-stance`. Six lessons is the A1 shape, used here because the frame's skills moment is a
+lesson of its own. Rebuilding B2 afterwards changed 63 decks, and every one of those edits was a consequence of
+the recut - the positional code on slide 1 (`EN-B2-061`) and the "next lesson" pointer - so the builder is still
+idempotent on content. B2 is still 7/13 slots because t13 was already
 claimed by unit 8, so this change buys coherence, not coverage - which is the point of a recut and the reason
 the slot count is the wrong instrument for judging one.
 
