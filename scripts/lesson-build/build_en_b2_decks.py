@@ -299,7 +299,7 @@ def build_deck(lesson, unit, next_title, code, unit_vocab=None, cfg=None):
                       + '; vocabulary cards, audio extracts, reading handout.'),
         'assessment': f'Check accurate use of {page["title"].lower()} and clear delivery in the spoken task.',
         'homework': hw,
-        'recycling': {'prior': recycled, 'next': f'The next lesson deals with {next_title.lower()}.'},
+        'recycling': {'prior': recycled, 'next': f'Next lesson: {next_title}.'},
         'differentiation': {
             'individual': 'One handout: five sentences on the topic of the lesson.',
             'group': 'One pair or small-group task using the structure.',
