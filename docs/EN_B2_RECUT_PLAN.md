@@ -1,117 +1,105 @@
 # English B2 recut plan
 
-`general-en-b2` has 122 lessons in 12 units. Three of those units now have a situation - careers, society,
-media - and the rest are a grammar unit, a bucket, and five themed units too small to carry the five-moment
-frame. This is the measured inventory and the proposed shape. Nothing here is applied except where the
-"applied" column says so.
+`general-en-b2` has 122 lessons in 13 units. This is the measured inventory and the proposed shape.
+Where a row says **built**, the change is applied; everything else is a proposal.
 
 ## Where the course stands
 
-| unit | title | theme | lessons | |
+| unit | title | theme | lessons | what is actually in it |
 |---|---|---|---|---|
-| 1 | Executive Communication & Advanced Debate | t22 | 29 | a grammar syllabus |
+| 1 | Executive Communication & Advanced Debate | t22 | 29 | forms, situational can-dos |
 | 2 | Reporting what others say | t22 | 5 | **built** |
-| 3 | Talking about the future: predictions, plans and progress | - | 6 | retitled from *Geopolitics, Global Economy & News Analysis* |
-| 4 | Environmental Policy, Sustainability & Energy Transition | t19 | 13 | a block of its own |
-| 5 | Advanced Technology, AI Ethics & Cybersecurity Governance | t15 | 4 |  |
+| 3 | Talking about the future: predictions, plans and progress | - | 6 | forms, no theme |
+| 4 | What might have been: conditionals, wishes and deduction | - | 13 | forms, no theme |
+| 5 | Advanced Technology, AI Ethics & Cybersecurity Governance | t15 | 4 | 2 forms, 2 situations |
 | 6 | Applying, changing and leaving a job | t13 | 6 | **built** |
-| 7 | Legal Frameworks, Human Rights & Civil Jurisprudence | t17 | 4 |  |
-| 8 | Arts, Cultural Heritage & Aesthetic Critique | t16 | 2 |  |
-| 9 | Corporate Strategy, Management & Negotiations | t13 | 2 |  |
+| 7 | Legal Frameworks, Human Rights & Civil Jurisprudence | t17 | 4 | 3 forms, 1 situation |
+| 8 | Arts, Cultural Heritage & Aesthetic Critique | t16 | 2 | 2 forms |
+| 9 | Corporate Strategy, Management & Negotiations | t13 | 2 | 2 forms |
 | 10 | What a fair society owes its people | t17 | 5 | **built** |
 | 11 | Judging what I read online | t15 | 5 | **built** |
-| 12 | Academic Research, Ethics & B2 Course Consolidation | t20 | 2 |  |
+| 12 | Academic Research, Ethics & B2 Course Consolidation | t20 | 2 | 1 form, 1 review |
 | 13 | Additional Legacy Topics & Draft Lessons | t22 | 39 | a bucket |
 
-**68 of the 122 lessons sit in unit 1 and unit 13.** That is the whole problem in one number: the course has a
-grammar syllabus at the front, a bucket at the back, and 53 lessons in between that are already organised.
+## Measured reality: 58 situational, 63 form-framed, 1 review
 
-## What is in the two catch-alls
+I wrote this plan twice. The first version said seven of twelve block-1 units needed no authoring. That was wrong,
+and the check that proved it was reading the lessons rather than the titles:
 
-Unit 1 is a form inventory. It is not a bad one - every lesson has a task-shaped can-do - but the lessons are
-grouped by grammar family, not by situation:
+- **Unit 4 claimed `t19` and the environment.** Not one of its thirteen lessons is about the environment: they are
+  alternatives to *if*, participle clauses, past perfect, past intentions, modals of deduction, *would rather*,
+  third and mixed conditionals, *wish / if only*, relative clauses and present participles. It is now *What might
+  have been: conditionals, wishes and deduction*, with no theme, and B2 reports **6 of 13 slots** because it never
+  had an environment unit. That is a lower number and a truer one.
+- **Units 5, 7, 8, 9 and 12 carry themes because of their can-dos, not their content.** *Arts, Cultural Heritage
+  & Aesthetic Critique* is two lessons on gradable adjectives and adjective order. *Corporate Strategy* is
+  dependent prepositions and discourse markers. The can-dos are situational sentences attached to form lessons.
 
-| family | lessons |
-|---|---|
-| reporting and attribution | Distancing Passives, Passive Voice, Impersonal Passive, Complex Subject, Reporting with Passives, Reported Speech, Communication Techniques, Reporting Structures & Passive Spin Control |
-| hedging and stance | Mandative Subjunctive & Hedging, Various Degrees of Likelihood, Supposed to / Meant to |
-| hypotheticals | Should Have + V3, First & Second Conditionals with Conjunctions, All Conditionals, As If / As Though |
-| contrast, concession, purpose, cause | Clauses of Contrast, Concession, Purpose, Reason and Result; Not either / neither / nor / both |
-| emphasis and rhetoric | Fronting, Subjunctive Mood, Rhetorical Questioning & Metaphor, Perfect Participle Clause, Participle Clauses |
-| describing and comparing | We Are Different, Comparatives with Modifiers, Adjectives and Adverbs, Quantifiers and Determiners |
-| word formation and agreement | Suffixes, Prefixes, Gerund and Perfect Gerund, Subject-Predicate Agreement |
+So the real division of the 122 lessons is:
 
-The bucket is the opposite: situations with task can-dos and no unit to live in.
+| | lessons | where |
+|---|---|---|
+| situational | 58 | units 6, 10, 11 and the bucket (39) |
+| form-framed | 63 | units 1, 2, 3, 4, 5, 7, 8, 9, 12 |
+| review | 1 | the B2 master review |
 
-| cluster | lessons |
-|---|---|
-| food | Food Cult, Gastrodiplomacy, Food Blogging, The Most Popular Diets |
-| travel | Extreme Tourism, Travel and Volunteer, VR Changes Travelling, Space Tourism |
-| culture and performance | We've Got Talent, Nature of Genius, Talented or Insane, Creative Vs Rational, Esports |
-| science and the mind | False Memories, Lucid Dreams, Superhumans, Phobias and How to Fight Them, Conspiracy Theories |
-| work and study | Flexible Workplace, Crisis of Meaning, Soft Skills or Hard Skills, Productive Routine, Hyperpolyglot |
-| education | Unique Education Systems, Parenting Education |
-| wellbeing | Emotional First Aid |
-| money | Going Cashless |
-| language and communication | Nonverbal Communication, Public Speaking, Let's Tell a Story, GE B2 Narrative Tenses, Be/Get Used to/Would, Causatives, Complex Verb Patterns, Gerund Forms, Gerund vs Infinitive, Phrasal Verbs B2 Lesson 1, Inversion, Fronting & Cleft Sentences |
+**A situational B2 of 122 lessons needs those 63 lessons framed or replaced.** Reframing a form lesson is
+authoring - a new reading, listening and practice context - not a title change. This is the size of the job, and
+it is much larger than the first version of this document implied.
 
-## The proposed shape
+## The decision this forces
 
-A B2 course of 122 lessons is two blocks. At five lessons a unit that is **24 units of 5 plus 2 spare**, which
-is the same shape A1 already has (142 lessons, 23 units). The proposal is not to move 73 lessons in one go: it is
-to declare the 24-unit target, then build block 1 one unit at a time from the material that already exists.
+Two shapes are available, and they cost very different amounts:
 
-Block 1 - twelve units, 60 lessons:
+**A. A grammar strand plus situational units.** Keep three grammar units as a declared strand (*Talking about the
+future*, *What might have been*, and a reporting unit), and move the other ~35 form lessons into situations as
+they are rebuilt. The table of contents then reads: a grammar workshop, then situations. Cheap, honest, and it
+keeps material that is genuinely useful at B2.
+
+**B. Dissolve every form unit.** Every unit is a situation; forms appear inside them as the grammar moment. This is
+the model the platform's unit frame describes and the model A1 follows. It needs the 63 lessons framed, which is
+several sessions of authoring per unit.
+
+The recommendation is **A now, B as the target**: declare the grammar strand, build the situational units from the
+58 lessons that already have a situation, and reframe the form lessons one unit at a time. A learner who opens the
+course then sees a grammar workshop they can skip and twelve situations they cannot, instead of a grammar
+syllabus pretending to be a course.
+
+## Block 1, revised
 
 | # | unit | theme | macro-function | sources | authoring |
 |---|---|---|---|---|---|
-| 1 | Executive communication and debate | t22 | adapt my register | Mandative Subjunctive & Hedging, Rhetorical Questioning & Metaphor, Inversion, Fronting & Cleft | 0 |
-| 2 | Reporting what others say | t22 | report a claim and name its source | **applied** | 0 |
-| 3 | Judging what I read online | t15 | judge what I read online | **applied** | 0 |
-| 4 | How they manipulate us | t15 | spot a persuasion technique | Communication Techniques, Reporting Structures & Passive Spin Control, Conspiracy Theories, Connected but Alone | 1 |
-| 5 | Applying, changing and leaving a job | t13 | apply and be interviewed | **applied** | 0 |
+| 1 | Executive communication and debate | t22 | adapt my register | unit 1: Mandative Subjunctive & Hedging, Rhetorical Questioning & Metaphor, Reporting Structures & Passive Spin Control, Inversion, Fronting | 0 |
+| 2 | Reporting what others say | t22 | report a claim and name its source | **built** | 0 |
+| 3 | Judging what I read online | t15 | judge what I read online | **built** | 0 |
+| 4 | How they manipulate us | t15 | spot a persuasion technique | Communication Techniques, Conspiracy Theories, Connected but Alone | 2 |
+| 5 | Applying, changing and leaving a job | t13 | apply and be interviewed | **built** | 0 |
 | 6 | Working life and its discontents | t13 | negotiate how I work | Flexible Workplace, Crisis of Meaning, Soft Skills or Hard Skills, Productive Routine | 1 |
-| 7 | Learning, school and family | t12 | compare how people learn | Unique Education Systems, Parenting Education, Hyperpolyglot, Gerund vs Infinitive | 1 |
-| 8 | What a fair society owes its people | t17 | understand a rule and contest it | **applied** | 0 |
+| 7 | Learning, school and family | t12 | compare how people learn | Unique Education Systems, Parenting Education, Hyperpolyglot | 2 |
+| 8 | What a fair society owes its people | t17 | understand a rule and contest it | **built** | 0 |
 | 9 | Rights, law and the courts | t17 | claim a right | Modality for Permission, Wh-ever Relative Words, Modal Verbs of Obligation, How They Manipulate Us | 1 |
 | 10 | Culture, performance and the critic | t16 | review and recommend | We've Got Talent, Nature of Genius, Talented or Insane, Creative Vs Rational, Esports | 0 |
 | 11 | Science and the mind | t20 | explain how something works | False Memories, Lucid Dreams, Superhumans, Phobias and How to Fight Them | 1 |
-| 12 | Environment and the green choice | t19 | argue for a greener choice | the first five lessons of unit 3 | 0 |
+| 12 | Environment and the green choice | t19 | argue for a greener choice | nothing - the unit that claimed this theme taught conditionals | 5 |
 
-Block 2 - the same method on the remaining material: food (4), travel (4), money (Going Cashless), wellbeing
-(Emotional First Aid), and the communication cluster (Nonverbal Communication, Public Speaking, Let's Tell a
-Story, Narrative Tenses, Be/Get Used to/Would, Causatives, Complex Verb Patterns, Gerund Forms, Phrasal Verbs),
-plus the environment block's second half.
-
-## What this costs
-
-- **Seven of the twelve block-1 units need no authoring at all** - units 1, 2, 3, 5, 8, 10 and 12, which is 35
-  of the 60 lessons. The lessons exist and only need moving.
-- **Five lessons need authoring**, one each for units 4, 6, 7, 9 and 11, because the frame wants an input lesson
-  that the cluster does not contain.
-- **Unit 4 and unit 13 of the current course dissolve**: unit 4 (13 lessons) splits into two block-1 units
-  (5 + 8, and the eight need one authored lesson to close), unit 13 empties as its clusters are placed.
-- **Unit 3, *Talking about the future*, stays as it is**: six lessons on future forms with no situation, which is
-  honest for a grammar block and does not pretend to a theme. A B2 grammar reference strand is a design decision
-  this plan does not take.
+**Nine authored lessons** for block 1, not five, and the environment unit needs all five of its own.
 
 ## The order to do it in
 
-1. ~~Unit 2 of block 1 (*Reporting what others say*)~~ - **done**: five lessons out of unit 1, no authoring, and
-   unit 1 went 34 to 29.
-2. Unit 12 of block 1 (*Environment and the green choice*) - the first five lessons of the 13-lesson unit 4,
-   which is twice the frame's size.
-3. Unit 10 (*Culture, performance and the critic*) - five bucket lessons, no authoring.
-4. Units 4, 6, 9, 11 - each needs one authored lesson, so they come after the free ones.
-5. Unit 7 and the block-2 clusters.
+1. ~~Reporting~~ - **done**, five lessons out of unit 1.
+2. ~~Retitle the environment unit~~ - **done**, and it cost a slot rather than gaining one.
+3. **Culture, performance and the critic** - five bucket lessons, no authoring, and it is the last free unit.
+4. **Executive communication and debate** - five lessons out of unit 1, no authoring.
+5. **Environment** - the first unit that needs five authored lessons; it is also the clearest thing to write,
+   because the situation is unambiguous.
+6. Units 4, 6, 7, 9, 11 - one or two authored lessons each.
 
-Each step is the same mechanical shape as the three units already built: move lessons, rename the unit, set the
-theme and macro-function in `scripts/data/unit-metadata.json`, rebuild with
-`COSY_MANUALS=... build_en_b2_decks.py --level b2 --write`, regenerate `docs/UNIT_SIZE.md` and
-`docs/B2_SLOT_ALIGNMENT.md`, and run `npm run validate`.
+Each step is the same mechanical shape: move lessons, rename the unit, set theme and macro-function in
+`scripts/data/unit-metadata.json`, rebuild with `COSY_MANUALS=... build_en_b2_decks.py --level b2 --write`,
+regenerate `docs/UNIT_SIZE.md` and `docs/B2_SLOT_ALIGNMENT.md`, run `npm run validate`.
 
 ## What this does not fix
 
-The slot count. B2 covers 7 of the 13 slots and will keep covering 7 while it has no identity, health, travel,
-money or economy unit - those are authoring, not moving. The recut's value is that a learner reading the table of
-contents finds twelve situations instead of a grammar syllabus, a bucket, and a promise.
+The slot count, and it will keep not fixing it: B2 covers 6 of 13 slots, and identity, health, travel, money and
+economy are absent. The recut's value is that the table of contents stops lying - a title that names a situation
+now has lessons about it, and a unit that teaches forms says so.

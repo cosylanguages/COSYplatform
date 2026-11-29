@@ -11,7 +11,7 @@ A cell shows the unit number whose **primary** theme matches the slot; `—` mea
 | 1 | t01 | Identity and personal details | — | 12 | 12 |
 | 2 | t13 | Work and careers | 6, 9 | — | — |
 | 3 | t15 | Media and technology | 5, 11 | 11 | 11 |
-| 4 | t19 | Environment and sustainability | 4 | 8 | 7 |
+| 4 | t19 | Environment and sustainability | — | 8 | 7 |
 | 5 | t08 | Health and body | — | — | — |
 | 6 | t10 | Travel and transport | — | — | — |
 | 7 | t06 | Shopping and money | — | — | — |
@@ -24,10 +24,11 @@ A cell shows the unit number whose **primary** theme matches the slot; `—` mea
 
 ## Findings
 
-### general-en-b2 — 7/13 slots, 7 themed units, 1 unthemed
-- missing slots: t01 (Identity and personal details), t08 (Health and body), t10 (Travel and transport), t06 (Shopping and money), t21 (Values, ethics, beliefs), t18 (Economy and business)
+### general-en-b2 — 6/13 slots, 6 themed units, 2 unthemed
+- missing slots: t01 (Identity and personal details), t19 (Environment and sustainability), t08 (Health and body), t10 (Travel and transport), t06 (Shopping and money), t21 (Values, ethics, beliefs), t18 (Economy and business)
 - duplicate primary themes: t22 in units [1, 2, 13]; t15 in units [5, 11]; t13 in units [6, 9]; t17 in units [7, 10]
 - unthemed unit 3: Talking about the future: predictions, plans and progress (6 lessons)
+- unthemed unit 4: What might have been: conditionals, wishes and deduction (13 lessons)
 
 ### general-fr-b2 — 9/13 slots, 10 themed units, 0 unthemed
 - missing slots: t13 (Work and careers), t08 (Health and body), t10 (Travel and transport), t06 (Shopping and money)

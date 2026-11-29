@@ -390,6 +390,21 @@ Subject, Distancing Passives - so unit 1 went 34 to 29 and the course to 13 unit
 every unit after it, which rewrites the unit string and the positional code of 127 files; that is expected and the
 only content change is the five lessons' own unit field.
 
+The second check was reading unit 4 rather than its title. `Environmental Policy, Sustainability & Energy
+Transition` claimed `t19` and held thirteen lessons on conditionals, participles, past perfect, modals of deduction,
+*wish / if only* and relative clauses - not one about the environment. It is now `What might have been: conditionals,
+wishes and deduction`, unthemed, and **B2 reports 6 of 13 slots** because it never had an environment unit. That is
+a lower number and the truer one; a learner filtering on "Environment and sustainability" was being sent to the
+third conditional.
+
+That reading also corrected the recut plan, which had claimed seven of twelve block-1 units needed no authoring.
+The real division of B2's 122 lessons is **58 situational** (units 6, 10, 11 and the 39-lesson bucket), **63
+form-framed** (units 1, 2, 3, 4, 5, 7, 8, 9, 12) and **1 review**, and units 5, 7, 8, 9, 12 carry themes because of
+their can-dos, not their content - `Arts, Cultural Heritage & Aesthetic Critique` is gradable adjectives and
+adjective order. `docs/EN_B2_RECUT_PLAN.md` now says so, offers the two shapes (a declared grammar strand plus
+situations, or dissolving every form unit), and costs block 1 at **nine authored lessons**, not five, because the
+environment unit needs all five of its own.
+
 B2 is still 7/13 slots because t13 was already
 claimed by unit 8, so this change buys coherence, not coverage - which is the point of a recut and the reason
 the slot count is the wrong instrument for judging one.
