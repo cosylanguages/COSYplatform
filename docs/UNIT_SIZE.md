@@ -31,7 +31,7 @@ merged units, and a theme cannot be assigned to them.
 | course | units | lessons | unit sizes | legacy lessons | units if split to 5 |
 |---|---|---|---|---|---|
 | `general-en-a1` | 23 | 180 | 1x20, 1x16, 1x12, 1x10, 2x9, 4x7, 12x6, 1x4 | 16 | 36 |
-| `general-en-b2` | 22 | 159 | 1x29, 1x25, 1x13, 3x6, 14x5, 2x2 | 25 | 32 |
+| `general-en-b2` | 22 | 160 | 1x29, 1x23, 1x13, 3x6, 15x5, 1x2 | 23 | 32 |
 | `general-fr-a1` | 23 | 142 | 1x10, 1x7, 20x6, 1x5 | 0 | 29 |
 | `general-ru-a1` | 23 | 142 | 1x10, 1x7, 20x6, 1x5 | 0 | 29 |
 | `general-en-a2` | 11 | 141 | 1x46, 1x24, 1x13, 1x12, 1x10, 2x9, 1x7, 1x5, 2x3 | 46 | 29 |

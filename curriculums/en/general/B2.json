@@ -3464,17 +3464,111 @@
     },
     {
       "unit": 9,
-      "title": "Corporate Strategy, Management & Negotiations",
+      "title": "Working life, and the room where it is decided",
       "theme": "t13",
       "secondaryThemes": [
         "t18"
       ],
-      "macroFunction": "negotiate strategy and manage a team",
+      "macroFunction": "survive a difficult meeting",
       "lessons": [
         {
           "lesson": 1,
+          "title": "Flexible Workplace",
+          "slug": "flexible-workplace",
           "type": "gv",
-          "title": "Dependent Prepositions (Noun / Verb + Preposition)",
+          "grammar": [
+            "Future forms"
+          ],
+          "vocabulary": [
+            "flexible",
+            "remote",
+            "hybrid",
+            "office",
+            "productivity",
+            "trust",
+            "boundary",
+            "collaboration",
+            "policy",
+            "wellbeing"
+          ],
+          "practice_types": [
+            "vocabulary",
+            "grammar",
+            "speaking",
+            "listening",
+            "reading",
+            "writing"
+          ],
+          "duration_minutes": 60,
+          "teacher_notes": "code: \"EN-GEN-B2-D094\"\ncando: \"I can design a flexible work policy.\"\nspeaking: \"Pair and group tasks: Design a flexible work policy.\"\nlistening: \"Listen to a discussion about 'Flexible Workplace' and answer four questions.\"\nreading: \"Read an article about 'Flexible Workplace' and find the target vocabulary.\"\nwriting: \"Write a short argument or report about 'Flexible Workplace' using the target grammar.\"",
+          "code": "EN-GEN-B2-D094",
+          "recycled": "Recycles the previous lesson in this module.",
+          "ageAdaptation": {
+            "children": "Use visuals and a guided discussion to practise the language of \"Flexible Workplace\".",
+            "teens": "Use a debate prompt and a short quiz to practise the language of \"Flexible Workplace\".",
+            "adults": "Use a case study and structured debate to practise the language of \"Flexible Workplace\".",
+            "seniors": "Use clear prompts and a slower discussion to practise the language of \"Flexible Workplace\"."
+          },
+          "growingTask": {
+            "selfPortrait": "My two-minute talk: Flexible Workplace. I can use the target grammar and five new words.",
+            "dialogue": "A: What is your view on \"Flexible Workplace\"?\nB: On balance, ... because ..."
+          },
+          "speaking_percent": 60,
+          "grammarIds": [
+            "en-b2-future-forms-expressing-future-time"
+          ]
+        },
+        {
+          "lesson": 2,
+          "title": "Soft Skills or Hard Skills",
+          "slug": "soft-skills-or-hard-skills",
+          "type": "gv",
+          "grammar": [
+            "Comparatives"
+          ],
+          "vocabulary": [
+            "soft skills",
+            "hard skills",
+            "teamwork",
+            "communication",
+            "technical",
+            "employability",
+            "adaptability",
+            "qualification",
+            "demand",
+            "balance"
+          ],
+          "practice_types": [
+            "vocabulary",
+            "grammar",
+            "speaking",
+            "listening",
+            "reading",
+            "writing"
+          ],
+          "duration_minutes": 60,
+          "teacher_notes": "code: \"EN-GEN-B2-D093\"\ncando: \"I can debate which skills matter more.\"\nspeaking: \"Pair and group tasks: Debate which skills matter more.\"\nlistening: \"Listen to a discussion about 'Soft Skills or Hard Skills' and answer four questions.\"\nreading: \"Read an article about 'Soft Skills or Hard Skills' and find the target vocabulary.\"\nwriting: \"Write a short argument or report about 'Soft Skills or Hard Skills' using the target grammar.\"",
+          "code": "EN-GEN-B2-D093",
+          "recycled": "Recycles the previous lesson in this module.",
+          "ageAdaptation": {
+            "children": "Use visuals and a guided discussion to practise the language of \"Soft Skills or Hard Skills\".",
+            "teens": "Use a debate prompt and a short quiz to practise the language of \"Soft Skills or Hard Skills\".",
+            "adults": "Use a case study and structured debate to practise the language of \"Soft Skills or Hard Skills\".",
+            "seniors": "Use clear prompts and a slower discussion to practise the language of \"Soft Skills or Hard Skills\"."
+          },
+          "growingTask": {
+            "selfPortrait": "My two-minute talk: Soft Skills or Hard Skills. I can use the target grammar and five new words.",
+            "dialogue": "A: What is your view on \"Soft Skills or Hard Skills\"?\nB: On balance, ... because ..."
+          },
+          "speaking_percent": 60,
+          "grammarIds": [
+            "en-b1-modifying-comparatives"
+          ]
+        },
+        {
+          "lesson": 3,
+          "type": "gv",
+          "title": "The Strategy Meeting",
           "duration_minutes": 60,
           "grammar": [
             "Dependent prepositions in business English (commitment to, insight into, abstain from, coincide with)",
@@ -3499,17 +3593,18 @@
             "writing"
           ],
           "speaking_percent": 50,
-          "teacher_notes": "code: \"EN-B2-013\"\ncando: \"Can lead corporate strategy meetings, present merger proposals, and negotiate terms using precise prepositional patterns\"",
+          "teacher_notes": "code: \"EN-B2-013\"\ncando: \"I can run a meeting where a proposal has to be decided.\"",
           "recycled": "Standard multi-adjective order (Opinion, Size, Age, Shape, Colour, Origin, Material, Purpose), Descriptive sentence cadence in literary critique, Artifact",
           "grammarIds": [
             "en-b2-dependent-prepositions-noun-preposition",
             "en-b2-formal-vs-informal-register"
-          ]
+          ],
+          "slug": "the-strategy-meeting"
         },
         {
-          "lesson": 2,
+          "lesson": 4,
           "type": "gv",
-          "title": "Advanced Discourse Markers in Negotiations",
+          "title": "The Negotiation That Stalls",
           "duration_minutes": 60,
           "grammar": [
             "Discourse markers for structuring, conceding, and reframing (In light of, Be that as it may, As far as X is concerned)",
@@ -3532,11 +3627,61 @@
             "listening"
           ],
           "speaking_percent": 65,
-          "teacher_notes": "code: \"EN-B2-014\"\ncando: \"Can chair executive boardroom negotiations, manage impasses, and build consensus fluently\"",
+          "teacher_notes": "code: \"EN-B2-014\"\ncando: \"I can chair a negotiation that has stopped moving.\"",
           "recycled": "Dependent prepositions in business English (commitment to, insight into, abstain from, coincide with), Prepositional phrase collocations in boardroom negotiation, Leverage",
           "grammarIds": [
             "en-b2-discourse-markers",
             "en-b2-formal-vs-informal-register"
+          ],
+          "slug": "the-negotiation-that-stalls"
+        },
+        {
+          "lesson": 5,
+          "title": "The Meeting That Decides Nothing",
+          "slug": "the-meeting-that-decides-nothing",
+          "type": "gv",
+          "grammar": [
+            "Future in the past",
+            "Future forms: expressing future time"
+          ],
+          "vocabulary": [
+            "agenda",
+            "minutes",
+            "defer",
+            "decision",
+            "action",
+            "owner",
+            "deadline",
+            "attend",
+            "circulate",
+            "postpone"
+          ],
+          "practice_types": [
+            "vocabulary",
+            "grammar",
+            "speaking",
+            "listening",
+            "reading",
+            "writing"
+          ],
+          "duration_minutes": 60,
+          "teacher_notes": "code: \"EN-GEN-B2-D140\"\ncando: \"I can tell a meeting that decided something from one that only talked.\"\nspeaking: \"Pair task: read three sets of minutes and say which meeting changed anything.\"\nlistening: \"Listen to a meeting that ends without a decision and note every future in the past.\"\nreading: \"Read the minutes and the follow-up email and find the sentence that was never written down.\"\nwriting: \"Write four lines of minutes: what was decided, by whom, by when, and what was deferred.\"",
+          "code": "EN-GEN-B2-D140",
+          "recycled": "Recycles the future forms of the future unit and the vocabulary of work.",
+          "ageAdaptation": {
+            "children": "Use a class meeting and two questions: what was decided, and who was going to do it?",
+            "teens": "Use a group project meeting and the message that followed it.",
+            "adults": "Use real minutes from work and rewrite them as decisions with owners and dates.",
+            "seniors": "Use one page of minutes and take the four lines one at a time."
+          },
+          "growingTask": {
+            "selfPortrait": "My two-minute minute: the last meeting I attended, what it decided, and what it only discussed.",
+            "dialogue": "A: Was it agreed?\nB: It was going to be agreed, but ... ; we will revisit it on ..."
+          },
+          "speaking_percent": 60,
+          "grammarIds": [
+            "en-b2-future-in-the-past",
+            "en-b2-future-forms-expressing-future-time"
           ]
         }
       ],
@@ -6836,100 +6981,6 @@
         },
         {
           "lesson": 10,
-          "title": "Soft Skills or Hard Skills",
-          "slug": "soft-skills-or-hard-skills",
-          "type": "gv",
-          "grammar": [
-            "Comparatives"
-          ],
-          "vocabulary": [
-            "soft skills",
-            "hard skills",
-            "teamwork",
-            "communication",
-            "technical",
-            "employability",
-            "adaptability",
-            "qualification",
-            "demand",
-            "balance"
-          ],
-          "practice_types": [
-            "vocabulary",
-            "grammar",
-            "speaking",
-            "listening",
-            "reading",
-            "writing"
-          ],
-          "duration_minutes": 60,
-          "teacher_notes": "code: \"EN-GEN-B2-D093\"\ncando: \"I can debate which skills matter more.\"\nspeaking: \"Pair and group tasks: Debate which skills matter more.\"\nlistening: \"Listen to a discussion about 'Soft Skills or Hard Skills' and answer four questions.\"\nreading: \"Read an article about 'Soft Skills or Hard Skills' and find the target vocabulary.\"\nwriting: \"Write a short argument or report about 'Soft Skills or Hard Skills' using the target grammar.\"",
-          "code": "EN-GEN-B2-D093",
-          "recycled": "Recycles the previous lesson in this module.",
-          "ageAdaptation": {
-            "children": "Use visuals and a guided discussion to practise the language of \"Soft Skills or Hard Skills\".",
-            "teens": "Use a debate prompt and a short quiz to practise the language of \"Soft Skills or Hard Skills\".",
-            "adults": "Use a case study and structured debate to practise the language of \"Soft Skills or Hard Skills\".",
-            "seniors": "Use clear prompts and a slower discussion to practise the language of \"Soft Skills or Hard Skills\"."
-          },
-          "growingTask": {
-            "selfPortrait": "My two-minute talk: Soft Skills or Hard Skills. I can use the target grammar and five new words.",
-            "dialogue": "A: What is your view on \"Soft Skills or Hard Skills\"?\nB: On balance, ... because ..."
-          },
-          "speaking_percent": 60,
-          "grammarIds": [
-            "en-b1-modifying-comparatives"
-          ]
-        },
-        {
-          "lesson": 11,
-          "title": "Flexible Workplace",
-          "slug": "flexible-workplace",
-          "type": "gv",
-          "grammar": [
-            "Future forms"
-          ],
-          "vocabulary": [
-            "flexible",
-            "remote",
-            "hybrid",
-            "office",
-            "productivity",
-            "trust",
-            "boundary",
-            "collaboration",
-            "policy",
-            "wellbeing"
-          ],
-          "practice_types": [
-            "vocabulary",
-            "grammar",
-            "speaking",
-            "listening",
-            "reading",
-            "writing"
-          ],
-          "duration_minutes": 60,
-          "teacher_notes": "code: \"EN-GEN-B2-D094\"\ncando: \"I can design a flexible work policy.\"\nspeaking: \"Pair and group tasks: Design a flexible work policy.\"\nlistening: \"Listen to a discussion about 'Flexible Workplace' and answer four questions.\"\nreading: \"Read an article about 'Flexible Workplace' and find the target vocabulary.\"\nwriting: \"Write a short argument or report about 'Flexible Workplace' using the target grammar.\"",
-          "code": "EN-GEN-B2-D094",
-          "recycled": "Recycles the previous lesson in this module.",
-          "ageAdaptation": {
-            "children": "Use visuals and a guided discussion to practise the language of \"Flexible Workplace\".",
-            "teens": "Use a debate prompt and a short quiz to practise the language of \"Flexible Workplace\".",
-            "adults": "Use a case study and structured debate to practise the language of \"Flexible Workplace\".",
-            "seniors": "Use clear prompts and a slower discussion to practise the language of \"Flexible Workplace\"."
-          },
-          "growingTask": {
-            "selfPortrait": "My two-minute talk: Flexible Workplace. I can use the target grammar and five new words.",
-            "dialogue": "A: What is your view on \"Flexible Workplace\"?\nB: On balance, ... because ..."
-          },
-          "speaking_percent": 60,
-          "grammarIds": [
-            "en-b2-future-forms-expressing-future-time"
-          ]
-        },
-        {
-          "lesson": 12,
           "title": "Ge B2 Narrative Tenses",
           "slug": "ge-b2-narrative-tenses",
           "type": "gv",
@@ -6976,7 +7027,7 @@
           ]
         },
         {
-          "lesson": 13,
+          "lesson": 11,
           "title": "Be Get Used to Would",
           "slug": "be-get-used-to-would",
           "type": "gv",
@@ -7023,7 +7074,7 @@
           ]
         },
         {
-          "lesson": 14,
+          "lesson": 12,
           "title": "Causatives Have Get Make",
           "slug": "causatives-have-get-make",
           "type": "gv",
@@ -7070,7 +7121,7 @@
           ]
         },
         {
-          "lesson": 15,
+          "lesson": 13,
           "type": "gv",
           "title": "Complex Verb Patterns (Verb + Object + Infinitive / Gerund)",
           "duration_minutes": 60,
@@ -7106,7 +7157,7 @@
           ]
         },
         {
-          "lesson": 16,
+          "lesson": 14,
           "title": "Gerund Forms and Usage",
           "slug": "gerund-forms-and-usage",
           "type": "gv",
@@ -7153,7 +7204,7 @@
           ]
         },
         {
-          "lesson": 17,
+          "lesson": 15,
           "title": "Gerund Vs Infinitive Verbs",
           "slug": "gerund-vs-infinitive-verbs",
           "type": "gv",
@@ -7200,7 +7251,7 @@
           ]
         },
         {
-          "lesson": 18,
+          "lesson": 16,
           "title": "Phrasal Verbs B2 Lesson 1",
           "slug": "phrasal-verbs-b2-lesson-1",
           "type": "gv",
@@ -7247,7 +7298,7 @@
           ]
         },
         {
-          "lesson": 19,
+          "lesson": 17,
           "type": "gv",
           "title": "Inversion After Negative & Limiting Adverbials",
           "duration_minutes": 60,
@@ -7282,7 +7333,7 @@
           ]
         },
         {
-          "lesson": 20,
+          "lesson": 18,
           "type": "gv",
           "title": "Fronting & Cleft Sentences for Focus",
           "duration_minutes": 60,
@@ -7316,7 +7367,7 @@
           ]
         },
         {
-          "lesson": 21,
+          "lesson": 19,
           "title": "The Most Popular Diets",
           "slug": "the-most-popular-diets",
           "type": "gv",
@@ -7363,7 +7414,7 @@
           ]
         },
         {
-          "lesson": 22,
+          "lesson": 20,
           "type": "gv",
           "title": "Order of Adjectives & Descriptive Cadence",
           "duration_minutes": 60,
@@ -7397,7 +7448,7 @@
           ]
         },
         {
-          "lesson": 23,
+          "lesson": 21,
           "type": "gv",
           "title": "Ellipsis & Substitution Techniques",
           "duration_minutes": 60,
@@ -7432,7 +7483,7 @@
           ]
         },
         {
-          "lesson": 24,
+          "lesson": 22,
           "type": "gv",
           "title": "Nominalization & Register Shifts",
           "duration_minutes": 60,
@@ -7466,7 +7517,7 @@
           ]
         },
         {
-          "lesson": 25,
+          "lesson": 23,
           "title": "Slow Life",
           "slug": "slow-life",
           "type": "gv",
