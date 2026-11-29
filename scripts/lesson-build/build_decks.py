@@ -71,7 +71,7 @@ SCAFFOLD = {
         pron_read="Leggi ad alta voce, poi registrati: l'accento cade sulla parola piena, non sull'appoggio.",
         pron_transcript='La frase che hai letto (trascrizione o IPA)…',
         focus='Focus: {title}.', guided="Pratica guidata: scegli l'opzione corretta.",
-        read='Leggi e ascolta: tre esempi in contesto.', observe='Che cosa osservi?',
+        read='Leggi e ascolta: tre esempi in contesto.', observe='Che cosa osservi?', practice_generic='Scegli la forma corretta.',
         state_rule='Enuncia la regola in una frase, senza guardare la tabella.',
         rule_own='La regola in una frase…', free='Produzione libera: {cando}',
         criteria='Criteri di riuscita:\n{items}',
@@ -134,7 +134,7 @@ SCAFFOLD = {
         pron_read='Διάβασε δυνατά και μετά ηχογράφησε: ο τόνος πέφτει στη λέξη με περιεχόμενο, όχι στο άρθρο.',
         pron_transcript='Η φράση που διάβασες (μεταγραφή ή IPA)…',
         focus='Εστίαση: {title}.', guided='Καθοδηγούμενη πρακτική: διάλεξε τη σωστή επιλογή.',
-        read='Διάβασε και άκουσε: τρία παραδείγματα σε πλαίσιο.', observe='Τι παρατηρείς;',
+        read='Διάβασε και άκουσε: τρία παραδείγματα σε πλαίσιο.', observe='Τι παρατηρείς;', practice_generic='Διάλεξε τη σωστή μορφή.',
         state_rule='Διατύπωσε τον κανόνα σε μία φράση, χωρίς να κοιτάξεις τον πίνακα.',
         rule_own='Ο κανόνας σε μία φράση…', free='Ελεύθερη παραγωγή: {cando}',
         criteria='Κριτήρια επιτυχίας:\n{items}',
@@ -197,7 +197,7 @@ SCAFFOLD = {
         pron_read='Прочитайте вслух, потом запишите себя: ударение падает на гласный в полном слове, а не на частицу.',
         pron_transcript='Прочитанная фраза (транскрипция или МФА)…',
         focus='Тема: {title}.', guided='Управляемая практика: выберите правильный вариант.',
-        read='Читайте и слушайте: три примера в контексте.', observe='Что вы замечаете?',
+        read='Читайте и слушайте: три примера в контексте.', observe='Что вы замечаете?', practice_generic='Выберите правильную форму.',
         state_rule='Сформулируйте правило одной фразой, не глядя в таблицу.',
         rule_own='Правило одной фразой…', free='Свободная речь: {cando}',
         criteria='Критерии успеха:\n{items}',
@@ -352,6 +352,10 @@ def build_deck(lang, level, t, lesson, unit, next_title, code):
     check = page['checklist'][:3] or [t['check_1'].format(title=page['title'].lower()),
                                       t['check_2'], t['check_3']]
     practice = page['practice'][:3]
+    # some manual pages carry an English quiz prompt in a Russian or Greek page; the deck keeps the
+    # exercise but asks it in the deck's own language
+    practice = [dict(q, question=q['question'] if in_language(q['question'], lang) else t['practice_generic'])
+                for q in practice]
     ccq = page['ccq'][:2]
     rule = page['rule'] or page['observe']
     second_title = second[2]['title'] if second else page['title']

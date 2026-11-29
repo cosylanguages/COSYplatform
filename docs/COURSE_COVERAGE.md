@@ -1,6 +1,6 @@
 # Course coverage
 
-Manifest entries: **169**. The declared plan is in `data/course-plan.json`.
+Manifest entries: **170**. The declared plan is in `data/course-plan.json`.
 There is no standalone A0 level: the entry band is one A1 course covering A0-A1.
 
 ## The plan, course by course
@@ -10,7 +10,7 @@ There is no standalone A0 level: the entry band is one A1 course covering A0-A1.
 | en/general | A1 | general-en-a1 | A1 | yes | 180/180 | visible, complete |
 | en/general | A2 | general-en-a2 | A2 | yes | 93/93 | visible, complete |
 | en/general | B1 | general-en-b1 | B1 | yes | 120/120 | visible, complete |
-| en/general | B2 | general-en-b2 | B2 | yes | 121/121 | visible, complete |
+| en/general | B2 | general-en-b2 | B2 | yes | 160/160 | visible, complete |
 | en/general | C1 | general-en-c1 | C1 | yes | 94/94 | visible, complete |
 | en/general | C2 | general-en-c2 | C2 | yes | 65/65 | visible, complete |
 | fr/general | A1 | general-fr-a1 | A1 | yes | 142/142 | visible, complete |
@@ -110,9 +110,9 @@ two must be the visible entry course; the other is either the same course rename
 second series that has to be merged or retired.
 
 - **en**: `general-en-a1` (a1, 180/180 lessons) and `vocabulary-en-a1`, `general-en-a0-a1`
-- **en**: `general-en-a2` (a2, 93/93 lessons) and `phrasal-verbs-en-a2`, `vocabulary-en-a2`
+- **en**: `general-en-a2` (a2, 93/93 lessons) and `general-en-a2-curriculum`, `phrasal-verbs-en-a2`, `vocabulary-en-a2`
 - **en**: `general-en-b1` (b1, 120/120 lessons) and `phrasal-verbs-en-b1`, `vocabulary-en-b1`
-- **en**: `general-en-b2` (b2, 121/121 lessons) and `phrasal-verbs-en-b2`
+- **en**: `general-en-b2` (b2, 160/160 lessons) and `phrasal-verbs-en-b2`
 
 ## Nothing behind the entry
 
