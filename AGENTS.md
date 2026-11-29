@@ -160,6 +160,40 @@ lessons** still have a fully foreign vocabulary list (hy A1 55/55 and ka A1 55/5
 shells, ru C2 1). A list counts as foreign only when every item is foreign, so a half-translated lesson
 still reads as clean.
 
+## German, Spanish and Portuguese A1 are planned courses, not reference rows
+
+The notes used to call them reference rows. They are not: `data/course-plan.json` declares `de/general: ["a1"]`,
+`es/general: ["a1"]` and `pt/general: ["a1"]`, the manifest lists `general-de-a1`, `general-es-a1` and
+`general-pt-a1` with **no `status` key** (so they are visible), and each has 65 decks under `lessons/general-german-a1`,
+`lessons/general-spanish-a1` and `lessons/general-portuguese-a1`. The audit-coverage script never flagged them because
+they are inside the plan.
+
+Their manuals use a second house style: **no rule box and no examples section at all** (0 of 32 de pages, 0 of 37 es,
+0 of 35 pt). The explanation sits in the mint box under a local heading - `Hinweis`, `Atenção`, `Atención` - the
+mnemonic in the native box (`Eselsbrücke`, `Dica mnemônica`), the error pairs in `span.x` / `span.c` wrappers, and the
+oldest pages are a bare paradigm table whose cells carry a class (`<td class="content">`).
+
+Three parser defects came out of that, all of the same kind as the Italian labels:
+
+- the observe lookup knew only French, English and Russian headings, so `Hinweis` and `Atenção` were invisible
+- `build_decks` emits `rule or observe`, but the parse-coverage audit tested `page['rule']` alone, so it called pages
+  unreadable that the builder had been reading all along - **the audit overstated the gap, 41 pages instead of 3**
+- the table regex matched bare `<td>`, and every legacy de/es/pt cell carries a class, so those tables parsed as empty
+
+With the three fixed the catalogue reads 1669 full of 1743 cited pages, 35 rule-only, 36 examples-only, **3
+unreadable**. Nothing in the English, French, Russian, Italian or Greek shelves changes: `<td class=` appears on 13
+pages in total, all of them de/es/pt.
+
+**Their decks still show the scaffold.** No script in this repo emits `Kommunikatives Ziel`, so the builder that made
+those 195 decks is gone; the parser fix lands when the pages are rebuilt or that builder is ported. Authoring a rule
+line and three examples for 13 pages would take them the rest of the way, and it is German, Spanish and Portuguese
+writing, so it needs the same native review the other languages get.
+
+The Russian A1 rebuild that came with this round now takes the page's own quiz prompt instead of the generic one, which
+is a gain except where the manual page quotes English inside a Russian question: **22 prompts** still read
+`Как сказать «I am a student»?`. `build_decks` now keeps the exercise but falls back to a Russian prompt when the
+question carries no Cyrillic at all; the 22 that mix the two scripts are content to rewrite in COSYmanuals.
+
 ## Chunk registry and retrieval plan
 `npm run chunks:build -- --course general-it-b1` -> `data/chunks/<course>.json` plus
 `docs/CHUNK_REGISTRY_<course>.md`; `npm run chunks:plan -- --course general-it-b1` ->
@@ -548,9 +582,9 @@ regresses fails the suite.
 `scripts/audit-parse-coverage.py` (`python3 scripts/audit-parse-coverage.py --write`, needs the COSYmanuals checkout)
 writes `docs/PARSE_COVERAGE.md`: every cited page classified as full, rule-only, examples-only or unreadable, with the
 lessons that cite each thin page. First run over 1 743 cited pages: 1 636 full, 64 examples-only, 41 unreadable, 0
-missing. In our five languages only one page is now unreadable - `en/confusing-grammar-guide`, an index page cited by 41 exam
-lessons where the builder falls back to the checklist; the other 38 sit in the German, Spanish and Portuguese
-reference rows.
+missing. Three pages are unreadable: `en/confusing-grammar-guide` (an index page cited by 41 exam lessons, where the builder
+falls back to the checklist), `de/bestimmter-unbestimmter-artikel` and `es/es-presente-reg`, which are paradigm tables
+and nothing else. The number was 41 until the audit was corrected to measure what the builder actually emits.
 
 `it/congiuntivo-presente` and `it/congiuntivo-imperfetto` were the last two unreadable pages we ship, and they were
 written rather than parsed around: both now carry the B1 frame (gapped opener, three examples, `Cosa osservi?`, the

@@ -104,6 +104,34 @@ def _clean_rule(rule_text):
     return rule_text.strip()
 
 
+# The German, Spanish and Portuguese A1 pages carry no rule box at all: their house style puts the
+# explanation in the mint box under headings such as "Hinweis" or "Atenção". build_decks already falls
+# back to the observation when a page states no rule, so those pages are readable as long as the box is
+# recognised - and the parse-coverage audit has to measure the same fallback the builder applies.
+EXPLAIN_LABELS = ['Что вы замечаете', 'Обрати внимание',
+                  'Hinweis', 'Hinweise', 'Wichtig', 'Eselsbrücke',
+                  'Atenção', 'Observação', 'Aviso', 'Dica',
+                  'Atención', 'Observación', 'Nota', 'Truco']
+NATIVE_LABELS = ['Eselsbrücke', 'Merke', 'Dica mnemônica', 'Dica', 'Truco mnemotécnico', 'Regra mnemônica']
+
+
+def _explanation(page):
+    for label in EXPLAIN_LABELS:
+        found = _box(page, 'mint', label) or _box(page, 'native', label)
+        if found:
+            return found
+    return ''
+
+
+def _native_box(page):
+    for label in NATIVE_LABELS:
+        found = _box(page, 'native', label)
+        if found:
+            return found
+    return ''
+
+
+
 def _rule(page):
     candidates = [_clean_rule(text(m.group(1))) for pat in RULE_PATTERNS
                   for m in re.finditer(pat, page, re.S)]
@@ -160,8 +188,10 @@ def parse(page):
             examples = _examples(m.group(1)) or _plain_lines(m.group(1))
 
     table = []
-    for tr in re.findall(r'<tr>(.*?)</tr>', page, re.S):
-        cells = [text(c) for c in re.findall(r'<td>(.*?)</td>', tr, re.S)]
+    # the legacy de/es/pt frame marks its cells with a class (`<td class="content">`), so the tags carry
+    # attributes; matching bare `<td>` silently found no table on every one of those pages
+    for tr in re.findall(r'<tr[^>]*>(.*?)</tr>', page, re.S):
+        cells = [text(c) for c in re.findall(r'<td[^>]*>(.*?)</td>', tr, re.S)]
         if len(cells) == 3:
             table.append({'element': cells[0], 'role': cells[1], 'example': cells[2]})
         elif len(cells) == 2 and cells[0] and cells[1]:
@@ -194,15 +224,14 @@ def parse(page):
         'subtitle': text(subtitle.group(1)) if subtitle else '',
         'outcome': text(outcome.group(1)).lstrip('🎯 ').strip() if outcome else '',
         'examples': examples,
-        'observe': (text(observe.group(1)) if observe else
-                    _box(page, 'mint', 'Что вы замечаете') or _box(page, 'mint', 'Обрати внимание')),
+        'observe': (text(observe.group(1)) if observe else _explanation(page)),
         'table': table,
         'rule': _rule(page),
         'why': (_box(page, 'why', 'Pourquoi') or _box(page, 'why', 'Why') or _box(page, 'why', 'Perché conta')
                 or _box(page, 'mint', 'Почему это важно')),
         'native': (_box(page, 'native', 'Pensez') or _box(page, 'native', 'Think')
                    or _box(page, 'native', 'Pensa come un madrelingua')
-                   or _box(page, 'mint', 'Думайте как носитель')),
+                   or _native_box(page)),
         'pron': (text(re.search(r'<div class="pron-callout"[^>]*>.*?<p>(.*?)</p>', page, re.S).group(1))
                  if re.search(r'<div class="pron-callout"[^>]*>.*?<p>(.*?)</p>', page, re.S)
                  else _box(page, 'mint', 'Замечание о произношении')),

@@ -73,3 +73,23 @@ test('the Italian labels the platform ships are read, not skipped', (t) => {
   assert.equal(page.traps[0].wrong, 'Penso che è');
   assert.equal(page.traps[0].right, 'Penso che sia');
 });
+
+test('the de/es/pt house style is read: explanation box and attributed table cells', (t) => {
+  if (!hasPython) { t.skip('python3 is not available'); return; }
+  const page = parse(`<html><body>
+    <h1>Modalverben</h1>
+    <div class="table-wrap"><table><thead><tr><th>Person</th><th>können</th><th>müssen</th></tr></thead>
+    <tbody><tr><td>ich</td><td>kann</td><td>muss</td></tr></tbody></table></div>
+    <div class="box mint"><h3>👀 Hinweis</h3><p>Im Singular haben Modalverben Vokalwechsel.</p></div>
+    <div class="box native"><h3>💡 Eselsbrücke</h3><p>Ich kann Deutsch sprechen.</p></div>
+    <div class="mistakes"><div class="wrong-line"><span class="x">❌</span> <span class="wrong-text">Ich kann sprechen Deutsch</span></div>
+    <div class="right-line"><span class="c">✅</span> <span>Ich kann Deutsch sprechen</span></div></div>
+    <div class="g-card"><table class="gtable"><tr><td class="row-label">ich</td><td class="content">bin</td><td class="content">Ich bin hier.</td></tr></table></div>
+  </body></html>`);
+  assert.match(page.observe, /Vokalwechsel/, 'the Hinweis box is the explanation the builder falls back to');
+  assert.match(page.native, /Deutsch sprechen/, 'Eselsbrücke is the mnemonic');
+  assert.equal(page.traps.length, 1);
+  assert.ok(page.table.some((r) => r.element === 'ich'), 'a cell carrying a class is still a cell');
+  assert.ok(page.table.some((r) => r.element === 'ich' && r.role === 'bin'),
+            'the legacy gtable row maps to element/role/example');
+});
