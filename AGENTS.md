@@ -400,6 +400,13 @@ Russian slugs are also a trap in a way Italian and Greek are not: I wrote nine i
 both. The ids are `dlitelnost`, `pereyti`, `podekhat`, `pereutomleniye`, `kvitantsiya`, `obsuzhdeniye`,
 `kursovaya`, `stsena`, `syuzhet`.
 
+French B1 was next and it was the weakest published level: 127 entries (COSYdata 023a19d), 23 -> 49 %, gaps
+383 -> 245. Its nine units are argumentation, feelings, discourse frames, argument verbs, job application, media,
+film and heritage, and environment. The batch moved the neighbouring French courses too -- A2 41 -> 45, B2 11 -> 16,
+C1 18 -> 24, C2 11 -> 15 -- because a dictionary entry is not level-bound: *priorité* written for B1 also resolves
+the C1 item. The cheapest remaining French work is therefore the vocabulary the whole shelf shares, not the words
+unique to one level.
+
 An earlier version of this audit matched on stems and called *tema* a form of *tempo* and *μόλις* a form of
 *μολύβι*. It now strips a known ending, tries the lemma endings, and accepts only an exact dictionary headword.
 
