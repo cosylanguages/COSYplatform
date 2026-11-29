@@ -218,6 +218,14 @@
           "content": "Ho prenotato una camera doppia. Il passato prossimo riferisce la prenotazione. — Ho prenotato, non «prenotavo».\nVorrei una camera con vista. Richiesta cortese al banco. — Vorrei, non «voglio».\nIl condizionatore non funziona. Reclamo con il presente. — Non funziona, non «non funziono»."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "In albergo si usano formule fisse: ho una prenotazione a nome, vorrei una camera con vista o con balcone, la colazione è inclusa?, a che ora è il check-out?, posso lasciare i bagagli? Per un problema si dice il servizio non funziona, la camera non è pulita, potrebbe mandare qualcuno? La richiesta con potrebbe o vorrei mantiene il registro cortese anche nel reclamo."
+        },
+        {
           "type": "test",
           "content": "1. Come si chiede se la colazione è compresa?",
           "options": [
@@ -281,7 +289,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Voglio un'altra camera (registro diretto al banco) → ✅ Vorrei un'altra camera\n❌ La camera non funziona (soggetto sbagliato per il guasto) → ✅ La doccia non funziona"
         },
         {
           "type": "instruction",
@@ -290,6 +298,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Prenotazione: Ho una prenotazione a nome Rossi.\nRichiesta: Potrei avere un'altra camera?\nReclamo: L'acqua calda non funziona da ieri."
         }
       ]
     },

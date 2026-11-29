@@ -218,6 +218,14 @@
           "content": "Mi descriva il suo percorso. Il selezionatore usa l'imperativo di cortesia. — Descriva, non descrivi.\nIl mio punto di forza è la precisione. Risposta diretta con esempio. — Punto di forza, non «forza mia».\nSarei disponibile da settembre. Disponibilità con il condizionale. — Sarei disponibile."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Il colloquio ha domande ricorrenti: mi parli di lei, mi descriva il suo percorso, quali sono i suoi punti di forza e di debolezza, perché ha scelto questa azienda, dove si vede tra cinque anni, quali sono le sue aspettative economiche. Le risposte funzionano se seguono la regola affermazione più esempio: dico la qualità, poi la dimostro con un fatto al passato prossimo. Il registro è formale in entrambe le direzioni: il selezionatore usa la forma di cortesia, il candidato usa il Lei e il condizionale per la disponibilità."
+        },
+        {
           "type": "test",
           "content": "1. Come si risponde a «mi parli dei suoi punti di forza»?",
           "options": [
@@ -281,7 +289,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Sono preciso e puntuale e bravo e serio (elenco senza esempi) → ✅ Sono preciso: ho ridotto gli errori di fatturazione del venti per cento\n❌ Voglio duemila euro (aspettativa senza cortesia) → ✅ Valuterei una proposta intorno ai duemila euro"
         },
         {
           "type": "instruction",
@@ -290,6 +298,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Percorso: Dopo la laurea ho lavorato tre anni nel settore logistico.\nPunto di forza: Sono organizzata: ho gestito cinque progetti in parallelo.\nDebolezza: Devo migliorare nella delega; sto seguendo un corso."
         }
       ]
     },

@@ -226,6 +226,14 @@
           "content": "Vorrei prenotare un tavolo per due. Richiesta cortese con il condizionale. — Vorrei, non «voglio».\nPotrei parlare con il dottor Rossi? Richiesta di passaggio di linea. — Potrei più infinito.\nDevo disdire la prenotazione di domani. Comunicare un impedimento. — Disdire, non «annullare» soltanto."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Al telefono si usano formule fisse: pronto, buongiorno, vorrei prenotare, potrei parlare con, un attimo per favore, confermo, purtroppo devo disdire. Il condizionale di volere e potere rende cortese la richiesta. Per fissare un appuntamento servono la data e l'ora con la preposizione giusta: alle otto, il cinque maggio, per due persone. Per disdire si spiega brevemente il motivo: purtroppo ho un imprevisto."
+        },
+        {
           "type": "test",
           "content": "1. Quale forma è più cortese al telefono?",
           "options": [
@@ -289,7 +297,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Voglio prenotare un tavolo (presente troppo diretto in una richiesta) → ✅ Vorrei prenotare un tavolo\n❌ Parlo con il dottore? (registro diretto al telefono) → ✅ Potrei parlare con il dottore?"
         },
         {
           "type": "instruction",
@@ -298,6 +306,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Ristorante: Vorrei un tavolo per quattro alle nove.\nStudio medico: Devo spostare l'appuntamento a giovedì.\nDisdetta: Purtroppo devo disdire la prenotazione."
         }
       ]
     },

@@ -226,6 +226,14 @@
           "content": "Gioco a tennis il sabato. Con gli sport di squadra o con la palla si usa giocare a. — Gioco a tennis, non «gioco tennis».\nFaccio nuoto due volte a settimana. Con molti sport si usa fare. — Faccio nuoto, non «gioco a nuoto».\nVado in palestra tre volte a settimana. Andare in più luogo. — Vado in palestra."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Gli sport si esprimono con giocare a per quelli con la palla o di squadra (gioco a calcio, a tennis, a carte) e con fare per gli altri (faccio nuoto, faccio yoga, faccio jogging). La frequenza si indica con una volta, due volte, tre volte più a settimana, al mese o all'anno. Per il tempo libero si usano mi piace più infinito o il nome dell'hobby: mi piace leggere, il mio hobby è la fotografia."
+        },
+        {
           "type": "test",
           "content": "1. Con il calcio che cosa si usa?",
           "options": [
@@ -289,7 +297,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Gioco tennis (manca la preposizione a) → ✅ Gioco a tennis\n❌ Faccio a nuoto (fare non vuole a) → ✅ Faccio nuoto"
         },
         {
           "type": "instruction",
@@ -298,6 +306,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Sport: D'estate gioco a beach volley.\nFrequenza: Vado in piscina due volte a settimana.\nPreferenza: Mi piace molto camminare in montagna."
         }
       ]
     },

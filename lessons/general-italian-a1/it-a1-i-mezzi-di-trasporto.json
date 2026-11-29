@@ -226,6 +226,14 @@
           "content": "Vado a Roma. A indica il luogo con le città. — A Roma, non «in Roma».\nVengo da Milano. Da indica provenienza. — Da Milano.\nIl libro è sul tavolo. Su più articolo diventa sul. — Sul tavolo, non «su il tavolo»."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Le preposizioni semplici sono di, a, da, in, con, su, per, tra e fra. Esprimono funzioni diverse: il luogo (vado a Roma, vivo in Italia, vengo da Milano), il tempo (alle otto, di mattina, per due ore), l'argomento (parlo di lavoro), il mezzo (vado con il treno), il possesso (il libro di Anna). Le città vogliono a se si va e in se si è: vado a Roma, sono a Roma, ma vivo in Italia con i paesi e le regioni."
+        },
+        {
           "type": "test",
           "content": "1. Con che preposizione si indica la città dove si va?",
           "options": [
@@ -289,7 +297,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Vado in Roma (paese al posto della città) → ✅ Vado a Roma\n❌ Il libro è su il tavolo (preposizione non articolata) → ✅ Il libro è sul tavolo"
         },
         {
           "type": "instruction",
@@ -298,6 +306,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Luogo: Abito in Italia, a Bologna.\nTempo: Ci vediamo alle sette di sera.\nArgomento: Parliamo di lavoro."
         }
       ]
     },

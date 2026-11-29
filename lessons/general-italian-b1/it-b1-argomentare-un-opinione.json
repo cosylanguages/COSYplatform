@@ -218,6 +218,14 @@
           "content": "Secondo me è una buona idea. La tesi si annuncia con secondo me o a mio avviso. — Secondo me più indicativo.\nDa un lato conviene, dall'altro ci sono dei rischi. I due lati presentano argomenti opposti. — Da un lato... dall'altro.\nIn conclusione, sono favorevole. La chiusura riprende la tesi. — In conclusione."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Un'opinione argomentata ha tre parti: la tesi (secondo me, a mio avviso, ritengo che), due o tre argomenti introdotti da connettivi (in primo luogo, inoltre, per esempio) e una conclusione che riprende la tesi (in conclusione, quindi, per questi motivi). Chi vuole essere completo riconosce anche la posizione opposta con da un lato e dall'altro o con è vero che, tuttavia, e la confuta. Senza connettivi gli argomenti restano un elenco."
+        },
+        {
           "type": "test",
           "content": "1. Che cosa viene prima in un'argomentazione?",
           "options": [
@@ -281,7 +289,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Secondo me è utile, inoltre è utile, inoltre è utile (ripetizione senza progressione) → ✅ Secondo me è utile; inoltre riduce i costi; per esempio a Milano ha funzionato\n❌ In conclusione voglio dire che secondo me forse è meglio (chiusura confusa) → ✅ In conclusione, ritengo che sia la scelta migliore"
         },
         {
           "type": "instruction",
@@ -290,6 +298,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Tesi: A mio avviso il lavoro agile va regolato meglio.\nArgomento: In primo luogo, i dati mostrano un calo della produttività nei team nuovi.\nConclusione: Per questi motivi, serve una sperimentazione controllata."
         }
       ]
     },

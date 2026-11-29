@@ -218,6 +218,14 @@
           "content": "Me ne vado subito. Andarsene = andare via. — Ne è fisso, cambia solo la persona.\nNon ce la faccio a venire. Farcela = riuscire. — Ce la resta invariato.\nSe la cava sempre. Cavarsela = arrangiarsi. — Se la cava, ce la caviamo.\nNon prendertela con me. Prendersela = offendersi. — Me la prendo, te la prendi."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Alcuni verbi si usano con due pronomi fissi che non si traducono parola per parola: andarsene, farcela, cavarsela, prendersela, sentirsela, bersela. Il primo pronome cambia con la persona, mentre ne e la restano. Con i tempi composti il participio concorda con la: ce l'ho fatta, se l'è cavata."
+        },
+        {
           "type": "test",
           "content": "1. Che cosa significa farcela?",
           "options": [
@@ -281,7 +289,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Non la faccio a venire (manca ce) → ✅ Non ce la faccio a venire\n❌ Se ne cava sempre (pronomi scambiati) → ✅ Se la cava sempre"
         },
         {
           "type": "instruction",
@@ -290,6 +298,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Riuscire: Alla fine ce l'abbiamo fatta.\nArrangiarsi: Si arrangia, se la cava.\nOffendersi: Non te la prendere."
         }
       ]
     },

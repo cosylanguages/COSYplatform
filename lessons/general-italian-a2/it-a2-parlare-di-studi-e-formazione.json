@@ -218,6 +218,14 @@
           "content": "Mi sono diplomato al liceo. Tappa conclusa con essere e accordo. — Mi sono diplomato, non «ho diplomato».\nHo studiato lingue all'università. Attività di studio con avere. — Ho studiato, non «sono studiato».\nFrequentavo il corso di sera. Contesto e abitudine all'imperfetto. — Frequentavo, non «ho frequentato»."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Il percorso di studi si racconta con il passato prossimo per le tappe (mi sono diplomato, mi sono laureato, ho preso il diploma) e con l'imperfetto per il contesto e le abitudini (frequentavo, studiavo, avevo lezione). Il lessico essenziale comprende diploma, laurea triennale e magistrale, corso, materia, esame, voto, frequenza. Le materie si indicano senza articolo dopo studiare: ho studiato economia, studio lingue."
+        },
+        {
           "type": "test",
           "content": "1. Come si dice il titolo conseguito?",
           "options": [
@@ -281,7 +289,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Ho diplomato al liceo (verbo non riflessivo) → ✅ Mi sono diplomato al liceo\n❌ Ho studiato economia e studiavo economia nella stessa frase per lo stesso fatto (uso dei tempi) → ✅ Ho studiato economia all'università"
         },
         {
           "type": "instruction",
@@ -290,6 +298,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Tappa: Mi sono laureata a Bologna nel 2020.\nContesto: Studiavo e lavoravo nello stesso periodo.\nTitolo: Ho una laurea triennale in lettere."
         }
       ]
     },

@@ -226,6 +226,14 @@
           "content": "Non parlo francese. Non precede sempre il verbo. — Non parlo, non «parlo non».\nNon ho niente da fare. Niente rafforza il non. — Non ho niente, non «ho niente» senza non.\nNon mangio mai carne. Mai va dopo il verbo e vuole non. — Non mangio mai."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "La negazione semplice si forma mettendo non davanti al verbo: non parlo, non è vero, non ho tempo. Quando la frase contiene niente, nessuno, mai, più o nulla, il non resta obbligatorio: non ho niente, non viene nessuno, non mangio mai carne, non bevo più caffè. Nelle risposte brevi il non si usa da solo: vieni? No, non posso. Con i pronomi niente e nessuno il verbo resta al singolare: non è venuto nessuno."
+        },
+        {
           "type": "test",
           "content": "1. Nella frase con «niente» il non è obbligatorio?",
           "options": [
@@ -289,7 +297,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Ho niente da fare (manca il non) → ✅ Non ho niente da fare\n❌ Non parlo non francese (non ripetuto) → ✅ Non parlo francese"
         },
         {
           "type": "instruction",
@@ -298,6 +306,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Semplice: Non lavoro il sabato.\nCon niente: Non ho niente in programma.\nCon mai: Non vado mai in palestra."
         }
       ]
     },

@@ -120,9 +120,10 @@ def _first(page, patterns):
 
 
 OUTCOME_LABELS = ['Objectif de communication :', 'What you can communicate after this page:',
-                  'Коммуникативная цель:']
+                  'Коммуникативная цель:', 'Obiettivo comunicativo:']
 OBSERVE_PATTERNS = [r"Qu'observez-vous \?.*?</h3>\s*<p>(.*?)</p>",
-                    r"What do you observe\?.*?</h3>\s*<p>(.*?)</p>"]
+                    r"What do you observe\?.*?</h3>\s*<p>(.*?)</p>",
+                    r"Cosa osservi\?.*?</h3>\s*<p>(.*?)</p>"]
 RULE_LABELS = ['Formule / Règle :', 'Formula / rule:', 'Formula / regola:', 'Κανόνας:', 'Regola:']
 # A page may carry a label line (`gv-formula`: keywords separated by dots) and the rule itself in a box.
 # Both are candidates; the rule is the one that says something, so the longest wins.
@@ -131,7 +132,8 @@ RULE_PATTERNS = [r'<p class="gv-formula"[^>]*>(.*?)</p>',
                  r'<div class="gv gv-formula"[^>]*>(.*?)</div>',
                  r'<div class="box rule"[^>]*>\s*<p>(.*?)</p>']
 BANK_PATTERNS = [r'<span class="label">Banque d.exemples.*?(<ul>.*?</ul>)',
-                 r'<span class="label">Additional example bank.*?(<ul>.*?</ul>)']
+                 r'<span class="label">Additional example bank.*?(<ul>.*?</ul>)',
+                 r'<span class="label">Altri esempi.*?(<ul>.*?</ul>)']
 
 
 def parse(page):
@@ -171,7 +173,7 @@ def parse(page):
 
     traps = []
     for pair in re.finditer(r'<div class="wrong-line">.*?<span class="wrong-text">(.*?)</span>.*?'
-                            r'<div class="right-line">.*?<span class="right-text">(.*?)</span>', page, re.S):
+                            r'<div class="right-line">.*?<span(?: class="right-text")?>(.*?)</span>', page, re.S):
         wrong, right = text(pair.group(1)), text(pair.group(2))
         if wrong and right:
             traps.append({'wrong': wrong, 'right': right})
@@ -196,8 +198,10 @@ def parse(page):
                     _box(page, 'mint', 'Что вы замечаете') or _box(page, 'mint', 'Обрати внимание')),
         'table': table,
         'rule': _rule(page),
-        'why': _box(page, 'why', 'Pourquoi') or _box(page, 'why', 'Why') or _box(page, 'mint', 'Почему это важно'),
+        'why': (_box(page, 'why', 'Pourquoi') or _box(page, 'why', 'Why') or _box(page, 'why', 'Perché conta')
+                or _box(page, 'mint', 'Почему это важно')),
         'native': (_box(page, 'native', 'Pensez') or _box(page, 'native', 'Think')
+                   or _box(page, 'native', 'Pensa come un madrelingua')
                    or _box(page, 'mint', 'Думайте как носитель')),
         'pron': (text(re.search(r'<div class="pron-callout"[^>]*>.*?<p>(.*?)</p>', page, re.S).group(1))
                  if re.search(r'<div class="pron-callout"[^>]*>.*?<p>(.*?)</p>', page, re.S)

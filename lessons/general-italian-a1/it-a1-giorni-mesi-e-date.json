@@ -226,6 +226,14 @@
           "content": "Sono le otto. L'ora si dice con sono le più il numero. — Sono le otto, non «è le otto».\nCi vediamo alle sette. Per un appuntamento si usa alle. — Alle sette.\nOggi è lunedì 5 maggio. La data si dice con il giorno e il mese senza articolo. — Il 5 maggio, non «il maggio 5»."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "I numeri da zero a venti vanno imparati, poi la serie è regolare fino a cento; per le decine e i numeri composti si uniscono le parti: ventuno, trentadue, quarantasette. L'ora si chiede che ora è? o che ore sono? e si risponde è l'una, sono le due, sono le otto e mezza, sono le nove meno un quarto. Per gli appuntamenti si usa alle: alle sette, alle otto e mezza. Le date vogliono il giorno prima del mese: il 5 maggio, il primo giugno."
+        },
+        {
           "type": "test",
           "content": "1. Come si dice «1:00»?",
           "options": [
@@ -289,7 +297,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ È le otto (singolare con un'ora plurale) → ✅ Sono le otto\n❌ Ci vediamo le sette (manca la preposizione articolata) → ✅ Ci vediamo alle sette"
         },
         {
           "type": "instruction",
@@ -298,6 +306,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Ora: Sono le dieci e un quarto.\nPrezzo: Il biglietto costa dodici euro e cinquanta.\nData: Il corso comincia il 3 ottobre."
         }
       ]
     },

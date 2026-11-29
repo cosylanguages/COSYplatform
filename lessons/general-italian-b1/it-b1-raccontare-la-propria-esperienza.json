@@ -226,6 +226,14 @@
           "content": "Ho cinque anni di esperienza. Esperienza come quantità con avere. — Ho esperienza, non «sono esperienza».\nHo lavorato come assistente. Passato prossimo per l'esperienza conclusa. — Ho lavorato, non «lavoravo».\nSono disponibile da settembre. Disponibilità al presente. — Sono disponibile."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Al colloquio si alternano due tempi: il passato prossimo per l'esperienza conclusa (ho lavorato, mi sono laureato, ho gestito) e il presente per il ruolo e la disponibilità (sono disponibile, mi occupo di, parlo inglese). Il registro è formale: buongiorno, mi chiamo, ho letto l'annuncio, sarei interessato. Le competenze si dichiarano con so fare, sono in grado di, conosco. Le domande tipiche chiedono il percorso, i punti di forza e le motivazioni."
+        },
+        {
           "type": "test",
           "content": "1. Con quale tempo si parla dell'esperienza conclusa?",
           "options": [
@@ -289,7 +297,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Sono esperienza di cinque anni (avere, non essere) → ✅ Ho cinque anni di esperienza\n❌ Lavoravo come assistente per tre anni (imperfetto per un periodo concluso) → ✅ Ho lavorato come assistente per tre anni"
         },
         {
           "type": "instruction",
@@ -298,6 +306,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Esperienza: Ho coordinato un team di cinque persone.\nFormazione: Mi sono laureata nel 2019.\nDisponibilità: Posso iniziare a ottobre."
         }
       ]
     },

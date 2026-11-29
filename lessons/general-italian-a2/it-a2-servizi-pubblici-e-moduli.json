@@ -226,6 +226,14 @@
           "content": "Devo presentare la domanda. Obbligo personale con dovere. — Devo, non «bisogno».\nBisogna prendere un numero. Regola impersonale del luogo. — Bisogna, non «bisognano».\nIl certificato viene rilasciato subito. Passivo burocratico con venire. — Viene rilasciato, non «rilascia»."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Nei servizi pubblici si incontrano tre strutture: l'obbligo personale con dovere più infinito (devo presentare la domanda), la regola impersonale con bisogna più infinito (bisogna prendere un numero, bisogna compilare il modulo) e il passivo con venire o essere più participio tipico del linguaggio burocratico (il certificato viene rilasciato, la domanda è accettata). Il lessico essenziale comprende modulo, domanda, richiesta, certificato, documento, sportello, marca da bollo, scadenza."
+        },
+        {
           "type": "test",
           "content": "1. Che cosa vuole bisogna?",
           "options": [
@@ -289,7 +297,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Bisognano compilare il modulo (bisogna è invariabile) → ✅ Bisogna compilare il modulo\n❌ Il certificato rilascia subito (attivo al posto del passivo) → ✅ Il certificato viene rilasciato subito"
         },
         {
           "type": "instruction",
@@ -298,6 +306,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Obbligo: Devo portare la fotocopia del documento.\nRegola: Bisogna fare la fila allo sportello due.\nPassivo: La richiesta è accettata entro dieci giorni."
         }
       ]
     },

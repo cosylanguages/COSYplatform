@@ -234,6 +234,14 @@
           "content": "Il libro l'ho letto ieri. L'oggetto va a sinistra e si riprende con il pronome. — L'ho letto, pronome obbligatorio.\nÈ Marco che ha chiamato. La frase scissa isola il soggetto. — È Marco che, non «Marco è che».\nA Roma ci sono andato in treno. Il complemento va a sinistra e si riprende con ci. — Ci sono andato."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "L'italiano ha un ordine non marcato soggetto-verbo-oggetto, ma può spostare gli elementi per mettere in rilievo un'informazione. Nella dislocazione a sinistra l'elemento importante va all'inizio e viene ripreso da un pronome: il libro l'ho letto; a Roma ci sono andato. Nella dislocazione a destra l'elemento chiarificatore va alla fine: l'ho letto, il libro. Nella frase scissa si isola un elemento con è ... che: è Marco che ha chiamato. Il tema sospeso, tipico del parlato, lascia l'elemento senza preposizione: quanto a Marco, non lo vedo da mesi."
+        },
+        {
           "type": "test",
           "content": "1. Nella dislocazione a sinistra il pronome è obbligatorio?",
           "options": [
@@ -297,7 +305,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Il libro ho letto ieri (dislocazione senza pronome) → ✅ Il libro l'ho letto ieri\n❌ Marco è che ha chiamato (ordine sbagliato della scissa) → ✅ È Marco che ha chiamato"
         },
         {
           "type": "instruction",
@@ -306,6 +314,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Rilievo dell'oggetto: La macchina l'abbiamo presa usata.\nRilievo del soggetto: È lei che decide.\nRilievo del luogo: In montagna ci andiamo d'inverno."
         }
       ]
     },

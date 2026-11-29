@@ -226,6 +226,14 @@
           "content": "Il libro del ragazzo. Di più il dà del. — Del, non «di il».\nVado al lavoro. A più il dà al. — Al lavoro.\nVengo dalla palestra. Da più la dà dalla. — Dalla palestra."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Le preposizioni articolate nascono dall'unione di una preposizione semplice con l'articolo determinativo: di, a, da, in e su si contraggono; con si contrae solo in alcune forme (col, coi) e per e tra restano invariati. Le forme sono: del, dello, della, dei, degli, delle; al, allo, alla, ai, agli, alle; dal, dallo, dalla, dai, dagli, dalle; nel, nello, nella, nei, negli, nelle; sul, sullo, sulla, sui, sugli, sulle. La contrazione è obbligatoria: non si dice «di il libro»."
+        },
+        {
           "type": "test",
           "content": "1. Come si dice «di più il»?",
           "options": [
@@ -289,7 +297,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Il libro di il ragazzo (contrazione mancante) → ✅ Il libro del ragazzo\n❌ Vado a la posta (contrazione mancante) → ✅ Vado alla posta"
         },
         {
           "type": "instruction",
@@ -298,6 +306,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Possesso: La porta della cucina è aperta.\nLuogo: Vado al mercato ogni sabato.\nProvenienza: Torno dalla palestra alle otto."
         }
       ]
     },

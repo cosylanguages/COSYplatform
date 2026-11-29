@@ -218,6 +218,14 @@
           "content": "Secondo me dovresti riposare. Consiglio con il condizionale di dovere. — Dovresti, non devi.\nTi consiglio di parlarne con lei. Consiglio esplicito con di più infinito. — Consiglio di, non consiglio parlare.\nAl posto tuo accetterei. Consiglio con il condizionale del verbo. — Accetterei, non accetto."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Il consiglio si dà in tre modi principali: con dovere al condizionale, che è la forma più comune e cortese: dovresti, dovrebbe; con verbi come consigliare, suggerire e proporre seguiti da di più infinito: ti consiglio di aspettare; e con espressioni impersonali più congiuntivo: è meglio che tu vada, sarebbe opportuno che partisse. Al posto tuo e se fossi in te aprono un consiglio tra pari."
+        },
+        {
           "type": "test",
           "content": "1. Perché si usa dovresti e non devi?",
           "options": [
@@ -281,7 +289,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Ti consiglio parlarne con lei (manca di) → ✅ Ti consiglio di parlarne con lei\n❌ È meglio che tu vai (indicativo al posto del congiuntivo) → ✅ È meglio che tu vada"
         },
         {
           "type": "instruction",
@@ -290,6 +298,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Consiglio: Dovresti parlarne con il tuo capo.\nAlternativa: Se fossi in te, aspetterei.\nFormale: Sarebbe opportuno informare tutti."
         }
       ]
     },

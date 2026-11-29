@@ -226,6 +226,14 @@
           "content": "Il libro è qui. Maschile singolare che inizia per consonante semplice. — Il libro, non «lo libro».\nLo studente parla. Maschile singolare davanti a s più consonante, z, gn, ps. — Lo studente.\nGli amici arrivano. Maschile plurale davanti a vocale. — Gli amici, non «li amici»."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "L'articolo determinativo accompagna un nome già noto o unico. Al maschile singolare si usa il davanti a consonante semplice (il libro, il cane), lo davanti a s più consonante, z, gn, ps, x e y (lo studente, lo zaino, lo gnomo), l' davanti a vocale (l'amico). Al femminile singolare si usa la, che diventa l' davanti a vocale (la casa, l'amica). Al plurale: i per il, gli per lo e per le vocali (i libri, gli studenti, gli amici), le per la (le case)."
+        },
+        {
           "type": "test",
           "content": "1. Che articolo vuole «studente»?",
           "options": [
@@ -289,7 +297,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Lo libro è qui (articolo sbagliato davanti a consonante semplice) → ✅ Il libro è qui\n❌ I amici arrivano (plurale sbagliato davanti a vocale) → ✅ Gli amici arrivano"
         },
         {
           "type": "instruction",
@@ -298,6 +306,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Maschile: Il treno parte alle otto.\nCon s più consonante: Lo sport preferito è il nuoto.\nPlurale: Gli esami finiscono a giugno."
         }
       ]
     },

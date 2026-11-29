@@ -226,6 +226,14 @@
           "content": "Studio italiano e lavoro. E aggiunge. — E, ed davanti a vocale.\nVorrei venire, ma sono stanco. Ma introduce un contrasto. — Ma, non «però ma».\nNon esco perché piove. Perché introduce la causa. — Perché più frase con l'indicativo."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Le congiunzioni collegano parole e frasi. E aggiunge (studio e lavoro), o propone un'alternativa (vieni o resti?), ma introduce un contrasto (vorrei, ma non posso), perché indica la causa (non esco perché piove), quindi la conseguenza (piove, quindi resto a casa), se la condizione (se piove, resto). E diventa ed davanti a parola che inizia per vocale, soprattutto con la stessa e: ed è vero. Nella frase scritta la congiunzione è preceduta dalla virgola quando unisce due frasi indipendenti."
+        },
+        {
           "type": "test",
           "content": "1. Che cosa introduce «ma»?",
           "options": [
@@ -289,7 +297,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Vorrei venire ma però sono stanco (due congiunzioni per lo stesso contrasto) → ✅ Vorrei venire, ma sono stanco\n❌ Non esco perché piove quindi (causa e conseguenza sovrapposte) → ✅ Non esco perché piove"
         },
         {
           "type": "instruction",
@@ -298,6 +306,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Aggiunta: Studio inglese e francese.\nContrasto: Il posto è bello, ma lontano.\nCausa: Sono in ritardo perché c'era traffico."
         }
       ]
     },

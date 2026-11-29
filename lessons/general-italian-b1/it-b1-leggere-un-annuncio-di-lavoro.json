@@ -218,6 +218,14 @@
           "content": "È richiesta la conoscenza dell'inglese. Requisito in forma impersonale e passiva. — È richiesta, non «richiede».\nOffriamo un contratto a tempo determinato. La voce dell'azienda è al presente attivo. — Offriamo, non «offre».\nInviare la candidatura entro il 30. Istruzione con l'infinito, senza soggetto. — Inviare, non «inviate»."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "L'annuncio di lavoro alterna due voci: quella dell'azienda, che presenta il ruolo al presente (cerchiamo, offriamo, richiediamo), e quella delle istruzioni, in forma impersonale o con l'infinito (si richiede, è richiesta, inviare la candidatura entro). Il lessico essenziale comprende annuncio, mansione, requisito, esperienza, contratto, tempo determinato e indeterminato, stage, full time e part time, candidatura, scadenza. Prima di rispondere conviene evidenziare tre informazioni: che cosa si deve fare, che cosa si deve sapere, che cosa si offre."
+        },
+        {
           "type": "test",
           "content": "1. Che cosa significa «tempo determinato»?",
           "options": [
@@ -281,7 +289,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Si richiede di conoscere l'inglese e la conoscenza dell'inglese è richiesta (ripetizione burocratica) → ✅ Si richiede la conoscenza dell'inglese\n❌ Inviate la candidatura entro il 30 (tu in un testo impersonale) → ✅ Inviare la candidatura entro il 30"
         },
         {
           "type": "instruction",
@@ -290,6 +298,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Requisito: Si richiede una buona conoscenza del tedesco.\nCondizione: Offriamo formazione retribuita per sei mesi.\nIstruzione: Le candidature vanno inviate entro venerdì."
         }
       ]
     },

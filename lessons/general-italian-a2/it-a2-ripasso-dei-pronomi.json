@@ -226,6 +226,14 @@
           "content": "Me lo dai domani? Mi diventa me davanti a lo. — Me lo, non «mi lo».\nGlielo dico stasera. La terza persona si unisce in glielo. — Glielo, non «gli lo».\nCe ne sono due. Ci diventa ce davanti a ne. — Ce ne sono."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Quando una frase ha due pronomi, l'indiretto precede il diretto e si unisce a lui: mi più lo dà me lo, ti più la dà te la, ci più li dà ce li, vi più ne dà ve ne. Alla terza persona singolare e plurale tutti i pronomi indiretti diventano glie-: glielo, gliela, glieli, gliele, gliene. Con i tempi composti il participio concorda con il pronome diretto: me le hai date."
+        },
+        {
           "type": "test",
           "content": "1. Come diventa mi davanti a lo?",
           "options": [
@@ -289,7 +297,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Mi lo dai (primo pronome non contratto) → ✅ Me lo dai\n❌ Gli la mando (terza persona non unita) → ✅ Gliela mando"
         },
         {
           "type": "instruction",
@@ -298,6 +306,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Consegna: Te lo porto domani.\nSpiegazione: Glielo spiego dopo.\nQuantità: Ce ne sono due."
         }
       ]
     },

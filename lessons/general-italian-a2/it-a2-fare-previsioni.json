@@ -218,6 +218,14 @@
           "content": "Secondo me pioverà. Il futuro esprime una previsione. — Pioverà = è probabile che piova.\nSarà già partito. Il futuro può indicare una supposizione. — Sarà = probabilmente è.\nAvrà circa quarant'anni. Il futuro stima un dato. — Avrà = probabilmente ha."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Il futuro semplice non indica solo un'azione futura: serve anche a fare previsioni e supposizioni sul presente e sul passato. Con gli avverbi forse, probabilmente e sicuramente la previsione è graduata. Nella lingua parlata la supposizione si esprime anche con dovere o con il futuro composto: deve essere partito, sarà partito."
+        },
+        {
           "type": "test",
           "content": "1. «Sarà già partito» parla del futuro o del presente?",
           "options": [
@@ -281,7 +289,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Secondo me pioverà domani con certezza assoluta (futuro presentato come fatto certo) → ✅ Secondo me domani pioverà\n❌ Sarà partito già ieri (futuro composto al posto del semplice) → ✅ Sarà partito ieri"
         },
         {
           "type": "instruction",
@@ -290,6 +298,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Meteo: Nel pomeriggio ci sarà vento.\nDeduzione: Non risponde: dormirà.\nStima: Il viaggio durerà tre ore."
         }
       ]
     },

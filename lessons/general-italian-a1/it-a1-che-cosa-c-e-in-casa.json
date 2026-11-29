@@ -218,6 +218,14 @@
           "content": "In cucina c'è un tavolo. Con un nome singolare si usa c'è. — C'è un tavolo.\nSul tavolo ci sono due libri. Con un nome plurale si usa ci sono. — Ci sono due libri.\nC'è un problema. C'è annuncia l'esistenza di qualcosa. — C'è, non «è»."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "C'è e ci sono indicano l'esistenza o la presenza di qualcosa in un luogo. Si usa c'è con un nome singolare e ci sono con un nome plurale: c'è un gatto, ci sono due gatti. Non si usa con i nomi propri né con i possessivi di persona: c'è Marco, non «c'è il mio amico» se l'amico è già noto. Nelle domande e nelle risposte brevi si usa da solo: c'è un bagno? Sì, c'è. Al passato diventa c'era e c'erano, al futuro ci sarà e ci saranno."
+        },
+        {
           "type": "test",
           "content": "1. Con che nome si usa ci sono?",
           "options": [
@@ -281,7 +289,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Sul tavolo è due libri (essere al posto di ci sono) → ✅ Sul tavolo ci sono due libri\n❌ C'è molti problemi (singolare con nome plurale) → ✅ Ci sono molti problemi"
         },
         {
           "type": "instruction",
@@ -290,6 +298,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Stanza: In soggiorno c'è un divano e ci sono due poltrone.\nCittà: Nel quartiere c'è una farmacia e ci sono due supermercati.\nProblema: C'è un errore nel modulo."
         }
       ]
     },

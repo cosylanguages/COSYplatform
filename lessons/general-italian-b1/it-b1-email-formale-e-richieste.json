@@ -226,6 +226,14 @@
           "content": "Gentile Dottoressa Rossi, Apertura formale con il titolo. — Gentile più titolo, non «Cara».\nLe scrivo per chiedere informazioni. Richiesta con il pronome di cortesia. — Le scrivo, non «ti scrivo».\nIn allegato trova il documento. Riferimento all'allegato con il Lei. — Trova, non «trovi» se ci si rivolge con il Lei."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Un'email formale ha tre parti: apertura con gentile più il titolo (Gentile Dottoressa Rossi, Gentile Dottor Bianchi), corpo con la richiesta espressa da le scrivo per più infinito o vorrei chiedere, e chiusura con cordiali saluti o distinti saluti. Il registro è al Lei: le scrivo, la ringrazio, mi scusi, in allegato trova. L'oggetto è breve e concreto: richiesta informazioni corso di italiano. Evita abbreviazioni, emoticon e punti esclamativi."
+        },
+        {
           "type": "test",
           "content": "1. Come si apre un'email formale?",
           "options": [
@@ -289,7 +297,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Ciao Dottoressa Rossi, ti scrivo per... (registro informale) → ✅ Gentile Dottoressa Rossi, le scrivo per...\n❌ In allegato trovi il file, cordiali saluti (tu e Lei mescolati) → ✅ In allegato trova il file, cordiali saluti"
         },
         {
           "type": "instruction",
@@ -298,6 +306,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Richiesta: Le scrivo per chiedere un appuntamento.\nAllegato: In allegato trova il curriculum.\nChiusura: RingraziandoLa, porgo cordiali saluti."
         }
       ]
     },

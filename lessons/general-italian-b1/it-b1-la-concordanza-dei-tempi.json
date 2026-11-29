@@ -218,6 +218,14 @@
           "content": "Penso che sia tardi. Reggente al presente, subordinata contemporanea al presente. — Sia.\nPensavo che fosse tardi. Reggente al passato, subordinata contemporanea al passato. — Fosse.\nCredo che abbia già finito. Azione anteriore rispetto al presente. — Abbia finito."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "La concordanza dei tempi regola il modo in cui la subordinata segue la reggente. Con la reggente al presente, la subordinata contemporanea va al congiuntivo presente (penso che sia tardi) e quella anteriore al congiuntivo passato (credo che abbia già finito). Con la reggente al passato, la contemporanea va al congiuntivo imperfetto (pensavo che fosse tardi) e l'anteriore al congiuntivo trapassato (ho pensato che fosse già partito). Con il futuro nella reggente, la subordinata resta al congiuntivo presente: spero che domani arrivi."
+        },
+        {
           "type": "test",
           "content": "1. Con «pensavo» quale congiuntivo si usa per un fatto contemporaneo?",
           "options": [
@@ -281,7 +289,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Pensavo che è tardi (indicativo nella subordinata) → ✅ Pensavo che fosse tardi\n❌ Ho pensato che fosse già partito ieri e pensavo che partisse oggi (mescolanza di tempi) → ✅ Ho pensato che fosse già partito ieri"
         },
         {
           "type": "instruction",
@@ -290,6 +298,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Contemporaneo: Credevo che il negozio fosse aperto.\nAnteriore: Sapevo che aveva già venduto tutto.\nFuturo: Spero che domani non piova."
         }
       ]
     },

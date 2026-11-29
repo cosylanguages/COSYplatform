@@ -218,6 +218,14 @@
           "content": "Chi è? Chi chiede la persona. — Chi è? — Sono Anna.\nDove abiti? Dove chiede il luogo. — Dove abiti? — Abito a Roma.\nPerché studi italiano? Perché chiede la causa. — Perché studi italiano? — Per lavoro."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Le parole interrogative aprono la domanda e vogliono il verbo subito dopo: chi (persona), che cosa (cosa), dove (luogo), quando (tempo), come (modo), perché (causa), quanto (quantità) e quale (scelta). L'ordine è parola interrogativa più verbo più soggetto: dove abiti?, che cosa fai?. Nelle domande senza parola interrogativa l'ordine resta lo stesso della frase affermativa e cambia solo l'intonazione: parli italiano?, oppure si aggiunge un punto interrogativo nella scrittura."
+        },
+        {
           "type": "test",
           "content": "1. Che parola si usa per chiedere il luogo?",
           "options": [
@@ -281,7 +289,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Dove tu abiti? (soggetto prima del verbo nella domanda con interrogativo) → ✅ Dove abiti?\n❌ Perché tu studi italiano? (ordine non idiomatico) → ✅ Perché studi italiano?"
         },
         {
           "type": "instruction",
@@ -290,6 +298,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Persona: Chi hai invitato alla festa?\nModo: Come si arriva alla stazione?\nQuantità: Quanto costa il biglietto?"
         }
       ]
     },

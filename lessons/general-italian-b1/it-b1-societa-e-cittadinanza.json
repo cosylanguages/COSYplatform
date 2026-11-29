@@ -218,6 +218,14 @@
           "content": "Il comune ha approvato il progetto. Le istituzioni come soggetto. — Il comune, non «la comune».\nI cittadini possono votare al referendum. Potere più infinito per i diritti. — Possono votare.\nIl diritto è garantito dalla Costituzione. I diritti si enunciano al passivo. — È garantito, non «garantisce»."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Il lessico civico comprende comune, provincia, regione, stato, parlamento, governo, sindaco, consiglio, referendum, elezioni, voto, diritto, dovere, cittadinanza, volontariato, associazione. La partecipazione si esprime con votare, candidarsi, associarsi, firmare una petizione, partecipare a un'assemblea. I diritti si enunciano spesso al passivo con l'agente espresso: il diritto allo studio è garantito dalla Costituzione. Nel discorso civico è frequente il si impersonale: in Italia si vota a diciotto anni."
+        },
+        {
           "type": "test",
           "content": "1. Chi approva un progetto comunale?",
           "options": [
@@ -281,7 +289,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Il comune hanno approvato (accordo sbagliato con il soggetto) → ✅ Il comune ha approvato\n❌ Il diritto garantisce dalla Costituzione (passivo senza essere) → ✅ Il diritto è garantito dalla Costituzione"
         },
         {
           "type": "instruction",
@@ -290,6 +298,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Locale: La regione finanzia il trasporto pubblico locale.\nDiritto: Il diritto alla salute è garantito dal servizio sanitario.\nPartecipazione: All'assemblea hanno partecipato sessanta residenti."
         }
       ]
     },

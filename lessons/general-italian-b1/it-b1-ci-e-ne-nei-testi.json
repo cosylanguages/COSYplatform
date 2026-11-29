@@ -226,6 +226,14 @@
           "content": "Ci vado ogni giorno. Ci sostituisce un luogo. — Ci = in ufficio.\nNe parliamo domani. Ne sostituisce di più argomento. — Ne = del problema.\nNe voglio due. Ne sostituisce una quantità. — Ne = di quelle cose."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Ci sostituisce un luogo introdotto da a, in, su: vado in ufficio, ci vado. Sostituisce anche a ciò e in ciò: penso al problema, ci penso. Ne sostituisce di più un nome o un argomento: parlo del film, ne parlo; e sostituisce una quantità: ho tre libri, ne ho tre. Con i tempi composti ne vuole l'accordo del participio: ne ho comprati due."
+        },
+        {
           "type": "test",
           "content": "1. Che cosa sostituisce ne?",
           "options": [
@@ -289,7 +297,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Vado in palestra? Sì, vado ci (pronome dopo il verbo) → ✅ Vai in palestra? Sì, ci vado\n❌ Ne ho comprato due libri (participio senza accordo) → ✅ Ne ho comprati due"
         },
         {
           "type": "instruction",
@@ -298,6 +306,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Luogo: Vai in palestra? Sì, ci vado.\nArgomento: Il film? Ne abbiamo parlato ieri.\nQuantità: Biglietti? Ne ho presi due."
         }
       ]
     },
