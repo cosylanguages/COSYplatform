@@ -225,6 +225,14 @@
           "content": "Leggo un quotidiano online. Genere e supporto. — Quotidiano, non «giornale giornaliero».\nIl titolo annuncia una riforma. Il titolo come soggetto. — Annuncia, non «dice di».\nL'intervista è stata pubblicata ieri. Le notizie usano spesso il passivo. — È stata pubblicata."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Il lessico dei media comprende quotidiano, settimanale, telegiornale, radio, podcast, sito, testata, articolo, titolo, sommario, intervista, inchiesta, editoriale, rassegna stampa. Le notizie si raccontano spesso al passivo, perché l'azione conta più di chi la compie: la riforma è stata approvata, i dati sono stati diffusi. Un titolo italiano omette l'articolo e usa il presente: Governo approva la riforma. Capire un titolo richiede quindi di ricostruire soggetto, verbo e complemento."
+        },
+        {
           "type": "test",
           "content": "1. Che cosa manca spesso in un titolo italiano?",
           "options": [
@@ -288,7 +296,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Il titolo dice che il governo approva, quindi è già legge (deduzione dal titolo) → ✅ Il titolo annuncia l'approvazione; la legge sarà pubblicata dopo\n❌ Secondo me dice la fonte (uso sbagliato della formula) → ✅ Secondo la fonte, i dati sono cambiati"
         },
         {
           "type": "instruction",
@@ -297,6 +305,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Genere: L'editoriale commenta la riforma.\nAttribuzione: Secondo la stampa locale, il cantiere riaprirà.\nPassivo: I dati sono stati pubblicati ieri."
         }
       ]
     },

@@ -218,6 +218,14 @@
           "content": "Il libro è sul tavolo. Su più articolo indica il contatto dall'alto. — Sul tavolo.\nLa banca è davanti alla stazione. Davanti vuole a con il nome. — Davanti alla, non «davanti la».\nLa borsa è dentro l'armadio. Dentro può reggere a oppure essere preposizione semplice. — Dentro l'armadio, dentro all'armadio."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Le preposizioni di luogo indicano dove si trova qualcosa: su, sotto, sopra, dentro, fuori, davanti, dietro, accanto, vicino, lontano, tra e fra. Alcune funzionano da sole (davanti, dentro, fuori) e altre vogliono a o di più il nome (accanto a, vicino a, davanti a, fuori da). Su e in si articolano con l'articolo: sul tavolo, nel cassetto, nella borsa. Per la posizione approssimativa si usano qui, qua, lì e là."
+        },
+        {
           "type": "test",
           "content": "1. Che cosa vuole «davanti»?",
           "options": [
@@ -281,7 +289,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Il libro è su il tavolo (preposizione non articolata) → ✅ Il libro è sul tavolo\n❌ La banca è davanti la stazione (manca la preposizione a) → ✅ La banca è davanti alla stazione"
         },
         {
           "type": "instruction",
@@ -290,6 +298,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Contatto: Il telefono è sul comodino.\nSpazio chiuso: Le chiavi sono nella borsa.\nProssimità: Il bar è accanto alla scuola."
         }
       ]
     },

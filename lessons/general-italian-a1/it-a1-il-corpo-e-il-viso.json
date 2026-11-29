@@ -226,6 +226,14 @@
           "content": "Io sono italiano. Essere con nazionalità e aggettivi. — Sono, non «ho».\nTu hai vent'anni. L'età si esprime con avere. — Ho vent'anni, non «sono venti».\nLei è a casa. Essere con un luogo di stato. — È a casa, non «ha a casa»."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Essere e avere sono i due verbi più frequenti e si usano in contesti diversi. Essere serve per l'identità (sono Anna, sono italiano), la professione (sono insegnante), l'origine (sono di Roma) e lo stato o la posizione (sono stanco, sono a casa). Avere serve per il possesso (ho una macchina), l'età (ho vent'anni), la famiglia (ho due fratelli) e molte espressioni fisse (ho fame, ho freddo, ho ragione). Attenzione: la nazionalità e la professione non vogliono l'articolo, mentre in altre lingue lo richiedono."
+        },
+        {
           "type": "test",
           "content": "1. Come si dice l'età in italiano?",
           "options": [
@@ -289,7 +297,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Sono vent'anni (essere al posto di avere per l'età) → ✅ Ho vent'anni\n❌ Ho italiano (avere al posto di essere per la nazionalità) → ✅ Sono italiano"
         },
         {
           "type": "instruction",
@@ -298,6 +306,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Identità: Sono Sara e sono di Milano.\nPossesso: Ho una sorella e due cugini.\nStato: Oggi sono stanco, ho sonno."
         }
       ]
     },

@@ -218,6 +218,14 @@
           "content": "In riferimento all'annuncio del 10 maggio, Apertura che collega la lettera all'annuncio. — In riferimento a, non «riguardo all'annuncio» soltanto.\nMi candido per la posizione di assistente. La candidatura si dichiara con candidarsi. — Mi candido per, non «mi candido come» se il ruolo è un nome.\nResto a disposizione per un colloquio. Chiusura formale standard. — Resto a disposizione."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "La lettera di presentazione ha quattro parti: apertura con in riferimento all'annuncio e la data; candidatura con mi candido per la posizione di più il nome del ruolo; due o tre argomenti che collegano l'esperienza ai requisiti, al passato prossimo e con esempi concreti; chiusura con resto a disposizione per un colloquio e cordiali saluti. Va al Lei, non supera una pagina, e non ripete il curriculum: lo interpreta."
+        },
+        {
           "type": "test",
           "content": "1. Che cosa deve fare la lettera rispetto al curriculum?",
           "options": [
@@ -281,7 +289,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Mi candido come assistente amministrativo (preposizione da verificare) → ✅ Mi candido per la posizione di assistente amministrativo\n❌ Ciao, ho visto l'annuncio e mi interessa (registro informale) → ✅ In riferimento all'annuncio, mi candido per la posizione indicata"
         },
         {
           "type": "instruction",
@@ -290,6 +298,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Apertura: In riferimento all'annuncio pubblicato sul vostro sito,\nArgomento: Ho coordinato un team di quattro persone per due anni.\nChiusura: Resto a disposizione per un colloquio e ringrazio per l'attenzione."
         }
       ]
     },

@@ -236,6 +236,14 @@
           "content": "Avevano già mangiato. Azione anteriore a un fatto passato. — Avevano più participio.\nNon sapevo che era partita. L'azione precede il momento di cui parlo. — Era partita, non è partita.\nMi ha detto che si era trasferito a Roma. Anteriorità rispetto al racconto. — Si era trasferito."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Il trapassato prossimo si forma con l'imperfetto di avere o essere più il participio passato: avevo finito, ero andato. Indica un'azione conclusa prima di un'altra azione al passato: quando sono arrivato, avevano già mangiato. Con essere il participio concorda con il soggetto: erano partite. Si usa anche nel discorso indiretto per un fatto anteriore a quello riferito."
+        },
+        {
           "type": "test",
           "content": "1. Rispetto a quale momento è anteriore l'azione?",
           "options": [
@@ -299,7 +307,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Quando sono arrivato, hanno già mangiato (passato prossimo per un'azione anteriore) → ✅ Quando sono arrivato, avevano già mangiato\n❌ Era partito le ragazze (participio senza accordo) → ✅ Erano partite le ragazze"
         },
         {
           "type": "instruction",
@@ -308,6 +316,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Anteriorità: Il film era già cominciato quando siamo entrati.\nDiscorso indiretto: Mi ha spiegato che aveva perso il treno.\nSorpresa: Non sapevo che avevi cambiato casa."
         }
       ]
     },

@@ -218,6 +218,14 @@
           "content": "Ieri ho incontrato Marco. Il passato prossimo racconta l'azione conclusa. — Ho incontrato.\nEra una giornata fredda. L'imperfetto descrive lo sfondo. — Era, non «è stata».\nAbbiamo deciso di tornare. La decisione è un fatto puntuale. — Abbiamo deciso."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Nel racconto il passato prossimo indica l'azione conclusa, quella che fa avanzare la storia: ieri ho incontrato Marco, abbiamo deciso di tornare. L'imperfetto descrive lo sfondo, le circostanze, le abitudini e gli stati: era una giornata fredda, pioveva, da bambino andavo al mare ogni estate. Spesso i due tempi convivono: mentre tornavo a casa (sfondo), ho visto un incidente (fatto). I marcatori aiutano: ieri, all'improvviso, una volta vogliono il passato prossimo; ogni giorno, sempre, di solito vogliono l'imperfetto."
+        },
+        {
           "type": "test",
           "content": "1. Quale tempo descrive lo sfondo?",
           "options": [
@@ -281,7 +289,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Ieri ero al cinema (imperfetto per un fatto concluso) → ✅ Ieri sono andato al cinema\n❌ Ogni estate sono andato al mare (passato prossimo per un'abitudine) → ✅ Ogni estate andavo al mare"
         },
         {
           "type": "instruction",
@@ -290,6 +298,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Sfondo: C'era molta gente e faceva caldo.\nFatto: A un tratto ho visto Anna.\nAbitudine: Da ragazzo giocavo a calcio ogni domenica."
         }
       ]
     },

@@ -51,3 +51,25 @@ test('the Greek and Russian rule labels are stripped too', (t) => {
   const russian = parse('<html><body><h1>X</h1><div class="box rule-box"><p>Правило: Спроси, куда движется.</p></div></body></html>');
   assert.equal(russian.rule, 'Правило: Спроси, куда движется.', 'Russian pages carry no stripped label');
 });
+
+test('the Italian labels the platform ships are read, not skipped', (t) => {
+  if (!hasPython) { t.skip('python3 is not available'); return; }
+  const page = parse(`<html><body>
+    <h1>X</h1>
+    <div class="outcome-banner">🎯 <strong>Obiettivo comunicativo:</strong> Sai dire che cosa pensi.</div>
+    <div class="box mint"><h3>👀 Cosa osservi?</h3><p>Il congiuntivo compare nella subordinata.</p></div>
+    <div class="box why"><h3>★ Perché conta</h3><p>Distingue chi parla con precisione.</p></div>
+    <div class="box native"><h3>💭 Pensa come un madrelingua</h3><p>Nel parlato l'indicativo compare.</p></div>
+    <div class="examples"><span class="label">Altri esempi</span><ul><li>Credo che sia giusto.</li></ul></div>
+    <div class="mistakes"><div class="wrong-line">❌ <span class="wrong-text">Penso che è</span></div>
+    <div class="right-line">✅ <span>Penso che sia</span></div></div>
+  </body></html>`);
+  assert.equal(page.outcome, 'Sai dire che cosa pensi.');
+  assert.match(page.observe, /Il congiuntivo compare/);
+  assert.match(page.why, /Distingue chi parla/);
+  assert.match(page.native, /Nel parlato/);
+  assert.equal(page.extra.length, 1);
+  assert.equal(page.traps.length, 1, 'the Italian error pair uses a plain span for the correction');
+  assert.equal(page.traps[0].wrong, 'Penso che è');
+  assert.equal(page.traps[0].right, 'Penso che sia');
+});

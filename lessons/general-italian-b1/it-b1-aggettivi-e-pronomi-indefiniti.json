@@ -218,6 +218,14 @@
           "content": "Qualche volta vado al cinema. Qualche vuole il singolare. — Qualche volta, non qualche volte.\nAlcuni studenti hanno protestato. Alcuni vuole il plurale. — Alcuni studenti.\nNon ho nessuna fretta. Nessuno al singolare, con la negazione. — Nessuna fretta.\nOgni mattina bevo un caffè. Ogni è invariabile e singolare. — Ogni mattina."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Qualche si usa solo al singolare e significa un numero imprecisato: qualche libro. Alcuni e alcune vogliono il plurale e significano un certo numero: alcuni libri. Nessuno si usa al singolare e richiede la negazione: non ho nessun dubbio. Ogni è invariabile e singolare, tutto concorda e vuole l'articolo, altro può essere aggettivo o pronome, e certi indica un gruppo non identificato."
+        },
+        {
           "type": "test",
           "content": "1. Qualche vuole il singolare o il plurale?",
           "options": [
@@ -281,7 +289,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Qualche volte sono andato (qualche con il plurale) → ✅ Qualche volta sono andato\n❌ Ho nessun dubbio (manca la negazione) → ✅ Non ho nessun dubbio"
         },
         {
           "type": "instruction",
@@ -290,6 +298,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Vago: Qualche giorno andiamo al mare.\nNumero: Alcune persone aspettavano fuori.\nTotale: Tutti i biglietti sono venduti."
         }
       ]
     },

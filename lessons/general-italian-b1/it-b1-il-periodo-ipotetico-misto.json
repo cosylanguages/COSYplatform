@@ -218,6 +218,14 @@
           "content": "Se avessi studiato, ora sarei medico. Condizione nel passato, conseguenza nel presente. — Avessi più sarei.\nSe fossi più organizzato, avrei finito. Condizione nel presente, conseguenza nel passato. — Fossi più avrei finito.\nSe avessi preso quel treno, adesso sarei a Roma. Il risultato si vede ancora oggi. — Avessi preso più sarei."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Il periodo ipotetico misto unisce due tipi quando la condizione e la conseguenza non stanno nello stesso tempo. Se la condizione è nel passato e il risultato è ancora nel presente, si usa il congiuntivo trapassato nella subordinata e il condizionale presente nella reggente: se avessi studiato, ora sarei medico. Se la condizione è nel presente e la conseguenza nel passato, si usa il congiuntivo imperfetto e il condizionale passato: se fossi più organizzato, avrei finito in tempo. Avverbi come ora, adesso e oggi rendono esplicito il salto temporale."
+        },
+        {
           "type": "test",
           "content": "1. Che cosa distingue il periodo misto?",
           "options": [
@@ -281,7 +289,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Se avessi studiato, ora fossi medico (congiuntivo nella reggente) → ✅ Se avessi studiato, ora sarei medico\n❌ Se fossi più organizzato, finivo in tempo (indicativo nella reggente) → ✅ Se fossi più organizzato, avrei finito in tempo"
         },
         {
           "type": "instruction",
@@ -290,6 +298,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Studio: Se avessi scelto giurisprudenza, ora farei l'avvocato.\nLavoro: Se fossi meno impulsivo, non avrei perso quel posto.\nViaggio: Se avessimo prenotato, oggi saremmo partiti."
         }
       ]
     },

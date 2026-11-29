@@ -226,6 +226,14 @@
           "content": "Il libro è sul tavolo. Articolo più nome più verbo più complemento. — Il libro è.\nUna casa grande. L'aggettivo segue il nome. — Casa grande.\nIo sono italiano. Essere collega il soggetto all'aggettivo. — Sono italiano."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Una frase italiana minima ha un soggetto e un verbo: Marco parla, io lavoro, la casa è grande. Il soggetto è spesso un nome con il suo articolo (il libro, una casa), l'aggettivo segue il nome e concorda con esso, e il verbo porta già l'informazione sulla persona, tanto che il pronome si omette. Essere e avere sono i due verbi di base: essere per identità e stato (sono italiano, sono a casa), avere per possesso, età ed espressioni fisse (ho una macchina, ho vent'anni, ho fame)."
+        },
+        {
           "type": "test",
           "content": "1. Di che cosa ha bisogno una frase minima?",
           "options": [
@@ -289,7 +297,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Libro il è sul tavolo (ordine delle parole sbagliato) → ✅ Il libro è sul tavolo\n❌ Sono venti anni (essere al posto di avere per l'età) → ✅ Ho vent'anni"
         },
         {
           "type": "instruction",
@@ -298,6 +306,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Frase minima: La casa è grande.\nPossesso: Ho due fratelli.\nPresentazione: Sono Anna, sono italiana."
         }
       ]
     },

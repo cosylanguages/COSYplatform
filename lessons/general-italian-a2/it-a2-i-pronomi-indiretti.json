@@ -218,6 +218,14 @@
           "content": "Mi ha telefonato ieri. Mi sostituisce a me. — Mi = a me.\nGli ho scritto una mail. Gli sostituisce a lui. — Gli = a lui.\nLe ho detto la verità. Le sostituisce a lei. — Le = a lei, non a loro."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "I pronomi indiretti sostituiscono un complemento introdotto da a: mi, ti, gli, le, ci, vi, gli. Hanno la stessa forma per maschile e femminile tranne alla terza persona, dove gli è per lui e le per lei, mentre gli serve anche per loro nella lingua comune. Si mettono davanti al verbo coniugato e attaccati all'infinito, all'imperativo e al gerundio: mi ha scritto, voglio scrivergli, scrivigli."
+        },
+        {
           "type": "test",
           "content": "1. Quale pronome sostituisce «a loro»?",
           "options": [
@@ -281,7 +289,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Ho telefonato le (pronome come oggetto diretto) → ✅ Le ho telefonato\n❌ Gli ho detto a lei (pronome e complemento insieme) → ✅ Le ho detto"
         },
         {
           "type": "instruction",
@@ -290,6 +298,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Telefono: Le ho telefonato due volte.\nScrittura: Gli ho mandato il documento.\nRichiesta: Ci hanno chiesto di aspettare."
         }
       ]
     },

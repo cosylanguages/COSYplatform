@@ -218,6 +218,14 @@
           "content": "Vorrei un caffè, per favore. Richiesta cortese. — Vorrei, non voglio.\nPotresti aiutarmi? Richiesta di favore. — Potresti, non puoi.\nSarebbe meglio aspettare. Consiglio attenuato. — Sarebbe, non è."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Il condizionale presente si forma con l'infinito più le desinenze -ei, -esti, -ebbe, -emmo, -este, -ebbero: parlerei, prenderesti, dormirebbe. Le forme irregolari hanno la stessa radice del futuro: sarei, avrei, andrei, verrei, farei, direi, potrei, dovrei, vorrei, saprei. Si usa per richieste cortesi, desideri, consigli attenuati e per notizie non confermate."
+        },
+        {
           "type": "test",
           "content": "1. Quale radice hanno le forme irregolari?",
           "options": [
@@ -281,7 +289,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Voglio un caffè, per favore (presente brusco in una richiesta) → ✅ Vorrei un caffè, per favore\n❌ Puoi aiutarmi? in un contesto formale (troppo diretto) → ✅ Potrebbe aiutarmi?"
         },
         {
           "type": "instruction",
@@ -290,6 +298,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Richiesta: Mi passeresti il sale?\nDesiderio: Andrei volentieri in vacanza.\nCautela: Secondo le fonti, sarebbe già partito."
         }
       ]
     },

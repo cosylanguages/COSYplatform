@@ -226,6 +226,14 @@
           "content": "Domani partirò per Milano. Programma futuro. — Partirò, non «parto».\nTi chiamerò stasera. Promessa. — Chiamerò con l'accento finale.\nFra due anni finirò gli studi. Progetto a lungo termine. — Finirò, non «finisco»."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Il futuro semplice si forma aggiungendo le desinenze -ò, -ai, -à, -emo, -ete, -anno all'infinito senza la vocale finale: parlare dà parlerò, prendere dà prenderò, dormire dà dormirò. I verbi in -care e -gare mantengono il suono duro: cercherò, pagherai. Indica azioni future, promesse, previsioni e, con valore di supposizione, anche fatti presenti: sarà tardi."
+        },
+        {
           "type": "test",
           "content": "1. Quale vocale cade nell'infinito?",
           "options": [
@@ -289,7 +297,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Domani parto per Milano (presente per un progetto futuro) → ✅ Domani partirò per Milano\n❌ Cercerò un lavoro (manca la h) → ✅ Cercherò un lavoro"
         },
         {
           "type": "instruction",
@@ -298,6 +306,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Programma: Domenica andremo in montagna.\nPromessa: Ti scriverò appena arrivo.\nPrevisione: Il prezzo salirà ancora."
         }
       ]
     },

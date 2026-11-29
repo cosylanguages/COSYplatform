@@ -218,6 +218,14 @@
           "content": "Il testo tratta di un problema attuale. Presentare l'argomento del testo. — Tratta di, non «parla su».\nL'autore sostiene che la soluzione è politica. Attribuire una tesi con il congiuntivo o l'indicativo secondo la certezza. — Sostiene che è / sia.\nIn sintesi, servono regole chiare. Chiudere con la sintesi. — In sintesi."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Riassumere significa scegliere e riformulare. Prima si individua l'argomento (il testo tratta di), poi la tesi (l'autore sostiene che, secondo l'autore), poi due o tre argomenti (in primo luogo, inoltre) e infine la conclusione (in sintesi, in conclusione). La parafrasi sostituisce le parole con sinonimi e cambia la struttura della frase: «i prezzi aumentano» diventa «si registra un aumento dei prezzi». Un riassunto non aggiunge opinioni e non copia frasi intere."
+        },
+        {
           "type": "test",
           "content": "1. Che cosa fa un riassunto?",
           "options": [
@@ -281,7 +289,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Il testo parla su un problema (preposizione sbagliata) → ✅ Il testo tratta di un problema\n❌ Riassunto con cinque frasi copiate dall'originale (parafrasi assente) → ✅ Riassunto con le informazioni riscritte e collegate"
         },
         {
           "type": "instruction",
@@ -290,6 +298,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Argomento: Il testo tratta del rapporto tra lavoro e tecnologia.\nTesi: Secondo l'autore, la formazione è la priorità.\nSintesi: In sintesi, servono investimenti e regole."
         }
       ]
     },

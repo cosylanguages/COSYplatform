@@ -218,6 +218,14 @@
           "content": "Il ritmo è serrato. La valutazione si appoggia a un elemento concreto. — Serrato, non «molto veloce» soltanto.\nLo consiglio a chi ama i gialli. Il consiglio indica il pubblico adatto. — Lo consiglio a chi.\nNel complesso è convincente. La formula di sintesi chiude il giudizio. — Nel complesso."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Una recensione breve ha tre parti: la descrizione dell'opera in due o tre frasi (che cosa è, di chi, di che cosa parla), la valutazione con almeno due elementi concreti (ritmo, stile, interpretazione, struttura) e il consiglio con il pubblico adatto. Il giudizio si esprime con aggettivi precisi (coinvolgente, lento, originale, prevedibile, curato) e con le formule nel complesso, quello che funziona è, quello che manca è. Per un giudizio negativo si resta specifici: la trama è prevedibile, i personaggi sono piatti."
+        },
+        {
           "type": "test",
           "content": "1. Che cosa rende credibile una recensione?",
           "options": [
@@ -281,7 +289,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ È bellissimo e stupendo e fantastico (aggettivi senza prove) → ✅ È coinvolgente: la prima parte tiene il ritmo alto e i personaggi sono credibili\n❌ Lo consiglio a tutti (consiglio senza pubblico) → ✅ Lo consiglio a chi ama i romanzi storici"
         },
         {
           "type": "instruction",
@@ -290,6 +298,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Descrizione: È un film di due ore tratto da un romanzo degli anni Ottanta.\nValutazione: La fotografia è curata, ma la seconda parte perde ritmo.\nConsiglio: Lo consiglio a chi cerca una storia lenta e atmosferica."
         }
       ]
     },

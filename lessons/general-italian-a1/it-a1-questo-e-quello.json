@@ -218,6 +218,14 @@
           "content": "Questo libro è mio. Questo indica vicinanza. — Questo libro.\nQuella casa è grande. Quello si adatta al genere e al suono. — Quella casa, quell'uomo.\nPreferisco questo. Come pronome sostituisce il nome. — Preferisco questo."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "I dimostrativi indicano la posizione di qualcosa rispetto a chi parla. Questo si usa per ciò che è vicino e ha quattro forme: questo, questa, questi, queste. Quello si usa per ciò che è lontano e si comporta come l'articolo determinativo: quello, quella, quell' davanti a vocale, quei, quegli, quelle. Come aggettivi precedono il nome (questo libro, quella casa); come pronomi lo sostituiscono (preferisco questo). Nella lingua parlata si sente spesso quello lì e questo qui per rafforzare."
+        },
+        {
           "type": "test",
           "content": "1. Che forma ha «quello» davanti a vocale?",
           "options": [
@@ -281,7 +289,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Quello casa è grande (dimostrativo non concordato) → ✅ Quella casa è grande\n❌ Questi libro è mio (plurale con nome singolare) → ✅ Questo libro è mio"
         },
         {
           "type": "instruction",
@@ -290,6 +298,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Vicino: Questa borsa è nuova.\nLontano: Quegli studenti sono stranieri.\nPronome: Preferisco quello, è più comodo."
         }
       ]
     },

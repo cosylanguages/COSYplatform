@@ -218,6 +218,14 @@
           "content": "Oggi fa freddo. Con caldo, freddo e bello si usa fare. — Fa freddo, non è freddo.\nDomani pioverà tutto il giorno. Piovere e nevicare hanno soggetto nullo. — Piove, non «esso piace».\nC'è molto vento sul mare. Vento e nebbia vogliono c'è. — C'è vento, non «fa vento»."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Il tempo si descrive con tre strutture fisse: fare più caldo, freddo, bello o brutto; c'è più vento, nebbia, nuvolosità; e i verbi piovere, nevicare e grandinare, che si usano solo alla terza persona senza soggetto. Le previsioni usano il futuro: domani pioverà, domenica ci sarà sole. Per le temperature si dice ci sono venti gradi oppure fa venti gradi."
+        },
+        {
           "type": "test",
           "content": "1. Con vento si usa fare o c'è?",
           "options": [
@@ -281,7 +289,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Oggi c'è caldo (struttura sbagliata con un aggettivo) → ✅ Oggi fa caldo\n❌ Fa vento forte (fare con un nome) → ✅ C'è vento forte"
         },
         {
           "type": "instruction",
@@ -290,6 +298,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Caldo: In estate fa molto caldo a Roma.\nPioggia: Ieri ha piovuto tutto il pomeriggio.\nPrevisioni: Domani ci sarà nebbia in pianura."
         }
       ]
     },

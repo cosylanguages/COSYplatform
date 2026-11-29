@@ -218,6 +218,14 @@
           "content": "Ho buone competenze digitali. Competenza come nome con avere. — Ho competenze, non «sono competente di tutto».\nSto seguendo un corso di aggiornamento. Formazione in corso con stare più gerundio. — Sto seguendo, non «seguo ora» soltanto.\nVorrei specializzarmi nel settore. Progetto di formazione con il condizionale. — Vorrei specializzarmi."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Le competenze si dichiarano in tre modi: con il nome (ho competenze digitali, ho una buona conoscenza del tedesco), con sa più infinito (so usare Excel, so gestire un team) e con essere in grado di più infinito, più formale. La formazione in corso vuole stare più gerundio: sto seguendo un corso, mi sto aggiornando. Il percorso concluso vuole il passato prossimo: ho conseguito una certificazione, mi sono specializzato. I progetti futuri vogliono il condizionale o il futuro: vorrei specializzarmi, seguirò un master."
+        },
+        {
           "type": "test",
           "content": "1. Come si dichiara una competenza in modo formale?",
           "options": [
@@ -281,7 +289,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Sono competente di Excel (costruzione sbagliata) → ✅ Ho buone competenze su Excel / So usare Excel\n❌ Seguo un corso di aggiornamento l'anno scorso (presente per un fatto passato) → ✅ L'anno scorso ho seguito un corso di aggiornamento"
         },
         {
           "type": "instruction",
@@ -290,6 +298,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Competenza: So gestire la contabilità di base.\nFormazione in corso: Mi sto aggiornando sulle nuove normative.\nProgetto: Vorrei conseguire una certificazione di inglese."
         }
       ]
     },

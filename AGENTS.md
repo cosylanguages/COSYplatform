@@ -548,9 +548,22 @@ regresses fails the suite.
 `scripts/audit-parse-coverage.py` (`python3 scripts/audit-parse-coverage.py --write`, needs the COSYmanuals checkout)
 writes `docs/PARSE_COVERAGE.md`: every cited page classified as full, rule-only, examples-only or unreadable, with the
 lessons that cite each thin page. First run over 1 743 cited pages: 1 636 full, 64 examples-only, 41 unreadable, 0
-missing. In our five languages only three pages are unreadable - `en/confusing-grammar-guide` (an index page, cited by
-41 exam lessons), `it/congiuntivo-presente` and `it/congiuntivo-imperfetto`, which use a frame with no `rule-box`; the
-other 38 sit in the German, Spanish and Portuguese reference rows.
+missing. In our five languages only one page is now unreadable - `en/confusing-grammar-guide`, an index page cited by 41 exam
+lessons where the builder falls back to the checklist; the other 38 sit in the German, Spanish and Portuguese
+reference rows.
+
+`it/congiuntivo-presente` and `it/congiuntivo-imperfetto` were the last two unreadable pages we ship, and they were
+written rather than parsed around: both now carry the B1 frame (gapped opener, three examples, `Cosa osservi?`, the
+paradigm table plus a three-column table, rule box, why/native/pronunciation, example bank, two error pairs,
+mnemonic, links, checklist, three exercises), so `it` reads 98 full of 104 cited pages and 0 unreadable. The rewrite
+also fixed a real typo on the imperfetto page (`fossa finito`), added the rule neither page stated, and gave the
+imperfetto page the `se` hypothesis its pager had always pointed at.
+
+The parser also learned the Italian labels it had never matched - `Obiettivo comunicativo:`, `Cosa osservi?`,
+`Perche conta`, `Pensa come un madrelingua`, `Altri esempi` - and accepts an error pair whose correction is a plain
+`<span>` rather than `span.right-text`. That is why the 195 Italian decks were thin: the pages were complete and the
+parser was looking for French and English words. The Italian rebuild added 3 303 content lines and removed 223, of
+which the removals are the placeholder `Nessun errore registrato per questo punto.`
 
 Russian A2 now carries five authored texts, the first outside English:
 `data/authored-context/general-ru-a2.json` holds a childhood memory, a flat hunt, a faulty kettle, a lost suitcase and

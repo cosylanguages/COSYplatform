@@ -218,6 +218,14 @@
           "content": "Faccio la raccolta differenziata ogni giorno. Abitudine al presente con frequenza. — Faccio, non «sto facendo».\nCompro prodotti a km zero. Scelta di consumo. — A km zero, non «a zero km».\nSi spreca ancora troppo cibo. Si impersonale per un fenomeno collettivo. — Si spreca."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Il consumo responsabile si racconta con il presente e gli avverbi di frequenza (ogni giorno, due volte a settimana, raramente), con le quantità (un chilo, la metà, il venti per cento) e con le scelte (compro usato, evito gli imballaggi, porto la borsa da casa). Per descrivere un fenomeno collettivo si usa il si impersonale: si spreca troppo cibo, si ricicla poco. Il lessico comprende consumo, rifiuto, riciclo, imballaggio, filiera, spreco, risparmio, usato, riparare."
+        },
+        {
           "type": "test",
           "content": "1. Come si descrive un'abitudine?",
           "options": [
@@ -281,7 +289,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Faccio la raccolta differenziata ogni giorno ieri (tempo con marcatore passato) → ✅ Ieri ho fatto la raccolta differenziata\n❌ Si spreca troppo cibo da noi tutti (ridondanza con il si impersonale) → ✅ Si spreca troppo cibo"
         },
         {
           "type": "instruction",
@@ -290,6 +298,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Abitudine: Porto la borsa da casa tutte le volte.\nQuantità: Ho ridotto i rifiuti di un terzo.\nFenomeno: In Italia si ricicla bene la carta e meno la plastica."
         }
       ]
     },

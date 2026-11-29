@@ -225,6 +225,14 @@
           "content": "Il ragazzo e la ragazza. I nomi in -o sono di solito maschili, quelli in -a femminili. — La ragazza.\nIl professore e la professoressa. Il femminile si forma con -essa o -trice. — La professoressa.\nLa casa è femminile. L'articolo rivela il genere. — La casa."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "In italiano il genere dei nomi non sempre si deduce dalla desinenza. Sono di solito maschili i nomi in -o (libro, tavolo), molti in -e (il fiore, il padre) e i nomi in -tore e -sore (il pittore, il professore). Sono di solito femminili i nomi in -a (casa, porta), molti in -e (la chiave, la madre) e quelli in -zione, -sione, -tà e -trice (la stazione, la televisione, la città, la scrittrice). Il femminile dei mestieri si forma con -a (il maestro, la maestra), -essa (il professore, la professoressa) o -trice (lo scrittore, la scrittrice)."
+        },
+        {
           "type": "test",
           "content": "1. I nomi in -zione sono maschili o femminili?",
           "options": [
@@ -288,7 +296,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ La problema è complicata (genere sbagliato) → ✅ Il problema è complicato\n❌ La libro è nuovo (genere dal nome, non dalla desinenza) → ✅ Il libro è nuovo"
         },
         {
           "type": "instruction",
@@ -297,6 +305,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Maschile: Il problema è complicato.\nFemminile: La stazione è vicina.\nMestiere: La dottoressa arriva alle nove."
         }
       ]
     },

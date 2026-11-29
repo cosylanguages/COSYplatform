@@ -218,6 +218,14 @@
           "content": "Io parlo italiano. Prima coniugazione: parl- più o. — Parlo, non «parlo io» obbligatorio.\nTu prendi un caffè. Seconda coniugazione: prend- più i. — Prendi, non «prendo tu».\nNoi partiamo domani. Terza coniugazione: part- più iamo. — Partiamo, non «partamo»."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Il presente indicativo si forma togliendo -are, -ere o -ire dall'infinito e aggiungendo le desinenze. Prima coniugazione: -o, -i, -a, -iamo, -ate, -ano (parlo, parli, parla, parliamo, parlate, parlano). Seconda: -o, -i, -e, -iamo, -ete, -ono (prendo, prendi, prende, prendiamo, prendete, prendono). Terza: -o, -i, -e, -iamo, -ite, -ono (dormo, dormi, dorme, dormiamo, dormite, dormono). La terza coniugazione ha due gruppi: i verbi in -ire semplici e quelli con -isc- (capisco, capisci, capisce, capiamo, capite, capiscono)."
+        },
+        {
           "type": "test",
           "content": "1. Che desinenza ha «noi» nella prima coniugazione?",
           "options": [
@@ -281,7 +289,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Noi parlamo italiano (desinenza sbagliata) → ✅ Noi parliamo italiano\n❌ Io capo tutto (verbo in -isc- senza -isc-) → ✅ Io capisco tutto"
         },
         {
           "type": "instruction",
@@ -290,6 +298,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Abitudine: Ogni mattina prendo un caffè al bar.\nAzione presente: Adesso scrivo un messaggio.\nFuturo vicino: Domani parto per Roma."
         }
       ]
     },

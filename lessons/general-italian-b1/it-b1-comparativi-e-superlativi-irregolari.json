@@ -218,6 +218,14 @@
           "content": "Questo vino è migliore dell'altro. Comparativo irregolare di buono. — Migliore, non più buono.\nÈ il peggior risultato dell'anno. Superlativo relativo di cattivo. — Il peggiore, o il peggior.\nHa un maggior numero di clienti. Comparativo di grande. — Maggiore, non più grande.\nÈ un ottimo investimento. Superlativo assoluto di buono. — Ottimo, non buonissimo."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Buono ha il comparativo migliore e il superlativo relativo il migliore, mentre il superlativo assoluto è ottimo. Cattivo dà peggiore e pessimo, grande dà maggiore e massimo, piccolo dà minore e minimo. Le forme più buono e più cattivo esistono e sono corrette quando il confronto è concreto e materiale: questo pane è più buono di quello. Migliore si usa per qualità astratte e in registro più curato."
+        },
+        {
           "type": "test",
           "content": "1. Qual è il superlativo assoluto di buono?",
           "options": [
@@ -281,7 +289,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ È il più migliore della classe (doppio superlativo) → ✅ È il migliore della classe\n❌ Questo pane è migliore di quello (forma dotta per un confronto concreto) → ✅ Questo pane è più buono di quello"
         },
         {
           "type": "instruction",
@@ -290,6 +298,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Confronto: Il treno è più veloce dell'autobus.\nQualità astratta: Questa soluzione è migliore.\nSuperlativo assoluto: È un pessimo esempio."
         }
       ]
     },

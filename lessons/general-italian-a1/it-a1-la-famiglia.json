@@ -218,6 +218,14 @@
           "content": "Il mio libro è qui. Il possessivo vuole l'articolo. — Il mio libro, non «mio libro».\nI loro amici arrivano. Loro è invariabile. — I loro amici, non «i lori amici».\nQuesta è mia. Come pronome sta da solo con l'articolo o senza. — Questa è mia."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "I possessivi sono mio, tuo, suo, nostro, vostro, loro e concordano con la cosa posseduta, non con il possessore: il mio libro, la mia casa, i miei libri. Vogliono l'articolo determinativo davanti: il mio libro, la tua borsa, i loro amici. Fanno eccezione i nomi di parentela al singolare senza aggettivo: mia madre, tuo fratello, suo padre. Loro è invariabile: il loro libro, i loro libri. Come pronomi si usano da soli: questo è mio, quello è tuo."
+        },
+        {
           "type": "test",
           "content": "1. Con che cosa concorda il possessivo?",
           "options": [
@@ -281,7 +289,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ La mia libro è qui (possessivo concordato con il possessore) → ✅ Il mio libro è qui\n❌ La mia madre è insegnante (articolo con la parentela al singolare) → ✅ Mia madre è insegnante"
         },
         {
           "type": "instruction",
@@ -290,6 +298,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Oggetto: Ho perso il mio telefono.\nParentela: Mia sorella abita a Torino.\nPronome: Questa borsa è mia."
         }
       ]
     },

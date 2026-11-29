@@ -226,6 +226,14 @@
           "content": "Ieri ho incontrato Maria. Fatto concluso e databile. — Ho incontrato, non incontravo.\nQuando ero studente, vivevo a Bologna. Situazione che durava. — Vivevo, non ho vissuto.\nMentre leggevo, è squillato il telefono. Sfondo all'imperfetto, fatto al passato prossimo. — Leggevo più è squillato."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Il passato prossimo indica un fatto concluso, spesso con un marcatore di tempo preciso: ieri, nel 2020, tre volte. L'imperfetto indica una situazione che durava, un'abitudine o lo sfondo del racconto: mentre, ogni giorno, da bambino. In una stessa frase il fatto va al passato prossimo e lo sfondo all'imperfetto: mentre cucinavo, è arrivato mio fratello."
+        },
+        {
           "type": "test",
           "content": "1. Con «ogni giorno» quale tempo si usa?",
           "options": [
@@ -289,7 +297,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Ieri incontravo Maria al bar (imperfetto per un fatto databile) → ✅ Ieri ho incontrato Maria al bar\n❌ Da bambino ho giocato sempre in cortile (passato prossimo per un'abitudine) → ✅ Da bambino giocavo sempre in cortile"
         },
         {
           "type": "instruction",
@@ -298,6 +306,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Fatto: L'anno scorso ho cambiato lavoro.\nAbitudine: Da bambino andavo a scuola a piedi.\nSfondo e fatto: Dormivo quando è arrivato il pacco."
         }
       ]
     },

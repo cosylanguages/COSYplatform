@@ -218,6 +218,14 @@
           "content": "Il romanzo racconta la storia di una famiglia. Il presente storico per la trama. — Racconta, non «ha raccontato».\nLa vicenda si svolge negli anni Sessanta. Svolgere si usa al riflessivo per l'ambientazione. — Si svolge negli anni, non «si svolge in gli anni».\nIl protagonista si trasferisce in città. Presente storico anche per i personaggi. — Si trasferisce."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "La trama si racconta al presente storico, con verbi come raccontare, narrare, trattare di, seguire le vicende di, e con l'ambientazione indicata da svolgersi più in o negli: la vicenda si svolge in Sicilia, negli anni Cinquanta. I personaggi si presentano con il ruolo: il protagonista, la narratrice, l'antagonista, un personaggio secondario. Il giudizio usa aggettivi e una motivazione: avvincente per il ritmo, lento nella prima parte, ben scritto, interpretato bene, con un finale riuscito. Per non svelare il finale si dice: il finale è a sorpresa, non racconto come finisce."
+        },
+        {
           "type": "test",
           "content": "1. Con quale tempo si racconta una trama?",
           "options": [
@@ -281,7 +289,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Il romanzo ha raccontato la storia di una famiglia (passato per la trama) → ✅ Il romanzo racconta la storia di una famiglia\n❌ La vicenda si svolge in gli anni Sessanta (preposizione non articolata) → ✅ La vicenda si svolge negli anni Sessanta"
         },
         {
           "type": "instruction",
@@ -290,6 +298,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Trama: Il film segue le vicende di due sorelle.\nAmbientazione: La storia si svolge in una città di mare.\nGiudizio: L'ho trovato avvincente, anche se il ritmo cala a metà."
         }
       ]
     },

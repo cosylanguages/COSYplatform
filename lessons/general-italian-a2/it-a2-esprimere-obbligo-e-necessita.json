@@ -218,6 +218,14 @@
           "content": "Devo finire il lavoro. Dovere è personale: il soggetto è espresso. — Devo io.\nBisogna prenotare in anticipo. Bisogna è impersonale e invariabile. — Bisogna, non «bisognano».\nÈ necessario portare un documento. Forma impersonale più formale. — È necessario più infinito."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "L'obbligo si esprime in due modi. Con dovere, che è personale e si coniuga: devo, devi, deve, dobbiamo. Con bisogna, che è impersonale, invariabile e seguito dall'infinito: bisogna partire. Altre forme impersonali sono è necessario, è obbligatorio, occorre. Il divieto si esprime con non si deve, non si può o è vietato. Con il condizionale, dovrei attenua l'obbligo in consiglio."
+        },
+        {
           "type": "test",
           "content": "1. Bisogna cambia con il soggetto?",
           "options": [
@@ -281,7 +289,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Bisognano prenotare (bisogna non si coniuga) → ✅ Bisogna prenotare\n❌ È necessario che firmare (forma sbagliata) → ✅ È necessario firmare"
         },
         {
           "type": "instruction",
@@ -290,6 +298,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Personale: Devi firmare qui.\nImpersonale: Bisogna arrivare presto.\nDivieto: Non si deve parcheggiare qui."
         }
       ]
     },

@@ -218,6 +218,14 @@
           "content": "Lavoro in un ufficio in centro. Presente per la situazione abituale. — Lavoro, non «sto lavorando».\nMi occupo di clienti stranieri. Occuparsi di più nome: la mansione. — Mi occupo di, non «mi occupo ai».\nComincio alle nove e finisco alle sei. Orario con preposizione articolata. — Alle nove, non «a le nove»."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Il lavoro si presenta al presente indicativo, perché descrive un'abitudine: lavoro in un negozio, faccio il traduttore, mi occupo di vendite. Le mansioni si esprimono con mi occupo di, mi interesso di, sono responsabile di più nome, oppure con i verbi specifici: gestisco, progetto, controllo, coordino. Orari e frequenza richiedono le preposizioni articolate: alle nove, dal lunedì al venerdì, due giorni a settimana."
+        },
+        {
           "type": "test",
           "content": "1. Che tempo si usa per descrivere il proprio lavoro?",
           "options": [
@@ -281,7 +289,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Mi occupo ai clienti (preposizione sbagliata) → ✅ Mi occupo dei clienti\n❌ Lavoro a le nove (preposizione non articolata) → ✅ Lavoro alle nove"
         },
         {
           "type": "instruction",
@@ -290,6 +298,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Mansione: Mi occupo di assistenza clienti.\nOrario: Lavoro dalle otto alle quattro.\nModalità: Tre giorni a settimana lavoro da casa."
         }
       ]
     },

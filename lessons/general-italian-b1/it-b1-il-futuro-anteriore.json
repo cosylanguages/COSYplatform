@@ -218,6 +218,14 @@
           "content": "Quando avrò finito, ti chiamo. Azione futura compiuta prima di un'altra. — Avrò più finito.\nDopo che sarà partito, ti scrivo. Con essere, il participio concorda. — Sarà partito, non sarà partito lui.\nA quest'ora avrà già deciso. Supposizione sul passato. — Avrà deciso = probabilmente ha deciso."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Il futuro anteriore si forma con il futuro di avere o essere più il participio passato: avrò finito, sarò andato. Indica un'azione futura che sarà conclusa prima di un momento futuro, spesso dopo quando, appena, dopo che. Serve anche a fare supposizioni sul passato: avrà perso il treno significa probabilmente ha perso il treno."
+        },
+        {
           "type": "test",
           "content": "1. Che cosa indica nella subordinata temporale?",
           "options": [
@@ -281,7 +289,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Quando finirò, ti chiamo (azione da concludere prima) → ✅ Quando avrò finito, ti chiamo\n❌ Sarà partito lui (participio senza accordo con il soggetto femminile) → ✅ Sarà partita lei"
         },
         {
           "type": "instruction",
@@ -290,6 +298,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Progetto: Appena avremo firmato, partiamo.\nDeduzione: Sarà uscita senza ombrello.\nScadenza: Entro giugno avrò consegnato tutto."
         }
       ]
     },

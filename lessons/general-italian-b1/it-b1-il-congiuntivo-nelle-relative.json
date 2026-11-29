@@ -238,6 +238,14 @@
           "content": "Cerco una casa che abbia il giardino. La casa non esiste ancora: congiuntivo. — Abbia, non ha.\nConosco una persona che parla cinque lingue. La persona esiste: indicativo. — Parla, non parli.\nÈ il libro più bello che abbia letto. Dopo un superlativo relativo: congiuntivo. — Abbia letto, non ho letto."
         },
         {
+          "type": "instruction",
+          "content": "Che cosa osservi?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Nelle frasi relative il modo dipende dall'esistenza del referente. Se il referente è certo si usa l'indicativo: conosco una persona che parla russo. Se il referente è ipotetico, cercato, negato o unico si usa il congiuntivo: cerco una casa che abbia il giardino, non c'è nessuno che sappia rispondere, è l'unico che possa aiutarmi. Dopo un superlativo relativo si preferisce il congiuntivo: è il film più bello che abbia visto."
+        },
+        {
           "type": "test",
           "content": "1. Se la persona esiste, che modo si usa?",
           "options": [
@@ -301,7 +309,7 @@
         },
         {
           "type": "blockquote",
-          "content": "Nessun errore registrato per questo punto."
+          "content": "❌ Cerco una casa che ha il giardino (indicativo con referente ipotetico) → ✅ Cerco una casa che abbia il giardino\n❌ È il film più bello che ho mai visto (indicativo dopo superlativo) → ✅ È il film più bello che abbia mai visto"
         },
         {
           "type": "instruction",
@@ -310,6 +318,14 @@
         {
           "type": "input",
           "placeholder": "Correzione e spiegazione…"
+        },
+        {
+          "type": "instruction",
+          "content": "Varianti accettabili:"
+        },
+        {
+          "type": "blockquote",
+          "content": "Esistente: Ho un amico che lavora a Berlino.\nCercato: Vorrei un lavoro che mi permetta di viaggiare.\nUnico: È l'unica persona che mi capisca."
         }
       ]
     },
