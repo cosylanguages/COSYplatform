@@ -76,7 +76,8 @@ def curriculum_rows():
 
 
 def deck_rows():
-    rows = collections.defaultdict(lambda: {'decks': 0, 'leaky': 0, 'examples': []})
+    rows = collections.defaultdict(lambda: {'decks': 0, 'leaky': 0, 'mixed': 0,
+                                           'examples': [], 'mixed_examples': []})
     for path in glob.glob(os.path.join(ROOT, 'lessons', '*', '*.json')):
         folder = path.split(os.sep)[-2]
         data = json.load(open(path, encoding='utf-8'))
@@ -101,6 +102,21 @@ def deck_rows():
             decks['leaky'] += 1
             if len(decks['examples']) < 2:
                 decks['examples'].append((folder, leak))
+        # a prompt can carry one English word and still be unreadable as a target-language instruction:
+        # 'Как сказать «I am a student»?' passed the three-word test above and shipped in 22 decks
+        if script != 'latin':
+            mixed = 0
+            for slide in data.get('slides', []):
+                for element in slide.get('elements', []):
+                    content = element.get('content') or ''
+                    latin = len(SCRIPTS['latin'].findall(content))
+                    native = len(SCRIPTS[script].findall(content))
+                    if latin > native >= 0 and latin >= 2:
+                        mixed += 1
+                        if len(decks['mixed_examples']) < 2:
+                            decks['mixed_examples'].append((folder, f"{slide.get('stage')}: {content[:60]}"))
+            if mixed:
+                decks['mixed'] += 1
     return rows
 
 
@@ -148,15 +164,24 @@ def render(rows, decks, deck_ok=None, curriculum_ok=None):
     lines += ['', '## Decks', '',
               'A deck leaks when a slide carries three or more Latin-script words in a language that is not',
               'written in Latin script. One leak is enough to flag the deck.', '',
-              '| language | decks | decks with a Latin leak |', '|---|---|---|']
+              'An element counts as mixed when its Latin letters outnumber the ones in the deck\'s own',
+              'script: that is an English cue inside a Russian or Greek exercise, which the three-word test',
+              'above cannot see.', '',
+              '| language | decks | decks with a Latin leak | decks with a mixed-script element |', '|---|---|---|---|']
     for lang, data in sorted(decks.items()):
-        lines.append(f"| {lang} | {data['decks']} | {data['leaky']} |")
+        lines.append(f"| {lang} | {data['decks']} | {data['leaky']} | {data.get('mixed', 0)} |")
     reviewed_decks = set()
     for lang, data in sorted(decks.items()):
         for folder, example in data['examples']:
             if folder in deck_ok:
                 reviewed_decks.add(folder)
                 continue
+            lines.append(f"- {lang} `{folder}` — {example}")
+    mixed_flagged = [(lang, folder, example) for lang, data in sorted(decks.items())
+                     for folder, example in data.get('mixed_examples', []) if folder not in deck_ok]
+    if mixed_flagged:
+        lines += ['', '### Mixed-script elements', '']
+        for lang, folder, example in mixed_flagged:
             lines.append(f"- {lang} `{folder}` — {example}")
     if deck_ok:
         lines += ['', 'Reviewed deck exceptions:', '']
@@ -181,10 +206,12 @@ def main():
     total = sum(r['all_foreign_vocab'] for r in rows if r['course'] not in curriculum_ok)
     lessons = sum(r['lessons'] for r in rows)
     leaky = sum(d['leaky'] for d in decks.values())
+    mixed = sum(d.get('mixed', 0) for d in decks.values())
     reviewed_decks = sum(1 for d in decks.values() for folder, _ in d['examples'] if folder in deck_ok)
     print(f"curricula {len(rows)} · {total}/{lessons} lessons with fully foreign vocabulary "
           f"· decks flagged {leaky - reviewed_decks}/{sum(d['decks'] for d in decks.values())} "
-          f"({len(curriculum_ok)} curricula and {len(deck_ok)} deck sets reviewed)")
+          f"· decks with a mixed-script element {mixed}"
+          f" ({len(curriculum_ok)} curricula and {len(deck_ok)} deck sets reviewed)")
     for row in sorted(rows, key=lambda r: -r['all_foreign_vocab'])[:6]:
         if (row['all_foreign_vocab'] or row['foreign_cando']) and row['course'] not in curriculum_ok:
             print(f"  {row['course']}: vocab {row['all_foreign_vocab']}/{row['lessons']} · cando {row['foreign_cando']}")
