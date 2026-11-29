@@ -420,11 +420,17 @@ for a greener choice") is unit 12, five authored lessons: The Cost of Convenienc
 nominalisation - turning an action into a noun hides who did it), Greenwash (hedging and deduction), Who Pays for
 the Transition (alternatives to if and conditional inversion), The City That Banned Cars (purpose/reason/result
 clauses and participle clauses), A Green Choice You Can Defend (rhetorical questioning and discourse markers).
-Codes EN-GEN-B2-D103 to D107. Built by the same generator, so each deck is 10 slides, 51 elements, two
-grammar-focus elements and no empty element - but note what the generator does: the reading and listening blocks
-are the manual page's examples, so "authored" here means the can-do, the ten words and the tasks, not a bespoke
-article. A deck with its own reading text needs a different path (`build_vocab_deck` does that for the five
-A2 vocabulary lessons). B2 is 127 lessons, 14 units and back to 7/13 slots, and this time `t19` is real.
+Codes EN-GEN-B2-D103 to D107.
+
+Those five and the interview lesson now carry a reading text of their own. `build_en_b2_decks.py` fills slide 6
+from the manual page's example bank, which makes a lesson *set in* a situation rather than *about* one, so the
+builder grew `authored_context(lesson)`: a lesson listed in `scripts/lesson-build/data/en-b2-authored-context.json`
+by its slug opens slide 6 with its own title, text and one comprehension question, then the manual examples follow.
+The change is additive - the other 121 decks came out byte-identical - and `tests/authored-context.test.js` checks
+that every key belongs to a real lesson, that each entry has a text over 200 characters and at least two options,
+and that the built deck actually carries the text. The six texts are the model for every authored lesson after
+them: The answer that sinks an interview, The price tag that leaves things out, The sentence that promises nothing,
+Twenty thousand euros paid by someone, Seven to seven and a bus route, Is a heat pump worth it? B2 is 127 lessons, 14 units and back to 7/13 slots, and this time `t19` is real.
 
 B2 is still 7/13 slots because t13 was already
 claimed by unit 8, so this change buys coherence, not coverage - which is the point of a recut and the reason

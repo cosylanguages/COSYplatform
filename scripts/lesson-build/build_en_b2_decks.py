@@ -26,6 +26,7 @@ import manual_page
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 MANUALS = os.environ.get('COSY_MANUALS', '/workspace/COSYmanuals')
 VOCAB_LESSONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'en-a2-vocab-lessons.json')
+AUTHORED_CONTEXT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'en-b2-authored-context.json')
 MANUALS_URL = 'https://cosylanguages.github.io/COSYManuals/'
 
 LEVEL = 'b2'
@@ -74,6 +75,20 @@ def page_for(grammar_id):
 def teacher_note(notes, key):
     m = re.search(key + r':\s*\\?"(.*?)\\?"\s*(?:\\n|\n)', (notes or '') + '\n')
     return m.group(1).strip() if m else ''
+
+
+def authored_context(lesson):
+    """Reading text written for a lesson, keyed by its slug, when one exists.
+
+    The generator otherwise fills slide 6 from the manual page's example bank, which makes a lesson
+    *set in* a situation rather than *about* one. A lesson listed in data/en-b2-authored-context.json
+    opens slide 6 with its own text and one comprehension question.
+    """
+    try:
+        with open(AUTHORED_CONTEXT_PATH, encoding='utf-8') as handle:
+            return json.load(handle).get(slug(lesson['title'])) or {}
+    except (OSError, ValueError):
+        return {}
 
 
 def build_deck(lesson, unit, next_title, code, unit_vocab=None, cfg=None):
@@ -191,7 +206,16 @@ def build_deck(lesson, unit, next_title, code, unit_vocab=None, cfg=None):
         'elements': practice_elements,
     })
 
-    reading_elements = [
+    context = authored_context(lesson)
+    reading_elements = []
+    if context:
+        reading_elements.append({'type': 'instruction', 'content': f"Read: {context['title']}."})
+        reading_elements.append({'type': 'blockquote', 'content': context['text']})
+        question = context.get('question') or {}
+        if question.get('question'):
+            reading_elements.append({'type': 'test', 'content': question['question'],
+                                     'options': question['options']})
+    reading_elements += [
         {'type': 'instruction', 'content': 'Read and listen: three examples in context.'},
         {'type': 'blockquote', 'content': '\n'.join(ex_lines)},
     ]

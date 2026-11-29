@@ -87,6 +87,14 @@ syllabus pretending to be a course.
 *Learning, school and family*, one for *Rights, law and the courts* and one for *Science and the mind*. The
 environment unit took five and is done.
 
+## Authored lessons carry their own reading
+
+A lesson written rather than moved gets a text of its own: `scripts/lesson-build/data/en-b2-authored-context.json`
+holds, per lesson slug, a title, a reading and one comprehension question, and the builder puts them at the top of
+slide 6 before the manual page's examples. Six lessons use it - the interview lesson and the five environment
+lessons - and `tests/authored-context.test.js` keeps the data, the curriculum and the built decks in agreement. Any
+lesson added to the file is one the generator can no longer fill with someone else's examples.
+
 ## The order to do it in
 
 1. ~~Reporting~~ - **done**, five lessons out of unit 1.
