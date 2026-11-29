@@ -354,6 +354,23 @@ already carried a task can-do (`I can fact-check a news story`), which is why a 
 the next unit: read what a unit already contains before authoring anything - the situational material is often
 in the bucket, and the drills are the thing in the way.
 
+The third unit was the same trick in a unit that was already there. Unit 9, `Socio-Cultural Diversity, Migration
+& Intercultural Dynamics`, held five grammar lessons - complex verb patterns, two on gerunds, phrasal verbs -
+under a title about migration. It is now `What a fair society owes its people` (t17, the grid's slot 11
+"understand a rule and contest it"): First World Problems, Universal Basic Income, Conditionals & Subjunctive
+Devices in Public Policy Debates, Can We Say No to Violence, Do Celebrities Make a Difference. Four came from the
+bucket, one was already in the unit; the four grammar lessons went to the bucket, so it is 35 lessons either way
+and no unit changed size.
+
+A per-unit version of `audit:cando` does not work, and the attempt is worth recording. `scripts/audit-unit-
+coherence.py` grouped the can-do classifier by unit and reported **0 drifted units of 12** in English B2 - while
+unit 2 `Geopolitics, Global Economy & News Analysis` holds eight lessons called Theory of Laziness, Pets of the
+Future, The Most Popular Diets, Phobias and four future-tense reviews. The classifier cannot see it because each
+of those lessons has a task-shaped can-do (`I can predict how pets will change`); what lies is the unit title, not
+the can-do. The script was deleted rather than shipped. Measuring unit-title drift needs topic judgement - a human
+read or a model - and the cheap proxies (word overlap between unit and lesson titles) flag good units too, since
+`Judging what I read online` shares no word with `Fake News`.
+
 B2 is still 7/13 slots because t13 was already
 claimed by unit 8, so this change buys coherence, not coverage - which is the point of a recut and the reason
 the slot count is the wrong instrument for judging one.
