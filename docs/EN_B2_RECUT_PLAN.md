@@ -1,6 +1,6 @@
 # English B2 recut plan
 
-`general-en-b2` has 122 lessons in 13 units. This is the measured inventory and the proposed shape.
+`general-en-b2` has 127 lessons in 14 units. This is the measured inventory and the proposed shape.
 Where a row says **built**, the change is applied; everything else is a proposal.
 
 ## Where the course stands
@@ -18,10 +18,11 @@ Where a row says **built**, the change is applied; everything else is a proposal
 | 9 | Corporate Strategy, Management & Negotiations | t13 | 2 | 2 forms |
 | 10 | What a fair society owes its people | t17 | 5 | **built** |
 | 11 | Judging what I read online | t15 | 5 | **built** |
-| 12 | Academic Research, Ethics & B2 Course Consolidation | t20 | 2 | 1 form, 1 review |
-| 13 | Additional Legacy Topics & Draft Lessons | t22 | 36 | a bucket |
+| 12 | Environment and the green choice | t19 | 5 | **built, authored** |
+| 13 | Academic Research, Ethics & B2 Course Consolidation | t20 | 2 | 1 form, 1 review |
+| 14 | Additional Legacy Topics & Draft Lessons | t22 | 36 | a bucket |
 
-## Measured reality: 58 situational, 63 form-framed, 1 review
+## Measured reality: 63 situational, 63 form-framed, 1 review
 
 I wrote this plan twice. The first version said seven of twelve block-1 units needed no authoring. That was wrong,
 and the check that proved it was reading the lessons rather than the titles:
@@ -39,11 +40,11 @@ So the real division of the 122 lessons is:
 
 | | lessons | where |
 |---|---|---|
-| situational | 58 | units 6, 8, 10, 11, the 2 in unit 5, the 1 in unit 7, and the bucket (36) |
+| situational | 63 | units 6, 8, 10, 11, 12, the 2 in unit 5, the 1 in unit 7, and the bucket (36) |
 | form-framed | 63 | units 1, 2, 3, 4, 5, 7, 8, 9, 12 |
 | review | 1 | the B2 master review |
 
-**A situational B2 of 122 lessons needs those 63 lessons framed or replaced.** Reframing a form lesson is
+**A situational B2 needs those 63 form lessons framed or replaced.** Reframing a form lesson is
 authoring - a new reading, listening and practice context - not a title change. This is the size of the job, and
 it is much larger than the first version of this document implied.
 
@@ -80,9 +81,11 @@ syllabus pretending to be a course.
 | 9 | Rights, law and the courts | t17 | claim a right | Modality for Permission, Wh-ever Relative Words, Modal Verbs of Obligation, How They Manipulate Us | 1 |
 | 10 | Culture, performance and the critic | t16 | review and recommend | **built** | 0 |
 | 11 | Science and the mind | t20 | explain how something works | False Memories, Lucid Dreams, Superhumans, Phobias and How to Fight Them | 1 |
-| 12 | Environment and the green choice | t19 | argue for a greener choice | nothing - the unit that claimed this theme taught conditionals | 5 |
+| 12 | Environment and the green choice | t19 | argue for a greener choice | **built and authored** - five lessons written | 0 |
 
-**Nine authored lessons** for block 1, not five, and the environment unit needs all five of its own.
+**Seven authored lessons left** in block 1: two for *How they manipulate us*, one for *Working life*, two for
+*Learning, school and family*, one for *Rights, law and the courts* and one for *Science and the mind*. The
+environment unit took five and is done.
 
 ## The order to do it in
 
@@ -91,9 +94,8 @@ syllabus pretending to be a course.
 3. ~~Culture, performance and the critic~~ - **done**: four bucket lessons and one form lesson that was already
    in the arts unit, so it cost no new unit and no renumbering.
 4. **Executive communication and debate** - five lessons out of unit 1, no authoring.
-5. **Environment** - the first unit that needs five authored lessons; it is also the clearest thing to write,
-   because the situation is unambiguous.
-6. Units 4, 6, 7, 9, 11 - one or two authored lessons each.
+5. ~~Environment~~ - **done**: five lessons written, `t19` covered honestly for the first time, B2 back to 7/13.
+6. Units 4, 6, 7, 9, 11 - one or two authored lessons each, seven in total.
 
 Each step is the same mechanical shape: move lessons, rename the unit, set theme and macro-function in
 `scripts/data/unit-metadata.json`, rebuild with `COSY_MANUALS=... build_en_b2_decks.py --level b2 --write`,
@@ -101,6 +103,5 @@ regenerate `docs/UNIT_SIZE.md` and `docs/B2_SLOT_ALIGNMENT.md`, run `npm run val
 
 ## What this does not fix
 
-The slot count, and it will keep not fixing it: B2 covers 6 of 13 slots, and identity, health, travel, money and
-economy are absent. The recut's value is that the table of contents stops lying - a title that names a situation
+The slot count, mostly: B2 covers 7 of 13 slots, and identity, health, travel, money and economy are still absent. The recut's value is that the table of contents stops lying - a title that names a situation
 now has lessons about it, and a unit that teaches forms says so.

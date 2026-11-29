@@ -415,6 +415,17 @@ existed and already carried t16, nothing was renumbered, no slot changed, and B2
 The lesson: look for the themed unit that is already there before inserting a new one. Three of B2's five
 situational units were built by moving lessons into a unit that existed, and only one (careers) needed a new unit.
 
+The environment unit is the first one written rather than moved. `Environment and the green choice` (t19, "argue
+for a greener choice") is unit 12, five authored lessons: The Cost of Convenience (distancing passives and
+nominalisation - turning an action into a noun hides who did it), Greenwash (hedging and deduction), Who Pays for
+the Transition (alternatives to if and conditional inversion), The City That Banned Cars (purpose/reason/result
+clauses and participle clauses), A Green Choice You Can Defend (rhetorical questioning and discourse markers).
+Codes EN-GEN-B2-D103 to D107. Built by the same generator, so each deck is 10 slides, 51 elements, two
+grammar-focus elements and no empty element - but note what the generator does: the reading and listening blocks
+are the manual page's examples, so "authored" here means the can-do, the ten words and the tasks, not a bespoke
+article. A deck with its own reading text needs a different path (`build_vocab_deck` does that for the five
+A2 vocabulary lessons). B2 is 127 lessons, 14 units and back to 7/13 slots, and this time `t19` is real.
+
 B2 is still 7/13 slots because t13 was already
 claimed by unit 8, so this change buys coherence, not coverage - which is the point of a recut and the reason
 the slot count is the wrong instrument for judging one.
