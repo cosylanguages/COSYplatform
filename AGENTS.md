@@ -405,6 +405,16 @@ adjective order. `docs/EN_B2_RECUT_PLAN.md` now says so, offers the two shapes (
 situations, or dissolving every form unit), and costs block 1 at **nine authored lessons**, not five, because the
 environment unit needs all five of its own.
 
+The last free unit needed no new unit at all. Unit 8 was `Arts, Cultural Heritage & Aesthetic Critique`, t16, two
+form lessons (gradable vs extreme adjectives, adjective order). It is now `Culture, performance and the critic`
+(t16, "review and recommend"): We've Got Talent, Gradable vs Extreme Adjectives, Nature of Genius, Talented or
+Insane, Creative Vs Rational - four situational lessons from the bucket plus the adjective lesson, which is the
+reviewer's language and belongs where it is. Adjective order went to the bucket, now 36. Because the unit already
+existed and already carried t16, nothing was renumbered, no slot changed, and B2 stays at 6/13.
+
+The lesson: look for the themed unit that is already there before inserting a new one. Three of B2's five
+situational units were built by moving lessons into a unit that existed, and only one (careers) needed a new unit.
+
 B2 is still 7/13 slots because t13 was already
 claimed by unit 8, so this change buys coherence, not coverage - which is the point of a recut and the reason
 the slot count is the wrong instrument for judging one.

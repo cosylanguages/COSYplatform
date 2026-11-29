@@ -14,12 +14,12 @@ Where a row says **built**, the change is applied; everything else is a proposal
 | 5 | Advanced Technology, AI Ethics & Cybersecurity Governance | t15 | 4 | 2 forms, 2 situations |
 | 6 | Applying, changing and leaving a job | t13 | 6 | **built** |
 | 7 | Legal Frameworks, Human Rights & Civil Jurisprudence | t17 | 4 | 3 forms, 1 situation |
-| 8 | Arts, Cultural Heritage & Aesthetic Critique | t16 | 2 | 2 forms |
+| 8 | Culture, performance and the critic | t16 | 5 | **built** |
 | 9 | Corporate Strategy, Management & Negotiations | t13 | 2 | 2 forms |
 | 10 | What a fair society owes its people | t17 | 5 | **built** |
 | 11 | Judging what I read online | t15 | 5 | **built** |
 | 12 | Academic Research, Ethics & B2 Course Consolidation | t20 | 2 | 1 form, 1 review |
-| 13 | Additional Legacy Topics & Draft Lessons | t22 | 39 | a bucket |
+| 13 | Additional Legacy Topics & Draft Lessons | t22 | 36 | a bucket |
 
 ## Measured reality: 58 situational, 63 form-framed, 1 review
 
@@ -39,7 +39,7 @@ So the real division of the 122 lessons is:
 
 | | lessons | where |
 |---|---|---|
-| situational | 58 | units 6, 10, 11 and the bucket (39) |
+| situational | 58 | units 6, 8, 10, 11, the 2 in unit 5, the 1 in unit 7, and the bucket (36) |
 | form-framed | 63 | units 1, 2, 3, 4, 5, 7, 8, 9, 12 |
 | review | 1 | the B2 master review |
 
@@ -78,7 +78,7 @@ syllabus pretending to be a course.
 | 7 | Learning, school and family | t12 | compare how people learn | Unique Education Systems, Parenting Education, Hyperpolyglot | 2 |
 | 8 | What a fair society owes its people | t17 | understand a rule and contest it | **built** | 0 |
 | 9 | Rights, law and the courts | t17 | claim a right | Modality for Permission, Wh-ever Relative Words, Modal Verbs of Obligation, How They Manipulate Us | 1 |
-| 10 | Culture, performance and the critic | t16 | review and recommend | We've Got Talent, Nature of Genius, Talented or Insane, Creative Vs Rational, Esports | 0 |
+| 10 | Culture, performance and the critic | t16 | review and recommend | **built** | 0 |
 | 11 | Science and the mind | t20 | explain how something works | False Memories, Lucid Dreams, Superhumans, Phobias and How to Fight Them | 1 |
 | 12 | Environment and the green choice | t19 | argue for a greener choice | nothing - the unit that claimed this theme taught conditionals | 5 |
 
@@ -88,7 +88,8 @@ syllabus pretending to be a course.
 
 1. ~~Reporting~~ - **done**, five lessons out of unit 1.
 2. ~~Retitle the environment unit~~ - **done**, and it cost a slot rather than gaining one.
-3. **Culture, performance and the critic** - five bucket lessons, no authoring, and it is the last free unit.
+3. ~~Culture, performance and the critic~~ - **done**: four bucket lessons and one form lesson that was already
+   in the arts unit, so it cost no new unit and no renumbering.
 4. **Executive communication and debate** - five lessons out of unit 1, no authoring.
 5. **Environment** - the first unit that needs five authored lessons; it is also the clearest thing to write,
    because the situation is unambiguous.
