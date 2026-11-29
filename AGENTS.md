@@ -209,8 +209,18 @@ every English A0 deck, 308 English and 203 French decks in total. A deck is clea
 agree; the decks built by the newest generators (French C1/C2, English B1/B2, Greek, Italian, Russian A2-C2)
 are clean because one source writes both the link and the slide, and the older decks attached their links
 afterwards. French B2 cites `rhetorical-devices-in-youth-advocacy`, which does not exist in the manual.
-English C1/C2 and the A2 curriculum rest on 25 stub pages, `do-vs-make` and
-`advanced-discourse-connectors-and-subordinators` among them.
+The 25 stub pages I reported in the first run do not exist. The detector matched the word `Mastering` in a
+page subtitle, which is house style, so `do-vs-make` (3 223 characters of real guided discovery),
+`advanced-discourse-connectors-and-subordinators` and three others were flagged as boilerplate while being
+written. The detector now looks for `She demonstrated`, and stub-page is 0. The lesson is the same one the
+COSYManuals notes already teach -- `Voici un exemple clair` is the reliable marker for French, and nothing
+else is -- and I ignored it.
+
+The same run counted `thin-page` from length alone. The pages under the floor are mostly redirects in
+languages other than English (`Страница перемещена`), which the English marker missed, and the rest include
+complete one-table topics: Russian `shkala-uverennosti` is 933 characters and finished. Redirects are now
+detected structurally, by the meta refresh, and the class is called `short-page`: 66 decks point at pages
+under 1 200 characters, and that is a reading list, not a verdict.
 
 `scripts/fix-manual-links.py` repairs the disagreement additively: a link without a slide gets the
 `grammar-focus` element the generator would have written, a slide without a link gets the link resolved to the

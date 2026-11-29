@@ -10,80 +10,81 @@ name to a file, reads the page, and compares it with the grammar the slides teac
 | registry-miss | 0 |
 | url-missing | 0 |
 | url-wrong-topic | 0 |
-| thin-page | 222 |
-| stub-page | 25 |
+| redirect-page | 0 |
+| short-page | 66 |
+| stub-page | 0 |
 | slide-mismatch | 75 |
 
 ## By course
 
-| course | decks | clean | no-links | url-missing | thin-page | stub-page | slide-mismatch |
-|---|---|---|---|---|---|---|---|
-| english-b2 | 1 | 0 | 1 | 0 | 0 | 0 | 1 |
-| english-c1 | 1 | 0 | 1 | 0 | 0 | 0 | 1 |
-| exam-english-b1 | 25 | 25 | 0 | 0 | 0 | 0 | 0 |
-| exam-english-b2 | 25 | 25 | 0 | 0 | 0 | 0 | 0 |
-| exam-english-c1 | 25 | 23 | 0 | 0 | 0 | 2 | 0 |
-| exam-english-c2 | 25 | 25 | 0 | 0 | 0 | 0 | 0 |
-| exam-french-b1 | 25 | 25 | 0 | 0 | 0 | 0 | 0 |
-| exam-french-b2 | 25 | 25 | 0 | 0 | 0 | 0 | 0 |
-| exam-french-c1 | 25 | 25 | 0 | 0 | 0 | 0 | 0 |
-| exam-french-c2 | 25 | 25 | 0 | 0 | 0 | 0 | 0 |
-| general-english-a0 | 32 | 32 | 0 | 0 | 0 | 0 | 0 |
-| general-english-a0-a1-inspired | 8 | 8 | 0 | 0 | 0 | 0 | 0 |
-| general-english-a1 | 181 | 181 | 0 | 0 | 0 | 0 | 0 |
-| general-english-a2 | 93 | 90 | 0 | 0 | 0 | 3 | 0 |
-| general-english-a2-curriculum | 141 | 132 | 5 | 0 | 0 | 4 | 5 |
-| general-english-b1 | 120 | 120 | 0 | 0 | 0 | 0 | 0 |
-| general-english-b2 | 121 | 121 | 0 | 0 | 0 | 0 | 0 |
-| general-english-c1 | 94 | 87 | 0 | 0 | 0 | 7 | 0 |
-| general-english-c2 | 65 | 58 | 0 | 0 | 0 | 7 | 0 |
-| general-french-a1 | 142 | 142 | 0 | 0 | 0 | 0 | 0 |
-| general-french-a2 | 65 | 60 | 5 | 0 | 0 | 0 | 5 |
-| general-french-b1 | 65 | 65 | 0 | 0 | 0 | 0 | 0 |
-| general-french-b2 | 65 | 64 | 0 | 0 | 0 | 0 | 1 |
-| general-french-c1 | 65 | 65 | 0 | 0 | 0 | 0 | 0 |
-| general-french-c2 | 65 | 65 | 0 | 0 | 0 | 0 | 0 |
-| general-german-a1 | 65 | 8 | 0 | 0 | 57 | 0 | 0 |
-| general-greek-a1 | 65 | 65 | 0 | 0 | 0 | 0 | 0 |
-| general-greek-a2 | 65 | 65 | 0 | 0 | 0 | 0 | 0 |
-| general-italian-a1 | 65 | 65 | 0 | 0 | 0 | 0 | 0 |
-| general-italian-a2 | 65 | 64 | 0 | 0 | 1 | 0 | 0 |
-| general-italian-b1 | 65 | 60 | 0 | 0 | 5 | 0 | 0 |
-| general-portuguese-a1 | 65 | 20 | 0 | 0 | 45 | 0 | 0 |
-| general-russian-a1 | 142 | 88 | 0 | 0 | 60 | 0 | 0 |
-| general-russian-a2 | 65 | 65 | 0 | 0 | 0 | 0 | 0 |
-| general-russian-b1 | 65 | 65 | 0 | 0 | 0 | 0 | 0 |
-| general-russian-b2 | 65 | 65 | 0 | 0 | 0 | 0 | 0 |
-| general-russian-c1 | 65 | 65 | 0 | 0 | 0 | 0 | 0 |
-| general-russian-c2 | 65 | 65 | 0 | 0 | 0 | 0 | 0 |
-| general-spanish-a1 | 65 | 11 | 0 | 0 | 54 | 0 | 0 |
-| introductory | 1 | 0 | 1 | 0 | 0 | 0 | 1 |
-| professional-english-b1 | 32 | 32 | 0 | 0 | 0 | 0 | 0 |
-| professional-english-b2 | 32 | 32 | 0 | 0 | 0 | 0 | 0 |
-| professional-english-c1 | 24 | 22 | 0 | 0 | 0 | 2 | 0 |
-| professional-english-c2 | 24 | 24 | 0 | 0 | 0 | 0 | 0 |
-| professional-french-b1 | 24 | 24 | 0 | 0 | 0 | 0 | 0 |
-| professional-french-b2 | 24 | 24 | 0 | 0 | 0 | 0 | 0 |
-| professional-french-c1 | 24 | 24 | 0 | 0 | 0 | 0 | 0 |
-| professional-french-c2 | 24 | 24 | 0 | 0 | 0 | 0 | 0 |
-| relocation-english-a2 | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
-| relocation-english-b1 | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
-| relocation-english-b2 | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
-| relocation-english-c1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
-| science-en | 62 | 0 | 61 | 0 | 0 | 0 | 61 |
-| spoken-english-c2 | 30 | 30 | 0 | 0 | 0 | 0 | 0 |
-| spoken-french-a1 | 30 | 30 | 0 | 0 | 0 | 0 | 0 |
-| spoken-french-a2 | 30 | 30 | 0 | 0 | 0 | 0 | 0 |
-| spoken-french-b1 | 30 | 30 | 0 | 0 | 0 | 0 | 0 |
-| spoken-french-b2 | 30 | 30 | 0 | 0 | 0 | 0 | 0 |
-| spoken-french-c1 | 30 | 30 | 0 | 0 | 0 | 0 | 0 |
-| spoken-french-c2 | 30 | 30 | 0 | 0 | 0 | 0 | 0 |
-| travelling-english-a1 | 20 | 20 | 0 | 0 | 0 | 0 | 0 |
-| travelling-english-a2 | 20 | 20 | 0 | 0 | 0 | 0 | 0 |
-| travelling-english-b1 | 20 | 20 | 0 | 0 | 0 | 0 | 0 |
-| travelling-french-a1 | 20 | 20 | 0 | 0 | 0 | 0 | 0 |
-| travelling-french-a2 | 20 | 20 | 0 | 0 | 0 | 0 | 0 |
-| travelling-french-b1 | 20 | 20 | 0 | 0 | 0 | 0 | 0 |
+| course | decks | clean | no-links | url-missing | redirect-page | short-page | stub-page | slide-mismatch |
+|---|---|---|---|---|---|---|---|---|
+| english-b2 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 1 |
+| english-c1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 1 |
+| exam-english-b1 | 25 | 25 | 0 | 0 | 0 | 0 | 0 | 0 |
+| exam-english-b2 | 25 | 25 | 0 | 0 | 0 | 0 | 0 | 0 |
+| exam-english-c1 | 25 | 25 | 0 | 0 | 0 | 0 | 0 | 0 |
+| exam-english-c2 | 25 | 25 | 0 | 0 | 0 | 0 | 0 | 0 |
+| exam-french-b1 | 25 | 25 | 0 | 0 | 0 | 0 | 0 | 0 |
+| exam-french-b2 | 25 | 25 | 0 | 0 | 0 | 0 | 0 | 0 |
+| exam-french-c1 | 25 | 25 | 0 | 0 | 0 | 0 | 0 | 0 |
+| exam-french-c2 | 25 | 25 | 0 | 0 | 0 | 0 | 0 | 0 |
+| general-english-a0 | 32 | 32 | 0 | 0 | 0 | 0 | 0 | 0 |
+| general-english-a0-a1-inspired | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
+| general-english-a1 | 181 | 181 | 0 | 0 | 0 | 0 | 0 | 0 |
+| general-english-a2 | 93 | 93 | 0 | 0 | 0 | 0 | 0 | 0 |
+| general-english-a2-curriculum | 141 | 136 | 5 | 0 | 0 | 0 | 0 | 5 |
+| general-english-b1 | 120 | 120 | 0 | 0 | 0 | 0 | 0 | 0 |
+| general-english-b2 | 121 | 121 | 0 | 0 | 0 | 0 | 0 | 0 |
+| general-english-c1 | 94 | 94 | 0 | 0 | 0 | 0 | 0 | 0 |
+| general-english-c2 | 65 | 65 | 0 | 0 | 0 | 0 | 0 | 0 |
+| general-french-a1 | 142 | 142 | 0 | 0 | 0 | 0 | 0 | 0 |
+| general-french-a2 | 65 | 60 | 5 | 0 | 0 | 0 | 0 | 5 |
+| general-french-b1 | 65 | 65 | 0 | 0 | 0 | 0 | 0 | 0 |
+| general-french-b2 | 65 | 64 | 0 | 0 | 0 | 0 | 0 | 1 |
+| general-french-c1 | 65 | 65 | 0 | 0 | 0 | 0 | 0 | 0 |
+| general-french-c2 | 65 | 65 | 0 | 0 | 0 | 0 | 0 | 0 |
+| general-german-a1 | 65 | 49 | 0 | 0 | 0 | 16 | 0 | 0 |
+| general-greek-a1 | 65 | 65 | 0 | 0 | 0 | 0 | 0 | 0 |
+| general-greek-a2 | 65 | 65 | 0 | 0 | 0 | 0 | 0 | 0 |
+| general-italian-a1 | 65 | 65 | 0 | 0 | 0 | 0 | 0 | 0 |
+| general-italian-a2 | 65 | 65 | 0 | 0 | 0 | 0 | 0 | 0 |
+| general-italian-b1 | 65 | 65 | 0 | 0 | 0 | 0 | 0 | 0 |
+| general-portuguese-a1 | 65 | 45 | 0 | 0 | 0 | 20 | 0 | 0 |
+| general-russian-a1 | 142 | 140 | 0 | 0 | 0 | 2 | 0 | 0 |
+| general-russian-a2 | 65 | 65 | 0 | 0 | 0 | 0 | 0 | 0 |
+| general-russian-b1 | 65 | 65 | 0 | 0 | 0 | 0 | 0 | 0 |
+| general-russian-b2 | 65 | 65 | 0 | 0 | 0 | 0 | 0 | 0 |
+| general-russian-c1 | 65 | 65 | 0 | 0 | 0 | 0 | 0 | 0 |
+| general-russian-c2 | 65 | 65 | 0 | 0 | 0 | 0 | 0 | 0 |
+| general-spanish-a1 | 65 | 37 | 0 | 0 | 0 | 28 | 0 | 0 |
+| introductory | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 1 |
+| professional-english-b1 | 32 | 32 | 0 | 0 | 0 | 0 | 0 | 0 |
+| professional-english-b2 | 32 | 32 | 0 | 0 | 0 | 0 | 0 | 0 |
+| professional-english-c1 | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| professional-english-c2 | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| professional-french-b1 | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| professional-french-b2 | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| professional-french-c1 | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| professional-french-c2 | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| relocation-english-a2 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| relocation-english-b1 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| relocation-english-b2 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| relocation-english-c1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| science-en | 62 | 0 | 61 | 0 | 0 | 0 | 0 | 61 |
+| spoken-english-c2 | 30 | 30 | 0 | 0 | 0 | 0 | 0 | 0 |
+| spoken-french-a1 | 30 | 30 | 0 | 0 | 0 | 0 | 0 | 0 |
+| spoken-french-a2 | 30 | 30 | 0 | 0 | 0 | 0 | 0 | 0 |
+| spoken-french-b1 | 30 | 30 | 0 | 0 | 0 | 0 | 0 | 0 |
+| spoken-french-b2 | 30 | 30 | 0 | 0 | 0 | 0 | 0 | 0 |
+| spoken-french-c1 | 30 | 30 | 0 | 0 | 0 | 0 | 0 | 0 |
+| spoken-french-c2 | 30 | 30 | 0 | 0 | 0 | 0 | 0 | 0 |
+| travelling-english-a1 | 20 | 20 | 0 | 0 | 0 | 0 | 0 | 0 |
+| travelling-english-a2 | 20 | 20 | 0 | 0 | 0 | 0 | 0 | 0 |
+| travelling-english-b1 | 20 | 20 | 0 | 0 | 0 | 0 | 0 | 0 |
+| travelling-french-a1 | 20 | 20 | 0 | 0 | 0 | 0 | 0 | 0 |
+| travelling-french-a2 | 20 | 20 | 0 | 0 | 0 | 0 | 0 | 0 |
+| travelling-french-b1 | 20 | 20 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## Where it hurts
 
@@ -95,8 +96,17 @@ The courses where fewest decks are clean:
 | english-b2 | 0 | 1 |
 | english-c1 | 0 | 1 |
 | introductory | 0 | 1 |
-| general-german-a1 | 8 | 65 |
-| general-spanish-a1 | 11 | 65 |
+| general-spanish-a1 | 37 | 65 |
+| general-portuguese-a1 | 45 | 65 |
+
+## What short-page is, and what it is not
+
+Length is a proxy. A topic that is one table -- Russian `shkala-uverennosti`, the adverbs of
+certainty, 933 characters -- is complete at that length, and a page twice as long can still say
+nothing. `short-page` is a reading list, not a verdict: it marks the pages worth opening, and
+opening them is the only way to know. Counting them as defects would be the same mistake as
+counting the word "Mastering" in a subtitle as boilerplate, which is what this audit did before
+and reported as 25 stub pages.
 
 The pattern is not random: the courses whose decks were produced by the newest builders
 (French C1 and C2, English B1 and B2, Greek, Italian, Russian A2 to C2) are clean, and the
@@ -121,17 +131,6 @@ cannot disagree with itself, and a deck whose links were attached afterwards can
 
 - opposites-attract.json: no grammar-focus element in any slide
 
-### exam-english-c1 — stub-page
-
-- en-exam-c1-c1-reading-gapped-text-and-complex-paragraph-cohesion.json: https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/c1/topics/advanced-discourse-connectors-and-subordinators.html
-- en-exam-c1-c1-speaking-2-minute-structured-monologue.json: https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/c1/topics/advanced-discourse-connectors-and-subordinators.html
-
-### general-english-a2 — stub-page
-
-- are-you-a-hobbyist.json: https://cosylanguages.github.io/COSYmanuals/manuals/en/grammar/a2/topics/do-vs-make.html
-- looking-for-a-friend.json: https://cosylanguages.github.io/COSYmanuals/manuals/en/grammar/a2/topics/pronouns-review.html
-- unit-4-speaking-lab.json: https://cosylanguages.github.io/COSYmanuals/manuals/en/grammar/a2/topics/pronouns-review.html
-
 ### general-english-a2-curriculum — no-links
 
 - en-a2c-animal-idioms.json: deck cites no manual page
@@ -147,31 +146,6 @@ cannot disagree with itself, and a deck whose links were attached afterwards can
 - en-a2c-common-food-idioms.json: no grammar-focus element in any slide
 - en-a2c-office-slang.json: no grammar-focus element in any slide
 - en-a2c-sms-english.json: no grammar-focus element in any slide
-
-### general-english-a2-curriculum — stub-page
-
-- en-a2c-are-you-a-hobbyist.json: https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a2/topics/do-vs-make.html
-- en-a2c-looking-for-a-friend.json: https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a2/topics/pronouns-review.html
-- en-a2c-make-do.json: https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a2/topics/do-vs-make.html
-- en-a2c-workplace-tasks-and-verb-collocations-do-vs-make.json: https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a2/topics/do-vs-make.html
-
-### general-english-c1 — stub-page
-
-- en-c1-discourse-and-argument-advanced-grammar.json: https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/c1/topics/advanced-discourse-connectors-and-subordinators.html
-- en-c1-discourse-and-argument-vocabulary-i.json: https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/c1/topics/advanced-discourse-connectors-and-subordinators.html
-- en-c1-generation-gap.json: https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/c1/topics/advanced-discourse-connectors-and-subordinators.html
-- en-c1-globish.json: https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/c1/topics/advanced-discourse-connectors-and-subordinators.html
-- en-c1-linking-verbs-and-phrases.json: https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/c1/topics/advanced-discourse-connectors-and-subordinators.html
-- en-c1-new-era-of-political-participation.json: https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/c1/topics/advanced-discourse-connectors-and-subordinators.html
-
-### general-english-c2 — stub-page
-
-- en-c2-game-theory-and-decision.json: https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/c2/topics/near-native-information-packaging-and-focal-adjustments.html
-- en-c2-high-level-adversarial-debate.json: https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/c2/topics/near-native-information-packaging-and-focal-adjustments.html
-- en-c2-high-level-science-popularisation.json: https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/c2/topics/near-native-information-packaging-and-focal-adjustments.html
-- en-c2-near-native-register-shifting-and-information-packaging.json: https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/c2/topics/near-native-information-packaging-and-focal-adjustments.html
-- en-c2-revision-and-quality-control.json: https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/c2/topics/near-native-information-packaging-and-focal-adjustments.html
-- en-c2-the-synthesis-essay.json: https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/c2/topics/near-native-information-packaging-and-focal-adjustments.html
 
 ### general-french-a2 — no-links
 
@@ -193,53 +167,37 @@ cannot disagree with itself, and a deck whose links were attached afterwards can
 
 - fr-b2-la-jeunesse-face-a-l-engagement-politique-et-climatique.json: links cite procedes-rhetoriques-du-plaidoyer-de-jeunesse, no slide teaches it
 
-### general-german-a1 — thin-page
+### general-german-a1 — short-page
 
 - de-a1-apotheke-und-medikamente.json: https://cosylanguages.github.io/COSYmanuals/manuals/de/grammar/a1/topics/nominativ-und-akkusativ.html (1179 chars)
-- de-a1-arbeit-und-freizeit.json: https://cosylanguages.github.io/COSYmanuals/manuals/de/grammar/a1/topics/konjunktionen-grundlegend.html (1280 chars)
-- de-a1-arbeitstag.json: https://cosylanguages.github.io/COSYmanuals/manuals/de/grammar/a1/topics/wortstellung-v2.html (1347 chars)
-- de-a1-auf-dem-markt.json: https://cosylanguages.github.io/COSYmanuals/manuals/de/grammar/a1/topics/demonstrativpronomen.html (1286 chars)
 - de-a1-aussehen-und-charakter.json: https://cosylanguages.github.io/COSYmanuals/manuals/de/grammar/a1/topics/de-sein.html (363 chars)
-- de-a1-beim-arzt.json: https://cosylanguages.github.io/COSYmanuals/manuals/de/grammar/a1/topics/modalverben.html (1307 chars)
+- de-a1-berufe.json: https://cosylanguages.github.io/COSYmanuals/manuals/de/grammar/a1/topics/artikel-und-genus.html (1189 chars)
+- de-a1-freunde-und-bekannte.json: https://cosylanguages.github.io/COSYmanuals/manuals/de/grammar/a1/topics/de-artikel.html (475 chars)
+- de-a1-hallo-ich-bin.json: https://cosylanguages.github.io/COSYmanuals/manuals/de/grammar/a1/topics/sein-und-haben.html (1055 chars)
+- de-a1-hallo-willkommen.json: https://cosylanguages.github.io/COSYmanuals/manuals/de/grammar/a1/topics/de-sein.html (363 chars)
 
-### general-italian-a2 — thin-page
+### general-portuguese-a1 — short-page
 
-- it-a2-esprimere-desideri-e-speranze.json: https://cosylanguages.github.io/COSYManuals/manuals/it/grammar/b1/topics/congiuntivo-presente.html (1426 chars)
-
-### general-italian-b1 — thin-page
-
-- it-b1-congiuntivo-o-indicativo.json: https://cosylanguages.github.io/COSYManuals/manuals/it/grammar/b1/topics/congiuntivo-presente.html (1426 chars)
-- it-b1-il-periodo-ipotetico-del-terzo-tipo.json: https://cosylanguages.github.io/COSYManuals/manuals/it/grammar/b1/topics/periodo-ipotetico-3.html (1434 chars)
-- it-b1-le-forme-del-congiuntivo-presente.json: https://cosylanguages.github.io/COSYManuals/manuals/it/grammar/b1/topics/congiuntivo-presente.html (1426 chars)
-- it-b1-ripasso-del-congiuntivo.json: https://cosylanguages.github.io/COSYManuals/manuals/it/grammar/b1/topics/congiuntivo-presente.html (1426 chars)
-- it-b1-ripasso-dell-ipotesi.json: https://cosylanguages.github.io/COSYManuals/manuals/it/grammar/b1/topics/periodo-ipotetico-3.html (1434 chars)
-
-### general-portuguese-a1 — thin-page
-
-- pt-a1-a-familia.json: https://cosylanguages.github.io/COSYmanuals/manuals/pt/grammar/a1/topics/possessivos.html (1497 chars)
 - pt-a1-a-farmacia.json: https://cosylanguages.github.io/COSYmanuals/manuals/pt/grammar/a1/topics/pt-verbos.html (307 chars)
-- pt-a1-a-minha-rotina-diaria.json: https://cosylanguages.github.io/COSYmanuals/manuals/pt/grammar/a1/topics/verbos-reflexivos.html (1433 chars)
-- pt-a1-a-vida-familiar.json: https://cosylanguages.github.io/COSYmanuals/manuals/pt/grammar/a1/topics/verbos-reflexivos.html (1433 chars)
-- pt-a1-amigos-e-conhecidos.json: https://cosylanguages.github.io/COSYmanuals/manuals/pt/grammar/a1/topics/plural-dos-substantivos.html (1354 chars)
-- pt-a1-as-partes-do-corpo.json: https://cosylanguages.github.io/COSYmanuals/manuals/pt/grammar/a1/topics/possessivos.html (1497 chars)
+- pt-a1-as-profissoes.json: https://cosylanguages.github.io/COSYmanuals/manuals/pt/grammar/a1/topics/pt-artigos.html (315 chars)
+- pt-a1-combinar-com-amigos.json: https://cosylanguages.github.io/COSYmanuals/manuals/pt/grammar/a1/topics/pt-verbos.html (307 chars)
+- pt-a1-cozinhar-em-casa.json: https://cosylanguages.github.io/COSYmanuals/manuals/pt/grammar/a1/topics/imperativo.html (1176 chars)
+- pt-a1-dar-direcoes.json: https://cosylanguages.github.io/COSYmanuals/manuals/pt/grammar/a1/topics/imperativo.html (1176 chars)
+- pt-a1-desejos-e-sonhos.json: https://cosylanguages.github.io/COSYmanuals/manuals/pt/grammar/a1/topics/pt-verbos.html (307 chars)
 
-### general-russian-a1 — thin-page
+### general-russian-a1 — short-page
 
-- ru-a1-1-4-strany-e-natsionalnosti.json: https://cosylanguages.github.io/COSYManuals/manuals/ru/grammar/a1/topics/roditelnyy-padezh.html (1288 chars)
-- ru-a1-1-8-nomer-telefona-e-kontakty.json: https://cosylanguages.github.io/COSYManuals/manuals/ru/grammar/a1/topics/voprositelnye-slova.html (1399 chars)
-- ru-a1-1-9-chisla-ot-20-do-100-e-tseny.json: https://cosylanguages.github.io/COSYManuals/manuals/ru/grammar/a1/topics/mnogo-malo-skolko.html (1467 chars)
-- ru-a1-11-1-vidy-transporta-i-poezdki.json: https://cosylanguages.github.io/COSYManuals/manuals/ru/grammar/a1/topics/tvoritelnyy-padezh.html (1268 chars)
-- ru-a1-11-2-vokzaly-aeroporty-i-ostanovki.json: https://cosylanguages.github.io/COSYManuals/manuals/ru/grammar/a1/topics/tvoritelnyy-padezh.html (1268 chars)
-- ru-a1-11-3-kak-sprosit-i-obyasnit-dorogu.json: https://cosylanguages.github.io/COSYManuals/manuals/ru/grammar/a1/topics/tvoritelnyy-padezh.html (1268 chars)
+- ru-a1-4-2-kalendar-dni-mesyatsy-i-daty.json: https://cosylanguages.github.io/COSYManuals/manuals/ru/grammar/a1/topics/predlogi-vremeni.html (1124 chars)
+- ru-a1-4-3-chasti-sutok-i-predlogi-vremeni.json: https://cosylanguages.github.io/COSYManuals/manuals/ru/grammar/a1/topics/predlogi-vremeni.html (1124 chars)
 
-### general-spanish-a1 — thin-page
+### general-spanish-a1 — short-page
 
-- es-a1-amigos-y-conocidos.json: https://cosylanguages.github.io/COSYmanuals/manuals/es/grammar/a1/topics/plural-sustantivos.html (1306 chars)
-- es-a1-billetes-y-viajes.json: https://cosylanguages.github.io/COSYmanuals/manuals/es/grammar/a1/topics/interrogativos.html (1357 chars)
-- es-a1-buscar-vivienda.json: https://cosylanguages.github.io/COSYmanuals/manuals/es/grammar/a1/topics/interrogativos.html (1357 chars)
 - es-a1-cambios-y-devoluciones.json: https://cosylanguages.github.io/COSYmanuals/manuals/es/grammar/a1/topics/es-presente-reg.html (940 chars)
 - es-a1-cocinar-en-casa.json: https://cosylanguages.github.io/COSYmanuals/manuals/es/grammar/a1/topics/imperativo.html (1185 chars)
-- es-a1-como-te-llamas.json: https://cosylanguages.github.io/COSYmanuals/manuals/es/grammar/a1/topics/verbos-reflexivos.html (1300 chars)
+- es-a1-dar-direcciones.json: https://cosylanguages.github.io/COSYmanuals/manuals/es/grammar/a1/topics/imperativo.html (1185 chars)
+- es-a1-deseos-y-suenos.json: https://cosylanguages.github.io/COSYmanuals/manuals/es/grammar/a1/topics/es-pronombres.html (598 chars)
+- es-a1-el-aspecto-y-el-caracter.json: https://cosylanguages.github.io/COSYmanuals/manuals/es/grammar/a1/topics/es-ser.html (325 chars)
+- es-a1-el-deporte.json: https://cosylanguages.github.io/COSYmanuals/manuals/es/grammar/a1/topics/es-presente-reg.html (940 chars)
 
 ### introductory — no-links
 
@@ -248,11 +206,6 @@ cannot disagree with itself, and a deck whose links were attached afterwards can
 ### introductory — slide-mismatch
 
 - introductory-b1.json: no grammar-focus element in any slide
-
-### professional-english-c1 — stub-page
-
-- en-professional-c1-aligning-multi-stakeholder-priorities-and-strategic-frameworks.json: https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/c1/topics/advanced-discourse-connectors-and-subordinators.html
-- en-professional-c1-hosting-strategic-retreats-and-executive-academic-summits.json: https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/c1/topics/advanced-discourse-connectors-and-subordinators.html
 
 ### science-en — no-links
 
