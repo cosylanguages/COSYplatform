@@ -5,8 +5,8 @@ French, Italian, Greek and Russian. The matcher in `build-vocab-id-map.py` repor
 item against the COSYdata dictionary; this splits the unresolved ones into the three things they are,
 because only one of them is dictionary backlog.
 
-9770 of 16062 items resolve (61 %). Of the rest, 116 are inflected forms of
-headwords that exist, 184 are metalanguage, and 5992 are content
+10036 of 16062 items resolve (62 %). Of the rest, 116 are inflected forms of
+headwords that exist, 184 are metalanguage, and 5726 are content
 words nobody has written.
 
 | course | items | resolved | linkable | resolved of linkable | inflected | metalanguage | content |
@@ -28,12 +28,12 @@ words nobody has written.
 | general-it-b1 | 520 | 68 % | 520 | 68 % | 6 | 0 | 160 |
 | general-el-a1 | 520 | 77 % | 437 | 91 % | 2 | 83 | 37 |
 | general-el-a2 | 520 | 46 % | 507 | 47 % | 0 | 13 | 270 |
-| general-ru-a1 | 868 | 83 % | 866 | 83 % | 6 | 2 | 138 |
-| general-ru-a2 | 518 | 33 % | 508 | 34 % | 3 | 10 | 332 |
-| general-ru-b1 | 518 | 18 % | 513 | 18 % | 2 | 5 | 417 |
-| general-ru-b2 | 518 | 9 % | 517 | 9 % | 0 | 1 | 471 |
-| general-ru-c1 | 520 | 15 % | 518 | 15 % | 0 | 2 | 440 |
-| general-ru-c2 | 516 | 10 % | 513 | 10 % | 1 | 3 | 459 |
+| general-ru-a1 | 868 | 83 % | 866 | 83 % | 6 | 2 | 137 |
+| general-ru-a2 | 518 | 67 % | 508 | 69 % | 3 | 10 | 156 |
+| general-ru-b1 | 518 | 26 % | 513 | 26 % | 2 | 5 | 378 |
+| general-ru-b2 | 518 | 11 % | 517 | 11 % | 0 | 1 | 461 |
+| general-ru-c1 | 520 | 19 % | 518 | 19 % | 0 | 2 | 419 |
+| general-ru-c2 | 516 | 14 % | 513 | 14 % | 1 | 3 | 440 |
 
 ## The dictionary is the gap, not the matcher
 
@@ -43,7 +43,7 @@ COSYdata entry counts in the checkout this ran against:
 |---|---|---|
 | en | 13605 | A0 476, A1 1264, A2 3171, B1 3102, B2 2515, C1 1914, C2 1163 |
 | fr | 3843 | A0 1061, A1 611, A2 984, B1 410, B2 285, C1 191, C2 301 |
-| ru | 3248 | A0 212, A1 666, A2 1286, B1 323, B2 281, C1 190, C2 290 |
+| ru | 3407 | A0 212, A1 666, A2 1445, B1 323, B2 281, C1 190, C2 290 |
 | it | 3926 | A0 275, A1 1003, A2 977, B1 959, B2 230, C1 186, C2 296 |
 | el | 1838 | A0 154, A1 969, A2 321, B1 137, B2 89, C1 27, C2 141 |
 
@@ -51,11 +51,11 @@ The five courses with the largest backlog:
 
 | course | content |
 |---|---|
-| general-ru-b2 | 471 |
-| general-ru-c2 | 459 |
+| general-ru-b2 | 461 |
 | general-fr-b2 | 446 |
-| general-ru-c1 | 440 |
-| general-ru-b1 | 417 |
+| general-ru-c2 | 440 |
+| general-ru-c1 | 419 |
+| general-fr-c1 | 414 |
 
 The shape is the same in every language: the shelves built first are covered and the shelves built
 last are not. English A1 sits at 97 % because its dictionary was written against that curriculum;
@@ -194,7 +194,7 @@ not a matcher gap and not a link gap; it is missing lemmas and missing declared 
 
 - **inflected**: меблированная → меблированный; таблетки → таблетка; пожарные → пожарный
 - **metalanguage**: согласование; предложение; упражнение; пример; правило; правило
-- **content**: раньше; прошлым летом; запомнить; незабываемый; долго; результат
+- **content**: результат; процесс; закончить; успешно; регулярно; родиться
 
 ## general-ru-b1
 

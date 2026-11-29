@@ -388,6 +388,18 @@ The report's prose is generated from the run, not typed. It used to carry hardco
 13 605 entries", "Italian B1 has 378, Greek A2 357") that were true on the day they were written and stale the
 next round -- the same failure mode as a deck that copies a manual page at build time.
 
+Russian A2 was the largest single block in that sweep (332 gaps of 518 items) and the first one written after it:
+110 entries (COSYdata 6851a85), 33 -> 67 %, gaps 332 -> 156. The batch follows the course's units -- time and past
+narrative, plans and results, routes, housing, health, consumer and repairs, work, education, theatre and film,
+weather and ecology -- and every entry takes its theme pair from the file it goes into rather than naming one.
+Reading the pair out of the target file is what stops the two mistakes that have cost rounds before this: the Greek
+directories that should not have existed, and the Italian `domain: media` that is not in the enum.
+
+Russian slugs are also a trap in a way Italian and Greek are not: I wrote nine ids with a space in them
+(`ru:d litelnost`, `ru:st sena`, `ru:kv itantsiya`) and one entry twice, as both noun and verb. validate caught
+both. The ids are `dlitelnost`, `pereyti`, `podekhat`, `pereutomleniye`, `kvitantsiya`, `obsuzhdeniye`,
+`kursovaya`, `stsena`, `syuzhet`.
+
 An earlier version of this audit matched on stems and called *tema* a form of *tempo* and *μόλις* a form of
 *μολύβι*. It now strips a known ending, tries the lemma endings, and accepts only an exact dictionary headword.
 
