@@ -382,8 +382,9 @@ def build_deck(lang, level, t, lesson, unit, next_title, code):
              {'type': 'input', 'placeholder': t['pron_transcript']}]},
         {'id': f'{deck_id}-slide-5', 'title': t['s5'], 'stage': 'grammar',
          'duration': duration, 'mode': 'all', 'elements': (
-             [{'type': 'instruction', 'content': t['focus'].format(title=page['title'])},
-              {'type': 'blockquote', 'content': rule + ('\n\n' + '\n'.join(table_lines) if table_lines else '')}]
+             [{'type': 'instruction', 'content': t['focus'].format(title=page['title'])}]
+             + ([{'type': 'blockquote', 'content': rule + ('\n\n' + '\n'.join(table_lines) if table_lines else '')}]
+                if rule or table_lines else [])
              + [{'type': 'grammar-focus', 'grammarId': i} for i in ids]
              + [{'type': 'instruction', 'content': t['guided']}]
              + [{'type': 'test', 'content': q['question'], 'options': q['options']} for q in practice])},

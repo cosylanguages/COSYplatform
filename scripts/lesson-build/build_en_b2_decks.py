@@ -176,7 +176,8 @@ def build_deck(lesson, unit, next_title, code, unit_vocab=None, cfg=None):
 
     practice_elements = [
         {'type': 'instruction', 'content': f'Grammar focus: {page["title"]}.'},
-        {'type': 'blockquote', 'content': grammar_rule + ('\n\n' + '\n'.join(table_lines) if table_lines else '')},
+        *([{'type': 'blockquote', 'content': grammar_rule + ('\n\n' + '\n'.join(table_lines) if table_lines else '')}]
+          if grammar_rule or table_lines else []),
     ]
     for i in ids:
         practice_elements.append({'type': 'grammar-focus', 'grammarId': i})

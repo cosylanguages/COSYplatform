@@ -168,7 +168,8 @@ def build_deck(lesson, unit, lvl, next_title, code, unit_vocab=None, cfg=None):
 
     practice_elements = [
         {'type': 'instruction', 'content': f'Point de grammaire : {page["title"]}.'},
-        {'type': 'blockquote', 'content': grammar_rule + ('\n\n' + '\n'.join(table_lines) if table_lines else '')},
+        *([{'type': 'blockquote', 'content': grammar_rule + ('\n\n' + '\n'.join(table_lines) if table_lines else '')}]
+          if grammar_rule or table_lines else []),
         *({'type': 'grammar-focus', 'grammarId': grammar_id} for grammar_id in ids),
         {'type': 'instruction', 'content': 'Pratique guidée : choisissez la bonne option.'},
     ]

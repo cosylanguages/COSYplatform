@@ -104,6 +104,13 @@ def _clean_rule(rule_text):
     return rule_text.strip()
 
 
+def _rule(page):
+    candidates = [_clean_rule(text(m.group(1))) for pat in RULE_PATTERNS
+                  for m in re.finditer(pat, page, re.S)]
+    candidates = [c for c in candidates if c]
+    return max(candidates, key=len) if candidates else ''
+
+
 def _first(page, patterns):
     for pat in patterns:
         m = re.search(pat, page, re.S)
@@ -116,7 +123,13 @@ OUTCOME_LABELS = ['Objectif de communication :', 'What you can communicate after
                   'Коммуникативная цель:']
 OBSERVE_PATTERNS = [r"Qu'observez-vous \?.*?</h3>\s*<p>(.*?)</p>",
                     r"What do you observe\?.*?</h3>\s*<p>(.*?)</p>"]
-RULE_LABELS = ['Formule / Règle :', 'Formula / rule:']
+RULE_LABELS = ['Formule / Règle :', 'Formula / rule:', 'Formula / regola:', 'Κανόνας:', 'Regola:']
+# A page may carry a label line (`gv-formula`: keywords separated by dots) and the rule itself in a box.
+# Both are candidates; the rule is the one that says something, so the longest wins.
+RULE_PATTERNS = [r'<p class="gv-formula"[^>]*>(.*?)</p>',
+                 r'<div class="box rule-box"[^>]*>\s*<p>(.*?)</p>',
+                 r'<div class="gv gv-formula"[^>]*>(.*?)</div>',
+                 r'<div class="box rule"[^>]*>\s*<p>(.*?)</p>']
 BANK_PATTERNS = [r'<span class="label">Banque d.exemples.*?(<ul>.*?</ul>)',
                  r'<span class="label">Additional example bank.*?(<ul>.*?</ul>)']
 
@@ -153,14 +166,6 @@ def parse(page):
             # the Russian reference pages put the example first and the note second
             table.append({'element': cells[0], 'role': '', 'example': cells[0], 'note': cells[1]})
 
-    rule = re.search(r'<p class="gv-formula"[^>]*>(.*?)</p>', page, re.S)
-    if not rule:
-        rule = re.search(r'<div class="box rule-box"[^>]*>\s*<p>(.*?)</p>', page, re.S)
-    if not rule:
-        rule = re.search(r'<div class="gv gv-formula"[^>]*>(.*?)</div>', page, re.S)
-    if not rule:
-        rule = re.search(r'<div class="box rule"[^>]*>\s*<p>(.*?)</p>', page, re.S)
-
     bank = _first(page, BANK_PATTERNS)
     extra = _examples(bank.group(1)) if bank else []
 
@@ -190,7 +195,7 @@ def parse(page):
         'observe': (text(observe.group(1)) if observe else
                     _box(page, 'mint', 'Что вы замечаете') or _box(page, 'mint', 'Обрати внимание')),
         'table': table,
-        'rule': _clean_rule(text(rule.group(1))) if rule else '',
+        'rule': _rule(page),
         'why': _box(page, 'why', 'Pourquoi') or _box(page, 'why', 'Why') or _box(page, 'mint', 'Почему это важно'),
         'native': (_box(page, 'native', 'Pensez') or _box(page, 'native', 'Think')
                    or _box(page, 'mint', 'Думайте как носитель')),

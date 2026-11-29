@@ -527,13 +527,27 @@ carries both, and that each builder imports the module. The JavaScript slug in t
 Greek like the Python one, and a parity test runs the Python slug over every lesson title of every course with
 authored texts, because a silent disagreement between the two would attach a text to the wrong lesson.
 
-**Rebuild reproducibility, measured before adding the first Russian texts**: `--write` on Russian A2 and English B2
-leaves every deck byte-identical, so those two courses can be regenerated safely. Italian B1 and Greek A2 do not:
-`--write` changed all 65 decks of each. For Italian the change is a loss, not a gain - the published decks carry
-authored guidance (`In coppia, tre minuti: ripeti l'obiettivo con parole tue`, `Formula / regola: Prepara tre
-risposte...`) while the current manual pages now return section headings (`IMPERATIVO DI CORTESIA NELLE DOMANDE ·
-CONDIZIONALE NELLE RISPOSTE · mi descriva, sarei`), so the builder can no longer reproduce what is published. Never
-rebuild Italian B1 or Greek A2 without reading the diff first; the decks are ahead of their builder.
+**The rebuild that looked lossy was a parser defect, and this note used to say the opposite.** Rebuilding Italian B1
+and Greek A2 changed all 65 decks, and the first reading - written here - was that the published decks were "ahead of
+their builder". They were not. `manual_page.parse` tried four rule patterns in order and took the first that matched,
+and 393 of 2 137 manual pages carry a short keyword line in `gv-formula` (`ΑΥΤΟΣ / ΑΥΤΗ / ΑΥΤΟ = ΚΟΝΤΑ · ΕΚΕΙΝΟΣ =
+ΜΑΚΡΙΑ`) in front of the real rule in `rule-box` (`Κανόνας: Διάλεξε αυτός για κάτι κοντά...`). The parser took the
+label, so the deck showed a keyword list where the rule belongs, and the pages looked unreadable when they were fine.
+`_rule()` now collects every candidate and keeps the longest, `Formula / regola:` and `Κανόνας:` joined the stripped
+labels, and the three courses were rebuilt: Italian B1 went from 73 empty elements to 0 and Greek A2 from 65 to 0,
+Russian A2 improved 54 decks (labels became sentences) and English B2 was unchanged. The lesson is the one the
+COSYmanuals notes already teach twice: when a rebuild looks lossy, read the diff before believing it.
+
+**Three courses still carry an empty element** - Italian A1 (65), Italian A2 (66), Greek A1 (65) - because their
+rebuild has not been reviewed. `tests/deck-elements.test.js` records that as a budget that may fall and never rise,
+and fails any other deck with an empty element.
+
+`scripts/audit-parse-coverage.py` (`python3 scripts/audit-parse-coverage.py --write`, needs the COSYmanuals checkout)
+writes `docs/PARSE_COVERAGE.md`: every cited page classified as full, rule-only, examples-only or unreadable, with the
+lessons that cite each thin page. First run over 1 743 cited pages: 1 636 full, 64 examples-only, 41 unreadable, 0
+missing. In our five languages only three pages are unreadable - `en/confusing-grammar-guide` (an index page, cited by
+41 exam lessons), `it/congiuntivo-presente` and `it/congiuntivo-imperfetto`, which use a frame with no `rule-box`; the
+other 38 sit in the German, Spanish and Portuguese reference rows.
 
 Russian A2 now carries five authored texts, the first outside English:
 `data/authored-context/general-ru-a2.json` holds a childhood memory, a flat hunt, a faulty kettle, a lost suitcase and
