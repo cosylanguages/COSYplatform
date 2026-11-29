@@ -491,6 +491,13 @@ rhetorical questioning; a refusal is a rule with an exception one person can aut
 verbs with prepositions and result clauses; a complaint with a timeline is decided in weeks, a story in months).
 Codes EN-GEN-B2-D125 to D129. B2 went 10/13 to 11/13.
 
+`Values, and standing up for them` (t21, "stand up for a belief") is unit 18: Crisis of Meaning from the bucket and
+four written - Where Do You Draw the Line? (alternatives to if and participle clauses; a principle is cheap until it
+costs something), The Word for It (prefixes and suffixes; a prefix makes the absence, a suffix the thing itself, a
+compound names the failure), Speaking Up When It Costs You (it is time + hedging; name the behaviour, the cost and
+the request), The Argument You Cannot Win (phrasal verbs and discourse markers; find the floor you both stand on).
+Codes EN-GEN-B2-D130 to D133. B2 went 11/13 to 12/13; identity (t01) is the only slot left.
+
 B2 is still 7/13 slots because t13 was already
 claimed by unit 8, so this change buys coherence, not coverage - which is the point of a recut and the reason
 the slot count is the wrong instrument for judging one.

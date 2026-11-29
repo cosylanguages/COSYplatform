@@ -1,6 +1,6 @@
 # English B2 recut plan
 
-`general-en-b2` has 149 lessons in 19 units. This is the measured inventory and the proposed shape.
+`general-en-b2` has 153 lessons in 20 units. This is the measured inventory and the proposed shape.
 Where a row says **built**, the change is applied; everything else is a proposal.
 
 ## Where the course stands
@@ -24,8 +24,9 @@ Where a row says **built**, the change is applied; everything else is a proposal
 | 15 | Health and the body | t08 | 5 | **built, 4 authored** |
 | 16 | Travel, and what goes wrong | t10 | 5 | **built, 4 authored** |
 | 17 | Shopping, and what you are owed | t06 | 5 | **built, 5 authored** |
-| 18 | B2 consolidation and examination | - | 2 | 1 form, 1 review |
-| 19 | Additional Legacy Topics & Draft Lessons | t22 | 30 | a bucket |
+| 18 | Values, and standing up for them | t21 | 5 | **built, 4 authored** |
+| 19 | B2 consolidation and examination | - | 2 | 1 form, 1 review |
+| 20 | Additional Legacy Topics & Draft Lessons | t22 | 29 | a bucket |
 
 ## Measured reality: 63 situational, 63 form-framed, 1 review
 
@@ -120,7 +121,7 @@ regenerate `docs/UNIT_SIZE.md` and `docs/B2_SLOT_ALIGNMENT.md`, run `npm run val
 
 ## What this does not fix
 
-The slot count, nearly: B2 covers 11 of 13 slots. Money took it from 7 to 8, health from 8 to 9, travel from 9 to
-10 and shopping from 10 to 11 - four units in this recut that created coverage instead of tidying it - and
-identity and values are still absent. The recut's value is that the table of contents stops lying - a title that names a situation
+The slot count, all but one: B2 covers 12 of 13 slots. Money took it from 7 to 8, health 8 to 9, travel 9 to 10,
+shopping 10 to 11 and values 11 to 12 - five units in this recut that created coverage instead of tidying it - and
+identity (t01) is the last one absent. The recut's value is that the table of contents stops lying - a title that names a situation
 now has lessons about it, and a unit that teaches forms says so.
