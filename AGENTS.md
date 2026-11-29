@@ -474,6 +474,13 @@ useful), The Second Opinion (hedging and wh-ever; ask for a referral without mak
 Prevention Is Hard to Sell (rhetorical questioning and result clauses; nobody thanks you for the illness you did
 not have). Codes EN-GEN-B2-D117 to D120.
 
+`Travel, and what goes wrong` (t10, "sort out a trip problem") is unit 16, the third unit that created coverage:
+B2 went 9/13 to 10/13. Extreme Tourism came from the bucket; four lessons are written - Before You Go (register and
+passives with two objects; read the exclusions first), The Booking That Is Not There (narrative tenses and
+ellipsis; "we booked" is a claim, "we have a confirmation" is a fact), The Flight You Are Not On (conditional
+inversion and mixed conditionals; the rule is written somewhere, so ask which rule), The Letter That Gets a Refund
+(discourse markers and result clauses; three paragraphs, three things). Codes EN-GEN-B2-D121 to D124.
+
 B2 is still 7/13 slots because t13 was already
 claimed by unit 8, so this change buys coherence, not coverage - which is the point of a recut and the reason
 the slot count is the wrong instrument for judging one.
