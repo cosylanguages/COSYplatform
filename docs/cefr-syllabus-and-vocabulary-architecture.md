@@ -799,8 +799,17 @@ Two consequences.
 
 So the split is mechanical only where the lessons already cluster by topic. Where they do not, the
 work is authoring, and `scripts/propose-recut.py` is the instrument that already exists for it
-(`docs/RECUT_PROPOSAL_IT_EL.md`). The report exists so the size of each job is countable before it
-starts.
+(`docs/RECUT_PROPOSAL_IT_EL.md`); it now takes `--courses` and `--title`, so
+`python3 scripts/propose-recut.py --courses en/general/B2 --title "English B2" --write` measures any
+course and writes `docs/RECUT_PROPOSAL_EN-B2.md` without touching it.
+
+That run is the answer for English B2: **22 of 121 lessons name a situation (18 %)**, and 7 of the
+22 are in the legacy bucket. They do not spread evenly — six are careers (`Does Life Coaching
+Work`, `Second Career`, `Jump Off the Career Ladder`), four are media (`Language of Social Media`,
+`How They Manipulate Us`), two are identity, two food, two leisure, one health, one animals, one
+society. So four units could be anchored with what exists (t13, t15, t01, t14), and the other nine
+are authoring. That is the shape of the job: not 25 units to rename, four to build and nine to
+write.
 
 ---
 
