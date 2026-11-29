@@ -342,7 +342,19 @@ the recut - the positional code on slide 1 (`EN-B2-061`) and the "next lesson" p
 idempotent on content. The rebuild also caught a templating defect: the builder wrote "The next lesson deals
 with {title.lower()}.", so every deck said "deals with jump off the career ladder". It now writes
 "Next lesson: Jump Off the Career Ladder.", which is what the cool-down slide already said. Any builder that
-puts a title inside a sentence must not lowercase it. B2 is still 7/13 slots because t13 was already
+puts a title inside a sentence must not lowercase it.
+
+The second unit needed no authoring at all. Unit 10 was already `t15` and already held five lessons, but two of
+them were grammar drills (`Reporting Structures & Passive Spin Control`, `Rhetorical Questioning, Metaphor &
+Persuasive Cadence`) and the two lessons that make the unit work - `Fake News` and `Filter Bubble` - were sitting
+in the legacy bucket. It is now `Judging what I read online` (t15, the grid's slot 3): Language of Social Media,
+Fake News, Filter Bubble, How Social Media Affects Us, Freedom of Speech. The two drills moved to unit 1, which
+is `t22` and about arguing a case, so nothing left a themed unit and the bucket went 37 to 35. Both lessons
+already carried a task can-do (`I can fact-check a news story`), which is why a swap was enough. The lesson for
+the next unit: read what a unit already contains before authoring anything - the situational material is often
+in the bucket, and the drills are the thing in the way.
+
+B2 is still 7/13 slots because t13 was already
 claimed by unit 8, so this change buys coherence, not coverage - which is the point of a recut and the reason
 the slot count is the wrong instrument for judging one.
 
