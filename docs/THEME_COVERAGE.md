@@ -24,7 +24,7 @@ silently mix them up.
 | t10 | Travel and transport | 10 |
 | t11 | Places and directions | 6 |
 | t12 | Education and learning | 5 |
-| t13 | Work and careers | 17 |
+| t13 | Work and careers | 18 |
 | t14 | Leisure, hobbies, sport | 7 |
 | t15 | Media and technology | 18 |
 | t16 | Culture, arts, literature | 24 |

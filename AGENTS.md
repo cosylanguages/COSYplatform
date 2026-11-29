@@ -327,6 +327,21 @@ conditionals, clauses, gerunds, reported speech, fronting), and only about 15 of
 a situation, so that course needs a recut, not a split. `tests/unit-size-report.test.js` keeps the report
 current.
 
+That recut has a first unit. English B2 unit 5 is `Applying, changing and leaving a job` (t13, "apply and be
+interviewed", the B1 grid's slot 2), built from five lessons that already existed but sat in the wrong places:
+three in the legacy bucket (Second Career, Jobs That Are Hard to Explain, Jump Off the Career Ladder) and two
+in the AI-ethics unit (Does Life Coaching Work, Does Everybody Have a Calling). Nothing was written and nothing
+was deleted: the 121 lessons only changed unit, the units after 5 shifted up by one, the legacy bucket went
+40 to 37 and the AI unit 6 to 4, and 62 decks had their `unit` string rewritten. `Flexible Workplace` stays in
+the bucket because it is about work organisation, not about applying. The interview lesson the macro-function
+names does not exist yet; it is the next thing to author. B2 is still 7/13 slots because t13 was already
+claimed by unit 8, so this change buys coherence, not coverage - which is the point of a recut and the reason
+the slot count is the wrong instrument for judging one.
+
+Two reports regenerate with unrelated drift and were left alone: `audit:themes` drops the COSYdata macro-domain
+table and `status:coverage` reports `general-ru-a1` grammar-only as 0 and adds `general-it-a1`. Only the t13
+count was corrected by hand. Refresh them in their own change.
+
 ## Vocabulary links: Italian and Greek
 
 `scripts/audit-vocab-links.py` (npm run audit:vocab-links) writes `docs/VOCAB_LINKS.md`. It runs the matcher
