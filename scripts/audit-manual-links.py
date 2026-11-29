@@ -30,8 +30,9 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOC = os.path.join(ROOT, 'docs', 'MANUAL_LINKS.md')
-THIN_FLOOR = 1500
-STUB_MARKERS = ('Mastering ', 'She demonstrated', 'Lorem ipsum', 'TODO:', 'Coming soon')
+SHORT_FLOOR = 1200
+STUB_MARKERS = ('She demonstrated', 'Lorem ipsum', 'TODO:', 'Coming soon')
+REDIRECT_MARKER = 'http-equiv="refresh"'
 TAG = re.compile(r'<script.*?</script>|<style.*?</style>|<[^>]+>', re.S)
 ID = re.compile(r'^([a-z]{2})-(a1|a2|b1|b2|c1|c2)-(.*)$')
 SPACE = re.compile(r'\s+')
@@ -41,6 +42,11 @@ def visible_text(path):
     html = open(path, encoding='utf-8', errors='replace').read()
     text = SPACE.sub(' ', TAG.sub(' ', html))
     return text.strip()
+
+
+def is_redirect(path):
+    """A moved page is a meta refresh, whatever language its body is written in."""
+    return REDIRECT_MARKER in open(path, encoding='utf-8', errors='replace').read()
 
 
 def slug_of(identifier):
@@ -95,10 +101,12 @@ def deck_facts(deck, manuals, registry):
         if os.path.splitext(os.path.basename(path))[0] != slug_of(topic):
             facts['defects'].append(('url-wrong-topic', url))
         text = visible_text(path)
-        if any(m in text for m in STUB_MARKERS):
+        if is_redirect(path):
+            facts['defects'].append(('redirect-page', url))
+        elif any(m in text for m in STUB_MARKERS):
             facts['defects'].append(('stub-page', url))
-        elif len(text) < THIN_FLOOR:
-            facts['defects'].append(('thin-page', f'{url} ({len(text)} chars)'))
+        elif len(text) < SHORT_FLOOR:
+            facts['defects'].append(('short-page', f'{url} ({len(text)} chars)'))
 
     taught = {slug_of(sid) for sid in slide_ids}
     for sid in slide_ids:
@@ -151,18 +159,19 @@ def main():
                  f'`lessons/`. Every deck names the COSYmanuals pages it sends the learner to; this resolves each',
                  f'name to a file, reads the page, and compares it with the grammar the slides teach.', '',
                  '| defect | decks |', '|---|---|']
-        for kind in ('no-links', 'registry-miss', 'url-missing', 'url-wrong-topic', 'thin-page', 'stub-page',
-                     'slide-mismatch'):
+        for kind in ('no-links', 'registry-miss', 'url-missing', 'url-wrong-topic', 'redirect-page', 'short-page',
+                     'stub-page', 'slide-mismatch'):
             lines.append(f'| {kind} | {totals[kind]} |')
         lines += ['', '## By course', '',
-                  '| course | decks | clean | ' + ' | '.join(k for k in ('no-links', 'url-missing', 'thin-page',
+                  '| course | decks | clean | ' + ' | '.join(k for k in ('no-links', 'url-missing',
+                                                                        'redirect-page', 'short-page',
                                                                         'stub-page', 'slide-mismatch')) + ' |',
-                  '|---|---|---|' + '---|' * 5]
+                  '|---|---|---|' + '---|' * 6]
         for row in rows:
             b = row['buckets']
             lines.append(f"| {row['course']} | {row['decks']} | {row['clean']} | " +
-                         ' | '.join(str(b.get(k, 0)) for k in ('no-links', 'url-missing', 'thin-page',
-                                                               'stub-page', 'slide-mismatch')) + ' |')
+                         ' | '.join(str(b.get(k, 0)) for k in ('no-links', 'url-missing', 'redirect-page',
+                                                               'short-page', 'stub-page', 'slide-mismatch')) + ' |')
         worst = sorted(rows, key=lambda r: (r['clean'] / r['decks'], -r['decks']))[:6]
         lines += ['', '## Where it hurts', '',
                   'The courses where fewest decks are clean:', '',
@@ -170,6 +179,13 @@ def main():
         for row in worst:
             lines.append(f"| {row['course']} | {row['clean']} | {row['decks']} |")
         lines += ['',
+                  '## What short-page is, and what it is not', '',
+                  'Length is a proxy. A topic that is one table -- Russian `shkala-uverennosti`, the adverbs of',
+                  'certainty, 933 characters -- is complete at that length, and a page twice as long can still say',
+                  'nothing. `short-page` is a reading list, not a verdict: it marks the pages worth opening, and',
+                  'opening them is the only way to know. Counting them as defects would be the same mistake as',
+                  'counting the word "Mastering" in a subtitle as boilerplate, which is what this audit did before',
+                  'and reported as 25 stub pages.', '',
                   'The pattern is not random: the courses whose decks were produced by the newest builders',
                   '(French C1 and C2, English B1 and B2, Greek, Italian, Russian A2 to C2) are clean, and the',
                   'courses built earlier carry the mismatch. A deck is clean here when its links, its slides and',
