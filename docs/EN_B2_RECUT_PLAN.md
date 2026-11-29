@@ -1,6 +1,6 @@
 # English B2 recut plan
 
-`general-en-b2` has 159 lessons in 22 units. This is the measured inventory and the proposed shape.
+`general-en-b2` has 160 lessons in 22 units. This is the measured inventory and the proposed shape.
 Where a row says **built**, the change is applied; everything else is a proposal.
 
 ## Where the course stands
@@ -15,7 +15,7 @@ Where a row says **built**, the change is applied; everything else is a proposal
 | 6 | Applying, changing and leaving a job | t13 | 6 | **built** |
 | 7 | Rights, law and the courts | t17 | 5 | **built, 2 authored** |
 | 8 | Culture, performance and the critic | t16 | 5 | **built** |
-| 9 | Corporate Strategy, Management & Negotiations | t13 | 2 | 2 forms |
+| 9 | Working life, and the room where it is decided | t13 | 5 | **built, 1 authored** |
 | 10 | What a fair society owes its people | t17 | 5 | **built** |
 | 11 | Judging what I read online | t15 | 6 | **built** |
 | 12 | How they get you to believe it | t15 | 5 | **built, 2 authored** |
@@ -83,7 +83,7 @@ syllabus pretending to be a course.
 | 3 | Judging what I read online | t15 | judge what I read online | **built** | 0 |
 | 4 | How they get you to believe it | t15 | spot a persuasion technique | **built and authored** - The Confidence Trick and The Scam That Reads Like a Friend written | 0 |
 | 5 | Applying, changing and leaving a job | t13 | apply and be interviewed | **built** | 0 |
-| 6 | Working life and its discontents | t13 | negotiate how I work | Flexible Workplace, Crisis of Meaning, Soft Skills or Hard Skills, Productive Routine | 1 |
+| 6 | Working life, and the room where it is decided | t13 | survive a difficult meeting | **built and authored** - The Meeting That Decides Nothing written, the two form-titled corporate lessons retitled | 0 |
 | 7 | Learning, school and family | t12 | compare how people learn | **built and authored** - The Lesson Nobody Teaches and Learning Without a Teacher written | 0 |
 | 8 | What a fair society owes its people | t17 | understand a rule and contest it | **built** | 0 |
 | 9 | Rights, law and the courts | t17 | claim a right | **built and authored** - The Right to Be Forgotten and A Contract You Cannot Read written | 0 |
@@ -91,8 +91,8 @@ syllabus pretending to be a course.
 | 11 | Science and the mind | t20 | explain how something works | **built and authored** - Why Sleep Is Not Rest written | 0 |
 | 12 | Environment and the green choice | t19 | argue for a greener choice | **built and authored** - five lessons written | 0 |
 
-**One authored lesson left** in block 1: *Working life*. The environment unit took five, the rights unit two, the
-science unit one, the learning unit two, the money unit four, the persuasion unit two.
+**Block 1 is complete.** Twelve units and 25 authored lessons later, every block-1 unit exists, and no unit in the
+course is underfilled except the two-lesson consolidation unit, which is a hedging lesson and the master review.
 
 Note that `t12` is not one of the thirteen B1 slots, so the learning unit is honest without moving the slot count:
 the report lists it as an off-grid theme rather than a covered slot. Education is an A-level theme on the shared

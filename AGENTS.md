@@ -514,6 +514,15 @@ The Scam That Reads Like a Friend (future forms and inversion; real institutions
 the message). Codes EN-GEN-B2-D138 and D139. It duplicates t15 with the media unit on purpose: unit 11 teaches what
 to read, unit 12 teaches how you are moved, and the slot report now lists t15 in units [11, 12].
 
+`Working life, and the room where it is decided` (t13, "survive a difficult meeting") is unit 9 and closes block 1.
+It was `Corporate Strategy, Management & Negotiations`, two lessons and both form-titled; Flexible Workplace and Soft
+Skills or Hard Skills came from the bucket, those two lessons were retitled to The Strategy Meeting and The
+Negotiation That Stalls (their can-dos rewritten to name a situation), and The Meeting That Decides Nothing was
+written (future in the past and future forms; minutes are the test - a meeting that decided something leaves four
+lines: what was decided, who owns it, by when, and what was deferred). Code EN-GEN-B2-D140. Retitling changes the
+slug and therefore the deck filename, so the two stale decks were deleted by hand; the builder does not remove
+orphans.
+
 B2 is still 7/13 slots because t13 was already
 claimed by unit 8, so this change buys coherence, not coverage - which is the point of a recut and the reason
 the slot count is the wrong instrument for judging one.
