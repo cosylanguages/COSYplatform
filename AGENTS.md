@@ -432,6 +432,13 @@ and that the built deck actually carries the text. The six texts are the model f
 them: The answer that sinks an interview, The price tag that leaves things out, The sentence that promises nothing,
 Twenty thousand euros paid by someone, Seven to seven and a bus route, Is a heat pump worth it? B2 is 127 lessons, 14 units and back to 7/13 slots, and this time `t19` is real.
 
+The rights unit followed, two lessons written rather than moved: `Rights, law and the courts` (t17, "claim a
+right") is unit 7 with Modality for Permission, Wh-ever Relative Words and Modal Verbs of Obligation kept, plus
+The Right to Be Forgotten (wh-ever and distancing passives - *whoever* asks, *whatever* the court decides) and A
+Contract You Cannot Read (modality and nominalisation - the clause that hides who modifies the service). Codes
+EN-GEN-B2-D108 and D109. `How They Manipulate Us` moved out of the legal unit into `Judging what I read online`,
+which is now six lessons and the better home for it.
+
 B2 is still 7/13 slots because t13 was already
 claimed by unit 8, so this change buys coherence, not coverage - which is the point of a recut and the reason
 the slot count is the wrong instrument for judging one.
