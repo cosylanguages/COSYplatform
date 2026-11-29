@@ -538,9 +538,12 @@ labels, and the three courses were rebuilt: Italian B1 went from 73 empty elemen
 Russian A2 improved 54 decks (labels became sentences) and English B2 was unchanged. The lesson is the one the
 COSYmanuals notes already teach twice: when a rebuild looks lossy, read the diff before believing it.
 
-**Three courses still carry an empty element** - Italian A1 (65), Italian A2 (66), Greek A1 (65) - because their
-rebuild has not been reviewed. `tests/deck-elements.test.js` records that as a budget that may fall and never rise,
-and fails any other deck with an empty element.
+The last three courses carrying an empty element - Italian A1 (65), Italian A2 (66), Greek A1 (65) - were rebuilt
+through the fixed builder: all 196 are gone, and each rebuild is a gain of the same shape, an example bank that was
+empty now carrying the page's three examples and a generic `ripeti l'obiettivo con parole tue` replaced by the
+page's own question. Structure, stages and `links` are unchanged in all 195 decks; only content moved.
+`tests/deck-elements.test.js` no longer allows any empty element anywhere: the allowance is gone, so a builder that
+regresses fails the suite.
 
 `scripts/audit-parse-coverage.py` (`python3 scripts/audit-parse-coverage.py --write`, needs the COSYmanuals checkout)
 writes `docs/PARSE_COVERAGE.md`: every cited page classified as full, rule-only, examples-only or unreadable, with the

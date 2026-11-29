@@ -6,13 +6,9 @@ const path = require('node:path');
 const root = path.join(__dirname, '..');
 const lessonsDir = path.join(root, 'lessons');
 
-// Three courses were built by a generator that emitted an empty blockquote when a manual page had no rule.
-// Their rebuild is not reviewed yet, so they carry a fixed budget: it may go down, never up.
-const LEGACY = {
-  'general-italian-a1': 65,
-  'general-italian-a2': 66,
-  'general-greek-a1': 65,
-};
+// No builder may emit an empty element. The three courses that used to carry them (Italian A1, Italian A2,
+// Greek A1) were rebuilt after the rule-extraction fix, so the allowance is gone: any empty element fails.
+const LEGACY = {};
 
 function decks() {
   const out = [];
