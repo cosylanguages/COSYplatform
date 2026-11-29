@@ -20,15 +20,16 @@ A cell shows the unit number whose **primary** theme matches the slot; `—` mea
 | 10 | t21 | Values, ethics, beliefs | — | 7 | 9 |
 | 11 | t17 | Society, politics, law | 7, 10 | 2, 10 | 2, 6, 10 |
 | 12 | t18 | Economy and business | — | 3 | 3 |
-| 13 | t22 | Language and communication | 1, 2, 14 | 1, 9, 13 | 1, 8, 13 |
+| 13 | t22 | Language and communication | 1, 2, 15 | 1, 9, 13 | 1, 8, 13 |
 
 ## Findings
 
-### general-en-b2 — 7/13 slots, 7 themed units, 2 unthemed
+### general-en-b2 — 7/13 slots, 7 themed units, 3 unthemed
 - missing slots: t01 (Identity and personal details), t08 (Health and body), t10 (Travel and transport), t06 (Shopping and money), t21 (Values, ethics, beliefs), t18 (Economy and business)
-- duplicate primary themes: t22 in units [1, 2, 14]; t15 in units [5, 11]; t13 in units [6, 9]; t17 in units [7, 10]
+- duplicate primary themes: t22 in units [1, 2, 15]; t15 in units [5, 11]; t13 in units [6, 9]; t17 in units [7, 10]
 - unthemed unit 3: Talking about the future: predictions, plans and progress (6 lessons)
 - unthemed unit 4: What might have been: conditionals, wishes and deduction (13 lessons)
+- unthemed unit 14: B2 consolidation and examination (2 lessons)
 
 ### general-fr-b2 — 9/13 slots, 10 themed units, 0 unthemed
 - missing slots: t13 (Work and careers), t08 (Health and body), t10 (Travel and transport), t06 (Shopping and money)

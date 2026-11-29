@@ -1,6 +1,6 @@
 # English B2 recut plan
 
-`general-en-b2` has 129 lessons in 14 units. This is the measured inventory and the proposed shape.
+`general-en-b2` has 130 lessons in 15 units. This is the measured inventory and the proposed shape.
 Where a row says **built**, the change is applied; everything else is a proposal.
 
 ## Where the course stands
@@ -19,8 +19,9 @@ Where a row says **built**, the change is applied; everything else is a proposal
 | 10 | What a fair society owes its people | t17 | 5 | **built** |
 | 11 | Judging what I read online | t15 | 6 | **built** |
 | 12 | Environment and the green choice | t19 | 5 | **built, authored** |
-| 13 | Academic Research, Ethics & B2 Course Consolidation | t20 | 2 | 1 form, 1 review |
-| 14 | Additional Legacy Topics & Draft Lessons | t22 | 36 | a bucket |
+| 13 | Science and the mind | t20 | 5 | **built, 1 authored** |
+| 14 | B2 consolidation and examination | - | 2 | 1 form, 1 review |
+| 15 | Additional Legacy Topics & Draft Lessons | t22 | 32 | a bucket |
 
 ## Measured reality: 63 situational, 63 form-framed, 1 review
 
@@ -80,12 +81,12 @@ syllabus pretending to be a course.
 | 8 | What a fair society owes its people | t17 | understand a rule and contest it | **built** | 0 |
 | 9 | Rights, law and the courts | t17 | claim a right | **built and authored** - The Right to Be Forgotten and A Contract You Cannot Read written | 0 |
 | 10 | Culture, performance and the critic | t16 | review and recommend | **built** | 0 |
-| 11 | Science and the mind | t20 | explain how something works | False Memories, Lucid Dreams, Superhumans, Phobias and How to Fight Them | 1 |
+| 11 | Science and the mind | t20 | explain how something works | **built and authored** - Why Sleep Is Not Rest written | 0 |
 | 12 | Environment and the green choice | t19 | argue for a greener choice | **built and authored** - five lessons written | 0 |
 
-**Five authored lessons left** in block 1: two for *How they manipulate us*, one for *Working life*, two for
-*Learning, school and family*, and one for *Science and the mind*. The environment unit took five and the rights
-unit two, and both are done.
+**Five authored lessons left** in block 1: two for *How they manipulate us*, one for *Working life* and two for
+*Learning, school and family*. The environment unit took five, the rights unit two and the science unit one, and
+all three are done.
 
 ## Authored lessons carry their own reading
 

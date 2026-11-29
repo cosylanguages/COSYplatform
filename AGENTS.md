@@ -439,6 +439,12 @@ Contract You Cannot Read (modality and nominalisation - the clause that hides wh
 EN-GEN-B2-D108 and D109. `How They Manipulate Us` moved out of the legal unit into `Judging what I read online`,
 which is now six lessons and the better home for it.
 
+`Science and the mind` (t20, "explain how something works") is unit 13, built from four bucket lessons - False
+Memories, Lucid Dreams, Superhumans, Phobias and How to Fight Them - plus one written, Why Sleep Is Not Rest
+(speculation and deduction, ellipsis; code EN-GEN-B2-D110, text "Eight hours of work you cannot see"). The old
+`Academic Research, Ethics & B2 Course Consolidation` lost its theme and became `B2 consolidation and
+examination`, two lessons, which is what it is: a hedging lesson and the master review.
+
 B2 is still 7/13 slots because t13 was already
 claimed by unit 8, so this change buys coherence, not coverage - which is the point of a recut and the reason
 the slot count is the wrong instrument for judging one.
