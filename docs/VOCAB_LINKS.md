@@ -5,8 +5,8 @@ French, Italian, Greek and Russian. The matcher in `build-vocab-id-map.py` repor
 item against the COSYdata dictionary; this splits the unresolved ones into the three things they are,
 because only one of them is dictionary backlog.
 
-10036 of 16062 items resolve (62 %). Of the rest, 116 are inflected forms of
-headwords that exist, 184 are metalanguage, and 5726 are content
+10287 of 16062 items resolve (64 %). Of the rest, 116 are inflected forms of
+headwords that exist, 184 are metalanguage, and 5475 are content
 words nobody has written.
 
 | course | items | resolved | linkable | resolved of linkable | inflected | metalanguage | content |
@@ -17,12 +17,12 @@ words nobody has written.
 | general-en-b2 | 1203 | 82 % | 1190 | 84 % | 12 | 13 | 180 |
 | general-en-c1 | 833 | 76 % | 824 | 78 % | 8 | 9 | 170 |
 | general-en-c2 | 463 | 63 % | 463 | 65 % | 12 | 0 | 152 |
-| general-fr-a1 | 1135 | 76 % | 1128 | 78 % | 2 | 7 | 246 |
-| general-fr-a2 | 520 | 41 % | 512 | 46 % | 0 | 8 | 274 |
-| general-fr-b1 | 520 | 23 % | 517 | 25 % | 5 | 3 | 383 |
-| general-fr-b2 | 520 | 11 % | 519 | 14 % | 1 | 1 | 446 |
-| general-fr-c1 | 520 | 18 % | 518 | 19 % | 5 | 2 | 414 |
-| general-fr-c2 | 463 | 11 % | 457 | 14 % | 3 | 6 | 390 |
+| general-fr-a1 | 1135 | 77 % | 1128 | 79 % | 2 | 7 | 230 |
+| general-fr-a2 | 520 | 45 % | 512 | 50 % | 0 | 8 | 256 |
+| general-fr-b1 | 520 | 49 % | 517 | 52 % | 5 | 3 | 245 |
+| general-fr-b2 | 520 | 16 % | 519 | 19 % | 1 | 1 | 419 |
+| general-fr-c1 | 520 | 24 % | 518 | 25 % | 5 | 2 | 381 |
+| general-fr-c2 | 463 | 15 % | 457 | 18 % | 3 | 6 | 371 |
 | general-it-a1 | 520 | 78 % | 519 | 78 % | 7 | 1 | 105 |
 | general-it-a2 | 520 | 69 % | 516 | 69 % | 4 | 4 | 155 |
 | general-it-b1 | 520 | 68 % | 520 | 68 % | 6 | 0 | 160 |
@@ -42,7 +42,7 @@ COSYdata entry counts in the checkout this ran against:
 | language | entries | levels |
 |---|---|---|
 | en | 13605 | A0 476, A1 1264, A2 3171, B1 3102, B2 2515, C1 1914, C2 1163 |
-| fr | 3843 | A0 1061, A1 611, A2 984, B1 410, B2 285, C1 191, C2 301 |
+| fr | 3972 | A0 1061, A1 611, A2 984, B1 539, B2 285, C1 191, C2 301 |
 | ru | 3407 | A0 212, A1 666, A2 1445, B1 323, B2 281, C1 190, C2 290 |
 | it | 3926 | A0 275, A1 1003, A2 977, B1 959, B2 230, C1 186, C2 296 |
 | el | 1838 | A0 154, A1 969, A2 321, B1 137, B2 89, C1 27, C2 141 |
@@ -52,10 +52,10 @@ The five courses with the largest backlog:
 | course | content |
 |---|---|
 | general-ru-b2 | 461 |
-| general-fr-b2 | 446 |
 | general-ru-c2 | 440 |
+| general-fr-b2 | 419 |
 | general-ru-c1 | 419 |
-| general-fr-c1 | 414 |
+| general-fr-c1 | 381 |
 
 The shape is the same in every language: the shelves built first are covered and the shelves built
 last are not. English A1 sits at 97 % because its dictionary was written against that curriculum;
@@ -136,7 +136,7 @@ not a matcher gap and not a link gap; it is missing lemmas and missing declared 
 
 - **inflected**: réserves → réserver; vote → voter; fixe → fixer; données → donner; vote → voter
 - **metalanguage**: sujet; article; accent
-- **content**: il est nécessaire; souhaiter; essentiel; volonté; obligation; priorité
+- **content**: il est nécessaire; essentiel; découler de; même si; malgré; imaginez
 
 ## general-fr-b2
 
@@ -148,7 +148,7 @@ not a matcher gap and not a link gap; it is missing lemmas and missing declared 
 
 - **inflected**: jugement → juge; jugement → juge; vote → voter; armement → armée; jugement → juge
 - **metalanguage**: accent; genre
-- **content**: protocole; hypothèse; échantillon; enquête; analyse; résultat
+- **content**: protocole; échantillon; enquête; analyse; validité; reproductibilité
 
 ## general-fr-c2
 
