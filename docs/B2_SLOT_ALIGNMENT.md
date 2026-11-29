@@ -8,28 +8,28 @@ A cell shows the unit number whose **primary** theme matches the slot; `—` mea
 
 | slot | theme | theme name | general-en-b2 | general-fr-b2 | general-ru-b2 |
 |---|---|---|---|---|---|
-| 1 | t01 | Identity and personal details | 19 | 12 | 12 |
+| 1 | t01 | Identity and personal details | 20 | 12 | 12 |
 | 2 | t13 | Work and careers | 6, 9 | — | — |
-| 3 | t15 | Media and technology | 11 | 11 | 11 |
-| 4 | t19 | Environment and sustainability | 12 | 8 | 7 |
-| 5 | t08 | Health and body | 15 | — | — |
-| 6 | t10 | Travel and transport | 16 | — | — |
-| 7 | t06 | Shopping and money | 17 | — | — |
-| 8 | t20 | Science and ideas | 13 | 5 | 4 |
+| 3 | t15 | Media and technology | 11, 12 | 11 | 11 |
+| 4 | t19 | Environment and sustainability | 13 | 8 | 7 |
+| 5 | t08 | Health and body | 16 | — | — |
+| 6 | t10 | Travel and transport | 17 | — | — |
+| 7 | t06 | Shopping and money | 18 | — | — |
+| 8 | t20 | Science and ideas | 14 | 5 | 4 |
 | 9 | t16 | Culture, arts, literature | 8 | 4 | 5 |
-| 10 | t21 | Values, ethics, beliefs | 18 | 7 | 9 |
+| 10 | t21 | Values, ethics, beliefs | 19 | 7 | 9 |
 | 11 | t17 | Society, politics, law | 7, 10 | 2, 10 | 2, 6, 10 |
-| 12 | t18 | Economy and business | 14 | 3 | 3 |
-| 13 | t22 | Language and communication | 1, 2, 21 | 1, 9, 13 | 1, 8, 13 |
+| 12 | t18 | Economy and business | 15 | 3 | 3 |
+| 13 | t22 | Language and communication | 1, 2, 22 | 1, 9, 13 | 1, 8, 13 |
 
 ## Findings
 
 ### general-en-b2 — 13/13 slots, 14 themed units, 3 unthemed
-- duplicate primary themes: t22 in units [1, 2, 21]; t13 in units [6, 9]; t17 in units [7, 10]
+- duplicate primary themes: t22 in units [1, 2, 22]; t13 in units [6, 9]; t17 in units [7, 10]; t15 in units [11, 12]
 - off-grid themes: t12 in units [5]
 - unthemed unit 3: Talking about the future: predictions, plans and progress (6 lessons)
 - unthemed unit 4: What might have been: conditionals, wishes and deduction (13 lessons)
-- unthemed unit 20: B2 consolidation and examination (2 lessons)
+- unthemed unit 21: B2 consolidation and examination (2 lessons)
 
 ### general-fr-b2 — 9/13 slots, 10 themed units, 0 unthemed
 - missing slots: t13 (Work and careers), t08 (Health and body), t10 (Travel and transport), t06 (Shopping and money)

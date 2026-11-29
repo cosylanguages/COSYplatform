@@ -507,6 +507,13 @@ you), The Labels Other People Use (passives with two objects and get; the questi
 accepting it). Codes EN-GEN-B2-D134 to D137. Identity closes the course on purpose: at B2 the question is no longer
 what is your name but which self you present, and to whom.
 
+`How they get you to believe it` (t15, "spot a persuasion technique") is unit 12: Nonverbal Communication, Public
+Speaking and Conspiracy Theories came from the bucket, and two lessons are written - The Confidence Trick (relative
+clauses and the mandative subjunctive; fluency is read as knowledge, so separate the claim from its delivery) and
+The Scam That Reads Like a Friend (future forms and inversion; real institutions are slow, so read the deadline as
+the message). Codes EN-GEN-B2-D138 and D139. It duplicates t15 with the media unit on purpose: unit 11 teaches what
+to read, unit 12 teaches how you are moved, and the slot report now lists t15 in units [11, 12].
+
 B2 is still 7/13 slots because t13 was already
 claimed by unit 8, so this change buys coherence, not coverage - which is the point of a recut and the reason
 the slot count is the wrong instrument for judging one.

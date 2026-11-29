@@ -1,6 +1,6 @@
 # English B2 recut plan
 
-`general-en-b2` has 157 lessons in 21 units. This is the measured inventory and the proposed shape.
+`general-en-b2` has 159 lessons in 22 units. This is the measured inventory and the proposed shape.
 Where a row says **built**, the change is applied; everything else is a proposal.
 
 ## Where the course stands
@@ -18,6 +18,7 @@ Where a row says **built**, the change is applied; everything else is a proposal
 | 9 | Corporate Strategy, Management & Negotiations | t13 | 2 | 2 forms |
 | 10 | What a fair society owes its people | t17 | 5 | **built** |
 | 11 | Judging what I read online | t15 | 6 | **built** |
+| 12 | How they get you to believe it | t15 | 5 | **built, 2 authored** |
 | 12 | Environment and the green choice | t19 | 5 | **built, authored** |
 | 13 | Science and the mind | t20 | 5 | **built, 1 authored** |
 | 14 | Money and markets | t18 | 5 | **built, 4 authored** |
@@ -80,7 +81,7 @@ syllabus pretending to be a course.
 | 1 | Executive communication and debate | t22 | adapt my register | unit 1: Mandative Subjunctive & Hedging, Rhetorical Questioning & Metaphor, Reporting Structures & Passive Spin Control, Inversion, Fronting | 0 |
 | 2 | Reporting what others say | t22 | report a claim and name its source | **built** | 0 |
 | 3 | Judging what I read online | t15 | judge what I read online | **built** | 0 |
-| 4 | How they manipulate us | t15 | spot a persuasion technique | Communication Techniques, Conspiracy Theories, Connected but Alone | 2 |
+| 4 | How they get you to believe it | t15 | spot a persuasion technique | **built and authored** - The Confidence Trick and The Scam That Reads Like a Friend written | 0 |
 | 5 | Applying, changing and leaving a job | t13 | apply and be interviewed | **built** | 0 |
 | 6 | Working life and its discontents | t13 | negotiate how I work | Flexible Workplace, Crisis of Meaning, Soft Skills or Hard Skills, Productive Routine | 1 |
 | 7 | Learning, school and family | t12 | compare how people learn | **built and authored** - The Lesson Nobody Teaches and Learning Without a Teacher written | 0 |
@@ -90,9 +91,8 @@ syllabus pretending to be a course.
 | 11 | Science and the mind | t20 | explain how something works | **built and authored** - Why Sleep Is Not Rest written | 0 |
 | 12 | Environment and the green choice | t19 | argue for a greener choice | **built and authored** - five lessons written | 0 |
 
-**Three authored lessons left** in block 1: two for *How they manipulate us* and one for *Working life*. The
-environment unit took five, the rights unit two, the science unit one, the learning unit two and the money unit
-four.
+**One authored lesson left** in block 1: *Working life*. The environment unit took five, the rights unit two, the
+science unit one, the learning unit two, the money unit four, the persuasion unit two.
 
 Note that `t12` is not one of the thirteen B1 slots, so the learning unit is honest without moving the slot count:
 the report lists it as an off-grid theme rather than a covered slot. Education is an A-level theme on the shared
