@@ -22,6 +22,7 @@ import unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import manual_page
+import authored_context
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 MANUALS = os.environ.get('COSY_MANUALS', '/workspace/COSYmanuals')
@@ -175,7 +176,8 @@ def build_deck(lesson, unit, next_title, code, unit_vocab=None, cfg=None):
 
     practice_elements = [
         {'type': 'instruction', 'content': f'Grammar focus: {page["title"]}.'},
-        {'type': 'blockquote', 'content': grammar_rule + ('\n\n' + '\n'.join(table_lines) if table_lines else '')},
+        *([{'type': 'blockquote', 'content': grammar_rule + ('\n\n' + '\n'.join(table_lines) if table_lines else '')}]
+          if grammar_rule or table_lines else []),
     ]
     for i in ids:
         practice_elements.append({'type': 'grammar-focus', 'grammarId': i})
@@ -191,7 +193,10 @@ def build_deck(lesson, unit, next_title, code, unit_vocab=None, cfg=None):
         'elements': practice_elements,
     })
 
-    reading_elements = [
+    course_id = cfg['course_id']
+    reading_elements = authored_context.elements(
+        authored_context.for_lesson(course_id, lesson['title']))
+    reading_elements += [
         {'type': 'instruction', 'content': 'Read and listen: three examples in context.'},
         {'type': 'blockquote', 'content': '\n'.join(ex_lines)},
     ]
@@ -299,7 +304,7 @@ def build_deck(lesson, unit, next_title, code, unit_vocab=None, cfg=None):
                       + '; vocabulary cards, audio extracts, reading handout.'),
         'assessment': f'Check accurate use of {page["title"].lower()} and clear delivery in the spoken task.',
         'homework': hw,
-        'recycling': {'prior': recycled, 'next': f'The next lesson deals with {next_title.lower()}.'},
+        'recycling': {'prior': recycled, 'next': f'Next lesson: {next_title}.'},
         'differentiation': {
             'individual': 'One handout: five sentences on the topic of the lesson.',
             'group': 'One pair or small-group task using the structure.',

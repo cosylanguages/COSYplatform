@@ -1,0 +1,178 @@
+{
+  "_schema": "theme-crosswalk/1",
+  "_note": "Platform theme ids (cefr/data/themes.json, t01-t22) mapped to the COSYdata taxonomy v1.1 vocabulary themes (taxonomy/themes.json, V01-V24). The platform grid stays the key used by curricula, unit-slots, recuts and audits; the dictionary key decides which entries a unit can draw from. A platform theme may need more than one dictionary theme (split); a dictionary theme may have no platform slot of its own and be reached through several (diffuse). Verified by tests/theme-crosswalk.test.js and scripts/check-theme-crosswalk.py.",
+  "sources": {
+    "platform": "cefr/data/themes.json",
+    "dictionary": "COSYdata taxonomy/themes.json, domain vocabulary",
+    "dictionary_version": "1.2",
+    "measured": "2026-11-29"
+  },
+  "platform_to_dictionary": {
+    "t01": {
+      "targets": [
+        "V01"
+      ],
+      "status": "exact"
+    },
+    "t02": {
+      "targets": [
+        "V02"
+      ],
+      "status": "exact"
+    },
+    "t03": {
+      "targets": [
+        "V05"
+      ],
+      "status": "exact"
+    },
+    "t04": {
+      "targets": [
+        "V08",
+        "V04"
+      ],
+      "status": "split",
+      "note": "Daily routine and time. The dictionary separates routines (V08) from clock, calendar and time expressions (V04); an A1 unit needs both."
+    },
+    "t05": {
+      "targets": [
+        "V06"
+      ],
+      "status": "exact"
+    },
+    "t06": {
+      "targets": [
+        "V07",
+        "V19"
+      ],
+      "status": "split",
+      "note": "Shopping and money. V07 holds shops, clothes, prices, returns and consumer rights; V19 holds money, banking and personal finance. Prices themselves are V03.02."
+    },
+    "t07": {
+      "targets": [
+        "V07.02",
+        "V01.03"
+      ],
+      "status": "split",
+      "note": "Clothing and appearance. Clothes are a sub-theme of consumption (V07.02), appearance a sub-theme of identity (V01.03); no single theme holds both."
+    },
+    "t08": {
+      "targets": [
+        "V14"
+      ],
+      "status": "exact"
+    },
+    "t09": {
+      "targets": [
+        "V11"
+      ],
+      "status": "exact"
+    },
+    "t10": {
+      "targets": [
+        "V10"
+      ],
+      "status": "exact"
+    },
+    "t11": {
+      "targets": [
+        "V09"
+      ],
+      "status": "exact"
+    },
+    "t12": {
+      "targets": [
+        "V12"
+      ],
+      "status": "exact"
+    },
+    "t13": {
+      "targets": [
+        "V13"
+      ],
+      "status": "exact"
+    },
+    "t14": {
+      "targets": [
+        "V15"
+      ],
+      "status": "exact"
+    },
+    "t15": {
+      "targets": [
+        "V16"
+      ],
+      "status": "exact"
+    },
+    "t16": {
+      "targets": [
+        "V17"
+      ],
+      "status": "exact"
+    },
+    "t17": {
+      "targets": [
+        "V18"
+      ],
+      "status": "exact"
+    },
+    "t18": {
+      "targets": [
+        "V19"
+      ],
+      "status": "exact"
+    },
+    "t19": {
+      "targets": [
+        "V21"
+      ],
+      "status": "exact"
+    },
+    "t20": {
+      "targets": [
+        "V20"
+      ],
+      "status": "exact"
+    },
+    "t21": {
+      "targets": [
+        "V01.04",
+        "V01.07",
+        "V22.02",
+        "V25"
+      ],
+      "status": "split",
+      "note": "Values, ethics and beliefs. The personal end is identity (V01.04 likes and dislikes, V01.07 beliefs and worldview), customs are V22.02, and the ethical end is V25, which the dictionary now carries: the legacy philosophy theme (183 ethics_morality entries) and the legacy religion theme both point there."
+    },
+    "t22": {
+      "targets": [
+        "V23",
+        "V22"
+      ],
+      "status": "split",
+      "note": "Language and communication. Discourse and functional vocabulary is V23 (greetings, connectors, opinion, hedging, idioms); language attitudes, varieties and politeness customs are V22.4-V22.5."
+    }
+  },
+  "dictionary_only": {
+    "V03": {
+      "platform": [
+        "t04",
+        "t06"
+      ],
+      "status": "diffuse",
+      "note": "Numbers, quantity and measures. No platform theme is about number; cardinals are taught inside routine and time (t04), prices inside shopping (t06). The A1 grid therefore has no slot for numbers 0-20, which the A0 lesson spec requires."
+    },
+    "V24": {
+      "platform": [
+        "t01",
+        "t06",
+        "t17"
+      ],
+      "status": "diffuse",
+      "note": "Emergencies, administration and services. Personal data sits in t01, bookings and refunds in t06, official procedures and legal language in t17. Diffuse is honest here; a dedicated theme would need a 14th slot."
+    }
+  },
+  "proposed": {
+    "dictionary": {}
+  }
+}

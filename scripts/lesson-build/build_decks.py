@@ -17,6 +17,7 @@ import unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import manual_page
+import authored_context
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 MANUALS = os.environ.get('COSY_MANUALS', '/workspace/COSYmanuals')
@@ -337,6 +338,8 @@ def build_deck(lang, level, t, lesson, unit, next_title, code):
     if not in_language(recycled, lang):
         recycled = t['recycled_default'].format(previous=settings['previous'].get(level, settings['previous']['a1']))
     deck_id = f'{lang}-{level}-{slug(lesson["title"])}'
+    authored = authored_context.elements(
+        authored_context.for_lesson(f'general-{lang}-{level}', lesson['title']), t['read'][:t['read'].index(' ')])
     duration = lesson.get('duration_minutes', 60)
 
     ex = (page['examples']
@@ -379,15 +382,17 @@ def build_deck(lang, level, t, lesson, unit, next_title, code):
              {'type': 'input', 'placeholder': t['pron_transcript']}]},
         {'id': f'{deck_id}-slide-5', 'title': t['s5'], 'stage': 'grammar',
          'duration': duration, 'mode': 'all', 'elements': (
-             [{'type': 'instruction', 'content': t['focus'].format(title=page['title'])},
-              {'type': 'blockquote', 'content': rule + ('\n\n' + '\n'.join(table_lines) if table_lines else '')}]
+             [{'type': 'instruction', 'content': t['focus'].format(title=page['title'])}]
+             + ([{'type': 'blockquote', 'content': rule + ('\n\n' + '\n'.join(table_lines) if table_lines else '')}]
+                if rule or table_lines else [])
              + [{'type': 'grammar-focus', 'grammarId': i} for i in ids]
              + [{'type': 'instruction', 'content': t['guided']}]
              + [{'type': 'test', 'content': q['question'], 'options': q['options']} for q in practice])},
         {'id': f'{deck_id}-slide-6', 'title': t['s6'], 'stage': 'reading-listening',
          'duration': duration, 'mode': 'all', 'elements': (
-             [{'type': 'instruction', 'content': t['read']},
-              {'type': 'blockquote', 'content': '\n'.join(ex_lines)}]
+             authored
+             + [{'type': 'instruction', 'content': t['read']},
+                {'type': 'blockquote', 'content': '\n'.join(ex_lines)}]
              + ([{'type': 'instruction', 'content': t['observe']},
                  {'type': 'blockquote', 'content': page['observe']}] if page['observe'] else [])
              + [{'type': 'test', 'content': q['question'], 'options': q['options']} for q in ccq]

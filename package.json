@@ -33,6 +33,8 @@
     "audit:vocabulary-level": "python3 scripts/audit-vocabulary-level.py --cosydata \"${COSYDATA:-/workspace/COSYdata}\" --write",
     "audit:programme": "python3 scripts/audit-target-programme.py --write",
     "audit:themes": "python3 scripts/audit-themes.py --write",
+    "audit:theme-crosswalk": "python3 scripts/check-theme-crosswalk.py --cosydata \"${COSYDATA:-/tmp/COSYdata}\"",
+    "audit:unit-size": "python3 scripts/audit-unit-size.py --write",
     "audit:recut": "python3 scripts/propose-recut.py --write",
     "audit:vocab-links": "python3 scripts/audit-vocab-links.py --write",
     "forms:build": "python3 scripts/build-form-lemmas.py --cosydata \"${COSYDATA:-/workspace/COSYdata}\" --write",
