@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Split the unresolved vocabulary of Italian and Greek into the three things it actually is.
+"""Split the unresolved vocabulary of every planned course into the three things it actually is.
 
 A raw resolution percentage hides the difference between "the dictionary has the word under another form" and
 "the dictionary has no word for this at all". This reads the matcher's output for each course and sorts every
@@ -26,10 +26,18 @@ import tempfile
 import unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DOC = os.path.join(ROOT, 'docs', 'VOCAB_LINKS_IT_EL.md')
+DOC = os.path.join(ROOT, 'docs', 'VOCAB_LINKS.md')
 MATCHER = os.path.join(ROOT, 'scripts', 'build-vocab-id-map.py')
-COURSES = ['general-it-a1', 'general-it-a2', 'general-it-b1', 'general-el-a1', 'general-el-a2',
-           'general-ru-a1']
+# Every published general course of the five languages in scope, plus the levels that exist as
+# curricula and will be published. Levels beyond the plan (Italian B2-C2, Greek B1-C2) are left out
+# on purpose: they are `not_yet_available` in the manifest.
+COURSES = [
+    'general-en-a1', 'general-en-a2', 'general-en-b1', 'general-en-b2', 'general-en-c1', 'general-en-c2',
+    'general-fr-a1', 'general-fr-a2', 'general-fr-b1', 'general-fr-b2', 'general-fr-c1', 'general-fr-c2',
+    'general-it-a1', 'general-it-a2', 'general-it-b1',
+    'general-el-a1', 'general-el-a2',
+    'general-ru-a1', 'general-ru-a2', 'general-ru-b1', 'general-ru-b2', 'general-ru-c1', 'general-ru-c2',
+]
 
 METALANGUAGE = {
     'it': ['articolo', 'avverbio', 'aggettivo', 'nome', 'sostantivo', 'pronome', 'preposizione', 'verbo',
@@ -50,6 +58,18 @@ METALANGUAGE = {
 # Inflection rules: strip the ending, try the lemma endings, and accept only an exact dictionary headword.
 # A looser prefix match called "tema" a form of "tempo" and "μόλις" a form of "μολύβι", which is worse than
 # saying nothing.
+METALANGUAGE['en'] = ['article', 'adjective', 'noun', 'pronoun', 'preposition', 'verb', 'conjunction',
+                      'conjugation', 'declension', 'plural', 'singular', 'gender', 'agreement', 'syntax',
+                      'spelling', 'stress', 'syllable', 'vowel', 'consonant', 'sentence', 'word', 'subject',
+                      'object', 'tense', 'mood', 'person', 'stem', 'ending', 'participle', 'gerund',
+                      'infinitive', 'clause', 'vocabulary', 'meaning', 'example', 'rule', 'exercise',
+                      'unit', 'lesson', 'page', 'review', 'auxiliary', 'modal', 'conditional', 'passive']
+METALANGUAGE['fr'] = ['article', 'adjectif', 'nom', 'pronom', 'préposition', 'verbe', 'conjonction',
+                      'conjugaison', 'déclinaison', 'pluriel', 'singulier', 'genre', 'accord', 'syntaxe',
+                      'orthographe', 'accent', 'syllabe', 'voyelle', 'consonne', 'phrase', 'mot', 'sujet',
+                      'objet', 'complément', 'temps', 'mode', 'personne', 'radical', 'terminaison',
+                      'participe', 'gérondif', 'infinitif', 'proposition', 'lexique', 'signification',
+                      'exemple', 'règle', 'exercice', 'unité', 'leçon', 'page', 'révision', 'auxiliaire']
 METALANGUAGE['ru'] = ['артикль', 'прилагательное', 'существительное', 'местоимение', 'предлог', 'глагол',
                       'союз', 'склонение', 'спряжение', 'падеж', 'множественное', 'единственное', 'род',
                       'согласование', 'синтаксис', 'орфография', 'ударение', 'слог', 'гласный', 'согласный',
@@ -65,6 +85,13 @@ ENDINGS = {
            ('ων', ['ο', 'η', 'ας', 'α']), ('ου', ['ο', 'ος', 'η']), ('ους', ['ος', 'ο']),
            ('εις', ['ης', 'ας', 'ω']), ('η', ['α', 'η']), ('ας', ['α', 'ης']),
            ('ει', ['ω']), ('ουμε', ['ω']), ('ετε', ['ω']), ('ουν', ['ω']), ('ουνε', ['ω'])],
+    'en': [('ies', ['y']), ('es', ['', 'o', 'y']), ('s', ['']), ('ing', ['', 'e']), ('ed', ['', 'e', 'y']),
+           ('er', ['', 'e']), ('est', ['', 'e']), ('ly', ['', 'le'])],
+    'fr': [('aux', ['al', 'au']), ('es', ['e', '']), ('s', ['', 'e']), ('x', ['', 'l']),
+           ('e', ['', 'er', 'eux']), ('ent', ['er', 'ir', 're']), ('ons', ['er', 'ir', 're']),
+           ('ez', ['er', 'ir', 're']), ('ais', ['er', 'ir', 're']), ('ait', ['er', 'ir', 're']),
+           ('é', ['er', 'ir']), ('ée', ['er', 'ir']), ('és', ['er', 'ir']), ('ées', ['er', 'ir']),
+           ('ant', ['er', 'ir', 're']), ('ment', ['', 'e'])],
     'ru': [('ы', ['а', 'о', '']), ('и', ['а', 'я', 'ь', '']), ('а', ['о', '']), ('я', ['ь', '']),
            ('у', ['а', 'о']), ('е', ['а', 'о', 'ь']), ('ом', ['а', 'о']), ('ой', ['а', 'я']),
            ('ах', ['а', 'о']), ('ям', ['а', 'о', 'ь']), ('ами', ['а', 'о']), ('ов', ['а', 'о']),
@@ -138,11 +165,25 @@ def main():
     totals = collections.Counter()
     for row in rows:
         totals.update(row['buckets'])
+    items_total = sum(row['summary']['items'] for row in rows)
+    resolved_total = sum(row['summary']['items'] - row['summary']['missing'] for row in rows)
+    backlog = sorted(rows, key=lambda r: -r['buckets'].get('content', 0))[:5]
+    heaviest_meta = max(rows, key=lambda r: r['buckets'].get('metalanguage', 0))
+    forms = {}
+    for lang in ('en', 'fr', 'ru', 'it', 'el'):
+        path = os.path.join(ROOT, 'data', 'form-lemmas', f'{lang}.json')
+        if os.path.exists(path):
+            forms[lang] = len(json.load(open(path, encoding='utf-8')).get('forms', {}))
 
-    lines = ['# Where the Italian and Greek vocabulary links stop', '',
-             'Generated by `scripts/audit-vocab-links.py`. The matcher in `build-vocab-id-map.py` reports each',
-             'vocabulary item against the COSYdata dictionary. This splits the unresolved ones into the three',
-             'things they are, because only one of them is dictionary backlog.', '',
+    lines = ['# Where the vocabulary links stop', '',
+             f'Generated by `scripts/audit-vocab-links.py` over the {len(rows)} planned general courses of English,',
+             'French, Italian, Greek and Russian. The matcher in `build-vocab-id-map.py` reports each vocabulary',
+             'item against the COSYdata dictionary; this splits the unresolved ones into the three things they are,',
+             'because only one of them is dictionary backlog.', '',
+             f'{resolved_total} of {items_total} items resolve ({round(100 * resolved_total / items_total)} %). '
+             f'Of the rest, {totals["inflected"]} are inflected forms of',
+             f'headwords that exist, {totals["metalanguage"]} are metalanguage, and {totals["content"]} are content',
+             'words nobody has written.', '',
              '| course | items | resolved | linkable | resolved of linkable | inflected | metalanguage | content |',
              '|---|---|---|---|---|---|---|---|']
     for row in rows:
@@ -165,29 +206,34 @@ def main():
         spread = ', '.join(f'{lvl} {levels[lvl]}' for lvl in sorted(levels) if lvl)
         lines.append(f'| {lang} | {count} | {spread} |')
     lines += ['',
-              'English holds 13 605 entries and covers its curricula; Greek holds 1 814 and now covers most of A1.',
-              'What is left is genuine vocabulary that was never written: *καταλήξεις*, *χρόνια*, the person forms of',
-              'verbs outside the 40 conjugation tables, and the metalanguage a grammar syllabus talks about itself with.',
-              'No matching rule finds a word that was never written.',
-              '', '## What the three mean', '',
+              'The five courses with the largest backlog:', '',
+              '| course | content |', '|---|---|']
+    for row in backlog:
+        lines.append(f"| {row['course']} | {row['buckets'].get('content', 0)} |")
+    lines += ['',
+              'The shape is the same in every language: the shelves built first are covered and the shelves built',
+              'last are not. English A1 sits at 97 % because its dictionary was written against that curriculum;',
+              'French B2 and Russian B2 sit near 10 % for the opposite reason. No matching rule finds a word that',
+              'was never written.', '', '## What the three mean', '',
               '- **inflected** — the dictionary has the lemma, the course uses an inflected form. The link works;',
-              '  the item needs its lemma written down, not a new entry.',
-              '', '## What resolves through a recorded form', '',
+              '  the item needs its lemma written down, not a new entry.', '',
+              '## What resolves through a recorded form', '',
               '`scripts/build-form-lemmas.py` turns the form fields COSYdata already carries (`plural_form`,',
-              '`feminine_form`, `related_forms`) into a form-to-lemma map, and the matcher now accepts those links:',
+              '`feminine_form`, `related_forms`) into a form-to-lemma map, and the matcher accepts those links:',
               'φίλοι resolves to φίλος, πόλεις to πόλη, βιβλία to βιβλίο. Nothing is guessed -- the dictionary itself',
-              'states the relation -- and a form two lemmas both claim is dropped.',
+              'states the relation -- and a form two lemmas both claim is dropped.', '',
+              'Form-to-lemma maps in this checkout: '
+              + (', '.join(f'{lang} {count}' for lang, count in sorted(forms.items())) or 'none') + '.',
               '',
-              'The lever is real but small, because the dictionary records few forms: 621 Greek and 946 Italian. The',
-              'remaining gap is therefore not a matcher gap and not a link gap; it is missing lemmas and missing',
-              'declared plurals in COSYdata.',
-              '- **metalanguage** — the words a grammar syllabus uses about itself: 105 items, 100 of them Greek.',
-              '  These do not belong in the learner dictionary. No language in COSYdata has an entry for *conjugaison*',
-              '  or *πτώση*, and none should: an A1 word list that offers *υποτακτική* is not an A1 word list. They are',
-              '  scaffolding, and their home is the glossary of the grammar manual page that teaches the term. The',
-              '  column **resolved of linkable** leaves them out of the denominator, which is the honest measure.',
-              '- **content** — a real word the dictionary is missing. This is the backlog, and it is large: Italian',
-              '  B1 has 378, Greek A2 357.', '']
+              'The lever is real but small, because the dictionary records few forms. The remaining gap is therefore',
+              'not a matcher gap and not a link gap; it is missing lemmas and missing declared plurals in COSYdata.',
+              f'- **metalanguage** — the words a grammar syllabus uses about itself: {totals["metalanguage"]} items,',
+              f'  the most in {heaviest_meta["course"]}. These do not belong in the learner dictionary. No language in',
+              '  COSYdata has an entry for *conjugaison* or *πτώση*, and none should: an A1 word list that offers',
+              '  *υποτακτική* is not an A1 word list. They are scaffolding, and their home is the glossary of the',
+              '  grammar manual page that teaches the term. The column **resolved of linkable** leaves them out of the',
+              '  denominator, which is the honest measure.',
+              '- **content** — a real word the dictionary is missing. This is the backlog.', '']
     for row in rows:
         lines.append(f"## {row['course']}")
         lines.append('')

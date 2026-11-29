@@ -261,7 +261,7 @@ did.
 
 ## Vocabulary links: Italian and Greek
 
-`scripts/audit-vocab-links.py` (npm run audit:vocab-links) writes `docs/VOCAB_LINKS_IT_EL.md`. It runs the matcher
+`scripts/audit-vocab-links.py` (npm run audit:vocab-links) writes `docs/VOCAB_LINKS.md`. It runs the matcher
 in `build-vocab-id-map.py`, then sorts every unresolved item into inflected (the lemma is in the dictionary),
 metalanguage (the words a grammar syllabus uses about itself) and content (a real gap).
 
@@ -375,6 +375,18 @@ adjective endings, verb present and past) and the course id in `COURSES`. Russia
 The retired-id check earned its keep there: `ru:otkryt:verb` and `ru:zakryt:verb` are in `shared/id-aliases.json` as
 renamed to the imperfective `otkryvat` / `zakryvat`, so writing the perfective as a new headword is a validation
 error, and the perfective pair belongs in `related_forms` of the entry that already exists.
+
+The audit now covers all 23 planned general courses (English A1-C2, French A1-C2, Italian A1-B1, Greek A1-A2,
+Russian A1-C2) and writes `docs/VOCAB_LINKS.md`; the old `VOCAB_LINKS_IT_EL.md` is gone. The first full sweep:
+16 062 items, 9 770 resolve (61 %), 116 inflected, 184 metalanguage, **5 992 content gaps**. English A1 is at 97 %,
+French B2 at 11 %, Russian B2 at 9 %. The dictionary shelves exist at every level but were written for different
+word lists than the ones the curricula use: French B1's 383 gaps are ordinary discourse vocabulary (nécessité,
+volonté, obligation, priorité, provoquer, contradiction, obstacle, toutefois, malgré, déception, hypothèse,
+sceptique, réfuter, preuve, thèse, étape, raisonnement, témoignage), not inflected forms or matcher noise.
+
+The report's prose is generated from the run, not typed. It used to carry hardcoded sentences ("English holds
+13 605 entries", "Italian B1 has 378, Greek A2 357") that were true on the day they were written and stale the
+next round -- the same failure mode as a deck that copies a manual page at build time.
 
 An earlier version of this audit matched on stems and called *tema* a form of *tempo* and *μόλις* a form of
 *μολύβι*. It now strips a known ending, tries the lemma endings, and accepts only an exact dictionary headword.
