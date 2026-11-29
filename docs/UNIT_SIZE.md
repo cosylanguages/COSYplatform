@@ -34,7 +34,7 @@ merged units, and a theme cannot be assigned to them.
 | `general-fr-a1` | 23 | 142 | 1x10, 1x7, 20x6, 1x5 | 0 | 29 |
 | `general-ru-a1` | 23 | 142 | 1x10, 1x7, 20x6, 1x5 | 0 | 29 |
 | `general-en-a2` | 11 | 141 | 1x46, 1x24, 1x13, 1x12, 1x10, 2x9, 1x7, 1x5, 2x3 | 46 | 29 |
-| `general-en-b2` | 15 | 132 | 1x33, 1x29, 1x13, 3x6, 7x5, 2x2 | 33 | 27 |
+| `general-en-b2` | 16 | 136 | 1x32, 1x29, 1x13, 3x6, 8x5, 2x2 | 32 | 28 |
 | `general-en-b1` | 11 | 120 | 1x40, 1x23, 1x22, 1x11, 3x5, 1x3, 3x2 | 40 | 24 |
 | `spoken-en-b1` | 7 | 109 | 1x65, 1x10, 1x8, 3x7, 1x5 | 65 | 22 |
 | `spoken-en-a2` | 7 | 98 | 1x30, 1x22, 2x13, 1x8, 1x7, 1x5 | 22 | 20 |

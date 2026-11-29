@@ -458,6 +458,14 @@ rewriting a unit's `unit-metadata.json` entry by hand drops `secondaryThemes`: t
 it as `['t21']` against `[]`, which is exactly what that test is for. Carry every key across when you replace an
 entry.
 
+`Money and markets` (t18, "discuss a budget or a market") is unit 14 and is the first unit of this recut that
+*created* coverage: B2 went 7/13 to 8/13 slots. Going Cashless came from the bucket; four lessons are written - The
+Price of Nothing (passive verbs with two objects and compound nouns; a free app is paid for in attention or data),
+A Budget You Can Defend (dependent prepositions and verb + object + infinitive/gerund; the disagreement in a
+household budget is about order, not arithmetic), Who Sets the Price? (fronting and inversion after negative
+adverbials; "Rarely has a question seemed so simple"), The Debt Conversation (hedging and discourse markers; most
+creditors would rather have a plan than a promise). Codes EN-GEN-B2-D113 to D116, each with its own text.
+
 B2 is still 7/13 slots because t13 was already
 claimed by unit 8, so this change buys coherence, not coverage - which is the point of a recut and the reason
 the slot count is the wrong instrument for judging one.
