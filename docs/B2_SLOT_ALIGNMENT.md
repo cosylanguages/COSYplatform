@@ -18,15 +18,16 @@ A cell shows the unit number whose **primary** theme matches the slot; `—` mea
 | 8 | t20 | Science and ideas | 11 | 5 | 4 |
 | 9 | t16 | Culture, arts, literature | 7 | 4 | 5 |
 | 10 | t21 | Values, ethics, beliefs | — | 7 | 9 |
-| 11 | t17 | Society, politics, law | 2, 6, 9 | 2, 10 | 2, 6, 10 |
+| 11 | t17 | Society, politics, law | 6, 9 | 2, 10 | 2, 6, 10 |
 | 12 | t18 | Economy and business | — | 3 | 3 |
 | 13 | t22 | Language and communication | 1, 12 | 1, 9, 13 | 1, 8, 13 |
 
 ## Findings
 
-### general-en-b2 — 7/13 slots, 7 themed units, 0 unthemed
+### general-en-b2 — 7/13 slots, 7 themed units, 1 unthemed
 - missing slots: t01 (Identity and personal details), t08 (Health and body), t10 (Travel and transport), t06 (Shopping and money), t21 (Values, ethics, beliefs), t18 (Economy and business)
-- duplicate primary themes: t22 in units [1, 12]; t17 in units [2, 6, 9]; t15 in units [4, 10]; t13 in units [5, 8]
+- duplicate primary themes: t22 in units [1, 12]; t15 in units [4, 10]; t13 in units [5, 8]; t17 in units [6, 9]
+- unthemed unit 2: Talking about the future: predictions, plans and progress (6 lessons)
 
 ### general-fr-b2 — 9/13 slots, 10 themed units, 0 unthemed
 - missing slots: t13 (Work and careers), t08 (Health and body), t10 (Travel and transport), t06 (Shopping and money)

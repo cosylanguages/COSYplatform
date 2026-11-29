@@ -371,6 +371,19 @@ the can-do. The script was deleted rather than shipped. Measuring unit-title dri
 read or a model - and the cheap proxies (word overlap between unit and lesson titles) flag good units too, since
 `Judging what I read online` shares no word with `Fake News`.
 
+Unit 2 was the biggest lie left: `Geopolitics, Global Economy & News Analysis` held eight lessons called Theory of
+Laziness, Pets of the Future, Diets, Phobias and four future-tense reviews. It is now `Talking about the future:
+predictions, plans and progress`, six lessons, no theme and no macro-function, because a grammar block that admits
+it is a grammar block is better than one that claims t17; the four lessons that did not belong (inversion,
+fronting, diets, phobias) went to the bucket, which is 39. B2 still covers 7/13 slots: t17 is carried by units 6
+and 9.
+
+`docs/EN_B2_RECUT_PLAN.md` is the plan for the rest. The number that matters: **73 of 122 lessons sit in unit 1
+(34, a grammar syllabus grouped by form family) and unit 12 (39, a bucket of situations)**. The target is 24 units
+of five, two blocks, the A1 shape; block 1 is twelve units, seven of which need no authoring, five of which need
+one authored lesson each. Order: reporting (five lessons out of unit 1, no authoring), then environment (unit 3 is
+13 lessons, twice the frame), then culture (five from the bucket), then the five that need writing.
+
 B2 is still 7/13 slots because t13 was already
 claimed by unit 8, so this change buys coherence, not coverage - which is the point of a recut and the reason
 the slot count is the wrong instrument for judging one.
