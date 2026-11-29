@@ -481,6 +481,16 @@ ellipsis; "we booked" is a claim, "we have a confirmation" is a fact), The Fligh
 inversion and mixed conditionals; the rule is written somewhere, so ask which rule), The Letter That Gets a Refund
 (discourse markers and result clauses; three paragraphs, three things). Codes EN-GEN-B2-D121 to D124.
 
+`Shopping, and what you are owed` (t06, "complain and get a refund") is unit 17, five lessons and all five written,
+because the bucket had no consumer lessons at all: The Return Window (modality and dependent prepositions; a receipt
+is the evidence of a right, not the right), Was It Ever Twenty Pounds? (gradable vs extreme adjectives and adjective
+order; a discount is a comparison and the unit price compares like with like), The Subscription You Forgave -
+actually The Subscription You Forgot (passives with two objects and nominalisation; the difference between the
+effort of signing up and the effort of cancelling is where the money is made), The Shop That Says No (hedging and
+rhetorical questioning; a refusal is a rule with an exception one person can authorise), The Ombudsman (reporting
+verbs with prepositions and result clauses; a complaint with a timeline is decided in weeks, a story in months).
+Codes EN-GEN-B2-D125 to D129. B2 went 10/13 to 11/13.
+
 B2 is still 7/13 slots because t13 was already
 claimed by unit 8, so this change buys coherence, not coverage - which is the point of a recut and the reason
 the slot count is the wrong instrument for judging one.

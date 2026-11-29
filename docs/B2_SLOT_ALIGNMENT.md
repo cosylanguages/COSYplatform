@@ -14,23 +14,23 @@ A cell shows the unit number whose **primary** theme matches the slot; `—` mea
 | 4 | t19 | Environment and sustainability | 12 | 8 | 7 |
 | 5 | t08 | Health and body | 15 | — | — |
 | 6 | t10 | Travel and transport | 16 | — | — |
-| 7 | t06 | Shopping and money | — | — | — |
+| 7 | t06 | Shopping and money | 17 | — | — |
 | 8 | t20 | Science and ideas | 13 | 5 | 4 |
 | 9 | t16 | Culture, arts, literature | 8 | 4 | 5 |
 | 10 | t21 | Values, ethics, beliefs | — | 7 | 9 |
 | 11 | t17 | Society, politics, law | 7, 10 | 2, 10 | 2, 6, 10 |
 | 12 | t18 | Economy and business | 14 | 3 | 3 |
-| 13 | t22 | Language and communication | 1, 2, 18 | 1, 9, 13 | 1, 8, 13 |
+| 13 | t22 | Language and communication | 1, 2, 19 | 1, 9, 13 | 1, 8, 13 |
 
 ## Findings
 
-### general-en-b2 — 10/13 slots, 11 themed units, 3 unthemed
-- missing slots: t01 (Identity and personal details), t06 (Shopping and money), t21 (Values, ethics, beliefs)
-- duplicate primary themes: t22 in units [1, 2, 18]; t13 in units [6, 9]; t17 in units [7, 10]
+### general-en-b2 — 11/13 slots, 12 themed units, 3 unthemed
+- missing slots: t01 (Identity and personal details), t21 (Values, ethics, beliefs)
+- duplicate primary themes: t22 in units [1, 2, 19]; t13 in units [6, 9]; t17 in units [7, 10]
 - off-grid themes: t12 in units [5]
 - unthemed unit 3: Talking about the future: predictions, plans and progress (6 lessons)
 - unthemed unit 4: What might have been: conditionals, wishes and deduction (13 lessons)
-- unthemed unit 17: B2 consolidation and examination (2 lessons)
+- unthemed unit 18: B2 consolidation and examination (2 lessons)
 
 ### general-fr-b2 — 9/13 slots, 10 themed units, 0 unthemed
 - missing slots: t13 (Work and careers), t08 (Health and body), t10 (Travel and transport), t06 (Shopping and money)
