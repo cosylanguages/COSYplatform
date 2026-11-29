@@ -384,6 +384,12 @@ of five, two blocks, the A1 shape; block 1 is twelve units, seven of which need 
 one authored lesson each. Order: reporting (five lessons out of unit 1, no authoring), then environment (unit 3 is
 13 lessons, twice the frame), then culture (five from the bucket), then the five that need writing.
 
+The first free unit of that plan is built: `Reporting what others say` (t22, "report a claim and name its
+source") is unit 2, five lessons lifted out of unit 1 - Reported Speech, Passive Voice, Impersonal Passive, Complex
+Subject, Distancing Passives - so unit 1 went 34 to 29 and the course to 13 units. Inserting a unit renumbers
+every unit after it, which rewrites the unit string and the positional code of 127 files; that is expected and the
+only content change is the five lessons' own unit field.
+
 B2 is still 7/13 slots because t13 was already
 claimed by unit 8, so this change buys coherence, not coverage - which is the point of a recut and the reason
 the slot count is the wrong instrument for judging one.

@@ -9,25 +9,25 @@ A cell shows the unit number whose **primary** theme matches the slot; `—` mea
 | slot | theme | theme name | general-en-b2 | general-fr-b2 | general-ru-b2 |
 |---|---|---|---|---|---|
 | 1 | t01 | Identity and personal details | — | 12 | 12 |
-| 2 | t13 | Work and careers | 5, 8 | — | — |
-| 3 | t15 | Media and technology | 4, 10 | 11 | 11 |
-| 4 | t19 | Environment and sustainability | 3 | 8 | 7 |
+| 2 | t13 | Work and careers | 6, 9 | — | — |
+| 3 | t15 | Media and technology | 5, 11 | 11 | 11 |
+| 4 | t19 | Environment and sustainability | 4 | 8 | 7 |
 | 5 | t08 | Health and body | — | — | — |
 | 6 | t10 | Travel and transport | — | — | — |
 | 7 | t06 | Shopping and money | — | — | — |
-| 8 | t20 | Science and ideas | 11 | 5 | 4 |
-| 9 | t16 | Culture, arts, literature | 7 | 4 | 5 |
+| 8 | t20 | Science and ideas | 12 | 5 | 4 |
+| 9 | t16 | Culture, arts, literature | 8 | 4 | 5 |
 | 10 | t21 | Values, ethics, beliefs | — | 7 | 9 |
-| 11 | t17 | Society, politics, law | 6, 9 | 2, 10 | 2, 6, 10 |
+| 11 | t17 | Society, politics, law | 7, 10 | 2, 10 | 2, 6, 10 |
 | 12 | t18 | Economy and business | — | 3 | 3 |
-| 13 | t22 | Language and communication | 1, 12 | 1, 9, 13 | 1, 8, 13 |
+| 13 | t22 | Language and communication | 1, 2, 13 | 1, 9, 13 | 1, 8, 13 |
 
 ## Findings
 
 ### general-en-b2 — 7/13 slots, 7 themed units, 1 unthemed
 - missing slots: t01 (Identity and personal details), t08 (Health and body), t10 (Travel and transport), t06 (Shopping and money), t21 (Values, ethics, beliefs), t18 (Economy and business)
-- duplicate primary themes: t22 in units [1, 12]; t15 in units [4, 10]; t13 in units [5, 8]; t17 in units [6, 9]
-- unthemed unit 2: Talking about the future: predictions, plans and progress (6 lessons)
+- duplicate primary themes: t22 in units [1, 2, 13]; t15 in units [5, 11]; t13 in units [6, 9]; t17 in units [7, 10]
+- unthemed unit 3: Talking about the future: predictions, plans and progress (6 lessons)
 
 ### general-fr-b2 — 9/13 slots, 10 themed units, 0 unthemed
 - missing slots: t13 (Work and careers), t08 (Health and body), t10 (Travel and transport), t06 (Shopping and money)

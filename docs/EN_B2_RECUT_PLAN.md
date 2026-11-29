@@ -9,20 +9,21 @@ frame. This is the measured inventory and the proposed shape. Nothing here is ap
 
 | unit | title | theme | lessons | |
 |---|---|---|---|---|
-| 1 | Executive Communication & Advanced Debate | t22 | 34 | a grammar syllabus |
-| 2 | Talking about the future: predictions, plans and progress | - | 6 | retitled from *Geopolitics, Global Economy & News Analysis* |
-| 3 | Environmental Policy, Sustainability & Energy Transition | t19 | 13 | a block of its own |
-| 4 | Advanced Technology, AI Ethics & Cybersecurity Governance | t15 | 4 | one lesson short |
-| 5 | Applying, changing and leaving a job | t13 | 6 | **built** |
-| 6 | Legal Frameworks, Human Rights & Civil Jurisprudence | t17 | 4 | one lesson short |
-| 7 | Arts, Cultural Heritage & Aesthetic Critique | t16 | 2 | three short |
-| 8 | Corporate Strategy, Management & Negotiations | t13 | 2 | three short |
-| 9 | What a fair society owes its people | t17 | 5 | **built** |
-| 10 | Judging what I read online | t15 | 5 | **built** |
-| 11 | Academic Research, Ethics & B2 Course Consolidation | t20 | 2 | three short |
-| 12 | Additional Legacy Topics & Draft Lessons | t22 | 39 | a bucket |
+| 1 | Executive Communication & Advanced Debate | t22 | 29 | a grammar syllabus |
+| 2 | Reporting what others say | t22 | 5 | **built** |
+| 3 | Talking about the future: predictions, plans and progress | - | 6 | retitled from *Geopolitics, Global Economy & News Analysis* |
+| 4 | Environmental Policy, Sustainability & Energy Transition | t19 | 13 | a block of its own |
+| 5 | Advanced Technology, AI Ethics & Cybersecurity Governance | t15 | 4 |  |
+| 6 | Applying, changing and leaving a job | t13 | 6 | **built** |
+| 7 | Legal Frameworks, Human Rights & Civil Jurisprudence | t17 | 4 |  |
+| 8 | Arts, Cultural Heritage & Aesthetic Critique | t16 | 2 |  |
+| 9 | Corporate Strategy, Management & Negotiations | t13 | 2 |  |
+| 10 | What a fair society owes its people | t17 | 5 | **built** |
+| 11 | Judging what I read online | t15 | 5 | **built** |
+| 12 | Academic Research, Ethics & B2 Course Consolidation | t20 | 2 |  |
+| 13 | Additional Legacy Topics & Draft Lessons | t22 | 39 | a bucket |
 
-**73 of the 122 lessons sit in unit 1 and unit 12.** That is the whole problem in one number: the course has a
+**68 of the 122 lessons sit in unit 1 and unit 13.** That is the whole problem in one number: the course has a
 grammar syllabus at the front, a bucket at the back, and 53 lessons in between that are already organised.
 
 ## What is in the two catch-alls
@@ -65,7 +66,7 @@ Block 1 - twelve units, 60 lessons:
 | # | unit | theme | macro-function | sources | authoring |
 |---|---|---|---|---|---|
 | 1 | Executive communication and debate | t22 | adapt my register | Mandative Subjunctive & Hedging, Rhetorical Questioning & Metaphor, Inversion, Fronting & Cleft | 0 |
-| 2 | Reporting what others say | t22 | report a claim and name its source | Distancing Passives, Passive Voice, Impersonal Passive, Complex Subject, Reported Speech | 0 |
+| 2 | Reporting what others say | t22 | report a claim and name its source | **applied** | 0 |
 | 3 | Judging what I read online | t15 | judge what I read online | **applied** | 0 |
 | 4 | How they manipulate us | t15 | spot a persuasion technique | Communication Techniques, Reporting Structures & Passive Spin Control, Conspiracy Theories, Connected but Alone | 1 |
 | 5 | Applying, changing and leaving a job | t13 | apply and be interviewed | **applied** | 0 |
@@ -88,17 +89,17 @@ plus the environment block's second half.
   of the 60 lessons. The lessons exist and only need moving.
 - **Five lessons need authoring**, one each for units 4, 6, 7, 9 and 11, because the frame wants an input lesson
   that the cluster does not contain.
-- **Unit 3 and unit 12 of the current course dissolve**: unit 3 splits into two block-1 units (5 + 8, and the
-  eight need one authored lesson to close), unit 12 empties as its clusters are placed.
-- **Unit 2, *Talking about the future*, stays as it is**: six lessons on future forms with no situation, which is
+- **Unit 4 and unit 13 of the current course dissolve**: unit 4 (13 lessons) splits into two block-1 units
+  (5 + 8, and the eight need one authored lesson to close), unit 13 empties as its clusters are placed.
+- **Unit 3, *Talking about the future*, stays as it is**: six lessons on future forms with no situation, which is
   honest for a grammar block and does not pretend to a theme. A B2 grammar reference strand is a design decision
   this plan does not take.
 
 ## The order to do it in
 
-1. Unit 2 of block 1 (*Reporting what others say*) - five lessons, no authoring, and it takes the largest single
-   family out of unit 1.
-2. Unit 12 of block 1 (*Environment and the green choice*) - the first five lessons of the 13-lesson unit 3,
+1. ~~Unit 2 of block 1 (*Reporting what others say*)~~ - **done**: five lessons out of unit 1, no authoring, and
+   unit 1 went 34 to 29.
+2. Unit 12 of block 1 (*Environment and the green choice*) - the first five lessons of the 13-lesson unit 4,
    which is twice the frame's size.
 3. Unit 10 (*Culture, performance and the critic*) - five bucket lessons, no authoring.
 4. Units 4, 6, 9, 11 - each needs one authored lesson, so they come after the free ones.
