@@ -10,7 +10,7 @@ A cell shows the unit number whose **primary** theme matches the slot; `—` mea
 |---|---|---|---|---|---|
 | 1 | t01 | Identity and personal details | — | 12 | 12 |
 | 2 | t13 | Work and careers | 6, 9 | — | — |
-| 3 | t15 | Media and technology | 5, 11 | 11 | 11 |
+| 3 | t15 | Media and technology | 11 | 11 | 11 |
 | 4 | t19 | Environment and sustainability | 12 | 8 | 7 |
 | 5 | t08 | Health and body | — | — | — |
 | 6 | t10 | Travel and transport | — | — | — |
@@ -24,9 +24,10 @@ A cell shows the unit number whose **primary** theme matches the slot; `—` mea
 
 ## Findings
 
-### general-en-b2 — 7/13 slots, 7 themed units, 3 unthemed
+### general-en-b2 — 7/13 slots, 8 themed units, 3 unthemed
 - missing slots: t01 (Identity and personal details), t08 (Health and body), t10 (Travel and transport), t06 (Shopping and money), t21 (Values, ethics, beliefs), t18 (Economy and business)
-- duplicate primary themes: t22 in units [1, 2, 15]; t15 in units [5, 11]; t13 in units [6, 9]; t17 in units [7, 10]
+- duplicate primary themes: t22 in units [1, 2, 15]; t13 in units [6, 9]; t17 in units [7, 10]
+- off-grid themes: t12 in units [5]
 - unthemed unit 3: Talking about the future: predictions, plans and progress (6 lessons)
 - unthemed unit 4: What might have been: conditionals, wishes and deduction (13 lessons)
 - unthemed unit 14: B2 consolidation and examination (2 lessons)

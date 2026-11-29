@@ -445,6 +445,19 @@ Memories, Lucid Dreams, Superhumans, Phobias and How to Fight Them - plus one wr
 `Academic Research, Ethics & B2 Course Consolidation` lost its theme and became `B2 consolidation and
 examination`, two lessons, which is what it is: a hedging lesson and the master review.
 
+`Learning, school and family` (t12) is unit 5, which was `Advanced Technology, AI Ethics & Cybersecurity
+Governance` holding two form lessons and two unrelated ones. Unique Education Systems, Parenting Education and
+Hyperpolyglot came from the bucket, and two lessons are written: The Lesson Nobody Teaches (modality and complex
+gerund/infinitive forms; text "What the timetable leaves out", whose point is that a good argument for a new
+subject names one thing, its cost and where it would fit) and Learning Without a Teacher (ellipsis and wh-ever;
+text "The plateau"). Codes EN-GEN-B2-D111 and D112.
+
+Two things learned there. `t12` is not one of the thirteen B1 slots, so the unit is honest without moving the
+slot count - the report calls it an off-grid theme, and education is an A-level theme on the shared grid. And
+rewriting a unit's `unit-metadata.json` entry by hand drops `secondaryThemes`: the curriculum-metadata test caught
+it as `['t21']` against `[]`, which is exactly what that test is for. Carry every key across when you replace an
+entry.
+
 B2 is still 7/13 slots because t13 was already
 claimed by unit 8, so this change buys coherence, not coverage - which is the point of a recut and the reason
 the slot count is the wrong instrument for judging one.

@@ -1,6 +1,6 @@
 # English B2 recut plan
 
-`general-en-b2` has 130 lessons in 15 units. This is the measured inventory and the proposed shape.
+`general-en-b2` has 132 lessons in 15 units. This is the measured inventory and the proposed shape.
 Where a row says **built**, the change is applied; everything else is a proposal.
 
 ## Where the course stands
@@ -11,7 +11,7 @@ Where a row says **built**, the change is applied; everything else is a proposal
 | 2 | Reporting what others say | t22 | 5 | **built** |
 | 3 | Talking about the future: predictions, plans and progress | - | 6 | forms, no theme |
 | 4 | What might have been: conditionals, wishes and deduction | - | 13 | forms, no theme |
-| 5 | Advanced Technology, AI Ethics & Cybersecurity Governance | t15 | 4 | 2 forms, 2 situations |
+| 5 | Learning, school and family | t12 | 5 | **built, 2 authored** |
 | 6 | Applying, changing and leaving a job | t13 | 6 | **built** |
 | 7 | Rights, law and the courts | t17 | 5 | **built, 2 authored** |
 | 8 | Culture, performance and the critic | t16 | 5 | **built** |
@@ -21,7 +21,7 @@ Where a row says **built**, the change is applied; everything else is a proposal
 | 12 | Environment and the green choice | t19 | 5 | **built, authored** |
 | 13 | Science and the mind | t20 | 5 | **built, 1 authored** |
 | 14 | B2 consolidation and examination | - | 2 | 1 form, 1 review |
-| 15 | Additional Legacy Topics & Draft Lessons | t22 | 32 | a bucket |
+| 15 | Additional Legacy Topics & Draft Lessons | t22 | 33 | a bucket |
 
 ## Measured reality: 63 situational, 63 form-framed, 1 review
 
@@ -77,16 +77,19 @@ syllabus pretending to be a course.
 | 4 | How they manipulate us | t15 | spot a persuasion technique | Communication Techniques, Conspiracy Theories, Connected but Alone | 2 |
 | 5 | Applying, changing and leaving a job | t13 | apply and be interviewed | **built** | 0 |
 | 6 | Working life and its discontents | t13 | negotiate how I work | Flexible Workplace, Crisis of Meaning, Soft Skills or Hard Skills, Productive Routine | 1 |
-| 7 | Learning, school and family | t12 | compare how people learn | Unique Education Systems, Parenting Education, Hyperpolyglot | 2 |
+| 7 | Learning, school and family | t12 | compare how people learn | **built and authored** - The Lesson Nobody Teaches and Learning Without a Teacher written | 0 |
 | 8 | What a fair society owes its people | t17 | understand a rule and contest it | **built** | 0 |
 | 9 | Rights, law and the courts | t17 | claim a right | **built and authored** - The Right to Be Forgotten and A Contract You Cannot Read written | 0 |
 | 10 | Culture, performance and the critic | t16 | review and recommend | **built** | 0 |
 | 11 | Science and the mind | t20 | explain how something works | **built and authored** - Why Sleep Is Not Rest written | 0 |
 | 12 | Environment and the green choice | t19 | argue for a greener choice | **built and authored** - five lessons written | 0 |
 
-**Five authored lessons left** in block 1: two for *How they manipulate us*, one for *Working life* and two for
-*Learning, school and family*. The environment unit took five, the rights unit two and the science unit one, and
-all three are done.
+**Three authored lessons left** in block 1: two for *How they manipulate us* and one for *Working life*. The
+environment unit took five, the rights unit two, the science unit one and the learning unit two.
+
+Note that `t12` is not one of the thirteen B1 slots, so the learning unit is honest without moving the slot count:
+the report lists it as an off-grid theme rather than a covered slot. Education is an A-level theme on the shared
+grid, and a B2 course that teaches it anyway is a design choice, not an error.
 
 ## Authored lessons carry their own reading
 
