@@ -21,6 +21,7 @@ import unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import manual_page
+import authored_context
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 MANUALS = os.environ.get('COSY_MANUALS', '/workspace/COSYmanuals')
@@ -182,7 +183,9 @@ def build_deck(lesson, unit, lvl, next_title, code, unit_vocab=None, cfg=None):
         'elements': practice_elements,
     })
 
-    reading_elements = [
+    reading_elements = authored_context.elements(
+        authored_context.for_lesson(cfg['course_id'], lesson['title']), 'Lisez')
+    reading_elements += [
         {'type': 'instruction', 'content': 'Lisez et écoutez : trois exemples en contexte.'},
         {'type': 'blockquote', 'content': '\n'.join(ex_lines)},
     ]

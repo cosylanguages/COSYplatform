@@ -514,6 +514,18 @@ The Scam That Reads Like a Friend (future forms and inversion; real institutions
 the message). Codes EN-GEN-B2-D138 and D139. It duplicates t15 with the media unit on purpose: unit 11 teaches what
 to read, unit 12 teaches how you are moved, and the slot report now lists t15 in units [11, 12].
 
+Authored reading texts are now one mechanism for every builder: `scripts/lesson-build/authored_context.py` reads
+`scripts/lesson-build/data/authored-context/<course-id>.json`, keyed by the lesson title through `slug()`, and
+`elements()` turns an entry into the three slide elements (title line, text, one comprehension question).
+`build_en_b2_decks.py`, `build_decks.py` (it, el, ru) and `build_fr_c1_c2_decks.py` all call it, so a course gains a
+reading text by adding one JSON entry and rebuilding - no builder change. The English B2 file moved from
+`data/en-b2-authored-context.json` to `data/authored-context/general-en-b2.json`; rebuilding English B2 through the
+shared module is byte-identical, which is the check that the extraction changed nothing. `tests/authored-context.test.js`
+now walks the whole directory: it maps each course id to its curriculum and deck folder, and checks that every entry
+belongs to a lesson, carries a title, a text of real length and one question with two options, that the built deck
+carries both, and that each builder imports the module. Two of the five languages have no authored texts yet; the
+mechanism is there for them.
+
 `Working life, and the room where it is decided` (t13, "survive a difficult meeting") is unit 9 and closes block 1.
 It was `Corporate Strategy, Management & Negotiations`, two lessons and both form-titled; Flexible Workplace and Soft
 Skills or Hard Skills came from the bucket, those two lessons were retitled to The Strategy Meeting and The
