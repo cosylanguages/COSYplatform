@@ -15,21 +15,21 @@ reasons call for different work:
   does something with the language, but not something they would do outside the lesson.
 - **empty** - the deck carries no can-do at all. Content, not wording.
 
-**806 of 2949 measured decks match no function: 660 registry gap, 51 exam task, 11 activity, 84 form-first, 0 empty.**
+**788 of 2949 measured decks match no function: 644 registry gap, 51 exam task, 10 activity, 83 form-first, 0 empty.**
 
 ## Five functions no family covers
 
 These are the can-dos that a keyword cannot fix, because the 54-family model has no home for
 them. Each is taught by the courses and stated as a can-do, so the family list is short, not
-the keywords. The registry-gap count above includes these 27.
+the keywords. The registry-gap count above includes these 11.
 
 | missing function | can-dos | why |
 |---|---|---|
-| writing a text | 9 | the registry has no productive-writing function: 54 families, not one of them a written message, essay or report, while exam and professional courses state exactly that |
-| pronunciation and sounds | 7 | pronunciation is taught in every A level and stated as a can-do, and no family names it |
-| numbers and counting | 7 | numbers appear in the first weeks of every course; the closest family is time and dates |
-| spelling and the alphabet | 3 | spelling your name is an A1 function in four languages and belongs to no family |
-| building words | 1 | word formation is a lesson type at B1 and above, and the registry has no family for it |
+| writing a text | 8 | the registry has no productive-writing function: 57 families, not one of them a written message, essay or report, while exam and professional courses state exactly that |
+| pronunciation and sounds | 3 | pronunciation is taught in every A level and stated as a can-do, and no family names it |
+| numbers and counting | 0 | numbers appear in the first weeks of every course; the closest family is time and dates |
+| spelling and the alphabet | 0 | spelling your name is an A1 function in four languages and belongs to no family |
+| building words | 0 | word formation is a lesson type at B1 and above, and the registry has no family for it |
 
 ### writing a text
 
@@ -40,27 +40,9 @@ the keywords. The registry-gap count above includes these 27.
 
 ### pronunciation and sounds
 
-- **Το ελληνικό αλφάβητο** (general-el-a1): Αναγνωρίζω και προφέρω το ελληνικό αλφάβητο.
-- **10.4 Translation, Spelling & Pronunciation** (general-en-a1): I can ask for translations, correct spelling, and pronunciation help.
-- **Paires minimales : Voyelles** (general-fr-a1): Je peux prononcer les voyelles proches et me faire comprendre dans des phrases simples.
-- **Traduction, Épellation & Prononciation** (general-fr-a1): Je peux demander le sens, l’orthographe et la prononciation d’un mot.
-
-### numbers and counting
-
-- **Numbers 0–20** (general-en-a1): I can understand and give numbers 0 to 20 and count objects
-- **Les nombres 1-20** (general-fr-a1): Je peux compter jusqu’à vingt et former le pluriel des noms.
-- **Les nombres de 0 à 20** (general-fr-a1): Je peux compter de zéro à vingt et utiliser les articles indéfinis.
-- **I numeri e l'età** (general-it-a1): Contare e dire la mia età.
-
-### spelling and the alphabet
-
-- **Alphabet & Spelling** (general-en-a1): I can spell names and understand spelled words and codes
-- **21.5 Communication Breakdown & Survival Strategies** (general-en-a1): I can keep a conversation going when I do not understand, by asking for repetition or spelling.
-- **L'alfabeto e i suoni** (general-it-a1): Fare lo spelling del mio nome e capire i suoni.
-
-### building words
-
-- **Suffixes** (general-en-b2): I can build word families from roots.
+- **Conférence et table ronde** (general-fr-c1): prononcer une conférence
+- **Plaidoirie et réquisitoire** (general-fr-c2): prononcer une plaidoirie
+- **Классическое ораторское искусство, Этос и политический дискурс** (general-ru-c2): Может произносить публичные речи высшей категории сложности и непринужденно использовать ораторские арсеналы
 
 ## The remaining registry gaps, by leading verb
 
@@ -71,7 +53,7 @@ verbs. A verb with many entries and no keyword is the cheap fix.
 |---|---|
 | parlare | 26 |
 | dire | 24 |
-| say | 20 |
+| say | 19 |
 | analyser | 14 |
 | use | 13 |
 | анализировать | 13 |
@@ -111,9 +93,9 @@ verbs. A verb with many entries and no keyword is the cheap fix.
 | general-it-a1 | 27 |
 | general-it-a2 | 27 |
 | general-it-b1 | 26 |
-| general-en-a1 | 25 |
-| general-ru-a1 | 25 |
+| general-en-a1 | 24 |
 | general-en-c2 | 24 |
+| general-ru-a1 | 24 |
 | general-ru-b2 | 22 |
 | general-fr-c2 | 21 |
 | general-en-c1 | 20 |
@@ -121,9 +103,9 @@ verbs. A verb with many entries and no keyword is the cheap fix.
 | general-el-a2 | 17 |
 | general-fr-a2 | 16 |
 | general-fr-b1 | 16 |
+| general-ru-a2 | 16 |
 | general-en-a2-curriculum | 15 |
 | general-fr-c1 | 15 |
-| general-ru-a2 | 15 |
 | general-fr-b2 | 14 |
 | general-ru-b1 | 13 |
 | professional-en-c2 | 9 |
@@ -140,9 +122,9 @@ verbs. A verb with many entries and no keyword is the cheap fix.
 | travelling-fr-a1 | 6 |
 | professional-en-b1 | 5 |
 | professional-fr-b1 | 5 |
+| travelling-en-a2 | 5 |
 | professional-fr-c1 | 4 |
 | spoken-en-c2 | 4 |
-| travelling-en-a2 | 4 |
 | travelling-fr-b1 | 4 |
 | professional-fr-b2 | 3 |
 | spoken-fr-b1 | 3 |
