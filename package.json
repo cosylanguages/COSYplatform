@@ -43,7 +43,8 @@
     "audit:lesson-anchors": "python3 scripts/audit-lesson-lexicon-anchor.py --write",
     "forms:build": "python3 scripts/build-form-lemmas.py --cosydata \"${COSYDATA:-/workspace/COSYdata}\" --write",
     "audit:manual-links": "python3 scripts/audit-manual-links.py --manuals ../COSYmanuals --write",
-    "fix:manual-links": "python3 scripts/fix-manual-links.py --manuals ../COSYmanuals --from-curriculum --write"
+    "fix:manual-links": "python3 scripts/fix-manual-links.py --manuals ../COSYmanuals --from-curriculum --write",
+    "audit:unit-themes": "python3 scripts/audit-unit-theme-lexicon.py --write"
   },
   "devDependencies": {
     "jsdom": "^29.1.1"
