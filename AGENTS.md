@@ -1014,6 +1014,34 @@ The anchor is the theme most of a lesson's vocabulary falls in, not every word: 
 own lexicon, which is what a lesson needs to revise on. Resolution is exact form plus the `data/form-lemmas` table,
 which exists for Italian and Greek only, so French, Russian and English anchors under-count inflected forms.
 
+## Unit themes against the lexicon
+
+`npm run audit:unit-themes` -> `docs/UNIT_THEME_LEXICON.md`. A unit declares one of the 22 CEFR themes; this asks
+whether that theme is the one its words actually belong to, walking unit vocabulary -> dictionary entry -> theme slug
+-> V code -> platform theme through COSYdata's `taxonomy/crosswalk-themes.json` and `scripts/data/theme-crosswalk.json`.
+291 units carry a theme, 173 are judged (at least 8 attributable words), and in 87 of them (50 %) the declared theme is
+the dominant one. The 118 unjudged units are the honest part: French B2 resolves 3 of 40 words, and a share computed
+on three words is not evidence.
+
+The first run of this audit read 17 % and was measuring a broken crosswalk rather than the curricula. COSYdata's
+`taxonomy/crosswalk-themes.json` had been written against an earlier numbering of `taxonomy/themes.json`: `housing`
+named V03.01/V03.02 (cardinal numbers, prices) with the note "Home, rooms, furniture, chores", and 22 of the 46 slugs
+pointed at the wrong theme. Every id existed, so schema validation and referential integrity both passed. The fix is
+`scripts/check-crosswalk-themes.cjs` in COSYdata, which compares the *name* of each target with the slug it is meant
+to describe and runs inside `npm run validate`; against the old file it reported 22 problems.
+
+`communication` was the second finding: 5 634 entries across en/fr/it/ru, 96 % of them sub-theme `general`, and the
+sample reads *tomber dans les pommes, in a pickle, to each their own, cependant, in conclusion* - idioms, fixed
+expressions and discourse markers, not device words. It points at V23 (functional and discourse) now, which is where
+the platform's t22 comes from; it used to point at V16.01 phone and messaging, which sent every argumentation unit to
+the media theme.
+
+A slug whose crosswalk names more than one platform theme is a bucket and is left out of the count, so a unit is
+judged only on words that can be attributed to one theme. `media` (press and literary criticism), `money`, `technology`
+and `objects` are genuinely split; `general`, `grammar`, `numbers`, `descriptors`, `actions` and `shapes` name no theme
+at all. Two vocabulary themes are reached by no slug: V22 target-language community and V24 emergencies and
+administration, so a word like *appointment* has no theme in this chain.
+
 ## Status (last update)
 - French: A1 142 lessons, A2 65, B1 65, B2 65, C1 65 and C2 65 lessons, all six published in the
   manifest. General French C1 and C2 were published last: 130 decks under `lessons/general-french-c1`
