@@ -37,7 +37,16 @@
       "emploi du temps",
       "inscription"
     ],
-    "grammar": [],
+    "grammar": [
+      {
+        "topic_id": "futur-simple-intro-dans-un-an-je-serai",
+        "manual_url": "https://cosylanguages.github.io/COSYManuals/manuals/fr/grammar/a2/topics/futur-simple-intro-dans-un-an-je-serai.html"
+      },
+      {
+        "topic_id": "futur-proche-vs-present-continu",
+        "manual_url": "https://cosylanguages.github.io/COSYManuals/manuals/fr/grammar/a2/topics/futur-proche-vs-present-continu.html"
+      }
+    ],
     "phonetics": "venir de s’élide devant une voyelle : je viens d’arriver."
   },
   "slides": [
@@ -195,6 +204,14 @@
         {
           "type": "instruction",
           "content": "Point de grammaire : Le passé récent (venir de + infinitif)."
+        },
+        {
+          "type": "grammar-focus",
+          "grammarId": "fr-a2-futur-simple-intro-dans-un-an-je-serai"
+        },
+        {
+          "type": "grammar-focus",
+          "grammarId": "fr-a2-futur-proche-vs-present-continu"
         },
         {
           "type": "blockquote",

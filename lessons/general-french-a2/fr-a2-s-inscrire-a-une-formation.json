@@ -37,7 +37,16 @@
       "horaire",
       "tarif"
     ],
-    "grammar": [],
+    "grammar": [
+      {
+        "topic_id": "formation-du-passif-etre-au-present-participe-passe-par",
+        "manual_url": "https://cosylanguages.github.io/COSYManuals/manuals/fr/grammar/a2/topics/formation-du-passif-etre-au-present-participe-passe-par.html"
+      },
+      {
+        "topic_id": "questions-formelles-inversees",
+        "manual_url": "https://cosylanguages.github.io/COSYManuals/manuals/fr/grammar/a2/topics/questions-formelles-inversees.html"
+      }
+    ],
     "phonetics": "examinées se prononce avec le son /e/ final."
   },
   "slides": [
@@ -195,6 +204,14 @@
         {
           "type": "instruction",
           "content": "Point de grammaire : La forme passive simple."
+        },
+        {
+          "type": "grammar-focus",
+          "grammarId": "fr-a2-formation-du-passif-etre-au-present-participe-passe-par"
+        },
+        {
+          "type": "grammar-focus",
+          "grammarId": "fr-a2-questions-formelles-inversees"
         },
         {
           "type": "blockquote",

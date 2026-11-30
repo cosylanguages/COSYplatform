@@ -282,9 +282,24 @@ under 1 200 characters, and that is a reading list, not a verdict.
 `scripts/fix-manual-links.py` repairs the disagreement additively: a link without a slide gets the
 `grammar-focus` element the generator would have written, a slide without a link gets the link resolved to the
 page that exists, and nothing is deleted. One run repaired 300 decks and took slide-mismatch from 572 to 75,
-with 0 deletions in `lessons/` -- the fix adds, it never reformats. The 75 that remain are 74 decks with
-neither a link nor a grammar-focus element (nothing to infer from) and one real gap: French B2 cites
-`rhetorical-devices-in-youth-advocacy`, which does not exist in the manual.
+with 0 deletions in `lessons/` -- the fix adds, it never reformats. The French B2 gap that used to be listed here
+(`rhetorical-devices-in-youth-advocacy`) is gone: the page that exists is
+`procedes-rhetoriques-du-plaidoyer-de-jeunesse`, and the deck's link names it.
+
+`--from-curriculum` is the second source, for the decks that have neither half to reconcile: it reads the
+lesson's `grammarIds` out of `curriculums/<lang>/<track>/<LEVEL>.json` (the folder name says which), resolves each
+to a page at the deck's own level with the nearest-level fallback, and writes both the `links.grammar` entry and
+the `grammar-focus` element after the slide's first instruction. `npm run fix:manual-links` runs it over every
+course. One run repaired **6 decks** -- the five French A2 lessons of unit *École, études et formation* and one
+French B2 deck -- and took no-links 74 -> 69 and slide-mismatch 75 -> 69.
+
+The 69 that remain are all known and none is a wiring defect: **61 `science-en`** decks carry no grammar link at
+all (they are reused by the discussion courses, which teach skills, not points), **5 `general-english-a2-curriculum`**
+lessons are the vocabulary-led ones with no grammar id by design, and **3** are legacy single-deck folders
+(`english-b2`, `english-c1`, `introductory`). One imprecision the repair exposed rather than caused: A2's lesson
+*Parler de ses études* declares `dont`/`où` but the A2 shelf has no `dont` page, so its two ids point at
+`pronoms-relatifs-simples` and `structures-de-comparaison` -- the nearest pages, not the exact ones. Writing a
+`dont` page would fix the lesson and every deck that cites it.
 
 Every one of the 65 French A2 decks told the learner `Niveau : A1 Français général` on slide 1. The unit name was
 right -- unit 9 of `curriculums/fr/general/A2.json` really is "Culture, loisirs et sorties" -- so the generator had

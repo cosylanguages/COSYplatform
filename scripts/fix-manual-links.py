@@ -6,8 +6,13 @@ slide teaches a page the deck does not link, and a deck has no grammar-focus ele
 never deletes: a link without a slide gets the slide element the generator would have written, and a
 slide without a link gets the link, resolved to the page that exists in the COSYmanuals checkout.
 
+A deck that has neither - five French A2 decks, for example - cannot be reconciled against itself, so the
+curriculum is the second source: `--from-curriculum` reads the lesson's `grammarIds` and writes both halves, which
+is what the generator would have done had it wired them.
+
 Usage:
   python3 scripts/fix-manual-links.py --manuals /workspace/COSYmanuals --course general-french-a2 --write
+  python3 scripts/fix-manual-links.py --manuals /workspace/COSYmanuals --from-curriculum --write
 """
 import argparse
 import glob
@@ -15,6 +20,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ID = re.compile(r'^([a-z]{2})-(a1|a2|b1|b2|c1|c2)-(.*)$')
@@ -54,6 +60,89 @@ def grammar_slide(deck):
             return slide
     slides = deck.get('slides') or []
     return slides[4] if len(slides) > 4 else (slides[-1] if slides else None)
+
+
+LANG_NAME = {'english': 'en', 'french': 'fr', 'russian': 'ru', 'italian': 'it',
+             'greek': 'el', 'german': 'de', 'spanish': 'es', 'portuguese': 'pt'}
+
+
+def course_key(course):
+    """`general-french-a2` -> ('fr', 'general', 'a2'); None when the folder names no language."""
+    parts = course.split('-')
+    for i, part in enumerate(parts):
+        if part in LANG_NAME:
+            return LANG_NAME[part], '-'.join(parts[:i]), '-'.join(parts[i + 1:])
+    return None
+
+
+def slug(text):
+    s = unicodedata.normalize('NFD', str(text).lower())
+    s = ''.join(c for c in s if unicodedata.category(c) != 'Mn')
+    s = s.replace('&', ' e ').replace("'", '-').replace('\u2019', '-')
+    return re.sub(r'[^a-z0-9]+', '-', s).strip('-')
+
+
+def curriculum_index(course):
+    """slug -> grammarIds for every lesson of the course's curriculum, or {} when there is no file."""
+    key = course_key(course)
+    if not key:
+        return {}
+    lang, track, level = key
+    path = os.path.join(ROOT, 'curriculums', lang, track, level.split('-')[0].upper() + '.json')
+    if not os.path.exists(path):
+        return {}
+    data = json.load(open(path, encoding='utf-8'))
+    out = {}
+    for unit in data.get('units') or []:
+        for lesson in unit.get('lessons') or []:
+            ids = [i for i in lesson.get('grammarIds') or [] if i]
+            if ids:
+                out[slug(lesson.get('title'))] = ids
+    return out
+
+
+def fill_from_curriculum(deck, lessons, pages):
+    """Give a deck with no grammar link and no grammar-focus element the pair its curriculum declares."""
+    if not lessons or not deck.get('id'):
+        return False, []
+    raw = deck.get('links')
+    linked = (raw.get('grammar') if isinstance(raw, dict) else raw) or []
+    taught = [e['grammarId'] for s in deck.get('slides') or []
+              for e in s.get('elements') or [] if isinstance(e, dict) and e.get('grammarId')]
+    if linked or taught:
+        return False, []
+    prefix = f"{deck.get('language')}-{str(deck.get('level') or '').lower()}-"
+    key = deck['id'][len(prefix):] if deck['id'].startswith(prefix) else deck['id']
+    ids = lessons.get(key) or lessons.get(slug(key)) or []
+    slide = grammar_slide(deck)
+    if not ids or slide is None:
+        return False, []
+    level = str(deck.get('level') or '').lower()
+    added, unresolved = [], []
+    for grammar_id in ids:
+        slug_ = slug_of(grammar_id)
+        page = pages.get(slug_)
+        if not page:
+            unresolved.append(slug_)
+            continue
+        new_id = f"{deck.get('language')}-{pick_level(page, level)}-{slug_}"
+        if new_id in taught:
+            continue
+        added.append({'type': 'grammar-focus', 'grammarId': new_id})
+        taught.append(new_id)
+        linked.append({'topic_id': slug_, 'manual_url': page[pick_level(page, level)]})
+    if not added:
+        return False, unresolved
+    first = next((i for i, e in enumerate(slide.get('elements') or [])
+                  if isinstance(e, dict) and e.get('type') == 'instruction'), 0)
+    slide.setdefault('elements', [])
+    for offset, element in enumerate(added):
+        slide['elements'].insert(first + 1 + offset, element)
+    if isinstance(raw, dict):
+        raw['grammar'] = linked
+    else:
+        deck['links'] = {'grammar': linked}
+    return True, unresolved
 
 
 def repair(deck, pages):
@@ -107,6 +196,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--manuals', default='/workspace/COSYmanuals')
     ap.add_argument('--course', action='append')
+    ap.add_argument('--from-curriculum', action='store_true',
+                    help='also fill a deck that has no grammar link at all from its curriculum grammarIds')
     ap.add_argument('--write', action='store_true')
     a = ap.parse_args()
 
@@ -116,6 +207,7 @@ def main():
     for course in courses:
         files = sorted(glob.glob(os.path.join(ROOT, 'lessons', course, '*.json')))
         cache, changed = {}, 0
+        lessons = curriculum_index(course) if a.from_curriculum else {}
         for path in files:
             deck = json.load(open(path, encoding='utf-8'))
             if not isinstance(deck, dict):
@@ -126,6 +218,8 @@ def main():
             if lang not in cache:
                 cache[lang] = index_pages(a.manuals, lang)
             did, unresolved = repair(deck, cache[lang])
+            if a.from_curriculum and not did:
+                did, unresolved = fill_from_curriculum(deck, lessons, cache[lang])
             unresolved_all += [(os.path.basename(path), u) for u in unresolved]
             if did:
                 changed += 1
