@@ -210,15 +210,25 @@ def parse(page):
             examples = _plain_lines('<ul><li>%s</li></ul>' % m.group(1))
 
     table = []
+    # a declension or conjugation grid has four to six columns and does not fit element / role / example;
+    # it is carried whole so a consumer can render it instead of silently losing the page's main table
+    grid = {'columns': [], 'rows': []}
+    heads = [text(h) for h in re.findall(r'<th[^>]*>(.*?)</th>', page, re.S)]
     # the legacy de/es/pt frame marks its cells with a class (`<td class="content">`), so the tags carry
     # attributes; matching bare `<td>` silently found no table on every one of those pages
     for tr in re.findall(r'<tr[^>]*>(.*?)</tr>', page, re.S):
         cells = [text(c) for c in re.findall(r'<td[^>]*>(.*?)</td>', tr, re.S)]
+        if len(cells) >= 4 and any(cells):
+            grid['rows'].append(cells)
+            continue
         if len(cells) == 3:
             table.append({'element': cells[0], 'role': cells[1], 'example': cells[2]})
         elif len(cells) == 2 and cells[0] and cells[1]:
             # the Russian reference pages put the example first and the note second
             table.append({'element': cells[0], 'role': '', 'example': cells[0], 'note': cells[1]})
+    if grid['rows']:
+        width = max(len(r) for r in grid['rows'])
+        grid['columns'] = heads[:width] if len(heads) >= width else []
 
     bank = _first(page, BANK_PATTERNS)
     extra = _examples(bank.group(1)) if bank else []
@@ -248,6 +258,7 @@ def parse(page):
         'examples': examples,
         'observe': (text(observe.group(1)) if observe else _explanation(page)),
         'table': table,
+        'table_grid': grid,
         'rule': _rule(page),
         'why': (_box(page, 'why', 'Pourquoi') or _box(page, 'why', 'Why') or _box(page, 'why', 'Perché conta')
                 or _box(page, 'mint', 'Почему это важно')),

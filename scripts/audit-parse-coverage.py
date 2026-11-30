@@ -60,6 +60,7 @@ def main():
 
     index = pages_by_topic(args.manuals)
     per_lang = collections.defaultdict(lambda: collections.Counter())
+    wide = collections.defaultdict(set)
     cited = collections.defaultdict(set)          # (lang, topic) -> lessons
     thin = collections.defaultdict(list)          # class -> [(lang, topic, lessons)]
     for roadmap_path in sorted(glob.glob(os.path.join(REPO, 'roadmaps', '*.json'))):
@@ -87,6 +88,8 @@ def main():
         page = manual_page.parse(open(paths[0], encoding='utf-8').read())
         kind = classify(page)
         per_lang[lang][kind] += 1
+        if page.get('table_grid', {}).get('rows'):
+            wide[lang].add(topic)
         if kind != 'full':
             thin[kind].append((lang, topic, sorted(lessons)))
 
@@ -109,6 +112,15 @@ def main():
     lines.append('| **all** | **%d** | **%d** | **%d** | **%d** | **%d** | **%d** |' % (
         total, totals['full'], totals['rule-only'], totals['examples-only'], totals['unreadable'],
         totals['page missing']))
+    lines.append('')
+    lines.append('`table_grid` holds the tables wider than three columns - declension and conjugation grids - that do')
+    lines.append('not fit element / role / example. Those pages read `full` on rule plus examples, and the grid is')
+    lines.append('carried whole for a consumer that can render it rather than dropped:')
+    lines.append('')
+    for lang in sorted(wide):
+        if wide[lang]:
+            lines.append('- %s: %d pages' % (lang, len(wide[lang])))
+    lines.append('- **all**: %d pages' % sum(len(v) for v in wide.values()))
     lines.append('')
     lines.append('`unreadable` is the actionable list: each of those pages is cited by at least one deck and the')
     lines.append('builder copies nothing from it, so the deck teaches the lesson without the manual behind it.')
