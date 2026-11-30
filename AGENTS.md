@@ -987,6 +987,33 @@ Supabase CLI" - and passes on a re-run. It failed on three of four PRs in one se
 infrastructure, not content: the job never reaches the migrations. Pinning a concrete CLI version would remove the
 `latest` API call; the version in use on 2026-11-30 was the one `setup-cli@v1` resolved then.
 
+## Vocabulary manual projection
+
+`scripts/build-vocab-manual.py --lang <l> --level <v> --write` writes `manuals/<l>/vocabulary/<v>/generated/`: one page
+per theme, one flashcard per dictionary entry, each carrying `data-vocab-id`. Twenty-three sets are projected - every
+level the dictionary can fill: en a1-c2, fr a1-c2, ru a1-c2, it a1-b1, el a1-a2 - 537 pages, 25 642 rows, and 0 rows
+naming an id that COSYdata does not hold. English is 13 605 of those rows over 201 pages, and it is the only language
+that uses all 46 theme slugs, so `scripts/data/theme-labels.json` carries 46 English labels beside the smaller
+French, Italian, Russian and Greek sets.
+
+The generator writes a `.flashcard` that flips on click, so a level whose `assets/app.js` has no handler for that
+class ships a page of headwords nobody can open. Six of the nine older engines were missing it, in three different
+card idioms (`.flashcard`, `.mflip`, French and Russian variants of `initFlashcards`). Check the class the generator
+writes against the class the engine listens for before generating a level, and click one card afterwards - the
+markup is right either way, so only a click tells you.
+
+## Lesson vocabulary anchors
+
+`npm run audit:lesson-anchors` -> `docs/LESSON_LEXICON_ANCHOR.md`. It asks the question the projection does not
+answer: can a lesson point at a manual page for the words it teaches? Of 2 019 lessons in the 23 planned general
+courses, 1 557 anchor at their own level, 115 only at the level the dictionary files the word under, 8 resolve to a
+theme with no page anywhere, and 339 have no word the dictionary knows. The 339 are Greek: the dictionary lacks the
+words, which is the same finding `audit:vocab-links` reports from the other side.
+
+The anchor is the theme most of a lesson's vocabulary falls in, not every word: a lesson is one page away from its
+own lexicon, which is what a lesson needs to revise on. Resolution is exact form plus the `data/form-lemmas` table,
+which exists for Italian and Greek only, so French, Russian and English anchors under-count inflected forms.
+
 ## Status (last update)
 - French: A1 142 lessons, A2 65, B1 65, B2 65, C1 65 and C2 65 lessons, all six published in the
   manifest. General French C1 and C2 were published last: 130 decks under `lessons/general-french-c1`
