@@ -7,7 +7,7 @@ the stems its can-do would use. This is the other half of `docs/CAN_DO_AUDIT.md`
 can-do names a grammar form, this one asks which function the can-do performs and whether the band's
 functions are covered at all.
 
-**2949 decks carry a can-do in one of the five shipped languages; 1909 (65%) resolve to a function, 1040 do not.**
+**2949 decks carry a can-do in one of the five shipped languages; 1919 (65%) resolve to a function, 1030 do not.**
 An unmatched can-do is not a defect in the course: it is either a function the registry does not name yet
 or a can-do that states a skill rather than a function. Every one is listed below so it can be read.
 
@@ -42,9 +42,9 @@ The share of each band's measured can-dos that land in each family. A band that 
 | A0 | 84 | 10% | 13% | 51% | 7% | 8% |
 | A1 | 672 | 8% | 16% | 26% | 6% | 9% |
 | A2 | 566 | 2% | 15% | 30% | 9% | 12% |
-| B1 | 493 | 3% | 7% | 20% | 19% | 14% |
+| B1 | 493 | 3% | 7% | 21% | 19% | 14% |
 | B2 | 428 | 3% | 5% | 17% | 27% | 13% |
-| C1 | 353 | 1% | 5% | 19% | 19% | 21% |
+| C1 | 353 | 1% | 5% | 19% | 20% | 21% |
 | C2 | 353 | 1% | 2% | 7% | 25% | 20% |
 
 ## Per course
@@ -87,11 +87,11 @@ The share of each band's measured can-dos that land in each family. A band that 
 | general-it-a2 | it | A2 | 65 | 65 | 37 | 7 of 10 | informational 25, transactional 6, opinion 3 |
 | general-it-b1 | it | B1 | 65 | 65 | 30 | 6 of 10 | informational 20, discourse 5, opinion 4 |
 | general-pt-a1 | pt | ? | 65 | 0 | 0 | 0 of 0 | - |
-| general-ru-a1 | ru | A1 | 142 | 142 | 78 | 8 of 10 | informational 26, discourse 19, transactional 14 |
+| general-ru-a1 | ru | A1 | 142 | 142 | 83 | 8 of 10 | informational 29, discourse 19, social 15 |
 | general-ru-a2 | ru | A2 | 65 | 65 | 45 | 9 of 10 | informational 21, transactional 14, discourse 4 |
-| general-ru-b1 | ru | B1 | 65 | 65 | 43 | 4 of 10 | discourse 18, informational 12, opinion 8 |
-| general-ru-b2 | ru | B2 | 65 | 65 | 35 | 8 of 10 | opinion 16, discourse 8, informational 7 |
-| general-ru-c1 | ru | C1 | 65 | 65 | 33 | 2 of 8 | discourse 15, informational 9, opinion 7 |
+| general-ru-b1 | ru | B1 | 65 | 65 | 45 | 4 of 10 | discourse 18, informational 14, opinion 8 |
+| general-ru-b2 | ru | B2 | 65 | 65 | 36 | 8 of 10 | opinion 17, discourse 8, informational 7 |
+| general-ru-c1 | ru | C1 | 65 | 65 | 35 | 3 of 8 | discourse 15, informational 10, opinion 8 |
 | general-ru-c2 | ru | C2 | 65 | 65 | 27 | 4 of 6 | opinion 10, discourse 8, informational 4 |
 | professional-en-b1 | en | B1 | 32 | 32 | 22 | 4 of 10 | informational 7, discourse 5, opinion 5 |
 | professional-en-b2 | en | B2 | 32 | 32 | 20 | 5 of 10 | opinion 10, informational 5, discourse 3 |
@@ -155,7 +155,7 @@ captures the whole course. Read these rows as unclassified, not as an opinion-he
 
 ## What the unmatched can-dos say
 
-The most common openings of the 1040 can-dos that name no function. A cluster here is a function the
+The most common openings of the 1030 can-dos that name no function. A cluster here is a function the
 registry does not name yet; a spread of one-offs is a can-do that states a skill or a grammar point.
 
 | opening | decks |
@@ -165,7 +165,6 @@ registry does not name yet; a spread of one-offs is a can-do that states a skill
 | i can talk | 22 |
 | i can say | 20 |
 | je peux dire | 15 |
-| может говорить о | 13 |
 | i can explain | 10 |
 | can complete a | 9 |
 | i can tell | 9 |
@@ -175,9 +174,10 @@ registry does not name yet; a spread of one-offs is a can-do that states a skill
 | i can ask | 8 |
 | i can understand | 7 |
 | je peux nommer | 7 |
+| i can make | 6 |
 
 
-**55 of the 1040 unmatched can-dos announce a topic rather than perform a function** - `I can talk about my
+**41 of the 1030 unmatched can-dos announce a topic rather than perform a function** - `I can talk about my
 family`, `Je peux parler de mes vacances`. That is a real shape in this catalogue and not a registry gap: a
 topic statement says what the lesson is about, not what the learner does with the language, and no function
 list can classify it. `npm run audit:cando` finds the same lessons from the other side when the topic is a
@@ -248,4 +248,4 @@ look thinner than it is.
 - `general-el-a1` (A1): Σχηματίζω τον πληθυντικό των ουσιαστικών.
 - `general-el-a1` (A1): Κλίνω ένα ουσιαστικό σε όλες τις πτώσεις.
 - `general-el-a1` (A1): Συμφωνώ το επίθετο με το ουσιαστικό.
-- ... and 980 more; `--course <id> --show 0` lists them for one course.
+- ... and 970 more; `--course <id> --show 0` lists them for one course.

@@ -1001,9 +1001,16 @@ can-do it carries.
 
 English A1 was the pilot: 20 lessons that announced a topic (`I can talk about family members`) now name the
 function the lesson's vocabulary and grammar enable (`I can introduce my relatives and say how each person is
-related to me`). French A1 followed with 22, then 8 more English A1, 18 of English A2, and 14 French A2/B1. The worklist for
-the rest is `docs/CAN_DO_REWRITE_PROPOSAL.md` (`audit-functions.py --proposal`): 55 topic can-dos over 15
-courses, each with its curriculum title and current text.
+related to me`). French A1 followed with 22, then 8 more English A1, 18 of English A2, 14 French A2/B1 and 14 Russian A1-C1.
+The worklist for the rest is `docs/CAN_DO_REWRITE_PROPOSAL.md` (`audit-functions.py --proposal`): 41 topic
+can-dos over 11 courses, each with its curriculum title and current text.
+
+The Russian batch found the worst bug of the whole exercise, and it was silent: `fold()` stripped everything
+outside `[a-z0-9 ]`, and Cyrillic has no decomposable accents to strip first, so both sides of the comparison
+became the empty string and **all 14 Russian lessons reported "already applied" with exit code 0**. The class is
+now `[^\w ]`, and `tests/rewrite-cando.test.js` has a Cyrillic fixture that fails if it regresses. A comparison
+key that folds two different strings to the same value is the quiet direction: it never errors, it just stops
+working.
 
 The French A2/B1 batch is the one that also moves `npm run audit:cando`: those lessons said `Je peux parler de
 l'avenir avec le futur simple`, which is form-first as well as topic-first. Rewriting a can-do can therefore
@@ -1018,7 +1025,7 @@ source of truth for what the learner was told.
 
 Writing those rewrites exposed a registry weakness worth remembering: the function stems were too narrow to
 recognise the very phrasings a good can-do uses, so `check in`, `rules`, `suggest`, `how often`, `whose`,
-`introduce`, `luggage` and `whether I like` were added. Matched decks went 1 788 to 1 909, which is the honest
+`introduce`, `luggage` and `whether I like` were added. Matched decks went 1 788 to 1 919, which is the honest
 size of that gap - if a keyword set is written only against existing text it will always look complete.
 
 ## Target programme scoreboard

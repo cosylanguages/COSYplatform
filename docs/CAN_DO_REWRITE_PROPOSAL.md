@@ -14,7 +14,7 @@ applies a reviewed mapping to all of them at once:
 Write the replacement from the lesson's own vocabulary and grammar, not from the topic name: the
 point is that the lesson's material enables the function the can-do names.
 
-**55 can-dos over 15 courses.**
+**41 can-dos over 11 courses.**
 
 ## curriculum-english-a2 (8)
 
@@ -26,17 +26,6 @@ point is that the lesson's material enables the function the can-do names.
 - **New goals of a new person** (A2): I can set personal goals and talk about plans and future conditions.
 - **Life crisis: Is that a thing?** (A2): I can talk about life crises and how people's lives have changed.
 - **Global warming** (A2): I can talk about climate change and explain causes, results and conditions.
-
-## general-ru-a1 (8)
-
-- **9.3 Рабочие часы и коммуникация** (A1): Может говорить о рабочих часах, расписании и базовых задачах.
-- **14.1 Досуг и повседневные хобби** (A1): Может говорить о досуге: смотреть ТВ, слушать музыку, читать книги.
-- **14.4 Планы на выходные и досуг** (A1): Может говорить о планах на выходные и приглашать друзей.
-- **15.3 Интернет и онлайн-деятельность** (A1): Может говорить об онлайн-занятиях: поиске информации, просмотре сайтов, почте.
-- **16.1 Дни рождения и личные праздники** (A1): Может говорить о днях рождения, подарках и личных праздниках.
-- **16.4 Культурный досуг и места** (A1): Может говорить о посещении музеев, кино, театров и концертов.
-- **18.1 Ближайшее будущее и личные планы** (A1): Может говорить о том, что собираюсь делать завтра или на следующей неделе.
-- **18.2 Мечты и личные цели** (A1): Может говорить о своих мечтах, надеждах и личных целях.
 
 ## general-en-b1 (7)
 
@@ -89,24 +78,9 @@ point is that the lesson's material enables the function the can-do names.
 - **Littérature et canon** (C1): parler de littérature
 - **Patrimoine culturel** (C1): parler du patrimoine culturel
 
-## general-ru-c1 (3)
-
-- **Язык и идентичность** (C1): Может говорить о языке и идентичности
-- **Литература и канон** (C1): Может говорить о литературе
-- **Культурное наследие** (C1): Может говорить о культурном наследии
-
-## general-ru-b1 (2)
-
-- **Музыка, жанры и исполнительское мастерство** (B1): Может говорить о музыкальных вкусах, жанрах и посещении концертов
-- **Работа за рубежом** (B1): Может говорить о работе за рубежом
-
 ## general-fr-b2 (1)
 
 - **Mémoire collective** (B2): Je peux parler de la mémoire collective et de ses fractures.
-
-## general-ru-b2 (1)
-
-- **Коллективная память** (B2): Может говорить о коллективной памяти
 
 ## spoken-fr-a1 (1)
 
