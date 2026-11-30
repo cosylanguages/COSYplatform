@@ -3,17 +3,17 @@
  "lang": "fr",
  "level": "B2",
  "source": {
-  "cosydata_entries": 3972,
+  "cosydata_entries": 4007,
   "curriculum": "curriculums/fr/general/B2.json"
  },
  "summary": {
   "items": 520,
-  "exact": 82,
+  "exact": 122,
   "normalized": 2,
   "form": 0,
-  "related": 15,
-  "missing": 421,
-  "resolved_pct": 16,
+  "related": 12,
+  "missing": 384,
+  "resolved_pct": 24,
   "different_level": 69
  },
  "lessons": {
@@ -77,9 +77,9 @@
     },
     {
      "text": "plaidoyer",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:plaidoyer:noun",
+     "level": "B2",
      "alternatives": []
     }
    ]
@@ -345,64 +345,58 @@
    "items": [
     {
      "text": "souveraineté",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:souverainete:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
      "text": "gouvernance",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:gouvernance:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
      "text": "ratification",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:ratification:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
      "text": "multilatéralisme",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:multilateralisme:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
      "text": "traité",
-     "status": "related",
-     "id": null,
-     "level": null,
-     "alternatives": [
-      {
-       "id": "fr:traiter:verb",
-       "word": "traiter",
-       "level": "A2"
-      }
-     ]
+     "status": "exact",
+     "id": "fr:traite:noun",
+     "level": "B2",
+     "alternatives": []
     },
     {
      "text": "ambassade",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:ambassade:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
      "text": "protocole",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:protocole:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
      "text": "sanction",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:sanction:noun",
+     "level": "B2",
      "alternatives": []
     }
    ]
@@ -473,36 +467,30 @@
    "items": [
     {
      "text": "directive",
-     "status": "related",
-     "id": null,
-     "level": null,
-     "alternatives": [
-      {
-       "id": "fr:direct:adjective",
-       "word": "direct",
-       "level": "A2"
-      }
-     ]
+     "status": "exact",
+     "id": "fr:directive:noun",
+     "level": "B2",
+     "alternatives": []
     },
     {
      "text": "commission",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:commission:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
      "text": "règlementation",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:reglementation:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
      "text": "harmonisation",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:harmonisation:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
@@ -528,16 +516,10 @@
     },
     {
      "text": "traité",
-     "status": "related",
-     "id": null,
-     "level": null,
-     "alternatives": [
-      {
-       "id": "fr:traiter:verb",
-       "word": "traiter",
-       "level": "A2"
-      }
-     ]
+     "status": "exact",
+     "id": "fr:traite:noun",
+     "level": "B2",
+     "alternatives": []
     }
    ]
   },
@@ -553,16 +535,16 @@
     },
     {
      "text": "armistice",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:armistice:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
      "text": "cessez-le-feu",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:cessez-le-feu:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
@@ -581,23 +563,23 @@
     },
     {
      "text": "belligérant",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:belligerant:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
      "text": "négociateur",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:negociateur:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
      "text": "ingérence",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:ingerence:noun",
+     "level": "B2",
      "alternatives": []
     }
    ]
@@ -614,9 +596,9 @@
     },
     {
      "text": "Jurisprudence",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:jurisprudence:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
@@ -628,16 +610,16 @@
     },
     {
      "text": "Asile",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:asile:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
      "text": "Extradition",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:extradition:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
@@ -656,9 +638,9 @@
     },
     {
      "text": "Recours",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:recours:noun",
+     "level": "B2",
      "alternatives": []
     }
    ]
@@ -994,9 +976,9 @@
     },
     {
      "text": "registre",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:registre:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
@@ -1144,9 +1126,9 @@
     },
     {
      "text": "souveraineté",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:souverainete:noun",
+     "level": "B2",
      "alternatives": []
     }
    ]
@@ -1198,9 +1180,9 @@
     },
     {
      "text": "transparence",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:transparence:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
@@ -1617,9 +1599,9 @@
     },
     {
      "text": "mobilité",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:mobilite:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
@@ -2625,9 +2607,9 @@
     },
     {
      "text": "traduction",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:traduction:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
@@ -2956,9 +2938,9 @@
     },
     {
      "text": "échantillon",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:echantillon:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
@@ -2998,9 +2980,9 @@
     },
     {
      "text": "interprétation",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:interpretation:noun",
+     "level": "B2",
      "alternatives": []
     }
    ]
@@ -3085,9 +3067,9 @@
     },
     {
      "text": "transparence",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:transparence:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
@@ -3106,9 +3088,9 @@
     },
     {
      "text": "sanction",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:sanction:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
@@ -3174,9 +3156,9 @@
     },
     {
      "text": "modèle",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:modele:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
@@ -3227,9 +3209,9 @@
     },
     {
      "text": "transparence",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:transparence:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
@@ -3363,9 +3345,9 @@
     },
     {
      "text": "surveillance",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:surveillance:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
@@ -3613,9 +3595,9 @@
     },
     {
      "text": "interprétation",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:interpretation:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
@@ -3789,9 +3771,9 @@
     },
     {
      "text": "synthèse",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:synthese:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
@@ -3803,9 +3785,9 @@
     },
     {
      "text": "conclusion",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:conclusion:noun",
+     "level": "B2",
      "alternatives": []
     }
    ]
@@ -3864,9 +3846,9 @@
     },
     {
      "text": "synthèse",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:synthese:noun",
+     "level": "B2",
      "alternatives": []
     }
    ]
@@ -3978,9 +3960,9 @@
     },
     {
      "text": "registre",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:registre:noun",
+     "level": "B2",
      "alternatives": []
     },
     {

@@ -5,8 +5,8 @@ French, Italian, Greek and Russian. The matcher in `build-vocab-id-map.py` repor
 item against the COSYdata dictionary; this splits the unresolved ones into the three things they are,
 because only one of them is dictionary backlog.
 
-10672 of 16452 items resolve (65 %). Of the rest, 122 are inflected forms of
-headwords that exist, 184 are metalanguage, and 5466 are content
+10857 of 16452 items resolve (66 %). Of the rest, 122 are inflected forms of
+headwords that exist, 184 are metalanguage, and 5281 are content
 words nobody has written.
 
 | course | items | resolved | linkable | resolved of linkable | inflected | metalanguage | content |
@@ -17,23 +17,23 @@ words nobody has written.
 | general-en-b2 | 1593 | 82 % | 1580 | 84 % | 18 | 13 | 237 |
 | general-en-c1 | 833 | 76 % | 824 | 78 % | 8 | 9 | 170 |
 | general-en-c2 | 463 | 63 % | 463 | 65 % | 12 | 0 | 152 |
-| general-fr-a1 | 1135 | 77 % | 1128 | 79 % | 2 | 7 | 230 |
-| general-fr-a2 | 520 | 45 % | 512 | 50 % | 0 | 8 | 256 |
-| general-fr-b1 | 520 | 50 % | 517 | 52 % | 5 | 3 | 241 |
-| general-fr-b2 | 520 | 21 % | 519 | 23 % | 1 | 1 | 397 |
-| general-fr-c1 | 520 | 26 % | 518 | 27 % | 5 | 2 | 373 |
-| general-fr-c2 | 463 | 16 % | 457 | 19 % | 3 | 6 | 367 |
+| general-fr-a1 | 1135 | 77 % | 1128 | 80 % | 2 | 7 | 227 |
+| general-fr-a2 | 520 | 46 % | 512 | 51 % | 0 | 8 | 251 |
+| general-fr-b1 | 520 | 52 % | 517 | 55 % | 5 | 3 | 230 |
+| general-fr-b2 | 520 | 24 % | 519 | 26 % | 1 | 1 | 382 |
+| general-fr-c1 | 520 | 31 % | 518 | 32 % | 5 | 2 | 347 |
+| general-fr-c2 | 463 | 21 % | 457 | 24 % | 3 | 6 | 346 |
 | general-it-a1 | 520 | 78 % | 519 | 78 % | 7 | 1 | 105 |
 | general-it-a2 | 520 | 69 % | 516 | 69 % | 4 | 4 | 155 |
 | general-it-b1 | 520 | 68 % | 520 | 68 % | 6 | 0 | 160 |
 | general-el-a1 | 520 | 77 % | 437 | 91 % | 2 | 83 | 37 |
 | general-el-a2 | 520 | 46 % | 507 | 47 % | 0 | 13 | 270 |
-| general-ru-a1 | 868 | 83 % | 866 | 83 % | 6 | 2 | 137 |
-| general-ru-a2 | 518 | 66 % | 508 | 68 % | 3 | 10 | 155 |
-| general-ru-b1 | 518 | 30 % | 513 | 31 % | 2 | 5 | 353 |
-| general-ru-b2 | 518 | 11 % | 517 | 11 % | 0 | 1 | 461 |
-| general-ru-c1 | 520 | 19 % | 518 | 19 % | 0 | 2 | 418 |
-| general-ru-c2 | 516 | 14 % | 513 | 14 % | 1 | 3 | 439 |
+| general-ru-a1 | 868 | 83 % | 866 | 84 % | 6 | 2 | 136 |
+| general-ru-a2 | 518 | 68 % | 508 | 69 % | 3 | 10 | 148 |
+| general-ru-b1 | 518 | 34 % | 513 | 35 % | 2 | 5 | 333 |
+| general-ru-b2 | 518 | 14 % | 517 | 15 % | 0 | 1 | 442 |
+| general-ru-c1 | 520 | 24 % | 518 | 24 % | 0 | 2 | 394 |
+| general-ru-c2 | 516 | 21 % | 513 | 21 % | 1 | 3 | 406 |
 
 ## The dictionary is the gap, not the matcher
 
@@ -42,8 +42,8 @@ COSYdata entry counts in the checkout this ran against:
 | language | entries | levels |
 |---|---|---|
 | en | 13605 | A0 476, A1 1264, A2 3171, B1 3102, B2 2515, C1 1914, C2 1163 |
-| fr | 3994 | A0 1061, A1 611, A2 984, B1 539, B2 307, C1 191, C2 301 |
-| ru | 3430 | A0 212, A1 666, A2 1445, B1 346, B2 281, C1 190, C2 290 |
+| fr | 4007 | A0 1061, A1 611, A2 984, B1 539, B2 320, C1 191, C2 301 |
+| ru | 3449 | A0 212, A1 666, A2 1445, B1 346, B2 300, C1 190, C2 290 |
 | it | 3926 | A0 275, A1 1003, A2 977, B1 959, B2 230, C1 186, C2 296 |
 | el | 1838 | A0 154, A1 969, A2 321, B1 137, B2 89, C1 27, C2 141 |
 
@@ -51,11 +51,11 @@ The five courses with the largest backlog:
 
 | course | content |
 |---|---|
-| general-ru-b2 | 461 |
-| general-ru-c2 | 439 |
-| general-ru-c1 | 418 |
-| general-fr-b2 | 397 |
-| general-fr-c1 | 373 |
+| general-ru-b2 | 442 |
+| general-ru-c2 | 406 |
+| general-ru-c1 | 394 |
+| general-fr-b2 | 382 |
+| general-fr-c1 | 347 |
 
 The shape is the same in every language: the shelves built first are covered and the shelves built
 last are not. English A1 sits at 97 % because its dictionary was written against that curriculum;
@@ -148,7 +148,7 @@ not a matcher gap and not a link gap; it is missing lemmas and missing declared 
 
 - **inflected**: jugement → juge; jugement → juge; vote → voter; armement → armée; jugement → juge
 - **metalanguage**: accent; genre
-- **content**: échantillon; enquête; analyse; validité; reproductibilité; indicateur
+- **content**: enquête; analyse; validité; reproductibilité; indicateur; corrélation
 
 ## general-fr-c2
 
