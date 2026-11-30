@@ -8,39 +8,32 @@ leaves a grammar slide empty. `page missing` means a deck cites a topic the manu
 
 | language | cited pages | full | rule-only | examples-only | unreadable | page missing |
 |---|---|---|---|---|---|---|
-| de | 22 | 5 | 13 | 3 | 1 | 0 |
+| de | 22 | 8 | 13 | 1 | 0 | 0 |
 | el | 101 | 101 | 0 | 0 | 0 | 0 |
 | en | 218 | 211 | 0 | 6 | 1 | 0 |
-| es | 21 | 8 | 9 | 3 | 1 | 0 |
+| es | 21 | 12 | 9 | 0 | 0 | 0 |
 | fr | 1028 | 1021 | 1 | 6 | 0 | 0 |
 | it | 104 | 98 | 0 | 6 | 0 | 0 |
-| pt | 20 | 6 | 11 | 3 | 0 | 0 |
+| pt | 20 | 9 | 11 | 0 | 0 | 0 |
 | ru | 229 | 219 | 1 | 9 | 0 | 0 |
-| **all** | **1743** | **1669** | **35** | **36** | **3** | **0** |
+| **all** | **1743** | **1679** | **35** | **28** | **1** | **0** |
 
 `unreadable` is the actionable list: each of those pages is cited by at least one deck and the
 builder copies nothing from it, so the deck teaches the lesson without the manual behind it.
 
-## unreadable (3 pages)
+## unreadable (1 pages)
+
+- `en/confusing-grammar-guide` - exam-en-b1 / B1 Exam Final Review: Timing Tactics, Pitfalls & Score Optimization, exam-en-b1 / B1 Listening: Full Audio Strategy Review & Timed Drill, exam-en-b1 / B1 Mock Exam: Full Speaking Pair Test Simulation, exam-en-b1 / B1 Mock Exam: Listening Paper Simulation and 37 more
+
+## examples-only (28 pages)
 
 - `de/bestimmter-unbestimmter-artikel` - general-de-a1 / Im Supermarkt
-- `en/confusing-grammar-guide` - exam-en-b1 / B1 Exam Final Review: Timing Tactics, Pitfalls & Score Optimization, exam-en-b1 / B1 Listening: Full Audio Strategy Review & Timed Drill, exam-en-b1 / B1 Mock Exam: Full Speaking Pair Test Simulation, exam-en-b1 / B1 Mock Exam: Listening Paper Simulation and 37 more
-- `es/es-presente-reg` - general-es-a1 / Cambios y devoluciones, general-es-a1 / El deporte, general-es-a1 / En el médico, general-es-a1 / En el restaurante and 8 more
-
-## examples-only (36 pages)
-
-- `de/de-artikel` - general-de-a1 / Freunde und Bekannte
-- `de/de-sein` - general-de-a1 / Aussehen und Charakter, general-de-a1 / Hallo & Willkommen
-- `de/de-verben` - general-de-a1 / Wie heißt du?
 - `en/conjunctions` - exam-en-b1 / B1 Listening: Extended Talk & Interview Comprehension, exam-en-b1 / B1 Speaking: Discussion & Justifying Ideas, general-en-a1 / 19.1 Comparing People & Physical Objects, general-en-a1 / 19.2 Comparing Places & Cities and 7 more
 - `en/could-couldnt` - general-en-a1 / 20.5 Polite Requests & Permission, general-en-a1 / 6.4 Paying & Payment Methods
 - `en/part-1-building-blocks` - general-en-a1 / Alphabet & Spelling, travelling-en-a1 / Ordering Meals & Dietary Preferences
 - `en/preposition-confusions` - exam-en-b1 / B1 Photo Description & Long Turn Task
 - `en/pronouns` - general-en-a0 / First Contact, general-en-a0 / Hello, friend!, general-en-a0 / People and Likes, general-en-a0 / Perfect hobby and 9 more
 - `en/simple-vs-continuous` - general-en-a1 / Not Only Sunbathing, general-en-a1 / Work or Travel
-- `es/es-articulos` - general-es-a1 / En el supermercado, general-es-a1 / La farmacia, general-es-a1 / Las profesiones, general-es-a1 / Los alimentos and 1 more
-- `es/es-pronombres` - general-es-a1 / Deseos y sueños, general-es-a1 / El desayuno, general-es-a1 / Música y cine, general-es-a1 / Pasatiempos
-- `es/es-ser` - general-es-a1 / El aspecto y el carácter, general-es-a1 / Hola & Bienvenidos
 - `fr/adverbes-maniere` - general-fr-a1 / Niveau de langue & Progrès
 - `fr/negation` - general-fr-a1 / Langues que je parle
 - `fr/prepositions-temps` - general-fr-a1 / Fêtes & Traditions nationales, general-fr-a1 / Horaires de travail & Communication, general-fr-a1 / Les quatre saisons & Activités, general-fr-a1 / Moments de la journée & Prépositions
@@ -53,9 +46,6 @@ builder copies nothing from it, so the deck teaches the lesson without the manua
 - `it/gerundio-e-participio` - general-it-b1 / Gerundio e participio
 - `it/periodo-ipotetico-3` - general-it-b1 / Il periodo ipotetico del terzo tipo, general-it-b1 / Ripasso dell'ipotesi
 - `it/pronomi-relativi-cui-chi` - general-it-a2 / I pronomi relativi, general-it-b1 / I pronomi relativi
-- `pt/pt-artigos` - general-pt-a1 / As profissões, general-pt-a1 / Os alimentos
-- `pt/pt-ser-estar` - general-pt-a1 / O aspeto e o carácter, general-pt-a1 / Olá & Bem-vindos
-- `pt/pt-verbos` - general-pt-a1 / A farmácia, general-pt-a1 / Combinar com amigos, general-pt-a1 / Desejos e sonhos, general-pt-a1 / Música e cinema and 9 more
 - `ru/budushchee-vremya-nsv-sv` - general-ru-a2 / Будущее сложное (НСВ) и будущее простое (СВ), general-ru-a2 / Запись на курсы, general-ru-a2 / Прогноз погоды и планы на отпуск, general-ru-a2 / Совещания и планирование встреч and 2 more
 - `ru/glagoly-dvizheniya-bez-pristavok` - general-ru-a2 / Глаголы движения без приставок (идти/ходить, ехать/ездить)
 - `ru/kosvennaya-rech-i-mestoimeniya` - general-ru-a2 / Учёба за рубежом
