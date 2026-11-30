@@ -966,6 +966,21 @@ An earlier version of this audit matched on stems and called *tema* a form of *t
 *μολύβι*. It now strips a known ending, tries the lemma endings, and accepts only an exact dictionary headword.
 
 ## Communicative functions
+`npm run audit:unmatched` -> `docs/UNMATCHED_CAN_DOS.md` splits the decks that match no function by
+*why*: registry gap 704, exam task 58, activity 11, form-first 85. The split changed the diagnosis. The
+top leading verbs were `parlare` 26, `dire` 24, `say` 21, `описывать` 19, `rediger` 16 - legitimate
+functions whose verbs the keyword lists did not carry - so **22 keywords moved 161 can-dos from
+unmatched to matched** (1 930 -> 2 091, 71%) without touching a single lesson. Two of them were
+stemming bugs, not gaps: `описа` matched `описать` but not the imperfective `описывать`, and `present`
+was missing from f37 because f36 owns `present data`.
+
+The same run found what keywords cannot fix: the 54 families have **no productive-writing function**
+(writing a text: 51 can-dos, all of them exam and professional lessons stating exactly that), and no
+family for pronunciation (7), numbers (7), spelling (3) or word building (1). Reading the unmatched
+list by leading verb hid the writing hole across six verbs in five languages; the report now names the
+holes separately, because the fix is a family, not a keyword. That is a taxonomy decision above this
+repository's audits.
+
 `npm run audit:functions` -> `docs/COMMUNICATION_FUNCTIONS.md` asks the other half of the can-do question:
 `audit:cando` says whether a can-do names a grammar form, this says which function it performs and whether a
 band's functions are covered. The registry is `scripts/data/communication-functions.json` - 54 functions, 10 per
@@ -1030,8 +1045,8 @@ source of truth for what the learner was told.
 
 Writing those rewrites exposed a registry weakness worth remembering: the function stems were too narrow to
 recognise the very phrasings a good can-do uses, so `check in`, `rules`, `suggest`, `how often`, `whose`,
-`introduce`, `luggage` and `whether I like` were added. Matched decks went 1 788 to 1 930, which is the honest
-size of that gap - if a keyword set is written only against existing text it will always look complete.
+`introduce`, `luggage` and `whether I like` were added. Matched decks went 1 788 to 2 091 (71%), most of the last
+step from keywords rather than rewrites - if a keyword set is written only against existing text it will always look complete.
 
 ## Target programme scoreboard
 

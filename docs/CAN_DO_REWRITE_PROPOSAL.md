@@ -14,7 +14,7 @@ applies a reviewed mapping to all of them at once:
 Write the replacement from the lesson's own vocabulary and grammar, not from the topic name: the
 point is that the lesson's material enables the function the can-do names.
 
-**12 can-dos over 3 published courses, and 14 over courses the manifest does not carry.**
+**12 can-dos over 3 published courses, and 13 over courses the manifest does not carry.**
 
 ## Published courses (12 can-dos)
 
@@ -39,9 +39,9 @@ point is that the lesson's material enables the function the can-do names.
 
 - **Loisirs, sports & Activités de temps libre** (A1): Je peux parler de ce que j'aime faire, du sport que je pratique et du temps libre qu'il me reste
 
-## Not in the manifest courses (14 can-dos)
+## Not in the manifest courses (13 can-dos)
 
-### curriculum-english-a2 (8)
+### curriculum-english-a2 (7)
 
 - **Sport or not?** (A2): I can talk about sports I have tried and sports I have never tried.
 - **The 21-day challenge** (A2): I can make a 21-day plan and talk about future actions and conditions.
@@ -50,7 +50,6 @@ point is that the lesson's material enables the function the can-do names.
 - **Working abroad** (A2): I can talk about plans to work abroad and what I will do before and after.
 - **New goals of a new person** (A2): I can set personal goals and talk about plans and future conditions.
 - **Life crisis: Is that a thing?** (A2): I can talk about life crises and how people's lives have changed.
-- **Global warming** (A2): I can talk about climate change and explain causes, results and conditions.
 
 ### curriculum-english-a0-a1 (3)
 
