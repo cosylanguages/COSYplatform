@@ -1066,6 +1066,14 @@ infrastructure, not content: the job never reaches the migrations. Pinning a con
 
 ## Vocabulary manual projection
 
+The hand-written `topics/` layer was measured as 4 rows until the family pattern learned the house markup: those pages
+mark the headword `<strong class="word">…</strong>`, and `FAMILIES` knew only `span.vocab-word`, `div.v-word` and
+`div.word`, so 413 of 414 pages read as empty. With the pattern widened the layer is 7 171 rows over 361 pages and
+`--write` stamped 4 321 ids in one run (fr 237 -> 2 619 linked, ru 88 -> 2 027): 6 593 of 7 171 rows carry
+`data-vocab-id`, and the 615 that do not are words COSYdata lacks - the same gap `VOCAB_LINKS` counts from the other
+side. `tests/vocab-manual-links.test.js` now has a fixture in the house markup, because a report that says "the link
+does not exist" is the one thing an audit must not get wrong in the quiet direction.
+
 `scripts/build-vocab-manual.py --lang <l> --level <v> --write` writes `manuals/<l>/vocabulary/<v>/generated/`: one page
 per theme, one flashcard per dictionary entry, each carrying `data-vocab-id`. Twenty-three sets are projected - every
 level the dictionary can fill: en a1-c2, fr a1-c2, ru a1-c2, it a1-b1, el a1-a2 - 549 files (526 word pages plus 23
