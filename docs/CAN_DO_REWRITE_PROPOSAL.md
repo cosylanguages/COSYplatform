@@ -14,7 +14,7 @@ applies a reviewed mapping to all of them at once:
 Write the replacement from the lesson's own vocabulary and grammar, not from the topic name: the
 point is that the lesson's material enables the function the can-do names.
 
-**69 can-dos over 17 courses.**
+**55 can-dos over 15 courses.**
 
 ## curriculum-english-a2 (8)
 
@@ -26,17 +26,6 @@ point is that the lesson's material enables the function the can-do names.
 - **New goals of a new person** (A2): I can set personal goals and talk about plans and future conditions.
 - **Life crisis: Is that a thing?** (A2): I can talk about life crises and how people's lives have changed.
 - **Global warming** (A2): I can talk about climate change and explain causes, results and conditions.
-
-## general-fr-b1 (8)
-
-- **Le changement climatique et les enjeux mondiaux** (B1): Je peux exprimer l'urgence climatique et parler de quantités avec le pronom en.
-- **Multiculturalisme et diversité culturelle** (B1): Je peux parler de diversité culturelle avec ce dont et ce à quoi.
-- **Pouvoir d'achat, inflation et budget familial** (B1): Je peux parler du pouvoir d'achat avec des comparatifs de proportion et des pourcentages.
-- **Économie collaborative et seconde main** (B1): Je peux parler de seconde main avec les pronoms relatifs combinés.
-- **Monnaies virtuelles et paiements électroniques** (B1): Je peux parler des paiements électroniques et exprimer prudence et risque.
-- **Progrès médicaux et génétique** (B1): Je peux parler des progrès médicaux et de la nécessité de les encadrer.
-- **Impôts et services publics** (B1): Je peux parler des impôts et des services publics avec des proportions.
-- **La diversité de la Francophonie dans le monde** (B1): Je peux parler de la francophonie et de la variété des usages.
 
 ## general-ru-a1 (8)
 
@@ -67,15 +56,6 @@ point is that the lesson's material enables the function the can-do names.
 - **Ο μέλλοντας με θα** (A1): Μιλάω για το μέλλον.
 - **Η ελληνική στον κόσμο 1** (A1): Μιλάω για την ελληνική γλώσσα στον κόσμο.
 - **Η ελληνική στον κόσμο 2** (A1): Μιλάω για την ελληνική έξω από την Ελλάδα.
-
-## general-fr-a2 (6)
-
-- **Le futur simple** (A2): Je peux parler de l’avenir avec le futur simple, y compris pour les verbes irréguliers.
-- **Projets professionnels et perspectives d'études** (A2): Je peux parler de projets d’études et de travail avec les verbes de projet et les buts.
-- **Bien-être mental et gestion du stress** (A2): Je peux parler du stress et du bien-être avec les verbes de cause et les adverbes d’intensité.
-- **Gestion du budget et moyens de paiement** (A2): Je peux parler de mon budget et choisir un moyen de paiement.
-- **Réseaux sociaux, vie numérique et protection des données** (A2): Je peux parler des réseaux sociaux et donner des consignes de sécurité.
-- **Voisinage et vie de quartier** (A2): Je peux parler de mon quartier et de mes voisins avec en et y.
 
 ## general-el-a2 (5)
 

@@ -10,24 +10,46 @@ the grammar in a thread inside a themed unit.
 themed unit should look like. The classifier is a triage aid, not a verdict: every flagged
 deck is sampled below so the call can be checked by eye.
 
-Decks read: 1606.
-form-first: 53 | task-with-grammar: 60 | task: 1429 | empty: 64
+Decks read: 3157.
+form-first: 113 | task-with-grammar: 68 | task: 2912 | empty: 64
 
 | course | decks | task | task+grammar | form-first | form share |
 |---|---|---|---|---|---|
 | general-english-b1 | 120 | 91 | 3 | 26 | 22% |
+| general-english-a2-curriculum | 141 | 111 | 5 | 25 | 18% |
 | general-greek-a1 | 65 | 49 | 0 | 16 | 25% |
 | general-greek-a2 | 65 | 53 | 1 | 11 | 17% |
+| general-english-c1 | 94 | 83 | 2 | 9 | 10% |
+| general-english-c2 | 65 | 60 | 1 | 4 | 6% |
+| general-russian-a2 | 65 | 62 | 0 | 3 | 5% |
+| exam-english-b1 | 25 | 23 | 0 | 2 | 8% |
+| exam-english-b2 | 25 | 22 | 1 | 2 | 8% |
+| general-english-b2 | 160 | 151 | 7 | 2 | 1% |
+| general-russian-a1 | 142 | 140 | 0 | 2 | 1% |
+| exam-english-c2 | 25 | 24 | 0 | 1 | 4% |
+| general-english-a1 | 181 | 180 | 0 | 1 | 1% |
+| general-russian-b1 | 65 | 64 | 0 | 1 | 2% |
+| general-russian-c1 | 65 | 64 | 0 | 1 | 2% |
+| professional-english-b2 | 32 | 31 | 0 | 1 | 3% |
+| professional-english-c2 | 24 | 23 | 0 | 1 | 4% |
+| professional-french-b2 | 24 | 23 | 0 | 1 | 4% |
+| professional-french-c2 | 24 | 23 | 0 | 1 | 4% |
+| spoken-french-a1 | 30 | 29 | 0 | 1 | 3% |
+| spoken-french-b1 | 30 | 29 | 0 | 1 | 3% |
+| spoken-french-c1 | 30 | 29 | 0 | 1 | 3% |
 | english-b2 | 1 | 0 | 0 | 0 | 0% |
 | english-c1 | 1 | 0 | 0 | 0 | 0% |
+| exam-english-c1 | 25 | 25 | 0 | 0 | 0% |
+| exam-french-b1 | 25 | 25 | 0 | 0 | 0% |
+| exam-french-b2 | 25 | 25 | 0 | 0 | 0% |
+| exam-french-c1 | 25 | 25 | 0 | 0 | 0% |
+| exam-french-c2 | 25 | 25 | 0 | 0 | 0% |
 | general-english-a0-a1-inspired | 8 | 7 | 1 | 0 | 0% |
 | general-english-a0 | 32 | 32 | 0 | 0 | 0% |
-| general-english-a1 | 181 | 181 | 0 | 0 | 0% |
 | general-english-a2 | 93 | 89 | 4 | 0 | 0% |
-| general-english-b2 | 121 | 114 | 7 | 0 | 0% |
 | general-french-a1 | 142 | 140 | 2 | 0 | 0% |
 | general-french-a2 | 65 | 57 | 8 | 0 | 0% |
-| general-french-b1 | 65 | 50 | 15 | 0 | 0% |
+| general-french-b1 | 65 | 51 | 14 | 0 | 0% |
 | general-french-b2 | 65 | 65 | 0 | 0 | 0% |
 | general-french-c1 | 65 | 65 | 0 | 0 | 0% |
 | general-french-c2 | 65 | 61 | 4 | 0 | 0% |
@@ -36,9 +58,29 @@ form-first: 53 | task-with-grammar: 60 | task: 1429 | empty: 64
 | general-italian-a2 | 65 | 61 | 4 | 0 | 0% |
 | general-italian-b1 | 65 | 57 | 8 | 0 | 0% |
 | general-portuguese-a1 | 65 | 65 | 0 | 0 | 0% |
+| general-russian-b2 | 65 | 65 | 0 | 0 | 0% |
+| general-russian-c2 | 65 | 65 | 0 | 0 | 0% |
 | general-spanish-a1 | 65 | 64 | 1 | 0 | 0% |
 | introductory | 1 | 0 | 0 | 0 | 0% |
+| professional-english-b1 | 32 | 32 | 0 | 0 | 0% |
+| professional-english-c1 | 24 | 24 | 0 | 0 | 0% |
+| professional-french-b1 | 24 | 24 | 0 | 0 | 0% |
+| professional-french-c1 | 24 | 24 | 0 | 0 | 0% |
+| relocation-english-a2 | 2 | 2 | 0 | 0 | 0% |
+| relocation-english-b1 | 2 | 2 | 0 | 0 | 0% |
+| relocation-english-b2 | 2 | 2 | 0 | 0 | 0% |
+| relocation-english-c1 | 1 | 1 | 0 | 0 | 0% |
 | science-en | 61 | 0 | 0 | 0 | 0% |
+| spoken-english-c2 | 30 | 30 | 0 | 0 | 0% |
+| spoken-french-a2 | 30 | 30 | 0 | 0 | 0% |
+| spoken-french-b2 | 30 | 30 | 0 | 0 | 0% |
+| spoken-french-c2 | 30 | 30 | 0 | 0 | 0% |
+| travelling-english-a1 | 20 | 20 | 0 | 0 | 0% |
+| travelling-english-a2 | 20 | 20 | 0 | 0 | 0% |
+| travelling-english-b1 | 20 | 20 | 0 | 0 | 0% |
+| travelling-french-a1 | 20 | 20 | 0 | 0 | 0% |
+| travelling-french-a2 | 20 | 20 | 0 | 0 | 0% |
+| travelling-french-b1 | 20 | 20 | 0 | 0 | 0% |
 
 ## Samples of flagged can-dos
 
@@ -51,6 +93,16 @@ form-first: 53 | task-with-grammar: 60 | task: 1429 | empty: 64
 - `en-b1-as-or-like.json` - I can use as and like correctly.
 - `en-b1-both-either-neither-all-every.json` - I can use quantifiers for groups.
 - `en-b1-clipping-b1.json` - I can recognise clipped words.
+
+### general-english-a2-curriculum (25 flagged)
+- `en-a2c-adverbs-and-adjectives.json` - I can use adjectives and adverbs correctly.
+- `en-a2c-articles-a2.json` - I can choose articles correctly.
+- `en-a2c-articles-geographical-names.json` - I can use articles with countries, rivers, mountains and lakes.
+- `en-a2c-bring-take.json` - I can choose between bring and take.
+- `en-a2c-common-binomial-expressions.json` - I can use common binomial expressions.
+- `en-a2c-except-besides.json` - I can use except and besides correctly.
+- `en-a2c-go-come.json` - I can choose between go and come.
+- `en-a2c-homophones-in-english.json` - I can recognise and spell common homophones.
 
 ### general-greek-a1 (16 flagged)
 - `el-a1-anomala-rimata-1.json` - Χρησιμοποιώ τα πιο συχνά ανώμαλα ρήματα.
@@ -71,3 +123,73 @@ form-first: 53 | task-with-grammar: 60 | task: 1429 | empty: 64
 - `el-a2-i-prostaktiki.json` - Δίνω οδηγίες με την προστακτική.
 - `el-a2-i-ypotaktiki-me-na.json` - Χρησιμοποιώ την υποτακτική μετά από ρήματα.
 - `el-a2-klitika-me-prostaktiki.json` - Συνδυάζω προστακτική και κλιτικό σωστά.
+
+### general-english-c1 (9 flagged)
+- `en-c1-aesthetics-fine-arts-and-cultural-criticism.json` - Can formulate high-level artistic reviews and articulate complex aesthetic critiques in formal registers
+- `en-c1-english-punctuation-dashes-semicolons.json` - I can choose between dashes, semicolons and commas.
+- `en-c1-gerundial-constructions.json` - I can use gerunds in formal sentences.
+- `en-c1-infinitive-complexes.json` - I can use complex infinitive forms.
+- `en-c1-inversion.json` - I can use inversion for emphasis.
+- `en-c1-participle-clauses.json` - I can combine sentences with participle clauses.
+- `en-c1-passive-transitive-intransitive.json` - I can use the passive with the right verbs.
+- `en-c1-power-and-institutions-advanced-grammar.json` - Can construct formal legal and institutional statements using distancing passives and the mandative subjunctive
+
+### general-english-c2 (4 flagged)
+- `en-c2-latin-and-greek-borrowings.json` - use learned tags appropriately
+- `en-c2-rhetorical-inversion-and-stylistic-sentence-cadence.json` - Can craft highly stylized literary prose utilizing chiasmus, parallelism, and rhetorical inversion
+- `en-c2-synonymy-and-lexical-choice.json` - choose the mot juste
+- `en-c2-writing-a-scientific-article.json` - write a scientific article
+
+### general-russian-a2 (3 flagged)
+- `ru-a2-glagoly-dvizheniya-bez-pristavok-idti-khodit-ekhat-ezdit.json` - Может правильно выбирать глаголы движения при описании перемещений в городе
+- `ru-a2-kompleksnoe-povtorenie-glagolnoi-sistemy-vidy-i-glagoly-dvizheniya.json` - Может уверенно выбирать вид глагола и нужный глагол движения
+- `ru-a2-pristavochnye-glagoly-dvizheniya-pri-u-v-vy.json` - Может понимать расписание транспорта и употреблять основные приставочные глаголы движения
+
+### exam-english-b1 (2 flagged)
+- `en-exam-b1-b1-exam-final-review-timing-tactics-pitfalls-and-score-optimization.json` - Can apply personalized test-taking strategies and avoid common pitfalls to maximize B1 exam score.
+- `en-exam-b1-b1-reading-multiple-choice-text-analysis-and-gist.json` - Can read a 400-word article to answer multiple-choice questions on main ideas and writer opinion.
+
+### exam-english-b2 (2 flagged)
+- `en-exam-b2-b2-exam-mastery-exam-day-strategy-stress-and-time-management.json` - Can formulate a personalized exam day strategy to reach target B2 certificate grades.
+- `en-exam-b2-b2-reading-gapped-text-and-structural-cohesion.json` - Can insert missing sentences into an article based on structural and cohesive clues.
+
+### general-english-b2 (2 flagged)
+- `en-b2-a-contract-you-cannot-read.json` - I can find the clause that matters in a contract I did not write.
+- `en-b2-the-scam-that-reads-like-a-friend.json` - I can recognise a message that is written to rush me.
+
+### general-russian-a1 (2 flagged)
+- `ru-a1-4-2-kalendar-dni-mesyatsy-i-daty.json` - Может называть дни недели, месяцы, времена года и даты
+- `ru-a1-7-3-opisanie-odezhdy-tsvet-razmer-i-stil.json` - Может описывать одежду, используя прилагательные цвета, размера и стиля.
+
+### exam-english-c2 (1 flagged)
+- `en-exam-c2-c2-writing-critical-article-and-stylistic-polish.json` - Can produce publication-ready articles for high-brow publications with stylistic flair.
+
+### general-english-a1 (1 flagged)
+- `ge-a1-communication-channels-messages.json` - I can choose how to contact someone and send a short message
+
+### general-russian-b1 (1 flagged)
+- `ru-b1-sistematizatsiya-prichastii-deeprichastii-i-slozhnykh-predlozhenii.json` - Может безошибочно применять причастия, деепричастия и сложные синтаксические конструкции
+
+### general-russian-c1 (1 flagged)
+- `ru-c1-grammatika-passiv-i-soslagatelnoe.json` - Может уверенно использовать пассив и сослагательное
+
+### professional-english-b2 (1 flagged)
+- `en-professional-b2-persuasive-framing-and-value-proposition-architecture.json` - Can use persuasive framing techniques to articulate competitive business or research advantages.
+
+### professional-english-c2 (1 flagged)
+- `en-professional-c2-authoring-bestselling-business-books-and-thought-leadership.json` - Can author influential thought-leadership books, monographs, and industry-defining articles.
+
+### professional-french-b2 (1 flagged)
+- `fr-professional-b2-techniques-de-persuasion-et-cadrage-de-la-valeur.json` - Peut employer des leviers de persuasion pour valoriser son offre, son projet ou sa recherche.
+
+### professional-french-c2 (1 flagged)
+- `fr-professional-c2-rediger-des-ouvrages-de-reference-et-essais-d-economie.json` - Peut publier des livres de pensée stratégique et des articles de référence internationale.
+
+### spoken-french-a1 (1 flagged)
+- `fr-spoken-a1-politesse-au-quotidien-formules-sociales.json` - Peut employer les formules de politesse courantes naturellement dans la vie quotidienne.
+
+### spoken-french-b1 (1 flagged)
+- `fr-spoken-b1-speculer-sur-des-hypotheses-conditionnel-present.json` - Peut spéculer librement sur des situations imaginaires ou fictives avec le conditionnel.
+
+### spoken-french-c1 (1 flagged)
+- `fr-spoken-c1-anticipation-syntaxique-effets-de-style-oratoires.json` - Peut employer l'anticipation syntaxique pour donner une gravité oratoire à son discours.
