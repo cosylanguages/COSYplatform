@@ -296,10 +296,11 @@ French B2 deck -- and took no-links 74 -> 69 and slide-mismatch 75 -> 69.
 The 69 that remain are all known and none is a wiring defect: **61 `science-en`** decks carry no grammar link at
 all (they are reused by the discussion courses, which teach skills, not points), **5 `general-english-a2-curriculum`**
 lessons are the vocabulary-led ones with no grammar id by design, and **3** are legacy single-deck folders
-(`english-b2`, `english-c1`, `introductory`). One imprecision the repair exposed rather than caused: A2's lesson
-*Parler de ses études* declares `dont`/`où` but the A2 shelf has no `dont` page, so its two ids point at
-`pronoms-relatifs-simples` and `structures-de-comparaison` -- the nearest pages, not the exact ones. Writing a
-`dont` page would fix the lesson and every deck that cites it.
+(`english-b2`, `english-c1`, `introductory`). The imprecision the repair exposed is closed: A2's lesson *Parler de ses études* declares `dont`/`où`, the A2
+shelf had no `dont` page, and its first id pointed at `pronoms-relatifs-simples` instead. COSYmanuals now has
+`pronoms-relatifs-dont-complement-introduit-par-de` (six-row table including *dont vs où* and *à qui*, three
+error pairs, two CCQs, three-question exercise; registry 2138 points), the lesson's first id names it, and the
+deck was re-pointed in both places. `manual_page.parse` reads the page completely, so a rebuild from it is safe.
 
 Every one of the 65 French A2 decks told the learner `Niveau : A1 Français général` on slide 1. The unit name was
 right -- unit 9 of `curriculums/fr/general/A2.json` really is "Culture, loisirs et sorties" -- so the generator had
