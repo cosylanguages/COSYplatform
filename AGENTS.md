@@ -288,6 +288,16 @@ complete one-table topics: Russian `shkala-uverennosti` is 933 characters and fi
 detected structurally, by the meta refresh, and the class is called `short-page`: 66 decks point at pages
 under 1 200 characters, and that is a reading list, not a verdict.
 
+`data/manual-link-exceptions.json` holds the decks that cite no page on purpose, with a reason each, so
+`npm run audit:manual-links` reports them as `no-links-by-design` instead of `no-links`. Without it the 69
+no-links decks read as 69 broken decks; they are 61 science content decks (reused by the discussion
+courses, no grammar focus on slide 5 by design), five vocabulary-led decks of `general-english-a2-curriculum`
+(slide 5 is a Register and usage focus because the lesson carries no grammar id) and three legacy decks in
+retired folders. After that the run over 3 158 decks in 66 courses reads **0 no-links, 0 slide-mismatch,
+0 registry-miss, 0 url-missing, 0 redirect, 0 stub-page**, and the only defect left is `short-page` 34, all
+of it in the three reference languages (German 6, Portuguese 17, Spanish 11) - not one deck of the five
+shipped languages points at a short page.
+
 `scripts/fix-manual-links.py` repairs the disagreement additively: a link without a slide gets the
 `grammar-focus` element the generator would have written, a slide without a link gets the link resolved to the
 page that exists, and nothing is deleted. One run repaired 300 decks and took slide-mismatch from 572 to 75,

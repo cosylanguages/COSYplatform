@@ -72,6 +72,22 @@ def url_to_path(manuals, url):
     return os.path.join(manuals, m.group(1)) if m else None
 
 
+def load_exceptions():
+    """Decks that cite no page on purpose. Without them the 69 no-links decks are 61 science content
+    decks and five vocabulary-led decks, and the three legacy ones drown in that noise."""
+    path = os.path.join(ROOT, 'data', 'manual-link-exceptions.json')
+    if not os.path.exists(path):
+        return {}, {}
+    data = json.load(open(path, encoding='utf-8'))
+    return data.get('courses') or {}, data.get('decks') or {}
+
+
+def exception_for(course, deck, courses, decks):
+    if course in courses:
+        return courses[course]
+    return (decks.get(course) or {}).get(deck.get('id') or '')
+
+
 def deck_facts(deck, manuals, registry):
     raw = deck.get('links') or {}
     links = (raw.get('grammar') if isinstance(raw, dict) else raw) or []
@@ -127,6 +143,7 @@ def main():
     registry = load_registry(a.manuals)
     courses = a.course or [os.path.basename(p) for p in sorted(glob.glob(os.path.join(ROOT, 'lessons', '*')))
                            if os.path.isdir(p)]
+    course_exceptions, deck_exceptions = load_exceptions()
     rows, examples = [], collections.defaultdict(list)
     for course in courses:
         files = sorted(glob.glob(os.path.join(ROOT, 'lessons', course, '*.json')))
@@ -139,6 +156,11 @@ def main():
             if not isinstance(deck, dict):
                 continue
             facts = deck_facts(deck, a.manuals, registry)
+            reason = exception_for(course, deck, course_exceptions, deck_exceptions)
+            if reason:
+                # a reviewed deck keeps its other defects; only the two that follow from having no page go
+                facts['defects'] = [d for d in facts['defects'] if d[0] not in ('no-links', 'slide-mismatch')]
+                facts['defects'].append(('no-links-by-design', reason))
             clean += 1 if not facts['defects'] else 0
             for kind, detail in facts['defects']:
                 buckets[kind] += 1
@@ -159,8 +181,8 @@ def main():
                  f'`lessons/`. Every deck names the COSYmanuals pages it sends the learner to; this resolves each',
                  f'name to a file, reads the page, and compares it with the grammar the slides teach.', '',
                  '| defect | decks |', '|---|---|']
-        for kind in ('no-links', 'registry-miss', 'url-missing', 'url-wrong-topic', 'redirect-page', 'short-page',
-                     'stub-page', 'slide-mismatch'):
+        for kind in ('no-links', 'no-links-by-design', 'registry-miss', 'url-missing', 'url-wrong-topic',
+                     'redirect-page', 'short-page', 'stub-page', 'slide-mismatch'):
             lines.append(f'| {kind} | {totals[kind]} |')
         lines += ['', '## By course', '',
                   '| course | decks | clean | ' + ' | '.join(k for k in ('no-links', 'url-missing',
