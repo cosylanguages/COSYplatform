@@ -36,7 +36,9 @@ def fold(text: str) -> str:
     text = "".join(char for char in text if unicodedata.category(char) != "Mn")
     text = re.sub(r"^\s*\d+(?:\.\d+)*\.?\s+", "", text.lower())
     text = re.sub(r"^i can\b|^can\b", "", text)
-    return re.sub(r"[^a-z0-9 ]+", " ", text).strip()
+    # \w keeps Cyrillic and Greek, which have no decomposable accents to strip: a Latin-only class here
+    # folds every Russian can-do to "" and makes each one look already applied
+    return re.sub(r"[^\w ]+", " ", text).strip()
 
 
 def apply(spec: dict, write: bool, root: str = ROOT) -> int:

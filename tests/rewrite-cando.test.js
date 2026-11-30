@@ -69,6 +69,26 @@ test('a note and a deck that word the can-do differently still match', (t) => {
   fs.rmSync(base, { recursive: true, force: true });
 });
 
+test('Cyrillic can-dos are not mistaken for already applied', (t) => {
+  if (!hasPython) { t.skip('python3 is not available'); return; }
+  // the fold used to strip every non-Latin character, so both sides became "" and every Russian can-do
+  // looked already applied: 14 lessons silently skipped with exit code 0
+  const base = fixture('9.3 Рабочие часы', 'Может говорить о рабочих часах',
+    'Может говорить о рабочих часах, расписании и задачах.');
+  const specPath = path.join(base, 'spec.json');
+  const spec = JSON.parse(fs.readFileSync(specPath, 'utf8'));
+  spec.lessons[0].to = 'Я могу сказать, когда я работаю, и предупредить коллегу, что меня не будет';
+  fs.writeFileSync(specPath, JSON.stringify(spec), 'utf8');
+
+  const result = spawnSync('python3', [path.join(root, 'scripts/content/rewrite_cando.py'),
+    '--spec', specPath, '--root', base, '--write'], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /1 lessons rewritten/);
+  const deck = JSON.parse(fs.readFileSync(path.join(base, 'lessons/course/deck.json'), 'utf8'));
+  assert.equal(deck.canDo, spec.lessons[0].to);
+  fs.rmSync(base, { recursive: true, force: true });
+});
+
 test('a spec that does not match the curriculum is refused, and nothing is written', (t) => {
   if (!hasPython) { t.skip('python3 is not available'); return; }
   const base = fixture('2.1 Family', 'Can talk about family members', 'I can talk about family members.');
