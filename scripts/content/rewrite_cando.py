@@ -76,8 +76,8 @@ def apply(spec: dict, write: bool, root: str = ROOT) -> int:
         # same lesson differently ("1.5 Languages I Speak" against "Languages I Speak")
         candidates = [entry for entry in entries
                       if entry.get("title") and fold(entry["title"]) == fold(title)]
-        path, deck_text = None, ""
-        for entry in candidates or entries:
+        found_deck, agreeing, deck_text = None, None, ""
+        for entry in candidates:
             relative = entry.get("lessonFile")
             if not relative or not relative.endswith(".json"):
                 continue
@@ -91,11 +91,18 @@ def apply(spec: dict, write: bool, root: str = ROOT) -> int:
             except json.JSONDecodeError:
                 continue
             if fold(deck.get("canDo") or "") == fold(current):
-                path, deck_text = candidate, text
+                agreeing, deck_text = candidate, text
                 break
+            if found_deck is None:
+                found_deck, deck_text = candidate, text
+        path = agreeing or found_deck
         if not path:
-            problems.append("%s: no deck carries this can-do" % title)
+            problems.append("%s: no deck for that title" % title)
             continue
+        if not agreeing:
+            # the note and the deck already told the learner two different things; the rewrite is where
+            # they agree, so this is reported rather than refused
+            print("%-52s note and deck disagreed: %r" % (title[:52], json.loads(deck_text).get("canDo")))
 
         deck_cando = json.loads(deck_text)["canDo"]
         occurrences = deck_text.count(deck_cando)
