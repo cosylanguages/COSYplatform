@@ -1096,6 +1096,14 @@ mark the headword `<strong class="word">…</strong>`, and `FAMILIES` knew only 
 side. `tests/vocab-manual-links.test.js` now has a fixture in the house markup, because a report that says "the link
 does not exist" is the one thing an audit must not get wrong in the quiet direction.
 
+Two more shapes were read as words and are not: `<span class="antonym">≠ small</span>` (the row teaches one word and
+its opposite, and the extractor stops at the first `</span`, so the annotation arrives unterminated) and a `UK`/`US`
+tag after the headword (`cinema UK`). Stripping both took English from 1 684 to 1 760 linked rows and its unresolved
+count from 164 to 88. The 513 words that remain are `docs/MANUAL_VOCAB_BACKLOG.md`, written by the same run: the
+authoring list for COSYdata, grouped by language and level, which is the manual's side of the gap `VOCAB_LINKS`
+counts from the courses' side. It also exposes page defects rather than dictionary gaps - French rows whose headword
+is the placeholder `Terme`, `la food_drink`, `l' algorithmes` - so read the list before authoring from it.
+
 `scripts/build-vocab-manual.py --lang <l> --level <v> --write` writes `manuals/<l>/vocabulary/<v>/generated/`: one page
 per theme, one flashcard per dictionary entry, each carrying `data-vocab-id`. Twenty-three sets are projected - every
 level the dictionary can fill: en a1-c2, fr a1-c2, ru a1-c2, it a1-b1, el a1-a2 - 549 files (526 word pages plus 23
