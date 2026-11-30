@@ -60,26 +60,38 @@ ACTIVITY_HEADS = ("complete", "fill", "match", "answer", "read", "listen", "prac
 # leading verb hid them: each is spread over several verbs and several languages, so it looked like
 # keyword noise. These are content holes in the 54-family model, not missing keywords.
 HOLES = [
-    ("writing a text", ("write", "rediger", "ecrire", "писа", "γραφ", "scriv", "escrever", "schreib"),
-     "the registry has no productive-writing function: 54 families, not one of them a written message, "
+    ("writing a text",
+     (r"(?<![a-z])(write|writing|wrote|written)\b", "написа", "писать ", "ecrire", "rediger",
+      "γραψω", "γραφω", "scrivere"),
+     "the registry has no productive-writing function: 57 families, not one of them a written message, "
      "essay or report, while exam and professional courses state exactly that"),
-    ("pronunciation and sounds", ("prononc", "προφερ", "произнос", "pronunci", "aussprach", "pronunciar"),
+    ("pronunciation and sounds",
+     ("prononc", "произнос", "προφερ", "pronunci", "aussprach", "pronunciar"),
      "pronunciation is taught in every A level and stated as a can-do, and no family names it"),
-    ("numbers and counting", ("count", "compter", "счита", "числ", "μετρ", "numeri", "contar", "zahl"),
+    ("numbers and counting",
+     (r"\bcount(ing|s)?\b", r"\bnumbers?\b", "compter", "счита", "числ", "μετρ", "numeri", "contar"),
      "numbers appear in the first weeks of every course; the closest family is time and dates"),
-    ("spelling and the alphabet", ("spell", "alphabet", "αλφαβητ", "алфавит", "epeler", "buchstabier"),
+    ("spelling and the alphabet",
+     ("spell", "alphabet", "αλφαβητ", "алфавит", "epeler", "ortograf", "buchstabier"),
      "spelling your name is an A1 function in four languages and belongs to no family"),
-    ("building words", ("word famil", "root", "prefik", "suffix", "prefix", "приставк", "суффикс",
-                        "οικογενει", "familia de palabras"),
+    ("building words",
+     ("word famil", r"\broots?\b", "prefix", "suffix", "prefik", "суффикс", "приставк",
+      "οικογενει", "familia de palabras"),
      "word formation is a lesson type at B1 and above, and the registry has no family for it"),
 ]
 
 
 def hole_of(cando: str) -> str | None:
+    """Stems are matched with care: `count` inside `countries` and `discount`, and `писа` inside
+    `записаться`, invented three holes out of nothing on the first run of this report."""
     text = functions.fold(cando)
     for name, stems, _ in HOLES:
-        if any(stem in text for stem in stems):
-            return name
+        for stem in stems:
+            if stem.startswith("(?") or stem.startswith("\\b"):
+                if re.search(stem, text):
+                    return name
+            elif stem in text:
+                return name
     return None
 
 

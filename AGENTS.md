@@ -991,6 +991,18 @@ The new family immediately found a course gap of its own: f55 is covered by **no
 `written` share is 0% at A0 and A1 - no entry-level course states a writing can-do at all, in any of the
 five languages. The registry can now see that; before the family existed it could not be asked.
 
+The four smaller holes are a family too. **`system`** holds f58 A1 *Pronounce words and sounds clearly*,
+f59 A1 *Spell words and use the alphabet*, f60 A1 *Use numbers and count* and f61 B1 *Build words with
+prefixes, suffixes and roots*, so the registry is 61 functions in seven families and matched decks are
+2 161 (73%). The anchoring lesson repeated itself twice more: `count` matched **countries** (word start,
+`hits()` allows it for Latin) and Greek `ριζ` matched **Ξεχωρίζω/Αναγνωρίζω**, and French `prononcer`
+matched **`prononcer un discours`**, which is to deliver a speech, not to pronounce. The keywords are
+`count ` with a space, `ριζα`/`ριζες`, and `prononcer les` / `prononcer un mot`; Russian `произнос` was
+dropped for the same reason (`произносить публичные речи` = give public speeches).
+
+Two functions are now covered by no course: f61 word building at B1 (one can-do in the whole catalogue,
+and it is B2) and f52 mediate across cultures at C2.
+
 `npm run audit:functions` -> `docs/COMMUNICATION_FUNCTIONS.md` asks the other half of the can-do question:
 `audit:cando` says whether a can-do names a grammar form, this says which function it performs and whether a
 band's functions are covered. The registry is `scripts/data/communication-functions.json` - 54 functions, 10 per
