@@ -696,6 +696,23 @@ Two reports regenerate with unrelated drift and were left alone: `audit:themes` 
 table and `status:coverage` reports `general-ru-a1` grammar-only as 0 and adds `general-it-a1`. Only the t13
 count was corrected by hand. Refresh them in their own change.
 
+## Generating vocabulary pages from the dictionary
+
+`npm run build:vocab-manual -- --lang it --level a2 --write` -> `manuals/it/vocabulary/a2/generated/`. One page per
+theme, every entry of that level, every row carrying `data-vocab-id`; the word, form, gender, transcription,
+definition and example come from COSYdata, so the page cannot drift from the dictionary. Theme titles come from
+`scripts/data/theme-labels.json` (Italian is filled); a theme without a label prints its slug and is reported, rather
+than becoming an English heading on a monolingual page.
+
+The Italian A2 pilot: 977 entries over 24 themes, 24 pages plus an index, 977 ids, 0 unknown, linked from the level
+index as *Lessico completo A2* beside the two authored modules. The authored pages stay: the comparison is the point.
+A dry run writes nothing and prints the theme/entry table.
+
+The pilot also found a defect worth keeping in mind: `.flashcard .definition` is `display:none` in the shared
+stylesheet and only `.flashcard.flipped` reveals it, and `manuals/it/vocabulary/a2/assets/app.js` had no handler, so
+32 authored A2 pages showed a word and nothing else. A scan over every `manuals/**/assets/app.js` whose pages use
+flashcards found that directory to be the only one affected.
+
 ## The theme spiral, measured
 
 `npm run audit:spiral` -> `docs/THEME_SPIRAL.md` compares the spiral `cefr/data/themes.json` declares with the one the

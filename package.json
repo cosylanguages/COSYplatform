@@ -25,6 +25,7 @@
     "audit:monolingual": "python3 scripts/audit-monolingual.py --write",
     "audit:vocab-manual": "python3 scripts/audit-vocab-manual-links.py --manuals ../COSYManuals --cosydata ../COSYdata",
     "audit:spiral": "python3 scripts/audit-theme-spiral.py --cosydata ../COSYdata --write",
+    "build:vocab-manual": "python3 scripts/build-vocab-manual.py --cosydata ../COSYdata --manuals ../COSYManuals",
     "decks:ru:a1": "python3 scripts/lesson-build/build_decks.py --lang ru --level a1 --write",
     "chunks:build": "python3 scripts/build-chunk-registry.py",
     "chunks:plan": "python3 scripts/plan-retrieval.py",
