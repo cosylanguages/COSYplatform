@@ -56,12 +56,29 @@ def entries(cosydata: str, lang: str, level: str) -> list[dict]:
     return out
 
 
+def count_label(n: int, key: str, ui: dict) -> str:
+    one, few = ui.get(f"{key}_one"), ui.get(f"{key}_few")
+    if ui.get("plural_rule") == "ru":
+        # 1, 21, 31 take the singular; 2-4 and 22-24 the paucal; 11-14 the plural
+        if n % 10 == 1 and n % 100 != 11:
+            return one or ui[key]
+        if 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14:
+            return few or ui[key]
+        return ui[key]
+    if n == 1 and one:
+        return one
+    return ui[key]
+
+
 def pos_label(entry: dict, table: dict) -> str:
     form = (entry.get("form") or "").lower()
-    label = table.get("forms", {}).get(entry.get("language", ""), {}).get(form, "")
-    gender = table.get("forms", {}).get("gender", {}).get((entry.get("gender") or "").lower(), "")
-    if gender and form == "noun":
-        label = f"{label}{gender}".strip()
+    forms = table.get("forms", {}).get(entry.get("language", ""), {})
+    label = forms.get(form, "")
+    gender = (entry.get("gender") or "").lower()
+    if form == "noun" and gender:
+        mark = forms.get("gender", {}).get(gender, "")
+        if mark:
+            label = f"{label}{forms.get('gender_join', '')}{mark}"
     return label
 
 
@@ -110,7 +127,7 @@ def page(lang: str, level: str, theme: str, title: str, rows: list[dict], table:
 </header>
 <main data-level="{LEVEL_NAMES.get(level, level.upper())}" class="container">
   <div class="page-head">
-    <span class="eyebrow">{ui['manual']} &middot; {len(rows)} {ui.get('entries_one', ui['entries']) if len(rows) == 1 else ui['entries']} &middot; {ui['generated']}</span>
+    <span class="eyebrow">{ui['manual']} &middot; {len(rows)} {count_label(len(rows), 'entries', ui)} &middot; {ui['generated']}</span>
     <h1>{html.escape(title)}</h1>
     <p class="subtitle">{ui['page_subtitle']}</p>
     <hr class="rule">
@@ -132,10 +149,9 @@ def page(lang: str, level: str, theme: str, title: str, rows: list[dict], table:
 
 def index_page(lang: str, level: str, groups: dict[str, list[dict]], names: dict[str, str], ui: dict) -> str:
     total = sum(len(rows) for rows in groups.values())
-    one = ui.get("entries_one", ui["entries"])
     cards = "\n".join(
         f'    <a class="topic-card" href="{theme}.html"><span class="tag">{len(groups[theme])} '
-        f'{one if len(groups[theme]) == 1 else ui["entries"]}</span>'
+        f'{count_label(len(groups[theme]), "entries", ui)}</span>'
         f'<h2>{html.escape(names[theme])}</h2></a>'
         for theme in sorted(groups, key=lambda t: names[t])
     )
@@ -157,7 +173,7 @@ def index_page(lang: str, level: str, groups: dict[str, list[dict]], names: dict
 <nav id="cosy-nav"></nav>
 <main data-level="{LEVEL_NAMES.get(level, level.upper())}" class="container">
   <div class="page-head">
-    <span class="eyebrow">{ui['manual']} &middot; {total} {ui['entries']} &middot; {len(groups)} {ui['themes']}</span>
+    <span class="eyebrow">{ui['manual']} &middot; {total} {count_label(total, 'entries', ui)} &middot; {len(groups)} {count_label(len(groups), 'themes', ui)}</span>
     <h1>{ui['manual']} {LEVEL_NAMES.get(level, level.upper())}</h1>
     <p class="subtitle">{ui['index_subtitle']}</p>
     <hr class="rule">
