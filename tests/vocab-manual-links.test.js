@@ -85,6 +85,33 @@ test('the house markup - class="word" on a strong - is read, not only the older 
   fs.rmSync(base, { recursive: true, force: true });
 });
 
+test('an antonym annotation and a UK/US variant tag are not part of the headword', (t) => {
+  if (!hasPython) { t.skip('python3 is not available'); return; }
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'cosy-vocab-annotation-'));
+  const topics = path.join(base, 'manuals', 'en', 'vocabulary', 'a1', 'topics');
+  fs.mkdirSync(topics, { recursive: true });
+  fs.mkdirSync(path.join(base, 'COSYdata', 'vocabulary', 'en', 'a1'), { recursive: true });
+  fs.writeFileSync(path.join(base, 'COSYdata', 'vocabulary', 'en', 'a1', 'adjectives.json'),
+    JSON.stringify([
+      { id: 'en:big:adjective', word: 'big', level: 'A1' },
+      { id: 'en:cinema:noun', word: 'cinema', level: 'A1' },
+    ]), 'utf8');
+  fs.writeFileSync(path.join(topics, 'adjectives.html'), `<html><body><main>
+    <div class="word-line"><strong class="word">big <span class="antonym">≠ small</span></strong></div>
+    <div class="word-line"><strong class="word">cinema UK</strong></div>
+  </main></body></html>`, 'utf8');
+  const result = spawnSync('python3', ['scripts/audit-vocab-manual-links.py', '--manuals', base,
+    '--cosydata', path.join(base, 'COSYdata'), '--languages', 'en', '--write'],
+  { cwd: root, encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  const page = fs.readFileSync(path.join(topics, 'adjectives.html'), 'utf8');
+  assert.match(page, /<strong class="word" data-vocab-id="en:big:adjective">big <span class="antonym">/,
+    'the opposite is an annotation on the row, not a second headword');
+  assert.match(page, /<strong class="word" data-vocab-id="en:cinema:noun">cinema UK<\/strong>/,
+    'UK and US tag the form the page teaches, not the word');
+  fs.rmSync(base, { recursive: true, force: true });
+});
+
 function generatedFixture() {
   const base = fs.mkdtempSync(path.join(os.tmpdir(), 'cosy-vocab-generated-'));
   const data = path.join(base, 'COSYdata', 'vocabulary', 'fr');
