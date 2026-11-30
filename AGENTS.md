@@ -701,8 +701,14 @@ count was corrected by hand. Refresh them in their own change.
 `npm run build:vocab-manual -- --lang it --level a2 --write` -> `manuals/it/vocabulary/a2/generated/`. One page per
 theme, every entry of that level, every row carrying `data-vocab-id`; the word, form, gender, transcription,
 definition and example come from COSYdata, so the page cannot drift from the dictionary. Theme titles come from
-`scripts/data/theme-labels.json` (Italian is filled); a theme without a label prints its slug and is reported, rather
-than becoming an English heading on a monolingual page.
+`scripts/data/theme-labels.json`; a theme without a label prints its slug and is reported, rather than becoming an
+English heading on a monolingual page.
+
+That fallback shipped: nine generated pages were headed in English - French B1 Environment, French B1-C2 Philosophy,
+Italian B1 Environment, Politics and Science, Russian B1 Environment - because the table had no label for those themes.
+`build-vocab-manual.py --check-labels` now compares the table with `schemas/themes.json` and fails on a theme without a
+label and on a label without a theme; `tests/theme-labels.test.js` covers it. All five languages label all 48 themes, and
+the four `services` labels for a slug no schema has were renamed to `administration`.
 
 Seven sets are committed, one per level the dictionary can fill: Italian A0-A1 (1 278 entries, 31 themes), Italian
 A2 (977, 24), French A2 (984, 21), Russian A0-A1 (878, 26), Russian A2 (1 445, 24), Greek A0-A1 (1 123, 28) and
@@ -993,8 +999,8 @@ infrastructure, not content: the job never reaches the migrations. Pinning a con
 per theme, one flashcard per dictionary entry, each carrying `data-vocab-id`. Twenty-three sets are projected - every
 level the dictionary can fill: en a1-c2, fr a1-c2, ru a1-c2, it a1-b1, el a1-a2 - 537 pages, 25 642 rows, and 0 rows
 naming an id that COSYdata does not hold. English is 13 605 of those rows over 201 pages, and it is the only language
-that uses all 46 theme slugs, so `scripts/data/theme-labels.json` carries 46 English labels beside the smaller
-French, Italian, Russian and Greek sets.
+that uses all 46 theme slugs, so `scripts/data/theme-labels.json` carries 48 labels per language now - the table is
+complete for every slug the schema has, whether or not the level files an entry under it.
 
 The generator writes a `.flashcard` that flips on click, so a level whose `assets/app.js` has no handler for that
 class ships a page of headwords nobody can open. Six of the nine older engines were missing it, in three different
