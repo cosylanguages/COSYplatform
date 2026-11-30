@@ -965,6 +965,28 @@ unique to one level.
 An earlier version of this audit matched on stems and called *tema* a form of *tempo* and *μόλις* a form of
 *μολύβι*. It now strips a known ending, tries the lemma endings, and accepts only an exact dictionary headword.
 
+## Communicative functions
+`npm run audit:functions` -> `docs/COMMUNICATION_FUNCTIONS.md` asks the other half of the can-do question:
+`audit:cando` says whether a can-do names a grammar form, this says which function it performs and whether a
+band's functions are covered. The registry is `scripts/data/communication-functions.json` - 54 functions, 10 per
+band at A1-B2 and 8/6 at C1/C2, in five families (social, transactional, informational, opinion, discourse), with
+the stems the classifier looks for in each of the five shipped languages. Classification is multi-label (a can-do
+can greet and introduce), the longest keyword is the primary, and Latin stems match at a word start so `can` cannot
+fire inside `American`.
+
+The measurement: 2 949 decks carry a can-do in a shipped language, 1 788 (61 %) resolve, 1 161 do not. Two findings
+shape how it must be read. **145 of the unmatched announce a topic** (`I can talk about my family`) - no function
+list can classify a topic statement, and that is a can-do writing problem, not a registry gap. And **the four
+exam-fr courses give 25 of 25 matched decks to one function** (`convaincre` in every B2 can-do): the report has a
+saturation section for exactly that, because a course reading as "opinion 100 %" is an artifact of one keyword, not
+a syllabus.
+
+Coverage is counted per course against its own band's functions, not platform-wide: with 54 functions "somebody
+teaches it" is true of almost everything. No band has a function covered by every course except A1 (2 of 10) and A2
+(1 of 10); C2 is the only band with a function covered by none (f52, mediate across cultures), which is a gap in the
+courses rather than in the registry. Courses under 20 measured decks are excluded from that table - a six-lesson
+diagnostic set cannot carry ten functions.
+
 ## Target programme scoreboard
 
 `scripts/audit-target-programme.py` (`npm run audit:programme`) scores the platform against the programme it is
