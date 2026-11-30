@@ -35,6 +35,7 @@
     "audit:grammar-ids": "python3 scripts/grammar-ids/check_grammar_ids.py --manuals \"${COSYMANUALS:-/workspace/COSYmanuals}\" --curricula curriculums",
     "audit:vocabulary-level": "python3 scripts/audit-vocabulary-level.py --cosydata \"${COSYDATA:-/workspace/COSYdata}\" --write",
     "audit:refile": "python3 scripts/propose-level-refile.py --cosydata \"${COSYDATA:-/workspace/COSYdata}\" --write",
+    "wire:recycled-ids": "python3 scripts/wire-recycled-ids.py --course \"${COURSE:-general-it-b1}\"",
     "audit:programme": "python3 scripts/audit-target-programme.py --write",
     "audit:themes": "python3 scripts/audit-themes.py --write",
     "audit:theme-crosswalk": "python3 scripts/check-theme-crosswalk.py --cosydata \"${COSYDATA:-/tmp/COSYdata}\"",

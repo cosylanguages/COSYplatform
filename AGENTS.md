@@ -230,7 +230,16 @@ design decision, not a generator one.
 Italian B1 lessons 2-5 now carry a hand-written retrieval set: `returns: [{block, q}]` in the
 curriculum `teacher_notes`, and the same questions on deck slide 2 in a blockquote with
 `usesChunk`, plus `recycling.prior` naming the blocks and `recycling.priorBlocks` holding the ids.
-`docs/PILOT_RETRIEVAL_IT_B1_UNIT1.md` has the 28 questions and what reading them revealed. Deck
+`docs/PILOT_RETRIEVAL_IT_B1_UNIT1.md` has the 28 questions and what reading them revealed.
+
+The retrieval set now reaches the curriculum's own field. `scripts/wire-recycled-ids.py` (npm
+`wire:recycled-ids`, `--course`) parses `returns:` out of `teacher_notes` and writes the same block list into
+`recycledIds`, so the record is not prose: 14 Italian B1 lessons carry 3-8 blocks each. `--verify` resolves every
+block - `grammar:<id>` against the manual's topics page, `cosydata:<id>` against the dictionary - and finds 0
+unresolved; 9 blocks carry a `pending:` id, the same gap the chunk registry records. `tests/recycled-ids.test.js`
+holds the three-way agreement (curriculum field, parsed note, and the deck's `recycling.priorBlocks`, joined by
+title because lesson numbers restart inside every unit). The committed Italian B1 decks already carry the sets, so a
+rebuild was byte-identical - the builder had rendered them before the field existed. Deck
 text was read from the curriculum note, so the two cannot diverge. `scripts/lesson-build/build_decks.py`
 now parses `returns:` (`parse_returns`, `recycling_elements`) and renders the retrieval slide, so a
 rebuild keeps the questions instead of dropping them; `tests/retrieval-returns.test.js` covers it.
