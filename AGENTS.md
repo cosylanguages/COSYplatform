@@ -1019,7 +1019,7 @@ which exists for Italian and Greek only, so French, Russian and English anchors 
 `npm run audit:unit-themes` -> `docs/UNIT_THEME_LEXICON.md`. A unit declares one of the 22 CEFR themes; this asks
 whether that theme is the one its words actually belong to, walking unit vocabulary -> dictionary entry -> theme slug
 -> V code -> platform theme through COSYdata's `taxonomy/crosswalk-themes.json` and `scripts/data/theme-crosswalk.json`.
-291 units carry a theme, 173 are judged (at least 8 attributable words), and in 87 of them (50 %) the declared theme is
+291 units carry a theme, 173 are judged (at least 8 attributable words), and in 88 of them (51 %) the declared theme is
 the dominant one. The 118 unjudged units are the honest part: French B2 resolves 3 of 40 words, and a share computed
 on three words is not evidence.
 
@@ -1039,8 +1039,14 @@ the media theme.
 A slug whose crosswalk names more than one platform theme is a bucket and is left out of the count, so a unit is
 judged only on words that can be attributed to one theme. `media` (press and literary criticism), `money`, `technology`
 and `objects` are genuinely split; `general`, `grammar`, `numbers`, `descriptors`, `actions` and `shapes` name no theme
-at all. Two vocabulary themes are reached by no slug: V22 target-language community and V24 emergencies and
-administration, so a word like *appointment* has no theme in this chain.
+at all. All 25 vocabulary themes now have a slug: `administration` (V24 forms, emergencies, appointments, documents,
+contracts) and `customs` (V22 greetings and politeness, regional varieties, language attitudes) were added as the 47th
+and 48th, additively, with no entry re-filed.
+
+The first retag it justified is Russian A1 unit 20: `выражать простое мнение и вежливо соглашаться` was tagged t17
+society while 91 % of its attributable words are discourse, so it is t22 now with t17 as a secondary theme. That moved
+`general-ru-a1` from 17 distinct primary themes to 16 in `docs/COVERAGE_STATUS.md` - unit 20 joined the t22 group - and
+left slot coverage at 13/13, because t17 was never in the A1 grid.
 
 ## Status (last update)
 - French: A1 142 lessons, A2 65, B1 65, B2 65, C1 65 and C2 65 lessons, all six published in the
