@@ -1029,6 +1029,16 @@ whether that theme is the one its words actually belong to, walking unit vocabul
 the dominant one. The 118 unjudged units are the honest part: French B2 resolves 3 of 40 words, and a share computed
 on three words is not evidence.
 
+The report now says why a unit is unjudged instead of leaving it at that, because the five causes need five different
+answers. Of the 14 849 words the themed units teach: 5 056 name one platform theme, 721 sit in a split slug
+(`environment` is both nature and environment), 117 sit in a dictionary theme with no platform slot (`numbers`,
+`administration` - `dictionary_only` in the crosswalk, so that is a decision not a gap), 1 558 sit in a slug that names
+no topic by nature (`grammar`, `actions`, `descriptors`, `shapes`, `measurement`), 1 041 sit in `general` - the only
+slug that means "not filed yet" - and 6 356 have no entry at all. Only the `general` group is a filing backlog, so the
+section that lists units waiting for a filing is short: one unit, Russian C1 `Право и управление`, with 8 words all in
+`general/miscellaneous`. The 6 356 missing words are the authoring backlog, and it is the largest single number in the
+report.
+
 The first run of this audit read 17 % and was measuring a broken crosswalk rather than the curricula. COSYdata's
 `taxonomy/crosswalk-themes.json` had been written against an earlier numbering of `taxonomy/themes.json`: `housing`
 named V03.01/V03.02 (cardinal numbers, prices) with the note "Home, rooms, furniture, chores", and 22 of the 46 slugs
