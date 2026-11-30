@@ -78,3 +78,46 @@ the subjunctive, then the past, then the passive. **The Greek courses are gramma
 is a legitimate design, but it is not the design French B1 was re-cut to, where themes lead and
 grammar is threaded through them. Which one is the house style is a decision above this file; if the
 answer is theme-led, these 27 can-dos are the wrong repair and the courses need re-cutting instead.
+
+## A second block: eleven topic can-dos (added later)
+
+`npm run audit:functions` finds a different defect from the one above. These lessons do not name a
+grammar form - they name a **topic**, which is the same failure at the other end: `Μιλάω για τον καιρό`
+says what the lesson is about, so no communicative function can be measured from it.
+
+They are listed here rather than applied for the same reason as the 27: my Greek is not verifiable.
+But they are a smaller step than the block above. A topic can-do only has to say what the learner
+*does* with the topic, and the vocabulary is the lesson's own, so a reviewer can clear the whole table
+in one pass - there is no grammatical analysis to check, only whether a phrase reads naturally.
+
+| lesson | course | current can-do | proposal |
+|---|---|---|---|
+| Τώρα και η συνήθεια | `general-el-a1` | Μιλάω για τη ρουτίνα μου. | Μπορώ να περιγράψω τι κάνω από το πρωί ως το βράδυ. |
+| Μετρήσιμα και αμέτρητα | `general-el-a1` | Μιλάω για ποσότητες σωστά. | Μπορώ να ζητήσω μια ποσότητα στο μαγαζί και να πω πόσο χρειάζομαι. |
+| Ο καιρός | `general-el-a1` | Μιλάω για τον καιρό. | Μπορώ να πω τι καιρό κάνει σήμερα και τι φοράω γι' αυτό. |
+| Ο μέλλοντας με θα | `general-el-a1` | Μιλάω για το μέλλον. | Μπορώ να πω τι θα κάνω αύριο και το επόμενο Σαββατοκύριακο. |
+| Η ελληνική στον κόσμο 1 | `general-el-a1` | Μιλάω για την ελληνική γλώσσα στον κόσμο. | Μπορώ να πω πού μιλιέται ελληνικά και ποιες λέξεις έχουν περάσει σε άλλες γλώσσες. |
+| Η ελληνική στον κόσμο 2 | `general-el-a1` | Μιλάω για την ελληνική έξω από την Ελλάδα. | Μπορώ να περιγράψω πώς ζουν οι ελληνικές κοινότητες σε άλλες χώρες. |
+| Θα και ρήμα | `general-el-a2` | Μιλάω για το άμεσο μέλλον. | Μπορώ να πω τι θα κάνω σε λίγο και τι θα γίνει σύντομα. |
+| Σχέδια και υποσχέσεις | `general-el-a2` | Μιλάω για σχέδια και αναλαμβάνω δεσμεύσεις. | Μπορώ να κάνω ένα σχέδιο, να υποσχεθώ κάτι και να το θυμίσω σε κάποιον. |
+| Υποτακτική αορίστου | `general-el-a2` | Μιλάω για μια στιγμιαία πράξη στην υποτακτική. | Μπορώ να πω τι θέλω να κάνω μια φορά, όχι κάθε μέρα. |
+| Υποθετικά του παρελθόντος | `general-el-a2` | Μιλάω για ό,τι δεν έγινε και τις συνέπειές του. | Μπορώ να πω τι θα είχε γίνει αν είχα κάνει κάτι διαφορετικό. |
+| Μουσική και παραδόσεις | `general-el-a2` | Μιλάω για μουσική και παραδόσεις. | Μπορώ να μιλήσω για τη μουσική και τα έθιμα του τόπου μου και να ρωτήσω για τα δικά σας. |
+
+Two of these still name a form in the left-hand column (`Ο μέλλοντας με θα`, `Υποτακτική αορίστου`) -
+that is the lesson title, not the can-do, and the proposal keeps the form out of the sentence while the
+lesson keeps teaching it.
+
+When the table is approved, apply it with the same tool as every other language:
+
+```json
+{"course": "general-el-a1", "curriculum": "curriculums/el/general/A1.json",
+ "lessons": [{"title": "Ο καιρός", "from": "Μιλάω για τον καιρό.", "to": "Μπορώ να πω τι καιρό κάνει σήμερα και τι φοράω γι' αυτό."}]}
+```
+
+```bash
+python3 scripts/content/rewrite_cando.py --spec scripts/data/cando-rewrite-general-el-a1.json --write
+```
+
+The Cyrillic fold bug fixed in #162 is the reason to run it in Greek before trusting a zero: a
+comparison key that strips the script folds every Greek can-do to the same value and reports success.

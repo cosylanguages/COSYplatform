@@ -1001,9 +1001,14 @@ can-do it carries.
 
 English A1 was the pilot: 20 lessons that announced a topic (`I can talk about family members`) now name the
 function the lesson's vocabulary and grammar enable (`I can introduce my relatives and say how each person is
-related to me`). French A1 followed with 22, then 8 more English A1, 18 of English A2, 14 French A2/B1 and 14 Russian A1-C1.
-The worklist for the rest is `docs/CAN_DO_REWRITE_PROPOSAL.md` (`audit-functions.py --proposal`): 41 topic
-can-dos over 11 courses, each with its curriculum title and current text.
+related to me`). French A1 followed with 22, then 8 more English A1, 18 of English A2, 14 French A2/B1, 14 Russian A1-C1 and
+16 across English B1/B2, French B2/C1 and spoken French. The worklist is `docs/CAN_DO_REWRITE_PROPOSAL.md`
+(`audit-functions.py --proposal`): 12 topic can-dos over 3 published courses, plus 14 over courses the manifest
+does not carry.
+
+That split matters: `curriculum-english-a0`, `-a0-a1` and `-a2` are not in `FULL_MANIFEST` at all, so a queue
+that mixed them with published work sent the reader to decks no learner can reach. The proposal now reads the
+manifest and prints the two groups separately.
 
 The Russian batch found the worst bug of the whole exercise, and it was silent: `fold()` stripped everything
 outside `[a-z0-9 ]`, and Cyrillic has no decomposable accents to strip first, so both sides of the comparison
@@ -1025,7 +1030,7 @@ source of truth for what the learner was told.
 
 Writing those rewrites exposed a registry weakness worth remembering: the function stems were too narrow to
 recognise the very phrasings a good can-do uses, so `check in`, `rules`, `suggest`, `how often`, `whose`,
-`introduce`, `luggage` and `whether I like` were added. Matched decks went 1 788 to 1 919, which is the honest
+`introduce`, `luggage` and `whether I like` were added. Matched decks went 1 788 to 1 930, which is the honest
 size of that gap - if a keyword set is written only against existing text it will always look complete.
 
 ## Target programme scoreboard
@@ -1420,7 +1425,12 @@ repositories plus the proposed level model. Facts worth remembering before touch
   `Produzione libera:`). English B2 (15), French C1 (5) and French C2 (2) then went the same way,
   and those 22 are the last ones that needed no decision. Italian is finished at every level: B1 19 decks, A1 7 and A2 8 rewrote, and every
   Italian course now reports 0 form-first; English B2, French C1 and C2 also report 0.
-- Greek is deliberately untouched: `docs/GREEK_CAN_DO_PROPOSALS.md` holds 27 before/after pairs
+- Greek is deliberately untouched and now holds both defects in one file: the 27 form-first can-dos and the 11
+topic-first ones from the functions audit, written to the `Μπορώ να` pattern and waiting for a native reader.
+Apply them through `rewrite_cando.py` once approved - but run it in Greek first, because a comparison key that
+strips the script folds every Greek can-do to the same value and reports success.
+
+Greek is deliberately untouched: `docs/GREEK_CAN_DO_PROPOSALS.md` holds 27 before/after pairs
   written to the catalogue pattern (Μπορώ να + subjunctive) and waiting for a native reader. Applying
   one is three edits per lesson: the `cando:` note, the deck's `canDo`, and the two copies of it on
   slide 1 and slide 7.
