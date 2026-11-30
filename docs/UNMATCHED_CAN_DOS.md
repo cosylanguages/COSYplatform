@@ -15,17 +15,17 @@ reasons call for different work:
   does something with the language, but not something they would do outside the lesson.
 - **empty** - the deck carries no can-do at all. Content, not wording.
 
-**858 of 2949 measured decks match no function: 704 registry gap, 58 exam task, 11 activity, 85 form-first, 0 empty.**
+**806 of 2949 measured decks match no function: 660 registry gap, 51 exam task, 11 activity, 84 form-first, 0 empty.**
 
 ## Five functions no family covers
 
 These are the can-dos that a keyword cannot fix, because the 54-family model has no home for
 them. Each is taught by the courses and stated as a can-do, so the family list is short, not
-the keywords. The registry-gap count above includes these 69.
+the keywords. The registry-gap count above includes these 27.
 
 | missing function | can-dos | why |
 |---|---|---|
-| writing a text | 51 | the registry has no productive-writing function: 54 families, not one of them a written message, essay or report, while exam and professional courses state exactly that |
+| writing a text | 9 | the registry has no productive-writing function: 54 families, not one of them a written message, essay or report, while exam and professional courses state exactly that |
 | pronunciation and sounds | 7 | pronunciation is taught in every A level and stated as a can-do, and no family names it |
 | numbers and counting | 7 | numbers appear in the first weeks of every course; the closest family is time and dates |
 | spelling and the alphabet | 3 | spelling your name is an A1 function in four languages and belongs to no family |
@@ -33,10 +33,10 @@ the keywords. The registry-gap count above includes these 69.
 
 ### writing a text
 
-- **Γραπτή επανάληψη** (general-el-a1): Γράφω πέντε σωστές φράσεις.
-- **Επαγγελματική επικοινωνία** (general-el-a2): Γράφω επαγγελματικό μήνυμα.
-- **Γραπτή παραγωγή** (general-el-a2): Γράφω ένα σύντομο κείμενο με δομή.
 - **10.1 Languages & Communication Verbs** (general-en-a1): I can state which languages I speak, read, write, and understand.
+- **15.4 Social Media & Digital Messages** (general-en-a1): I can write short digital messages and use basic social media terms.
+- **Dates A1** (general-en-a1): I can say and write dates.
+- **Réécriture et auto-correction** (general-fr-c2): réécrire un texte pour l'affermir
 
 ### pronunciation and sounds
 
@@ -104,7 +104,7 @@ verbs. A verb with many entries and no keyword is the cheap fix.
 
 | course | can-dos |
 |---|---|
-| general-ru-c2 | 33 |
+| general-ru-c2 | 32 |
 | general-fr-a1 | 30 |
 | general-el-a1 | 28 |
 | general-en-b2 | 28 |
@@ -115,8 +115,8 @@ verbs. A verb with many entries and no keyword is the cheap fix.
 | general-ru-a1 | 25 |
 | general-en-c2 | 24 |
 | general-ru-b2 | 22 |
-| general-en-c1 | 21 |
 | general-fr-c2 | 21 |
+| general-en-c1 | 20 |
 | general-ru-c1 | 20 |
 | general-el-a2 | 17 |
 | general-fr-a2 | 16 |

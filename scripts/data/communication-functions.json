@@ -6,7 +6,8 @@
     "transactional": "getting something done: ordering, buying, booking, complaining",
     "informational": "exchanging and shaping information: describing, narrating, summarising",
     "opinion": "taking and defending a position: agreeing, arguing, persuading",
-    "discourse": "managing the interaction itself: clarifying, hedging, moderating, mediating"
+    "discourse": "managing the interaction itself: clarifying, hedging, moderating, mediating",
+    "written": "producing a text: a message, a structured text, a revised draft"
   },
   "functions": [
     {
@@ -2088,6 +2089,157 @@
           "δημοσιο λογο",
           "αγορευ",
           "ακροατηρι"
+        ]
+      }
+    },
+    {
+      "id": "f55",
+      "band": "A2",
+      "family": "written",
+      "label": "Write a short message or note",
+      "keywords": {
+        "en": [
+          "write a message",
+          "write a short message",
+          "write an email",
+          "write a note",
+          "write a postcard",
+          "write a text message",
+          "reply to a message",
+          "write back"
+        ],
+        "fr": [
+          "ecrire un message",
+          "ecrire un mail",
+          "ecrire un courriel",
+          "ecrire une carte postale",
+          "ecrire un texto",
+          "repondre a un message"
+        ],
+        "ru": [
+          "написать сообщение",
+          "писать сообщение",
+          "написать письмо",
+          "писать письмо",
+          "ответить на письмо",
+          "написать открытк"
+        ],
+        "it": [
+          "scrivere un messaggio",
+          "scrivere una mail",
+          "scrivere un sms",
+          "scrivere una cartolina"
+        ],
+        "el": [
+          "γραψω μηνυμα",
+          "γραφω μηνυμα",
+          "στειλω μηνυμα",
+          "απαντησω σε μηνυμα"
+        ]
+      }
+    },
+    {
+      "id": "f56",
+      "band": "B1",
+      "family": "written",
+      "label": "Write a structured text",
+      "keywords": {
+        "en": [
+          "write an essay",
+          "write a report",
+          "write an article",
+          "write a review",
+          "write a letter",
+          "write a story",
+          "write a paragraph",
+          "write a composition",
+          "write a blog",
+          "write a",
+          "write an",
+          "write two"
+        ],
+        "fr": [
+          "rediger un texte",
+          "ecrire un essai",
+          "ecrire un rapport",
+          "ecrire un article",
+          "ecrire une lettre",
+          "rediger une lettre",
+          "ecrire une histoire",
+          "ecrire un paragraphe",
+          "ecrire",
+          "rediger"
+        ],
+        "ru": [
+          "написать эссе",
+          "написать сочинение",
+          "написать отчет",
+          "написать статью",
+          "написать рассказ",
+          "написать текст",
+          "написа",
+          "писать "
+        ],
+        "it": [
+          "scrivere un testo",
+          "scrivere un saggio",
+          "scrivere un articolo",
+          "scrivere una relazione",
+          "scrivere una storia",
+          "scrivere"
+        ],
+        "el": [
+          "γραψω ενα κειμενο",
+          "γραψω εκθεση",
+          "γραψω αρθρο",
+          "γραψω αναφορα",
+          "γραψω μια ιστορια",
+          "γραψω",
+          "γραφω"
+        ]
+      }
+    },
+    {
+      "id": "f57",
+      "band": "B2",
+      "family": "written",
+      "label": "Revise and edit a text",
+      "keywords": {
+        "en": [
+          "revise your",
+          "edit your writing",
+          "proofread",
+          "check a text",
+          "improve a text",
+          "rewrite",
+          "redraft",
+          "edit a text"
+        ],
+        "fr": [
+          "relire un texte",
+          "corriger un texte",
+          "reviser un texte",
+          "reescrire",
+          "ameliorer un texte",
+          "reformuler un texte"
+        ],
+        "ru": [
+          "редактировать",
+          "проверить текст",
+          "исправить текст",
+          "переписать текст"
+        ],
+        "it": [
+          "rivedere un testo",
+          "correggere un testo",
+          "riscrivere",
+          "rielaborare"
+        ],
+        "el": [
+          "διορθωσω",
+          "επιμεληθω",
+          "ξαναγραψω",
+          "ελεγξω το κειμενο"
         ]
       }
     }
