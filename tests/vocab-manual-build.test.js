@@ -12,7 +12,10 @@ function fixture() {
   const base = fs.mkdtempSync(path.join(os.tmpdir(), 'cosy-vocab-manual-'));
   const dir = path.join(base, 'COSYdata', 'vocabulary', 'it', 'a2');
   fs.mkdirSync(dir, { recursive: true });
-  fs.mkdirSync(path.join(base, 'COSYManuals', 'manuals', 'it', 'vocabulary', 'a2'), { recursive: true });
+  const level = path.join(base, 'COSYManuals', 'manuals', 'it', 'vocabulary', 'a2');
+  fs.mkdirSync(path.join(level, 'assets'), { recursive: true });
+  fs.writeFileSync(path.join(level, 'assets', 'app.js'),
+    "document.querySelectorAll('.flashcard').forEach(c => c.classList.toggle('flipped'));\n", 'utf8');
   fs.writeFileSync(path.join(dir, 'food.json'), JSON.stringify([
     { id: 'it:anguria:noun', word: 'anguria', language: 'it', form: 'noun', gender: 'feminine',
       level: 'A2', theme: 'food', sub_theme: 'general', transcription: '/anˈɡuː.rja/',
@@ -80,6 +83,29 @@ test('writing twice produces the same bytes', (t) => {
   const first = fs.readFileSync(file, 'utf8');
   run(base, ['--write']);
   assert.equal(fs.readFileSync(file, 'utf8'), first);
+  fs.rmSync(base, { recursive: true, force: true });
+});
+
+test('a level whose engine cannot flip a card is refused instead of shipping invisible definitions', (t) => {
+  if (!hasPython) { t.skip('python3 is not available'); return; }
+  const base = fixture();
+  fs.writeFileSync(path.join(base, 'COSYManuals', 'manuals', 'it', 'vocabulary', 'a2', 'assets', 'app.js'),
+    '/* no flashcard handler */\n', 'utf8');
+  const out = run(base, ['--write']);
+  assert.equal(out.status, 3);
+  assert.match(out.stdout + out.stderr, /no flashcard handler/);
+  assert.equal(fs.existsSync(path.join(base, 'COSYManuals', 'manuals', 'it', 'vocabulary', 'a2', 'generated')), false);
+  fs.rmSync(base, { recursive: true, force: true });
+});
+
+test('a language without page strings is refused rather than printing another language', (t) => {
+  if (!hasPython) { t.skip('python3 is not available'); return; }
+  const base = fixture();
+  const out = spawnSync('python3', ['scripts/build-vocab-manual.py',
+    '--cosydata', path.join(base, 'COSYdata'), '--manuals', path.join(base, 'COSYManuals'),
+    '--lang', 'ru', '--level', 'a2'], { cwd: root, encoding: 'utf8' });
+  assert.equal(out.status, 2);
+  assert.match(out.stdout, /no ui strings/);
   fs.rmSync(base, { recursive: true, force: true });
 });
 

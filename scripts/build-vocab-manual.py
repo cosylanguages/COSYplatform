@@ -81,7 +81,7 @@ def card(entry: dict, table: dict) -> str:
     return '    <div class="flashcard">\n      ' + "\n      ".join(parts) + "\n    </div>"
 
 
-def page(lang: str, level: str, theme: str, title: str, rows: list[dict], table: dict) -> str:
+def page(lang: str, level: str, theme: str, title: str, rows: list[dict], table: dict, ui: dict) -> str:
     body = "\n".join(card(entry, table) for entry in rows)
     return f"""<!doctype html>
 <html lang="{lang}" data-lang-theme="{lang}">
@@ -103,16 +103,16 @@ def page(lang: str, level: str, theme: str, title: str, rows: list[dict], table:
 <header class="sd-sticky-header">
   <div class="sd-header-inner">
     <nav class="sd-jump-links" aria-label="Navigazione della pagina">
-      <a class="sd-jump-link" href="index.html">&larr; Tutti i temi</a>
-      <a class="sd-jump-link" href="../index.html">Livello {LEVEL_NAMES.get(level, level.upper())}</a>
+      <a class="sd-jump-link" href="index.html">&larr; {ui['all_themes']}</a>
+      <a class="sd-jump-link" href="../index.html">{ui['level']} {LEVEL_NAMES.get(level, level.upper())}</a>
     </nav>
   </div>
 </header>
 <main data-level="{LEVEL_NAMES.get(level, level.upper())}" class="container">
   <div class="page-head">
-    <span class="eyebrow">Lessico &middot; {len(rows)} voci &middot; generato da COSYdata</span>
+    <span class="eyebrow">{ui['manual']} &middot; {len(rows)} {ui.get('entries_one', ui['entries']) if len(rows) == 1 else ui['entries']} &middot; {ui['generated']}</span>
     <h1>{html.escape(title)}</h1>
-    <p class="subtitle">Ogni voce è un'unità del dizionario, con il suo identificatore.</p>
+    <p class="subtitle">{ui['page_subtitle']}</p>
     <hr class="rule">
   </div>
   <div class="flashcard-grid">
@@ -121,7 +121,7 @@ def page(lang: str, level: str, theme: str, title: str, rows: list[dict], table:
 </main>
 <footer class="site">
   <div class="container">
-    <div>COSYlanguages &middot; Lessico generato da COSYdata &middot; livello {LEVEL_NAMES.get(level, level.upper())}</div>
+    <div>COSYlanguages &middot; {ui['footer']} &middot; {LEVEL_NAMES.get(level, level.upper())}</div>
   </div>
 </footer>
 <script src="../assets/app.js"></script>
@@ -130,10 +130,12 @@ def page(lang: str, level: str, theme: str, title: str, rows: list[dict], table:
 """
 
 
-def index_page(lang: str, level: str, groups: dict[str, list[dict]], names: dict[str, str]) -> str:
+def index_page(lang: str, level: str, groups: dict[str, list[dict]], names: dict[str, str], ui: dict) -> str:
     total = sum(len(rows) for rows in groups.values())
+    one = ui.get("entries_one", ui["entries"])
     cards = "\n".join(
-        f'    <a class="topic-card" href="{theme}.html"><span class="tag">{len(groups[theme])} voci</span>'
+        f'    <a class="topic-card" href="{theme}.html"><span class="tag">{len(groups[theme])} '
+        f'{one if len(groups[theme]) == 1 else ui["entries"]}</span>'
         f'<h2>{html.escape(names[theme])}</h2></a>'
         for theme in sorted(groups, key=lambda t: names[t])
     )
@@ -142,7 +144,7 @@ def index_page(lang: str, level: str, groups: dict[str, list[dict]], names: dict
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lessico {LEVEL_NAMES.get(level, level.upper())} &middot; COSYlanguages</title>
+<title>{ui['manual']} {LEVEL_NAMES.get(level, level.upper())} &middot; COSYlanguages</title>
 <link rel="stylesheet" href="../../../../../shared/styles/tokens.css">
 <link rel="stylesheet" href="../../../../../shared/styles/base.css">
 <link rel="stylesheet" href="../../../../../shared/styles/components.css">
@@ -155,9 +157,9 @@ def index_page(lang: str, level: str, groups: dict[str, list[dict]], names: dict
 <nav id="cosy-nav"></nav>
 <main data-level="{LEVEL_NAMES.get(level, level.upper())}" class="container">
   <div class="page-head">
-    <span class="eyebrow">Lessico &middot; {total} voci &middot; {len(groups)} temi</span>
-    <h1>Lessico {LEVEL_NAMES.get(level, level.upper())}</h1>
-    <p class="subtitle">Pagine generate dalle voci del dizionario, un tema per pagina.</p>
+    <span class="eyebrow">{ui['manual']} &middot; {total} {ui['entries']} &middot; {len(groups)} {ui['themes']}</span>
+    <h1>{ui['manual']} {LEVEL_NAMES.get(level, level.upper())}</h1>
+    <p class="subtitle">{ui['index_subtitle']}</p>
     <hr class="rule">
   </div>
   <div class="parts-grid">
@@ -166,7 +168,7 @@ def index_page(lang: str, level: str, groups: dict[str, list[dict]], names: dict
 </main>
 <footer class="site">
   <div class="container">
-    <div>COSYlanguages &middot; Lessico generato da COSYdata &middot; livello {LEVEL_NAMES.get(level, level.upper())}</div>
+    <div>COSYlanguages &middot; {ui['footer']} &middot; {LEVEL_NAMES.get(level, level.upper())}</div>
   </div>
 </footer>
 <script src="../assets/app.js"></script>
@@ -186,6 +188,11 @@ def main() -> int:
     level = args.level.lower()
 
     table = labels()
+    ui = table.get("ui", {}).get(args.lang)
+    if not ui:
+        print(f"no ui strings in scripts/data/theme-labels.json for '{args.lang}': add them rather than "
+              "printing one language's headings on another language's page")
+        return 2
     entries_here = entries(args.cosydata, args.lang, level)
     groups = collections.defaultdict(list)
     for entry in entries_here:
@@ -208,12 +215,20 @@ def main() -> int:
     if missing:
         print(f"no label in scripts/data/theme-labels.json for: {', '.join(sorted(missing))}")
     if args.write:
+        engine = os.path.join(args.manuals, "manuals", args.lang, "vocabulary", level, "assets", "app.js")
+        if not os.path.exists(engine):
+            print(f"no {engine}: the pages need the level's engine")
+            return 3
+        if "flipped" not in open(engine, encoding="utf-8").read():
+            print(f"{engine} has no flashcard handler: the shared stylesheet hides .flashcard .definition until the "
+                  "card carries .flipped, so every generated definition would be unreachable. Add the handler first.")
+            return 3
         os.makedirs(out_dir, exist_ok=True)
         for theme, rows in groups.items():
             with open(os.path.join(out_dir, f"{theme}.html"), "w", encoding="utf-8") as handle:
-                handle.write(page(args.lang, level, theme, names[theme], rows, table))
+                handle.write(page(args.lang, level, theme, names[theme], rows, table, ui))
         with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as handle:
-            handle.write(index_page(args.lang, level, groups, names))
+            handle.write(index_page(args.lang, level, groups, names, ui))
         print(f"wrote {len(groups) + 1} pages")
     return 0
 
