@@ -902,6 +902,24 @@ word lists than the ones the curricula use: French B1's 383 gaps are ordinary di
 volonté, obligation, priorité, provoquer, contradiction, obstacle, toutefois, malgré, déception, hypothèse,
 sceptique, réfuter, preuve, thèse, étape, raisonnement, témoignage), not inflected forms or matcher noise.
 
+## The shared list, not the unit, is the unit of authoring
+
+Unit-by-unit authoring closes about 1.4 gap items per entry, because a word missing from one unit is usually missing
+from one course. The shared list closes **5.8**: 32 entries (13 French, 19 Russian) written for words that were each
+missing from three to five courses moved `VOCAB_LINKS` content gaps from 5 466 to 5 281, French B2 from 21 % to 24 %,
+Russian B1 from 30 % to 34 % and Russian B2 from 11 % to 14 %, and the anchor report from 1 674 to 1 689 lessons
+anchored with wordless lessons down from 167 to 132.
+
+That is the arithmetic that decides the next month of work. French B2 alone has 382 gaps and there are six French
+levels; at 22 entries a round the unit-by-unit path needs eighteen rounds for one course. The shared list needs
+roughly a tenth of that, so the backlog should be read by course count first and by course second. The measurement is
+`missing[(lang, word)] -> set(courses)` over the same 23 courses, and it is cheap to redo.
+
+Two filing notes from that batch: a word that appears in five courses is filed once, at the level where it belongs
+(B2 here), because resolution is not level-bound -- `priorité` written for B1 also resolves the C1 item. And the
+generic words (`résultat`, `usage`, `результат`) are the ones to skip, not the ones to write first: they have no theme
+home, so they land in `general` and leave the unit-theme audit unable to judge anything.
+
 The report's prose is generated from the run, not typed. It used to carry hardcoded sentences ("English holds
 13 605 entries", "Italian B1 has 378, Greek A2 357") that were true on the day they were written and stale the
 next round -- the same failure mode as a deck that copies a manual page at build time.
