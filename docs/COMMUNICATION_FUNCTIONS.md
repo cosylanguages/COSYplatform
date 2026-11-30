@@ -7,7 +7,7 @@ the stems its can-do would use. This is the other half of `docs/CAN_DO_AUDIT.md`
 can-do names a grammar form, this one asks which function the can-do performs and whether the band's
 functions are covered at all.
 
-**2949 decks carry a can-do in one of the five shipped languages; 2164 (73%) resolve to a function, 785 do not.**
+**2949 decks carry a can-do in one of the five shipped languages; 2166 (73%) resolve to a function, 783 do not.**
 An unmatched can-do is not a defect in the course: it is either a function the registry does not name yet
 or a can-do that states a skill rather than a function. Every one is listed below so it can be read.
 
@@ -23,7 +23,7 @@ and counting it would read as a gap in the band.
 |---|---|---|---|---|---|
 | A1 | 13 | 8 | 2 | 11 | - |
 | A2 | 11 | 9 | 1 | 10 | - |
-| B1 | 12 | 11 | 0 | 11 | Build words with prefixes, suffixes and roots (f61) |
+| B1 | 12 | 11 | 0 | 12 | - |
 | B2 | 11 | 8 | 0 | 11 | - |
 | C1 | 8 | 8 | 0 | 8 | - |
 | C2 | 6 | 9 | 0 | 6 | - |
@@ -42,7 +42,7 @@ The share of each band's measured can-dos that land in each family. A band that 
 | A0 | 84 | 10% | 13% | 51% | 7% | 8% | 0% | 0% |
 | A1 | 672 | 8% | 15% | 32% | 6% | 9% | 1% | 3% |
 | A2 | 566 | 2% | 14% | 30% | 10% | 13% | 2% | 0% |
-| B1 | 493 | 3% | 6% | 22% | 26% | 14% | 4% | 0% |
+| B1 | 493 | 3% | 6% | 22% | 26% | 14% | 4% | 1% |
 | B2 | 428 | 3% | 5% | 19% | 34% | 14% | 2% | 0% |
 | C1 | 353 | 1% | 4% | 21% | 25% | 22% | 2% | 0% |
 | C2 | 353 | 1% | 2% | 8% | 25% | 21% | 7% | 0% |
@@ -72,7 +72,7 @@ The share of each band's measured can-dos that land in each family. A band that 
 | general-en-a1 | en | A1 | 180 | 180 | 152 | 12 of 13 | informational 66, transactional 32, discourse 21 |
 | general-en-a2-curriculum | en | A2 | 141 | 141 | 107 | 9 of 11 | informational 47, discourse 21, opinion 20 |
 | curriculum-english-a2 | en | A2 | 93 | 93 | 67 | 7 of 11 | informational 28, discourse 15, opinion 14 |
-| general-en-b1 | en | B1 | 120 | 120 | 89 | 8 of 12 | opinion 39, informational 34, discourse 11 |
+| general-en-b1 | en | B1 | 120 | 120 | 90 | 9 of 12 | opinion 39, informational 34, discourse 11 |
 | general-en-b2 | en | B2 | 160 | 160 | 128 | 8 of 11 | opinion 51, informational 48, discourse 18 |
 | general-en-c1 | en | C1 | 94 | 94 | 70 | 4 of 8 | opinion 30, discourse 18, informational 12 |
 | general-en-c2 | en | C2 | 65 | 65 | 36 | 4 of 6 | discourse 11, opinion 11, written 8 |
@@ -85,7 +85,7 @@ The share of each band's measured can-dos that land in each family. A band that 
 | general-fr-c2 | fr | C2 | 65 | 65 | 41 | 4 of 6 | discourse 15, written 8, informational 8 |
 | general-it-a1 | it | A1 | 65 | 65 | 38 | 11 of 13 | informational 21, transactional 7, discourse 4 |
 | general-it-a2 | it | A2 | 65 | 65 | 38 | 8 of 11 | informational 25, transactional 6, opinion 3 |
-| general-it-b1 | it | B1 | 65 | 65 | 35 | 7 of 12 | informational 20, opinion 6, discourse 4 |
+| general-it-b1 | it | B1 | 65 | 65 | 36 | 8 of 12 | informational 20, opinion 6, discourse 4 |
 | general-pt-a1 | pt | ? | 65 | 0 | 0 | 0 of 0 | - |
 | general-ru-a1 | ru | A1 | 142 | 142 | 118 | 11 of 13 | informational 64, discourse 17, social 15 |
 | general-ru-a2 | ru | A2 | 65 | 65 | 47 | 10 of 11 | informational 21, transactional 13, opinion 4 |
@@ -155,7 +155,7 @@ captures the whole course. Read these rows as unclassified, not as an opinion-he
 
 ## What the unmatched can-dos say
 
-The most common openings of the 785 can-dos that name no function. A cluster here is a function the
+The most common openings of the 783 can-dos that name no function. A cluster here is a function the
 registry does not name yet; a spread of one-offs is a can-do that states a skill or a grammar point.
 
 | opening | decks |
@@ -177,7 +177,7 @@ registry does not name yet; a spread of one-offs is a can-do that states a skill
 | i can express | 4 |
 
 
-**25 of the 785 unmatched can-dos announce a topic rather than perform a function** - `I can talk about my
+**25 of the 783 unmatched can-dos announce a topic rather than perform a function** - `I can talk about my
 family`, `Je peux parler de mes vacances`. That is a real shape in this catalogue and not a registry gap: a
 topic statement says what the lesson is about, not what the learner does with the language, and no function
 list can classify it. `npm run audit:cando` finds the same lessons from the other side when the topic is a
@@ -248,4 +248,4 @@ look thinner than it is.
 - `general-el-a1` (A1): Χρησιμοποιώ τα ανώμαλα ρήματα κίνησης.
 - `general-el-a1` (A1): Κλίνω τα ρήματα σε -άμαι.
 - `general-el-a1` (A1): Διαλέγω δεν ή μην στη σωστή περίπτωση.
-- ... and 725 more; `--course <id> --show 0` lists them for one course.
+- ... and 723 more; `--course <id> --show 0` lists them for one course.
