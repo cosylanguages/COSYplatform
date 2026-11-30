@@ -11,6 +11,10 @@ and literary criticism) or none (`grammar`, `numbers`, `general`) is a bucket an
 is judged only on the words that can be attributed to one theme. And a unit with fewer than MIN_WORDS attributable
 words is not judged at all: French B2 resolves 3 of 40 words, and a share computed on three words is not evidence.
 
+An unjudged unit is waiting for one of two different things, and the report separates them: a word the dictionary does
+not hold needs authoring, while a word filed in a bucket needs filing. The second is the cheaper of the two and is the
+reason a unit can teach obvious vocabulary and still not be judged.
+
 A mismatch is not automatically a defect. A B1 unit on argumentation (t22) legitimately teaches society vocabulary
 (t17), and a revision unit recycles whatever came before. What the number says is how often the tag a learner filters
 on describes the words behind it.
@@ -82,8 +86,16 @@ def main():
     matcher = anchor.load_matcher()
     slugs = slug_to_platform(args.cosydata)
     attributable = {slug: next(iter(themes)) for slug, themes in slugs.items() if len(themes) == 1}
+    crosswalk = json.load(open(os.path.join(ROOT, 'scripts', 'data', 'theme-crosswalk.json'), encoding='utf-8'))
+    unscheduled_codes = set(crosswalk.get('dictionary_only') or {})
+    legacy = json.load(open(os.path.join(args.cosydata, 'taxonomy', 'crosswalk-themes.json'), encoding='utf-8'))
+    unscheduled = {slug for slug, spec in legacy['legacy_schema_mappings'].items()
+                   if any(target.split('.')[0] in unscheduled_codes for target in spec['targets'])}
+    # `general` is the only catch-all that means "not filed yet"; the others name no topic by nature, so a unit built
+    # from them cannot be judged however its entries are filed.
+    UNTHEMED = {'grammar', 'actions', 'descriptors', 'shapes', 'measurement'}
 
-    rows, disagreements = [], []
+    rows, disagreements, refile = [], [], []
     for course in COURSES:
         _, lang, _ = course.split('-')
         index = anchor.folded_index(matcher.load_dictionary(args.cosydata, lang))
@@ -96,7 +108,7 @@ def main():
         curriculum = json.load(open(matcher.course_path(os.path.join(ROOT, 'curriculums'), course),
                                     encoding='utf-8'))
         themed = judged = agree = 0
-        words = known = 0
+        words = known = attributed = split_words = unscheduled_words = unthemed_words = unfiled_words = 0
         shares = []
         for position, unit in enumerate(curriculum.get('units', []), 1):
             declared = unit.get('theme')
@@ -104,18 +116,42 @@ def main():
                 continue
             themed += 1
             counts = collections.Counter()
+            unfiled = collections.Counter()
+            split = collections.Counter()
+            unscheduled_here = unthemed_here = 0
+            missing = 0
             for lesson in unit.get('lessons', []):
                 for item in lesson.get('vocabulary') or []:
                     words += 1
                     entry = anchor.resolve(str(item), index, forms)
                     if not entry:
+                        missing += 1
                         continue
                     known += 1
-                    theme = attributable.get(entry['theme'])
+                    slug = entry['theme']
+                    theme = attributable.get(slug)
                     if theme:
                         counts[theme] += 1
+                        attributed += 1
+                    elif slug in unscheduled:
+                        unscheduled_here += 1
+                        unscheduled_words += 1
+                    elif slug in UNTHEMED:
+                        unthemed_here += 1
+                        unthemed_words += 1
+                    elif len(slugs.get(slug) or ()) > 1:
+                        split[f"{slug}/{entry.get('sub_theme') or 'general'}"] += 1
+                        split_words += 1
+                    else:
+                        unfiled[f"{slug}/{entry.get('sub_theme') or 'general'}"] += 1
+                        unfiled_words += 1
             total = sum(counts.values())
             if total < MIN_WORDS:
+                if sum(unfiled.values()) >= MIN_WORDS and len(refile) < 200:
+                    refile.append({'course': course, 'unit': unit.get('title') or f'unit {position}',
+                                   'declared': declared, 'unfiled': sum(unfiled.values()),
+                                   'split': sum(split.values()), 'unthemed': unthemed_here,
+                                   'top': ', '.join(f'{slug} {hits}' for slug, hits in unfiled.most_common(3))})
                 continue
             judged += 1
             shares.append(counts[declared] / total)
@@ -127,7 +163,8 @@ def main():
                                       'declared': declared, 'observed': top,
                                       'share': round(hits / total, 2), 'words': total})
         rows.append({'course': course, 'themed': themed, 'judged': judged, 'agree': agree,
-                     'words': words, 'known': known,
+                     'words': words, 'known': known, 'attributed': attributed, 'split': split_words,
+                     'unscheduled': unscheduled_words, 'unthemed': unthemed_words, 'unfiled': unfiled_words,
                      'mean_share': round(sum(shares) / len(shares), 2) if shares else 0.0})
 
     total_themed = sum(row['themed'] for row in rows)
@@ -135,6 +172,12 @@ def main():
     total_agree = sum(row['agree'] for row in rows)
     total_words = sum(row['words'] for row in rows)
     total_known = sum(row['known'] for row in rows)
+    total_attributed = sum(row['attributed'] for row in rows)
+    total_split = sum(row['split'] for row in rows)
+    total_unscheduled = sum(row['unscheduled'] for row in rows)
+    total_unthemed = sum(row['unthemed'] for row in rows)
+    total_unfiled = sum(row['unfiled'] for row in rows)
+    total_missing = total_words - total_known
     worst = sorted(disagreements, key=lambda d: (-d['share'], d['course']))[:15]
     agree_pct = round(100 * total_agree / total_judged) if total_judged else 0
 
@@ -147,9 +190,13 @@ def main():
              f'resolve to a dictionary entry filed under a slug naming exactly one platform theme, and in '
              f'**{total_agree}** of those ({agree_pct} %) the declared theme is the theme most of their words fall in.',
              '',
-             f'The other {total_themed - total_judged} units are not judged: too few of their words are in the '
-             f'dictionary, or the words land in buckets (`general`, `grammar`, `numbers`, `descriptors`) that name no '
-             f'theme. Across all {total_themed} units, {total_known} of {total_words} words resolve to an entry.',
+             f'The other {total_themed - total_judged} units are not judged, and their words say why. Of the '
+             f'{total_words} words the {total_themed} themed units teach, {total_attributed} resolve to a slug naming '
+             f'one platform theme, {total_split} sit in a split slug that names several (`environment` is both nature '
+             f'and environment), {total_unscheduled} sit in a dictionary theme the platform has no slot for (`numbers`, '
+             f'`administration`), {total_unthemed} sit in a slug that names no topic by nature (`grammar`, `actions`, '
+             f'`descriptors`, `shapes`, `measurement`), {total_unfiled} sit in `general` - the one slug that means '
+             f'"not filed yet" - and {total_missing} have no entry at all.',
              '', '| course | themed units | judged | declared theme is the top theme | mean share of declared theme |',
              '|---|---|---|---|---|']
     for row in sorted(rows, key=lambda r: (-r['themed'], r['course'])):
@@ -164,6 +211,26 @@ def main():
         for item in worst:
             lines.append(f'| {item["course"]} | {item["unit"]} | {item["declared"]} | {item["observed"]} | '
                          f'{item["share"]:.0%} | {item["words"]} |')
+    if refile:
+        lines += ['', '## Units waiting for a filing rather than for a word', '',
+                  f'These units are not judged because fewer than {MIN_WORDS} of their words name a single theme, yet '
+                  f'at least {MIN_WORDS} of their words resolve to a dictionary entry filed under `general`. That slug '
+                  f'is the only one that means "not filed yet": the word exists, nothing says what it is about, and a '
+                  f'refiling in `scripts/theme-mismatch-corrections.json` makes the unit judgeable without authoring '
+                  f'anything.', '',
+                  '| course | unit | declared | words in `general` | in split slugs | in unthemed slugs | '
+                  '`general` sub-themes |', '|---|---|---|---|---|---|---|']
+        for item in sorted(refile, key=lambda r: (-r['unfiled'], r['course']))[:15]:
+            lines.append(f'| {item["course"]} | {item["unit"]} | {item["declared"]} | {item["unfiled"]} | '
+                         f'{item["split"]} | {item["unthemed"]} | {item["top"]} |')
+        lines += ['', (f'{len(refile)} units are in this group.' if len(refile) != 1
+                  else 'One unit is in this group.'),
+                  '',
+                  'Two neighbouring cases are not filing problems and are counted separately above. A unit whose words '
+                  'sit mostly in a split slug (`environment` names both nature t09 and environment t19) is settled by '
+                  'the unit tag or by the split itself - the Italian B1 environment unit is one. A unit built from '
+                  'grammar words, verbs or adjectives is not about a topic at all, and judging it by theme would be '
+                  'the wrong question - the Italian A1 consolidation unit is one.']
     lines.append('')
     text = '\n'.join(lines)
     print(text)

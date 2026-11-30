@@ -6,7 +6,7 @@ A unit declares one of the 22 CEFR themes. This asks whether that theme is the o
 
 291 units carry a theme. **173** of them have at least 8 words that resolve to a dictionary entry filed under a slug naming exactly one platform theme, and in **89** of those (51 %) the declared theme is the theme most of their words fall in.
 
-The other 118 units are not judged: too few of their words are in the dictionary, or the words land in buckets (`general`, `grammar`, `numbers`, `descriptors`) that name no theme. Across all 291 units, 8493 of 14849 words resolve to an entry.
+The other 118 units are not judged, and their words say why. Of the 14849 words the 291 themed units teach, 5056 resolve to a slug naming one platform theme, 721 sit in a split slug that names several (`environment` is both nature and environment), 117 sit in a dictionary theme the platform has no slot for (`numbers`, `administration`), 1558 sit in a slug that names no topic by nature (`grammar`, `actions`, `descriptors`, `shapes`, `measurement`), 1041 sit in `general` - the one slug that means "not filed yet" - and 6356 have no entry at all.
 
 | course | themed units | judged | declared theme is the top theme | mean share of declared theme |
 |---|---|---|---|---|
@@ -55,3 +55,15 @@ Read these as questions, not verdicts: a revision unit recycles, and a B1 argume
 | general-en-a1 | MODULE 12. CITY & PLACES | t11 | t10 | 57% | 23 |
 | general-en-b1 | Travel Infrastructure, Visas & Mobility | t10 | t17 | 57% | 21 |
 | general-en-a1 | MODULE 19. COMPARING MY WORLD | t11 | t22 | 56% | 9 |
+
+## Units waiting for a filing rather than for a word
+
+These units are not judged because fewer than 8 of their words name a single theme, yet at least 8 of their words resolve to a dictionary entry filed under `general`. That slug is the only one that means "not filed yet": the word exists, nothing says what it is about, and a refiling in `scripts/theme-mismatch-corrections.json` makes the unit judgeable without authoring anything.
+
+| course | unit | declared | words in `general` | in split slugs | in unthemed slugs | `general` sub-themes |
+|---|---|---|---|---|---|---|
+| general-ru-c1 | Модуль 4. Право и управление | t17 | 8 | 0 | 0 | general/general 8 |
+
+One unit is in this group.
+
+Two neighbouring cases are not filing problems and are counted separately above. A unit whose words sit mostly in a split slug (`environment` names both nature t09 and environment t19) is settled by the unit tag or by the split itself - the Italian B1 environment unit is one. A unit built from grammar words, verbs or adjectives is not about a topic at all, and judging it by theme would be the wrong question - the Italian A1 consolidation unit is one.
