@@ -10,51 +10,20 @@ leaves a grammar slide empty. `page missing` means a deck cites a topic the manu
 |---|---|---|---|---|---|---|
 | de | 22 | 8 | 13 | 1 | 0 | 0 |
 | el | 101 | 101 | 0 | 0 | 0 | 0 |
-| en | 218 | 211 | 0 | 6 | 1 | 0 |
+| en | 218 | 218 | 0 | 0 | 0 | 0 |
 | es | 21 | 12 | 9 | 0 | 0 | 0 |
-| fr | 1028 | 1021 | 1 | 6 | 0 | 0 |
-| it | 104 | 98 | 0 | 6 | 0 | 0 |
+| fr | 1029 | 1028 | 1 | 0 | 0 | 0 |
+| it | 104 | 104 | 0 | 0 | 0 | 0 |
 | pt | 20 | 9 | 11 | 0 | 0 | 0 |
-| ru | 229 | 219 | 1 | 9 | 0 | 0 |
-| **all** | **1743** | **1679** | **35** | **28** | **1** | **0** |
+| ru | 229 | 228 | 1 | 0 | 0 | 0 |
+| **all** | **1744** | **1708** | **35** | **1** | **0** | **0** |
 
 `unreadable` is the actionable list: each of those pages is cited by at least one deck and the
 builder copies nothing from it, so the deck teaches the lesson without the manual behind it.
 
-## unreadable (1 pages)
-
-- `en/confusing-grammar-guide` - exam-en-b1 / B1 Exam Final Review: Timing Tactics, Pitfalls & Score Optimization, exam-en-b1 / B1 Listening: Full Audio Strategy Review & Timed Drill, exam-en-b1 / B1 Mock Exam: Full Speaking Pair Test Simulation, exam-en-b1 / B1 Mock Exam: Listening Paper Simulation and 37 more
-
-## examples-only (28 pages)
+## examples-only (1 pages)
 
 - `de/bestimmter-unbestimmter-artikel` - general-de-a1 / Im Supermarkt
-- `en/conjunctions` - exam-en-b1 / B1 Listening: Extended Talk & Interview Comprehension, exam-en-b1 / B1 Speaking: Discussion & Justifying Ideas, general-en-a1 / 19.1 Comparing People & Physical Objects, general-en-a1 / 19.2 Comparing Places & Cities and 7 more
-- `en/could-couldnt` - general-en-a1 / 20.5 Polite Requests & Permission, general-en-a1 / 6.4 Paying & Payment Methods
-- `en/part-1-building-blocks` - general-en-a1 / Alphabet & Spelling, travelling-en-a1 / Ordering Meals & Dietary Preferences
-- `en/preposition-confusions` - exam-en-b1 / B1 Photo Description & Long Turn Task
-- `en/pronouns` - general-en-a0 / First Contact, general-en-a0 / Hello, friend!, general-en-a0 / People and Likes, general-en-a0 / Perfect hobby and 9 more
-- `en/simple-vs-continuous` - general-en-a1 / Not Only Sunbathing, general-en-a1 / Work or Travel
-- `fr/adverbes-maniere` - general-fr-a1 / Niveau de langue & Progrès
-- `fr/negation` - general-fr-a1 / Langues que je parle
-- `fr/prepositions-temps` - general-fr-a1 / Fêtes & Traditions nationales, general-fr-a1 / Horaires de travail & Communication, general-fr-a1 / Les quatre saisons & Activités, general-fr-a1 / Moments de la journée & Prépositions
-- `fr/verbes-irreguliers-1` - general-fr-a1 / Relations sociales : Amis & Collègues, general-fr-a1 / Vocabulaire Internet & Activités en ligne
-- `fr/verbes-irreguliers-2` - general-fr-a1 / Habitudes d'étude, Devoirs & Examens
-- `fr/verbes-irreguliers-3` - general-fr-a1 / Canaux de communication & Messages, general-fr-a1 / Réseaux sociaux & Messages numériques
-- `it/connettivi-testuali` - general-it-a2 / Produzione orale guidata, general-it-a2 / Produzione scritta guidata, general-it-b1 / Collegare le idee in un testo, general-it-b1 / I connettivi del racconto and 4 more
-- `it/discorso-indiretto` - general-it-a2 / Raccontare una notizia, general-it-b1 / Il discorso indiretto, general-it-b1 / Riconoscere una notizia falsa, general-it-b1 / Riferire al passato
-- `it/forma-passiva-avanzata` - general-it-b1 / La forma passiva avanzata, general-it-b1 / Scrivere in modo impersonale
-- `it/gerundio-e-participio` - general-it-b1 / Gerundio e participio
-- `it/periodo-ipotetico-3` - general-it-b1 / Il periodo ipotetico del terzo tipo, general-it-b1 / Ripasso dell'ipotesi
-- `it/pronomi-relativi-cui-chi` - general-it-a2 / I pronomi relativi, general-it-b1 / I pronomi relativi
-- `ru/budushchee-vremya-nsv-sv` - general-ru-a2 / Будущее сложное (НСВ) и будущее простое (СВ), general-ru-a2 / Запись на курсы, general-ru-a2 / Прогноз погоды и планы на отпуск, general-ru-a2 / Совещания и планирование встреч and 2 more
-- `ru/glagoly-dvizheniya-bez-pristavok` - general-ru-a2 / Глаголы движения без приставок (идти/ходить, ехать/ездить)
-- `ru/kosvennaya-rech-i-mestoimeniya` - general-ru-a2 / Учёба за рубежом
-- `ru/kotoryi-v-kosvennyh-padezhah` - general-ru-a2 / Книги и фильмы: сюжет и впечатление, general-ru-a2 / Экскурсии и впечатления от достопримечательностей
-- `ru/pristavochnye-glagoly-dvizheniya` - general-ru-a2 / Комплексное повторение глагольной системы (Виды и Глаголы движения), general-ru-a2 / Отдых на природе и туризм, general-ru-a2 / Приставочные глаголы движения (под-, от-, до-, про-), general-ru-a2 / Приставочные глаголы движения (при-, у-, в-, вы-)
-- `ru/proshedshee-vremya-i-vid` - general-ru-a2 / Возврат товара и претензии, general-ru-a2 / Воспоминания о детстве и биография, general-ru-a2 / История знакомства, general-ru-a2 / Командировки и отчетность and 2 more
-- `ru/soslagatelnoe-naklonenie-by` - general-ru-a2 / Мечты и гипотетические планы (Конструкция с 'бы'), general-ru-b2 / Сослагательное наклонение и гипотетический анализ, general-ru-c1 / Договоры и ответственность
-- `ru/sravnenie-i-prevoskhodnaya-stepen` - general-ru-a2 / Сравнительная и превосходная степень прилагательных, general-ru-b1 / Музыка, жанры и исполнительское мастерство, general-ru-b1 / Спорт и физическая активность
-- `ru/uslovnye-predlozheniya-esli` - general-ru-a2 / Приглашения и ответ на них, general-ru-a2 / Условные предложения с союзом 'Если', general-ru-b2 / Информационная гигиена и цифровой детокс, general-ru-b2 / Пенитенциарная система и альтернативные наказания
 
 ## rule-only (35 pages)
 

@@ -308,6 +308,32 @@ copied the level line from A1 and nothing checked it against the deck's own `lev
 a scan for `Niveau:`/`Level:` against `level` now finds 0 contradictions. Worth re-running after any deck batch:
 the check is three lines and catches the copy-paste class of error that a diff cannot see.
 
+## Pages that state a rule the parser cannot see
+
+`docs/PARSE_COVERAGE.md` classifies every cited page as `full`, `rule-only`, `examples-only` or `unreadable`.
+The first run said 1679 of 1743 pages were full, with 28 `examples-only`. Only eighteen of those 28 were content
+gaps: the nine Russian A2 pages built by the older generator keep their rule in a `📌 Главная формула` box and one
+example in a `Пример в предложении` box, and the parser knew neither heading. Teaching it those two shapes took
+Russian from 219 to 228 full pages with no text authored - the rule was already written, the reader was blind.
+That is the check to run before writing: grep the page for its own rule heading.
+
+The eighteen that really had no rule sentence were the six French A1 pages (`adverbes-maniere`, `negation`,
+`prepositions-temps`, `verbes-irreguliers-1..3`), the six Italian B1 pages whose `rule-box` holds a coloured
+example rather than a rule, and the six English A1 pages. Each got one `Formule / Règle` / `Formula / regola` /
+`Formula / rule` sentence placed before its table, written to summarise that page's own table. Totals after both
+changes: **1708 full of 1744, 35 rule-only, 1 examples-only, 0 unreadable**. The 35 rule-only pages are the
+de/es/pt A1 shelf (13 German, 9 Spanish, 11 Portuguese, plus `fr/accord-des-adjectifs` and `ru/noun-gender`) and
+need examples, not rules.
+
+Two defects the same pass found in the French pages: the `negation` table glossed its rows in English
+(`never`, `no more / anymore`, `nothing`, `nobody`) and `verbes-irreguliers-3` wrote `(it is necessary)` beside
+`il faut`. The monolingual audit reads lessons, not manuals, so nothing had flagged them; they now read
+`jamais : aucun moment`, `plus : fin d'un état`, `rien : aucune chose`, `personne : aucun être`, `(nécessité)`.
+
+Three French conjugation pages parse no table: their conjugation grid is six columns
+(Infinitif / Je / Il / Nous / Ils / Participe passé) and `manual_page.parse` only accepts three- and two-column
+rows. The pages are `full` on rule plus examples, but a rebuild from them would lose the grid.
+
 ## Lesson generation
 `/tmp/cosy_build.py` holds the shared `Spec` class: it writes the ten-slide deck from a per-lesson
 dict (`cando`, `chunks`, `reading`, `listen`, `pron`, `adapt`, `practice`, `rule`, `prior`, `next`,
