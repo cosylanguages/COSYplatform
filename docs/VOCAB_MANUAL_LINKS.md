@@ -8,18 +8,11 @@ holds several words carries one id per word in `data-vocab-ids`.
 
 | language | pages | rows | levels | linked | new this run | unresolved | merged rows | filler rows | dictionary |
 |---|---|---|---|---|---|---|---|---|---|
-| de | 25 | 100 | A1 | 24 | 0 | 76 | 0 | 0 | 782 |
-| el | 23 | 97 | A1 | 27 | 0 | 65 | 16 | 0 | 1838 |
-| en | 75 | 1877 | A1 | 1684 | 0 | 164 | 137 | 1298 | 13605 |
-| es | 25 | 100 | A1 | 60 | 0 | 40 | 0 | 0 | 821 |
-| fr | 46 | 269 | A1+A2 | 236 | 0 | 30 | 22 | 0 | 3972 |
-| it | 25 | 100 | A1 | 92 | 0 | 8 | 0 | 0 | 3926 |
-| pt | 25 | 100 | A1 | 60 | 0 | 40 | 0 | 0 | 757 |
-| ru | 23 | 97 | A1 | 88 | 0 | 9 | 4 | 0 | 3407 |
+| en | 1 | 4 | A1 | 2 | 0 | 2 | 1 | 0 | 3 |
 
-**2740 rows over 267 pages; 2271 carry an id (83%), 179 are merged rows, 432 are words the dictionary does not hold.**
+**4 rows over 1 pages; 2 carry an id (50%), 1 are merged rows, 2 are words the dictionary does not hold.**
 
-Of the words inside merged rows, 332 of 493 resolve, so a group such as `horse / cow / pig / sheep / chicken` is linked word by word instead of being skipped: its `data-vocab-ids` holds five ids.
+Of the words inside merged rows, 2 of 2 resolve, so a group such as `horse / cow / pig / sheep / chicken` is linked word by word instead of being skipped: its `data-vocab-ids` holds five ids.
 
 Two findings matter more than the share that resolves.
 
@@ -31,4 +24,4 @@ COSYdata, which already holds the entries, their levels and their themes.
 **The English pages were generated with a copy of the dictionary inside the generator**, which is the
 duplication the id link exists to end. Where that copy had no entry the generator wrote a definition of
 the shape `Essential A1 vocabulary term for dog.` Those rows read as content and are not: no id makes
-them better, and 1298 of the English rows sit on such pages.
+them better, and 0 of the English rows sit on such pages.
