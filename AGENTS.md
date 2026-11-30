@@ -1001,7 +1001,16 @@ matched **`prononcer un discours`**, which is to deliver a speech, not to pronou
 dropped for the same reason (`произносить публичные речи` = give public speeches).
 
 Two functions are now covered by no course: f61 word building at B1 (one can-do in the whole catalogue,
-and it is B2) and f52 mediate across cultures at C2.
+and it is B2) and - so the next measurement said - f52 mediate across cultures at C2.
+
+**f52 was not a course gap.** The lessons existed: `Médiation culturelle` in FR C2 unit "Traduction,
+interprétation et médiation culturelle" and `Культурное посредничество` in RU C2 module 10, same unit
+name in both languages. They resolved to **f40** (mediate between speakers or texts) because f52's
+keywords were `interculturel` / `межкультурн` and neither lesson uses those words. Adding `mediation
+culturelle` / `культурное посредничество` moved the primary match to f52 and the C2 band now covers all
+six of its functions. The lesson worth keeping: "covered by none" is a claim about the keyword list
+before it is a claim about the catalogue, and it should be checked against the titles - the two lessons
+had been sitting in a unit literally called cultural mediation.
 
 `npm run audit:functions` -> `docs/COMMUNICATION_FUNCTIONS.md` asks the other half of the can-do question:
 `audit:cando` says whether a can-do names a grammar form, this says which function it performs and whether a

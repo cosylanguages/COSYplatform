@@ -26,7 +26,7 @@ and counting it would read as a gap in the band.
 | B1 | 12 | 11 | 0 | 11 | Build words with prefixes, suffixes and roots (f61) |
 | B2 | 11 | 8 | 0 | 11 | - |
 | C1 | 8 | 8 | 0 | 8 | - |
-| C2 | 6 | 9 | 0 | 5 | Mediate across cultures and registers (f52) |
+| C2 | 6 | 9 | 0 | 6 | - |
 
 A band whose functions are covered by every course is a band whose communication syllabus is in place.
 A function covered by none is a gap in the course, not in the registry: the registry named it and no deck
@@ -82,7 +82,7 @@ The share of each band's measured can-dos that land in each family. A band that 
 | general-fr-b1 | fr | B1 | 65 | 65 | 49 | 8 of 12 | informational 18, discourse 14, opinion 10 |
 | general-fr-b2 | fr | B2 | 65 | 65 | 51 | 8 of 11 | opinion 20, discourse 15, social 8 |
 | general-fr-c1 | fr | C1 | 65 | 65 | 48 | 3 of 8 | discourse 16, informational 15, opinion 14 |
-| general-fr-c2 | fr | C2 | 65 | 65 | 41 | 3 of 6 | discourse 15, written 8, informational 8 |
+| general-fr-c2 | fr | C2 | 65 | 65 | 41 | 4 of 6 | discourse 15, written 8, informational 8 |
 | general-it-a1 | it | A1 | 65 | 65 | 38 | 11 of 13 | informational 21, transactional 7, discourse 4 |
 | general-it-a2 | it | A2 | 65 | 65 | 38 | 7 of 11 | informational 25, transactional 6, opinion 3 |
 | general-it-b1 | it | B1 | 65 | 65 | 35 | 7 of 12 | informational 20, opinion 6, discourse 4 |
@@ -92,7 +92,7 @@ The share of each band's measured can-dos that land in each family. A band that 
 | general-ru-b1 | ru | B1 | 65 | 65 | 51 | 6 of 12 | discourse 16, informational 16, opinion 13 |
 | general-ru-b2 | ru | B2 | 65 | 65 | 43 | 8 of 11 | opinion 23, discourse 8, informational 6 |
 | general-ru-c1 | ru | C1 | 65 | 65 | 44 | 3 of 8 | informational 14, opinion 14, discourse 13 |
-| general-ru-c2 | ru | C2 | 65 | 65 | 32 | 4 of 6 | opinion 10, discourse 8, written 5 |
+| general-ru-c2 | ru | C2 | 65 | 65 | 32 | 5 of 6 | opinion 10, discourse 8, written 5 |
 | professional-en-b1 | en | B1 | 32 | 32 | 25 | 6 of 12 | informational 10, opinion 6, discourse 5 |
 | professional-en-b2 | en | B2 | 32 | 32 | 22 | 5 of 11 | opinion 10, discourse 5, informational 5 |
 | professional-en-c1 | en | C1 | 24 | 24 | 17 | 5 of 8 | opinion 10, discourse 6, informational 1 |
