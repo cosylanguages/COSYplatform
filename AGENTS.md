@@ -894,9 +894,10 @@ renamed to the imperfective `otkryvat` / `zakryvat`, so writing the perfective a
 error, and the perfective pair belongs in `related_forms` of the entry that already exists.
 
 The audit now covers all 23 planned general courses (English A1-C2, French A1-C2, Italian A1-B1, Greek A1-A2,
-Russian A1-C2) and writes `docs/VOCAB_LINKS.md`; the old `VOCAB_LINKS_IT_EL.md` is gone. The first full sweep:
-16 062 items, 9 770 resolve (61 %), 116 inflected, 184 metalanguage, **5 992 content gaps**. English A1 is at 97 %,
-French B2 at 11 %, Russian B2 at 9 %. The dictionary shelves exist at every level but were written for different
+Russian A1-C2) and writes `docs/VOCAB_LINKS.md`; the old `VOCAB_LINKS_IT_EL.md` is gone. Read the numbers from the
+report rather than from here: the first sweep read 61 % resolved with 5 992 content gaps, and every authoring batch
+moves them. What stays true is the shape - English A1 resolves about 97 %, the Russian and French upper levels under
+20 % - and that the gaps are ordinary thematic vocabulary rather than inflected forms or matcher noise. The dictionary shelves exist at every level but were written for different
 word lists than the ones the curricula use: French B1's 383 gaps are ordinary discourse vocabulary (nécessité,
 volonté, obligation, priorité, provoquer, contradiction, obstacle, toutefois, malgré, déception, hypothèse,
 sceptique, réfuter, preuve, thèse, étape, raisonnement, témoignage), not inflected forms or matcher noise.
