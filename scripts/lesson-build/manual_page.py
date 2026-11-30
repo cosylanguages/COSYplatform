@@ -25,10 +25,25 @@ def _section(page, name):
     return m.group(1) if m else ''
 
 
+def _div_body(page, start):
+    """The body of the div that opens at `start`, counting nested divs.
+
+    The non-greedy `<div class="box ...">(.*?)</div>` stopped at the first inner close, so a box that
+    holds a table wrapper (every German and Portuguese overview box does) yielded its heading and no
+    paragraph at all.
+    """
+    depth = 0
+    for m in re.finditer(r'<(/?)div\b[^>]*>', page[start:], re.S):
+        depth += -1 if m.group(1) else 1
+        if depth == 0:
+            body_start = page.index('>', start) + 1
+            return page[body_start:start + m.start()]
+    return ''
+
+
 def _box(page, css_class, heading):
-    for m in re.finditer(r'<div class="box %s"[^>]*>(.*?)</div>\s*(?=<div|<section|<p|<footer)' % css_class,
-                         page, re.S):
-        block = m.group(1)
+    for m in re.finditer(r'<div class="box %s"[^>]*>' % css_class, page, re.S):
+        block = _div_body(page, m.start())
         if heading in text(block):
             paras = [text(p) for p in re.findall(r'<p>(.*?)</p>', block, re.S)]
             paras = [p for p in paras if p]

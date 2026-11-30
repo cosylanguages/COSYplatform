@@ -184,15 +184,32 @@ With the three fixed the catalogue reads 1669 full of 1743 cited pages, 35 rule-
 unreadable**. Nothing in the English, French, Russian, Italian or Greek shelves changes: `<td class=` appears on 13
 pages in total, all of them de/es/pt.
 
+A fourth defect of the same kind surfaced when the authoring started: `_box` matched `(.*?)</div>` non-greedily, so a
+box that **holds a table wrapper** - every de and pt overview box does - yielded its heading and no paragraph. It now
+walks the div nesting (`_div_body`). That alone did not recover the two unreadable pages: their mint box carries a
+table and no sentence at all, so the explanation genuinely was not written.
+
+Eleven pages were then authored in COSYmanuals #145: `de-artikel`, `de-sein`, `de-verben`,
+`bestimmter-unbestimmter-artikel`, `es-articulos`, `es-pronombres`, `es-ser`, `es-presente-reg`, `pt-artigos`,
+`pt-ser-estar`, `pt-verbos`. Each got a `box mint` with the rule under the local heading plus a three-item
+`section.examples`, and the two English tips (`💡 Every noun in German has a gender!`) and the English glosses in
+`es-articulos` (`El chico (the boy)`) are gone. Catalogue now: **1679 full, 35 rule-only, 28 examples-only, 1
+unreadable** - the English exam index, where the builder falls back to the checklist.
+
+The German and Portuguese explanations are mine, not a native speaker's. They are simple A1 sentences, but they
+should get the native read the Greek can-do proposals are waiting for before anyone calls them final. The 33
+rule-only pages (de 13, es 9, pt 11) still have no examples section; their decks fall back to table rows.
+
 **Their decks still show the scaffold.** No script in this repo emits `Kommunikatives Ziel`, so the builder that made
 those 195 decks is gone; the parser fix lands when the pages are rebuilt or that builder is ported. Authoring a rule
 line and three examples for 13 pages would take them the rest of the way, and it is German, Spanish and Portuguese
 writing, so it needs the same native review the other languages get.
 
-The Russian A1 rebuild that came with this round now takes the page's own quiz prompt instead of the generic one, which
-is a gain except where the manual page quotes English inside a Russian question: **22 prompts** still read
-`Как сказать «I am a student»?`. `build_decks` now keeps the exercise but falls back to a Russian prompt when the
-question carries no Cyrillic at all; the 22 that mix the two scripts are content to rewrite in COSYmanuals.
+The Russian A1 rebuild that came with this round took the page's own quiz prompt instead of the generic one, which
+exposed 22 prompts that quoted English inside a Russian question (`Как сказать «I am a student»?`). They are
+rewritten in COSYmanuals #144 - 21 questions on 19 pages, options and answer index untouched - and the 53 decks were
+rebuilt. The class is now measured: `scripts/audit-monolingual.py` counts an element as **mixed-script** when its
+Latin letters outnumber the ones in the deck's own script, which the three-Latin-words rule could not see.
 
 ## Chunk registry and retrieval plan
 `npm run chunks:build -- --course general-it-b1` -> `data/chunks/<course>.json` plus
