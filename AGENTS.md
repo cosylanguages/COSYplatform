@@ -987,6 +987,28 @@ teaches it" is true of almost everything. No band has a function covered by ever
 courses rather than in the registry. Courses under 20 measured decks are excluded from that table - a six-lesson
 diagnostic set cannot carry ten functions.
 
+## Can-do rewrites
+`scripts/content/rewrite_cando.py --spec scripts/data/cando-rewrite-<course>.json [--write]` applies a reviewed
+mapping to the three places a can-do is copied: the `cando:` line of the curriculum `teacher_notes`, the deck's
+`canDo`, and the slide that repeats it as the objective. It is dry-run by default, refuses a spec whose `from`
+does not match the note, refuses when the rewritten deck's `canDo` is not the new string, and re-running it
+reports `already applied`. `--root` points it at a fixture tree, which is how the tests run it.
+
+Exact matching does not work here: the note often says `Can talk about ...` while the deck says `I can talk
+about ...`, and the curriculum title may carry a unit number the deck's does not (`1.5 Languages I Speak` against
+`Languages I Speak`). Both sides are compared folded, and the deck is found by folded title and then by the
+can-do it carries.
+
+English A1 was the pilot: 20 lessons that announced a topic (`I can talk about family members`) now name the
+function the lesson's vocabulary and grammar enable (`I can introduce my relatives and say how each person is
+related to me`). The worklist for the rest is `docs/CAN_DO_REWRITE_PROPOSAL.md` (`audit-functions.py
+--proposal`): 117 topic can-dos over 20 courses, each with its curriculum title and current text.
+
+Writing those rewrites exposed a registry weakness worth remembering: the function stems were too narrow to
+recognise the very phrasings a good can-do uses, so `check in`, `rules`, `suggest`, `how often`, `whose`,
+`introduce`, `luggage` and `whether I like` were added. Matched decks went 1 788 to 1 868, which is the honest
+size of that gap - if a keyword set is written only against existing text it will always look complete.
+
 ## Target programme scoreboard
 
 `scripts/audit-target-programme.py` (`npm run audit:programme`) scores the platform against the programme it is
