@@ -696,6 +696,24 @@ Two reports regenerate with unrelated drift and were left alone: `audit:themes` 
 table and `status:coverage` reports `general-ru-a1` grammar-only as 0 and adds `general-it-a1`. Only the t13
 count was corrected by hand. Refresh them in their own change.
 
+## The theme spiral, measured
+
+`npm run audit:spiral` -> `docs/THEME_SPIRAL.md` compares the spiral `cefr/data/themes.json` declares with the one the
+curricula deliver. A unit carries one `theme`, so the delivered spiral is countable: which levels of which language
+have a unit for each of the 22 themes, how many words that unit teaches, and where those words are filed in COSYdata.
+`Nw N↓` is N words with N % of them filed below the lesson's band; `–↓` means fewer than 20 resolved items, which
+cannot carry a verdict.
+
+What it shows: English 21 of 22 themes, French and Russian all 22, Italian 15, Greek 6. **31 theme/language pairs
+appear at one level only** - t05 Food and drink is a single A1 unit in all four languages that have it - and **16
+themes return at a higher level with half or more of their vocabulary filed below it**: English B2 identity is 91 %
+recycled words, English C2 science 93 %, C2 work 95 %. That is the "return without growth" the methodology warns
+about, and it is a vocabulary authoring fact, not a scheduling one.
+
+A gap is not always a curriculum gap: Italian A2 has 5 of 13 units themed, Italian B1 6 of 13, Greek A1 3 of 13, so
+part of the Italian and Greek spiral is missing because nobody tagged the unit. The report prints units and themed
+units per level next to the grid so the two causes stay apart.
+
 ## The vocabulary manual is a slice, not the book
 
 `scripts/audit-vocab-manual-links.py` (`npm run audit:vocab-manual`) asks the question the architecture rests on:
