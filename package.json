@@ -38,7 +38,8 @@
     "audit:recut": "python3 scripts/propose-recut.py --write",
     "audit:vocab-links": "python3 scripts/audit-vocab-links.py --write",
     "forms:build": "python3 scripts/build-form-lemmas.py --cosydata \"${COSYDATA:-/workspace/COSYdata}\" --write",
-    "audit:manual-links": "python3 scripts/audit-manual-links.py --manuals ../COSYmanuals --write"
+    "audit:manual-links": "python3 scripts/audit-manual-links.py --manuals ../COSYmanuals --write",
+    "fix:manual-links": "python3 scripts/fix-manual-links.py --manuals ../COSYmanuals --from-curriculum --write"
   },
   "devDependencies": {
     "jsdom": "^29.1.1"
