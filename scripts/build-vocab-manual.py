@@ -13,6 +13,7 @@ rather than an English heading on a monolingual page.
 
     python3 scripts/build-vocab-manual.py --cosydata /tmp/COSYdata --manuals /tmp/COSYManuals --lang it --level a2
     python3 scripts/build-vocab-manual.py --cosydata /tmp/COSYdata --manuals /tmp/COSYManuals --lang it --level a2 --write
+    python3 scripts/build-vocab-manual.py --cosydata /tmp/COSYdata --check-labels
 """
 from __future__ import annotations
 
@@ -30,6 +31,42 @@ OWN_BANDS = {"a1": {"a0", "a0_a1", "a1"}}
 
 def labels() -> dict:
     return json.load(open(os.path.join(ROOT, "scripts", "data", "theme-labels.json"), encoding="utf-8"))
+
+
+def schema_themes(cosydata: str) -> list[str] | None:
+    path = os.path.join(cosydata, "schemas", "themes.json")
+    if not os.path.exists(path):
+        return None
+    return sorted(json.load(open(path, encoding="utf-8"))["themes"])
+
+
+def check_labels(cosydata: str) -> int:
+    """Every schema theme needs a label in every language the table serves.
+
+    A theme without one is printed as its slug, which on a monolingual page is a foreign heading. That is how
+    `administration` and `customs` arrived: they were added to the dictionary and nothing asked whether the manual
+    could name them.
+    """
+    themes = schema_themes(cosydata)
+    if themes is None:
+        print(f"no {os.path.join(cosydata, 'schemas', 'themes.json')}: point --cosydata at a COSYdata checkout")
+        return 2
+    table = labels()
+    languages = [lang for lang in table if lang not in ("_note", "forms", "ui")]
+    problems = 0
+    for lang in sorted(languages):
+        missing = [theme for theme in themes if theme not in table[lang]]
+        dead = sorted(set(table[lang]) - set(themes))
+        if missing or dead:
+            problems += 1
+            print(f"{lang}: {len(table[lang])} labels for {len(themes)} themes")
+            if missing:
+                print(f"  no label for: {', '.join(missing)}")
+            if dead:
+                print(f"  label for a theme the schema does not have: {', '.join(dead)}")
+    if not problems:
+        print(f"{len(languages)} language(s) label all {len(themes)} schema themes, no label without a theme")
+    return 1 if problems else 0
 
 
 def entries(cosydata: str, lang: str, level: str) -> list[dict]:
@@ -208,10 +245,16 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--cosydata", default="/tmp/COSYdata")
     parser.add_argument("--manuals", default="/tmp/COSYManuals")
-    parser.add_argument("--lang", required=True)
-    parser.add_argument("--level", required=True)
+    parser.add_argument("--lang")
+    parser.add_argument("--level")
     parser.add_argument("--write", action="store_true")
+    parser.add_argument("--check-labels", action="store_true",
+                        help="verify that every theme in the dictionary schema has a label in every language")
     args = parser.parse_args()
+    if args.check_labels:
+        return check_labels(args.cosydata)
+    if not args.lang or not args.level:
+        parser.error("--lang and --level are required unless --check-labels is given")
     level = args.level.lower()
 
     table = labels()
