@@ -704,9 +704,19 @@ definition and example come from COSYdata, so the page cannot drift from the dic
 `scripts/data/theme-labels.json` (Italian is filled); a theme without a label prints its slug and is reported, rather
 than becoming an English heading on a monolingual page.
 
-The Italian A2 pilot: 977 entries over 24 themes, 24 pages plus an index, 977 ids, 0 unknown, linked from the level
-index as *Lessico completo A2* beside the two authored modules. The authored pages stay: the comparison is the point.
-A dry run writes nothing and prints the theme/entry table.
+Three sets are committed: Italian A0-A1 (1 278 entries, 31 themes), Italian A2 (977, 24) and French A2 (984, 21) -
+79 pages, 3 239 rows, 0 unknown ids, against 2 740 hand-written rows in the manual before them. Each level index links
+its set beside the authored modules (*Lessico completo A0-A1*, *Lessico completo A2*, *Lexique complet A2*); the
+authored pages stay, because the comparison is the point. A dry run writes nothing and prints the theme/entry table.
+
+Page chrome is per language too (`ui` in the same file: manual name, entries, themes, back link, level, subtitle,
+footer), and the singular is declared (`entries_one`, so a one-word theme reads *1 voce*, not *1 voci*). A language
+without `ui` strings is refused rather than printing Italian headings on a Russian page.
+
+`--write` also refuses a level whose `assets/app.js` has no flashcard handler: the shared stylesheet hides
+`.flashcard .definition` until the card carries `.flipped`, so without the handler every generated definition would
+be unreachable. That guard exists because it happened twice - `it/vocabulary/a2` and `fr/vocabulary/a2` both shipped
+engines without it, and the Italian case had been hiding the definitions of 32 authored pages.
 
 The pilot also found a defect worth keeping in mind: `.flashcard .definition` is `display:none` in the shared
 stylesheet and only `.flashcard.flipped` reveals it, and `manuals/it/vocabulary/a2/assets/app.js` had no handler, so
