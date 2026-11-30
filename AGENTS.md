@@ -1012,10 +1012,10 @@ markup is right either way, so only a click tells you.
 ## Lesson vocabulary anchors
 
 `npm run audit:lesson-anchors` -> `docs/LESSON_LEXICON_ANCHOR.md`. It asks the question the projection does not
-answer: can a lesson point at a manual page for the words it teaches? Of 2 019 lessons in the 23 planned general
-courses, 1 557 anchor at their own level, 115 only at the level the dictionary files the word under, 8 resolve to a
-theme with no page anywhere, and 339 have no word the dictionary knows. The 339 are Greek: the dictionary lacks the
-words, which is the same finding `audit:vocab-links` reports from the other side.
+answer: can a lesson point at a manual page for the words it teaches? Read the numbers from the report; what matters
+here is the failure it exposes. The lessons with no word the dictionary knows are almost all Greek, which is the same
+finding `audit:vocab-links` reports from the other side. After the fold fix below, 1 674 of 2 019 lessons anchor at
+their own level and 167 have no word, against 1 557 and 339 before it.
 
 The anchor is the theme most of a lesson's vocabulary falls in, not every word: a lesson is one page away from its
 own lexicon, which is what a lesson needs to revise on. Resolution is exact form plus the `data/form-lemmas` table,
@@ -1026,9 +1026,19 @@ which exists for Italian and Greek only, so French, Russian and English anchors 
 `npm run audit:unit-themes` -> `docs/UNIT_THEME_LEXICON.md`. A unit declares one of the 22 CEFR themes; this asks
 whether that theme is the one its words actually belong to, walking unit vocabulary -> dictionary entry -> theme slug
 -> V code -> platform theme through COSYdata's `taxonomy/crosswalk-themes.json` and `scripts/data/theme-crosswalk.json`.
-291 units carry a theme, 173 are judged (at least 8 attributable words), and in 89 of them (51 %) the declared theme is
-the dominant one. The 118 unjudged units are the honest part: French B2 resolves 3 of 40 words, and a share computed
-on three words is not evidence.
+291 units carry a theme, 194 are judged (at least 8 attributable words), and in 98 of them (51 %) the declared theme is
+the dominant one. The 97 unjudged units are the honest part: a share computed on three words is not evidence.
+
+Both numbers were wrong until the fold was fixed, and the bug is worth keeping because it is invisible in the output.
+`folded_index` keys the dictionary on `entry['plain']`, which is the headword with accents stripped, but `resolve` looked
+up the raw lowercased item - so **no accented item ever resolved**. Greek was measured at 4.5 % instead of 60.3 %,
+French at 31.6 % instead of 45.8 %, the platform total at 9 168 of 16 452 instead of 10 417, and the anchor report at
+1 557 anchored lessons instead of 1 674. The fold also removed
+the breve from й and the diaeresis from ё, which turned `здравствуйте` into `здраствуите` and gave `мой` and `мои` one
+key: Cyrillic marks are letters, not decoration. `strip_accents` now keeps them and `resolve` folds both sides, with the
+old all-marks fold kept as `bare()` because `data/form-lemmas` was built with it. `tests/lexicon-fold.test.js` covers
+all of it. The lesson generalises: an audit that reports a suspiciously low number for one language should be checked
+against that language's orthography before the number is believed.
 
 The report now says why a unit is unjudged instead of leaving it at that, because the five causes need five different
 answers. Of the 14 849 words the themed units teach: 5 056 name one platform theme, 721 sit in a split slug

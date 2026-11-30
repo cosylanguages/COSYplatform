@@ -3,24 +3,25 @@
  "lang": "fr",
  "level": "B2",
  "source": {
-  "cosydata_entries": 3621,
+  "cosydata_entries": 3972,
   "curriculum": "curriculums/fr/general/B2.json"
  },
  "summary": {
   "items": 520,
-  "exact": 33,
+  "exact": 82,
   "normalized": 2,
+  "form": 0,
   "related": 15,
-  "missing": 470,
-  "resolved_pct": 7,
-  "different_level": 30
+  "missing": 421,
+  "resolved_pct": 16,
+  "different_level": 69
  },
  "lessons": {
   "fr/general/B2/u01-l01": {
    "code": "FR-B2-001",
    "items": [
     {
-     "text": "Réserve",
+     "text": "réserve",
      "status": "related",
      "id": null,
      "level": null,
@@ -33,49 +34,49 @@
      ]
     },
     {
-     "text": "Nuance",
+     "text": "nuance",
      "status": "normalized",
      "id": "fr:nuanc:adjective",
      "level": "C2",
      "alternatives": []
     },
     {
-     "text": "Controversé",
+     "text": "controversé",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Prétendre",
+     "text": "prétendre",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Incontestable",
+     "text": "incontestable",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Réfutation",
+     "text": "réfutation",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Plausible",
+     "text": "plausible",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Plaidoyer",
+     "text": "plaidoyer",
      "status": "missing",
      "id": null,
      "level": null,
@@ -87,56 +88,56 @@
    "code": "FR-B2-002",
    "items": [
     {
-     "text": "Réticence",
+     "text": "réticence",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Affirmation",
+     "text": "affirmation",
+     "status": "exact",
+     "id": "fr:affirmation:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "stratégie",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Stratégie",
+     "text": "discours",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Discours",
+     "text": "éloquence",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Éloquence",
+     "text": "soutenu",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Soutenu",
+     "text": "postulat",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Postulat",
-     "status": "missing",
-     "id": null,
-     "level": null,
-     "alternatives": []
-    },
-    {
-     "text": "Persuasion",
+     "text": "persuasion",
      "status": "exact",
      "id": "fr:persuasion:noun",
      "level": "B2",
@@ -148,56 +149,56 @@
    "code": "FR-B2-003",
    "items": [
     {
-     "text": "Regret",
+     "text": "regret",
+     "status": "exact",
+     "id": "fr:regret:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "reproche",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Reproche",
+     "text": "remords",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Remords",
+     "text": "occasion manquée",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Occasion manquée",
-     "status": "missing",
-     "id": null,
-     "level": null,
-     "alternatives": []
-    },
-    {
-     "text": "Erreur",
+     "text": "erreur",
      "status": "exact",
      "id": "fr:erreur:noun",
      "level": "A0",
      "alternatives": []
     },
     {
-     "text": "Rétrospective",
+     "text": "rétrospective",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Rattraper",
+     "text": "rattraper",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Aposteriori",
+     "text": "aposteriori",
      "status": "missing",
      "id": null,
      "level": null,
@@ -209,21 +210,21 @@
    "code": "FR-B2-004",
    "items": [
     {
-     "text": "Diplomatie",
+     "text": "diplomatie",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Atténuation",
+     "text": "atténuation",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Circonspection",
+     "text": "circonspection",
      "status": "related",
      "id": null,
      "level": null,
@@ -236,35 +237,35 @@
      ]
     },
     {
-     "text": "Tact",
+     "text": "tact",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Euphemisme",
+     "text": "euphemisme",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Prudence",
+     "text": "prudence",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Consensus",
+     "text": "consensus",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Modération",
+     "text": "modération",
      "status": "missing",
      "id": null,
      "level": null,
@@ -276,56 +277,56 @@
    "code": "FR-B2-005",
    "items": [
     {
-     "text": "Accroissement",
+     "text": "accroissement",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Baisse",
+     "text": "baisse",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Mise en œuvre",
+     "text": "mise en œuvre",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Pérennisation",
+     "text": "pérennisation",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Suppression",
+     "text": "suppression",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Adhésion",
+     "text": "adhésion",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Nominalisation",
+     "text": "nominalisation",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Rapport",
+     "text": "rapport",
      "status": "related",
      "id": null,
      "level": null,
@@ -343,35 +344,35 @@
    "code": "FR-B2-006",
    "items": [
     {
-     "text": "Souveraineté",
+     "text": "souveraineté",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Gouvernance",
+     "text": "gouvernance",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Ratification",
+     "text": "ratification",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Multilatéralisme",
+     "text": "multilatéralisme",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Traité",
+     "text": "traité",
      "status": "related",
      "id": null,
      "level": null,
@@ -384,21 +385,21 @@
      ]
     },
     {
-     "text": "Ambassade",
+     "text": "ambassade",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Protocole",
+     "text": "protocole",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Sanction",
+     "text": "sanction",
      "status": "missing",
      "id": null,
      "level": null,
@@ -410,56 +411,56 @@
    "code": "FR-B2-007",
    "items": [
     {
-     "text": "Flux",
+     "text": "flux",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Mondialisation",
+     "text": "mondialisation",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Délocalisation",
+     "text": "délocalisation",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Souverainisme",
+     "text": "souverainisme",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Diaspora",
+     "text": "diaspora",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Exode",
+     "text": "exode",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Frontière",
+     "text": "frontière",
      "status": "exact",
      "id": "fr:frontiere:noun",
      "level": "A2",
      "alternatives": []
     },
     {
-     "text": "Compétitivité",
+     "text": "compétitivité",
      "status": "missing",
      "id": null,
      "level": null,
@@ -471,7 +472,7 @@
    "code": "FR-B2-008",
    "items": [
     {
-     "text": "Directive",
+     "text": "directive",
      "status": "related",
      "id": null,
      "level": null,
@@ -484,49 +485,49 @@
      ]
     },
     {
-     "text": "Commission",
+     "text": "commission",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Règlementation",
+     "text": "règlementation",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Harmonisation",
+     "text": "harmonisation",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Subvention",
+     "text": "subvention",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Souveraineté partagée",
+     "text": "souveraineté partagée",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Citoyenneté européenne",
+     "text": "citoyenneté européenne",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Traité",
+     "text": "traité",
      "status": "related",
      "id": null,
      "level": null,
@@ -544,56 +545,56 @@
    "code": "FR-B2-009",
    "items": [
     {
-     "text": "Médiation",
+     "text": "médiation",
+     "status": "exact",
+     "id": "fr:mediation:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "armistice",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Armistice",
+     "text": "cessez-le-feu",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Cessez-le-feu",
+     "text": "résolution",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Résolution",
+     "text": "casques bleus",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Casques bleus",
+     "text": "belligérant",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Belligérant",
+     "text": "négociateur",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Négociateur",
-     "status": "missing",
-     "id": null,
-     "level": null,
-     "alternatives": []
-    },
-    {
-     "text": "Ingérence",
+     "text": "ingérence",
      "status": "missing",
      "id": null,
      "level": null,
@@ -666,35 +667,35 @@
    "code": "FR-B2-011",
    "items": [
     {
-     "text": "Récession",
+     "text": "récession",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Volatilité",
+     "text": "volatilité",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Spéculation",
+     "text": "spéculation",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Liquidité",
+     "text": "liquidité",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Régulation",
+     "text": "régulation",
      "status": "missing",
      "id": null,
      "level": null,
@@ -708,14 +709,14 @@
      "alternatives": []
     },
     {
-     "text": "Dette publique",
+     "text": "dette publique",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Austérité",
+     "text": "austérité",
      "status": "missing",
      "id": null,
      "level": null,
@@ -727,56 +728,56 @@
    "code": "FR-B2-012",
    "items": [
     {
-     "text": "Auto-entrepreneur",
+     "text": "auto-entrepreneur",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Plateforme",
+     "text": "plateforme",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Prestation",
+     "text": "prestation",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Salariat",
+     "text": "salariat",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Précarisation",
+     "text": "précarisation",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Indépendant",
+     "text": "indépendant",
      "status": "exact",
      "id": "fr:independant:adjective",
      "level": "A2",
      "alternatives": []
     },
     {
-     "text": "Flexibilité",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "text": "flexibilité",
+     "status": "exact",
+     "id": "fr:flexibilite:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
-     "text": "Statut",
+     "text": "statut",
      "status": "missing",
      "id": null,
      "level": null,
@@ -788,56 +789,56 @@
    "code": "FR-B2-013",
    "items": [
     {
-     "text": "Coopérative",
+     "text": "coopérative",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Mutuelle",
+     "text": "mutuelle",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Équité",
+     "text": "équité",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Gouvernance démocratique",
+     "text": "gouvernance démocratique",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Lucrativité limitée",
+     "text": "lucrativité limitée",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Utilité sociale",
+     "text": "utilité sociale",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Inclusion",
+     "text": "inclusion",
      "status": "exact",
      "id": "fr:inclusion:noun",
      "level": "B2",
      "alternatives": []
     },
     {
-     "text": "Soutenable",
+     "text": "soutenable",
      "status": "missing",
      "id": null,
      "level": null,
@@ -849,56 +850,56 @@
    "code": "FR-B2-014",
    "items": [
     {
-     "text": "Inégalité",
+     "text": "inégalité",
      "status": "exact",
      "id": "fr:ingalit:noun",
      "level": "B1",
      "alternatives": []
     },
     {
-     "text": "Redistribution",
+     "text": "redistribution",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Fiscalité",
+     "text": "fiscalité",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Patrimoine",
+     "text": "patrimoine",
+     "status": "exact",
+     "id": "fr:patrimoine:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "pauvreté",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Pauvreté",
+     "text": "écart",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Écart",
+     "text": "imposition",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Imposition",
-     "status": "missing",
-     "id": null,
-     "level": null,
-     "alternatives": []
-    },
-    {
-     "text": "Justice sociale",
+     "text": "justice sociale",
      "status": "missing",
      "id": null,
      "level": null,
@@ -960,9 +961,9 @@
     },
     {
      "text": "Rupture",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:rupture:noun",
+     "level": "B1",
      "alternatives": []
     }
    ]
@@ -971,56 +972,56 @@
    "code": "FR-B2-016",
    "items": [
     {
-     "text": "Stylistique",
+     "text": "stylistique",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Trame",
+     "text": "trame",
+     "status": "exact",
+     "id": "fr:trame:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "protagoniste",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Protagoniste",
+     "text": "registre",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Registre",
+     "text": "procédé",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Procédé",
+     "text": "allégorie",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Allégorie",
+     "text": "verve",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Verve",
-     "status": "missing",
-     "id": null,
-     "level": null,
-     "alternatives": []
-    },
-    {
-     "text": "Évoquer",
+     "text": "évoquer",
      "status": "missing",
      "id": null,
      "level": null,
@@ -1032,56 +1033,56 @@
    "code": "FR-B2-017",
    "items": [
     {
-     "text": "Cinéaste",
+     "text": "cinéaste",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Esthétique",
+     "text": "esthétique",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Casting",
+     "text": "casting",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Bande originale",
+     "text": "bande originale",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Mise en scène",
+     "text": "mise en scène",
+     "status": "exact",
+     "id": "fr:mise-en-scene:phrase",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "distribution",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Distribution",
+     "text": "box-office",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Box-office",
-     "status": "missing",
-     "id": null,
-     "level": null,
-     "alternatives": []
-    },
-    {
-     "text": "Palmarès",
+     "text": "palmarès",
      "status": "missing",
      "id": null,
      "level": null,
@@ -1093,56 +1094,56 @@
    "code": "FR-B2-018",
    "items": [
     {
-     "text": "Exception culturelle",
+     "text": "exception culturelle",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Patrimoine",
+     "text": "patrimoine",
+     "status": "exact",
+     "id": "fr:patrimoine:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "subvention",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Subvention",
+     "text": "droit d'auteur",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Droit d'auteur",
-     "status": "missing",
-     "id": null,
-     "level": null,
-     "alternatives": []
-    },
-    {
-     "text": "Diversité",
+     "text": "diversité",
      "status": "exact",
      "id": "fr:diversite:noun",
      "level": "B2",
      "alternatives": []
     },
     {
-     "text": "Rayonnement",
+     "text": "rayonnement",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Mécénat",
+     "text": "mécénat",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Souveraineté",
+     "text": "souveraineté",
      "status": "missing",
      "id": null,
      "level": null,
@@ -1154,56 +1155,56 @@
    "code": "FR-B2-019",
    "items": [
     {
-     "text": "Déontologie",
+     "text": "déontologie",
      "status": "exact",
      "id": "fr:deontologie:noun",
      "level": "C1",
      "alternatives": []
     },
     {
-     "text": "Censure",
+     "text": "censure",
+     "status": "exact",
+     "id": "fr:censure:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "autonomie",
+     "status": "exact",
+     "id": "fr:autonomie:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "diffamation",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Autonomie",
+     "text": "investigation",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Diffamation",
+     "text": "secret des sources",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Investigation",
+     "text": "transparence",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Secret des sources",
-     "status": "missing",
-     "id": null,
-     "level": null,
-     "alternatives": []
-    },
-    {
-     "text": "Transparence",
-     "status": "missing",
-     "id": null,
-     "level": null,
-     "alternatives": []
-    },
-    {
-     "text": "Ligne",
+     "text": "ligne",
      "status": "missing",
      "id": null,
      "level": null,
@@ -1215,56 +1216,56 @@
    "code": "FR-B2-020",
    "items": [
     {
-     "text": "Streaming",
+     "text": "streaming",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Algorithme de recommandation",
+     "text": "algorithme de recommandation",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Boulimie de visionnage",
+     "text": "boulimie de visionnage",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Format",
+     "text": "format",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Production originale",
+     "text": "production originale",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Monopole",
+     "text": "monopole",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Usages",
+     "text": "usages",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Pénétration",
+     "text": "pénétration",
      "status": "missing",
      "id": null,
      "level": null,
@@ -1276,56 +1277,56 @@
    "code": "FR-B2-021",
    "items": [
     {
-     "text": "Bioéthique",
+     "text": "bioéthique",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Génome",
+     "text": "génome",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Modification",
+     "text": "modification",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Eugénisme",
+     "text": "eugénisme",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Comité d'éthique",
+     "text": "comité d'éthique",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Dignité humaine",
+     "text": "dignité humaine",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Principe de précaution",
+     "text": "principe de précaution",
      "status": "exact",
      "id": "fr:principe-de-prcaution:noun",
      "level": "C2",
      "alternatives": []
     },
     {
-     "text": "Dérive",
+     "text": "dérive",
      "status": "missing",
      "id": null,
      "level": null,
@@ -1337,59 +1338,59 @@
    "code": "FR-B2-022",
    "items": [
     {
-     "text": "Transhumanisme",
+     "text": "transhumanisme",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Implant",
+     "text": "implant",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Longévité",
+     "text": "longévité",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Augmentation",
+     "text": "augmentation",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Machine",
+     "text": "machine",
      "status": "exact",
      "id": "fr:machine:noun",
      "level": "A1",
      "alternatives": []
     },
     {
-     "text": "Conscience",
+     "text": "conscience",
      "status": "exact",
      "id": "fr:conscience:noun",
      "level": "B2",
      "alternatives": []
     },
     {
-     "text": "Post-humain",
+     "text": "post-humain",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Utopie",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "text": "utopie",
+     "status": "exact",
+     "id": "fr:utopie:noun",
+     "level": "B1",
      "alternatives": []
     }
    ]
@@ -1398,56 +1399,56 @@
    "code": "FR-B2-023",
    "items": [
     {
-     "text": "Biais algorithmique",
+     "text": "biais algorithmique",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Opacité",
+     "text": "opacité",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Autonomie",
+     "text": "autonomie",
+     "status": "exact",
+     "id": "fr:autonomie:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "responsabilité civile",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Responsabilité civile",
+     "text": "neutralité",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Neutralité",
+     "text": "supervision",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Supervision",
+     "text": "apprentissage profond",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Apprentissage profond",
-     "status": "missing",
-     "id": null,
-     "level": null,
-     "alternatives": []
-    },
-    {
-     "text": "Arbitrage",
+     "text": "arbitrage",
      "status": "missing",
      "id": null,
      "level": null,
@@ -1459,56 +1460,56 @@
    "code": "FR-B2-024",
    "items": [
     {
-     "text": "Collapsologie",
+     "text": "collapsologie",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Résilience",
+     "text": "résilience",
+     "status": "exact",
+     "id": "fr:resilience:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "rupture systémique",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Rupture systémique",
+     "text": "ressource critique",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Ressource critique",
+     "text": "seuil de basculement",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Seuil de basculement",
-     "status": "missing",
-     "id": null,
-     "level": null,
-     "alternatives": []
-    },
-    {
-     "text": "Planète",
+     "text": "planète",
      "status": "exact",
      "id": "fr:planete:noun",
      "level": "A2",
      "alternatives": []
     },
     {
-     "text": "Effondrement",
+     "text": "effondrement",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Projections",
+     "text": "projections",
      "status": "missing",
      "id": null,
      "level": null,
@@ -1520,42 +1521,42 @@
    "code": "FR-B2-025",
    "items": [
     {
-     "text": "Intégrité",
+     "text": "intégrité",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Plagiat",
+     "text": "plagiat",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Conflit d'intérêts",
+     "text": "conflit d'intérêts",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Recherche appliquée",
+     "text": "recherche appliquée",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Brevabilité",
+     "text": "brevabilité",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Publication",
+     "text": "publication",
      "status": "related",
      "id": null,
      "level": null,
@@ -1568,14 +1569,14 @@
      ]
     },
     {
-     "text": "Évaluation par les pairs",
+     "text": "évaluation par les pairs",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Indépendance",
+     "text": "indépendance",
      "status": "missing",
      "id": null,
      "level": null,
@@ -1587,56 +1588,56 @@
    "code": "FR-B2-026",
    "items": [
     {
-     "text": "Campus",
+     "text": "campus",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Équivalence",
+     "text": "équivalence",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Erasmus",
+     "text": "erasmus",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Recherche",
+     "text": "recherche",
+     "status": "exact",
+     "id": "fr:recherche:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "mobilité",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Mobilité",
+     "text": "frais de scolarité",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Frais de scolarité",
+     "text": "attractivité",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Attractivité",
-     "status": "missing",
-     "id": null,
-     "level": null,
-     "alternatives": []
-    },
-    {
-     "text": "Cursus",
+     "text": "cursus",
      "status": "missing",
      "id": null,
      "level": null,
@@ -1648,59 +1649,59 @@
    "code": "FR-B2-027",
    "items": [
     {
-     "text": "Mobilisation",
+     "text": "mobilisation",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Grève du climat",
+     "text": "grève du climat",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Militantisme",
+     "text": "militantisme",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Désenchantement",
+     "text": "désenchantement",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Abstention",
+     "text": "abstention",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Engagé",
+     "text": "engagé",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Génération",
+     "text": "génération",
      "status": "exact",
      "id": "fr:gnration:noun",
      "level": "B1",
      "alternatives": []
     },
     {
-     "text": "Revendication",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "text": "revendication",
+     "status": "exact",
+     "id": "fr:revendication:noun",
+     "level": "B1",
      "alternatives": []
     }
    ]
@@ -1709,56 +1710,56 @@
    "code": "FR-B2-028",
    "items": [
     {
-     "text": "Esprit critique",
+     "text": "esprit critique",
+     "status": "exact",
+     "id": "fr:esprit-critique:phrase",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "décodage",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Décodage",
+     "text": "stéréotype",
+     "status": "exact",
+     "id": "fr:stereotype:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "représentation",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Stéréotype",
+     "text": "biais",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Représentation",
+     "text": "infox",
+     "status": "exact",
+     "id": "fr:infox:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "pédagogie",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Biais",
-     "status": "missing",
-     "id": null,
-     "level": null,
-     "alternatives": []
-    },
-    {
-     "text": "Infox",
-     "status": "missing",
-     "id": null,
-     "level": null,
-     "alternatives": []
-    },
-    {
-     "text": "Pédagogie",
-     "status": "missing",
-     "id": null,
-     "level": null,
-     "alternatives": []
-    },
-    {
-     "text": "Discernement",
+     "text": "discernement",
      "status": "missing",
      "id": null,
      "level": null,
@@ -1770,56 +1771,56 @@
    "code": "FR-B2-029",
    "items": [
     {
-     "text": "Reconversion",
+     "text": "reconversion",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Bilan de compétences",
+     "text": "bilan de compétences",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Formation continue",
+     "text": "formation continue",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Employabilité",
+     "text": "employabilité",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Adaptabilité",
+     "text": "adaptabilité",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Compétences douces (soft skills)",
+     "text": "compétences douces (soft skills)",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Évolution",
+     "text": "évolution",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Vecteur",
+     "text": "vecteur",
      "status": "missing",
      "id": null,
      "level": null,
@@ -1831,56 +1832,56 @@
    "code": "FR-B2-030",
    "items": [
     {
-     "text": "Santé mentale",
+     "text": "santé mentale",
      "status": "exact",
      "id": "fr:sant-mentale:noun",
      "level": "B1",
      "alternatives": []
     },
     {
-     "text": "Anxiété",
+     "text": "anxiété",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Pression sociale",
+     "text": "pression sociale",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Cyberharcèlement",
+     "text": "cyberharcèlement",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Accompagnement",
+     "text": "accompagnement",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Décrochage",
+     "text": "décrochage",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Bien-être",
+     "text": "bien-être",
      "status": "exact",
      "id": "fr:bien-tre:noun",
      "level": "B1",
      "alternatives": []
     },
     {
-     "text": "Écoute",
+     "text": "écoute",
      "status": "related",
      "id": null,
      "level": null,
@@ -1898,56 +1899,56 @@
    "code": "FR-B2-031",
    "items": [
     {
-     "text": "Tribunal",
+     "text": "tribunal",
      "status": "exact",
      "id": "fr:tribunal:noun",
      "level": "A2",
      "alternatives": []
     },
     {
-     "text": "Magistrat",
+     "text": "magistrat",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Juré",
+     "text": "juré",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Procureur",
+     "text": "procureur",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Verdict",
+     "text": "verdict",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Présomption d'innocence",
+     "text": "présomption d'innocence",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Instruction",
+     "text": "instruction",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Appel",
+     "text": "appel",
      "status": "related",
      "id": null,
      "level": null,
@@ -1965,56 +1966,56 @@
    "code": "FR-B2-032",
    "items": [
     {
-     "text": "Récidive",
+     "text": "récidive",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Incarcération",
+     "text": "incarcération",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Peine alternative",
+     "text": "peine alternative",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Travail d'intérêt général",
+     "text": "travail d'intérêt général",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Bracelet électronique",
+     "text": "bracelet électronique",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Réinsertion",
+     "text": "réinsertion",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Surpopulation carcérale",
+     "text": "surpopulation carcérale",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Dissuasion",
+     "text": "dissuasion",
      "status": "missing",
      "id": null,
      "level": null,
@@ -2026,56 +2027,56 @@
    "code": "FR-B2-033",
    "items": [
     {
-     "text": "Cyberattaque",
+     "text": "cyberattaque",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Rançongiciel",
+     "text": "rançongiciel",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Usurpation d'identité",
+     "text": "usurpation d'identité",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Cryptage",
+     "text": "cryptage",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Piratage",
+     "text": "piratage",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Vulnérabilité",
+     "text": "vulnérabilité",
+     "status": "exact",
+     "id": "fr:vulnerabilite:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "données sensibles",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Données sensibles",
-     "status": "missing",
-     "id": null,
-     "level": null,
-     "alternatives": []
-    },
-    {
-     "text": "Impunité",
+     "text": "impunité",
      "status": "missing",
      "id": null,
      "level": null,
@@ -2087,56 +2088,56 @@
    "code": "FR-B2-034",
    "items": [
     {
-     "text": "Laïcité",
+     "text": "laïcité",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Neutralité",
+     "text": "neutralité",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Liberté de conscience",
+     "text": "liberté de conscience",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Espace public",
+     "text": "espace public",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Sphère privée",
+     "text": "sphère privée",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Cultes",
+     "text": "cultes",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Vivre-ensemble",
+     "text": "vivre-ensemble",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Principe",
+     "text": "principe",
      "status": "missing",
      "id": null,
      "level": null,
@@ -2148,56 +2149,56 @@
    "code": "FR-B2-035",
    "items": [
     {
-     "text": "Lanceur d'alerte",
+     "text": "lanceur d'alerte",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Désobéissance civile",
+     "text": "désobéissance civile",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Légitimité",
+     "text": "légitimité",
+     "status": "exact",
+     "id": "fr:legitimite:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "légalité",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Légalité",
+     "text": "intérêt général",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Intérêt général",
+     "text": "poursuite",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Poursuite",
+     "text": "immunité",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Immunité",
-     "status": "missing",
-     "id": null,
-     "level": null,
-     "alternatives": []
-    },
-    {
-     "text": "Militantisme",
+     "text": "militantisme",
      "status": "missing",
      "id": null,
      "level": null,
@@ -2209,56 +2210,56 @@
    "code": "FR-B2-036",
    "items": [
     {
-     "text": "Métropole",
+     "text": "métropole",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Désertification",
+     "text": "désertification",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Services publics",
+     "text": "services publics",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Attractivité",
+     "text": "attractivité",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Fracture territoriale",
+     "text": "fracture territoriale",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Aménagement",
+     "text": "aménagement",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Centralité",
+     "text": "centralité",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Périphérie",
+     "text": "périphérie",
      "status": "missing",
      "id": null,
      "level": null,
@@ -2270,56 +2271,56 @@
    "code": "FR-B2-037",
    "items": [
     {
-     "text": "Gentrification",
+     "text": "gentrification",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Mixité sociale",
+     "text": "mixité sociale",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Spéculation immobilière",
+     "text": "spéculation immobilière",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Quartier populaire",
+     "text": "quartier populaire",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Rénovation urbaine",
+     "text": "rénovation urbaine",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Logement social",
+     "text": "logement social",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Éviction",
+     "text": "éviction",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Cohésion",
+     "text": "cohésion",
      "status": "missing",
      "id": null,
      "level": null,
@@ -2331,56 +2332,56 @@
    "code": "FR-B2-038",
    "items": [
     {
-     "text": "Bioclimatique",
+     "text": "bioclimatique",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Isolant naturel",
+     "text": "isolant naturel",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Bâtiment basse consommation",
+     "text": "bâtiment basse consommation",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Empreinte carbone",
+     "text": "empreinte carbone",
      "status": "exact",
      "id": "fr:empreinte-carbone:noun",
      "level": "B1",
      "alternatives": []
     },
     {
-     "text": "Matériau biosourcé",
+     "text": "matériau biosourcé",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Îlot de fraîcheur",
+     "text": "îlot de fraîcheur",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Écoquartier",
+     "text": "écoquartier",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Conception",
+     "text": "conception",
      "status": "missing",
      "id": null,
      "level": null,
@@ -2392,56 +2393,56 @@
    "code": "FR-B2-039",
    "items": [
     {
-     "text": "Ville du quart d'heure",
+     "text": "ville du quart d'heure",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Proximité",
+     "text": "proximité",
+     "status": "exact",
+     "id": "fr:proximite:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "intermodalité",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Intermodalité",
+     "text": "mobilité active",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Mobilité active",
+     "text": "desynchronisation",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Desynchronisation",
+     "text": "aménagement",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Aménagement",
+     "text": "flux",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Flux",
-     "status": "missing",
-     "id": null,
-     "level": null,
-     "alternatives": []
-    },
-    {
-     "text": "Espace public",
+     "text": "espace public",
      "status": "missing",
      "id": null,
      "level": null,
@@ -2453,59 +2454,59 @@
    "code": "FR-B2-040",
    "items": [
     {
-     "text": "Patrimoine classé",
+     "text": "patrimoine classé",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Audace architecturale",
+     "text": "audace architecturale",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Contraste",
+     "text": "contraste",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Restauration",
+     "text": "restauration",
+     "status": "exact",
+     "id": "fr:restauration:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "périmètre protégé",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Périmètre protégé",
+     "text": "identité visuelle",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Identité visuelle",
+     "text": "modernité",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Modernité",
-     "status": "missing",
-     "id": null,
-     "level": null,
-     "alternatives": []
-    },
-    {
-     "text": "Harmonie",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "text": "harmonie",
+     "status": "exact",
+     "id": "fr:harmonie:noun",
+     "level": "B1",
      "alternatives": []
     }
    ]
@@ -2521,49 +2522,49 @@
      "alternatives": []
     },
     {
-     "text": "Norme",
+     "text": "norme",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Orthographe",
+     "text": "orthographe",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Purisme",
+     "text": "purisme",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Évolution linguistique",
+     "text": "évolution linguistique",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Usage",
+     "text": "usage",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Réforme",
+     "text": "réforme",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Lexicographie",
+     "text": "lexicographie",
      "status": "missing",
      "id": null,
      "level": null,
@@ -2575,14 +2576,14 @@
    "code": "FR-B2-042",
    "items": [
     {
-     "text": "Anglicisme",
+     "text": "anglicisme",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Emprunt",
+     "text": "emprunt",
      "status": "related",
      "id": null,
      "level": null,
@@ -2595,42 +2596,42 @@
      ]
     },
     {
-     "text": "Neologisme",
+     "text": "neologisme",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Équivalent",
+     "text": "équivalent",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Surcharge",
+     "text": "surcharge",
+     "status": "exact",
+     "id": "fr:surcharge:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "loi Toubon",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Loi Toubon",
+     "text": "traduction",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Traduction",
-     "status": "missing",
-     "id": null,
-     "level": null,
-     "alternatives": []
-    },
-    {
-     "text": "Purity",
+     "text": "purity",
      "status": "missing",
      "id": null,
      "level": null,
@@ -2642,56 +2643,56 @@
    "code": "FR-B2-043",
    "items": [
     {
-     "text": "Écriture inclusive",
+     "text": "écriture inclusive",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Point médian",
+     "text": "point médian",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Féminisation",
+     "text": "féminisation",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Accord de proximité",
+     "text": "accord de proximité",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Inclusivité",
+     "text": "inclusivité",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Genre neutre",
+     "text": "genre neutre",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Usage",
+     "text": "usage",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Controverse",
+     "text": "controverse",
      "status": "missing",
      "id": null,
      "level": null,
@@ -2703,56 +2704,56 @@
    "code": "FR-B2-044",
    "items": [
     {
-     "text": "Verlan",
+     "text": "verlan",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Argot",
+     "text": "argot",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Registre familier",
+     "text": "registre familier",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Troncation",
+     "text": "troncation",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Variété sociolinguistique",
+     "text": "variété sociolinguistique",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Code",
+     "text": "code",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Identité",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "text": "identité",
+     "status": "exact",
+     "id": "fr:identite:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
-     "text": "Glissement",
+     "text": "glissement",
      "status": "missing",
      "id": null,
      "level": null,
@@ -2764,42 +2765,42 @@
    "code": "FR-B2-045",
    "items": [
     {
-     "text": "Plurilinguisme",
+     "text": "plurilinguisme",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Coexistence",
+     "text": "coexistence",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Diversité",
+     "text": "diversité",
      "status": "exact",
      "id": "fr:diversite:noun",
      "level": "B2",
      "alternatives": []
     },
     {
-     "text": "Bilinguisme",
+     "text": "bilinguisme",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Atout cognitif",
+     "text": "atout cognitif",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Rayonnement",
+     "text": "rayonnement",
      "status": "missing",
      "id": null,
      "level": null,
@@ -2813,7 +2814,7 @@
      "alternatives": []
     },
     {
-     "text": "Coopération",
+     "text": "coopération",
      "status": "missing",
      "id": null,
      "level": null,
@@ -2875,9 +2876,9 @@
     },
     {
      "text": "légitimité",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:legitimite:noun",
+     "level": "B2",
      "alternatives": []
     }
    ]
@@ -2887,16 +2888,16 @@
    "items": [
     {
      "text": "campagne",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:campagne:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "slogan",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:slogan:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -2936,9 +2937,9 @@
     },
     {
      "text": "promesse",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:promesse:noun",
+     "level": "B1",
      "alternatives": []
     }
    ]
@@ -3145,9 +3146,9 @@
     },
     {
      "text": "audience",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:audience:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -3192,9 +3193,9 @@
    "items": [
     {
      "text": "influenceur",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:influenceur:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -3240,9 +3241,9 @@
     },
     {
      "text": "cible",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:cible:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -3280,9 +3281,9 @@
     },
     {
      "text": "saturation",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:saturation:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
@@ -3320,9 +3321,9 @@
    "items": [
     {
      "text": "consentement",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:consentement:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
@@ -3334,9 +3335,9 @@
     },
     {
      "text": "profil",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:profil:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -3381,23 +3382,23 @@
    "items": [
     {
      "text": "rumeur",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:rumeur:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "source",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:source:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "vérification",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:verification:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -3416,16 +3417,16 @@
     },
     {
      "text": "manipulation",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:manipulation:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "preuve",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:preuve:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -3497,9 +3498,9 @@
     },
     {
      "text": "héritage",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:heritage:noun",
+     "level": "B1",
      "alternatives": []
     }
    ]
@@ -3523,9 +3524,9 @@
     },
     {
      "text": "monument",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:monument:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -3577,9 +3578,9 @@
     },
     {
      "text": "témoignage",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:temoignage:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -3605,9 +3606,9 @@
     },
     {
      "text": "authenticité",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:authenticite:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
@@ -3666,9 +3667,9 @@
     },
     {
      "text": "vérité",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "fr:verite:noun",
+     "level": "A2",
      "alternatives": []
     },
     {
@@ -3752,56 +3753,56 @@
    "code": "FR-B2-061",
    "items": [
     {
-     "text": "Essai argumentatif",
+     "text": "essai argumentatif",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Problématique",
+     "text": "problématique",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Plan dialectique",
+     "text": "plan dialectique",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Thèse",
+     "text": "thèse",
+     "status": "exact",
+     "id": "fr:these:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "antithèse",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Antithèse",
+     "text": "synthèse",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Synthèse",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "text": "transition",
+     "status": "exact",
+     "id": "fr:transition:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
-     "text": "Transition",
-     "status": "missing",
-     "id": null,
-     "level": null,
-     "alternatives": []
-    },
-    {
-     "text": "Conclusion",
+     "text": "conclusion",
      "status": "missing",
      "id": null,
      "level": null,
@@ -3813,56 +3814,56 @@
    "code": "FR-B2-062",
    "items": [
     {
-     "text": "Implicite",
+     "text": "implicite",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Ironie",
+     "text": "ironie",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Inférence",
+     "text": "inférence",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Déduction",
+     "text": "déduction",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Nuance",
+     "text": "nuance",
      "status": "normalized",
      "id": "fr:nuanc:adjective",
      "level": "C2",
      "alternatives": []
     },
     {
-     "text": "Prise de position",
+     "text": "prise de position",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Ton",
+     "text": "ton",
      "status": "exact",
-     "id": "fr:ton:pronoun",
+     "id": "fr:ton:determiner",
      "level": "A0",
      "alternatives": []
     },
     {
-     "text": "Synthèse",
+     "text": "synthèse",
      "status": "missing",
      "id": null,
      "level": null,
@@ -3874,35 +3875,35 @@
    "code": "FR-B2-063",
    "items": [
     {
-     "text": "Déclencheur",
+     "text": "déclencheur",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Exposé",
+     "text": "exposé",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Contre-argument",
+     "text": "contre-argument",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Rebondir",
+     "text": "rebondir",
      "status": "exact",
      "id": "fr:rebondir:verb",
      "level": "A0",
      "alternatives": []
     },
     {
-     "text": "Nuancer",
+     "text": "nuancer",
      "status": "related",
      "id": null,
      "level": null,
@@ -3915,21 +3916,21 @@
      ]
     },
     {
-     "text": "Convaincre",
+     "text": "convaincre",
+     "status": "exact",
+     "id": "fr:convaincre:verb",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "répartie",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Répartie",
-     "status": "missing",
-     "id": null,
-     "level": null,
-     "alternatives": []
-    },
-    {
-     "text": "Défense",
+     "text": "défense",
      "status": "missing",
      "id": null,
      "level": null,
@@ -3941,56 +3942,56 @@
    "code": "FR-B2-064",
    "items": [
     {
-     "text": "Piège grammatical",
+     "text": "piège grammatical",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Accord du participe passé",
+     "text": "accord du participe passé",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Concordance",
+     "text": "concordance",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Régime prépositionnel",
+     "text": "régime prépositionnel",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Faux amis",
+     "text": "faux amis",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Registre",
+     "text": "registre",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Précision",
+     "text": "précision",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Maîtrise",
+     "text": "maîtrise",
      "status": "missing",
      "id": null,
      "level": null,
@@ -4002,7 +4003,7 @@
    "code": "FR-B2-065",
    "items": [
     {
-     "text": "Nuancer",
+     "text": "nuancer",
      "status": "related",
      "id": null,
      "level": null,
@@ -4015,42 +4016,42 @@
      ]
     },
     {
-     "text": "Concéder",
+     "text": "concéder",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Problématiser",
+     "text": "problématiser",
      "status": "exact",
      "id": "fr:problmatiser:verb",
      "level": "C2",
      "alternatives": []
     },
     {
-     "text": "Étayer",
+     "text": "étayer",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Synthétiser",
+     "text": "synthétiser",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Reformuler",
+     "text": "reformuler",
      "status": "missing",
      "id": null,
      "level": null,
      "alternatives": []
     },
     {
-     "text": "Argumenter",
+     "text": "argumenter",
      "status": "related",
      "id": null,
      "level": null,
@@ -4063,7 +4064,7 @@
      ]
     },
     {
-     "text": "Conclure",
+     "text": "conclure",
      "status": "missing",
      "id": null,
      "level": null,

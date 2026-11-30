@@ -16,6 +16,7 @@ import collections
 import importlib.util
 import json
 import os
+import unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOC = os.path.join(ROOT, 'docs', 'LESSON_LEXICON_ANCHOR.md')
@@ -30,11 +31,28 @@ COURSES = [
 ]
 
 
+_MATCHER = None
+
+
 def load_matcher():
-    spec = importlib.util.spec_from_file_location('vocab_map', MATCHER)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+    global _MATCHER
+    if _MATCHER is None:
+        spec = importlib.util.spec_from_file_location('vocab_map', MATCHER)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        _MATCHER = module
+    return _MATCHER
+
+
+def fold(text):
+    """The fold `folded_index` keys on, so an accented item finds its stripped key."""
+    return load_matcher().strip_accents((text or "").strip().lower())
+
+
+def bare(text):
+    """The older fold, every combining mark removed; `data/form-lemmas` was built with it."""
+    decomposed = unicodedata.normalize("NFD", (text or "").strip().lower())
+    return "".join(c for c in decomposed if unicodedata.category(c) != "Mn")
 
 
 def folded_index(entries):
@@ -49,15 +67,19 @@ def folded_index(entries):
 
 
 def resolve(item, index, forms):
-    key = item.strip().lower()
-    if not key:
-        return None
-    entry = index.get(key)
-    if entry:
-        return entry
-    record = forms.get(key)
-    lemma = (record or {}).get('lemma') if isinstance(record, dict) else None
-    return index.get(lemma) if lemma else None
+    keys = [k for k in (fold(item), bare(item)) if k]
+    for key in keys:
+        entry = index.get(key)
+        if entry:
+            return entry
+        record = forms.get(key)
+        lemma = (record or {}).get('lemma') if isinstance(record, dict) else None
+        if lemma:
+            for candidate in (lemma, fold(lemma), bare(lemma)):
+                entry = index.get(candidate)
+                if entry:
+                    return entry
+    return None
 
 
 def main():
