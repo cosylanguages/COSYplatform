@@ -5,8 +5,8 @@ French, Italian, Greek and Russian. The matcher in `build-vocab-id-map.py` repor
 item against the COSYdata dictionary; this splits the unresolved ones into the three things they are,
 because only one of them is dictionary backlog.
 
-10857 of 16452 items resolve (66 %). Of the rest, 122 are inflected forms of
-headwords that exist, 184 are metalanguage, and 5281 are content
+11051 of 16452 items resolve (67 %). Of the rest, 122 are inflected forms of
+headwords that exist, 180 are metalanguage, and 5091 are content
 words nobody has written.
 
 | course | items | resolved | linkable | resolved of linkable | inflected | metalanguage | content |
@@ -17,23 +17,23 @@ words nobody has written.
 | general-en-b2 | 1593 | 82 % | 1580 | 84 % | 18 | 13 | 237 |
 | general-en-c1 | 833 | 76 % | 824 | 78 % | 8 | 9 | 170 |
 | general-en-c2 | 463 | 63 % | 463 | 65 % | 12 | 0 | 152 |
-| general-fr-a1 | 1135 | 77 % | 1128 | 80 % | 2 | 7 | 227 |
-| general-fr-a2 | 520 | 46 % | 512 | 51 % | 0 | 8 | 251 |
-| general-fr-b1 | 520 | 52 % | 517 | 55 % | 5 | 3 | 230 |
-| general-fr-b2 | 520 | 24 % | 519 | 26 % | 1 | 1 | 382 |
-| general-fr-c1 | 520 | 31 % | 518 | 32 % | 5 | 2 | 347 |
-| general-fr-c2 | 463 | 21 % | 457 | 24 % | 3 | 6 | 346 |
+| general-fr-a1 | 1135 | 78 % | 1130 | 80 % | 2 | 5 | 219 |
+| general-fr-a2 | 520 | 47 % | 512 | 53 % | 0 | 8 | 242 |
+| general-fr-b1 | 520 | 55 % | 518 | 58 % | 5 | 2 | 213 |
+| general-fr-b2 | 520 | 28 % | 519 | 30 % | 1 | 1 | 362 |
+| general-fr-c1 | 520 | 35 % | 519 | 36 % | 5 | 1 | 325 |
+| general-fr-c2 | 463 | 25 % | 457 | 28 % | 3 | 6 | 324 |
 | general-it-a1 | 520 | 78 % | 519 | 78 % | 7 | 1 | 105 |
 | general-it-a2 | 520 | 69 % | 516 | 69 % | 4 | 4 | 155 |
 | general-it-b1 | 520 | 68 % | 520 | 68 % | 6 | 0 | 160 |
 | general-el-a1 | 520 | 77 % | 437 | 91 % | 2 | 83 | 37 |
 | general-el-a2 | 520 | 46 % | 507 | 47 % | 0 | 13 | 270 |
-| general-ru-a1 | 868 | 83 % | 866 | 84 % | 6 | 2 | 136 |
-| general-ru-a2 | 518 | 68 % | 508 | 69 % | 3 | 10 | 148 |
-| general-ru-b1 | 518 | 34 % | 513 | 35 % | 2 | 5 | 333 |
-| general-ru-b2 | 518 | 14 % | 517 | 15 % | 0 | 1 | 442 |
-| general-ru-c1 | 520 | 24 % | 518 | 24 % | 0 | 2 | 394 |
-| general-ru-c2 | 516 | 21 % | 513 | 21 % | 1 | 3 | 406 |
+| general-ru-a1 | 868 | 84 % | 866 | 84 % | 6 | 2 | 133 |
+| general-ru-a2 | 518 | 69 % | 508 | 70 % | 3 | 10 | 143 |
+| general-ru-b1 | 518 | 38 % | 513 | 38 % | 2 | 5 | 315 |
+| general-ru-b2 | 518 | 19 % | 517 | 19 % | 0 | 1 | 420 |
+| general-ru-c1 | 520 | 29 % | 518 | 29 % | 0 | 2 | 368 |
+| general-ru-c2 | 516 | 24 % | 513 | 24 % | 1 | 3 | 388 |
 
 ## The dictionary is the gap, not the matcher
 
@@ -42,8 +42,8 @@ COSYdata entry counts in the checkout this ran against:
 | language | entries | levels |
 |---|---|---|
 | en | 13605 | A0 476, A1 1264, A2 3171, B1 3102, B2 2515, C1 1914, C2 1163 |
-| fr | 4007 | A0 1061, A1 611, A2 984, B1 539, B2 320, C1 191, C2 301 |
-| ru | 3449 | A0 212, A1 666, A2 1445, B1 346, B2 300, C1 190, C2 290 |
+| fr | 4034 | A0 1061, A1 611, A2 984, B1 539, B2 347, C1 191, C2 301 |
+| ru | 3471 | A0 212, A1 666, A2 1445, B1 346, B2 322, C1 190, C2 290 |
 | it | 3926 | A0 275, A1 1003, A2 977, B1 959, B2 230, C1 186, C2 296 |
 | el | 1838 | A0 154, A1 969, A2 321, B1 137, B2 89, C1 27, C2 141 |
 
@@ -51,11 +51,11 @@ The five courses with the largest backlog:
 
 | course | content |
 |---|---|
-| general-ru-b2 | 442 |
-| general-ru-c2 | 406 |
-| general-ru-c1 | 394 |
-| general-fr-b2 | 382 |
-| general-fr-c1 | 347 |
+| general-ru-b2 | 420 |
+| general-ru-c2 | 388 |
+| general-ru-c1 | 368 |
+| general-fr-b2 | 362 |
+| general-fr-c1 | 325 |
 
 The shape is the same in every language: the shelves built first are covered and the shelves built
 last are not. English A1 sits at 97 % because its dictionary was written against that curriculum;
@@ -78,7 +78,7 @@ Form-to-lemma maps in this checkout: el 912, it 1353.
 
 The lever is real but small, because the dictionary records few forms. The remaining gap is therefore
 not a matcher gap and not a link gap; it is missing lemmas and missing declared plurals in COSYdata.
-- **metalanguage** — the words a grammar syllabus uses about itself: 184 items,
+- **metalanguage** — the words a grammar syllabus uses about itself: 180 items,
   the most in general-el-a1. These do not belong in the learner dictionary. No language in
   COSYdata has an entry for *conjugaison* or *πτώση*, and none should: an A1 word list that offers
   *υποτακτική* is not an A1 word list. They are scaffolding, and their home is the glossary of the
@@ -124,7 +124,7 @@ not a matcher gap and not a link gap; it is missing lemmas and missing declared 
 ## general-fr-a1
 
 - **inflected**: dose → dos; volé → vol
-- **metalanguage**: voyelle; consonne; accent; mode; accent; syllabe
+- **metalanguage**: voyelle; consonne; mode; syllabe; exemple
 - **content**: nom de famille; dessus; dessous; merci beaucoup; madame; monsieur
 
 ## general-fr-a2
@@ -135,19 +135,19 @@ not a matcher gap and not a link gap; it is missing lemmas and missing declared 
 ## general-fr-b1
 
 - **inflected**: réserves → réserver; vote → voter; fixe → fixer; données → donner; vote → voter
-- **metalanguage**: sujet; article; accent
+- **metalanguage**: sujet; article
 - **content**: il est nécessaire; essentiel; découler de; même si; malgré; imaginez
 
 ## general-fr-b2
 
 - **inflected**: donnée → donner
 - **metalanguage**: orthographe
-- **content**: controversé; prétendre; incontestable; réfutation; plausible; réticence
+- **content**: controversé; prétendre; incontestable; plausible; réticence; discours
 
 ## general-fr-c1
 
 - **inflected**: jugement → juge; jugement → juge; vote → voter; armement → armée; jugement → juge
-- **metalanguage**: accent; genre
+- **metalanguage**: genre
 - **content**: enquête; analyse; validité; reproductibilité; indicateur; corrélation
 
 ## general-fr-c2
@@ -200,17 +200,17 @@ not a matcher gap and not a link gap; it is missing lemmas and missing declared 
 
 - **inflected**: инвестиции → инвестиция; ошибки → ошибка
 - **metalanguage**: лексика; значение; ударение; причастие; деепричастие
-- **content**: следствие; причина; аргумент; точка зрения; обоснование; считать
+- **content**: следствие; причина; точка зрения; считать; согласен; возражение
 
 ## general-ru-b2
 
 - **metalanguage**: синтаксис
-- **content**: разногласие; нюанс; утверждать; бесспорно; позиция; обоснованность
+- **content**: разногласие; утверждать; бесспорно; позиция; обоснованность; парировать
 
 ## general-ru-c1
 
 - **metalanguage**: предложение; согласование
-- **content**: протокол; гипотеза; выборка; анализ; результат; валидность
+- **content**: протокол; гипотеза; анализ; результат; валидность; воспроизводимость
 
 ## general-ru-c2
 

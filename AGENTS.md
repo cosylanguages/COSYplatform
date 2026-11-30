@@ -905,10 +905,20 @@ sceptique, réfuter, preuve, thèse, étape, raisonnement, témoignage), not inf
 ## The shared list, not the unit, is the unit of authoring
 
 Unit-by-unit authoring closes about 1.4 gap items per entry, because a word missing from one unit is usually missing
-from one course. The shared list closes **5.8**: 32 entries (13 French, 19 Russian) written for words that were each
-missing from three to five courses moved `VOCAB_LINKS` content gaps from 5 466 to 5 281, French B2 from 21 % to 24 %,
-Russian B1 from 30 % to 34 % and Russian B2 from 11 % to 14 %, and the anchor report from 1 674 to 1 689 lessons
-anchored with wordless lessons down from 167 to 132.
+from one course. The shared list closes **3.9 to 5.8**, and the rate falls as the band widens, which is worth knowing
+before picking the next band. Two tranches so far, 81 entries:
+
+| tranche | entries | band | gaps closed | per entry |
+|---|---|---|---|---|
+| 1 | 32 (fr 13, ru 19) | 4-5 courses | 185 | 5.8 |
+| 2 | 49 (fr 27, ru 22) | 3-4 courses | 190 | 3.9 |
+
+Cumulative: `VOCAB_LINKS` content gaps 5 466 -> **5 091** of 16 452 items, French B2 21 % -> **28 %**, Russian B1
+30 % -> **38 %**, Russian B2 11 % -> **19 %**; the anchor report 1 674 -> **1 695** lessons anchored with wordless
+lessons down from 167 to **113**; the theme audit can now judge **230** units, 113 of which agree with their declared
+theme. The band matters: the four- and five-course words are nearly exhausted (1406 French and 1386 Russian distinct
+missing words remain, most in only one or two courses), so the next tranche is either a deliberate 2-course band at
+about 2.5 items per entry or a different language.
 
 That is the arithmetic that decides the next month of work. French B2 alone has 382 gaps and there are six French
 levels; at 22 entries a round the unit-by-unit path needs eighteen rounds for one course. The shared list needs
