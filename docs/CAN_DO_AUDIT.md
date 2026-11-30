@@ -11,14 +11,14 @@ themed unit should look like. The classifier is a triage aid, not a verdict: eve
 deck is sampled below so the call can be checked by eye.
 
 Decks read: 3157.
-form-first: 113 | task-with-grammar: 68 | task: 2912 | empty: 64
+form-first: 128 | task-with-grammar: 69 | task: 2896 | empty: 64
 
 | course | decks | task | task+grammar | form-first | form share |
 |---|---|---|---|---|---|
 | general-english-b1 | 120 | 91 | 3 | 26 | 22% |
+| general-greek-a1 | 65 | 39 | 0 | 26 | 40% |
 | general-english-a2-curriculum | 141 | 111 | 5 | 25 | 18% |
-| general-greek-a1 | 65 | 49 | 0 | 16 | 25% |
-| general-greek-a2 | 65 | 53 | 1 | 11 | 17% |
+| general-greek-a2 | 65 | 47 | 2 | 16 | 25% |
 | general-english-c1 | 94 | 83 | 2 | 9 | 10% |
 | general-english-c2 | 65 | 60 | 1 | 4 | 6% |
 | general-russian-a2 | 65 | 62 | 0 | 3 | 5% |
@@ -94,6 +94,16 @@ form-first: 113 | task-with-grammar: 68 | task: 2912 | empty: 64
 - `en-b1-both-either-neither-all-every.json` - I can use quantifiers for groups.
 - `en-b1-clipping-b1.json` - I can recognise clipped words.
 
+### general-greek-a1 (26 flagged)
+- `el-a1-anomala-rimata-1.json` - Χρησιμοποιώ τα πιο συχνά ανώμαλα ρήματα.
+- `el-a1-anomala-rimata-2.json` - Χρησιμοποιώ τα ανώμαλα ρήματα κίνησης.
+- `el-a1-antonymies-antikeimenoy.json` - Αντικαθιστώ το αντικείμενο με αντωνυμία.
+- `el-a1-chronika-epirrimata.json` - Τοποθετώ τις πράξεις στον χρόνο.
+- `el-a1-den-i-min.json` - Διαλέγω δεν ή μην στη σωστή περίπτωση.
+- `el-a1-enestotas-omada-a.json` - Κλίνω τα ρήματα της πρώτης ομάδας.
+- `el-a1-enestotas-omada-v.json` - Κλίνω τα ρήματα της δεύτερης ομάδας.
+- `el-a1-epanalipsi-arthra-kai-oysiastika.json` - Χρησιμοποιώ άρθρα και ουσιαστικά χωρίς λάθη.
+
 ### general-english-a2-curriculum (25 flagged)
 - `en-a2c-adverbs-and-adjectives.json` - I can use adjectives and adverbs correctly.
 - `en-a2c-articles-a2.json` - I can choose articles correctly.
@@ -104,25 +114,15 @@ form-first: 113 | task-with-grammar: 68 | task: 2912 | empty: 64
 - `en-a2c-go-come.json` - I can choose between go and come.
 - `en-a2c-homophones-in-english.json` - I can recognise and spell common homophones.
 
-### general-greek-a1 (16 flagged)
-- `el-a1-anomala-rimata-1.json` - Χρησιμοποιώ τα πιο συχνά ανώμαλα ρήματα.
-- `el-a1-anomala-rimata-2.json` - Χρησιμοποιώ τα ανώμαλα ρήματα κίνησης.
-- `el-a1-enestotas-omada-a.json` - Κλίνω τα ρήματα της πρώτης ομάδας.
-- `el-a1-enestotas-omada-v.json` - Κλίνω τα ρήματα της δεύτερης ομάδας.
-- `el-a1-epanalipsi-arthra-kai-oysiastika.json` - Χρησιμοποιώ άρθρα και ουσιαστικά χωρίς λάθη.
-- `el-a1-epanalipsi-rimata-enestota.json` - Κλίνω τα βασικά ρήματα στον ενεστώτα.
-- `el-a1-epitatika-moria.json` - Χρησιμοποιώ τα μόρια να, ας, θα.
-- `el-a1-i-klisi-toy-oysiastikoy.json` - Κλίνω ένα ουσιαστικό σε όλες τις πτώσεις.
-
-### general-greek-a2 (11 flagged)
+### general-greek-a2 (16 flagged)
 - `el-a2-anomaloi-typoi-sygkrisis.json` - Χρησιμοποιώ τους ανώμαλους τύπους σύγκρισης.
+- `el-a2-chronika-epirrimata.json` - Τοποθετώ τις πράξεις στον χρόνο.
+- `el-a2-epanalipsi-klitikon.json` - Αντικαθιστώ αντικείμενα χωρίς λάθη.
 - `el-a2-epanalipsi-mellonta-kai-ypotaktikis.json` - Συνδυάζω μέλλοντα και υποτακτική.
 - `el-a2-epanalipsi-parelthontos.json` - Χρησιμοποιώ τους τρεις χρόνους του παρελθόντος.
 - `el-a2-epirrimata-apo-epitheta.json` - Σχηματίζω επιρρήματα από επίθετα.
 - `el-a2-i-pathitiki-foni.json` - Χρησιμοποιώ την παθητική φωνή.
-- `el-a2-i-prostaktiki.json` - Δίνω οδηγίες με την προστακτική.
 - `el-a2-i-ypotaktiki-me-na.json` - Χρησιμοποιώ την υποτακτική μετά από ρήματα.
-- `el-a2-klitika-me-prostaktiki.json` - Συνδυάζω προστακτική και κλιτικό σωστά.
 
 ### general-english-c1 (9 flagged)
 - `en-c1-aesthetics-fine-arts-and-cultural-criticism.json` - Can formulate high-level artistic reviews and articulate complex aesthetic critiques in formal registers

@@ -1507,7 +1507,14 @@ Apply them through `rewrite_cando.py` once approved - but run it in Greek first,
 strips the script folds every Greek can-do to the same value and reports success.
 
 Greek is deliberately untouched: `docs/GREEK_CAN_DO_PROPOSALS.md` holds 27 before/after pairs
-  written to the catalogue pattern (Μπορώ να + subjunctive) and waiting for a native reader. Applying
+  written to the catalogue pattern (Μπορώ να + subjunctive) and waiting for a native reader. The audit
+used to see only 27 of them: `audit-can-do.py` compared heads with `startswith` against accented Greek
+(`Δίνω`), and Greek can-dos begin `Μπορώ να …`, so the head was the particle `να` and every Greek deck
+fell through to the grammar-term test. Heads and lists are now accent-folded (`bare()`) and the particle
+is stripped, which took form-first from 85 to 128 - Greek A1 26, Greek A2 16 - and the act of looking
+found what the count had hidden. `scripts/proposals-greek.py` (`npm run proposals:greek`) renders the
+document from the audit plus `data/greek-can-do-proposals.json`, so the list is the measurement and
+cannot drift again. Applying
   one is three edits per lesson: the `cando:` note, the deck's `canDo`, and the two copies of it on
   slide 1 and slide 7.
 - what is left after that is exactly 53 decks: English B1 (26, the legacy bucket) and Greek A1/A2

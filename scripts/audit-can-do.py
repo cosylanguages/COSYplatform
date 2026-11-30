@@ -22,6 +22,7 @@ import glob
 import json
 import os
 import re
+import unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LESSONS = os.path.join(ROOT, "lessons")
@@ -64,7 +65,10 @@ FORM_HEADS = (
     "usare", "utilizzare", "saper", "form", "conjugate", "recognise", "recognize",
     "distinguish", "apply", "choose", "avoid", "use", "employ",
     "образовывать", "спрягать", "различать", "употреблять", "использовать",
-    "σχηματίζω", "κλίνω", "διακρίνω", "χρησιμοποιώ",
+    # Greek verbs are inflected, so these are stems, not lemma forms. Only the unambiguous ones:
+    # συμφωνώ is "agree" as often as it is "make agree", and συνδέω links ideas as often as clauses.
+    "σχηματιζ", "κλιν", "διακριν", "χρησιμοποι", "αναγνωριζ", "ξεχωριζ", "διαλεγ", "αντικαθιστ",
+    "τοποθετ", "μετατρεπ", "συμπληρων", "βαζ", "χτιζ", "συνδυαζ",
     # German and Spanish, so those courses are read at all
     "schreiben", "beschreiben", "erzählen", "sprechen", "fragen", "erklären",
     "vergleichen", "berichten", "sagen",
@@ -91,10 +95,22 @@ TASK_HEADS = (
     "рассказывать", "описывать", "говорить", "объяснять", "обсуждать", "анализировать",
     "сравнивать", "убеждать", "представлять", "жаловаться", "выражать", "формулировать",
     "μιλάω", "περιγράφω", "διηγούμαι", "εξηγώ", "συζητώ", "συγκρίνω", "εκφράζω", "διατυπώνω",
+    "δινω", "λεω", "ρωταω", "απαντω", "ζηταω",  # "Δίνω οδηγίες με την προστακτική" is a task
     "schreiben", "beschreiben", "erzählen", "sprechen", "fragen", "erklären",
     "vergleichen", "berichten", "sagen",
     "hablar", "describir", "contar", "explicar", "pedir", "comparar", "recomendar", "dar",
 )
+
+
+def bare(text: str) -> str:
+    """Strip accents before comparing a head with a list: Greek "Δίνω" and Italian "présenter" are the
+    same entry as the unaccented keyword, and an accented head matched nothing at all."""
+    decomposed = unicodedata.normalize("NFD", text.casefold())
+    return "".join(c for c in decomposed if unicodedata.category(c) != "Mn")
+
+
+BARE_TASK_HEADS = tuple(bare(x) for x in TASK_HEADS)
+BARE_FORM_HEADS = tuple(bare(x) for x in FORM_HEADS)
 
 
 def classify(cando: str) -> str:
@@ -106,6 +122,11 @@ def classify(cando: str) -> str:
         if text.startswith(prefix):
             text = text[len(prefix):]
             break
+    # Greek and Italian chain an infinitive particle after the modal: "Μπορώ να κλίνω", "Posso ...".
+    for particle in ("να ", "να'"):
+        if text.startswith(particle):
+            text = text[len(particle):]
+            break
     head = text.split()[0].strip(",.:;") if text.split() else ""
     has_term = any(re.search(rf"\b{re.escape(term)}\b", text) for term in TERMS)
     # "use the language from Unit 3 in a speaking task" is a task, not a form drill.
@@ -113,9 +134,9 @@ def classify(cando: str) -> str:
         return "task"
     # Task heads first: "formulare" starts with "form", and a prefix test for form verbs
     # would swallow it before the task list is consulted.
-    if head.startswith(TASK_HEADS):
+    if bare(head).startswith(BARE_TASK_HEADS):
         return "task-with-grammar" if has_term else "task"
-    if head.startswith(FORM_HEADS):
+    if bare(head).startswith(BARE_FORM_HEADS):
         return "form-first"
     return "form-first" if has_term else "task"
 

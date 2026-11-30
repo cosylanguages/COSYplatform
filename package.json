@@ -50,7 +50,8 @@
     "audit:manual-links": "python3 scripts/audit-manual-links.py --manuals ../COSYmanuals --write",
     "fix:manual-links": "python3 scripts/fix-manual-links.py --manuals ../COSYmanuals --from-curriculum --write",
     "audit:unit-themes": "python3 scripts/audit-unit-theme-lexicon.py --write",
-    "audit:unmatched": "python3 scripts/audit-unmatched.py --write"
+    "audit:unmatched": "python3 scripts/audit-unmatched.py --write",
+    "proposals:greek": "python3 scripts/proposals-greek.py --write"
   },
   "devDependencies": {
     "jsdom": "^29.1.1"
