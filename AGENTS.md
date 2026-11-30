@@ -1025,7 +1025,7 @@ which exists for Italian and Greek only, so French, Russian and English anchors 
 `npm run audit:unit-themes` -> `docs/UNIT_THEME_LEXICON.md`. A unit declares one of the 22 CEFR themes; this asks
 whether that theme is the one its words actually belong to, walking unit vocabulary -> dictionary entry -> theme slug
 -> V code -> platform theme through COSYdata's `taxonomy/crosswalk-themes.json` and `scripts/data/theme-crosswalk.json`.
-291 units carry a theme, 173 are judged (at least 8 attributable words), and in 88 of them (51 %) the declared theme is
+291 units carry a theme, 173 are judged (at least 8 attributable words), and in 89 of them (51 %) the declared theme is
 the dominant one. The 118 unjudged units are the honest part: French B2 resolves 3 of 40 words, and a share computed
 on three words is not evidence.
 
@@ -1053,6 +1053,15 @@ The first retag it justified is Russian A1 unit 20: `выражать прост
 society while 91 % of its attributable words are discourse, so it is t22 now with t17 as a secondary theme. That moved
 `general-ru-a1` from 17 distinct primary themes to 16 in `docs/COVERAGE_STATUS.md` - unit 20 joined the t22 group - and
 left slot coverage at 13/13, because t17 was never in the A1 grid.
+
+The next disagreement pointed the other way. French B1 `Médias, société de l'information et réseaux` is tagged t15 and
+resolved to discourse, and the curriculum was right: 23 of the unit's 40 words sat in `communication/social_expressions`,
+the bucket for fixed social expressions, and *source, désinformation, censure, slogan, cible* are not one. 24 entries
+were refiled through `scripts/theme-mismatch-corrections.json` - 16 to `media/general`, 7 to `communication/general`,
+`consommateur` to `business/commerce` - and the run also caught a stale correction (`fr:infirmier:noun` expected in
+a0_a1/work.json, actually in a2/communication.json filed as a greeting). `general-fr-b1` went 2 of 3 to 3 of 3 and the
+platform total 88 to 89. The lesson: a unit that disagrees with its words is a question, and the answer may be the
+dictionary's filing rather than the unit's tag - read the entries before retagging the unit.
 
 ## Status (last update)
 - French: A1 142 lessons, A2 65, B1 65, B2 65, C1 65 and C2 65 lessons, all six published in the
