@@ -2118,7 +2118,37 @@
           "write a postcard",
           "write a text message",
           "reply to a message",
-          "write back"
+          "write back",
+          {
+            "all": [
+              "email",
+              "write"
+            ]
+          },
+          {
+            "all": [
+              "message",
+              "write"
+            ]
+          },
+          {
+            "all": [
+              "note",
+              "write"
+            ]
+          },
+          {
+            "all": [
+              "postcard",
+              "write"
+            ]
+          },
+          {
+            "all": [
+              "message",
+              "reply"
+            ]
+          }
         ],
         "fr": [
           "ecrire un message",
@@ -2126,7 +2156,31 @@
           "ecrire un courriel",
           "ecrire une carte postale",
           "ecrire un texto",
-          "repondre a un message"
+          "repondre a un message",
+          {
+            "all": [
+              "courriel",
+              "ecri"
+            ]
+          },
+          {
+            "all": [
+              "message",
+              "ecri"
+            ]
+          },
+          {
+            "all": [
+              "carte postale",
+              "ecri"
+            ]
+          },
+          {
+            "all": [
+              "messages",
+              "repond"
+            ]
+          }
         ],
         "ru": [
           "написать сообщение",
@@ -2134,19 +2188,79 @@
           "написать письмо",
           "писать письмо",
           "ответить на письмо",
-          "написать открытк"
+          "написать открытк",
+          {
+            "all": [
+              "письмо",
+              "написа"
+            ]
+          },
+          {
+            "all": [
+              "сообщение",
+              "написа"
+            ]
+          },
+          {
+            "all": [
+              "письмо",
+              "ответ"
+            ]
+          },
+          {
+            "all": [
+              "письмо",
+              "писа"
+            ]
+          }
         ],
         "it": [
           "scrivere un messaggio",
           "scrivere una mail",
           "scrivere un sms",
-          "scrivere una cartolina"
+          "scrivere una cartolina",
+          {
+            "all": [
+              "email",
+              "scriv"
+            ]
+          },
+          {
+            "all": [
+              "messaggio",
+              "scriv"
+            ]
+          },
+          {
+            "all": [
+              "cartolina",
+              "scriv"
+            ]
+          }
         ],
         "el": [
           "γραψω μηνυμα",
           "γραφω μηνυμα",
           "στειλω μηνυμα",
-          "απαντησω σε μηνυμα"
+          "απαντησω σε μηνυμα",
+          {
+            "all": [
+              "μηνυμα",
+              "γραφ"
+            ]
+          },
+          {
+            "all": [
+              "γραμμα",
+              "γραφ"
+            ]
+          },
+          {
+            "all": [
+              "μηνυμα",
+              "απαντ"
+            ]
+          }
         ]
       }
     },

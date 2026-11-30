@@ -1012,6 +1012,16 @@ six of its functions. The lesson worth keeping: "covered by none" is a claim abo
 before it is a claim about the catalogue, and it should be checked against the titles - the two lessons
 had been sitting in a unit literally called cultural mediation.
 
+A keyword may now be a conjunction: `{"all": ["письмо", "написа"]}` matches only when every fragment is
+present. Phrase lists fail whenever the object separates from its verb - `Scrivere un'email formale`,
+`Может написать короткое рабочее письмо`, `Γράφω επαγγελματικό μήνυμα` all name the same function and
+none contains f55's phrase - and the noun alone is not usable either, because `письмо` also names
+`получить письмо` and `message` names `laisser un message` on the telephone. The conjunction scores the
+sum of its fragments, so it outranks a single keyword but not a longer phrase. f55 now covers A2 in
+Greek, Italian and Russian; 2 161 -> 2 164 matched. One assignment stays arguable on purpose: a Russian
+B1 can-do that asks for an argumentative essay "в формате субтеста «Письмо»" resolves to f55 because the
+subtest is called *Письмо*; both are the `written` family, so only the label differs.
+
 `npm run audit:functions` -> `docs/COMMUNICATION_FUNCTIONS.md` asks the other half of the can-do question:
 `audit:cando` says whether a can-do names a grammar form, this says which function it performs and whether a
 band's functions are covered. The registry is `scripts/data/communication-functions.json` - 54 functions, 10 per

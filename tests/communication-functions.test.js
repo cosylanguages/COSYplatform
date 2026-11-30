@@ -33,8 +33,13 @@ test('every function carries keywords in each of the five shipped languages', ()
       const words = fn.keywords[language];
       assert.ok(Array.isArray(words) && words.length, `${fn.id} has no ${language} keyword`);
       for (const word of words) {
-        assert.equal(word, word.toLowerCase(), `${fn.id}/${language}: ${word} is not lowercase`);
-        assert.ok(word.length >= 3, `${fn.id}/${language}: "${word}" is too short to classify anything`);
+        // a keyword is a string, or { all: [...] } when the function's verb and object can be separated
+        const parts = typeof word === 'string' ? [word] : word.all;
+        assert.ok(Array.isArray(parts) && parts.length, `${fn.id}/${language}: malformed keyword`);
+        for (const part of parts) {
+          assert.equal(part, part.toLowerCase(), `${fn.id}/${language}: ${part} is not lowercase`);
+          assert.ok(part.length >= 3, `${fn.id}/${language}: "${part}" is too short to classify anything`);
+        }
       }
     }
   }

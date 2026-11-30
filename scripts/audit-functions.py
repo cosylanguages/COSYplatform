@@ -70,12 +70,18 @@ def classify(can_do: str, language: str, functions: list[dict]) -> tuple[dict | 
     for function in functions:
         hit = False
         for keyword in function["keywords"].get(language, []):
-            folded = fold(keyword)
-            if not hits(folded, text):
+            # a keyword is a string, or {"all": [...]} for a function whose object can be separated from
+            # its verb: "написать короткое рабочее письмо" names no phrase, and "письмо" alone also names
+            # "получить письмо". Conjunction is the only way to have both without a growing phrase list.
+            parts = keyword["all"] if isinstance(keyword, dict) else [keyword]
+            folded = [fold(part) for part in parts]
+            if not all(hits(part, text) for part in folded):
                 continue
             hit = True
-            if len(folded) > best_score:
-                best, best_score, best_keyword = function, len(folded), keyword
+            score = sum(len(part) for part in folded)
+            if score > best_score:
+                best, best_score = function, score
+                best_keyword = " + ".join(parts)
         if hit:
             matched.append(function)
     return best, best_keyword, matched
