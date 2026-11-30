@@ -704,8 +704,11 @@ definition and example come from COSYdata, so the page cannot drift from the dic
 `scripts/data/theme-labels.json` (Italian is filled); a theme without a label prints its slug and is reported, rather
 than becoming an English heading on a monolingual page.
 
-Three sets are committed: Italian A0-A1 (1 278 entries, 31 themes), Italian A2 (977, 24) and French A2 (984, 21) -
-79 pages, 3 239 rows, 0 unknown ids, against 2 740 hand-written rows in the manual before them. Each level index links
+Seven sets are committed, one per level the dictionary can fill: Italian A0-A1 (1 278 entries, 31 themes), Italian
+A2 (977, 24), French A2 (984, 21), Russian A0-A1 (878, 26), Russian A2 (1 445, 24), Greek A0-A1 (1 123, 28) and
+Greek A2 (321, 14) - 175 pages, 7 006 rows, 0 unknown ids, against the 2 740 hand-written rows the manual held
+before. Greek A2 had no manual folder at all and got one for this; its page claims no authored module, unlike the
+A0-A1 pages that carry six written units each. Each level index links
 its set beside the authored modules (*Lessico completo A0-A1*, *Lessico completo A2*, *Lexique complet A2*); the
 authored pages stay, because the comparison is the point. A dry run writes nothing and prints the theme/entry table.
 
@@ -715,8 +718,15 @@ without `ui` strings is refused rather than printing Italian headings on a Russi
 
 `--write` also refuses a level whose `assets/app.js` has no flashcard handler: the shared stylesheet hides
 `.flashcard .definition` until the card carries `.flipped`, so without the handler every generated definition would
-be unreachable. That guard exists because it happened twice - `it/vocabulary/a2` and `fr/vocabulary/a2` both shipped
-engines without it, and the Italian case had been hiding the definitions of 32 authored pages.
+be unreachable. That guard exists because it happened three times - `it/vocabulary/a2`, `fr/vocabulary/a2` and
+`ru/vocabulary/a2` all shipped engines without it, and the Italian case had been hiding the definitions of 32
+authored pages.
+
+Two things a Cyrillic or Greek page needs that a Latin one does not. The count noun inflects in Russian at 21 and 61
+as well as at 1 (`1 слово`, `21 слово`, `23 слова`, `112 слов`), so a page declares `plural_rule: "ru"` instead of a
+single `entries_one`; Italian and French keep one/other (`21 voci`, never `21 voce`). And the gender mark is per
+language - `s.m.`, `n.m.`, `сущ. м.`, `ουσ. θηλ.` - so it lives inside each language's `forms` table with its own
+separator. A global gender map printed `n. m.` on French pages.
 
 The pilot also found a defect worth keeping in mind: `.flashcard .definition` is `display:none` in the shared
 stylesheet and only `.flashcard.flipped` reveals it, and `manuals/it/vocabulary/a2/assets/app.js` had no handler, so
@@ -970,6 +980,12 @@ wiring mistake -- the choice is to write the own-level page or to accept that th
 topic early (Italian A1 really does introduce the future tense). The list is `docs/grammar-id-review/cross-level-links.md`.
 
 `npm run audit:grammar-ids` needs the COSYmanuals checkout and reports 0 unknown ids across every curriculum.
+
+## CI flake
+`test-db-rls` (`supabase/setup-cli@v1` with `version: latest`) fails intermittently at the download step - "Setup
+Supabase CLI" - and passes on a re-run. It failed on three of four PRs in one session and once on main. It is
+infrastructure, not content: the job never reaches the migrations. Pinning a concrete CLI version would remove the
+`latest` API call; the version in use on 2026-11-30 was the one `setup-cli@v1` resolved then.
 
 ## Status (last update)
 - French: A1 142 lessons, A2 65, B1 65, B2 65, C1 65 and C2 65 lessons, all six published in the
