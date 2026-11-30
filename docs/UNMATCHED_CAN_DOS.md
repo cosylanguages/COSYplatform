@@ -15,17 +15,17 @@ reasons call for different work:
   does something with the language, but not something they would do outside the lesson.
 - **empty** - the deck carries no can-do at all. Content, not wording.
 
-**788 of 2949 measured decks match no function: 644 registry gap, 51 exam task, 10 activity, 83 form-first, 0 empty.**
+**785 of 2949 measured decks match no function: 641 registry gap, 51 exam task, 10 activity, 83 form-first, 0 empty.**
 
 ## Five functions no family covers
 
 These are the can-dos that a keyword cannot fix, because the 54-family model has no home for
 them. Each is taught by the courses and stated as a can-do, so the family list is short, not
-the keywords. The registry-gap count above includes these 11.
+the keywords. The registry-gap count above includes these 9.
 
 | missing function | can-dos | why |
 |---|---|---|
-| writing a text | 8 | the registry has no productive-writing function: 57 families, not one of them a written message, essay or report, while exam and professional courses state exactly that |
+| writing a text | 6 | the registry has no productive-writing function: 57 families, not one of them a written message, essay or report, while exam and professional courses state exactly that |
 | pronunciation and sounds | 3 | pronunciation is taught in every A level and stated as a can-do, and no family names it |
 | numbers and counting | 0 | numbers appear in the first weeks of every course; the closest family is time and dates |
 | spelling and the alphabet | 0 | spelling your name is an A1 function in four languages and belongs to no family |
@@ -34,9 +34,9 @@ the keywords. The registry-gap count above includes these 11.
 ### writing a text
 
 - **10.1 Languages & Communication Verbs** (general-en-a1): I can state which languages I speak, read, write, and understand.
-- **15.4 Social Media & Digital Messages** (general-en-a1): I can write short digital messages and use basic social media terms.
 - **Dates A1** (general-en-a1): I can say and write dates.
 - **Réécriture et auto-correction** (general-fr-c2): réécrire un texte pour l'affermir
+- **Writing Promotional Copy & Product Descriptions** (professional-en-b1): Can write short promotional copy highlighting product benefits and a call to action.
 
 ### pronunciation and sounds
 
@@ -87,7 +87,7 @@ verbs. A verb with many entries and no keyword is the cheap fix.
 | course | can-dos |
 |---|---|
 | general-ru-c2 | 32 |
-| general-fr-a1 | 30 |
+| general-fr-a1 | 29 |
 | general-el-a1 | 28 |
 | general-en-b2 | 28 |
 | general-it-a1 | 27 |
