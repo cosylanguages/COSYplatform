@@ -974,12 +974,22 @@ unmatched to matched** (1 930 -> 2 091, 71%) without touching a single lesson. T
 stemming bugs, not gaps: `описа` matched `описать` but not the imperfective `описывать`, and `present`
 was missing from f37 because f36 owns `present data`.
 
-The same run found what keywords cannot fix: the 54 families have **no productive-writing function**
+The same run found what keywords cannot fix: the 54 families had **no productive-writing function**
 (writing a text: 51 can-dos, all of them exam and professional lessons stating exactly that), and no
 family for pronunciation (7), numbers (7), spelling (3) or word building (1). Reading the unmatched
 list by leading verb hid the writing hole across six verbs in five languages; the report now names the
-holes separately, because the fix is a family, not a keyword. That is a taxonomy decision above this
-repository's audits.
+holes separately, because the fix is a family, not a keyword.
+
+That family is now written: **`written`** with f55 A2 *Write a short message or note*, f56 B1 *Write a
+structured text* and f57 B2 *Revise and edit a text*, so the registry holds 57 functions in six families
+and matched decks went 2 091 -> 2 143 (73%). Two traps, both the `sport`-inside-`passport` shape: a bare
+`write` matched *"the languages I speak, read, write"* and *"the contract I did not write"*, and the
+Russian stem `писа` matched **`записаться`** and **`расписание`** - the anchor is `написа` plus `писать`
+with a trailing space, which "записаться" cannot satisfy.
+
+The new family immediately found a course gap of its own: f55 is covered by **no A2 course**, and the
+`written` share is 0% at A0 and A1 - no entry-level course states a writing can-do at all, in any of the
+five languages. The registry can now see that; before the family existed it could not be asked.
 
 `npm run audit:functions` -> `docs/COMMUNICATION_FUNCTIONS.md` asks the other half of the can-do question:
 `audit:cando` says whether a can-do names a grammar form, this says which function it performs and whether a

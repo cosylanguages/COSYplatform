@@ -204,9 +204,10 @@ def render(summary: dict, registry: dict) -> str:
     lines += ["## Families by band", "",
               "The share of each band's measured can-dos that land in each family. A band that is almost all",
               "`informational` is a syllabus about describing; a band with a `discourse` share is managing interaction.", "",
-              "| band | measured | social | transactional | informational | opinion | discourse |",
-              "|---|---|---|---|---|---|---|"]
-    families = ["social", "transactional", "informational", "opinion", "discourse"]
+              "| band | measured | " + " | ".join(registry["families"]) + " |",
+              "|---" * (len(registry["families"]) + 2) + "|"]
+    # the column list is read from the registry, so a new family appears without an edit here
+    families = list(registry["families"])
     totals = collections.defaultdict(collections.Counter)
     counts = collections.Counter()
     for course in courses:
