@@ -983,6 +983,24 @@ few of their B1+ items resolve to any entry (French B2: 53 of 520).
 Read the report with the denominators: a share computed on 50 resolved items is not evidence, which is why the
 script refuses to draw a conclusion below 100.
 
+## Functional CEFR: what the courses say a word's level is
+
+`npm run audit:refile` -> `docs/LEVEL_REFILE_PROPOSAL.md` and `scripts/data/level-refile-proposal.json` asks the
+question the drift audit cannot: a word filed at B2 that two A1 lessons teach and no B2 lesson teaches is filed wrong,
+and the curricula are the evidence. It writes a proposal, never an edit.
+
+The rule is deliberately narrow: at least two lessons at the lower level, **no** lesson at the filed band, at least
+one band lower, and no other entry of the same headword already filed at or below that level. The last clause is the
+one that matters, because headword matching cannot tell senses apart: without it the list was 162 entries and 51 of
+them were `card-playing` (A2) proposed for A1 because the A1 lesson teaches `card`, the payment card. With it the
+list is **111 entries over 24 band pairs** - French A2 -> A1 34, Russian A2 -> A1 20, English A2 -> A1 16, and small
+tails (it 8, el 3). French A1 teaches `ordonnance` and `réservation`, English A1 `profile`, `repeat`, `dessert`,
+`lifestyle`, so the dictionary is carrying an intermediate band for words a modern entry course needs immediately -
+which is the "functional CEFR" argument, now with a list behind it.
+
+A proposal is a question to the editor, not a verdict: `accent` at A1 is the regional accent and the B2 entry is the
+metalinguistic one, and only a reader can say whether to move the entry, split it, or leave it.
+
 ## Monolingual decks
 
 `scripts/content/monolingual_ru_decks.py` removed the English from 54 Russian A1 practice items: the prompt was
