@@ -1026,8 +1026,11 @@ infrastructure, not content: the job never reaches the migrations. Pinning a con
 
 `scripts/build-vocab-manual.py --lang <l> --level <v> --write` writes `manuals/<l>/vocabulary/<v>/generated/`: one page
 per theme, one flashcard per dictionary entry, each carrying `data-vocab-id`. Twenty-three sets are projected - every
-level the dictionary can fill: en a1-c2, fr a1-c2, ru a1-c2, it a1-b1, el a1-a2 - 537 pages, 25 642 rows, and 0 rows
-naming an id that COSYdata does not hold. English is 13 605 of those rows over 201 pages, and it is the only language
+level the dictionary can fill: en a1-c2, fr a1-c2, ru a1-c2, it a1-b1, el a1-a2 - 549 files (526 word pages plus 23
+theme indexes), 25 768 rows, and 0 rows naming an id that COSYdata does not hold. `npm run audit:vocab-manual` now
+measures the other direction too, which nothing did before: every entry at those levels appears in its level's pages,
+25 768 of 25 768, 0 missing. A0 is folded into A1 on both sides - `OWN_BANDS` in the builder, the same table copied in
+the audit - because the platform has no A0 course and the entry band is A1. English is 13 605 of those rows over 201 pages, and it is the only language
 that uses all 46 theme slugs, so `scripts/data/theme-labels.json` carries 48 labels per language now - the table is
 complete for every slug the schema has, whether or not the level files an entry under it.
 
@@ -1184,11 +1187,11 @@ repositories plus the proposed level model. Facts worth remembering before touch
   RU 25/25/14/6/11/7 %, IT 69/51/25 % (A1→B1), EL 39/28 % (A1→A2). RU survives 5-char stemming,
   so it is not an inflection artefact.
 - The COSYdata -> vocabulary manual id link exists, and the earlier note that `data-vocab-id` is "absent everywhere"
-  was wrong. Counted in the COSYManuals checkout: 516 of 516 generated word pages carry it (27 936 ids across en, fr,
-  it, el and ru; the only generated pages without one are the 23 `generated/index.html` theme lists, which hold no
-  words), and 231 of the 604 hand-written `topics/` pages do - en 71/185, fr 45/106, ru 23/67, it 25/29, el 11/27.
-  So the link is complete where it is generated and missing on 373 hand-written pages, which is the size of that
-  authoring task rather than proof the link does not exist.
+  was wrong. The audit now counts both layers separately, so the number is a measurement: 526 generated word pages,
+  25 768 rows, every row stamped, and all 25 768 dictionary entries at those levels projected (the only generated
+  pages without an id are the 23 `generated/index.html` theme lists, which hold no words). The hand-written
+  `topics/` layer is 2 740 rows over 267 pages, 2 271 of them linked. An earlier version of `docs/VOCAB_MANUAL_LINKS.md`
+  read only the hand-written pages and concluded the manual was a slice of the book; it now says which layer it means.
 - Grammar ids all resolve (3 556 refs, 0 unknown), but 300 of the 1 878 pages in the five languages
   are referenced by no curriculum (EN 84, FR 73, RU 143). English C2 has 65 lessons and 0 ids.
 - French recycles no grammar between levels (1 id at A2, 0 after); EN/RU/IT/EL recycle 9–23 ids by
