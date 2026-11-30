@@ -1001,9 +1001,9 @@ can-do it carries.
 
 English A1 was the pilot: 20 lessons that announced a topic (`I can talk about family members`) now name the
 function the lesson's vocabulary and grammar enable (`I can introduce my relatives and say how each person is
-related to me`). French A1 followed with 22. The worklist for the rest is `docs/CAN_DO_REWRITE_PROPOSAL.md`
-(`audit-functions.py --proposal`): 95 topic can-dos over 19 courses, each with its curriculum title and current
-text.
+related to me`). French A1 followed with 22, then 8 more English A1 and 18 of English A2. The worklist for the rest is
+`docs/CAN_DO_REWRITE_PROPOSAL.md` (`audit-functions.py --proposal`): 69 topic can-dos over 17 courses, each
+with its curriculum title and current text.
 
 French exposed the case the English pilot hid: in `general-fr-a1` the note and the deck often carry *different*
 can-dos (`Peut parler de ses relations sociales hors famille` in the curriculum, `Je peux parler de mes amis, de
@@ -1014,7 +1014,7 @@ source of truth for what the learner was told.
 
 Writing those rewrites exposed a registry weakness worth remembering: the function stems were too narrow to
 recognise the very phrasings a good can-do uses, so `check in`, `rules`, `suggest`, `how often`, `whose`,
-`introduce`, `luggage` and `whether I like` were added. Matched decks went 1 788 to 1 881, which is the honest
+`introduce`, `luggage` and `whether I like` were added. Matched decks went 1 788 to 1 895, which is the honest
 size of that gap - if a keyword set is written only against existing text it will always look complete.
 
 ## Target programme scoreboard

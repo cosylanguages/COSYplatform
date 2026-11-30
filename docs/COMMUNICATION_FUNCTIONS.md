@@ -7,7 +7,7 @@ the stems its can-do would use. This is the other half of `docs/CAN_DO_AUDIT.md`
 can-do names a grammar form, this one asks which function the can-do performs and whether the band's
 functions are covered at all.
 
-**2949 decks carry a can-do in one of the five shipped languages; 1881 (64%) resolve to a function, 1068 do not.**
+**2949 decks carry a can-do in one of the five shipped languages; 1895 (64%) resolve to a function, 1054 do not.**
 An unmatched can-do is not a defect in the course: it is either a function the registry does not name yet
 or a can-do that states a skill rather than a function. Every one is listed below so it can be read.
 
@@ -40,8 +40,8 @@ The share of each band's measured can-dos that land in each family. A band that 
 | band | measured | social | transactional | informational | opinion | discourse |
 |---|---|---|---|---|---|---|
 | A0 | 84 | 10% | 13% | 51% | 7% | 8% |
-| A1 | 672 | 7% | 16% | 25% | 6% | 9% |
-| A2 | 566 | 2% | 14% | 28% | 9% | 11% |
+| A1 | 672 | 8% | 16% | 26% | 6% | 9% |
+| A2 | 566 | 2% | 15% | 29% | 9% | 11% |
 | B1 | 493 | 3% | 7% | 20% | 19% | 13% |
 | B2 | 428 | 3% | 5% | 17% | 27% | 13% |
 | C1 | 353 | 1% | 5% | 19% | 19% | 21% |
@@ -69,8 +69,8 @@ The share of each band's measured can-dos that land in each family. A band that 
 | curriculum-english-a0-a1-inspired | en | A1 | 8 | 8 | 8 | 7 of 10 | informational 4, social 1, opinion 1 |
 | curriculum-english-a0-a1 | en | A0 | 48 | 48 | 43 | 0 of 0 | informational 24, transactional 7, social 5 |
 | curriculum-english-a0 | en | A0 | 36 | 36 | 32 | 0 of 0 | informational 19, transactional 4, social 3 |
-| general-en-a1 | en | A1 | 180 | 180 | 137 | 9 of 10 | informational 64, transactional 34, opinion 18 |
-| general-en-a2-curriculum | en | A2 | 141 | 141 | 88 | 9 of 10 | informational 40, opinion 17, discourse 16 |
+| general-en-a1 | en | A1 | 180 | 180 | 141 | 9 of 10 | informational 66, transactional 34, opinion 19 |
+| general-en-a2-curriculum | en | A2 | 141 | 141 | 98 | 9 of 10 | informational 45, discourse 18, opinion 18 |
 | curriculum-english-a2 | en | A2 | 93 | 93 | 65 | 7 of 10 | informational 29, discourse 14, opinion 12 |
 | general-en-b1 | en | B1 | 120 | 120 | 61 | 7 of 10 | informational 31, opinion 17, discourse 7 |
 | general-en-b2 | en | B2 | 160 | 160 | 95 | 8 of 10 | informational 39, opinion 33, discourse 14 |
@@ -155,29 +155,29 @@ captures the whole course. Read these rows as unclassified, not as an opinion-he
 
 ## What the unmatched can-dos say
 
-The most common openings of the 1068 can-dos that name no function. A cluster here is a function the
+The most common openings of the 1054 can-dos that name no function. A cluster here is a function the
 registry does not name yet; a spread of one-offs is a can-do that states a skill or a grammar point.
 
 | opening | decks |
 |---|---|
-| i can talk | 46 |
 | i can use | 46 |
 | i can discuss | 43 |
+| i can talk | 22 |
+| i can say | 20 |
 | je peux parler | 18 |
 | je peux dire | 15 |
-| i can say | 14 |
 | может говорить о | 13 |
+| i can explain | 10 |
 | can complete a | 9 |
 | i can tell | 9 |
 | i can choose | 9 |
 | je peux analyser | 9 |
 | i can present | 8 |
 | i can ask | 8 |
-| i can explain | 8 |
 | i can understand | 7 |
 
 
-**95 of the 1068 unmatched can-dos announce a topic rather than perform a function** - `I can talk about my
+**69 of the 1054 unmatched can-dos announce a topic rather than perform a function** - `I can talk about my
 family`, `Je peux parler de mes vacances`. That is a real shape in this catalogue and not a registry gap: a
 topic statement says what the lesson is about, not what the learner does with the language, and no function
 list can classify it. `npm run audit:cando` finds the same lessons from the other side when the topic is a
@@ -248,4 +248,4 @@ look thinner than it is.
 - `general-el-a1` (A1): Σχηματίζω τον πληθυντικό των ουσιαστικών.
 - `general-el-a1` (A1): Κλίνω ένα ουσιαστικό σε όλες τις πτώσεις.
 - `general-el-a1` (A1): Συμφωνώ το επίθετο με το ουσιαστικό.
-- ... and 1008 more; `--course <id> --show 0` lists them for one course.
+- ... and 994 more; `--course <id> --show 0` lists them for one course.
