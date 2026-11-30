@@ -93,3 +93,14 @@ test('the de/es/pt house style is read: explanation box and attributed table cel
   assert.ok(page.table.some((r) => r.element === 'ich' && r.role === 'bin'),
             'the legacy gtable row maps to element/role/example');
 });
+
+test('the Russian A2 formula box is a rule, not an empty string', (t) => {
+  if (!hasPython) { t.skip('python3 is not available'); return; }
+  const page = parse(`<html><body><h1>Будущее время</h1>
+    <div class="box"><h3>📌 Главная формула</h3><p>Будущее НСВ = буду + инфинитив. Будущее СВ = спряжение СВ-глагола.</p></div>
+    <div class="box"><h3>Пример в предложении</h3><p>Вечером я <strong>буду готовить</strong> ужин.</p></div>
+  </body></html>`);
+  assert.equal(page.rule, 'Будущее НСВ = буду + инфинитив. Будущее СВ = спряжение СВ-глагола.');
+  assert.equal(page.examples.length, 1, 'the example box supplies the missing example');
+  assert.match(page.examples[0].text, /буду готовить/);
+});

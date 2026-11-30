@@ -173,7 +173,9 @@ RULE_LABELS = ['Formule / Règle :', 'Formula / rule:', 'Formula / regola:', 'Κ
 RULE_PATTERNS = [r'<p class="gv-formula"[^>]*>(.*?)</p>',
                  r'<div class="box rule-box"[^>]*>\s*<p>(.*?)</p>',
                  r'<div class="gv gv-formula"[^>]*>(.*?)</div>',
-                 r'<div class="box rule"[^>]*>\s*<p>(.*?)</p>']
+                 r'<div class="box rule"[^>]*>\s*<p>(.*?)</p>',
+                 # the Russian A2 pages built by the older generator name their rule box "Главная формула"
+                 r'<div class="box[^"]*">\s*<h3>[^<]*Главная формула[^<]*</h3>\s*<p>(.*?)</p>']
 BANK_PATTERNS = [r'<span class="label">Banque d.exemples.*?(<ul>.*?</ul>)',
                  r'<span class="label">Additional example bank.*?(<ul>.*?</ul>)',
                  r'<span class="label">Altri esempi.*?(<ul>.*?</ul>)']
@@ -201,6 +203,11 @@ def parse(page):
         m = re.search(r'<div class="examples">(.*?)</div>', page, re.S)
         if m:
             examples = _examples(m.group(1)) or _plain_lines(m.group(1))
+    if not examples:
+        # the Russian A2 pages built by the older generator state one example in a box of its own
+        m = re.search(r'<div class="box[^"]*">\s*<h3>[^<]*Пример в предложении[^<]*</h3>\s*<p>(.*?)</p>', page, re.S)
+        if m:
+            examples = _plain_lines('<ul><li>%s</li></ul>' % m.group(1))
 
     table = []
     # the legacy de/es/pt frame marks its cells with a class (`<td class="content">`), so the tags carry
