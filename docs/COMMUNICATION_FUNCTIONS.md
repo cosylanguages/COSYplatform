@@ -7,7 +7,7 @@ the stems its can-do would use. This is the other half of `docs/CAN_DO_AUDIT.md`
 can-do names a grammar form, this one asks which function the can-do performs and whether the band's
 functions are covered at all.
 
-**2949 decks carry a can-do in one of the five shipped languages; 1788 (61%) resolve to a function, 1161 do not.**
+**2949 decks carry a can-do in one of the five shipped languages; 1868 (63%) resolve to a function, 1081 do not.**
 An unmatched can-do is not a defect in the course: it is either a function the registry does not name yet
 or a can-do that states a skill rather than a function. Every one is listed below so it can be read.
 
@@ -39,12 +39,12 @@ The share of each band's measured can-dos that land in each family. A band that 
 
 | band | measured | social | transactional | informational | opinion | discourse |
 |---|---|---|---|---|---|---|
-| A0 | 84 | 6% | 8% | 49% | 7% | 8% |
-| A1 | 672 | 4% | 14% | 25% | 6% | 9% |
-| A2 | 566 | 2% | 14% | 28% | 7% | 11% |
-| B1 | 493 | 1% | 7% | 20% | 19% | 13% |
-| B2 | 428 | 0% | 5% | 17% | 27% | 13% |
-| C1 | 353 | 0% | 5% | 19% | 20% | 22% |
+| A0 | 84 | 10% | 13% | 51% | 7% | 8% |
+| A1 | 672 | 7% | 16% | 25% | 6% | 8% |
+| A2 | 566 | 2% | 14% | 28% | 9% | 11% |
+| B1 | 493 | 3% | 7% | 20% | 19% | 13% |
+| B2 | 428 | 3% | 5% | 17% | 27% | 13% |
+| C1 | 353 | 1% | 5% | 19% | 19% | 21% |
 | C2 | 353 | 1% | 2% | 7% | 25% | 20% |
 
 ## Per course
@@ -55,7 +55,7 @@ The share of each band's measured can-dos that land in each family. A band that 
 | discussion-english-b1 | None | ? | 27 | 0 | 0 | 0 of 0 | - |
 | discussion-english-b2 | None | ? | 15 | 0 | 0 | 0 of 0 | - |
 | discussion-english-c1 | None | ? | 7 | 0 | 0 | 0 of 0 | - |
-| exam-en-b1 | en | B1 | 25 | 25 | 12 | 3 of 10 | opinion 5, informational 4, transactional 3 |
+| exam-en-b1 | en | B1 | 25 | 25 | 13 | 3 of 10 | opinion 6, informational 4, transactional 3 |
 | exam-en-b2 | en | B2 | 25 | 25 | 13 | 3 of 10 | opinion 4, transactional 4, informational 3 |
 | exam-en-c1 | en | C1 | 25 | 25 | 15 | 3 of 8 | opinion 8, discourse 3, informational 2 |
 | exam-en-c2 | en | C2 | 25 | 25 | 10 | 3 of 6 | opinion 5, discourse 3, informational 2 |
@@ -64,43 +64,43 @@ The share of each band's measured can-dos that land in each family. A band that 
 | exam-fr-c1 | fr | C1 | 25 | 25 | 25 | 1 of 8 | informational 25 |
 | exam-fr-c2 | fr | C2 | 25 | 25 | 25 | 0 of 6 | opinion 25 |
 | general-de-a1 | de | ? | 65 | 0 | 0 | 0 of 0 | - |
-| general-el-a1 | el | A1 | 65 | 65 | 18 | 6 of 10 | informational 7, discourse 4, opinion 3 |
-| general-el-a2 | el | A2 | 65 | 65 | 38 | 8 of 10 | informational 16, transactional 8, discourse 7 |
-| curriculum-english-a0-a1-inspired | en | A1 | 8 | 8 | 8 | 6 of 10 | informational 4, social 1, opinion 1 |
-| curriculum-english-a0-a1 | en | A0 | 48 | 48 | 37 | 0 of 0 | informational 23, discourse 4, transactional 4 |
-| curriculum-english-a0 | en | A0 | 36 | 36 | 29 | 0 of 0 | informational 18, discourse 3, transactional 3 |
-| general-en-a1 | en | A1 | 180 | 180 | 125 | 8 of 10 | informational 61, transactional 30, opinion 17 |
-| general-en-a2-curriculum | en | A2 | 141 | 141 | 85 | 9 of 10 | informational 39, discourse 16, transactional 15 |
-| curriculum-english-a2 | en | A2 | 93 | 93 | 62 | 7 of 10 | informational 28, discourse 14, opinion 10 |
+| general-el-a1 | el | A1 | 65 | 65 | 19 | 6 of 10 | informational 8, discourse 4, opinion 3 |
+| general-el-a2 | el | A2 | 65 | 65 | 40 | 9 of 10 | informational 17, transactional 9, discourse 7 |
+| curriculum-english-a0-a1-inspired | en | A1 | 8 | 8 | 8 | 7 of 10 | informational 4, social 1, opinion 1 |
+| curriculum-english-a0-a1 | en | A0 | 48 | 48 | 43 | 0 of 0 | informational 24, transactional 7, social 5 |
+| curriculum-english-a0 | en | A0 | 36 | 36 | 32 | 0 of 0 | informational 19, transactional 4, social 3 |
+| general-en-a1 | en | A1 | 180 | 180 | 137 | 9 of 10 | informational 64, transactional 34, opinion 18 |
+| general-en-a2-curriculum | en | A2 | 141 | 141 | 88 | 9 of 10 | informational 40, opinion 17, discourse 16 |
+| curriculum-english-a2 | en | A2 | 93 | 93 | 65 | 7 of 10 | informational 29, discourse 14, opinion 12 |
 | general-en-b1 | en | B1 | 120 | 120 | 61 | 7 of 10 | informational 31, opinion 17, discourse 7 |
-| general-en-b2 | en | B2 | 160 | 160 | 93 | 8 of 10 | informational 39, opinion 32, discourse 14 |
-| general-en-c1 | en | C1 | 94 | 94 | 57 | 4 of 8 | opinion 20, discourse 16, informational 11 |
+| general-en-b2 | en | B2 | 160 | 160 | 95 | 8 of 10 | informational 39, opinion 33, discourse 14 |
+| general-en-c1 | en | C1 | 94 | 94 | 58 | 4 of 8 | opinion 20, discourse 16, informational 11 |
 | general-en-c2 | en | C2 | 65 | 65 | 25 | 4 of 6 | opinion 11, discourse 9, informational 5 |
 | general-es-a1 | es | ? | 65 | 0 | 0 | 0 of 0 | - |
-| general-fr-a1 | fr | A1 | 142 | 142 | 76 | 10 of 10 | informational 33, transactional 17, discourse 12 |
-| general-fr-a2 | fr | A2 | 65 | 65 | 40 | 9 of 10 | informational 20, discourse 9, transactional 5 |
-| general-fr-b1 | fr | B1 | 65 | 65 | 36 | 7 of 10 | informational 17, opinion 9, discourse 9 |
-| general-fr-b2 | fr | B2 | 65 | 65 | 40 | 8 of 10 | opinion 18, discourse 14, informational 8 |
-| general-fr-c1 | fr | C1 | 65 | 65 | 43 | 3 of 8 | discourse 16, informational 15, opinion 12 |
-| general-fr-c2 | fr | C2 | 65 | 65 | 31 | 3 of 6 | discourse 15, informational 8, opinion 7 |
-| general-it-a1 | it | A1 | 65 | 65 | 36 | 7 of 10 | informational 22, transactional 7, discourse 4 |
+| general-fr-a1 | fr | A1 | 142 | 142 | 86 | 10 of 10 | informational 32, transactional 19, social 17 |
+| general-fr-a2 | fr | A2 | 65 | 65 | 42 | 9 of 10 | informational 20, discourse 9, transactional 6 |
+| general-fr-b1 | fr | B1 | 65 | 65 | 38 | 7 of 10 | informational 17, opinion 9, discourse 9 |
+| general-fr-b2 | fr | B2 | 65 | 65 | 47 | 8 of 10 | opinion 17, discourse 14, social 8 |
+| general-fr-c1 | fr | C1 | 65 | 65 | 44 | 3 of 8 | discourse 16, informational 15, opinion 11 |
+| general-fr-c2 | fr | C2 | 65 | 65 | 33 | 3 of 6 | discourse 15, informational 8, opinion 7 |
+| general-it-a1 | it | A1 | 65 | 65 | 36 | 8 of 10 | informational 21, transactional 7, discourse 4 |
 | general-it-a2 | it | A2 | 65 | 65 | 37 | 7 of 10 | informational 25, transactional 6, opinion 3 |
-| general-it-b1 | it | B1 | 65 | 65 | 29 | 6 of 10 | informational 20, discourse 5, opinion 4 |
+| general-it-b1 | it | B1 | 65 | 65 | 30 | 6 of 10 | informational 20, discourse 5, opinion 4 |
 | general-pt-a1 | pt | ? | 65 | 0 | 0 | 0 of 0 | - |
-| general-ru-a1 | ru | A1 | 142 | 142 | 72 | 8 of 10 | informational 25, discourse 21, transactional 12 |
-| general-ru-a2 | ru | A2 | 65 | 65 | 43 | 8 of 10 | informational 22, transactional 13, discourse 5 |
-| general-ru-b1 | ru | B1 | 65 | 65 | 41 | 4 of 10 | discourse 18, informational 12, opinion 7 |
-| general-ru-b2 | ru | B2 | 65 | 65 | 34 | 8 of 10 | opinion 16, discourse 8, informational 7 |
-| general-ru-c1 | ru | C1 | 65 | 65 | 32 | 2 of 8 | discourse 15, informational 10, opinion 7 |
+| general-ru-a1 | ru | A1 | 142 | 142 | 78 | 8 of 10 | informational 26, discourse 19, transactional 14 |
+| general-ru-a2 | ru | A2 | 65 | 65 | 45 | 9 of 10 | informational 21, transactional 14, discourse 4 |
+| general-ru-b1 | ru | B1 | 65 | 65 | 43 | 4 of 10 | discourse 18, informational 12, opinion 8 |
+| general-ru-b2 | ru | B2 | 65 | 65 | 35 | 8 of 10 | opinion 16, discourse 8, informational 7 |
+| general-ru-c1 | ru | C1 | 65 | 65 | 33 | 2 of 8 | discourse 15, informational 9, opinion 7 |
 | general-ru-c2 | ru | C2 | 65 | 65 | 27 | 4 of 6 | opinion 10, discourse 8, informational 4 |
-| professional-en-b1 | en | B1 | 32 | 32 | 22 | 4 of 10 | informational 7, opinion 6, discourse 5 |
+| professional-en-b1 | en | B1 | 32 | 32 | 22 | 4 of 10 | informational 7, discourse 5, opinion 5 |
 | professional-en-b2 | en | B2 | 32 | 32 | 20 | 5 of 10 | opinion 10, informational 5, discourse 3 |
 | professional-en-c1 | en | C1 | 24 | 24 | 16 | 5 of 8 | opinion 10, discourse 5, informational 1 |
 | professional-en-c2 | en | C2 | 24 | 24 | 14 | 1 of 6 | opinion 9, informational 3, discourse 2 |
-| professional-fr-b1 | fr | B1 | 24 | 24 | 15 | 3 of 10 | discourse 8, opinion 5, social 1 |
-| professional-fr-b2 | fr | B2 | 24 | 24 | 19 | 4 of 10 | discourse 7, opinion 6, informational 3 |
+| professional-fr-b1 | fr | B1 | 24 | 24 | 15 | 3 of 10 | discourse 8, opinion 4, social 2 |
+| professional-fr-b2 | fr | B2 | 24 | 24 | 19 | 4 of 10 | discourse 6, opinion 6, informational 3 |
 | professional-fr-c1 | fr | C1 | 24 | 24 | 18 | 4 of 8 | opinion 7, transactional 5, discourse 5 |
-| professional-fr-c2 | fr | C2 | 24 | 24 | 16 | 1 of 6 | opinion 8, discourse 5, transactional 3 |
+| professional-fr-c2 | fr | C2 | 24 | 24 | 17 | 1 of 6 | opinion 9, discourse 5, transactional 3 |
 | pronunciation-en-a1 | en | ? | 8 | 0 | 0 | 0 of 0 | - |
 | pronunciation-en-a2 | en | ? | 6 | 0 | 0 | 0 of 0 | - |
 | pronunciation-en-b1 | en | ? | 6 | 0 | 0 | 0 of 0 | - |
@@ -125,18 +125,18 @@ The share of each band's measured can-dos that land in each family. A band that 
 | relocation-en-c1 | en | ? | 1 | 1 | 0 | 0 of 0 | - |
 | science-english-b2 | None | ? | 4 | 0 | 0 | 0 of 0 | - |
 | spoken-en-c2 | en | C2 | 30 | 30 | 24 | 5 of 6 | discourse 15, opinion 8, informational 1 |
-| spoken-fr-a1 | fr | A1 | 30 | 30 | 19 | 7 of 10 | informational 8, transactional 6, discourse 2 |
+| spoken-fr-a1 | fr | A1 | 30 | 30 | 20 | 7 of 10 | transactional 6, informational 6, social 4 |
 | spoken-fr-a2 | fr | A2 | 30 | 30 | 21 | 8 of 10 | informational 7, transactional 6, discourse 4 |
-| spoken-fr-b1 | fr | B1 | 30 | 30 | 25 | 7 of 10 | opinion 9, discourse 9, informational 5 |
+| spoken-fr-b1 | fr | B1 | 30 | 30 | 26 | 7 of 10 | opinion 8, discourse 8, informational 5 |
 | spoken-fr-b2 | fr | B2 | 30 | 30 | 21 | 5 of 10 | discourse 9, informational 9, opinion 3 |
-| spoken-fr-c1 | fr | C1 | 30 | 30 | 24 | 8 of 8 | discourse 16, opinion 5, informational 3 |
+| spoken-fr-c1 | fr | C1 | 30 | 30 | 24 | 8 of 8 | discourse 15, opinion 5, informational 3 |
 | spoken-fr-c2 | fr | C2 | 30 | 30 | 23 | 5 of 6 | discourse 15, opinion 4, informational 3 |
-| travelling-en-a1 | en | A1 | 20 | 20 | 15 | 4 of 10 | transactional 8, informational 6, opinion 1 |
+| travelling-en-a1 | en | A1 | 20 | 20 | 16 | 4 of 10 | transactional 10, informational 5, opinion 1 |
 | travelling-en-a2 | en | A2 | 20 | 20 | 14 | 2 of 10 | transactional 9, informational 2, discourse 2 |
-| travelling-en-b1 | en | B1 | 20 | 20 | 16 | 3 of 10 | transactional 9, opinion 4, discourse 2 |
-| travelling-fr-a1 | fr | A1 | 20 | 20 | 12 | 4 of 10 | transactional 10, informational 1, discourse 1 |
-| travelling-fr-a2 | fr | A2 | 20 | 20 | 11 | 3 of 10 | transactional 7, discourse 3, opinion 1 |
-| travelling-fr-b1 | fr | B1 | 20 | 20 | 13 | 3 of 10 | transactional 6, discourse 3, opinion 2 |
+| travelling-en-b1 | en | B1 | 20 | 20 | 16 | 3 of 10 | transactional 10, opinion 4, discourse 2 |
+| travelling-fr-a1 | fr | A1 | 20 | 20 | 14 | 4 of 10 | transactional 13, discourse 1 |
+| travelling-fr-a2 | fr | A2 | 20 | 20 | 12 | 3 of 10 | transactional 7, discourse 3, opinion 2 |
+| travelling-fr-b1 | fr | B1 | 20 | 20 | 15 | 3 of 10 | transactional 6, opinion 4, discourse 3 |
 
 ## Courses where one function takes almost every can-do
 
@@ -155,29 +155,29 @@ captures the whole course. Read these rows as unclassified, not as an opinion-he
 
 ## What the unmatched can-dos say
 
-The most common openings of the 1161 can-dos that name no function. A cluster here is a function the
+The most common openings of the 1081 can-dos that name no function. A cluster here is a function the
 registry does not name yet; a spread of one-offs is a can-do that states a skill or a grammar point.
 
 | opening | decks |
 |---|---|
-| i can talk | 70 |
+| i can talk | 46 |
 | i can use | 46 |
-| i can discuss | 44 |
-| je peux parler | 41 |
+| i can discuss | 43 |
+| je peux parler | 39 |
 | i can say | 14 |
 | может говорить о | 13 |
-| je peux présenter | 12 |
-| je peux dire | 10 |
-| je peux analyser | 10 |
 | can complete a | 9 |
-| i can ask | 9 |
 | i can tell | 9 |
 | i can choose | 9 |
+| je peux analyser | 9 |
 | i can present | 8 |
+| i can ask | 8 |
 | i can explain | 8 |
+| je peux dire | 8 |
+| i can understand | 7 |
 
 
-**145 of the 1161 unmatched can-dos announce a topic rather than perform a function** - `I can talk about my
+**117 of the 1081 unmatched can-dos announce a topic rather than perform a function** - `I can talk about my
 family`, `Je peux parler de mes vacances`. That is a real shape in this catalogue and not a registry gap: a
 topic statement says what the lesson is about, not what the learner does with the language, and no function
 list can classify it. `npm run audit:cando` finds the same lessons from the other side when the topic is a
@@ -190,7 +190,6 @@ look thinner than it is.
 
 - `exam-en-b1` (B1): Can listen to an informational talk and complete missing notes with exact words.
 - `exam-en-b1` (B1): Can complete a full 30-minute B1 listening section with exam timing.
-- `exam-en-b1` (B1): Can read public notices and messages to understand real-world rules and warnings.
 - `exam-en-b1` (B1): Can match 5 person profiles with appropriate short informational descriptions.
 - `exam-en-b1` (B1): Can complete a gapped text choosing the correct grammar and vocabulary items.
 - `exam-en-b1` (B1): Can complete a 35-minute timed B1 reading module applying scanning and elimination techniques.
@@ -248,4 +247,5 @@ look thinner than it is.
 - `general-el-a1` (A1): Αναγνωρίζω το γένος ενός ουσιαστικού.
 - `general-el-a1` (A1): Σχηματίζω τον πληθυντικό των ουσιαστικών.
 - `general-el-a1` (A1): Κλίνω ένα ουσιαστικό σε όλες τις πτώσεις.
-- ... and 1101 more; `--course <id> --show 0` lists them for one course.
+- `general-el-a1` (A1): Συμφωνώ το επίθετο με το ουσιαστικό.
+- ... and 1021 more; `--course <id> --show 0` lists them for one course.

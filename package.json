@@ -19,6 +19,8 @@
     "status:coverage": "python3 scripts/coverage-status.py --write",
     "audit:cando": "python3 scripts/audit-can-do.py --write",
     "audit:functions": "python3 scripts/audit-functions.py --write",
+    "audit:cando-rewrite": "python3 scripts/audit-functions.py --proposal",
+    "rewrite:cando": "python3 scripts/content/rewrite_cando.py",
     "audit:roadmap": "python3 scripts/roadmap-deck-audit.py --write",
     "audit:shelf": "python3 scripts/shelf-parity.py --write",
     "audit:recycling": "python3 scripts/audit-recycling.py --write",
