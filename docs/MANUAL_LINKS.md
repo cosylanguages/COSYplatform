@@ -6,21 +6,22 @@ name to a file, reads the page, and compares it with the grammar the slides teac
 
 | defect | decks |
 |---|---|
-| no-links | 69 |
+| no-links | 0 |
+| no-links-by-design | 69 |
 | registry-miss | 0 |
 | url-missing | 0 |
 | url-wrong-topic | 0 |
 | redirect-page | 0 |
-| short-page | 52 |
+| short-page | 34 |
 | stub-page | 0 |
-| slide-mismatch | 69 |
+| slide-mismatch | 0 |
 
 ## By course
 
 | course | decks | clean | no-links | url-missing | redirect-page | short-page | stub-page | slide-mismatch |
 |---|---|---|---|---|---|---|---|---|
-| english-b2 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 1 |
-| english-c1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 1 |
+| english-b2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| english-c1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | exam-english-b1 | 25 | 25 | 0 | 0 | 0 | 0 | 0 | 0 |
 | exam-english-b2 | 25 | 25 | 0 | 0 | 0 | 0 | 0 | 0 |
 | exam-english-c1 | 25 | 25 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -33,7 +34,7 @@ name to a file, reads the page, and compares it with the grammar the slides teac
 | general-english-a0-a1-inspired | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
 | general-english-a1 | 181 | 181 | 0 | 0 | 0 | 0 | 0 | 0 |
 | general-english-a2 | 93 | 93 | 0 | 0 | 0 | 0 | 0 | 0 |
-| general-english-a2-curriculum | 141 | 136 | 5 | 0 | 0 | 0 | 0 | 5 |
+| general-english-a2-curriculum | 141 | 136 | 0 | 0 | 0 | 0 | 0 | 0 |
 | general-english-b1 | 120 | 120 | 0 | 0 | 0 | 0 | 0 | 0 |
 | general-english-b2 | 160 | 160 | 0 | 0 | 0 | 0 | 0 | 0 |
 | general-english-c1 | 94 | 94 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -44,21 +45,21 @@ name to a file, reads the page, and compares it with the grammar the slides teac
 | general-french-b2 | 65 | 65 | 0 | 0 | 0 | 0 | 0 | 0 |
 | general-french-c1 | 65 | 65 | 0 | 0 | 0 | 0 | 0 | 0 |
 | general-french-c2 | 65 | 65 | 0 | 0 | 0 | 0 | 0 | 0 |
-| general-german-a1 | 65 | 49 | 0 | 0 | 0 | 16 | 0 | 0 |
+| general-german-a1 | 65 | 59 | 0 | 0 | 0 | 6 | 0 | 0 |
 | general-greek-a1 | 65 | 65 | 0 | 0 | 0 | 0 | 0 | 0 |
 | general-greek-a2 | 65 | 65 | 0 | 0 | 0 | 0 | 0 | 0 |
 | general-italian-a1 | 65 | 65 | 0 | 0 | 0 | 0 | 0 | 0 |
 | general-italian-a2 | 65 | 65 | 0 | 0 | 0 | 0 | 0 | 0 |
 | general-italian-b1 | 65 | 65 | 0 | 0 | 0 | 0 | 0 | 0 |
-| general-portuguese-a1 | 65 | 45 | 0 | 0 | 0 | 20 | 0 | 0 |
+| general-portuguese-a1 | 65 | 48 | 0 | 0 | 0 | 17 | 0 | 0 |
 | general-russian-a1 | 142 | 142 | 0 | 0 | 0 | 0 | 0 | 0 |
 | general-russian-a2 | 65 | 65 | 0 | 0 | 0 | 0 | 0 | 0 |
 | general-russian-b1 | 65 | 65 | 0 | 0 | 0 | 0 | 0 | 0 |
 | general-russian-b2 | 65 | 65 | 0 | 0 | 0 | 0 | 0 | 0 |
 | general-russian-c1 | 65 | 65 | 0 | 0 | 0 | 0 | 0 | 0 |
 | general-russian-c2 | 65 | 65 | 0 | 0 | 0 | 0 | 0 | 0 |
-| general-spanish-a1 | 65 | 49 | 0 | 0 | 0 | 16 | 0 | 0 |
-| introductory | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 1 |
+| general-spanish-a1 | 65 | 54 | 0 | 0 | 0 | 11 | 0 | 0 |
+| introductory | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | professional-english-b1 | 32 | 32 | 0 | 0 | 0 | 0 | 0 | 0 |
 | professional-english-b2 | 32 | 32 | 0 | 0 | 0 | 0 | 0 | 0 |
 | professional-english-c1 | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -71,7 +72,7 @@ name to a file, reads the page, and compares it with the grammar the slides teac
 | relocation-english-b1 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | relocation-english-b2 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | relocation-english-c1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
-| science-en | 62 | 0 | 61 | 0 | 0 | 0 | 0 | 61 |
+| science-en | 62 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | spoken-english-c2 | 30 | 30 | 0 | 0 | 0 | 0 | 0 | 0 |
 | spoken-french-a1 | 30 | 30 | 0 | 0 | 0 | 0 | 0 | 0 |
 | spoken-french-a2 | 30 | 30 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -96,8 +97,8 @@ The courses where fewest decks are clean:
 | english-b2 | 0 | 1 |
 | english-c1 | 0 | 1 |
 | introductory | 0 | 1 |
-| general-portuguese-a1 | 45 | 65 |
-| general-german-a1 | 49 | 65 |
+| general-portuguese-a1 | 48 | 65 |
+| general-spanish-a1 | 54 | 65 |
 
 ## What short-page is, and what it is not
 
@@ -115,87 +116,58 @@ the pages behind them agree; a deck built by a generator that writes the two fro
 cannot disagree with itself, and a deck whose links were attached afterwards can.
 
 
-### english-b2 — no-links
+### english-b2 — no-links-by-design
 
-- relaxation-and-hygge.json: deck cites no manual page
+- relaxation-and-hygge.json: legacy deck in the retired lessons/english-b2 folder, superseded by lessons/general-english-b2; kept for the record, not linked
 
-### english-b2 — slide-mismatch
+### english-c1 — no-links-by-design
 
-- relaxation-and-hygge.json: no grammar-focus element in any slide
+- opposites-attract.json: legacy deck in the retired lessons/english-c1 folder, superseded by lessons/general-english-c1; kept for the record, not linked
 
-### english-c1 — no-links
+### general-english-a2-curriculum — no-links-by-design
 
-- opposites-attract.json: deck cites no manual page
-
-### english-c1 — slide-mismatch
-
-- opposites-attract.json: no grammar-focus element in any slide
-
-### general-english-a2-curriculum — no-links
-
-- en-a2c-animal-idioms.json: deck cites no manual page
-- en-a2c-chat-language.json: deck cites no manual page
-- en-a2c-common-food-idioms.json: deck cites no manual page
-- en-a2c-office-slang.json: deck cites no manual page
-- en-a2c-sms-english.json: deck cites no manual page
-
-### general-english-a2-curriculum — slide-mismatch
-
-- en-a2c-animal-idioms.json: no grammar-focus element in any slide
-- en-a2c-chat-language.json: no grammar-focus element in any slide
-- en-a2c-common-food-idioms.json: no grammar-focus element in any slide
-- en-a2c-office-slang.json: no grammar-focus element in any slide
-- en-a2c-sms-english.json: no grammar-focus element in any slide
+- en-a2c-animal-idioms.json: vocabulary-led deck built by build_vocab_deck: slide 5 is a Register and usage focus because the lesson carries no grammar id
+- en-a2c-chat-language.json: vocabulary-led deck built by build_vocab_deck: slide 5 is a Register and usage focus because the lesson carries no grammar id
+- en-a2c-common-food-idioms.json: vocabulary-led deck built by build_vocab_deck: slide 5 is a Register and usage focus because the lesson carries no grammar id
+- en-a2c-office-slang.json: vocabulary-led deck built by build_vocab_deck: slide 5 is a Register and usage focus because the lesson carries no grammar id
+- en-a2c-sms-english.json: vocabulary-led deck built by build_vocab_deck: slide 5 is a Register and usage focus because the lesson carries no grammar id
 
 ### general-german-a1 — short-page
 
-- de-a1-apotheke-und-medikamente.json: https://cosylanguages.github.io/COSYmanuals/manuals/de/grammar/a1/topics/nominativ-und-akkusativ.html (1179 chars)
 - de-a1-aussehen-und-charakter.json: https://cosylanguages.github.io/COSYmanuals/manuals/de/grammar/a1/topics/de-sein.html (520 chars)
-- de-a1-berufe.json: https://cosylanguages.github.io/COSYmanuals/manuals/de/grammar/a1/topics/artikel-und-genus.html (1189 chars)
 - de-a1-freunde-und-bekannte.json: https://cosylanguages.github.io/COSYmanuals/manuals/de/grammar/a1/topics/de-artikel.html (602 chars)
 - de-a1-hallo-ich-bin.json: https://cosylanguages.github.io/COSYmanuals/manuals/de/grammar/a1/topics/sein-und-haben.html (1055 chars)
 - de-a1-hallo-willkommen.json: https://cosylanguages.github.io/COSYmanuals/manuals/de/grammar/a1/topics/de-sein.html (520 chars)
+- de-a1-kindheit-und-erinnerungen.json: https://cosylanguages.github.io/COSYmanuals/manuals/de/grammar/a1/topics/sein-und-haben.html (1055 chars)
+- de-a1-wie-heisst-du.json: https://cosylanguages.github.io/COSYmanuals/manuals/de/grammar/a1/topics/de-verben.html (577 chars)
 
 ### general-portuguese-a1 — short-page
 
 - pt-a1-a-farmacia.json: https://cosylanguages.github.io/COSYmanuals/manuals/pt/grammar/a1/topics/pt-verbos.html (598 chars)
 - pt-a1-as-profissoes.json: https://cosylanguages.github.io/COSYmanuals/manuals/pt/grammar/a1/topics/pt-artigos.html (585 chars)
 - pt-a1-combinar-com-amigos.json: https://cosylanguages.github.io/COSYmanuals/manuals/pt/grammar/a1/topics/pt-verbos.html (598 chars)
-- pt-a1-cozinhar-em-casa.json: https://cosylanguages.github.io/COSYmanuals/manuals/pt/grammar/a1/topics/imperativo.html (1176 chars)
-- pt-a1-dar-direcoes.json: https://cosylanguages.github.io/COSYmanuals/manuals/pt/grammar/a1/topics/imperativo.html (1176 chars)
 - pt-a1-desejos-e-sonhos.json: https://cosylanguages.github.io/COSYmanuals/manuals/pt/grammar/a1/topics/pt-verbos.html (598 chars)
+- pt-a1-musica-e-cinema.json: https://cosylanguages.github.io/COSYmanuals/manuals/pt/grammar/a1/topics/pt-verbos.html (598 chars)
+- pt-a1-no-hotel.json: https://cosylanguages.github.io/COSYmanuals/manuals/pt/grammar/a1/topics/pt-verbos.html (598 chars)
 
 ### general-spanish-a1 — short-page
 
-- es-a1-cocinar-en-casa.json: https://cosylanguages.github.io/COSYmanuals/manuals/es/grammar/a1/topics/imperativo.html (1185 chars)
-- es-a1-dar-direcciones.json: https://cosylanguages.github.io/COSYmanuals/manuals/es/grammar/a1/topics/imperativo.html (1185 chars)
 - es-a1-deseos-y-suenos.json: https://cosylanguages.github.io/COSYmanuals/manuals/es/grammar/a1/topics/es-pronombres.html (897 chars)
 - es-a1-el-aspecto-y-el-caracter.json: https://cosylanguages.github.io/COSYmanuals/manuals/es/grammar/a1/topics/es-ser.html (585 chars)
 - es-a1-el-desayuno.json: https://cosylanguages.github.io/COSYmanuals/manuals/es/grammar/a1/topics/es-pronombres.html (897 chars)
-- es-a1-en-el-mercado.json: https://cosylanguages.github.io/COSYmanuals/manuals/es/grammar/a1/topics/demostrativos.html (1180 chars)
+- es-a1-en-el-supermercado.json: https://cosylanguages.github.io/COSYmanuals/manuals/es/grammar/a1/topics/es-articulos.html (736 chars)
+- es-a1-hola-bienvenidos.json: https://cosylanguages.github.io/COSYmanuals/manuals/es/grammar/a1/topics/es-ser.html (585 chars)
+- es-a1-la-farmacia.json: https://cosylanguages.github.io/COSYmanuals/manuals/es/grammar/a1/topics/es-articulos.html (736 chars)
 
-### introductory — no-links
+### introductory — no-links-by-design
 
-- introductory-b1.json: deck cites no manual page
+- introductory-b1.json: diagnostic placement lesson: it samples the four skills to place a learner and teaches no grammar point of its own
 
-### introductory — slide-mismatch
+### science-en — no-links-by-design
 
-- introductory-b1.json: no grammar-focus element in any slide
-
-### science-en — no-links
-
-- ai-and-the-brain-intermediate.json: deck cites no manual page
-- ai-and-the-brain-upper-intermediate.json: deck cites no manual page
-- ai-reality-delusion.json: deck cites no manual page
-- animal-cooperation-language-intermediate.json: deck cites no manual page
-- animal-cooperation-language-upper-intermediate.json: deck cites no manual page
-- ape-laughter-speech-origin-elementary.json: deck cites no manual page
-
-### science-en — slide-mismatch
-
-- ai-and-the-brain-intermediate.json: no grammar-focus element in any slide
-- ai-and-the-brain-upper-intermediate.json: no grammar-focus element in any slide
-- ai-reality-delusion.json: no grammar-focus element in any slide
-- animal-cooperation-language-intermediate.json: no grammar-focus element in any slide
-- animal-cooperation-language-upper-intermediate.json: no grammar-focus element in any slide
-- ape-laughter-speech-origin-elementary.json: no grammar-focus element in any slide
+- ai-and-the-brain-intermediate.json: science content decks, reused by the discussion courses; each teaches a science topic and slide 5 carries no grammar focus, so there is no page to link
+- ai-and-the-brain-upper-intermediate.json: science content decks, reused by the discussion courses; each teaches a science topic and slide 5 carries no grammar focus, so there is no page to link
+- ai-reality-delusion.json: science content decks, reused by the discussion courses; each teaches a science topic and slide 5 carries no grammar focus, so there is no page to link
+- animal-cooperation-language-intermediate.json: science content decks, reused by the discussion courses; each teaches a science topic and slide 5 carries no grammar focus, so there is no page to link
+- animal-cooperation-language-upper-intermediate.json: science content decks, reused by the discussion courses; each teaches a science topic and slide 5 carries no grammar focus, so there is no page to link
+- ape-laughter-speech-origin-elementary.json: science content decks, reused by the discussion courses; each teaches a science topic and slide 5 carries no grammar focus, so there is no page to link
