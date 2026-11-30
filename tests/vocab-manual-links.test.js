@@ -63,3 +63,45 @@ test('a second run changes nothing, so the report is a measurement and not a cou
     'four rows: two linked, one merged, two unresolved, none stamped again');
   fs.rmSync(base, { recursive: true, force: true });
 });
+
+function generatedFixture() {
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'cosy-vocab-generated-'));
+  const data = path.join(base, 'COSYdata', 'vocabulary', 'fr');
+  fs.mkdirSync(path.join(data, 'a0'), { recursive: true });
+  fs.mkdirSync(path.join(data, 'a1'), { recursive: true });
+  fs.writeFileSync(path.join(data, 'a0', 'animals.json'),
+    JSON.stringify([{ id: 'fr:chat:noun', word: 'chat', level: 'A0' }]), 'utf8');
+  fs.writeFileSync(path.join(data, 'a1', 'animals.json'),
+    JSON.stringify([{ id: 'fr:chien:noun', word: 'chien', level: 'A1' }]), 'utf8');
+  const page = path.join(base, 'manuals', 'fr', 'vocabulary', 'a1', 'generated');
+  fs.mkdirSync(page, { recursive: true });
+  fs.writeFileSync(path.join(page, 'animals.html'), `<html><body>
+    <div class="word" data-vocab-id="fr:chat:noun">chat</div>
+    <div class="word">chien</div>
+  </body></html>`, 'utf8');
+  return base;
+}
+
+test('the generated layer is measured, and the A0 shelf counts towards A1', (t) => {
+  if (!hasPython) { t.skip('python3 is not available'); return; }
+  const base = generatedFixture();
+  const run = spawnSync('python3', ['scripts/audit-vocab-manual-links.py', '--manuals', base,
+    '--cosydata', path.join(base, 'COSYdata'), '--languages', 'fr'],
+  { cwd: root, encoding: 'utf8' });
+  assert.equal(run.status, 0, run.stderr);
+  assert.match(run.stdout, /\| fr \| 1 \| A1 \| 2 \| 1 \| 2 \| 50\.0% \| 1 \|/,
+    'one page, two rows, one stamped, two entries wanted because A0 folds into A1, one projected, one missing');
+  assert.match(run.stdout, /1 generated pages carry 2 rows, every one of them stamped; 1 of 2 dictionary entries/);
+  fs.rmSync(base, { recursive: true, force: true });
+});
+
+test('a language with no generated pages reports zero missing, not the whole dictionary', (t) => {
+  if (!hasPython) { t.skip('python3 is not available'); return; }
+  const base = fixture();
+  const run = spawnSync('python3', ['scripts/audit-vocab-manual-links.py', '--manuals', base,
+    '--cosydata', path.join(base, 'COSYdata'), '--languages', 'en'],
+  { cwd: root, encoding: 'utf8' });
+  assert.equal(run.status, 0, run.stderr);
+  assert.match(run.stdout, /\| en \| 0 \| - \| 0 \| 0 \| 0 \| 0\.0% \| 0 \|/);
+  fs.rmSync(base, { recursive: true, force: true });
+});
