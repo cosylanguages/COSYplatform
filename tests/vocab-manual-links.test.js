@@ -64,6 +64,27 @@ test('a second run changes nothing, so the report is a measurement and not a cou
   fs.rmSync(base, { recursive: true, force: true });
 });
 
+test('the house markup - class="word" on a strong - is read, not only the older class names', (t) => {
+  if (!hasPython) { t.skip('python3 is not available'); return; }
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'cosy-vocab-house-'));
+  const topics = path.join(base, 'manuals', 'fr', 'vocabulary', 'b1', 'topics');
+  fs.mkdirSync(topics, { recursive: true });
+  fs.mkdirSync(path.join(base, 'COSYdata', 'vocabulary', 'fr', 'b1'), { recursive: true });
+  fs.writeFileSync(path.join(base, 'COSYdata', 'vocabulary', 'fr', 'b1', 'adjectives.json'),
+    JSON.stringify([{ id: 'fr:independant:adjective', word: 'indépendant', level: 'B1' }]), 'utf8');
+  fs.writeFileSync(path.join(topics, 'adjectives.html'), `<html><body><main>
+    <div class="word-line"><strong class="word">indépendant</strong><span class="emoji">👨‍💻</span></div>
+  </main></body></html>`, 'utf8');
+  const result = spawnSync('python3', ['scripts/audit-vocab-manual-links.py', '--manuals', base,
+    '--cosydata', path.join(base, 'COSYdata'), '--languages', 'fr', '--write'],
+  { cwd: root, encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  const page = fs.readFileSync(path.join(topics, 'adjectives.html'), 'utf8');
+  assert.match(page, /<strong class="word" data-vocab-id="fr:independant:adjective">indépendant<\/strong>/,
+    'the 414 hand-written pages use this markup, and reading only div.v-word left them counted as empty');
+  fs.rmSync(base, { recursive: true, force: true });
+});
+
 function generatedFixture() {
   const base = fs.mkdtempSync(path.join(os.tmpdir(), 'cosy-vocab-generated-'));
   const data = path.join(base, 'COSYdata', 'vocabulary', 'fr');

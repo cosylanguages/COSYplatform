@@ -9,7 +9,7 @@ the link the platform rule asks for, and it holds.
 
 | language | generated pages | levels | rows | rows with an id | dictionary entries at those levels | projected | missing |
 |---|---|---|---|---|---|---|---|
-| en | 0 | - | 0 | 0 | 0 | 0.0% | 0 |
+| fr | 0 | - | 0 | 0 | 0 | 0.0% | 0 |
 
 **0 generated pages carry 0 rows, every one of them stamped; 0 of 0 dictionary entries at those levels are projected (0 missing).**
 
@@ -23,11 +23,11 @@ and a row that holds several words carries one id per word in `data-vocab-ids`.
 
 | language | pages | rows | levels | linked | new this run | unresolved | merged rows | filler rows | dictionary |
 |---|---|---|---|---|---|---|---|---|---|
-| en | 1 | 4 | A1 | 2 | 0 | 2 | 1 | 0 | 3 |
+| fr | 1 | 1 | B1 | 1 | 1 | 0 | 0 | 0 | 1 |
 
-**4 rows over 1 pages; 2 carry an id (50%), 1 are merged rows, 2 are words the dictionary does not hold.**
+**1 rows over 1 pages; 1 carry an id (100%), 0 are merged rows, 0 are words the dictionary does not hold.**
 
-Of the words inside merged rows, 2 of 2 resolve, so a group such as `horse / cow / pig / sheep / chicken` is linked word by word instead of being skipped: its `data-vocab-ids` holds five ids.
+Of the words inside merged rows, 0 of 0 resolve, so a group such as `horse / cow / pig / sheep / chicken` is linked word by word instead of being skipped: its `data-vocab-ids` holds five ids.
 
 Three findings matter more than the share that resolves.
 
@@ -36,10 +36,9 @@ hand-written `topics/` pages and concluded the manual was a slice of the book. T
 book, projected from the dictionary entry by entry, and the two layers are counted separately here so that
 a regression in either one stays visible.
 
-**The hand-written layer is a slice.** Its 4 rows sit beside 0 generated ones, and English holds two
-thirds of them from one level while Italian and Spanish have a hundred each. Nothing is lost by that, because
-the generated pages cover those levels; what the hand-written rows add is prose the generator does not write,
-which is why they are worth keeping and linking rather than replacing.
+**The hand-written layer is a slice.** Its 1 rows sit beside 0 generated ones, and fr holds 100% of them.
+Nothing is lost by that, because the generated pages cover those levels; what the hand-written rows add is
+prose the generator does not write, which is why they are worth keeping and linking rather than replacing.
 
 **The English hand-written pages were generated with a copy of the dictionary inside the generator**, which
 is the duplication the id link exists to end. Where that copy had no entry the generator wrote a definition

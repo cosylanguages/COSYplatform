@@ -33,9 +33,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILLER = re.compile(r"Essential [A-C][12] vocabulary term for |This is a key example sentence for "
                     r"|Essential vocabulary term for ")
 FAMILIES = (
-    re.compile(r'<(span|strong)([^>]*class="vocab-word"[^>]*)>(.*?)</\1>', re.S),
-    re.compile(r'<(div)([^>]*class="v-word"[^>]*)>(.*?)</\1>', re.S),
-    re.compile(r'<(div)([^>]*class="word"[^>]*)>(.*?)</\1>', re.S),
+    # the hand-written topics/ pages mark the headword with class="word" on a strong, span, div or td;
+    # only the div form was matched before, so 413 of the 414 pages read as empty
+    re.compile(r'<(span|strong|div|td|li)([^>]*class="(?:vocab-|v-)?word"[^>]*)>(.*?)</\1>', re.S),
 )
 SEPARATORS = re.compile(r"\s*/\s*|\s*,\s*|\s*;\s*")
 LEVEL_RANK = {name: i for i, name in enumerate(["A0", "A1", "A2", "B1", "B2", "C1", "C2"])}
@@ -256,6 +256,7 @@ def main() -> int:
     unresolved = sum(row["unresolved"] for row in rows_out)
     group_resolved = sum(row["group_resolved"] for row in rows_out)
     group_missing = sum(row["group_missing"] for row in rows_out)
+    biggest = max(rows_out, key=lambda row: row["rows"]) if rows_out else {}
     lines += ["",
               "**%d rows over %d pages; %d carry an id (%.0f%%), %d are merged rows, %d are words the dictionary "
               "does not hold.**" % (
@@ -273,11 +274,11 @@ def main() -> int:
               "book, projected from the dictionary entry by entry, and the two layers are counted separately here so that",
               "a regression in either one stays visible.",
               "",
-              "**The hand-written layer is a slice.** Its %d rows sit beside %d generated ones, and English holds two" % (
-                  total_rows, gen_rows),
-              "thirds of them from one level while Italian and Spanish have a hundred each. Nothing is lost by that, because",
-              "the generated pages cover those levels; what the hand-written rows add is prose the generator does not write,",
-              "which is why they are worth keeping and linking rather than replacing.",
+              "**The hand-written layer is a slice.** Its %d rows sit beside %d generated ones, and %s holds %s of them."
+              % (total_rows, gen_rows, biggest["lang"] if rows_out else "-",
+                 "%.0f%%" % (100.0 * biggest["rows"] / total_rows) if total_rows else "0%"),
+              "Nothing is lost by that, because the generated pages cover those levels; what the hand-written rows add is",
+              "prose the generator does not write, which is why they are worth keeping and linking rather than replacing.",
               "",
               "**The English hand-written pages were generated with a copy of the dictionary inside the generator**, which",
               "is the duplication the id link exists to end. Where that copy had no entry the generator wrote a definition",
