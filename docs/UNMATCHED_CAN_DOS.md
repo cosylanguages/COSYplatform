@@ -15,7 +15,7 @@ reasons call for different work:
   does something with the language, but not something they would do outside the lesson.
 - **empty** - the deck carries no can-do at all. Content, not wording.
 
-**785 of 2949 measured decks match no function: 641 registry gap, 51 exam task, 10 activity, 83 form-first, 0 empty.**
+**783 of 2949 measured decks match no function: 640 registry gap, 51 exam task, 10 activity, 82 form-first, 0 empty.**
 
 ## Five functions no family covers
 
@@ -63,11 +63,11 @@ verbs. A verb with many entries and no keyword is the cheap fix.
 | tell | 10 |
 | analyse | 10 |
 | faire | 10 |
-| esprimere | 8 |
 | λεω | 7 |
 | deliver | 7 |
 | demander | 7 |
 | exprimer | 7 |
+| esprimere | 7 |
 | make | 6 |
 | fare | 6 |
 | понимать | 6 |
@@ -92,7 +92,7 @@ verbs. A verb with many entries and no keyword is the cheap fix.
 | general-en-b2 | 28 |
 | general-it-a1 | 27 |
 | general-it-a2 | 27 |
-| general-it-b1 | 26 |
+| general-it-b1 | 25 |
 | general-en-a1 | 24 |
 | general-en-c2 | 24 |
 | general-ru-a1 | 24 |

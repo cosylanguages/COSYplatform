@@ -1018,7 +1018,17 @@ present. Phrase lists fail whenever the object separates from its verb - `Scrive
 none contains f55's phrase - and the noun alone is not usable either, because `письмо` also names
 `получить письмо` and `message` names `laisser un message` on the telephone. The conjunction scores the
 sum of its fragments, so it outranks a single keyword but not a longer phrase. f55 now covers A2 in
-Greek, Italian and Russian; 2 161 -> 2 164 matched. One assignment stays arguable on purpose: a Russian
+Greek, Italian and Russian; 2 161 -> 2 164 matched.
+
+**Every "covered by none" this session was a registry failure, not a course one** - f52, f55 and finally
+f61, the last cell in the table. f61 was uncovered because its Italian keywords were `suffisso` and
+`prefisso` (the singular forms) while the lesson says `suffissi`, and because English B1 states word
+formation as `blended words` and `clipped words`, which no family keyword knew. With `suffiss`, `prefiss`,
+`alterat`, `blended word`, `clipped word`, `словообразовани` and `παραγωγ` added, f61 is covered at B1 by
+English (blending, clipping) and Italian (i nomi alterati), and **the `covered by none` column is empty in
+all six bands**. The instrument under-reports coverage by construction, so it manufactures course gaps:
+nine of its last nine "no course performs this" claims were wrong. Read a gap cell as "the keyword list
+does not know this lesson's words" until a grep of the titles says otherwise. One assignment stays arguable on purpose: a Russian
 B1 can-do that asks for an argumentative essay "в формате субтеста «Письмо»" resolves to f55 because the
 subtest is called *Письмо*; both are the `written` family, so only the label differs.
 
