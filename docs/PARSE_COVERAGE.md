@@ -8,57 +8,15 @@ leaves a grammar slide empty. `page missing` means a deck cites a topic the manu
 
 | language | cited pages | full | rule-only | examples-only | unreadable | page missing |
 |---|---|---|---|---|---|---|
-| de | 22 | 8 | 13 | 1 | 0 | 0 |
+| de | 22 | 22 | 0 | 0 | 0 | 0 |
 | el | 101 | 101 | 0 | 0 | 0 | 0 |
 | en | 218 | 218 | 0 | 0 | 0 | 0 |
-| es | 21 | 12 | 9 | 0 | 0 | 0 |
-| fr | 1029 | 1028 | 1 | 0 | 0 | 0 |
+| es | 21 | 21 | 0 | 0 | 0 | 0 |
+| fr | 1029 | 1029 | 0 | 0 | 0 | 0 |
 | it | 104 | 104 | 0 | 0 | 0 | 0 |
-| pt | 20 | 9 | 11 | 0 | 0 | 0 |
-| ru | 229 | 228 | 1 | 0 | 0 | 0 |
-| **all** | **1744** | **1708** | **35** | **1** | **0** | **0** |
+| pt | 20 | 20 | 0 | 0 | 0 | 0 |
+| ru | 229 | 229 | 0 | 0 | 0 | 0 |
+| **all** | **1744** | **1744** | **0** | **0** | **0** | **0** |
 
 `unreadable` is the actionable list: each of those pages is cited by at least one deck and the
 builder copies nothing from it, so the deck teaches the lesson without the manual behind it.
-
-## examples-only (1 pages)
-
-- `de/bestimmter-unbestimmter-artikel` - general-de-a1 / Im Supermarkt
-
-## rule-only (35 pages)
-
-- `de/adverbien-frequenz-art` - general-de-a1 / Essgewohnheiten, general-de-a1 / Feierabend und Freizeit, general-de-a1 / Hobbys
-- `de/artikel-und-genus` - general-de-a1 / Berufe, general-de-a1 / Mein Beruf, general-de-a1 / Wiederholung: Wortschatz, general-de-a1 / Zahlen 1-20
-- `de/dativ-kasus` - general-de-a1 / Frühstück und Kaffee, general-de-a1 / Im Büro, general-de-a1 / Musik und Film, general-de-a1 / Verkehrsmittel
-- `de/demonstrativpronomen` - general-de-a1 / Auf dem Markt
-- `de/es-gibt` - general-de-a1 / Zimmer und Möbel
-- `de/imperativ` - general-de-a1 / Gesunder Lebensstil, general-de-a1 / Kochen zu Hause, general-de-a1 / Wegbeschreibung
-- `de/modalverben` - general-de-a1 / Beim Arzt, general-de-a1 / Einladungen und Termine, general-de-a1 / Im Hotel, general-de-a1 / Im Restaurant and 5 more
-- `de/nominativ-und-akkusativ` - general-de-a1 / Apotheke und Medikamente, general-de-a1 / Kleidung kaufen, general-de-a1 / Lebensmittel, general-de-a1 / Prüfungstraining A1 and 1 more
-- `de/perfekt` - general-de-a1 / Bewerbung und Lebenslauf, general-de-a1 / Eine Reise erzählen, general-de-a1 / Krankheit und Genesung, general-de-a1 / Perfekt mit haben and 1 more
-- `de/possessivartikel` - general-de-a1 / Körperteile, general-de-a1 / Meine Familie
-- `de/praesens-regelmaessig` - general-de-a1 / Familienalltag, general-de-a1 / Wochenendpläne, general-de-a1 / Zukunftspläne
-- `de/w-fragen-und-ja-nein-fragen` - general-de-a1 / Fahrkarten und Reisen, general-de-a1 / Preise und bezahlen, general-de-a1 / Sprechen: Alltag, general-de-a1 / Wichtige Phrasen and 1 more
-- `de/wortstellung-v2` - general-de-a1 / Arbeitstag, general-de-a1 / Mein Tagesablauf, general-de-a1 / Minimale Paare: CH-Laute, general-de-a1 / Wiederholung: Grammatik
-- `es/adverbios-frecuencia-modo` - general-es-a1 / Hábitos alimentarios
-- `es/demostrativos` - general-es-a1 / En el mercado
-- `es/genero-sustantivos` - general-es-a1 / Comprar ropa, general-es-a1 / Números 1-20, general-es-a1 / Repaso: vocabulario
-- `es/imperativo` - general-es-a1 / Cocinar en casa, general-es-a1 / Dar direcciones, general-es-a1 / Frases de Cortesía, general-es-a1 / Vida sana
-- `es/plural-sustantivos` - general-es-a1 / Amigos y conocidos
-- `es/posesivos` - general-es-a1 / Las partes del cuerpo, general-es-a1 / Las relaciones familiares, general-es-a1 / Mi familia
-- `es/preterito-indefinido-vs-perfecto` - general-es-a1 / Contar un viaje, general-es-a1 / La infancia, general-es-a1 / Pretérito indefinido
-- `es/preterito-perfecto` - general-es-a1 / La enfermedad, general-es-a1 / La solicitud de empleo, general-es-a1 / Pretérito perfecto
-- `es/verbos-reflexivos` - general-es-a1 / La jornada laboral, general-es-a1 / La vida familiar, general-es-a1 / Mi rutina diaria, general-es-a1 / ¿Cómo te llamas?
-- `fr/accord-des-adjectifs` - general-fr-a1 / Décrire le logement : Confort & Prix, general-fr-a1 / Décrire les vêtements : Couleur, Taille & Style, general-fr-a1 / L'apparence physique, general-fr-a1 / Pays & Nationalités
-- `pt/adverbios-frequencia-modo` - general-pt-a1 / Hábitos alimentares
-- `pt/demonstrativos` - general-pt-a1 / No mercado
-- `pt/genero-dos-substantivos` - general-pt-a1 / Comprar roupa, general-pt-a1 / Números 1-20, general-pt-a1 / Revisão: vocabulário
-- `pt/ha-vs-tem` - general-pt-a1 / No supermercado, general-pt-a1 / O meu trabalho, general-pt-a1 / Quartos e móveis
-- `pt/imperativo` - general-pt-a1 / Cozinhar em casa, general-pt-a1 / Dar direções, general-pt-a1 / Vida saudável
-- `pt/plural-dos-substantivos` - general-pt-a1 / Amigos e conhecidos
-- `pt/possessivos` - general-pt-a1 / A família, general-pt-a1 / As partes do corpo
-- `pt/presente-do-indicativo` - general-pt-a1 / Dígrafos: LH, NH, CH, general-pt-a1 / O desporto, general-pt-a1 / O meu fim de semana, general-pt-a1 / Planos futuros and 2 more
-- `pt/preterito-perfeito` - general-pt-a1 / A candidatura a emprego, general-pt-a1 / A doença, general-pt-a1 / Contar uma viagem, general-pt-a1 / Pretérito perfeito composto and 1 more
-- `pt/preterito-perfeito-vs-imperfeito` - general-pt-a1 / A infância
-- `pt/verbos-reflexivos` - general-pt-a1 / A minha rotina diária, general-pt-a1 / A vida familiar, general-pt-a1 / Como se chama?, general-pt-a1 / O dia de trabalho
-- `ru/noun-gender` - general-ru-a1 / Числа 1-20

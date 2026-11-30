@@ -325,6 +325,12 @@ changes: **1708 full of 1744, 35 rule-only, 1 examples-only, 0 unreadable**. The
 de/es/pt A1 shelf (13 German, 9 Spanish, 11 Portuguese, plus `fr/accord-des-adjectifs` and `ru/noun-gender`) and
 need examples, not rules.
 
+The 35 rule-only pages then got three example sentences each, in their own language, plus a `Regel` / `Regla` /
+`Regra` sentence where the rule lived only in a `Hinweis`/`Eselsbrücke` box: 13 German A1, 9 Spanish A1, 11 Portuguese
+A1, `fr/accord-des-adjectifs` and `ru/noun-gender`. The shelf now reads **1744 of 1744 pages full, 0 rule-only,
+0 examples-only, 0 unreadable**, and the German pages' four- and five-column tables parse no rows for the same reason
+the French conjugation grids do not: `parse` accepts two and three columns only.
+
 Two defects the same pass found in the French pages: the `negation` table glossed its rows in English
 (`never`, `no more / anymore`, `nothing`, `nobody`) and `verbes-irreguliers-3` wrote `(it is necessary)` beside
 `il faut`. The monolingual audit reads lessons, not manuals, so nothing had flagged them; they now read
