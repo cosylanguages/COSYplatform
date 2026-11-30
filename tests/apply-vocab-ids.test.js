@@ -130,7 +130,34 @@ test('unknown or malformed ids stop the run before writing', { skip: !hasPython 
 });
 
 test('unreviewed sheets are a no-op', { skip: !hasPython }, () => {
-  const result = run(['--course', 'general-fr-b1']);
+  // The committed sheet for general-fr-b1 now carries decisions, so the test builds its own copy with
+  // the decision column emptied instead of asserting on the state of a reviewed file.
+  const sheet = fs.readFileSync(path.join(root, 'docs', 'vocab-id-map', 'review-general-fr-b1.csv'), 'utf8');
+  const lines = sheet.split('\n');
+  const index = lines[0].split(',').length - 1;
+  const blank = lines.map((line, i) => {
+    if (i === 0 || !line.trim()) return line;
+    const cells = line.split(',');
+    cells[index] = '';
+    return cells.join(',');
+  });
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cosy-sheet-'));
+  const csv = path.join(dir, 'review.csv');
+  fs.writeFileSync(csv, blank.join('\n'));
+  const result = run(['--course', 'general-fr-b1', '--csv', csv]);
+  fs.rmSync(dir, { recursive: true, force: true });
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.stdout, /applied 0, backlog 0, skipped 0, pending 520/);
+});
+
+test('the committed pilot sheet is reviewed and the curriculum cites what it accepted', () => {
+  const sheet = fs.readFileSync(path.join(root, 'docs', 'vocab-id-map', 'review-general-fr-b1.csv'), 'utf8');
+  const rows = sheet.trim().split('\n').slice(1);
+  const accepted = rows.filter((line) => /,accept\s*$/.test(line)).length;
+  assert.ok(accepted > 0, 'the pilot sheet carries no decision');
+
+  const curriculum = JSON.parse(fs.readFileSync(path.join(root, 'curriculums', 'fr', 'general', 'B1.json'), 'utf8'));
+  const lessons = curriculum.units.flatMap((unit) => unit.lessons);
+  const cited = lessons.reduce((sum, lesson) => sum + (lesson.vocabularyIds || []).length, 0);
+  assert.equal(cited, accepted, 'the curriculum should cite exactly the accepted ids');
 });

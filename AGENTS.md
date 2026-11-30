@@ -1568,6 +1568,13 @@ cannot drift again. Applying
   (`tests/apply-vocab-ids.test.js`, skipped when python3 is absent).
 - `build-vocab-id-map.py --backlog-out` exports the unresolved items grouped by unit and theme
   (`docs/vocab-id-map/backlog-general-fr-b1.json`, 423 items) for COSYdata authoring.
+- `npm run audit:vocab-ids-curriculum` -> `docs/VOCAB_IDS_CURRICULUM.md` measures the third leg: **0 of
+  5 188 lessons in 123 curricula cited a COSYdata id**, because `vocabularyIds` was optional and nothing
+  counted it. The pilot is now real rather than planned: the French B1 review sheet was reviewed for the
+  exact and normalised rows (288 of 520 accepted, the 12 `related` left for a reader and 220 missing) and
+  `apply-vocab-ids.py --write` put them on 64 lessons, so the platform leg reads 64 lessons and 288 ids,
+  all resolving. A test asserts the curriculum cites exactly what the sheet accepted, and the "unreviewed
+  sheets are a no-op" test now blanks its own copy instead of asserting on a file that has decisions.
 - The `recycled` prose field is populated on 100 % of lessons in all five languages but templated
   (51 distinct strings across 65 FR B1 lessons), and no id points at the earlier page. Recycling
   must be wired through `recycledIds`, not through that prose.
