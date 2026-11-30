@@ -36,9 +36,18 @@ ID_RE = re.compile(r"^[a-z]{2}:[a-z0-9-]+:[a-z]+$")
 
 
 def strip_accents(text: str) -> str:
-    return "".join(
-        c for c in unicodedata.normalize("NFD", text) if unicodedata.category(c) != "Mn"
-    )
+    """Drop optional diacritics for matching, but keep the ones Cyrillic uses as letters.
+
+    `й` is и plus a breve and `ё` is е plus a diaeresis, so a blanket NFD strip turns `здравствуйте` into
+    `здравствуите` and gives `мой` and `мои` the same key. Latin and Greek accents are optional in practice --
+    `cafe` and `café`, `χρονος` and `χρόνος` are the same word to a learner -- so those are dropped.
+    """
+    out = []
+    for char in unicodedata.normalize("NFD", text):
+        if unicodedata.category(char) == "Mn" and out and not ("\u0400" <= out[-1] <= "\u04ff"):
+            continue
+        out.append(char)
+    return unicodedata.normalize("NFC", "".join(out))
 
 
 def norm(text: str) -> str:
