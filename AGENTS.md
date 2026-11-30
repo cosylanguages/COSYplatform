@@ -200,10 +200,12 @@ The German and Portuguese explanations are mine, not a native speaker's. They ar
 should get the native read the Greek can-do proposals are waiting for before anyone calls them final. The 33
 rule-only pages (de 13, es 9, pt 11) still have no examples section; their decks fall back to table rows.
 
-**Their decks still show the scaffold.** No script in this repo emits `Kommunikatives Ziel`, so the builder that made
-those 195 decks is gone; the parser fix lands when the pages are rebuilt or that builder is ported. Authoring a rule
-line and three examples for 13 pages would take them the rest of the way, and it is German, Spanish and Portuguese
-writing, so it needs the same native review the other languages get.
+**Their decks are complete; only the pages were thin.** An earlier note here said the 195 decks "still show the
+scaffold" because no script in this repo emits `Kommunikatives Ziel`. That was wrong: measured, `general-german-a1`,
+`general-spanish-a1` and `general-portuguese-a1` are 65 decks each, ten slides each, **0 empty elements**, and every
+`grammar-focus` id resolves to a real page (22, 21 and 20 distinct pages). They were built by a script that is no
+longer in the repo, not left half-written. So the manual work lands in the manuals, and no deck needs rebuilding
+until someone wants to change the decks.
 
 The Russian A1 rebuild that came with this round took the page's own quiz prompt instead of the generic one, which
 exposed 22 prompts that quoted English inside a Russian question (`Как сказать «I am a student»?`). They are
@@ -235,7 +237,11 @@ rebuild keeps the questions instead of dropping them; `tests/retrieval-returns.t
 Realms still to re-run: a full rebuild needs the COSYmanuals checkout.
 
 The planner now caps returns per source lesson (3) and per domain (2), relaxing the domain cap only
-to reach four questions. Italian B1 lessons 2-10 carry 40 hand-written questions over 26 blocks.
+to reach four questions. Italian B1 lessons 2-15 carry **80 hand-written questions over 30 blocks**:
+units 1-2 (40) sound like someone asking about your week, unit 3 (25, the five congiuntivo lessons)
+sound like exercises, because the curriculum there is form-led - the questions open with the form
+(`Esprimi un rimpianto: Avessi saputo…`). That is the frame's doing, not the schedule's, and it is the
+clearest argument in the repo for recutting form units into situations rather than adding questions.
 Lesson 3 is still all past: its only predecessors are lessons 1 and 2, so the constraint cannot
 manufacture variety the curriculum has not produced - a curriculum fact, not a planner bug.
 Domains are a keyword list; "Gerundio presente e passato" matched the past domain until manner was
