@@ -696,6 +696,25 @@ Two reports regenerate with unrelated drift and were left alone: `audit:themes` 
 table and `status:coverage` reports `general-ru-a1` grammar-only as 0 and adds `general-it-a1`. Only the t13
 count was corrected by hand. Refresh them in their own change.
 
+## The vocabulary manual is a slice, not the book
+
+`scripts/audit-vocab-manual-links.py` (`npm run audit:vocab-manual`) asks the question the architecture rests on:
+does a vocabulary manual row point at the COSYdata entry it restates? The manual has three markup families -
+`span.vocab-word` table rows (English), `div.v-word` cards (French, Greek, Russian) and `div.word` flashcards
+(Italian) - and until this run **none of them carried an id**. The script now writes `data-vocab-id` on every row the
+dictionary resolves and `data-vocab-ids` (one id per word) on a row that holds several, and never touches the text.
+
+The measurement is the finding: **2 740 rows over 267 pages, 2 271 linked (83%)**, 179 merged rows whose 493 words
+resolve 332 times, 432 words the dictionary does not hold. English holds 1 877 of the rows from A1 alone and Italian,
+Spanish and Portuguese 100 each, while the curricula declare 16 062 vocabulary items. A vocabulary reference for
+A1-C2 cannot be a few hundred hand-listed rows: it has to be projected from COSYdata, which already holds the words,
+their levels and their themes. `docs/VOCAB_MANUAL_LINKS.md` carries the per-language table.
+
+**1 298 of the English rows sit on pages whose definitions are the generator's filler** - `Essential A1 vocabulary
+term for dog.` - because `tools/legacy-generators/.../build_english_a1_vocab_manual.py` carries a copy of the
+dictionary inside itself. That copy is exactly the duplication the id link exists to end, and a stamped id does not
+make the filler better.
+
 ## Vocabulary links: Italian and Greek
 
 `scripts/audit-vocab-links.py` (npm run audit:vocab-links) writes `docs/VOCAB_LINKS.md`. It runs the matcher
