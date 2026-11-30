@@ -56,6 +56,17 @@ def entries(cosydata: str, lang: str, level: str) -> list[dict]:
     return out
 
 
+def fmt_num(n: int, ui: dict) -> str:
+    sep = ui.get("thousands")
+    if not sep or n < 1000:
+        return str(n)
+    digits, groups = str(n), []
+    while digits:
+        groups.insert(0, digits[-3:])
+        digits = digits[:-3]
+    return sep.join(groups)
+
+
 def count_label(n: int, key: str, ui: dict) -> str:
     one, few = ui.get(f"{key}_one"), ui.get(f"{key}_few")
     if ui.get("plural_rule") == "ru":
@@ -127,7 +138,7 @@ def page(lang: str, level: str, theme: str, title: str, rows: list[dict], table:
 </header>
 <main data-level="{LEVEL_NAMES.get(level, level.upper())}" class="container">
   <div class="page-head">
-    <span class="eyebrow">{ui['manual']} &middot; {len(rows)} {count_label(len(rows), 'entries', ui)} &middot; {ui['generated']}</span>
+    <span class="eyebrow">{ui['manual']} &middot; {fmt_num(len(rows), ui)} {count_label(len(rows), 'entries', ui)} &middot; {ui['generated']}</span>
     <h1>{html.escape(title)}</h1>
     <p class="subtitle">{ui['page_subtitle']}</p>
     <hr class="rule">
@@ -173,7 +184,7 @@ def index_page(lang: str, level: str, groups: dict[str, list[dict]], names: dict
 <nav id="cosy-nav"></nav>
 <main data-level="{LEVEL_NAMES.get(level, level.upper())}" class="container">
   <div class="page-head">
-    <span class="eyebrow">{ui['manual']} &middot; {total} {count_label(total, 'entries', ui)} &middot; {len(groups)} {count_label(len(groups), 'themes', ui)}</span>
+    <span class="eyebrow">{ui['manual']} &middot; {fmt_num(total, ui)} {count_label(total, 'entries', ui)} &middot; {len(groups)} {count_label(len(groups), 'themes', ui)}</span>
     <h1>{ui['manual']} {LEVEL_NAMES.get(level, level.upper())}</h1>
     <p class="subtitle">{ui['index_subtitle']}</p>
     <hr class="rule">
