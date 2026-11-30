@@ -146,11 +146,48 @@ opens by asking about a purchase (dislocation from lesson 5), then a habit (ment
 (visto che), a day (già/prima), and dissatisfaction (è che). Nothing in it is new. That is the
 difference between a syllabus and a conversation.
 
+## Third pass: unit 3, the grammar unit
+
+Lessons 11-15 are *Il congiuntivo passato, Il congiuntivo imperfetto, Il congiuntivo trapassato, La
+concordanza dei tempi, Congiuntivo o indicativo* — five form lessons in a row. They now carry five
+questions each, 25 more, and the course stands at **80 questions over 30 distinct blocks** in
+lessons 2-15.
+
+| lesson | returns | example question |
+|---|---|---|
+| 11. Il congiuntivo passato | 5 | Che cosa credi che sia cambiato nel tuo quartiere in dieci anni? |
+| 12. Il congiuntivo imperfetto | 5 | Spiega a che scopo fai qualcosa: «Lo faccio affinché…» |
+| 13. Il congiuntivo trapassato | 5 | Spiega una conseguenza che si vede dai fatti: «Visto che…, …» |
+| 14. La concordanza dei tempi | 5 | Di' che cosa pensi oggi e che cosa pensavi ieri: «Penso che… / Pensavo che…» |
+| 15. Congiuntivo o indicativo | 5 | Una cosa che sai e una che dubiti: «So che…» / «Non so se…» |
+
+The spiral inside a grammar unit works mechanically: lesson 12 returns lesson 11's *passato*, 13
+returns 12's *imperfetto*, 14 returns 13's *trapassato*, and each is asked inside a situation
+(*"esprimi un rimpianto"*, *"spiega una conseguenza"*) rather than as a conjugation drill.
+
+**What reading them back exposes is the frame, not the schedule.** Every question in unit 3 opens
+with the form — *«Esprimi un rimpianto: Avessi saputo…»* — so the learner is asked to produce the
+structure the previous lesson taught, and the situation is the packaging. That is the difference
+between unit 1 and unit 3, and it is a property of the curriculum, not of the questions: unit 1's
+lessons are about narration, so a return there sounds like someone asking about your week; unit 3's
+lessons are about the congiuntivo, so a return there sounds like an exercise. The method's claim
+survives — the same structure does return, and with new material around it — but the *conversation*
+quality is only as good as the unit's frame. Recutting unit 3 into situations (what the recut
+proposal calls renaming units around lessons that are already situational) would fix the questions
+without touching them.
+
+Two smaller findings:
+
+- **Three of the five lessons return a `pending:` block** (*credo che*, *penso che*, *spero che*) —
+  phrases the dictionary still lacks. The same backlog `docs/VOCAB_LINKS.md` counts, showing up as a
+  thin retrieval set rather than as a number.
+- **The builder learned `returns:`**, so this survives regeneration: `build_decks.py --lang it
+  --level b1 --only <slug> --keep-roadmap` reads the curriculum note and renders slide 2, which is
+  why the deck text and the curriculum cannot diverge. `tests/retrieval-returns.test.js` covers it.
+
 ## Where this stops
 
-- **The manual is still the source of truth for decks**, and it does not know `returns:`. A rebuild
-  drops all 40 questions. Teaching the builder to render `returns:` into slide 2 is the next
-  engineering step, and it is small.
-- **Units 3-13 have nothing.** 55 lessons to go, and the triage for units 3-13 is still rule-only.
+- **Units 4-13 have nothing.** 50 lessons to go, and the triage for them is still rule-only.
 - **Recognise blocks are unverified.** 262 of them in this course are never returned; whether the
   reading texts actually use them is unchecked.
+- **Unit 3's questions are form-led**, as above. More questions will not fix that; a recut would.

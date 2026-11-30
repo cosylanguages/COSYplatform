@@ -15,7 +15,14 @@
   "assessment": "Verifica l'uso corretto di «la concordanza dei tempi» e la chiarezza dell'esposizione orale.",
   "homework": "Scrivi dieci righe usando «la concordanza dei tempi».",
   "recycling": {
-    "prior": "Lessico del livello A2 e del modulo precedente",
+    "prior": "it b1 congiuntivo trapassato, it b1 congiuntivo imperfetto, penso che, adverb, it b1 congiuntivo passato",
+    "priorBlocks": [
+      "grammar:it-b1-congiuntivo-trapassato",
+      "grammar:it-b1-congiuntivo-imperfetto",
+      "pending:it:penso-che",
+      "cosydata:it:quando:adverb",
+      "grammar:it-b1-congiuntivo-passato"
+    ],
     "next": "La lezione successiva tratta congiuntivo o indicativo."
   },
   "differentiation": {
@@ -80,19 +87,26 @@
       "elements": [
         {
           "type": "instruction",
-          "content": "Già in possesso: Lessico del livello A2 e del modulo precedente"
+          "content": "Riattiva: rispondi ad alta voce alle domande sui blocchi già incontrati."
         },
         {
           "type": "blockquote",
-          "content": "Lessico da riattivare: penso che, pensavo che, credo che"
+          "content": "1. Esprimi un rimpianto: «Avessi saputo…»\n2. Racconta un'ipotesi: «Se fossi…»\n3. Di' che cosa pensi oggi e che cosa pensavi ieri: «Penso che… / Pensavo che…»\n4. Che cosa stavi facendo quando hai sentito l'ultima notizia?\n5. Un'opinione su un fatto anteriore: «Non credo che sia…»",
+          "usesChunk": [
+            "grammar:it-b1-congiuntivo-trapassato",
+            "grammar:it-b1-congiuntivo-imperfetto",
+            "pending:it:penso-che",
+            "cosydata:it:quando:adverb",
+            "grammar:it-b1-congiuntivo-passato"
+          ]
         },
         {
           "type": "instruction",
-          "content": "A memoria: che cosa significa questa parola e dove l'hai incontrata?"
+          "content": "Scegli una domanda e rispondi in tre frasi; poi riprova senza guardare."
         },
         {
           "type": "input",
-          "placeholder": "penso che — significato e contesto"
+          "placeholder": "la tua risposta, tre frasi"
         }
       ]
     },

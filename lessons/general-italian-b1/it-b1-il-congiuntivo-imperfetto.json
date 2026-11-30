@@ -15,7 +15,14 @@
   "assessment": "Verifica l'uso corretto di «il congiuntivo imperfetto» e la chiarezza dell'esposizione orale.",
   "homework": "Scrivi dieci righe usando «il congiuntivo imperfetto».",
   "recycling": {
-    "prior": "Lessico del livello A2 e del modulo precedente",
+    "prior": "it b1 congiuntivo passato, conjunction, it b1 congiunzioni con congiuntivo, phrase, adverb",
+    "priorBlocks": [
+      "grammar:it-b1-congiuntivo-passato",
+      "cosydata:it:mentre:conjunction",
+      "grammar:it-b1-congiunzioni-con-congiuntivo",
+      "cosydata:it:a-meno-che:phrase",
+      "cosydata:it:gia:adverb"
+    ],
     "next": "La lezione successiva tratta il congiuntivo trapassato."
   },
   "differentiation": {
@@ -80,19 +87,26 @@
       "elements": [
         {
           "type": "instruction",
-          "content": "Già in possesso: Lessico del livello A2 e del modulo precedente"
+          "content": "Riattiva: rispondi ad alta voce alle domande sui blocchi già incontrati."
         },
         {
           "type": "blockquote",
-          "content": "Lessico da riattivare: fossi, avessi, potessi"
+          "content": "1. Di' che cosa pensi di un fatto recente: «Credo che sia stato…»\n2. Che cosa facevi mentre aspettavi il tuo turno?\n3. Spiega a che scopo fai qualcosa: «Lo faccio affinché…»\n4. Racconta un programma che dipende da una condizione: «Domani parto, a meno che…»\n5. Che cosa avevi già fatto oggi prima di arrivare a lezione?",
+          "usesChunk": [
+            "grammar:it-b1-congiuntivo-passato",
+            "cosydata:it:mentre:conjunction",
+            "grammar:it-b1-congiunzioni-con-congiuntivo",
+            "cosydata:it:a-meno-che:phrase",
+            "cosydata:it:gia:adverb"
+          ]
         },
         {
           "type": "instruction",
-          "content": "A memoria: che cosa significa questa parola e dove l'hai incontrata?"
+          "content": "Scegli una domanda e rispondi in tre frasi; poi riprova senza guardare."
         },
         {
           "type": "input",
-          "placeholder": "fossi — significato e contesto"
+          "placeholder": "la tua risposta, tre frasi"
         }
       ]
     },

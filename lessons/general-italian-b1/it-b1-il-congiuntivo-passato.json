@@ -15,7 +15,14 @@
   "assessment": "Verifica l'uso corretto di «il congiuntivo passato» e la chiarezza dell'esposizione orale.",
   "homework": "Scrivi dieci righe usando «il congiuntivo passato».",
   "recycling": {
-    "prior": "Lessico del livello A2 e del modulo precedente",
+    "prior": "it b1 congiuntivo presente, adverb, it a2 trapassato prossimo, conjunction, credo che",
+    "priorBlocks": [
+      "grammar:it-b1-congiuntivo-presente",
+      "cosydata:it:tuttavia:adverb",
+      "grammar:it-a2-trapassato-prossimo",
+      "cosydata:it:sebbene:conjunction",
+      "pending:it:credo-che"
+    ],
     "next": "La lezione successiva tratta il congiuntivo imperfetto."
   },
   "differentiation": {
@@ -80,19 +87,26 @@
       "elements": [
         {
           "type": "instruction",
-          "content": "Già in possesso: Lessico del livello A2 e del modulo precedente"
+          "content": "Riattiva: rispondi ad alta voce alle domande sui blocchi già incontrati."
         },
         {
           "type": "blockquote",
-          "content": "Lessico da riattivare: abbia fatto, sia andato, abbia visto"
+          "content": "1. Esprimi un'opinione su una notizia di oggi: «Penso che sia…»\n2. Sei d'accordo con chi dice che le città sono più sicure? Rispondi con un dubbio: «È vero; tuttavia…»\n3. Racconta qualcosa che era già successo prima che arrivassi.\n4. Racconta un progetto che porti avanti nonostante un ostacolo: «Sebbene…»\n5. Che cosa credi che sia cambiato nel tuo quartiere in dieci anni?",
+          "usesChunk": [
+            "grammar:it-b1-congiuntivo-presente",
+            "cosydata:it:tuttavia:adverb",
+            "grammar:it-a2-trapassato-prossimo",
+            "cosydata:it:sebbene:conjunction",
+            "pending:it:credo-che"
+          ]
         },
         {
           "type": "instruction",
-          "content": "A memoria: che cosa significa questa parola e dove l'hai incontrata?"
+          "content": "Scegli una domanda e rispondi in tre frasi; poi riprova senza guardare."
         },
         {
           "type": "input",
-          "placeholder": "abbia fatto — significato e contesto"
+          "placeholder": "la tua risposta, tre frasi"
         }
       ]
     },

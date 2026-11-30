@@ -15,7 +15,14 @@
   "assessment": "Verifica l'uso corretto di «il congiuntivo trapassato» e la chiarezza dell'esposizione orale.",
   "homework": "Scrivi dieci righe usando «il congiuntivo trapassato».",
   "recycling": {
-    "prior": "Lessico del livello A2 e del modulo precedente",
+    "prior": "it b1 congiuntivo imperfetto, it b1 congiuntivo passato, noun, it b1 verbi che reggono il congiuntivo, idiom",
+    "priorBlocks": [
+      "grammar:it-b1-congiuntivo-imperfetto",
+      "grammar:it-b1-congiuntivo-passato",
+      "cosydata:it:visto:noun",
+      "grammar:it-b1-verbi-che-reggono-il-congiuntivo",
+      "cosydata:it:inoltre:idiom"
+    ],
     "next": "La lezione successiva tratta la concordanza dei tempi."
   },
   "differentiation": {
@@ -80,19 +87,26 @@
       "elements": [
         {
           "type": "instruction",
-          "content": "Già in possesso: Lessico del livello A2 e del modulo precedente"
+          "content": "Riattiva: rispondi ad alta voce alle domande sui blocchi già incontrati."
         },
         {
           "type": "blockquote",
-          "content": "Lessico da riattivare: avessi saputo, fosse partito, avrei voluto"
+          "content": "1. Esprimi un desiderio poco probabile: «Se potessi…»\n2. Esprimi un'opinione su un fatto anteriore: «Penso che sia andato…»\n3. Spiega una conseguenza che si vede dai fatti: «Visto che…, …»\n4. Esprimi un dubbio sul passato: «Dubito che…»\n5. Aggiungi un secondo motivo a quello che hai appena detto.",
+          "usesChunk": [
+            "grammar:it-b1-congiuntivo-imperfetto",
+            "grammar:it-b1-congiuntivo-passato",
+            "cosydata:it:visto:noun",
+            "grammar:it-b1-verbi-che-reggono-il-congiuntivo",
+            "cosydata:it:inoltre:idiom"
+          ]
         },
         {
           "type": "instruction",
-          "content": "A memoria: che cosa significa questa parola e dove l'hai incontrata?"
+          "content": "Scegli una domanda e rispondi in tre frasi; poi riprova senza guardare."
         },
         {
           "type": "input",
-          "placeholder": "avessi saputo — significato e contesto"
+          "placeholder": "la tua risposta, tre frasi"
         }
       ]
     },

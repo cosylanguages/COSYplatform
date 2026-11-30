@@ -15,7 +15,14 @@
   "assessment": "Verifica l'uso corretto di «il congiuntivo presente» e la chiarezza dell'esposizione orale.",
   "homework": "Scrivi dieci righe usando «il congiuntivo presente».",
   "recycling": {
-    "prior": "Lessico del livello A2 e del modulo precedente",
+    "prior": "it b1 concordanza dei tempi, it b1 congiuntivo presente, conjunction, pronoun, spero che",
+    "priorBlocks": [
+      "grammar:it-b1-concordanza-dei-tempi",
+      "grammar:it-b1-congiuntivo-presente",
+      "cosydata:it:sebbene:conjunction",
+      "cosydata:it:chi:pronoun",
+      "pending:it:spero-che"
+    ],
     "next": "La lezione successiva tratta il periodo ipotetico del secondo tipo."
   },
   "differentiation": {
@@ -84,19 +91,26 @@
       "elements": [
         {
           "type": "instruction",
-          "content": "Già in possesso: Lessico del livello A2 e del modulo precedente"
+          "content": "Riattiva: rispondi ad alta voce alle domande sui blocchi già incontrati."
         },
         {
           "type": "blockquote",
-          "content": "Lessico da riattivare: so che, è vero che, vedo che"
+          "content": "1. Racconta una convinzione al passato: «Credevo che…»\n2. Una cosa che sai e una che dubiti: «So che…» / «Non so se…»\n3. Concedi un fatto contrario: «Sebbene…»\n4. Parla di qualcuno che ammiri: «Chi…»\n5. Una speranza al presente e una al passato: «Spero che venga» / «Speravo che venisse».",
+          "usesChunk": [
+            "grammar:it-b1-concordanza-dei-tempi",
+            "grammar:it-b1-congiuntivo-presente",
+            "cosydata:it:sebbene:conjunction",
+            "cosydata:it:chi:pronoun",
+            "pending:it:spero-che"
+          ]
         },
         {
           "type": "instruction",
-          "content": "A memoria: che cosa significa questa parola e dove l'hai incontrata?"
+          "content": "Scegli una domanda e rispondi in tre frasi; poi riprova senza guardare."
         },
         {
           "type": "input",
-          "placeholder": "so che — significato e contesto"
+          "placeholder": "la tua risposta, tre frasi"
         }
       ]
     },
