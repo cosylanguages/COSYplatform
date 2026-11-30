@@ -30,6 +30,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEVELS = ["a1", "a2", "b1", "b2", "c1", "c2"]
 RANK = {"a0": 0, "a0_a1": 0.5, "a1": 1, "a2": 2, "b1": 3, "b2": 4, "c1": 5, "c2": 6}
 LANGS = ["en", "fr", "ru", "it", "el"]
+EXCEPTIONS = os.path.join(ROOT, "scripts", "data", "level-refile-exceptions.json")
 
 
 def loader():
@@ -105,7 +106,9 @@ def main() -> int:
     args = parser.parse_args()
 
     vocab_level = loader()
-    proposal, summary = [], collections.Counter()
+    excepted = {row["id"]: row["reason"]
+                for row in json.load(open(EXCEPTIONS, encoding="utf-8")).get("entries", [])}
+    proposal, summary, refused = [], collections.Counter(), []
     for lang in [item.strip() for item in args.languages.split(",") if item.strip()]:
         lessons, filed = taught_by_level(args.cosydata, args.curricula, lang, vocab_level)
         per_lang = 0
@@ -117,6 +120,10 @@ def main() -> int:
             for entry_id, band in ids.items():
                 target = refile_target(band, taught, floor)
                 if not target:
+                    continue
+                if entry_id in excepted:
+                    refused.append({"id": entry_id, "word": word, "filed": band, "proposed": target,
+                                    "reason": excepted[entry_id]})
                     continue
                 proposal.append({"id": entry_id, "word": word, "lang": lang, "filed": band, "proposed": target,
                                  "taught": dict(sorted(taught.items()))})
@@ -141,7 +148,12 @@ def main() -> int:
              "", "| language | filed | proposed | entries |", "|---|---|---|---|"]
     for (lang, fild, target), count in sorted(summary.items(), key=lambda kv: (kv[0][0], RANK[kv[0][1]])):
         lines.append(f"| {lang} | {fild.upper()} | {target.upper()} | {count} |")
-    lines += ["", f"**{len(proposal)} entries over {len(summary)} band pairs.**", "",
+    if not proposal:
+        lines += ["", "**Nothing is proposed.** Every word the rule can judge is filed at the band its courses teach it at.",
+                  ""]
+    lines += ["", f"**{len(proposal)} entries over {len(summary)} band pairs.**",
+              f"{len(refused)} further rows are proposed and refused, with the reason recorded in",
+              "`scripts/data/level-refile-exceptions.json`; they are not counted above and not proposed again.", "",
               "A proposal is a question to the editor, not a verdict. Headword matching cannot tell one sense from",
               "another, so the rule carries a floor: when any entry of the same headword is already filed at or below",
               "the level that teaches the word, the dictionary answers that lesson with that entry and nothing is",
@@ -150,6 +162,14 @@ def main() -> int:
               "is a word the lower course uses and the dictionary has nowhere at that level, which is the misfiling",
               "worth arguing about.",
               ""]
+    if refused:
+        lines += ["## Refused, with the reason", "",
+                  "| entry | word | filed | proposed | why it stays |", "|---|---|---|---|---|"]
+        for row in sorted(refused, key=lambda item: item["id"]):
+            lines.append(f"| {row['id']} | {row['word']} | {row['filed'].upper()} | "
+                         f"{row['proposed'].upper()} | {row['reason']} |")
+        lines.append("")
+
     for lang in LANGS:
         rows = [row for row in proposal if row["lang"] == lang]
         if not rows:

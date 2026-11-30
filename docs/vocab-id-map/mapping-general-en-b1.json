@@ -3,17 +3,18 @@
  "lang": "en",
  "level": "B1",
  "source": {
-  "cosydata_entries": 12772,
+  "cosydata_entries": 13605,
   "curriculum": "curriculums/en/general/B1.json"
  },
  "summary": {
   "items": 1193,
-  "exact": 985,
+  "exact": 1005,
   "normalized": 1,
-  "related": 22,
-  "missing": 185,
-  "resolved_pct": 83,
-  "different_level": 622
+  "form": 0,
+  "related": 21,
+  "missing": 166,
+  "resolved_pct": 84,
+  "different_level": 618
  },
  "lessons": {
   "en/general/B1/u01-l01": {
@@ -254,7 +255,7 @@
     {
      "text": "contract",
      "status": "exact",
-     "id": "en:contract:verb",
+     "id": "en:contract:noun",
      "level": "A2",
      "alternatives": []
     },
@@ -343,7 +344,7 @@
     {
      "text": "appearance",
      "status": "exact",
-     "id": "en:appearance:noun",
+     "id": "en:appearance:adjective",
      "level": "A2",
      "alternatives": []
     },
@@ -384,16 +385,10 @@
     },
     {
      "text": "pressure",
-     "status": "related",
-     "id": null,
-     "level": null,
-     "alternatives": [
-      {
-       "id": "en:press:noun",
-       "word": "press",
-       "level": "B1"
-      }
-     ]
+     "status": "exact",
+     "id": "en:pressure:noun",
+     "level": "B1",
+     "alternatives": []
     }
    ]
   },
@@ -520,7 +515,7 @@
     {
      "text": "conflict",
      "status": "exact",
-     "id": "en:conflict:verb",
+     "id": "en:conflict:noun",
      "level": "B1",
      "alternatives": []
     },
@@ -785,7 +780,7 @@
     {
      "text": "update",
      "status": "exact",
-     "id": "en:update:noun",
+     "id": "en:update:verb",
      "level": "A2",
      "alternatives": []
     },
@@ -1017,7 +1012,7 @@
     {
      "text": "get used to",
      "status": "exact",
-     "id": "en:get-used-to:phrase",
+     "id": "en:get-used-to:noun",
      "level": "B1",
      "alternatives": []
     },
@@ -1078,7 +1073,7 @@
     {
      "text": "would",
      "status": "exact",
-     "id": "en:would:phrase",
+     "id": "en:would:verb",
      "level": "A0",
      "alternatives": []
     },
@@ -1160,8 +1155,8 @@
     {
      "text": "plan",
      "status": "exact",
-     "id": "en:plan:verb",
-     "level": "A1",
+     "id": "en:plan-map:noun",
+     "level": "A2",
      "alternatives": []
     },
     {
@@ -1235,8 +1230,8 @@
     {
      "text": "plan",
      "status": "exact",
-     "id": "en:plan:verb",
-     "level": "A1",
+     "id": "en:plan-map:noun",
+     "level": "A2",
      "alternatives": []
     },
     {
@@ -1277,7 +1272,7 @@
     {
      "text": "hope",
      "status": "exact",
-     "id": "en:hope:verb",
+     "id": "en:hope:noun",
      "level": "A1",
      "alternatives": []
     },
@@ -1464,12 +1459,12 @@
      "level": null,
      "alternatives": [
       {
-       "id": "en:favourite:adjective",
+       "id": "en:favourite:verb",
        "word": "favourite",
        "level": "A2"
       },
       {
-       "id": "en:favourite:verb",
+       "id": "en:favourite:adjective",
        "word": "favourite",
        "level": "A2"
       },
@@ -1518,7 +1513,7 @@
     {
      "text": "help",
      "status": "exact",
-     "id": "en:help:verb",
+     "id": "en:help:noun",
      "level": "A0",
      "alternatives": []
     },
@@ -1909,8 +1904,8 @@
     {
      "text": "subject",
      "status": "exact",
-     "id": "en:subject:noun",
-     "level": "A1",
+     "id": "en:subject-topic:noun",
+     "level": "A2",
      "alternatives": []
     },
     {
@@ -2007,7 +2002,7 @@
     {
      "text": "difference",
      "status": "exact",
-     "id": "en:difference:verb",
+     "id": "en:difference:noun",
      "level": "A2",
      "alternatives": []
     },
@@ -2040,8 +2035,8 @@
     {
      "text": "plan",
      "status": "exact",
-     "id": "en:plan:verb",
-     "level": "A1",
+     "id": "en:plan-map:noun",
+     "level": "A2",
      "alternatives": []
     },
     {
@@ -2351,9 +2346,9 @@
     },
     {
      "text": "disgust",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "en:disgust:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -2380,7 +2375,7 @@
     {
      "text": "taste",
      "status": "exact",
-     "id": "en:taste:noun",
+     "id": "en:taste:verb",
      "level": "A1",
      "alternatives": []
     },
@@ -2426,9 +2421,9 @@
     },
     {
      "text": "setback",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "en:setback:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -2447,9 +2442,9 @@
     },
     {
      "text": "unfortunate",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "en:unfortunate:adjective",
+     "level": "A2",
      "alternatives": []
     },
     {
@@ -2462,7 +2457,7 @@
     {
      "text": "support",
      "status": "exact",
-     "id": "en:support:verb",
+     "id": "en:support-prop:noun",
      "level": "B1",
      "alternatives": []
     },
@@ -2516,7 +2511,7 @@
     {
      "text": "cancel",
      "status": "exact",
-     "id": "en:cancel:verb",
+     "id": "en:cancel:noun",
      "level": "A2",
      "alternatives": []
     },
@@ -2571,7 +2566,7 @@
      "text": "neighbourhood",
      "status": "exact",
      "id": "en:neighbourhood:noun",
-     "level": "A2",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -2627,7 +2622,7 @@
      "text": "lifestyle",
      "status": "exact",
      "id": "en:lifestyle:noun",
-     "level": "A2",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -2694,7 +2689,7 @@
     {
      "text": "difference",
      "status": "exact",
-     "id": "en:difference:verb",
+     "id": "en:difference:noun",
      "level": "A2",
      "alternatives": []
     },
@@ -2734,7 +2729,7 @@
     {
      "text": "despite",
      "status": "exact",
-     "id": "en:despite:preposition",
+     "id": "en:despite:adverb",
      "level": "A2",
      "alternatives": []
     },
@@ -2748,7 +2743,7 @@
     {
      "text": "however",
      "status": "exact",
-     "id": "en:however:conjunction",
+     "id": "en:however:adverb",
      "level": "A2",
      "alternatives": []
     },
@@ -2932,8 +2927,8 @@
     {
      "text": "plane",
      "status": "exact",
-     "id": "en:plane:noun",
-     "level": "A0",
+     "id": "en:plane-surface:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -3107,8 +3102,8 @@
     {
      "text": "rest",
      "status": "exact",
-     "id": "en:rest:verb",
-     "level": "A2",
+     "id": "en:rest-remainder:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -3135,7 +3130,7 @@
     {
      "text": "sleep",
      "status": "exact",
-     "id": "en:sleep:verb",
+     "id": "en:sleep:noun",
      "level": "A0",
      "alternatives": []
     },
@@ -3297,14 +3292,14 @@
     {
      "text": "taste",
      "status": "exact",
-     "id": "en:taste:noun",
+     "id": "en:taste:verb",
      "level": "A1",
      "alternatives": []
     },
     {
      "text": "critic",
      "status": "exact",
-     "id": "en:critic:verb",
+     "id": "en:critic:noun",
      "level": "B1",
      "alternatives": []
     },
@@ -3332,7 +3327,7 @@
     {
      "text": "opinion",
      "status": "exact",
-     "id": "en:opinion:verb",
+     "id": "en:opinion:noun",
      "level": "A2",
      "alternatives": []
     }
@@ -3372,8 +3367,8 @@
     {
      "text": "fine",
      "status": "exact",
-     "id": "en:fine:noun",
-     "level": "A2",
+     "id": "en:fine-thin:adjective",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -3455,7 +3450,7 @@
      "text": "imaginary",
      "status": "exact",
      "id": "en:imaginary:adjective",
-     "level": "C2",
+     "level": "B2",
      "alternatives": []
     },
     {
@@ -3494,7 +3489,7 @@
     {
      "text": "wish",
      "status": "exact",
-     "id": "en:wish:verb",
+     "id": "en:wish:noun",
      "level": "A1",
      "alternatives": []
     },
@@ -3529,7 +3524,7 @@
     {
      "text": "hope",
      "status": "exact",
-     "id": "en:hope:verb",
+     "id": "en:hope:noun",
      "level": "A1",
      "alternatives": []
     },
@@ -3543,8 +3538,8 @@
     {
      "text": "present",
      "status": "exact",
-     "id": "en:present:verb",
-     "level": "A2",
+     "id": "en:present-now:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -3557,7 +3552,7 @@
     {
      "text": "better",
      "status": "exact",
-     "id": "en:better:adjective",
+     "id": "en:better:adverb",
      "level": "A2",
      "alternatives": []
     }
@@ -3664,9 +3659,9 @@
     },
     {
      "text": "unique",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "en:unique:adjective",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -3754,8 +3749,8 @@
     {
      "text": "plan",
      "status": "exact",
-     "id": "en:plan:verb",
-     "level": "A1",
+     "id": "en:plan-map:noun",
+     "level": "A2",
      "alternatives": []
     },
     {
@@ -3768,7 +3763,7 @@
     {
      "text": "hope",
      "status": "exact",
-     "id": "en:hope:verb",
+     "id": "en:hope:noun",
      "level": "A1",
      "alternatives": []
     },
@@ -3822,22 +3817,22 @@
     {
      "text": "finish",
      "status": "exact",
-     "id": "en:finish:verb",
+     "id": "en:finish:noun",
      "level": "A1",
      "alternatives": []
     },
     {
      "text": "keep",
      "status": "exact",
-     "id": "en:keep:verb",
-     "level": "A1",
+     "id": "en:keep-record:verb",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "practise",
      "status": "exact",
      "id": "en:practise:verb",
-     "level": "B2",
+     "level": "A2",
      "alternatives": []
     },
     {
@@ -3883,7 +3878,7 @@
     {
      "text": "stop",
      "status": "exact",
-     "id": "en:stop:verb",
+     "id": "en:stop:noun",
      "level": "A0",
      "alternatives": []
     },
@@ -3897,15 +3892,15 @@
     {
      "text": "need",
      "status": "exact",
-     "id": "en:need:verb",
+     "id": "en:need:noun",
      "level": "A1",
      "alternatives": []
     },
     {
      "text": "mean",
      "status": "exact",
-     "id": "en:mean:adjective",
-     "level": "A2",
+     "id": "en:mean:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
@@ -3926,7 +3921,7 @@
      "text": "prefer",
      "status": "exact",
      "id": "en:prefer:verb",
-     "level": "A2",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -3958,7 +3953,7 @@
     {
      "text": "stop",
      "status": "exact",
-     "id": "en:stop:verb",
+     "id": "en:stop:noun",
      "level": "A0",
      "alternatives": []
     },
@@ -3979,8 +3974,8 @@
     {
      "text": "mean",
      "status": "exact",
-     "id": "en:mean:adjective",
-     "level": "A2",
+     "id": "en:mean:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
@@ -3993,7 +3988,7 @@
     {
      "text": "need",
      "status": "exact",
-     "id": "en:need:verb",
+     "id": "en:need:noun",
      "level": "A1",
      "alternatives": []
     },
@@ -4008,7 +4003,7 @@
      "text": "prefer",
      "status": "exact",
      "id": "en:prefer:verb",
-     "level": "A2",
+     "level": "A1",
      "alternatives": []
     }
    ]
@@ -4307,7 +4302,7 @@
     {
      "text": "difference",
      "status": "exact",
-     "id": "en:difference:verb",
+     "id": "en:difference:noun",
      "level": "A2",
      "alternatives": []
     }
@@ -4409,7 +4404,7 @@
      "text": "continuous",
      "status": "exact",
      "id": "en:continuous:adjective",
-     "level": "C2",
+     "level": "B2",
      "alternatives": []
     },
     {
@@ -4429,8 +4424,8 @@
     {
      "text": "form",
      "status": "exact",
-     "id": "en:form:noun",
-     "level": "A2",
+     "id": "en:form-type:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -4803,9 +4798,9 @@
     },
     {
      "text": "Vitality",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "en:vitality:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
@@ -4817,9 +4812,9 @@
     },
     {
      "text": "Sensation",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "en:sensation:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -5043,7 +5038,7 @@
     {
      "text": "support",
      "status": "exact",
-     "id": "en:support:verb",
+     "id": "en:support-prop:noun",
      "level": "B1",
      "alternatives": []
     },
@@ -5218,9 +5213,9 @@
    "items": [
     {
      "text": "Budgeting",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "en:budgeting:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
@@ -5293,9 +5288,9 @@
    "items": [
     {
      "text": "Fraudulent",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "en:fraudulent:adjective",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -5499,7 +5494,7 @@
     {
      "text": "of",
      "status": "exact",
-     "id": "en:of:verb",
+     "id": "en:of:noun",
      "level": "A2",
      "alternatives": []
     },
@@ -5689,14 +5684,14 @@
     {
      "text": "Bring about",
      "status": "exact",
-     "id": "en:bring-about:verb",
+     "id": "en:bring-about:phrase",
      "level": "B1",
      "alternatives": []
     },
     {
      "text": "Figure out",
      "status": "exact",
-     "id": "en:figure-out:verb",
+     "id": "en:figure-out:idiom",
      "level": "A2",
      "alternatives": []
     },
@@ -5818,10 +5813,16 @@
     },
     {
      "text": "Acoustics",
-     "status": "missing",
+     "status": "related",
      "id": null,
      "level": null,
-     "alternatives": []
+     "alternatives": [
+      {
+       "id": "en:acoustic:adjective",
+       "word": "acoustic",
+       "level": "B2"
+      }
+     ]
     }
    ]
   },
@@ -5844,10 +5845,16 @@
     },
     {
      "text": "Acoustics",
-     "status": "missing",
+     "status": "related",
      "id": null,
      "level": null,
-     "alternatives": []
+     "alternatives": [
+      {
+       "id": "en:acoustic:adjective",
+       "word": "acoustic",
+       "level": "B2"
+      }
+     ]
     },
     {
      "text": "Masterpiece",
@@ -6041,8 +6048,8 @@
     {
      "text": "present",
      "status": "exact",
-     "id": "en:present:verb",
-     "level": "A2",
+     "id": "en:present-now:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -6274,13 +6281,13 @@
      "text": "lifestyle",
      "status": "exact",
      "id": "en:lifestyle:noun",
-     "level": "A2",
+     "level": "A1",
      "alternatives": []
     },
     {
      "text": "travel",
      "status": "exact",
-     "id": "en:travel:verb",
+     "id": "en:travel:noun",
      "level": "A1",
      "alternatives": []
     },
@@ -6327,7 +6334,7 @@
     {
      "text": "local",
      "status": "exact",
-     "id": "en:local:adjective",
+     "id": "en:local:noun",
      "level": "B1",
      "alternatives": []
     },
@@ -6341,8 +6348,8 @@
     {
      "text": "market",
      "status": "exact",
-     "id": "en:market:noun",
-     "level": "A1",
+     "id": "en:market-trade:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -6355,14 +6362,14 @@
     {
      "text": "tourist",
      "status": "exact",
-     "id": "en:tourist:adjective",
+     "id": "en:tourist:noun",
      "level": "A2",
      "alternatives": []
     },
     {
      "text": "taste",
      "status": "exact",
-     "id": "en:taste:noun",
+     "id": "en:taste:verb",
      "level": "A1",
      "alternatives": []
     },
@@ -6394,9 +6401,9 @@
     },
     {
      "text": "luxury",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "en:luxury:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -6437,8 +6444,8 @@
     {
      "text": "book",
      "status": "exact",
-     "id": "en:book:noun",
-     "level": "A0",
+     "id": "en:book-record:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -6470,7 +6477,7 @@
     {
      "text": "conflict",
      "status": "exact",
-     "id": "en:conflict:verb",
+     "id": "en:conflict:noun",
      "level": "B1",
      "alternatives": []
     },
@@ -6490,9 +6497,9 @@
     },
     {
      "text": "space",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "en:space-outer:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -6729,14 +6736,14 @@
     {
      "text": "raise",
      "status": "exact",
-     "id": "en:raise:verb",
-     "level": "A1",
+     "id": "en:raise-increase:verb",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "support",
      "status": "exact",
-     "id": "en:support:verb",
+     "id": "en:support-prop:noun",
      "level": "B1",
      "alternatives": []
     },
@@ -6769,7 +6776,7 @@
     {
      "text": "love",
      "status": "exact",
-     "id": "en:love:verb",
+     "id": "en:love:adjective",
      "level": "A0",
      "alternatives": []
     },
@@ -6789,23 +6796,17 @@
     },
     {
      "text": "romance",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "en:romance:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
      "text": "affection",
-     "status": "related",
-     "id": null,
-     "level": null,
-     "alternatives": [
-      {
-       "id": "en:affect:verb",
-       "word": "affect",
-       "level": "B1"
-      }
-     ]
+     "status": "exact",
+     "id": "en:affection:noun",
+     "level": "B1",
+     "alternatives": []
     },
     {
      "text": "partner",
@@ -7095,9 +7096,9 @@
     },
     {
      "text": "attention",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "en:attention:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
@@ -7244,16 +7245,10 @@
     },
     {
      "text": "endorsement",
-     "status": "related",
-     "id": null,
-     "level": null,
-     "alternatives": [
-      {
-       "id": "en:endorse:verb",
-       "word": "endorse",
-       "level": "C1"
-      }
-     ]
+     "status": "exact",
+     "id": "en:endorsement:noun",
+     "level": "B1",
+     "alternatives": []
     },
     {
      "text": "sponsor",
@@ -7416,7 +7411,7 @@
      "text": "practise",
      "status": "exact",
      "id": "en:practise:verb",
-     "level": "B2",
+     "level": "A2",
      "alternatives": []
     },
     {
@@ -7577,9 +7572,9 @@
     },
     {
      "text": "immersion",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "en:immersion:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
@@ -7652,9 +7647,9 @@
     },
     {
      "text": "dopamine",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "en:dopamine:noun",
+     "level": "B2",
      "alternatives": []
     },
     {
@@ -7673,9 +7668,9 @@
     },
     {
      "text": "compulsive",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "en:compulsive:adjective",
+     "level": "B2",
      "alternatives": []
     },
     {
@@ -7782,7 +7777,7 @@
     {
      "text": "sleep",
      "status": "exact",
-     "id": "en:sleep:verb",
+     "id": "en:sleep:noun",
      "level": "A0",
      "alternatives": []
     },
@@ -7790,7 +7785,7 @@
      "text": "tracking",
      "status": "exact",
      "id": "en:tracking:noun",
-     "level": "B2",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -7865,7 +7860,7 @@
      "text": "tracking",
      "status": "exact",
      "id": "en:tracking:noun",
-     "level": "B2",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -7931,9 +7926,9 @@
     },
     {
      "text": "space",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "en:space-outer:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -7982,7 +7977,7 @@
      "text": "lifestyle",
      "status": "exact",
      "id": "en:lifestyle:noun",
-     "level": "A2",
+     "level": "A1",
      "alternatives": []
     }
    ]
@@ -8028,7 +8023,7 @@
     {
      "text": "cost",
      "status": "exact",
-     "id": "en:cost:verb",
+     "id": "en:cost:noun",
      "level": "A1",
      "alternatives": []
     },
@@ -8199,7 +8194,7 @@
     {
      "text": "global",
      "status": "exact",
-     "id": "en:global:adjective",
+     "id": "en:global:noun",
      "level": "A2",
      "alternatives": []
     },
@@ -8232,8 +8227,8 @@
     {
      "text": "season",
      "status": "exact",
-     "id": "en:season:noun",
-     "level": "A1",
+     "id": "en:season-flavour:verb",
+     "level": "B2",
      "alternatives": []
     },
     {
@@ -8321,8 +8316,8 @@
     {
      "text": "fine",
      "status": "exact",
-     "id": "en:fine:noun",
-     "level": "A2",
+     "id": "en:fine-thin:adjective",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -8586,9 +8581,9 @@
     },
     {
      "text": "attention",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "en:attention:noun",
+     "level": "B2",
      "alternatives": []
     }
    ]

@@ -3,17 +3,18 @@
  "lang": "el",
  "level": "A2",
  "source": {
-  "cosydata_entries": 1631,
+  "cosydata_entries": 1838,
   "curriculum": "curriculums/el/general/A2.json"
  },
  "summary": {
   "items": 520,
-  "exact": 143,
-  "normalized": 2,
+  "exact": 218,
+  "normalized": 3,
+  "form": 16,
   "related": 0,
-  "missing": 375,
-  "resolved_pct": 28,
-  "different_level": 121
+  "missing": 283,
+  "resolved_pct": 46,
+  "different_level": 204
  },
  "lessons": {
   "el/general/A2/u01-l01": {
@@ -28,9 +29,9 @@
     },
     {
      "text": "πέρσι",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:persi:adverb",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -42,9 +43,9 @@
     },
     {
      "text": "ανάμνηση",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:anamnisi:noun",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -82,16 +83,16 @@
    "items": [
     {
      "text": "πήγα",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "form",
+     "id": "el:pigaino:verb",
+     "level": "A0",
      "alternatives": []
     },
     {
      "text": "είδα",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "form",
+     "id": "el:vlepo:verb",
+     "level": "A0",
      "alternatives": []
     },
     {
@@ -164,9 +165,9 @@
     },
     {
      "text": "συνήθεια",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:synitheia:noun",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -204,23 +205,23 @@
    "items": [
     {
      "text": "ήμουν",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "form",
+     "id": "el:eimai:verb",
+     "level": "A0",
      "alternatives": []
     },
     {
      "text": "ήσουν",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "form",
+     "id": "el:eimai:verb",
+     "level": "A0",
      "alternatives": []
     },
     {
      "text": "ήταν",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "form",
+     "id": "el:eimai:verb",
+     "level": "A0",
      "alternatives": []
     },
     {
@@ -253,9 +254,9 @@
     },
     {
      "text": "τότε",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:tote:adverb",
+     "level": "A1",
      "alternatives": []
     }
    ]
@@ -394,9 +395,9 @@
     },
     {
      "text": "μια φορά",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "normalized",
+     "id": "el:mia-fora:phrase",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -408,9 +409,9 @@
     },
     {
      "text": "πέρσι",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:persi:adverb",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -469,9 +470,9 @@
     },
     {
      "text": "μία φορά",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:mia-fora:phrase",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -483,9 +484,9 @@
     },
     {
      "text": "περιπέτεια",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:peripeteia:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -558,9 +559,9 @@
     },
     {
      "text": "παλιά",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:palia:adverb",
+     "level": "A1",
      "alternatives": []
     }
    ]
@@ -570,9 +571,9 @@
    "items": [
     {
      "text": "τότε",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:tote:adverb",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -612,9 +613,9 @@
     },
     {
      "text": "συνήθεια",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:synitheia:noun",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -659,9 +660,9 @@
     },
     {
      "text": "σχέδιο",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:schedio:noun",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -673,9 +674,9 @@
     },
     {
      "text": "σίγουρα",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:sigoura:adverb",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -720,9 +721,9 @@
     },
     {
      "text": "διάρκεια",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:diarkeia:noun",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -734,9 +735,9 @@
     },
     {
      "text": "πρόγραμμα",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:programma:noun",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -797,7 +798,7 @@
      "text": "απόφαση",
      "status": "exact",
      "id": "el:apofasi:noun",
-     "level": "C2",
+     "level": "A2",
      "alternatives": []
     },
     {
@@ -842,9 +843,9 @@
     },
     {
      "text": "σχέδιο",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:schedio:noun",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -889,9 +890,9 @@
     },
     {
      "text": "σίγουρα",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:sigoura:adverb",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -910,9 +911,9 @@
     },
     {
      "text": "πρόβλεψη",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:provlepsi:noun",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -1032,9 +1033,9 @@
     },
     {
      "text": "μία φορά",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:mia-fora:phrase",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -1100,16 +1101,16 @@
     },
     {
      "text": "άδεια",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:adeia:noun",
+     "level": "A1",
      "alternatives": []
     },
     {
      "text": "ανάγκη",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:anagki:noun",
+     "level": "A1",
      "alternatives": []
     }
    ]
@@ -1248,51 +1249,51 @@
     },
     {
      "text": "πήγαινε",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "form",
+     "id": "el:pigaino:verb",
+     "level": "A0",
      "alternatives": []
     },
     {
      "text": "άκου",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "form",
+     "id": "el:akoyo:verb",
+     "level": "A0",
      "alternatives": []
     },
     {
      "text": "γράψε",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "form",
+     "id": "el:grafo:verb",
+     "level": "A1",
      "alternatives": []
     },
     {
      "text": "μην",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:min:particle",
+     "level": "A1",
      "alternatives": []
     },
     {
      "text": "περίμενε",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "form",
+     "id": "el:perimeno:verb",
+     "level": "A1",
      "alternatives": []
     },
     {
      "text": "κοίτα",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "form",
+     "id": "el:koitazo:verb",
+     "level": "A1",
      "alternatives": []
     },
     {
      "text": "πες",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "form",
+     "id": "el:leo:verb",
+     "level": "A1",
      "alternatives": []
     }
    ]
@@ -1302,16 +1303,16 @@
    "items": [
     {
      "text": "πήγαινε",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "form",
+     "id": "el:pigaino:verb",
+     "level": "A0",
      "alternatives": []
     },
     {
      "text": "γράψε",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "form",
+     "id": "el:grafo:verb",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -1323,9 +1324,9 @@
     },
     {
      "text": "πες",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "form",
+     "id": "el:leo:verb",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -1534,9 +1535,9 @@
     },
     {
      "text": "σίγουρα",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:sigoura:adverb",
+     "level": "A1",
      "alternatives": []
     }
    ]
@@ -1546,9 +1547,9 @@
    "items": [
     {
      "text": "γρήγορα",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:grigora:adverb",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -1560,44 +1561,44 @@
     },
     {
      "text": "καλά",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:kala:adverb",
+     "level": "A1",
      "alternatives": []
     },
     {
      "text": "άσχημα",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:aschima:adverb",
+     "level": "A1",
      "alternatives": []
     },
     {
      "text": "εύκολα",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:efkola:adverb",
+     "level": "A1",
      "alternatives": []
     },
     {
      "text": "δύσκολα",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:dyskola:adverb",
+     "level": "A1",
      "alternatives": []
     },
     {
      "text": "σωστά",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:sosta:adverb",
+     "level": "A1",
      "alternatives": []
     },
     {
      "text": "λάθος",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:lathos:noun",
+     "level": "A1",
      "alternatives": []
     }
    ]
@@ -1635,9 +1636,9 @@
     },
     {
      "text": "απλά",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:apla:adverb",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -1656,9 +1657,9 @@
     },
     {
      "text": "ακριβώς",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:akrivos:adverb",
+     "level": "A1",
      "alternatives": []
     }
    ]
@@ -1682,16 +1683,16 @@
     },
     {
      "text": "μερικές φορές",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:merikes-fores:phrase",
+     "level": "A1",
      "alternatives": []
     },
     {
      "text": "σπάνια",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:spania:adverb",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -1710,16 +1711,16 @@
     },
     {
      "text": "μία φορά",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:mia-fora:phrase",
+     "level": "A1",
      "alternatives": []
     },
     {
      "text": "συνήθως",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:sinithos:adverb",
+     "level": "A1",
      "alternatives": []
     }
    ]
@@ -1729,9 +1730,9 @@
    "items": [
     {
      "text": "πιο",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:pio:adverb",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -1743,16 +1744,16 @@
     },
     {
      "text": "όσο",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:oso:adverb",
+     "level": "A1",
      "alternatives": []
     },
     {
      "text": "τόσο",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:toso:adverb",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -1764,9 +1765,9 @@
     },
     {
      "text": "σύγκριση",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:sygkrisi:noun",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -1790,16 +1791,16 @@
    "items": [
     {
      "text": "καλύτερος",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:kalyteros:adjective",
+     "level": "A1",
      "alternatives": []
     },
     {
      "text": "χειρότερος",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:cheiroteros:adjective",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -1947,9 +1948,9 @@
     },
     {
      "text": "τότε",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:tote:adverb",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -2071,7 +2072,7 @@
      "text": "απόφαση",
      "status": "exact",
      "id": "el:apofasi:noun",
-     "level": "C2",
+     "level": "A2",
      "alternatives": []
     },
     {
@@ -2163,16 +2164,16 @@
     },
     {
      "text": "θα",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:tha:particle",
+     "level": "A1",
      "alternatives": []
     },
     {
      "text": "τότε",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:tote:adverb",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -2205,9 +2206,9 @@
     },
     {
      "text": "αποτέλεσμα",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:apotelesma:noun",
+     "level": "A1",
      "alternatives": []
     }
    ]
@@ -2306,23 +2307,23 @@
     },
     {
      "text": "λάθος",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:lathos:noun",
+     "level": "A1",
      "alternatives": []
     },
     {
      "text": "απόφαση",
      "status": "exact",
      "id": "el:apofasi:noun",
-     "level": "C2",
+     "level": "A2",
      "alternatives": []
     },
     {
      "text": "τότε",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:tote:adverb",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -2388,9 +2389,9 @@
     },
     {
      "text": "λυπάμαι",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:lypamai:verb",
+     "level": "A1",
      "alternatives": []
     }
    ]
@@ -2468,9 +2469,9 @@
     },
     {
      "text": "θέση",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:thesi:noun",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -2529,9 +2530,9 @@
     },
     {
      "text": "σπουδές",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:spoudes:noun",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -2545,7 +2546,7 @@
      "text": "δεξιότητα",
      "status": "exact",
      "id": "el:dexiotita:noun",
-     "level": "B1",
+     "level": "A2",
      "alternatives": []
     },
     {
@@ -2564,9 +2565,9 @@
     },
     {
      "text": "θέση",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:thesi:noun",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -2618,9 +2619,9 @@
     },
     {
      "text": "ομάδα",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:omada:noun",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -2632,9 +2633,9 @@
     },
     {
      "text": "ρόλος",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:rolos:noun",
+     "level": "A1",
      "alternatives": []
     }
    ]
@@ -2646,7 +2647,7 @@
      "text": "δεξιότητα",
      "status": "exact",
      "id": "el:dexiotita:noun",
-     "level": "B1",
+     "level": "A2",
      "alternatives": []
     },
     {
@@ -2829,7 +2830,7 @@
      "text": "φαρμακείο",
      "status": "exact",
      "id": "el:farmakeio:noun",
-     "level": "B2",
+     "level": "A2",
      "alternatives": []
     },
     {
@@ -2916,9 +2917,9 @@
     },
     {
      "text": "σειρά",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:seira:noun",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -2963,9 +2964,9 @@
     },
     {
      "text": "περιμένετε",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "form",
+     "id": "el:perimeno:verb",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -2991,9 +2992,9 @@
     },
     {
      "text": "μηνύματα",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "form",
+     "id": "el:minima:noun",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -3024,9 +3025,9 @@
     },
     {
      "text": "λυπάμαι",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:lypamai:verb",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -3139,9 +3140,9 @@
     },
     {
      "text": "περιοχή",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:periochi:noun",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -3155,7 +3156,7 @@
      "text": "φαρμακείο",
      "status": "exact",
      "id": "el:farmakeio:noun",
-     "level": "B2",
+     "level": "A2",
      "alternatives": []
     },
     {
@@ -3261,9 +3262,9 @@
     },
     {
      "text": "απόδειξη",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:apodixi:noun",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -3376,9 +3377,9 @@
    "items": [
     {
      "text": "πολιτισμός",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:politismos:noun",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -3404,16 +3405,16 @@
     },
     {
      "text": "παράδοση",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:paradosi:noun",
+     "level": "A1",
      "alternatives": []
     },
     {
      "text": "κληρονομιά",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:klironomia:noun",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -3425,9 +3426,9 @@
     },
     {
      "text": "ιστορία",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:istoria:noun",
+     "level": "A1",
      "alternatives": []
     }
    ]
@@ -3547,9 +3548,9 @@
     },
     {
      "text": "κριτική",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:kritiki:noun",
+     "level": "B1",
      "alternatives": []
     }
    ]
@@ -3580,23 +3581,23 @@
     },
     {
      "text": "παράδοση",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:paradosi:noun",
+     "level": "A1",
      "alternatives": []
     },
     {
      "text": "γιορτή",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:giorti:noun",
+     "level": "A2",
      "alternatives": []
     },
     {
      "text": "έθιμο",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:ethimo:noun",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -3641,16 +3642,16 @@
     },
     {
      "text": "γιορτή",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:giorti:noun",
+     "level": "A2",
      "alternatives": []
     },
     {
      "text": "έθιμο",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:ethimo:noun",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -3709,9 +3710,9 @@
     },
     {
      "text": "ανάμνηση",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:anamnisi:noun",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -3730,9 +3731,9 @@
     },
     {
      "text": "ιστορία",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:istoria:noun",
+     "level": "A1",
      "alternatives": []
     }
    ]
@@ -3742,23 +3743,23 @@
    "items": [
     {
      "text": "θα",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:tha:particle",
+     "level": "A1",
      "alternatives": []
     },
     {
      "text": "να",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:na:particle",
+     "level": "A1",
      "alternatives": []
     },
     {
      "text": "σχέδιο",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:schedio:noun",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -3777,16 +3778,16 @@
     },
     {
      "text": "ανάγκη",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:anagki:noun",
+     "level": "A1",
      "alternatives": []
     },
     {
      "text": "δυνατότητα",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:dynatotita:noun",
+     "level": "A1",
      "alternatives": []
     },
     {
@@ -3864,9 +3865,9 @@
    "items": [
     {
      "text": "παρουσίαση",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "el:parousiasi:noun",
+     "level": "A1",
      "alternatives": []
     },
     {
