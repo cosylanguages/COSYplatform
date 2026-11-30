@@ -1001,12 +1001,20 @@ can-do it carries.
 
 English A1 was the pilot: 20 lessons that announced a topic (`I can talk about family members`) now name the
 function the lesson's vocabulary and grammar enable (`I can introduce my relatives and say how each person is
-related to me`). The worklist for the rest is `docs/CAN_DO_REWRITE_PROPOSAL.md` (`audit-functions.py
---proposal`): 117 topic can-dos over 20 courses, each with its curriculum title and current text.
+related to me`). French A1 followed with 22. The worklist for the rest is `docs/CAN_DO_REWRITE_PROPOSAL.md`
+(`audit-functions.py --proposal`): 95 topic can-dos over 19 courses, each with its curriculum title and current
+text.
+
+French exposed the case the English pilot hid: in `general-fr-a1` the note and the deck often carry *different*
+can-dos (`Peut parler de ses relations sociales hors famille` in the curriculum, `Je peux parler de mes amis, de
+mes voisins et de mes collègues.` in the deck). Requiring them to fold to the same string refused all 22, so the
+tool now finds the deck by title and reports the disagreement instead - the rewrite is precisely where the two
+agree again. Do not "fix" that refusal: a deck found by title is the right deck, and the note was never the
+source of truth for what the learner was told.
 
 Writing those rewrites exposed a registry weakness worth remembering: the function stems were too narrow to
 recognise the very phrasings a good can-do uses, so `check in`, `rules`, `suggest`, `how often`, `whose`,
-`introduce`, `luggage` and `whether I like` were added. Matched decks went 1 788 to 1 868, which is the honest
+`introduce`, `luggage` and `whether I like` were added. Matched decks went 1 788 to 1 881, which is the honest
 size of that gap - if a keyword set is written only against existing text it will always look complete.
 
 ## Target programme scoreboard

@@ -86,21 +86,25 @@ test('a spec that does not match the curriculum is refused, and nothing is writt
   fs.rmSync(base, { recursive: true, force: true });
 });
 
-test('the committed English A1 spec is applied, and re-running it changes nothing', (t) => {
+test('every committed spec is applied, and re-running it changes nothing', (t) => {
   if (!hasPython) { t.skip('python3 is not available'); return; }
-  const spec = JSON.parse(fs.readFileSync(
-    path.join(root, 'scripts/data/cando-rewrite-general-en-a1.json'), 'utf8'));
-  const curriculum = JSON.parse(fs.readFileSync(path.join(root, spec.curriculum), 'utf8'));
-  const notes = curriculum.units.flatMap((unit) => unit.lessons)
-    .map((lesson) => lesson.teacher_notes || '');
-  for (const change of spec.lessons) {
-    assert.ok(notes.some((note) => note.includes(`cando: "${change.to}"`)),
-      `${change.title}: the curriculum does not carry the rewritten can-do`);
-    assert.ok(!notes.some((note) => note.includes(`cando: "${change.from}"`)),
-      `${change.title}: the old can-do is still in the curriculum`);
+  const specs = fs.readdirSync(path.join(root, 'scripts', 'data'))
+    .filter((name) => /^cando-rewrite-.*\.json$/.test(name));
+  assert.ok(specs.length >= 2, 'expected the English A1 and French A1 specs');
+  for (const name of specs) {
+    const spec = JSON.parse(fs.readFileSync(path.join(root, 'scripts', 'data', name), 'utf8'));
+    const curriculum = JSON.parse(fs.readFileSync(path.join(root, spec.curriculum), 'utf8'));
+    const notes = curriculum.units.flatMap((unit) => unit.lessons)
+      .map((lesson) => lesson.teacher_notes || '');
+    for (const change of spec.lessons) {
+      assert.ok(notes.some((note) => note.includes(`cando: "${change.to}"`)),
+        `${name} / ${change.title}: the curriculum does not carry the rewritten can-do`);
+      assert.ok(!notes.some((note) => note.includes(`cando: "${change.from}"`)),
+        `${name} / ${change.title}: the old can-do is still in the curriculum`);
+    }
+    const result = spawnSync('python3', [path.join(root, 'scripts/content/rewrite_cando.py'),
+      '--spec', path.join(root, 'scripts/data', name)], { encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /0 lessons rewritten, 0 problems/);
   }
-  const result = spawnSync('python3', [path.join(root, 'scripts/content/rewrite_cando.py'),
-    '--spec', path.join(root, 'scripts/data/cando-rewrite-general-en-a1.json')], { encoding: 'utf8' });
-  assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /0 lessons rewritten, 0 problems/);
 });

@@ -14,32 +14,7 @@ applies a reviewed mapping to all of them at once:
 Write the replacement from the lesson's own vocabulary and grammar, not from the topic name: the
 point is that the lesson's material enables the function the can-do names.
 
-**117 can-dos over 20 courses.**
-
-## general-fr-a1 (22)
-
-- **Relations sociales : Amis & Collègues** (A1): Je peux parler de mes amis, de mes voisins et de mes collègues.
-- **Réductions & Quantités** (A1): Je peux parler des réductions et des quantités.
-- **Horaires de travail & Communication** (A1): Je peux parler de mes horaires et de ma communication au travail.
-- **Établissements & Matières scolaires** (A1): Je peux parler de l’école, des études et des matières.
-- **Langues & Verbes de communication** (A1): Je peux parler des langues et de ce que je sais faire.
-- **Niveau de langue & Progrès** (A1): Je peux parler de mon niveau et de mes progrès.
-- **Modes de transport & Trajets** (A1): Je peux parler des moyens de transport.
-- **Lieux de voyage & Gares** (A1): Je peux parler de la gare, de l’aéroport et du départ.
-- **Conditions météo & Température** (A1): Je peux parler du temps qu’il fait.
-- **Les quatre saisons & Activités** (A1): Je peux parler des saisons et des activités.
-- **Prévisions météo & Projets** (A1): Je peux comprendre les prévisions météo et parler de demain.
-- **Habitudes écologiques & Nature** (A1): Je peux parler des gestes écologiques.
-- **Activités de loisirs & Hobbies** (A1): Je peux parler de mes loisirs et dire ce que j’aime.
-- **Sports & Activités physiques** (A1): Je peux parler des sports et des activités physiques.
-- **Cinéma, Musique & Divertissement** (A1): Je peux parler du cinéma, de la musique et des spectacles.
-- **Projets de week-end & Temps libre** (A1): Je peux parler de mes projets de week-end.
-- **Réseaux sociaux & Messages numériques** (A1): Je peux parler des réseaux sociaux et des messages.
-- **Fêtes & Traditions nationales** (A1): Je peux parler des fêtes et des traditions.
-- **Enfance & Souvenirs d'enfance** (A1): Je peux parler de mon enfance et de mes souvenirs.
-- **Futur immédiat & Projets personnels** (A1): Je peux parler de mes projets personnels.
-- **Rêves & Objectifs personnels** (A1): Je peux parler de mes rêves et de mes objectifs.
-- **Projets professionnels & Études** (A1): Je peux parler de mes projets professionnels et de mes études.
+**95 can-dos over 19 courses.**
 
 ## general-en-a2-curriculum (18)
 
