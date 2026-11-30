@@ -14,39 +14,7 @@ applies a reviewed mapping to all of them at once:
 Write the replacement from the lesson's own vocabulary and grammar, not from the topic name: the
 point is that the lesson's material enables the function the can-do names.
 
-**95 can-dos over 19 courses.**
-
-## general-en-a2-curriculum (18)
-
-- **The 21 Day Challenge** (A2): I can make a 21-day plan and talk about future actions and conditions.
-- **A Dream Meeting** (A2): I can talk about an imaginary meeting and what I would ask.
-- **Present Perfect Already Just Yet** (A2): I can talk about recent events.
-- **Uncountable Nouns Containers** (A2): I can talk about quantities of food and drink.
-- **Quantifiers A2** (A2): I can talk about amounts and quantities.
-- **Accents and Dialects** (A2): I can talk about accents and dialects I have heard.
-- **Life Crisis Is That a Thing** (A2): I can talk about life crises and how people's lives have changed.
-- **Sport or Not** (A2): I can talk about sports I have tried and sports I have never tried.
-- **New Goals of a New Person** (A2): I can set personal goals and talk about plans and future conditions.
-- **Second Conditional Vs First** (A2): I can talk about real and imaginary situations.
-- **Teach Learn** (A2): I can talk about teaching and learning.
-- **Old New Friend** (A2): I can talk about how a friendship has changed over time.
-- **Working Abroad** (A2): I can talk about plans to work abroad and what I will do before and after.
-- **Global Warming** (A2): I can talk about climate change and explain causes, results and conditions.
-- **Toast or Roast 1** (A2): I can talk about traditional British meals.
-- **What English Studying** (A2): I can talk about my English studies and goals.
-- **British Humour** (A2): I can talk about British humour and what makes me laugh.
-- **Canadian English** (A2): I can talk about Canadian English and culture.
-
-## general-en-a1 (8)
-
-- **Going to the Zoo** (A1): I can talk about animals and what they can do.
-- **No Limit** (A1): I can talk about abilities and limits.
-- **16.4 Cultural Outings & Venues** (A1): I can talk about visiting museums, cinemas, theatres, and concerts.
-- **18.2 Dreams & Personal Goals** (A1): I can talk about my dreams, hopes, and self-improvement goals.
-- **To Be Going to A1** (A1): I can talk about future plans.
-- **Biographies** (A1): I can talk about someone’s life story.
-- **Let It Snow** (A1): I can talk about winter weather.
-- **Amazing Water** (A1): I can talk about water and why it matters.
+**69 can-dos over 17 courses.**
 
 ## curriculum-english-a2 (8)
 
