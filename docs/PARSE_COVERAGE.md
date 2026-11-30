@@ -18,5 +18,18 @@ leaves a grammar slide empty. `page missing` means a deck cites a topic the manu
 | ru | 229 | 229 | 0 | 0 | 0 | 0 |
 | **all** | **1744** | **1744** | **0** | **0** | **0** | **0** |
 
+`table_grid` holds the tables wider than three columns - declension and conjugation grids - that do
+not fit element / role / example. Those pages read `full` on rule plus examples, and the grid is
+carried whole for a consumer that can render it rather than dropped:
+
+- de: 14 pages
+- en: 24 pages
+- es: 10 pages
+- fr: 10 pages
+- it: 2 pages
+- pt: 11 pages
+- ru: 3 pages
+- **all**: 74 pages
+
 `unreadable` is the actionable list: each of those pages is cited by at least one deck and the
 builder copies nothing from it, so the deck teaches the lesson without the manual behind it.

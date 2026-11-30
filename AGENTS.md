@@ -336,9 +336,12 @@ Two defects the same pass found in the French pages: the `negation` table glosse
 `il faut`. The monolingual audit reads lessons, not manuals, so nothing had flagged them; they now read
 `jamais : aucun moment`, `plus : fin d'un état`, `rien : aucune chose`, `personne : aucun être`, `(nécessité)`.
 
-Three French conjugation pages parse no table: their conjugation grid is six columns
-(Infinitif / Je / Il / Nous / Ils / Participe passé) and `manual_page.parse` only accepts three- and two-column
-rows. The pages are `full` on rule plus examples, but a rebuild from them would lose the grid.
+Seventy-four cited pages carry a table wider than three columns (de 14, en 24, es 10, fr 10, it 2, pt 11, ru 3) - the German declension grids (four and five
+columns) and the French conjugation grids (six). They do not fit `element / role / example`, so `parse` returns them
+in `table_grid` (`columns` from the `<th>` row, `rows` as raw cell lists) and leaves `table` empty, and
+`docs/PARSE_COVERAGE.md` counts them separately. Nothing renders `table_grid` yet: decks carry no `table` element at
+all (0 in 3 100 files), so a grammar table lives in the manual and the deck links to it with a `grammar-focus`.
+A consumer that wants the grid in a slide is a new element type, not a parser change.
 
 ## Lesson generation
 `/tmp/cosy_build.py` holds the shared `Spec` class: it writes the ten-slide deck from a per-lesson

@@ -104,3 +104,27 @@ test('the Russian A2 formula box is a rule, not an empty string', (t) => {
   assert.equal(page.examples.length, 1, 'the example box supplies the missing example');
   assert.match(page.examples[0].text, /буду готовить/);
 });
+
+test('a six-column conjugation grid is carried whole, not dropped', (t) => {
+  if (!hasPython) { t.skip('python3 is not available'); return; }
+  const page = parse(`<html><body><h1>Verbes irréguliers</h1>
+    <table>
+      <thead><tr><th>Infinitif</th><th>Je</th><th>Il / elle</th><th>Nous</th><th>Ils / elles</th><th>Participe passé</th></tr></thead>
+      <tbody>
+        <tr><td>faire</td><td>fais</td><td>fait</td><td>faisons</td><td>font</td><td>fait</td></tr>
+        <tr><td>dire</td><td>dis</td><td>dit</td><td>disons</td><td>disent</td><td>dit</td></tr>
+      </tbody>
+    </table></body></html>`);
+  assert.equal(page.table.length, 0, 'a six-column row does not fit element / role / example');
+  assert.deepEqual(page.table_grid.columns, ['Infinitif', 'Je', 'Il / elle', 'Nous', 'Ils / elles', 'Participe passé']);
+  assert.deepEqual(page.table_grid.rows[0], ['faire', 'fais', 'fait', 'faisons', 'font', 'fait']);
+  assert.equal(page.table_grid.rows.length, 2);
+});
+
+test('a three-column table still fills the element / role / example shape', (t) => {
+  if (!hasPython) { t.skip('python3 is not available'); return; }
+  const page = parse(`<html><body><h1>X</h1><table><tbody>
+    <tr><td>haben</td><td>most verbs</td><td>Ich habe gemacht.</td></tr></tbody></table></body></html>`);
+  assert.deepEqual(page.table, [{ element: 'haben', role: 'most verbs', example: 'Ich habe gemacht.' }]);
+  assert.deepEqual(page.table_grid.rows, [], 'a narrow table is not also a grid');
+});
