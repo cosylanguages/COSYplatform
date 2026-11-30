@@ -1,0 +1,6807 @@
+{
+ "course": "general-ru-a1",
+ "lang": "ru",
+ "level": "A1",
+ "source": {
+  "cosydata_entries": 3430,
+  "curriculum": "curriculums/ru/general/A1.json"
+ },
+ "summary": {
+  "items": 868,
+  "exact": 723,
+  "normalized": 0,
+  "form": 0,
+  "related": 0,
+  "missing": 145,
+  "resolved_pct": 83,
+  "different_level": 370
+ },
+ "lessons": {
+  "ru/general/A1/u00-l01": {
+   "code": "RU-001",
+   "items": [
+    {
+     "text": "привет",
+     "status": "exact",
+     "id": "ru:privet:phrase",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "здравствуйте",
+     "status": "exact",
+     "id": "ru:zdravstvuite:phrase",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "спасибо",
+     "status": "exact",
+     "id": "ru:spasibo:phrase",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "пожалуйста",
+     "status": "exact",
+     "id": "ru:pozhaluista:phrase",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "пока",
+     "status": "exact",
+     "id": "ru:poka-conn:preposition",
+     "level": "A2",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u00-l02": {
+   "code": "RU-002",
+   "items": [
+    {
+     "text": "имя",
+     "status": "exact",
+     "id": "ru:imya:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "как",
+     "status": "exact",
+     "id": "ru:kak:pronoun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "очень приятно",
+     "status": "exact",
+     "id": "ru:ochen-priyatno:phrase",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u00-l03": {
+   "code": "RU-003",
+   "items": [
+    {
+     "text": "один",
+     "status": "exact",
+     "id": "ru:odin:number",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "два",
+     "status": "exact",
+     "id": "ru:dva:number",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "три",
+     "status": "exact",
+     "id": "ru:tri:number",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "десять",
+     "status": "exact",
+     "id": "ru:desyat:number",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "двадцать",
+     "status": "exact",
+     "id": "ru:dvadtsat:number",
+     "level": "A0",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u00-l04": {
+   "code": "RU-004",
+   "items": [
+    {
+     "text": "мать",
+     "status": "exact",
+     "id": "ru:mat:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "брат",
+     "status": "exact",
+     "id": "ru:brat:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "уголь",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u00-l05": {
+   "code": "RU-005",
+   "items": [
+    {
+     "text": "извините",
+     "status": "exact",
+     "id": "ru:izvinite:phrase",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "простите",
+     "status": "exact",
+     "id": "ru:prostite:phrase",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "да",
+     "status": "exact",
+     "id": "ru:da:phrase",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "нет",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u01-l01": {
+   "code": "RU-01",
+   "items": [
+    {
+     "text": "здравствуйте",
+     "status": "exact",
+     "id": "ru:zdravstvuite:phrase",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "привет",
+     "status": "exact",
+     "id": "ru:privet:phrase",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "до свидания",
+     "status": "exact",
+     "id": "ru:do-svidaniya:phrase",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "спасибо",
+     "status": "exact",
+     "id": "ru:spasibo:phrase",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "пожалуйста",
+     "status": "exact",
+     "id": "ru:pozhaluista:phrase",
+     "level": "A0",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u01-l02": {
+   "code": "RU-02",
+   "items": [
+    {
+     "text": "имя",
+     "status": "exact",
+     "id": "ru:imya:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "фамилия",
+     "status": "exact",
+     "id": "ru:familiya:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "друг",
+     "status": "exact",
+     "id": "ru:drug:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "кто",
+     "status": "exact",
+     "id": "ru:kto:pronoun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "как",
+     "status": "exact",
+     "id": "ru:kak:pronoun",
+     "level": "A0",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u01-l03": {
+   "code": "RU-03",
+   "items": [
+    {
+     "text": "алфавит",
+     "status": "exact",
+     "id": "ru:alfavit:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "буква",
+     "status": "exact",
+     "id": "ru:bukva:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "гласная",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "согласная",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "точка",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u01-l04": {
+   "code": "RU-04",
+   "items": [
+    {
+     "text": "страна",
+     "status": "exact",
+     "id": "ru:strana:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "национальность",
+     "status": "exact",
+     "id": "ru:natsionalnost:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "город",
+     "status": "exact",
+     "id": "ru:gorod:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "паспорт",
+     "status": "exact",
+     "id": "ru:pasport:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "россия",
+     "status": "exact",
+     "id": "ru:rossiya:noun",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u01-l05": {
+   "code": "RU-05",
+   "items": [
+    {
+     "text": "язык",
+     "status": "exact",
+     "id": "ru:yazyk:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "русский",
+     "status": "exact",
+     "id": "ru:russkiy:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "английский",
+     "status": "exact",
+     "id": "ru:angliyskiy:adjective",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "говорить",
+     "status": "exact",
+     "id": "ru:govorit:verb",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "немного",
+     "status": "exact",
+     "id": "ru:nemnogo:adverb",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u01-l06": {
+   "code": "RU-06",
+   "items": [
+    {
+     "text": "ноль",
+     "status": "exact",
+     "id": "ru:nol:number",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "один",
+     "status": "exact",
+     "id": "ru:odin:number",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "два",
+     "status": "exact",
+     "id": "ru:dva:number",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "три",
+     "status": "exact",
+     "id": "ru:tri:number",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "двадцать",
+     "status": "exact",
+     "id": "ru:dvadtsat:number",
+     "level": "A0",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u01-l07": {
+   "code": "RU-07",
+   "items": [
+    {
+     "text": "возраст",
+     "status": "exact",
+     "id": "ru:vozrast:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "год",
+     "status": "exact",
+     "id": "ru:god:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "лет",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "день рождения",
+     "status": "exact",
+     "id": "ru:den-rozhdeniya:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "месяц",
+     "status": "exact",
+     "id": "ru:mesyats:noun",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u01-l08": {
+   "code": "RU-08",
+   "items": [
+    {
+     "text": "номер телефона",
+     "status": "exact",
+     "id": "ru:nomer-telefona:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "мобильный",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "почта",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "адрес",
+     "status": "exact",
+     "id": "ru:adres:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "улица",
+     "status": "exact",
+     "id": "ru:ulitsa:noun",
+     "level": "A0",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u01-l09": {
+   "code": "RU-09",
+   "items": [
+    {
+     "text": "тридцать",
+     "status": "exact",
+     "id": "ru:tridtsat:number",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "сорок",
+     "status": "exact",
+     "id": "ru:sorok:number",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "цена",
+     "status": "exact",
+     "id": "ru:tsena:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "стоимость",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "рубль",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u01-l10": {
+   "code": "RU-10",
+   "items": [
+    {
+     "text": "профиль",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "личность",
+     "status": "exact",
+     "id": "ru:lichnost:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "информация",
+     "status": "exact",
+     "id": "ru:informatsiya:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "личный",
+     "status": "exact",
+     "id": "ru:lichnyy:adjective",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "о себе",
+     "status": "exact",
+     "id": "ru:o-sebe:phrase",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u02-l01": {
+   "code": "RU-021",
+   "items": [
+    {
+     "text": "отец",
+     "status": "exact",
+     "id": "ru:otets:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "мать",
+     "status": "exact",
+     "id": "ru:mat:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "родители",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "брат",
+     "status": "exact",
+     "id": "ru:brat:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "сестра",
+     "status": "exact",
+     "id": "ru:sestra:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "сын",
+     "status": "exact",
+     "id": "ru:syn:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "дочь",
+     "status": "exact",
+     "id": "ru:doch:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "дедушка",
+     "status": "exact",
+     "id": "ru:dedushka:noun",
+     "level": "A0",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u02-l02": {
+   "code": "RU-022",
+   "items": [
+    {
+     "text": "возраст",
+     "status": "exact",
+     "id": "ru:vozrast:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "год",
+     "status": "exact",
+     "id": "ru:god:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "лет",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "работа",
+     "status": "exact",
+     "id": "ru:rabota:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "учитель",
+     "status": "exact",
+     "id": "ru:uchitel:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "врач",
+     "status": "exact",
+     "id": "ru:vrach:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "на пенсии",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u02-l03": {
+   "code": "RU-023",
+   "items": [
+    {
+     "text": "высокий",
+     "status": "exact",
+     "id": "ru:vysokyi:adjective",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "низкий",
+     "status": "exact",
+     "id": "ru:nizkiy:adjective",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "молодой",
+     "status": "exact",
+     "id": "ru:molodoi:adjective",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "старый",
+     "status": "exact",
+     "id": "ru:staryi:adjective",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "волосы",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "глаза",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "красивый",
+     "status": "exact",
+     "id": "ru:krasivyi:adjective",
+     "level": "A0",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u02-l04": {
+   "code": "RU-024",
+   "items": [
+    {
+     "text": "добрый",
+     "status": "exact",
+     "id": "ru:dobryi:adjective",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "дружелюбный",
+     "status": "exact",
+     "id": "ru:druzhelyubnyi:adjective",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "весёлый",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "тихий",
+     "status": "exact",
+     "id": "ru:tikhyi:adjective",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "серьёзный",
+     "status": "exact",
+     "id": "ru:seryoznyi:adjective",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "вежливый",
+     "status": "exact",
+     "id": "ru:vezhlivyi:adjective",
+     "level": "A2",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u02-l05": {
+   "code": "RU-025",
+   "items": [
+    {
+     "text": "друг",
+     "status": "exact",
+     "id": "ru:drug:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "сосед",
+     "status": "exact",
+     "id": "ru:sosed:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "одноклассник",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "коллега",
+     "status": "exact",
+     "id": "ru:kollega:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "начальник",
+     "status": "exact",
+     "id": "ru:nachalnik:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "знать",
+     "status": "exact",
+     "id": "ru:znat:verb",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "работать",
+     "status": "exact",
+     "id": "ru:rabotat:verb",
+     "level": "A0",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u02-l06": {
+   "code": "RU-026",
+   "items": [
+    {
+     "text": "представлять",
+     "status": "exact",
+     "id": "ru:predstavlyat:verb",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "знакомиться",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "фотография",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "сколько",
+     "status": "exact",
+     "id": "ru:skolko:pronoun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "кто",
+     "status": "exact",
+     "id": "ru:kto:pronoun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "женат",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "холост",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u02-l07": {
+   "code": "RU-027",
+   "items": [
+    {
+     "text": "приглашать",
+     "status": "exact",
+     "id": "ru:priglashat:verb",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "праздник",
+     "status": "exact",
+     "id": "ru:prazdnik:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "ужин",
+     "status": "exact",
+     "id": "ru:uzhin:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "выходные",
+     "status": "exact",
+     "id": "ru:vykhodnye:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "день рождения",
+     "status": "exact",
+     "id": "ru:den-rozhdeniya:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "принять",
+     "status": "exact",
+     "id": "ru:prinyat:verb",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "отказаться",
+     "status": "exact",
+     "id": "ru:otkazatsya:verb",
+     "level": "A2",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u03-l01": {
+   "code": "RU-031",
+   "items": [
+    {
+     "text": "дом",
+     "status": "exact",
+     "id": "ru:dom:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "квартира",
+     "status": "exact",
+     "id": "ru:kvartira:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "здание",
+     "status": "exact",
+     "id": "ru:zdanie:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "комната",
+     "status": "exact",
+     "id": "ru:komnata:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "жить",
+     "status": "exact",
+     "id": "ru:zhit:verb",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "город",
+     "status": "exact",
+     "id": "ru:gorod:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "улица",
+     "status": "exact",
+     "id": "ru:ulitsa:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "близко",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u03-l02": {
+   "code": "RU-032",
+   "items": [
+    {
+     "text": "кухня",
+     "status": "exact",
+     "id": "ru:kukhnya:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "спальня",
+     "status": "exact",
+     "id": "ru:spalnya:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "ванная",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "гостиная",
+     "status": "exact",
+     "id": "ru:gostinaya:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "балкон",
+     "status": "exact",
+     "id": "ru:balkon:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "сад",
+     "status": "exact",
+     "id": "ru:sad:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "коридор",
+     "status": "exact",
+     "id": "ru:koridor:noun",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u03-l03": {
+   "code": "RU-033",
+   "items": [
+    {
+     "text": "кровать",
+     "status": "exact",
+     "id": "ru:krovat:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "диван",
+     "status": "exact",
+     "id": "ru:divan:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "стул",
+     "status": "exact",
+     "id": "ru:stul:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "стол",
+     "status": "exact",
+     "id": "ru:stol:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "шкаф",
+     "status": "exact",
+     "id": "ru:shkaf:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "лампа",
+     "status": "exact",
+     "id": "ru:lampa:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "полка",
+     "status": "exact",
+     "id": "ru:polka:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "окно",
+     "status": "exact",
+     "id": "ru:okno:noun",
+     "level": "A0",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u03-l04": {
+   "code": "RU-034",
+   "items": [
+    {
+     "text": "открывать",
+     "status": "exact",
+     "id": "ru:otkryvat:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "закрывать",
+     "status": "exact",
+     "id": "ru:zakryvat:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "убирать",
+     "status": "exact",
+     "id": "ru:ubirat:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "готовить",
+     "status": "exact",
+     "id": "ru:gotovit:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "мыть",
+     "status": "exact",
+     "id": "ru:myt:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "спать",
+     "status": "exact",
+     "id": "ru:spat:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "сидеть",
+     "status": "exact",
+     "id": "ru:sidet:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "окно",
+     "status": "exact",
+     "id": "ru:okno:noun",
+     "level": "A0",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u03-l05": {
+   "code": "RU-035",
+   "items": [
+    {
+     "text": "размер",
+     "status": "exact",
+     "id": "ru:razmer:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "возраст",
+     "status": "exact",
+     "id": "ru:vozrast:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "комфорт",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "удобный",
+     "status": "exact",
+     "id": "ru:udobnyi:adjective",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "аренда",
+     "status": "exact",
+     "id": "ru:arenda:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "цена",
+     "status": "exact",
+     "id": "ru:tsena:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "дорогой",
+     "status": "exact",
+     "id": "ru:dorogoi:adjective",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "дешевый",
+     "status": "exact",
+     "id": "ru:deshevyi:adjective",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u03-l06": {
+   "code": "RU-036",
+   "items": [
+    {
+     "text": "арендовать",
+     "status": "exact",
+     "id": "ru:arendovat:verb",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "хозяин",
+     "status": "exact",
+     "id": "ru:khozyain:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "арендатор",
+     "status": "exact",
+     "id": "ru:arendator:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "праздник",
+     "status": "exact",
+     "id": "ru:prazdnik:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "приглашать",
+     "status": "exact",
+     "id": "ru:priglashat:verb",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "в гости",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "новый",
+     "status": "exact",
+     "id": "ru:novyi:adjective",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "добро пожаловать",
+     "status": "exact",
+     "id": "ru:dobro-pozhalovat:phrase",
+     "level": "A0",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u04-l01": {
+   "code": "RU-041",
+   "items": [
+    {
+     "text": "время",
+     "status": "exact",
+     "id": "ru:vremya:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "часы",
+     "status": "exact",
+     "id": "ru:chasy:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "час",
+     "status": "exact",
+     "id": "ru:chas:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "минута",
+     "status": "exact",
+     "id": "ru:minuta:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "половина",
+     "status": "exact",
+     "id": "ru:polovina:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "четверть",
+     "status": "exact",
+     "id": "ru:chetvert:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "утро",
+     "status": "exact",
+     "id": "ru:utro:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "вечер",
+     "status": "exact",
+     "id": "ru:vecher:noun",
+     "level": "A0",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u04-l02": {
+   "code": "RU-042",
+   "items": [
+    {
+     "text": "понедельник",
+     "status": "exact",
+     "id": "ru:ponedelnik:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "пятница",
+     "status": "exact",
+     "id": "ru:pyatnitsa:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "суббота",
+     "status": "exact",
+     "id": "ru:subbota:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "воскресенье",
+     "status": "exact",
+     "id": "ru:voskresenye:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "январь",
+     "status": "exact",
+     "id": "ru:yanvar:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "июль",
+     "status": "exact",
+     "id": "ru:iyul:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "лето",
+     "status": "exact",
+     "id": "ru:leto:noun",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u04-l03": {
+   "code": "RU-043",
+   "items": [
+    {
+     "text": "утро",
+     "status": "exact",
+     "id": "ru:utro:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "день",
+     "status": "exact",
+     "id": "ru:den:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "вечер",
+     "status": "exact",
+     "id": "ru:vecher:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "ночь",
+     "status": "exact",
+     "id": "ru:noch:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "рано",
+     "status": "exact",
+     "id": "ru:rano:adverb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "поздно",
+     "status": "exact",
+     "id": "ru:pozdno:adverb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "каждый день",
+     "status": "exact",
+     "id": "ru:kazhdyy-den:adverb",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u04-l04": {
+   "code": "RU-044",
+   "items": [
+    {
+     "text": "просыпаться",
+     "status": "exact",
+     "id": "ru:prosypatsya:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "принимать душ",
+     "status": "exact",
+     "id": "ru:prinimat-dush:phrase",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "завтракать",
+     "status": "exact",
+     "id": "ru:zavtrakat:verb",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "обедать",
+     "status": "exact",
+     "id": "ru:obedat:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "ужинать",
+     "status": "exact",
+     "id": "ru:uzhinat:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "спать",
+     "status": "exact",
+     "id": "ru:spat:verb",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u04-l05": {
+   "code": "RU-045",
+   "items": [
+    {
+     "text": "всегда",
+     "status": "exact",
+     "id": "ru:vsegda:adverb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "обычно",
+     "status": "exact",
+     "id": "ru:obychno:adverb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "часто",
+     "status": "exact",
+     "id": "ru:chasto:adverb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "иногда",
+     "status": "exact",
+     "id": "ru:inogda:adverb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "никогда",
+     "status": "exact",
+     "id": "ru:nikogda:adverb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "привычка",
+     "status": "exact",
+     "id": "ru:privychka:noun",
+     "level": "A2",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u04-l06": {
+   "code": "RU-046",
+   "items": [
+    {
+     "text": "расписание",
+     "status": "exact",
+     "id": "ru:raspisaniye:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "встреча",
+     "status": "exact",
+     "id": "ru:vstrecha:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "приём",
+     "status": "exact",
+     "id": "ru:priyom:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "свободен",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "занят",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "план",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u05-l01": {
+   "code": "RU-051",
+   "items": [
+    {
+     "text": "яблоко",
+     "status": "exact",
+     "id": "ru:yabloko:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "банан",
+     "status": "exact",
+     "id": "ru:banan:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "апельсин",
+     "status": "exact",
+     "id": "ru:apelsin:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "картофель",
+     "status": "exact",
+     "id": "ru:kartofel:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "мясо",
+     "status": "exact",
+     "id": "ru:myaso:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "курица",
+     "status": "exact",
+     "id": "ru:kuritsa:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "молоко",
+     "status": "exact",
+     "id": "ru:moloko:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "сыр",
+     "status": "exact",
+     "id": "ru:syr:noun",
+     "level": "A0",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u05-l02": {
+   "code": "RU-052",
+   "items": [
+    {
+     "text": "завтрак",
+     "status": "exact",
+     "id": "ru:zavtrak:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "обед",
+     "status": "exact",
+     "id": "ru:obed:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "ужин",
+     "status": "exact",
+     "id": "ru:uzhin:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "хлеб",
+     "status": "exact",
+     "id": "ru:khleb:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "кофе",
+     "status": "exact",
+     "id": "ru:kofe:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "чай",
+     "status": "exact",
+     "id": "ru:chai:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "суп",
+     "status": "exact",
+     "id": "ru:sup:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "салат",
+     "status": "exact",
+     "id": "ru:salat:noun",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u05-l03": {
+   "code": "RU-053",
+   "items": [
+    {
+     "text": "кофе",
+     "status": "exact",
+     "id": "ru:kofe:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "чай",
+     "status": "exact",
+     "id": "ru:chai:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "вода",
+     "status": "exact",
+     "id": "ru:voda:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "сок",
+     "status": "exact",
+     "id": "ru:sok:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "молоко",
+     "status": "exact",
+     "id": "ru:moloko:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "сахар",
+     "status": "exact",
+     "id": "ru:sakhar:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "чашка",
+     "status": "exact",
+     "id": "ru:chashka:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "стакан",
+     "status": "exact",
+     "id": "ru:stakan:noun",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u05-l04": {
+   "code": "RU-054",
+   "items": [
+    {
+     "text": "меню",
+     "status": "exact",
+     "id": "ru:menyu:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "закуска",
+     "status": "exact",
+     "id": "ru:zakuska:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "основное блюдо",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "десерт",
+     "status": "exact",
+     "id": "ru:desert:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "столик",
+     "status": "exact",
+     "id": "ru:stolik:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "официант",
+     "status": "exact",
+     "id": "ru:ofitsiant:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "блюдо",
+     "status": "exact",
+     "id": "ru:blyudo:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "счёт",
+     "status": "exact",
+     "id": "ru:schet:noun",
+     "level": "A2",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u05-l05": {
+   "code": "RU-055",
+   "items": [
+    {
+     "text": "резать",
+     "status": "exact",
+     "id": "ru:rezat:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "готовить",
+     "status": "exact",
+     "id": "ru:gotovit:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "смешивать",
+     "status": "exact",
+     "id": "ru:smeshivat:verb",
+     "level": "C2",
+     "alternatives": []
+    },
+    {
+     "text": "варить",
+     "status": "exact",
+     "id": "ru:varit:verb",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "добавлять",
+     "status": "exact",
+     "id": "ru:dobavlyat:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "рецепт",
+     "status": "exact",
+     "id": "ru:retsept:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "соль",
+     "status": "exact",
+     "id": "ru:sol:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "перец",
+     "status": "exact",
+     "id": "ru:perets-veg:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "масло",
+     "status": "exact",
+     "id": "ru:maslo:noun",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u05-l06": {
+   "code": "RU-056",
+   "items": [
+    {
+     "text": "счёт",
+     "status": "exact",
+     "id": "ru:schet:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "платить",
+     "status": "exact",
+     "id": "ru:platit:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "карта",
+     "status": "exact",
+     "id": "ru:karta:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "наличные",
+     "status": "exact",
+     "id": "ru:nalichnye:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "чек",
+     "status": "exact",
+     "id": "ru:chek:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "супермаркет",
+     "status": "exact",
+     "id": "ru:supermarket:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "килограмм",
+     "status": "exact",
+     "id": "ru:kilogramm:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "бутылка",
+     "status": "exact",
+     "id": "ru:butylka:noun",
+     "level": "A2",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u06-l01": {
+   "code": "M06-L01",
+   "items": [
+    {
+     "text": "магазин",
+     "status": "exact",
+     "id": "ru:magazin:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "супермаркет",
+     "status": "exact",
+     "id": "ru:supermarket:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "пекарня",
+     "status": "exact",
+     "id": "ru:pekarnya:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "аптека",
+     "status": "exact",
+     "id": "ru:apteka:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "рынок",
+     "status": "exact",
+     "id": "ru:rynok:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "киоск",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u06-l02": {
+   "code": "M06-L02",
+   "items": [
+    {
+     "text": "товар",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "продукты",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "одежда",
+     "status": "exact",
+     "id": "ru:odezhda:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "обувь",
+     "status": "exact",
+     "id": "ru:obuv:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "лекарства",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "книга",
+     "status": "exact",
+     "id": "ru:kniga:noun",
+     "level": "A0",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u06-l03": {
+   "code": "M06-L03",
+   "items": [
+    {
+     "text": "деньги",
+     "status": "exact",
+     "id": "ru:dengi:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "цена",
+     "status": "exact",
+     "id": "ru:tsena:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "стоить",
+     "status": "exact",
+     "id": "ru:stoit:verb",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "рубль",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "евро",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "дорого",
+     "status": "exact",
+     "id": "ru:dorogo:adverb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "дёшево",
+     "status": "exact",
+     "id": "ru:deshevo:adverb",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u06-l04": {
+   "code": "M06-L04",
+   "items": [
+    {
+     "text": "платить",
+     "status": "exact",
+     "id": "ru:platit:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "наличные",
+     "status": "exact",
+     "id": "ru:nalichnye:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "карта",
+     "status": "exact",
+     "id": "ru:karta:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "чек",
+     "status": "exact",
+     "id": "ru:chek:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "сдача",
+     "status": "exact",
+     "id": "ru:sdacha:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "касса",
+     "status": "exact",
+     "id": "ru:kassa:noun",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u06-l05": {
+   "code": "M06-L05",
+   "items": [
+    {
+     "text": "скидка",
+     "status": "exact",
+     "id": "ru:skidka:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "распродажа",
+     "status": "exact",
+     "id": "ru:rasprodazha:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "килограмм",
+     "status": "exact",
+     "id": "ru:kilogramm:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "грамм",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "полкило",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "пара",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u06-l06": {
+   "code": "M06-L06",
+   "items": [
+    {
+     "text": "покупатель",
+     "status": "exact",
+     "id": "ru:pokupatel:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "кассир",
+     "status": "exact",
+     "id": "ru:kassir:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "пакет",
+     "status": "exact",
+     "id": "ru:paket:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "сумма",
+     "status": "exact",
+     "id": "ru:summa:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "чек",
+     "status": "exact",
+     "id": "ru:chek:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "покупка",
+     "status": "exact",
+     "id": "ru:pokupka:noun",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u07-l01": {
+   "code": "M07-L01",
+   "items": [
+    {
+     "text": "рубашка",
+     "status": "exact",
+     "id": "ru:rubashka:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "брюки",
+     "status": "exact",
+     "id": "ru:bryuki:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "джинсы",
+     "status": "exact",
+     "id": "ru:dzhinsy:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "платье",
+     "status": "exact",
+     "id": "ru:platye:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "юбка",
+     "status": "exact",
+     "id": "ru:yubka:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "кофта",
+     "status": "exact",
+     "id": "ru:kofta:noun",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u07-l02": {
+   "code": "M07-L02",
+   "items": [
+    {
+     "text": "шапка",
+     "status": "exact",
+     "id": "ru:shapka:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "кепка",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "очки",
+     "status": "exact",
+     "id": "ru:ochki:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "часы",
+     "status": "exact",
+     "id": "ru:chasy:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "сумка",
+     "status": "exact",
+     "id": "ru:sumka:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "ботинки",
+     "status": "exact",
+     "id": "ru:botinki:noun",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u07-l03": {
+   "code": "M07-L03",
+   "items": [
+    {
+     "text": "размер",
+     "status": "exact",
+     "id": "ru:razmer:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "цвет",
+     "status": "exact",
+     "id": "ru:tsvet:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "маленький",
+     "status": "exact",
+     "id": "ru:malenkyi:adjective",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "средний",
+     "status": "exact",
+     "id": "ru:sredniy:adjective",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "большой",
+     "status": "exact",
+     "id": "ru:bolshoi:adjective",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "красный",
+     "status": "exact",
+     "id": "ru:krasnyi:adjective",
+     "level": "A0",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u07-l04": {
+   "code": "M07-L04",
+   "items": [
+    {
+     "text": "покупать",
+     "status": "exact",
+     "id": "ru:pokupat:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "примерочная",
+     "status": "exact",
+     "id": "ru:primerochnaya:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "подходить",
+     "status": "exact",
+     "id": "ru:podkhodit:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "мерить",
+     "status": "exact",
+     "id": "ru:merit:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "тесно",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "свободно",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u07-l05": {
+   "code": "M07-L05",
+   "items": [
+    {
+     "text": "лучше",
+     "status": "exact",
+     "id": "ru:luchshe:adverb",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "дешевле",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "красивее",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "нравиться",
+     "status": "exact",
+     "id": "ru:nravitsya:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "выбирать",
+     "status": "exact",
+     "id": "ru:vybirat:verb",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "дорогой",
+     "status": "exact",
+     "id": "ru:dorogoi:adjective",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u07-l06": {
+   "code": "M07-L06",
+   "items": [
+    {
+     "text": "одежда",
+     "status": "exact",
+     "id": "ru:odezhda:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "носить",
+     "status": "exact",
+     "id": "ru:nosit:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "любимый",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "сезон",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "выглядеть",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "модный",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u08-l01": {
+   "code": "M08-L01",
+   "items": [
+    {
+     "text": "голова",
+     "status": "exact",
+     "id": "ru:golova:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "лицо",
+     "status": "exact",
+     "id": "ru:litso:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "глаз",
+     "status": "exact",
+     "id": "ru:glaz:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "ухо",
+     "status": "exact",
+     "id": "ru:ukho:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "нос",
+     "status": "exact",
+     "id": "ru:nos:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "рука",
+     "status": "exact",
+     "id": "ru:ruka:noun",
+     "level": "A0",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u08-l02": {
+   "code": "M08-L02",
+   "items": [
+    {
+     "text": "чувствовать",
+     "status": "exact",
+     "id": "ru:chuvstvovat:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "болеть",
+     "status": "exact",
+     "id": "ru:bolet:verb",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "усталый",
+     "status": "exact",
+     "id": "ru:ustalyy:adjective",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "здоровый",
+     "status": "exact",
+     "id": "ru:zdorovyi:adjective",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "хорошо",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "плохо",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u08-l03": {
+   "code": "M08-L03",
+   "items": [
+    {
+     "text": "головная боль",
+     "status": "exact",
+     "id": "ru:golovnaya-bol:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "температура",
+     "status": "exact",
+     "id": "ru:temperatura:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "простуда",
+     "status": "exact",
+     "id": "ru:prostuda:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "кашель",
+     "status": "exact",
+     "id": "ru:kashel:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "насморк",
+     "status": "exact",
+     "id": "ru:nasmork:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "боль",
+     "status": "exact",
+     "id": "ru:bol:noun",
+     "level": "A2",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u08-l04": {
+   "code": "M08-L04",
+   "items": [
+    {
+     "text": "врач",
+     "status": "exact",
+     "id": "ru:vrach:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "медсестра",
+     "status": "exact",
+     "id": "ru:medsestra:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "поликлиника",
+     "status": "exact",
+     "id": "ru:poliklinika:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "проблема",
+     "status": "exact",
+     "id": "ru:problema:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "симптом",
+     "status": "exact",
+     "id": "ru:simptom:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "приём",
+     "status": "exact",
+     "id": "ru:priyom:noun",
+     "level": "A2",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u08-l05": {
+   "code": "M08-L05",
+   "items": [
+    {
+     "text": "аптека",
+     "status": "exact",
+     "id": "ru:apteka:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "лекарство",
+     "status": "exact",
+     "id": "ru:lekarstvo:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "рецепт",
+     "status": "exact",
+     "id": "ru:retsept:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "принимать",
+     "status": "exact",
+     "id": "ru:prinimat:verb",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "таблетка",
+     "status": "exact",
+     "id": "ru:tabletka:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "витамин",
+     "status": "exact",
+     "id": "ru:vitamin:noun",
+     "level": "A2",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u08-l06": {
+   "code": "M08-L06",
+   "items": [
+    {
+     "text": "здоровье",
+     "status": "exact",
+     "id": "ru:zdorovye:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "диета",
+     "status": "exact",
+     "id": "ru:dieta:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "спорт",
+     "status": "exact",
+     "id": "ru:sport:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "сон",
+     "status": "exact",
+     "id": "ru:son:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "вода",
+     "status": "exact",
+     "id": "ru:voda:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "зарядка",
+     "status": "exact",
+     "id": "ru:zaryadka:noun",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u09-l01": {
+   "code": "M09-L01",
+   "items": [
+    {
+     "text": "учитель",
+     "status": "exact",
+     "id": "ru:uchitel:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "врач",
+     "status": "exact",
+     "id": "ru:vrach:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "инженер",
+     "status": "exact",
+     "id": "ru:inzhener:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "менеджер",
+     "status": "exact",
+     "id": "ru:menedzher:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "водитель",
+     "status": "exact",
+     "id": "ru:voditel:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "продавец",
+     "status": "exact",
+     "id": "ru:prodavets:noun",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u09-l02": {
+   "code": "M09-L02",
+   "items": [
+    {
+     "text": "офис",
+     "status": "exact",
+     "id": "ru:ofis:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "больница",
+     "status": "exact",
+     "id": "ru:bolnitsa:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "школа",
+     "status": "exact",
+     "id": "ru:shkola:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "фирма",
+     "status": "exact",
+     "id": "ru:firma:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "завод",
+     "status": "exact",
+     "id": "ru:zavod:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "магазин",
+     "status": "exact",
+     "id": "ru:magazin:noun",
+     "level": "A0",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u09-l03": {
+   "code": "M09-L03",
+   "items": [
+    {
+     "text": "время",
+     "status": "exact",
+     "id": "ru:vremya:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "расписание",
+     "status": "exact",
+     "id": "ru:raspisaniye:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "встреча",
+     "status": "exact",
+     "id": "ru:vstrecha:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "письмо",
+     "status": "exact",
+     "id": "ru:pismo:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "проект",
+     "status": "exact",
+     "id": "ru:proyekt:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "звонок",
+     "status": "exact",
+     "id": "ru:zvonok:noun",
+     "level": "A2",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u09-l04": {
+   "code": "M09-L04",
+   "items": [
+    {
+     "text": "школа",
+     "status": "exact",
+     "id": "ru:shkola:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "университет",
+     "status": "exact",
+     "id": "ru:universitet:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "колледж",
+     "status": "exact",
+     "id": "ru:kolledzh:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "урок",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "предмет",
+     "status": "exact",
+     "id": "ru:predmet:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "студент",
+     "status": "exact",
+     "id": "ru:student:noun",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u09-l05": {
+   "code": "M09-L05",
+   "items": [
+    {
+     "text": "учиться",
+     "status": "exact",
+     "id": "ru:uchitsya:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "читать",
+     "status": "exact",
+     "id": "ru:chitat:verb",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "писать",
+     "status": "exact",
+     "id": "ru:pisat:verb",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "домашнее задание",
+     "status": "exact",
+     "id": "ru:domashneye-zadaniye:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "экзамен",
+     "status": "exact",
+     "id": "ru:ekzamen:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "отвечать",
+     "status": "exact",
+     "id": "ru:otvechat:verb",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u09-l06": {
+   "code": "M09-L06",
+   "items": [
+    {
+     "text": "образование",
+     "status": "exact",
+     "id": "ru:obrazovaniye:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "опыт",
+     "status": "exact",
+     "id": "ru:opyt:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "навык",
+     "status": "exact",
+     "id": "ru:navyk:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "работа",
+     "status": "exact",
+     "id": "ru:rabota:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "резюме",
+     "status": "exact",
+     "id": "ru:rezyume:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "профессия",
+     "status": "exact",
+     "id": "ru:professiya:noun",
+     "level": "B1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u10-l01": {
+   "code": "M10-L01",
+   "items": [
+    {
+     "text": "говорить",
+     "status": "exact",
+     "id": "ru:govorit:verb",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "читать",
+     "status": "exact",
+     "id": "ru:chitat:verb",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "писать",
+     "status": "exact",
+     "id": "ru:pisat:verb",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "слушать",
+     "status": "exact",
+     "id": "ru:slushat:verb",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "понимать",
+     "status": "exact",
+     "id": "ru:ponimat:verb",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "язык",
+     "status": "exact",
+     "id": "ru:yazyk:noun",
+     "level": "A0",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u10-l02": {
+   "code": "M10-L02",
+   "items": [
+    {
+     "text": "уровень",
+     "status": "exact",
+     "id": "ru:uroven:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "немного",
+     "status": "exact",
+     "id": "ru:nemnogo:adverb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "хорошо",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "класс",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "группа",
+     "status": "exact",
+     "id": "ru:gruppa:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "прогресс",
+     "status": "exact",
+     "id": "ru:progress:noun",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u10-l03": {
+   "code": "M10-L03",
+   "items": [
+    {
+     "text": "повторить",
+     "status": "exact",
+     "id": "ru:povtorit:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "объяснить",
+     "status": "exact",
+     "id": "ru:obyasnit:verb",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "понимать",
+     "status": "exact",
+     "id": "ru:ponimat:verb",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "спрашивать",
+     "status": "exact",
+     "id": "ru:sprashivat:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "вопрос",
+     "status": "exact",
+     "id": "ru:vopros:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "ответ",
+     "status": "exact",
+     "id": "ru:otvet:noun",
+     "level": "A2",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u10-l04": {
+   "code": "M10-L04",
+   "items": [
+    {
+     "text": "переводить",
+     "status": "exact",
+     "id": "ru:perevodit:verb",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "произносить",
+     "status": "exact",
+     "id": "ru:proiznosit:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "слово",
+     "status": "exact",
+     "id": "ru:slovo:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "значение",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "буква",
+     "status": "exact",
+     "id": "ru:bukva:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "ошибка",
+     "status": "exact",
+     "id": "ru:oshibka:noun",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u10-l05": {
+   "code": "M10-L05",
+   "items": [
+    {
+     "text": "сообщение",
+     "status": "exact",
+     "id": "ru:soobshcheniye:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "письмо",
+     "status": "exact",
+     "id": "ru:pismo:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "телефон",
+     "status": "exact",
+     "id": "ru:telefon:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "звонить",
+     "status": "exact",
+     "id": "ru:zvonit:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "отправлять",
+     "status": "exact",
+     "id": "ru:otpravlyat:verb",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "интернет",
+     "status": "exact",
+     "id": "ru:internet:noun",
+     "level": "A2",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u10-l06": {
+   "code": "M10-L06",
+   "items": [
+    {
+     "text": "язык",
+     "status": "exact",
+     "id": "ru:yazyk:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "общение",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "практика",
+     "status": "exact",
+     "id": "ru:praktika:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "цель",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "профиль",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "ошибка",
+     "status": "exact",
+     "id": "ru:oshibka:noun",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u11-l01": {
+   "code": "M11-L01",
+   "items": [
+    {
+     "text": "автобус",
+     "status": "exact",
+     "id": "ru:avtobus:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "поезд",
+     "status": "exact",
+     "id": "ru:poezd:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "машина",
+     "status": "exact",
+     "id": "ru:mashina:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "велосипед",
+     "status": "exact",
+     "id": "ru:velosiped:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "такси",
+     "status": "exact",
+     "id": "ru:taksi:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "метро",
+     "status": "exact",
+     "id": "ru:metro:noun",
+     "level": "A0",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u11-l02": {
+   "code": "M11-L02",
+   "items": [
+    {
+     "text": "вокзал",
+     "status": "exact",
+     "id": "ru:vokzal:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "аэропорт",
+     "status": "exact",
+     "id": "ru:aeroport:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "остановка",
+     "status": "exact",
+     "id": "ru:ostanovka:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "билет",
+     "status": "exact",
+     "id": "ru:bilet:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "платформа",
+     "status": "exact",
+     "id": "ru:platforma:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "расписание",
+     "status": "exact",
+     "id": "ru:raspisaniye:noun",
+     "level": "A2",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u11-l03": {
+   "code": "M11-L03",
+   "items": [
+    {
+     "text": "улица",
+     "status": "exact",
+     "id": "ru:ulitsa:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "близко",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "далеко",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "город",
+     "status": "exact",
+     "id": "ru:gorod:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "направо",
+     "status": "exact",
+     "id": "ru:napravo:adverb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "налево",
+     "status": "exact",
+     "id": "ru:nalevo:adverb",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u11-l04": {
+   "code": "M11-L04",
+   "items": [
+    {
+     "text": "билет",
+     "status": "exact",
+     "id": "ru:bilet:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "цена",
+     "status": "exact",
+     "id": "ru:tsena:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "время",
+     "status": "exact",
+     "id": "ru:vremya:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "уходить",
+     "status": "exact",
+     "id": "ru:ukhodit:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "приходить",
+     "status": "exact",
+     "id": "ru:prikhodit:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "касса",
+     "status": "exact",
+     "id": "ru:kassa:noun",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u11-l05": {
+   "code": "M11-L05",
+   "items": [
+    {
+     "text": "паспорт",
+     "status": "exact",
+     "id": "ru:pasport:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "багаж",
+     "status": "exact",
+     "id": "ru:bagazh:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "чемодан",
+     "status": "exact",
+     "id": "ru:chemodan:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "отель",
+     "status": "exact",
+     "id": "ru:otel:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "регистрация",
+     "status": "exact",
+     "id": "ru:registratsiya:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "рейс",
+     "status": "exact",
+     "id": "ru:reis:noun",
+     "level": "A2",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u11-l06": {
+   "code": "M11-L06",
+   "items": [
+    {
+     "text": "путешествие",
+     "status": "exact",
+     "id": "ru:puteshestviye:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "вокзал",
+     "status": "exact",
+     "id": "ru:vokzal:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "аэропорт",
+     "status": "exact",
+     "id": "ru:aeroport:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "билет",
+     "status": "exact",
+     "id": "ru:bilet:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "автобус",
+     "status": "exact",
+     "id": "ru:avtobus:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "поездка",
+     "status": "exact",
+     "id": "ru:poezdka:noun",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u12-l01": {
+   "code": "M12-L01",
+   "items": [
+    {
+     "text": "банк",
+     "status": "exact",
+     "id": "ru:bank:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "парк",
+     "status": "exact",
+     "id": "ru:park:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "музей",
+     "status": "exact",
+     "id": "ru:muzei:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "кино",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "ресторан",
+     "status": "exact",
+     "id": "ru:restoran:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "аптека",
+     "status": "exact",
+     "id": "ru:apteka:noun",
+     "level": "A0",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u12-l02": {
+   "code": "M12-L02",
+   "items": [
+    {
+     "text": "здание",
+     "status": "exact",
+     "id": "ru:zdanie:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "улица",
+     "status": "exact",
+     "id": "ru:ulitsa:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "город",
+     "status": "exact",
+     "id": "ru:gorod:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "место",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "больница",
+     "status": "exact",
+     "id": "ru:bolnitsa:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "школа",
+     "status": "exact",
+     "id": "ru:shkola:noun",
+     "level": "A0",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u12-l03": {
+   "code": "M12-L03",
+   "items": [
+    {
+     "text": "улица",
+     "status": "exact",
+     "id": "ru:ulitsa:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "близко",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "далеко",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "здание",
+     "status": "exact",
+     "id": "ru:zdanie:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "место",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "карта",
+     "status": "exact",
+     "id": "ru:karta:noun",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u12-l04": {
+   "code": "M12-L04",
+   "items": [
+    {
+     "text": "город",
+     "status": "exact",
+     "id": "ru:gorod:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "район",
+     "status": "exact",
+     "id": "ru:raion:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "улица",
+     "status": "exact",
+     "id": "ru:ulitsa:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "здание",
+     "status": "exact",
+     "id": "ru:zdanie:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "парк",
+     "status": "exact",
+     "id": "ru:park:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "центр",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u12-l05": {
+   "code": "M12-L05",
+   "items": [
+    {
+     "text": "автобус",
+     "status": "exact",
+     "id": "ru:avtobus:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "метро",
+     "status": "exact",
+     "id": "ru:metro:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "остановка",
+     "status": "exact",
+     "id": "ru:ostanovka:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "станция",
+     "status": "exact",
+     "id": "ru:stantsiya:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "билет",
+     "status": "exact",
+     "id": "ru:bilet:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "пешком",
+     "status": "exact",
+     "id": "ru:peshkom:phrase",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u12-l06": {
+   "code": "M12-L06",
+   "items": [
+    {
+     "text": "город",
+     "status": "exact",
+     "id": "ru:gorod:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "музей",
+     "status": "exact",
+     "id": "ru:muzei:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "парк",
+     "status": "exact",
+     "id": "ru:park:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "улица",
+     "status": "exact",
+     "id": "ru:ulitsa:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "площадь",
+     "status": "exact",
+     "id": "ru:ploshchad:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "экскурсия",
+     "status": "exact",
+     "id": "ru:ekskursiya:noun",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u13-l01": {
+   "code": "M13-L01",
+   "items": [
+    {
+     "text": "погода",
+     "status": "exact",
+     "id": "ru:pogoda:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "солнечно",
+     "status": "exact",
+     "id": "ru:solnechno:adverb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "дождливо",
+     "status": "exact",
+     "id": "ru:dozhdlivo:adverb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "ветрено",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "холодно",
+     "status": "exact",
+     "id": "ru:kholodno:adverb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "тепло",
+     "status": "exact",
+     "id": "ru:teplo:noun",
+     "level": "A2",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u13-l02": {
+   "code": "M13-L02",
+   "items": [
+    {
+     "text": "весна",
+     "status": "exact",
+     "id": "ru:vesna:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "лето",
+     "status": "exact",
+     "id": "ru:leto:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "осень",
+     "status": "exact",
+     "id": "ru:osen:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "зима",
+     "status": "exact",
+     "id": "ru:zima:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "погода",
+     "status": "exact",
+     "id": "ru:pogoda:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "каникулы",
+     "status": "exact",
+     "id": "ru:kanikuly:noun",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u13-l03": {
+   "code": "M13-L03",
+   "items": [
+    {
+     "text": "море",
+     "status": "exact",
+     "id": "ru:more:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "гора",
+     "status": "exact",
+     "id": "ru:gora:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "дерево",
+     "status": "exact",
+     "id": "ru:derevo:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "цветок",
+     "status": "exact",
+     "id": "ru:tsvetok:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "животное",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "река",
+     "status": "exact",
+     "id": "ru:reka:noun",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u13-l04": {
+   "code": "M13-L04",
+   "items": [
+    {
+     "text": "погода",
+     "status": "exact",
+     "id": "ru:pogoda:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "солнце",
+     "status": "exact",
+     "id": "ru:solntse:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "дождь",
+     "status": "exact",
+     "id": "ru:dozhd:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "снег",
+     "status": "exact",
+     "id": "ru:sneg:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "холодно",
+     "status": "exact",
+     "id": "ru:kholodno:adverb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "прогноз",
+     "status": "exact",
+     "id": "ru:prognoz:noun",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u13-l05": {
+   "code": "M13-L05",
+   "items": [
+    {
+     "text": "дерево",
+     "status": "exact",
+     "id": "ru:derevo:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "цветок",
+     "status": "exact",
+     "id": "ru:tsvetok:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "вода",
+     "status": "exact",
+     "id": "ru:voda:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "чистый",
+     "status": "exact",
+     "id": "ru:chistyi:adjective",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "парк",
+     "status": "exact",
+     "id": "ru:park:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "природа",
+     "status": "exact",
+     "id": "ru:priroda:noun",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u13-l06": {
+   "code": "M13-L06",
+   "items": [
+    {
+     "text": "погода",
+     "status": "exact",
+     "id": "ru:pogoda:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "весна",
+     "status": "exact",
+     "id": "ru:vesna:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "лето",
+     "status": "exact",
+     "id": "ru:leto:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "море",
+     "status": "exact",
+     "id": "ru:more:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "гора",
+     "status": "exact",
+     "id": "ru:gora:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "климат",
+     "status": "exact",
+     "id": "ru:klimat:noun",
+     "level": "A2",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u14-l01": {
+   "code": "M14-L01",
+   "items": [
+    {
+     "text": "смотреть",
+     "status": "exact",
+     "id": "ru:smotret:verb",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "слушать",
+     "status": "exact",
+     "id": "ru:slushat:verb",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "читать",
+     "status": "exact",
+     "id": "ru:chitat:verb",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "музыка",
+     "status": "exact",
+     "id": "ru:muzyka:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "фильм",
+     "status": "exact",
+     "id": "ru:film:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "книга",
+     "status": "exact",
+     "id": "ru:kniga:noun",
+     "level": "A0",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u14-l02": {
+   "code": "M14-L02",
+   "items": [
+    {
+     "text": "спорт",
+     "status": "exact",
+     "id": "ru:sport:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "играть",
+     "status": "exact",
+     "id": "ru:igrat:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "футбол",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "теннис",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "плавать",
+     "status": "exact",
+     "id": "ru:plavat:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "команда",
+     "status": "exact",
+     "id": "ru:komanda:noun",
+     "level": "A2",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u14-l03": {
+   "code": "M14-L03",
+   "items": [
+    {
+     "text": "кино",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "фильм",
+     "status": "exact",
+     "id": "ru:film:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "музыка",
+     "status": "exact",
+     "id": "ru:muzyka:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "книга",
+     "status": "exact",
+     "id": "ru:kniga:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "игра",
+     "status": "exact",
+     "id": "ru:igra:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "концерт",
+     "status": "exact",
+     "id": "ru:kontsert:noun",
+     "level": "A2",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u14-l04": {
+   "code": "M14-L04",
+   "items": [
+    {
+     "text": "выходные",
+     "status": "exact",
+     "id": "ru:vykhodnye:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "хобби",
+     "status": "exact",
+     "id": "ru:khobbi:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "спорт",
+     "status": "exact",
+     "id": "ru:sport:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "игра",
+     "status": "exact",
+     "id": "ru:igra:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "друг",
+     "status": "exact",
+     "id": "ru:drug:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "гулять",
+     "status": "exact",
+     "id": "ru:gulyat:verb",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u14-l05": {
+   "code": "M14-L05",
+   "items": [
+    {
+     "text": "хобби",
+     "status": "exact",
+     "id": "ru:khobbi:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "спорт",
+     "status": "exact",
+     "id": "ru:sport:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "игра",
+     "status": "exact",
+     "id": "ru:igra:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "музыка",
+     "status": "exact",
+     "id": "ru:muzyka:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "читать",
+     "status": "exact",
+     "id": "ru:chitat:verb",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "интерес",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u14-l06": {
+   "code": "M14-L06",
+   "items": [
+    {
+     "text": "хобби",
+     "status": "exact",
+     "id": "ru:khobbi:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "спорт",
+     "status": "exact",
+     "id": "ru:sport:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "музыка",
+     "status": "exact",
+     "id": "ru:muzyka:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "игра",
+     "status": "exact",
+     "id": "ru:igra:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "выходные",
+     "status": "exact",
+     "id": "ru:vykhodnye:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "увлечение",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u15-l01": {
+   "code": "M15-L01",
+   "items": [
+    {
+     "text": "телефон",
+     "status": "exact",
+     "id": "ru:telefon:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "компьютер",
+     "status": "exact",
+     "id": "ru:kompyuter:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "ноутбук",
+     "status": "exact",
+     "id": "ru:noutbuk:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "планшет",
+     "status": "exact",
+     "id": "ru:planshet:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "камера",
+     "status": "exact",
+     "id": "ru:kamera:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "экран",
+     "status": "exact",
+     "id": "ru:ekran:noun",
+     "level": "A2",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u15-l02": {
+   "code": "M15-L02",
+   "items": [
+    {
+     "text": "открыть",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "закрыть",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "отправить",
+     "status": "exact",
+     "id": "ru:otpravit:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "звонить",
+     "status": "exact",
+     "id": "ru:zvonit:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "писать",
+     "status": "exact",
+     "id": "ru:pisat:verb",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "нажать",
+     "status": "exact",
+     "id": "ru:nazhat:verb",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u15-l03": {
+   "code": "M15-L03",
+   "items": [
+    {
+     "text": "интернет",
+     "status": "exact",
+     "id": "ru:internet:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "онлайн",
+     "status": "exact",
+     "id": "ru:onlayn:adjective",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "сайт",
+     "status": "exact",
+     "id": "ru:sait:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "почта",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "поиск",
+     "status": "exact",
+     "id": "ru:poisk:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "пароль",
+     "status": "exact",
+     "id": "ru:parol:noun",
+     "level": "A2",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u15-l04": {
+   "code": "M15-L04",
+   "items": [
+    {
+     "text": "сообщение",
+     "status": "exact",
+     "id": "ru:soobshcheniye:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "фото",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "видео",
+     "status": "exact",
+     "id": "ru:video:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "отправить",
+     "status": "exact",
+     "id": "ru:otpravit:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "получить",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "лайк",
+     "status": "exact",
+     "id": "ru:layk:noun",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u15-l05": {
+   "code": "M15-L05",
+   "items": [
+    {
+     "text": "телефон",
+     "status": "exact",
+     "id": "ru:telefon:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "компьютер",
+     "status": "exact",
+     "id": "ru:kompyuter:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "проблема",
+     "status": "exact",
+     "id": "ru:problema:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "пароль",
+     "status": "exact",
+     "id": "ru:parol:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "вирус",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "закрыть",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u15-l06": {
+   "code": "M15-L06",
+   "items": [
+    {
+     "text": "телефон",
+     "status": "exact",
+     "id": "ru:telefon:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "компьютер",
+     "status": "exact",
+     "id": "ru:kompyuter:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "интернет",
+     "status": "exact",
+     "id": "ru:internet:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "онлайн",
+     "status": "exact",
+     "id": "ru:onlayn:adjective",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "сообщение",
+     "status": "exact",
+     "id": "ru:soobshcheniye:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "приложение",
+     "status": "exact",
+     "id": "ru:prilozheniye:noun",
+     "level": "A2",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u16-l01": {
+   "code": "M16-L01",
+   "items": [
+    {
+     "text": "день рождения",
+     "status": "exact",
+     "id": "ru:den-rozhdeniya:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "праздник",
+     "status": "exact",
+     "id": "ru:prazdnik:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "подарок",
+     "status": "exact",
+     "id": "ru:podarok:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "торт",
+     "status": "exact",
+     "id": "ru:tort:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "открытка",
+     "status": "exact",
+     "id": "ru:otkrytka:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "гость",
+     "status": "exact",
+     "id": "ru:gost:noun",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u16-l02": {
+   "code": "M16-L02",
+   "items": [
+    {
+     "text": "приглашение",
+     "status": "exact",
+     "id": "ru:priglasheniye:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "принять",
+     "status": "exact",
+     "id": "ru:prinyat:verb",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "отказаться",
+     "status": "exact",
+     "id": "ru:otkazatsya:verb",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "принести",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "еда",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "гости",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u16-l03": {
+   "code": "M16-L03",
+   "items": [
+    {
+     "text": "праздник",
+     "status": "exact",
+     "id": "ru:prazdnik:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "фестиваль",
+     "status": "exact",
+     "id": "ru:festival:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "традиция",
+     "status": "exact",
+     "id": "ru:traditsiya:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "семья",
+     "status": "exact",
+     "id": "ru:semya:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "еда",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "новый год",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u16-l04": {
+   "code": "M16-L04",
+   "items": [
+    {
+     "text": "музей",
+     "status": "exact",
+     "id": "ru:muzei:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "кино",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "театр",
+     "status": "exact",
+     "id": "ru:teatr:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "концерт",
+     "status": "exact",
+     "id": "ru:kontsert:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "билет",
+     "status": "exact",
+     "id": "ru:bilet:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "выставка",
+     "status": "exact",
+     "id": "ru:vystavka:noun",
+     "level": "A2",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u16-l05": {
+   "code": "M16-L05",
+   "items": [
+    {
+     "text": "встречать",
+     "status": "exact",
+     "id": "ru:vstrechat:verb",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "друг",
+     "status": "exact",
+     "id": "ru:drug:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "выходные",
+     "status": "exact",
+     "id": "ru:vykhodnye:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "ресторан",
+     "status": "exact",
+     "id": "ru:restoran:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "парк",
+     "status": "exact",
+     "id": "ru:park:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "гулять",
+     "status": "exact",
+     "id": "ru:gulyat:verb",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u16-l06": {
+   "code": "M16-L06",
+   "items": [
+    {
+     "text": "праздник",
+     "status": "exact",
+     "id": "ru:prazdnik:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "событие",
+     "status": "exact",
+     "id": "ru:sobytiye:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "отмечать",
+     "status": "exact",
+     "id": "ru:otmechat:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "музыка",
+     "status": "exact",
+     "id": "ru:muzyka:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "еда",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "поздравлять",
+     "status": "exact",
+     "id": "ru:pozdravlyat:verb",
+     "level": "A2",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u17-l01": {
+   "code": "M17-L01",
+   "items": [
+    {
+     "text": "вчера",
+     "status": "exact",
+     "id": "ru:vchera:adverb",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "прошлый",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "неделя",
+     "status": "exact",
+     "id": "ru:nedelya:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "работа",
+     "status": "exact",
+     "id": "ru:rabota:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "посещать",
+     "status": "exact",
+     "id": "ru:poseshchat:verb",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "был",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u17-l02": {
+   "code": "M17-L02",
+   "items": [
+    {
+     "text": "выходные",
+     "status": "exact",
+     "id": "ru:vykhodnye:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "друг",
+     "status": "exact",
+     "id": "ru:drug:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "идти",
+     "status": "exact",
+     "id": "ru:idti:verb",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "видеть",
+     "status": "exact",
+     "id": "ru:videt:verb",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "покупать",
+     "status": "exact",
+     "id": "ru:pokupat:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "гулять",
+     "status": "exact",
+     "id": "ru:gulyat:verb",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u17-l03": {
+   "code": "M17-L03",
+   "items": [
+    {
+     "text": "детство",
+     "status": "exact",
+     "id": "ru:detstvo:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "школа",
+     "status": "exact",
+     "id": "ru:shkola:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "воспоминание",
+     "status": "exact",
+     "id": "ru:vospominaniye:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "жить",
+     "status": "exact",
+     "id": "ru:zhit:verb",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "любить",
+     "status": "exact",
+     "id": "ru:lyubit:verb",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "играть",
+     "status": "exact",
+     "id": "ru:igrat:verb",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u17-l04": {
+   "code": "M17-L04",
+   "items": [
+    {
+     "text": "путешествие",
+     "status": "exact",
+     "id": "ru:puteshestviye:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "отпуск",
+     "status": "exact",
+     "id": "ru:otpusk:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "отель",
+     "status": "exact",
+     "id": "ru:otel:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "пляж",
+     "status": "exact",
+     "id": "ru:plyazh:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "город",
+     "status": "exact",
+     "id": "ru:gorod:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "поездка",
+     "status": "exact",
+     "id": "ru:poezdka:noun",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u17-l05": {
+   "code": "M17-L05",
+   "items": [
+    {
+     "text": "родиться",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "переехать",
+     "status": "exact",
+     "id": "ru:pereyekhat:verb",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "начать",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "закончить",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "учиться",
+     "status": "exact",
+     "id": "ru:uchitsya:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "жениться",
+     "status": "exact",
+     "id": "ru:zhenitsya:verb",
+     "level": "A2",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u17-l06": {
+   "code": "M17-L06",
+   "items": [
+    {
+     "text": "прошлое",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "опыт",
+     "status": "exact",
+     "id": "ru:opyt:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "воспоминание",
+     "status": "exact",
+     "id": "ru:vospominaniye:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "поездка",
+     "status": "exact",
+     "id": "ru:poezdka:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "событие",
+     "status": "exact",
+     "id": "ru:sobytiye:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "раньше",
+     "status": "exact",
+     "id": "ru:ranshe:adverb",
+     "level": "A2",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u18-l01": {
+   "code": "M18-L01",
+   "items": [
+    {
+     "text": "завтра",
+     "status": "exact",
+     "id": "ru:zavtra:adverb",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "следующий",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "неделя",
+     "status": "exact",
+     "id": "ru:nedelya:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "план",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "посещать",
+     "status": "exact",
+     "id": "ru:poseshchat:verb",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "скоро",
+     "status": "exact",
+     "id": "ru:skoro:adverb",
+     "level": "A2",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u18-l02": {
+   "code": "M18-L02",
+   "items": [
+    {
+     "text": "мечта",
+     "status": "exact",
+     "id": "ru:mechta:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "цель",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "надеяться",
+     "status": "exact",
+     "id": "ru:nadeyatsya:verb",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "хотеть",
+     "status": "exact",
+     "id": "ru:khotet:verb",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "учиться",
+     "status": "exact",
+     "id": "ru:uchitsya:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "верить",
+     "status": "exact",
+     "id": "ru:verit:verb",
+     "level": "A2",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u18-l03": {
+   "code": "M18-L03",
+   "items": [
+    {
+     "text": "карьера",
+     "status": "exact",
+     "id": "ru:karyera:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "работа",
+     "status": "exact",
+     "id": "ru:rabota:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "учиться",
+     "status": "exact",
+     "id": "ru:uchitsya:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "курс",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "работать",
+     "status": "exact",
+     "id": "ru:rabotat:verb",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "профессия",
+     "status": "exact",
+     "id": "ru:professiya:noun",
+     "level": "B1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u18-l04": {
+   "code": "M18-L04",
+   "items": [
+    {
+     "text": "путешествие",
+     "status": "exact",
+     "id": "ru:puteshestviye:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "отпуск",
+     "status": "exact",
+     "id": "ru:otpusk:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "страна",
+     "status": "exact",
+     "id": "ru:strana:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "город",
+     "status": "exact",
+     "id": "ru:gorod:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "посещать",
+     "status": "exact",
+     "id": "ru:poseshchat:verb",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "море",
+     "status": "exact",
+     "id": "ru:more:noun",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u18-l05": {
+   "code": "M18-L05",
+   "items": [
+    {
+     "text": "будущее",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "думать",
+     "status": "exact",
+     "id": "ru:dumat:verb",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "мир",
+     "status": "exact",
+     "id": "ru:mir-country:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "город",
+     "status": "exact",
+     "id": "ru:gorod:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "технология",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "измениться",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u18-l06": {
+   "code": "M18-L06",
+   "items": [
+    {
+     "text": "будущее",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "план",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "цель",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "мечта",
+     "status": "exact",
+     "id": "ru:mechta:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "гулять",
+     "status": "exact",
+     "id": "ru:gulyat:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "надежда",
+     "status": "exact",
+     "id": "ru:nadezhda:noun",
+     "level": "A2",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u19-l01": {
+   "code": "M19-L01",
+   "items": [
+    {
+     "text": "большой",
+     "status": "exact",
+     "id": "ru:bolshoi:adjective",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "маленький",
+     "status": "exact",
+     "id": "ru:malenkyi:adjective",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "быстрый",
+     "status": "exact",
+     "id": "ru:bystryi:adjective",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "медленный",
+     "status": "exact",
+     "id": "ru:medlennyi:adjective",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "дешёвый",
+     "status": "exact",
+     "id": "ru:deshyovyi:adjective",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "дорогой",
+     "status": "exact",
+     "id": "ru:dorogoi:adjective",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u19-l02": {
+   "code": "M19-L02",
+   "items": [
+    {
+     "text": "город",
+     "status": "exact",
+     "id": "ru:gorod:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "деревня",
+     "status": "exact",
+     "id": "ru:derevnya:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "тихий",
+     "status": "exact",
+     "id": "ru:tikhyi:adjective",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "шумный",
+     "status": "exact",
+     "id": "ru:shumnyi:adjective",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "современный",
+     "status": "exact",
+     "id": "ru:sovremennyi:adjective",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "старый",
+     "status": "exact",
+     "id": "ru:staryi:adjective",
+     "level": "A0",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u19-l03": {
+   "code": "M19-L03",
+   "items": [
+    {
+     "text": "образ жизни",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "распорядок",
+     "status": "exact",
+     "id": "ru:rasporyadok:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "занятый",
+     "status": "exact",
+     "id": "ru:zanyatyi:adjective",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "спокойный",
+     "status": "exact",
+     "id": "ru:spokoinyi:adjective",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "здоровый",
+     "status": "exact",
+     "id": "ru:zdorovyi:adjective",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "привычка",
+     "status": "exact",
+     "id": "ru:privychka:noun",
+     "level": "A2",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u19-l04": {
+   "code": "M19-L04",
+   "items": [
+    {
+     "text": "предпочитать",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "нравиться",
+     "status": "exact",
+     "id": "ru:nravitsya:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "лучше",
+     "status": "exact",
+     "id": "ru:luchshe:adverb",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "любимый",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "выбор",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "вкус",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u19-l05": {
+   "code": "M19-L05",
+   "items": [
+    {
+     "text": "выбирать",
+     "status": "exact",
+     "id": "ru:vybirat:verb",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "советовать",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "лучший",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "причина",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "плюс",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "минус",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u19-l06": {
+   "code": "M19-L06",
+   "items": [
+    {
+     "text": "сравнение",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "мнение",
+     "status": "exact",
+     "id": "ru:mneniye:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "предпочтение",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "лучше",
+     "status": "exact",
+     "id": "ru:luchshe:adverb",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "хуже",
+     "status": "exact",
+     "id": "ru:khuzhe:adverb",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "такой же",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u20-l01": {
+   "code": "M20-L01",
+   "items": [
+    {
+     "text": "думать",
+     "status": "exact",
+     "id": "ru:dumat:verb",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "считать",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "мнение",
+     "status": "exact",
+     "id": "ru:mneniye:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "хороший",
+     "status": "exact",
+     "id": "ru:horoshyi:adjective",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "плохой",
+     "status": "exact",
+     "id": "ru:plokhoi:adjective",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "правда",
+     "status": "exact",
+     "id": "ru:pravda:noun",
+     "level": "A2",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u20-l02": {
+   "code": "M20-L02",
+   "items": [
+    {
+     "text": "соглашаться",
+     "status": "exact",
+     "id": "ru:soglashatsya:verb",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "не соглашаться",
+     "status": "exact",
+     "id": "ru:ne-soglashatsya:verb",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "прав",
+     "status": "exact",
+     "id": "ru:prav:adjective",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "неправ",
+     "status": "exact",
+     "id": "ru:neprav:adjective",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "верно",
+     "status": "exact",
+     "id": "ru:verno:adverb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "конечно",
+     "status": "exact",
+     "id": "ru:konechno:phrase",
+     "level": "A2",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u20-l03": {
+   "code": "M20-L03",
+   "items": [
+    {
+     "text": "проблема",
+     "status": "exact",
+     "id": "ru:problema:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "сломанный",
+     "status": "exact",
+     "id": "ru:slomannyy:adjective",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "потерять",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "поздно",
+     "status": "exact",
+     "id": "ru:pozdno:adverb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "неправильно",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "помочь",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u20-l04": {
+   "code": "M20-L04",
+   "items": [
+    {
+     "text": "совет",
+     "status": "exact",
+     "id": "ru:sovet:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "советовать",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "попробовать",
+     "status": "exact",
+     "id": "ru:poprobovat:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "решение",
+     "status": "exact",
+     "id": "ru:resheniye:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "менять",
+     "status": "exact",
+     "id": "ru:menyat:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "нужно",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u20-l05": {
+   "code": "M20-L05",
+   "items": [
+    {
+     "text": "можно",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "пожалуйста",
+     "status": "exact",
+     "id": "ru:pozhaluista:phrase",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "вежливый",
+     "status": "exact",
+     "id": "ru:vezhlivyi:adjective",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "брать",
+     "status": "exact",
+     "id": "ru:brat:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "одолжить",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "разрешить",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u20-l06": {
+   "code": "M20-L06",
+   "items": [
+    {
+     "text": "опрос",
+     "status": "exact",
+     "id": "ru:opros:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "мнение",
+     "status": "exact",
+     "id": "ru:mneniye:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "проблема",
+     "status": "exact",
+     "id": "ru:problema:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "решение",
+     "status": "exact",
+     "id": "ru:resheniye:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "согласие",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "ответ",
+     "status": "exact",
+     "id": "ru:otvet:noun",
+     "level": "A2",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u21-l01": {
+   "code": "M21-L01",
+   "items": [
+    {
+     "text": "аэропорт",
+     "status": "exact",
+     "id": "ru:aeroport:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "рейс",
+     "status": "exact",
+     "id": "ru:reis:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "выход",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "паспорт",
+     "status": "exact",
+     "id": "ru:pasport:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "билет",
+     "status": "exact",
+     "id": "ru:bilet:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "багаж",
+     "status": "exact",
+     "id": "ru:bagazh:noun",
+     "level": "A2",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u21-l02": {
+   "code": "M21-L02",
+   "items": [
+    {
+     "text": "отель",
+     "status": "exact",
+     "id": "ru:otel:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "номер",
+     "status": "exact",
+     "id": "ru:nomer:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "ключ",
+     "status": "exact",
+     "id": "ru:klyuch:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "бронь",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "завтрак",
+     "status": "exact",
+     "id": "ru:zavtrak:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "гостиница",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u21-l03": {
+   "code": "M21-L03",
+   "items": [
+    {
+     "text": "врач",
+     "status": "exact",
+     "id": "ru:vrach:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "больница",
+     "status": "exact",
+     "id": "ru:bolnitsa:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "скорая помощь",
+     "status": "exact",
+     "id": "ru:skoraya-pomoshch:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "лекарство",
+     "status": "exact",
+     "id": "ru:lekarstvo:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "боль",
+     "status": "exact",
+     "id": "ru:bol:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "аптека",
+     "status": "exact",
+     "id": "ru:apteka:noun",
+     "level": "A0",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u21-l04": {
+   "code": "M21-L04",
+   "items": [
+    {
+     "text": "потерять",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "украсть",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "кошелёк",
+     "status": "exact",
+     "id": "ru:koshelyok:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "телефон",
+     "status": "exact",
+     "id": "ru:telefon:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "сумка",
+     "status": "exact",
+     "id": "ru:sumka:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "полиция",
+     "status": "exact",
+     "id": "ru:politsiya:noun",
+     "level": "A2",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u21-l05": {
+   "code": "M21-L05",
+   "items": [
+    {
+     "text": "повторить",
+     "status": "exact",
+     "id": "ru:povtorit:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "медленно",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "понимать",
+     "status": "exact",
+     "id": "ru:ponimat:verb",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "значить",
+     "status": "exact",
+     "id": "ru:znachit:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "говорить",
+     "status": "exact",
+     "id": "ru:govorit:verb",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "помощь",
+     "status": "exact",
+     "id": "ru:pomoshch:noun",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u21-l06": {
+   "code": "M21-L06",
+   "items": [
+    {
+     "text": "путешествие",
+     "status": "exact",
+     "id": "ru:puteshestviye:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "ситуация",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "помощь",
+     "status": "exact",
+     "id": "ru:pomoshch:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "направление",
+     "status": "exact",
+     "id": "ru:napravleniye:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "скорая помощь",
+     "status": "exact",
+     "id": "ru:skoraya-pomoshch:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "проблема",
+     "status": "exact",
+     "id": "ru:problema:noun",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u22-l01": {
+   "code": "M22-L01",
+   "items": [
+    {
+     "text": "профиль",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "имя",
+     "status": "exact",
+     "id": "ru:imya:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "профессия",
+     "status": "exact",
+     "id": "ru:professiya:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "язык",
+     "status": "exact",
+     "id": "ru:yazyk:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "национальность",
+     "status": "exact",
+     "id": "ru:natsionalnost:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "возраст",
+     "status": "exact",
+     "id": "ru:vozrast:noun",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u22-l02": {
+   "code": "M22-L02",
+   "items": [
+    {
+     "text": "распорядок",
+     "status": "exact",
+     "id": "ru:rasporyadok:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "утро",
+     "status": "exact",
+     "id": "ru:utro:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "вечер",
+     "status": "exact",
+     "id": "ru:vecher:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "расписание",
+     "status": "exact",
+     "id": "ru:raspisaniye:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "день",
+     "status": "exact",
+     "id": "ru:den:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "привычка",
+     "status": "exact",
+     "id": "ru:privychka:noun",
+     "level": "A2",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u22-l03": {
+   "code": "M22-L03",
+   "items": [
+    {
+     "text": "дом",
+     "status": "exact",
+     "id": "ru:dom:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "район",
+     "status": "exact",
+     "id": "ru:raion:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "магазин",
+     "status": "exact",
+     "id": "ru:magazin:noun",
+     "level": "A0",
+     "alternatives": []
+    },
+    {
+     "text": "парк",
+     "status": "exact",
+     "id": "ru:park:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "транспорт",
+     "status": "exact",
+     "id": "ru:transport:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "сосед",
+     "status": "exact",
+     "id": "ru:sosed:noun",
+     "level": "B1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u22-l04": {
+   "code": "M22-L04",
+   "items": [
+    {
+     "text": "план",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "прошлое",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "будущее",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "этап",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "воспоминание",
+     "status": "exact",
+     "id": "ru:vospominaniye:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "мечта",
+     "status": "exact",
+     "id": "ru:mechta:noun",
+     "level": "B1",
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u22-l05": {
+   "code": "M22-L05",
+   "items": [
+    {
+     "text": "мнение",
+     "status": "exact",
+     "id": "ru:mneniye:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "предпочтение",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "культура",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "выбор",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "любимый",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "взгляд",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "ru/general/A1/u22-l06": {
+   "code": "M22-L06",
+   "items": [
+    {
+     "text": "курс",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "представлять",
+     "status": "exact",
+     "id": "ru:predstavlyat:verb",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "прогресс",
+     "status": "exact",
+     "id": "ru:progress:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "навык",
+     "status": "exact",
+     "id": "ru:navyk:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "итог",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "самооценка",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  }
+ }
+}
