@@ -1001,6 +1001,21 @@ which is the "functional CEFR" argument, now with a list behind it.
 A proposal is a question to the editor, not a verdict: `accent` at A1 is the regional accent and the B2 entry is the
 metalinguistic one, and only a reader can say whether to move the entry, split it, or leave it.
 
+**Applied.** 107 of the 111 rows were accepted in COSYdata (`scripts/relevel-entries.cjs` +
+`scripts/data/relevel-plan.json`, which carries a reason per row) and the four refused ones are recorded with their
+reasons in `scripts/data/level-refile-exceptions.json`, so the report reads **0 proposed, 4 refused** and the drift
+audit's `above` share fell with it: en 10 % -> 9 %, fr 23 % -> 17 %, ru 16 % -> 12 %, it 15 % -> 13 %, el 4 % -> 3 %.
+The four refusals are the sense class the floor cannot catch - `project:verb` (psychology) against the A1 school
+project, `key-important`, `table-list`, `life` (life expectancy) - because the other sense is filed *above* the target
+as well, so no lower entry exists to answer the lesson.
+
+The move exposed four rules worth keeping: a noun moved down to A0-B1 must carry `plural_form` (the schema caught
+three), a `plural_form` equal to the singular is a defect (two), a level lives in the field *and* the folder so both
+must be written by one script, and a move can reveal a wrong part of speech (`en:disappear:adjective` defined as a
+verb, renamed to `en:disappear:verb` with an alias). The manual's generated pages are a projection of the dictionary,
+so they were regenerated: 118 files, and `manuals/it/vocabulary/c1/travel.html` disappeared because its only entry
+moved.
+
 ## Monolingual decks
 
 `scripts/content/monolingual_ru_decks.py` removed the English from 54 Russian A1 practice items: the prompt was

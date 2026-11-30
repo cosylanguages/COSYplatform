@@ -3,17 +3,18 @@
  "lang": "it",
  "level": "B1",
  "source": {
-  "cosydata_entries": 3682,
+  "cosydata_entries": 3926,
   "curriculum": "curriculums/it/general/B1.json"
  },
  "summary": {
   "items": 520,
-  "exact": 130,
+  "exact": 333,
   "normalized": 3,
+  "form": 18,
   "related": 0,
-  "missing": 387,
-  "resolved_pct": 26,
-  "different_level": 78
+  "missing": 166,
+  "resolved_pct": 68,
+  "different_level": 110
  },
  "lessons": {
   "it/general/B1/u01-l01": {
@@ -21,37 +22,37 @@
    "items": [
     {
      "text": "racconto",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:racconto:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "sfondo",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:sfondo:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "episodio",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:episodio:noun",
+     "level": "A2",
      "alternatives": []
     },
     {
      "text": "improvviso",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:improvviso:adjective",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "intanto",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:intanto:adverb",
+     "level": "A2",
      "alternatives": []
     },
     {
@@ -63,16 +64,16 @@
     },
     {
      "text": "svolta",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:svolta:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "ricordo",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:ricordo:noun",
+     "level": "A2",
      "alternatives": []
     }
    ]
@@ -110,9 +111,9 @@
     },
     {
      "text": "dopo che",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:dopo-che:phrase",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -124,16 +125,16 @@
     },
     {
      "text": "antefatto",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:antefatto:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "conclusione",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:conclusione:noun",
+     "level": "B1",
      "alternatives": []
     }
    ]
@@ -171,9 +172,9 @@
     },
     {
      "text": "dunque",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:dunque:conjunction",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -185,9 +186,9 @@
     },
     {
      "text": "pertanto",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:pertanto:conjunction",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -205,8 +206,8 @@
     {
      "text": "mentre",
      "status": "exact",
-     "id": "it:mentre:conjunction",
-     "level": "B2",
+     "id": "it:mentre:phrase",
+     "level": "A2",
      "alternatives": []
     },
     {
@@ -272,44 +273,44 @@
     },
     {
      "text": "quanto a",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:quanto-a:phrase",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "proprio",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:proprio:adverb",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "soprattutto",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:soprattutto:adverb",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "rilievo",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:rilievo:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "enfasi",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:enfasi:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "tema",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:tema:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -361,23 +362,23 @@
     },
     {
      "text": "speranza",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:speranza:noun",
+     "level": "A2",
      "alternatives": []
     },
     {
      "text": "dubbio",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:dubbio:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "possibilità",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:possibilita:noun",
+     "level": "A2",
      "alternatives": []
     }
    ]
@@ -387,16 +388,16 @@
    "items": [
     {
      "text": "penso che",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:penso-che:phrase",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "credo che",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:credo-che:phrase",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -448,9 +449,9 @@
    "items": [
     {
      "text": "benché",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:benche:conjunction",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -462,16 +463,16 @@
     },
     {
      "text": "affinché",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:affinche:conjunction",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "purché",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:purche:conjunction",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -497,9 +498,9 @@
     },
     {
      "text": "nonostante",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:nonostante:conjunction",
+     "level": "B1",
      "alternatives": []
     }
    ]
@@ -537,16 +538,16 @@
     },
     {
      "text": "chiunque",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:chiunque:pronoun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "qualunque",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:qualunque:determiner",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -659,9 +660,9 @@
     },
     {
      "text": "prima di",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:prima-di:phrase",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -673,9 +674,9 @@
     },
     {
      "text": "finora",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:finora:adverb",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -692,58 +693,58 @@
    "items": [
     {
      "text": "fossi",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "form",
+     "id": "it:essere:verb",
+     "level": "A0",
      "alternatives": []
     },
     {
      "text": "avessi",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "form",
+     "id": "it:avere:verb",
+     "level": "A0",
      "alternatives": []
     },
     {
      "text": "potessi",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "form",
+     "id": "it:potere:verb",
+     "level": "A0",
      "alternatives": []
     },
     {
      "text": "volessi",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "form",
+     "id": "it:volere:verb",
+     "level": "A0",
      "alternatives": []
     },
     {
      "text": "come se",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:come-se:phrase",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "magari",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:magari:adverb",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "desiderio",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:desiderio:noun",
+     "level": "A2",
      "alternatives": []
     },
     {
      "text": "ipotesi",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:ipotesi:noun",
+     "level": "A2",
      "alternatives": []
     }
    ]
@@ -774,16 +775,16 @@
     },
     {
      "text": "rimpianto",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:rimpianto:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "scelta",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:scelta:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -814,9 +815,9 @@
    "items": [
     {
      "text": "penso che",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:penso-che:phrase",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -828,9 +829,9 @@
     },
     {
      "text": "credo che",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:credo-che:phrase",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -856,16 +857,16 @@
     },
     {
      "text": "contemporaneo",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:contemporaneo:adjective",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "anteriore",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:anteriore:adjective",
+     "level": "B1",
      "alternatives": []
     }
    ]
@@ -896,9 +897,9 @@
     },
     {
      "text": "penso che",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:penso-che:phrase",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -911,22 +912,22 @@
     {
      "text": "secondo me",
      "status": "exact",
-     "id": "it:secondo-me:phrase",
+     "id": "it:secondo-me:adverb",
      "level": "B1",
      "alternatives": []
     },
     {
      "text": "evidentemente",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:evidentemente:adverb",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "probabilmente",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:probabilmente:adverb",
+     "level": "A2",
      "alternatives": []
     }
    ]
@@ -971,9 +972,9 @@
     },
     {
      "text": "possibilità",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:possibilita:noun",
+     "level": "A2",
      "alternatives": []
     },
     {
@@ -1025,16 +1026,16 @@
     },
     {
      "text": "rimpianto",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:rimpianto:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "occasione",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:occasione:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -1079,9 +1080,9 @@
     },
     {
      "text": "allora",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:allora:adverb",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -1100,16 +1101,16 @@
     },
     {
      "text": "sarei",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "form",
+     "id": "it:essere:verb",
+     "level": "A0",
      "alternatives": []
     },
     {
      "text": "avrei",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "form",
+     "id": "it:avere:verb",
+     "level": "A0",
      "alternatives": []
     }
    ]
@@ -1133,44 +1134,44 @@
     },
     {
      "text": "secondo le fonti",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:secondo-le-fonti:phrase",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "sarebbe",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "form",
+     "id": "it:essere:verb",
+     "level": "A0",
      "alternatives": []
     },
     {
      "text": "avrebbero",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "form",
+     "id": "it:avere:verb",
+     "level": "A0",
      "alternatives": []
     },
     {
      "text": "indiscrezione",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:indiscrezione:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "conferma",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:conferma:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "smentita",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:smentita:noun",
+     "level": "B1",
      "alternatives": []
     }
    ]
@@ -1208,23 +1209,23 @@
     },
     {
      "text": "appena",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:appena:adverb",
+     "level": "A2",
      "alternatives": []
     },
     {
      "text": "ormai",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:ormai:adverb",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "probabilmente",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:probabilmente:adverb",
+     "level": "A2",
      "alternatives": []
     },
     {
@@ -1330,9 +1331,9 @@
     },
     {
      "text": "allora",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:allora:adverb",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -1351,9 +1352,9 @@
     },
     {
      "text": "sarebbe",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "form",
+     "id": "it:essere:verb",
+     "level": "A0",
      "alternatives": []
     }
    ]
@@ -1729,9 +1730,9 @@
    "items": [
     {
      "text": "cercare di",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:cercare-di:phrase",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -1743,16 +1744,16 @@
     },
     {
      "text": "contare su",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:contare-su:phrase",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "dipendere da",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:dipendere-da:phrase",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -1893,16 +1894,16 @@
     },
     {
      "text": "qualunque",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:qualunque:determiner",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "chiunque",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:chiunque:pronoun",
+     "level": "B1",
      "alternatives": []
     }
    ]
@@ -1919,16 +1920,16 @@
     },
     {
      "text": "facilmente",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:facilmente:adverb",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "volentieri",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:volentieri:adverb",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -1954,16 +1955,16 @@
     },
     {
      "text": "addirittura",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:addirittura:adverb",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "pressappoco",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:pressappoco:adverb",
+     "level": "B1",
      "alternatives": []
     }
    ]
@@ -1987,44 +1988,44 @@
     },
     {
      "text": "maggiore",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:maggiore:adjective",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "minore",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:minore:adjective",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "ottimo",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:ottimo:adjective",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "pessimo",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:pessimo:adjective",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "massimo",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:massimo:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "minimo",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:minimo:noun",
+     "level": "B1",
      "alternatives": []
     }
    ]
@@ -2041,37 +2042,37 @@
     },
     {
      "text": "librone",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:librone:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "gattino",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:gattino:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "giornataccia",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:giornataccia:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "tesoruccio",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:tesoruccio:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "portone",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:portone:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -2083,9 +2084,9 @@
     },
     {
      "text": "attimino",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:attimino:noun",
+     "level": "B1",
      "alternatives": []
     }
    ]
@@ -2095,16 +2096,16 @@
    "items": [
     {
      "text": "piuttosto",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:piuttosto:adverb",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "alquanto",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:alquanto:adverb",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -2116,9 +2117,9 @@
     },
     {
      "text": "assolutamente",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:assolutamente:adverb",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -2137,16 +2138,16 @@
     },
     {
      "text": "moderatamente",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:moderatamente:adverb",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "notevole",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:notevole:adjective",
+     "level": "B1",
      "alternatives": []
     }
    ]
@@ -2156,16 +2157,16 @@
    "items": [
     {
      "text": "annuncio",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:annuncio:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "requisito",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:requisito:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -2198,9 +2199,9 @@
     },
     {
      "text": "candidatura",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:candidatura:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -2224,9 +2225,9 @@
     },
     {
      "text": "in riferimento a",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:in-riferimento-a:phrase",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -2238,23 +2239,23 @@
     },
     {
      "text": "in allegato",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:in-allegato:phrase",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "resto a disposizione",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:resto-a-disposizione:phrase",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "cordiali saluti",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:cordiali-saluti:phrase",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -2306,16 +2307,16 @@
     },
     {
      "text": "obiettivo",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:obiettivo:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "ruolo",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:ruolo:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -2327,9 +2328,9 @@
     },
     {
      "text": "disponibilità",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:disponibilita:noun",
+     "level": "B1",
      "alternatives": []
     }
    ]
@@ -2374,16 +2375,16 @@
     },
     {
      "text": "settore",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:settore:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "mansione",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:mansione:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -2421,9 +2422,9 @@
     },
     {
      "text": "certificazione",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:certificazione:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -2435,23 +2436,23 @@
     },
     {
      "text": "obiettivo",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:obiettivo:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "crescita",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:crescita:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "specializzazione",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:specializzazione:noun",
+     "level": "B1",
      "alternatives": []
     }
    ]
@@ -2468,9 +2469,9 @@
     },
     {
      "text": "telegiornale",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:telegiornale:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -2503,16 +2504,16 @@
     },
     {
      "text": "inchiesta",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:inchiesta:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "rassegna",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:rassegna:noun",
+     "level": "B1",
      "alternatives": []
     }
    ]
@@ -2529,16 +2530,16 @@
     },
     {
      "text": "verificare",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:verificare:verb",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "bufala",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:bufala:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -2550,30 +2551,30 @@
     },
     {
      "text": "conferma",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:conferma:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "smentita",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:smentita:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "dubbio",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:dubbio:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "attendibile",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:attendibile:adjective",
+     "level": "B1",
      "alternatives": []
     }
    ]
@@ -2584,7 +2585,7 @@
     {
      "text": "secondo me",
      "status": "exact",
-     "id": "it:secondo-me:phrase",
+     "id": "it:secondo-me:adverb",
      "level": "B1",
      "alternatives": []
     },
@@ -2633,7 +2634,7 @@
     {
      "text": "d'altra parte",
      "status": "exact",
-     "id": "it:d-altra-parte:phrase",
+     "id": "it:daltra-parte:adverb",
      "level": "B1",
      "alternatives": []
     }
@@ -2651,9 +2652,9 @@
     },
     {
      "text": "regione",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:regione:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -2686,16 +2687,16 @@
     },
     {
      "text": "associazione",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:associazione:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "volontariato",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:volontariato:noun",
+     "level": "B1",
      "alternatives": []
     }
    ]
@@ -2705,9 +2706,9 @@
    "items": [
     {
      "text": "richiesta",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:richiesta:noun",
+     "level": "A2",
      "alternatives": []
     },
     {
@@ -2719,30 +2720,30 @@
     },
     {
      "text": "sportello",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:sportello:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "agevolazione",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:agevolazione:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "requisito",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:requisito:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "documentazione",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:documentazione:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -2754,9 +2755,9 @@
     },
     {
      "text": "ricorso",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:ricorso:noun",
+     "level": "B1",
      "alternatives": []
     }
    ]
@@ -2780,9 +2781,9 @@
     },
     {
      "text": "emissioni",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:emissioni:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -2808,9 +2809,9 @@
     },
     {
      "text": "biodiversità",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:biodiversita:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -2827,9 +2828,9 @@
    "items": [
     {
      "text": "consumo",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:consumo:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -2841,37 +2842,37 @@
     },
     {
      "text": "riciclo",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:riciclo:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "imballaggio",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:imballaggio:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "filiera",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:filiera:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "km zero",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:km-zero:phrase",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "spreco",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "form",
+     "id": "it:sprecare:verb",
+     "level": "A2",
      "alternatives": []
     },
     {
@@ -2888,58 +2889,58 @@
    "items": [
     {
      "text": "rinnovabile",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:rinnovabile:adjective",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "solare",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:solare:adjective",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "eolico",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:eolico:adjective",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "raccolta differenziata",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:raccolta-differenziata:phrase",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "compost",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:compost:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "discarica",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:discarica:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "efficienza",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:efficienza:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "consumo",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:consumo:noun",
+     "level": "B1",
      "alternatives": []
     }
    ]
@@ -2949,9 +2950,9 @@
    "items": [
     {
      "text": "turismo",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:turismo:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -2963,9 +2964,9 @@
     },
     {
      "text": "territorio",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:territorio:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -2991,16 +2992,16 @@
     },
     {
      "text": "ospitalità",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:ospitalita:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "locanda",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:locanda:noun",
+     "level": "B1",
      "alternatives": []
     }
    ]
@@ -3017,9 +3018,9 @@
     },
     {
      "text": "obiezione",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:obiezione:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -3052,9 +3053,9 @@
     },
     {
      "text": "priorità",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:priorita:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -3078,23 +3079,23 @@
     },
     {
      "text": "bene culturale",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:bene-culturale:phrase",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "restauro",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:restauro:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "tutela",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:tutela:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -3106,23 +3107,23 @@
     },
     {
      "text": "scavo",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:scavo:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "conservazione",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:conservazione:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "valorizzazione",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:valorizzazione:noun",
+     "level": "B1",
      "alternatives": []
     }
    ]
@@ -3132,51 +3133,51 @@
    "items": [
     {
      "text": "trama",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:trama:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "protagonista",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:protagonista:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "personaggio",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:personaggio:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "scena",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:scena:noun",
+     "level": "A2",
      "alternatives": []
     },
     {
      "text": "finale",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:finale:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "colpo di scena",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:colpo-di-scena:phrase",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "regia",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:regia:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -3193,9 +3194,9 @@
    "items": [
     {
      "text": "recensione",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:recensione:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -3207,37 +3208,37 @@
     },
     {
      "text": "deludente",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:deludente:adjective",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "coinvolgente",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:coinvolgente:adjective",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "ritmo",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:ritmo:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "interpretazione",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:interpretazione:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "originale",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:originale:adjective",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -3254,23 +3255,23 @@
    "items": [
     {
      "text": "riassunto",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:riassunto:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "in sintesi",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:in-sintesi:adverb",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "in breve",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:in-breve:adverb",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -3289,23 +3290,23 @@
     },
     {
      "text": "concludendo",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:concludendo:phrase",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "in sostanza",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:in-sostanza:adverb",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "punto chiave",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:punto-chiave:phrase",
+     "level": "B1",
      "alternatives": []
     }
    ]
@@ -3329,9 +3330,9 @@
     },
     {
      "text": "radici",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "form",
+     "id": "it:radice:noun",
+     "level": "A2",
      "alternatives": []
     },
     {
@@ -3364,9 +3365,9 @@
     },
     {
      "text": "incontro",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "form",
+     "id": "it:incontrare:verb",
+     "level": "A1",
      "alternatives": []
     }
    ]
@@ -3376,23 +3377,23 @@
    "items": [
     {
      "text": "appunto",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:appunto:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "parola chiave",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:parola-chiave:phrase",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "schema",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:schema:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -3425,9 +3426,9 @@
     },
     {
      "text": "elenco",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:elenco:noun",
+     "level": "B1",
      "alternatives": []
     }
    ]
@@ -3437,16 +3438,16 @@
    "items": [
     {
      "text": "parafrasi",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:parafrasi:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "sinonimo",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:sinonimo:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -3458,9 +3459,9 @@
     },
     {
      "text": "in altre parole",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:in-altre-parole:adverb",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -3486,9 +3487,9 @@
     },
     {
      "text": "registro",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:registro:noun",
+     "level": "B1",
      "alternatives": []
     }
    ]
@@ -3512,44 +3513,44 @@
     },
     {
      "text": "chiedo cortesemente",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:chiedo-cortesemente:phrase",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "restando a disposizione",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:restando-a-disposizione:phrase",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "cordiali saluti",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:cordiali-saluti:phrase",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "allegato",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:allegato:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "riscontro",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:riscontro:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "sollecito",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:sollecito:noun",
+     "level": "B1",
      "alternatives": []
     }
    ]
@@ -3559,15 +3560,15 @@
    "items": [
     {
      "text": "poiché",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:poiche:conjunction",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "di conseguenza",
      "status": "exact",
-     "id": "it:di-conseguenza:phrase",
+     "id": "it:di-conseguenza:adverb",
      "level": "B1",
      "alternatives": []
     },
@@ -3580,16 +3581,16 @@
     },
     {
      "text": "in particolare",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:in-particolare:adverb",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "innanzitutto",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:innanzitutto:adverb",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -3601,16 +3602,16 @@
     },
     {
      "text": "pertanto",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:pertanto:conjunction",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "viceversa",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:viceversa:adverb",
+     "level": "B1",
      "alternatives": []
     }
    ]
@@ -3641,37 +3642,37 @@
     },
     {
      "text": "coerenza",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:coerenza:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "registro",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:registro:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "ripetizione",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:ripetizione:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "chiarezza",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:chiarezza:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "versione finale",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:versione-finale:phrase",
+     "level": "B1",
      "alternatives": []
     }
    ]
@@ -3681,51 +3682,51 @@
    "items": [
     {
      "text": "sia",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "form",
+     "id": "it:essere:verb",
+     "level": "A0",
      "alternatives": []
     },
     {
      "text": "abbia",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "form",
+     "id": "it:avere:verb",
+     "level": "A0",
      "alternatives": []
     },
     {
      "text": "fosse",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "form",
+     "id": "it:essere:verb",
+     "level": "A0",
      "alternatives": []
     },
     {
      "text": "avesse",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "form",
+     "id": "it:avere:verb",
+     "level": "A0",
      "alternatives": []
     },
     {
      "text": "penso che",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:penso-che:phrase",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "benché",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:benche:conjunction",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "purché",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:purche:conjunction",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -3756,16 +3757,16 @@
     },
     {
      "text": "sarei",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "form",
+     "id": "it:essere:verb",
+     "level": "A0",
      "alternatives": []
     },
     {
      "text": "avrei",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "form",
+     "id": "it:avere:verb",
+     "level": "A0",
      "alternatives": []
     },
     {
@@ -3777,16 +3778,16 @@
     },
     {
      "text": "allora",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:allora:adverb",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "ipotesi",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:ipotesi:noun",
+     "level": "A2",
      "alternatives": []
     },
     {
@@ -3831,9 +3832,9 @@
     },
     {
      "text": "cercare di",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:cercare-di:phrase",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -3845,16 +3846,16 @@
     },
     {
      "text": "contare su",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:contare-su:phrase",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "dipendere da",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:dipendere-da:phrase",
+     "level": "B1",
      "alternatives": []
     }
    ]
@@ -3871,9 +3872,9 @@
     },
     {
      "text": "capisco la posizione",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:capisco-la-posizione:phrase",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -3885,9 +3886,9 @@
     },
     {
      "text": "vorrei aggiungere",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:vorrei-aggiungere:phrase",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -3899,9 +3900,9 @@
     },
     {
      "text": "concludendo",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:concludendo:phrase",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -3913,9 +3914,9 @@
     },
     {
      "text": "replica",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:replica:noun",
+     "level": "B1",
      "alternatives": []
     }
    ]
@@ -3925,9 +3926,9 @@
    "items": [
     {
      "text": "tesi",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:tesi:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -3946,23 +3947,23 @@
     },
     {
      "text": "controargomento",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:controargomento:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "conclusione",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:conclusione:noun",
+     "level": "B1",
      "alternatives": []
     },
     {
      "text": "in primo luogo",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:in-primo-luogo:adverb",
+     "level": "B1",
      "alternatives": []
     },
     {
@@ -3974,9 +3975,9 @@
     },
     {
      "text": "in sintesi",
-     "status": "missing",
-     "id": null,
-     "level": null,
+     "status": "exact",
+     "id": "it:in-sintesi:adverb",
+     "level": "B1",
      "alternatives": []
     }
    ]

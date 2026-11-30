@@ -5,9 +5,12 @@ const path = require('node:path');
 
 const root = path.join(__dirname, '..');
 const dir = path.join(root, 'docs', 'vocab-id-map');
-const idRe = /^[a-z]{2}:[a-z0-9-]+:(noun|verb|adjective|adverb|phrase|idiom|number|pronoun|preposition|determiner|conjunction|article)$/;
+// the form slot is the dictionary's own enum (schemas/vocabulary.schema.json), not a guess
+const idRe = /^[a-z]{2}:[a-z0-9-]+:(noun|verb|adjective|adverb|phrase|idiom|preposition|pronoun|determiner|conjunction|interjection|expression|number|article|postposition|particle|phrasal_verb|prefix|suffix)$/;
 const lessonKey = /^[a-z]{2}\/[a-z-]+\/[A-C][12]\/u\d{2}-l\d{2}$/;
-const statuses = new Set(['exact', 'normalized', 'related', 'missing']);
+const statuses = new Set(['exact', 'normalized', 'form', 'related', 'missing']);
+// `form` is a resolved status: the item is an inflected form of a headword in the dictionary
+const resolved = new Set(['exact', 'normalized', 'form']);
 
 function mappings() {
   return fs
@@ -28,7 +31,8 @@ test('mapping summary adds up and matches the item list', () => {
   for (const map of mappings()) {
     const items = itemsOf(map);
     assert.equal(map.summary.items, items.length, map.course);
-    const counted = ['exact', 'normalized', 'related', 'missing'].reduce((n, s) => n + map.summary[s], 0);
+    const counted = ['exact', 'normalized', 'form', 'related', 'missing']
+      .reduce((n, s) => n + (map.summary[s] || 0), 0);
     assert.equal(counted, items.length, map.course);
     for (const item of items) assert.ok(statuses.has(item.status), `${map.course}: ${item.status}`);
   }
@@ -37,7 +41,7 @@ test('mapping summary adds up and matches the item list', () => {
 test('resolved items carry a well-formed id and unresolved ones do not', () => {
   for (const map of mappings()) {
     for (const item of itemsOf(map)) {
-      if (item.status === 'exact' || item.status === 'normalized') {
+      if (resolved.has(item.status)) {
         assert.match(item.id, idRe, `${map.course}: ${item.text}`);
         assert.ok(item.level, `${map.course}: ${item.text} has no level`);
         assert.equal(item.alternatives.length, 0);
