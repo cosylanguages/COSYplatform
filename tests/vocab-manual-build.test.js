@@ -103,7 +103,7 @@ test('a language without page strings is refused rather than printing another la
   const base = fixture();
   const out = spawnSync('python3', ['scripts/build-vocab-manual.py',
     '--cosydata', path.join(base, 'COSYdata'), '--manuals', path.join(base, 'COSYManuals'),
-    '--lang', 'ru', '--level', 'a2'], { cwd: root, encoding: 'utf8' });
+    '--lang', 'de', '--level', 'a2'], { cwd: root, encoding: 'utf8' });
   assert.equal(out.status, 2);
   assert.match(out.stdout, /no ui strings/);
   fs.rmSync(base, { recursive: true, force: true });
