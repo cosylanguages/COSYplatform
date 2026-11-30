@@ -1145,9 +1145,12 @@ repositories plus the proposed level model. Facts worth remembering before touch
   `vocabulary` items and the dictionary: EN 97/84/83/80/74/61 % (A1→C2), FR 38/19/6/12/9 % (A2→C2),
   RU 25/25/14/6/11/7 %, IT 69/51/25 % (A1→B1), EL 39/28 % (A1→A2). RU survives 5-char stemming,
   so it is not an inflection artefact.
-- Manual vocabulary pages carry no COSYdata id (`data-vocab-id` absent everywhere), so the
-  "ids extracted from COSYdata into the vocabulary manual" link does not exist yet. Pages are
-  generated copies: FR B1 has 7 pages / 238 entries for 278 data entries.
+- The COSYdata -> vocabulary manual id link exists, and the earlier note that `data-vocab-id` is "absent everywhere"
+  was wrong. Counted in the COSYManuals checkout: 516 of 516 generated word pages carry it (27 936 ids across en, fr,
+  it, el and ru; the only generated pages without one are the 23 `generated/index.html` theme lists, which hold no
+  words), and 231 of the 604 hand-written `topics/` pages do - en 71/185, fr 45/106, ru 23/67, it 25/29, el 11/27.
+  So the link is complete where it is generated and missing on 373 hand-written pages, which is the size of that
+  authoring task rather than proof the link does not exist.
 - Grammar ids all resolve (3 556 refs, 0 unknown), but 300 of the 1 878 pages in the five languages
   are referenced by no curriculum (EN 84, FR 73, RU 143). English C2 has 65 lessons and 0 ids.
 - French recycles no grammar between levels (1 id at A2, 0 after); EN/RU/IT/EL recycle 9–23 ids by
