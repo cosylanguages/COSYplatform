@@ -14,9 +14,34 @@ applies a reviewed mapping to all of them at once:
 Write the replacement from the lesson's own vocabulary and grammar, not from the topic name: the
 point is that the lesson's material enables the function the can-do names.
 
-**41 can-dos over 11 courses.**
+**12 can-dos over 3 published courses, and 14 over courses the manifest does not carry.**
 
-## curriculum-english-a2 (8)
+## Published courses (12 can-dos)
+
+### general-el-a1 (6)
+
+- **Τώρα και η συνήθεια** (A1): Μιλάω για τη ρουτίνα μου.
+- **Μετρήσιμα και αμέτρητα** (A1): Μιλάω για ποσότητες σωστά.
+- **Ο καιρός** (A1): Μιλάω για τον καιρό.
+- **Ο μέλλοντας με θα** (A1): Μιλάω για το μέλλον.
+- **Η ελληνική στον κόσμο 1** (A1): Μιλάω για την ελληνική γλώσσα στον κόσμο.
+- **Η ελληνική στον κόσμο 2** (A1): Μιλάω για την ελληνική έξω από την Ελλάδα.
+
+### general-el-a2 (5)
+
+- **Θα και ρήμα** (A2): Μιλάω για το άμεσο μέλλον.
+- **Σχέδια και υποσχέσεις** (A2): Μιλάω για σχέδια και αναλαμβάνω δεσμεύσεις.
+- **Υποτακτική αορίστου** (A2): Μιλάω για μια στιγμιαία πράξη στην υποτακτική.
+- **Υποθετικά του παρελθόντος** (A2): Μιλάω για ό,τι δεν έγινε και τις συνέπειές του.
+- **Μουσική και παραδόσεις** (A2): Μιλάω για μουσική και παραδόσεις.
+
+### spoken-fr-a1 (1)
+
+- **Loisirs, sports & Activités de temps libre** (A1): Je peux parler de ce que j'aime faire, du sport que je pratique et du temps libre qu'il me reste
+
+## Not in the manifest courses (14 can-dos)
+
+### curriculum-english-a2 (8)
 
 - **Sport or not?** (A2): I can talk about sports I have tried and sports I have never tried.
 - **The 21-day challenge** (A2): I can make a 21-day plan and talk about future actions and conditions.
@@ -27,65 +52,18 @@ point is that the lesson's material enables the function the can-do names.
 - **Life crisis: Is that a thing?** (A2): I can talk about life crises and how people's lives have changed.
 - **Global warming** (A2): I can talk about climate change and explain causes, results and conditions.
 
-## general-en-b1 (7)
-
-- **Problems with Tech** (B1): I can talk about technology problems.
-- **To Be About to Plan Intend** (B1): I can talk about immediate and intended future actions.
-- **Too and Enough** (B1): I can talk about excess and sufficiency.
-- **First and Second Conditionals** (B1): I can talk about real and hypothetical situations.
-- **21st Century Hobbies** (B1): I can talk about modern hobbies and how long I have done them.
-- **Love Is Love Was** (B1): I can talk about relationships and their stages.
-- **Bilingualism** (B1): I can talk about bilingualism.
-
-## general-el-a1 (6)
-
-- **Τώρα και η συνήθεια** (A1): Μιλάω για τη ρουτίνα μου.
-- **Μετρήσιμα και αμέτρητα** (A1): Μιλάω για ποσότητες σωστά.
-- **Ο καιρός** (A1): Μιλάω για τον καιρό.
-- **Ο μέλλοντας με θα** (A1): Μιλάω για το μέλλον.
-- **Η ελληνική στον κόσμο 1** (A1): Μιλάω για την ελληνική γλώσσα στον κόσμο.
-- **Η ελληνική στον κόσμο 2** (A1): Μιλάω για την ελληνική έξω από την Ελλάδα.
-
-## general-el-a2 (5)
-
-- **Θα και ρήμα** (A2): Μιλάω για το άμεσο μέλλον.
-- **Σχέδια και υποσχέσεις** (A2): Μιλάω για σχέδια και αναλαμβάνω δεσμεύσεις.
-- **Υποτακτική αορίστου** (A2): Μιλάω για μια στιγμιαία πράξη στην υποτακτική.
-- **Υποθετικά του παρελθόντος** (A2): Μιλάω για ό,τι δεν έγινε και τις συνέπειές του.
-- **Μουσική και παραδόσεις** (A2): Μιλάω για μουσική και παραδόσεις.
-
-## curriculum-english-a0-a1 (3)
+### curriculum-english-a0-a1 (3)
 
 - **Holidays are coming** (A0): I can talk about future plans, goals, and steps using going to, want, and need.
 - **Try this shirt** (A0): I can talk about clothes, sizes, and trying things on.
 - **What a record!** (A0): I can talk about records and exceptional abilities.
 
-## curriculum-english-a0 (3)
+### curriculum-english-a0 (3)
 
 - **Holidays are coming** (A0): I can talk about future plans, goals, and steps using going to, want, and need.
 - **Try this shirt** (A0): I can talk about clothes, sizes, and trying things on.
 - **What a record!** (A0): I can talk about records and exceptional abilities.
 
-## general-en-b2 (3)
-
-- **Other Means Express Future** (B2): I can talk about plans, timetables and predictions without will or be going to.
-- **Past Intentions** (B2): I can talk about plans that changed.
-- **Phrasal Verbs B2 Lesson 1** (B2): I can talk about everyday situations with common phrasal verbs.
-
-## general-fr-c1 (3)
-
-- **Langue et identité** (C1): parler de langue et d'identité
-- **Littérature et canon** (C1): parler de littérature
-- **Patrimoine culturel** (C1): parler du patrimoine culturel
-
-## general-fr-b2 (1)
-
-- **Mémoire collective** (B2): Je peux parler de la mémoire collective et de ses fractures.
-
-## spoken-fr-a1 (1)
-
-- **Loisirs, sports & Activités de temps libre** (A1): Peut parler de ses centres d'intérêt, de ses sports et activités de loisir.
-
-## spoken-fr-a2 (1)
-
-- **Parler de ses rêves & Ambitions futures** (A2): Peut parler de ses objectifs de vie futurs, de ses ambitions professionnelles et de ses rêves.
+The courses under *not in the manifest* carry decks no learner can reach. They are listed so
+the queue is complete, but rewriting them is not urgent, and some are leftovers of the retired
+A0 placeholder entries.
