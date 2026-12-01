@@ -561,6 +561,7 @@
     .grant-status.active { color: #166534; background: #dcfce7; }
     .grant-status.expired { color: #991b1b; background: #fee2e2; }
     .grant-status.pending { color: #92400e; background: #fef3c7; }
+    .grant-status.revoked { color: #475569; background: #e2e8f0; }
 
     .profile-activity { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
 
@@ -1766,6 +1767,7 @@
   }
 
   function grantStatus(grant) {
+    if (grant.revoked_at) return { key: 'revoked', label: 'Revoked' };
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     const dateOnly = (value, endOfDay) => value
@@ -2025,7 +2027,7 @@
   async function loadGrants() {
     const query = client
       .from('access_grants')
-      .select('grant_id, course, course_id, valid_from, valid_until, expires_at, created_at')
+      .select('grant_id, course, course_id, valid_from, valid_until, expires_at, created_at, revoked_at')
       .or('user_id.eq.' + user.id + ',student_id.eq.' + user.id)
       .order('created_at', { ascending: false });
 

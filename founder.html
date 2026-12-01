@@ -590,6 +590,10 @@
             </div>
           </div>
 
+          <label style="display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font-size: 0.82rem; color: var(--cosy-color-ink-muted, #64748b);">
+            <input type="checkbox" id="grant-show-revoked" onchange="loadCourseAccess()" />
+            Show revoked grants
+          </label>
           <div id="grants-table-container" style="margin-top: 20px;">
             <p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;">Loading course grants…</p>
           </div>
@@ -946,6 +950,7 @@
     }
 
     function grantIsActive(grant) {
+      if (grant.revoked_at) return false;
       const today = new Date().toISOString().slice(0, 10);
       const from = grant.valid_from ? String(grant.valid_from).slice(0, 10) : null;
       const until = grant.valid_until ? String(grant.valid_until).slice(0, 10) : null;
@@ -981,10 +986,16 @@
         const course = courseAccessState.courses.get(courseId);
         const studentLabel = student ? (student.display_name || 'Unnamed student') : (studentId ? studentId.slice(0, 8) + '…' : 'Unknown student');
         const courseLabel = course ? (course.title || course.id) : (courseId || 'Unknown course');
+        const revoked = Boolean(grant.revoked_at);
         const active = grantIsActive(grant);
-        const status = active
-          ? '<span style="color: #047857; font-weight: 600;">Active</span>'
-          : '<span style="color: #b45309; font-weight: 600;">Inactive</span>';
+        const status = revoked
+          ? '<span style="color: #475569; font-weight: 600;">Revoked</span>'
+          : active
+            ? '<span style="color: #047857; font-weight: 600;">Active</span>'
+            : '<span style="color: #b45309; font-weight: 600;">Inactive</span>';
+        const action = revoked
+          ? '<span style="color: var(--cosy-color-ink-muted, #64748b);">—</span>'
+          : `<button type="button" class="btn btn-outline" onclick="revokeCourseAccess('${escapeText(grant.grant_id)}')">Revoke</button>`;
 
         rows += `
           <tr>
@@ -992,7 +1003,7 @@
             <td>${escapeText(courseLabel)}</td>
             <td>${status}</td>
             <td style="white-space: nowrap;">${escapeText(formatGrantDate(grant.valid_from))} → ${escapeText(formatGrantDate(grant.valid_until))}</td>
-            <td><button type="button" class="btn btn-outline" onclick="revokeCourseAccess('${escapeText(grant.grant_id)}')">Revoke</button></td>
+            <td>${action}</td>
           </tr>
         `;
       });
@@ -1029,7 +1040,16 @@
         const [profilesRes, coursesRes, grantsRes] = await Promise.all([
           client.from('profiles').select('id, display_name, role').eq('role', 'student').order('display_name', { ascending: true }),
           client.from('courses').select('id, title, language, cefr, course_type').order('language', { ascending: true }).order('cefr', { ascending: true }).order('title', { ascending: true }),
-          client.from('access_grants').select('grant_id, user_id, student_id, course, course_id, valid_from, valid_until, expires_at, granted_by, created_at').order('created_at', { ascending: false }).limit(200)
+          (() => {
+            let query = client
+              .from('access_grants')
+              .select('grant_id, user_id, student_id, course, course_id, valid_from, valid_until, expires_at, granted_by, created_at, revoked_at, revoked_by, revoke_reason')
+              .order('created_at', { ascending: false })
+              .limit(200);
+            const showRevoked = document.getElementById('grant-show-revoked');
+            if (showRevoked && !showRevoked.checked) query = query.is('revoked_at', null);
+            return query;
+          })()
         ]);
 
         if (profilesRes.error || coursesRes.error || grantsRes.error) {
@@ -1117,7 +1137,10 @@
           valid_from: today,
           valid_until: validUntil || null,
           expires_at: null,
-          granted_by: window.currentUserId || null
+          granted_by: window.currentUserId || null,
+          revoked_at: null,
+          revoked_by: null,
+          revoke_reason: null
         };
 
         const { error } = existing && existing.grant_id
@@ -1142,12 +1165,15 @@
 
     async function revokeCourseAccess(grantId) {
       if (!grantId) return;
-      if (!window.confirm('Revoke this course grant?')) return;
+      if (!window.confirm('Revoke this course grant? The student keeps their learning history and the grant stays visible for audit.')) return;
       const client = window.CosyAuth ? window.CosyAuth.client : null;
       if (!client) return;
 
       try {
-        const { error } = await client.from('access_grants').delete().eq('grant_id', grantId);
+        const { error } = await client
+          .from('access_grants')
+          .update({ revoked_at: new Date().toISOString() })
+          .eq('grant_id', grantId);
         if (error) throw error;
         courseAccessToast('Course access revoked.', 'success');
         await loadCourseAccess();
