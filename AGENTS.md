@@ -59,9 +59,12 @@ request id, student, course, note and creation time, clears the review fields, a
 carry a reviewer.
 `docs/SAFEGUARDING.md` is the operator policy for teen accounts, speaking clubs, recording consent and
 moderation; `docs/COMMUNITY_GUIDELINES.md` is the learner-facing version. Teen community access is
-gated on age band, guardian consent, blocking, reporting and two-adult club rooms, none of which is built
-yet. Do not switch on a teen club or open direct messages before those primitives and the legal review
-exist.
+gated on age band, guardian consent, blocking, reporting and two-adult club rooms; blocking is built, the
+other four are not. `public.user_blocks` lets a user create and remove their own block; the blocked user
+cannot read the row, a founder can read all rows but cannot edit them, and `is_blocked_between(a,b)` is
+the mutual predicate future room and message policies should call. Block create/delete writes
+`user_block.created` / `user_block.deleted` to `admin_audit_log`. Do not switch on a teen club or open
+direct messages before the remaining primitives and the legal review exist.
 `public.has_active_course_grant(course_id)` is the one definition of the date window used by every
 lesson, course and Studio policy; `public.list_my_active_course_grants()` is the matching browser
 call, so `CosyAuth.grantedCourseIds` cannot disagree with RLS about expiry.

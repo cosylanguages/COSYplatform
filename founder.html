@@ -979,7 +979,9 @@
         'profile.access_changed': 'Profile access changed',
         'teacher_link.created': 'Teacher link created',
         'teacher_link.status_changed': 'Teacher link status changed',
-        'teacher_link.deleted': 'Teacher link removed'
+        'teacher_link.deleted': 'Teacher link removed',
+        'user_block.created': 'User block created',
+        'user_block.deleted': 'User block removed'
       }[action] || action;
     }
 
@@ -993,6 +995,9 @@
       if (state.status) parts.push(`status ${state.status}`);
       if (state.teacher_id) parts.push(`teacher ${String(state.teacher_id).slice(0, 8)}…`);
       if (state.student_id) parts.push(`student ${String(state.student_id).slice(0, 8)}…`);
+      if (state.blocker_id) parts.push(`blocker ${String(state.blocker_id).slice(0, 8)}…`);
+      if (state.blocked_id) parts.push(`blocked ${String(state.blocked_id).slice(0, 8)}…`);
+      if (state.reason) parts.push(`reason: ${state.reason}`);
       return parts.length ? parts.join(' · ') : '—';
     }
 
