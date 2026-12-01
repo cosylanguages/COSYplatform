@@ -1,0 +1,90 @@
+'use strict';
+
+const { test, expect } = require('@playwright/test');
+const { SupabaseMock } = require('./support/supabase-mock');
+
+test('student requests access, reports and blocks; founder approves and resolves', async ({ browser }) => {
+  const mock = new SupabaseMock();
+
+  const studentContext = await browser.newContext();
+  const studentPage = await studentContext.newPage();
+  await mock.install(studentPage);
+
+  await studentPage.goto('/login.html?redirect=student.html');
+  await studentPage.fill('#email', 'student@cosy.test');
+  await studentPage.fill('#password', 'cosy-test');
+  await studentPage.click('#submit-btn');
+  await studentPage.waitForURL(/\/student\.html/);
+  await expect(studentPage.locator('#assigned-teacher-name')).toHaveText('Test Teacher');
+
+  await studentPage.selectOption('#course-request-select', 'general-fr-a1');
+  await studentPage.fill('#course-request-note', 'Please add me to French A1.');
+  await studentPage.click('#course-request-submit');
+  await expect(studentPage.locator('#course-request-status')).toContainText('Request sent');
+  expect(mock.requests).toHaveLength(1);
+  expect(mock.requests[0]).toMatchObject({
+    student_id: '11111111-1111-4111-8111-111111111111',
+    course_id: 'general-fr-a1',
+    status: 'pending'
+  });
+
+  await expect(studentPage.locator('#report-teacher-btn')).toBeVisible();
+  await studentPage.click('#report-teacher-btn');
+  await expect(studentPage.locator('#report-teacher-panel')).toBeVisible();
+  await studentPage.selectOption('#report-teacher-category', 'harassment');
+  await studentPage.fill('#report-teacher-note', 'A repeated unwanted message.');
+  await studentPage.click('#report-teacher-panel button:has-text("Send report")');
+  await expect(studentPage.locator('#report-teacher-status')).toContainText('Report sent');
+  expect(mock.reports).toHaveLength(1);
+  expect(mock.reports[0]).toMatchObject({
+    reporter_id: '11111111-1111-4111-8111-111111111111',
+    target_user_id: '22222222-2222-4222-8222-222222222222',
+    category: 'harassment',
+    status: 'open',
+    evidence: { surface: 'student_teacher_card' }
+  });
+
+  studentPage.once('dialog', dialog => dialog.accept());
+  await studentPage.click('#block-teacher-btn');
+  await expect(studentPage.locator('#student-blocks-card')).toBeVisible();
+  expect(mock.blocks).toHaveLength(1);
+  expect(mock.blocks[0]).toMatchObject({
+    blocker_id: '11111111-1111-4111-8111-111111111111',
+    blocked_id: '22222222-2222-4222-8222-222222222222'
+  });
+
+  await studentPage.click('#student-blocks-list button:has-text("Unblock")');
+  await expect(studentPage.locator('#student-blocks-card')).toBeHidden();
+  expect(mock.blocks).toHaveLength(0);
+
+  const founderContext = await browser.newContext();
+  const founderPage = await founderContext.newPage();
+  await mock.install(founderPage);
+  founderPage.on('dialog', async dialog => {
+    if (dialog.type() === 'prompt') await dialog.accept('Handled in E2E');
+    else await dialog.accept();
+  });
+
+  await founderPage.goto('/login.html?redirect=founder.html');
+  await founderPage.fill('#email', 'founder@cosy.test');
+  await founderPage.fill('#password', 'cosy-test');
+  await founderPage.click('#submit-btn');
+  await founderPage.waitForURL(/\/founder\.html/);
+
+  await expect(founderPage.locator('#access-requests-container')).toContainText('Test Student → General French A1');
+  await founderPage.click('#access-requests-container button:has-text("Approve")');
+  await expect(founderPage.locator('#access-requests-container')).toContainText('No pending requests.');
+  expect(mock.requests[0].status).toBe('approved');
+  expect(mock.grants).toHaveLength(1);
+  expect(mock.grants[0]).toMatchObject({ student_id: '11111111-1111-4111-8111-111111111111', course_id: 'general-fr-a1' });
+
+  await expect(founderPage.locator('#moderation-reports-container')).toContainText('Harassment');
+  await expect(founderPage.locator('#moderation-reports-container')).toContainText('Test Student → Test Teacher');
+  await founderPage.click('#moderation-reports-container button:has-text("Resolve")');
+  await expect(founderPage.locator('#moderation-reports-container')).toContainText('No reports match this filter.');
+  expect(mock.reports[0].status).toBe('resolved');
+  expect(mock.reports[0].resolution_note).toBe('Handled in E2E');
+
+  await studentContext.close();
+  await founderContext.close();
+});

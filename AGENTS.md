@@ -14,6 +14,7 @@
 ## Commands
 ```bash
 npm run validate     # content integrity checks, workspace schema guard, JS tests
+npm run test:e2e     # Playwright browser flow against a stateful Supabase mock
 npm run stats:build  # regenerate data/platform-stats.json
 ```
 

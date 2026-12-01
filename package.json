@@ -54,9 +54,12 @@
     "audit:unmatched": "python3 scripts/audit-unmatched.py --write",
     "proposals:greek": "python3 scripts/proposals-greek.py --write",
     "audit:vocab-ids-manual": "python3 scripts/audit-vocab-ids-manual.py --manuals ../COSYManuals --cosydata ../COSYdata --write",
-    "audit:vocab-ids-curriculum": "python3 scripts/audit-vocab-ids-curriculum.py --cosydata ../COSYdata --write"
+    "audit:vocab-ids-curriculum": "python3 scripts/audit-vocab-ids-curriculum.py --cosydata ../COSYdata --write",
+    "test:e2e": "playwright test",
+    "test:e2e:install": "playwright install chromium"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "jsdom": "^29.1.1"
   }
 }
