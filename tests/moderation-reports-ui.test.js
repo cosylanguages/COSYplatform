@@ -30,3 +30,10 @@ test('founder has a moderation queue that can triage, resolve and dismiss', () =
   assert.match(founder, /'resolved'/);
   assert.match(founder, /'dismissed'/);
 });
+
+test('founder queue filters to open and urgent reports and sorts urgent first', () => {
+  assert.match(founder, /id="moderation-report-filter"/);
+  assert.match(founder, /filter === 'urgent'/);
+  assert.match(founder, /row\.priority === 'urgent' \? 0 : 2/);
+  assert.match(founder, /No reports match this filter/);
+});

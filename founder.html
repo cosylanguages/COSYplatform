@@ -620,6 +620,13 @@
         <div class="portal-section" id="moderation-reports-section">
           <h2>🛡️ Moderation reports</h2>
           <p style="color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 1rem;">Student reports about teachers and other users. Urgent categories are marked first. This queue is readable only by a founder.</p>
+          <label style="display: inline-flex; align-items: center; gap: 6px; margin-bottom: 12px; font-size: 0.82rem; color: var(--cosy-color-ink-muted, #64748b);">Show
+            <select id="moderation-report-filter" onchange="loadModerationReports()" style="padding: 5px 8px; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; background: white;">
+              <option value="open">Open and triaged</option>
+              <option value="urgent">Urgent only</option>
+              <option value="all">All reports</option>
+            </select>
+          </label>
           <div id="moderation-reports-container">
             <p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;">Loading reports…</p>
           </div>
@@ -1141,14 +1148,21 @@
       if (!client || !container) return;
 
       try {
-        const { data: reports, error } = await client
+        const filter = document.getElementById('moderation-report-filter')?.value || 'open';
+        let query = client
           .from('moderation_reports')
           .select('report_id, reporter_id, category, target_type, target_id, target_user_id, note, priority, status, created_at, acknowledged_at, resolved_at, resolution_note')
           .order('created_at', { ascending: false })
           .limit(100);
+        if (filter === 'open' || filter === 'urgent') query = query.in('status', ['open', 'triaged']);
+        if (filter === 'urgent') query = query.eq('priority', 'urgent');
+        const { data: reports, error } = await query;
         if (error) throw error;
 
-        const rows = reports || [];
+        const rows = (reports || []).sort((a, b) => {
+          const rank = row => (row.priority === 'urgent' ? 0 : 2) + (['open', 'triaged'].includes(row.status) ? 0 : 1);
+          return rank(a) - rank(b) || new Date(b.created_at) - new Date(a.created_at);
+        });
         const userIds = [...new Set(rows.flatMap(row => [row.reporter_id, row.target_user_id]).filter(Boolean))];
         let names = new Map();
         if (userIds.length) {
@@ -1161,7 +1175,7 @@
         }
 
         if (!rows.length) {
-          container.innerHTML = '<p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;">No reports yet.</p>';
+          container.innerHTML = '<p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;">No reports match this filter.</p>';
           return;
         }
 
