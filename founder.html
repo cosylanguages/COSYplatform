@@ -450,6 +450,7 @@
       await loadUserProfiles();
       await loadCourseAccess();
       await loadTeacherLinks();
+      await loadAdminAudit();
     }
 
     async function renderFounderDashboard() {
@@ -604,6 +605,14 @@
             <div id="access-requests-container">
               <p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;">Loading requests…</p>
             </div>
+          </div>
+        </div>
+
+        <div class="portal-section" id="admin-audit-section">
+          <h2>🧾 Admin change log</h2>
+          <p style="color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 1rem;">Role, language, level, session and teacher-link changes, newest first. This is append-only.</p>
+          <div id="admin-audit-container">
+            <p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;">Loading recent changes…</p>
           </div>
         </div>
 
@@ -956,6 +965,83 @@
       const raw = String(value).slice(0, 10);
       const parts = raw.split('-');
       return parts.length === 3 ? `${parts[2]}.${parts[1]}.${parts[0]}` : raw;
+    }
+
+    function formatAuditTime(value) {
+      if (!value) return '—';
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return String(value);
+      return date.toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
+    }
+
+    function auditActionLabel(action) {
+      return {
+        'profile.access_changed': 'Profile access changed',
+        'teacher_link.created': 'Teacher link created',
+        'teacher_link.status_changed': 'Teacher link status changed',
+        'teacher_link.deleted': 'Teacher link removed'
+      }[action] || action;
+    }
+
+    function auditStateSummary(state) {
+      if (!state) return '—';
+      const parts = [];
+      if (state.role) parts.push(`role ${state.role}`);
+      if (Array.isArray(state.language_access)) parts.push(`languages ${state.language_access.length ? state.language_access.join(', ') : 'none'}`);
+      if (state.course_level) parts.push(`level ${state.course_level}`);
+      if (Array.isArray(state.hosted_sessions)) parts.push(`sessions ${state.hosted_sessions.length ? state.hosted_sessions.join(', ') : 'none'}`);
+      if (state.status) parts.push(`status ${state.status}`);
+      if (state.teacher_id) parts.push(`teacher ${String(state.teacher_id).slice(0, 8)}…`);
+      if (state.student_id) parts.push(`student ${String(state.student_id).slice(0, 8)}…`);
+      return parts.length ? parts.join(' · ') : '—';
+    }
+
+    async function loadAdminAudit() {
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      const container = document.getElementById('admin-audit-container');
+      if (!client || !container) return;
+
+      const [logRes, profilesRes] = await Promise.all([
+        client
+          .from('admin_audit_log')
+          .select('id, actor_id, action, target_type, target_id, target_label, before_state, after_state, created_at')
+          .order('created_at', { ascending: false })
+          .limit(50),
+        client.from('profiles').select('id, display_name, role')
+      ]);
+
+      if (logRes.error || profilesRes.error) {
+        const message = (logRes.error || profilesRes.error).message || 'Could not load the admin change log.';
+        container.innerHTML = `<div class="cosy-inline-error" role="alert"><div><strong>Change log unavailable</strong><p>${escapeText(message)}</p></div></div>`;
+        return;
+      }
+
+      const people = new Map((profilesRes.data || []).map(person => [person.id, person]));
+      const entries = logRes.data || [];
+      if (!entries.length) {
+        container.innerHTML = '<p style="color: var(--cosy-color-ink-muted, #64748b); margin: 0;">No admin changes recorded yet.</p>';
+        return;
+      }
+
+      container.innerHTML = `<div style="display: grid; gap: 8px;">${entries.map(entry => {
+        const actor = entry.actor_id ? people.get(entry.actor_id) : null;
+        const actorLabel = actor ? (actor.display_name || 'Unnamed founder') : 'System';
+        const targetLabel = entry.target_label || entry.target_id || 'Unknown target';
+        return `<div style="display: grid; grid-template-columns: minmax(140px, 0.8fr) minmax(180px, 1.2fr) minmax(240px, 1.6fr); gap: 12px; padding: 10px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px; align-items: start;">
+          <div>
+            <div style="font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cosy-color-ink-muted, #64748b);">${escapeText(formatAuditTime(entry.created_at))}</div>
+            <div style="font-size: 0.78rem; color: var(--cosy-color-ink-muted, #64748b); margin-top: 3px;">by ${escapeText(actorLabel)}</div>
+          </div>
+          <div>
+            <div style="font-size: 0.88rem; font-weight: 700; color: var(--cosy-color-ink, #0f172a);">${escapeText(auditActionLabel(entry.action))}</div>
+            <div style="font-size: 0.8rem; color: var(--cosy-color-ink-muted, #64748b); margin-top: 3px;">${escapeText(targetLabel)}</div>
+          </div>
+          <div style="font-size: 0.8rem; color: var(--cosy-color-ink-muted, #64748b); line-height: 1.45;">
+            <div>${escapeText(auditStateSummary(entry.before_state))}</div>
+            <div style="color: var(--cosy-color-ink, #0f172a); font-weight: 600;">→ ${escapeText(auditStateSummary(entry.after_state))}</div>
+          </div>
+        </div>`;
+      }).join('')}</div>`;
     }
 
     function grantIsActive(grant) {
@@ -1412,6 +1498,7 @@
           'success'
         );
         await loadTeacherLinks();
+        await loadAdminAudit().catch(error => console.warn('[founder] Audit refresh failed:', error));
       } catch (error) {
         console.error('[founder] Teacher link failed:', error);
         teacherLinkToast(`Link failed: ${error.message || 'unknown error'}`, 'error');
@@ -1435,6 +1522,7 @@
         if (error) throw error;
         teacherLinkToast('Teacher link removed.', 'success');
         await loadTeacherLinks();
+        await loadAdminAudit().catch(error => console.warn('[founder] Audit refresh failed:', error));
       } catch (error) {
         console.error('[founder] Teacher unlink failed:', error);
         teacherLinkToast(`Unlink failed: ${error.message || 'unknown error'}`, 'error');
@@ -1552,6 +1640,7 @@
             console.warn('[founder] Teacher language sync failed:', syncError);
           }
 
+          await loadAdminAudit().catch(error => console.warn('[founder] Audit refresh failed:', error));
           if (statusEl) statusEl.innerHTML = `<span style="color: #047857; font-weight: 600;">${window.CosyI18n.t('founder.savedSuccess')}</span>`;
           if (languageSyncError) {
             if (window.CosyUI && window.CosyUI.toast) CosyUI.toast('Profile saved, but teacher_languages could not be synced. Try again or assign explicit languages.', 'warning');
