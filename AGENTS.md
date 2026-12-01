@@ -54,6 +54,9 @@ is the append-only founder audit trail: `profiles_log_access_change` records rol
 status changes and deletion. Both stamp `actor_id` from `auth.uid()`, store `before_state`/`after_state`,
 and are readable only by a founder; the `Admin change log` panel renders the latest 50 entries. Grants keep
 their own `granted_by`/`revoked_by`, so the generic log does not duplicate them.
+`course_access_requests_guard_write` lets a student withdraw a pending request only: it restores the
+request id, student, course, note and creation time, clears the review fields, and a pending row cannot
+carry a reviewer.
 `public.has_active_course_grant(course_id)` is the one definition of the date window used by every
 lesson, course and Studio policy; `public.list_my_active_course_grants()` is the matching browser
 call, so `CosyAuth.grantedCourseIds` cannot disagree with RLS about expiry.
