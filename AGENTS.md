@@ -63,7 +63,8 @@ gated on age band, guardian consent, blocking, reporting and two-adult club room
 other four are not. `public.user_blocks` lets a user create and remove their own block; the blocked user
 cannot read the row, a founder can read all rows but cannot edit them, and `is_blocked_between(a,b)` is
 the mutual predicate future room and message policies should call. Block create/delete writes
-`user_block.created` / `user_block.deleted` to `admin_audit_log`.
+`user_block.created` / `user_block.deleted` to `admin_audit_log`. The student teacher card has the first
+block action, and the workspace lists the caller's blocks with an unblock button.
 `public.moderation_reports` holds a report about a profile, lesson, room, message or magazine comment.
 The reporter creates and reads only their own row; the insert trigger forces `open`; a founder is the only
 role that can triage, resolve or dismiss, and each state change is audited. `priority` is generated from
