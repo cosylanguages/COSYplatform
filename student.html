@@ -690,7 +690,11 @@
                 <div style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.72); font-weight: 800;">Assigned Teacher</div>
                 <div id="assigned-teacher-name" style="font-family: var(--font-serif); font-size: 1.55rem; font-weight: 560;">Not linked yet</div>
                 <div id="lessons-together-badge" style="font-size: 0.8rem; color: rgba(255,255,255,0.82); margin-top: 2px;">Your teacher appears here once your accounts are linked.</div>
-                <button type="button" id="report-teacher-btn" onclick="openTeacherReport()" hidden style="margin-top: 8px; background: transparent; color: rgba(255,255,255,0.88); border: 1px solid rgba(255,255,255,0.4); border-radius: 999px; padding: 4px 10px; font-size: 0.72rem; font-weight: 700; cursor: pointer;">Report a concern</button>
+                <div id="teacher-safety-actions" hidden style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;">
+                  <button type="button" id="report-teacher-btn" onclick="openTeacherReport()" style="background: transparent; color: rgba(255,255,255,0.88); border: 1px solid rgba(255,255,255,0.4); border-radius: 999px; padding: 4px 10px; font-size: 0.72rem; font-weight: 700; cursor: pointer;">Report a concern</button>
+                  <button type="button" id="block-teacher-btn" onclick="blockCurrentTeacher()" style="background: transparent; color: rgba(255,255,255,0.88); border: 1px solid rgba(255,255,255,0.4); border-radius: 999px; padding: 4px 10px; font-size: 0.72rem; font-weight: 700; cursor: pointer;">Block teacher</button>
+                </div>
+                <p id="teacher-safety-status" role="status" aria-live="polite" style="margin: 6px 0 0; font-size: 0.75rem; color: rgba(255,255,255,0.9);"></p>
               </div>
             </div>
 
@@ -727,6 +731,12 @@
               <button type="button" onclick="closeTeacherReport()" class="btn" style="background: transparent; color: var(--cosy-color-ink-muted, #64748b); border: 1px solid var(--cosy-color-border, #e2e8f0); border-radius: 8px; padding: 8px 14px; font-weight: 700; cursor: pointer;">Cancel</button>
             </div>
             <p id="report-teacher-status" role="status" aria-live="polite" style="margin: 10px 0 0; font-size: 0.85rem; color: var(--cosy-color-ink-muted, #64748b);"></p>
+          </div>
+
+          <div id="student-blocks-card" hidden style="background: var(--cosy-paper-card); border: 1px solid var(--cosy-paper-rule); border-radius: 18px; padding: 20px; margin-bottom: 24px; box-shadow: var(--cosy-shadow-paper);">
+            <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--cosy-color-ink, #0f172a); margin: 0 0 6px;">Blocked people</h3>
+            <p style="font-size: 0.86rem; color: var(--cosy-color-ink-muted, #64748b); margin: 0 0 12px;">A block hides you from each other and keeps you out of each other's rooms. You can remove it at any time.</p>
+            <div id="student-blocks-list"></div>
           </div>
 
           <!-- Course access request -->
@@ -3186,13 +3196,77 @@
             teacherEl.innerText = tProfile.display_name;
             if (togetherEl) togetherEl.innerText = '🤝 Linked with your teacher';
             window.currentTeacherId = linkData.teacher_id;
-            const reportBtn = document.getElementById('report-teacher-btn');
-            if (reportBtn) reportBtn.hidden = false;
+            const actions = document.getElementById('teacher-safety-actions');
+            if (actions) actions.hidden = false;
           }
         }
       } catch (err) {
         console.warn('loadStudentBalanceAndTeacher error:', err);
       }
+    }
+
+    async function blockCurrentTeacher() {
+      const profile = window.currentStudentProfile;
+      const teacherId = window.currentTeacherId;
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      const status = document.getElementById('teacher-safety-status');
+      if (!profile || !teacherId || !client) return;
+      if (!window.confirm('Block this teacher? This hides you from each other and keeps you out of each other\'s rooms. You can remove it later.')) return;
+      const { error } = await client.from('user_blocks').insert({
+        blocker_id: profile.id,
+        blocked_id: teacherId,
+        reason: 'Blocked from the assigned-teacher card'
+      });
+      if (error && error.code !== '23505') {
+        if (status) status.textContent = `Could not block: ${error.message || 'unknown error'}`;
+        return;
+      }
+      if (status) status.textContent = 'Teacher blocked. You can remove the block below.';
+      await loadStudentBlocks();
+    }
+
+    async function loadStudentBlocks() {
+      const profile = window.currentStudentProfile;
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      const card = document.getElementById('student-blocks-card');
+      const list = document.getElementById('student-blocks-list');
+      if (!profile || !client || !card || !list) return;
+      const { data: blocks, error } = await client
+        .from('user_blocks')
+        .select('blocked_id, reason, created_at')
+        .eq('blocker_id', profile.id)
+        .order('created_at', { ascending: false });
+      if (error || !blocks || !blocks.length) {
+        card.hidden = true;
+        return;
+      }
+      const ids = blocks.map(block => block.blocked_id);
+      const { data: profiles } = await client.from('profiles').select('id, display_name').in('id', ids);
+      const names = new Map((profiles || []).map(profile => [profile.id, profile.display_name]));
+      card.hidden = false;
+      list.innerHTML = blocks.map(block => {
+        const name = names.get(block.blocked_id) || `User ${String(block.blocked_id).slice(0, 8)}…`;
+        return `<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--cosy-paper-rule);">
+          <span style="font-size: 0.88rem; color: var(--cosy-color-ink, #0f172a);">${escapeStudentHtml(name)}</span>
+          <button type="button" onclick="unblockUser('${escapeStudentHtml(block.blocked_id)}')" class="btn" style="background: transparent; color: var(--cosy-color-ink-muted, #64748b); border: 1px solid var(--cosy-color-border, #e2e8f0); border-radius: 8px; padding: 4px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">Unblock</button>
+        </div>`;
+      }).join('');
+    }
+
+    async function unblockUser(blockedId) {
+      const profile = window.currentStudentProfile;
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      if (!profile || !client || !blockedId) return;
+      const { error } = await client
+        .from('user_blocks')
+        .delete()
+        .eq('blocker_id', profile.id)
+        .eq('blocked_id', blockedId);
+      if (error) {
+        window.alert(`Could not unblock: ${error.message || 'unknown error'}`);
+        return;
+      }
+      await loadStudentBlocks();
     }
 
     function openTeacherReport() {
@@ -3316,6 +3390,7 @@
       loadUserNotes('student');
       loadStudentStatsSummary();
       loadStudentBalanceAndTeacher();
+      loadStudentBlocks();
     };
 
     window.onload = initStudentApp;
