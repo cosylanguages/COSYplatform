@@ -79,3 +79,9 @@ test('lesson studio is hidden until a teacher or founder is verified', () => {
   assert.ok(studio.includes("requireRole(['teacher', 'founder'])"));
   assert.ok(studio.includes('data-auth-pending'));
 });
+
+test('founder profile saves sync teacher_languages for canonical access', () => {
+  const founder = read('founder.html');
+  assert.ok(founder.includes('syncTeacherLanguages'));
+  assert.ok(founder.includes("from('teacher_languages')"));
+});

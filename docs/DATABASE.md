@@ -6,32 +6,57 @@ The CosyLanguages ecosystem (`COSYplatform`, `COSYevents`, and `COSYmanuals`) sh
 
 To maintain a strict single source of truth and eliminate schema drift across repositories, all database migrations are centralized in this repository (`COSYplatform`) within the [`supabase/migrations/`](../supabase/migrations/) directory.
 
-## Schema Migrations
+## Applying Migrations
 
-Database changes must be added as sequential migration files in [`supabase/migrations/`](../supabase/migrations/):
+Apply every file in [`supabase/migrations/`](../supabase/migrations/) in filename order. The timestamp prefix is the order; do not apply only the older `0001`-`0005` files.
 
-- **`0001_core_profiles_and_lessons.sql`**: Core user profiles (`public.profiles`) and lesson content (`public.lesson_content`) tables, along with Row-Level Security (RLS) policies.
-- **`0002_session_content.sql`**: Extension for event sessions (`public.session_content`), adding `enrolled_sessions` and `hosted_sessions` columns to `public.profiles` and defining event-specific RLS policies.
-- **`0003_manual_content.sql`**: Extension for manuals (`public.manual_content`) storing markdown manuals and defining RLS policies.
-- **`0004_fix_profiles_policy_recursion.sql`**: Fixes infinite recursion in the `public.profiles` RLS policy by introducing a `SECURITY DEFINER` function `public.is_founder()`.
-- **`0005_profile_onboarding_and_founder_updates.sql`**: Automatic profile onboarding trigger (`handle_new_user()`), backfill for existing auth users, and founder UPDATE RLS policy (`Founders can update profiles`).
+```bash
+supabase db push
+```
 
-## Repository Guidance
+For a disposable test database:
 
-- **`COSYplatform`**: Maintains the canonical schema migration scripts in `supabase/migrations/`.
-- **`COSYevents` & `COSYmanuals`**: Should **not** maintain separate `schema.sql` files. Instead, refer to `COSYplatform` (`supabase/migrations/`) as the authoritative source of truth for database schema definitions.
+```bash
+supabase test db
+```
+
+The files under [`supabase/legacy-source/`](../supabase/legacy-source/) are historical. They document how the hosted project was first assembled and are **not** part of the migration chain. A fresh environment must not run them; the timestamped migrations already contain the current definitions.
+
+## Workspace Baseline
+
+`20261201000000_workspace_tables.sql` closes the gap between the pages and the migration chain. It adds the objects the teacher, student, founder and profile pages already use:
+
+- `public.teacher_students` - teacher to student links. There is no write path in this repository; COSYevents (session bookings) or an admin must populate it. A teacher sees no students until a link exists.
+- `public.lesson_progress` - per-student, per-lesson aggregates, maintained by a trigger on `public.lesson_answers`.
+- `public.lesson_submissions` - essay and audio submissions, with teacher review fields.
+- `public.lesson_authors` - founder-granted lesson authoring rights.
+- `public.lesson_notes` - shared classroom notes and the `join_lesson_note` / `save_lesson_note` RPCs.
+- `public.cms_page_overrides` - founder CMS overrides.
+- `public.session_content` - COSYevents session notes and recordings.
+- `public.profiles.hosted_sessions` / `enrolled_sessions` and the `auth.users` onboarding trigger.
+- The private `submissions` storage bucket and its student/teacher/founder policies.
+
+It also adds the profile policies the teacher and student workspaces need: a teacher can read a linked student's profile, a student can read a linked teacher's profile, and a user can update their own display name and UI language. A trigger keeps `role`, `language_access`, `course_level` and session assignments founder-only.
+
+`public.can_author_lessons()` now checks `lesson_authors`, so a teacher needs an explicit founder grant to create Studio drafts or lesson media. If `lesson_authors` was empty when the migration ran, existing teachers were backfilled, preserving the earlier "every teacher can author" behaviour until the founder revokes a grant.
+
+`20261201001000_legacy_lesson_content_compat.sql` adds the two compatibility tables the old resolver and publisher still use: `public.lesson_content` (full XML, teacher/founder only) and `public.student_lesson_content` (sanitised body, students included). `student_lesson_content` is read-only for `authenticated`; `lesson_content` is writable by authors (`can_author_lessons()`) because the legacy teacher creator still upserts it. The service role writes both. They do not grant access to canonical lessons.
+
+## Entitlements
+
+`public.access_grants` is the authoritative entitlement table for the canonical lesson tables (`lessons`, `lesson_student_content`, `lesson_protected`). A grant names a course and an optional validity window.
+
+`public.profiles.language_access` and `course_level` are the older UI fields. The legacy `lesson_content` fallback still reads them, but they do not grant access to canonical lessons. New work should write `access_grants`, not widen `language_access`.
+
+The founder portal now mirrors a teacher's `language_access` into `teacher_languages` when the profile is saved, because canonical teacher lesson access reads `teacher_languages`. The migration also backfills existing teacher assignments from `profiles.language_access`; a wildcard `*` cannot be represented there, so those teachers are skipped and the founder should assign explicit languages for canonical access. The table also carries a legacy `teacher_id` column, and the canonical policies honour it; the founder portal only writes `user_id`, so clean legacy `teacher_id` rows before relying on a revocation. Student canonical access still needs per-course `access_grants` rows; the profile fields alone do not grant a course.
+
+`lessons.body` is read by the resolver for teachers and founders only. The ingest scripts do not populate it and the student `lessons` policy is row-level, so a populated `body` would be reachable through the REST API even though the row is metadata-only. Keep the column empty or sanitized, or move the teacher body to a separate teacher-only table before adding content; the resolver now refuses the `lessons` path for students.
 
 ## Content Publishing Policy
 
 A lesson is published only when a roadmap lists it with a lessonFile. To publish a draft, add it to a roadmap.
 
-## Order of Execution
+## Shared Repositories
 
-When provisioning or applying migrations to a fresh Supabase environment, execute the migrations in numerical order:
-1. `0001_core_profiles_and_lessons.sql`
-2. `0002_session_content.sql`
-3. `0003_manual_content.sql`
-4. `0004_fix_profiles_policy_recursion.sql`
-5. `0005_profile_onboarding_and_founder_updates.sql`
-
-This guarantees that base tables (e.g. `public.profiles`) exist prior to subsequent `ALTER TABLE` statements or policy references.
+- **`COSYplatform`**: owns the canonical schema and the migration chain.
+- **`COSYevents` & `COSYmanuals`**: must not maintain separate `schema.sql` files. They apply the migrations from this repository.

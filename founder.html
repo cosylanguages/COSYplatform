@@ -886,6 +886,54 @@
       }
     }
 
+    async function syncTeacherLanguages(client, userId, role, languageAccess) {
+      if (role !== 'teacher') {
+        const { error } = await client
+          .from('teacher_languages')
+          .delete()
+          .eq('user_id', userId);
+        if (error) throw error;
+        return;
+      }
+
+      if (!Array.isArray(languageAccess) || languageAccess.includes('*')) {
+        throw new Error('Wildcard teacher access cannot be represented in teacher_languages; assign explicit languages for canonical lesson access.');
+      }
+
+      const desired = new Set(
+        languageAccess.map(lang => String(lang).toLowerCase()).filter(Boolean)
+      );
+      const { data: existing, error } = await client
+        .from('teacher_languages')
+        .select('language')
+        .eq('user_id', userId);
+      if (error) throw error;
+
+      const current = new Set(
+        (existing || []).map(row => String(row.language).toLowerCase()).filter(Boolean)
+      );
+      const toDelete = [...current].filter(lang => !desired.has(lang));
+      const toInsert = [...desired].filter(lang => !current.has(lang));
+
+      if (toDelete.length) {
+        const { error: deleteError } = await client
+          .from('teacher_languages')
+          .delete()
+          .eq('user_id', userId)
+          .in('language', toDelete);
+        if (deleteError) throw deleteError;
+      }
+      if (toInsert.length) {
+        const { error: insertError } = await client
+          .from('teacher_languages')
+          .upsert(
+            toInsert.map(language => ({ user_id: userId, language })),
+            { onConflict: 'user_id,language', ignoreDuplicates: true }
+          );
+        if (insertError) throw insertError;
+      }
+    }
+
     async function saveUserProfile(userId) {
       const client = window.CosyAuth.client;
       const statusEl = document.getElementById(`status-${userId}`);
@@ -906,7 +954,7 @@
       if (rawLangs === '*') {
         language_access = ['*'];
       } else if (rawLangs) {
-        language_access = rawLangs.split(',').map(s => s.trim()).filter(Boolean);
+        language_access = rawLangs.split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
       }
 
       let hosted_sessions = [];
@@ -936,8 +984,20 @@
           if (statusEl) statusEl.innerHTML = `<span style="color: #ef4444; font-weight: 600;">${window.CosyI18n.t('founder.notSavedErr')}</span>`;
           if (window.CosyUI && window.CosyUI.toast) CosyUI.toast(window.CosyI18n.t('founder.notSavedErr'), 'error');
         } else {
+          let languageSyncError = null;
+          try {
+            await syncTeacherLanguages(client, userId, role, language_access);
+          } catch (syncError) {
+            languageSyncError = syncError;
+            console.warn('[founder] Teacher language sync failed:', syncError);
+          }
+
           if (statusEl) statusEl.innerHTML = `<span style="color: #047857; font-weight: 600;">${window.CosyI18n.t('founder.savedSuccess')}</span>`;
-          if (window.CosyUI && window.CosyUI.toast) CosyUI.toast(window.CosyI18n.t('founder.savedSuccess'), 'success');
+          if (languageSyncError) {
+            if (window.CosyUI && window.CosyUI.toast) CosyUI.toast('Profile saved, but teacher_languages could not be synced. Assign explicit languages for canonical lesson access.', 'warning');
+          } else {
+            if (window.CosyUI && window.CosyUI.toast) CosyUI.toast(window.CosyI18n.t('founder.savedSuccess'), 'success');
+          }
           setTimeout(() => { if (statusEl) statusEl.innerHTML = ''; }, 3000);
         }
       } catch (err) {
