@@ -117,5 +117,19 @@ test('teacher reports a student from the progress table', async ({ browser }) =>
     evidence: { surface: 'teacher_student_progress' }
   });
 
+  page.once('dialog', dialog => dialog.accept());
+  await page.click('#my-students-table-container button:has-text("Block")');
+  await expect(page.locator('#teacher-blocks-card')).toBeVisible();
+  expect(mock.blocks).toHaveLength(1);
+  expect(mock.blocks[0]).toMatchObject({
+    blocker_id: '22222222-2222-4222-8222-222222222222',
+    blocked_id: '11111111-1111-4111-8111-111111111111'
+  });
+
+  page.once('dialog', dialog => dialog.accept());
+  await page.click('#teacher-blocks-list button:has-text("Unblock")');
+  await expect(page.locator('#teacher-blocks-card')).toBeHidden();
+  expect(mock.blocks).toHaveLength(0);
+
   await context.close();
 });

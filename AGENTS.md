@@ -72,7 +72,8 @@ block action, and the workspace lists the caller's blocks with an unblock button
 The reporter creates and reads only their own row; the insert trigger forces `open`; a founder is the only
 role that can triage, resolve or dismiss, and each state change is audited. `priority` is generated from
 the category, with adult-to-teen contact, self-harm and threats urgent. The student teacher card and the teacher's student progress table have the
-first report forms, and the founder portal has the queue. Do not switch on a teen club or open direct
+first report forms, both surfaces have a block action and a block list, and
+the founder portal has the queue. Do not switch on a teen club or open direct
 messages before the remaining primitives and the legal review exist.
 `public.has_active_course_grant(course_id)` is the one definition of the date window used by every
 lesson, course and Studio policy; `public.list_my_active_course_grants()` is the matching browser

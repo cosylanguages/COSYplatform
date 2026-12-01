@@ -17,3 +17,11 @@ test('teacher can report a concern from the student progress table', () => {
   assert.match(teacher, /data-student-id="\$\{escapeHtml\(r\.student_id\)\}"/);
   assert.match(teacher, /target_user_id: teacherReportTarget\.id/);
 });
+
+test('teacher can block and unblock a student from the progress table', () => {
+  assert.match(teacher, /id="teacher-blocks-card"/);
+  assert.match(teacher, /function blockTeacherStudent/);
+  assert.match(teacher, /function unblockTeacherStudent/);
+  assert.match(teacher, /Blocked from the teacher student table/);
+  assert.match(teacher, /onclick="unblockTeacherStudent\(/);
+});
