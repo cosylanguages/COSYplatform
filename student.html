@@ -545,6 +545,7 @@
         }
         authData.profile = serverProfile;
       }
+      window.currentStudentProfile = authData.profile;
 
       if (window.CosyModeSwitcher) {
         window.CosyModeSwitcher.mount('#founder-mode-switcher', { role: authData.profile.role, active: 'student' });
@@ -557,14 +558,14 @@
         // Studio content is served through lesson_student_content RLS, which checks
         // published course placement and the signed-in student's active entitlement.
         if (!lessonParam.startsWith('studio:') && !window.CosyAuth.canAccessCourseId(courseParam, authData.profile)) {
-          renderAccessDenied('Course unavailable', 'You do not have access to this course.');
+          renderAccessDenied('Course unavailable', 'You do not have access to this course.', courseParam);
           return;
         }
         renderLesson(lessonParam, authData.profile);
       } else if (courseParam) {
         // A direct course URL must honour the same entitlement rules as the catalog.
         if (!window.CosyAuth.canAccessCourseId(courseParam, authData.profile)) {
-          renderAccessDenied('Course unavailable', 'You do not have access to this course.');
+          renderAccessDenied('Course unavailable', 'You do not have access to this course.', courseParam);
           return;
         }
         renderCourseRoadmap(courseParam, levelParam, authData.profile, authData);
@@ -573,13 +574,44 @@
       }
     }
 
-    function renderAccessDenied(title, message) {
+    function renderAccessDenied(title, message, courseId) {
+      const requestAction = courseId
+        ? `<div style="margin-top: 16px; display: grid; gap: 8px; justify-items: start;">
+             <button type="button" class="btn" onclick="requestCourseAccessFromDenied('${escapeStudentHtml(courseId)}')" style="background: var(--student-primary); color: white; padding: 9px 16px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer;">Request access</button>
+             <p id="denied-request-status" role="status" aria-live="polite" style="margin: 0; font-size: 0.85rem; color: var(--cosy-color-ink-muted, #64748b);"></p>
+           </div>`
+        : '';
       document.getElementById('app-root').innerHTML = `
         <div class="access-denied">
-          <h2>🔒 ${title}</h2>
-          <p>${message}</p>
+          <h2>🔒 ${escapeStudentHtml(title)}</h2>
+          <p>${escapeStudentHtml(message)}</p>
+          ${requestAction}
         </div>
       `;
+    }
+
+    async function requestCourseAccessFromDenied(courseId) {
+      const profile = window.currentStudentProfile;
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      const status = document.getElementById('denied-request-status');
+      if (!courseId || !profile || !client) return;
+      const note = window.prompt('Anything that helps us place you? (optional)', '');
+      if (note === null) return;
+      try {
+        const { error } = await client.from('course_access_requests').insert({
+          student_id: profile.id,
+          course_id: courseId,
+          note: note.trim() || null
+        });
+        if (error) throw error;
+        if (status) status.textContent = 'Request sent. A teacher or founder will review it.';
+      } catch (error) {
+        if (status) {
+          status.textContent = error.code === '23505'
+            ? 'You already have a pending request for this course.'
+            : `Could not send the request: ${error.message || 'unknown error'}`;
+        }
+      }
     }
 
     async function withGrantedCourses(manifest) {
