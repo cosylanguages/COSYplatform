@@ -88,3 +88,34 @@ test('student requests access, reports and blocks; founder approves and resolves
   await studentContext.close();
   await founderContext.close();
 });
+
+test('teacher reports a student from the progress table', async ({ browser }) => {
+  const mock = new SupabaseMock();
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  await mock.install(page);
+
+  await page.goto('/login.html?redirect=teacher.html%3Fview%3Ddashboard');
+  await page.fill('#email', 'teacher@cosy.test');
+  await page.fill('#password', 'cosy-test');
+  await page.click('#submit-btn');
+  await page.waitForURL(/\/teacher\.html\?view=dashboard/);
+
+  await expect(page.locator('#my-students-table-container')).toContainText('Test Student');
+  await page.click('#my-students-table-container button:has-text("Report")');
+  await expect(page.locator('#teacher-report-panel')).toBeVisible();
+  await page.selectOption('#teacher-report-category', 'spam');
+  await page.fill('#teacher-report-note', 'Repeated advertising in class.');
+  await page.click('#teacher-report-panel button:has-text("Send report")');
+  await expect(page.locator('#teacher-report-status')).toContainText('Report sent');
+
+  expect(mock.reports).toHaveLength(1);
+  expect(mock.reports[0]).toMatchObject({
+    reporter_id: '22222222-2222-4222-8222-222222222222',
+    target_user_id: '11111111-1111-4111-8111-111111111111',
+    category: 'spam',
+    evidence: { surface: 'teacher_student_progress' }
+  });
+
+  await context.close();
+});

@@ -627,6 +627,7 @@
               <option value="all">All reports</option>
             </select>
           </label>
+          <p id="moderation-report-summary" style="margin: 0 0 10px; font-size: 0.8rem; color: var(--cosy-color-ink-muted, #64748b);"></p>
           <div id="moderation-reports-container">
             <p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;">Loading reports…</p>
           </div>
@@ -1163,6 +1164,10 @@
           const rank = row => (row.priority === 'urgent' ? 0 : 2) + (['open', 'triaged'].includes(row.status) ? 0 : 1);
           return rank(a) - rank(b) || new Date(b.created_at) - new Date(a.created_at);
         });
+        const openCount = rows.filter(row => ['open', 'triaged'].includes(row.status)).length;
+        const urgentCount = rows.filter(row => ['open', 'triaged'].includes(row.status) && row.priority === 'urgent').length;
+        const summary = document.getElementById('moderation-report-summary');
+        if (summary) summary.textContent = `${openCount} open · ${urgentCount} urgent · ${rows.length} shown`;
         const userIds = [...new Set(rows.flatMap(row => [row.reporter_id, row.target_user_id]).filter(Boolean))];
         let names = new Map();
         if (userIds.length) {

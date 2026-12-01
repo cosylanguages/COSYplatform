@@ -36,4 +36,6 @@ test('founder queue filters to open and urgent reports and sorts urgent first', 
   assert.match(founder, /filter === 'urgent'/);
   assert.match(founder, /row\.priority === 'urgent' \? 0 : 2/);
   assert.match(founder, /No reports match this filter/);
+  assert.match(founder, /id="moderation-report-summary"/);
+  assert.match(founder, /openCount/);
 });
