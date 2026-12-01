@@ -11,6 +11,12 @@ Part of the COSY Languages ecosystem: https://cosylanguages.github.io/COSYlangua
 - **Founder mode:** only the founder account can switch between student, teacher and founder workspaces.
 - **Student data:** lesson answers, progress, vocabulary, submissions and grants live in Supabase and are filtered by RLS.
 
+## Community and safeguarding
+
+COSY is for adults and teenagers. Teen accounts, speaking clubs and magazine contributions follow
+`docs/SAFEGUARDING.md` and the learner-facing `docs/COMMUNITY_GUIDELINES.md`. Teen community access is
+not opened until guardian consent, blocking, reporting and two-adult club rooms exist.
+
 ## Content source files
 
 `curriculums/`, `roadmaps/`, `lessons/`, `activities/` and `schemas/` are source material for the publish pipeline. The deployed app reads lesson bodies from Supabase, not directly from `lessons/`.
