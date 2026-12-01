@@ -20,6 +20,8 @@ test('the audit labels cover profile and teacher-link events', () => {
   assert.match(founder, /teacher_link\.created/);
   assert.match(founder, /teacher_link\.status_changed/);
   assert.match(founder, /teacher_link\.deleted/);
+  assert.match(founder, /user_block\.created/);
+  assert.match(founder, /user_block\.deleted/);
 });
 
 test('admin actions refresh the change log', () => {
