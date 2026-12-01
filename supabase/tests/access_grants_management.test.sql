@@ -162,15 +162,41 @@ SELECT is(
 SELECT tests.course_access_authenticate_as('aaaaaaaa-0000-0000-0000-0000000000e1'::UUID);
 
 SELECT results_eq(
-  $$ WITH removed AS (
-       DELETE FROM public.access_grants
+  $$ WITH closed AS (
+       UPDATE public.access_grants
+       SET revoked_at = NOW()
        WHERE user_id = 'aaaaaaaa-0000-0000-0000-0000000000e2'
          AND course_id = 'access-grant-en-a1'
        RETURNING grant_id
      )
-     SELECT COUNT(*)::int FROM removed $$,
+     SELECT COUNT(*)::int FROM closed $$,
   ARRAY[1],
   'Founder can revoke course access'
+);
+
+SELECT is(
+  (SELECT revoked_by FROM public.access_grants
+   WHERE user_id = 'aaaaaaaa-0000-0000-0000-0000000000e2'
+     AND course_id = 'access-grant-en-a1'),
+  'aaaaaaaa-0000-0000-0000-0000000000e1'::UUID,
+  'The revocation trigger records the founder'
+);
+
+SELECT is(
+  (SELECT COUNT(*)::int FROM public.access_grants
+   WHERE user_id = 'aaaaaaaa-0000-0000-0000-0000000000e2'
+     AND course_id = 'access-grant-en-a1'),
+  1,
+  'The revoked grant remains for audit'
+);
+
+SELECT throws_ok(
+  $$ DELETE FROM public.access_grants
+     WHERE user_id = 'aaaaaaaa-0000-0000-0000-0000000000e2'
+       AND course_id = 'access-grant-en-a1' $$,
+  '42501',
+  NULL,
+  'The browser cannot delete a grant and erase its audit trail'
 );
 
 SELECT tests.course_access_authenticate_as('aaaaaaaa-0000-0000-0000-0000000000e2'::UUID);
@@ -182,9 +208,52 @@ SELECT is(
 );
 
 SELECT is(
+  (SELECT COUNT(*)::int FROM public.list_my_active_course_grants()),
+  0,
+  'The student RPC excludes a revoked grant'
+);
+
+SELECT is(
   (SELECT COUNT(*)::int FROM public.lesson_student_content WHERE lesson_id = 'access-grant-lesson'),
   0,
   'A revoked student loses the lesson body'
+);
+
+SELECT tests.course_access_authenticate_as('aaaaaaaa-0000-0000-0000-0000000000e1'::UUID);
+
+SELECT results_eq(
+  $$ WITH reactivated AS (
+       UPDATE public.access_grants
+       SET revoked_at = NULL, valid_until = NULL
+       WHERE user_id = 'aaaaaaaa-0000-0000-0000-0000000000e2'
+         AND course_id = 'access-grant-en-a1'
+       RETURNING grant_id
+     )
+     SELECT COUNT(*)::int FROM reactivated $$,
+  ARRAY[1],
+  'Founder can reactivate a revoked grant'
+);
+
+SELECT is(
+  (SELECT revoked_by FROM public.access_grants
+   WHERE user_id = 'aaaaaaaa-0000-0000-0000-0000000000e2'
+     AND course_id = 'access-grant-en-a1'),
+  NULL::UUID,
+  'Reactivation clears the revoker'
+);
+
+SELECT tests.course_access_authenticate_as('aaaaaaaa-0000-0000-0000-0000000000e2'::UUID);
+
+SELECT is(
+  public.has_active_course_grant('access-grant-en-a1'),
+  true,
+  'The active-grant predicate accepts a reactivated grant'
+);
+
+SELECT results_eq(
+  $$ SELECT course_id FROM public.list_my_active_course_grants() ORDER BY course_id $$,
+  ARRAY['access-grant-en-a1'],
+  'The student RPC returns the reactivated grant'
 );
 
 SELECT * FROM finish();

@@ -20,9 +20,11 @@ test('the founder portal exposes a course access form and grant table', () => {
 test('grant and revoke write the canonical access_grants table', () => {
   assert.match(html, /\.from\('access_grants'\)\.insert\(payload\)/);
   assert.match(html, /\.from\('access_grants'\)\.update\(payload\)/);
-  assert.match(html, /\.from\('access_grants'\)\.delete\(\)\.eq\('grant_id'/);
+  assert.match(html, /revoked_at: new Date\(\)\.toISOString\(\)/);
+  assert.doesNotMatch(html, /\.from\('access_grants'\)\.delete\(/);
   assert.match(html, /valid_until: validUntil \|\| null/);
   assert.match(html, /granted_by: window\.currentUserId \|\| null/);
+  assert.match(html, /id="grant-show-revoked"/);
 });
 
 test('user-management values are escaped before they reach an attribute', () => {

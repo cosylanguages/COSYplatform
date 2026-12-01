@@ -37,7 +37,11 @@ existing assignments and expands `*` to the languages the manifest publishes. St
 is granted per course from the founder portal's `Schedules & Course Access` panel, which writes
 `access_grants` with the validity window; `granted_by` is stamped by an insert trigger, not trusted
 from the browser. `supabase/tests/access_grants_management.test.sql` covers founder grant/revoke,
-student read, expiry, the student-denied write, the trigger and the active-grant predicate.
+student read, expiry, revocation history, reactivation, the student-denied write, both triggers and the
+active-grant predicate. Revocation is an update (`revoked_at`, `revoked_by`, `revoke_reason`), not a
+delete: `20261201004000_access_grant_lifecycle.sql` keeps the row, excludes it from the active predicate
+and the student RPC, and lets a founder reactivate it by clearing `revoked_at`. `DELETE` is revoked from
+`authenticated`, so the browser cannot erase the audit trail.
 `public.has_active_course_grant(course_id)` is the one definition of the date window used by every
 lesson, course and Studio policy; `public.list_my_active_course_grants()` is the matching browser
 call, so `CosyAuth.grantedCourseIds` cannot disagree with RLS about expiry.

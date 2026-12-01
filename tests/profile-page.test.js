@@ -52,6 +52,8 @@ test('profile page loads and renders the signed-in user data', () => {
   assert.ok(html.includes('window.CosyAuth.getAuthAndProfile()'));
   assert.ok(html.includes("from('profiles')"));
   assert.ok(html.includes("from('access_grants')"));
+  assert.ok(html.includes("revoked_at"));
+  assert.ok(html.includes("key: 'revoked'"));
   assert.doesNotMatch(html, /from\('access_grants'\)\.select\('\*'\)\.order/);
   assert.ok(html.includes("'lesson_progress'"));
   assert.ok(html.includes("from('lesson_submissions')"));
