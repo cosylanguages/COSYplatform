@@ -96,6 +96,12 @@ SELECT is(
   'The active-grant predicate resolves the grant'
 );
 
+SELECT results_eq(
+  $$ SELECT course_id FROM public.list_my_active_course_grants() ORDER BY course_id $$,
+  ARRAY['access-grant-en-a1'],
+  'The student RPC returns the active grant'
+);
+
 SELECT tests.course_access_authenticate_as('aaaaaaaa-0000-0000-0000-0000000000e3'::UUID);
 
 SELECT is(
@@ -139,6 +145,12 @@ SELECT is(
   public.has_active_course_grant('access-grant-en-a1'),
   false,
   'The active-grant predicate rejects an expired grant'
+);
+
+SELECT is(
+  (SELECT COUNT(*)::int FROM public.list_my_active_course_grants()),
+  0,
+  'The student RPC excludes an expired grant'
 );
 
 SELECT is(

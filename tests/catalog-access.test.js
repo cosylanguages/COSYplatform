@@ -72,4 +72,5 @@ test('the student catalog merges granted courses that the manifest lacks', () =>
   assert.ok(html.includes('async function withGrantedCourses(manifest)'));
   assert.ok(html.includes("from('courses')"));
   assert.ok(html.includes('const fullManifest = await withGrantedCourses(manifest);'));
+  assert.ok(html.includes('Array.isArray(window.CosyAuth.FULL_MANIFEST)'));
 });

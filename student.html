@@ -612,7 +612,9 @@
     async function renderStudentCatalog(profile) {
       const appRoot = document.getElementById('app-root');
 
-      const manifest = window.CosyAuth ? window.CosyAuth.FULL_MANIFEST : [];
+      const manifest = (window.CosyAuth && Array.isArray(window.CosyAuth.FULL_MANIFEST))
+        ? window.CosyAuth.FULL_MANIFEST
+        : [];
       const fullManifest = await withGrantedCourses(manifest);
 
       const currentLang = urlParams.get('langFilter') || 'all';
