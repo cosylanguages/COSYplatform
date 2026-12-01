@@ -63,8 +63,13 @@ gated on age band, guardian consent, blocking, reporting and two-adult club room
 other four are not. `public.user_blocks` lets a user create and remove their own block; the blocked user
 cannot read the row, a founder can read all rows but cannot edit them, and `is_blocked_between(a,b)` is
 the mutual predicate future room and message policies should call. Block create/delete writes
-`user_block.created` / `user_block.deleted` to `admin_audit_log`. Do not switch on a teen club or open
-direct messages before the remaining primitives and the legal review exist.
+`user_block.created` / `user_block.deleted` to `admin_audit_log`.
+`public.moderation_reports` holds a report about a profile, lesson, room, message or magazine comment.
+The reporter creates and reads only their own row; the insert trigger forces `open`; a founder is the only
+role that can triage, resolve or dismiss, and each state change is audited. `priority` is generated from
+the category, with adult-to-teen contact, self-harm and threats urgent. The student teacher card has the
+first report form, and the founder portal has the queue. Do not switch on a teen club or open direct
+messages before the remaining primitives and the legal review exist.
 `public.has_active_course_grant(course_id)` is the one definition of the date window used by every
 lesson, course and Studio policy; `public.list_my_active_course_grants()` is the matching browser
 call, so `CosyAuth.grantedCourseIds` cannot disagree with RLS about expiry.

@@ -451,6 +451,7 @@
       await loadCourseAccess();
       await loadTeacherLinks();
       await loadAdminAudit();
+      await loadModerationReports();
     }
 
     async function renderFounderDashboard() {
@@ -613,6 +614,14 @@
           <p style="color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 1rem;">Role, language, level, session and teacher-link changes, newest first. This is append-only.</p>
           <div id="admin-audit-container">
             <p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;">Loading recent changes…</p>
+          </div>
+        </div>
+
+        <div class="portal-section" id="moderation-reports-section">
+          <h2>🛡️ Moderation reports</h2>
+          <p style="color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 1rem;">Student reports about teachers and other users. Urgent categories are marked first. This queue is readable only by a founder.</p>
+          <div id="moderation-reports-container">
+            <p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;">Loading reports…</p>
           </div>
         </div>
 
@@ -1124,6 +1133,105 @@
           </table>
         </div>
       `;
+    }
+
+    async function loadModerationReports() {
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      const container = document.getElementById('moderation-reports-container');
+      if (!client || !container) return;
+
+      try {
+        const { data: reports, error } = await client
+          .from('moderation_reports')
+          .select('report_id, reporter_id, category, target_type, target_id, target_user_id, note, priority, status, created_at, acknowledged_at, resolved_at, resolution_note')
+          .order('created_at', { ascending: false })
+          .limit(100);
+        if (error) throw error;
+
+        const rows = reports || [];
+        const userIds = [...new Set(rows.flatMap(row => [row.reporter_id, row.target_user_id]).filter(Boolean))];
+        let names = new Map();
+        if (userIds.length) {
+          const { data: profiles, error: profileError } = await client
+            .from('profiles')
+            .select('id, display_name')
+            .in('id', userIds);
+          if (profileError) throw profileError;
+          names = new Map((profiles || []).map(profile => [profile.id, profile.display_name || profile.id.slice(0, 8)]));
+        }
+
+        if (!rows.length) {
+          container.innerHTML = '<p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;">No reports yet.</p>';
+          return;
+        }
+
+        const categoryLabels = {
+          adult_teen_contact: 'Adult-to-teen contact',
+          harassment: 'Harassment',
+          hate_speech: 'Hate speech',
+          sexual_content: 'Sexual content',
+          threat: 'Threat',
+          self_harm: 'Self-harm concern',
+          doxxing: 'Private information',
+          spam: 'Spam or scam',
+          impersonation: 'Impersonation',
+          other: 'Something else'
+        };
+
+        container.innerHTML = rows.map(report => {
+          const reporter = escapeText(names.get(report.reporter_id) || report.reporter_id.slice(0, 8));
+          const target = escapeText(names.get(report.target_user_id) || report.target_id);
+          const note = report.note ? `<p style="margin: 8px 0 0; font-size: 0.86rem; color: var(--cosy-color-ink, #0f172a); white-space: pre-wrap;">${escapeText(report.note)}</p>` : '';
+          const resolution = report.resolution_note ? `<p style="margin: 8px 0 0; font-size: 0.82rem; color: var(--cosy-color-ink-muted, #64748b);">Resolution: ${escapeText(report.resolution_note)}</p>` : '';
+          const actions = report.status === 'open' || report.status === 'triaged'
+            ? `<div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;">
+                 ${report.status === 'open' ? `<button type="button" onclick="reviewModerationReport('${escapeText(report.report_id)}', 'triaged')" class="btn" style="background: #0f172a; color: white; border: none; border-radius: 6px; padding: 6px 12px; font-size: 0.8rem; font-weight: 700; cursor: pointer;">Mark triaged</button>` : ''}
+                 <button type="button" onclick="reviewModerationReport('${escapeText(report.report_id)}', 'resolved')" class="btn" style="background: #047857; color: white; border: none; border-radius: 6px; padding: 6px 12px; font-size: 0.8rem; font-weight: 700; cursor: pointer;">Resolve</button>
+                 <button type="button" onclick="reviewModerationReport('${escapeText(report.report_id)}', 'dismissed')" class="btn" style="background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px 12px; font-size: 0.8rem; font-weight: 700; cursor: pointer;">Dismiss</button>
+               </div>`
+            : '';
+          const priorityStyle = report.priority === 'urgent'
+            ? 'background: #fef2f2; color: #b91c1c; border-color: #fecaca;'
+            : 'background: #f8fafc; color: #475569; border-color: #e2e8f0;';
+          return `<article style="border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; margin-bottom: 10px; background: white;">
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;">
+              <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
+                <strong style="color: var(--cosy-color-ink, #0f172a);">${escapeText(categoryLabels[report.category] || report.category)}</strong>
+                <span style="font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; border: 1px solid; border-radius: 999px; padding: 2px 8px; ${priorityStyle}">${escapeText(report.priority)}</span>
+                <span style="font-size: 0.75rem; color: var(--cosy-color-ink-muted, #64748b);">${escapeText(report.status)}</span>
+              </div>
+              <span style="font-size: 0.75rem; color: var(--cosy-color-ink-muted, #64748b);">${escapeText(formatAuditTime(report.created_at))}</span>
+            </div>
+            <p style="margin: 8px 0 0; font-size: 0.82rem; color: var(--cosy-color-ink-muted, #64748b);">${reporter} → ${target} (${escapeText(report.target_type)})</p>
+            ${note}
+            ${resolution}
+            ${actions}
+          </article>`;
+        }).join('');
+      } catch (error) {
+        container.innerHTML = `<div class="cosy-inline-error" role="alert"><div><strong>Moderation reports unavailable</strong><p>${escapeText(error.message || 'Could not load reports.')}</p></div></div>`;
+      }
+    }
+
+    async function reviewModerationReport(reportId, status) {
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      if (!client || !reportId) return;
+      let resolutionNote = null;
+      if (status === 'resolved' || status === 'dismissed') {
+        const answer = window.prompt(status === 'resolved' ? 'What was done?' : 'Why dismiss this report?', '');
+        if (answer === null) return;
+        resolutionNote = answer.trim() || null;
+      }
+      const { error } = await client
+        .from('moderation_reports')
+        .update({ status, resolution_note: resolutionNote })
+        .eq('report_id', reportId);
+      if (error) {
+        window.alert(`Could not update the report: ${error.message || 'unknown error'}`);
+        return;
+      }
+      await loadModerationReports();
+      await loadAdminAudit();
     }
 
     async function loadCourseAccess() {
