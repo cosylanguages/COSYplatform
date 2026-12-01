@@ -57,6 +57,11 @@ their own `granted_by`/`revoked_by`, so the generic log does not duplicate them.
 `course_access_requests_guard_write` lets a student withdraw a pending request only: it restores the
 request id, student, course, note and creation time, clears the review fields, and a pending row cannot
 carry a reviewer.
+`docs/SAFEGUARDING.md` is the operator policy for teen accounts, speaking clubs, recording consent and
+moderation; `docs/COMMUNITY_GUIDELINES.md` is the learner-facing version. Teen community access is
+gated on age band, guardian consent, blocking, reporting and two-adult club rooms, none of which is built
+yet. Do not switch on a teen club or open direct messages before those primitives and the legal review
+exist.
 `public.has_active_course_grant(course_id)` is the one definition of the date window used by every
 lesson, course and Studio policy; `public.list_my_active_course_grants()` is the matching browser
 call, so `CosyAuth.grantedCourseIds` cannot disagree with RLS about expiry.
