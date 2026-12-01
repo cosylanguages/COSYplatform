@@ -45,7 +45,10 @@ and the student RPC, and lets a founder reactivate it by clearing `revoked_at`. 
 is the student-initiated path: a student inserts a pending request for their own id, reads and cancels
 their own requests, and a founder reviews all requests. `approve_course_access_request` writes or
 reactivates the grant and closes the request in one transaction; `decline_course_access_request` closes
-it without a grant. The review trigger stamps `reviewed_at`/`reviewed_by` from `auth.uid()`.
+it without a grant. The review trigger stamps `reviewed_at`/`reviewed_by` from `auth.uid()`. The student workspace shows an
+`Ask to join a course` card in the catalog, lists the learner's own requests and lets them withdraw a pending
+one; the founder `Schedules & Course Access` panel has a pending-request queue with Approve and Decline.
+Approval uses `approve_course_access_request`, so the grant and the request close together.
 `public.has_active_course_grant(course_id)` is the one definition of the date window used by every
 lesson, course and Studio policy; `public.list_my_active_course_grants()` is the matching browser
 call, so `CosyAuth.grantedCourseIds` cannot disagree with RLS about expiry.
