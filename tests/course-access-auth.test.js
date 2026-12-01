@@ -46,6 +46,21 @@ test('a granted course can be opened by id even when the static manifest lacks i
   assert.equal(auth.canAccessCourseId('granted-only-course', profile), true);
 });
 
+test('the grant cache comes from the server predicate, not browser date maths', async () => {
+  const auth = loadAuthGuard();
+  let called = null;
+  auth.client = {
+    rpc: async (name) => {
+      called = name;
+      return { data: [{ course_id: 'a' }, { course_id: 'b' }], error: null };
+    }
+  };
+
+  const ids = await auth.loadAccessGrants();
+  assert.equal(called, 'list_my_active_course_grants');
+  assert.deepEqual([...ids], ['a', 'b']);
+});
+
 test('a founder still has unrestricted access', () => {
   const auth = loadAuthGuard();
   assert.equal(

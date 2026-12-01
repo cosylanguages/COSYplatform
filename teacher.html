@@ -1474,7 +1474,7 @@
           const { data: langData } = await client
             .from('teacher_languages')
             .select('language')
-            .eq('teacher_id', authData.user.id);
+            .or('user_id.eq.' + authData.user.id + ',teacher_id.eq.' + authData.user.id);
           if (langData && langData.length > 0) {
             serverProfile.language_access = langData.map(l => l.language);
           }

@@ -33,16 +33,19 @@ loses authoring even if a stale grant row remains. `20261201001000_legacy_lesson
 `lesson_content` stays writable by authors, `student_lesson_content` is read-only, and neither is
 the canonical lesson path. The founder portal now syncs a teacher's `language_access` into
 `teacher_languages`, because canonical teacher access reads that table; the migration backfills the
-existing assignments, `*` is not representable and produces a warning. Student canonical access is
-granted per course from the founder portal's `Schedules & Course Access` panel, which writes
-`access_grants` with the validity window and `granted_by`, and can revoke it.
-`supabase/tests/access_grants_management.test.sql` covers founder grant/revoke, student read,
-expiry and the student-denied write. `shared/js/auth-guard.js` loads the student's active grants into
-`CosyAuth.grantedCourseIds`, and `isCourseAccessible`/`canAccessCourseId` treat a grant as sufficient,
-so a per-course entitlement can open a course outside the broad `language_access`/`course_level`
-filter. The founder portal's `Teacher–Student Links` section writes `teacher_students` the same way;
-`supabase/tests/teacher_links_management.test.sql` covers founder link/unlink and teacher/student
-visibility.
+existing assignments and expands `*` to the languages the manifest publishes. Student canonical access
+is granted per course from the founder portal's `Schedules & Course Access` panel, which writes
+`access_grants` with the validity window; `granted_by` is stamped by an insert trigger, not trusted
+from the browser. `supabase/tests/access_grants_management.test.sql` covers founder grant/revoke,
+student read, expiry, the student-denied write, the trigger and the active-grant predicate.
+`public.has_active_course_grant(course_id)` is the one definition of the date window used by every
+lesson, course and Studio policy; `public.list_my_active_course_grants()` is the matching browser
+call, so `CosyAuth.grantedCourseIds` cannot disagree with RLS about expiry.
+`isCourseAccessible`/`canAccessCourseId` treat a grant as sufficient, and `student.html` merges a
+granted course from `courses` when the static manifest lacks it. The founder course picker hides
+`not_yet_available` manifest entries. The founder portal's `Teacher–Student Links` section writes
+`teacher_students`; `supabase/tests/teacher_links_management.test.sql` covers founder link/unlink and
+teacher/student visibility.
 
 ## Speaking method
 `docs/SPEAKING_METHODOLOGY.md` is the proposal for how the decks should teach: blocks introduced

@@ -1039,7 +1039,14 @@
         }
 
         courseAccessState.profiles = new Map((profilesRes.data || []).map(profile => [profile.id, profile]));
-        courseAccessState.courses = new Map((coursesRes.data || []).map(course => [course.id, course]));
+        const manifestById = new Map(
+          ((window.CosyAuth && window.CosyAuth.FULL_MANIFEST) || []).map(course => [course.id, course])
+        );
+        const openableCourses = (coursesRes.data || []).filter(course => {
+          const manifestCourse = manifestById.get(course.id);
+          return !manifestCourse || manifestCourse.status !== 'not_yet_available';
+        });
+        courseAccessState.courses = new Map(openableCourses.map(course => [course.id, course]));
         courseAccessState.grants = grantsRes.data || [];
 
         const studentOptions = ['<option value="">Select a student…</option>'];
@@ -1332,12 +1339,17 @@
         return;
       }
 
-      if (!Array.isArray(languageAccess) || languageAccess.includes('*')) {
-        throw new Error('Wildcard teacher access cannot be represented in teacher_languages; assign explicit languages for canonical lesson access.');
-      }
+      const requested = Array.isArray(languageAccess) ? languageAccess : [];
+      const manifestLanguages = ((window.CosyAuth && window.CosyAuth.FULL_MANIFEST) || [])
+        .map(course => String(course.lang || '').toLowerCase())
+        .filter(Boolean);
+      const fallbackLanguages = ['en', 'fr', 'ru', 'it', 'el', 'es', 'de', 'pt'];
+      const expanded = requested.includes('*')
+        ? (manifestLanguages.length ? manifestLanguages : fallbackLanguages)
+        : requested;
 
       const desired = new Set(
-        languageAccess.map(lang => String(lang).toLowerCase()).filter(Boolean)
+        expanded.map(lang => String(lang).toLowerCase()).filter(Boolean)
       );
       const { data: existing, error } = await client
         .from('teacher_languages')
@@ -1430,7 +1442,7 @@
 
           if (statusEl) statusEl.innerHTML = `<span style="color: #047857; font-weight: 600;">${window.CosyI18n.t('founder.savedSuccess')}</span>`;
           if (languageSyncError) {
-            if (window.CosyUI && window.CosyUI.toast) CosyUI.toast('Profile saved, but teacher_languages could not be synced. Assign explicit languages for canonical lesson access.', 'warning');
+            if (window.CosyUI && window.CosyUI.toast) CosyUI.toast('Profile saved, but teacher_languages could not be synced. Try again or assign explicit languages.', 'warning');
           } else {
             if (window.CosyUI && window.CosyUI.toast) CosyUI.toast(window.CosyI18n.t('founder.savedSuccess'), 'success');
           }

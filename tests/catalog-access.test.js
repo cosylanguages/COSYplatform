@@ -66,3 +66,10 @@ test('the hub page checks the signed-in role before rendering', () => {
   assert.ok(html.includes('window.CosyAccess.catalogRedirect(role, window.location.search)'));
   assert.ok(html.indexOf('if (!isStaff)') < html.indexOf('renderHubCatalog('));
 });
+
+test('the student catalog merges granted courses that the manifest lacks', () => {
+  const html = fs.readFileSync(path.join(root, 'student.html'), 'utf8');
+  assert.ok(html.includes('async function withGrantedCourses(manifest)'));
+  assert.ok(html.includes("from('courses')"));
+  assert.ok(html.includes('const fullManifest = await withGrantedCourses(manifest);'));
+});

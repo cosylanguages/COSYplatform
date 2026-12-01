@@ -582,10 +582,38 @@
       `;
     }
 
+    async function withGrantedCourses(manifest) {
+      const granted = window.CosyAuth ? window.CosyAuth.grantedCourseIds : null;
+      if (!granted || !granted.size) return manifest;
+
+      const known = new Set(manifest.map(course => course.id));
+      const missing = [...granted].filter(courseId => !known.has(courseId));
+      if (!missing.length) return manifest;
+
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      if (!client) return manifest;
+
+      const { data, error } = await client
+        .from('courses')
+        .select('id, title, language, cefr, course_type')
+        .in('id', missing);
+      if (error || !data) return manifest;
+
+      return manifest.concat(data.map(course => ({
+        id: course.id,
+        title: course.title,
+        track: course.course_type || 'General',
+        lang: course.language,
+        level: course.cefr,
+        status: 'available'
+      })));
+    }
+
     async function renderStudentCatalog(profile) {
       const appRoot = document.getElementById('app-root');
 
-      const fullManifest = window.CosyAuth ? window.CosyAuth.FULL_MANIFEST : [];
+      const manifest = window.CosyAuth ? window.CosyAuth.FULL_MANIFEST : [];
+      const fullManifest = await withGrantedCourses(manifest);
 
       const currentLang = urlParams.get('langFilter') || 'all';
       const currentTrack = urlParams.get('trackFilter') || 'all';
