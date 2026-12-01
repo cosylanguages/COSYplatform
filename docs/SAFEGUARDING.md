@@ -216,7 +216,7 @@ Safeguarding is also about not being made small.
 |---|---|---|
 | age band and consent | `profiles.age_band`, `guardian_consents`, `policy_version` | sign-up age step, guardian consent screen, withdrawal |
 | blocking | `user_blocks` with blocker/blocked and reason (built) | block action on the teacher card and block list in the student workspace (built); profile and room next |
-| reporting | `moderation_reports` (built), `moderation_actions`, evidence snapshot | report button on the teacher card and founder queue (built); other surfaces next |
+| reporting | `moderation_reports` (built), `moderation_actions`, evidence snapshot | report form on the teacher card and the teacher's student table, plus the founder queue (built); other surfaces next |
 | clubs | `club_rooms`, `club_members`, `club_messages`, room state | create room, waiting room, host controls, room rules |
 | recording | `recording_consents`, retention job | recording banner, per-person consent, delete date |
 | moderation | queue, assignment, SLA, appeal | moderator workspace, not founder-only |
