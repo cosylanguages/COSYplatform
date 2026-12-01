@@ -99,11 +99,15 @@ SELECT is(
 DELETE FROM public.user_blocks
 WHERE blocker_id = 'aaaaaaaa-0000-0000-0000-0000000000c2';
 
+SELECT tests.user_blocks_authenticate_as('aaaaaaaa-0000-0000-0000-0000000000c2'::UUID);
+
 SELECT is(
   (SELECT COUNT(*)::int FROM public.user_blocks),
   1,
   'The blocked person cannot delete the blocker row'
 );
+
+SELECT tests.user_blocks_authenticate_as('aaaaaaaa-0000-0000-0000-0000000000c3'::UUID);
 
 SELECT throws_ok(
   $$ INSERT INTO public.user_blocks (blocker_id, blocked_id)
