@@ -101,7 +101,16 @@ class SupabaseMock {
     this.reports = [];
     this.blocks = [];
     this.audit = [];
-    this.progress = [];
+    this.progress = [
+      {
+        student_id: '11111111-1111-4111-8111-111111111111',
+        lesson_id: 'EN-A1-001',
+        answered: 10,
+        correct: 8,
+        incorrect: 2,
+        last_activity: new Date().toISOString()
+      }
+    ];
     this.answers = [];
   }
 
@@ -177,8 +186,7 @@ class SupabaseMock {
     }
 
     const table = path;
-    const rows = this.rowsFor(table);
-    if (!rows) return jsonResponse(route, 404, { message: `Unknown table ${table}` });
+    const rows = this.rowsFor(table) || [];
 
     if (method === 'GET') {
       const filtered = rows.filter(row => rowMatches(row, url.searchParams));
