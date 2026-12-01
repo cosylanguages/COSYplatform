@@ -58,7 +58,9 @@ their own `granted_by`/`revoked_by`, so the generic log does not duplicate them.
 request id, student, course, note and creation time, clears the review fields, and a pending row cannot
 carry a reviewer.
 `docs/SAFEGUARDING.md` is the operator policy for teen accounts, speaking clubs, recording consent and
-moderation; `docs/COMMUNITY_GUIDELINES.md` is the learner-facing version. Teen community access is
+moderation; `docs/COMMUNITY_GUIDELINES.md` is the learner-facing version; `docs/AGE_AND_CONSENT_DESIGN.md`
+is the concrete age-band, guardian-consent and `can_join_community()` design, and it says not to collect
+a birth date or guardian email until legal review. Teen community access is
 gated on age band, guardian consent, blocking, reporting and two-adult club rooms; blocking is built, the
 other four are not. `public.user_blocks` lets a user create and remove their own block; the blocked user
 cannot read the row, a founder can read all rows but cannot edit them, and `is_blocked_between(a,b)` is

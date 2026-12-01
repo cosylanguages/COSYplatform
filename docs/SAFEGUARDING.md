@@ -279,5 +279,6 @@ learner's report or consent record.
 ## Related documents
 
 - `docs/COMMUNITY_GUIDELINES.md` - the learner-facing version.
+- `docs/AGE_AND_CONSENT_DESIGN.md` - the age-band, guardian-consent and enforcement design.
 - `docs/DATABASE.md` - the access-control model.
 - `AGENTS.md` - repository notes.
