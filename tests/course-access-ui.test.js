@@ -25,6 +25,15 @@ test('grant and revoke write the canonical access_grants table', () => {
   assert.match(html, /granted_by: window\.currentUserId \|\| null/);
 });
 
+test('user-management values are escaped before they reach an attribute', () => {
+  assert.match(html, /const langsValue = escapeText\(langsStr\)/);
+  assert.match(html, /const levelValue = escapeText\(p\.course_level \|\| '\*'\)/);
+  assert.match(html, /const sessionsValue = escapeText\(sessionsStr\)/);
+  assert.match(html, /value="\$\{langsValue\}"/);
+  assert.match(html, /value="\$\{levelValue\}"/);
+  assert.match(html, /value="\$\{sessionsValue\}"/);
+});
+
 test('the old fake balance top-up is gone', () => {
   assert.doesNotMatch(html, /topUpStudentBalance/);
   assert.doesNotMatch(html, /\+ 8 Lessons/);
