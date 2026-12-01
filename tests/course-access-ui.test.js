@@ -34,6 +34,18 @@ test('user-management values are escaped before they reach an attribute', () => 
   assert.match(html, /value="\$\{sessionsValue\}"/);
 });
 
+test('the founder course picker hides announced-only courses', () => {
+  assert.match(html, /manifestById/);
+  assert.match(html, /manifestCourse\.status !== 'not_yet_available'/);
+  assert.match(html, /openableCourses/);
+});
+
+test('the founder teacher-language sync expands a wildcard instead of throwing', () => {
+  assert.match(html, /requested\.includes\('\*'\)/);
+  assert.match(html, /fallbackLanguages/);
+  assert.doesNotMatch(html, /Wildcard teacher access cannot be represented/);
+});
+
 test('the old fake balance top-up is gone', () => {
   assert.doesNotMatch(html, /topUpStudentBalance/);
   assert.doesNotMatch(html, /\+ 8 Lessons/);

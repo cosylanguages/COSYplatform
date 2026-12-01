@@ -85,3 +85,8 @@ test('founder profile saves sync teacher_languages for canonical access', () => 
   assert.ok(founder.includes('syncTeacherLanguages'));
   assert.ok(founder.includes("from('teacher_languages')"));
 });
+
+test('the teacher workspace reads both teacher_languages identity columns', () => {
+  const teacher = read('teacher.html');
+  assert.ok(teacher.includes(".or('user_id.eq.' + authData.user.id + ',teacher_id.eq.' + authData.user.id)"));
+});

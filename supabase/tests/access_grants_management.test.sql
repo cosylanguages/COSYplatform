@@ -2,7 +2,7 @@
 -- File: supabase/tests/access_grants_management.test.sql
 BEGIN;
 
-SELECT plan(9);
+SELECT no_plan();
 
 CREATE SCHEMA IF NOT EXISTS tests;
 CREATE OR REPLACE FUNCTION tests.course_access_authenticate_as(p_user_id UUID)
@@ -68,6 +68,14 @@ SELECT results_eq(
   'Founder can grant course access'
 );
 
+SELECT is(
+  (SELECT granted_by FROM public.access_grants
+   WHERE user_id = 'aaaaaaaa-0000-0000-0000-0000000000e2'
+     AND course_id = 'access-grant-en-a1'),
+  'aaaaaaaa-0000-0000-0000-0000000000e1'::UUID,
+  'The insert trigger records the founder as granted_by'
+);
+
 SELECT tests.course_access_authenticate_as('aaaaaaaa-0000-0000-0000-0000000000e2'::UUID);
 
 SELECT is(
@@ -80,6 +88,12 @@ SELECT is(
   (SELECT COUNT(*)::int FROM public.lesson_student_content WHERE lesson_id = 'access-grant-lesson'),
   1,
   'A granted student can read the student lesson body'
+);
+
+SELECT is(
+  public.has_active_course_grant('access-grant-en-a1'),
+  true,
+  'The active-grant predicate resolves the grant'
 );
 
 SELECT tests.course_access_authenticate_as('aaaaaaaa-0000-0000-0000-0000000000e3'::UUID);
@@ -122,6 +136,12 @@ SELECT results_eq(
 SELECT tests.course_access_authenticate_as('aaaaaaaa-0000-0000-0000-0000000000e2'::UUID);
 
 SELECT is(
+  public.has_active_course_grant('access-grant-en-a1'),
+  false,
+  'The active-grant predicate rejects an expired grant'
+);
+
+SELECT is(
   (SELECT COUNT(*)::int FROM public.lesson_student_content WHERE lesson_id = 'access-grant-lesson'),
   0,
   'An expired grant no longer unlocks the lesson body'
@@ -142,6 +162,12 @@ SELECT results_eq(
 );
 
 SELECT tests.course_access_authenticate_as('aaaaaaaa-0000-0000-0000-0000000000e2'::UUID);
+
+SELECT is(
+  public.has_active_course_grant('access-grant-en-a1'),
+  false,
+  'The active-grant predicate rejects a revoked grant'
+);
 
 SELECT is(
   (SELECT COUNT(*)::int FROM public.lesson_student_content WHERE lesson_id = 'access-grant-lesson'),

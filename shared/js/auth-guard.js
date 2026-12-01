@@ -422,24 +422,16 @@ window.CosyAuth.loadAccessGrants = async function() {
   const client = window.CosyAuth.client;
   if (!client) return window.CosyAuth.grantedCourseIds;
   try {
-    const { data, error } = await client
-      .from('access_grants')
-      .select('course_id, course, valid_from, valid_until, expires_at');
+    const { data, error } = await client.rpc('list_my_active_course_grants');
     if (error) {
       console.warn('[CosyAuth] Could not load course grants:', error);
       return window.CosyAuth.grantedCourseIds;
     }
-    const today = new Date().toISOString().slice(0, 10);
-    const ids = new Set();
-    (data || []).forEach(grant => {
-      const from = grant.valid_from ? String(grant.valid_from).slice(0, 10) : null;
-      const until = grant.valid_until ? String(grant.valid_until).slice(0, 10) : null;
-      if (from && from > today) return;
-      if (until && until < today) return;
-      if (grant.expires_at && new Date(grant.expires_at).getTime() <= Date.now()) return;
-      if (grant.course_id) ids.add(grant.course_id);
-      if (grant.course) ids.add(grant.course);
-    });
+    const ids = new Set(
+      (data || [])
+        .map(row => row.course_id)
+        .filter(Boolean)
+    );
     window.CosyAuth.grantedCourseIds = ids;
     return ids;
   } catch (err) {
