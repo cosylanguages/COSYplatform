@@ -41,7 +41,11 @@ student read, expiry, revocation history, reactivation, the student-denied write
 active-grant predicate. Revocation is an update (`revoked_at`, `revoked_by`, `revoke_reason`), not a
 delete: `20261201004000_access_grant_lifecycle.sql` keeps the row, excludes it from the active predicate
 and the student RPC, and lets a founder reactivate it by clearing `revoked_at`. `DELETE` is revoked from
-`authenticated`, so the browser cannot erase the audit trail.
+`authenticated`, so the browser cannot erase the audit trail. `public.course_access_requests`
+is the student-initiated path: a student inserts a pending request for their own id, reads and cancels
+their own requests, and a founder reviews all requests. `approve_course_access_request` writes or
+reactivates the grant and closes the request in one transaction; `decline_course_access_request` closes
+it without a grant. The review trigger stamps `reviewed_at`/`reviewed_by` from `auth.uid()`.
 `public.has_active_course_grant(course_id)` is the one definition of the date window used by every
 lesson, course and Studio policy; `public.list_my_active_course_grants()` is the matching browser
 call, so `CosyAuth.grantedCourseIds` cannot disagree with RLS about expiry.
