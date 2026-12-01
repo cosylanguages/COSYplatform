@@ -1,0 +1,45 @@
+#!/usr/bin/env node
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.join(__dirname, '..');
+const MIGRATIONS = path.join(ROOT, 'supabase', 'migrations');
+
+const REQUIRED_TABLES = [
+  'teacher_students',
+  'lesson_progress',
+  'lesson_submissions',
+  'lesson_authors',
+  'lesson_notes',
+  'cms_page_overrides',
+  'session_content',
+  'lesson_content',
+  'student_lesson_content'
+];
+
+const sql = fs.readdirSync(MIGRATIONS)
+  .filter((name) => name.endsWith('.sql'))
+  .sort()
+  .map((name) => fs.readFileSync(path.join(MIGRATIONS, name), 'utf8'))
+  .join('\n');
+
+const missing = REQUIRED_TABLES.filter((table) => {
+  const pattern = new RegExp(`CREATE\\s+TABLE\\s+(?:IF\\s+NOT\\s+EXISTS\\s+)?public\\.${table}\\b`, 'i');
+  return !pattern.test(sql);
+});
+
+if (missing.length) {
+  console.error('Workspace tables are missing from supabase/migrations:');
+  for (const table of missing) console.error(`  public.${table}`);
+  console.error('\nA fresh environment would fail when the teacher, student or founder page queries them.');
+  process.exit(1);
+}
+
+if (!/INSERT\s+INTO\s+storage\.buckets[\s\S]*?'submissions'/i.test(sql)) {
+  console.error('The private submissions storage bucket is not declared in supabase/migrations.');
+  process.exit(1);
+}
+
+console.log(`Workspace schema baseline defines ${REQUIRED_TABLES.length} tables and the submissions bucket.`);

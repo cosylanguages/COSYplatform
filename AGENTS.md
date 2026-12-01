@@ -13,9 +13,28 @@
 
 ## Commands
 ```bash
-npm run validate     # content integrity checks
+npm run validate     # content integrity checks, workspace schema guard, JS tests
 npm run stats:build  # regenerate data/platform-stats.json
 ```
+
+## Database baseline
+`supabase/migrations/` is the canonical chain; `supabase/legacy-source/` is historical and is not
+applied to a fresh project. `20261201000000_workspace_tables.sql` defines the tables the teacher,
+student, founder and profile pages already used but which no earlier migration created:
+`teacher_students`, `lesson_progress`, `lesson_submissions`, `lesson_authors`, `lesson_notes`,
+`cms_page_overrides`, `session_content`, the profile session columns and onboarding trigger, and the
+private `submissions` bucket. `npm run check:workspace-schema` fails if one of those table
+definitions disappears. `supabase/tests/workspace_tables.test.sql` covers the role boundaries.
+`can_author_lessons()` now requires both the teacher role and a `lesson_authors` grant; a founder
+always. An empty table at migration time was backfilled with the existing teachers so the old "every
+teacher can author" behaviour is preserved until the founder revokes a grant, and a demoted student
+loses authoring even if a stale grant row remains. `20261201001000_legacy_lesson_content_compat.sql` adds the
+`lesson_content` / `student_lesson_content` fallback tables the legacy resolver still reads;
+`lesson_content` stays writable by authors, `student_lesson_content` is read-only, and neither is
+the canonical lesson path. The founder portal now syncs a teacher's `language_access` into
+`teacher_languages`, because canonical teacher access reads that table; the migration backfills the
+existing assignments, `*` is not representable and produces a warning, and student canonical access
+still needs per-course `access_grants`.
 
 ## Speaking method
 `docs/SPEAKING_METHODOLOGY.md` is the proposal for how the decks should teach: blocks introduced

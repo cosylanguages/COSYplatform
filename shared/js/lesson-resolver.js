@@ -81,19 +81,23 @@
         }
       }
 
-      // 2. Try canonical 'lessons' / 'lesson_protected' for teacher/founder
-      try {
-        const { data: contractData, error: contractError } = await client
-          .from('lessons')
-          .select('body')
-          .eq('id', lessonPath)
-          .maybeSingle();
+      // 2. Try canonical 'lessons' for teacher/founder. Students must not read
+      // lessons.body: the row-level student policy is metadata-only, but a
+      // selected column is not row-filtered, so this path is role-gated here.
+      if (!studentView) {
+        try {
+          const { data: contractData, error: contractError } = await client
+            .from('lessons')
+            .select('body')
+            .eq('id', lessonPath)
+            .maybeSingle();
 
-        if (!contractError && contractData && typeof contractData.body === 'string') {
-          return contractData.body;
+          if (!contractError && contractData && typeof contractData.body === 'string') {
+            return contractData.body;
+          }
+        } catch (e) {
+          // Fallback to legacy content tables
         }
-      } catch (e) {
-        // Fallback to legacy content tables
       }
 
       // 3. Fallback to legacy tables if path matches legacy scheme
