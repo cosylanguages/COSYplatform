@@ -448,6 +448,7 @@
 
       await renderFounderDashboard();
       await loadUserProfiles();
+      await loadCourseAccess();
     }
 
     async function renderFounderDashboard() {
@@ -553,18 +554,31 @@
           </div>
         </div>
 
-        <!-- Master Schedules & Student Balances Section (Edvibe / Skyeng Oversight) -->
+        <!-- Schedules & Course Access Section -->
         <div class="portal-section" id="schedules-balances-section">
-          <h2>📅 Executive Schedules Oversight & Student Balances</h2>
-          <p style="color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 1rem;">Inspect live weekly teacher schedules and manage student prepaid lesson balances.</p>
+          <h2>📅 Schedules & Course Access</h2>
+          <p style="color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 1rem;">Inspect live weekly teacher schedules and grant canonical course access to students.</p>
 
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;">
             <div style="background: var(--subtle-surface, #f8fafc); border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px;">
-              <h4 style="margin: 0 0 10px 0; color: var(--cosy-color-ink, #0f172a); font-size: 1rem;">💳 Student Balances Refill</h4>
-              <p style="font-size: 0.85rem; color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 12px;">Grant or top up individual student lesson credits across teachers.</p>
-              <div style="display: flex; gap: 8px;">
-                <input type="text" id="founder-student-id" placeholder="Student ID / Name..." style="padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.85rem; flex: 1;" />
-                <button onclick="topUpStudentBalance()" class="btn" style="background: #047857; color: white; padding: 6px 14px; font-size: 0.85rem; font-weight: 700; border-radius: 6px; border: none; cursor: pointer;">+ 8 Lessons</button>
+              <h4 style="margin: 0 0 10px 0; color: var(--cosy-color-ink, #0f172a); font-size: 1rem;">🔑 Course Access</h4>
+              <p style="font-size: 0.85rem; color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 12px;">Grant a student access to one course. This writes the canonical <code>access_grants</code> row the lesson RLS reads.</p>
+              <div style="display: grid; gap: 10px;">
+                <label style="font-size: 0.78rem; color: var(--cosy-color-ink-muted, #64748b); font-weight: 600;">Student
+                  <select id="grant-student" style="width: 100%; margin-top: 4px; padding: 8px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.85rem; background: white;">
+                    <option value="">Loading students…</option>
+                  </select>
+                </label>
+                <label style="font-size: 0.78rem; color: var(--cosy-color-ink-muted, #64748b); font-weight: 600;">Course
+                  <select id="grant-course" style="width: 100%; margin-top: 4px; padding: 8px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.85rem; background: white;">
+                    <option value="">Loading courses…</option>
+                  </select>
+                </label>
+                <label style="font-size: 0.78rem; color: var(--cosy-color-ink-muted, #64748b); font-weight: 600;">Valid until (optional)
+                  <input type="date" id="grant-valid-until" style="width: 100%; margin-top: 4px; padding: 8px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.85rem; background: white;" />
+                </label>
+                <button onclick="grantCourseAccess()" id="grant-course-btn" class="btn" style="background: #047857; color: white; padding: 8px 14px; font-size: 0.85rem; font-weight: 700; border-radius: 6px; border: none; cursor: pointer;">Grant access</button>
+                <p id="grant-status" role="status" style="min-height: 1.2em; margin: 0; font-size: 0.8rem; color: var(--cosy-color-ink-muted, #64748b);"></p>
               </div>
             </div>
 
@@ -573,6 +587,10 @@
               <p style="font-size: 0.85rem; color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 12px;">View current active teacher timetables and classroom allocations.</p>
               <a href="teacher.html" class="btn" style="background: #0f172a; color: white; padding: 6px 14px; font-size: 0.85rem; font-weight: 700; border-radius: 6px; text-decoration: none; display: inline-block;">Open Timetable Grid 📅</a>
             </div>
+          </div>
+
+          <div id="grants-table-container" style="margin-top: 20px;">
+            <p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;">Loading course grants…</p>
           </div>
         </div>
 
@@ -886,6 +904,224 @@
       }
     }
 
+    const courseAccessState = {
+      profiles: new Map(),
+      courses: new Map(),
+      grants: []
+    };
+
+    function formatGrantDate(value) {
+      if (!value) return '—';
+      const raw = String(value).slice(0, 10);
+      const parts = raw.split('-');
+      return parts.length === 3 ? `${parts[2]}.${parts[1]}.${parts[0]}` : raw;
+    }
+
+    function grantIsActive(grant) {
+      const today = new Date().toISOString().slice(0, 10);
+      const from = grant.valid_from ? String(grant.valid_from).slice(0, 10) : null;
+      const until = grant.valid_until ? String(grant.valid_until).slice(0, 10) : null;
+      if (from && from > today) return false;
+      if (until && until < today) return false;
+      if (grant.expires_at && new Date(grant.expires_at).getTime() <= Date.now()) return false;
+      return true;
+    }
+
+    function courseAccessToast(message, type) {
+      const status = document.getElementById('grant-status');
+      if (status) status.textContent = message;
+      if (window.CosyUI && window.CosyUI.toast) {
+        window.CosyUI.toast(message, type || 'info');
+      }
+    }
+
+    function renderCourseGrants() {
+      const container = document.getElementById('grants-table-container');
+      if (!container) return;
+
+      const grants = courseAccessState.grants || [];
+      if (!grants.length) {
+        container.innerHTML = '<p style="color: var(--cosy-color-ink-muted, #64748b);">No course grants yet.</p>';
+        return;
+      }
+
+      let rows = '';
+      grants.forEach(grant => {
+        const studentId = grant.student_id || grant.user_id;
+        const student = courseAccessState.profiles.get(studentId);
+        const courseId = grant.course_id || grant.course;
+        const course = courseAccessState.courses.get(courseId);
+        const studentLabel = student ? (student.display_name || 'Unnamed student') : (studentId ? studentId.slice(0, 8) + '…' : 'Unknown student');
+        const courseLabel = course ? (course.title || course.id) : (courseId || 'Unknown course');
+        const active = grantIsActive(grant);
+        const status = active
+          ? '<span style="color: #047857; font-weight: 600;">Active</span>'
+          : '<span style="color: #b45309; font-weight: 600;">Inactive</span>';
+
+        rows += `
+          <tr>
+            <td>${escapeText(studentLabel)}</td>
+            <td>${escapeText(courseLabel)}</td>
+            <td>${status}</td>
+            <td style="white-space: nowrap;">${escapeText(formatGrantDate(grant.valid_from))} → ${escapeText(formatGrantDate(grant.valid_until))}</td>
+            <td><button type="button" class="btn btn-outline" onclick="revokeCourseAccess('${escapeText(grant.grant_id)}')">Revoke</button></td>
+          </tr>
+        `;
+      });
+
+      container.innerHTML = `
+        <div class="admin-table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Course</th>
+                <th>Status</th>
+                <th>Access window</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    async function loadCourseAccess() {
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      const studentSelect = document.getElementById('grant-student');
+      const courseSelect = document.getElementById('grant-course');
+      const container = document.getElementById('grants-table-container');
+      if (!client || !studentSelect || !courseSelect || !container) return;
+
+      const selectedStudent = studentSelect.value;
+      const selectedCourse = courseSelect.value;
+
+      try {
+        const [profilesRes, coursesRes, grantsRes] = await Promise.all([
+          client.from('profiles').select('id, display_name, role').eq('role', 'student').order('display_name', { ascending: true }),
+          client.from('courses').select('id, title, language, cefr, course_type').order('language', { ascending: true }).order('cefr', { ascending: true }).order('title', { ascending: true }),
+          client.from('access_grants').select('grant_id, user_id, student_id, course, course_id, valid_from, valid_until, expires_at, granted_by, created_at').order('created_at', { ascending: false }).limit(200)
+        ]);
+
+        if (profilesRes.error || coursesRes.error || grantsRes.error) {
+          const message = (profilesRes.error || coursesRes.error || grantsRes.error).message || 'Could not load course access data.';
+          container.innerHTML = `<div class="cosy-inline-error" role="alert"><div><strong>Course access unavailable</strong><p>${escapeText(message)}</p></div></div>`;
+          return;
+        }
+
+        courseAccessState.profiles = new Map((profilesRes.data || []).map(profile => [profile.id, profile]));
+        courseAccessState.courses = new Map((coursesRes.data || []).map(course => [course.id, course]));
+        courseAccessState.grants = grantsRes.data || [];
+
+        const studentOptions = ['<option value="">Select a student…</option>'];
+        courseAccessState.profiles.forEach(profile => {
+          const label = `${profile.display_name || 'Unnamed student'} · ${profile.id.slice(0, 8)}`;
+          studentOptions.push(`<option value="${escapeText(profile.id)}">${escapeText(label)}</option>`);
+        });
+        if (studentOptions.length === 1) studentOptions.push('<option value="">No students yet</option>');
+        studentSelect.innerHTML = studentOptions.join('');
+
+        const courseOptions = ['<option value="">Select a course…</option>'];
+        courseAccessState.courses.forEach(course => {
+          const label = `${course.title || course.id} · ${String(course.language || '').toUpperCase()} ${String(course.cefr || '').toUpperCase()}`;
+          courseOptions.push(`<option value="${escapeText(course.id)}">${escapeText(label)}</option>`);
+        });
+        if (courseOptions.length === 1) courseOptions.push('<option value="">No courses yet</option>');
+        courseSelect.innerHTML = courseOptions.join('');
+
+        if (selectedStudent) studentSelect.value = selectedStudent;
+        if (selectedCourse) courseSelect.value = selectedCourse;
+
+        renderCourseGrants();
+      } catch (error) {
+        console.error('[founder] Course access loading failed:', error);
+        container.innerHTML = `<div class="cosy-inline-error" role="alert"><div><strong>Course access unavailable</strong><p>${escapeText(error.message || 'Unknown error')}</p></div></div>`;
+      }
+    }
+
+    async function grantCourseAccess() {
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      const studentSelect = document.getElementById('grant-student');
+      const courseSelect = document.getElementById('grant-course');
+      const untilInput = document.getElementById('grant-valid-until');
+      const button = document.getElementById('grant-course-btn');
+      if (!client || !studentSelect || !courseSelect) return;
+
+      const studentId = studentSelect.value;
+      const courseId = courseSelect.value;
+      const validUntil = untilInput ? untilInput.value : '';
+      const today = new Date().toISOString().slice(0, 10);
+
+      if (!studentId || !courseId) {
+        courseAccessToast('Choose a student and a course first.', 'warning');
+        return;
+      }
+      if (validUntil && validUntil < today) {
+        courseAccessToast('The access window cannot end in the past.', 'warning');
+        return;
+      }
+
+      if (button) button.disabled = true;
+      try {
+        const { data: existing, error: findError } = await client
+          .from('access_grants')
+          .select('grant_id')
+          .eq('course_id', courseId)
+          .or(`user_id.eq.${studentId},student_id.eq.${studentId}`)
+          .order('created_at', { ascending: false })
+          .limit(1)
+          .maybeSingle();
+        if (findError) throw findError;
+
+        const payload = {
+          user_id: studentId,
+          student_id: studentId,
+          course_id: courseId,
+          course: courseId,
+          valid_from: today,
+          valid_until: validUntil || null,
+          expires_at: null,
+          granted_by: window.currentUserId || null
+        };
+
+        const { error } = existing && existing.grant_id
+          ? await client.from('access_grants').update(payload).eq('grant_id', existing.grant_id)
+          : await client.from('access_grants').insert(payload);
+        if (error) throw error;
+
+        const student = courseAccessState.profiles.get(studentId);
+        const course = courseAccessState.courses.get(courseId);
+        courseAccessToast(
+          `Access granted: ${student ? student.display_name || 'student' : 'student'} → ${course ? course.title || course.id : 'course'}.`,
+          'success'
+        );
+        await loadCourseAccess();
+      } catch (error) {
+        console.error('[founder] Course grant failed:', error);
+        courseAccessToast(`Grant failed: ${error.message || 'unknown error'}`, 'error');
+      } finally {
+        if (button) button.disabled = false;
+      }
+    }
+
+    async function revokeCourseAccess(grantId) {
+      if (!grantId) return;
+      if (!window.confirm('Revoke this course grant?')) return;
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      if (!client) return;
+
+      try {
+        const { error } = await client.from('access_grants').delete().eq('grant_id', grantId);
+        if (error) throw error;
+        courseAccessToast('Course access revoked.', 'success');
+        await loadCourseAccess();
+      } catch (error) {
+        console.error('[founder] Course revocation failed:', error);
+        courseAccessToast(`Revoke failed: ${error.message || 'unknown error'}`, 'error');
+      }
+    }
+
     async function syncTeacherLanguages(client, userId, role, languageAccess) {
       if (role !== 'teacher') {
         const { error } = await client
@@ -1008,22 +1244,10 @@
       }
     }
 
-    function topUpStudentBalance() {
-      const studentInput = document.getElementById('founder-student-id');
-      const val = studentInput ? studentInput.value.trim() : '';
-      if (!val) {
-        if (window.CosyUI) window.CosyUI.toast('Please enter a student ID or name to top up balance.', 'warning');
-        return;
-      }
-      if (window.CosyUI) window.CosyUI.toast(`Added 8 lesson credits to ${val}!`, 'success');
-      if (studentInput) studentInput.value = '';
-    }
-
     function openFounderLessonCreatorModal() {
       window.location.href = 'teacher.html';
     }
     window.openFounderLessonCreatorModal = openFounderLessonCreatorModal;
-    window.topUpStudentBalance = topUpStudentBalance;
 
     window.onload = initFounderApp;
   </script>
