@@ -331,6 +331,11 @@ window.CosyAuth.getAuthAndProfile = async function() {
         return null;
       }
       profile = { ...data, role: String(data.role).toLowerCase() };
+      if (profile.role === 'student') {
+        await window.CosyAuth.loadAccessGrants();
+      } else {
+        window.CosyAuth.grantedCourseIds = new Set();
+      }
     } catch (err) {
       console.error('[CosyAuth] Error fetching user profile:', err);
       window.CosyAuth.renderAccessDenied(
@@ -405,11 +410,53 @@ window.CosyAuth.renderAccessDenied = function(title, message) {
  * @param {Object} profile - User profile from profiles table
  * @returns {boolean}
  */
+window.CosyAuth.grantedCourseIds = new Set();
+
+/**
+ * Loads the signed-in student's active per-course grants. RLS returns only
+ * the caller's own rows. The result is cached on CosyAuth so the synchronous
+ * catalog filters can use it.
+ * @returns {Promise<Set<string>>}
+ */
+window.CosyAuth.loadAccessGrants = async function() {
+  const client = window.CosyAuth.client;
+  if (!client) return window.CosyAuth.grantedCourseIds;
+  try {
+    const { data, error } = await client
+      .from('access_grants')
+      .select('course_id, course, valid_from, valid_until, expires_at');
+    if (error) {
+      console.warn('[CosyAuth] Could not load course grants:', error);
+      return window.CosyAuth.grantedCourseIds;
+    }
+    const today = new Date().toISOString().slice(0, 10);
+    const ids = new Set();
+    (data || []).forEach(grant => {
+      const from = grant.valid_from ? String(grant.valid_from).slice(0, 10) : null;
+      const until = grant.valid_until ? String(grant.valid_until).slice(0, 10) : null;
+      if (from && from > today) return;
+      if (until && until < today) return;
+      if (grant.expires_at && new Date(grant.expires_at).getTime() <= Date.now()) return;
+      if (grant.course_id) ids.add(grant.course_id);
+      if (grant.course) ids.add(grant.course);
+    });
+    window.CosyAuth.grantedCourseIds = ids;
+    return ids;
+  } catch (err) {
+    console.warn('[CosyAuth] Could not load course grants:', err);
+    return window.CosyAuth.grantedCourseIds;
+  }
+};
+
 window.CosyAuth.isCourseAccessible = function(course, profile) {
   if (!profile) return false;
 
   // Founder role has unrestricted access
   if (profile.role === 'founder') return true;
+
+  const grantedCourseIds = window.CosyAuth.grantedCourseIds;
+  const courseId = course && (course.id || course.course_id || course.course);
+  if (courseId && grantedCourseIds && grantedCourseIds.has(courseId)) return true;
 
   const langAccess = Array.isArray(profile.language_access) ? profile.language_access : [];
   const courseLevel = profile.course_level || '*';
@@ -444,8 +491,11 @@ window.CosyAuth.isCourseAccessible = function(course, profile) {
 };
 
 window.CosyAuth.canAccessCourseId = function(courseId, profile) {
+  if (!profile) return false;
   const course = (window.CosyAuth.FULL_MANIFEST || []).find(item => item.id === courseId);
-  if (!course || !profile) return false;
+  if (!course) {
+    return Boolean(window.CosyAuth.grantedCourseIds && window.CosyAuth.grantedCourseIds.has(courseId));
+  }
   if (course.status === 'not_yet_available' && profile.role !== 'founder') return false;
   return window.CosyAuth.isCourseAccessible(course, profile);
 };
@@ -483,5 +533,6 @@ window.CosyAuth.logout = async function() {
   if (window.CosyAuth.client) {
     await window.CosyAuth.client.auth.signOut();
   }
+  window.CosyAuth.grantedCourseIds = new Set();
   window.location.href = `login.html?v=${COSY_LOGIN_VERSION}`;
 };

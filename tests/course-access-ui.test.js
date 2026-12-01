@@ -1,0 +1,32 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const html = fs.readFileSync(path.join(__dirname, '..', 'founder.html'), 'utf8');
+
+test('the founder portal exposes a course access form and grant table', () => {
+  assert.match(html, /id="grant-student"/);
+  assert.match(html, /id="grant-course"/);
+  assert.match(html, /id="grant-valid-until"/);
+  assert.match(html, /id="grants-table-container"/);
+  assert.match(html, /async function loadCourseAccess\(\)/);
+  assert.match(html, /async function grantCourseAccess\(\)/);
+  assert.match(html, /async function revokeCourseAccess\(/);
+});
+
+test('grant and revoke write the canonical access_grants table', () => {
+  assert.match(html, /\.from\('access_grants'\)\.insert\(payload\)/);
+  assert.match(html, /\.from\('access_grants'\)\.update\(payload\)/);
+  assert.match(html, /\.from\('access_grants'\)\.delete\(\)\.eq\('grant_id'/);
+  assert.match(html, /valid_until: validUntil \|\| null/);
+  assert.match(html, /granted_by: window\.currentUserId \|\| null/);
+});
+
+test('the old fake balance top-up is gone', () => {
+  assert.doesNotMatch(html, /topUpStudentBalance/);
+  assert.doesNotMatch(html, /\+ 8 Lessons/);
+  assert.doesNotMatch(html, /founder-student-id/);
+});

@@ -2303,7 +2303,7 @@
 
       const grantsEl = $('profile-grants');
       if (!grants.length) {
-        grantsEl.innerHTML = '<div class="profile-empty">No course access grants are attached to this account yet. Your teacher can add access, then you can continue in your <a href="student.html">student workspace</a>.</div>';
+        grantsEl.innerHTML = '<div class="profile-empty">No course access grants are attached to this account yet. Your teacher or the platform team can add access, then you can continue in your <a href="student.html">student workspace</a>.</div>';
       } else {
         const rows = grants.map(grant => {
           const courseId = grant.course_id || grant.course || '';

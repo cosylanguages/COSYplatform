@@ -33,8 +33,14 @@ loses authoring even if a stale grant row remains. `20261201001000_legacy_lesson
 `lesson_content` stays writable by authors, `student_lesson_content` is read-only, and neither is
 the canonical lesson path. The founder portal now syncs a teacher's `language_access` into
 `teacher_languages`, because canonical teacher access reads that table; the migration backfills the
-existing assignments, `*` is not representable and produces a warning, and student canonical access
-still needs per-course `access_grants`.
+existing assignments, `*` is not representable and produces a warning. Student canonical access is
+granted per course from the founder portal's `Schedules & Course Access` panel, which writes
+`access_grants` with the validity window and `granted_by`, and can revoke it.
+`supabase/tests/access_grants_management.test.sql` covers founder grant/revoke, student read,
+expiry and the student-denied write. `shared/js/auth-guard.js` loads the student's active grants into
+`CosyAuth.grantedCourseIds`, and `isCourseAccessible`/`canAccessCourseId` treat a grant as sufficient,
+so a per-course entitlement can open a course outside the broad `language_access`/`course_level`
+filter.
 
 ## Speaking method
 `docs/SPEAKING_METHODOLOGY.md` is the proposal for how the decks should teach: blocks introduced
