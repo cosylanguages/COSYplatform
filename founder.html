@@ -597,6 +597,14 @@
           <div id="grants-table-container" style="margin-top: 20px;">
             <p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;">Loading course grants…</p>
           </div>
+
+          <div style="margin-top: 24px; padding-top: 18px; border-top: 1px solid #e2e8f0;">
+            <h3 style="margin: 0 0 6px 0; font-size: 1rem; color: var(--cosy-color-ink, #0f172a);">📨 Course access requests</h3>
+            <p style="font-size: 0.85rem; color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 12px;">Students can ask for a course from their workspace. Approving writes the grant and closes the request in one step.</p>
+            <div id="access-requests-container">
+              <p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;">Loading requests…</p>
+            </div>
+          </div>
         </div>
 
         <div class="portal-section" id="user-management-section">
@@ -939,7 +947,8 @@
     const courseAccessState = {
       profiles: new Map(),
       courses: new Map(),
-      grants: []
+      grants: [],
+      requests: []
     };
 
     function formatGrantDate(value) {
@@ -1037,7 +1046,7 @@
       const selectedCourse = courseSelect.value;
 
       try {
-        const [profilesRes, coursesRes, grantsRes] = await Promise.all([
+        const [profilesRes, coursesRes, grantsRes, requestsRes] = await Promise.all([
           client.from('profiles').select('id, display_name, role').eq('role', 'student').order('display_name', { ascending: true }),
           client.from('courses').select('id, title, language, cefr, course_type').order('language', { ascending: true }).order('cefr', { ascending: true }).order('title', { ascending: true }),
           (() => {
@@ -1049,11 +1058,17 @@
             const showRevoked = document.getElementById('grant-show-revoked');
             if (showRevoked && !showRevoked.checked) query = query.is('revoked_at', null);
             return query;
-          })()
+          })(),
+          client
+            .from('course_access_requests')
+            .select('request_id, student_id, course_id, note, status, created_at, reviewed_at, review_note')
+            .eq('status', 'pending')
+            .order('created_at', { ascending: true })
+            .limit(100)
         ]);
 
-        if (profilesRes.error || coursesRes.error || grantsRes.error) {
-          const message = (profilesRes.error || coursesRes.error || grantsRes.error).message || 'Could not load course access data.';
+        if (profilesRes.error || coursesRes.error || grantsRes.error || requestsRes.error) {
+          const message = (profilesRes.error || coursesRes.error || grantsRes.error || requestsRes.error).message || 'Could not load course access data.';
           container.innerHTML = `<div class="cosy-inline-error" role="alert"><div><strong>Course access unavailable</strong><p>${escapeText(message)}</p></div></div>`;
           return;
         }
@@ -1068,6 +1083,7 @@
         });
         courseAccessState.courses = new Map(openableCourses.map(course => [course.id, course]));
         courseAccessState.grants = grantsRes.data || [];
+        courseAccessState.requests = requestsRes.data || [];
 
         const studentOptions = ['<option value="">Select a student…</option>'];
         courseAccessState.profiles.forEach(profile => {
@@ -1089,6 +1105,7 @@
         if (selectedCourse) courseSelect.value = selectedCourse;
 
         renderCourseGrants();
+        renderCourseAccessRequests();
       } catch (error) {
         console.error('[founder] Course access loading failed:', error);
         container.innerHTML = `<div class="cosy-inline-error" role="alert"><div><strong>Course access unavailable</strong><p>${escapeText(error.message || 'Unknown error')}</p></div></div>`;
@@ -1160,6 +1177,75 @@
         courseAccessToast(`Grant failed: ${error.message || 'unknown error'}`, 'error');
       } finally {
         if (button) button.disabled = false;
+      }
+    }
+
+    function renderCourseAccessRequests() {
+      const container = document.getElementById('access-requests-container');
+      if (!container) return;
+      const requests = courseAccessState.requests || [];
+      if (!requests.length) {
+        container.innerHTML = '<p style="color: var(--cosy-color-ink-muted, #64748b); margin: 0;">No pending requests.</p>';
+        return;
+      }
+      container.innerHTML = `<div style="display: grid; gap: 10px;">${requests.map(request => {
+        const student = courseAccessState.profiles.get(request.student_id);
+        const course = courseAccessState.courses.get(request.course_id);
+        const studentLabel = student ? (student.display_name || 'Unnamed student') : String(request.student_id || '').slice(0, 8) + '…';
+        const courseLabel = course ? (course.title || course.id) : (request.course_id || 'Unknown course');
+        const note = request.note
+          ? `<div style="font-size: 0.82rem; color: var(--cosy-color-ink-muted, #64748b); margin-top: 4px;">“${escapeText(request.note)}”</div>`
+          : '';
+        return `<div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 12px 14px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;">
+          <div>
+            <div style="font-size: 0.9rem; font-weight: 700; color: var(--cosy-color-ink, #0f172a);">${escapeText(studentLabel)} → ${escapeText(courseLabel)}</div>
+            <div style="font-size: 0.78rem; color: var(--cosy-color-ink-muted, #64748b); margin-top: 2px;">Requested ${escapeText(formatGrantDate(request.created_at))}</div>
+            ${note}
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn" onclick="approveCourseAccessRequest('${escapeText(request.request_id)}')" style="background: #047857; color: white; padding: 6px 12px; border: none; border-radius: 7px; font-size: 0.8rem; font-weight: 700; cursor: pointer;">Approve</button>
+            <button type="button" class="btn" onclick="declineCourseAccessRequest('${escapeText(request.request_id)}')" style="background: transparent; color: #991b1b; border: 1px solid #fecaca; border-radius: 7px; padding: 6px 12px; font-size: 0.8rem; font-weight: 700; cursor: pointer;">Decline</button>
+          </div>
+        </div>`;
+      }).join('')}</div>`;
+    }
+
+    async function approveCourseAccessRequest(requestId) {
+      if (!requestId) return;
+      if (!window.confirm('Approve this request and grant course access?')) return;
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      if (!client) return;
+      try {
+        const { error } = await client.rpc('approve_course_access_request', {
+          p_request_id: requestId,
+          p_valid_until: null
+        });
+        if (error) throw error;
+        courseAccessToast('Course access approved.', 'success');
+        await loadCourseAccess();
+      } catch (error) {
+        console.error('[founder] Course request approval failed:', error);
+        courseAccessToast(`Approval failed: ${error.message || 'unknown error'}`, 'error');
+      }
+    }
+
+    async function declineCourseAccessRequest(requestId) {
+      if (!requestId) return;
+      const reviewNote = window.prompt('Reason for declining (optional):', '');
+      if (reviewNote === null) return;
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      if (!client) return;
+      try {
+        const { error } = await client.rpc('decline_course_access_request', {
+          p_request_id: requestId,
+          p_review_note: reviewNote.trim() || null
+        });
+        if (error) throw error;
+        courseAccessToast('Course request declined.', 'success');
+        await loadCourseAccess();
+      } catch (error) {
+        console.error('[founder] Course request decline failed:', error);
+        courseAccessToast(`Decline failed: ${error.message || 'unknown error'}`, 'error');
       }
     }
 
