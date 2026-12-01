@@ -1233,10 +1233,10 @@ topic early (Italian A1 really does introduce the future tense). The list is `do
 `npm run audit:grammar-ids` needs the COSYmanuals checkout and reports 0 unknown ids across every curriculum.
 
 ## CI flake
-`test-db-rls` (`supabase/setup-cli@v1` with `version: latest`) fails intermittently at the download step - "Setup
-Supabase CLI" - and passes on a re-run. It failed on three of four PRs in one session and once on main. It is
-infrastructure, not content: the job never reaches the migrations. Pinning a concrete CLI version would remove the
-`latest` API call; the version in use on 2026-11-30 was the one `setup-cli@v1` resolved then.
+`test-db-rls` (`supabase/setup-cli@v1`) used to resolve `version: latest` at run time and failed intermittently with
+"Failed to resolve latest Supabase CLI release: rate limit exceeded" before migrations ran. It is now pinned to
+`3.4.0` in `.github/workflows/supabase-tests.yml`, so the job no longer calls the releases API. If the suite ever
+needs a newer CLI, update that pin in its own change.
 
 ## Vocabulary manual projection
 
