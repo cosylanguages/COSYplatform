@@ -28,6 +28,7 @@ This repository is public. Do not add answer keys, unpublished workbook masters,
 ```bash
 npm ci
 npm run validate          # content integrity, languages, protected keys, stats, tests
+npm run test:e2e         # Playwright browser flow (run npm run test:e2e:install once)
 npm run check:legacy-tables
 npm run stats:build       # regenerate data/platform-stats.json after content changes
 ```

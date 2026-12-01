@@ -2148,6 +2148,12 @@
                 </div>
                 <p id="teacher-report-status" role="status" aria-live="polite" style="margin: 8px 0 0; font-size: 0.82rem; color: var(--cosy-color-ink-muted, #64748b);"></p>
               </div>
+              <div id="teacher-blocks-card" hidden style="margin-top: 18px; padding: 16px; border: 1px solid var(--border-color, #e2e8f0); border-radius: 12px; background: var(--card-bg, #fff);">
+                <h3 style="margin: 0 0 4px; font-size: 1rem; color: var(--cosy-color-ink, #0f172a);">Blocked people</h3>
+                <p style="margin: 0 0 10px; font-size: 0.84rem; color: var(--cosy-color-ink-muted, #64748b);">Blocking is immediate. The other person is not told.</p>
+                <div id="teacher-blocks-list" style="display: grid; gap: 8px;"></div>
+                <p id="teacher-block-status" role="status" aria-live="polite" style="margin: 8px 0 0; font-size: 0.82rem; color: var(--cosy-color-ink-muted, #64748b);"></p>
+              </div>
             </section>
 
             <div class="teacher-lower-grid">
@@ -2216,6 +2222,7 @@
 
       renderTeacherSchedule();
       loadMyStudentsProgress();
+      loadTeacherBlocks();
       loadTeacherSubmissions();
     }
 
@@ -2639,7 +2646,10 @@
             <td style="text-align: right;">${answered}</td>
             <td style="text-align: right; font-weight: 700;"><span style="${badgeStyle}">${answered > 0 ? pct + '%' : '-'}</span></td>
             <td style="font-size: 0.85rem; color: var(--cosy-color-ink-muted, #64748b);">${escapeHtml(dateStr)}</td>
-            <td><button type="button" class="teacher-chip" data-student-id="${escapeHtml(r.student_id)}" data-student-name="${escapeHtml(studentLabel)}" onclick="openTeacherStudentReport(this.dataset.studentId, this.dataset.studentName)">Report</button></td>
+            <td style="display: flex; gap: 6px; flex-wrap: wrap;">
+              <button type="button" class="teacher-chip" data-student-id="${escapeHtml(r.student_id)}" data-student-name="${escapeHtml(studentLabel)}" onclick="openTeacherStudentReport(this.dataset.studentId, this.dataset.studentName)">Report</button>
+              <button type="button" class="teacher-chip" data-student-id="${escapeHtml(r.student_id)}" data-student-name="${escapeHtml(studentLabel)}" onclick="blockTeacherStudent(this.dataset.studentId, this.dataset.studentName)">Block</button>
+            </td>
           </tr>
         `;
       });
@@ -2651,6 +2661,87 @@
 
     window.loadMyStudentsProgress = loadMyStudentsProgress;
     window.toggleMyStudentsSort = toggleMyStudentsSort;
+    window.loadTeacherBlocks = loadTeacherBlocks;
+    window.blockTeacherStudent = blockTeacherStudent;
+    window.unblockTeacherStudent = unblockTeacherStudent;
+
+    async function loadTeacherBlocks() {
+      const card = document.getElementById('teacher-blocks-card');
+      const list = document.getElementById('teacher-blocks-list');
+      if (!card || !list) return;
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      const authData = window.currentTeacherAuthData || (await window.CosyAuth.getAuthAndProfile());
+      const profile = authData && authData.profile;
+      if (!client || !profile) return;
+
+      const { data: blocks, error } = await client
+        .from('user_blocks')
+        .select('block_id, blocked_id, created_at')
+        .eq('blocker_id', profile.id)
+        .order('created_at', { ascending: false });
+      if (error) {
+        console.warn('[teacher] Could not load blocks:', error);
+        card.hidden = true;
+        return;
+      }
+      const rows = blocks || [];
+      if (!rows.length) {
+        card.hidden = true;
+        list.innerHTML = '';
+        return;
+      }
+
+      const ids = [...new Set(rows.map(row => row.blocked_id).filter(Boolean))];
+      const { data: profiles } = ids.length
+        ? await client.from('profiles').select('id, display_name').in('id', ids)
+        : { data: [] };
+      const names = new Map((profiles || []).map(item => [item.id, item.display_name]));
+      card.hidden = false;
+      list.innerHTML = rows.map(row => {
+        const name = names.get(row.blocked_id) || String(row.blocked_id || '').slice(0, 8) + '…';
+        return `<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;">
+          <span style="font-size: 0.86rem; font-weight: 600; color: var(--cosy-color-ink, #0f172a);">${escapeHtml(name)}</span>
+          <button type="button" class="teacher-chip" onclick="unblockTeacherStudent('${escapeHtml(row.block_id)}')">Unblock</button>
+        </div>`;
+      }).join('');
+    }
+
+    async function blockTeacherStudent(studentId, studentName) {
+      if (!studentId) return;
+      if (!window.confirm(`Block ${studentName || 'this student'}? They are not told.`)) return;
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      const authData = window.currentTeacherAuthData || (await window.CosyAuth.getAuthAndProfile());
+      const profile = authData && authData.profile;
+      const status = document.getElementById('teacher-block-status');
+      if (!client || !profile) return;
+
+      const { error } = await client.from('user_blocks').insert({
+        blocker_id: profile.id,
+        blocked_id: studentId,
+        reason: 'Blocked from the teacher student table'
+      });
+      if (error && error.code !== '23505') {
+        if (status) status.textContent = `Could not block: ${error.message || 'unknown error'}`;
+        return;
+      }
+      if (status) status.textContent = 'Blocked. You can unblock them below at any time.';
+      await loadTeacherBlocks();
+    }
+
+    async function unblockTeacherStudent(blockId) {
+      if (!blockId) return;
+      if (!window.confirm('Unblock this person?')) return;
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      if (!client) return;
+      const { error } = await client.from('user_blocks').delete().eq('block_id', blockId);
+      const status = document.getElementById('teacher-block-status');
+      if (error) {
+        if (status) status.textContent = `Could not unblock: ${error.message || 'unknown error'}`;
+        return;
+      }
+      if (status) status.textContent = 'Unblocked.';
+      await loadTeacherBlocks();
+    }
 
     let teacherReportTarget = null;
 
