@@ -15,6 +15,8 @@ test('the student workspace exposes a course request form and own-request list',
   assert.match(student, /from\('course_access_requests'\)\.insert/);
   assert.match(student, /status: 'cancelled'/);
   assert.match(student, /window\.currentStudentManifest/);
+  assert.match(student, /function requestCourseAccessFromDenied/);
+  assert.match(student, /id="denied-request-status"/);
 });
 
 test('the student request text is escaped before it is rendered', () => {
