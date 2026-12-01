@@ -2489,7 +2489,8 @@
           const { data: links, error: lErr } = await client
             .from("teacher_students")
             .select("student_id")
-            .eq("teacher_id", userId);
+            .eq("teacher_id", userId)
+            .eq("status", "active");
 
           if (lErr) throw lErr;
 
@@ -3927,7 +3928,8 @@
           const { data: links, error: linkErr } = await client
             .from("teacher_students")
             .select("student_id")
-            .eq("teacher_id", userId);
+            .eq("teacher_id", userId)
+            .eq("status", "active");
 
           if (linkErr || !links || links.length === 0) return [];
 

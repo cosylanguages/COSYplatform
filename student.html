@@ -2919,18 +2919,21 @@
         const userId = session?.user?.id;
         if (!userId) return;
 
-        const { data: linkData } = await client
+        const { data: linkRows } = await client
           .from('teacher_students')
           .select('teacher_id')
           .eq('student_id', userId)
-          .maybeSingle();
+          .eq('status', 'active')
+          .limit(1);
+        const linkData = Array.isArray(linkRows) ? linkRows[0] : null;
 
         if (linkData && linkData.teacher_id) {
-          const { data: tProfile } = await client
+          const { data: teacherRows } = await client
             .from('profiles')
             .select('display_name')
             .eq('id', linkData.teacher_id)
-            .maybeSingle();
+            .limit(1);
+          const tProfile = Array.isArray(teacherRows) ? teacherRows[0] : null;
 
           if (tProfile && tProfile.display_name) {
             teacherEl.innerText = tProfile.display_name;

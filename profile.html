@@ -2232,7 +2232,8 @@
         .from('teacher_students')
         .select('teacher_id')
         .eq('student_id', user.id)
-        .maybeSingle();
+        .eq('status', 'active')
+        .limit(1);
       if (error) return null;
       const link = Array.isArray(data) ? data[0] : data;
       const teacherId = link && link.teacher_id;
@@ -2241,7 +2242,7 @@
         .from('profiles')
         .select('display_name')
         .eq('id', teacherId)
-        .maybeSingle();
+        .limit(1);
       if (teacherError) return null;
       const teacher = Array.isArray(teacherData) ? teacherData[0] : teacherData;
       return teacher && teacher.display_name ? teacher.display_name : null;
@@ -2421,7 +2422,8 @@
       const { data, error } = await client
         .from('teacher_students')
         .select('student_id')
-        .eq('teacher_id', user.id);
+        .eq('teacher_id', user.id)
+        .eq('status', 'active');
       if (error) return [];
       return (Array.isArray(data) ? data : []).map(row => row.student_id).filter(Boolean);
     } catch (error) {
@@ -2574,7 +2576,8 @@
       const { count, error } = await client
         .from('teacher_students')
         .select('*', { count: 'exact', head: true })
-        .eq('teacher_id', user.id);
+        .eq('teacher_id', user.id)
+        .eq('status', 'active');
       if (!error && typeof count === 'number') return count;
     } catch (error) {}
     return null;
@@ -2603,7 +2606,8 @@
         const { data: links } = await client
           .from('teacher_students')
           .select('student_id')
-          .eq('teacher_id', user.id);
+          .eq('teacher_id', user.id)
+          .eq('status', 'active');
         const studentIds = (links || []).map(link => link.student_id).filter(Boolean);
         if (studentIds.length) {
           const { data, error } = await client
