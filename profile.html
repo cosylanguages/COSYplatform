@@ -2029,12 +2029,7 @@
       .or('user_id.eq.' + user.id + ',student_id.eq.' + user.id)
       .order('created_at', { ascending: false });
 
-    let { data, error } = await query;
-    if (error) {
-      const fallback = await client.from('access_grants').select('*').order('created_at', { ascending: false });
-      data = fallback.data;
-      error = fallback.error;
-    }
+    const { data, error } = await query;
     if (error) throw error;
     return data || [];
   }

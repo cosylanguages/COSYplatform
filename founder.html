@@ -864,6 +864,9 @@
         profiles.forEach(p => {
           const langsStr = Array.isArray(p.language_access) ? p.language_access.join(', ') : (p.language_access || '');
           const sessionsStr = Array.isArray(p.hosted_sessions) ? p.hosted_sessions.join(', ') : (p.hosted_sessions || '');
+          const langsValue = escapeText(langsStr);
+          const levelValue = escapeText(p.course_level || '*');
+          const sessionsValue = escapeText(sessionsStr);
           const dateStr = p.created_at ? window.CosyI18n.formatDate(p.created_at) : 'N/A';
           const isTeacher = p.role === 'teacher';
           const isSelf = Boolean(window.currentUserId && p.id === window.currentUserId);
@@ -894,13 +897,13 @@
                 </div>
               </td>
               <td style="width: 160px;">
-                <input type="text" id="langs-${p.id}" value="${langsStr.replace(/"/g, '&quot;')}" placeholder="${phLangs}" data-i18n-placeholder="founder.phLangs" />
+                <input type="text" id="langs-${p.id}" value="${langsValue}" placeholder="${phLangs}" data-i18n-placeholder="founder.phLangs" />
               </td>
               <td style="width: 140px;">
-                <input type="text" id="levels-${p.id}" value="${(p.course_level || '*').replace(/"/g, '&quot;')}" placeholder="${phLevels}" data-i18n-placeholder="founder.phLevels" />
+                <input type="text" id="levels-${p.id}" value="${levelValue}" placeholder="${phLevels}" data-i18n-placeholder="founder.phLevels" />
               </td>
               <td style="width: 180px;">
-                <input type="text" id="sessions-${p.id}" value="${sessionsStr.replace(/"/g, '&quot;')}" placeholder="${phSessions}" data-i18n-placeholder="founder.phSessions" ${isTeacher ? '' : 'disabled style="display:none;"'} />
+                <input type="text" id="sessions-${p.id}" value="${sessionsValue}" placeholder="${phSessions}" data-i18n-placeholder="founder.phSessions" ${isTeacher ? '' : 'disabled style="display:none;"'} />
               </td>
               <td style="font-size: 0.8rem; color: var(--cosy-color-ink-muted, #64748b);" data-i18n-skip>
                 ${dateStr}
