@@ -1,0 +1,338 @@
+'use strict';
+
+const { randomUUID } = require('node:crypto');
+
+const SUPABASE_HOST = 'https://iajkejcmoykubthlwfra.supabase.co';
+
+const CORS_HEADERS = {
+  'access-control-allow-origin': '*',
+  'access-control-allow-headers': 'authorization, apikey, content-type, prefer, accept, x-client-info, range',
+  'access-control-allow-methods': 'GET, POST, PATCH, DELETE, OPTIONS'
+};
+
+function jsonResponse(route, status, body) {
+  return route.fulfill({
+    status,
+    headers: { ...CORS_HEADERS, 'content-type': 'application/json' },
+    body: body === undefined ? '' : JSON.stringify(body)
+  });
+}
+
+function emptyResponse(route, status = 204) {
+  return route.fulfill({ status, headers: CORS_HEADERS });
+}
+
+function fakeJwt(payload) {
+  const encode = value => Buffer.from(JSON.stringify(value)).toString('base64url');
+  return `${encode({ alg: 'HS256', typ: 'JWT' })}.${encode(payload)}.e2e`;
+}
+
+function inList(value) {
+  return String(value || '')
+    .replace(/^in\.\(/, '')
+    .replace(/\)$/, '')
+    .split(',')
+    .map(item => item.trim().replace(/^"|"$/g, ''))
+    .filter(Boolean);
+}
+
+function rowMatches(row, searchParams) {
+  for (const [key, value] of searchParams) {
+    if (['select', 'order', 'limit', 'offset', 'on_conflict'].includes(key)) continue;
+    if (value.startsWith('eq.')) {
+      if (String(row[key]) !== value.slice(3)) return false;
+    } else if (value.startsWith('neq.')) {
+      if (String(row[key]) === value.slice(4)) return false;
+    } else if (value.startsWith('in.(')) {
+      if (!inList(value).includes(String(row[key]))) return false;
+    } else if (value.startsWith('is.')) {
+      const expected = value.slice(3);
+      if (expected === 'null' && row[key] != null) return false;
+      if (expected === 'not.null' && row[key] == null) return false;
+    }
+  }
+  return true;
+}
+
+class SupabaseMock {
+  constructor() {
+    this.profiles = [
+      {
+        id: '11111111-1111-4111-8111-111111111111',
+        role: 'student',
+        display_name: 'Test Student',
+        language_access: ['en'],
+        course_level: ['a1'],
+        ui_lang: 'en',
+        email: 'student@cosy.test'
+      },
+      {
+        id: '22222222-2222-4222-8222-222222222222',
+        role: 'teacher',
+        display_name: 'Test Teacher',
+        language_access: ['en'],
+        course_level: '*',
+        ui_lang: 'en',
+        email: 'teacher@cosy.test'
+      },
+      {
+        id: '33333333-3333-4333-8333-333333333333',
+        role: 'founder',
+        display_name: 'Test Founder',
+        language_access: ['*'],
+        course_level: '*',
+        ui_lang: 'en',
+        email: 'founder@cosy.test'
+      }
+    ];
+    this.courses = [
+      { id: 'general-en-a1', title: 'General English A1', language: 'en', cefr: 'a1', course_type: 'General' },
+      { id: 'general-fr-a1', title: 'General French A1', language: 'fr', cefr: 'a1', course_type: 'General' }
+    ];
+    this.teacherStudents = [
+      {
+        teacher_id: '22222222-2222-4222-8222-222222222222',
+        student_id: '11111111-1111-4111-8111-111111111111',
+        status: 'active'
+      }
+    ];
+    this.requests = [];
+    this.grants = [];
+    this.reports = [];
+    this.blocks = [];
+    this.audit = [];
+    this.progress = [];
+    this.answers = [];
+  }
+
+  profileFor(email) {
+    return this.profiles.find(profile => profile.email === email);
+  }
+
+  sessionFor(profile) {
+    const expiresAt = Math.floor(Date.now() / 1000) + 3600;
+    const token = fakeJwt({
+      sub: profile.id,
+      email: profile.email,
+      role: 'authenticated',
+      aud: 'authenticated',
+      exp: expiresAt
+    });
+    return {
+      access_token: token,
+      token_type: 'bearer',
+      expires_in: 3600,
+      expires_at: expiresAt,
+      refresh_token: `refresh-${profile.id}`,
+      user: {
+        id: profile.id,
+        aud: 'authenticated',
+        role: 'authenticated',
+        email: profile.email,
+        email_confirmed_at: new Date().toISOString(),
+        app_metadata: {},
+        user_metadata: {},
+        created_at: new Date().toISOString()
+      }
+    };
+  }
+
+  async handle(route) {
+    const request = route.request();
+    const method = request.method();
+    if (method === 'OPTIONS') return emptyResponse(route, 204);
+
+    const url = new URL(request.url());
+    if (url.pathname.startsWith('/auth/v1/token')) {
+      const body = request.postDataJSON() || {};
+      const profile = this.profileFor(body.email);
+      if (!profile || body.password !== 'cosy-test') {
+        return jsonResponse(route, 400, {
+          error: 'invalid_grant',
+          error_description: 'Invalid login credentials'
+        });
+      }
+      return jsonResponse(route, 200, this.sessionFor(profile));
+    }
+
+    if (url.pathname === '/auth/v1/user' && method === 'GET') {
+      const profile = this.profiles[0];
+      return jsonResponse(route, 200, {
+        id: profile.id,
+        aud: 'authenticated',
+        role: 'authenticated',
+        email: profile.email
+      });
+    }
+
+    if (url.pathname === '/auth/v1/logout') return emptyResponse(route, 204);
+
+    if (!url.pathname.startsWith('/rest/v1/')) {
+      return jsonResponse(route, 404, { message: 'Not mocked' });
+    }
+
+    const path = url.pathname.slice('/rest/v1/'.length);
+    if (path.startsWith('rpc/')) {
+      return this.handleRpc(route, path.slice(4), request);
+    }
+
+    const table = path;
+    const rows = this.rowsFor(table);
+    if (!rows) return jsonResponse(route, 404, { message: `Unknown table ${table}` });
+
+    if (method === 'GET') {
+      const filtered = rows.filter(row => rowMatches(row, url.searchParams));
+      const accept = String(request.headers().accept || '');
+      if (accept.includes('application/vnd.pgrst.object+json')) {
+        return jsonResponse(route, 200, filtered[0] || null);
+      }
+      return jsonResponse(route, 200, filtered);
+    }
+
+    if (method === 'POST') {
+      const body = request.postDataJSON() || {};
+      const inserted = this.insert(table, body);
+      return jsonResponse(route, 201, Array.isArray(inserted) ? inserted : [inserted]);
+    }
+
+    if (method === 'PATCH') {
+      const body = request.postDataJSON() || {};
+      const filtered = rows.filter(row => rowMatches(row, url.searchParams));
+      filtered.forEach(row => Object.assign(row, body));
+      return emptyResponse(route, 204);
+    }
+
+    if (method === 'DELETE') {
+      const filtered = rows.filter(row => rowMatches(row, url.searchParams));
+      filtered.forEach(row => {
+        const index = rows.indexOf(row);
+        if (index >= 0) rows.splice(index, 1);
+      });
+      return emptyResponse(route, 204);
+    }
+
+    return jsonResponse(route, 405, { message: 'Method not mocked' });
+  }
+
+  rowsFor(table) {
+    switch (table) {
+      case 'profiles': return this.profiles;
+      case 'courses': return this.courses;
+      case 'teacher_students': return this.teacherStudents;
+      case 'course_access_requests': return this.requests;
+      case 'access_grants': return this.grants;
+      case 'moderation_reports': return this.reports;
+      case 'user_blocks': return this.blocks;
+      case 'admin_audit_log': return this.audit;
+      case 'lesson_progress': return this.progress;
+      case 'lesson_answers': return this.answers;
+      default: return null;
+    }
+  }
+
+  insert(table, body) {
+    const now = new Date().toISOString();
+    if (table === 'course_access_requests') {
+      const row = {
+        request_id: randomUUID(),
+        student_id: body.student_id,
+        course_id: body.course_id,
+        note: body.note || null,
+        status: 'pending',
+        created_at: now,
+        reviewed_at: null,
+        review_note: null
+      };
+      this.requests.push(row);
+      return row;
+    }
+    if (table === 'moderation_reports') {
+      const urgent = ['adult_teen_contact', 'self_harm', 'threat'].includes(body.category);
+      const row = {
+        report_id: randomUUID(),
+        reporter_id: body.reporter_id,
+        category: body.category,
+        target_type: body.target_type,
+        target_id: body.target_id,
+        target_user_id: body.target_user_id || null,
+        note: body.note || null,
+        evidence: body.evidence || {},
+        priority: urgent ? 'urgent' : 'normal',
+        status: 'open',
+        created_at: now,
+        acknowledged_at: null,
+        resolved_at: null,
+        resolved_by: null,
+        resolution_note: null
+      };
+      this.reports.push(row);
+      return row;
+    }
+    if (table === 'user_blocks') {
+      const existing = this.blocks.find(row =>
+        row.blocker_id === body.blocker_id && row.blocked_id === body.blocked_id
+      );
+      if (existing) return existing;
+      const row = {
+        block_id: randomUUID(),
+        blocker_id: body.blocker_id,
+        blocked_id: body.blocked_id,
+        reason: body.reason || null,
+        created_at: now
+      };
+      this.blocks.push(row);
+      return row;
+    }
+    if (table === 'access_grants') {
+      const row = { grant_id: randomUUID(), ...body, created_at: now };
+      this.grants.push(row);
+      return row;
+    }
+    return { ...body };
+  }
+
+  handleRpc(route, name, request) {
+    const body = request.postDataJSON() || {};
+    if (name === 'list_my_active_course_grants') {
+      return jsonResponse(route, 200, this.grants.map(grant => ({ course_id: grant.course_id })));
+    }
+    if (name === 'approve_course_access_request') {
+      const row = this.requests.find(requestRow => requestRow.request_id === body.p_request_id);
+      if (row) {
+        row.status = 'approved';
+        row.reviewed_at = new Date().toISOString();
+        row.review_note = 'Approved in E2E';
+        this.grants.push({
+          grant_id: randomUUID(),
+          user_id: row.student_id,
+          student_id: row.student_id,
+          course_id: row.course_id,
+          course: row.course_id,
+          valid_from: new Date().toISOString().slice(0, 10),
+          valid_until: null,
+          created_at: new Date().toISOString()
+        });
+      }
+      return emptyResponse(route, 204);
+    }
+    if (name === 'decline_course_access_request') {
+      const row = this.requests.find(requestRow => requestRow.request_id === body.p_request_id);
+      if (row) {
+        row.status = 'declined';
+        row.reviewed_at = new Date().toISOString();
+        row.review_note = body.p_review_note || null;
+      }
+      return emptyResponse(route, 204);
+    }
+    return jsonResponse(route, 200, []);
+  }
+
+  async install(page) {
+    await page.route(`${SUPABASE_HOST}/**`, route => this.handle(route));
+    await page.route('https://cosylanguages.github.io/**', route => route.abort());
+    await page.route('https://fonts.googleapis.com/**', route => route.abort());
+    await page.route('https://fonts.gstatic.com/**', route => route.abort());
+  }
+}
+
+module.exports = { SupabaseMock };
