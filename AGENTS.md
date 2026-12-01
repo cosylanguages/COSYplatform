@@ -40,7 +40,9 @@ granted per course from the founder portal's `Schedules & Course Access` panel, 
 expiry and the student-denied write. `shared/js/auth-guard.js` loads the student's active grants into
 `CosyAuth.grantedCourseIds`, and `isCourseAccessible`/`canAccessCourseId` treat a grant as sufficient,
 so a per-course entitlement can open a course outside the broad `language_access`/`course_level`
-filter.
+filter. The founder portal's `Teacher–Student Links` section writes `teacher_students` the same way;
+`supabase/tests/teacher_links_management.test.sql` covers founder link/unlink and teacher/student
+visibility.
 
 ## Speaking method
 `docs/SPEAKING_METHODOLOGY.md` is the proposal for how the decks should teach: blocks introduced

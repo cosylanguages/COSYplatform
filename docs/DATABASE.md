@@ -26,7 +26,7 @@ The files under [`supabase/legacy-source/`](../supabase/legacy-source/) are hist
 
 `20261201000000_workspace_tables.sql` closes the gap between the pages and the migration chain. It adds the objects the teacher, student, founder and profile pages already use:
 
-- `public.teacher_students` - teacher to student links. There is no write path in this repository; COSYevents (session bookings) or an admin must populate it. A teacher sees no students until a link exists.
+- `public.teacher_students` - teacher to student links. The founder portal's `Teacher–Student Links` section writes and removes them. A teacher sees no students until a link exists; COSYevents session bookings still need their own sync if they should create links.
 - `public.lesson_progress` - per-student, per-lesson aggregates, maintained by a trigger on `public.lesson_answers`.
 - `public.lesson_submissions` - essay and audio submissions, with teacher review fields.
 - `public.lesson_authors` - founder-granted lesson authoring rights.

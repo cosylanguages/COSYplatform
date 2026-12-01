@@ -449,6 +449,7 @@
       await renderFounderDashboard();
       await loadUserProfiles();
       await loadCourseAccess();
+      await loadTeacherLinks();
     }
 
     async function renderFounderDashboard() {
@@ -607,6 +608,30 @@
 
           <div id="profiles-table-container">
             <p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;" data-i18n="founder.loadingProfiles">${window.CosyI18n.t('founder.loadingProfiles')}</p>
+          </div>
+        </div>
+
+        <div class="portal-section" id="teacher-links-section">
+          <h2>🔗 Teacher–Student Links</h2>
+          <p style="color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 1rem;">Link a teacher to a student so the teacher roster, progress and submission review see the student.</p>
+          <div style="background: var(--subtle-surface, #f8fafc); border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; max-width: 720px;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; align-items: end;">
+              <label style="font-size: 0.78rem; color: var(--cosy-color-ink-muted, #64748b); font-weight: 600;">Teacher
+                <select id="link-teacher" style="width: 100%; margin-top: 4px; padding: 8px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.85rem; background: white;">
+                  <option value="">Loading teachers…</option>
+                </select>
+              </label>
+              <label style="font-size: 0.78rem; color: var(--cosy-color-ink-muted, #64748b); font-weight: 600;">Student
+                <select id="link-student" style="width: 100%; margin-top: 4px; padding: 8px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.85rem; background: white;">
+                  <option value="">Loading students…</option>
+                </select>
+              </label>
+              <button onclick="linkTeacherStudent()" id="link-teacher-btn" class="btn" style="background: #0369a1; color: white; padding: 8px 14px; font-size: 0.85rem; font-weight: 700; border-radius: 6px; border: none; cursor: pointer;">Link teacher</button>
+            </div>
+            <p id="link-teacher-status" role="status" style="min-height: 1.2em; margin: 10px 0 0; font-size: 0.8rem; color: var(--cosy-color-ink-muted, #64748b);"></p>
+          </div>
+          <div id="teacher-links-container" style="margin-top: 20px;">
+            <p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;">Loading teacher links…</p>
           </div>
         </div>
 
@@ -1119,6 +1144,178 @@
       } catch (error) {
         console.error('[founder] Course revocation failed:', error);
         courseAccessToast(`Revoke failed: ${error.message || 'unknown error'}`, 'error');
+      }
+    }
+
+    const teacherLinkState = {
+      teachers: new Map(),
+      students: new Map(),
+      links: []
+    };
+
+    function teacherLinkToast(message, type) {
+      const status = document.getElementById('link-teacher-status');
+      if (status) status.textContent = message;
+      if (window.CosyUI && window.CosyUI.toast) {
+        window.CosyUI.toast(message, type || 'info');
+      }
+    }
+
+    function renderTeacherLinks() {
+      const container = document.getElementById('teacher-links-container');
+      if (!container) return;
+
+      const links = teacherLinkState.links || [];
+      if (!links.length) {
+        container.innerHTML = '<p style="color: var(--cosy-color-ink-muted, #64748b);">No teacher–student links yet.</p>';
+        return;
+      }
+
+      let rows = '';
+      links.forEach(link => {
+        const teacher = teacherLinkState.teachers.get(link.teacher_id);
+        const student = teacherLinkState.students.get(link.student_id);
+        const teacherLabel = teacher ? (teacher.display_name || 'Unnamed teacher') : link.teacher_id.slice(0, 8) + '…';
+        const studentLabel = student ? (student.display_name || 'Unnamed student') : link.student_id.slice(0, 8) + '…';
+        const status = link.status === 'active'
+          ? '<span style="color: #047857; font-weight: 600;">Active</span>'
+          : `<span style="color: #b45309; font-weight: 600;">${escapeText(link.status || 'unknown')}</span>`;
+
+        rows += `
+          <tr>
+            <td>${escapeText(teacherLabel)}</td>
+            <td>${escapeText(studentLabel)}</td>
+            <td>${status}</td>
+            <td>${escapeText(formatGrantDate(link.created_at))}</td>
+            <td><button type="button" class="btn btn-outline" onclick="unlinkTeacherStudent('${escapeText(link.teacher_id)}','${escapeText(link.student_id)}')">Unlink</button></td>
+          </tr>
+        `;
+      });
+
+      container.innerHTML = `
+        <div class="admin-table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Teacher</th>
+                <th>Student</th>
+                <th>Status</th>
+                <th>Linked</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    async function loadTeacherLinks() {
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      const teacherSelect = document.getElementById('link-teacher');
+      const studentSelect = document.getElementById('link-student');
+      const container = document.getElementById('teacher-links-container');
+      if (!client || !teacherSelect || !studentSelect || !container) return;
+
+      const selectedTeacher = teacherSelect.value;
+      const selectedStudent = studentSelect.value;
+
+      try {
+        const [peopleRes, linksRes] = await Promise.all([
+          client.from('profiles').select('id, display_name, role').in('role', ['teacher', 'student']).order('display_name', { ascending: true }),
+          client.from('teacher_students').select('teacher_id, student_id, status, created_at').order('created_at', { ascending: false }).limit(300)
+        ]);
+
+        if (peopleRes.error || linksRes.error) {
+          const message = (peopleRes.error || linksRes.error).message || 'Could not load teacher links.';
+          container.innerHTML = `<div class="cosy-inline-error" role="alert"><div><strong>Teacher links unavailable</strong><p>${escapeText(message)}</p></div></div>`;
+          return;
+        }
+
+        const teachers = (peopleRes.data || []).filter(person => person.role === 'teacher');
+        const students = (peopleRes.data || []).filter(person => person.role === 'student');
+        teacherLinkState.teachers = new Map(teachers.map(person => [person.id, person]));
+        teacherLinkState.students = new Map(students.map(person => [person.id, person]));
+        teacherLinkState.links = linksRes.data || [];
+
+        const teacherOptions = ['<option value="">Select a teacher…</option>'];
+        teachers.forEach(person => {
+          teacherOptions.push(`<option value="${escapeText(person.id)}">${escapeText(person.display_name || 'Unnamed teacher')} · ${escapeText(person.id.slice(0, 8))}</option>`);
+        });
+        if (teacherOptions.length === 1) teacherOptions.push('<option value="">No teachers yet</option>');
+        teacherSelect.innerHTML = teacherOptions.join('');
+
+        const studentOptions = ['<option value="">Select a student…</option>'];
+        students.forEach(person => {
+          studentOptions.push(`<option value="${escapeText(person.id)}">${escapeText(person.display_name || 'Unnamed student')} · ${escapeText(person.id.slice(0, 8))}</option>`);
+        });
+        if (studentOptions.length === 1) studentOptions.push('<option value="">No students yet</option>');
+        studentSelect.innerHTML = studentOptions.join('');
+
+        if (selectedTeacher) teacherSelect.value = selectedTeacher;
+        if (selectedStudent) studentSelect.value = selectedStudent;
+
+        renderTeacherLinks();
+      } catch (error) {
+        console.error('[founder] Teacher link loading failed:', error);
+        container.innerHTML = `<div class="cosy-inline-error" role="alert"><div><strong>Teacher links unavailable</strong><p>${escapeText(error.message || 'Unknown error')}</p></div></div>`;
+      }
+    }
+
+    async function linkTeacherStudent() {
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      const teacherSelect = document.getElementById('link-teacher');
+      const studentSelect = document.getElementById('link-student');
+      const button = document.getElementById('link-teacher-btn');
+      if (!client || !teacherSelect || !studentSelect) return;
+
+      const teacherId = teacherSelect.value;
+      const studentId = studentSelect.value;
+      if (!teacherId || !studentId) {
+        teacherLinkToast('Choose a teacher and a student first.', 'warning');
+        return;
+      }
+
+      if (button) button.disabled = true;
+      try {
+        const { error } = await client
+          .from('teacher_students')
+          .upsert({ teacher_id: teacherId, student_id: studentId, status: 'active' }, { onConflict: 'teacher_id,student_id' });
+        if (error) throw error;
+
+        const teacher = teacherLinkState.teachers.get(teacherId);
+        const student = teacherLinkState.students.get(studentId);
+        teacherLinkToast(
+          `Linked: ${teacher ? teacher.display_name || 'teacher' : 'teacher'} → ${student ? student.display_name || 'student' : 'student'}.`,
+          'success'
+        );
+        await loadTeacherLinks();
+      } catch (error) {
+        console.error('[founder] Teacher link failed:', error);
+        teacherLinkToast(`Link failed: ${error.message || 'unknown error'}`, 'error');
+      } finally {
+        if (button) button.disabled = false;
+      }
+    }
+
+    async function unlinkTeacherStudent(teacherId, studentId) {
+      if (!teacherId || !studentId) return;
+      if (!window.confirm('Unlink this teacher and student?')) return;
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      if (!client) return;
+
+      try {
+        const { error } = await client
+          .from('teacher_students')
+          .delete()
+          .eq('teacher_id', teacherId)
+          .eq('student_id', studentId);
+        if (error) throw error;
+        teacherLinkToast('Teacher link removed.', 'success');
+        await loadTeacherLinks();
+      } catch (error) {
+        console.error('[founder] Teacher unlink failed:', error);
+        teacherLinkToast(`Unlink failed: ${error.message || 'unknown error'}`, 'error');
       }
     }
 
