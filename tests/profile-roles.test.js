@@ -45,8 +45,8 @@ function makeClient(profile) {
         }
         if (table === 'profiles') {
           if (state.inColumn === 'id') return { data: [studentProfile], error: null };
+          if (state.eqs.id === 'teacher-1') return { data: [{ display_name: 'Tara Teacher' }], error: null };
           if (state.single) {
-            if (state.eqs.id === 'teacher-1') return { data: { display_name: 'Tara Teacher' }, error: null };
             return { data: profile, error: null };
           }
           if (state.eqs.role === 'student') return { data: [studentProfile], error: null };
@@ -57,8 +57,7 @@ function makeClient(profile) {
           return { data: [{ id: 'n1', lesson_id: 'lesson/one', updated_at: '2026-11-21T10:00:00Z' }], error: null };
         }
         if (table === 'teacher_students') {
-          if (state.single) return { data: { teacher_id: 'teacher-1' }, error: null };
-          return { data: [{ student_id: 's1' }], error: null };
+          return { data: [{ teacher_id: 'teacher-1', student_id: 's1' }], error: null };
         }
         if (table === 'session_content') {
           return {

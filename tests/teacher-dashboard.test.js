@@ -90,3 +90,13 @@ test('the teacher workspace reads both teacher_languages identity columns', () =
   const teacher = read('teacher.html');
   assert.ok(teacher.includes(".or('user_id.eq.' + authData.user.id + ',teacher_id.eq.' + authData.user.id)"));
 });
+
+test('student and profile pages tolerate more than one active teacher link', () => {
+  const student = read('student.html');
+  const profile = read('profile.html');
+  assert.ok(student.includes(".eq('status', 'active')"));
+  assert.ok(student.includes('.limit(1)'));
+  assert.ok(profile.includes(".eq('status', 'active')"));
+  assert.ok(profile.includes('.limit(1)'));
+  assert.ok(!student.includes(".from('teacher_students')\n          .select('teacher_id')\n          .eq('student_id', userId)\n          .maybeSingle()"));
+});
