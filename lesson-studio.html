@@ -8,7 +8,7 @@
   <link rel="icon" href="shared/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="shared/css/tokens.css?v=20261125-2">
   <link rel="stylesheet" href="shared/styles/style.css?v=20261125-2">
-  <link rel="stylesheet" href="shared/css/lesson-studio.css">
+  <link rel="stylesheet" href="shared/css/lesson-studio.css?v=20261202e">
   <script src="vendor/supabase-js-2.49.1/supabase.js"></script>
   <script src="shared/js/config.js"></script>
   <script src="shared/js/auth-guard.js"></script>
@@ -74,7 +74,60 @@
       <p id="published-link-row" hidden>Student link: <a id="published-link" href="student.html">Open published lesson</a> · <a id="results-link" href="studio-results.html">Student results</a></p>
     </section>
 
-    <div class="studio-workspace">
+    <div class="studio-constructor">
+      <aside class="studio-library" aria-label="Block library">
+        <div class="studio-library-head">
+          <p class="studio-eyebrow">BLOCK LIBRARY</p>
+          <h2>Build the lesson</h2>
+          <p>Click a block to add it to the canvas.</p>
+          <label class="studio-library-search">
+            <span class="studio-library-search-label">Search blocks</span>
+            <input id="studio-block-search" type="search" placeholder="Filter blocks…" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="studio-library-group" data-group="content">
+          <h3>Content</h3>
+          <button id="add-text" class="studio-add-btn" data-kind="content" type="button"><span class="studio-add-plus">＋</span><span>Text block</span></button>
+          <button id="add-heading" class="studio-add-btn" data-kind="content" type="button"><span class="studio-add-plus">＋</span><span>Section heading</span></button>
+          <button id="add-image" class="studio-add-btn" data-kind="content" type="button"><span class="studio-add-plus">＋</span><span>Picture</span></button>
+          <button id="add-audio" class="studio-add-btn" data-kind="content" type="button"><span class="studio-add-plus">＋</span><span>Audio</span></button>
+          <button id="add-video" class="studio-add-btn" data-kind="content" type="button"><span class="studio-add-plus">＋</span><span>Video</span></button>
+          <button id="add-pdf" class="studio-add-btn" data-kind="content" type="button"><span class="studio-add-plus">＋</span><span>PDF</span></button>
+          <button id="add-teachernote" class="studio-add-btn" data-kind="content" type="button"><span class="studio-add-plus">＋</span><span>Teacher note</span></button>
+        </div>
+
+        <div class="studio-library-group" data-group="practice">
+          <h3>Practice</h3>
+          <button id="add-blank" class="studio-add-btn" data-kind="practice" type="button"><span class="studio-add-plus">＋</span><span>Fill in the blank</span></button>
+          <button id="add-quiz" class="studio-add-btn" data-kind="practice" type="button"><span class="studio-add-plus">＋</span><span>Multiple choice</span></button>
+          <button id="add-discussion" class="studio-add-btn" data-kind="practice" type="button"><span class="studio-add-plus">＋</span><span>Discussion prompts</span></button>
+          <button id="add-essay" class="studio-add-btn" data-kind="practice" type="button"><span class="studio-add-plus">＋</span><span>Writing task</span></button>
+          <button id="add-correction" class="studio-add-btn" data-kind="practice" type="button"><span class="studio-add-plus">＋</span><span>Error correction</span></button>
+          <button id="add-matching" class="studio-add-btn" data-kind="practice" type="button"><span class="studio-add-plus">＋</span><span>Matching</span></button>
+          <button id="add-truefalse" class="studio-add-btn" data-kind="practice" type="button"><span class="studio-add-plus">＋</span><span>True or false</span></button>
+          <button id="add-wordorder" class="studio-add-btn" data-kind="practice" type="button"><span class="studio-add-plus">＋</span><span>Word order</span></button>
+          <button id="add-sort" class="studio-add-btn" data-kind="practice" type="button"><span class="studio-add-plus">＋</span><span>Sort into columns</span></button>
+          <button id="add-order" class="studio-add-btn" data-kind="practice" type="button"><span class="studio-add-plus">＋</span><span>Put in order</span></button>
+        </div>
+
+        <div class="studio-library-group" data-group="games">
+          <h3>Games</h3>
+          <button id="add-flashcards" class="studio-add-btn" data-kind="games" type="button"><span class="studio-add-plus">＋</span><span>Flashcards</span></button>
+          <button id="add-memory" class="studio-add-btn" data-kind="games" type="button"><span class="studio-add-plus">＋</span><span>Memory match</span></button>
+          <button id="add-hangman" class="studio-add-btn" data-kind="games" type="button"><span class="studio-add-plus">＋</span><span>Hangman</span></button>
+          <button id="add-anagram" class="studio-add-btn" data-kind="games" type="button"><span class="studio-add-plus">＋</span><span>Anagram</span></button>
+          <button id="add-wordsearch" class="studio-add-btn" data-kind="games" type="button"><span class="studio-add-plus">＋</span><span>Word search</span></button>
+          <button id="add-crossword" class="studio-add-btn" data-kind="games" type="button"><span class="studio-add-plus">＋</span><span>Crossword</span></button>
+        </div>
+
+        <div class="studio-library-group" data-group="language">
+          <h3>Language</h3>
+          <button id="add-vocab" class="studio-add-btn" data-kind="language" type="button"><span class="studio-add-plus">＋</span><span>Vocabulary set</span></button>
+          <button id="add-grammarfocus" class="studio-add-btn" data-kind="language" type="button"><span class="studio-add-plus">＋</span><span>Grammar focus</span></button>
+        </div>
+      </aside>
+
       <section class="studio-editor-panel">
         <div class="studio-panel-header">
           <div><h2>Lesson editor</h2><p>Choose a mode; edits stay in sync.</p></div>
@@ -85,33 +138,6 @@
         </div>
         <div id="visual-editor" class="visual-editor">
           <div id="block-list" class="block-list"></div>
-          <div class="studio-add-actions">
-            <button id="add-text" class="studio-button studio-button-secondary" type="button">＋ Text block</button>
-            <button id="add-blank" class="studio-button studio-button-secondary" type="button">＋ Fill-in-the-blank</button>
-            <button id="add-vocab" class="studio-button studio-button-secondary" type="button">＋ Vocabulary Set</button>
-            <button id="add-quiz" class="studio-button studio-button-secondary" type="button">＋ Multiple Choice Quiz</button>
-            <button id="add-discussion" class="studio-button studio-button-secondary" type="button">＋ Discussion Prompts</button>
-            <button id="add-essay" class="studio-button studio-button-secondary" type="button">＋ Writing Task</button>
-            <button id="add-correction" class="studio-button studio-button-secondary" type="button">＋ Error Correction</button>
-            <button id="add-matching" class="studio-button studio-button-secondary" type="button">＋ Matching</button>
-            <button id="add-truefalse" class="studio-button studio-button-secondary" type="button">＋ True or False</button>
-            <button id="add-wordorder" class="studio-button studio-button-secondary" type="button">＋ Word Order</button>
-            <button id="add-sort" class="studio-button studio-button-secondary" type="button">＋ Sort into Columns</button>
-            <button id="add-order" class="studio-button studio-button-secondary" type="button">＋ Put in Order</button>
-            <button id="add-image" class="studio-button studio-button-secondary" type="button">＋ Picture</button>
-            <button id="add-audio" class="studio-button studio-button-secondary" type="button">＋ Audio</button>
-            <button id="add-video" class="studio-button studio-button-secondary" type="button">＋ Video</button>
-            <button id="add-pdf" class="studio-button studio-button-secondary" type="button">＋ PDF</button>
-            <button id="add-flashcards" class="studio-button studio-button-secondary" type="button">＋ Flashcards</button>
-            <button id="add-memory" class="studio-button studio-button-secondary" type="button">＋ Memory Match</button>
-            <button id="add-hangman" class="studio-button studio-button-secondary" type="button">＋ Hangman</button>
-            <button id="add-anagram" class="studio-button studio-button-secondary" type="button">＋ Anagram</button>
-            <button id="add-wordsearch" class="studio-button studio-button-secondary" type="button">＋ Word Search</button>
-            <button id="add-teachernote" class="studio-button studio-button-secondary" type="button">＋ Teacher Note</button>
-            <button id="add-heading" class="studio-button studio-button-secondary" type="button">＋ Section Heading</button>
-            <button id="add-grammarfocus" class="studio-button studio-button-secondary" type="button">＋ Grammar Focus</button>
-            <button id="add-crossword" class="studio-button studio-button-secondary" type="button">＋ Crossword</button>
-          </div>
         </div>
         <div id="code-editor" class="code-editor" hidden>
           <label for="lesson-json">Lesson document (JSON)</label>
@@ -137,6 +163,26 @@
   <script src="shared/js/grammar-focus.js"></script>
   <script src="shared/js/grammar-picker.js"></script>
   <script src="shared/js/lesson-studio.js"></script>
+
+  <script>
+    // Filter the block library as the author types.
+    (function () {
+      const input = document.getElementById('studio-block-search');
+      if (!input) return;
+      input.addEventListener('input', function () {
+        const q = input.value.trim().toLowerCase();
+        document.querySelectorAll('.studio-library-group').forEach(function (group) {
+          let visible = 0;
+          group.querySelectorAll('.studio-add-btn').forEach(function (button) {
+            const match = !q || button.textContent.toLowerCase().includes(q);
+            button.hidden = !match;
+            if (match) visible++;
+          });
+          group.hidden = visible === 0;
+        });
+      });
+    })();
+  </script>
   <script src="https://cosylanguages.github.io/COSYlanguages/js/ecosystem-strip.js" defer></script>
 </body>
 </html>
