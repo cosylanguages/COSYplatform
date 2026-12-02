@@ -9,6 +9,7 @@
   <link rel="icon" href="shared/img/favicon.svg" type="image/svg+xml">
   <title>My Profile · COSY platform</title>
   <link rel="stylesheet" href="shared/css/tokens.css?v=20261125-2">
+  <link rel="stylesheet" href="shared/vendor/css/daily-strip.css">
   <link rel="stylesheet" href="shared/styles/style.css?v=20261125-2">
   <style>
     :root {
@@ -1132,6 +1133,41 @@
       .profile-nav-head { display: none; }
       .profile-nav-buttons button { font-size: 0.78rem; padding: 8px 10px; }
     }
+
+    .daily-twister-card .daily-strip-container {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      box-shadow: none;
+    }
+    .daily-twister-card .daily-strip-header {
+      border-bottom: 0;
+      margin-bottom: .25rem;
+      padding-bottom: 0;
+    }
+    .daily-twister-card .daily-strip-title { font-size: 1.02rem; }
+    .daily-twister-card .daily-strip-title-icon { display: none; }
+    .daily-twister-card .daily-strip-all-link { margin-left: auto; }
+    .daily-twister-card .daily-strip-tabs { margin-bottom: .55rem; }
+    .daily-twister-card .daily-strip-panel { padding: .55rem .75rem .7rem; background: var(--profile-cream); }
+    .daily-twister-card .daily-strip-footer { border-top: 0; padding-top: .35rem; }
+    .daily-twister-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: .75rem;
+      flex-wrap: wrap;
+    }
+    .daily-twister-level {
+      font-size: .72rem;
+      font-weight: 900;
+      letter-spacing: .08em;
+      color: var(--mode-accent-deep);
+      background: var(--mode-accent-soft);
+      border: 1px solid var(--profile-border);
+      border-radius: 999px;
+      padding: .25rem .6rem;
+    }
   </style>
   <link rel="stylesheet" href="https://cosylanguages.github.io/COSYlanguages/css/ecosystem-strip.css">
   <script src="vendor/supabase-js-2.49.1/supabase.js"></script>
@@ -1244,6 +1280,18 @@
             <section class="profile-card" aria-labelledby="student-continue-title">
               <h2 id="student-continue-title">▶️ Continue Learning</h2>
               <div id="student-continue"></div>
+            </section>
+
+            <section class="profile-card daily-twister-card" aria-labelledby="daily-twister-title">
+              <div class="daily-twister-head">
+                <div>
+                  <p class="vocab-eyebrow">Daily pronunciation</p>
+                  <h2 id="daily-twister-title">👅 Tongue Twister of the Day</h2>
+                </div>
+                <span class="daily-twister-level" id="daily-twister-level"></span>
+              </div>
+              <p class="profile-card-lead">A short warm-up in your course language and level. Read it aloud, listen, then mark it done.</p>
+              <div id="daily-twister" data-daily-strip data-manual-init data-slots="tongue-twister" data-compact="true" data-title="Tongue Twister of the Day"></div>
             </section>
 
             <section class="profile-card" aria-labelledby="student-vocab-shortcut-title">
@@ -1674,6 +1722,7 @@
   <a href="https://cosylanguages.github.io/COSYevents/" target="_blank" rel="noopener">COSYevents 🎉</a>
 </footer>
 
+<script src="shared/vendor/js/daily-strip.js" defer></script>
 <script>
 (async function () {
   'use strict';
@@ -3779,6 +3828,36 @@
     searchVocabulary('');
   }
 
+
+  function bandForCourseLevel(level) {
+    const value = String(level || '').toUpperCase();
+    if (value.includes('C1') || value.includes('C2')) return 'c1-c2';
+    if (value.includes('B1') || value.includes('B2')) return 'b1-b2';
+    if (value.includes('A2')) return 'a2';
+    if (value.includes('A0') || value.includes('A1')) return 'a0-a1';
+    return 'a2';
+  }
+
+  function initDailyTwister() {
+    const host = $('daily-twister');
+    if (!host || host.__dailyStripInstance) return;
+    if (!window.COSY_DailyStrip) {
+      window.addEventListener('load', initDailyTwister, { once: true });
+      return;
+    }
+    const access = Array.isArray(profile.language_access) ? profile.language_access : [];
+    const supported = ['en', 'fr', 'it', 'ru', 'el'];
+    const requested = access.find(code => supported.includes(code)) || profile.ui_lang || 'en';
+    const lang = supported.includes(requested) ? requested : 'en';
+    const band = bandForCourseLevel(profile.course_level);
+    host.setAttribute('data-lang', lang);
+    host.setAttribute('data-level', band);
+    host.setAttribute('data-levels', band);
+    const badge = $('daily-twister-level');
+    if (badge) badge.textContent = band.toUpperCase();
+    host.__dailyStripInstance = new window.COSY_DailyStrip(host);
+  }
+
   async function init() {
     if (window.CosyI18n && window.CosyI18n.ready) {
       try { await window.CosyI18n.ready; } catch (error) {}
@@ -3824,6 +3903,7 @@
 
     $('profile-loading').hidden = true;
     $('profile-content').hidden = false;
+    initDailyTwister();
   }
 
   init().catch(error => {
