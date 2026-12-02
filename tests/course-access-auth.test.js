@@ -68,3 +68,34 @@ test('a founder still has unrestricted access', () => {
     true
   );
 });
+
+test('active enrollments are cached as separate learning products', async () => {
+  const auth = loadAuthGuard();
+  let called = null;
+  auth.client = {
+    rpc: async (name) => {
+      called = name;
+      return {
+        data: [
+          { enrollment_id: 'e-fr', course_id: 'general-fr-a1', language: 'fr', cefr: 'a1', course_type: 'general' },
+          { enrollment_id: 'e-it', course_id: 'general-it-a2', language: 'it', cefr: 'a2', course_type: 'general' }
+        ],
+        error: null
+      };
+    }
+  };
+
+  const rows = await auth.loadActiveEnrollments();
+  assert.equal(called, 'list_my_active_enrollments');
+  assert.deepEqual(rows.map(row => row.course_id), ['general-fr-a1', 'general-it-a2']);
+  assert.deepEqual([...auth.enrollmentCourseIds], ['general-fr-a1', 'general-it-a2']);
+});
+
+test('an enrollment can open its course even without a language_access match', () => {
+  const auth = loadAuthGuard();
+  auth.enrollmentCourseIds = new Set(['general-it-a2']);
+  assert.equal(
+    auth.isCourseAccessible({ id: 'general-it-a2', lang: 'it', level: 'a2' }, { role: 'student', language_access: ['fr'], course_level: 'a1' }),
+    true
+  );
+});

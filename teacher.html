@@ -1401,7 +1401,7 @@
   <script src="shared/js/lang-switcher.js"></script>
   <script src="shared/js/mode-switcher.js"></script>
   <script src="shared/js/authoring.js"></script>
-  <link rel="stylesheet" href="https://cosylanguages.github.io/COSYlanguages/css/ecosystem-strip.css">
+  <link rel="stylesheet" href="https://cosylanguages.github.io/COSYlanguages/css/ecosystem-strip.css?v=20261202-3">
   <link rel="stylesheet" href="shared/css/editorial.css?v=20261125-3">
 </head>
 <body>
@@ -1975,21 +1975,22 @@
       if (courseList.length === 0) {
         html += `<p class="teacher-empty">No courses match the selected filters.</p>`;
       } else {
-        const groupedByLangTrack = {};
+        const groupedByProduct = {};
         courseList.forEach(c => {
           const trackKey = c.track ? (c.track.charAt(0).toUpperCase() + c.track.slice(1)) : 'General';
           const langCode = (c.lang || 'en').toLowerCase();
-          const groupKey = `${langCode}_${trackKey}`;
-          if (!groupedByLangTrack[groupKey]) {
-            groupedByLangTrack[groupKey] = { lang: langCode, track: trackKey, courses: [] };
+          const levelKey = String(c.level || '').toLowerCase() || 'a1';
+          const groupKey = `${langCode}_${levelKey}_${trackKey}`;
+          if (!groupedByProduct[groupKey]) {
+            groupedByProduct[groupKey] = { lang: langCode, level: levelKey, track: trackKey, courses: [] };
           }
-          groupedByLangTrack[groupKey].courses.push(c);
+          groupedByProduct[groupKey].courses.push(c);
         });
 
         html += `<div class="catalog-category-grid">`;
 
-        Object.keys(groupedByLangTrack).forEach(groupKey => {
-          const group = groupedByLangTrack[groupKey];
+        Object.keys(groupedByProduct).forEach(groupKey => {
+          const group = groupedByProduct[groupKey];
           const trackCourses = group.courses;
           const availableCount = trackCourses.filter(c => c.status !== 'not_yet_available').length;
           const comingSoonCount = trackCourses.filter(c => c.status === 'not_yet_available').length;
@@ -1998,7 +1999,7 @@
           html += `
             <div class="category-card" id="tcat-${groupKey}">
               <div class="category-header" onclick="toggleTeacherCategoryFold('tcat-${groupKey}')">
-                <h3>${groupLangName} • ${group.track} (${availableCount})${comingSoonCount > 0 ? ` <span style="font-size:0.8em;font-weight:normal;color:var(--cosy-color-ink-muted,#64748b);">+ ${comingSoonCount} coming soon</span>` : ''}</h3>
+                <h3>${groupLangName} • ${escapeHtml(group.level.toUpperCase())} • ${group.track} (${availableCount})${comingSoonCount > 0 ? ` <span style="font-size:0.8em;font-weight:normal;color:var(--cosy-color-ink-muted,#64748b);">+ ${comingSoonCount} coming soon</span>` : ''}</h3>
                 <span class="category-toggle-icon">▼</span>
               </div>
               <div class="category-body">
@@ -4656,6 +4657,6 @@
 
     window.onload = initTeacherApp;
   </script>
-  <script src="https://cosylanguages.github.io/COSYlanguages/js/ecosystem-strip.js" defer></script>
+  <script src="https://cosylanguages.github.io/COSYlanguages/js/ecosystem-strip.js?v=20261202-3" defer></script>
 </body>
 </html>

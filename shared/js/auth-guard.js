@@ -333,8 +333,11 @@ window.CosyAuth.getAuthAndProfile = async function() {
       profile = { ...data, role: String(data.role).toLowerCase() };
       if (profile.role === 'student') {
         await window.CosyAuth.loadAccessGrants();
+        await window.CosyAuth.loadActiveEnrollments();
       } else {
         window.CosyAuth.grantedCourseIds = new Set();
+        window.CosyAuth.activeEnrollments = [];
+        window.CosyAuth.enrollmentCourseIds = new Set();
       }
     } catch (err) {
       console.error('[CosyAuth] Error fetching user profile:', err);
@@ -413,6 +416,15 @@ window.CosyAuth.renderAccessDenied = function(title, message) {
 window.CosyAuth.grantedCourseIds = new Set();
 
 /**
+ * Active learning products for the signed-in student. One row is one course
+ * enrollment, so a learner in French A1 General and Italian A2 General gets
+ * two entries rather than one merged dashboard.
+ * @type {Array<Object>}
+ */
+window.CosyAuth.activeEnrollments = [];
+window.CosyAuth.enrollmentCourseIds = new Set();
+
+/**
  * Loads the signed-in student's active per-course grants. RLS returns only
  * the caller's own rows. The result is cached on CosyAuth so the synchronous
  * catalog filters can use it.
@@ -440,6 +452,31 @@ window.CosyAuth.loadAccessGrants = async function() {
   }
 };
 
+/**
+ * Loads the enrollment rows behind the student's product cards. The RPC is
+ * additive: older databases may not have it yet, so a failure leaves the
+ * existing grant-based catalog working.
+ * @returns {Promise<Array<Object>>}
+ */
+window.CosyAuth.loadActiveEnrollments = async function() {
+  const client = window.CosyAuth.client;
+  if (!client) return window.CosyAuth.activeEnrollments;
+  try {
+    const { data, error } = await client.rpc('list_my_active_enrollments');
+    if (error) {
+      console.warn('[CosyAuth] Could not load active enrollments:', error);
+      return window.CosyAuth.activeEnrollments;
+    }
+    const rows = Array.isArray(data) ? data.filter(row => row && row.enrollment_id && row.course_id) : [];
+    window.CosyAuth.activeEnrollments = rows;
+    window.CosyAuth.enrollmentCourseIds = new Set(rows.map(row => row.course_id));
+    return rows;
+  } catch (err) {
+    console.warn('[CosyAuth] Could not load active enrollments:', err);
+    return window.CosyAuth.activeEnrollments;
+  }
+};
+
 window.CosyAuth.isCourseAccessible = function(course, profile) {
   if (!profile) return false;
 
@@ -447,8 +484,10 @@ window.CosyAuth.isCourseAccessible = function(course, profile) {
   if (profile.role === 'founder') return true;
 
   const grantedCourseIds = window.CosyAuth.grantedCourseIds;
+  const enrollmentCourseIds = window.CosyAuth.enrollmentCourseIds;
   const courseId = course && (course.id || course.course_id || course.course);
   if (courseId && grantedCourseIds && grantedCourseIds.has(courseId)) return true;
+  if (courseId && enrollmentCourseIds && enrollmentCourseIds.has(courseId)) return true;
 
   const langAccess = Array.isArray(profile.language_access) ? profile.language_access : [];
   const courseLevel = profile.course_level || '*';
@@ -526,5 +565,7 @@ window.CosyAuth.logout = async function() {
     await window.CosyAuth.client.auth.signOut();
   }
   window.CosyAuth.grantedCourseIds = new Set();
+  window.CosyAuth.activeEnrollments = [];
+  window.CosyAuth.enrollmentCourseIds = new Set();
   window.location.href = `login.html?v=${COSY_LOGIN_VERSION}`;
 };

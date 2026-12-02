@@ -16,7 +16,22 @@ const REQUIRED_TABLES = [
   'cms_page_overrides',
   'session_content',
   'lesson_content',
-  'student_lesson_content'
+  'student_lesson_content',
+  'enrollments',
+  'teacher_course_scopes',
+  'teacher_student_enrollments'
+];
+
+const REQUIRED_FUNCTIONS = [
+  'has_active_enrollment',
+  'list_my_active_enrollments',
+  'teacher_can_access_course',
+  'teacher_can_view_enrollment',
+  'list_my_teaching_products',
+  'fill_learning_record_enrollment',
+  'sync_lesson_progress',
+  'sync_teacher_student_enrollments_for_student',
+  'sync_teacher_student_enrollments_for_teacher'
 ];
 
 const sql = fs.readdirSync(MIGRATIONS)
@@ -34,6 +49,17 @@ if (missing.length) {
   console.error('Workspace tables are missing from supabase/migrations:');
   for (const table of missing) console.error(`  public.${table}`);
   console.error('\nA fresh environment would fail when the teacher, student or founder page queries them.');
+  process.exit(1);
+}
+
+const missingFunctions = REQUIRED_FUNCTIONS.filter((fn) => {
+  const pattern = new RegExp(`CREATE\\s+OR\\s+REPLACE\\s+FUNCTION\\s+public\\.${fn}\\b`, 'i');
+  return !pattern.test(sql);
+});
+
+if (missingFunctions.length) {
+  console.error('Workspace functions are missing from supabase/migrations:');
+  for (const fn of missingFunctions) console.error(`  public.${fn}`);
   process.exit(1);
 }
 

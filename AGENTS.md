@@ -84,6 +84,25 @@ granted course from `courses` when the static manifest lacks it. The founder cou
 `teacher_students`; `supabase/tests/teacher_links_management.test.sql` covers founder link/unlink and
 teacher/student visibility.
 
+`20261202000000_learning_enrollments.sql` adds the product model: `enrollments` keeps one row
+per `(student_id, course_id)` with `language`, `cefr`, `course_type` and `status`, and the access
+trigger mirrors active enrollments into `access_grants` so the existing grant predicate keeps working.
+`has_active_enrollment(course_id, student_id)` and `list_my_active_enrollments()` are the shared
+browser/RLS definitions; `CosyAuth.activeEnrollments` is the cached list and
+`isCourseAccessible`/`canAccessCourseId` accept either a grant or an enrollment. Revoking an enrollment
+also revokes its mirrored grant. `20261202001000_teacher_course_scopes.sql` adds
+`teacher_course_scopes` and `teacher_student_enrollments`; a teacher sees a student only through their
+enrollment scope, not because they share a language. `20261202002000_enrollment_scoped_learning_records.sql`
+adds `enrollment_id` to `lesson_answers`, `lesson_progress` and `lesson_submissions` and guards writes
+with `fill_learning_record_enrollment()`/`sync_lesson_progress()`; `teacher_can_view_enrollment()`
+gates teacher reads. `20261202003000_sync_teacher_student_enrollments.sql` keeps roster links current:
+new grants enrollments, revocations end links, and teacher scope changes recheck access. The student
+page carries `?enrollment=` into course and lesson links so progress writes stay inside one product.
+Tests: `learning_enrollments.test.sql`, `teacher_course_scopes.test.sql`,
+`teacher_student_enrollment_sync.test.sql` and `enrollment_scoped_learning_records.test.sql`. SQL tests
+need PostgreSQL 17, pgtap, and stubs for `auth.uid/role/users` and
+`storage.buckets/foldername/objects` before applying the migration chain.
+
 ## Speaking method
 `docs/SPEAKING_METHODOLOGY.md` is the proposal for how the decks should teach: blocks introduced
 with a question, a retrieval set in stage 2 of every lesson, a schedule for what returns. The

@@ -28,6 +28,16 @@ window.CosyProgress = window.CosyProgress || {};
     return (global.CosyAuth && global.CosyAuth.client) ? global.CosyAuth.client : null;
   }
 
+  function getActiveEnrollmentId() {
+    return (global.CosyAuth && global.CosyAuth.activeEnrollmentId) || null;
+  }
+
+  function pendingKey(lessonId, fieldKey, enrollmentId) {
+    return enrollmentId
+      ? `${enrollmentId}::${lessonId}::${fieldKey}`
+      : `${lessonId}::${fieldKey}`;
+  }
+
   async function getUserId() {
     const client = getClient();
     if (!client) return null;
@@ -60,17 +70,17 @@ window.CosyProgress = window.CosyProgress || {};
     } catch (e) {}
   }
 
-  function queuePendingItem(userId, lessonId, fieldKey, value, isCorrect) {
-    const key = `${lessonId}::${fieldKey}`;
+  function queuePendingItem(userId, lessonId, fieldKey, value, isCorrect, enrollmentId) {
+    const key = pendingKey(lessonId, fieldKey, enrollmentId);
     const stored = getPendingFromStorage(userId);
-    const item = { userId, lessonId, fieldKey, value, isCorrect: isCorrect ?? null, time: Date.now(), revision: `${Date.now()}-${++queueRevision}-${Math.random().toString(36).slice(2)}` };
+    const item = { userId, lessonId, fieldKey, value, isCorrect: isCorrect ?? null, enrollmentId: enrollmentId || null, time: Date.now(), revision: `${Date.now()}-${++queueRevision}-${Math.random().toString(36).slice(2)}` };
     stored[key] = item;
     savePendingToStorage(userId, stored);
     return item.revision;
   }
 
-  function removePendingItem(userId, lessonId, fieldKey, expectedRevision) {
-    const key = `${lessonId}::${fieldKey}`;
+  function removePendingItem(userId, lessonId, fieldKey, expectedRevision, enrollmentId) {
+    const key = pendingKey(lessonId, fieldKey, enrollmentId);
     const stored = getPendingFromStorage(userId);
     // An older in-flight request must never erase a newer locally queued value.
     if (stored[key] && stored[key].revision === expectedRevision) {
@@ -92,7 +102,7 @@ window.CosyProgress = window.CosyProgress || {};
     return current;
   }
 
-  async function performUpsertNow(userId, lessonId, fieldKey, value, isCorrect, expectedRevision) {
+  async function performUpsertNow(userId, lessonId, fieldKey, value, isCorrect, expectedRevision, enrollmentId) {
     const client = getClient();
     if (!client) return false;
 
@@ -108,6 +118,7 @@ window.CosyProgress = window.CosyProgress || {};
         is_correct: isCorrect !== undefined ? isCorrect : null,
         updated_at: new Date().toISOString()
       };
+      if (enrollmentId) payload.enrollment_id = enrollmentId;
 
       const { error } = await client
         .from('lesson_answers')
@@ -117,7 +128,7 @@ window.CosyProgress = window.CosyProgress || {};
         console.warn('CosyProgress: upsert error', error);
         return false;
       }
-      removePendingItem(currentUserId, lessonId, fieldKey, expectedRevision);
+      removePendingItem(currentUserId, lessonId, fieldKey, expectedRevision, enrollmentId);
       return true;
     } catch (err) {
       console.warn('CosyProgress: save error', err);
@@ -125,9 +136,9 @@ window.CosyProgress = window.CosyProgress || {};
     }
   }
 
-  function performUpsert(userId, lessonId, fieldKey, value, isCorrect, expectedRevision) {
+  function performUpsert(userId, lessonId, fieldKey, value, isCorrect, expectedRevision, enrollmentId) {
     return enqueueLessonOperation(userId, lessonId, () =>
-      performUpsertNow(userId, lessonId, fieldKey, value, isCorrect, expectedRevision)
+      performUpsertNow(userId, lessonId, fieldKey, value, isCorrect, expectedRevision, enrollmentId)
     );
   }
 
@@ -141,9 +152,10 @@ window.CosyProgress = window.CosyProgress || {};
       const userId = await getUserId();
       if (!userId) return;
 
-      const revision = queuePendingItem(userId, lessonId, fieldKey, value, isCorrect);
+      const enrollmentId = getActiveEnrollmentId();
+      const revision = queuePendingItem(userId, lessonId, fieldKey, value, isCorrect, enrollmentId);
 
-      const timerKey = `${userId}::${lessonId}::${fieldKey}`;
+      const timerKey = `${userId}::${lessonId}::${fieldKey}::${enrollmentId || 'none'}`;
       if (debounceTimers.has(timerKey)) {
         clearTimeout(debounceTimers.get(timerKey));
       }
@@ -151,7 +163,7 @@ window.CosyProgress = window.CosyProgress || {};
       const timer = setTimeout(async () => {
         debounceTimers.delete(timerKey);
         try {
-          await performUpsert(userId, lessonId, fieldKey, value, isCorrect, revision);
+          await performUpsert(userId, lessonId, fieldKey, value, isCorrect, revision, enrollmentId);
         } catch (err) {
           console.warn('CosyProgress: error performing debounced upsert', err);
         }
@@ -173,26 +185,42 @@ window.CosyProgress = window.CosyProgress || {};
       const userId = await getUserId();
       if (!userId) return {};
 
+      const enrollmentId = getActiveEnrollmentId();
+
       // Keep this user's unsynced answers usable if the server read is unavailable.
       const pendingAnswers = {};
       const pending = getPendingFromStorage(userId);
       Object.values(pending).forEach(item => {
         if (item && item.userId === userId && item.lessonId === lessonId && item.fieldKey) {
-          pendingAnswers[item.fieldKey] = item.value;
+          if (!enrollmentId || !item.enrollmentId || item.enrollmentId === enrollmentId) {
+            pendingAnswers[item.fieldKey] = item.value;
+          }
         }
       });
 
       try {
-        const { data, error } = await client
+        const baseQuery = () => client
           .from('lesson_answers')
-          .select('field_key, value, is_correct, updated_at')
+          .select('field_key, value, is_correct, updated_at, enrollment_id')
           .eq('student_id', userId)
           .eq('lesson_id', lessonId);
 
-        if (error || !data) return pendingAnswers;
+        let rows = [];
+        if (enrollmentId) {
+          const [scoped, legacy] = await Promise.all([
+            baseQuery().eq('enrollment_id', enrollmentId),
+            baseQuery().is('enrollment_id', null)
+          ]);
+          if (scoped.error && legacy.error) return pendingAnswers;
+          rows = [...(legacy.data || []), ...(scoped.data || [])];
+        } else {
+          const { data, error } = await baseQuery();
+          if (error || !data) return pendingAnswers;
+          rows = data;
+        }
 
         const answers = {};
-        data.forEach(item => {
+        rows.forEach(item => {
           answers[item.field_key] = item.value;
         });
 
@@ -214,6 +242,7 @@ window.CosyProgress = window.CosyProgress || {};
       const client = getClient();
       const userId = await getUserId();
       if (!client || !userId) return false;
+      const enrollmentId = getActiveEnrollmentId();
 
       // Capture only the queued revisions that existed when reset began. Saves
       // made while reset is running must remain queued and run after the delete.
@@ -221,14 +250,17 @@ window.CosyProgress = window.CosyProgress || {};
       const resetRevisions = new Map();
       Object.entries(pendingAtReset).forEach(([key, item]) => {
         if (item && item.userId === userId && item.lessonId === lessonId) {
-          resetRevisions.set(key, item.revision);
+          if (!enrollmentId || !item.enrollmentId || item.enrollmentId === enrollmentId) {
+            resetRevisions.set(key, item.revision);
+          }
         }
       });
 
       // Cancel delayed writes. Already-running writes are serialized ahead of
       // the delete below, so they cannot recreate rows after reset verification.
+      const timerSuffix = `::${enrollmentId || 'none'}`;
       for (const [timerKey, timer] of debounceTimers.entries()) {
-        if (timerKey.startsWith(`${userId}::${lessonId}::`)) {
+        if (timerKey.startsWith(`${userId}::${lessonId}::`) && timerKey.endsWith(timerSuffix)) {
           clearTimeout(timer);
           debounceTimers.delete(timerKey);
         }
@@ -236,27 +268,60 @@ window.CosyProgress = window.CosyProgress || {};
 
       return enqueueLessonOperation(userId, lessonId, async () => {
         try {
-          const { error } = await client
-            .from('lesson_answers')
-            .delete()
-            .eq('student_id', userId)
-            .eq('lesson_id', lessonId);
-
-          if (error) {
-            console.warn('CosyProgress: clear answers error', error);
-            return false;
+          if (enrollmentId) {
+            const [scopedDelete, legacyDelete] = await Promise.all([
+              client.from('lesson_answers').delete()
+                .eq('student_id', userId).eq('lesson_id', lessonId).eq('enrollment_id', enrollmentId),
+              client.from('lesson_answers').delete()
+                .eq('student_id', userId).eq('lesson_id', lessonId).is('enrollment_id', null)
+            ]);
+            if (scopedDelete.error || legacyDelete.error) {
+              console.warn('CosyProgress: clear answers error', scopedDelete.error || legacyDelete.error);
+              return false;
+            }
+          } else {
+            const { error } = await client
+              .from('lesson_answers')
+              .delete()
+              .eq('student_id', userId)
+              .eq('lesson_id', lessonId);
+            if (error) {
+              console.warn('CosyProgress: clear answers error', error);
+              return false;
+            }
           }
 
           // Some RLS configurations can make DELETE affect zero rows without
-          // returning an error. Verify the lesson is actually empty before
-          // discarding the local retry queue or telling the student reset worked.
-          const { data: remaining, error: verifyError } = await client
-            .from('lesson_answers')
-            .select('field_key')
-            .eq('student_id', userId)
-            .eq('lesson_id', lessonId);
-          if (verifyError || !Array.isArray(remaining) || remaining.length > 0) {
-            console.warn('CosyProgress: answer reset could not be verified', verifyError);
+          // returning an error. Verify the product's answers are actually gone
+          // before discarding the local retry queue or telling the student reset
+          // worked.
+          let remainingCount = 0;
+          if (enrollmentId) {
+            const [scopedRemaining, legacyRemaining] = await Promise.all([
+              client.from('lesson_answers').select('field_key')
+                .eq('student_id', userId).eq('lesson_id', lessonId).eq('enrollment_id', enrollmentId),
+              client.from('lesson_answers').select('field_key')
+                .eq('student_id', userId).eq('lesson_id', lessonId).is('enrollment_id', null)
+            ]);
+            if (scopedRemaining.error || legacyRemaining.error) {
+              console.warn('CosyProgress: answer reset could not be verified', scopedRemaining.error || legacyRemaining.error);
+              return false;
+            }
+            remainingCount = (scopedRemaining.data || []).length + (legacyRemaining.data || []).length;
+          } else {
+            const { data: remaining, error: verifyError } = await client
+              .from('lesson_answers')
+              .select('field_key')
+              .eq('student_id', userId)
+              .eq('lesson_id', lessonId);
+            if (verifyError || !Array.isArray(remaining)) {
+              console.warn('CosyProgress: answer reset could not be verified', verifyError);
+              return false;
+            }
+            remainingCount = remaining.length;
+          }
+          if (remainingCount > 0) {
+            console.warn('CosyProgress: answer reset left rows behind');
             return false;
           }
 
@@ -293,7 +358,7 @@ window.CosyProgress = window.CosyProgress || {};
 
       for (const [key, item] of entries) {
         if (item.userId && item.userId !== currentUserId) continue;
-        const success = await performUpsert(currentUserId, item.lessonId, item.fieldKey, item.value, item.isCorrect, item.revision);
+        const success = await performUpsert(currentUserId, item.lessonId, item.fieldKey, item.value, item.isCorrect, item.revision, item.enrollmentId || null);
         if (!success) {
           break;
         }
