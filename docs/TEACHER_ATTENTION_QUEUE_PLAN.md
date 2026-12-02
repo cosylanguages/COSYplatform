@@ -1,7 +1,7 @@
 # Teacher “Needs you” queue — production integration plan
 
-Status: **implemented behind `?teacherAttention=1`; default off**. The production teacher dashboard
-is unchanged for everyone else. Visual preview: `prototypes/teacher-attention-preview.html`.
+Status: **implemented and on by default; `?teacherAttention=0` is the off switch**. Visual preview:
+`prototypes/teacher-attention-preview.html`.
 
 The teacher dashboard already loads the data this queue needs. It shows percentages in “Class health”
 and counts in “Teaching snapshot”, but no names. This slice adds the names without adding a query.
@@ -66,7 +66,7 @@ table is per lesson. It prefers `student_profile` attached to the progress row, 
 ## 5. Review notes
 
 The English copy is final enough to review. The French, Italian, Russian and Greek copy is written to
-the catalogue pattern and needs a native read before the flag becomes the default.
+the catalogue pattern and still needs a native read; the surface is on by default in the meantime.
 
 The next candidate slices are the teacher next-lesson hero and the founder live floor. The founder
 queue is the better second slice because it can reuse the same “named queue” component and the

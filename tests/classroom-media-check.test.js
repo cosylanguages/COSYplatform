@@ -99,9 +99,9 @@ test('camera-off and audio-only return the right flags', async () => {
   dom.window.close();
 });
 
-test('the classroom wires the check behind ?mediaCheck=1 without changing the default path', () => {
+test('the classroom wires the check by default with ?mediaCheck=0 as the off switch', () => {
   const html = fs.readFileSync(path.join(ROOT, 'classroom.html'), 'utf8');
-  assert.match(html, /get\('mediaCheck'\) === '1'/);
+  assert.match(html, /get\('mediaCheck'\) !== '0'/);
   assert.match(html, /CosyMediaCheck\.open/);
   assert.match(html, /startVideoCallNow/);
   assert.match(html, /startWithVideoMuted: startVideoMuted/);

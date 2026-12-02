@@ -1,0 +1,303 @@
+/* Teacher next-lesson hero — shared by teacher.html and the visual preview. */
+.teacher-next {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 132px;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: 22px 24px;
+  border: 1px solid var(--cosy-platform-teacher-border);
+  border-radius: 22px;
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(65, 107, 73, 0.09), transparent 58%),
+    var(--cosy-paper-card);
+  box-shadow: var(--cosy-shadow-lift);
+  position: relative;
+  overflow: hidden;
+}
+
+.teacher-next::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18px;
+  bottom: 18px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--cosy-platform-teacher);
+}
+
+.teacher-next--empty {
+  grid-template-columns: 1fr;
+  border-style: dashed;
+  background: var(--cosy-paper-card);
+  box-shadow: none;
+}
+
+.teacher-next__main {
+  min-width: 0;
+  padding-left: 4px;
+}
+
+.teacher-next__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cosy-platform-teacher-hover);
+}
+
+.teacher-next__pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--cosy-platform-teacher);
+  box-shadow: 0 0 0 0 rgba(65, 107, 73, 0.35);
+  animation: teacher-next-pulse 2.2s infinite;
+}
+
+@keyframes teacher-next-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(65, 107, 73, 0.32); }
+  70% { box-shadow: 0 0 0 8px rgba(65, 107, 73, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(65, 107, 73, 0); }
+}
+
+.teacher-next h2 {
+  margin: 8px 0 2px;
+  font-family: var(--cosy-font-serif, Georgia, serif);
+  font-size: clamp(1.45rem, 2.6vw, 2rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--cosy-color-ink);
+}
+
+.teacher-next h2 em {
+  font-style: normal;
+  color: var(--cosy-platform-teacher);
+}
+
+.teacher-next__sub {
+  margin: 6px 0 0;
+  font-size: 0.92rem;
+  color: var(--cosy-color-ink-soft);
+}
+
+.teacher-next__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.teacher-next__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border: 1px solid var(--cosy-paper-rule);
+  border-radius: 999px;
+  background: var(--cosy-paper-aged);
+  color: var(--cosy-color-ink-soft);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.teacher-next__chip.is-good {
+  border-color: var(--cosy-platform-teacher-border);
+  background: var(--cosy-semantic-success-light);
+  color: var(--cosy-platform-teacher-hover);
+}
+
+.teacher-next__chip.is-warn {
+  border-color: #fde68a;
+  background: #fffbeb;
+  color: #b45309;
+}
+
+.teacher-next__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.teacher-next__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.teacher-next__btn:active {
+  transform: translateY(1px);
+}
+
+.teacher-next__btn--primary {
+  background: var(--cosy-platform-teacher);
+  color: #fffdf8;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12), 0 10px 18px -12px rgba(35, 56, 39, 0.7);
+}
+
+.teacher-next__btn--primary:hover {
+  background: var(--cosy-platform-teacher-hover);
+}
+
+.teacher-next__btn--ghost {
+  border-color: var(--cosy-color-border-hover);
+  background: transparent;
+  color: var(--cosy-color-ink-soft);
+}
+
+.teacher-next__btn--ghost:hover {
+  background: var(--cosy-paper-aged);
+}
+
+.teacher-next__btn--quiet {
+  background: transparent;
+  color: var(--cosy-color-ink-muted);
+}
+
+.teacher-next__btn--quiet:hover {
+  background: var(--cosy-paper-aged);
+  color: var(--cosy-color-ink);
+}
+
+.teacher-next__clock {
+  align-self: center;
+  justify-self: center;
+  width: 116px;
+  height: 116px;
+  display: grid;
+  place-items: center;
+  border: 7px solid var(--cosy-paper-rule);
+  border-top-color: var(--cosy-platform-teacher);
+  border-radius: 999px;
+  text-align: center;
+}
+
+.teacher-next__clock-num {
+  font-family: var(--cosy-font-serif, Georgia, serif);
+  font-size: 1.9rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--cosy-color-ink);
+}
+
+.teacher-next__clock-cap {
+  margin-top: 3px;
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cosy-color-ink-muted);
+}
+
+.teacher-next__prep {
+  margin-bottom: 24px;
+  padding: 18px 20px;
+  border: 1px solid var(--cosy-paper-rule);
+  border-radius: 20px;
+  background: var(--cosy-paper-card);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.04);
+}
+
+.teacher-next__prep-head {
+  margin-bottom: 8px;
+}
+
+.teacher-next__prep h3 {
+  margin: 3px 0 0;
+  font-size: 1rem;
+  color: var(--cosy-color-ink);
+}
+
+.teacher-next__lesson {
+  margin: 0 0 10px;
+  font-family: var(--cosy-font-serif, Georgia, serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--cosy-color-ink);
+}
+
+.teacher-next__why {
+  margin: 0 0 12px;
+  padding: 8px 11px;
+  border-left: 3px solid var(--cosy-platform-teacher);
+  border-radius: 0 8px 8px 0;
+  background: var(--cosy-platform-teacher-light);
+  color: var(--cosy-color-ink-soft);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.teacher-next__materials {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.teacher-next__material {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--cosy-color-ink-soft);
+}
+
+.teacher-next__tick {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  font-size: 0.66rem;
+  font-weight: 800;
+}
+
+.teacher-next__material.is-ready .teacher-next__tick {
+  background: var(--cosy-semantic-success-light);
+  color: var(--cosy-platform-teacher);
+}
+
+.teacher-next__material.is-pending .teacher-next__tick {
+  background: #fffbeb;
+  color: #b45309;
+}
+
+.teacher-next__prep-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+@media (max-width: 720px) {
+  .teacher-next {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+
+  .teacher-next__clock {
+    justify-self: start;
+    width: 92px;
+    height: 92px;
+    border-width: 6px;
+  }
+
+  .teacher-next__clock-num {
+    font-size: 1.5rem;
+  }
+}

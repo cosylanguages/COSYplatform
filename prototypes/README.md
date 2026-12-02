@@ -10,6 +10,7 @@ Supabase, `auth-guard.js` or any production route.
 | `student-continue-preview.html` | Student | the real production continue band in resume, start, course and mobile states |
 | `teacher-cockpit.html` | Teacher | named queue, prep card, live room, wrap-up |
 | `teacher-attention-preview.html` | Teacher | the real production “Needs you” queue in mixed, all-clear and mobile states |
+| `teacher-next-preview.html` | Teacher | the real production next-lesson hero in in-12-minutes, review-waiting, no-session and mobile states |
 | `founder-ops.html` | Founder | live floor, capacity, queue, observer mode, audit trail |
 | `founder-attention-preview.html` | Founder | the real production “Needs a founder” queue in mixed, all-clear and mobile states |
 | `classroom-journey-preview.html` | Classroom | the real production lesson path in first, mid, last, phone, live teacher-control, live student-help, live teacher-alert, whiteboard-alert, stage-timer, teacher-wrap-up, student-recap-note, recap-ack, session-profile and breakout-control states |
@@ -26,21 +27,29 @@ python3 -m http.server 12000
 # /prototypes/student-continue-preview.html
 # /prototypes/teacher-cockpit.html
 # /prototypes/teacher-attention-preview.html
+# /prototypes/teacher-next-preview.html
+# /prototypes/homework-preview.html
 # /prototypes/founder-ops.html
 # /prototypes/founder-attention-preview.html
 # /prototypes/classroom-journey-preview.html
 # /prototypes/session-clock-preview.html
 # /prototypes/breakout-panel-preview.html
+# /prototypes/live-sync-preview.html
 ```
 
 `student-continue-preview.html`, `teacher-attention-preview.html`,
-`founder-attention-preview.html` and `classroom-journey-preview.html` are different from the other
+`teacher-next-preview.html`, `homework-preview.html`, `founder-attention-preview.html` and
+`classroom-journey-preview.html` are different from the other
 three: they load the real production modules and stylesheets with sample data. They are the visual
 review pages for the production integrations described in
 [`docs/STUDENT_CONTINUE_HERO_PLAN.md`](../docs/STUDENT_CONTINUE_HERO_PLAN.md),
 [`docs/TEACHER_ATTENTION_QUEUE_PLAN.md`](../docs/TEACHER_ATTENTION_QUEUE_PLAN.md),
 [`docs/FOUNDER_ATTENTION_QUEUE_PLAN.md`](../docs/FOUNDER_ATTENTION_QUEUE_PLAN.md) and
-[`docs/CLASSROOM_JOURNEY_PLAN.md`](../docs/CLASSROOM_JOURNEY_PLAN.md).
+[`docs/CLASSROOM_JOURNEY_PLAN.md`](../docs/CLASSROOM_JOURNEY_PLAN.md) and
+[`docs/HOMEWORK_PAGES.md`](../docs/HOMEWORK_PAGES.md).
+
+The production surfaces are on by default now. Each keeps a `?name=0` query switch as the escape
+hatch; `?teacherNext=1` also forces the demo schedule for review.
 
 ## i18n staging
 

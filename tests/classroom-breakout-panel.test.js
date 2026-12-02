@@ -258,9 +258,13 @@ test('closing the room the teacher is visiting returns to the main room first', 
   dom.window.close();
 });
 
-test('the classroom wires the panel behind ?breakoutPanel=1', () => {
+test('the classroom wires the panel by default, off on the demo provider unless forced', () => {
   const html = fs.readFileSync(path.join(ROOT, 'classroom.html'), 'utf8');
-  assert.match(html, /get\('breakoutPanel'\) === '1'/);
+  assert.match(html, /get\('breakoutPanel'\) !== '0'/);
+  assert.match(html, /const BREAKOUT_PANEL_FORCE = new URLSearchParams\(window\.location\.search\)\.get\('breakoutPanel'\) === '1'/);
+  assert.match(html, /function breakoutPanelActive\(\)/);
+  assert.match(html, /if \(!breakoutPanelActive\(\) \|\| !window\.CosyBreakoutPanel \|\| !api\) return;/);
+  assert.match(html, /\.\.\.\(breakoutPanelActive\(\) \? \{/);
   assert.match(html, /function initBreakoutPanel/);
   assert.match(html, /CosyBreakoutPanel\.create/);
   assert.match(html, /addListener\('breakoutRoomsUpdated'/);

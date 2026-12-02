@@ -138,12 +138,12 @@ test('the visual preview loads the real module and renders every state', () => {
   assert.doesNotMatch(html, /\bproto\./);
 });
 
-test('founder.html mounts the queue behind the founderAttention flag', () => {
+test('founder.html mounts the queue by default with an off switch', () => {
   const html = fs.readFileSync(path.join(ROOT, 'founder.html'), 'utf8');
   assert.match(html, /shared\/js\/founder-attention\.js/);
   assert.match(html, /shared\/css\/founder-attention\.css/);
   assert.match(html, /id="founder-attention"/);
-  assert.match(html, /const FOUNDER_ATTENTION_ENABLED = new URLSearchParams/);
+  assert.match(html, /const FOUNDER_ATTENTION_ENABLED = new URLSearchParams\(window\.location\.search\)\.get\('founderAttention'\) !== '0'/);
   assert.equal((html.match(/CosyFounderAttention\.mount/g) || []).length, 1);
   assert.match(html, /requests: state\.requests/);
   assert.match(html, /reports: window\.founderModerationReports/);

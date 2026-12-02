@@ -365,9 +365,9 @@ test('the student recap note falls back to a generated summary and escapes its t
   assert.match(html, /&lt;script&gt;/);
 });
 
-test('classroom.html mounts the path behind the classroomJourney flag', () => {
+test('classroom.html mounts the path by default with an off switch', () => {
   const html = fs.readFileSync(path.join(ROOT, 'classroom.html'), 'utf8');
-  assert.match(html, /classroomJourney'\) === '1'/);
+  assert.match(html, /classroomJourney'\) !== '0'/);
   assert.match(html, /id="classroom-journey" hidden/);
   assert.match(html, /classroom-journey\.js\?v=20261202-13/);
   assert.match(html, /classroom-journey\.css\?v=20261202-13/);

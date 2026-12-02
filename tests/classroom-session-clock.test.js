@@ -130,9 +130,11 @@ test('the host card broadcasts and the student card mirrors it', async () => {
   dom.window.close();
 });
 
-test('the classroom wires the clock behind ?sessionClock=1', () => {
+test('the classroom wires the clock by default with ?sessionClock=0 as the off switch', () => {
   const html = fs.readFileSync(path.join(ROOT, 'classroom.html'), 'utf8');
-  assert.match(html, /get\('sessionClock'\) === '1'/);
+  assert.match(html, /get\('sessionClock'\) !== '0'/);
+  assert.match(html, /if \(!canControl && !roomId\) return;/);
+  assert.match(html, /initSessionClock\(\);/);
   assert.match(html, /function initSessionClock/);
   assert.match(html, /CosySessionClock\.create/);
   assert.match(html, /case 'session-clock'/);

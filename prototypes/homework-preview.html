@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homework preview · COSY</title>
+  <link rel="stylesheet" href="../shared/css/tokens.css">
+  <link rel="stylesheet" href="../shared/styles/style.css">
+  <link rel="stylesheet" href="../shared/css/homework.css">
+  <script>window.COSY_BASE_PATH = "../";</script>
+</head>
+<body class="hw-body">
+  <div id="hw-root"></div>
+  <script src="../shared/js/homework-model.js"></script>
+  <script src="../shared/js/homework-render.js"></script>
+  <script src="../shared/js/homework-page.js"></script>
+  <script>
+    const deck = {
+      id: 'en-b2-a-budget-you-can-defend',
+      title: 'A Budget You Can Defend',
+      level: 'B2',
+      language: 'en',
+      unit: 'Unit 15. Money and markets',
+      canDo: 'I can defend a budget to someone who shares it.',
+      homework: 'Write ten lines using dependent prepositions, with at least two sentences you have checked against the manual page.',
+      links: {
+        vocabulary: ['budget', 'rent', 'afford', 'priority', 'cut', 'agree', 'household', 'bill', 'save', 'spend'],
+        grammar: [
+          { topic_id: 'dependent-prepositions', manual_url: 'https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/b2/topics/dependent-prepositions-noun-preposition.html' },
+          { topic_id: 'verb-object-infinitive-gerund', manual_url: 'https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/b2/topics/verb-object-infinitive-gerund.html' }
+        ],
+        phonetics: 'The preposition is unstressed and joins the word before it: reSPONsible for, dePENdent on, an INcrease in.'
+      },
+      slides: [
+        {
+          title: 'Core vocabulary and expressions',
+          stage: 'input',
+          elements: [
+            { type: 'blockquote', content: 'budget\nrent\nafford\npriority\ncut\nagree\nhousehold\nbill\nsave\nspend' },
+            { type: 'instruction', content: 'Every household budget is an argument that has been settled quietly. The rent is not negotiable and the food is not optional.' }
+          ]
+        },
+        {
+          title: 'Grammar focus and guided practice',
+          stage: 'grammar',
+          elements: [
+            { type: 'instruction', content: 'Grammar focus: Dependent prepositions.' },
+            { type: 'test', content: "Complete: 'There is no evidence ___ the claim.'", options: ['for', 'of', 'to'] },
+            { type: 'test', content: "Complete: 'We need a solution ___ the backlog.'", options: ['for', 'of', 'to'] }
+          ]
+        },
+        {
+          title: 'Reading, listening and comprehension',
+          stage: 'reading-listening',
+          elements: [
+            { type: 'blockquote', content: 'Every household budget is an argument that has been settled quietly. The rent is not negotiable, the food is not optional, and the money that is left goes to whatever the people in the house agree to want. A solution to the problem begins with evidence for the claim that a budget is a choice.' },
+            { type: 'test', content: 'What does the text say a budget is?', options: ['An argument that has been settled quietly', 'A list of luxuries'] },
+            { type: 'test', content: 'Which is correct?', options: ['a solution to the problem', 'a solution for the problem'] }
+          ]
+        },
+        {
+          title: 'Frequent errors and correction',
+          stage: 'adaptation',
+          elements: [
+            { type: 'blockquote', content: '❌ an increase of demand → ✅ an increase in demand\n❌ dependent of one supplier → ✅ dependent on one supplier' }
+          ]
+        },
+        {
+          title: 'Freer practice',
+          stage: 'freer-practice',
+          elements: [
+            { type: 'blockquote', content: 'Success criteria:\n- I can pair a noun with in, for, to or of.\n- I can use responsible for and responsible to correctly.\n- I can keep the verb and its preposition together.' }
+          ]
+        }
+      ]
+    };
+    const homework = window.CosyHomeworkModel.buildHomework(deck, {
+      courseId: 'general-en-b2',
+      courseTitle: 'General English B2',
+      lessonId: deck.id,
+      lessonNumber: 108,
+      lessonPath: 'lessons/general-english-b2/en-b2-a-budget-you-can-defend.json'
+    });
+    const state = {
+      preview: false,
+      courseId: 'general-en-b2',
+      enrollmentId: 'demo-enrollment',
+      lessonId: deck.id,
+      status: 'draft',
+      answers: {
+        speaking: 'The budget is not only arithmetic. We have to agree which line is cut first.',
+        writing: { main: 'Every household has a budget, and every budget hides an argument. The rent is not negotiable, but the money that is left is. We need to agree on a priority before we spend. A good budget is responsible for the next month, not only for this one. It depends on what the people in the house can afford.', summary: '' },
+        listening: { 'listening-1': 'An argument that has been settled quietly', 'listening-2': 'a solution to the problem' },
+        grammar: { 'grammar-1': 'for', 'grammar-2': 'to' },
+        corrections: { 0: 'an increase in demand' },
+        vocabulary: { 'vocab-gap-1': 'budget', 'vocab-gap-2': 'rent' },
+        grammarProduction: 'There is no evidence for the claim. The delay is due to the audit. We need a solution to the backlog.',
+        vocabularyWriting: 'The budget is tight this month. We pay the rent on Friday.'
+      },
+      checked: { listening: true, grammar: true, vocabulary: true },
+      revealed: { 0: true },
+      listening: { playing: false, showTranscript: true },
+      audio: { state: 'idle' },
+      assignment: { due_at: new Date(Date.now() + 86400000).toISOString(), status: 'assigned', feedback: 'Good start. Check the dependent preposition in the third sentence.' }
+    };
+    document.getElementById('hw-root').innerHTML = window.CosyHomeworkPage.renderHomework(homework, state);
+  </script>
+</body>
+</html>

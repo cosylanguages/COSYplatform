@@ -2,10 +2,11 @@
 
 Status: **proposal for the full cockpit direction**. Three static prototypes exist:
 `prototypes/teacher-cockpit.html`, `prototypes/student-home.html` and
-`prototypes/founder-ops.html`. Four production slices are implemented behind query flags: the student
-continue band (`?studentContinue=1`), the teacher “Needs you” queue (`?teacherAttention=1`), the
-founder “Needs a founder” queue (`?founderAttention=1`) and the classroom lesson path
-(`?classroomJourney=1`, with teacher stage jumps, a student Need help button, a teacher help badge and a whiteboard help pill). The rest of the
+`prototypes/founder-ops.html`. Four production slices are implemented and on by default: the student
+continue band (`?studentContinue=0` off), the teacher “Needs you” queue (`?teacherAttention=0` off),
+the founder “Needs a founder” queue (`?founderAttention=0` off) and the classroom lesson path
+(`?classroomJourney=0` off, with teacher stage jumps, a student Need help button, a teacher help badge
+and a whiteboard help pill). The rest of the
 direction has not changed a production page. Their visual
 previews are `prototypes/student-continue-preview.html`,
 `prototypes/teacher-attention-preview.html`, `prototypes/founder-attention-preview.html` and

@@ -189,12 +189,12 @@ test('the visual preview loads the real module and renders every state', () => {
   assert.doesNotMatch(html, /\bproto\./);
 });
 
-test('teacher.html mounts the queue behind the teacherAttention flag', () => {
+test('teacher.html mounts the queue by default with an off switch', () => {
   const html = fs.readFileSync(path.join(ROOT, 'teacher.html'), 'utf8');
   assert.match(html, /shared\/js\/teacher-attention\.js/);
   assert.match(html, /shared\/css\/teacher-attention\.css/);
   assert.match(html, /id="teacher-attention"/);
-  assert.match(html, /const TEACHER_ATTENTION_ENABLED = urlParams\.get\('teacherAttention'\) === '1'/);
+  assert.match(html, /const TEACHER_ATTENTION_ENABLED = urlParams\.get\('teacherAttention'\) !== '0'/);
   assert.equal((html.match(/CosyTeacherAttention\.mount/g) || []).length, 1);
   assert.match(html, /progressRows: window\.myStudentsProgressData/);
   assert.match(html, /submissions: window\.allTeacherSubmissions/);

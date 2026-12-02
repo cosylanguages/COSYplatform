@@ -1410,6 +1410,26 @@ a0_a1/work.json, actually in a2/communication.json filed as a greeting). `genera
 platform total 88 to 89. The lesson: a unit that disagrees with its words is a question, and the answer may be the
 dictionary's filing rather than the unit's tag - read the entries before retagging the unit.
 
+## Homework pages
+
+`homework.html` is the learner-facing homework surface; `shared/js/homework-model.js` derives the
+five sections (speaking, writing, listening, grammar practice, vocabulary practice) from the lesson
+deck, so every deck has homework without a second syllabus. `shared/js/homework-render.js` renders the
+inbox (`?course=`), the course lesson list and the lesson page (`?course=&lesson=`), and
+`shared/js/homework-page.js` is the controller that records speaking
+answers with MediaRecorder, reads the listening script with `speechSynthesis`, checks the
+auto-checkable questions, and saves `homework:speaking|writing|listening|grammar|vocabulary|progress`
+rows in `lesson_submissions`; audio goes to the private `submissions` bucket. If a teacher assigned
+the lesson, the page moves `homework_assignments` to `submitted` and shows the due date and feedback.
+The deck has no answer key, so `inferChoiceAnswer()` accepts an option only when the phrase around the
+blank appears uniquely in the lesson text; otherwise the page says the teacher checks it. Drafts stay
+in `localStorage` because the submission policy only accepts submitted rows. `teacher.html` labels
+and formats the homework sections and hides `homework:progress` from the review list.
+`prototypes/homework-preview.html` is the visual reference; `docs/HOMEWORK_PAGES.md` has the routes,
+the data flow and the follow-ups (native copy review, a teacher assignment form, real listening
+audio). Tests: `tests/homework-model.test.js` (model and render) and
+`tests/homework-page.init.test.js` (routing, page init and submission persistence).
+
 ## Status (last update)
 - French: A1 142 lessons, A2 65, B1 65, B2 65, C1 65 and C2 65 lessons, all six published in the
   manifest. General French C1 and C2 were published last: 130 decks under `lessons/general-french-c1`
@@ -1672,6 +1692,44 @@ cannot drift again. Applying
   (51 distinct strings across 65 FR B1 lessons), and no id points at the earlier page. Recycling
   must be wired through `recycledIds`, not through that prose.
 
+## Learning recaps, homework and live presence
+`20261202008000_teaching_sessions.sql` adds `teaching_sessions`: the plan behind the teacher
+next-lesson hero and the student upcoming strip (teacher, student, enrollment, course, lesson, room,
+`starts_at`, `duration_minutes`, `status`). `next_teaching_session()` is the teacher hero source;
+`list_my_teaching_sessions()` is the week; `list_my_scheduled_sessions()` is the student strip.
+`teacher_id` is stamped from `auth.uid()`, a teacher may schedule only for a student they teach or an
+enrollment they can view, and a student cannot write. The live `classroom_sessions` row is the room
+that was actually opened; `teaching_sessions` is the plan.
+
+`20261202005000_classroom_live_presence.sql` adds `classroom_sessions` and `classroom_presence`. A host
+starts a session through `start_classroom_session`, participants join through `join_classroom_session`,
+and the browser sends `heartbeat_classroom_session` while in the room. `list_live_rooms()` is the founder
+live floor: live sessions with a heartbeat in the last ten minutes, host name, course, lesson,
+participant/teacher/student/observer counts and capacity. `list_session_participants()` is the roster.
+Presence writes go through the RPCs, not direct table writes; `authenticated` gets SELECT only. The host
+leaving ends the session; a different teacher cannot end it.
+
+`20261202006000_lesson_recaps_homework.sql` adds `lesson_recaps` (covered, new words, corrections,
+skills, homework note, next lesson, teacher note, `shared_at`) and `homework_assignments` (title,
+instructions, skill, due date, status, student note, feedback, completion time, optional recap and
+submission links). Both carry `enrollment_id`; the existing `fill_learning_record_enrollment` trigger
+fills `course_id` and rejects a foreign or inactive enrollment. `teacher_id` is stamped from `auth.uid()`
+on insert. Students read shared recaps and their own homework, and may mark homework
+assigned/submitted/done; the update guard refuses a title, due-date or identity change.
+`list_my_lesson_recaps()`, `list_my_homework()` and `list_my_learning_path()` are the student read paths.
+
+`20261202007000_classroom_help_history.sql` adds `classroom_help_requests`. A participant opens one with
+`request_classroom_help`; the host or a teacher who can view the enrollment acknowledges or resolves it
+with `acknowledge_classroom_help` / `resolve_classroom_help`; `list_session_help_requests()` is the
+history. A student may only cancel a pending request; the update guard prevents a message rewrite or a
+teacher cancelling it.
+
+Tests: `classroom_live_presence.test.sql`, `lesson_recaps_homework.test.sql`,
+`classroom_help_history.test.sql` and `teaching_sessions.test.sql`; the full `supabase test db` suite
+passes. `npm run check:workspace-schema` now includes the six tables and the RPCs. The UI is not wired
+yet: the classroom still sends the live help and recap packets, and the student and founder pages do not
+read these tables. That is the next slice.
+
 ## Student continue band
 `student.html` carries a `#student-continue` band that offers one honest next action: the last lesson
 with answered work, its accuracy and last activity, then the next available lesson. It reads
@@ -1682,8 +1740,8 @@ position or completion; the database stores neither.
 
 The module is `shared/js/student-continue.js`, the styles are `shared/css/student-continue.css`, and
 the ten `student.continue.*` keys live in all five `shared/i18n/<lang>.json` files. `student.html`
-mounts it only with `?studentContinue=1`; the default stays off until the French, Italian, Russian
-and Greek copy has a native read and the band has been checked on a signed-in page.
+mounts it by default; `?studentContinue=0` is the off switch and restores the older next-course card.
+The French, Italian, Russian and Greek copy is in place but still needs a native read.
 `fetchStudentRoadmap(courseId)` is the extracted roadmap loader used by both the roadmap view and the
 band. Visual preview: `prototypes/student-continue-preview.html` (real module and stylesheet, sample
 data, desktop and 360 px). `tests/student-continue.test.js` covers resume/start/course states,
@@ -1699,16 +1757,35 @@ more than 14 days, and recent students below 60% accuracy with at least 10 answe
 not also counted as low accuracy. Every row links to the existing `#student-roster-section` or
 `#my-students-section`. The all-clear state is a positive card, not an empty one.
 The module is `shared/js/teacher-attention.js`, the styles are `shared/css/teacher-attention.css`, and
-fifteen `teacher.attention.*` keys live in all five locales. It mounts only with `?teacherAttention=1`;
-the default stays off until the non-English copy has a native read and the queue has been checked with
-real names. `refreshTeacherDashboardMetrics()` is the single hook, so the queue re-renders when either
+fifteen `teacher.attention.*` keys live in all five locales. It is mounted by default;
+`?teacherAttention=0` is the off switch. The non-English copy still needs a native read.
+`refreshTeacherDashboardMetrics()` is the single hook, so the queue re-renders when either
 data source arrives. Visual preview: `prototypes/teacher-attention-preview.html` (real module and
 stylesheet, mixed, all-clear and 360 px). `tests/teacher-attention.test.js` covers grouping, thresholds,
 quiet/low-accuracy separation, all-clear, mixed render, mount and the static flag guard. Plan:
 `docs/TEACHER_ATTENTION_QUEUE_PLAN.md`.
 
+## Teacher next-lesson hero
+`teacher.html` now has a hero and prep card, on by default: the next session, the student and
+course, minutes until it starts, one-click classroom entry, the suggested lesson from the course
+roadmap, the reason it was suggested, material readiness and links to the deck and Lesson Studio.
+The module is `shared/js/teacher-next.js` and the styles are `shared/css/teacher-next.css`; 35
+`teacher.next.*` keys live in all five locales. `computeNext()` is pure and reads the schedule the page
+already renders (`window.teacherWeekSessions`), `lesson_progress`, `lesson_submissions` and
+`studentProfilesMap`; `refreshTeacherNext()` adds one cached roadmap fetch for the next course and is
+called after the schedule and the dashboard metrics render. Course and level come from the student's
+profile (`language_access`, `course_level`) unless the session carries `courseId`/`course`/`level`.
+The reason order is low accuracy, unreviewed submissions, quiet student, continue, first lesson.
+The schedule itself is still the demo `eventsByDay` list, so the hero refuses to render it as real:
+it requires a session with `studentId`/`student_id` or `courseId`. `?teacherNext=1` forces the demo
+for review, and `?teacherNext=0` is the off switch. The real source now exists:
+`teaching_sessions` and `next_teaching_session()`; the page is not wired to it yet. Visual preview:
+`prototypes/teacher-next-preview.html` (real module and stylesheet, in 12 minutes, review waiting,
+no session, 360 px). `tests/teacher-next.test.js` covers session picking and date parsing, roadmap
+selection, every reason, materials, links, render, empty state, mount, the preview and the flag guard.
+
 ## Founder “Needs a founder” queue
-`founder.html` now has a named queue under the stat cards, behind `?founderAttention=1`. It reads
+`founder.html` now has a named queue under the stat cards, on by default. It reads
 only data the portal already loads: pending `course_access_requests` from
 `window.founderCourseAccessState` and `moderation_reports` from `window.founderModerationReports`.
 Three rows: pending access requests (student + course), urgent open/triaged reports, and ordinary
@@ -1721,12 +1798,13 @@ of `loadCourseAccess()` and `loadModerationReports()`, so the queue re-renders w
 arrives. Visual preview: `prototypes/founder-attention-preview.html` (real module and stylesheet,
 mixed, all-clear and 360 px). `tests/founder-attention.test.js` covers filtering, urgent/ordinary
 separation, all-clear, mixed render, mount, preview and the static flag guard. Plan:
-`docs/FOUNDER_ATTENTION_QUEUE_PLAN.md`. The live floor, quiet students and teacher response time are
-deliberately out of scope: each needs a new data source.
+`docs/FOUNDER_ATTENTION_QUEUE_PLAN.md`. The live floor now has a data source in
+`classroom_sessions` and `classroom_presence`; the founder page still needs the panel that calls
+`list_live_rooms()`.
 
 ## Classroom lesson path
-`classroom.html` now carries a slim lesson path behind `?classroomJourney=1`. It reads only
-`dynamicSlides` (or the three static sample slides) and shows the lesson title, one segment per slide
+`classroom.html` now carries a slim lesson path by default; `?classroomJourney=0` is the off switch.
+It reads only `dynamicSlides` (or the three static sample slides) and shows the lesson title, one segment per slide
 with done/current/future states, the position and stage, and the next stage. It adds no query and no
 realtime message. `currentLessonTitle` is set by `parseXmlLessonToSlides` and
 `parseJsonLessonToSlides`; `updateClassroomJourney()` is called from `goToSlide`,
@@ -1770,18 +1848,20 @@ with `tests/classroom-session-profile.test.js`; it also plans breakout rooms (`b
 Jitsi is embedded in the classroom page so the lesson, board and chat stay in the same tab.
 `shared/js/classroom-media-check.js` + `shared/css/classroom-media-check.css` are the before-class
 check: local preview, mic meter, device selects, speaker test and join camera-on / camera-off /
-audio-only. It is wired only behind `classroom.html?mediaCheck=1`; the wrapper calls
+audio-only. It is on by default; `?mediaCheck=0` is the off switch. The wrapper calls
 `startVideoCallNow()` and maps the choice to `startWithVideoMuted` / `startAudioOnly`. Standalone
 preview: `prototypes/media-check-preview.html`; tests: `tests/classroom-media-check.test.js`.
 `shared/js/classroom-session-clock.js` is the session clock and break plan: the profile decides the
 break, the host card starts/pauses/takes the break/adds five minutes, and a `session-clock` packet
-keeps students on the same countdown. It is wired only behind `classroom.html?sessionClock=1`;
-preview `prototypes/session-clock-preview.html`, tests `tests/classroom-session-clock.test.js`.
-Plan: `docs/CLASSROOM_JOURNEY_PLAN.md`. A student still cannot move the class.
-`shared/js/classroom-breakout-panel.js` is the teacher-only breakout panel, wired only behind
-`classroom.html?breakoutPanel=1` and created after the Jitsi iframe. With the flag on, the Jitsi
-options hide the native add-room, auto-assign and join-room buttons. It caps at five rooms and ten
-people, calls `addBreakoutRoom` / `autoAssignToBreakoutRooms` / `sendParticipantToRoom` /
+keeps students on the same countdown. It is on by default; `?sessionClock=0` is the off switch. A
+student previewing a deck outside a room gets no clock; joining a room creates it.
+Preview: `prototypes/session-clock-preview.html`; tests: `tests/classroom-session-clock.test.js`.
+Plan: `docs/CLASSROOM_JOURNEY_PLAN.md`. A student still cannot move the class inside a live room.
+`shared/js/classroom-breakout-panel.js` is the teacher-only breakout panel, created after the Jitsi
+iframe. It is on by default on a self-hosted Jitsi or JaaS domain, and off on the demo
+`meet.jit.si` provider unless `?breakoutPanel=1` forces it; `?breakoutPanel=0` is the off switch.
+With the panel on, the Jitsi options hide the native add-room, auto-assign and join-room buttons. It
+caps at five rooms and ten people, calls `addBreakoutRoom` / `autoAssignToBreakoutRooms` / `sendParticipantToRoom` /
 `joinBreakoutRoom` / `closeBreakoutRoom` / `removeBreakoutRoom`, and follows
 `breakoutRoomsUpdated`, `participantLeft` and `participantJoined`. A learner who drops keeps a held
 seat; rejoin lands in the main room and the seat offers **Return to room**. The panel skips a render
@@ -1796,10 +1876,12 @@ with no argument, so the teacher can be in the main room without closing the roo
 or removing the room the teacher is in returns to the main room first. Preview:
 `prototypes/breakout-panel-preview.html`; tests: `tests/classroom-breakout-panel.test.js` and
 `tests/classroom-breakout-timer.test.js`.
-`classroom.html?liveSync=1` makes the teacher authoritative for the lesson page: `navigateSlide`
-and `goToSlide` broadcast only when `canControlSlides()` is true, and the student's Previous/Next
-buttons are disabled. A student still receives the existing `slide` packet and follows the teacher,
-and sees a **Following teacher** badge. Student exercise checks send `answer-result` with the
+`classroom.html` makes the teacher authoritative for the lesson page by default; `?liveSync=0`
+restores free navigation. Inside a live room, `navigateSlide` and `goToSlide` broadcast only when
+`canControlSlides()` is true, and the student's Previous/Next buttons are disabled. A student
+previewing a deck outside a room keeps the normal controls. A student in a room still receives the
+existing `slide` packet and follows the teacher, and sees a **Following teacher** badge. Student
+exercise checks send `answer-result` with the
 learner, value, slide and correctness; the host accepts it and `shared/js/classroom-live-answers.js`
 renders the teacher's live feed (latest result per learner/exercise, correct/wrong badges, clear and
 collapse). `shared/css/classroom-live-answers.css` also carries the badge. Preview:

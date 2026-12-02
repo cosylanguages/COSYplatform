@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="shared/css/tokens.css?v=20261125-2">
   <link rel="stylesheet" href="shared/styles/style.css?v=20261125-2">
   <link rel="stylesheet" href="shared/css/teacher-attention.css?v=20261202-1">
+  <link rel="stylesheet" href="shared/css/teacher-next.css?v=20261202-1">
   <style>
     /* Teacher Page Specific Styles */
     :root {
@@ -1400,6 +1401,7 @@
   <script src="shared/js/ui-toast.js"></script>
   <script src="shared/js/i18n.js"></script>
   <script src="shared/js/teacher-attention.js?v=20261202-2"></script>
+  <script src="shared/js/teacher-next.js?v=20261202-1"></script>
   <script src="shared/js/lang-switcher.js"></script>
   <script src="shared/js/mode-switcher.js"></script>
   <script src="shared/js/authoring.js"></script>
@@ -1420,6 +1422,7 @@
       </div>
       <div style="display: flex; align-items: center; gap: 12px;">
         <div id="founder-mode-switcher"></div>
+        <a href="homework.html" class="btn" style="background: #ecfdf5; color: #047857; padding: 4px 12px; text-decoration: none; font-size: 0.8rem; border-radius: 6px; font-weight: 700; white-space: nowrap;">📚 <span data-i18n="homework.nav">Homework</span></a>
         <div id="user-info" style="font-size: 0.85rem; color: var(--cosy-color-ink-muted, #64748b); white-space: nowrap;"></div>
         <button onclick="window.CosyAuth.logout()" class="btn-logout" style="white-space: nowrap;">Log Out</button>
       </div>
@@ -1446,9 +1449,15 @@
     const lessonParam = urlParams.get('lesson');
     const langParam = urlParams.get('lang');
     const viewParam = urlParams.get('view');
-    // The named "Needs you" queue ships behind a query flag until the teacher
-    // dashboard has been reviewed with real names. Flip the default afterwards.
-    const TEACHER_ATTENTION_ENABLED = urlParams.get('teacherAttention') === '1';
+    // The named "Needs you" queue is on by default now that it reads only data
+    // the dashboard already loads. `?teacherAttention=0` remains the off switch.
+    const TEACHER_ATTENTION_ENABLED = urlParams.get('teacherAttention') !== '0';
+    // The next-lesson hero is on by default, but it refuses to present the demo
+    // schedule as real. `?teacherNext=1` forces it for review; a real schedule
+    // source supplies studentId/courseId and then it renders automatically.
+    const TEACHER_NEXT_ENABLED = urlParams.get('teacherNext') !== '0';
+    const TEACHER_NEXT_FORCE = urlParams.get('teacherNext') === '1';
+    let teacherNextRequestToken = 0;
 
     async function initTeacherApp() {
       if (window.CosyI18n && window.CosyI18n.ready) {
@@ -1607,6 +1616,84 @@
       if (el) el.style.width = Math.max(0, Math.min(100, Number(value) || 0)) + '%';
     }
 
+    async function fetchTeacherNextRoadmap(courseId) {
+      if (!courseId) return null;
+      const cache = window.teacherNextRoadmapCache || (window.teacherNextRoadmapCache = Object.create(null));
+      if (Object.prototype.hasOwnProperty.call(cache, courseId)) return cache[courseId];
+
+      const candidates = [
+        `roadmaps/${courseId}.json`,
+        `roadmaps/${courseId.replace('curriculum-', '')}.json`
+      ];
+      for (const path of candidates) {
+        try {
+          const response = await fetch(path, { cache: 'no-store' });
+          if (response.ok) {
+            const roadmap = await response.json();
+            cache[courseId] = roadmap;
+            return roadmap;
+          }
+        } catch (error) {
+          // Try the next candidate; a missing roadmap is not an error state.
+        }
+      }
+      cache[courseId] = null;
+      return null;
+    }
+
+    async function refreshTeacherNext() {
+      if (!TEACHER_NEXT_ENABLED || !window.CosyTeacherNext) return;
+      const container = document.getElementById('teacher-next');
+      if (!container) return;
+
+      const sessions = Array.isArray(window.teacherWeekSessions) ? window.teacherWeekSessions : [];
+      const hasRealSchedule = sessions.some(item => item && (item.studentId || item.student_id || item.courseId));
+      if (!hasRealSchedule && !TEACHER_NEXT_FORCE) {
+        container.hidden = true;
+        return;
+      }
+
+      try {
+        const token = ++teacherNextRequestToken;
+        const progressRows = Array.isArray(window.myStudentsProgressData) ? window.myStudentsProgressData : [];
+        const submissions = Array.isArray(window.allTeacherSubmissions) ? window.allTeacherSubmissions : [];
+        const profilesMap = Object.assign({}, window.studentProfilesMap || {});
+        progressRows.forEach(row => {
+          if (row && row.student_id && row.student_profile && !profilesMap[row.student_id]) {
+            profilesMap[row.student_id] = row.student_profile;
+          }
+        });
+
+        const baseState = window.CosyTeacherNext.computeNext({
+          sessions,
+          progressRows,
+          submissions,
+          profilesMap,
+          studentLabel: studentLabelFor,
+          now: Date.now()
+        });
+
+        let roadmap = null;
+        if (baseState.hasSession && baseState.courseId && !baseState.lesson) {
+          roadmap = await fetchTeacherNextRoadmap(baseState.courseId);
+        }
+        if (token !== teacherNextRequestToken) return;
+
+        window.CosyTeacherNext.mount({
+          container,
+          sessions,
+          progressRows,
+          submissions,
+          profilesMap,
+          roadmap,
+          studentLabel: studentLabelFor,
+          now: Date.now()
+        });
+      } catch (error) {
+        console.warn('refreshTeacherNext error:', error);
+      }
+    }
+
     function refreshTeacherDashboardMetrics() {
       const progressRows = Array.isArray(window.myStudentsProgressData) ? window.myStudentsProgressData : [];
       const submissions = Array.isArray(window.allTeacherSubmissions) ? window.allTeacherSubmissions : [];
@@ -1666,9 +1753,12 @@
           now: Date.now()
         });
       }
+
+      refreshTeacherNext();
     }
 
     window.refreshTeacherDashboardMetrics = refreshTeacherDashboardMetrics;
+    window.refreshTeacherNext = refreshTeacherNext;
     function renderTeacherSidebar({ active = 'catalog', teacherName = 'Teacher', isFounder = false } = {}) {
       const initial = teacherName.trim().charAt(0).toUpperCase() || 'T';
       const roleLabel = isFounder ? 'Founder view' : 'Teacher';
@@ -1938,6 +2028,8 @@
                 <a class="teacher-chip teacher-chip--ghost" href="profile.html?mode=teacher">👤 My profile</a>
               </div>
             </div>
+
+            <div id="teacher-next" hidden></div>
 
             <div id="teacher-attention" hidden></div>
 
@@ -2322,14 +2414,15 @@
         day.setDate(start.getDate() + i);
         const isToday = day.toDateString() === now.toDateString();
         const dateLabel = day.getDate() + ' ' + monthNames[day.getMonth()];
-        const events = (eventsByDay[i] || []).map(event => ({
-          time: event.time,
-          student: event.student,
-          kind: event.kind,
-          tone: event.tone,
-          dateLabel,
-          id: teacherSessionId(day, event)
-        })).filter(event => !removed.sessionIds.includes(event.id) && !removed.students.includes(event.student));
+        const events = (eventsByDay[i] || []).map(event => {
+          const [startHour, startMinute] = String(event.time || '00:00').split(':').map(Number);
+          return {
+            ...event,
+            dateLabel,
+            id: teacherSessionId(day, event),
+            startsAt: new Date(day.getFullYear(), day.getMonth(), day.getDate(), startHour || 0, startMinute || 0, 0, 0).toISOString()
+          };
+        }).filter(event => !removed.sessionIds.includes(event.id) && !removed.students.includes(event.student));
         eventCount += events.length;
         weekSessions = weekSessions.concat(events);
         timeline += '<div class="teacher-day' + (isToday ? ' is-today' : '') + '">';
@@ -2366,6 +2459,7 @@
         ));
       });
       window.teacherWeekSessions = weekSessions;
+      refreshTeacherNext();
 
       const range = document.getElementById('schedule-week-range');
       if (range) {
@@ -4355,7 +4449,7 @@
           }
         }
 
-        window.allTeacherSubmissions = subs || [];
+        window.allTeacherSubmissions = (subs || []).filter(sub => sub.field_key !== 'homework:progress');
         updateSubmissionsUI();
 
       } catch (err) {
@@ -4363,6 +4457,37 @@
         const errMsg = (window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t('teacher.couldNotLoadSubmissions') : 'Submissions could not be loaded. Refresh the page or try again.';
         container.innerHTML = `<div class="cosy-inline-error" role="alert"><div><strong>${escapeHtml(errMsg)}</strong><p>Refresh the page or try again in a moment.</p></div></div>`;
       }
+    }
+
+    function formatHomeworkSubmission(sub) {
+      const raw = sub && sub.text_content ? sub.text_content : '';
+      if (!sub || !sub.field_key || !sub.field_key.startsWith('homework:')) return raw;
+      if (sub.field_key === 'homework:speaking') return raw;
+      let data;
+      try {
+        data = JSON.parse(raw);
+      } catch (e) {
+        return raw;
+      }
+      const lines = (value) => Object.entries(value || {}).map(([key, answer]) => `${key}: ${answer}`).join('\n');
+      if (sub.field_key === 'homework:writing') {
+        return [data.main, data.summary].filter(Boolean).join('\n\n');
+      }
+      if (sub.field_key === 'homework:listening') return lines(data);
+      if (sub.field_key === 'homework:grammar') {
+        return [
+          lines(data.answers) ? `Answers:\n${lines(data.answers)}` : '',
+          lines(data.corrections) ? `Corrections:\n${lines(data.corrections)}` : '',
+          data.production ? `Production:\n${data.production}` : ''
+        ].filter(Boolean).join('\n\n');
+      }
+      if (sub.field_key === 'homework:vocabulary') {
+        return [
+          lines(data.answers) ? `Answers:\n${lines(data.answers)}` : '',
+          data.writing ? `Writing:\n${data.writing}` : ''
+        ].filter(Boolean).join('\n\n');
+      }
+      return raw;
     }
 
     function updateSubmissionsUI() {
@@ -4483,7 +4608,17 @@
             }
 
             const badgeColor = sub.status === "reviewed" ? "background: #dcfce7; color: #166534;" : "background: #fee2e2; color: #991b1b;";
-            const taskLabel = isAudio ? ((window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("submission.audioTask") : "🎙️ Audio Task") : ((window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("submission.essayAssignment") : "📝 Essay Assignment");
+            const homeworkLabelKeys = {
+              'homework:speaking': 'homework.speaking',
+              'homework:writing': 'homework.writing',
+              'homework:listening': 'homework.listening',
+              'homework:grammar': 'homework.grammar',
+              'homework:vocabulary': 'homework.vocabulary'
+            };
+            const homeworkLabelKey = homeworkLabelKeys[sub.field_key];
+            const taskLabel = homeworkLabelKey
+              ? ((window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t(homeworkLabelKey) : homeworkLabelKey)
+              : (isAudio ? ((window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("submission.audioTask") : "🎙️ Audio Task") : ((window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("submission.essayAssignment") : "📝 Essay Assignment"));
 
             html += `
               <div style="background: var(--subtle-surface, #f8fafc); border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px;">
@@ -4494,7 +4629,7 @@
 
                 ${sub.text_content ? `
                   <div style="background: var(--card-bg, white); border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px; font-size: 0.85rem; color: var(--cosy-color-ink-soft, #334155); white-space: pre-wrap; margin-bottom: 6px;">
-                    ${escapeHtml(sub.text_content)}
+                    ${escapeHtml(formatHomeworkSubmission(sub))}
                   </div>
                 ` : ""}
 

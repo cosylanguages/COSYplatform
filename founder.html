@@ -376,6 +376,7 @@
       <span class="badge-founder" data-i18n="founder.badge">Founder &amp; Executive Portal</span>
       <div class="founder-account">
         <div id="user-info" class="founder-identity"></div>
+        <a href="homework.html" class="btn" data-i18n="homework.nav">Homework</a>
         <a href="profile.html?mode=founder" class="btn" data-i18n="common.myProfile">My Profile</a>
         <button onclick="window.CosyAuth.logout()" class="btn-logout" data-i18n="common.logout">Log Out</button>
       </div>
@@ -406,7 +407,8 @@
   </footer>
 
   <script>
-    const FOUNDER_ATTENTION_ENABLED = new URLSearchParams(window.location.search).get('founderAttention') === '1';
+    // The queue is on by default; `?founderAttention=0` is the explicit off switch.
+    const FOUNDER_ATTENTION_ENABLED = new URLSearchParams(window.location.search).get('founderAttention') !== '0';
 
     function refreshFounderAttention() {
       if (!FOUNDER_ATTENTION_ENABLED || !window.CosyFounderAttention) return;

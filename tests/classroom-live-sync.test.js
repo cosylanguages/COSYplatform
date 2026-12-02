@@ -7,10 +7,12 @@ const test = require('node:test');
 
 const ROOT = path.join(__dirname, '..');
 
-test('the classroom makes the teacher authoritative when ?liveSync=1', () => {
+test('the classroom makes the teacher authoritative by default with ?liveSync=0 as the off switch', () => {
   const html = fs.readFileSync(path.join(ROOT, 'classroom.html'), 'utf8');
-  assert.match(html, /get\('liveSync'\) === '1'/);
+  assert.match(html, /get\('liveSync'\) !== '0'/);
   assert.match(html, /function canControlSlides/);
+  assert.match(html, /return !roomId;/);
+  assert.match(html, /if \(!roomId\) return;/);
   assert.match(html, /if \(!canControlSlides\(\)\) return;/);
   assert.match(html, /broadcast && canControlSlides\(\)/);
   assert.match(html, /const locked = !canControlSlides\(\)/);

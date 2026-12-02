@@ -1,7 +1,7 @@
 # Founder “Needs a founder” queue — production integration plan
 
-Status: **implemented behind `?founderAttention=1`; default off**. The production founder portal is
-unchanged for everyone else. Visual preview: `prototypes/founder-attention-preview.html`.
+Status: **implemented and on by default; `?founderAttention=0` is the off switch**. Visual preview:
+`prototypes/founder-attention-preview.html`.
 
 The founder portal is a stack of panels. The numbers live in the stat cards, the decisions live far
 below them, and nothing joins the two. This slice adds a named queue directly under the stat cards,
@@ -61,7 +61,7 @@ moderation loader skips the queue refresh for the `urgent` filter, because that 
 ## 5. Review notes
 
 The English copy is final enough to review. The French, Italian, Russian and Greek copy is written to
-the catalogue pattern and needs a native read before the flag becomes the default.
+the catalogue pattern and still needs a native read; the surface is on by default in the meantime.
 
 The next candidate is the founder live floor. It needs a real presence model, which is a larger
 decision than this queue.

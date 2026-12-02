@@ -170,12 +170,13 @@ test('the course fallback is a real link and needs no progress', () => {
   assert.match(html, /id="student-continue-title"/);
 });
 
-test('student.html mounts the band behind the studentContinue flag', () => {
+test('student.html mounts the band by default with an off switch', () => {
   const html = fs.readFileSync(path.join(ROOT, 'student.html'), 'utf8');
   assert.match(html, /shared\/js\/student-continue\.js/);
   assert.match(html, /id="student-continue"/);
   assert.match(html, /CosyStudentContinue\.mount/);
-  assert.match(html, /const STUDENT_CONTINUE_ENABLED = urlParams\.get\('studentContinue'\) === '1'/);
+  assert.match(html, /const STUDENT_CONTINUE_ENABLED = urlParams\.get\('studentContinue'\) !== '0'/);
+  assert.match(html, /STUDENT_CONTINUE_ENABLED \? 'hidden' : ''/);
   assert.equal((html.match(/async function fetchStudentRoadmap/g) || []).length, 1);
   assert.match(html, /const roadmap = await fetchStudentRoadmap\(courseId\)/);
 });

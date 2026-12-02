@@ -1,9 +1,10 @@
 # Classroom media and lesson duration — design note
 
-Status: **first slice implemented**. The media-check overlay is behind `classroom.html?mediaCheck=1`
-and changes no default path. The next slices are the session clock and the breakout panel. The existing
+Status: **implemented and on by default**. The media check, session clock, breakout panel and live
+page sync each keep a `?name=0` off switch. The breakout panel stays off on the demo
+`meet.jit.si` provider unless `?breakoutPanel=1` forces it. The existing
 classroom already has camera, microphone, device selection, layout presets and four video providers;
-the gap is not a missing WebRTC stack. The gap is that the room has no before-class check, no
+the gap is not a missing WebRTC stack. The gap is that the room had no before-class check, no
 session-length model and no recovery path when a long call degrades.
 
 ## 1. What the room has today
@@ -309,11 +310,12 @@ commands should be verified on the chosen stable Jitsi release before release.
 
 ### Implemented surface
 
-`shared/js/classroom-breakout-panel.js` is the teacher-only panel. `classroom.html` loads it behind
-`?breakoutPanel=1` and creates it after the Jitsi iframe, so the flag leaves the default classroom
-unchanged. With the flag on, the Jitsi options hide the native add-room, auto-assign and join-room
-buttons, so the COSY panel is the only control surface. The panel owns the 5-room and 10-person caps,
-calls the Jitsi commands in this section,
+`shared/js/classroom-breakout-panel.js` is the teacher-only panel. `classroom.html` loads it by
+default on a self-hosted Jitsi or JaaS domain, and `?breakoutPanel=1` forces it on the demo
+`meet.jit.si` provider for review. `?breakoutPanel=0` is the off switch. It is created after the
+Jitsi iframe. With the panel on, the Jitsi options hide the native add-room, auto-assign and
+join-room buttons, so the COSY panel is the only control surface. The panel owns the 5-room and
+10-person caps, calls the Jitsi commands in this section,
 subscribes to `breakoutRoomsUpdated`, `participantLeft` and `participantJoined`, and keeps a held
 seat when a learner drops. Rejoining puts the learner back in the main room first; the held seat then
 offers **Return to room**, which is the `main-room` rejoin policy above. The panel carries the
@@ -326,11 +328,13 @@ on **Bring everyone back** or after the time-up card. The visual review page is
 
 ### Live page and answer sync
 
-`classroom.html?liveSync=1` makes the teacher the only page driver. The student's Previous and Next
-buttons are disabled, `navigateSlide` refuses to run for a student, and `goToSlide` broadcasts a
-`slide` packet only from a teacher or host. The student still receives the packet and follows, with a
-small **Following teacher** badge. This is a flag because the default classroom still lets a learner
-look around; switching it on is a deliberate classroom policy, not a rendering change.
+`classroom.html` makes the teacher the only page driver by default; `?liveSync=0` restores the old
+free navigation. The student's Previous and Next buttons are disabled inside a live room,
+`navigateSlide` refuses to run for a student, and `goToSlide` broadcasts a `slide` packet only from
+a teacher or host. A student previewing a deck outside a room keeps the normal controls, so the
+lesson viewer still works without a class. The student receives the packet and follows, with a
+small **Following teacher** badge. Switching live sync off is a deliberate classroom policy, not a
+rendering change.
 
 Student exercise checks send an `answer-result` packet with the learner name, exercise id, value,
 slide number and correctness. The host accepts that packet only when the flag is on and renders it in
@@ -352,20 +356,21 @@ of the rooms" without closing the room for learners.
    camera policy, layout, break plan and visible tools. The pure module now exists at
    `shared/js/classroom-session-profile.js` with `tests/classroom-session-profile.test.js`; no
    production page uses it yet. This is the object every later slice reads.
-2. **Media check overlay** behind a flag: local preview, mic meter, device selectors, join camera-off
+2. **Media check overlay**: local preview, mic meter, device selectors, join camera-off
    and join audio-only. No new table. This prevents the most common first-minute failure. Implemented
-   in `shared/js/classroom-media-check.js`, wired behind `classroom.html?mediaCheck=1`, with the
-   standalone preview `prototypes/media-check-preview.html` and tests
+   in `shared/js/classroom-media-check.js`, wired by default with `classroom.html?mediaCheck=0` as the
+   off switch, with the standalone preview `prototypes/media-check-preview.html` and tests
    `tests/classroom-media-check.test.js`.
 3. **Session clock and break plan**: 15/30/60/90/120/180+, pause on break, warnings, and a shared
    countdown. Uses the profile, not the deck alone. Implemented in
-   `shared/js/classroom-session-clock.js`, wired behind `classroom.html?sessionClock=1`; the host
-   broadcasts a `session-clock` packet and students mirror it. Preview:
+   `shared/js/classroom-session-clock.js`, wired by default with `classroom.html?sessionClock=0` as
+   the off switch; the host broadcasts a `session-clock` packet and students mirror it. Preview:
    `prototypes/session-clock-preview.html`; tests: `tests/classroom-session-clock.test.js`.
 4. **Breakout panel**: create rooms, auto-assign, move a participant, open and close rooms, and run a
    COSY countdown, using the Jitsi IFrame breakout commands on the self-hosted domain. Implemented in
-   `shared/js/classroom-breakout-panel.js` behind `classroom.html?breakoutPanel=1`, with the student
-   card in `shared/js/classroom-breakout-timer.js`. Preview: `prototypes/breakout-panel-preview.html`;
+   `shared/js/classroom-breakout-panel.js`, on by default on a real Jitsi domain and forceable on
+   `meet.jit.si` with `?breakoutPanel=1`; `?breakoutPanel=0` is the off switch. The student card is
+   `shared/js/classroom-breakout-timer.js`. Preview: `prototypes/breakout-panel-preview.html`;
    tests: `tests/classroom-breakout-panel.test.js` and `tests/classroom-breakout-timer.test.js`.
 5. **Event mode**: a host stage, participant gallery, countdown, reactions, hand raise and break
    controls for speaking clubs and long events, without the ten-slide lesson chrome.
