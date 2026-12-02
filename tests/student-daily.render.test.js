@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { JSDOM } = require('jsdom');
 
+const core = require('../shared/js/course-daily-core.js');
 const coreSource = fs.readFileSync(path.join(__dirname, '../shared/js/course-daily-core.js'), 'utf8');
 const uiSource = fs.readFileSync(path.join(__dirname, '../shared/js/student-daily.js'), 'utf8');
 const bank = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/daily/en/course-challenges.json'), 'utf8'));
@@ -16,11 +17,77 @@ const ruBank = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/daily/ru
 const ruSpeaking = JSON.parse(fs.readFileSync(path.join(__dirname, '../../COSYpractice/data/daily/ru/speaking.json'), 'utf8'));
 const ruWriting = JSON.parse(fs.readFileSync(path.join(__dirname, '../../COSYpractice/data/daily/ru/writing.json'), 'utf8'));
 
-function createPage() {
+function todayKey() {
+  const date = new Date();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${date.getFullYear()}-${month}-${day}`;
+}
+
+function fakeClient(initialRows = []) {
+  const rows = initialRows.map((row) => ({ ...row }));
+  const calls = [];
+  const client = {
+    from(table) {
+      const filters = [];
+      const query = {
+        select(columns) {
+          calls.push({ op: 'select', table, columns });
+          return query;
+        },
+        eq(column, value) {
+          filters.push([column, value]);
+          return query;
+        },
+        gte(column, value) {
+          filters.push([column, value, 'gte']);
+          return query;
+        },
+        in(column, values) {
+          filters.push([column, values, 'in']);
+          return query;
+        },
+        order() {
+          return query;
+        },
+        match(match) {
+          calls.push({ op: 'delete', table, match });
+          for (let index = rows.length - 1; index >= 0; index -= 1) {
+            if (Object.entries(match).every(([key, value]) => rows[index][key] === value)) rows.splice(index, 1);
+          }
+          return Promise.resolve({ error: null });
+        },
+        upsert(payload, options) {
+          calls.push({ op: 'upsert', table, payload, options });
+          const index = rows.findIndex((row) => row.student_id === payload.student_id
+            && row.challenge_date === payload.challenge_date
+            && row.selection_key === payload.selection_key
+            && row.slot === payload.slot);
+          if (index >= 0) rows[index] = { ...rows[index], ...payload };
+          else rows.push({ ...payload });
+          return Promise.resolve({ error: null });
+        },
+        then(resolve, reject) {
+          const data = rows.filter((row) => filters.every(([column, value, op]) => {
+            if (op === 'gte') return row[column] >= value;
+            if (op === 'in') return value.includes(row[column]);
+            return row[column] === value;
+          }));
+          return Promise.resolve({ data, error: null }).then(resolve, reject);
+        }
+      };
+      return query;
+    }
+  };
+  return { client, calls, rows };
+}
+
+function createPage(options = {}) {
   const dom = new JSDOM('<!doctype html><html><body><section id="student-today"></section></body></html>', {
     url: 'https://example.test/student.html',
     runScripts: 'outside-only'
   });
+  if (options.client) dom.window.CosyAuth = { client: options.client };
   dom.window.fetch = async (url) => {
     const path = String(url);
     if (path.includes('/fr/speaking.json')) return { ok: true, json: async () => frSpeaking };
@@ -125,6 +192,75 @@ test('Russian product renders Russian challenges from the Russian bank', async (
   assert.match(container.textContent, /Решение, которое я принял бы иначе/);
   assert.match(container.textContent, /Несогласие без закрытой двери/);
   assert.match(container.textContent, /Russian · B1 · Spoken/);
+  dom.window.close();
+});
+
+test('marking complete writes a teacher-visible completion row', async () => {
+  const fake = fakeClient();
+  const dom = createPage({ client: fake.client });
+  const container = dom.window.document.getElementById('student-today');
+  dom.window.CosyStudentDaily.mount(container, [{
+    courseId: 'general-en-b1',
+    title: 'General English B1',
+    language: 'en',
+    level: 'b1',
+    track: 'general'
+  }], { id: 'student-1' });
+
+  await waitFor(() => container.querySelectorAll('.daily-challenge-card').length === 2);
+  container.querySelector('.daily-challenge-card__cta').click();
+  const modal = await waitFor(() => dom.window.document.querySelector('.daily-challenge-modal'));
+  modal.querySelector('[data-complete]').click();
+
+  const call = await waitFor(() => fake.calls.find((item) => item.op === 'upsert'));
+  assert.equal(call.table, 'daily_challenge_completions');
+  assert.equal(call.payload.student_id, 'student-1');
+  assert.equal(call.payload.language, 'en');
+  assert.equal(call.payload.course, 'general');
+  assert.equal(call.payload.challenge_date, todayKey());
+  assert.ok(call.payload.card_id);
+  assert.ok(call.payload.title);
+  dom.window.close();
+});
+
+test('remote completions hydrate the student strip', async () => {
+  const date = todayKey();
+  const key = core.selectionKey('en', 'b1', 'general', '');
+  const selection = core.selectDailyChallenges({
+    lang: 'en',
+    level: 'b1',
+    course: 'general',
+    date,
+    speaking,
+    writing,
+    courseBank: bank,
+    history: []
+  });
+  const fake = fakeClient([{
+    student_id: 'student-1',
+    challenge_date: date,
+    selection_key: key,
+    slot: 0,
+    card_id: selection.challenges[0].id,
+    language: 'en',
+    course: 'general',
+    level: 'b1',
+    title: selection.challenges[0].title,
+    completed_at: new Date().toISOString()
+  }]);
+  const dom = createPage({ client: fake.client });
+  const container = dom.window.document.getElementById('student-today');
+  dom.window.CosyStudentDaily.mount(container, [{
+    courseId: 'general-en-b1',
+    title: 'General English B1',
+    language: 'en',
+    level: 'b1',
+    track: 'general'
+  }], { id: 'student-1' });
+
+  await waitFor(() => container.querySelectorAll('.daily-challenge-card').length === 2);
+  assert.match(container.textContent, /1\/2 done today/);
+  assert.match(container.textContent, /✓ Done/);
   dom.window.close();
 });
 

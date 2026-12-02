@@ -28,6 +28,7 @@ The files under [`supabase/legacy-source/`](../supabase/legacy-source/) are hist
 
 - `public.teacher_students` - teacher to student links. The founder portal's `Teacher–Student Links` section writes and removes them. A teacher sees no students until a link exists; COSYevents session bookings still need their own sync if they should create links.
 - `public.lesson_progress` - per-student, per-lesson aggregates, maintained by a trigger on `public.lesson_answers`.
+- `public.daily_challenge_completions` - one row per student, day, product selection and slot. Students write their own rows; linked teachers read them; the founder has full access. The student Today strip upserts on completion and deletes on undo, and the teacher dashboard shows today, seven-day activity and streak.
 - `public.lesson_submissions` - essay and audio submissions, with teacher review fields.
 - `public.lesson_authors` - founder-granted lesson authoring rights.
 - `public.lesson_notes` - shared classroom notes and the `join_lesson_note` / `save_lesson_note` RPCs.

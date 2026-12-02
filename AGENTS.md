@@ -103,6 +103,13 @@ Tests: `learning_enrollments.test.sql`, `teacher_course_scopes.test.sql`,
 need PostgreSQL 17, pgtap, and stubs for `auth.uid/role/users` and
 `storage.buckets/foldername/objects` before applying the migration chain.
 
+`20261202004000_daily_challenge_completions.sql` adds `daily_challenge_completions`, the student-owned
+record behind the Today strip. A row is unique per `(student_id, challenge_date, selection_key, slot)`;
+students upsert on completion and delete on undo, linked teachers read rows through
+`teaches_student()`, and the founder has full access. `shared/js/student-daily.js` keeps the local
+cache but hydrates and syncs through `CosyAuth.client`; `teacher.html` shows today, seven-day totals
+and streaks in the Daily practice section. Covered by `daily_challenge_completions.test.sql`.
+
 ## Speaking method
 `docs/SPEAKING_METHODOLOGY.md` is the proposal for how the decks should teach: blocks introduced
 with a question, a retrieval set in stage 2 of every lesson, a schedule for what returns. The

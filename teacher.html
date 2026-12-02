@@ -1674,6 +1674,7 @@
             <a href="teacher.html?view=dashboard" class="${dashboardActive ? 'is-active' : ''}">🏠 <span>Dashboard</span></a>
             <a href="teacher.html" class="${catalogActive ? 'is-active' : ''}">📚 <span>Lesson catalog</span></a>
             <a href="${dashboardViewPrefix}#my-students-section" data-teacher-nav>👥 <span>My students</span></a>
+            <a href="${dashboardViewPrefix}#daily-practice-section" data-teacher-nav>🎯 <span>Daily practice</span></a>
             <a href="${dashboardViewPrefix}#student-roster-section" data-teacher-nav>📝 <span>Assignments</span><span class="teacher-nav-badge" id="sidebar-review-count" hidden>0</span></a>
             <a href="${dashboardViewPrefix}#my-notes-section" data-teacher-nav>🗒️ <span>Class notes</span></a>
             <a href="lesson-studio.html">✨ <span>Lesson Studio</span></a>
@@ -2157,6 +2158,20 @@
               </div>
             </section>
 
+            <section class="teacher-card teacher-section-card" id="daily-practice-section">
+              <div class="teacher-card__head">
+                <div>
+                  <p class="teacher-card__eyebrow">Daily practice</p>
+                  <h2>🎯 Daily challenges</h2>
+                  <p class="teacher-card__hint">Who completed today’s challenges, their seven-day activity and current streak.</p>
+                </div>
+                <button onclick="loadMyStudentsProgress()" class="teacher-chip">Refresh 🔄</button>
+              </div>
+              <div id="teacher-daily-table-container">
+                <p class="teacher-empty">Loading daily practice…</p>
+              </div>
+            </section>
+
             <div class="teacher-lower-grid">
               <section class="teacher-card teacher-section-card" id="student-roster-section">
                 <div class="teacher-card__head">
@@ -2485,6 +2500,146 @@
 
     window.myStudentsProgressData = [];
     window.myStudentsSortOrder = 'desc'; // 'desc' | 'asc'
+    window.teacherDailyData = { students: [], rows: [], today: '' };
+
+    function teacherDateKey(date) {
+      const value = date || new Date();
+      const month = String(value.getMonth() + 1).padStart(2, '0');
+      const day = String(value.getDate()).padStart(2, '0');
+      return `${value.getFullYear()}-${month}-${day}`;
+    }
+
+    function teacherShiftDateKey(key, days) {
+      const date = new Date(`${key}T12:00:00`);
+      date.setDate(date.getDate() + days);
+      return teacherDateKey(date);
+    }
+
+    function teacherDailyStreak(dates, today) {
+      let cursor = dates.has(today) ? today : teacherShiftDateKey(today, -1);
+      let streak = 0;
+      while (dates.has(cursor) && streak < 365) {
+        streak += 1;
+        cursor = teacherShiftDateKey(cursor, -1);
+      }
+      return streak;
+    }
+
+    async function loadTeacherDailyPractice(targetStudentIds, studentsMap) {
+      const container = document.getElementById('teacher-daily-table-container');
+      if (!container) return;
+      const today = teacherDateKey();
+      if (!targetStudentIds || targetStudentIds.length === 0) {
+        window.teacherDailyData = { students: [], rows: [], today };
+        renderTeacherDailyPractice();
+        return;
+      }
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      if (!client) {
+        container.innerHTML = '<p style="color:#ef4444;font-size:0.85rem;">Daily practice could not be loaded: Offline.</p>';
+        return;
+      }
+      container.innerHTML = '<p style="color:var(--cosy-color-ink-muted,#64748b);font-size:0.85rem;">Loading daily practice…</p>';
+      const since = teacherShiftDateKey(today, -6);
+      try {
+        const { data, error } = await client
+          .from('daily_challenge_completions')
+          .select('student_id, challenge_date, selection_key, slot, card_id, language, course, level, title, completed_at')
+          .in('student_id', targetStudentIds)
+          .gte('challenge_date', since)
+          .order('completed_at', { ascending: false });
+        if (error) throw error;
+        const rows = data || [];
+        const stats = targetStudentIds.map((id) => ({
+          id,
+          profile: studentsMap ? studentsMap[id] : null,
+          today: 0,
+          week: 0,
+          dates: new Set(),
+          last: '',
+          cards: []
+        }));
+        const byId = new Map(stats.map((stat) => [stat.id, stat]));
+        rows.forEach((row) => {
+          const stat = byId.get(row.student_id);
+          if (!stat) return;
+          stat.week += 1;
+          if (row.challenge_date === today) {
+            stat.today += 1;
+            stat.cards.push(row);
+          }
+          if (row.challenge_date) stat.dates.add(String(row.challenge_date).slice(0, 10));
+          if (row.completed_at && (!stat.last || new Date(row.completed_at) > new Date(stat.last))) {
+            stat.last = row.completed_at;
+          }
+        });
+        stats.forEach((stat) => {
+          stat.streak = teacherDailyStreak(stat.dates, today);
+        });
+        stats.sort((a, b) => {
+          const byToday = a.today - b.today;
+          if (byToday !== 0) return byToday;
+          return studentLabelFor(a.profile, a.id).localeCompare(studentLabelFor(b.profile, b.id));
+        });
+        window.teacherDailyData = { students: stats, rows, today };
+        renderTeacherDailyPractice();
+      } catch (err) {
+        console.warn('loadTeacherDailyPractice error:', err);
+        container.innerHTML = '<div class="cosy-inline-error" role="alert"><div><strong>Daily practice could not be loaded.</strong><p>Refresh the page or try again in a moment.</p></div></div>';
+      }
+    }
+
+    function renderTeacherDailyPractice() {
+      const container = document.getElementById('teacher-daily-table-container');
+      if (!container) return;
+      const data = window.teacherDailyData || { students: [], rows: [], today: teacherDateKey() };
+      if (!data.students.length) {
+        container.innerHTML = '<p style="color:var(--cosy-color-ink-muted,#64748b);font-size:0.85rem;">No linked students yet.</p>';
+        return;
+      }
+
+      const rows = data.students.map((stat) => {
+        const label = studentLabelFor(stat.profile, stat.id);
+        const tone = stat.today >= 2
+          ? 'background:#dcfce7;color:#166534;'
+          : stat.today === 1
+            ? 'background:#fef3c7;color:#92400e;'
+            : 'background:#f1f5f9;color:#475569;';
+        const lastText = stat.last
+          ? (window.CosyI18n && window.CosyI18n.formatDate ? window.CosyI18n.formatDate(stat.last) : new Date(stat.last).toLocaleString())
+          : '—';
+        const cards = stat.cards.length
+          ? stat.cards.map((card) => `${String(card.language || '').toUpperCase()} ${card.title || card.card_id}`.trim()).join(' · ')
+          : 'No challenges completed today';
+        const streak = stat.streak ? `🔥 ${stat.streak} day${stat.streak === 1 ? '' : 's'}` : '—';
+        return `
+          <tr>
+            <td style="font-weight:600;color:var(--accent-ink,#0369a1);">${escapeHtml(label)}</td>
+            <td style="text-align:center;"><span style="${tone}padding:3px 8px;border-radius:12px;font-weight:700;">${stat.today} today</span></td>
+            <td style="text-align:center;">${stat.week}</td>
+            <td style="text-align:center;font-weight:700;">${streak}</td>
+            <td style="font-size:0.85rem;color:var(--cosy-color-ink-muted,#64748b);">${escapeHtml(lastText)}</td>
+            <td style="font-size:0.85rem;color:var(--cosy-color-ink-muted,#64748b);">${escapeHtml(cards)}</td>
+          </tr>`;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="admin-table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th style="text-align:center;">Today</th>
+                <th style="text-align:center;">Last 7 days</th>
+                <th style="text-align:center;">Streak</th>
+                <th>Last completed</th>
+                <th>Today’s challenges</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>`;
+    }
 
     async function loadMyStudentsProgress() {
       const container = document.getElementById("my-students-table-container");
@@ -2543,9 +2698,12 @@
 
         if (targetStudentIds.length === 0) {
           window.myStudentsProgressData = [];
+          await loadTeacherDailyPractice([], {});
           renderMyStudentsProgressTable();
           return;
         }
+
+        await loadTeacherDailyPractice(targetStudentIds, studentsMap);
 
         const { data: progressRows, error: pErr } = await client
           .from("lesson_progress")

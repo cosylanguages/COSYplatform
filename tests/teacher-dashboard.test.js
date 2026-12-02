@@ -57,6 +57,23 @@ test('teacher dashboard view keeps live metrics', () => {
   assert.ok(html.includes('teacher-week-sessions'));
 });
 
+test('teacher dashboard shows daily challenge completions', () => {
+  const teacher = read('teacher.html');
+
+  for (const marker of [
+    'daily-practice-section',
+    'teacher-daily-table-container',
+    'loadTeacherDailyPractice',
+    'renderTeacherDailyPractice',
+    'teacherDailyStreak'
+  ]) {
+    assert.ok(teacher.includes(marker), `${marker} is present`);
+  }
+
+  assert.ok(teacher.includes(".from('daily_challenge_completions')"));
+  assert.ok(teacher.includes('.in(\'student_id\', targetStudentIds)'));
+});
+
 test('workspace guards keep student, teacher and founder data separate', () => {
   const teacher = read('teacher.html');
   assert.ok(teacher.includes("requireRole(['teacher', 'founder'])"));

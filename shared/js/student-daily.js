@@ -27,6 +27,7 @@
     profile: null,
     activeProductId: '',
     dataCache: new Map(),
+    hydratedSelections: new Set(),
     renderToken: 0,
     selection: null,
     modal: null
@@ -144,13 +145,84 @@
     return getDone(date, key).some((row) => row && row.slot === slot && row.id === cardId);
   }
 
-  function setDone(date, key, slot, cardId, done) {
+  function setDone(date, key, slot, cardId, done, meta) {
     const rows = getDone(date, key).filter((row) => !(row && row.slot === slot));
     if (done) rows.push({ slot, id: cardId });
     writeJson(doneKey(date, key), rows);
+    syncDone(date, key, slot, cardId, done, meta);
     document.dispatchEvent(new CustomEvent('cosyCourseDailyDone', {
       detail: { date, key, slot, id: cardId, done }
     }));
+  }
+
+  function supabaseClient() {
+    return window.CosyAuth && window.CosyAuth.client ? window.CosyAuth.client : null;
+  }
+
+  function currentStudentId() {
+    return state.profile && state.profile.id ? state.profile.id : '';
+  }
+
+  async function syncDone(date, key, slot, cardId, done, meta) {
+    const client = supabaseClient();
+    const studentId = currentStudentId();
+    if (!client || !studentId) return;
+    const row = {
+      student_id: studentId,
+      challenge_date: date,
+      selection_key: key,
+      slot
+    };
+    try {
+      if (done) {
+        const { error } = await client
+          .from('daily_challenge_completions')
+          .upsert({
+            ...row,
+            card_id: cardId,
+            language: meta && meta.language ? meta.language : '',
+            course: meta && meta.course ? meta.course : '',
+            level: meta && meta.level ? meta.level : '',
+            title: meta && meta.title ? meta.title : '',
+            completed_at: new Date().toISOString(),
+            updated_at: new Date().toISOString()
+          }, { onConflict: 'student_id,challenge_date,selection_key,slot' });
+        if (error) console.warn('Daily challenge sync failed:', error);
+      } else {
+        const { error } = await client
+          .from('daily_challenge_completions')
+          .delete()
+          .match(row);
+        if (error) console.warn('Daily challenge unsync failed:', error);
+      }
+    } catch (error) {
+      console.warn('Daily challenge sync failed:', error);
+    }
+  }
+
+  async function hydrateDone(selection) {
+    const client = supabaseClient();
+    const studentId = currentStudentId();
+    if (!client || !studentId) return;
+    const hydrationKey = `${selection.date}|${selection.key}`;
+    if (state.hydratedSelections.has(hydrationKey)) return;
+    state.hydratedSelections.add(hydrationKey);
+    try {
+      const { data, error } = await client
+        .from('daily_challenge_completions')
+        .select('slot, card_id')
+        .eq('student_id', studentId)
+        .eq('challenge_date', selection.date)
+        .eq('selection_key', selection.key);
+      if (error || !Array.isArray(data) || !data.length) return;
+      const bySlot = new Map(getDone(selection.date, selection.key).map((row) => [row.slot, row]));
+      data.forEach((row) => {
+        if (row && row.slot != null && row.card_id) bySlot.set(row.slot, { slot: row.slot, id: row.card_id });
+      });
+      writeJson(doneKey(selection.date, selection.key), Array.from(bySlot.values()));
+    } catch (error) {
+      console.warn('Daily challenge history could not be loaded:', error);
+    }
   }
 
   function getStreak(key) {
@@ -373,6 +445,7 @@
       const data = await loadLanguageData(product.language);
       if (token !== state.renderToken) return;
       const selection = resolveSelection(product, vertical, data);
+      await hydrateDone(selection);
       if (token !== state.renderToken) return;
       state.selection = selection;
       renderShell(product, vertical, selection);
@@ -535,7 +608,12 @@
     if (completeButton) {
       completeButton.addEventListener('click', () => {
         const undo = completeButton.getAttribute('data-complete') === 'undo';
-        setDone(selection.date, selection.key, index, card.id, !undo);
+        setDone(selection.date, selection.key, index, card.id, !undo, {
+          language: product.language,
+          course: product.track,
+          level: product.level,
+          title: card.title
+        });
         closeModal();
         render();
       });
@@ -590,6 +668,7 @@
       return true;
     });
     state.profile = profile || null;
+    state.hydratedSelections = new Set();
     state.activeProductId = preferredProductId(state.products);
     render();
   }

@@ -19,7 +19,8 @@ const REQUIRED_TABLES = [
   'student_lesson_content',
   'enrollments',
   'teacher_course_scopes',
-  'teacher_student_enrollments'
+  'teacher_student_enrollments',
+  'daily_challenge_completions'
 ];
 
 const REQUIRED_FUNCTIONS = [
