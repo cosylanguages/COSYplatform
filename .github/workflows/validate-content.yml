@@ -16,6 +16,9 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Check out COSYpractice daily fixtures
+        run: git clone --depth 1 https://github.com/cosylanguages/COSYpractice.git ../COSYpractice
+
       - name: Check external references
         run: node scripts/check-external-refs.js
 
