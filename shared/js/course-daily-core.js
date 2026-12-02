@@ -71,6 +71,30 @@
     professional: [
       { skill: 'speaking', label: 'Workplace speaking', icon: '🗣️' },
       { skill: 'writing', label: 'Workplace writing', icon: '✍️' }
+    ],
+    cinema: [
+      { skill: 'speaking', label: 'Scene talk', icon: '🎬' },
+      { skill: 'writing', label: 'Film review', icon: '✍️' }
+    ],
+    discussion: [
+      { skill: 'speaking', label: 'Open the debate', icon: '💬' },
+      { skill: 'speaking', label: 'Respond and rebut', icon: '🗣️' }
+    ],
+    pronunciation: [
+      { skill: 'speaking', label: 'Sound drill', icon: '🔊' },
+      { skill: 'speaking', label: 'Shadowing', icon: '🎧' }
+    ],
+    grammar: [
+      { skill: 'writing', label: 'Grammar in context', icon: '✍️' },
+      { skill: 'speaking', label: 'Use it aloud', icon: '🗣️' }
+    ],
+    vocabulary: [
+      { skill: 'speaking', label: 'Use the new words', icon: '💬' },
+      { skill: 'writing', label: 'Write with them', icon: '✍️' }
+    ],
+    'phrasal-verbs': [
+      { skill: 'speaking', label: 'Phrasal verb drill', icon: '💬' },
+      { skill: 'writing', label: 'Put them in a scene', icon: '✍️' }
     ]
   };
 

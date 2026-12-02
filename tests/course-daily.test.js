@@ -60,6 +60,23 @@ test('spoken course gets two distinct speaking challenges', () => {
   assert.deepEqual(result.challenges.map((card) => card.focus), ['fluency', 'interaction']);
 });
 
+test('remaining course types get course-appropriate challenge pairs', () => {
+  const expected = {
+    cinema: ['speaking', 'writing'],
+    discussion: ['speaking', 'speaking'],
+    pronunciation: ['speaking', 'speaking'],
+    grammar: ['writing', 'speaking'],
+    vocabulary: ['speaking', 'writing'],
+    'phrasal-verbs': ['speaking', 'writing']
+  };
+  for (const [course, skills] of Object.entries(expected)) {
+    const result = select({ course, level: 'b1' });
+    assert.equal(result.challenges.length, 2, `${course} should get two challenges`);
+    assert.deepEqual(result.challenges.map((card) => card.skill), skills, course);
+    assert.equal(new Set(result.challenges.map((card) => card.id)).size, 2, `${course} should not repeat a card`);
+  }
+});
+
 test('travelling course gets a role-play and an issue-resolution challenge', () => {
   const result = select({ course: 'travelling', level: 'a2' });
   assert.equal(result.challenges.length, 2);
