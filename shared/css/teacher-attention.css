@@ -1,0 +1,81 @@
+/* Teacher "Needs you" queue — shared by teacher.html and the visual preview. */
+.teacher-attention {
+  margin-bottom: 24px;
+}
+
+.teacher-attention__list {
+  display: grid;
+  gap: 10px;
+}
+
+.teacher-attention__item {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 14px;
+  border: 1px solid var(--teacher-border);
+  border-radius: 14px;
+  background: var(--teacher-light);
+  color: var(--cosy-color-ink);
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.teacher-attention__item:hover {
+  border-color: var(--teacher-primary);
+  transform: translateY(-1px);
+}
+
+.teacher-attention__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--cosy-paper-card);
+  font-size: 1rem;
+}
+
+.teacher-attention__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.teacher-attention__body strong {
+  font-size: 0.92rem;
+  line-height: 1.3;
+}
+
+.teacher-attention__body small {
+  font-size: 0.8rem;
+  color: var(--cosy-color-ink-muted);
+  line-height: 1.35;
+}
+
+.teacher-attention__action {
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--teacher-primary);
+  white-space: nowrap;
+}
+
+.teacher-attention__clear {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--cosy-color-ink-muted);
+}
+
+@media (max-width: 640px) {
+  .teacher-attention__item {
+    grid-template-columns: 34px minmax(0, 1fr);
+  }
+  .teacher-attention__action {
+    grid-column: 2;
+    justify-self: start;
+  }
+}

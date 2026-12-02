@@ -1671,3 +1671,137 @@ cannot drift again. Applying
 - The `recycled` prose field is populated on 100 % of lessons in all five languages but templated
   (51 distinct strings across 65 FR B1 lessons), and no id points at the earlier page. Recycling
   must be wired through `recycledIds`, not through that prose.
+
+## Student continue band
+`student.html` carries a `#student-continue` band that offers one honest next action: the last lesson
+with answered work, its accuracy and last activity, then the next available lesson. It reads
+`lesson_progress` through `CosyAuth.client`, skips rows from revoked enrollments, falls back to the
+first available lesson of an active enrollment, and falls back to a course-level "continue learning"
+card when there is no enrollment or the progress query has not resolved. It does not claim a slide
+position or completion; the database stores neither.
+
+The module is `shared/js/student-continue.js`, the styles are `shared/css/student-continue.css`, and
+the ten `student.continue.*` keys live in all five `shared/i18n/<lang>.json` files. `student.html`
+mounts it only with `?studentContinue=1`; the default stays off until the French, Italian, Russian
+and Greek copy has a native read and the band has been checked on a signed-in page.
+`fetchStudentRoadmap(courseId)` is the extracted roadmap loader used by both the roadmap view and the
+band. Visual preview: `prototypes/student-continue-preview.html` (real module and stylesheet, sample
+data, desktop and 360 px). `tests/student-continue.test.js` covers resume/start/course states,
+revoked-enrollment skipping, unknown lessons, zero answers, HTML escaping, the mount guard and the
+preview page. Plan: `docs/STUDENT_CONTINUE_HERO_PLAN.md`.
+
+## Teacher “Needs you” queue
+`teacher.html` now has a named queue above the dashboard grid, mounted from the data the page already
+loads: `window.myStudentsProgressData` (`lesson_progress` per lesson, aggregated per student),
+`window.allTeacherSubmissions` (`lesson_submissions`) and `window.studentProfilesMap`. It adds no query
+and no permission. Three rows: submissions to review (`status !== 'reviewed'`), students quiet for
+more than 14 days, and recent students below 60% accuracy with at least 10 answers. A quiet student is
+not also counted as low accuracy. Every row links to the existing `#student-roster-section` or
+`#my-students-section`. The all-clear state is a positive card, not an empty one.
+The module is `shared/js/teacher-attention.js`, the styles are `shared/css/teacher-attention.css`, and
+fifteen `teacher.attention.*` keys live in all five locales. It mounts only with `?teacherAttention=1`;
+the default stays off until the non-English copy has a native read and the queue has been checked with
+real names. `refreshTeacherDashboardMetrics()` is the single hook, so the queue re-renders when either
+data source arrives. Visual preview: `prototypes/teacher-attention-preview.html` (real module and
+stylesheet, mixed, all-clear and 360 px). `tests/teacher-attention.test.js` covers grouping, thresholds,
+quiet/low-accuracy separation, all-clear, mixed render, mount and the static flag guard. Plan:
+`docs/TEACHER_ATTENTION_QUEUE_PLAN.md`.
+
+## Founder “Needs a founder” queue
+`founder.html` now has a named queue under the stat cards, behind `?founderAttention=1`. It reads
+only data the portal already loads: pending `course_access_requests` from
+`window.founderCourseAccessState` and `moderation_reports` from `window.founderModerationReports`.
+Three rows: pending access requests (student + course), urgent open/triaged reports, and ordinary
+open/triaged reports. Resolved and dismissed reports are ignored. The moderation loader skips the
+queue refresh when its filter is `urgent`, because that result is partial; the `open` and `all`
+filters are complete for the queue. The queue adds no query and no permission. The module is
+`shared/js/founder-attention.js`, the styles are `shared/css/founder-attention.css`, and fifteen
+`founder.attention.*` keys live in all five locales. `refreshFounderAttention()` is called at the end
+of `loadCourseAccess()` and `loadModerationReports()`, so the queue re-renders when either source
+arrives. Visual preview: `prototypes/founder-attention-preview.html` (real module and stylesheet,
+mixed, all-clear and 360 px). `tests/founder-attention.test.js` covers filtering, urgent/ordinary
+separation, all-clear, mixed render, mount, preview and the static flag guard. Plan:
+`docs/FOUNDER_ATTENTION_QUEUE_PLAN.md`. The live floor, quiet students and teacher response time are
+deliberately out of scope: each needs a new data source.
+
+## Classroom lesson path
+`classroom.html` now carries a slim lesson path behind `?classroomJourney=1`. It reads only
+`dynamicSlides` (or the three static sample slides) and shows the lesson title, one segment per slide
+with done/current/future states, the position and stage, and the next stage. It adds no query and no
+realtime message. `currentLessonTitle` is set by `parseXmlLessonToSlides` and
+`parseJsonLessonToSlides`; `updateClassroomJourney()` is called from `goToSlide`,
+`renderDynamicSlideContainers`, `setStageView` and the `DOMContentLoaded` block, and hides while the
+whiteboard is the centre stage. The rail is read-only for students. For a teacher, host or founder,
+`canJumpClassroomStage()` renders the segments as buttons and `onSelect` calls `goToSlide(target, true)`,
+so the existing slide broadcast moves every student with the teacher. A student in the main room gets
+one `✋ Need help?` button (`classroom.needHelp`) that calls the existing `callTeacherHelp()`, so no new
+request packet or permission is added; the button is hidden for teachers and inside a breakout, where
+the banner already has its own Call Teacher. The teacher side records the room in `pendingHelpRequests`
+and renders an amber `✋ Help: <room>` badge; clicking it clears the rooms, sends `help-ack`, and the
+student who asked sees `classroom.teacherComing`. On the whiteboard the lesson path is hidden, so the
+same label is painted into `#classroom-help-alert`, a fixed amber pill at the bottom centre; both surfaces
+call `acknowledgeHelpRequests()`, so the acknowledgement path is identical. A slide's optional `duration`
+becomes a teacher-only stage timer beside the position: `getJourneySlides()` keeps the field, the module
+renders `⏱ 1:00` with a play/pause button, and `syncStageTimer`/`toggleStageTimer` reset it on a slide
+change or a new lesson, keep it running across a help re-render, and pause it on the whiteboard. Students
+never see the timer and it is not broadcast. At the last slide the same audience gets a `✓ Wrap up`
+button; `recordStageVisit()` turns the slide changes into a local timeline and `renderRecap()` draws the
+total, the stages visited, the longest stage and a time bar per visit. The panel is `#classroom-recap`,
+closes on Escape, backdrop or Back to lesson. The panel also has a short **Send to students** form:
+`sendClassroomRecapNote()` builds a live `recap-note` packet with the optional teacher note and the stage
+names (not the per-stage timings), `sendRecapNote()` delivers it once to each open connection, and
+`showStudentRecapNote()` renders it into the dismissible `#classroom-recap-note` card with
+`renderRecapNote()`. The student then sends a `recap-ack` with the note id and display name; the host
+accepts that type from a participant, records the name once against the current note id and shows
+`Seen by 2: Mina, Marco` in the send form via `updateRecapAckStatus()`. The host rejects `recap-note`
+from a participant because it is absent from `allowedTypesOnHost`; the note and its acks are not
+stored. The module is
+`shared/js/classroom-journey.js`, the styles are `shared/css/classroom-journey.css`, and
+`tests/classroom-journey.test.js` covers stage labels, the first/mid/last states, clamping, escaping,
+the empty state, read-only vs interactive rendering, the callback, the opt-in help button, the opt-in
+teacher alert, the whiteboard pill, the stage timer, the wrap-up summary and callback, the student recap
+note renderer, the recap acknowledgement, the flag guard and the preview. Visual preview:
+`prototypes/classroom-journey-preview.html`
+(first, mid, last, 360 px, live teacher controls, live student help, live teacher alert, whiteboard alert, stage timer, teacher wrap-up and student recap note). Media and lesson-length direction: `docs/CLASSROOM_MEDIA_AND_DURATION_PLAN.md`; the pure profile
+resolver is `shared/js/classroom-session-profile.js` (`resolve({ type, durationMinutes, grouping, groupSize })`)
+with `tests/classroom-session-profile.test.js`; it also plans breakout rooms (`breakouts.rooms`,
+`maxPerRoom`, `timerMinutes`, `maxRooms: 5`, `moveBetweenRooms`, `reassignOnLeave`) and adds the
+`breakouts` tool for groups of four or more. The live room is capped at 10 people and 5 breakout rooms;
+Jitsi is embedded in the classroom page so the lesson, board and chat stay in the same tab.
+`shared/js/classroom-media-check.js` + `shared/css/classroom-media-check.css` are the before-class
+check: local preview, mic meter, device selects, speaker test and join camera-on / camera-off /
+audio-only. It is wired only behind `classroom.html?mediaCheck=1`; the wrapper calls
+`startVideoCallNow()` and maps the choice to `startWithVideoMuted` / `startAudioOnly`. Standalone
+preview: `prototypes/media-check-preview.html`; tests: `tests/classroom-media-check.test.js`.
+`shared/js/classroom-session-clock.js` is the session clock and break plan: the profile decides the
+break, the host card starts/pauses/takes the break/adds five minutes, and a `session-clock` packet
+keeps students on the same countdown. It is wired only behind `classroom.html?sessionClock=1`;
+preview `prototypes/session-clock-preview.html`, tests `tests/classroom-session-clock.test.js`.
+Plan: `docs/CLASSROOM_JOURNEY_PLAN.md`. A student still cannot move the class.
+`shared/js/classroom-breakout-panel.js` is the teacher-only breakout panel, wired only behind
+`classroom.html?breakoutPanel=1` and created after the Jitsi iframe. With the flag on, the Jitsi
+options hide the native add-room, auto-assign and join-room buttons. It caps at five rooms and ten
+people, calls `addBreakoutRoom` / `autoAssignToBreakoutRooms` / `sendParticipantToRoom` /
+`joinBreakoutRoom` / `closeBreakoutRoom` / `removeBreakoutRoom`, and follows
+`breakoutRoomsUpdated`, `participantLeft` and `participantJoined`. A learner who drops keeps a held
+seat; rejoin lands in the main room and the seat offers **Return to room**. The panel skips a render
+when the model has not changed and cancels an in-flight refresh after a host action, so the periodic
+refresh cannot detach a button under the pointer or overwrite a move. The panel also owns the breakout
+countdown (5/10/15/20 minutes, start, pause, resume, +1, stop) and **Bring everyone back** closes every
+room and stops it. Snapshots travel over the existing PeerJS data channel as `breakout-timer`, which is
+why a learner inside a Jitsi breakout room still receives them; `shared/js/classroom-breakout-timer.js`
+is the student card and keeps its own deadline between packets, with five-minute and one-minute
+warnings. **Visit** marks the room **You are here**; **Back to main room** calls `joinBreakoutRoom`
+with no argument, so the teacher can be in the main room without closing the room they left. Closing
+or removing the room the teacher is in returns to the main room first. Preview:
+`prototypes/breakout-panel-preview.html`; tests: `tests/classroom-breakout-panel.test.js` and
+`tests/classroom-breakout-timer.test.js`.
+`classroom.html?liveSync=1` makes the teacher authoritative for the lesson page: `navigateSlide`
+and `goToSlide` broadcast only when `canControlSlides()` is true, and the student's Previous/Next
+buttons are disabled. A student still receives the existing `slide` packet and follows the teacher,
+and sees a **Following teacher** badge. Student exercise checks send `answer-result` with the
+learner, value, slide and correctness; the host accepts it and `shared/js/classroom-live-answers.js`
+renders the teacher's live feed (latest result per learner/exercise, correct/wrong badges, clear and
+collapse). `shared/css/classroom-live-answers.css` also carries the badge. Preview:
+`prototypes/live-sync-preview.html`; tests: `tests/classroom-live-answers.test.js` and
+`tests/classroom-live-sync.test.js`.

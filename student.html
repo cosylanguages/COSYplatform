@@ -10,6 +10,7 @@
   <title>Student Workspace · COSYlanguages</title>
   <link rel="stylesheet" href="shared/css/tokens.css?v=20261125-2">
   <link rel="stylesheet" href="shared/styles/style.css?v=20261125-2">
+  <link rel="stylesheet" href="shared/css/student-continue.css?v=20261202-1">
   <style>
     /* Student Workspace Specific Styles */
     :root {
@@ -502,6 +503,7 @@
   <script src="shared/js/auth-guard.js"></script>
   <script src="shared/js/course-daily-core.js?v=20261202-4"></script>
   <script src="shared/js/student-daily.js?v=20261202-4" defer></script>
+  <script src="shared/js/student-continue.js?v=20261202-1" defer></script>
   <script src="shared/js/progress.js"></script>
   <script src="shared/js/audio-upload.js"></script>
   <script src="shared/js/auth-sso.js"></script>
@@ -560,6 +562,10 @@
     const levelParam = urlParams.get('level');
     const lessonParam = urlParams.get('lesson');
     const enrollmentParam = urlParams.get('enrollment');
+    // The resume band ships behind a query flag until it has been reviewed on the
+    // real student page. Flip this default once the review is complete;
+    // `?studentContinue=0` then stays as the explicit off switch.
+    const STUDENT_CONTINUE_ENABLED = urlParams.get('studentContinue') === '1';
 
     function getActiveEnrollmentId() {
       return window.CosyAuth ? (window.CosyAuth.activeEnrollmentId || enrollmentParam || null) : (enrollmentParam || null);
@@ -791,6 +797,8 @@
           <div class="catalog-header">
             <h1 style="font-size: 1.6rem; color: var(--cosy-color-ink, #0f172a); margin-bottom: 8px;">Your Student Workspace 📚</h1>
           </div>
+
+          <section id="student-continue" aria-labelledby="student-continue-title"></section>
 
           <section id="student-today" aria-labelledby="student-today-title"></section>
 
@@ -1263,6 +1271,19 @@
       if (window.CosyStudentDaily) {
         window.CosyStudentDaily.mount(document.getElementById('student-today'), studentProducts, profile);
       }
+      if (STUDENT_CONTINUE_ENABLED && window.CosyStudentContinue) {
+        window.CosyStudentContinue.mount({
+          container: document.getElementById('student-continue'),
+          client: window.CosyAuth ? window.CosyAuth.client : null,
+          profile,
+          manifest: fullManifest,
+          enrollments: (window.CosyAuth && window.CosyAuth.activeEnrollments) || [],
+          loadRoadmap: fetchStudentRoadmap,
+          getLessonState: window.CosyLessons ? window.CosyLessons.getLessonState : null,
+          isCourseAccessible: window.CosyAuth ? window.CosyAuth.isCourseAccessible : null,
+          fallbackCourse: nextCourse
+        });
+      }
       document.querySelectorAll('[data-today-product]')?.forEach(button => {
         button.addEventListener('click', () => {
           const productKey = button.getAttribute('data-today-product');
@@ -1274,54 +1295,60 @@
       });
     }
 
+    async function fetchStudentRoadmap(courseId) {
+      const candidates = [
+        `roadmaps/${courseId}.json`,
+        `roadmaps/${courseId.replace('curriculum-', '')}.json`
+      ];
+
+      let roadmapRes = null;
+      for (const cand of candidates) {
+        try {
+          const res = await fetch(cand);
+          if (res.ok) {
+            roadmapRes = res;
+            break;
+          }
+        } catch (e) {}
+      }
+
+      if (!roadmapRes || !roadmapRes.ok) throw new Error(`Roadmap for ${courseId} not found`);
+      const roadmap = await roadmapRes.json();
+      // Merge published Studio lessons into the existing roadmap without requiring
+      // the static roadmap JSON to be rebuilt or manually edited.
+      const roadmapClient = window.CosyAuth ? window.CosyAuth.client : null;
+      if (roadmapClient && Array.isArray(roadmap.sequence)) {
+        try {
+          const { data: studioLessons, error: studioError } = await roadmapClient.rpc('list_published_studio_lessons', { p_course_id: courseId });
+          if (!studioError && Array.isArray(studioLessons)) {
+            const existingPaths = new Set(roadmap.sequence.map(item => item.lessonFile).filter(Boolean));
+            studioLessons.forEach(row => {
+              if (!existingPaths.has(row.lesson_id)) {
+                roadmap.sequence.push({
+                  lessonNumber: row.lesson_number,
+                  title: row.title,
+                  unit: row.unit || 'COSY Lesson Studio',
+                  lessonFile: row.lesson_id,
+                  status: 'published'
+                });
+              }
+            });
+            roadmap.sequence.sort((a, b) => Number(a.lessonNumber || 0) - Number(b.lessonNumber || 0));
+          }
+        } catch (studioLoadError) {
+          console.warn('[StudentRoadmap] Could not load Studio lessons:', studioLoadError);
+        }
+      }
+
+      return roadmap;
+    }
+
     async function renderCourseRoadmap(courseId, level, profile, authData) {
       const appRoot = document.getElementById('app-root');
       appRoot.innerHTML = `<div class="catalog-container"><p style="color: var(--cosy-color-ink-muted, #64748b);">${window.CosyI18n ? window.CosyI18n.t('progress.loading') : 'Loading progress...'}</p></div>`;
 
       try {
-        const candidates = [
-          `roadmaps/${courseId}.json`,
-          `roadmaps/${courseId.replace('curriculum-', '')}.json`
-        ];
-
-        let roadmapRes = null;
-        for (const cand of candidates) {
-          try {
-            const res = await fetch(cand);
-            if (res.ok) {
-              roadmapRes = res;
-              break;
-            }
-          } catch (e) {}
-        }
-
-        if (!roadmapRes || !roadmapRes.ok) throw new Error(`Roadmap for ${courseId} not found`);
-        const roadmap = await roadmapRes.json();
-        // Merge published Studio lessons into the existing roadmap without requiring
-        // the static roadmap JSON to be rebuilt or manually edited.
-        const roadmapClient = window.CosyAuth ? window.CosyAuth.client : null;
-        if (roadmapClient && Array.isArray(roadmap.sequence)) {
-          try {
-            const { data: studioLessons, error: studioError } = await roadmapClient.rpc('list_published_studio_lessons', { p_course_id: courseId });
-            if (!studioError && Array.isArray(studioLessons)) {
-              const existingPaths = new Set(roadmap.sequence.map(item => item.lessonFile).filter(Boolean));
-              studioLessons.forEach(row => {
-                if (!existingPaths.has(row.lesson_id)) {
-                  roadmap.sequence.push({
-                    lessonNumber: row.lesson_number,
-                    title: row.title,
-                    unit: row.unit || 'COSY Lesson Studio',
-                    lessonFile: row.lesson_id,
-                    status: 'published'
-                  });
-                }
-              });
-              roadmap.sequence.sort((a, b) => Number(a.lessonNumber || 0) - Number(b.lessonNumber || 0));
-            }
-          } catch (studioLoadError) {
-            console.warn('[StudentRoadmap] Could not load Studio lessons:', studioLoadError);
-          }
-        }
+        const roadmap = await fetchStudentRoadmap(courseId);
 
         let progressMap = {};
         let progressError = null;

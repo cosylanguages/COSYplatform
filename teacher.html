@@ -10,6 +10,7 @@
   <title>Teacher Workspace · COSYlanguages</title>
   <link rel="stylesheet" href="shared/css/tokens.css?v=20261125-2">
   <link rel="stylesheet" href="shared/styles/style.css?v=20261125-2">
+  <link rel="stylesheet" href="shared/css/teacher-attention.css?v=20261202-1">
   <style>
     /* Teacher Page Specific Styles */
     :root {
@@ -1398,6 +1399,7 @@
   <script src="shared/js/studio-games.js"></script>
   <script src="shared/js/ui-toast.js"></script>
   <script src="shared/js/i18n.js"></script>
+  <script src="shared/js/teacher-attention.js?v=20261202-2"></script>
   <script src="shared/js/lang-switcher.js"></script>
   <script src="shared/js/mode-switcher.js"></script>
   <script src="shared/js/authoring.js"></script>
@@ -1444,6 +1446,9 @@
     const lessonParam = urlParams.get('lesson');
     const langParam = urlParams.get('lang');
     const viewParam = urlParams.get('view');
+    // The named "Needs you" queue ships behind a query flag until the teacher
+    // dashboard has been reviewed with real names. Flip the default afterwards.
+    const TEACHER_ATTENTION_ENABLED = urlParams.get('teacherAttention') === '1';
 
     async function initTeacherApp() {
       if (window.CosyI18n && window.CosyI18n.ready) {
@@ -1649,6 +1654,17 @@
         pill.textContent = needsAttention ? 'Needs attention' : 'On track';
         pill.classList.toggle('teacher-status-pill--green', !needsAttention);
         pill.classList.toggle('teacher-status-pill--amber', needsAttention);
+      }
+
+      if (TEACHER_ATTENTION_ENABLED && window.CosyTeacherAttention) {
+        window.CosyTeacherAttention.mount({
+          container: document.getElementById('teacher-attention'),
+          progressRows: window.myStudentsProgressData,
+          submissions: window.allTeacherSubmissions,
+          profilesMap: window.studentProfilesMap,
+          studentLabel: studentLabelFor,
+          now: Date.now()
+        });
       }
     }
 
@@ -1922,6 +1938,8 @@
                 <a class="teacher-chip teacher-chip--ghost" href="profile.html?mode=teacher">👤 My profile</a>
               </div>
             </div>
+
+            <div id="teacher-attention" hidden></div>
 
             <div class="teacher-dashboard-grid">
               <div class="teacher-column teacher-column--main">

@@ -1,0 +1,96 @@
+.cosy-breakout-timer {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 86;
+  width: 236px;
+  padding: 12px 14px;
+  border: 1px solid #dbe3ec;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 14px 38px rgba(15, 23, 42, 0.18);
+  color: #0f172a;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.cosy-breakout-timer[hidden] {
+  display: none;
+}
+
+.cosy-breakout-timer--inline {
+  position: static;
+  width: 100%;
+  max-width: 260px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.cosy-breakout-timer__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cosy-breakout-timer__head span {
+  color: #475569;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cosy-breakout-timer__head strong {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.cosy-breakout-timer__bar {
+  height: 5px;
+  margin: 9px 0 5px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+
+.cosy-breakout-timer__bar span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: #047857;
+  transition: width 0.4s linear;
+}
+
+.cosy-breakout-timer__warning {
+  min-height: 1em;
+  margin: 0;
+  color: #b45309;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.cosy-breakout-timer[data-timer-phase="paused"] .cosy-breakout-timer__bar span {
+  background: #d97706;
+}
+
+.cosy-breakout-timer[data-timer-phase="ended"] {
+  border-color: #fecaca;
+  background: #fef2f2;
+}
+
+.cosy-breakout-timer[data-timer-phase="ended"] .cosy-breakout-timer__bar span {
+  background: #dc2626;
+}
+
+.cosy-breakout-timer[data-timer-phase="ended"] .cosy-breakout-timer__head strong {
+  color: #b91c1c;
+}
+
+@media (max-width: 640px) {
+  .cosy-breakout-timer {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    width: auto;
+  }
+}

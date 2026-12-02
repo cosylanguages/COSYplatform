@@ -33,8 +33,20 @@
   <script src="shared/js/studio-games.js"></script>
   <script src="shared/js/whiteboard-core.js"></script>
   <script src="shared/js/whiteboard-view.js"></script>
+  <script src="shared/js/classroom-journey.js?v=20261202-13"></script>
+  <script src="shared/js/classroom-media-check.js?v=20261202-1"></script>
+  <script src="shared/js/classroom-session-clock.js?v=20261202-1"></script>
+  <script src="shared/js/classroom-breakout-panel.js?v=20261202-2"></script>
+  <script src="shared/js/classroom-breakout-timer.js?v=20261202-2"></script>
+  <script src="shared/js/classroom-live-answers.js?v=20261202-1"></script>
   <!-- Design Tokens -->
   <link rel="stylesheet" href="shared/css/tokens.css?v=20261125-2">
+  <link rel="stylesheet" href="shared/css/classroom-journey.css?v=20261202-13">
+  <link rel="stylesheet" href="shared/css/classroom-media-check.css?v=20261202-1">
+  <link rel="stylesheet" href="shared/css/classroom-session-clock.css?v=20261202-1">
+  <link rel="stylesheet" href="shared/css/classroom-breakout-panel.css?v=20261202-2">
+  <link rel="stylesheet" href="shared/css/classroom-breakout-timer.css?v=20261202-2">
+  <link rel="stylesheet" href="shared/css/classroom-live-answers.css?v=20261202-1">
 
   <script>
     window.tailwind = window.tailwind || {}; tailwind.config = {
@@ -320,6 +332,35 @@
       </button>
     </div>
   </header>
+
+  <div id="classroom-journey" hidden></div>
+  <button id="classroom-help-alert" type="button" class="classroom-help-alert" onclick="acknowledgeHelpRequests()" hidden></button>
+  <div id="classroom-recap" class="classroom-recap" hidden onclick="if (event.target === this) closeClassroomRecap()">
+    <div class="classroom-recap__card" role="dialog" aria-modal="true" aria-labelledby="classroom-recap-title">
+      <div class="classroom-recap__head">
+        <div>
+          <p class="classroom-recap__kicker" data-i18n="classroom.recapKicker">Lesson wrap-up</p>
+          <h2 id="classroom-recap-title" class="classroom-recap__title">Live lesson</h2>
+          <p class="classroom-recap__hint" data-i18n="classroom.recapHint">Where the time went. Send a short note when you are ready.</p>
+        </div>
+        <button type="button" class="classroom-recap__close" onclick="closeClassroomRecap()" aria-label="Close" data-i18n-aria="classroom.recapClose">✕</button>
+      </div>
+      <div id="classroom-recap-body" class="classroom-recap__body"></div>
+      <div class="classroom-recap__send">
+        <label class="classroom-recap__send-label" for="classroom-recap-note" data-i18n="classroom.recapSendLabel">Add a note for students (optional)</label>
+        <textarea id="classroom-recap-note" class="classroom-recap__send-input" maxlength="280" rows="2" placeholder="Homework, a correction, a next step..." data-i18n-placeholder="classroom.recapSendPlaceholder"></textarea>
+        <div class="classroom-recap__send-row">
+          <button type="button" class="classroom-recap__send-button" onclick="sendClassroomRecapNote()" data-i18n="classroom.recapSend">Send to students</button>
+          <span id="classroom-recap-send-status" class="classroom-recap__send-status" role="status"></span>
+        </div>
+        <p id="classroom-recap-acks" class="classroom-recap__acks" role="status"></p>
+      </div>
+      <div class="classroom-recap__foot">
+        <button type="button" class="classroom-recap__back" onclick="closeClassroomRecap()" data-i18n="classroom.recapBack">Back to lesson</button>
+      </div>
+    </div>
+  </div>
+  <div id="classroom-recap-note" class="classroom-recap-note" hidden></div>
 
   <!-- Main Workspace Container -->
   <main id="workspace-container" class="flex-1 flex flex-col md:flex-row overflow-hidden relative bg-gray-100">
@@ -796,6 +837,221 @@
   </div>
 
 <script>
+    const CLASSROOM_JOURNEY_ENABLED = new URLSearchParams(window.location.search).get('classroomJourney') === '1';
+    const MEDIA_CHECK_ENABLED = new URLSearchParams(window.location.search).get('mediaCheck') === '1';
+    const SESSION_CLOCK_ENABLED = new URLSearchParams(window.location.search).get('sessionClock') === '1';
+    const BREAKOUT_PANEL_ENABLED = new URLSearchParams(window.location.search).get('breakoutPanel') === '1';
+    const LIVE_SYNC_ENABLED = new URLSearchParams(window.location.search).get('liveSync') === '1';
+    let mediaCheckDone = false;
+    let mediaCheckChoice = null;
+
+    function mediaCheckLabels() {
+      const tr = (key, fallback) => {
+        const value = window.CosyI18n && typeof window.CosyI18n.t === 'function' ? window.CosyI18n.t(key) : '';
+        return value && value !== key ? value : fallback;
+      };
+      return {
+        title: tr('classroom.mediaCheckTitle', 'Check your camera and microphone'),
+        subtitle: tr('classroom.mediaCheckSubtitle', 'This preview stays on your device. Nothing is recorded.'),
+        camera: tr('classroom.mediaCheckCamera', 'Camera'),
+        microphone: tr('classroom.mediaCheckMicrophone', 'Microphone'),
+        speaker: tr('classroom.mediaCheckSpeaker', 'Speaker'),
+        micLevel: tr('classroom.mediaCheckMicLevel', 'Microphone level'),
+        testSpeaker: tr('classroom.mediaCheckTestSpeaker', 'Play test sound'),
+        join: tr('classroom.mediaCheckJoin', 'Join with camera on'),
+        joinCameraOff: tr('classroom.mediaCheckJoinCameraOff', 'Join camera off'),
+        joinAudioOnly: tr('classroom.mediaCheckJoinAudioOnly', 'Join audio only'),
+        cancel: tr('classroom.mediaCheckCancel', 'Cancel'),
+        permissionDenied: tr('classroom.mediaCheckPermission', 'Camera or microphone permission was denied. You can still join and grant access in the call.'),
+        noDevices: tr('classroom.mediaCheckNoDevices', 'No camera or microphone was found. You can still join and check your devices in the call.'),
+        ready: tr('classroom.mediaCheckReady', 'Ready when you are.')
+      };
+    }
+
+    function sessionClockLabels() {
+      const tr = (key, fallback) => {
+        const value = window.CosyI18n && typeof window.CosyI18n.t === 'function' ? window.CosyI18n.t(key) : '';
+        return value && value !== key ? value : fallback;
+      };
+      return {
+        title: tr('classroom.sessionClockTitle', 'Session clock'),
+        ready: tr('classroom.sessionClockReady', 'Ready'),
+        running: tr('classroom.sessionClockRunning', 'In progress'),
+        paused: tr('classroom.sessionClockPaused', 'Paused'),
+        break: tr('classroom.sessionClockBreak', 'Break'),
+        ended: tr('classroom.sessionClockEnded', 'Time is up'),
+        start: tr('classroom.sessionClockStart', 'Start'),
+        pause: tr('classroom.sessionClockPause', 'Pause'),
+        resume: tr('classroom.sessionClockResume', 'Resume'),
+        takeBreak: tr('classroom.sessionClockTakeBreak', 'Take break'),
+        endBreak: tr('classroom.sessionClockEndBreak', 'Back to lesson'),
+        addFive: tr('classroom.sessionClockAddFive', '+5 min'),
+        nextBreak: tr('classroom.sessionClockNextBreak', 'Next break after {minutes} min'),
+        noBreak: tr('classroom.sessionClockNoBreak', 'No break planned'),
+        warningTen: tr('classroom.sessionClockWarningTen', '10 minutes left'),
+        warningFive: tr('classroom.sessionClockWarningFive', '5 minutes left'),
+        warningOne: tr('classroom.sessionClockWarningOne', '1 minute left'),
+        breakWarningOne: tr('classroom.sessionClockBreakWarningOne', 'Break ends in 1 minute'),
+        breakWarningHalf: tr('classroom.sessionClockBreakWarningHalf', 'Break is half over')
+      };
+    }
+
+    function breakoutPanelLabels() {
+      const tr = (key, fallback) => {
+        const value = window.CosyI18n && typeof window.CosyI18n.t === 'function' ? window.CosyI18n.t(key) : '';
+        return value && value !== key ? value : fallback;
+      };
+      return {
+        title: tr('classroom.breakoutPanelTitle', 'Breakout rooms'),
+        addRoom: tr('classroom.breakoutPanelAddRoom', 'Add room'),
+        autoAssign: tr('classroom.breakoutPanelAutoAssign', 'Auto-assign'),
+        closeAll: tr('classroom.breakoutPanelCloseAll', 'Close all'),
+        bringBack: tr('classroom.breakoutPanelBringBack', 'Bring everyone back'),
+        mainRoom: tr('classroom.breakoutPanelMainRoom', 'Back to main room'),
+        youAreHere: tr('classroom.breakoutPanelYouAreHere', 'You are here'),
+        timerTitle: tr('classroom.breakoutPanelTimerTitle', 'Breakout timer'),
+        timerStart: tr('classroom.breakoutPanelTimerStart', 'Start timer'),
+        timerPause: tr('classroom.breakoutPanelTimerPause', 'Pause'),
+        timerResume: tr('classroom.breakoutPanelTimerResume', 'Resume'),
+        timerAdd: tr('classroom.breakoutPanelTimerAdd', '+1 min'),
+        timerStop: tr('classroom.breakoutPanelTimerStop', 'Stop'),
+        timerDuration: tr('classroom.breakoutPanelTimerDuration', 'Length'),
+        timerRunning: tr('classroom.breakoutPanelTimerRunning', 'Running'),
+        timerPaused: tr('classroom.breakoutPanelTimerPaused', 'Paused'),
+        timerEnded: tr('classroom.breakoutPanelTimerEnded', 'Time is up'),
+        timerWarningOne: tr('classroom.breakoutPanelTimerWarningOne', '1 minute left'),
+        timerWarningFive: tr('classroom.breakoutPanelTimerWarningFive', '5 minutes left'),
+        visit: tr('classroom.breakoutPanelVisit', 'Visit'),
+        close: tr('classroom.breakoutPanelClose', 'Close'),
+        remove: tr('classroom.breakoutPanelRemove', 'Remove'),
+        move: tr('classroom.breakoutPanelMove', 'Move'),
+        reassign: tr('classroom.breakoutPanelReassign', 'Assign when back'),
+        release: tr('classroom.breakoutPanelRelease', 'Release seat'),
+        returnToRoom: tr('classroom.breakoutPanelReturnToRoom', 'Return to room'),
+        backInMain: tr('classroom.breakoutPanelBackInMain', 'back in main room'),
+        noRooms: tr('classroom.breakoutPanelNoRooms', 'No breakout rooms yet.'),
+        noParticipants: tr('classroom.breakoutPanelNoParticipants', 'No participants in the main room.'),
+        noHeld: tr('classroom.breakoutPanelNoHeld', 'No held seats.'),
+        held: tr('classroom.breakoutPanelHeld', 'Held seats'),
+        main: tr('classroom.breakoutPanelMain', 'Main room'),
+        people: tr('classroom.breakoutPanelPeople', 'people'),
+        rooms: tr('classroom.breakoutPanelRooms', 'rooms'),
+        heldCount: tr('classroom.breakoutPanelHeldCount', 'held'),
+        emptyRoom: tr('classroom.breakoutPanelEmptyRoom', 'Empty')
+      };
+    }
+
+    function breakoutTimerLabels() {
+      const tr = (key, fallback) => {
+        const value = window.CosyI18n && typeof window.CosyI18n.t === 'function' ? window.CosyI18n.t(key) : '';
+        return value && value !== key ? value : fallback;
+      };
+      return {
+        title: tr('classroom.breakoutTimerTitle', 'Breakout time'),
+        paused: tr('classroom.breakoutTimerPaused', 'Paused'),
+        ended: tr('classroom.breakoutTimerEnded', 'Time is up'),
+        oneMinute: tr('classroom.breakoutTimerOneMinute', '1 minute left'),
+        fiveMinutes: tr('classroom.breakoutTimerFiveMinutes', '5 minutes left'),
+        aria: tr('classroom.breakoutTimerAria', 'Breakout countdown')
+      };
+    }
+
+    function showBreakoutTimer(payload) {
+      if (!window.CosyBreakoutTimer) return;
+      if (!window.cosyBreakoutTimer) {
+        window.cosyBreakoutTimer = window.CosyBreakoutTimer.create({ labels: breakoutTimerLabels() });
+      }
+      window.cosyBreakoutTimer.applyRemote(payload);
+    }
+
+    function liveAnswersLabels() {
+      const tr = (key, fallback) => {
+        const value = window.CosyI18n && typeof window.CosyI18n.t === 'function' ? window.CosyI18n.t(key) : '';
+        return value && value !== key ? value : fallback;
+      };
+      return {
+        title: tr('classroom.liveAnswersTitle', 'Live answers'),
+        empty: tr('classroom.liveAnswersEmpty', 'Student answers appear here as they work.'),
+        correct: tr('classroom.liveAnswersCorrect', 'Correct'),
+        wrong: tr('classroom.liveAnswersWrong', 'Try again'),
+        seen: tr('classroom.liveAnswersSeen', 'Answered'),
+        slide: tr('classroom.liveAnswersSlide', 'Slide {n}'),
+        clear: tr('classroom.liveAnswersClear', 'Clear'),
+        aria: tr('classroom.liveAnswersAria', 'Live student answers')
+      };
+    }
+
+    function initLiveAnswers() {
+      if (!LIVE_SYNC_ENABLED || !window.CosyLiveAnswers) return;
+      const role = String(currentRole || (userProfile && userProfile.role) || 'student').toLowerCase();
+      if (role !== 'teacher' && role !== 'founder') return;
+      if (window.cosyLiveAnswers) window.cosyLiveAnswers.destroy();
+      window.cosyLiveAnswers = window.CosyLiveAnswers.create({
+        collapsed: true,
+        labels: liveAnswersLabels()
+      });
+    }
+
+    function initLiveSyncBadge() {
+      if (!LIVE_SYNC_ENABLED) return;
+      const role = String(currentRole || (userProfile && userProfile.role) || 'student').toLowerCase();
+      if (role === 'teacher' || role === 'founder') return;
+      if (document.querySelector('.cosy-live-sync-badge')) return;
+      const label = (window.CosyI18n && typeof window.CosyI18n.t === 'function')
+        ? window.CosyI18n.t('classroom.liveSyncFollowing')
+        : '';
+      const badge = document.createElement('div');
+      badge.className = 'cosy-live-sync-badge';
+      badge.textContent = (label && label !== 'classroom.liveSyncFollowing') ? label : 'Following teacher';
+      document.body.appendChild(badge);
+    }
+
+    function initBreakoutPanel(api) {
+      if (!BREAKOUT_PANEL_ENABLED || !window.CosyBreakoutPanel || !api) return;
+      const role = String(currentRole || (userProfile && userProfile.role) || 'student').toLowerCase();
+      if (role !== 'teacher' && role !== 'founder') return;
+      if (window.cosyBreakoutPanel) window.cosyBreakoutPanel.destroy();
+      const adapter = {
+        executeCommand: (command, ...args) => api.executeCommand(command, ...args),
+        getRoomsInfo: () => (typeof api.getRoomsInfo === 'function' ? api.getRoomsInfo() : Promise.resolve([])),
+        listBreakoutRooms: () => (typeof api.listBreakoutRooms === 'function' ? api.listBreakoutRooms() : Promise.resolve({}))
+      };
+      window.cosyBreakoutPanel = window.CosyBreakoutPanel.create({
+        adapter,
+        collapsed: true,
+        labels: breakoutPanelLabels(),
+        onTimerBroadcast: (payload) => sendData(Object.assign({ type: 'breakout-timer' }, payload))
+      });
+      if (typeof api.addListener === 'function') {
+        api.addListener('breakoutRoomsUpdated', (rooms) => {
+          if (window.cosyBreakoutPanel) window.cosyBreakoutPanel.applyBreakoutRooms(rooms);
+        });
+        api.addListener('participantLeft', (participant) => {
+          if (window.cosyBreakoutPanel) window.cosyBreakoutPanel.handleParticipantLeft(participant);
+        });
+        api.addListener('participantJoined', (participant) => {
+          if (window.cosyBreakoutPanel) window.cosyBreakoutPanel.handleParticipantJoined(participant);
+        });
+      }
+    }
+
+    function initSessionClock(params) {
+      if (!SESSION_CLOCK_ENABLED || !window.CosySessionClock || window.cosySessionClock) return;
+      const role = (userProfile && userProfile.role) ? userProfile.role.toLowerCase() : 'student';
+      const canControl = role === 'teacher' || role === 'founder';
+      const type = params.get('sessionType') || (lessonMode === 'group' ? 'speaking-club' : 'general');
+      const durationMinutes = Number(params.get('durationMinutes')) || 60;
+      const groupSize = Number(params.get('groupSize')) || (lessonMode === 'group' ? 4 : 2);
+      window.cosySessionClock = window.CosySessionClock.create({
+        host: canControl,
+        type,
+        durationMinutes,
+        groupSize,
+        labels: sessionClockLabels(),
+        onBroadcast: (payload) => sendData(Object.assign({ type: 'session-clock' }, payload))
+      });
+    }
+
     // Capabilities Matrix & Role Permissions Helper
     const CAPS = {
       'lesson-mode': ['teacher'],
@@ -850,6 +1106,7 @@
     let currentVideoProvider = 'jitsi';
     let activeVideoLink = '';
     let currentLessonPath = 'default';
+    let currentLessonTitle = 'Live lesson';
 
     // Whiteboard: board rules in shared/js/whiteboard-core.js, drawing in whiteboard-view.js.
     // The host (teacher) keeps the board; students send ops to the host, which checks and shares them.
@@ -937,6 +1194,10 @@
       const urlKey = params.get('k');
       const urlProvider = params.get('provider') || params.get('vprovider');
 
+      initSessionClock(params);
+      initLiveAnswers();
+      initLiveSyncBadge();
+
       // Determine initial video provider: URL param > localStorage > default 'jitsi'
       const savedProvider = localStorage.getItem('cosy_video_provider');
       const initialProvider = urlProvider || savedProvider || 'jitsi';
@@ -957,6 +1218,8 @@
         document.getElementById('target-room-input').value = urlRoom + (urlKey ? `&k=${urlKey}` : '');
         joinRoomFromInput();
       }
+
+      updateClassroomJourney();
     });
 
     async function populateMediaDevices() {
@@ -1029,7 +1292,10 @@
     async function updatePeerJsMediaStream() {
       if (!navigator.mediaDevices) return;
 
-      const videoConstraints = selectedCamDeviceId ? { deviceId: { exact: selectedCamDeviceId } } : true;
+      const wantsVideo = !mediaCheckChoice || mediaCheckChoice.cameraOn !== false;
+      const videoConstraints = wantsVideo
+        ? (selectedCamDeviceId ? { deviceId: { exact: selectedCamDeviceId } } : true)
+        : false;
       const audioConstraints = selectedMicDeviceId ? { deviceId: { exact: selectedMicDeviceId } } : true;
 
       try {
@@ -1275,7 +1541,7 @@
       }
       currentJitsiDomain = domain;
       if (currentVideoProvider === 'jitsi' && jitsiApi) {
-        startVideoCall();
+        startVideoCall({ skipMediaCheck: true });
       }
     }
 
@@ -1742,10 +2008,12 @@
 
     function parseXmlLessonToSlides(xmlText) {
       resetLessonAnswerMetadata();
+      resetStageHistory();
       const parser = new DOMParser();
       const xmlDoc = parser.parseFromString(xmlText, "text/xml");
       const cosyLesson = xmlDoc.querySelector("cosy-lesson");
       const title = cosyLesson ? (cosyLesson.getAttribute("title") || "Live Lesson") : "Live Lesson";
+      currentLessonTitle = title;
       const titleEl = document.getElementById("lesson-title");
       if (titleEl) titleEl.innerText = title;
 
@@ -1769,6 +2037,8 @@
 
     function parseJsonLessonToSlides(jsonData) {
       resetLessonAnswerMetadata();
+      resetStageHistory();
+      currentLessonTitle = jsonData.title || "Live Lesson";
       const titleEl = document.getElementById("lesson-title");
       if (titleEl) titleEl.innerText = jsonData.title || "Live Lesson";
       if (!jsonData.slides || jsonData.slides.length === 0) return;
@@ -1832,6 +2102,8 @@
       if (currentRole === 'student' && currentLessonPath && currentLessonPath !== 'default') {
         restoreSavedAnswers(currentLessonPath);
       }
+
+      updateClassroomJourney();
     }
 
     async function restoreSavedAnswers(lessonPath) {
@@ -2155,6 +2427,7 @@
 
       sendData({ type: 'role', role: role });
       applyCapabilities();
+      if (typeof updateClassroomJourney === 'function') updateClassroomJourney();
     }
 
     // Utility Drawers State
@@ -2641,6 +2914,17 @@
               value,
               checked: (el.type === 'radio' || el.type === 'checkbox') ? el.checked : undefined
             });
+            if (LIVE_SYNC_ENABLED) {
+              c.send({
+                type: 'answer-result',
+                id: isChoice && el.type === 'radio' ? el.name : el.id,
+                value,
+                correct: null,
+                slide: currentSlide,
+                studentId: c.peer || '',
+                studentName: liveAnswerName()
+              });
+            }
           });
         }
       });
@@ -2665,12 +2949,26 @@
       });
     }
 
+    // The host holds every student in `connections`; sendData would deliver twice
+    // to the last one because it also keeps `conn`. A recap note is a one-shot
+    // surface, so target each open connection once.
+    function sendRecapNote(payload) {
+      const targets = [];
+      if (!isHost && conn && conn.open) targets.push(conn);
+      connections.forEach(c => {
+        if (c && c.open && !targets.includes(c)) targets.push(c);
+      });
+      if (isHost && targets.length === 0 && conn && conn.open) targets.push(conn);
+      targets.forEach(c => c.send(payload));
+      return targets.length;
+    }
+
     // Handle incoming PeerJS data packet
     function handleIncomingData(data, fromConn) {
       if (!data) return;
 
       if (isHost) {
-        const allowedTypesOnHost = ['chat', 'blank', 'choice', 'board-op', 'role', 'note-sync', 'call-teacher', 'breakout-move'];
+        const allowedTypesOnHost = ['chat', 'blank', 'choice', 'answer-result', 'board-op', 'role', 'note-sync', 'call-teacher', 'help-ack', 'breakout-move', 'recap-ack'];
         if (!allowedTypesOnHost.includes(data.type)) {
           console.warn(`Ignored unauthorized packet type '${data.type}' from participant on host.`);
           return;
@@ -2701,6 +2999,9 @@
               });
             }
           }
+          break;
+        case 'answer-result':
+          if (LIVE_SYNC_ENABLED && window.cosyLiveAnswers) window.cosyLiveAnswers.apply(data);
           break;
         case 'board-op':
           if (!boardView) break;
@@ -2781,13 +3082,33 @@
           break;
         case 'breakout-recall':
           closeActivityBanner();
+          if (window.cosyBreakoutTimer) window.cosyBreakoutTimer.hide();
           addChatMessage('System', `📢 Teacher recalled all participants back to the main room.`);
           if (window.CosyUI && window.CosyUI.toast) CosyUI.toast('📢 All participants recalled to the main room!', 'info');
           break;
         case 'call-teacher':
           if (isHost || currentRole === 'teacher' || (userProfile && userProfile.role === 'founder')) {
-            addChatMessage('System', `✋ Student in ${data.roomName || 'breakout'} requested help!`);
-            if (window.CosyUI && window.CosyUI.toast) CosyUI.toast(`✋ Student in ${data.roomName || 'breakout'} requested help!`, 'warning');
+            const helpRoom = data.roomName || 'Main Room';
+            const existingRequest = pendingHelpRequests.find(request => request.roomName === helpRoom);
+            if (existingRequest) existingRequest.at = Date.now();
+            else pendingHelpRequests.push({ roomName: helpRoom, at: Date.now() });
+            updateClassroomJourney();
+            addChatMessage('System', `✋ Student in ${helpRoom} requested help!`);
+            if (window.CosyUI && window.CosyUI.toast) CosyUI.toast(`✋ Student in ${helpRoom} requested help!`, 'warning');
+          }
+          break;
+        case 'help-ack':
+          if (currentRole === 'student' && helpRequested) {
+            const myRoom = helpRequestedRoom || currentBreakoutRoom || 'Main Room';
+            const rooms = Array.isArray(data.rooms) ? data.rooms : (data.roomName ? [data.roomName] : []);
+            if (!rooms.length || rooms.includes(myRoom)) {
+              helpRequested = false;
+              const message = (window.CosyI18n && window.CosyI18n.t)
+                ? window.CosyI18n.t('classroom.teacherComing')
+                : 'Teacher has seen your request.';
+              addChatMessage('System', `✅ ${message}`);
+              if (window.CosyUI && window.CosyUI.toast) CosyUI.toast(`✅ ${message}`, 'info');
+            }
           }
           break;
         case 'reset-answers':
@@ -2803,6 +3124,26 @@
         case 'note-sync':
           if (data.content !== undefined) {
             applyRemoteNoteUpdate(data.content, data.version);
+          }
+          break;
+        case 'session-clock':
+          if (window.cosySessionClock && typeof window.cosySessionClock.applyRemote === 'function') {
+            window.cosySessionClock.applyRemote(data);
+          }
+          break;
+        case 'breakout-timer':
+          if (!isHost) showBreakoutTimer(data);
+          break;
+        case 'recap-note':
+          if (!isHost) showStudentRecapNote(data);
+          break;
+        case 'recap-ack':
+          if (isHost && data.noteId && data.noteId === lastRecapNoteId) {
+            const name = String(data.name || 'Student').trim().slice(0, 80) || 'Student';
+            if (!recapAcks.has(name) && recapAcks.size < 200) {
+              recapAcks.set(name, Date.now());
+              updateRecapAckStatus();
+            }
           }
           break;
       }
@@ -2847,7 +3188,20 @@
     }
 
     // Launch Video Call (Handles Jitsi or PeerJS Direct WebRTC Video)
-    async function startVideoCall() {
+    async function startVideoCall(options) {
+      const opts = options || {};
+      if (MEDIA_CHECK_ENABLED && !mediaCheckDone && !opts.skipMediaCheck && window.CosyMediaCheck) {
+        const choice = await window.CosyMediaCheck.open({ labels: mediaCheckLabels() });
+        if (!choice || !choice.proceed) return;
+        mediaCheckDone = true;
+        mediaCheckChoice = choice;
+        if (choice.cameraDeviceId) selectedCamDeviceId = choice.cameraDeviceId;
+        if (choice.microphoneDeviceId) selectedMicDeviceId = choice.microphoneDeviceId;
+      }
+      return startVideoCallNow(opts);
+    }
+
+    async function startVideoCallNow() {
       if (currentVideoProvider === 'peerjs-video') {
         await startPeerJsVideoCall();
         return;
@@ -2857,6 +3211,9 @@
       document.getElementById('jitsi-placeholder').classList.add('hidden');
 
       const domain = currentJitsiDomain || 'meet.jit.si';
+      const mediaChoice = mediaCheckChoice || {};
+      const startVideoMuted = mediaChoice.cameraOn === false;
+      const startAudioOnly = mediaChoice.audioOnly === true;
       const options = {
         roomName: roomName,
         width: '100%',
@@ -2867,8 +3224,17 @@
         },
         configOverwrite: {
           startWithAudioMuted: false,
+          startWithVideoMuted: startVideoMuted,
+          startAudioOnly,
           disableDeepLinking: true
         },
+        ...(BREAKOUT_PANEL_ENABLED ? {
+          breakoutRooms: {
+            hideAddRoomButton: true,
+            hideAutoAssignButton: true,
+            hideJoinRoomButton: true
+          }
+        } : {}),
         interfaceConfigOverwrite: {
           TOOLBAR_BUTTONS: [
             'microphone', 'camera', 'desktop', 'fullscreen',
@@ -2880,6 +3246,7 @@
       try {
         if (jitsiApi) jitsiApi.dispose();
         jitsiApi = new JitsiMeetExternalAPI(domain, options);
+        initBreakoutPanel(jitsiApi);
       } catch (err) {
         console.error('Jitsi error:', err);
         if (window.CosyUI && window.CosyUI.toast) CosyUI.toast(`Could not initialize video call frame on ${domain}.`, 'error');
@@ -2980,7 +3347,406 @@
     }
 
     // Slide Navigation
+    function getJourneySlides() {
+      if (Array.isArray(dynamicSlides) && dynamicSlides.length > 0) {
+        return dynamicSlides.map(slide => ({
+          stage: slide.stage,
+          title: slide.title,
+          duration: Number(slide.duration || (slide.jsonData && slide.jsonData.duration)) || 0
+        }));
+      }
+      const staticStages = ['warm-up', 'practice', 'interactive-canvas'];
+      return Array.from(document.querySelectorAll('#slide-container > .slide-content')).map((el, index) => {
+        const heading = el.querySelector('h2');
+        return {
+          stage: staticStages[index] || '',
+          title: heading ? heading.textContent.trim() : `Slide ${index + 1}`
+        };
+      });
+    }
+
+    function canJumpClassroomStage() {
+      return currentRole === 'teacher' || isHost || (userProfile && userProfile.role === 'founder');
+    }
+
+    function canControlSlides() {
+      if (!LIVE_SYNC_ENABLED) return true;
+      const profileRole = String((userProfile && userProfile.role) || '').toLowerCase();
+      return currentRole === 'teacher' || isHost || profileRole === 'teacher' || profileRole === 'founder';
+    }
+
+    function buildHelpAlertLabel() {
+      if (!pendingHelpRequests.length) return '';
+      const first = pendingHelpRequests[0].roomName;
+      const extra = pendingHelpRequests.length - 1;
+      let label = (window.CosyI18n && window.CosyI18n.t)
+        ? window.CosyI18n.t('classroom.helpRequest', { room: first })
+        : `Help: ${first}`;
+      if (!label || label === 'classroom.helpRequest') label = `Help: ${first}`;
+      return extra > 0 ? `${label} +${extra}` : label;
+    }
+
+    function acknowledgeHelpRequests() {
+      if (!pendingHelpRequests.length) {
+        updateClassroomJourney();
+        return;
+      }
+      const rooms = pendingHelpRequests.map(request => request.roomName);
+      pendingHelpRequests = [];
+      updateClassroomJourney();
+      sendData({ type: 'help-ack', rooms });
+      const message = (window.CosyI18n && window.CosyI18n.t)
+        ? window.CosyI18n.t('classroom.helpAcknowledged')
+        : 'Help request acknowledged.';
+      addChatMessage('System', `✅ ${message}`);
+      if (window.CosyUI && window.CosyUI.toast) CosyUI.toast(`✅ ${message}`, 'info');
+    }
+
+    function updateFloatingHelpAlert(label) {
+      const button = document.getElementById('classroom-help-alert');
+      if (!button) return;
+      const text = String(label || '').trim();
+      if (!text) {
+        button.hidden = true;
+        button.textContent = '';
+        button.removeAttribute('aria-label');
+        return;
+      }
+      button.hidden = false;
+      button.textContent = `✋ ${text}`;
+      button.setAttribute('aria-label', text);
+    }
+
+    let stageTimerDuration = 0;
+    let stageTimerRemaining = 0;
+    let stageTimerInterval = null;
+    let stageTimerRunning = false;
+    let stageTimerSlide = null;
+    let stageTimerLesson = null;
+
+    function stageTimerText(key, fallback) {
+      if (window.CosyI18n && window.CosyI18n.t) {
+        const translated = window.CosyI18n.t(key);
+        if (translated && translated !== key) return translated;
+      }
+      return fallback;
+    }
+
+    function formatStageTime(totalSeconds) {
+      if (window.CosyClassroomJourney && window.CosyClassroomJourney.formatDuration) {
+        return window.CosyClassroomJourney.formatDuration(totalSeconds);
+      }
+      const seconds = Math.max(0, Math.floor(Number(totalSeconds) || 0));
+      return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+    }
+
+    let stageHistory = [];
+    let stageHistoryLesson = null;
+    let stageHistorySlide = null;
+    let stageHistoryEnteredAt = 0;
+    let lastRecapNoteId = '';
+    let lastRecapRecipients = 0;
+    let recapAcks = new Map();
+
+    function resetStageHistory() {
+      stageHistory = [];
+      stageHistoryLesson = null;
+      stageHistorySlide = null;
+      stageHistoryEnteredAt = 0;
+    }
+
+    function recordStageVisit(slides) {
+      if (!CLASSROOM_JOURNEY_ENABLED || !canJumpClassroomStage() || stageView !== 'lesson') return;
+      const slide = slides[currentSlide - 1];
+      if (!slide) return;
+      if (stageHistoryLesson !== currentLessonTitle) {
+        resetStageHistory();
+        stageHistoryLesson = currentLessonTitle;
+      }
+      if (stageHistorySlide === currentSlide) return;
+      const now = Date.now();
+      const previous = stageHistory[stageHistory.length - 1];
+      if (previous) previous.seconds = Math.max(0, Math.round((now - stageHistoryEnteredAt) / 1000));
+      stageHistory.push({
+        slide: currentSlide,
+        stage: slide.stage,
+        title: slide.title,
+        seconds: 0
+      });
+      stageHistorySlide = currentSlide;
+      stageHistoryEnteredAt = now;
+    }
+
+    function buildStageHistorySnapshot() {
+      const now = Date.now();
+      return stageHistory.map((entry, index) => {
+        const isLast = index === stageHistory.length - 1;
+        const live = isLast && stageHistorySlide === currentSlide
+          ? Math.round((now - stageHistoryEnteredAt) / 1000)
+          : 0;
+        return {
+          slide: entry.slide,
+          stage: entry.stage,
+          title: entry.title,
+          seconds: Math.max(entry.seconds || 0, live)
+        };
+      });
+    }
+
+    function updateRecapAckStatus() {
+      const el = document.getElementById('classroom-recap-acks');
+      if (!el) return;
+      if (!lastRecapNoteId || lastRecapRecipients === 0) {
+        el.textContent = '';
+        return;
+      }
+      const names = Array.from(recapAcks.keys());
+      if (!names.length) {
+        el.textContent = stageTimerText('classroom.recapAcksNone', 'No one has opened it yet.');
+        return;
+      }
+      const shown = names.slice(0, 6);
+      const extra = names.length - shown.length;
+      const nameList = shown.join(', ') + (extra > 0 ? ` +${extra}` : '');
+      el.textContent = stageTimerText('classroom.recapAcks', 'Seen by {count}: {names}')
+        .replace('{count}', names.length)
+        .replace('{names}', nameList);
+    }
+
+    function sendClassroomRecapNote() {
+      if (!CLASSROOM_JOURNEY_ENABLED || !canJumpClassroomStage()) return;
+      const input = document.getElementById('classroom-recap-note');
+      const status = document.getElementById('classroom-recap-send-status');
+      const entries = buildStageHistorySnapshot();
+      const note = input ? String(input.value || '').trim().slice(0, 280) : '';
+      const noteId = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+      const sent = sendRecapNote({
+        type: 'recap-note',
+        noteId,
+        lessonTitle: currentLessonTitle,
+        note,
+        total: entries.reduce((sum, entry) => sum + entry.seconds, 0),
+        visited: entries.length,
+        totalStages: getJourneySlides().length,
+        stages: entries.map(entry => ({
+          slide: entry.slide,
+          stage: entry.stage,
+          title: entry.title
+        }))
+      });
+      if (status) {
+        status.classList.toggle('is-error', sent === 0);
+        status.textContent = sent > 0
+          ? stageTimerText('classroom.recapSent', 'Recap sent to students.')
+          : stageTimerText('classroom.recapNoStudents', 'No students are connected yet.');
+      }
+      if (sent > 0) {
+        if (input) input.value = '';
+        lastRecapNoteId = noteId;
+        lastRecapRecipients = sent;
+        recapAcks = new Map();
+        updateRecapAckStatus();
+        const message = stageTimerText('classroom.recapSent', 'Recap sent to students.');
+        addChatMessage('System', `✓ ${message}`);
+        if (window.CosyUI && window.CosyUI.toast) CosyUI.toast(`✓ ${message}`, 'info');
+      }
+    }
+
+    function showStudentRecapNote(data) {
+      if (!CLASSROOM_JOURNEY_ENABLED || currentRole !== 'student' || !window.CosyClassroomJourney) return;
+      const panel = document.getElementById('classroom-recap-note');
+      if (!panel) return;
+      panel.innerHTML = window.CosyClassroomJourney.renderRecapNote({
+        lessonTitle: String(data.lessonTitle || currentLessonTitle || ''),
+        note: String(data.note || '').slice(0, 280),
+        total: Number(data.total) || 0,
+        visited: Number(data.visited) || 0,
+        totalStages: Number(data.totalStages) || 0,
+        stages: Array.isArray(data.stages) ? data.stages.slice(0, 20) : [],
+        labels: {
+          kicker: stageTimerText('classroom.recapKicker', 'Lesson wrap-up'),
+          title: stageTimerText('classroom.recapNoteTitle', 'A note from your teacher'),
+          summary: stageTimerText('classroom.recapNoteSummary', 'We visited {visited} of {stages} stages in {total}.'),
+          stages: stageTimerText('classroom.recapNoteStages', 'Stages'),
+          close: stageTimerText('classroom.recapClose', 'Close')
+        }
+      });
+      panel.hidden = false;
+      const close = panel.querySelector('[data-recap-note-close]');
+      if (close) close.addEventListener('click', () => { panel.hidden = true; });
+      if (data.noteId) {
+        sendData({
+          type: 'recap-ack',
+          noteId: String(data.noteId),
+          name: String((userProfile && (userProfile.display_name || userProfile.full_name)) || 'Student').trim().slice(0, 80) || 'Student'
+        });
+      }
+      const message = stageTimerText('classroom.recapNoteToast', 'Lesson wrap-up sent by your teacher.');
+      addChatMessage('System', `✓ ${message}`);
+      if (window.CosyUI && window.CosyUI.toast) CosyUI.toast(`✓ ${message}`, 'info');
+    }
+
+    function openClassroomRecap() {
+      if (!CLASSROOM_JOURNEY_ENABLED || !canJumpClassroomStage()) return;
+      const overlay = document.getElementById('classroom-recap');
+      const body = document.getElementById('classroom-recap-body');
+      const title = document.getElementById('classroom-recap-title');
+      if (!overlay || !body || !window.CosyClassroomJourney) return;
+      const slides = getJourneySlides();
+      if (title) title.textContent = currentLessonTitle || 'Live lesson';
+      body.innerHTML = window.CosyClassroomJourney.renderRecap({
+        entries: buildStageHistorySnapshot(),
+        totalStages: slides.length,
+        currentSlide,
+        labels: {
+          empty: stageTimerText('classroom.recapEmpty', 'Move through a few stages and the timeline will appear here.'),
+          total: stageTimerText('classroom.recapTotal', 'Total'),
+          visited: stageTimerText('classroom.recapVisited', 'Stages visited'),
+          longest: stageTimerText('classroom.recapLongest', 'Longest'),
+          now: stageTimerText('classroom.recapNow', 'now')
+        }
+      });
+      overlay.hidden = false;
+      document.body.classList.add('classroom-recap-open');
+      const sendStatus = document.getElementById('classroom-recap-send-status');
+      if (sendStatus) {
+        sendStatus.textContent = '';
+        sendStatus.classList.remove('is-error');
+      }
+      updateRecapAckStatus();
+      const close = overlay.querySelector('.classroom-recap__close');
+      if (close) close.focus();
+    }
+
+    function closeClassroomRecap() {
+      const overlay = document.getElementById('classroom-recap');
+      if (!overlay || overlay.hidden) return;
+      overlay.hidden = true;
+      document.body.classList.remove('classroom-recap-open');
+      const trigger = document.querySelector('#classroom-journey [data-journey-recap]');
+      if (trigger) trigger.focus();
+    }
+
+    function clearStageTimerInterval() {
+      if (stageTimerInterval) {
+        clearInterval(stageTimerInterval);
+        stageTimerInterval = null;
+      }
+      stageTimerRunning = false;
+    }
+
+    function renderStageTimer() {
+      const root = document.getElementById('classroom-journey');
+      if (!root) return;
+      const time = root.querySelector('[data-journey-time]');
+      if (time) time.textContent = formatStageTime(stageTimerRemaining);
+      const chip = root.querySelector('[data-journey-timer]');
+      if (chip) chip.classList.toggle('is-done', stageTimerDuration > 0 && stageTimerRemaining <= 0);
+      const toggle = root.querySelector('[data-journey-timer-toggle]');
+      if (!toggle) return;
+      const label = stageTimerRunning
+        ? stageTimerText('classroom.pauseStageTimer', 'Pause stage timer')
+        : stageTimerText('classroom.startStageTimer', 'Start stage timer');
+      toggle.textContent = stageTimerRunning ? '⏸' : '▶';
+      toggle.setAttribute('aria-label', label);
+      toggle.title = label;
+    }
+
+    function syncStageTimer(duration) {
+      const next = Math.max(0, Math.floor(Number(duration) || 0));
+      if (next <= 0) {
+        clearStageTimerInterval();
+        stageTimerDuration = 0;
+        stageTimerRemaining = 0;
+        stageTimerSlide = null;
+        stageTimerLesson = null;
+        return;
+      }
+      if (stageTimerSlide !== currentSlide || stageTimerDuration !== next || stageTimerLesson !== currentLessonTitle) {
+        clearStageTimerInterval();
+        stageTimerSlide = currentSlide;
+        stageTimerLesson = currentLessonTitle;
+        stageTimerDuration = next;
+        stageTimerRemaining = next;
+      }
+      renderStageTimer();
+    }
+
+    function stopStageTimer() {
+      clearStageTimerInterval();
+      renderStageTimer();
+    }
+
+    function toggleStageTimer() {
+      if (stageTimerDuration <= 0) return;
+      if (stageTimerRunning) {
+        stopStageTimer();
+        return;
+      }
+      if (stageTimerRemaining <= 0) stageTimerRemaining = stageTimerDuration;
+      stageTimerRunning = true;
+      stageTimerInterval = setInterval(() => {
+        stageTimerRemaining = Math.max(0, stageTimerRemaining - 1);
+        renderStageTimer();
+        if (stageTimerRemaining <= 0) stopStageTimer();
+      }, 1000);
+      renderStageTimer();
+    }
+
+    function updateClassroomJourney() {
+      if (!CLASSROOM_JOURNEY_ENABLED || !window.CosyClassroomJourney) return;
+      const container = document.getElementById('classroom-journey');
+      const alertLabel = canJumpClassroomStage() ? buildHelpAlertLabel() : '';
+      if (stageView === 'board') {
+        if (container) container.hidden = true;
+        stopStageTimer();
+        updateFloatingHelpAlert(alertLabel);
+        return;
+      }
+      updateFloatingHelpAlert('');
+      const slides = getJourneySlides();
+      recordStageVisit(slides);
+      const current = slides[currentSlide - 1] || {};
+      const interactive = canJumpClassroomStage();
+      const canAskForHelp = currentRole === 'student' && !currentBreakoutRoom;
+      const translatedHelp = (window.CosyI18n && window.CosyI18n.t)
+        ? window.CosyI18n.t('classroom.needHelp')
+        : '';
+      const helpLabel = canAskForHelp
+        ? ((translatedHelp && translatedHelp !== 'classroom.needHelp') ? translatedHelp : 'Need help?')
+        : '';
+      const atLessonEnd = slides.length > 0 && currentSlide >= slides.length;
+      window.CosyClassroomJourney.mount({
+        container,
+        slides,
+        currentSlide,
+        lessonTitle: currentLessonTitle,
+        interactive,
+        timerLabel: stageTimerText('classroom.stageTimer', 'Stage timer'),
+        onTimerToggle: toggleStageTimer,
+        recap: interactive && atLessonEnd && stageHistory.length > 0,
+        recapLabel: stageTimerText('classroom.wrapUp', 'Wrap up'),
+        onRecap: openClassroomRecap,
+        onSelect: index => {
+          if (!canJumpClassroomStage()) return;
+          const target = index + 1;
+          if (target >= 1 && target <= totalSlides && target !== currentSlide) {
+            goToSlide(target, true);
+          }
+        },
+        help: helpLabel,
+        onHelp: () => {
+          if (currentRole !== 'student' || currentBreakoutRoom) return;
+          callTeacherHelp();
+        },
+        alert: alertLabel,
+        onAlert: acknowledgeHelpRequests
+      });
+      syncStageTimer(interactive ? current.duration : 0);
+    }
+
     function navigateSlide(direction) {
+      if (!canControlSlides()) return;
       const target = currentSlide + direction;
       if (target >= 1 && target <= totalSlides) {
         goToSlide(target, true);
@@ -2988,6 +3754,8 @@
     }
 
     function goToSlide(slideNum, broadcast = true) {
+      const recap = document.getElementById('classroom-recap');
+      if (recap && !recap.hidden) closeClassroomRecap();
       currentSlide = slideNum;
 
       for (let i = 1; i <= totalSlides; i++) {
@@ -3002,8 +3770,9 @@
       }
 
       updateSlideToolbar();
+      updateClassroomJourney();
 
-      if (broadcast) {
+      if (broadcast && canControlSlides()) {
         sendData({ type: 'slide', slide: currentSlide });
       }
     }
@@ -3015,8 +3784,9 @@
       const prevBtn = document.getElementById('prev-slide-btn');
       const nextBtn = document.getElementById('next-slide-btn');
 
-      if (prevBtn) prevBtn.disabled = currentSlide === 1;
-      if (nextBtn) nextBtn.disabled = currentSlide === totalSlides;
+      const locked = !canControlSlides();
+      if (prevBtn) prevBtn.disabled = locked || currentSlide === 1;
+      if (nextBtn) nextBtn.disabled = locked || currentSlide === totalSlides;
     }
 
     // Web Speech API Text-To-Speech
@@ -3030,6 +3800,27 @@
       } else {
         if (window.CosyUI && window.CosyUI.toast) CosyUI.toast('Text-to-speech is not supported in this browser.', 'warning');
       }
+    }
+
+    function liveAnswerName() {
+      return String((userProfile && (userProfile.display_name || userProfile.full_name || userProfile.name)) || 'Student')
+        .trim()
+        .slice(0, 80) || 'Student';
+    }
+
+    function sendLiveAnswer(id, value, correct) {
+      if (!LIVE_SYNC_ENABLED || isHost || currentRole !== 'student') return;
+      const answer = String(value == null ? '' : value).trim();
+      if (!answer) return;
+      sendData({
+        type: 'answer-result',
+        id,
+        value: answer.slice(0, 200),
+        correct: correct === true ? true : (correct === false ? false : null),
+        slide: currentSlide,
+        studentId: (peer && peer.id) || '',
+        studentName: liveAnswerName()
+      });
     }
 
     // Choice (radio / select) handler
@@ -3101,6 +3892,7 @@
       }
 
       const isCorrect = validList.includes(normUser);
+      if (persist) sendLiveAnswer(id, userVal, isCorrect);
       if (input && !radios.length) {
         input.classList.remove('border-cosy-200', 'border-gray-300', 'border-red-500', 'border-green-500', 'bg-green-50', 'bg-red-50');
         input.classList.add(isCorrect ? 'border-green-500' : 'border-red-500', isCorrect ? 'bg-green-50' : 'bg-red-50');
@@ -3170,6 +3962,11 @@
       const bb = document.getElementById('stage-board-btn');
       if (lb) { lb.setAttribute('aria-pressed', String(view === 'lesson')); lb.classList.toggle('bg-cosy-700', view === 'lesson'); lb.classList.toggle('text-white', view === 'lesson'); }
       if (bb) { bb.setAttribute('aria-pressed', String(view === 'board')); bb.classList.toggle('bg-cosy-700', view === 'board'); bb.classList.toggle('text-white', view === 'board'); }
+      const journey = document.getElementById('classroom-journey');
+      if (CLASSROOM_JOURNEY_ENABLED) {
+        if (journey && view === 'board') journey.hidden = true;
+        updateClassroomJourney();
+      }
       if (view === 'board') setTimeout(refreshBoard, 0);
       if (broadcast && isHost) sendData({ type: 'stage-view', view });
     }
@@ -3276,6 +4073,9 @@
 
     // Breakout Rooms State & Navigation Manager
     let currentBreakoutRoom = null;
+    let pendingHelpRequests = [];
+    let helpRequested = false;
+    let helpRequestedRoom = null;
     let activeBreakoutRoomsList = [];
 
     function toggleBreakoutRoomsModal() {
@@ -3345,6 +4145,7 @@
 
     function joinBreakoutRoom(key, roomName) {
       currentBreakoutRoom = roomName;
+      if (typeof updateClassroomJourney === 'function') updateClassroomJourney();
 
       // Update active banner
       const banner = document.getElementById('breakout-banner');
@@ -3396,6 +4197,7 @@
       try {
         if (jitsiApi) jitsiApi.dispose();
         jitsiApi = new JitsiMeetExternalAPI(domain, options);
+        initBreakoutPanel(jitsiApi);
       } catch (err) {
         console.error('Jitsi breakout room error:', err);
       }
@@ -3403,12 +4205,13 @@
 
     function returnToMainRoom() {
       currentBreakoutRoom = null;
+      if (typeof updateClassroomJourney === 'function') updateClassroomJourney();
 
       const banner = document.getElementById('breakout-banner');
       if (banner) banner.classList.add('hidden');
 
       // Re-initialize main video call
-      startVideoCall();
+      startVideoCall({ skipMediaCheck: true });
 
       sendData({ type: 'breakout-move', user: currentRole, roomName: 'Main Room' });
       addChatMessage('System', `🏠 Returned to Main Classroom.`);
@@ -3447,7 +4250,9 @@
     }
 
     function callTeacherHelp() {
-      sendData({ type: 'call-teacher', roomName: currentBreakoutRoom || 'Main Room' });
+      helpRequested = true;
+      helpRequestedRoom = currentBreakoutRoom || 'Main Room';
+      sendData({ type: 'call-teacher', roomName: helpRequestedRoom });
       addChatMessage('System', '✋ Teacher notified that you need help in your room.');
       if (window.CosyUI && window.CosyUI.toast) CosyUI.toast('✋ Teacher notified of your help request!', 'info');
     }
@@ -3960,6 +4765,12 @@
 
         el.addEventListener('touchend', () => { if (touchTimer) clearTimeout(touchTimer); });
         el.addEventListener('touchmove', () => { if (touchTimer) clearTimeout(touchTimer); });
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape') return;
+        const recap = document.getElementById('classroom-recap');
+        if (recap && !recap.hidden) closeClassroomRecap();
       });
 
       window.addEventListener('resize', updateResponsiveLayout);

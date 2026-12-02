@@ -1,0 +1,101 @@
+/* Student "Continue" band — shared by student.html and the visual preview. */
+.student-continue {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px 24px;
+  align-items: center;
+  background: var(--cosy-paper-card);
+  border: 1px solid var(--cosy-paper-rule);
+  border-left: 4px solid var(--student-primary);
+  border-radius: 18px;
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--cosy-shadow-paper);
+}
+
+.student-continue__kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--student-primary);
+}
+
+.student-continue__title {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1.35rem;
+  line-height: 1.25;
+  color: var(--cosy-color-ink);
+  margin: 4px 0 2px;
+}
+
+.student-continue__meta,
+.student-continue__progress {
+  font-size: 0.84rem;
+  color: var(--cosy-color-ink-muted);
+}
+
+.student-continue__bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--cosy-platform-student-light);
+  overflow: hidden;
+  margin-top: 10px;
+  max-width: 320px;
+}
+
+.student-continue__bar > span {
+  display: block;
+  height: 100%;
+  background: var(--student-primary);
+}
+
+.student-continue__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.student-continue__actions .btn {
+  padding: 9px 16px;
+  font-size: 0.86rem;
+  border-radius: 999px;
+}
+
+.student-continue__primary {
+  background: var(--student-primary);
+  color: #fff;
+}
+
+.student-continue__primary:hover {
+  background: var(--student-hover);
+}
+
+.student-continue__secondary {
+  background: transparent;
+  color: var(--student-primary);
+  border: 1px solid var(--student-primary);
+}
+
+.student-continue__secondary:hover {
+  background: var(--student-light);
+}
+
+.student-continue__next {
+  font-size: 0.8rem;
+  color: var(--cosy-color-ink-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .student-continue {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+  .student-continue__actions .btn {
+    width: 100%;
+    text-align: center;
+  }
+}

@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FAF7F2">
+<title>Founder operations · prototype · COSYlanguages</title>
+<link rel="stylesheet" href="../shared/css/tokens.css">
+<style>
+  /* ---------------------------------------------------------------
+     Prototype only. Uses the platform tokens; no framework, no data.
+     --------------------------------------------------------------- */
+  :root {
+    --paper: var(--cosy-paper);
+    --card: var(--cosy-paper-card);
+    --card-aged: var(--cosy-paper-aged);
+    --ink: var(--cosy-color-ink);
+    --ink-soft: var(--cosy-color-ink-soft);
+    --muted: var(--cosy-color-ink-muted);
+    --faint: var(--cosy-color-ink-faint);
+    --line: var(--cosy-color-border);
+    --line-strong: var(--cosy-color-border-hover);
+    --fnd: var(--cosy-platform-founder);
+    --fnd-deep: var(--cosy-platform-founder-hover);
+    --fnd-soft: var(--cosy-platform-founder-light);
+    --fnd-border: var(--cosy-platform-founder-border);
+    --honey: var(--cosy-color-honey);
+    --honey-pale: var(--cosy-color-honey-pale);
+    --honey-mid: var(--cosy-color-honey-mid);
+    --danger: var(--cosy-semantic-error);
+    --danger-soft: var(--cosy-semantic-error-light);
+    --success: var(--cosy-semantic-success);
+    --success-soft: var(--cosy-semantic-success-light);
+    --radius: var(--cosy-radius-base);
+    --radius-sm: var(--cosy-radius-sm);
+    --radius-lg: var(--cosy-radius-lg);
+    --shadow: var(--cosy-shadow-paper);
+    --shadow-lift: var(--cosy-shadow-lift);
+    --font-display: var(--cosy-font-serif);
+    --font-body: var(--cosy-font-sans);
+    --font-hand: var(--cosy-font-hand);
+    --font-mono: var(--cosy-font-mono);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--ink);
+    background-color: var(--paper); background-image: var(--cosy-paper-grain);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.5;
+  }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  svg { display: block; }
+
+  .proto-bar {
+    display: flex; align-items: center; gap: 10px; padding: 7px 18px;
+    background: var(--fnd-deep); color: #f4f6fb; font-size: 11px;
+    letter-spacing: .08em; text-transform: uppercase;
+  }
+  .proto-bar strong { font-weight: 700; letter-spacing: .12em; }
+  .proto-bar span { opacity: .72; text-transform: none; letter-spacing: .02em; }
+  .proto-bar .dot { width: 6px; height: 6px; border-radius: 999px; background: #aebde6; box-shadow: 0 0 0 3px rgba(174,189,230,.18); }
+
+  .shell { max-width: 1240px; margin: 0 auto; padding: 20px 22px 56px; }
+
+  /* ---------- top bar ---------- */
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 8px 0 20px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .brand-mark {
+    width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center;
+    background: var(--fnd); color: #f7f9ff; font-family: var(--font-display);
+    font-weight: 600; font-size: 19px; box-shadow: inset 0 -2px 0 rgba(0,0,0,.18);
+  }
+  .brand-name { font-family: var(--font-display); font-size: 19px; font-weight: 600; letter-spacing: -.01em; line-height: 1.1; white-space: nowrap; }
+  .brand-sub { font-size: 11px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+  .topbar-actions { display: flex; align-items: center; gap: 8px; }
+  .search {
+    display: flex; align-items: center; gap: 7px; padding: 7px 10px;
+    border: 1px solid var(--line); border-radius: 10px; background: var(--card);
+    color: var(--muted); min-width: 230px;
+  }
+  .search input { border: 0; outline: none; background: transparent; width: 100%; font-size: 12px; }
+  .search input::placeholder { color: var(--faint); }
+  .bell {
+    position: relative; width: 36px; height: 36px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--card); display: grid; place-items: center; color: var(--muted);
+  }
+  .bell:hover { border-color: var(--line-strong); color: var(--ink); }
+  .bell-count {
+    position: absolute; top: -5px; right: -5px; min-width: 17px; height: 17px; padding: 0 4px;
+    border-radius: 999px; background: var(--danger); color: #fff; font-size: 10px;
+    font-weight: 700; display: grid; place-items: center; border: 2px solid var(--paper);
+  }
+  .avatar { width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--fnd-border); background: var(--fnd-soft); color: var(--fnd-deep); display: grid; place-items: center; font-weight: 700; font-size: 12px; }
+
+  /* ---------- shared ---------- */
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 15px 18px 0; }
+  .eyebrow { font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+  .card-title { margin: 4px 0 0; font-family: var(--font-display); font-weight: 600; font-size: 17px; letter-spacing: -.01em; }
+  .muted { color: var(--muted); }
+  .small { font-size: 12px; }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 14px; border-radius: 10px; border: 1px solid transparent; font-size: 12.5px; font-weight: 700; transition: background .12s ease, border-color .12s ease, transform .12s ease; }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--fnd); color: #f7f9ff; }
+  .btn-primary:hover { background: var(--fnd-deep); }
+  .btn-ghost { background: transparent; border-color: var(--line-strong); color: var(--ink-soft); }
+  .btn-ghost:hover { background: var(--card-aged); }
+  .btn-quiet { background: transparent; color: var(--muted); padding: 6px 8px; font-size: 12px; }
+  .btn-quiet:hover { color: var(--ink); background: var(--card-aged); }
+
+  .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+  .pill.live { background: var(--success-soft); color: var(--success); border: 1px solid #cfe6d6; }
+  .pill.waiting { background: var(--honey-pale); color: var(--honey); border: 1px solid var(--honey-mid); }
+  .pill.dropped { background: var(--danger-soft); color: var(--danger); border: 1px solid #f0cccc; }
+  .pill.ended { background: var(--card-aged); color: var(--muted); border: 1px solid var(--line); }
+  .pill.pending { background: var(--honey-pale); color: var(--honey); border: 1px solid var(--honey-mid); }
+  .pill.urgent { background: var(--danger-soft); color: var(--danger); border: 1px solid #f0cccc; }
+
+  /* ---------- live banner ---------- */
+  .live-banner {
+    position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0,1fr) auto;
+    gap: 14px 24px; align-items: center; padding: 18px 22px; margin-bottom: 18px;
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, transparent 1px 26px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 26px),
+      linear-gradient(135deg, rgba(30,47,107,.99), rgba(22,35,79,.99));
+    color: #f4f6fb; border-radius: var(--radius-lg); box-shadow: var(--shadow-lift);
+  }
+  .live-head { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; font-weight: 700; font-size: 14px; }
+  .live-head .dot { width: 8px; height: 8px; border-radius: 999px; background: #9fe3b4; box-shadow: 0 0 0 0 rgba(159,227,180,.4); animation: pulse 2.2s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(159,227,180,.35); } 70% { box-shadow: 0 0 0 9px rgba(159,227,180,0); } 100% { box-shadow: 0 0 0 0 rgba(159,227,180,0); } }
+  .live-sub { font-weight: 400; font-size: 11.5px; color: rgba(244,246,251,.62); }
+  .live-stats { display: flex; flex-wrap: wrap; gap: 6px; }
+  .live-stat {
+    display: grid; gap: 1px; min-width: 78px; padding: 8px 12px; text-align: left;
+    border: 1px solid rgba(255,255,255,.14); border-radius: 10px; background: rgba(255,255,255,.06); color: #f4f6fb;
+  }
+  .live-stat:hover { background: rgba(255,255,255,.12); }
+  .live-stat strong { font-family: var(--font-display); font-size: 22px; font-weight: 600; line-height: 1; }
+  .live-stat span { font-size: 10.5px; color: rgba(244,246,251,.68); letter-spacing: .04em; }
+  .live-stat.warn strong { color: #f3cf8a; }
+  .live-stat.danger strong { color: #f0a58c; }
+  .live-alert {
+    grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
+    padding-top: 12px; border-top: 1px solid rgba(255,255,255,.14);
+    font-size: 12px; color: rgba(244,246,251,.82);
+  }
+  .live-alert svg { color: #f0a58c; flex: 0 0 auto; }
+
+  /* ---------- layout ---------- */
+  .columns { display: grid; grid-template-columns: minmax(0,1fr) 340px; gap: 18px; align-items: start; }
+  .stack { display: grid; gap: 18px; }
+
+  /* ---------- tables ---------- */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    text-align: left; font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--faint); font-weight: 700; padding: 9px 18px; border-bottom: 1px solid var(--line);
+  }
+  td { padding: 10px 18px; border-bottom: 1px solid var(--line); font-size: 12.5px; vertical-align: middle; }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr:hover { background: var(--card-aged); }
+  .room-name { font-weight: 700; font-size: 12.5px; }
+  .room-meta { font-size: 11px; color: var(--muted); }
+  .row-btn {
+    border: 1px solid var(--line); background: var(--card); border-radius: 8px;
+    padding: 5px 9px; font-size: 11px; font-weight: 700; color: var(--fnd);
+  }
+  .row-btn:hover { border-color: var(--fnd-border); background: var(--fnd-soft); }
+  .room-empty td { text-align: center; color: var(--faint); padding: 18px; }
+
+  /* ---------- supply / demand ---------- */
+  .demand-list { display: grid; gap: 0; padding: 10px 18px 16px; }
+  .demand-row { display: grid; grid-template-columns: 110px minmax(0,1fr) 54px 120px; gap: 10px; align-items: center; padding: 8px 0; }
+  .demand-row + .demand-row { border-top: 1px dashed var(--line); }
+  .demand-name { font-size: 12px; font-weight: 700; }
+  .demand-bar { height: 7px; border-radius: 999px; background: var(--card-aged); overflow: hidden; }
+  .demand-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--fnd); }
+  .demand-bar.warn > span { background: var(--honey); }
+  .demand-bar.low > span { background: var(--line-strong); }
+  .demand-label { font-size: 10.5px; font-weight: 700; text-align: right; }
+  .demand-label.high { color: var(--danger); }
+  .demand-label.steady { color: var(--honey); }
+  .demand-label.low { color: var(--muted); }
+  .demand-cap { font-size: 11px; color: var(--muted); text-align: right; }
+  .demand-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 0 18px 14px; font-size: 10.5px; color: var(--faint); }
+
+  /* ---------- quality ---------- */
+  .quality-list { list-style: none; margin: 8px 0 0; padding: 0 10px 10px; }
+  .quality-row {
+    display: grid; grid-template-columns: 30px minmax(0,1fr) auto; gap: 10px; align-items: center;
+    width: 100%; text-align: left; border: 0; background: transparent; padding: 10px 8px; border-radius: 10px;
+  }
+  .quality-row + .quality-row { border-top: 1px dashed var(--line); }
+  .quality-row:hover { background: var(--card-aged); }
+  .q-icon { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: var(--fnd-soft); color: var(--fnd); border: 1px solid var(--fnd-border); }
+  .q-icon.bad { background: var(--danger-soft); color: var(--danger); border-color: #f0cccc; }
+  .q-title { display: block; font-size: 12.5px; font-weight: 600; }
+  .q-meta { display: block; font-size: 11px; color: var(--muted); }
+  .q-value { font-family: var(--font-display); font-size: 18px; font-weight: 600; }
+
+  /* ---------- metrics ---------- */
+  .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border-radius: 0 0 var(--radius) var(--radius); overflow: hidden; margin-top: 12px; }
+  .metric { background: var(--card); padding: 13px 15px; }
+  .metric-num { font-family: var(--font-display); font-size: 24px; font-weight: 600; line-height: 1; }
+  .metric-cap { font-size: 10.5px; color: var(--muted); margin-top: 4px; }
+  .delta { font-size: 10.5px; font-weight: 700; margin-left: 5px; }
+  .delta.good { color: var(--success); }
+  .delta.bad { color: var(--danger); }
+  .delta.flat { color: var(--faint); }
+
+  /* ---------- needs founder ---------- */
+  .needs-list { list-style: none; margin: 8px 0 0; padding: 0 10px 10px; }
+  .need-row {
+    display: grid; grid-template-columns: minmax(0,1fr) auto 16px; gap: 10px; align-items: center;
+    width: 100%; text-align: left; border: 0; background: transparent; padding: 10px 8px; border-radius: 10px;
+  }
+  .need-row + .need-row { border-top: 1px dashed var(--line); }
+  .need-row:hover { background: var(--card-aged); }
+  .need-title { display: block; font-size: 12.5px; font-weight: 600; }
+  .need-meta { display: block; font-size: 11px; color: var(--muted); }
+  .need-count { font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--fnd); }
+  .need-count.bad { color: var(--danger); }
+  .need-row svg { color: var(--faint); }
+
+  /* ---------- audit ---------- */
+  .audit { margin-top: 18px; }
+  .audit-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 15px 18px 10px; }
+  .audit-head h2 { margin: 0; font-family: var(--font-display); font-size: 17px; font-weight: 600; }
+  .audit-head select {
+    border: 1px solid var(--line); border-radius: 8px; background: var(--card);
+    padding: 6px 9px; font-size: 11.5px; color: var(--ink-soft);
+  }
+  .audit-table td { font-size: 12px; }
+  .audit-event { font-weight: 600; }
+  .actor { font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 6px; border-radius: 5px; }
+  .actor.founder { background: var(--fnd-soft); color: var(--fnd); }
+  .actor.teacher { background: var(--success-soft); color: var(--success); }
+  .actor.system { background: var(--card-aged); color: var(--muted); }
+
+  /* ---------- footer ---------- */
+  .foot { margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 11px; color: var(--faint); display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; }
+
+  /* ---------- drawer ---------- */
+  .scrim { position: fixed; inset: 0; z-index: 40; background: rgba(28,25,23,.36); opacity: 0; pointer-events: none; transition: opacity .18s ease; }
+  .scrim.is-open { opacity: 1; pointer-events: auto; }
+  .drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 50; width: min(440px, 100%);
+    background: var(--card); border-left: 1px solid var(--line); box-shadow: -18px 0 50px -30px rgba(28,25,23,.6);
+    transform: translateX(102%); transition: transform .22s ease; display: flex; flex-direction: column;
+  }
+  .drawer.is-open { transform: none; }
+  .drawer-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px 18px 14px; border-bottom: 1px solid var(--line); }
+  .drawer-head h2 { margin: 4px 0 0; font-family: var(--font-display); font-size: 21px; font-weight: 600; line-height: 1.15; }
+  .drawer-close { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); display: grid; place-items: center; color: var(--muted); flex: 0 0 auto; }
+  .drawer-close:hover { background: var(--card-aged); color: var(--ink); }
+  .drawer-body { padding: 16px 18px 24px; overflow: auto; display: grid; gap: 12px; align-content: start; }
+  .drawer-note { font-size: 12px; color: var(--muted); background: var(--card-aged); border-left: 3px solid var(--fnd-border); padding: 8px 10px; border-radius: 0 8px 8px 0; }
+  .drawer-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .drawer-list li { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; align-items: center; padding: 11px 0; border-bottom: 1px dashed var(--line); }
+  .drawer-list li:last-child { border-bottom: 0; }
+  .drawer-list strong { display: block; font-size: 13px; }
+  .drawer-list span { display: block; font-size: 11.5px; color: var(--muted); }
+  .request, .report { border: 1px solid var(--line); border-radius: 11px; padding: 12px; display: grid; gap: 8px; }
+  .request-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .request p, .report p { margin: 0; font-size: 12px; color: var(--ink-soft); }
+  .request-actions { display: flex; gap: 6px; }
+  .report h3 { margin: 0; font-family: var(--font-display); font-size: 16px; }
+  .quote { font-family: var(--font-hand); font-size: 19px; color: var(--fnd-deep); background: var(--card-aged); padding: 7px 10px; border-radius: 8px; }
+  .observe-badge { display: inline-flex; align-items: center; gap: 6px; align-self: start; justify-self: start; padding: 4px 9px; border-radius: 999px; background: var(--fnd-soft); border: 1px solid var(--fnd-border); color: var(--fnd); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+  .observe-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; color: var(--muted); }
+  .observe-roster { display: grid; gap: 6px; }
+  .observe-peer { display: flex; align-items: center; gap: 9px; padding: 8px; border: 1px solid var(--line); border-radius: 9px; background: var(--card); }
+  .observe-peer .initials { width: 28px; height: 28px; border-radius: 999px; display: grid; place-items: center; background: var(--fnd-soft); color: var(--fnd); border: 1px solid var(--fnd-border); font-size: 10px; font-weight: 800; }
+  .observe-peer strong { display: block; font-size: 12px; }
+  .observe-peer span { display: block; font-size: 10.5px; color: var(--muted); }
+  .observe-stage { border: 1px solid var(--line); border-radius: 11px; padding: 14px; background: #fffdf8; background-image: radial-gradient(circle at 50% 0%, rgba(30,47,107,.06), transparent 62%); }
+  .observe-stage h3 { margin: 6px 0 8px; font-family: var(--font-display); font-size: 19px; }
+  .observe-stage p { margin: 0; font-size: 13px; color: var(--ink-soft); }
+  .observe-stage .blank { display: inline-block; min-width: 60px; border-bottom: 2px solid var(--fnd); background: var(--fnd-soft); color: var(--fnd); font-weight: 700; padding: 1px 6px; border-radius: 3px 3px 0 0; }
+
+  /* ---------- toast ---------- */
+  .toast { position: fixed; right: 18px; bottom: 18px; z-index: 60; background: var(--fnd-deep); color: #f4f6fb; padding: 11px 15px; border-radius: 10px; font-size: 13px; box-shadow: var(--shadow-lift); opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .18s ease, transform .18s ease; max-width: 320px; }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+  .reveal { animation: fadeUp .45s ease both; }
+  .reveal:nth-child(2) { animation-delay: .05s; }
+  .reveal:nth-child(3) { animation-delay: .1s; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1000px) {
+    .columns { grid-template-columns: 1fr; }
+    .live-banner { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .shell { padding: 14px 14px 40px; }
+    .topbar { flex-wrap: wrap; gap: 10px; }
+    .brand { gap: 8px; min-width: 0; }
+    .brand-mark { width: 34px; height: 34px; }
+    .brand-name { font-size: 17px; }
+    .brand-tail, .brand-dot { display: none; }
+    .topbar-actions { width: 100%; gap: 6px; }
+    .search { flex: 1 1 auto; min-width: 0; }
+    .live-banner { padding: 16px; }
+    .live-stats { display: grid; grid-template-columns: 1fr 1fr; }
+    .live-stat { min-width: 0; }
+    .col-lang, .col-elapsed { display: none; }
+    th, td { padding-left: 14px; padding-right: 14px; }
+    .demand-row { grid-template-columns: 1fr auto; }
+    .demand-bar { grid-column: 1 / -1; grid-row: 2; }
+    .demand-cap { grid-column: 1 / -1; text-align: left; }
+    .drawer { width: 100%; }
+    .audit-col-detail { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="proto-bar">
+  <span class="dot" aria-hidden="true"></span>
+  <strong>Prototype</strong>
+  <span>founder operations · static mock · no live data</span>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 4 1.5 5.5 2 6H4c.5-.5 2-2 2-6ZM10 18a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 3 20h18L12 4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9.5v4.5M12 17.2v.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 19v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V19M9.5 9.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM17 10a3 3 0 1 0 0-6M21 19v-1.5a4 4 0 0 0-3-3.87" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4 3 7.5 7 9 4-1.5 7-5 7-9V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 12h9m-3 0v3m-3-3v2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+</svg>
+
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">C</div>
+      <div>
+        <div class="brand-name">COSY<span class="brand-dot" style="color:var(--fnd)">·</span><span class="brand-tail">operations</span></div>
+        <div class="brand-sub" data-i18n="proto.founder.ops">Founder · operations tower</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <label class="search">
+        <svg width="14" height="14" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="room-search" type="search" data-i18n-placeholder="proto.founder.search" placeholder="Filter live rooms…" aria-label="Filter live rooms">
+      </label>
+      <button class="bell" type="button" data-i18n-aria="proto.founder.alerts" aria-label="3 unread alerts" data-toast="3 unread alerts: 1 dropped room, 2 access requests.">
+        <svg width="16" height="16" aria-hidden="true"><use href="#i-bell"/></svg>
+        <span class="bell-count">3</span>
+      </button>
+      <div class="avatar" title="Ava · founder" aria-label="Signed in as Ava">AV</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="live-banner reveal" aria-labelledby="live-title">
+      <div>
+        <div class="live-head" id="live-title"><span class="dot" aria-hidden="true"></span> <span data-i18n="proto.founder.liveNow">Live now</span> <span class="live-sub">Monday · 2 December · 18:12</span></div>
+      </div>
+      <div class="live-stats">
+        <button class="live-stat" type="button" data-drawer="rooms"><strong>6</strong><span data-i18n="proto.founder.rooms">rooms</span></button>
+        <button class="live-stat" type="button" data-drawer="rooms"><strong>5</strong><span data-i18n="proto.founder.teachers">teachers</span></button>
+        <button class="live-stat warn" type="button" data-drawer="rooms"><strong>1</strong><span data-i18n="proto.founder.waiting">waiting</span></button>
+        <button class="live-stat danger" type="button" data-drawer="rooms"><strong>1</strong><span data-i18n="proto.founder.dropped">dropped</span></button>
+      </div>
+      <div class="live-alert">
+        <svg width="15" height="15" aria-hidden="true"><use href="#i-alert"/></svg>
+        <span>1 room dropped · 2 course access requests pending · 1 urgent moderation report</span>
+      </div>
+    </section>
+
+    <div class="columns">
+      <div class="stack">
+
+        <section class="card reveal" aria-labelledby="rooms-title">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow">Right now</div>
+              <h2 class="card-title" id="rooms-title" data-i18n="proto.founder.liveRooms">Live rooms</h2>
+            </div>
+            <span class="small muted" id="room-count">5 of 6 rooms</span>
+          </div>
+          <div class="table-wrap">
+            <table class="rooms-table">
+              <thead>
+                <tr><th>Time</th><th>Room</th><th class="col-lang">Language</th><th class="col-elapsed">Elapsed</th><th>Status</th><th></th></tr>
+              </thead>
+              <tbody id="room-rows">
+                <tr>
+                  <td class="mono">17:30</td>
+                  <td><div class="room-name">Marco</div><div class="room-meta">1-on-1 · Giulia</div></td>
+                  <td class="col-lang">English A2</td>
+                  <td class="mono col-elapsed">24:10</td>
+                  <td><span class="pill live">live</span></td>
+                  <td><button class="row-btn" type="button" data-drawer="observe"><span data-i18n="proto.common.observe">Observe</span></button></td>
+                </tr>
+                <tr>
+                  <td class="mono">18:00</td>
+                  <td><div class="room-name">Mina</div><div class="room-meta">1-on-1 · Giulia</div></td>
+                  <td class="col-lang">Italian B1</td>
+                  <td class="mono col-elapsed">12:02</td>
+                  <td><span class="pill live">live</span></td>
+                  <td><button class="row-btn" type="button" data-drawer="observe"><span data-i18n="proto.common.observe">Observe</span></button></td>
+                </tr>
+                <tr>
+                  <td class="mono">18:00</td>
+                  <td><div class="room-name">Group A3</div><div class="room-meta">3 students · Marco</div></td>
+                  <td class="col-lang">English B1</td>
+                  <td class="mono col-elapsed">—</td>
+                  <td><span class="pill waiting">waiting</span></td>
+                  <td><button class="row-btn" type="button" data-toast="Opening the room checklist…"><span data-i18n="proto.common.open">Open</span></button></td>
+                </tr>
+                <tr>
+                  <td class="mono">17:00</td>
+                  <td><div class="room-name">Sara</div><div class="room-meta">1-on-1 · Luca</div></td>
+                  <td class="col-lang">English A2</td>
+                  <td class="mono col-elapsed">41:37</td>
+                  <td><span class="pill dropped">dropped</span></td>
+                  <td><button class="row-btn" type="button" data-toast="Opening the connection report…"><span data-i18n="proto.common.review">Review</span></button></td>
+                </tr>
+                <tr>
+                  <td class="mono">16:30</td>
+                  <td><div class="room-name">Luca</div><div class="room-meta">1-on-1 · Anna</div></td>
+                  <td class="col-lang">Italian A2</td>
+                  <td class="mono col-elapsed">38:05</td>
+                  <td><span class="pill ended">ended</span></td>
+                  <td><button class="row-btn" type="button" data-toast="Opening the lesson record…">Record</button></td>
+                </tr>
+                <tr class="room-empty" id="room-empty" hidden><td colspan="6">No room matches that filter.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card reveal" aria-labelledby="demand-title">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow">This week against capacity</div>
+              <h2 class="card-title" id="demand-title" data-i18n="proto.founder.supplyDemand">Supply and demand</h2>
+            </div>
+            <span class="small muted">demand vs teachers free</span>
+          </div>
+          <div class="demand-list">
+            <div class="demand-row">
+              <div class="demand-name">Italian B1</div>
+              <div class="demand-bar"><span style="width:78%"></span></div>
+              <div class="demand-label high">high</div>
+              <div class="demand-cap">1 teacher free</div>
+            </div>
+            <div class="demand-row">
+              <div class="demand-name">English A2</div>
+              <div class="demand-bar"><span style="width:55%"></span></div>
+              <div class="demand-label steady">steady</div>
+              <div class="demand-cap">capacity fine</div>
+            </div>
+            <div class="demand-row">
+              <div class="demand-name">Greek A1</div>
+              <div class="demand-bar low"><span style="width:28%"></span></div>
+              <div class="demand-label low">low</div>
+              <div class="demand-cap">2 teachers idle</div>
+            </div>
+            <div class="demand-row">
+              <div class="demand-name">French B2</div>
+              <div class="demand-bar"><span style="width:70%"></span></div>
+              <div class="demand-label high">high</div>
+              <div class="demand-cap">1 teacher free</div>
+            </div>
+            <div class="demand-row">
+              <div class="demand-name">Russian A1</div>
+              <div class="demand-bar"><span style="width:48%"></span></div>
+              <div class="demand-label steady">steady</div>
+              <div class="demand-cap">capacity fine</div>
+            </div>
+          </div>
+          <div class="demand-legend"><span>Bar = learner demand this week</span><span>Right = teacher capacity</span></div>
+        </section>
+
+        <section class="card reveal" aria-labelledby="quality-title">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow">Signals, not scores</div>
+              <h2 class="card-title" id="quality-title" data-i18n="proto.founder.qualityWatch">Quality watch</h2>
+            </div>
+            <span class="small muted">open the list</span>
+          </div>
+          <ul class="quality-list">
+            <li>
+              <button class="quality-row" type="button" data-drawer="replies">
+                <span class="q-icon" aria-hidden="true"><svg width="14" height="14"><use href="#i-chat"/></svg></span>
+                <span><span class="q-title">Teacher response time over 24h</span><span class="q-meta">Giulia and Luca have unanswered messages</span></span>
+                <span class="q-value">2</span>
+              </button>
+            </li>
+            <li>
+              <button class="quality-row" type="button" data-drawer="idle">
+                <span class="q-icon bad" aria-hidden="true"><svg width="14" height="14"><use href="#i-clock"/></svg></span>
+                <span><span class="q-title">Students with no lesson in 14 days</span><span class="q-meta">Retention risk · nudge the teacher first</span></span>
+                <span class="q-value">11</span>
+              </button>
+            </li>
+            <li>
+              <button class="quality-row" type="button" data-drawer="moderation">
+                <span class="q-icon bad" aria-hidden="true"><svg width="14" height="14"><use href="#i-shield"/></svg></span>
+                <span><span class="q-title">Moderation queue</span><span class="q-meta">1 urgent · adult-to-teen contact</span></span>
+                <span class="q-value">1</span>
+              </button>
+            </li>
+            <li>
+              <button class="quality-row" type="button" data-toast="Opening the no-show trend…">
+                <span class="q-icon" aria-hidden="true"><svg width="14" height="14"><use href="#i-alert"/></svg></span>
+                <span><span class="q-title">No-shows this week</span><span class="q-meta">3.1% · up from 2.7% last week</span></span>
+                <span class="q-value">3.1%</span>
+              </button>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <aside class="stack">
+        <section class="card reveal" aria-labelledby="week-title">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow">Last seven days</div>
+              <h2 class="card-title" id="week-title" data-i18n="proto.founder.thisWeek">This week</h2>
+            </div>
+          </div>
+          <div class="metrics">
+            <div class="metric"><div class="metric-num">128 <span class="delta good">↑7</span></div><div class="metric-cap">Active students</div></div>
+            <div class="metric"><div class="metric-num">214 <span class="delta good">↑12</span></div><div class="metric-cap">Lessons delivered</div></div>
+            <div class="metric"><div class="metric-num">81% <span class="delta bad">↓2</span></div><div class="metric-cap">Retention</div></div>
+            <div class="metric"><div class="metric-num">64% <span class="delta good">↑4</span></div><div class="metric-cap">Teacher utilisation</div></div>
+            <div class="metric"><div class="metric-num">3.1% <span class="delta bad">↑0.4</span></div><div class="metric-cap">No-shows</div></div>
+            <div class="metric"><div class="metric-num">62 <span class="delta flat">→</span></div><div class="metric-cap">NPS</div></div>
+          </div>
+        </section>
+
+        <section class="card reveal" aria-labelledby="needs-title">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow">Your queue</div>
+              <h2 class="card-title" id="needs-title" data-i18n="proto.founder.needsFounder">Needs a founder</h2>
+            </div>
+          </div>
+          <ul class="needs-list">
+            <li>
+              <button class="need-row" type="button" data-drawer="idle">
+                <span><span class="need-title">Students with no lesson in 14 days</span><span class="need-meta">Retention risk</span></span>
+                <span class="need-count bad">11</span>
+                <svg width="14" height="14" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </button>
+            </li>
+            <li>
+              <button class="need-row" type="button" data-drawer="requests">
+                <span><span class="need-title">Course access requests</span><span class="need-meta">Waiting for a decision</span></span>
+                <span class="need-count">2</span>
+                <svg width="14" height="14" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </button>
+            </li>
+            <li>
+              <button class="need-row" type="button" data-drawer="moderation">
+                <span><span class="need-title">Urgent moderation report</span><span class="need-meta">Safeguarding queue</span></span>
+                <span class="need-count bad">1</span>
+                <svg width="14" height="14" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </button>
+            </li>
+            <li>
+              <button class="need-row" type="button" data-drawer="replies">
+                <span><span class="need-title">Teachers waiting for a reply</span><span class="need-meta">Over 24 hours</span></span>
+                <span class="need-count">2</span>
+                <svg width="14" height="14" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </button>
+            </li>
+          </ul>
+        </section>
+
+        <section class="card reveal" aria-labelledby="spaces-title">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow" data-i18n="proto.founder.languageSpaces">Language spaces</div>
+              <h2 class="card-title" id="spaces-title" data-i18n="proto.founder.whereRooms">Where the rooms are</h2>
+            </div>
+            <button class="btn btn-quiet" type="button" data-toast="Opening language spaces…">All 12 →</button>
+          </div>
+          <ul class="needs-list">
+            <li><button class="need-row" type="button" data-toast="Opening English space…"><span><span class="need-title">English</span><span class="need-meta">3 rooms live · 41 students active</span></span><span class="need-count">3</span><svg width="14" height="14"><use href="#i-chevron"/></svg></button></li>
+            <li><button class="need-row" type="button" data-toast="Opening Italian space…"><span><span class="need-title">Italian</span><span class="need-meta">2 rooms live · 28 students active</span></span><span class="need-count">2</span><svg width="14" height="14"><use href="#i-chevron"/></svg></button></li>
+            <li><button class="need-row" type="button" data-toast="Opening Greek space…"><span><span class="need-title">Greek</span><span class="need-meta">1 room live · 9 students active</span></span><span class="need-count">1</span><svg width="14" height="14"><use href="#i-chevron"/></svg></button></li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+    <section class="card audit reveal" aria-labelledby="audit-title">
+      <div class="audit-head">
+        <div>
+          <div class="eyebrow">Append-only · latest 50</div>
+          <h2 id="audit-title" data-i18n="proto.founder.audit">Audit and safeguarding</h2>
+        </div>
+        <label class="small muted"><span data-i18n="proto.founder.actor">Actor</span>
+          <select id="audit-filter" aria-label="Filter audit log by actor">
+            <option value="all" data-i18n="proto.founder.allActors">All actors</option>
+            <option value="founder" data-i18n="proto.founder.founder">Founder</option>
+            <option value="teacher" data-i18n="proto.founder.teacher">Teacher</option>
+            <option value="system" data-i18n="proto.founder.system">System</option>
+          </select>
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table class="audit-table">
+          <thead><tr><th>Time</th><th>Event</th><th class="audit-col-detail">Detail</th><th>Actor</th></tr></thead>
+          <tbody id="audit-rows">
+            <tr data-actor="founder"><td class="mono">18:02</td><td class="audit-event">Access grant created</td><td class="audit-col-detail">Mina · Italian B1 · window to 30 Jun</td><td><span class="actor founder">founder</span></td></tr>
+            <tr data-actor="founder"><td class="mono">17:58</td><td class="audit-event">Teacher–student link created</td><td class="audit-col-detail">Giulia ↔ Marco</td><td><span class="actor founder">founder</span></td></tr>
+            <tr data-actor="teacher"><td class="mono">17:45</td><td class="audit-event">Lesson note shared</td><td class="audit-col-detail">Mina · Raccontare un episodio</td><td><span class="actor teacher">teacher</span></td></tr>
+            <tr data-actor="founder"><td class="mono">17:30</td><td class="audit-event">Profile language access changed</td><td class="audit-col-detail">Giulia · + Italian C1</td><td><span class="actor founder">founder</span></td></tr>
+            <tr data-actor="system"><td class="mono">17:12</td><td class="audit-event">Room dropped</td><td class="audit-col-detail">Sara · English A2 · connection lost</td><td><span class="actor system">system</span></td></tr>
+            <tr data-actor="founder"><td class="mono">16:54</td><td class="audit-event">Moderation report resolved</td><td class="audit-col-detail">Case #104 · dismissed with note</td><td><span class="actor founder">founder</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Prototype · founder operations · static data</span>
+    <span>Uses shared tokens · no Supabase · no production route</span>
+  </footer>
+</div>
+
+<!-- ================= DRAWER ================= -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+  <div class="drawer-head">
+    <div>
+      <div class="eyebrow" id="drawer-kicker">Queue</div>
+      <h2 id="drawer-title">Queue</h2>
+    </div>
+    <button class="drawer-close" type="button" data-close-drawer aria-label="Close panel"><svg width="15" height="15"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="drawer-body" id="drawer-body"></div>
+</aside>
+
+<!-- ================= DRAWER CONTENT ================= -->
+<template id="tpl-rooms">
+  <div class="drawer-note">Live rooms are read-only from here. Observing does not interrupt the teacher or the student.</div>
+  <ul class="drawer-list">
+    <li><div><strong>Marco</strong><span>English A2 · Giulia · 24:10 · live</span></div><button class="btn btn-ghost" type="button" data-drawer="observe"><span data-i18n="proto.common.observe">Observe</span></button></li>
+    <li><div><strong>Mina</strong><span>Italian B1 · Giulia · 12:02 · live</span></div><button class="btn btn-ghost" type="button" data-drawer="observe"><span data-i18n="proto.common.observe">Observe</span></button></li>
+    <li><div><strong>Group A3</strong><span>English B1 · Marco · 3 students · waiting</span></div><button class="btn btn-ghost" type="button" data-toast="Opening the room checklist…"><span data-i18n="proto.common.open">Open</span></button></li>
+    <li><div><strong>Sara</strong><span>English A2 · Luca · 41:37 · dropped</span></div><button class="btn btn-ghost" type="button" data-toast="Opening the connection report…"><span data-i18n="proto.common.review">Review</span></button></li>
+  </ul>
+</template>
+
+<template id="tpl-idle">
+  <div class="drawer-note">These students have not had a lesson in 14 days. The teacher owns the relationship; the founder unblocks it.</div>
+  <ul class="drawer-list">
+    <li><div><strong>Sara B.</strong><span>English A2 · last active 23 Nov · Giulia</span></div><button class="btn btn-ghost" type="button" data-toast="Nudge sent to Giulia.">Nudge teacher</button></li>
+    <li><div><strong>Marco D.</strong><span>Italian B1 · last active 21 Nov · Anna</span></div><button class="btn btn-ghost" type="button" data-toast="Nudge sent to Anna.">Nudge teacher</button></li>
+    <li><div><strong>Lena K.</strong><span>Greek A1 · last active 19 Nov · no teacher</span></div><button class="btn btn-ghost" type="button" data-toast="Opening the teacher match…">Match</button></li>
+    <li><div><strong>Omar S.</strong><span>French B2 · last active 18 Nov · Luca</span></div><button class="btn btn-ghost" type="button" data-toast="Nudge sent to Luca.">Nudge teacher</button></li>
+    <li><div><strong>Nadia P.</strong><span>English A2 · last active 17 Nov · Giulia</span></div><button class="btn btn-ghost" type="button" data-toast="Nudge sent to Giulia.">Nudge teacher</button></li>
+  </ul>
+</template>
+
+<template id="tpl-requests">
+  <div class="drawer-note">Approving a request writes the grant and closes the request in one action. Declining closes it without a grant.</div>
+  <div class="request">
+    <div class="request-top"><strong>Mina K.</strong><span class="pill pending">pending</span></div>
+    <p>Italian B1 · “I want to join the B1 conversation course.”</p>
+    <div class="request-actions"><button class="btn btn-primary" type="button" data-toast="Request approved. Grant written."><span data-i18n="proto.common.approve">Approve</span></button><button class="btn btn-ghost" type="button" data-toast="Request declined."><span data-i18n="proto.common.decline">Decline</span></button></div>
+  </div>
+  <div class="request">
+    <div class="request-top"><strong>Omar S.</strong><span class="pill pending">pending</span></div>
+    <p>French B2 · “My exam is in March; I need the writing module.”</p>
+    <div class="request-actions"><button class="btn btn-primary" type="button" data-toast="Request approved. Grant written."><span data-i18n="proto.common.approve">Approve</span></button><button class="btn btn-ghost" type="button" data-toast="Request declined."><span data-i18n="proto.common.decline">Decline</span></button></div>
+  </div>
+</template>
+
+<template id="tpl-moderation">
+  <div class="drawer-note">Urgent reports are triaged by a founder. The reporter is never identified to the reported person.</div>
+  <div class="report">
+    <span class="pill urgent">urgent · adult-to-teen contact</span>
+    <h3>Report #104</h3>
+    <p>Reported by a student · room message · today 17:48</p>
+    <p class="quote">“They asked for my personal number after the lesson.”</p>
+    <p>Reported person: a teacher · 1 prior report, dismissed.</p>
+    <div class="request-actions"><button class="btn btn-primary" type="button" data-toast="Opening case #104…">Open case</button><button class="btn btn-ghost" type="button" data-toast="Escalated to safeguarding review.">Escalate</button></div>
+  </div>
+</template>
+
+<template id="tpl-replies">
+  <div class="drawer-note">A teacher waiting more than 24 hours is a service signal, not a performance score.</div>
+  <ul class="drawer-list">
+    <li><div><strong>Giulia R.</strong><span>2 students waiting · last reply 26h ago</span></div><button class="btn btn-ghost" type="button" data-toast="Opening the thread with Giulia…">Open thread</button></li>
+    <li><div><strong>Luca M.</strong><span>1 student waiting · last reply 31h ago</span></div><button class="btn btn-ghost" type="button" data-toast="Opening the thread with Luca…">Open thread</button></li>
+  </ul>
+</template>
+
+<template id="tpl-observe">
+  <div class="observe-badge"><svg width="12" height="12"><use href="#i-eye"/></svg> <span data-i18n="proto.founder.readOnly">Read-only observer</span></div>
+  <div class="observe-meta"><span>Marco · English A2</span><span>Elapsed 24:10</span><span>Connection stable</span></div>
+  <div class="observe-roster">
+    <div class="observe-peer"><span class="initials">MA</span><div><strong>Marco</strong><span>student · mic on · camera on</span></div></div>
+    <div class="observe-peer"><span class="initials">GI</span><div><strong>Giulia</strong><span>teacher · host · speaking</span></div></div>
+  </div>
+  <div class="observe-stage">
+    <div class="eyebrow">Slide 6 of 10 · controlled practice</div>
+    <h3>Complete the sentence</h3>
+    <p>I <span class="blank">went</span> to the market yesterday and bought some bread.</p>
+  </div>
+  <p class="drawer-note">You are observing. No controls are available and participants are not interrupted.</p>
+  <button class="btn btn-ghost" type="button" data-close-drawer><span data-i18n="proto.founder.leaveObservation">Leave observation</span></button>
+</template>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>window.COSY_BASE_PATH = './';</script>
+<script src="../shared/js/i18n.js"></script>
+<script>
+  (function () {
+    'use strict';
+
+    var drawer = document.getElementById('drawer');
+    var scrim = document.getElementById('scrim');
+    var drawerTitle = document.getElementById('drawer-title');
+    var drawerKicker = document.getElementById('drawer-kicker');
+    var drawerBody = document.getElementById('drawer-body');
+    var toast = document.getElementById('toast');
+    var toastTimer = null;
+
+    var VIEWS = {
+      rooms: { kickerKey: 'proto.founder.liveNow', titleKey: 'proto.founder.liveRooms', tpl: 'tpl-rooms' },
+      idle: { kickerKey: 'proto.founder.retentionRisk', titleKey: 'proto.founder.idleTitle', tpl: 'tpl-idle' },
+      requests: { kickerKey: 'proto.founder.courseAccess', titleKey: 'proto.founder.requestsTitle', tpl: 'tpl-requests' },
+      moderation: { kickerKey: 'proto.founder.safeguarding', titleKey: 'proto.founder.moderationTitle', tpl: 'tpl-moderation' },
+      replies: { kickerKey: 'proto.founder.service', titleKey: 'proto.founder.repliesTitle', tpl: 'tpl-replies' },
+      observe: { kickerKey: 'proto.founder.observerMode', titleKey: 'proto.founder.observeTitle', tpl: 'tpl-observe' }
+    };
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2600);
+    }
+
+    async function openDrawer(key) {
+      var view = VIEWS[key];
+      if (!view) return;
+      var tpl = document.getElementById(view.tpl);
+      if (!tpl) return;
+      if (window.CosyI18n && window.CosyI18n.ready) {
+        try { await window.CosyI18n.ready; } catch (e) {}
+      }
+      var tr = function (k) { return window.CosyI18n ? window.CosyI18n.t(k) : k; };
+      drawerKicker.textContent = tr(view.kickerKey);
+      drawerTitle.textContent = tr(view.titleKey);
+      drawerBody.innerHTML = tpl.innerHTML;
+      if (window.CosyI18n && window.CosyI18n.applyDom) window.CosyI18n.applyDom(drawerBody);
+      drawer.classList.add('is-open');
+      scrim.classList.add('is-open');
+      drawer.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove('is-open');
+      scrim.classList.remove('is-open');
+      drawer.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('click', function (event) {
+      var opener = event.target.closest('[data-drawer]');
+      if (opener) { openDrawer(opener.getAttribute('data-drawer')); return; }
+      if (event.target.closest('[data-close-drawer]')) { closeDrawer(); return; }
+      var toaster = event.target.closest('[data-toast]');
+      if (toaster) showToast(toaster.getAttribute('data-toast'));
+    });
+
+    scrim.addEventListener('click', closeDrawer);
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') closeDrawer();
+    });
+
+    var roomSearch = document.getElementById('room-search');
+    var roomRows = Array.prototype.slice.call(document.querySelectorAll('#room-rows tr[data-room], #room-rows tr:not(.room-empty)'));
+    var roomEmpty = document.getElementById('room-empty');
+    var roomCount = document.getElementById('room-count');
+
+    function filterRooms() {
+      var q = roomSearch.value.trim().toLowerCase();
+      var shown = 0;
+      roomRows.forEach(function (row) {
+        var match = !q || row.textContent.toLowerCase().indexOf(q) !== -1;
+        row.hidden = !match;
+        if (match) shown += 1;
+      });
+      roomEmpty.hidden = shown !== 0;
+      roomCount.textContent = shown + ' of 6 rooms';
+    }
+    roomSearch.addEventListener('input', filterRooms);
+
+    var auditFilter = document.getElementById('audit-filter');
+    var auditRows = Array.prototype.slice.call(document.querySelectorAll('#audit-rows tr'));
+    auditFilter.addEventListener('change', function () {
+      var value = auditFilter.value;
+      auditRows.forEach(function (row) {
+        row.hidden = value !== 'all' && row.getAttribute('data-actor') !== value;
+      });
+    });
+  })();
+</script>
+</body>
+</html>

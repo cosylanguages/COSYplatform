@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FAF7F2">
+<title>Student home · prototype · COSYlanguages</title>
+<link rel="stylesheet" href="../shared/css/tokens.css">
+<style>
+  /* ---------------------------------------------------------------
+     Prototype only. Uses the platform tokens; no framework, no data.
+     --------------------------------------------------------------- */
+  :root {
+    --paper: var(--cosy-paper);
+    --card: var(--cosy-paper-card);
+    --card-aged: var(--cosy-paper-aged);
+    --ink: var(--cosy-color-ink);
+    --ink-soft: var(--cosy-color-ink-soft);
+    --muted: var(--cosy-color-ink-muted);
+    --faint: var(--cosy-color-ink-faint);
+    --line: var(--cosy-color-border);
+    --line-strong: var(--cosy-color-border-hover);
+    --stu: var(--cosy-platform-student);
+    --stu-deep: var(--cosy-platform-student-hover);
+    --stu-soft: var(--cosy-platform-student-light);
+    --stu-border: var(--cosy-platform-student-border);
+    --honey: var(--cosy-color-honey);
+    --honey-pale: var(--cosy-color-honey-pale);
+    --honey-mid: var(--cosy-color-honey-mid);
+    --danger: var(--cosy-semantic-error);
+    --danger-soft: var(--cosy-semantic-error-light);
+    --success: var(--cosy-semantic-success);
+    --success-soft: var(--cosy-semantic-success-light);
+    --radius: var(--cosy-radius-base);
+    --radius-sm: var(--cosy-radius-sm);
+    --radius-lg: var(--cosy-radius-lg);
+    --shadow: var(--cosy-shadow-paper);
+    --shadow-lift: var(--cosy-shadow-lift);
+    --font-display: var(--cosy-font-serif);
+    --font-body: var(--cosy-font-sans);
+    --font-hand: var(--cosy-font-hand);
+    --font-mono: var(--cosy-font-mono);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--ink);
+    background-color: var(--paper); background-image: var(--cosy-paper-grain);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.5;
+  }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  svg { display: block; }
+
+  .proto-bar {
+    display: flex; align-items: center; gap: 10px; padding: 7px 18px;
+    background: var(--stu-deep); color: #fdf7f2; font-size: 11px;
+    letter-spacing: .08em; text-transform: uppercase;
+  }
+  .proto-bar strong { font-weight: 700; letter-spacing: .12em; }
+  .proto-bar span { opacity: .74; text-transform: none; letter-spacing: .02em; }
+  .proto-bar .dot { width: 6px; height: 6px; border-radius: 999px; background: #f0c9b8; box-shadow: 0 0 0 3px rgba(240,201,184,.18); }
+
+  .shell { max-width: 1140px; margin: 0 auto; padding: 20px 22px 56px; }
+
+  /* ---------- top bar ---------- */
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 0 20px; border-bottom: 1px solid var(--line); margin-bottom: 22px; }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .brand-mark {
+    width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center;
+    background: var(--stu); color: #fff9f5; font-family: var(--font-display);
+    font-weight: 600; font-size: 19px; box-shadow: inset 0 -2px 0 rgba(0,0,0,.14);
+  }
+  .brand-name { font-family: var(--font-display); font-size: 19px; font-weight: 600; letter-spacing: -.01em; line-height: 1.1; white-space: nowrap; }
+  .brand-sub { font-size: 11px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+  .topbar-actions { display: flex; align-items: center; gap: 8px; }
+  .streak-chip {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px;
+    border-radius: 999px; background: var(--honey-pale); border: 1px solid var(--honey-mid);
+    color: var(--honey); font-size: 12px; font-weight: 700; white-space: nowrap;
+  }
+  .streak-chip .flame { color: var(--stu); }
+  .product-btn {
+    display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px;
+    border: 1px solid var(--line); border-radius: 10px; background: var(--card);
+    font-size: 12px; font-weight: 600; color: var(--ink-soft); position: relative;
+    white-space: nowrap; flex: 0 0 auto;
+  }
+  .product-btn:hover { border-color: var(--line-strong); }
+  .avatar { width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--stu-border); background: var(--stu-soft); color: var(--stu-deep); display: grid; place-items: center; font-weight: 700; font-size: 12px; }
+
+  .menu {
+    position: absolute; top: calc(100% + 6px); right: 0; min-width: 210px; z-index: 30;
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: var(--shadow-lift); padding: 5px; display: none;
+  }
+  .menu.is-open { display: block; animation: fadeIn .12s ease both; }
+  .menu button { display: flex; align-items: center; gap: 9px; width: 100%; border: 0; background: transparent; padding: 9px 10px; border-radius: 8px; text-align: left; font-size: 12.5px; }
+  .menu button:hover { background: var(--stu-soft); }
+  .menu .active { color: var(--stu-deep); font-weight: 700; }
+  .menu small { display: block; color: var(--muted); font-weight: 400; font-size: 11px; }
+
+  /* ---------- shared ---------- */
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 16px 18px 0; }
+  .eyebrow { font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+  .card-title { margin: 4px 0 0; font-family: var(--font-display); font-weight: 600; font-size: 17px; letter-spacing: -.01em; }
+  .muted { color: var(--muted); }
+  .small { font-size: 12px; }
+  .hand { font-family: var(--font-hand); font-size: 19px; color: var(--stu-deep); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; border-radius: 11px; border: 1px solid transparent; font-size: 13px; font-weight: 700; transition: transform .12s ease, box-shadow .12s ease, background .12s ease; }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--stu); color: #fff9f5; box-shadow: 0 1px 0 rgba(0,0,0,.12), 0 10px 18px -12px rgba(110,42,18,.7); }
+  .btn-primary:hover { background: var(--stu-deep); }
+  .btn-ghost { background: transparent; border-color: var(--line-strong); color: var(--ink-soft); }
+  .btn-ghost:hover { background: var(--card-aged); }
+  .btn-quiet { background: transparent; color: var(--muted); padding: 7px 10px; font-size: 12px; }
+  .btn-quiet:hover { color: var(--ink); background: var(--card-aged); }
+
+  /* ---------- greeting ---------- */
+  .greeting { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+  .greeting h1 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.05; letter-spacing: -.02em; }
+  .greeting h1 em { font-style: normal; color: var(--stu); }
+  .greeting p { margin: 6px 0 0; color: var(--muted); font-size: 13.5px; }
+  .week-badge { font-family: var(--font-hand); font-size: 20px; color: var(--stu-deep); transform: rotate(-1.5deg); }
+
+  /* ---------- continue hero ---------- */
+  .hero {
+    position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0,1fr) 190px;
+    gap: 24px; padding: 24px 26px; margin-bottom: 18px;
+    background:
+      radial-gradient(120% 140% at 100% 0%, rgba(184,67,24,.10), transparent 58%),
+      var(--card);
+    border: 1px solid var(--stu-border); border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lift);
+  }
+  .hero::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 4px; border-radius: 0 4px 4px 0; background: var(--stu); }
+  .hero-main { min-width: 0; padding-left: 6px; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--stu-deep); }
+  .pulse { width: 7px; height: 7px; border-radius: 999px; background: var(--stu); box-shadow: 0 0 0 0 rgba(184,67,24,.35); animation: pulse 2.2s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(184,67,24,.32); } 70% { box-shadow: 0 0 0 8px rgba(184,67,24,0); } 100% { box-shadow: 0 0 0 0 rgba(184,67,24,0); } }
+  .hero h2 { margin: 10px 0 2px; font-family: var(--font-display); font-weight: 600; font-size: clamp(25px, 3.1vw, 35px); line-height: 1.06; letter-spacing: -.02em; }
+  .hero h2 em { font-style: normal; color: var(--stu); }
+  .hero-sub { margin: 6px 0 0; color: var(--ink-soft); font-size: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 13px; }
+  .chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; background: var(--card-aged); color: var(--ink-soft); border: 1px solid var(--line); }
+  .chip.good { background: var(--success-soft); color: var(--success); border-color: #cfe6d6; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 17px; }
+  .hero-bar { margin-top: 16px; display: flex; align-items: center; gap: 10px; }
+  .bar { height: 6px; border-radius: 999px; background: var(--card-aged); overflow: hidden; flex: 1; }
+  .bar > span { display: block; height: 100%; border-radius: inherit; background: var(--stu); }
+  .hero-pct { font-size: 11px; color: var(--muted); font-family: var(--font-mono); }
+
+  .ring { align-self: center; justify-self: center; position: relative; width: 150px; height: 150px; display: grid; place-items: center; }
+  .ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+  .ring-track { stroke: var(--line); }
+  .ring-fill { stroke: var(--stu); stroke-linecap: round; }
+  .ring-label { text-align: center; position: relative; }
+  .ring-num { font-family: var(--font-display); font-size: 33px; font-weight: 600; line-height: 1; }
+  .ring-cap { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); margin-top: 3px; }
+
+  /* ---------- layout ---------- */
+  .columns { display: grid; grid-template-columns: minmax(0,1fr) 330px; gap: 18px; align-items: start; }
+  .stack { display: grid; gap: 18px; }
+
+  /* ---------- today ---------- */
+  .today-list { list-style: none; margin: 10px 0 0; padding: 0 10px 10px; }
+  .today-item {
+    display: grid; grid-template-columns: 24px 1fr auto; gap: 10px; align-items: center;
+    width: 100%; text-align: left; border: 0; background: transparent;
+    padding: 11px 8px; border-radius: 12px;
+  }
+  .today-item + .today-item { border-top: 1px dashed var(--line); }
+  .today-item:hover { background: var(--card-aged); }
+  .check {
+    width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--line-strong);
+    display: grid; place-items: center; color: transparent; background: var(--card);
+  }
+  .today-item.done .check { background: var(--stu); border-color: var(--stu); color: #fff9f5; }
+  .today-item.done .today-title { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--stu-border); }
+  .today-title { font-size: 13px; font-weight: 600; }
+  .today-meta { font-size: 11.5px; color: var(--muted); }
+  .today-tag { font-size: 10.5px; font-weight: 700; color: var(--stu-deep); background: var(--stu-soft); border: 1px solid var(--stu-border); padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+  .today-count { font-size: 11px; color: var(--muted); }
+
+  /* ---------- skills ---------- */
+  .skills { padding: 12px 18px 18px; display: grid; gap: 11px; }
+  .skill { display: grid; grid-template-columns: 76px 1fr 34px; gap: 10px; align-items: center; }
+  .skill-name { font-size: 12px; color: var(--ink-soft); }
+  .skill-bar { height: 6px; border-radius: 999px; background: var(--card-aged); overflow: hidden; }
+  .skill-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--stu); }
+  .skill-bar.weak > span { background: var(--honey); }
+  .skill-val { font-size: 11px; color: var(--muted); font-family: var(--font-mono); text-align: right; }
+
+  /* ---------- homework ---------- */
+  .hw-list { list-style: none; margin: 10px 0 0; padding: 0 10px 10px; }
+  .hw {
+    display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center;
+    padding: 11px 8px; border-radius: 12px;
+  }
+  .hw + .hw { border-top: 1px dashed var(--line); }
+  .hw:hover { background: var(--card-aged); }
+  .hw-icon { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: var(--stu-soft); color: var(--stu-deep); border: 1px solid var(--stu-border); }
+  .hw-icon.overdue { background: var(--danger-soft); color: var(--danger); border-color: #f0cccc; }
+  .hw-title { font-size: 13px; font-weight: 600; }
+  .hw-meta { font-size: 11.5px; color: var(--muted); }
+  .pill { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+  .pill.due { background: var(--honey-pale); color: var(--honey); border: 1px solid var(--honey-mid); }
+  .pill.overdue { background: var(--danger-soft); color: var(--danger); border: 1px solid #f0cccc; }
+  .pill.done { background: var(--success-soft); color: var(--success); border: 1px solid #cfe6d6; }
+
+  /* ---------- teacher ---------- */
+  .teacher-body { padding: 14px 18px 18px; display: grid; gap: 12px; }
+  .teacher-top { display: flex; align-items: center; gap: 11px; }
+  .teacher-avatar { width: 44px; height: 44px; border-radius: 999px; display: grid; place-items: center; background: var(--stu-soft); border: 1px solid var(--stu-border); color: var(--stu-deep); font-weight: 800; font-size: 13px; }
+  .teacher-name { font-weight: 700; font-size: 14px; }
+  .teacher-next { font-size: 11.5px; color: var(--muted); }
+  .teacher-note { font-family: var(--font-hand); font-size: 20px; line-height: 1.2; color: var(--stu-deep); background: var(--card-aged); border-left: 3px solid var(--stu); padding: 9px 11px; border-radius: 0 9px 9px 0; }
+  .teacher-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+
+  /* ---------- path ---------- */
+  .path { padding: 14px 18px 18px; }
+  .path-track { position: relative; display: flex; justify-content: space-between; margin-top: 8px; }
+  .path-track::before { content: ""; position: absolute; left: 10px; right: 10px; top: 8px; height: 2px; background: var(--line); }
+  .path-track::after { content: ""; position: absolute; left: 10px; top: 8px; height: 2px; width: 48%; background: var(--stu); }
+  .path-step { position: relative; z-index: 1; display: grid; justify-items: center; gap: 5px; }
+  .path-dot { width: 17px; height: 17px; border-radius: 999px; background: var(--card); border: 2px solid var(--line); display: grid; place-items: center; color: transparent; }
+  .path-step.done .path-dot { background: var(--stu); border-color: var(--stu); color: #fff9f5; }
+  .path-step.now .path-dot { background: var(--card); border-color: var(--stu); box-shadow: 0 0 0 4px var(--stu-soft); }
+  .path-label { font-size: 10px; color: var(--muted); font-weight: 600; }
+  .path-step.now .path-label { color: var(--stu-deep); }
+  .path-caption { margin-top: 12px; font-size: 11.5px; color: var(--muted); }
+
+  /* ---------- weekly ---------- */
+  .weekly { padding: 12px 18px 18px; }
+  .week-bars { display: flex; align-items: flex-end; gap: 6px; height: 56px; margin: 8px 0 4px; }
+  .week-bars span { flex: 1; background: var(--stu-soft); border-radius: 3px 3px 0 0; border: 1px solid var(--stu-border); border-bottom: 0; }
+  .week-bars span.on { background: var(--stu); border-color: var(--stu); }
+  .week-days { display: flex; gap: 6px; }
+  .week-days span { flex: 1; text-align: center; font-size: 9.5px; color: var(--faint); }
+  .week-stats { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: 12px; font-size: 11.5px; color: var(--muted); }
+  .week-stats strong { color: var(--ink); font-family: var(--font-display); font-size: 15px; font-weight: 600; margin-right: 3px; }
+
+  /* ---------- words ---------- */
+  .words { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 18px 18px; }
+  .word { font-size: 12px; padding: 5px 9px; border-radius: 999px; background: var(--card-aged); border: 1px solid var(--line); color: var(--ink-soft); }
+  .word b { color: var(--stu-deep); }
+
+  /* ---------- footer ---------- */
+  .foot { margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 11px; color: var(--faint); display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; }
+
+  /* ---------- focus mode ---------- */
+  .focus { display: none; max-width: 1140px; margin: 0 auto; padding: 20px 22px 56px; }
+  .focus.is-open { display: block; animation: fadeUp .28s ease both; }
+  #home.is-hidden { display: none; }
+
+  .focus-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; margin-bottom: 12px; background: var(--stu-deep); color: #fdf7f2; border-radius: var(--radius); box-shadow: var(--shadow); }
+  .focus-title { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; }
+  .focus-title .dot { width: 7px; height: 7px; border-radius: 999px; background: #f0c9b8; box-shadow: 0 0 0 3px rgba(240,201,184,.18); }
+  .focus-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 12px; color: rgba(253,247,242,.78); }
+  .focus-meta strong { color: #fffdf8; font-family: var(--font-mono); font-weight: 600; }
+  .focus-top .btn-ghost { border-color: rgba(253,247,242,.35); color: #fdf7f2; }
+
+  .focus-grid { display: grid; grid-template-columns: minmax(0,1fr) 270px; gap: 12px; align-items: stretch; }
+  .stage { position: relative; min-height: 430px; display: flex; flex-direction: column; overflow: hidden; background: #fffdf8; }
+  .stage-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  .seg { display: inline-flex; background: var(--card-aged); border: 1px solid var(--line); border-radius: 9px; padding: 2px; }
+  .seg button { border: 0; background: transparent; padding: 4px 10px; border-radius: 7px; font-size: 11px; font-weight: 700; color: var(--muted); }
+  .seg button[aria-pressed="true"] { background: var(--card); color: var(--stu-deep); box-shadow: var(--shadow); }
+  .stage-body { flex: 1; display: grid; place-items: center; padding: 26px; text-align: center; background-image: radial-gradient(circle at 50% 0%, rgba(184,67,24,.06), transparent 62%); }
+  .slide-card { max-width: 440px; width: 100%; }
+  .slide-kicker { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+  .slide-card h3 { font-family: var(--font-display); font-size: clamp(22px, 3vw, 30px); font-weight: 600; margin: 8px 0 14px; line-height: 1.15; }
+  .gap-line { font-size: 18px; line-height: 1.7; color: var(--ink-soft); }
+  .gap { display: inline-block; min-width: 96px; padding: 2px 10px; margin: 0 2px; border-bottom: 2px solid var(--stu); background: var(--stu-soft); color: var(--stu-deep); font-weight: 700; border-radius: 4px 4px 0 0; }
+  .hint { margin-top: 18px; font-size: 12px; color: var(--faint); }
+  .stage-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 14px; border-top: 1px solid var(--line); font-size: 11px; color: var(--muted); }
+  .progress { flex: 1; height: 5px; border-radius: 999px; background: var(--card-aged); overflow: hidden; }
+  .progress > span { display: block; height: 100%; background: var(--stu); border-radius: inherit; }
+
+  .side { padding: 12px; display: grid; gap: 12px; align-content: start; }
+  .side h2 { margin: 0 0 8px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+  .side-block { border: 1px solid var(--line); border-radius: 11px; padding: 10px 11px; background: var(--card); }
+  .side-label { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+  .side-value { font-family: var(--font-display); font-size: 19px; font-weight: 600; margin-top: 2px; }
+  .side-note { font-size: 12px; color: var(--ink-soft); margin-top: 3px; }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; padding: 10px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .tool { display: inline-flex; align-items: center; gap: 6px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 9px; background: var(--card); font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+  .tool:hover { border-color: var(--line-strong); background: var(--card-aged); }
+  .tool.help { margin-left: auto; background: var(--honey-pale); border-color: var(--honey-mid); color: var(--honey); }
+  .tool.finish { background: var(--stu); border-color: var(--stu); color: #fff9f5; }
+  .tool.finish:hover { background: var(--stu-deep); }
+
+  /* ---------- recap ---------- */
+  .recap { position: fixed; inset: 0; z-index: 40; display: none; place-items: center; background: rgba(28,25,23,.44); padding: 20px; }
+  .recap.is-open { display: grid; animation: fadeIn .16s ease both; }
+  .recap-card { width: min(560px, 100%); max-height: 90vh; overflow: auto; padding: 24px; border-radius: var(--radius-lg); background: var(--card); box-shadow: var(--shadow-lift); }
+  .recap-card h2 { font-family: var(--font-display); font-size: 26px; margin: 4px 0 4px; }
+  .recap-grid { display: grid; gap: 12px; margin-top: 16px; }
+  .recap-block { border-left: 3px solid var(--stu); padding: 4px 0 4px 12px; }
+  .recap-block h3 { margin: 0 0 3px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+  .recap-block p { margin: 0; font-size: 13px; color: var(--ink-soft); }
+  .recap-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+
+  /* ---------- toast ---------- */
+  .toast { position: fixed; right: 18px; bottom: 18px; z-index: 60; background: var(--stu-deep); color: #fdf7f2; padding: 11px 15px; border-radius: 10px; font-size: 13px; box-shadow: var(--shadow-lift); opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .18s ease, transform .18s ease; max-width: 320px; }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .reveal { animation: fadeUp .45s ease both; }
+  .reveal:nth-child(2) { animation-delay: .05s; }
+  .reveal:nth-child(3) { animation-delay: .1s; }
+  .reveal:nth-child(4) { animation-delay: .15s; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 980px) {
+    .columns { grid-template-columns: 1fr; }
+    .focus-grid { grid-template-columns: 1fr; }
+    .side { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+    .side h2 { width: 100%; }
+  }
+  @media (max-width: 720px) {
+    .shell, .focus { padding: 14px 14px 40px; }
+    .topbar { gap: 10px; }
+    .brand { gap: 8px; min-width: 0; }
+    .brand-mark { width: 34px; height: 34px; }
+    .brand-name { font-size: 17px; }
+    .brand-tail, .brand-dot { display: none; }
+    .topbar-actions { gap: 5px; }
+    .streak-chip { padding: 6px 8px; }
+    .streak-text { display: none; }
+    .product-btn { padding: 6px 8px; }
+    .avatar { width: 32px; height: 32px; }
+    .hero { grid-template-columns: 1fr; padding: 20px; }
+    .ring { width: 96px; height: 96px; justify-self: start; }
+    .ring-num { font-size: 25px; }
+    .brand-sub { display: none; }
+    .topbar { align-items: flex-start; }
+    .greeting { align-items: flex-start; }
+    .week-badge { display: none; }
+    .today-item { grid-template-columns: 24px 1fr; }
+    .today-item .today-tag { grid-column: 2; justify-self: start; }
+    .hw { grid-template-columns: 34px 1fr; }
+    .hw .pill { grid-column: 2; justify-self: start; }
+    .focus-top .btn-ghost { order: 3; }
+    .stage { min-height: 320px; }
+    .stage-body { padding: 18px; }
+    .toolbar .tool span { display: none; }
+    .toolbar .tool { padding: 9px; }
+    .toolbar .tool.help { margin-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="proto-bar">
+  <span class="dot" aria-hidden="true"></span>
+  <strong>Prototype</strong>
+  <span>student home · static mock · no live data</span>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5-10-6.5Z" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1.5 3.5-.5 4.8-1.6 6.2-1 1.3-1.9 2.6-1.9 4.3a4.5 4.5 0 0 0 9 0c0-2-1-3.4-2-4.8-.7-1-1.4-2-1.4-3.2-1.2.8-1.7 1.9-1.9 3.1C11.4 7.6 11.6 5.2 12 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15ZM4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5V3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 3v5h5M8 12h8M8 16h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m15 10 5-3v10l-5-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12V6.5a1.5 1.5 0 0 1 3 0V11m0-5.5a1.5 1.5 0 0 1 3 0V11m0-4.5a1.5 1.5 0 0 1 3 0V13m0-3.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.5a5 5 0 0 1-4-2L5 14.5a1.7 1.7 0 0 1 2.6-2.1L9 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 3 20h18L12 4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9.5v4.5M12 17.2v.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4m0 1h11l-1.5 4L16 13H5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="shell" id="home">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">C</div>
+      <div>
+        <div class="brand-name">COSY<span class="brand-dot" style="color:var(--stu)">·</span><span class="brand-tail">learning</span></div>
+        <div class="brand-sub" data-i18n="proto.student.home">Student home</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="streak-chip" aria-label="6-day streak"><svg class="flame" width="14" height="14" aria-hidden="true"><use href="#i-flame"/></svg><span class="streak-label"><span class="streak-num">6</span><span class="streak-text">-day streak</span></span></span>
+      <div style="position:relative">
+        <button class="product-btn" type="button" data-toggle-products aria-haspopup="menu" aria-expanded="false">
+          <span id="product-label">Italian B1</span>
+          <svg width="13" height="13" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+        <div class="menu" id="product-menu" role="menu">
+          <button type="button" class="active" role="menuitem" data-product="Italian B1">
+            <svg width="14" height="14"><use href="#i-book"/></svg>
+            <span>Italian B1 <small>General · Unit 3 of 13</small></span>
+          </button>
+          <button type="button" role="menuitem" data-product="English A2">
+            <svg width="14" height="14"><use href="#i-book"/></svg>
+            <span>English A2 <small>General · Unit 5 of 11</small></span>
+          </button>
+        </div>
+      </div>
+      <div class="avatar" title="Mina" aria-label="Signed in as Mina">MI</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="greeting reveal">
+      <div>
+        <h1>Good evening, <em>Mina</em>.</h1>
+        <p>You are 68% through Italian B1. One small lesson today keeps the streak alive.</p>
+      </div>
+      <span class="week-badge" aria-hidden="true">week 14 · keep going</span>
+    </div>
+
+    <section class="hero reveal" aria-labelledby="continue-title">
+      <div class="hero-main">
+        <div class="hero-eyebrow"><span class="pulse" aria-hidden="true"></span> <span data-i18n="proto.student.continue">Continue where you stopped</span></div>
+        <h2 id="continue-title">Raccontare <em>un episodio</em></h2>
+        <p class="hero-sub">Unit 3 · Lesson 4 — the past tense inside a story</p>
+        <div class="chips">
+          <span class="chip"><svg width="12" height="12" aria-hidden="true"><use href="#i-clock"/></svg> 12 min</span>
+          <span class="chip good"><svg width="12" height="12" aria-hidden="true"><use href="#i-check"/></svg> 4 of 10 slides done</span>
+          <span class="chip">5 words to review</span>
+        </div>
+        <div class="hero-bar">
+          <div class="bar" aria-label="Lesson progress 40%"><span style="width:40%"></span></div>
+          <span class="hero-pct">40%</span>
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-primary" type="button" data-start-focus>
+            <svg width="15" height="15" aria-hidden="true"><use href="#i-play"/></svg>
+            <span data-i18n="proto.student.resume">Resume lesson</span>
+          </button>
+          <button class="btn btn-ghost" type="button" data-toast="Opening the unit map…"><span data-i18n="proto.student.seeNext">See what's next</span></button>
+        </div>
+      </div>
+      <div class="ring" aria-label="Course progress 68%">
+        <svg viewBox="0 0 150 150" aria-hidden="true">
+          <circle class="ring-track" cx="75" cy="75" r="66" fill="none" stroke-width="7"/>
+          <circle class="ring-fill" cx="75" cy="75" r="66" fill="none" stroke-width="7" stroke-dasharray="414" stroke-dashoffset="132"/>
+        </svg>
+        <div class="ring-label">
+          <div class="ring-num">68</div>
+          <div class="ring-cap">% course</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="columns">
+      <div class="stack">
+        <section class="card reveal" aria-labelledby="today-title">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow">Three small things</div>
+              <h2 class="card-title" id="today-title" data-i18n="proto.student.today">Today</h2>
+            </div>
+            <span class="today-count" id="today-count">0 of 3 done</span>
+          </div>
+          <ul class="today-list">
+            <li>
+              <button class="today-item" type="button" data-today aria-pressed="false">
+                <span class="check" aria-hidden="true"><svg width="12" height="12"><use href="#i-check"/></svg></span>
+                <span>
+                  <span class="today-title">Review 5 words</span>
+                  <span class="today-meta" style="display:block">mercato · pane · spesa · racconto · svolta</span>
+                </span>
+                <span class="today-tag">2 min</span>
+              </button>
+            </li>
+            <li>
+              <button class="today-item" type="button" data-today aria-pressed="false">
+                <span class="check" aria-hidden="true"><svg width="12" height="12"><use href="#i-check"/></svg></span>
+                <span>
+                  <span class="today-title">Daily challenge</span>
+                  <span class="today-meta" style="display:block">One listening question, one win</span>
+                </span>
+                <span class="today-tag">2 min</span>
+              </button>
+            </li>
+            <li>
+              <button class="today-item" type="button" data-today aria-pressed="false">
+                <span class="check" aria-hidden="true"><svg width="12" height="12"><use href="#i-check"/></svg></span>
+                <span>
+                  <span class="today-title">Lesson with Giulia</span>
+                  <span class="today-meta" style="display:block">Today at 18:00 · 1-on-1 · Italian B1</span>
+                </span>
+                <span class="today-tag">18:00</span>
+              </button>
+            </li>
+          </ul>
+        </section>
+
+        <section class="card reveal" aria-labelledby="skills-title">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow">What is strong, what needs work</div>
+              <h2 class="card-title" id="skills-title" data-i18n="proto.student.skills">Your skills</h2>
+            </div>
+            <span class="hand" aria-hidden="true">writing is next</span>
+          </div>
+          <div class="skills">
+            <div class="skill"><span class="skill-name">Speaking</span><div class="skill-bar"><span style="width:74%"></span></div><span class="skill-val">74%</span></div>
+            <div class="skill"><span class="skill-name">Listening</span><div class="skill-bar"><span style="width:66%"></span></div><span class="skill-val">66%</span></div>
+            <div class="skill"><span class="skill-name">Reading</span><div class="skill-bar"><span style="width:81%"></span></div><span class="skill-val">81%</span></div>
+            <div class="skill"><span class="skill-name">Writing</span><div class="skill-bar weak"><span style="width:42%"></span></div><span class="skill-val">42%</span></div>
+            <div class="skill"><span class="skill-name">Vocabulary</span><div class="skill-bar"><span style="width:70%"></span></div><span class="skill-val">70%</span></div>
+            <div class="skill"><span class="skill-name">Grammar</span><div class="skill-bar"><span style="width:63%"></span></div><span class="skill-val">63%</span></div>
+          </div>
+        </section>
+
+        <section class="card reveal" aria-labelledby="hw-title">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow">From Giulia</div>
+              <h2 class="card-title" id="hw-title" data-i18n="proto.student.homework">Homework inbox</h2>
+            </div>
+            <span class="today-count">2 due · 1 overdue</span>
+          </div>
+          <ul class="hw-list">
+            <li class="hw">
+              <span class="hw-icon" aria-hidden="true"><svg width="15" height="15"><use href="#i-note"/></svg></span>
+              <div>
+                <div class="hw-title">Write a 60-word story about yesterday</div>
+                <div class="hw-meta">Use five past-tense verbs and two sequencers</div>
+              </div>
+              <span class="pill due">due tomorrow</span>
+            </li>
+            <li class="hw">
+              <span class="hw-icon overdue" aria-hidden="true"><svg width="15" height="15"><use href="#i-alert"/></svg></span>
+              <div>
+                <div class="hw-title">Listening: market dialogue</div>
+                <div class="hw-meta">6 questions · audio 2:40</div>
+              </div>
+              <span class="pill overdue">2 days late</span>
+            </li>
+            <li class="hw">
+              <span class="hw-icon" aria-hidden="true"><svg width="15" height="15"><use href="#i-check"/></svg></span>
+              <div>
+                <div class="hw-title">Vocabulary: food and shopping</div>
+                <div class="hw-meta">Reviewed 28 November</div>
+              </div>
+              <span class="pill done">done</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <aside class="stack">
+        <section class="card reveal" aria-labelledby="teacher-title">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow" data-i18n="proto.student.teacher">Your teacher</div>
+              <h2 class="card-title" id="teacher-title">Giulia</h2>
+            </div>
+          </div>
+          <div class="teacher-body">
+            <div class="teacher-top">
+              <span class="teacher-avatar" aria-hidden="true">GI</span>
+              <div>
+                <div class="teacher-name">Giulia R.</div>
+                <div class="teacher-next">Next session · today 18:00</div>
+              </div>
+            </div>
+            <div class="teacher-note">“Your past tense is landing. Let's make the story longer next time.”</div>
+            <div class="teacher-actions">
+              <button class="btn btn-primary" type="button" data-toast="Opening chat with Giulia…"><span data-i18n="proto.common.message">Message</span></button>
+              <button class="btn btn-ghost" type="button" data-toast="Opening shared lesson notes…"><span data-i18n="proto.common.notes">Notes</span></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card reveal" aria-labelledby="path-title">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow">Where you are</div>
+              <h2 class="card-title" id="path-title" data-i18n="proto.student.path">Your path</h2>
+            </div>
+          </div>
+          <div class="path">
+            <div class="path-track" aria-label="Levels: A1 and A2 done, B1 current, B2 and C1 ahead">
+              <div class="path-step done"><span class="path-dot"><svg width="10" height="10"><use href="#i-check"/></svg></span><span class="path-label">A1</span></div>
+              <div class="path-step done"><span class="path-dot"><svg width="10" height="10"><use href="#i-check"/></svg></span><span class="path-label">A2</span></div>
+              <div class="path-step now"><span class="path-dot"></span><span class="path-label">B1</span></div>
+              <div class="path-step"><span class="path-dot"></span><span class="path-label">B2</span></div>
+              <div class="path-step"><span class="path-dot"></span><span class="path-label">C1</span></div>
+            </div>
+            <p class="path-caption">B1 · Unit 3 of 13 · 22 lessons left in this level</p>
+          </div>
+        </section>
+
+        <section class="card reveal" aria-labelledby="week-title">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow">Last seven days</div>
+              <h2 class="card-title" id="week-title" data-i18n="proto.student.week">Your week</h2>
+            </div>
+          </div>
+          <div class="weekly">
+            <div class="week-bars" aria-hidden="true">
+              <span style="height:40%"></span><span class="on" style="height:70%"></span><span style="height:30%"></span><span class="on" style="height:85%"></span><span style="height:55%"></span><span class="on" style="height:65%"></span><span style="height:25%"></span>
+            </div>
+            <div class="week-days" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+            <div class="week-stats">
+              <span><strong>3</strong> lessons</span>
+              <span><strong>38</strong> words</span>
+              <span><strong>6</strong> day streak</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card reveal" aria-labelledby="words-title">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow">From your last lesson</div>
+              <h2 class="card-title" id="words-title" data-i18n="proto.student.words">Words to keep</h2>
+            </div>
+            <button class="btn btn-quiet" type="button" data-toast="Opening the word review…"><span data-i18n="proto.common.review">Review</span></button>
+          </div>
+          <div class="words">
+            <span class="word"><b>il mercato</b> · market</span>
+            <span class="word"><b>il pane</b> · bread</span>
+            <span class="word"><b>la spesa</b> · shopping</span>
+            <span class="word"><b>il racconto</b> · story</span>
+            <span class="word"><b>la svolta</b> · turning point</span>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <span>Prototype · student home · static data</span>
+    <span>Uses shared tokens · no Supabase · no production route</span>
+  </footer>
+</div>
+
+<!-- ================= FOCUS MODE MOCK ================= -->
+<section class="focus" id="focus" aria-label="Lesson focus mode mock">
+  <div class="focus-top">
+    <div class="focus-title"><span class="dot" aria-hidden="true"></span> Lesson 4 · Raccontare un episodio</div>
+    <div class="focus-meta">
+      <span>Slide <strong>4</strong> of 10</span>
+      <span>Elapsed <strong>08:12</strong></span>
+    </div>
+    <button class="btn btn-ghost" type="button" data-finish-focus><span data-i18n="proto.student.finishLesson">Finish lesson</span></button>
+  </div>
+
+  <div class="focus-grid">
+    <div class="card stage" aria-label="Lesson stage">
+      <div class="stage-head">
+        <div class="seg" role="group" aria-label="Stage view">
+          <button type="button" aria-pressed="true">Lesson</button>
+          <button type="button" aria-pressed="false" data-toast="The whiteboard opens when Giulia shares it.">Whiteboard</button>
+        </div>
+        <span class="small muted">Past tense · narration</span>
+      </div>
+      <div class="stage-body">
+        <div class="slide-card">
+          <div class="slide-kicker">Raccontare un episodio · 4</div>
+          <h3>Completa la storia</h3>
+          <p class="gap-line">Ieri <span class="gap">sono andato</span> al mercato e <span class="gap">ho comprato</span> del pane.</p>
+          <p class="hint">Say the sentence aloud, then try it with <em>lei</em>.</p>
+        </div>
+      </div>
+      <div class="stage-foot">
+        <span>4 / 10</span>
+        <div class="progress" aria-hidden="true"><span style="width:40%"></span></div>
+        <span>6 left</span>
+      </div>
+    </div>
+
+    <aside class="card side" aria-label="Lesson help">
+      <div>
+        <h2 data-i18n="proto.student.inThisLesson">In this lesson</h2>
+        <div class="side-block">
+          <div class="side-label">Focus</div>
+          <div class="side-value">Past tense</div>
+          <div class="side-note">Narration: what happened, in order.</div>
+        </div>
+      </div>
+      <div class="side-block">
+        <div class="side-label">New words</div>
+        <div class="side-note">il mercato · il pane · la spesa · il racconto</div>
+      </div>
+      <div class="side-block" style="border-color:var(--honey-mid);background:var(--honey-pale)">
+        <div class="side-label" style="color:var(--honey)">Tip</div>
+        <div class="side-note" style="color:var(--honey)">Ask yourself who is speaking. The ending of <em>andato</em> follows the speaker.</div>
+      </div>
+      <button class="btn btn-ghost" type="button" data-toast="Your question was sent to Giulia.">Ask Giulia privately</button>
+    </aside>
+  </div>
+
+  <div class="toolbar" aria-label="Student tools">
+    <button class="tool" type="button" data-toast="Microphone toggled."><svg width="13" height="13"><use href="#i-mic"/></svg><span>Mic</span></button>
+    <button class="tool" type="button" data-toast="Camera toggled."><svg width="13" height="13"><use href="#i-cam"/></svg><span>Camera</span></button>
+    <button class="tool" type="button" data-toast="Hand raised. Giulia can see it."><svg width="13" height="13"><use href="#i-hand"/></svg><span>Raise hand</span></button>
+    <button class="tool" type="button" data-toast="Opening chat…"><svg width="13" height="13"><use href="#i-chat"/></svg><span>Chat</span></button>
+    <button class="tool" type="button" data-toast="Opening your notes…"><svg width="13" height="13"><use href="#i-note"/></svg><span>Notes</span></button>
+    <button class="tool" type="button" data-toast="Opening the dictionary…"><svg width="13" height="13"><use href="#i-book"/></svg><span>Word</span></button>
+    <button class="tool" type="button" data-toast="Opening irregular verbs…"><svg width="13" height="13"><use href="#i-flag"/></svg><span>Verbs</span></button>
+    <button class="tool help" type="button" data-toast="Giulia has been told you are stuck."><svg width="13" height="13"><use href="#i-alert"/></svg><span>I'm stuck</span></button>
+  </div>
+</section>
+
+<!-- ================= RECAP ================= -->
+<div class="recap" id="recap" role="dialog" aria-modal="true" aria-labelledby="recap-title">
+  <div class="recap-card">
+    <div class="eyebrow"><span data-i18n="proto.student.lessonComplete">Lesson complete</span> · 42 minutes</div>
+    <h2 id="recap-title">Mina · Raccontare un episodio</h2>
+    <p class="muted small" style="margin:0">Giulia shared this recap with you. It is also in your notes.</p>
+    <div class="recap-grid">
+      <div class="recap-block">
+        <h3>What we did</h3>
+        <p>Past tense narration: <em>sono andato</em>, <em>ho comprato</em>, sequencing with <em>prima</em> and <em>dopo</em>.</p>
+      </div>
+      <div class="recap-block">
+        <h3>New words</h3>
+        <p>il mercato · il pane · la spesa · il racconto · l'episodio · la svolta</p>
+      </div>
+      <div class="recap-block">
+        <h3>One correction</h3>
+        <p><em>Sono andato</em> agrees with the speaker. You said <em>sono andata</em> once and fixed it yourself.</p>
+      </div>
+      <div class="recap-block">
+        <h3>Homework</h3>
+        <p>Write a 60-word story about yesterday. Use five past-tense verbs and two sequencers.</p>
+      </div>
+      <div class="recap-block">
+        <h3>Next lesson</h3>
+        <p>Lesson 5 · Descrivere il posto — the imperfect tense, describing a scene.</p>
+      </div>
+    </div>
+    <div class="recap-actions">
+      <button class="btn btn-primary" type="button" data-back-home><span data-i18n="proto.student.backHome">Back to my home</span></button>
+      <button class="btn btn-ghost" type="button" data-toast="Opening the homework editor…"><span data-i18n="proto.student.startHomework">Start homework now</span></button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>window.COSY_BASE_PATH = './';</script>
+<script src="../shared/js/i18n.js"></script>
+<script>
+  (function () {
+    'use strict';
+
+    var home = document.getElementById('home');
+    var focus = document.getElementById('focus');
+    var recap = document.getElementById('recap');
+    var toast = document.getElementById('toast');
+    var toastTimer = null;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2600);
+    }
+
+    function openFocus() {
+      home.classList.add('is-hidden');
+      focus.classList.add('is-open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openRecap() { recap.classList.add('is-open'); }
+
+    function backHome() {
+      recap.classList.remove('is-open');
+      focus.classList.remove('is-open');
+      home.classList.remove('is-hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    var productBtn = document.querySelector('[data-toggle-products]');
+    var productMenu = document.getElementById('product-menu');
+    var productLabel = document.getElementById('product-label');
+
+    function closeMenu() {
+      productMenu.classList.remove('is-open');
+      productBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    productBtn.addEventListener('click', function (event) {
+      event.stopPropagation();
+      var open = productMenu.classList.toggle('is-open');
+      productBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    productMenu.addEventListener('click', function (event) {
+      var item = event.target.closest('[data-product]');
+      if (!item) return;
+      productLabel.textContent = item.getAttribute('data-product');
+      productMenu.querySelectorAll('[data-product]').forEach(function (button) {
+        button.classList.toggle('active', button === item);
+      });
+      closeMenu();
+      showToast('Switched to ' + item.getAttribute('data-product') + '.');
+    });
+
+    document.addEventListener('click', function (event) {
+      if (!event.target.closest('#product-menu') && !event.target.closest('[data-toggle-products]')) closeMenu();
+
+      var target = event.target.closest('[data-start-focus], [data-finish-focus], [data-back-home], [data-today], [data-toast]');
+      if (!target) return;
+
+      if (target.hasAttribute('data-start-focus')) { openFocus(); return; }
+      if (target.hasAttribute('data-finish-focus')) { openRecap(); return; }
+      if (target.hasAttribute('data-back-home')) { backHome(); return; }
+      if (target.hasAttribute('data-today')) {
+        var done = target.classList.toggle('done');
+        target.setAttribute('aria-pressed', done ? 'true' : 'false');
+        var total = document.querySelectorAll('[data-today]').length;
+        var count = document.querySelectorAll('[data-today].done').length;
+        document.getElementById('today-count').textContent = count + ' of ' + total + ' done';
+        if (count === total) showToast('Today is complete. Streak safe.');
+        return;
+      }
+      if (target.hasAttribute('data-toast')) showToast(target.getAttribute('data-toast'));
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        closeMenu();
+        recap.classList.remove('is-open');
+      }
+    });
+
+    recap.addEventListener('click', function (event) {
+      if (event.target === recap) recap.classList.remove('is-open');
+    });
+  })();
+</script>
+</body>
+</html>

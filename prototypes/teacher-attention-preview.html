@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Teacher “Needs You” Queue · Visual Preview</title>
+  <link rel="stylesheet" href="../shared/css/tokens.css?v=20261125-2">
+  <link rel="stylesheet" href="../shared/styles/style.css?v=20261125-2">
+  <link rel="stylesheet" href="../shared/css/teacher-attention.css?v=20261202-1">
+  <style>
+    :root {
+      --teacher-primary: var(--cosy-platform-teacher);
+      --teacher-hover: var(--cosy-platform-teacher-hover);
+      --teacher-light: var(--cosy-platform-teacher-light);
+      --teacher-border: var(--cosy-platform-teacher-border);
+      --card-bg: var(--cosy-paper-card);
+      --border-color: var(--cosy-paper-rule);
+    }
+
+    body {
+      background: var(--cosy-color-cream);
+      color: var(--cosy-color-ink);
+      font-family: var(--cosy-font-sans, system-ui, sans-serif);
+      margin: 0;
+      padding: 32px 20px 64px;
+    }
+
+    .preview-shell {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .preview-header {
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--cosy-paper-rule);
+    }
+
+    .preview-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teacher-primary);
+    }
+
+    .preview-header h1 {
+      font-family: var(--font-serif, Georgia, serif);
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin: 6px 0 8px;
+    }
+
+    .preview-header p {
+      max-width: 720px;
+      margin: 0;
+      color: var(--cosy-color-ink-muted);
+      line-height: 1.55;
+    }
+
+    .preview-note {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--teacher-light);
+      color: var(--cosy-color-ink);
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .preview-section {
+      margin-top: 30px;
+    }
+
+    .preview-section h2 {
+      font-size: 1.05rem;
+      margin: 0 0 4px;
+    }
+
+    .preview-section > p {
+      margin: 0 0 14px;
+      color: var(--cosy-color-ink-muted);
+      font-size: 0.9rem;
+    }
+
+    .teacher-card {
+      padding: 20px;
+      border: 1px solid var(--border-color, #e2e8f0);
+      border-radius: 22px;
+      background: var(--card-bg, #fff);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+    }
+
+    .teacher-card__head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .teacher-card__eyebrow {
+      margin: 0 0 3px;
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cosy-color-ink-muted, #94a3b8);
+    }
+
+    .teacher-card h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--cosy-color-ink, #0f172a);
+    }
+
+    .teacher-card__hint {
+      max-width: 46ch;
+      margin: 6px 0 0;
+      font-size: 0.8rem;
+      color: var(--cosy-color-ink-muted, #64748b);
+    }
+
+    .teacher-status-pill {
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .teacher-status-pill--green {
+      border: 1px solid #a7f3d0;
+      background: #ecfdf5;
+      color: #047857;
+    }
+
+    .teacher-status-pill--amber {
+      border: 1px solid #fde68a;
+      background: #fffbeb;
+      color: #b45309;
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .preview-phone {
+      width: 360px;
+      max-width: 100%;
+      padding: 16px;
+      border: 1px solid var(--cosy-paper-rule);
+      border-radius: 22px;
+      background: var(--cosy-color-cream);
+      margin: 0 auto;
+    }
+
+    .preview-phone .teacher-card {
+      padding: 16px;
+    }
+
+    .preview-phone .teacher-attention__item {
+      grid-template-columns: 34px minmax(0, 1fr);
+    }
+
+    .preview-phone .teacher-attention__action {
+      grid-column: 2;
+      justify-self: start;
+    }
+
+    .preview-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cosy-color-ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .preview-links {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--cosy-paper-rule);
+      font-size: 0.9rem;
+      color: var(--cosy-color-ink-muted);
+    }
+
+    .preview-links a {
+      color: var(--teacher-primary);
+      font-weight: 700;
+    }
+
+    @media (max-width: 760px) {
+      .preview-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="preview-shell">
+    <header class="preview-header">
+      <div class="preview-kicker">Production component preview</div>
+      <h1>Teacher “Needs you” queue</h1>
+      <p>
+        This page renders the real <code>shared/js/teacher-attention.js</code> module with the real
+        <code>shared/css/teacher-attention.css</code> stylesheet. The names and numbers are sample data.
+      </p>
+      <div class="preview-note">
+        It uses only the data the teacher dashboard already loads: <code>lesson_progress</code> and
+        <code>lesson_submissions</code>. It adds no query and no permission. The queue names the people
+        behind the percentage; the old “Class health” card stays where it is.
+      </div>
+    </header>
+
+    <section class="preview-section" aria-labelledby="mixed-title">
+      <h2 id="mixed-title">1. Mixed queue</h2>
+      <p>Two unreviewed submissions from Mina, one from Marco, Sara quiet for 20 days, Marco at 40% accuracy.</p>
+      <div id="mixed-preview"></div>
+    </section>
+
+    <section class="preview-section" aria-labelledby="clear-title">
+      <h2 id="clear-title">2. All clear</h2>
+      <p>Recent practice above the accuracy floor and nothing waiting for review. The card stays positive.</p>
+      <div id="clear-preview"></div>
+    </section>
+
+    <section class="preview-section" aria-labelledby="mobile-title">
+      <h2 id="mobile-title">3. Mobile width</h2>
+      <p>The mixed queue inside a 360 px frame. The row stacks and the action moves under the text.</p>
+      <div class="preview-grid">
+        <div class="preview-phone">
+          <div class="preview-label">360 px</div>
+          <div id="mobile-preview"></div>
+        </div>
+        <div class="teacher-card">
+          <div class="preview-label">What the queue contains</div>
+          <ul style="margin:0; padding-left:18px; line-height:1.8; color:var(--cosy-color-ink-muted); font-size:0.9rem;">
+            <li>Review item with student names and counts</li>
+            <li>Quiet item for students with no practice in 14 days</li>
+            <li>Accuracy item for recent students below 60%</li>
+            <li>Every row links to the existing section that explains it</li>
+            <li>All-clear state instead of an empty card</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="preview-links">
+      <p>
+        The live page is <a href="../teacher.html?teacherAttention=1">teacher.html?teacherAttention=1</a>.
+        It needs a signed-in teacher or founder. Without the flag the queue stays off, so the production
+        dashboard is unchanged for everyone else.
+      </p>
+      <p><a href="README.md">← Back to the prototype notes</a></p>
+    </div>
+  </main>
+
+  <script src="../shared/js/teacher-attention.js?v=20261202-2"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const strings = {
+        'teacher.attention.kicker': 'Needs you',
+        'teacher.attention.title': 'What needs your attention',
+        'teacher.attention.hint': 'Names first, counts second.',
+        'teacher.attention.items': '{count} items',
+        'teacher.attention.itemsOne': '1 item',
+        'teacher.attention.review': 'Review',
+        'teacher.attention.reviewTitle': '{count} submissions to review',
+        'teacher.attention.reviewTitleOne': '1 submission to review',
+        'teacher.attention.quietTitle': '{count} students have gone quiet',
+        'teacher.attention.quietTitleOne': '1 student has gone quiet',
+        'teacher.attention.accuracyTitle': '{count} students below 60% accuracy',
+        'teacher.attention.accuracyTitleOne': '1 student below 60% accuracy',
+        'teacher.attention.openStudents': 'Open students',
+        'teacher.attention.allClear': 'All clear',
+        'teacher.attention.allClearHint': 'Nothing needs you right now. Use the time to prepare the next lesson.'
+      };
+
+      function t(key, params) {
+        let value = strings[key] || key;
+        if (params) {
+          value = value.replace(/\{([a-zA-Z0-9_]+)\}/g, (match, name) => (
+            Object.prototype.hasOwnProperty.call(params, name) ? params[name] : match
+          ));
+        }
+        return value;
+      }
+
+      function label(profile, id) {
+        return (profile && profile.display_name) || `Student ${id}`;
+      }
+
+      const now = new Date('2026-12-02T12:00:00Z').getTime();
+      const day = 24 * 60 * 60 * 1000;
+      const profilesMap = {
+        s1: { display_name: 'Mina' },
+        s2: { display_name: 'Marco' },
+        s3: { display_name: 'Sara' },
+        s4: { display_name: 'Luca' }
+      };
+
+      const mixed = {
+        progressRows: [
+          { student_id: 's1', student_profile: profilesMap.s1, answered: 40, correct: 31, last_activity: new Date(now - day).toISOString() },
+          { student_id: 's2', student_profile: profilesMap.s2, answered: 20, correct: 8, last_activity: new Date(now - 2 * day).toISOString() },
+          { student_id: 's3', student_profile: profilesMap.s3, answered: 30, correct: 18, last_activity: new Date(now - 20 * day).toISOString() },
+          { student_id: 's4', student_profile: profilesMap.s4, answered: 20, correct: 16, last_activity: new Date(now - day).toISOString() }
+        ],
+        submissions: [
+          { student_id: 's1', status: 'submitted', lesson_id: 'l1' },
+          { student_id: 's1', status: 'submitted', lesson_id: 'l2' },
+          { student_id: 's2', status: 'submitted', lesson_id: 'l3' },
+          { student_id: 's2', status: 'reviewed', lesson_id: 'l4' }
+        ]
+      };
+
+      const clear = {
+        progressRows: [
+          { student_id: 's1', student_profile: profilesMap.s1, answered: 40, correct: 31, last_activity: new Date(now - day).toISOString() },
+          { student_id: 's4', student_profile: profilesMap.s4, answered: 20, correct: 16, last_activity: new Date(now - day).toISOString() }
+        ],
+        submissions: []
+      };
+
+      function mount(containerId, data) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        window.CosyTeacherAttention.mount({
+          container,
+          progressRows: data.progressRows,
+          submissions: data.submissions,
+          profilesMap,
+          studentLabel: label,
+          now,
+          translate: t
+        });
+        container.querySelectorAll('a[href^="#"]').forEach(link => {
+          link.addEventListener('click', event => event.preventDefault());
+        });
+      }
+
+      mount('mixed-preview', mixed);
+      mount('clear-preview', clear);
+      mount('mobile-preview', mixed);
+    })();
+  </script>
+</body>
+</html>
