@@ -5,9 +5,12 @@ const path = require('node:path');
 
 const core = require('../shared/js/course-daily-core.js');
 
-const bank = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/daily/course-challenges.json'), 'utf8'));
+const bank = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/daily/en/course-challenges.json'), 'utf8'));
 const speaking = JSON.parse(fs.readFileSync(path.join(__dirname, '../../COSYpractice/data/daily/en/speaking.json'), 'utf8'));
 const writing = JSON.parse(fs.readFileSync(path.join(__dirname, '../../COSYpractice/data/daily/en/writing.json'), 'utf8'));
+const frBank = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/daily/fr/course-challenges.json'), 'utf8'));
+const frSpeaking = JSON.parse(fs.readFileSync(path.join(__dirname, '../../COSYpractice/data/daily/fr/speaking.json'), 'utf8'));
+const frWriting = JSON.parse(fs.readFileSync(path.join(__dirname, '../../COSYpractice/data/daily/fr/writing.json'), 'utf8'));
 
 function select(overrides = {}) {
   return core.selectDailyChallenges({
@@ -18,6 +21,20 @@ function select(overrides = {}) {
     speaking,
     writing,
     courseBank: bank,
+    history: [],
+    ...overrides
+  });
+}
+
+function selectFr(overrides = {}) {
+  return core.selectDailyChallenges({
+    lang: 'fr',
+    level: 'b1',
+    course: 'general',
+    date: '2026-12-02',
+    speaking: frSpeaking,
+    writing: frWriting,
+    courseBank: frBank,
     history: [],
     ...overrides
   });
@@ -172,4 +189,60 @@ test('spoken, travelling and relocation cover every band they are offered at', (
     assert.ok(relocation.some((card) => card.skill === 'speaking'), `relocation/${level} speaking`);
     assert.ok(relocation.some((card) => card.skill === 'issue'), `relocation/${level} issue`);
   }
+});
+
+test('French general and exam products still get two French challenges', () => {
+  for (const course of ['general', 'exam']) {
+    const result = selectFr({ course, level: 'b1' });
+    assert.equal(result.challenges.length, 2, `${course} should get two challenges`);
+    assert.ok(result.challenges.every((card) => card.id.startsWith('fr:')), `${course} should use French cards`);
+  }
+});
+
+test('French specialized courses use French cards from the French bank', () => {
+  for (const course of ['spoken', 'travelling', 'pronunciation', 'cinema']) {
+    const result = selectFr({ course, level: 'b1' });
+    assert.equal(result.challenges.length, 2, `${course} should get two challenges`);
+    assert.ok(result.challenges.every((card) => card.id.startsWith('fr:')), `${course} should use French cards`);
+  }
+});
+
+test('French professional verticals cover both bands in French', () => {
+  for (const vertical of core.VERTICALS.map((item) => item.id)) {
+    for (const level of ['b1', 'c1']) {
+      const result = selectFr({ course: 'professional', level, vertical });
+      assert.equal(result.challenges.length, 2, `${vertical}/${level}`);
+      assert.deepEqual(result.challenges.map((card) => card.skill), ['speaking', 'writing']);
+      assert.ok(result.challenges.every((card) => card.vertical === vertical));
+      assert.ok(result.challenges.every((card) => card.id.startsWith('fr:')));
+    }
+  }
+});
+
+test('French bank is complete and internally consistent', () => {
+  assert.equal(frBank.language, 'fr');
+  assert.equal(frBank.cards.length, 48);
+  const ids = new Set();
+  for (const card of frBank.cards) {
+    assert.ok(card.id.startsWith('fr:'), `French id prefix: ${card.id}`);
+    assert.ok(!ids.has(card.id), `duplicate id: ${card.id}`);
+    ids.add(card.id);
+    assert.ok(['speaking', 'writing', 'issue'].includes(card.skill), `bad skill: ${card.id}`);
+    assert.ok(['a0-a1', 'a2', 'b1-b2', 'c1-c2'].includes(card.level), `bad level: ${card.id}`);
+    assert.ok(card.title && card.prompt, `missing copy: ${card.id}`);
+    if (card.course === 'professional') {
+      assert.ok(card.vertical, `professional card needs a vertical: ${card.id}`);
+    }
+    if (card.skill === 'writing') {
+      assert.ok(card.minutes > 0, `writing card needs minutes: ${card.id}`);
+      assert.ok(card.word_min > 0 && card.word_max >= card.word_min, `writing card needs a word range: ${card.id}`);
+    } else {
+      assert.ok(card.seconds > 0, `speaking card needs seconds: ${card.id}`);
+    }
+  }
+});
+
+test('a bank for another language is ignored for a French product', () => {
+  const result = selectFr({ course: 'cinema', level: 'b1', courseBank: bank });
+  assert.ok(result.challenges.every((card) => !card.id.startsWith('en:')));
 });

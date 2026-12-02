@@ -1,0 +1,792 @@
+{
+  "version": 1,
+  "language": "fr",
+  "cards": [
+    {
+      "id": "fr:spoken:fluency:a0-a1:premiere-rencontre",
+      "course": "spoken",
+      "skill": "speaking",
+      "level": "a0-a1",
+      "title": "Première rencontre",
+      "prompt": "Présentez-vous à un nouveau camarade : votre nom, votre ville, pourquoi vous apprenez le français et une chose que vous aimez.",
+      "task": "Parlez 45 secondes sans vous arrêter. Utilisez des phrases courtes et ne lisez pas vos notes.",
+      "success": [
+        "donne son nom et sa ville",
+        "donne une raison d’apprendre le français",
+        "ajoute un détail personnel"
+      ],
+      "focus": "fluency",
+      "seconds": 45
+    },
+    {
+      "id": "fr:spoken:interaction:a0-a1:premier-jour",
+      "course": "spoken",
+      "skill": "speaking",
+      "level": "a0-a1",
+      "title": "Conversation du premier jour",
+      "prompt": "Vous rencontrez un camarade le premier jour. Saluez-le, posez-lui trois questions simples et répondez à ses questions.",
+      "task": "Jouez la conversation pendant 60 secondes. Posez des questions ouvertes, pas seulement des questions fermées.",
+      "success": [
+        "salue naturellement",
+        "pose trois questions",
+        "répond et pose une question en retour"
+      ],
+      "focus": "interaction",
+      "seconds": 60
+    },
+    {
+      "id": "fr:spoken:fluency:a2:week-end-ideal",
+      "course": "spoken",
+      "skill": "speaking",
+      "level": "a2",
+      "title": "Mon week-end idéal",
+      "prompt": "Décrivez votre week-end idéal du vendredi soir au dimanche soir. Expliquez ce que vous feriez et pourquoi.",
+      "task": "Parlez 60 secondes sans notes. Utilisez le passé, le présent et le futur.",
+      "success": [
+        "couvre tout le week-end",
+        "donne des raisons",
+        "utilise plusieurs temps"
+      ],
+      "focus": "fluency",
+      "seconds": 60
+    },
+    {
+      "id": "fr:spoken:interaction:a2:on-se-retrouve",
+      "course": "spoken",
+      "skill": "speaking",
+      "level": "a2",
+      "title": "On se retrouve samedi ?",
+      "prompt": "Vous et un ami voulez vous voir ce week-end, mais vos idées sont différentes. Proposez un plan, réagissez à son idée et mettez-vous d’accord sur l’heure et le lieu.",
+      "task": "Jouez la conversation pendant 75 secondes. Faites une proposition, un désaccord poli et un arrangement final.",
+      "success": [
+        "fait une proposition",
+        "exprime un désaccord avec politesse",
+        "confirme l’heure et le lieu"
+      ],
+      "focus": "interaction",
+      "seconds": 75
+    },
+    {
+      "id": "fr:spoken:fluency:b1-b2:decision-autrement",
+      "course": "spoken",
+      "skill": "speaking",
+      "level": "b1-b2",
+      "title": "Une décision que je prendrais autrement",
+      "prompt": "Décrivez une décision que vous prendriez autrement aujourd’hui. Expliquez la situation, votre choix et ce que vous avez appris.",
+      "task": "Parlez 90 secondes. Structurez : situation, choix, conséquence, leçon.",
+      "success": [
+        "pose clairement la situation",
+        "explique la conséquence",
+        "nomme une leçon concrète"
+      ],
+      "focus": "fluency",
+      "seconds": 90
+    },
+    {
+      "id": "fr:spoken:interaction:b1-b2:desaccord-poli",
+      "course": "spoken",
+      "skill": "speaking",
+      "level": "b1-b2",
+      "title": "Désaccord sans fermer la porte",
+      "prompt": "Un collègue propose un plan que vous jugez risqué. Exprimez votre désaccord avec politesse, reconnaissez un point positif et proposez une alternative plus sûre.",
+      "task": "Jouez la conversation pendant 90 secondes. Utilisez des formules d’atténuation et terminez par une question ouverte.",
+      "success": [
+        "reconnaît un point valable",
+        "formule le risque clairement",
+        "propose une alternative"
+      ],
+      "focus": "interaction",
+      "seconds": 90
+    },
+    {
+      "id": "fr:spoken:fluency:c1-c2:compromis",
+      "course": "spoken",
+      "skill": "speaking",
+      "level": "c1-c2",
+      "title": "Le compromis dont personne ne veut parler",
+      "prompt": "Défendez l’idée qu’une politique ou une technologie a un bénéfice réel mais un coût que ses partisans minimisent. Expliquez le compromis et ce qu’il faudrait accepter.",
+      "task": "Parlez 2 minutes. Nuancez votre propos, donnez un exemple précis et terminez par une condition.",
+      "success": [
+        "présente un bénéfice et un coût",
+        "nuance sans se contredire",
+        "termine par une condition claire"
+      ],
+      "focus": "fluency",
+      "seconds": 120
+    },
+    {
+      "id": "fr:spoken:interaction:c1-c2:negocier-priorite",
+      "course": "spoken",
+      "skill": "speaking",
+      "level": "c1-c2",
+      "title": "Négocier une priorité",
+      "prompt": "Votre responsable vous confie un projet urgent alors que vous êtes déjà surchargé. Négociez le périmètre, le délai ou les ressources sans refuser la mission.",
+      "task": "Jouez la négociation pendant 2 minutes. Reformulez la demande, posez une limite et proposez deux options.",
+      "success": [
+        "reformule la demande",
+        "pose une limite concrète",
+        "propose deux options"
+      ],
+      "focus": "interaction",
+      "seconds": 120
+    },
+    {
+      "id": "fr:travelling:a0-a1:reception",
+      "course": "travelling",
+      "skill": "speaking",
+      "level": "a0-a1",
+      "title": "À la réception",
+      "prompt": "Vous arrivez à l’hôtel. Présentez votre réservation, demandez l’heure du petit-déjeuner et le code Wi-Fi.",
+      "task": "Jouez la scène pendant 45 secondes. Utilisez des formules de politesse.",
+      "success": [
+        "donne le nom de la réservation",
+        "pose deux questions pratiques",
+        "remercie"
+      ],
+      "seconds": 45
+    },
+    {
+      "id": "fr:travelling:a0-a1:train-annule",
+      "course": "travelling",
+      "skill": "issue",
+      "level": "a0-a1",
+      "title": "Le train est annulé",
+      "prompt": "Votre train est annulé. Demandez au guichet un autre trajet et vérifiez l’heure et le quai.",
+      "task": "Jouez la scène pendant 60 secondes. Expliquez le problème et répétez les informations importantes.",
+      "success": [
+        "explique le problème",
+        "demande une solution",
+        "répète l’heure et le quai"
+      ],
+      "seconds": 60
+    },
+    {
+      "id": "fr:travelling:a2:week-end-lyon",
+      "course": "travelling",
+      "skill": "speaking",
+      "level": "a2",
+      "title": "Un week-end à Lyon",
+      "prompt": "Vous passez un week-end à Lyon. Demandez à un habitant deux recommandations et proposez un programme pour la journée.",
+      "task": "Parlez 60 secondes. Posez des questions, réagissez aux réponses et justifiez votre programme.",
+      "success": [
+        "pose deux questions",
+        "réagit aux réponses",
+        "justifie le programme"
+      ],
+      "seconds": 60
+    },
+    {
+      "id": "fr:travelling:a2:reservation-introuvable",
+      "course": "travelling",
+      "skill": "issue",
+      "level": "a2",
+      "title": "Réservation introuvable",
+      "prompt": "À votre arrivée, l’hôtel ne trouve pas votre réservation. Expliquez la situation, montrez vos preuves et demandez une solution.",
+      "task": "Jouez la scène pendant 75 secondes. Restez calme et vérifiez la solution proposée.",
+      "success": [
+        "explique clairement la situation",
+        "montre une preuve",
+        "vérifie la solution"
+      ],
+      "seconds": 75
+    },
+    {
+      "id": "fr:travelling:b1-b2:imprevu",
+      "course": "travelling",
+      "skill": "speaking",
+      "level": "b1-b2",
+      "title": "Imprévu en voyage",
+      "prompt": "Vous avez perdu votre passeport pendant un voyage. Racontez ce qui s’est passé, expliquez les démarches et décrivez comment vous avez changé vos plans.",
+      "task": "Parlez 90 secondes. Utilisez le passé composé, l’imparfait et le plus-que-parfait.",
+      "success": [
+        "raconte les faits dans l’ordre",
+        "explique les démarches",
+        "décrit le plan de secours"
+      ],
+      "seconds": 90
+    },
+    {
+      "id": "fr:travelling:b1-b2:surbooking",
+      "course": "travelling",
+      "skill": "issue",
+      "level": "b1-b2",
+      "title": "Surbooking à l’hôtel",
+      "prompt": "L’hôtel est complet malgré votre réservation. Négociez une solution : autre chambre, autre hôtel ou dédommagement.",
+      "task": "Jouez la scène pendant 90 secondes. Restez ferme mais poli et faites confirmer la solution par écrit.",
+      "success": [
+        "rappelle la réservation",
+        "demande une solution équivalente",
+        "fait confirmer par écrit"
+      ],
+      "seconds": 90
+    },
+    {
+      "id": "fr:pronunciation:a0-a1:voyelles-nasales",
+      "course": "pronunciation",
+      "skill": "speaking",
+      "level": "a0-a1",
+      "title": "Les voyelles nasales",
+      "prompt": "Répétez ces phrases en opposant les sons nasaux : « un bon vin blanc », « on attend », « elle est intéressante ».",
+      "task": "Enregistrez-vous trois fois. Écoutez la différence entre [ɑ̃], [ɔ̃] et [ɛ̃].",
+      "success": [
+        "distingue les trois nasales",
+        "garde un rythme régulier",
+        "se corrige à la deuxième écoute"
+      ],
+      "focus": "sound",
+      "seconds": 60
+    },
+    {
+      "id": "fr:pronunciation:a0-a1:shadowing-politesse",
+      "course": "pronunciation",
+      "skill": "speaking",
+      "level": "a0-a1",
+      "title": "Bonjour, je voudrais...",
+      "prompt": "Écoutez puis répétez immédiatement trois phrases courtes : « Bonjour, je voudrais un café. », « Je cherche la gare. », « Pouvez-vous répéter, s’il vous plaît ? »",
+      "task": "Faites un shadowing de 45 secondes. Copiez l’intonation et le rythme du modèle.",
+      "success": [
+        "reproduit l’intonation",
+        "prononce les liaisons simples",
+        "garde le même rythme"
+      ],
+      "focus": "shadowing",
+      "seconds": 45
+    },
+    {
+      "id": "fr:pronunciation:a2:son-r",
+      "course": "pronunciation",
+      "skill": "speaking",
+      "level": "a2",
+      "title": "Le son [ʁ]",
+      "prompt": "Répétez : « Paris, mercredi, travailler, rue de Rivoli, trois grandes rues ». Travaillez le [ʁ] sans gratter la gorge.",
+      "task": "Enregistrez 60 secondes. Répétez chaque groupe trois fois en ralentissant puis en accélérant.",
+      "success": [
+        "produit un [ʁ] régulier",
+        "garde les voyelles nettes",
+        "accélère sans perdre la clarté"
+      ],
+      "focus": "sound",
+      "seconds": 60
+    },
+    {
+      "id": "fr:pronunciation:a2:shadowing-marche",
+      "course": "pronunciation",
+      "skill": "speaking",
+      "level": "a2",
+      "title": "Au marché",
+      "prompt": "Faites un shadowing d’un court dialogue au marché : demander un kilo de pommes, un morceau de fromage et le prix total.",
+      "task": "Répétez le dialogue pendant 60 secondes. Copiez les montées et descentes de la voix.",
+      "success": [
+        "reproduit les questions",
+        "marque les prix clairement",
+        "garde une intonation naturelle"
+      ],
+      "focus": "shadowing",
+      "seconds": 60
+    },
+    {
+      "id": "fr:pronunciation:b1-b2:liaisons",
+      "course": "pronunciation",
+      "skill": "speaking",
+      "level": "b1-b2",
+      "title": "Liaisons et enchaînements",
+      "prompt": "Lisez ce passage en marquant les liaisons : « Il est arrivé à huit heures avec un ami anglais. Nous avons attendu un instant avant d’entrer. »",
+      "task": "Enregistrez 75 secondes. Relisez une deuxième fois sans regarder le texte.",
+      "success": [
+        "fait les liaisons obligatoires",
+        "enchaîne les mots sans pause",
+        "garde le sens du texte"
+      ],
+      "focus": "sound",
+      "seconds": 75
+    },
+    {
+      "id": "fr:pronunciation:b1-b2:shadowing-opinion",
+      "course": "pronunciation",
+      "skill": "speaking",
+      "level": "b1-b2",
+      "title": "Un point de vue",
+      "prompt": "Faites un shadowing d’un extrait de 60 secondes où une personne défend une opinion nuancée. Copiez les pauses et l’accentuation.",
+      "task": "Écoutez une fois, répétez en simultané, puis résumez l’idée en une phrase.",
+      "success": [
+        "copie le débit",
+        "accentue les idées clés",
+        "résume fidèlement"
+      ],
+      "focus": "shadowing",
+      "seconds": 90
+    },
+    {
+      "id": "fr:pronunciation:c1-c2:emphase",
+      "course": "pronunciation",
+      "skill": "speaking",
+      "level": "c1-c2",
+      "title": "Intonation et emphase",
+      "prompt": "Répétez une phrase neutre puis emphatique : « Je n’ai jamais dit qu’il avait tort. » Déplacez l’accent pour changer le sens.",
+      "task": "Enregistrez 90 secondes. Produisez au moins quatre versions avec des sens différents.",
+      "success": [
+        "place l’accent sur des mots différents",
+        "explique le changement de sens",
+        "garde une intonation naturelle"
+      ],
+      "focus": "sound",
+      "seconds": 90
+    },
+    {
+      "id": "fr:pronunciation:c1-c2:shadowing-debat",
+      "course": "pronunciation",
+      "skill": "speaking",
+      "level": "c1-c2",
+      "title": "Débat radiophonique",
+      "prompt": "Faites un shadowing d’un extrait de débat radiophonique de 90 secondes. Copiez le rythme, les hésitations contrôlées et les relances.",
+      "task": "Répétez en simultané, puis reprenez l’argument principal avec vos mots.",
+      "success": [
+        "suit le débit du débat",
+        "reproduit les relances",
+        "reformule l’argument principal"
+      ],
+      "focus": "shadowing",
+      "seconds": 120
+    },
+    {
+      "id": "fr:cinema:b1-b2:scene",
+      "course": "cinema",
+      "skill": "speaking",
+      "level": "b1-b2",
+      "title": "La scène qui change tout",
+      "prompt": "Choisissez une scène de film qui change le sens de l’histoire. Décrivez ce qui se passe, ce que veut le personnage et pourquoi la scène est importante.",
+      "task": "Parlez 90 secondes. Ne racontez pas tout le film : concentrez-vous sur la scène.",
+      "success": [
+        "décrit la scène précisément",
+        "explique le désir du personnage",
+        "justifie l’importance de la scène"
+      ],
+      "seconds": 90
+    },
+    {
+      "id": "fr:cinema:b1-b2:critique",
+      "course": "cinema",
+      "skill": "writing",
+      "level": "b1-b2",
+      "title": "Critique de film",
+      "prompt": "Rédigez une critique d’un film que vous avez vu récemment. Présentez l’histoire en une phrase, puis évaluez le jeu des acteurs, la réalisation et l’émotion produite.",
+      "task": "Écrivez 120 à 160 mots. Donnez une note sur 5 et justifiez-la.",
+      "success": [
+        "résume sans spoiler",
+        "évalue deux aspects techniques",
+        "justifie la note"
+      ],
+      "minutes": 20,
+      "word_min": 120,
+      "word_max": 160
+    },
+    {
+      "id": "fr:professional:academic:b1-b2:speaking",
+      "course": "professional",
+      "skill": "speaking",
+      "level": "b1-b2",
+      "title": "Présenter une recherche à un jury",
+      "prompt": "Présentez votre sujet de recherche à un jury non spécialiste : question, méthode, premier résultat et limite.",
+      "task": "Parlez 2 minutes. Adaptez votre vocabulaire à un public non spécialiste.",
+      "success": [
+        "formule la question",
+        "explique la méthode simplement",
+        "nomme une limite"
+      ],
+      "vertical": "academic",
+      "seconds": 120
+    },
+    {
+      "id": "fr:professional:academic:b1-b2:writing",
+      "course": "professional",
+      "skill": "writing",
+      "level": "b1-b2",
+      "title": "Résumé de communication",
+      "prompt": "Rédigez le résumé d’une communication pour un colloque : contexte, objectif, méthode, résultat principal et conclusion.",
+      "task": "Écrivez 150 à 180 mots. Pas de citations, pas de notes de bas de page.",
+      "success": [
+        "couvre les cinq éléments",
+        "reste dans la limite de mots",
+        "termine par une conclusion claire"
+      ],
+      "vertical": "academic",
+      "minutes": 25,
+      "word_min": 150,
+      "word_max": 180
+    },
+    {
+      "id": "fr:professional:academic:c1-c2:speaking",
+      "course": "professional",
+      "skill": "speaking",
+      "level": "c1-c2",
+      "title": "Défendre une méthodologie",
+      "prompt": "Un évaluateur critique votre méthodologie. Défendez vos choix, reconnaissez une limite et expliquez comment vous l’avez contrôlée.",
+      "task": "Parlez 2 minutes 30. Distinguez clairement les choix théoriques des contraintes pratiques.",
+      "success": [
+        "défend un choix méthodologique",
+        "reconnaît une limite",
+        "explique le contrôle"
+      ],
+      "vertical": "academic",
+      "seconds": 150
+    },
+    {
+      "id": "fr:professional:academic:c1-c2:writing",
+      "course": "professional",
+      "skill": "writing",
+      "level": "c1-c2",
+      "title": "Réponse à un rapport de relecture",
+      "prompt": "Rédigez une réponse à un rapport de relecture : reprenez trois critiques, expliquez ce que vous acceptez et ce que vous refusez, puis indiquez les modifications.",
+      "task": "Écrivez 220 à 260 mots. Gardez un ton professionnel et précis.",
+      "success": [
+        "reprend trois critiques",
+        "justifie les accords et refus",
+        "liste les modifications"
+      ],
+      "vertical": "academic",
+      "minutes": 30,
+      "word_min": 220,
+      "word_max": 260
+    },
+    {
+      "id": "fr:professional:it:b1-b2:speaking",
+      "course": "professional",
+      "skill": "speaking",
+      "level": "b1-b2",
+      "title": "Expliquer un incident technique",
+      "prompt": "Expliquez à un client non technique un incident qui a touché son service : ce qui s’est passé, l’impact, ce que vous avez fait et comment éviter que cela recommence.",
+      "task": "Parlez 2 minutes. Évitez le jargon ou expliquez-le.",
+      "success": [
+        "explique la cause simplement",
+        "décrit l’impact",
+        "donne une mesure préventive"
+      ],
+      "vertical": "it",
+      "seconds": 120
+    },
+    {
+      "id": "fr:professional:it:b1-b2:writing",
+      "course": "professional",
+      "skill": "writing",
+      "level": "b1-b2",
+      "title": "Post-mortem court",
+      "prompt": "Rédigez un post-mortem court d’un incident : chronologie, cause racine, impact, actions correctives et responsable.",
+      "task": "Écrivez 150 à 180 mots. Utilisez des titres courts.",
+      "success": [
+        "donne une chronologie",
+        "identifie la cause racine",
+        "assigne des actions"
+      ],
+      "vertical": "it",
+      "minutes": 20,
+      "word_min": 150,
+      "word_max": 180
+    },
+    {
+      "id": "fr:professional:it:c1-c2:speaking",
+      "course": "professional",
+      "skill": "speaking",
+      "level": "c1-c2",
+      "title": "Arbitrer un choix d’architecture",
+      "prompt": "Deux équipes défendent des architectures différentes. Présentez les compromis, recommandez une option et expliquez les risques acceptés.",
+      "task": "Parlez 2 minutes 30. Reliez chaque choix à un coût, un délai ou un risque.",
+      "success": [
+        "compare deux options",
+        "recommande une option",
+        "nomme les risques acceptés"
+      ],
+      "vertical": "it",
+      "seconds": 150
+    },
+    {
+      "id": "fr:professional:it:c1-c2:writing",
+      "course": "professional",
+      "skill": "writing",
+      "level": "c1-c2",
+      "title": "Note d’architecture",
+      "prompt": "Rédigez une note d’architecture pour justifier le passage à un nouveau composant : contexte, options, décision, conséquences et plan de migration.",
+      "task": "Écrivez 220 à 260 mots. La décision doit être explicite.",
+      "success": [
+        "pose le contexte",
+        "compare les options",
+        "décrit la migration"
+      ],
+      "vertical": "it",
+      "minutes": 30,
+      "word_min": 220,
+      "word_max": 260
+    },
+    {
+      "id": "fr:professional:hospitality:b1-b2:speaking",
+      "course": "professional",
+      "skill": "speaking",
+      "level": "b1-b2",
+      "title": "Gérer une réclamation client",
+      "prompt": "Un client se plaint de sa chambre. Écoutez, reformulez le problème, proposez une solution et vérifiez qu’elle lui convient.",
+      "task": "Jouez la scène 2 minutes. Ne promettez rien que vous ne pouvez pas tenir.",
+      "success": [
+        "écoute sans interrompre",
+        "reformule la plainte",
+        "vérifie l’accord du client"
+      ],
+      "vertical": "hospitality",
+      "seconds": 120
+    },
+    {
+      "id": "fr:professional:hospitality:b1-b2:writing",
+      "course": "professional",
+      "skill": "writing",
+      "level": "b1-b2",
+      "title": "Réponse à un avis",
+      "prompt": "Répondez à un avis négatif en ligne : remerciez, reconnaissez l’expérience du client, expliquez ce qui a été corrigé et invitez-le à revenir.",
+      "task": "Écrivez 100 à 130 mots. Restez professionnel et concret.",
+      "success": [
+        "remercie",
+        "reconnaît l’expérience",
+        "décrit une correction"
+      ],
+      "vertical": "hospitality",
+      "minutes": 15,
+      "word_min": 100,
+      "word_max": 130
+    },
+    {
+      "id": "fr:professional:hospitality:c1-c2:speaking",
+      "course": "professional",
+      "skill": "speaking",
+      "level": "c1-c2",
+      "title": "Gérer une crise en établissement",
+      "prompt": "Une panne d’eau oblige à déplacer des clients. Expliquez la situation à un groupe mécontent, proposez des solutions et gardez la relation.",
+      "task": "Parlez 2 minutes 30. Annoncez les faits, les options et le calendrier.",
+      "success": [
+        "annonce les faits",
+        "propose des options",
+        "donne un calendrier"
+      ],
+      "vertical": "hospitality",
+      "seconds": 150
+    },
+    {
+      "id": "fr:professional:hospitality:c1-c2:writing",
+      "course": "professional",
+      "skill": "writing",
+      "level": "c1-c2",
+      "title": "Plan de communication",
+      "prompt": "Rédigez un plan de communication pour un incident majeur : publics, messages clés, canaux, calendrier et porte-parole.",
+      "task": "Écrivez 200 à 240 mots. Structurez par public.",
+      "success": [
+        "identifie les publics",
+        "définit les messages",
+        "précise les canaux et le calendrier"
+      ],
+      "vertical": "hospitality",
+      "minutes": 30,
+      "word_min": 200,
+      "word_max": 240
+    },
+    {
+      "id": "fr:professional:legal:b1-b2:speaking",
+      "course": "professional",
+      "skill": "speaking",
+      "level": "b1-b2",
+      "title": "Expliquer une clause à un client",
+      "prompt": "Expliquez à un client une clause de résiliation : ce qu’elle permet, ce qu’elle interdit et les conséquences financières.",
+      "task": "Parlez 2 minutes. Reformulez le jargon en langage courant.",
+      "success": [
+        "explique ce que permet la clause",
+        "explique les limites",
+        "clarifie les conséquences"
+      ],
+      "vertical": "legal",
+      "seconds": 120
+    },
+    {
+      "id": "fr:professional:legal:b1-b2:writing",
+      "course": "professional",
+      "skill": "writing",
+      "level": "b1-b2",
+      "title": "Note de synthèse",
+      "prompt": "Rédigez une note de synthèse sur un litige simple : faits, question juridique, règle applicable et conclusion.",
+      "task": "Écrivez 150 à 180 mots. Séparez clairement les faits du droit.",
+      "success": [
+        "expose les faits",
+        "formule la question",
+        "applique une règle"
+      ],
+      "vertical": "legal",
+      "minutes": 25,
+      "word_min": 150,
+      "word_max": 180
+    },
+    {
+      "id": "fr:professional:legal:c1-c2:speaking",
+      "course": "professional",
+      "skill": "speaking",
+      "level": "c1-c2",
+      "title": "Négocier une clause contestée",
+      "prompt": "Un client refuse une clause de responsabilité. Présentez le risque, proposez une rédaction alternative et négociez les concessions.",
+      "task": "Jouez la négociation 2 minutes 30. Identifiez ce qui est négociable et ce qui ne l’est pas.",
+      "success": [
+        "explique le risque",
+        "propose une rédaction",
+        "distingue négociable et non négociable"
+      ],
+      "vertical": "legal",
+      "seconds": 150
+    },
+    {
+      "id": "fr:professional:legal:c1-c2:writing",
+      "course": "professional",
+      "skill": "writing",
+      "level": "c1-c2",
+      "title": "Mémo juridique",
+      "prompt": "Rédigez un mémo juridique : question, réponse courte, analyse, risques et recommandation.",
+      "task": "Écrivez 220 à 260 mots. La réponse courte doit tenir en deux phrases.",
+      "success": [
+        "répond en deux phrases",
+        "analyse les risques",
+        "recommande une action"
+      ],
+      "vertical": "legal",
+      "minutes": 30,
+      "word_min": 220,
+      "word_max": 260
+    },
+    {
+      "id": "fr:professional:marketing:b1-b2:speaking",
+      "course": "professional",
+      "skill": "speaking",
+      "level": "b1-b2",
+      "title": "Défendre une campagne",
+      "prompt": "Présentez une campagne à un client : public cible, idée principale, canaux, budget et résultat attendu.",
+      "task": "Parlez 2 minutes. Reliez chaque choix à un objectif mesurable.",
+      "success": [
+        "définit le public",
+        "présente l’idée",
+        "relie les canaux à un objectif"
+      ],
+      "vertical": "marketing",
+      "seconds": 120
+    },
+    {
+      "id": "fr:professional:marketing:b1-b2:writing",
+      "course": "professional",
+      "skill": "writing",
+      "level": "b1-b2",
+      "title": "Brief créatif",
+      "prompt": "Rédigez un brief créatif : objectif, public, message, ton, contraintes et livrables.",
+      "task": "Écrivez 130 à 160 mots. Le message principal doit tenir en une phrase.",
+      "success": [
+        "formule l’objectif",
+        "définit le public",
+        "donne un message unique"
+      ],
+      "vertical": "marketing",
+      "minutes": 20,
+      "word_min": 130,
+      "word_max": 160
+    },
+    {
+      "id": "fr:professional:marketing:c1-c2:speaking",
+      "course": "professional",
+      "skill": "speaking",
+      "level": "c1-c2",
+      "title": "Justifier un repositionnement de marque",
+      "prompt": "Une marque veut changer de positionnement. Expliquez pourquoi, ce qui doit changer et les risques pour les clients actuels.",
+      "task": "Parlez 2 minutes 30. Distinguez le positionnement des changements visibles.",
+      "success": [
+        "explique la raison du changement",
+        "distingue fond et forme",
+        "nomme un risque client"
+      ],
+      "vertical": "marketing",
+      "seconds": 150
+    },
+    {
+      "id": "fr:professional:marketing:c1-c2:writing",
+      "course": "professional",
+      "skill": "writing",
+      "level": "c1-c2",
+      "title": "Plan de lancement",
+      "prompt": "Rédigez un plan de lancement : promesse, publics, séquence, canaux, indicateurs et gestion de crise.",
+      "task": "Écrivez 220 à 260 mots. Organisez le plan par phases.",
+      "success": [
+        "formule la promesse",
+        "séquence les phases",
+        "définit des indicateurs"
+      ],
+      "vertical": "marketing",
+      "minutes": 30,
+      "word_min": 220,
+      "word_max": 260
+    },
+    {
+      "id": "fr:professional:career:b1-b2:speaking",
+      "course": "professional",
+      "skill": "speaking",
+      "level": "b1-b2",
+      "title": "Répondre à une question d’entretien",
+      "prompt": "Répondez à la question : « Parlez-moi d’un projet dont vous êtes fier. » Décrivez le contexte, votre rôle, le résultat et ce que vous avez appris.",
+      "task": "Parlez 2 minutes. Utilisez la structure STAR.",
+      "success": [
+        "décrit le contexte",
+        "précise son rôle",
+        "donne un résultat concret"
+      ],
+      "vertical": "career",
+      "seconds": 120
+    },
+    {
+      "id": "fr:professional:career:b1-b2:writing",
+      "course": "professional",
+      "skill": "writing",
+      "level": "b1-b2",
+      "title": "Lettre de motivation",
+      "prompt": "Rédigez une lettre de motivation pour un poste qui correspond à votre expérience. Montrez l’adéquation sans répéter le CV.",
+      "task": "Écrivez 150 à 180 mots. Commencez par une raison précise de postuler.",
+      "success": [
+        "personnalise l’accroche",
+        "relie expérience et poste",
+        "termine par une demande d’entretien"
+      ],
+      "vertical": "career",
+      "minutes": 25,
+      "word_min": 150,
+      "word_max": 180
+    },
+    {
+      "id": "fr:professional:career:c1-c2:speaking",
+      "course": "professional",
+      "skill": "speaking",
+      "level": "c1-c2",
+      "title": "Négocier une offre d’emploi",
+      "prompt": "Vous recevez une offre d’emploi. Négociez le salaire, le titre ou les conditions sans mettre l’offre en danger.",
+      "task": "Jouez la négociation 2 minutes 30. Remerciez, justifiez votre demande et proposez une contrepartie.",
+      "success": [
+        "remercie pour l’offre",
+        "justifie la demande",
+        "propose une contrepartie"
+      ],
+      "vertical": "career",
+      "seconds": 150
+    },
+    {
+      "id": "fr:professional:career:c1-c2:writing",
+      "course": "professional",
+      "skill": "writing",
+      "level": "c1-c2",
+      "title": "Plan de développement professionnel",
+      "prompt": "Rédigez un plan de développement professionnel à 12 mois : objectif, compétences à renforcer, actions, preuves et points de revue.",
+      "task": "Écrivez 200 à 240 mots. Chaque action doit avoir un indicateur.",
+      "success": [
+        "fixe un objectif à 12 mois",
+        "lie compétences et actions",
+        "donne des indicateurs"
+      ],
+      "vertical": "career",
+      "minutes": 30,
+      "word_min": 200,
+      "word_max": 240
+    }
+  ]
+}

@@ -81,8 +81,8 @@
       { skill: 'speaking', label: 'Respond and rebut', icon: '🗣️' }
     ],
     pronunciation: [
-      { skill: 'speaking', label: 'Sound drill', icon: '🔊' },
-      { skill: 'speaking', label: 'Shadowing', icon: '🎧' }
+      { skill: 'speaking', focus: 'sound', label: 'Sound drill', icon: '🔊' },
+      { skill: 'speaking', focus: 'shadowing', label: 'Shadowing', icon: '🎧' }
     ],
     grammar: [
       { skill: 'writing', label: 'Grammar in context', icon: '✍️' },

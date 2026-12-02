@@ -194,9 +194,7 @@
     if (state.dataCache.has(language)) return state.dataCache.get(language);
     const speakingPromise = fetchJson(`${PRACTICE_BASE}${language}/speaking.json`).catch(() => []);
     const writingPromise = fetchJson(`${PRACTICE_BASE}${language}/writing.json`).catch(() => []);
-    const bankPromise = language === 'en'
-      ? fetchJson(`${PLATFORM_BASE}course-challenges.json`).catch(() => null)
-      : Promise.resolve(null);
+    const bankPromise = fetchJson(`${PLATFORM_BASE}${language}/course-challenges.json`).catch(() => null);
     const [speaking, writing, courseBank] = await Promise.all([speakingPromise, writingPromise, bankPromise]);
     const data = { speaking, writing, courseBank };
     state.dataCache.set(language, data);

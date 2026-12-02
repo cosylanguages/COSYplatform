@@ -6,9 +6,12 @@ const { JSDOM } = require('jsdom');
 
 const coreSource = fs.readFileSync(path.join(__dirname, '../shared/js/course-daily-core.js'), 'utf8');
 const uiSource = fs.readFileSync(path.join(__dirname, '../shared/js/student-daily.js'), 'utf8');
-const bank = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/daily/course-challenges.json'), 'utf8'));
+const bank = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/daily/en/course-challenges.json'), 'utf8'));
 const speaking = JSON.parse(fs.readFileSync(path.join(__dirname, '../../COSYpractice/data/daily/en/speaking.json'), 'utf8'));
 const writing = JSON.parse(fs.readFileSync(path.join(__dirname, '../../COSYpractice/data/daily/en/writing.json'), 'utf8'));
+const frBank = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/daily/fr/course-challenges.json'), 'utf8'));
+const frSpeaking = JSON.parse(fs.readFileSync(path.join(__dirname, '../../COSYpractice/data/daily/fr/speaking.json'), 'utf8'));
+const frWriting = JSON.parse(fs.readFileSync(path.join(__dirname, '../../COSYpractice/data/daily/fr/writing.json'), 'utf8'));
 
 function createPage() {
   const dom = new JSDOM('<!doctype html><html><body><section id="student-today"></section></body></html>', {
@@ -16,9 +19,13 @@ function createPage() {
     runScripts: 'outside-only'
   });
   dom.window.fetch = async (url) => {
-    if (String(url).includes('speaking.json')) return { ok: true, json: async () => speaking };
-    if (String(url).includes('writing.json')) return { ok: true, json: async () => writing };
-    if (String(url).includes('course-challenges.json')) return { ok: true, json: async () => bank };
+    const path = String(url);
+    if (path.includes('/fr/speaking.json')) return { ok: true, json: async () => frSpeaking };
+    if (path.includes('/fr/writing.json')) return { ok: true, json: async () => frWriting };
+    if (path.includes('/fr/course-challenges.json')) return { ok: true, json: async () => frBank };
+    if (path.includes('speaking.json')) return { ok: true, json: async () => speaking };
+    if (path.includes('writing.json')) return { ok: true, json: async () => writing };
+    if (path.includes('course-challenges.json')) return { ok: true, json: async () => bank };
     return { ok: false, status: 404, json: async () => null };
   };
   dom.window.eval(coreSource);
@@ -76,6 +83,24 @@ test('professional product exposes vertical switcher and uses vertical cards', a
   legal.click();
   await waitFor(() => container.textContent.includes('Client intake'));
   assert.match(container.textContent, /Client intake|Plain-language clause rewrite/);
+  dom.window.close();
+});
+
+test('French product renders French challenges and the vertical switcher', async () => {
+  const dom = createPage();
+  const container = dom.window.document.getElementById('student-today');
+  dom.window.CosyStudentDaily.mount(container, [{
+    courseId: 'professional-fr-b1',
+    title: 'Professionnel français B1',
+    language: 'fr',
+    level: 'b1',
+    track: 'professional'
+  }], {});
+
+  await waitFor(() => container.querySelectorAll('.daily-challenge-card').length === 2);
+  assert.match(container.textContent, /Présenter une recherche à un jury/);
+  assert.match(container.textContent, /Résumé de communication/);
+  assert.equal(container.querySelectorAll('[data-vertical]').length, 6);
   dom.window.close();
 });
 
