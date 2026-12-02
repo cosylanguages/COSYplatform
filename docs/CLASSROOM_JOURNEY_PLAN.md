@@ -1,6 +1,6 @@
 # Classroom lesson path
 
-Status: implemented behind `?classroomJourney=1`. The classroom page is unchanged without the flag.
+Status: implemented and on by default; `?classroomJourney=0` is the off switch.
 
 The first version is read-only for both roles. Two role-specific controls now sit on the same bar under the
 same flag: the teacher can jump the class to a stage, and a student in the main room can send the

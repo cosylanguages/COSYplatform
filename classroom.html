@@ -837,11 +837,14 @@
   </div>
 
 <script>
-    const CLASSROOM_JOURNEY_ENABLED = new URLSearchParams(window.location.search).get('classroomJourney') === '1';
-    const MEDIA_CHECK_ENABLED = new URLSearchParams(window.location.search).get('mediaCheck') === '1';
-    const SESSION_CLOCK_ENABLED = new URLSearchParams(window.location.search).get('sessionClock') === '1';
-    const BREAKOUT_PANEL_ENABLED = new URLSearchParams(window.location.search).get('breakoutPanel') === '1';
-    const LIVE_SYNC_ENABLED = new URLSearchParams(window.location.search).get('liveSync') === '1';
+    // Classroom surfaces are on by default. Each keeps `?name=0` as the off
+    // switch, and `?name=1` as the explicit force for review.
+    const CLASSROOM_JOURNEY_ENABLED = new URLSearchParams(window.location.search).get('classroomJourney') !== '0';
+    const MEDIA_CHECK_ENABLED = new URLSearchParams(window.location.search).get('mediaCheck') !== '0';
+    const SESSION_CLOCK_ENABLED = new URLSearchParams(window.location.search).get('sessionClock') !== '0';
+    const BREAKOUT_PANEL_ENABLED = new URLSearchParams(window.location.search).get('breakoutPanel') !== '0';
+    const BREAKOUT_PANEL_FORCE = new URLSearchParams(window.location.search).get('breakoutPanel') === '1';
+    const LIVE_SYNC_ENABLED = new URLSearchParams(window.location.search).get('liveSync') !== '0';
     let mediaCheckDone = false;
     let mediaCheckChoice = null;
 
@@ -994,6 +997,7 @@
 
     function initLiveSyncBadge() {
       if (!LIVE_SYNC_ENABLED) return;
+      if (!roomId) return;
       const role = String(currentRole || (userProfile && userProfile.role) || 'student').toLowerCase();
       if (role === 'teacher' || role === 'founder') return;
       if (document.querySelector('.cosy-live-sync-badge')) return;
@@ -1006,8 +1010,15 @@
       document.body.appendChild(badge);
     }
 
+    function breakoutPanelActive() {
+      return BREAKOUT_PANEL_ENABLED && !!window.CosyBreakoutPanel && (BREAKOUT_PANEL_FORCE || currentJitsiDomain !== 'meet.jit.si');
+    }
+
     function initBreakoutPanel(api) {
-      if (!BREAKOUT_PANEL_ENABLED || !window.CosyBreakoutPanel || !api) return;
+      if (!breakoutPanelActive() || !window.CosyBreakoutPanel || !api) return;
+      // meet.jit.si is the demo provider; its breakout commands are not the
+      // production path. A self-hosted Jitsi or JaaS domain gets the panel by
+      // default, and `?breakoutPanel=1` forces it for review.
       const role = String(currentRole || (userProfile && userProfile.role) || 'student').toLowerCase();
       if (role !== 'teacher' && role !== 'founder') return;
       if (window.cosyBreakoutPanel) window.cosyBreakoutPanel.destroy();
@@ -1037,11 +1048,15 @@
 
     function initSessionClock(params) {
       if (!SESSION_CLOCK_ENABLED || !window.CosySessionClock || window.cosySessionClock) return;
+      const search = params || new URLSearchParams(window.location.search);
       const role = (userProfile && userProfile.role) ? userProfile.role.toLowerCase() : 'student';
       const canControl = role === 'teacher' || role === 'founder';
-      const type = params.get('sessionType') || (lessonMode === 'group' ? 'speaking-club' : 'general');
-      const durationMinutes = Number(params.get('durationMinutes')) || 60;
-      const groupSize = Number(params.get('groupSize')) || (lessonMode === 'group' ? 4 : 2);
+      // A student previewing a deck outside a room does not need a session clock;
+      // joining a room calls this again with the room now known.
+      if (!canControl && !roomId) return;
+      const type = search.get('sessionType') || (lessonMode === 'group' ? 'speaking-club' : 'general');
+      const durationMinutes = Number(search.get('durationMinutes')) || 60;
+      const groupSize = Number(search.get('groupSize')) || (lessonMode === 'group' ? 4 : 2);
       window.cosySessionClock = window.CosySessionClock.create({
         host: canControl,
         type,
@@ -2784,6 +2799,7 @@
       window.roomId = roomId;
       roomKey = generateRoomKey();
       window.roomKey = roomKey;
+      initSessionClock();
 
       document.getElementById('display-room-id').innerText = roomId;
       updateStatus('Connecting Host...', 'yellow');
@@ -2872,6 +2888,7 @@
       window.roomId = roomId;
       roomKey = parsedKey;
       window.roomKey = roomKey;
+      initSessionClock();
 
       document.getElementById('display-room-id').innerText = roomId;
       updateStatus('Joining Room...', 'yellow');
@@ -2897,6 +2914,7 @@
       c.on('open', () => {
         updateStatus('Live Synchronized', 'green');
         addChatMessage('System', 'WebRTC Data Channel active.');
+        initLiveSyncBadge();
 
         // A newly connected/reconnected student replays current responses to the
         // teacher so the live view catches up without waiting for another edit.
@@ -3228,7 +3246,7 @@
           startAudioOnly,
           disableDeepLinking: true
         },
-        ...(BREAKOUT_PANEL_ENABLED ? {
+        ...(breakoutPanelActive() ? {
           breakoutRooms: {
             hideAddRoomButton: true,
             hideAutoAssignButton: true,
@@ -3372,7 +3390,10 @@
     function canControlSlides() {
       if (!LIVE_SYNC_ENABLED) return true;
       const profileRole = String((userProfile && userProfile.role) || '').toLowerCase();
-      return currentRole === 'teacher' || isHost || profileRole === 'teacher' || profileRole === 'founder';
+      if (currentRole === 'teacher' || isHost || profileRole === 'teacher' || profileRole === 'founder') return true;
+      // A student previewing a deck outside a live room keeps the normal
+      // Previous/Next controls. Inside a room, the teacher is authoritative.
+      return !roomId;
     }
 
     function buildHelpAlertLabel() {

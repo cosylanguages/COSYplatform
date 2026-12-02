@@ -20,7 +20,13 @@ const REQUIRED_TABLES = [
   'enrollments',
   'teacher_course_scopes',
   'teacher_student_enrollments',
-  'daily_challenge_completions'
+  'daily_challenge_completions',
+  'classroom_sessions',
+  'classroom_presence',
+  'lesson_recaps',
+  'homework_assignments',
+  'classroom_help_requests',
+  'teaching_sessions'
 ];
 
 const REQUIRED_FUNCTIONS = [
@@ -32,7 +38,25 @@ const REQUIRED_FUNCTIONS = [
   'fill_learning_record_enrollment',
   'sync_lesson_progress',
   'sync_teacher_student_enrollments_for_student',
-  'sync_teacher_student_enrollments_for_teacher'
+  'sync_teacher_student_enrollments_for_teacher',
+  'start_classroom_session',
+  'join_classroom_session',
+  'heartbeat_classroom_session',
+  'leave_classroom_session',
+  'end_classroom_session',
+  'list_live_rooms',
+  'list_session_participants',
+  'list_my_lesson_recaps',
+  'list_my_homework',
+  'list_my_learning_path',
+  'request_classroom_help',
+  'acknowledge_classroom_help',
+  'resolve_classroom_help',
+  'list_session_help_requests',
+  'student_owns_enrollment',
+  'list_my_teaching_sessions',
+  'next_teaching_session',
+  'list_my_scheduled_sessions'
 ];
 
 const sql = fs.readdirSync(MIGRATIONS)

@@ -1,7 +1,8 @@
 # Student “Continue” hero — production integration plan
 
-Status: **implemented behind `?studentContinue=1`; default off**. The production page is unchanged for
-everyone else. Visual preview: `prototypes/student-continue-preview.html`.
+Status: **implemented and on by default; `?studentContinue=0` is the off switch**. The older
+next-course card remains as the fallback for that query. Visual preview:
+`prototypes/student-continue-preview.html`.
 
 The prototype in `prototypes/student-home.html` puts one Continue hero above everything else. This
 plan maps that idea onto the real `student.html` without inventing data the platform does not store.
@@ -355,7 +356,7 @@ const STUDENT_CONTINUE_ENABLED =
   urlParams.get('studentContinue') !== '0';
 ```
 
-During rollout, PR 3 can ship with `?studentContinue=1` required, then flip the default. Keep
+During rollout, PR 3 shipped with `?studentContinue=1` required; the default is now on. Keep
 `?studentContinue=0` for one release after launch.
 
 ## 11. Tests
@@ -417,21 +418,22 @@ inert. PR 3 is reviewable with one query flag. That is the gradual path.
 
 ### 12.1 Implementation status
 
-PR 1, PR 2 and PR 3 are implemented in this working tree, uncommitted:
+PR 1 through PR 4 are implemented in this working tree, uncommitted:
 
 - `fetchStudentRoadmap(courseId)` is extracted from `renderCourseRoadmap`; the roadmap view still
   calls `window.CosyLessons.getLessonState`.
 - `shared/js/student-continue.js` holds the query, the state builder and the renderer.
 - `shared/css/student-continue.css` holds the component styles; `student.html` links it.
 - The ten `student.continue.*` keys are in all five locale files.
-- `student.html` mounts the band only when `?studentContinue=1` is present.
+- `student.html` mounts the band by default; `?studentContinue=0` hides it and restores the older
+  next-course card. The card is hidden while the band is on.
 - `tests/student-continue.test.js` covers resume, start, revoked enrollment, unknown lesson, zero
   answers, escaping, the static mount guard and the preview page.
 - `prototypes/student-continue-preview.html` renders the real module and stylesheet with sample data
   at desktop and 360 px.
 
-Still open: the French, Italian, Russian and Greek copy needs a native read; the default flag stays
-off until that review and a signed-in visual check on the real page.
+Still open: the French, Italian, Russian and Greek copy needs a native read, and the band still needs
+a signed-in visual check on the real page.
 
 ## 13. What this plan deliberately leaves out
 

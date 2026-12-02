@@ -535,6 +535,7 @@
       </div>
       <div style="display: flex; align-items: center; gap: 12px;">
         <div id="founder-mode-switcher"></div>
+        <a href="homework.html" class="btn" style="background: #ecfdf5; color: #047857; padding: 4px 12px; text-decoration: none; font-size: 0.8rem; border-radius: 6px; font-weight: 700;">📚 <span data-i18n="homework.nav">Homework</span></a>
         <a href="profile.html?mode=student" class="btn" style="background: #e0f2fe; color: #0369a1; padding: 4px 12px; text-decoration: none; font-size: 0.8rem; border-radius: 6px; font-weight: 700;">👤 My Profile</a>
         <a href="classroom.html" class="btn" style="background: #047857; color: white; padding: 4px 12px; text-decoration: none; font-size: 0.8rem; border-radius: 6px; font-weight: 600;">Live Classroom 🎥</a>
         <div id="user-info" style="font-size: 0.85rem; color: var(--cosy-color-ink-muted, #64748b);"></div>
@@ -562,10 +563,9 @@
     const levelParam = urlParams.get('level');
     const lessonParam = urlParams.get('lesson');
     const enrollmentParam = urlParams.get('enrollment');
-    // The resume band ships behind a query flag until it has been reviewed on the
-    // real student page. Flip this default once the review is complete;
-    // `?studentContinue=0` then stays as the explicit off switch.
-    const STUDENT_CONTINUE_ENABLED = urlParams.get('studentContinue') === '1';
+    // The resume band is on by default. `?studentContinue=0` keeps the older
+    // next-course card as the explicit fallback.
+    const STUDENT_CONTINUE_ENABLED = urlParams.get('studentContinue') !== '0';
 
     function getActiveEnrollmentId() {
       return window.CosyAuth ? (window.CosyAuth.activeEnrollmentId || enrollmentParam || null) : (enrollmentParam || null);
@@ -798,7 +798,7 @@
             <h1 style="font-size: 1.6rem; color: var(--cosy-color-ink, #0f172a); margin-bottom: 8px;">Your Student Workspace 📚</h1>
           </div>
 
-          <section id="student-continue" aria-labelledby="student-continue-title"></section>
+          <section id="student-continue" aria-labelledby="student-continue-title" ${STUDENT_CONTINUE_ENABLED ? '' : 'hidden'}></section>
 
           <section id="student-today" aria-labelledby="student-today-title"></section>
 
@@ -1067,7 +1067,7 @@
 
           <!-- Continue learning & vocabulary widgets -->
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-bottom: 30px;">
-            <div class="student-widget-card" style="background: var(--cosy-paper-card); border: 1px solid var(--cosy-paper-rule); border-radius: 18px; padding: 20px; box-shadow: var(--cosy-shadow-paper);">
+            <div class="student-widget-card" ${STUDENT_CONTINUE_ENABLED ? 'hidden' : ''} style="background: var(--cosy-paper-card); border: 1px solid var(--cosy-paper-rule); border-radius: 18px; padding: 20px; box-shadow: var(--cosy-shadow-paper);">
               <h3 style="font-size: 1.1rem; font-weight: 600; color: var(--cosy-color-ink); margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between;">
                 <span>📚 Homework &amp; practice</span>
                 <span style="font-size: 0.75rem; background: var(--cosy-platform-student-light); color: var(--cosy-platform-student-hover); padding: 3px 9px; border-radius: 999px; font-weight: 800;">${nextCourse ? 'Next course' : 'No course yet'}</span>
@@ -1076,7 +1076,10 @@
                 <div style="background: var(--cosy-paper-aged); border: 1px solid var(--cosy-paper-rule); border-radius: 12px; padding: 12px; margin-bottom: 10px;">
                   <div style="font-weight: 700; font-size: 0.9rem; color: var(--cosy-color-ink);">${nextCourse.title}</div>
                   <div style="font-size: 0.8rem; color: var(--cosy-color-ink-muted); margin-top: 4px;">${String(nextCourse.level || '').toUpperCase()}${nextCourse.track ? ' · ' + nextCourse.track : ''} — open the roadmap to continue where you left off.</div>
-                  <a href="student.html?course=${encodeURIComponent(nextCourse.id)}&level=${encodeURIComponent(String(nextCourse.level || '').toLowerCase())}" class="btn" style="background: var(--cosy-color-sage); padding: 5px 12px; font-size: 0.8rem; margin-top: 8px; display: inline-block;">Open course 📚</a>
+                  <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px;">
+                    <a href="student.html?course=${encodeURIComponent(nextCourse.id)}&level=${encodeURIComponent(String(nextCourse.level || '').toLowerCase())}" class="btn" style="background: var(--cosy-color-sage); padding: 5px 12px; font-size: 0.8rem; display: inline-block;">Open course 📚</a>
+                    <a href="homework.html?course=${encodeURIComponent(nextCourse.id)}" class="btn" style="background: var(--cosy-platform-student); color: #fff; padding: 5px 12px; font-size: 0.8rem; display: inline-block;">Homework ✓</a>
+                  </div>
                 </div>
               ` : `
                 <p style="font-size: 0.85rem; color: var(--cosy-color-ink-muted); margin-bottom: 0;">No published course is available in your access plan yet. Ask your teacher or administrator to add one.</p>
@@ -2047,6 +2050,7 @@
             <a href="${backHref}" class="back-btn">← Back to Course</a>
             <span style="font-weight: 700; color: var(--cosy-color-ink, #0f172a); font-size: 1.1rem;">${lessonTitle}</span>
             <div style="display: flex; gap: 8px; align-items: center;">
+              ${backCourse ? `<a class="slide-nav-btn" style="text-decoration: none;" href="homework.html?course=${encodeURIComponent(backCourse)}&lesson=${encodeURIComponent(lessonParam || window.currentStudentLessonPath || '')}${enrollmentParam ? `&enrollment=${encodeURIComponent(enrollmentParam)}` : ''}">📚 Homework</a>` : ''}
               <button class="slide-nav-btn" onclick="toggleStudentViewMode()">${window.studentViewModeAll ? '📄 Single Slide' : '📜 Scroll All'}</button>
               <button class="slide-nav-btn" onclick="toggleProjectorMode()" title="Classroom Projector">🖥️ Projector</button>
               <button class="slide-nav-btn" onclick="adjustTextZoom(-1)">Aa-</button>
