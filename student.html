@@ -500,6 +500,8 @@
   <script src="vendor/supabase-js-2.49.1/supabase.js"></script>
   <script src="shared/js/config.js"></script>
   <script src="shared/js/auth-guard.js"></script>
+  <script src="shared/js/course-daily-core.js?v=20261202-1"></script>
+  <script src="shared/js/student-daily.js?v=20261202-1" defer></script>
   <script src="shared/js/progress.js"></script>
   <script src="shared/js/audio-upload.js"></script>
   <script src="shared/js/auth-sso.js"></script>
@@ -515,6 +517,7 @@
   <script src="shared/js/studio-games.js"></script>
   <link rel="stylesheet" href="https://cosylanguages.github.io/COSYlanguages/css/ecosystem-strip.css?v=20261202-3">
   <link rel="stylesheet" href="shared/css/editorial.css?v=20261125-3">
+  <link rel="stylesheet" href="shared/css/student-daily.css?v=20261202-1">
 </head>
 <body>
 <div data-ecosystem-strip data-self="platform" data-theme-toggle></div>
@@ -697,6 +700,12 @@
       };
     }
 
+    function studentCourseLabel(track) {
+      return window.CosyCourseDailyCore
+        ? window.CosyCourseDailyCore.courseLabel(track)
+        : track;
+    }
+
     function renderStudentProducts(products) {
       if (!products.length) return '';
       const cards = products.map(product => {
@@ -705,15 +714,19 @@
           product.level ? `level=${encodeURIComponent(product.level)}` : '',
           product.enrollmentId ? `enrollment=${encodeURIComponent(product.enrollmentId)}` : ''
         ].filter(Boolean).join('&');
+        const todayProductKey = [product.courseId, product.language, product.level, product.track].join('|');
         return `
           <article class="student-product-card">
             <div class="student-product-card__meta">
               <span class="course-item-level badge-student">${escapeStudentHtml(product.level.toUpperCase() || 'A1')}</span>
-              <span class="badge-student">${escapeStudentHtml(product.track)}</span>
+              <span class="badge-student">${escapeStudentHtml(studentCourseLabel(product.track))}</span>
             </div>
             <h3 class="student-product-card__title">${escapeStudentHtml(product.title)}</h3>
-            <p class="student-product-card__path">${escapeStudentHtml(getLangName(product.language))} · ${escapeStudentHtml(product.level.toUpperCase() || 'A1')} · ${escapeStudentHtml(product.track)}</p>
-            <a href="student.html?${query}" class="btn" style="background: var(--student-primary); padding: 7px 12px; font-size: 0.82rem; text-align: center; margin-top: auto;">Open product →</a>
+            <p class="student-product-card__path">${escapeStudentHtml(getLangName(product.language))} · ${escapeStudentHtml(product.level.toUpperCase() || 'A1')} · ${escapeStudentHtml(studentCourseLabel(product.track))}</p>
+            <div class="student-product-card__actions">
+              <a href="student.html?${query}" class="btn" style="background: var(--student-primary); padding: 7px 12px; font-size: 0.82rem; text-align: center;">Open product →</a>
+              <button type="button" class="student-product-card__today" data-today-product="${escapeStudentHtml(todayProductKey)}">Today’s two</button>
+            </div>
           </article>`;
       }).join('');
       return `
@@ -770,13 +783,16 @@
         if (!product.courseId) return;
         productsByKey.set(`${product.courseId}|${product.language}|${product.level}|${product.track}`, product);
       });
-      const productsHtml = renderStudentProducts([...productsByKey.values()]);
+      const studentProducts = [...productsByKey.values()];
+      const productsHtml = renderStudentProducts(studentProducts);
 
       let html = `
-        <div class="catalog-container">
+        <div class="catalog-container" id="catalog">
           <div class="catalog-header">
             <h1 style="font-size: 1.6rem; color: var(--cosy-color-ink, #0f172a); margin-bottom: 8px;">Your Student Workspace 📚</h1>
           </div>
+
+          <section id="student-today" aria-labelledby="student-today-title"></section>
 
           ${productsHtml}
 
@@ -1188,7 +1204,7 @@
           html += `
             <div class="category-card" id="scat-${groupKey}">
               <div class="category-header" onclick="toggleStudentCategoryFold('scat-${groupKey}')">
-                <h3>${langName} • ${escapeStudentHtml(group.level.toUpperCase())} • ${group.track} (${availableCount})${comingSoonCount > 0 ? ` <span style="font-size: 0.8em; font-weight: normal; color: var(--cosy-color-ink-muted, #64748b);">+ ${comingSoonCount} coming soon</span>` : ''}</h3>
+                <h3>${langName} • ${escapeStudentHtml(group.level.toUpperCase())} • ${escapeStudentHtml(studentCourseLabel(group.track))} (${availableCount})${comingSoonCount > 0 ? ` <span style="font-size: 0.8em; font-weight: normal; color: var(--cosy-color-ink-muted, #64748b);">+ ${comingSoonCount} coming soon</span>` : ''}</h3>
                 <span class="category-toggle-icon">▼</span>
               </div>
               <div class="category-body">
@@ -1244,6 +1260,18 @@
       window.currentStudentProfile = profile;
       window.currentStudentManifest = fullManifest;
       initCourseRequestPanel();
+      if (window.CosyStudentDaily) {
+        window.CosyStudentDaily.mount(document.getElementById('student-today'), studentProducts, profile);
+      }
+      document.querySelectorAll('[data-today-product]')?.forEach(button => {
+        button.addEventListener('click', () => {
+          const productKey = button.getAttribute('data-today-product');
+          if (window.CosyStudentDaily && productKey) {
+            window.CosyStudentDaily.selectProduct(productKey);
+            document.getElementById('student-today')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
     }
 
     async function renderCourseRoadmap(courseId, level, profile, authData) {

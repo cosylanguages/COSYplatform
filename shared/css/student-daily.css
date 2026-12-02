@@ -1,0 +1,535 @@
+/* Student Today strip and challenge runner. */
+.student-today {
+  --today-ink: var(--cosy-color-ink, #0f172a);
+  --today-muted: var(--cosy-color-ink-muted, #64748b);
+  --today-rule: var(--cosy-paper-rule, #e2e8f0);
+  --today-card: var(--cosy-paper-card, #fffdf8);
+  --today-accent: var(--student-primary, #0f766e);
+  --today-accent-soft: #e6f4f1;
+  --today-accent-soft: color-mix(in srgb, var(--today-accent) 12%, white);
+  background: linear-gradient(145deg, var(--today-card) 0%, var(--today-accent-soft) 100%);
+  border: 1px solid var(--today-rule);
+  border-radius: 22px;
+  padding: 24px;
+  margin: 0 0 26px;
+  box-shadow: var(--cosy-shadow-paper, 0 10px 30px rgba(15, 23, 42, 0.06));
+}
+
+.student-today--empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.student-today--loading {
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+}
+
+.student-today__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.student-today__intro {
+  max-width: 560px;
+}
+
+.student-today__eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--today-accent);
+}
+
+.student-today h2 {
+  margin: 0;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  line-height: 1.15;
+  color: var(--today-ink);
+}
+
+.student-today__sub {
+  margin: 6px 0 0;
+  color: var(--today-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.student-today__controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.student-today__select-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--today-muted);
+}
+
+.student-today__select {
+  max-width: 260px;
+  padding: 9px 12px;
+  border: 1px solid var(--today-rule);
+  border-radius: 10px;
+  background: white;
+  color: var(--today-ink);
+  font: inherit;
+  font-size: 0.86rem;
+}
+
+.student-today__streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: #fff7ed;
+  color: #9a3412;
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.student-today__verticals {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.student-today__vertical {
+  border: 1px solid var(--today-rule);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--today-ink);
+  border-radius: 999px;
+  padding: 7px 11px;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.student-today__vertical:hover,
+.student-today__vertical:focus-visible {
+  border-color: var(--today-accent);
+  transform: translateY(-1px);
+}
+
+.student-today__vertical.is-active {
+  background: var(--today-accent);
+  border-color: var(--today-accent);
+  color: white;
+}
+
+.student-today__progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 14px;
+}
+
+.student-today__progress-text {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--today-accent);
+  white-space: nowrap;
+}
+
+.student-today__progress-track {
+  display: block;
+  flex: 1;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+.student-today__progress-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--today-accent);
+  transition: width 220ms ease;
+}
+
+.student-today__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.daily-challenge-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+  padding: 18px;
+  border: 1px solid var(--today-rule);
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 3px 0 rgba(15, 23, 42, 0.03);
+}
+
+.daily-challenge-card.is-done {
+  background: #f0fdf4;
+  border-color: #86efac;
+}
+
+.daily-challenge-card__top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.daily-challenge-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--today-accent-soft);
+  font-size: 1.05rem;
+}
+
+.daily-challenge-card__skill {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--today-accent);
+}
+
+.daily-challenge-card__done {
+  margin-left: auto;
+  color: #15803d;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.daily-challenge-card h3 {
+  margin: 0 0 7px;
+  color: var(--today-ink);
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
+
+.daily-challenge-card p {
+  margin: 0 0 12px;
+  color: #334155;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.daily-challenge-card__meta {
+  margin-top: auto;
+  color: var(--today-muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.daily-challenge-card__cta {
+  margin-top: 12px;
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: var(--today-accent);
+  color: white;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.daily-challenge-card__cta:hover,
+.daily-challenge-card__cta:focus-visible {
+  filter: brightness(1.08);
+}
+
+.student-today__empty-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--today-accent);
+  color: white;
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.student-product-card__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  flex-wrap: wrap;
+}
+
+.student-product-card__actions .btn {
+  flex: 1 1 140px;
+}
+
+.student-product-card__today {
+  flex: 1 1 110px;
+  border: 1px solid var(--cosy-paper-rule, #e2e8f0);
+  border-radius: 8px;
+  padding: 7px 12px;
+  background: white;
+  color: var(--cosy-color-ink-soft, #334155);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.student-product-card__today:hover,
+.student-product-card__today:focus-visible {
+  border-color: var(--student-primary, #0f766e);
+  color: var(--student-primary, #0f766e);
+}
+
+/* Challenge runner */
+body.daily-challenge-modal-open {
+  overflow: hidden;
+}
+
+.daily-challenge-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+
+.daily-challenge-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(3px);
+}
+
+.daily-challenge-modal__dialog {
+  position: relative;
+  width: min(680px, 100%);
+  max-height: min(90vh, 900px);
+  overflow-y: auto;
+  background: #fffdf8;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 24px 80px rgba(15, 23, 42, 0.28);
+}
+
+.daily-challenge-modal__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.daily-challenge-modal h2 {
+  margin: 0 40px 8px 0;
+  font-family: var(--font-serif, Georgia, serif);
+  color: #0f172a;
+  font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+  line-height: 1.2;
+}
+
+.daily-challenge-modal__prompt {
+  margin: 0 0 10px;
+  color: #334155;
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+
+.daily-challenge-modal__task {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f0fdfa;
+  color: #115e59;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.daily-challenge-modal__success {
+  margin: 0 0 14px;
+  padding-left: 20px;
+  color: #334155;
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.daily-challenge-modal__timer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+  padding: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.daily-challenge-modal__clock {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #0f172a;
+  min-width: 64px;
+}
+
+.daily-challenge-modal__small,
+.daily-challenge-modal__secondary,
+.daily-challenge-modal__primary,
+.daily-challenge-modal__record-btn {
+  border: 0;
+  border-radius: 9px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.daily-challenge-modal__small,
+.daily-challenge-modal__secondary {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.daily-challenge-modal__label {
+  display: block;
+  margin: 12px 0 6px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #475569;
+}
+
+.daily-challenge-modal__textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  min-height: 120px;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: white;
+  color: #0f172a;
+  font: inherit;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.daily-challenge-modal__count {
+  margin-top: 5px;
+  color: #64748b;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+.daily-challenge-modal__record {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.daily-challenge-modal__record-btn {
+  background: #0f766e;
+  color: white;
+}
+
+.daily-challenge-modal__record-status {
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+.daily-challenge-modal__record audio {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.daily-challenge-modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.daily-challenge-modal__primary {
+  background: #0f766e;
+  color: white;
+}
+
+@media (max-width: 720px) {
+  .student-today {
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  .student-today__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .student-today__controls {
+    width: 100%;
+  }
+
+  .student-today__select {
+    flex: 1;
+    max-width: none;
+  }
+
+  .daily-challenge-card {
+    min-height: 0;
+  }
+
+  .daily-challenge-modal {
+    padding: 10px;
+  }
+
+  .daily-challenge-modal__dialog {
+    padding: 20px;
+    max-height: 94vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .student-today__vertical,
+  .student-today__progress-track > span {
+    transition: none;
+  }
+}
