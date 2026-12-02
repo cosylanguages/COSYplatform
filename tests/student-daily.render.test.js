@@ -12,6 +12,9 @@ const writing = JSON.parse(fs.readFileSync(path.join(__dirname, '../../COSYpract
 const frBank = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/daily/fr/course-challenges.json'), 'utf8'));
 const frSpeaking = JSON.parse(fs.readFileSync(path.join(__dirname, '../../COSYpractice/data/daily/fr/speaking.json'), 'utf8'));
 const frWriting = JSON.parse(fs.readFileSync(path.join(__dirname, '../../COSYpractice/data/daily/fr/writing.json'), 'utf8'));
+const ruBank = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/daily/ru/course-challenges.json'), 'utf8'));
+const ruSpeaking = JSON.parse(fs.readFileSync(path.join(__dirname, '../../COSYpractice/data/daily/ru/speaking.json'), 'utf8'));
+const ruWriting = JSON.parse(fs.readFileSync(path.join(__dirname, '../../COSYpractice/data/daily/ru/writing.json'), 'utf8'));
 
 function createPage() {
   const dom = new JSDOM('<!doctype html><html><body><section id="student-today"></section></body></html>', {
@@ -23,6 +26,9 @@ function createPage() {
     if (path.includes('/fr/speaking.json')) return { ok: true, json: async () => frSpeaking };
     if (path.includes('/fr/writing.json')) return { ok: true, json: async () => frWriting };
     if (path.includes('/fr/course-challenges.json')) return { ok: true, json: async () => frBank };
+    if (path.includes('/ru/speaking.json')) return { ok: true, json: async () => ruSpeaking };
+    if (path.includes('/ru/writing.json')) return { ok: true, json: async () => ruWriting };
+    if (path.includes('/ru/course-challenges.json')) return { ok: true, json: async () => ruBank };
     if (path.includes('speaking.json')) return { ok: true, json: async () => speaking };
     if (path.includes('writing.json')) return { ok: true, json: async () => writing };
     if (path.includes('course-challenges.json')) return { ok: true, json: async () => bank };
@@ -101,6 +107,24 @@ test('French product renders French challenges and the vertical switcher', async
   assert.match(container.textContent, /Présenter une recherche à un jury/);
   assert.match(container.textContent, /Résumé de communication/);
   assert.equal(container.querySelectorAll('[data-vertical]').length, 6);
+  dom.window.close();
+});
+
+test('Russian product renders Russian challenges from the Russian bank', async () => {
+  const dom = createPage();
+  const container = dom.window.document.getElementById('student-today');
+  dom.window.CosyStudentDaily.mount(container, [{
+    courseId: 'spoken-ru-b1',
+    title: 'Разговорный русский B1',
+    language: 'ru',
+    level: 'b1',
+    track: 'spoken'
+  }], {});
+
+  await waitFor(() => container.querySelectorAll('.daily-challenge-card').length === 2);
+  assert.match(container.textContent, /Решение, которое я принял бы иначе/);
+  assert.match(container.textContent, /Несогласие без закрытой двери/);
+  assert.match(container.textContent, /Russian · B1 · Spoken/);
   dom.window.close();
 });
 

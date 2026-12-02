@@ -11,6 +11,9 @@ const writing = JSON.parse(fs.readFileSync(path.join(__dirname, '../../COSYpract
 const frBank = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/daily/fr/course-challenges.json'), 'utf8'));
 const frSpeaking = JSON.parse(fs.readFileSync(path.join(__dirname, '../../COSYpractice/data/daily/fr/speaking.json'), 'utf8'));
 const frWriting = JSON.parse(fs.readFileSync(path.join(__dirname, '../../COSYpractice/data/daily/fr/writing.json'), 'utf8'));
+const ruBank = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/daily/ru/course-challenges.json'), 'utf8'));
+const ruSpeaking = JSON.parse(fs.readFileSync(path.join(__dirname, '../../COSYpractice/data/daily/ru/speaking.json'), 'utf8'));
+const ruWriting = JSON.parse(fs.readFileSync(path.join(__dirname, '../../COSYpractice/data/daily/ru/writing.json'), 'utf8'));
 
 function select(overrides = {}) {
   return core.selectDailyChallenges({
@@ -35,6 +38,20 @@ function selectFr(overrides = {}) {
     speaking: frSpeaking,
     writing: frWriting,
     courseBank: frBank,
+    history: [],
+    ...overrides
+  });
+}
+
+function selectRu(overrides = {}) {
+  return core.selectDailyChallenges({
+    lang: 'ru',
+    level: 'b1',
+    course: 'general',
+    date: '2026-12-02',
+    speaking: ruSpeaking,
+    writing: ruWriting,
+    courseBank: ruBank,
     history: [],
     ...overrides
   });
@@ -244,5 +261,58 @@ test('French bank is complete and internally consistent', () => {
 
 test('a bank for another language is ignored for a French product', () => {
   const result = selectFr({ course: 'cinema', level: 'b1', courseBank: bank });
+  assert.ok(result.challenges.every((card) => !card.id.startsWith('en:')));
+});
+
+test('Russian general products still get two Russian challenges', () => {
+  const result = selectRu({ course: 'general', level: 'b1' });
+  assert.equal(result.challenges.length, 2);
+  assert.ok(result.challenges.every((card) => card.id.startsWith('ru:')));
+});
+
+test('Russian specialized courses use Russian cards from the Russian bank', () => {
+  for (const course of ['spoken', 'cinema']) {
+    const result = selectRu({ course, level: 'b1' });
+    assert.equal(result.challenges.length, 2, `${course} should get two challenges`);
+    assert.ok(result.challenges.every((card) => card.id.startsWith('ru:')), `${course} should use Russian cards`);
+  }
+  const spoken = selectRu({ course: 'spoken', level: 'b1' });
+  assert.deepEqual(spoken.challenges.map((card) => card.skill), ['speaking', 'speaking']);
+  const cinema = selectRu({ course: 'cinema', level: 'b1' });
+  assert.deepEqual(cinema.challenges.map((card) => card.skill), ['speaking', 'writing']);
+});
+
+test('Russian pronunciation covers every offered band', () => {
+  for (const level of ['a1', 'a2', 'b1', 'c1']) {
+    const result = selectRu({ course: 'pronunciation', level });
+    assert.equal(result.challenges.length, 2, `pronunciation/${level}`);
+    assert.deepEqual(result.challenges.map((card) => card.skill), ['speaking', 'speaking']);
+    assert.deepEqual(result.challenges.map((card) => card.focus), ['sound', 'shadowing']);
+    assert.ok(result.challenges.every((card) => card.id.startsWith('ru:')));
+  }
+});
+
+test('Russian bank is complete and internally consistent', () => {
+  assert.equal(ruBank.language, 'ru');
+  assert.equal(ruBank.cards.length, 12);
+  const ids = new Set();
+  for (const card of ruBank.cards) {
+    assert.ok(card.id.startsWith('ru:'), `Russian id prefix: ${card.id}`);
+    assert.ok(!ids.has(card.id), `duplicate id: ${card.id}`);
+    ids.add(card.id);
+    assert.ok(['speaking', 'writing', 'issue'].includes(card.skill), `bad skill: ${card.id}`);
+    assert.ok(['a0-a1', 'a2', 'b1-b2', 'c1-c2'].includes(card.level), `bad level: ${card.id}`);
+    assert.ok(card.title && card.prompt, `missing copy: ${card.id}`);
+    if (card.skill === 'writing') {
+      assert.ok(card.minutes > 0, `writing card needs minutes: ${card.id}`);
+      assert.ok(card.word_min > 0 && card.word_max >= card.word_min, `writing card needs a word range: ${card.id}`);
+    } else {
+      assert.ok(card.seconds > 0, `speaking card needs seconds: ${card.id}`);
+    }
+  }
+});
+
+test('a bank for another language is ignored for a Russian product', () => {
+  const result = selectRu({ course: 'cinema', level: 'b1', courseBank: bank });
   assert.ok(result.challenges.every((card) => !card.id.startsWith('en:')));
 });
