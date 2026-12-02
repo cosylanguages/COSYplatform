@@ -3892,7 +3892,7 @@
       }
 
       const isCorrect = validList.includes(normUser);
-      if (persist) sendLiveAnswer(id, userVal, isCorrect);
+      if (persist && typeof sendLiveAnswer === 'function') sendLiveAnswer(id, userVal, isCorrect);
       if (input && !radios.length) {
         input.classList.remove('border-cosy-200', 'border-gray-300', 'border-red-500', 'border-green-500', 'bg-green-50', 'bg-red-50');
         input.classList.add(isCorrect ? 'border-green-500' : 'border-red-500', isCorrect ? 'bg-green-50' : 'bg-red-50');
