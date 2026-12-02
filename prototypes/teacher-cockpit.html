@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FAF7F2">
+<title>Teacher cockpit · prototype · COSYlanguages</title>
+<link rel="stylesheet" href="../shared/css/tokens.css">
+<style>
+  /* ---------------------------------------------------------------
+     Prototype only. Uses the platform tokens; no framework, no data.
+     --------------------------------------------------------------- */
+  :root {
+    --paper: var(--cosy-paper);
+    --card: var(--cosy-paper-card);
+    --card-aged: var(--cosy-paper-aged);
+    --ink: var(--cosy-color-ink);
+    --ink-soft: var(--cosy-color-ink-soft);
+    --muted: var(--cosy-color-ink-muted);
+    --faint: var(--cosy-color-ink-faint);
+    --line: var(--cosy-color-border);
+    --line-strong: var(--cosy-color-border-hover);
+    --sage: var(--cosy-platform-teacher);
+    --sage-deep: var(--cosy-color-sage-deep);
+    --sage-soft: var(--cosy-platform-teacher-light);
+    --sage-border: var(--cosy-platform-teacher-border);
+    --honey: var(--cosy-color-honey);
+    --honey-pale: var(--cosy-color-honey-pale);
+    --honey-mid: var(--cosy-color-honey-mid);
+    --danger: var(--cosy-semantic-error);
+    --danger-soft: var(--cosy-semantic-error-light);
+    --success: var(--cosy-semantic-success);
+    --success-soft: var(--cosy-semantic-success-light);
+    --radius: var(--cosy-radius-base);
+    --radius-sm: var(--cosy-radius-sm);
+    --radius-lg: var(--cosy-radius-lg);
+    --shadow: var(--cosy-shadow-paper);
+    --shadow-lift: var(--cosy-shadow-lift);
+    --font-display: var(--cosy-font-serif);
+    --font-body: var(--cosy-font-sans);
+    --font-hand: var(--cosy-font-hand);
+    --font-mono: var(--cosy-font-mono);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    background-color: var(--paper);
+    background-image: var(--cosy-paper-grain);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  a { color: inherit; }
+  svg { display: block; }
+
+  .proto-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 18px;
+    background: var(--sage-deep);
+    color: #f7f4ec;
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .proto-bar strong { font-weight: 700; letter-spacing: .12em; }
+  .proto-bar span { opacity: .72; text-transform: none; letter-spacing: .02em; }
+  .proto-bar .dot {
+    width: 6px; height: 6px; border-radius: 999px; background: #cfe3c9;
+    box-shadow: 0 0 0 3px rgba(207,227,201,.18);
+  }
+
+  .shell { max-width: 1240px; margin: 0 auto; padding: 20px 22px 56px; }
+
+  /* ---------- top bar ---------- */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; padding: 8px 0 20px; border-bottom: 1px solid var(--line);
+    margin-bottom: 22px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .brand-mark {
+    width: 38px; height: 38px; border-radius: 11px;
+    display: grid; place-items: center;
+    background: var(--sage); color: #fdfbf5;
+    font-family: var(--font-display); font-weight: 600; font-size: 19px;
+    box-shadow: inset 0 -2px 0 rgba(0,0,0,.12);
+  }
+  .brand-name {
+    font-family: var(--font-display); font-size: 19px; font-weight: 600;
+    letter-spacing: -.01em; line-height: 1.1;
+  }
+  .brand-sub { font-size: 11px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+  .topbar-actions { display: flex; align-items: center; gap: 8px; }
+  .kbd-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 10px; border: 1px solid var(--line); border-radius: 10px;
+    background: var(--card); color: var(--muted); font-size: 12px;
+    white-space: nowrap; flex: 0 0 auto;
+  }
+  .kbd-btn:hover { border-color: var(--line-strong); color: var(--ink); }
+  .kbd {
+    font-family: var(--font-mono); font-size: 10px; padding: 2px 5px;
+    border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px;
+    color: var(--faint); background: var(--card-aged);
+  }
+  .avatar {
+    width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--sage-border);
+    background: var(--sage-soft); color: var(--sage-deep);
+    display: grid; place-items: center; font-weight: 700; font-size: 12px;
+  }
+
+  /* ---------- shared card ---------- */
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); box-shadow: var(--shadow);
+  }
+  .card-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    padding: 16px 18px 0;
+  }
+  .eyebrow {
+    font-size: 10px; font-weight: 700; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--faint);
+  }
+  .card-title {
+    margin: 4px 0 0; font-family: var(--font-display); font-weight: 600;
+    font-size: 17px; letter-spacing: -.01em;
+  }
+  .muted { color: var(--muted); }
+  .small { font-size: 12px; }
+  .hand { font-family: var(--font-hand); font-size: 19px; color: var(--sage-deep); }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative; overflow: hidden;
+    display: grid; grid-template-columns: minmax(0,1fr) 190px; gap: 24px;
+    padding: 24px 26px; margin-bottom: 18px;
+    background:
+      radial-gradient(120% 140% at 100% 0%, rgba(65,107,73,.09), transparent 58%),
+      var(--card);
+    border: 1px solid var(--sage-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lift);
+  }
+  .hero::before {
+    content: ""; position: absolute; left: 0; top: 18px; bottom: 18px;
+    width: 4px; border-radius: 0 4px 4px 0; background: var(--sage);
+  }
+  .hero-main { min-width: 0; padding-left: 6px; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--sage-deep);
+  }
+  .pulse {
+    width: 7px; height: 7px; border-radius: 999px; background: var(--sage);
+    box-shadow: 0 0 0 0 rgba(65,107,73,.35); animation: pulse 2.2s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(65,107,73,.32); }
+    70% { box-shadow: 0 0 0 8px rgba(65,107,73,0); }
+    100% { box-shadow: 0 0 0 0 rgba(65,107,73,0); }
+  }
+  .hero h1 {
+    margin: 10px 0 2px; font-family: var(--font-display); font-weight: 600;
+    font-size: clamp(26px, 3.2vw, 36px); line-height: 1.05; letter-spacing: -.02em;
+  }
+  .hero h1 em { font-style: normal; color: var(--sage); }
+  .hero-sub { margin: 6px 0 0; color: var(--ink-soft); font-size: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 600;
+    background: var(--card-aged); color: var(--ink-soft); border: 1px solid var(--line);
+  }
+  .chip.good { background: var(--success-soft); color: var(--sage-deep); border-color: var(--sage-border); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px 16px; border-radius: 11px; border: 1px solid transparent;
+    font-size: 13px; font-weight: 700; text-decoration: none;
+    transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--sage); color: #fffdf8; box-shadow: 0 1px 0 rgba(0,0,0,.12), 0 10px 18px -12px rgba(35,56,39,.7); }
+  .btn-primary:hover { background: var(--sage-deep); }
+  .btn-ghost { background: transparent; border-color: var(--line-strong); color: var(--ink-soft); }
+  .btn-ghost:hover { background: var(--card-aged); }
+  .btn-quiet { background: transparent; color: var(--muted); padding: 7px 10px; font-size: 12px; }
+  .btn-quiet:hover { color: var(--ink); background: var(--card-aged); }
+
+  .clock {
+    align-self: center; justify-self: center; position: relative;
+    width: 150px; height: 150px; display: grid; place-items: center;
+  }
+  .clock svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+  .clock-track { stroke: var(--line); }
+  .clock-fill { stroke: var(--sage); stroke-linecap: round; }
+  .clock-label { text-align: center; position: relative; }
+  .clock-num { font-family: var(--font-display); font-size: 34px; font-weight: 600; line-height: 1; }
+  .clock-cap { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); margin-top: 3px; }
+
+  /* ---------- layout ---------- */
+  .columns { display: grid; grid-template-columns: minmax(0,1fr) 330px; gap: 18px; align-items: start; }
+  .stack { display: grid; gap: 18px; }
+
+  /* ---------- today ---------- */
+  .today-list { list-style: none; margin: 10px 0 0; padding: 0 10px 10px; }
+  .today-row {
+    display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center;
+    padding: 11px 8px; border-radius: 12px;
+  }
+  .today-row + .today-row { border-top: 1px dashed var(--line); }
+  .today-row:hover { background: var(--card-aged); }
+  .today-time { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+  .today-name { font-weight: 700; font-size: 13.5px; display: flex; align-items: center; gap: 7px; }
+  .today-meta { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+  .status-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--faint); flex: 0 0 auto; }
+  .status-dot.live { background: var(--danger); box-shadow: 0 0 0 3px var(--danger-soft); animation: pulse 2s infinite; }
+  .status-dot.ready { background: var(--sage); }
+  .status-dot.soon { background: var(--honey); }
+
+  /* ---------- needs you ---------- */
+  .needs-list { list-style: none; margin: 10px 0 0; padding: 0 10px 10px; }
+  .need {
+    display: grid; grid-template-columns: 30px 1fr auto; gap: 10px; align-items: center;
+    padding: 11px 8px; border-radius: 12px;
+  }
+  .need + .need { border-top: 1px dashed var(--line); }
+  .need:hover { background: var(--card-aged); }
+  .need-icon {
+    width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
+    background: var(--honey-pale); color: var(--honey); border: 1px solid var(--honey-mid);
+  }
+  .need-icon.urgent { background: var(--danger-soft); color: var(--danger); border-color: #f0cccc; }
+  .need-title { font-size: 13px; font-weight: 600; }
+  .need-meta { font-size: 11.5px; color: var(--muted); }
+  .count-pill {
+    font-size: 11px; font-weight: 700; color: var(--sage-deep);
+    background: var(--sage-soft); border: 1px solid var(--sage-border);
+    padding: 2px 8px; border-radius: 999px;
+  }
+
+  /* ---------- students ---------- */
+  .student-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px; padding: 12px;
+  }
+  .student {
+    text-align: left; border: 1px solid var(--line); border-radius: 14px;
+    background: var(--card); padding: 13px; display: grid; gap: 9px;
+    transition: border-color .12s ease, transform .12s ease, box-shadow .12s ease;
+  }
+  .student:hover { border-color: var(--sage-border); transform: translateY(-1px); box-shadow: var(--shadow); }
+  .student-top { display: flex; align-items: center; gap: 9px; }
+  .student-avatar {
+    width: 32px; height: 32px; border-radius: 999px; display: grid; place-items: center;
+    font-size: 11px; font-weight: 800; color: var(--sage-deep); background: var(--sage-soft);
+    border: 1px solid var(--sage-border);
+  }
+  .student-name { font-weight: 700; font-size: 13px; line-height: 1.1; }
+  .student-level { font-size: 10.5px; color: var(--muted); }
+  .bar { height: 5px; border-radius: 999px; background: var(--card-aged); overflow: hidden; }
+  .bar > span { display: block; height: 100%; border-radius: inherit; background: var(--sage); }
+  .student-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; }
+  .flag { display: inline-flex; align-items: center; gap: 4px; color: var(--honey); font-weight: 600; }
+  .flag.bad { color: var(--danger); }
+  .next-step { color: var(--muted); font-size: 11px; }
+  .student-add {
+    border: 1px dashed var(--line-strong); border-radius: 14px; background: transparent;
+    color: var(--muted); display: grid; place-items: center; min-height: 118px;
+    font-size: 12px; font-weight: 600;
+  }
+  .student-add:hover { background: var(--card-aged); color: var(--ink); }
+
+  /* ---------- side ---------- */
+  .prep-body { padding: 12px 18px 18px; display: grid; gap: 12px; }
+  .prep-lesson { font-family: var(--font-display); font-size: 18px; font-weight: 600; line-height: 1.2; }
+  .why {
+    font-size: 12.5px; color: var(--ink-soft); background: var(--sage-soft);
+    border-left: 3px solid var(--sage); padding: 8px 10px; border-radius: 0 8px 8px 0;
+  }
+  .checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+  .checklist li { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink-soft); }
+  .tick {
+    width: 16px; height: 16px; border-radius: 5px; display: grid; place-items: center;
+    background: var(--success-soft); color: var(--sage); flex: 0 0 auto;
+  }
+  .prep-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+
+  .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border-radius: 0 0 var(--radius) var(--radius); overflow: hidden; margin-top: 12px; }
+  .metric { background: var(--card); padding: 12px 14px; }
+  .metric-num { font-family: var(--font-display); font-size: 23px; font-weight: 600; line-height: 1; }
+  .metric-cap { font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+  .spark { display: flex; align-items: flex-end; gap: 3px; height: 26px; margin-top: 8px; }
+  .spark span { flex: 1; background: var(--sage-border); border-radius: 2px 2px 0 0; }
+  .spark span:last-child { background: var(--sage); }
+
+  .note {
+    padding: 12px 18px 16px; font-family: var(--font-hand); font-size: 20px;
+    color: var(--sage-deep); line-height: 1.25;
+  }
+  .note small { display: block; font-family: var(--font-body); font-size: 10.5px; color: var(--faint); margin-top: 4px; }
+
+  /* ---------- footer ---------- */
+  .foot { margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 11px; color: var(--faint); display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; }
+
+  /* ---------- live view ---------- */
+  .live { display: none; max-width: 1240px; margin: 0 auto; padding: 20px 22px 56px; }
+  .live.is-open { display: block; animation: fadeUp .28s ease both; }
+  #dashboard.is-hidden { display: none; }
+
+  .live-top {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 12px 16px; margin-bottom: 12px;
+    background: var(--sage-deep); color: #f7f4ec; border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .live-title { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; }
+  .live-title .status-dot { background: #f0a58c; box-shadow: 0 0 0 3px rgba(240,165,140,.18); }
+  .live-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 12px; color: rgba(247,244,236,.78); }
+  .live-meta strong { color: #fffdf8; font-family: var(--font-mono); font-weight: 600; }
+  .live-grid { display: grid; grid-template-columns: 210px minmax(0,1fr) 280px; gap: 12px; align-items: stretch; }
+
+  .roster { padding: 12px; }
+  .roster h2, .now h2 { margin: 0 0 8px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+  .peer {
+    display: grid; grid-template-columns: 30px 1fr auto; gap: 9px; align-items: center;
+    padding: 9px; border-radius: 10px;
+  }
+  .peer + .peer { border-top: 1px dashed var(--line); }
+  .peer.active { background: var(--sage-soft); }
+  .peer-avatar {
+    width: 30px; height: 30px; border-radius: 999px; display: grid; place-items: center;
+    font-size: 10px; font-weight: 800; color: var(--sage-deep); background: var(--card);
+    border: 1px solid var(--sage-border);
+  }
+  .peer-name { font-size: 12.5px; font-weight: 700; }
+  .peer-state { font-size: 10.5px; color: var(--muted); }
+  .peer-icons { display: flex; gap: 3px; color: var(--sage); }
+  .peer-icons .off { color: var(--faint); }
+
+  .stage {
+    position: relative; min-height: 430px; display: flex; flex-direction: column;
+    overflow: hidden; background: #fffdf8;
+  }
+  .stage-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 14px; border-bottom: 1px solid var(--line);
+  }
+  .seg { display: inline-flex; background: var(--card-aged); border: 1px solid var(--line); border-radius: 9px; padding: 2px; }
+  .seg button { border: 0; background: transparent; padding: 4px 10px; border-radius: 7px; font-size: 11px; font-weight: 700; color: var(--muted); }
+  .seg button[aria-pressed="true"] { background: var(--card); color: var(--sage-deep); box-shadow: var(--shadow); }
+  .stage-body { flex: 1; display: grid; place-items: center; padding: 26px; text-align: center; background-image: radial-gradient(circle at 50% 0%, rgba(65,107,73,.06), transparent 62%); }
+  .slide-card { max-width: 430px; width: 100%; }
+  .slide-kicker { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+  .slide-card h3 { font-family: var(--font-display); font-size: clamp(22px, 3vw, 30px); font-weight: 600; margin: 8px 0 14px; line-height: 1.15; }
+  .gap-line { font-size: 18px; line-height: 1.7; color: var(--ink-soft); }
+  .gap {
+    display: inline-block; min-width: 96px; padding: 2px 10px; margin: 0 2px;
+    border-bottom: 2px solid var(--sage); background: var(--sage-soft);
+    color: var(--sage-deep); font-weight: 700; border-radius: 4px 4px 0 0;
+  }
+  .hint { margin-top: 18px; font-size: 12px; color: var(--faint); }
+  .stage-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 14px; border-top: 1px solid var(--line); font-size: 11px; color: var(--muted); }
+  .progress { flex: 1; height: 5px; border-radius: 999px; background: var(--card-aged); overflow: hidden; }
+  .progress > span { display: block; height: 100%; background: var(--sage); border-radius: inherit; }
+
+  .now { padding: 12px; display: grid; gap: 12px; align-content: start; }
+  .now-block { border: 1px solid var(--line); border-radius: 11px; padding: 10px 11px; background: var(--card); }
+  .now-label { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+  .now-value { font-family: var(--font-display); font-size: 19px; font-weight: 600; margin-top: 2px; }
+  .answer-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; padding: 5px 0; }
+  .answer-row + .answer-row { border-top: 1px dashed var(--line); }
+  .ok { color: var(--success); }
+  .wait { color: var(--honey); }
+  .speak-row { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--muted); }
+  .speak-bar { flex: 1; height: 4px; border-radius: 999px; background: var(--card-aged); overflow: hidden; }
+  .speak-bar > span { display: block; height: 100%; background: var(--sage); }
+
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; padding: 10px;
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .ctl {
+    display: inline-flex; align-items: center; gap: 6px; padding: 8px 11px;
+    border: 1px solid var(--line); border-radius: 9px; background: var(--card);
+    font-size: 12px; font-weight: 600; color: var(--ink-soft);
+  }
+  .ctl:hover { border-color: var(--line-strong); background: var(--card-aged); }
+  .ctl[disabled] { opacity: .45; cursor: not-allowed; }
+  .ctl.primary { background: var(--sage); border-color: var(--sage); color: #fffdf8; }
+  .ctl.primary:hover { background: var(--sage-deep); }
+  .ctl.end { margin-left: auto; background: var(--sage-deep); border-color: var(--sage-deep); color: #fffdf8; }
+
+  /* ---------- recap overlay ---------- */
+  .recap {
+    position: fixed; inset: 0; z-index: 40; display: none; place-items: center;
+    background: rgba(28,25,23,.42); padding: 20px;
+  }
+  .recap.is-open { display: grid; animation: fadeIn .16s ease both; }
+  .recap-card { width: min(560px, 100%); max-height: 90vh; overflow: auto; padding: 24px; border-radius: var(--radius-lg); background: var(--card); box-shadow: var(--shadow-lift); }
+  .recap-card h2 { font-family: var(--font-display); font-size: 26px; margin: 4px 0 4px; }
+  .recap-grid { display: grid; gap: 12px; margin-top: 16px; }
+  .recap-block { border-left: 3px solid var(--sage); padding: 4px 0 4px 12px; }
+  .recap-block h3 { margin: 0 0 3px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+  .recap-block p { margin: 0; font-size: 13px; color: var(--ink-soft); }
+  .recap-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+
+  /* ---------- command palette ---------- */
+  .palette { position: fixed; inset: 0; z-index: 50; display: none; align-items: flex-start; justify-content: center; background: rgba(28,25,23,.38); padding: 12vh 18px 18px; }
+  .palette.is-open { display: flex; animation: fadeIn .14s ease both; }
+  .palette-box { width: min(520px, 100%); background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-lift); overflow: hidden; }
+  .palette-input { width: 100%; border: 0; border-bottom: 1px solid var(--line); background: transparent; padding: 15px 16px; font-size: 15px; outline: none; }
+  .palette-list { list-style: none; margin: 0; padding: 6px; max-height: 320px; overflow: auto; }
+  .palette-item { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: transparent; padding: 10px 11px; border-radius: 9px; text-align: left; font-size: 13px; }
+  .palette-item:hover, .palette-item:focus-visible { background: var(--sage-soft); outline: none; }
+  .palette-item .kbd { margin-left: auto; }
+  .palette-empty { padding: 18px 14px; color: var(--faint); font-size: 13px; }
+
+  /* ---------- toast ---------- */
+  .toast {
+    position: fixed; right: 18px; bottom: 18px; z-index: 60;
+    background: var(--sage-deep); color: #f7f4ec; padding: 11px 15px; border-radius: 10px;
+    font-size: 13px; box-shadow: var(--shadow-lift); opacity: 0; transform: translateY(8px);
+    pointer-events: none; transition: opacity .18s ease, transform .18s ease;
+    max-width: 320px;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .reveal { animation: fadeUp .45s ease both; }
+  .reveal:nth-child(2) { animation-delay: .05s; }
+  .reveal:nth-child(3) { animation-delay: .1s; }
+  .reveal:nth-child(4) { animation-delay: .15s; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1000px) {
+    .columns { grid-template-columns: 1fr; }
+    .live-grid { grid-template-columns: 1fr; }
+    .roster { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+    .roster h2 { width: 100%; }
+    .peer { flex: 1 1 180px; border: 1px solid var(--line); }
+    .peer + .peer { border-top: 1px solid var(--line); }
+    .now { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  }
+  @media (max-width: 720px) {
+    .shell { padding: 14px 14px 40px; }
+    .live { padding: 14px 14px 40px; }
+    .hero { grid-template-columns: 1fr; padding: 20px; }
+    .clock { width: 96px; height: 96px; justify-self: start; }
+    .clock-num { font-size: 25px; }
+    .topbar { align-items: flex-start; }
+    .brand-sub { display: none; }
+    .today-row { grid-template-columns: 48px 1fr; }
+    .today-row .btn { grid-column: 2; justify-self: start; }
+    .need { grid-template-columns: 30px 1fr; }
+    .need .btn { grid-column: 2; justify-self: start; }
+    .live-grid { gap: 10px; }
+    .stage { min-height: 320px; }
+    .stage-body { padding: 18px; }
+    .controls .ctl span { display: none; }
+    .controls .ctl { padding: 9px; }
+    .controls .ctl.end { margin-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="proto-bar">
+  <span class="dot" aria-hidden="true"></span>
+  <strong>Prototype</strong>
+  <span>teacher cockpit · static mock · no live data</span>
+</div>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 19v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V19M9.5 9.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM17 10a3 3 0 1 0 0-6M21 19v-1.5a4 4 0 0 0-3-3.87" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15ZM4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5-10-6.5Z" fill="currentColor"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5V3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 3v5h5M8 12h8M8 16h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 3 20h18L12 4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9.5v4.5M12 17.2v.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m15 10 5-3v10l-5-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12V6.5a1.5 1.5 0 0 1 3 0V11m0-5.5a1.5 1.5 0 0 1 3 0V11m0-4.5a1.5 1.5 0 0 1 3 0V13m0-3.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.5a5 5 0 0 1-4-2L5 14.5a1.7 1.7 0 0 1 2.6-2.1L9 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></symbol>
+</svg>
+
+<div class="shell" id="dashboard">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">C</div>
+      <div>
+        <div class="brand-name">COSY<span style="color:var(--sage)">·</span>teaching</div>
+        <div class="brand-sub" data-i18n="proto.teacher.cockpit">Teacher cockpit</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="kbd-btn" type="button" data-open-palette>
+        <svg width="14" height="14" aria-hidden="true"><use href="#i-search"/></svg>
+        <span data-i18n="proto.teacher.quickActions">Quick actions</span>
+        <span class="kbd">⌘K</span>
+      </button>
+      <div class="avatar" title="Giulia · teacher" aria-label="Signed in as Giulia">GL</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero reveal" aria-labelledby="next-title">
+      <div class="hero-main">
+        <div class="hero-eyebrow"><span class="pulse" aria-hidden="true"></span> <span data-i18n="proto.teacher.nextLesson">Next lesson</span> · in 12 minutes</div>
+        <h1 id="next-title">Mina · <em>Italian B1</em></h1>
+        <p class="hero-sub">Unit 3 · Lesson 4 — Raccontare un episodio</p>
+        <div class="chips">
+          <span class="chip">1-on-1</span>
+          <span class="chip good"><svg width="12" height="12" aria-hidden="true"><use href="#i-check"/></svg> Materials ready</span>
+          <span class="chip">Past tense · narration</span>
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-primary" type="button" data-start-live>
+            <svg width="15" height="15" aria-hidden="true"><use href="#i-play"/></svg>
+            <span data-i18n="proto.teacher.startClassroom">Start classroom</span>
+          </button>
+          <button class="btn btn-ghost" type="button" data-toast="Opening the lesson plan for Mina…"><span data-i18n="proto.teacher.openPlan">Open plan</span></button>
+        </div>
+      </div>
+      <div class="clock" aria-label="Lesson starts in 12 minutes">
+        <svg viewBox="0 0 150 150" aria-hidden="true">
+          <circle class="clock-track" cx="75" cy="75" r="66" fill="none" stroke-width="7"/>
+          <circle class="clock-fill" cx="75" cy="75" r="66" fill="none" stroke-width="7" stroke-dasharray="414" stroke-dashoffset="104"/>
+        </svg>
+        <div class="clock-label">
+          <div class="clock-num">12</div>
+          <div class="clock-cap">minutes</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="columns">
+      <div class="stack">
+
+        <section class="card reveal" aria-labelledby="today-title">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow">Monday · 2 December</div>
+              <h2 class="card-title" id="today-title" data-i18n="proto.teacher.today">Today</h2>
+            </div>
+            <span class="hand" aria-hidden="true">three sessions</span>
+          </div>
+          <ul class="today-list">
+            <li class="today-row">
+              <span class="today-time">17:30</span>
+              <div>
+                <div class="today-name"><span class="status-dot live" aria-hidden="true"></span> Marco <span class="count-pill">live</span></div>
+                <div class="today-meta">English A2 · room open · joined 4 min ago</div>
+              </div>
+              <button class="btn btn-primary" type="button" data-toast="Joining Marco's live room…"><span data-i18n="proto.teacher.join">Join</span></button>
+            </li>
+            <li class="today-row">
+              <span class="today-time">18:00</span>
+              <div>
+                <div class="today-name"><span class="status-dot ready" aria-hidden="true"></span> Mina</div>
+                <div class="today-meta">Italian B1 · prep ready · 12 minutes</div>
+              </div>
+              <button class="btn btn-ghost" type="button" data-toast="Opening Mina's plan…"><span data-i18n="proto.teacher.openPlan">Open plan</span></button>
+            </li>
+            <li class="today-row">
+              <span class="today-time">19:00</span>
+              <div>
+                <div class="today-name"><span class="status-dot soon" aria-hidden="true"></span> Group A3 <span class="count-pill">3 students</span></div>
+                <div class="today-meta">English B1 · group mode · room not opened</div>
+              </div>
+              <button class="btn btn-ghost" type="button" data-toast="Opening Group A3…"><span data-i18n="proto.teacher.openRoom">Open room</span></button>
+            </li>
+          </ul>
+        </section>
+
+        <section class="card reveal" aria-labelledby="needs-title">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow">Your attention</div>
+              <h2 class="card-title" id="needs-title" data-i18n="proto.teacher.needsYou">Needs you</h2>
+            </div>
+            <span class="count-pill">4 items</span>
+          </div>
+          <ul class="needs-list">
+            <li class="need">
+              <span class="need-icon" aria-hidden="true"><svg width="15" height="15"><use href="#i-note"/></svg></span>
+              <div>
+                <div class="need-title">2 submissions to review</div>
+                <div class="need-meta">Mina and Marco · writing task 3</div>
+              </div>
+              <button class="btn btn-quiet" type="button" data-toast="Opening the review queue…">Review</button>
+            </li>
+            <li class="need">
+              <span class="need-icon urgent" aria-hidden="true"><svg width="15" height="15"><use href="#i-alert"/></svg></span>
+              <div>
+                <div class="need-title">Sara has not practised in 9 days</div>
+                <div class="need-meta">Last active 23 Nov · A2 · streak broken</div>
+              </div>
+              <button class="btn btn-quiet" type="button" data-toast="Nudge drafted for Sara.">Nudge</button>
+            </li>
+            <li class="need">
+              <span class="need-icon" aria-hidden="true"><svg width="15" height="15"><use href="#i-calendar"/></svg></span>
+              <div>
+                <div class="need-title">Marco missed Tuesday</div>
+                <div class="need-meta">No reschedule yet · next slot Thursday</div>
+              </div>
+              <button class="btn btn-quiet" type="button" data-toast="Opening reschedule…">Reschedule</button>
+            </li>
+            <li class="need">
+              <span class="need-icon urgent" aria-hidden="true"><svg width="15" height="15"><use href="#i-alert"/></svg></span>
+              <div>
+                <div class="need-title">1 concern awaiting triage</div>
+                <div class="need-meta">Safeguarding queue · founder is notified</div>
+              </div>
+              <button class="btn btn-quiet" type="button" data-toast="Opening the safeguarding queue…">Open</button>
+            </li>
+          </ul>
+        </section>
+
+        <section class="card reveal" aria-labelledby="students-title">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow">Progress and next steps</div>
+              <h2 class="card-title" id="students-title" data-i18n="proto.teacher.myStudents">My students</h2>
+            </div>
+            <button class="btn btn-quiet" type="button" data-toast="Opening all 12 students…">All 12 →</button>
+          </div>
+          <div class="student-grid">
+            <button class="student" type="button" data-toast="Opening Mina's student record…">
+              <div class="student-top">
+                <span class="student-avatar" aria-hidden="true">MI</span>
+                <div>
+                  <div class="student-name">Mina</div>
+                  <div class="student-level">Italian B1 · 68%</div>
+                </div>
+              </div>
+              <div class="bar" aria-label="Course progress 68%"><span style="width:68%"></span></div>
+              <div class="student-foot">
+                <span class="flag">🔥 6-day streak</span>
+                <span class="next-step">next: narration</span>
+              </div>
+            </button>
+            <button class="student" type="button" data-toast="Opening Marco's student record…">
+              <div class="student-top">
+                <span class="student-avatar" aria-hidden="true">MA</span>
+                <div>
+                  <div class="student-name">Marco</div>
+                  <div class="student-level">English A2 · 41%</div>
+                </div>
+              </div>
+              <div class="bar" aria-label="Course progress 41%"><span style="width:41%"></span></div>
+              <div class="student-foot">
+                <span class="flag bad">2 overdue</span>
+                <span class="next-step">next: food</span>
+              </div>
+            </button>
+            <button class="student" type="button" data-toast="Opening Sara's student record…">
+              <div class="student-top">
+                <span class="student-avatar" aria-hidden="true">SA</span>
+                <div>
+                  <div class="student-name">Sara</div>
+                  <div class="student-level">English A2 · quiet</div>
+                </div>
+              </div>
+              <div class="bar" aria-label="Course progress 27%"><span style="width:27%"></span></div>
+              <div class="student-foot">
+                <span class="flag bad">9d idle</span>
+                <span class="next-step">needs a nudge</span>
+              </div>
+            </button>
+            <button class="student-add" type="button" data-toast="Opening the invite flow…">+ Add student</button>
+          </div>
+        </section>
+      </div>
+
+      <aside class="stack">
+        <section class="card reveal" aria-labelledby="prep-title">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow">Suggested next</div>
+              <h2 class="card-title" id="prep-title" data-i18n="proto.teacher.prep">Prep for next lesson</h2>
+            </div>
+          </div>
+          <div class="prep-body">
+            <div class="prep-lesson">Lesson 4 · Raccontare un episodio</div>
+            <div class="why"><strong>Why this one:</strong> Mina scored 2/5 on narration last time. This lesson recycles the past tense in a story frame.</div>
+            <ul class="checklist">
+              <li><span class="tick" aria-hidden="true"><svg width="10" height="10"><use href="#i-check"/></svg></span> Deck built · 10 slides</li>
+              <li><span class="tick" aria-hidden="true"><svg width="10" height="10"><use href="#i-check"/></svg></span> Audio and examples attached</li>
+              <li><span class="tick" aria-hidden="true"><svg width="10" height="10"><use href="#i-check"/></svg></span> Board template ready</li>
+            </ul>
+            <div class="prep-actions">
+              <button class="btn btn-primary" type="button" data-toast="Opening the deck preview…">Preview deck</button>
+              <button class="btn btn-ghost" type="button" data-toast="Opening Lesson Studio…">Edit in Studio</button>
+              <button class="btn btn-quiet" type="button" data-toast="Homework draft created.">Assign homework</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card reveal" aria-labelledby="snap-title">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow">This week</div>
+              <h2 class="card-title" id="snap-title" data-i18n="proto.teacher.snapshot">Teaching snapshot</h2>
+            </div>
+          </div>
+          <div class="metrics">
+            <div class="metric">
+              <div class="metric-num">12</div>
+              <div class="metric-cap">Active students</div>
+            </div>
+            <div class="metric">
+              <div class="metric-num">2</div>
+              <div class="metric-cap">Awaiting review</div>
+            </div>
+            <div class="metric">
+              <div class="metric-num">4</div>
+              <div class="metric-cap">Sessions this week</div>
+            </div>
+            <div class="metric">
+              <div class="metric-num">7</div>
+              <div class="metric-cap">Courses available</div>
+            </div>
+          </div>
+          <div class="note">
+            “Keep the review queue clear and reach out early when a student goes quiet.”
+            <small>— your own note from last week</small>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <span>Prototype · teacher cockpit · static data</span>
+    <span>Uses shared tokens · no Supabase · no production route</span>
+  </footer>
+</div>
+
+<!-- ================= LIVE ROOM MOCK ================= -->
+<section class="live" id="live" aria-label="Live classroom mock">
+  <div class="live-top">
+    <div class="live-title">
+      <span class="status-dot" aria-hidden="true"></span>
+      Live · Mina · Italian B1
+    </div>
+    <div class="live-meta">
+      <span>Unit 3 · Lesson 4</span>
+      <span>Elapsed <strong>18:42</strong></span>
+      <span>Connection <strong>stable</strong></span>
+    </div>
+    <button class="btn btn-ghost" style="border-color:rgba(247,244,236,.35);color:#f7f4ec" type="button" data-leave-live>Leave room</button>
+  </div>
+
+  <div class="live-grid">
+    <aside class="card roster" aria-label="Room roster">
+      <h2 data-i18n="proto.teacher.inThisRoom">In this room</h2>
+      <div class="peer active">
+        <span class="peer-avatar" aria-hidden="true">MI</span>
+        <div>
+          <div class="peer-name">Mina</div>
+          <div class="peer-state">speaking · 4:12</div>
+        </div>
+        <div class="peer-icons" aria-label="Microphone on, camera on">
+          <svg width="13" height="13"><use href="#i-mic"/></svg>
+          <svg width="13" height="13"><use href="#i-cam"/></svg>
+        </div>
+      </div>
+      <div class="peer">
+        <span class="peer-avatar" aria-hidden="true">GL</span>
+        <div>
+          <div class="peer-name">You</div>
+          <div class="peer-state">host · teaching</div>
+        </div>
+        <div class="peer-icons" aria-label="Microphone on, camera on">
+          <svg width="13" height="13"><use href="#i-mic"/></svg>
+          <svg width="13" height="13"><use href="#i-cam"/></svg>
+        </div>
+      </div>
+    </aside>
+
+    <div class="card stage" aria-label="Lesson stage">
+      <div class="stage-head">
+        <div class="seg" role="group" aria-label="Stage view">
+          <button type="button" aria-pressed="true">Lesson</button>
+          <button type="button" aria-pressed="false" data-toast="Whiteboard view is a mock in this prototype.">Whiteboard</button>
+        </div>
+        <span class="small muted">Slide 4 of 10</span>
+      </div>
+      <div class="stage-body">
+        <div class="slide-card">
+          <div class="slide-kicker">Raccontare un episodio · 4</div>
+          <h3>Completa la storia</h3>
+          <p class="gap-line">Ieri <span class="gap">sono andato</span> al mercato e <span class="gap">ho comprato</span> del pane.</p>
+          <p class="hint">Ask Mina to say the sentence, then change the subject to <em>lei</em>.</p>
+        </div>
+      </div>
+      <div class="stage-foot">
+        <span>4 / 10</span>
+        <div class="progress" aria-hidden="true"><span style="width:40%"></span></div>
+        <span>6 left</span>
+      </div>
+    </div>
+
+    <aside class="card now" aria-label="Live context">
+      <div>
+        <h2 data-i18n="proto.teacher.now">Now</h2>
+        <div class="now-block">
+          <div class="now-label">Activity</div>
+          <div class="now-value">Gap-fill</div>
+          <div class="small muted">Past tense · narration</div>
+        </div>
+      </div>
+      <div class="now-block">
+        <div class="now-label">Answers</div>
+        <div class="answer-row"><span>Mina</span><span class="ok">✓ complete</span></div>
+        <div class="answer-row"><span>You</span><span class="wait">observing</span></div>
+      </div>
+      <div class="now-block">
+        <div class="now-label">Speaking time</div>
+        <div class="speak-row"><span style="width:34px">Mina</span><div class="speak-bar"><span style="width:62%"></span></div><span>4:12</span></div>
+        <div class="speak-row" style="margin-top:6px"><span style="width:34px">You</span><div class="speak-bar"><span style="width:38%"></span></div><span>6:30</span></div>
+      </div>
+      <div class="now-block" style="border-color:var(--honey-mid);background:var(--honey-pale)">
+        <div class="now-label" style="color:var(--honey)">Watch</div>
+        <div class="small" style="color:var(--honey);margin-top:3px">Mina hesitated on <strong>sono andato</strong>. Recycle it once before moving on.</div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="controls" aria-label="Teacher controls">
+    <button class="ctl" type="button" data-toast="Previous slide."><svg width="13" height="13"><use href="#i-play" style="transform:rotate(180deg)"/></svg><span>Prev</span></button>
+    <button class="ctl" type="button" data-toast="Activity started for Mina."><svg width="13" height="13"><use href="#i-play"/></svg><span>Start activity</span></button>
+    <button class="ctl" type="button" data-toast="Board locked. Mina can view but not draw."><svg width="13" height="13"><use href="#i-note"/></svg><span>Lock board</span></button>
+    <button class="ctl" type="button" disabled title="Not available in a 1-on-1 lesson"><svg width="13" height="13"><use href="#i-users"/></svg><span>Breakout</span></button>
+    <button class="ctl" type="button" data-toast="Mina's stage is spotlighted."><svg width="13" height="13"><use href="#i-cam"/></svg><span>Spotlight</span></button>
+    <button class="ctl" type="button" data-toast="Moment saved to Mina's record."><svg width="13" height="13"><use href="#i-check"/></svg><span>Capture moment</span></button>
+    <button class="ctl primary end" type="button" data-open-recap><svg width="13" height="13"><use href="#i-check"/></svg><span data-i18n="proto.teacher.wrapUp">Wrap up</span></button>
+  </div>
+</section>
+
+<!-- ================= RECAP ================= -->
+<div class="recap" id="recap" role="dialog" aria-modal="true" aria-labelledby="recap-title">
+  <div class="recap-card">
+    <div class="eyebrow">Lesson complete · 42 minutes</div>
+    <h2 id="recap-title">Mina · Raccontare un episodio</h2>
+    <p class="muted small" style="margin:0">The recap is shared with Mina and attached to her record.</p>
+    <div class="recap-grid">
+      <div class="recap-block">
+        <h3>Covered</h3>
+        <p>Past tense narration: <em>sono andato</em>, <em>ho comprato</em>, sequencing with <em>prima</em> and <em>dopo</em>.</p>
+      </div>
+      <div class="recap-block">
+        <h3>New words</h3>
+        <p>il mercato · il pane · la spesa · il racconto · l'episodio · la svolta</p>
+      </div>
+      <div class="recap-block">
+        <h3>Correction to revisit</h3>
+        <p><em>Sono andato</em> agrees with the speaker. Mina said <em>sono andata</em> once and self-corrected.</p>
+      </div>
+      <div class="recap-block">
+        <h3>Homework</h3>
+        <p>Write a 60-word story about yesterday. Use five past-tense verbs and two sequencers.</p>
+      </div>
+      <div class="recap-block">
+        <h3>Next lesson</h3>
+        <p>Lesson 5 · Descrivere il posto — imperfect tense, describing a scene.</p>
+      </div>
+    </div>
+    <div class="recap-actions">
+      <button class="btn btn-primary" type="button" data-send-recap><span data-i18n="proto.teacher.sendRecap">Send recap and homework</span></button>
+      <button class="btn btn-ghost" type="button" data-close-recap><span data-i18n="proto.teacher.keepEditing">Keep editing</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= COMMAND PALETTE ================= -->
+<div class="palette" id="palette" role="dialog" aria-modal="true" aria-labelledby="palette-input">
+  <div class="palette-box">
+    <input class="palette-input" id="palette-input" type="text" placeholder="Search actions, students, lessons…" autocomplete="off" aria-label="Search actions">
+    <ul class="palette-list" id="palette-list">
+      <li><button class="palette-item" type="button" data-toast="Starting Mina's classroom…"><svg width="14" height="14"><use href="#i-play"/></svg> Start Mina's classroom <span class="kbd">↵</span></button></li>
+      <li><button class="palette-item" type="button" data-toast="Opening Mina's student record…"><svg width="14" height="14"><use href="#i-users"/></svg> Open Mina</button></li>
+      <li><button class="palette-item" type="button" data-toast="Opening the review queue…"><svg width="14" height="14"><use href="#i-note"/></svg> Review queue</button></li>
+      <li><button class="palette-item" type="button" data-toast="Opening Lesson Studio…"><svg width="14" height="14"><use href="#i-book"/></svg> Lesson Studio</button></li>
+      <li><button class="palette-item" type="button" data-toast="Nudge drafted for Sara."><svg width="14" height="14"><use href="#i-alert"/></svg> Message Sara</button></li>
+      <li><button class="palette-item" type="button" data-toast="Opening founder operations (not in this prototype)."><svg width="14" height="14"><use href="#i-calendar"/></svg> Founder ops</button></li>
+    </ul>
+    <div class="palette-empty" id="palette-empty" hidden>No action matches that.</div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>window.COSY_BASE_PATH = './';</script>
+<script src="../shared/js/i18n.js"></script>
+<script>
+  (function () {
+    'use strict';
+
+    var dashboard = document.getElementById('dashboard');
+    var live = document.getElementById('live');
+    var recap = document.getElementById('recap');
+    var palette = document.getElementById('palette');
+    var paletteInput = document.getElementById('palette-input');
+    var paletteEmpty = document.getElementById('palette-empty');
+    var toast = document.getElementById('toast');
+    var toastTimer = null;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2600);
+    }
+
+    function openLive() {
+      dashboard.classList.add('is-hidden');
+      live.classList.add('is-open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeLive() {
+      live.classList.remove('is-open');
+      dashboard.classList.remove('is-hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openRecap() { recap.classList.add('is-open'); }
+    function closeRecap() { recap.classList.remove('is-open'); }
+
+    function openPalette() {
+      palette.classList.add('is-open');
+      paletteInput.value = '';
+      filterPalette('');
+      setTimeout(function () { paletteInput.focus(); }, 20);
+    }
+    function closePalette() { palette.classList.remove('is-open'); }
+
+    function filterPalette(query) {
+      var q = query.trim().toLowerCase();
+      var items = palette.querySelectorAll('.palette-item');
+      var shown = 0;
+      items.forEach(function (item) {
+        var match = !q || item.textContent.toLowerCase().indexOf(q) !== -1;
+        item.parentElement.hidden = !match;
+        if (match) shown += 1;
+      });
+      paletteEmpty.hidden = shown !== 0;
+    }
+
+    document.addEventListener('click', function (event) {
+      var target = event.target.closest('[data-start-live], [data-leave-live], [data-open-recap], [data-close-recap], [data-send-recap], [data-open-palette], [data-toast]');
+      if (!target) return;
+
+      if (target.hasAttribute('data-start-live')) { openLive(); return; }
+      if (target.hasAttribute('data-leave-live')) { closeLive(); return; }
+      if (target.hasAttribute('data-open-recap')) { openRecap(); return; }
+      if (target.hasAttribute('data-close-recap')) { closeRecap(); return; }
+      if (target.hasAttribute('data-send-recap')) {
+        closeRecap();
+        showToast('Recap and homework sent to Mina.');
+        return;
+      }
+      if (target.hasAttribute('data-open-palette')) { openPalette(); return; }
+      if (target.hasAttribute('data-toast')) {
+        showToast(target.getAttribute('data-toast'));
+        if (palette.classList.contains('is-open')) closePalette();
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      var key = event.key.toLowerCase();
+      if ((event.metaKey || event.ctrlKey) && key === 'k') {
+        event.preventDefault();
+        if (palette.classList.contains('is-open')) closePalette(); else openPalette();
+      }
+      if (event.key === 'Escape') {
+        closePalette();
+        closeRecap();
+      }
+    });
+
+    paletteInput.addEventListener('input', function () { filterPalette(paletteInput.value); });
+    paletteInput.addEventListener('keydown', function (event) {
+      if (event.key !== 'Enter') return;
+      var first = palette.querySelector('#palette-list li:not([hidden]) .palette-item');
+      if (first) { event.preventDefault(); first.click(); }
+    });
+
+    [palette, recap].forEach(function (overlay) {
+      overlay.addEventListener('click', function (event) {
+        if (event.target === overlay) {
+          if (overlay === palette) closePalette(); else closeRecap();
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>

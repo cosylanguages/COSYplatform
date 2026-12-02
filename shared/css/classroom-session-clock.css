@@ -1,0 +1,136 @@
+.cosy-session-clock {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 80;
+  width: 272px;
+  padding: 13px 14px 12px;
+  border: 1px solid #dbe3ec;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 14px 38px rgba(15, 23, 42, 0.18);
+  color: #0f172a;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.cosy-session-clock--inline {
+  position: static;
+  width: 100%;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.cosy-session-clock__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cosy-session-clock__title {
+  color: #64748b;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cosy-session-clock__phase {
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 0.64rem;
+  font-weight: 800;
+}
+
+.cosy-session-clock__phase[data-phase="running"] { background: #ccfbf1; color: #115e59; }
+.cosy-session-clock__phase[data-phase="paused"] { background: #fef3c7; color: #92400e; }
+.cosy-session-clock__phase[data-phase="break"] { background: #e0f2fe; color: #075985; }
+.cosy-session-clock__phase[data-phase="ended"] { background: #fee2e2; color: #991b1b; }
+
+.cosy-session-clock__time {
+  margin-top: 3px;
+  color: #0f172a;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.cosy-session-clock__bar {
+  height: 6px;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+
+.cosy-session-clock__bar span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #14b8a6, #0f766e);
+  transition: width 400ms linear;
+}
+
+.cosy-session-clock[data-phase="paused"] .cosy-session-clock__bar span { background: #f59e0b; }
+.cosy-session-clock[data-phase="break"] .cosy-session-clock__bar span { background: #0ea5e9; }
+.cosy-session-clock[data-phase="ended"] .cosy-session-clock__bar span { background: #ef4444; }
+
+.cosy-session-clock__meta,
+.cosy-session-clock__warning {
+  margin: 7px 0 0;
+  color: #64748b;
+  font-size: 0.72rem;
+  line-height: 1.3;
+}
+
+.cosy-session-clock__warning {
+  color: #b45309;
+  font-weight: 700;
+}
+
+.cosy-session-clock__actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.cosy-session-clock__actions[hidden] {
+  display: none;
+}
+
+.cosy-session-clock__actions button {
+  flex: 1;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #f8fafc;
+  padding: 6px 7px;
+  color: #0f172a;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cosy-session-clock__actions button:first-child {
+  border-color: #0f766e;
+  background: #0f766e;
+  color: #fff;
+}
+
+.cosy-session-clock__actions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 680px) {
+  .cosy-session-clock:not(.cosy-session-clock--inline) {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    width: auto;
+  }
+}

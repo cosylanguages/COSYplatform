@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Breakout panel · COSYlanguages</title>
+  <link rel="stylesheet" href="../shared/css/tokens.css">
+  <link rel="stylesheet" href="../shared/css/classroom-breakout-panel.css?v=20261202-11">
+  <link rel="stylesheet" href="../shared/css/classroom-breakout-timer.css?v=20261202-11">
+  <style>
+    :root { --ink: #0f172a; --muted: #64748b; --line: #e2e8f0; --paper: #f8fafc; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.5; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 42px 20px 70px; }
+    .kicker { margin: 0 0 6px; color: #b45309; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+    h1 { margin: 0 0 8px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.1; }
+    .lead { max-width: 760px; margin: 0 0 18px; color: var(--muted); }
+    .note { max-width: 760px; margin: 0 0 22px; padding: 14px 16px; border: 1px solid #fde68a; border-radius: 12px; background: #fffbeb; color: #92400e; font-size: 0.92rem; }
+    .setup { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 18px; }
+    .setup button { border: 1px solid #cbd5e1; border-radius: 9px; background: #fff; color: #0f172a; padding: 7px 11px; font: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+    .setup button:hover { background: #f1f5f9; }
+    .grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; align-items: start; }
+    .stack { display: flex; flex-direction: column; gap: 18px; }
+    .panel { padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+    .panel h2 { margin: 0 0 8px; font-size: 0.95rem; }
+    .panel p { margin: 0 0 12px; color: var(--muted); font-size: 0.82rem; }
+    pre { margin: 18px 0 0; padding: 12px; border-radius: 12px; background: #0f172a; color: #e2e8f0; font-size: 0.74rem; white-space: pre-wrap; max-height: 220px; overflow: auto; }
+    a { color: #b45309; }
+    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="kicker">Production component preview</p>
+    <h1>Breakout rooms panel</h1>
+    <p class="lead">
+      The real <code>shared/js/classroom-breakout-panel.js</code> module against a mock Jitsi adapter.
+      Every command is logged below. The panel is capped at 5 rooms and 10 people.
+    </p>
+    <p class="note">
+      Add two rooms, auto-assign, move a learner, then <strong>Simulate Mina leaving</strong>.
+      Her seat stays held. <strong>Simulate rejoin</strong> puts her back in the main room and the held seat offers <strong>Return to room</strong>.
+      Start the timer and the student card mirrors it; <strong>Bring everyone back</strong> closes the rooms and stops the countdown.
+      <strong>Visit</strong> marks the room <em>You are here</em>; <strong>Back to main room</strong> leaves the room without closing it.
+    </p>
+
+    <div class="setup">
+      <button type="button" id="simulate-leave">Simulate Mina leaving</button>
+      <button type="button" id="simulate-rejoin">Simulate rejoin</button>
+      <button type="button" id="debug-add">Add two rooms</button>
+      <button type="button" id="debug-move">Move Luca to Room 2</button>
+      <button type="button" id="debug-timer">Start 5-min timer</button>
+      <button type="button" id="reset">Reset mock room</button>
+    </div>
+
+    <div class="grid">
+      <section class="panel">
+        <h2>Teacher panel</h2>
+        <p>Add rooms, auto-assign, move learners, visit or close a room.</p>
+        <div id="panel-mount"></div>
+      </section>
+      <div class="stack">
+        <section class="panel">
+          <h2>Mock Jitsi state</h2>
+          <p>This is what <code>listBreakoutRooms()</code> and <code>getRoomsInfo()</code> return.</p>
+          <pre id="state">No state yet.</pre>
+        </section>
+        <section class="panel">
+          <h2>Student countdown</h2>
+          <p>The real <code>classroom-breakout-timer.js</code> card. It mirrors the timer the panel broadcasts.</p>
+          <div id="student-timer-mount"></div>
+        </section>
+      </div>
+    </div>
+
+    <pre id="log">No commands yet.</pre>
+    <p style="margin-top: 24px;"><a href="README.md">← Back to the prototype notes</a></p>
+  </main>
+
+  <script src="../shared/js/classroom-breakout-panel.js?v=20261202-11"></script>
+  <script src="../shared/js/classroom-breakout-timer.js?v=20261202-11"></script>
+  <script>
+    const learners = [
+      { id: 'p1', displayName: 'Mina' },
+      { id: 'p2', displayName: 'Luca' },
+      { id: 'p3', displayName: 'Sara' },
+      { id: 'p4', displayName: 'Noa' },
+      { id: 'p5', displayName: 'Ada' },
+      { id: 'p6', displayName: 'Ili' }
+    ];
+    const teacher = { id: 'teacher', displayName: 'Teacher' };
+    let main = [teacher, ...learners];
+    let rooms = [];
+    let nextRoom = 1;
+    let commands = [];
+    let panel = null;
+    const studentTimer = window.CosyBreakoutTimer.create({
+      mount: document.getElementById('student-timer-mount'),
+      labels: {
+        title: 'Breakout time',
+        paused: 'Paused',
+        ended: 'Time is up',
+        oneMinute: '1 minute left',
+        fiveMinutes: '5 minutes left',
+        aria: 'Breakout countdown'
+      }
+    });
+
+    function participant(id) {
+      return main.find(p => p.id === id) || rooms.flatMap(r => r.participants).find(p => p.id === id) || null;
+    }
+
+    function removeFromEverywhere(id) {
+      main = main.filter(p => p.id !== id);
+      rooms.forEach(room => { room.participants = room.participants.filter(p => p.id !== id); });
+    }
+
+    function log(command, args) {
+      commands.unshift(`${command}(${args.map(a => JSON.stringify(a)).join(', ')})`);
+      document.getElementById('log').textContent = commands.slice(0, 12).join('\n');
+    }
+
+    const adapter = {
+      executeCommand(command, ...args) {
+        log(command, args);
+        if (command === 'addBreakoutRoom') {
+          rooms.push({ id: `jitsi-${nextRoom}`, jid: `room-${nextRoom}@breakout.test`, name: args[0] || `Room ${nextRoom}`, participants: [] });
+          nextRoom += 1;
+        } else if (command === 'autoAssignToBreakoutRooms') {
+          const pool = main.filter(p => p.id !== 'teacher');
+          main = main.filter(p => p.id === 'teacher');
+          pool.forEach((person, index) => {
+            if (!rooms.length) return;
+            rooms[index % rooms.length].participants.push(person);
+          });
+        } else if (command === 'sendParticipantToRoom') {
+          const [participantId, roomId] = args;
+          const person = participant(participantId);
+          const room = rooms.find(r => r.id === roomId);
+          if (person && room) {
+            removeFromEverywhere(participantId);
+            room.participants.push(person);
+          }
+        } else if (command === 'closeBreakoutRoom') {
+          const room = rooms.find(r => r.id === args[0]);
+          if (room) {
+            main.push(...room.participants);
+            room.participants = [];
+            rooms = rooms.filter(r => r !== room);
+          }
+        } else if (command === 'removeBreakoutRoom') {
+          const room = rooms.find(r => r.id === args[0] || r.jid === args[0]);
+          if (room) rooms = rooms.filter(r => r !== room);
+        }
+        renderState();
+      },
+      async listBreakoutRooms() {
+        return Object.fromEntries(rooms.map(room => [room.id, {
+          id: room.id,
+          jid: room.jid,
+          name: room.name,
+          participants: room.participants.map(p => ({ id: p.id, displayName: p.displayName, role: 'participant' }))
+        }]));
+      },
+      async getRoomsInfo() {
+        return [
+          { id: 'main', isMainRoom: true, participants: main.map(p => ({ id: p.id, displayName: p.displayName, role: p.id === 'teacher' ? 'moderator' : 'participant' })) },
+          ...rooms.map(room => ({
+            id: room.id,
+            jid: room.jid,
+            participants: room.participants.map(p => ({ id: p.id, displayName: p.displayName, role: 'participant' }))
+          }))
+        ];
+      }
+    };
+
+    function renderState() {
+      document.getElementById('state').textContent = JSON.stringify({
+        main: main.map(p => p.displayName),
+        rooms: rooms.map(r => ({ id: r.id, jid: r.jid, name: r.name, people: r.participants.map(p => p.displayName) }))
+      }, null, 2);
+    }
+
+    function rebuild() {
+      if (panel) panel.destroy();
+      panel = window.CosyBreakoutPanel.create({
+        mount: document.getElementById('panel-mount'),
+        adapter,
+        collapsed: false,
+        onTimerBroadcast: (payload) => studentTimer.applyRemote(payload)
+      });
+      renderState();
+    }
+
+    document.getElementById('simulate-leave').addEventListener('click', () => {
+      const room = rooms.find(r => r.participants.length);
+      if (!room) return;
+      const person = room.participants.shift();
+      panel.handleParticipantLeft(person);
+      renderState();
+    });
+
+    document.getElementById('simulate-rejoin').addEventListener('click', () => {
+      const seat = panel.model.heldSeats[0];
+      if (!seat) return;
+      main.push(seat.participant);
+      panel.handleParticipantJoined(seat.participant);
+      renderState();
+    });
+
+    document.getElementById('debug-add').addEventListener('click', () => {
+      panel.addRoom('Room 1');
+      panel.addRoom('Room 2');
+    });
+    document.getElementById('debug-timer').addEventListener('click', () => {
+      panel.startTimer(5);
+    });
+    document.getElementById('debug-move').addEventListener('click', () => {
+      const select = document.querySelector('[data-move-select="p2"]');
+      if (!select) return;
+      select.value = 'room-2';
+      select.closest('.cosy-breakout-panel__person').querySelector('[data-move]').click();
+    });
+
+    document.getElementById('reset').addEventListener('click', () => {
+      main = [teacher, ...learners];
+      rooms = [];
+      nextRoom = 1;
+      commands = [];
+      document.getElementById('log').textContent = 'No commands yet.';
+      studentTimer.hide();
+      rebuild();
+    });
+
+    rebuild();
+  </script>
+</body>
+</html>

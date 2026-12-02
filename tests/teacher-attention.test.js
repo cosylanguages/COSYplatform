@@ -1,0 +1,201 @@
+'use strict';
+
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const test = require('node:test');
+
+global.window = {};
+require('../shared/js/teacher-attention.js');
+const { computeAttention, render, mount } = global.window.CosyTeacherAttention;
+
+const ROOT = path.join(__dirname, '..');
+const NOW = new Date('2026-12-02T12:00:00Z').getTime();
+const DAY = 24 * 60 * 60 * 1000;
+
+function translate(key, params = {}) {
+  const map = {
+    'teacher.attention.kicker': 'Needs you',
+    'teacher.attention.title': 'What needs your attention',
+    'teacher.attention.hint': 'Names first, counts second.',
+    'teacher.attention.items': `${params.count} items`,
+    'teacher.attention.itemsOne': '1 item',
+    'teacher.attention.review': 'Review',
+    'teacher.attention.reviewTitle': `${params.count} submissions to review`,
+    'teacher.attention.reviewTitleOne': '1 submission to review',
+    'teacher.attention.quietTitle': `${params.count} students have gone quiet`,
+    'teacher.attention.quietTitleOne': '1 student has gone quiet',
+    'teacher.attention.accuracyTitle': `${params.count} students below 60% accuracy`,
+    'teacher.attention.accuracyTitleOne': '1 student below 60% accuracy',
+    'teacher.attention.openStudents': 'Open students',
+    'teacher.attention.allClear': 'All clear',
+    'teacher.attention.allClearHint': 'Nothing needs you right now.'
+  };
+  return map[key] || key;
+}
+
+function label(profile, id) {
+  return (profile && profile.display_name) || `Student ${id}`;
+}
+
+function attention(overrides = {}) {
+  return computeAttention({
+    progressRows: [],
+    submissions: [],
+    profilesMap: {},
+    now: NOW,
+    ...overrides
+  });
+}
+
+test('unreviewed submissions are grouped by student and counted', () => {
+  const state = attention({
+    submissions: [
+      { student_id: 's1', status: 'submitted', lesson_id: 'l1' },
+      { student_id: 's1', status: 'submitted', lesson_id: 'l2' },
+      { student_id: 's2', status: 'submitted', lesson_id: 'l3' },
+      { student_id: 's2', status: 'reviewed', lesson_id: 'l4' }
+    ],
+    profilesMap: {
+      s1: { display_name: 'Mina' },
+      s2: { display_name: 'Marco' }
+    }
+  });
+
+  assert.equal(state.reviewCount, 3);
+  assert.equal(state.review.length, 2);
+  assert.equal(state.review[0].student_id, 's1');
+  assert.equal(state.review[0].count, 2);
+  assert.equal(state.total, 3);
+});
+
+test('a student quiet for more than 14 days is quiet, not also low accuracy', () => {
+  const state = attention({
+    progressRows: [{
+      student_id: 's1',
+      student_profile: { display_name: 'Sara' },
+      answered: 20,
+      correct: 5,
+      last_activity: new Date(NOW - 20 * DAY).toISOString()
+    }]
+  });
+
+  assert.equal(state.quiet.length, 1);
+  assert.equal(state.quiet[0].student_id, 's1');
+  assert.equal(state.lowAccuracy.length, 0);
+});
+
+test('a recent student below 60% accuracy is low accuracy, not quiet', () => {
+  const state = attention({
+    progressRows: [{
+      student_id: 's2',
+      student_profile: { display_name: 'Marco' },
+      answered: 20,
+      correct: 8,
+      last_activity: new Date(NOW - 2 * DAY).toISOString()
+    }]
+  });
+
+  assert.equal(state.quiet.length, 0);
+  assert.equal(state.lowAccuracy.length, 1);
+  assert.equal(state.lowAccuracy[0].pct, 40);
+});
+
+test('a recent student above the accuracy floor is not flagged', () => {
+  const state = attention({
+    progressRows: [{
+      student_id: 's3',
+      student_profile: { display_name: 'Luca' },
+      answered: 20,
+      correct: 16,
+      last_activity: new Date(NOW - DAY).toISOString()
+    }]
+  });
+
+  assert.equal(state.quiet.length, 0);
+  assert.equal(state.lowAccuracy.length, 0);
+  assert.equal(state.total, 0);
+});
+
+test('the all-clear state is positive and needs no data', () => {
+  const html = render(attention(), translate, label);
+  assert.match(html, /Needs you/);
+  assert.match(html, /All clear/);
+  assert.match(html, /Nothing needs you right now/);
+});
+
+test('the mixed state names the students and links to the right sections', () => {
+  const html = render(attention({
+    progressRows: [
+      {
+        student_id: 's1',
+        student_profile: { display_name: 'Sara' },
+        answered: 20,
+        correct: 5,
+        last_activity: new Date(NOW - 20 * DAY).toISOString()
+      },
+      {
+        student_id: 's2',
+        student_profile: { display_name: 'Marco' },
+        answered: 20,
+        correct: 8,
+        last_activity: new Date(NOW - 2 * DAY).toISOString()
+      }
+    ],
+    submissions: [
+      { student_id: 's1', status: 'submitted', lesson_id: 'l1' },
+      { student_id: 's1', status: 'submitted', lesson_id: 'l2' }
+    ],
+    profilesMap: {
+      s1: { display_name: 'Sara' },
+      s2: { display_name: 'Marco' }
+    }
+  }), translate, label);
+
+  assert.match(html, /2 submissions to review/);
+  assert.match(html, /Sara \(2\)/);
+  assert.match(html, /1 student has gone quiet/);
+  assert.match(html, /Marco 40%/);
+  assert.match(html, /href="#student-roster-section"/);
+  assert.match(html, /href="#my-students-section"/);
+  assert.match(html, /4 items/);
+});
+
+test('mount unhides the container and renders into it', () => {
+  const container = { hidden: true, innerHTML: '' };
+  mount({
+    container,
+    progressRows: [],
+    submissions: [{ student_id: 's1', status: 'submitted' }],
+    profilesMap: { s1: { display_name: 'Mina' } },
+    studentLabel: label,
+    now: NOW,
+    translate
+  });
+
+  assert.equal(container.hidden, false);
+  assert.match(container.innerHTML, /1 submission to review/);
+  assert.match(container.innerHTML, /Mina \(1\)/);
+});
+
+test('the visual preview loads the real module and renders every state', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'prototypes', 'teacher-attention-preview.html'), 'utf8');
+  assert.match(html, /shared\/js\/teacher-attention\.js/);
+  assert.match(html, /shared\/css\/teacher-attention\.css/);
+  assert.match(html, /id="mixed-preview"/);
+  assert.match(html, /id="clear-preview"/);
+  assert.match(html, /id="mobile-preview"/);
+  assert.match(html, /CosyTeacherAttention\.mount/);
+  assert.doesNotMatch(html, /\bproto\./);
+});
+
+test('teacher.html mounts the queue behind the teacherAttention flag', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'teacher.html'), 'utf8');
+  assert.match(html, /shared\/js\/teacher-attention\.js/);
+  assert.match(html, /shared\/css\/teacher-attention\.css/);
+  assert.match(html, /id="teacher-attention"/);
+  assert.match(html, /const TEACHER_ATTENTION_ENABLED = urlParams\.get\('teacherAttention'\) === '1'/);
+  assert.equal((html.match(/CosyTeacherAttention\.mount/g) || []).length, 1);
+  assert.match(html, /progressRows: window\.myStudentsProgressData/);
+  assert.match(html, /submissions: window\.allTeacherSubmissions/);
+});
