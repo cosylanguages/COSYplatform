@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="shared/css/tokens.css?v=20261125-2">
   <link rel="stylesheet" href="shared/styles/style.css?v=20261125-2">
   <link rel="stylesheet" href="shared/css/founder-attention.css?v=20261202-1">
+  <link rel="stylesheet" href="shared/css/founder-live-floor.css?v=20261204-1">
   <style>
     :root {
       --founder-primary: #0f172a;
@@ -358,6 +359,7 @@
   <script src="shared/js/ui-toast.js"></script>
   <script src="shared/js/i18n.js"></script>
   <script src="shared/js/founder-attention.js?v=20261202-3"></script>
+  <script src="shared/js/founder-live-floor.js?v=20261204-1"></script>
   <script src="shared/js/lang-switcher.js"></script>
   <script src="shared/js/mode-switcher.js"></script>
   <script src="shared/js/authoring.js"></script>
@@ -409,6 +411,30 @@
   <script>
     // The queue is on by default; `?founderAttention=0` is the explicit off switch.
     const FOUNDER_ATTENTION_ENABLED = new URLSearchParams(window.location.search).get('founderAttention') !== '0';
+    const FOUNDER_LIVE_FLOOR_ENABLED = new URLSearchParams(window.location.search).get('founderLive') !== '0';
+
+    async function refreshFounderLiveFloor() {
+      if (!FOUNDER_LIVE_FLOOR_ENABLED || !window.CosyFounderLiveFloor) return;
+      const container = document.getElementById('founder-live-floor');
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      if (!container || !client || typeof client.rpc !== 'function') return;
+
+      try {
+        const { data, error } = await client.rpc('list_live_rooms');
+        if (error) throw error;
+        window.CosyFounderLiveFloor.mount({
+          container,
+          rooms: Array.isArray(data) ? data : [],
+          now: Date.now()
+        });
+      } catch (error) {
+        console.warn('[founder] Live room loading failed:', error);
+        container.hidden = false;
+        container.innerHTML = '<div class="portal-section founder-live-floor" role="alert"><p><strong>Live rooms unavailable</strong></p><p class="founder-live-floor__identity">' +
+          escapeText(error.message || 'Could not load the live classroom floor.') +
+          '</p></div>';
+      }
+    }
 
     function refreshFounderAttention() {
       if (!FOUNDER_ATTENTION_ENABLED || !window.CosyFounderAttention) return;
@@ -467,6 +493,10 @@
       userInfoEl.innerHTML = `<span data-i18n-skip>${window.CosyI18n.t('common.founderLabel', { email: emailText })}</span>`;
 
       await renderFounderDashboard();
+      await refreshFounderLiveFloor();
+      if (FOUNDER_LIVE_FLOOR_ENABLED) {
+        window.setInterval(refreshFounderLiveFloor, 60000);
+      }
       await loadUserProfiles();
       await loadCourseAccess();
       await loadTeacherLinks();
@@ -577,6 +607,7 @@
           </div>
         </div>
 
+        <div id="founder-live-floor" hidden></div>
         <div id="founder-attention" hidden></div>
 
         <!-- Schedules & Course Access Section -->

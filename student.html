@@ -11,6 +11,9 @@
   <link rel="stylesheet" href="shared/css/tokens.css?v=20261125-2">
   <link rel="stylesheet" href="shared/styles/style.css?v=20261125-2">
   <link rel="stylesheet" href="shared/css/student-continue.css?v=20261202-1">
+  <link rel="stylesheet" href="shared/css/student-schedule.css?v=20261204-1">
+  <link rel="stylesheet" href="shared/css/student-homework.css?v=20261204-1">
+  <link rel="stylesheet" href="shared/css/student-weekly.css?v=20261204-1">
   <style>
     /* Student Workspace Specific Styles */
     :root {
@@ -503,7 +506,10 @@
   <script src="shared/js/auth-guard.js"></script>
   <script src="shared/js/course-daily-core.js?v=20261202-4"></script>
   <script src="shared/js/student-daily.js?v=20261202-4" defer></script>
+  <script src="shared/js/student-weekly.js?v=20261204-1" defer></script>
   <script src="shared/js/student-continue.js?v=20261202-1" defer></script>
+  <script src="shared/js/student-schedule.js?v=20261204-1" defer></script>
+  <script src="shared/js/student-homework.js?v=20261204-1" defer></script>
   <script src="shared/js/progress.js"></script>
   <script src="shared/js/audio-upload.js"></script>
   <script src="shared/js/auth-sso.js"></script>
@@ -800,7 +806,13 @@
 
           <section id="student-continue" aria-labelledby="student-continue-title" ${STUDENT_CONTINUE_ENABLED ? '' : 'hidden'}></section>
 
+          <section id="student-upcoming" aria-labelledby="student-upcoming-title"></section>
+
           <section id="student-today" aria-labelledby="student-today-title"></section>
+
+          <section id="student-weekly" aria-labelledby="student-weekly-title"></section>
+
+          <section id="student-homework" aria-labelledby="student-homework-title"></section>
 
           ${productsHtml}
 
@@ -1274,6 +1286,13 @@
       if (window.CosyStudentDaily) {
         window.CosyStudentDaily.mount(document.getElementById('student-today'), studentProducts, profile);
       }
+      if (window.CosyStudentWeekly) {
+        window.CosyStudentWeekly.mount({
+          container: document.getElementById('student-weekly'),
+          client: window.CosyAuth ? window.CosyAuth.client : null,
+          profile
+        });
+      }
       if (STUDENT_CONTINUE_ENABLED && window.CosyStudentContinue) {
         window.CosyStudentContinue.mount({
           container: document.getElementById('student-continue'),
@@ -1285,6 +1304,18 @@
           getLessonState: window.CosyLessons ? window.CosyLessons.getLessonState : null,
           isCourseAccessible: window.CosyAuth ? window.CosyAuth.isCourseAccessible : null,
           fallbackCourse: nextCourse
+        });
+      }
+      if (window.CosyStudentSchedule) {
+        window.CosyStudentSchedule.mount({
+          container: document.getElementById('student-upcoming'),
+          client: window.CosyAuth ? window.CosyAuth.client : null
+        });
+      }
+      if (window.CosyStudentHomework) {
+        window.CosyStudentHomework.mount({
+          container: document.getElementById('student-homework'),
+          client: window.CosyAuth ? window.CosyAuth.client : null
         });
       }
       document.querySelectorAll('[data-today-product]')?.forEach(button => {

@@ -11,9 +11,14 @@ syllabus.
 | `homework.html` | The learner’s course inbox. A student sees active enrollments; a teacher or founder sees the visible catalog for preview. |
 | `homework.html?course=<course-id>` | The lessons of one course, grouped by unit, with the five skill chips and the saved status of each lesson. |
 | `homework.html?course=<course-id>&lesson=<lesson-id>` | The five-section homework page for one lesson. `lesson` also accepts a lesson number or a lesson file path. |
+| `homework.html?course=<course-id>&lesson=<lesson-id>&homework=<homework-id>` | The lesson page with one specific assignment selected, avoiding ambiguity when a lesson has multiple assignments. |
+| `homework.html?course=<course-id>&lesson=<lesson-id>&student=<student-id>` | A teacher’s read-only view of that student’s saved answers and assignment, subject to the existing row-level policies. |
 
 The student workspace links to the inbox in the header, in the “Homework & practice” card, and in
 the lesson navigation. The teacher and founder headers link to the same inbox for preview.
+The student dashboard also shows the three highest-priority assignments from the student-scoped
+`list_my_homework()` RPC, with due/status labels and links into the matching course and lesson.
+Cancelled assignments are omitted; loading, empty and unavailable states are distinct.
 
 ## Five sections
 
@@ -64,6 +69,18 @@ row to `submitted`. The page shows the due date and teacher feedback when the as
 Drafts stay on the device in `localStorage`; the `lesson_submissions` policy only accepts submitted
 rows.
 
+The teacher next-lesson card can assign work to its scheduled student, course and lesson. It carries
+the session’s `enrollment_id` into `homework_assignments`; the database stamps the teacher and
+enforces the existing enrollment or teacher-student link policy. The form supports a title,
+instructions, skill and optional due date, and displays database errors instead of reporting a false
+success. Its **View student homework** action opens the read-only, student-scoped page; assignments
+show their title and instructions there, and student records are loaded through RLS.
+The student-progress table offers the same view action and an assignment action for rows with course
+and enrollment context, opening the saved work or assignment form for that student and lesson. The
+weekly schedule’s session dialog offers the same student homework and assignment actions, and
+preserves the session’s course, lesson, enrollment and duration when it opens the related work or
+classroom.
+
 ## Preview
 
 `prototypes/homework-preview.html` loads the real stylesheet, model and page renderer with a sample
@@ -72,6 +89,4 @@ English B2 deck. It is the visual reference for the five sections and the checke
 ## Follow-ups
 
 - Native review of the French, Italian, Russian and Greek interface copy.
-- A teacher assignment form for `homework_assignments` (the table and student page are ready).
 - Real recorded audio for listening, instead of browser speech synthesis.
-- A teacher view that opens the homework page for a linked student, not only the generic preview.

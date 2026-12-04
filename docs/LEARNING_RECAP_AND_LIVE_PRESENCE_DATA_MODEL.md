@@ -46,6 +46,13 @@ Writes go through SECURITY DEFINER RPCs:
 The host leaving ends the session and marks every active presence left. A different teacher cannot
 end a room they do not host. `authenticated` has SELECT on both tables and no direct write grant.
 
+`classroom.html` starts a PeerJS room for a teacher or founder when they launch a video call, records
+the host when the room opens, and records a participant after the data channel connects. The page
+heartbeats every minute and on return to a visible tab; `pagehide` attempts a leave, while the
+heartbeat expiry remains the fallback for abrupt tab or browser termination. Tracking failures are
+shown to the user but do not prevent the lesson from continuing. The founder live floor is read-only:
+it does not expose a room link because the room key is required to join.
+
 ## Lesson recaps
 
 `lesson_recaps` stores the end-of-class object the classroom already sends as a live packet:

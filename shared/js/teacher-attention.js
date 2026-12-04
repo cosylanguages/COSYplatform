@@ -1,7 +1,6 @@
 /**
  * Teacher "Needs you" queue: a named, actionable view of the data the teacher
- * dashboard already loads (lesson_progress and lesson_submissions). It adds no
- * queries and no new permissions.
+ * dashboard loads from teacher-scoped progress, submission, assignment and schedule data.
  */
 (function () {
   'use strict';
@@ -56,7 +55,17 @@
     return byStudent;
   }
 
-  function computeAttention({ progressRows, submissions, profilesMap, now = Date.now() }) {
+  function computeAttention({
+    progressRows,
+    submissions,
+    assignments,
+    sessions,
+    assignmentState = 'ready',
+    scheduleState = 'ready',
+    profilesMap,
+    studentLabel,
+    now = Date.now()
+  }) {
     const byStudent = aggregateProgress(progressRows);
     const profiles = profilesMap && typeof profilesMap === 'object' ? profilesMap : {};
     const staleBefore = now - 14 * 24 * 60 * 60 * 1000;
@@ -98,14 +107,59 @@
       reviewByStudent.set(id, current);
     });
     const review = [...reviewByStudent.values()].sort((a, b) => b.count - a.count);
+    const overdueAssignments = (Array.isArray(assignments) ? assignments : [])
+      .filter(item => {
+        if (!item || item.status !== 'assigned' || !item.due_at) return false;
+        const dueAt = new Date(item.due_at).getTime();
+        return Number.isFinite(dueAt) && dueAt < now;
+      })
+      .sort((a, b) => new Date(a.due_at).getTime() - new Date(b.due_at).getTime());
+    const missedSessions = (Array.isArray(sessions) ? sessions : [])
+      .filter(item => item && item.status === 'no_show')
+      .map(item => {
+        const studentId = item.studentId || item.student_id || '';
+        const label = String(item.student || item.student_name || '').trim();
+        if (!studentId && (!label || label === 'Student')) return null;
+        const profile = item.studentProfile || item.student_profile || profiles[studentId] ||
+          (label && label !== 'Student' ? { display_name: label } : null);
+        return {
+          student_id: studentId,
+          student_name: studentName(profile, studentId, studentLabel),
+          dateLabel: item.dateLabel || item.date_label || '',
+          time: item.time || '',
+          lesson: item.lessonTitle || item.lesson_title || item.kind || '',
+          startsAt: item.startsAt || item.starts_at || ''
+        };
+      })
+      .filter(Boolean)
+      .sort((a, b) => {
+        const aTime = new Date(a.startsAt).getTime();
+        const bTime = new Date(b.startsAt).getTime();
+        return (Number.isFinite(aTime) ? aTime : 0) - (Number.isFinite(bTime) ? bTime : 0);
+      });
 
     return {
       review,
       reviewCount: unreviewed.length,
       quiet,
       lowAccuracy,
-      total: unreviewed.length + quiet.length + lowAccuracy.length
+      overdueAssignments,
+      missedSessions,
+      assignmentState,
+      scheduleState,
+      total: unreviewed.length + quiet.length + lowAccuracy.length + overdueAssignments.length + missedSessions.length
     };
+  }
+
+  function overdueAssignmentHref(item) {
+    if (!item || !item.homework_id || !item.student_id || !item.course_id || !item.lesson_id) return '';
+    const params = new URLSearchParams();
+    params.set('course', item.course_id);
+    params.set('lesson', item.lesson_id);
+    params.set('homework', item.homework_id);
+    if (item.enrollment_id) params.set('enrollment', item.enrollment_id);
+    params.set('student', item.student_id);
+    return `homework.html?${params.toString()}`;
   }
 
   function namesFor(items, limit, labelFn, formatter) {
@@ -115,9 +169,12 @@
   function render(state, translate, studentLabel) {
     const t = typeof translate === 'function' ? translate : defaultTranslate;
     const total = state && state.total ? state.total : 0;
+    const assignmentError = state && state.assignmentState === 'error';
+    const scheduleError = state && state.scheduleState === 'error';
+    const scheduleLoading = state && state.scheduleState === 'loading';
     const countLabel = total === 1 ? t('teacher.attention.itemsOne') : t('teacher.attention.items', { count: total });
 
-    if (!state || total === 0) {
+    if (!state || (total === 0 && !assignmentError && !scheduleError && !scheduleLoading)) {
       return `
         <section class="teacher-card teacher-attention" aria-labelledby="teacher-attention-title">
           <div class="teacher-card__head">
@@ -133,6 +190,49 @@
     }
 
     const rows = [];
+
+    if (assignmentError) {
+      rows.push(`<p class="teacher-attention__error" role="alert">${escapeHtml(t('teacher.attention.assignmentError'))}</p>`);
+    }
+
+    if (scheduleError) {
+      rows.push(`<p class="teacher-attention__error" role="alert">${escapeHtml(t('teacher.attention.scheduleError'))}</p>`);
+    } else if (scheduleLoading) {
+      rows.push(`<p class="teacher-attention__status">${escapeHtml(t('teacher.attention.scheduleChecking'))}</p>`);
+    }
+
+    state.overdueAssignments.slice(0, 3).forEach(item => {
+      const name = studentName(item.student_profile || null, item.student_id, studentLabel);
+      const assignmentHref = overdueAssignmentHref(item);
+      const href = assignmentHref || '#my-students-section';
+      const action = assignmentHref
+        ? t('teacher.attention.openHomework')
+        : t('teacher.attention.openStudents');
+      const dueDate = window.CosyI18n && typeof window.CosyI18n.formatDate === 'function'
+        ? window.CosyI18n.formatDate(item.due_at)
+        : new Date(item.due_at).toLocaleDateString();
+      const detail = `${name} · ${item.title || ''} · ${t('teacher.attention.dueDate', { date: dueDate })}`;
+      rows.push(`
+        <a class="teacher-attention__item" href="${escapeHtml(href)}">
+          <span class="teacher-attention__icon" aria-hidden="true">⌛</span>
+          <span class="teacher-attention__body">
+            <strong>${escapeHtml(t('teacher.attention.overdueLabel'))}</strong>
+            <small>${escapeHtml(detail)}</small>
+          </span>
+          <span class="teacher-attention__action">${escapeHtml(action)}</span>
+        </a>`);
+    });
+
+    if (state.overdueAssignments.length > 3) {
+      rows.push(`
+        <a class="teacher-attention__item" href="#my-students-section">
+          <span class="teacher-attention__icon" aria-hidden="true">…</span>
+          <span class="teacher-attention__body">
+            <strong>${escapeHtml(t('teacher.attention.moreOverdue', { count: state.overdueAssignments.length - 3 }))}</strong>
+          </span>
+          <span class="teacher-attention__action">${escapeHtml(t('teacher.attention.openStudents'))}</span>
+        </a>`);
+    }
 
     if (state.review.length > 0) {
       const title = state.reviewCount === 1
@@ -166,6 +266,31 @@
         </a>`);
     }
 
+    state.missedSessions.slice(0, 3).forEach(item => {
+        const sessionTime = [item.dateLabel, item.time].filter(Boolean).join(' · ');
+        const detail = [item.student_name, sessionTime, item.lesson].filter(Boolean).join(' · ');
+        rows.push(`
+          <a class="teacher-attention__item" href="#teacher-schedule-section">
+            <span class="teacher-attention__icon" aria-hidden="true">📅</span>
+            <span class="teacher-attention__body">
+              <strong>${escapeHtml(t('teacher.attention.missedSession'))}</strong>
+              <small>${escapeHtml(detail)}</small>
+            </span>
+            <span class="teacher-attention__action">${escapeHtml(t('teacher.attention.reviewSchedule'))}</span>
+          </a>`);
+    });
+
+    if (state.missedSessions.length > 3) {
+        rows.push(`
+          <a class="teacher-attention__item" href="#teacher-schedule-section">
+            <span class="teacher-attention__icon" aria-hidden="true">…</span>
+            <span class="teacher-attention__body">
+              <strong>${escapeHtml(t('teacher.attention.moreMissedSessions', { count: state.missedSessions.length - 3 }))}</strong>
+            </span>
+            <span class="teacher-attention__action">${escapeHtml(t('teacher.attention.reviewSchedule'))}</span>
+          </a>`);
+    }
+
     if (state.lowAccuracy.length > 0) {
       const title = state.lowAccuracy.length === 1
         ? t('teacher.attention.accuracyTitleOne')
@@ -190,15 +315,25 @@
             <h2 id="teacher-attention-title">${escapeHtml(t('teacher.attention.title'))}</h2>
             <p class="teacher-card__hint">${escapeHtml(t('teacher.attention.hint'))}</p>
           </div>
-          <span class="teacher-status-pill teacher-status-pill--amber">${escapeHtml(countLabel)}</span>
+          <span class="teacher-status-pill teacher-status-pill--amber">${escapeHtml(total > 0 ? countLabel : scheduleLoading ? t('teacher.attention.scheduleChecking') : t('teacher.attention.unavailable'))}</span>
         </div>
         <div class="teacher-attention__list">${rows.join('')}</div>
       </section>`;
   }
 
-  function mount({ container, progressRows, submissions, profilesMap, studentLabel, now, translate }) {
+  function mount({ container, progressRows, submissions, assignments, sessions, assignmentState, scheduleState, profilesMap, studentLabel, now, translate }) {
     if (!container) return;
-    const state = computeAttention({ progressRows, submissions, profilesMap, now });
+    const state = computeAttention({
+      progressRows,
+      submissions,
+      assignments,
+      sessions,
+      assignmentState,
+      scheduleState,
+      profilesMap,
+      studentLabel,
+      now
+    });
     container.innerHTML = render(state, translate || defaultTranslate, studentLabel);
     container.hidden = false;
   }

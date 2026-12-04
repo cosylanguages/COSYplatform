@@ -7,7 +7,7 @@ const test = require('node:test');
 
 global.window = {};
 require('../shared/js/teacher-next.js');
-const { parseSessionStart, pickNextSession, computeNext, render, mount } = global.window.CosyTeacherNext;
+const { parseSessionStart, pickNextSession, computeNext, normaliseScheduledSession, normaliseScheduleSession, summariseSessionAttendance, countWeekSessions, summariseClassHealth, render, mount } = global.window.CosyTeacherNext;
 
 const ROOT = path.join(__dirname, '..');
 const NOW = new Date('2026-12-02T12:00:00Z').getTime();
@@ -50,7 +50,9 @@ function translate(key, params = {}) {
     'teacher.next.courseFallback': 'Course',
     'teacher.next.ariaClock': `Lesson starts in ${params.count} minutes`,
     'teacher.next.ariaClockNow': 'Lesson starts now',
-    'teacher.next.unknownStudent': 'Student'
+    'teacher.next.unknownStudent': 'Student',
+    'teacher.homework.assign': 'Assign homework',
+    'teacher.homework.openStudent': 'View student homework'
   };
   return map[key] || key;
 }
@@ -61,9 +63,9 @@ function label(profile, id) {
 
 const roadmap = {
   sequence: [
-    { lessonNumber: 1, title: 'Tempi del passato', unit: 'Unità 1', lessonFile: 'lessons/it-b1/1.json', status: 'drafted' },
-    { lessonNumber: 2, title: 'L’anteriorità', unit: 'Unità 1', lessonFile: 'lessons/it-b1/2.json', status: 'drafted' },
-    { lessonNumber: 3, title: 'I connettivi', unit: 'Unità 1', lessonFile: 'lessons/it-b1/3.json', status: 'drafted' }
+    { id: 'it-b1-001', lessonNumber: 1, title: 'Tempi del passato', unit: 'Unità 1', lessonFile: 'lessons/it-b1/1.json', status: 'drafted' },
+    { id: 'it-b1-002', lessonNumber: 2, title: 'L’anteriorità', unit: 'Unità 1', lessonFile: 'lessons/it-b1/2.json', status: 'drafted' },
+    { id: 'it-b1-003', lessonNumber: 3, title: 'I connettivi', unit: 'Unità 1', lessonFile: 'lessons/it-b1/3.json', status: 'drafted' }
   ]
 };
 
@@ -71,6 +73,77 @@ const profilesMap = {
   s1: { display_name: 'Mina', language_access: ['it'], course_level: 'b1' },
   s2: { display_name: 'Marco', language_access: ['en'], course_level: 'a2' }
 };
+
+test('canonical teaching-session rows become hero sessions', () => {
+  const normalised = normaliseScheduledSession({
+    teaching_session_id: 'ts-1',
+    student_id: 's1',
+    student_name: 'Mina',
+    enrollment_id: 'enrollment-1',
+    course_id: 'general-it-b1',
+    course_title: 'Italian B1',
+    lesson_id: 'lessons/general-it-b1/1.json',
+    lesson_title: 'Tempi del passato',
+    room_id: 'room-1',
+    starts_at: new Date(NOW + 12 * MINUTE).toISOString(),
+    duration_minutes: 50,
+    status: 'scheduled'
+  });
+
+  assert.equal(normalised.studentId, 's1');
+  assert.equal(normalised.enrollmentId, 'enrollment-1');
+  assert.equal(normalised.student, 'Mina');
+  assert.equal(normalised.courseId, 'general-it-b1');
+  assert.equal(normalised.lessonTitle, 'Tempi del passato');
+  assert.equal(normalised.startsAt, new Date(NOW + 12 * MINUTE).toISOString());
+});
+
+test('canonical teaching-session rows map into the local schedule week', () => {
+  const startsAt = new Date(2026, 11, 2, 14, 5);
+  const session = normaliseScheduleSession({
+    teaching_session_id: 'ts-2',
+    student_id: 's1',
+    student_name: 'Mina',
+    enrollment_id: 'enrollment-2',
+    course_id: 'general-it-b1',
+    course_title: 'Italian B1',
+    lesson_id: 'lessons/general-it-b1/1.json',
+    lesson_title: 'Tempi del passato',
+    starts_at: startsAt.toISOString(),
+    duration_minutes: 45,
+    status: 'scheduled'
+  }, new Date(2026, 11, 1));
+
+  assert.equal(session.id, 'ts-2');
+  assert.equal(session.enrollmentId, 'enrollment-2');
+  assert.equal(session.dayIndex, 1);
+  assert.equal(session.time, '14:05');
+  assert.equal(session.durationMinutes, 45);
+  assert.equal(session.tone, 'green');
+  assert.equal(session.lessonId, 'lessons/general-it-b1/1.json');
+});
+
+test('schedule mapping rejects rows outside the displayed week and invalid timestamps', () => {
+  const weekStart = new Date(2026, 11, 1);
+  assert.equal(normaliseScheduleSession({
+    starts_at: new Date(2026, 11, 8).toISOString()
+  }, weekStart), null);
+  assert.equal(normaliseScheduleSession({ starts_at: 'not-a-date' }, weekStart), null);
+});
+
+test('session attendance counts only completed and missed sessions', () => {
+  assert.deepEqual(summariseSessionAttendance([
+    { status: 'completed' },
+    { status: 'no_show' },
+    { status: 'scheduled' },
+    { status: 'cancelled' }
+  ]), { missed: 1, missedPercent: 50 });
+  assert.deepEqual(summariseSessionAttendance([{ status: 'scheduled' }]), {
+    missed: 0,
+    missedPercent: 0
+  });
+  assert.deepEqual(summariseSessionAttendance(null), { missed: 0, missedPercent: 0 });
+});
 
 function session(overrides = {}) {
   return {
@@ -94,6 +167,38 @@ function next(overrides = {}) {
     ...overrides
   });
 }
+
+test('weekly session count excludes cancelled sessions', () => {
+  assert.equal(countWeekSessions([
+    { status: 'scheduled' },
+    { status: 'completed' },
+    { status: 'no_show' },
+    { status: 'cancelled' },
+    null
+  ]), 3);
+  assert.equal(countWeekSessions(null), 0);
+});
+
+test('class health waits for all sources and distinguishes errors from a clean result', () => {
+  const ready = { progress: 'ready', submissions: 'ready', schedule: 'ready' };
+  const clearMetrics = { unreviewedPercent: 0, attentionPercent: 0, missedSessions: 0 };
+
+  assert.equal(summariseClassHealth({
+    progress: 'ready',
+    submissions: 'loading',
+    schedule: 'ready'
+  }, clearMetrics), 'checking');
+  assert.equal(summariseClassHealth({
+    progress: 'ready',
+    submissions: 'error',
+    schedule: 'ready'
+  }, clearMetrics), 'unavailable');
+  assert.equal(summariseClassHealth(ready, clearMetrics), 'on_track');
+  assert.equal(summariseClassHealth(ready, { ...clearMetrics, missedSessions: 1 }), 'needs_attention');
+  assert.equal(summariseClassHealth(ready, { ...clearMetrics, attentionPercent: 10 }), 'needs_attention');
+  assert.equal(summariseClassHealth(ready, { ...clearMetrics, unreviewedPercent: 5 }), 'needs_attention');
+  assert.equal(summariseClassHealth(ready, { ...clearMetrics, missedSessions: null }), 'unavailable');
+});
 
 test('the soonest upcoming session wins and past sessions are ignored', () => {
   const state = next({
@@ -270,9 +375,10 @@ test('materials report what the roadmap can prove', () => {
 test('links point at the classroom, the deck and Lesson Studio', () => {
   const state = next({ roadmap });
 
-  assert.match(state.links.start, /classroom\.html\?student=s1&lesson=lessons\/it-b1\/1\.json/);
+  assert.match(state.links.start, /classroom\.html\?student=s1&course=general-it-b1&lesson=lessons\/it-b1\/1\.json/);
   assert.equal(state.links.deck, 'classroom.html?lesson=lessons/it-b1/1.json');
   assert.match(state.links.studio, /lesson-studio\.html\?course=general-it-b1&lesson=1/);
+  assert.match(state.links.homework, /homework\.html\?course=general-it-b1&lesson=it-b1-001&student=s1/);
 });
 
 test('the hero renders the student, course, time, lesson, reason and links', () => {
@@ -299,6 +405,37 @@ test('the hero renders the student, course, time, lesson, reason and links', () 
   assert.match(html, /href="classroom\.html/);
   assert.match(html, /Preview deck/);
   assert.match(html, /Edit in Studio/);
+  assert.match(html, /data-teacher-homework-assign/);
+  assert.match(html, /data-student-id="s1"/);
+  assert.match(html, /data-course-id="general-it-b1"/);
+  assert.match(html, /href="homework\.html\?course=general-it-b1&amp;lesson=it-b1-002&amp;student=s1"/);
+  assert.match(html, /View student homework/);
+});
+
+test('scheduled lesson paths resolve to roadmap ids for the learner assignment route', () => {
+  const state = next({
+    sessions: [session({
+      courseId: 'general-it-b1',
+      course: 'Italian B1',
+      lessonId: 'lessons/it-b1/1.json',
+      enrollmentId: 'enrollment-3'
+    })],
+    roadmap: {
+      sequence: [{
+        id: 'it-b1-past-tenses',
+        lessonNumber: 1,
+        title: 'Tempi del passato',
+        unit: 'Unità 1',
+        lessonFile: 'lessons/it-b1/1.json',
+        status: 'published'
+      }]
+    }
+  });
+
+  assert.equal(state.lesson.id, 'it-b1-past-tenses');
+  assert.equal(state.session.enrollmentId, 'enrollment-3');
+  assert.match(render(state, translate), /data-lesson-id="it-b1-past-tenses"/);
+  assert.match(state.links.homework, /&enrollment=enrollment-3&student=s1/);
 });
 
 test('no upcoming session renders a positive empty state instead of a blank card', () => {
@@ -312,6 +449,7 @@ test('a session without a lesson does not claim the materials are ready', () => 
   const html = render(next({ roadmap: null }), translate, label);
   assert.match(html, /Lesson to be chosen/);
   assert.doesNotMatch(html, /Materials ready/);
+  assert.doesNotMatch(html, /data-teacher-homework-assign/);
 });
 
 test('one minute uses the singular clock label', () => {
@@ -353,18 +491,20 @@ test('the visual preview loads the real module and renders every state', () => {
   assert.doesNotMatch(html, /\bproto\./);
 });
 
-test('teacher.html mounts the hero by default with a demo guard', () => {
+test('teacher.html mounts the hero from canonical sessions with a demo guard', () => {
   const html = fs.readFileSync(path.join(ROOT, 'teacher.html'), 'utf8');
   assert.match(html, /shared\/js\/teacher-next\.js/);
   assert.match(html, /shared\/css\/teacher-next\.css/);
   assert.match(html, /id="teacher-next"/);
   assert.match(html, /const TEACHER_NEXT_ENABLED = urlParams\.get\('teacherNext'\) !== '0'/);
   assert.match(html, /const TEACHER_NEXT_FORCE = urlParams\.get\('teacherNext'\) === '1'/);
-  assert.match(html, /const hasRealSchedule = sessions\.some/);
+  assert.match(html, /client\.rpc\('next_teaching_session'\)/);
+  assert.match(html, /CosyTeacherNext\.normaliseScheduledSession/);
+  assert.match(html, /client\.rpc\('list_my_teaching_sessions'/);
+  assert.match(html, /normaliseScheduleSession\(row, start\)/);
   assert.equal((html.match(/CosyTeacherNext\.mount/g) || []).length, 1);
   assert.match(html, /window\.CosyTeacherNext\.computeNext/);
-  assert.match(html, /startsAt: new Date\(day\.getFullYear/);
-  assert.match(html, /window\.teacherWeekSessions = weekSessions;\s*refreshTeacherNext\(\);/);
+  assert.match(html, /window\.teacherWeekSessions = weekSessions\.filter\(session => session\.status === 'scheduled'\);\s*refreshTeacherNext\(\);/);
   assert.match(html, /refreshTeacherNext\(\);\s*\}\s*window\.refreshTeacherDashboardMetrics/);
 });
 

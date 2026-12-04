@@ -15,23 +15,20 @@ test('profile page is the post-login landing page', () => {
   assert.ok(login.includes('profile.html'));
 });
 
-test('profile page loads and renders the signed-in user data', () => {
+test('profile page loads signed-in data and links role overviews to their workspaces', () => {
   const html = read('profile.html');
 
   for (const id of [
     'profile-name',
     'profile-email',
     'profile-role-pill',
-    'stat-active-courses',
-    'stat-lessons-practised',
-    'stat-tasks-submitted',
-    'stat-study-events',
+    'student-overview-title',
+    'teacher-overview-title',
+    'founder-overview-title',
     'profile-grants',
     'profile-activity',
-    'student-continue',
     'student-assignments',
     'student-sessions',
-    'teacher-review-queue',
     'teacher-student-list',
     'teacher-coverage',
     'founder-new-members',
@@ -49,13 +46,16 @@ test('profile page loads and renders the signed-in user data', () => {
     assert.ok(html.includes(`id="${id}"`), `${id} is rendered`);
   }
 
+  for (const [mode, workspace] of [['student', 'student.html'], ['teacher', 'teacher.html'], ['founder', 'founder.html']]) {
+    assert.match(html, new RegExp(`class="profile-panel[^"]*"[^>]*data-panel="${mode}"[^>]*>[\\s\\S]*?href="${workspace}"`));
+  }
+  assert.doesNotMatch(html, /id="(?:stat-active-courses|teacher-stat-languages|founder-stat-courses|student-continue|teacher-review-queue)"/);
   assert.ok(html.includes('window.CosyAuth.getAuthAndProfile()'));
   assert.ok(html.includes("from('profiles')"));
   assert.ok(html.includes("from('access_grants')"));
   assert.ok(html.includes("revoked_at"));
   assert.ok(html.includes("key: 'revoked'"));
   assert.doesNotMatch(html, /from\('access_grants'\)\.select\('\*'\)\.order/);
-  assert.ok(html.includes("'lesson_progress'"));
   assert.ok(html.includes("from('lesson_submissions')"));
   assert.ok(html.includes("from('study_events')"));
   assert.ok(html.includes("from('teacher_students')"));
@@ -83,10 +83,8 @@ test('profile page has role panels and a founder-only mode switcher', () => {
   assert.ok(html.includes('id="mode-switcher"'));
   assert.ok(html.includes('Founder-only: switch between all modes'));
   assert.ok(html.includes("if (role !== 'founder' && mode !== role) return Promise.resolve();"));
-  assert.ok(html.includes('id="teacher-stat-students"'));
   assert.ok(html.includes('id="teacher-sessions"'));
   assert.ok(html.includes("from('session_content')"));
-  assert.ok(html.includes('id="founder-stat-courses"'));
 
   assert.ok(html.includes('id="profile-section-nav"'));
   assert.ok(html.includes('id="profile-nav-buttons"'));
@@ -96,6 +94,13 @@ test('profile page has role panels and a founder-only mode switcher', () => {
   assert.ok(html.includes('id="profile-account-section"'));
   assert.ok(html.includes('SECTION_CONFIG'));
   assert.ok(html.includes('showSection'));
+  assert.ok(html.includes('event.preventDefault()'));
+  assert.ok(html.includes("const controlsId = item.id === ACCOUNT_SECTION.id"));
+  assert.ok(html.includes('id="profile-panel-student"'));
+  assert.ok(html.includes('id="profile-panel-teacher"'));
+  assert.ok(html.includes('id="profile-panel-founder"'));
+  assert.ok(html.includes('heroLabel'));
+  assert.ok(html.includes('meta.heroLabel'));
   assert.ok(html.includes('id="vocab-search"'));
 });
 

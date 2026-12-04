@@ -34,27 +34,42 @@ const deck = {
   ]
 };
 
-function chain(result, table, writes) {
+function chain(result, table, writes, queries) {
+  const filters = [];
   const query = {
     select() { return query; },
-    eq() { return query; },
+    eq(field, value) { filters.push([field, value]); return query; },
     like() { return query; },
     neq() { return query; },
     order() { return query; },
     limit() { return query; },
-    maybeSingle() { return Promise.resolve(result); },
+    maybeSingle() {
+      queries.push({ table, filters: filters.slice() });
+      return Promise.resolve(result);
+    },
     upsert(payload) { writes.push({ table, payload }); return Promise.resolve({ error: null }); },
     update(payload) { writes.push({ table, payload }); return query; },
-    then(resolve, reject) { return Promise.resolve(result).then(resolve, reject); }
+    then(resolve, reject) {
+      queries.push({ table, filters: filters.slice() });
+      return Promise.resolve(result).then(resolve, reject);
+    }
   };
   return query;
 }
 
-function makeClient(writes) {
+function makeClient(writes, options, queries) {
   return {
     from(table) {
-      if (table === 'homework_assignments') return chain({ data: null, error: null }, table, writes);
-      return chain({ data: [], error: null }, table, writes);
+      if (table === 'homework_assignments') {
+        return chain({
+          data: options.assignments || (options.assignment ? [options.assignment] : []),
+          error: options.assignmentError || null
+        }, table, writes, queries);
+      }
+      return chain({
+        data: options.submissions || [],
+        error: options.submissionError || null
+      }, table, writes, queries);
     },
     storage: {
       from() {
@@ -64,8 +79,9 @@ function makeClient(writes) {
   };
 }
 
-function makeDom(url) {
+function makeDom(url, options = {}) {
   const writes = [];
+  const queries = [];
   const dom = new JSDOM(HTML, { url, runScripts: 'outside-only', pretendToBeVisual: true });
   const { window } = dom;
   window.eval(MODEL);
@@ -89,14 +105,17 @@ function makeDom(url) {
     })
   });
   window.CosyAuth = {
-    client: makeClient(writes),
+    client: makeClient(writes, options, queries),
     FULL_MANIFEST: [{ id: 'general-en-b2', title: 'General English B2', level: 'b2', lang: 'en', track: 'General' }],
     activeEnrollments: [{ enrollment_id: 'e1', course_id: 'general-en-b2', title: 'General English B2', cefr: 'B2', language: 'en', course_type: 'General' }],
-    requireRole: async () => ({ user: { id: 'u1' }, profile: { id: 'u1', role: 'student' } }),
+    requireRole: async () => ({
+      user: { id: options.userId || 'u1' },
+      profile: { id: options.userId || 'u1', role: options.role || 'student' }
+    }),
     canAccessCourseId: () => true,
     isCourseAccessible: () => true
   };
-  return { dom, window, document: window.document, writes };
+  return { dom, window, document: window.document, writes, queries };
 }
 
 test('the page init renders one lesson with the five sections', async () => {
@@ -128,6 +147,132 @@ test('the inbox route renders the active enrollment as a course card', async () 
   const root = document.getElementById('hw-root');
   assert.match(root.textContent, /General English B2/);
   assert.ok(root.querySelector('a[href*="course=general-en-b2"]'));
+});
+
+test('a homework route opens the selected assignment rather than another assignment for that lesson', async () => {
+  const { window, document, queries } = makeDom(
+    'https://example.test/homework.html?course=general-en-b2&lesson=en-b2-budget&homework=hw-2',
+    {
+      assignments: [
+        { homework_id: 'hw-1', course_id: 'general-en-b2', lesson_id: 'en-b2-budget', title: 'Older assignment', status: 'assigned' },
+        { homework_id: 'hw-2', course_id: 'general-en-b2', lesson_id: 'en-b2-budget', title: 'Selected assignment', status: 'assigned' }
+      ]
+    }
+  );
+  await window.CosyHomeworkPage.init();
+
+  assert.equal(window.__cosyHomeworkState.homeworkId, 'hw-2');
+  assert.equal(window.__cosyHomeworkState.assignment.homework_id, 'hw-2');
+  assert.match(document.getElementById('hw-root').textContent, /Selected assignment/);
+  assert.doesNotMatch(document.getElementById('hw-root').textContent, /Older assignment/);
+  assert.ok(queries.flatMap(query => query.filters).some(([field, value]) => field === 'homework_id' && value === 'hw-2'));
+});
+
+test('a teacher sees linked student homework as a read-only, scoped view', async () => {
+  const targetStudentId = 'student-1';
+  const { window, document, queries } = makeDom(
+    `https://example.test/homework.html?course=general-en-b2&lesson=en-b2-budget&enrollment=e1&student=${targetStudentId}`,
+    {
+      role: 'teacher',
+      userId: 'teacher-1',
+      assignments: [
+        {
+          homework_id: 'other-course',
+          course_id: 'general-fr-b2',
+          enrollment_id: 'e1',
+          title: 'Different course assignment',
+          instructions: 'Do not show this.',
+          status: 'submitted'
+        },
+        {
+          homework_id: 'other-enrollment',
+          course_id: 'general-en-b2',
+          enrollment_id: 'e2',
+          title: 'Different enrollment assignment',
+          instructions: 'Do not show this either.',
+          status: 'submitted'
+        },
+        {
+          homework_id: 'hw-1',
+          course_id: 'general-en-b2',
+          enrollment_id: 'e1',
+          title: 'Review the budget argument',
+          instructions: 'Read the text and answer the questions.',
+          status: 'submitted'
+        }
+      ],
+      submissions: [
+        { course_id: 'general-en-b2', enrollment_id: 'e1', field_key: 'homework:writing', text_content: JSON.stringify({ main: 'A saved student response.' }) },
+        { course_id: 'general-en-b2', enrollment_id: 'e1', field_key: 'homework:progress', text_content: JSON.stringify({ status: 'submitted' }) },
+        { course_id: 'general-fr-b2', enrollment_id: 'e1', field_key: 'homework:writing', text_content: JSON.stringify({ main: 'A response from another course.' }) },
+        { course_id: 'general-en-b2', enrollment_id: 'e2', field_key: 'homework:writing', text_content: JSON.stringify({ main: 'A response from another enrollment.' }) }
+      ]
+    }
+  );
+  await window.CosyHomeworkPage.init();
+
+  const state = window.__cosyHomeworkState;
+  assert.equal(state.preview, true);
+  assert.equal(state.previewStudentId, targetStudentId);
+  assert.equal(state.studentId, targetStudentId);
+  assert.equal(state.assignment.homework_id, 'hw-1');
+  assert.match(document.getElementById('hw-root').textContent, /Review the budget argument/);
+  assert.match(document.getElementById('hw-root').textContent, /Read the text and answer the questions/);
+  assert.match(document.getElementById('hw-root').textContent, /A saved student response/);
+  assert.doesNotMatch(document.getElementById('hw-root').textContent, /Different course assignment|Different enrollment assignment|another course|another enrollment/);
+  assert.match(document.getElementById('hw-root').textContent, /homework\.studentReadOnly/);
+  assert.equal(document.querySelector('[data-hw-action="submit"]'), null);
+  assert.equal(document.querySelector('[data-hw-action="save-draft"]'), null);
+  const studentFilters = queries.flatMap((query) => query.filters)
+    .filter(([field]) => field === 'student_id');
+  assert.ok(studentFilters.length > 0);
+  assert.ok(studentFilters.every(([, value]) => value === targetStudentId));
+});
+
+test('the teacher course view ignores homework from a different enrollment', async () => {
+  const { window, document } = makeDom(
+    'https://example.test/homework.html?course=general-en-b2&enrollment=e1&student=student-1',
+    {
+      role: 'teacher',
+      userId: 'teacher-1',
+      submissions: [
+        {
+          course_id: 'general-en-b2',
+          enrollment_id: 'e2',
+          lesson_id: 'en-b2-budget',
+          field_key: 'homework:progress',
+          text_content: JSON.stringify({ status: 'submitted' })
+        }
+      ],
+      assignments: [
+        {
+          course_id: 'general-en-b2',
+          enrollment_id: 'e2',
+          lesson_id: 'en-b2-budget',
+          status: 'submitted'
+        }
+      ]
+    }
+  );
+  await window.CosyHomeworkPage.init();
+
+  assert.ok(document.querySelector('.hw-status--not_started'));
+  assert.doesNotMatch(document.getElementById('hw-root').textContent, /homework\.submitted/);
+});
+
+test('student-specific teacher view shows a load error instead of a blank preview', async () => {
+  const { window, document } = makeDom(
+    'https://example.test/homework.html?course=general-en-b2&lesson=en-b2-budget&student=student-1',
+    {
+      role: 'teacher',
+      userId: 'teacher-1',
+      submissionError: { message: 'permission denied' }
+    }
+  );
+  await window.CosyHomeworkPage.init();
+
+  assert.match(document.getElementById('hw-root').textContent, /homework\.studentDataError/);
+  assert.match(document.getElementById('hw-root').innerHTML, /role="alert"/);
 });
 
 

@@ -26,6 +26,7 @@
     jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5,
     jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11
   };
+  const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
   function escapeHtml(value) {
     return String(value == null ? '' : value)
@@ -204,18 +205,28 @@
   }
 
   function resolveLesson(session, roadmap, progressRows, studentId) {
-    if (hasValue(session.lessonTitle) || session.lessonNumber) {
+    const sequence = roadmap && Array.isArray(roadmap.sequence) ? roadmap.sequence : null;
+    const scheduledLesson = sequence && sequence.find(item => item && (
+      (hasValue(session.lessonId) &&
+        (String(item.id || '') === String(session.lessonId) ||
+          String(item.lessonFile || '') === String(session.lessonId))) ||
+      (hasValue(session.lessonFile || session.deckHref) &&
+        String(item.lessonFile || '') === String(session.lessonFile || session.deckHref)) ||
+      (hasValue(session.lessonTitle) && String(item.title || '') === String(session.lessonTitle))
+    ));
+
+    if (hasValue(session.lessonTitle) || session.lessonNumber ||
+        hasValue(session.lessonId) || hasValue(session.lessonFile || session.deckHref)) {
       return {
-        number: session.lessonNumber || null,
-        title: session.lessonTitle || '',
-        unit: session.unit || '',
-        lessonFile: session.lessonFile || session.deckHref || '',
-        id: session.lessonId || '',
+        number: session.lessonNumber || (scheduledLesson && scheduledLesson.lessonNumber) || null,
+        title: session.lessonTitle || (scheduledLesson && scheduledLesson.title) || '',
+        unit: session.unit || (scheduledLesson && scheduledLesson.unit) || '',
+        lessonFile: session.lessonFile || session.deckHref || (scheduledLesson && scheduledLesson.lessonFile) || '',
+        id: (scheduledLesson && scheduledLesson.id) || session.lessonId || '',
         status: session.status || ''
       };
     }
 
-    const sequence = roadmap && Array.isArray(roadmap.sequence) ? roadmap.sequence : null;
     if (!sequence || sequence.length === 0) return null;
 
     const last = findLastProgress(progressFor(progressRows, studentId), sequence);
@@ -297,12 +308,22 @@
     const studioHref = session.studioHref ||
       withQuery('lesson-studio.html', [coursePart, lessonPart]);
     const startHref = session.startHref ||
-      withQuery('classroom.html', [studentPart, lessonFilePart || lessonPart]);
+      withQuery('classroom.html', [studentPart, coursePart, lessonFilePart || lessonPart]);
+    const homeworkLesson = lesson && (lesson.id || lesson.lessonFile || lesson.number);
+    const homeworkHref = studentId && courseId && homeworkLesson
+      ? withQuery('homework.html', [
+        coursePart,
+        `lesson=${encodeURIComponent(homeworkLesson)}`,
+        session.enrollmentId ? `enrollment=${encodeURIComponent(session.enrollmentId)}` : '',
+        studentPart
+      ])
+      : '';
 
     return {
       start: startHref,
       deck: deckHref,
       studio: studioHref,
+      homework: homeworkHref,
       plan: session.planHref || deckHref || studioHref
     };
   }
@@ -434,6 +455,20 @@
     const studioAction = links.studio
       ? `<a class="teacher-next__btn teacher-next__btn--quiet" href="${escapeHtml(links.studio)}">${escapeHtml(t('teacher.next.editStudio'))}</a>`
       : '';
+    const homeworkViewAction = links.homework
+      ? `<a class="teacher-next__btn teacher-next__btn--quiet" href="${escapeHtml(links.homework)}">${escapeHtml(t('teacher.homework.openStudent'))}</a>`
+      : '';
+    const assignmentLessonId = state.lesson && state.lesson.id || state.session.lessonId || '';
+    const homeworkAction = state.studentId && state.courseId && assignmentLessonId
+      ? `<button class="teacher-next__btn teacher-next__btn--ghost" type="button" data-teacher-homework-assign
+          data-student-id="${escapeHtml(state.studentId)}"
+          data-student-name="${escapeHtml(name)}"
+          data-enrollment-id="${escapeHtml(state.session.enrollmentId || '')}"
+          data-course-id="${escapeHtml(state.courseId)}"
+          data-course-title="${escapeHtml(courseLabel)}"
+          data-lesson-id="${escapeHtml(assignmentLessonId)}"
+          data-lesson-title="${escapeHtml(state.lesson && state.lesson.title || '')}">${escapeHtml(t('teacher.homework.assign'))}</button>`
+      : '';
 
     return `
       <section class="teacher-next" aria-labelledby="teacher-next-title">
@@ -470,6 +505,8 @@
         <div class="teacher-next__prep-actions">
           ${deckAction}
           ${studioAction}
+          ${homeworkViewAction}
+          ${homeworkAction}
         </div>
       </section>`;
   }
@@ -483,10 +520,100 @@
     container.hidden = false;
   }
 
+  function normaliseScheduledSession(row) {
+    if (!row || typeof row !== 'object') return null;
+    const studentId = row.student_id || row.studentId || '';
+    return {
+      studentId,
+      student: row.student_name || row.student || '',
+      enrollmentId: row.enrollment_id || row.enrollmentId || '',
+      courseId: row.course_id || row.courseId || '',
+      course: row.course_title || row.course || '',
+      lessonId: row.lesson_id || row.lessonId || '',
+      lessonTitle: row.lesson_title || row.lessonTitle || '',
+      deckHref: row.lesson_id || row.lessonId || '',
+      roomId: row.room_id || row.roomId || '',
+      startsAt: row.starts_at || row.startsAt || '',
+      durationMinutes: row.duration_minutes || row.durationMinutes || 50,
+      kind: 'Scheduled lesson'
+    };
+  }
+
+  function normaliseScheduleSession(row, weekStart) {
+    if (!row || typeof row !== 'object' || !row.starts_at) return null;
+    const startsAt = new Date(row.starts_at);
+    if (Number.isNaN(startsAt.getTime())) return null;
+
+    const day = Date.UTC(startsAt.getFullYear(), startsAt.getMonth(), startsAt.getDate());
+    const week = Date.UTC(weekStart.getFullYear(), weekStart.getMonth(), weekStart.getDate());
+    const dayIndex = Math.round((day - week) / (24 * 60 * 60 * 1000));
+    if (dayIndex < 0 || dayIndex > 6) return null;
+
+    const status = String(row.status || 'scheduled').toLowerCase();
+    const duration = Number(row.duration_minutes);
+    return {
+      id: row.teaching_session_id || '',
+      studentId: row.student_id || '',
+      student: row.student_name || 'Student',
+      enrollmentId: row.enrollment_id || row.enrollmentId || '',
+      courseId: row.course_id || '',
+      course: row.course_title || row.course_id || '',
+      lessonId: row.lesson_id || '',
+      lessonTitle: row.lesson_title || '',
+      roomId: row.room_id || '',
+      startsAt: startsAt.toISOString(),
+      time: `${String(startsAt.getHours()).padStart(2, '0')}:${String(startsAt.getMinutes()).padStart(2, '0')}`,
+      dateLabel: `${startsAt.getDate()} ${SHORT_MONTHS[startsAt.getMonth()]}`,
+      dayIndex,
+      durationMinutes: Number.isFinite(duration) && duration > 0 ? duration : 60,
+      status,
+      kind: row.lesson_title || row.course_title || 'Scheduled lesson',
+      tone: status === 'scheduled' ? 'green' : 'amber'
+    };
+  }
+
+  function summariseSessionAttendance(sessions) {
+    const rows = Array.isArray(sessions) ? sessions : [];
+    const completed = rows.filter(session => session && session.status === 'completed').length;
+    const missed = rows.filter(session => session && session.status === 'no_show').length;
+    const observed = completed + missed;
+    return {
+      missed,
+      missedPercent: observed ? Math.round((missed / observed) * 100) : 0
+    };
+  }
+
+  function countWeekSessions(sessions) {
+    return (Array.isArray(sessions) ? sessions : [])
+      .filter(session => session && session.status !== 'cancelled')
+      .length;
+  }
+
+  function summariseClassHealth(readiness, metrics) {
+    const sources = readiness || {};
+    const states = [sources.progress, sources.submissions, sources.schedule];
+    if (states.includes('error')) return 'unavailable';
+    if (!states.every(state => state === 'ready')) return 'checking';
+
+    const values = metrics || {};
+    const rawMetrics = [values.unreviewedPercent, values.attentionPercent, values.missedSessions];
+    if (rawMetrics.some(value => value === null || value === undefined || value === '')) return 'unavailable';
+    const [unreviewed, attention, missed] = rawMetrics.map(Number);
+    if (![unreviewed, attention, missed].every(Number.isFinite)) return 'unavailable';
+    return unreviewed > 0 || attention > 0 || missed > 0
+      ? 'needs_attention'
+      : 'on_track';
+  }
+
   window.CosyTeacherNext = {
     parseSessionStart,
     pickNextSession,
     computeNext,
+    normaliseScheduledSession,
+    normaliseScheduleSession,
+    summariseSessionAttendance,
+    countWeekSessions,
+    summariseClassHealth,
     render,
     mount
   };

@@ -16,7 +16,8 @@ It is the smallest safe surface:
 - the page already loads the manifest, the grants and the enrollments before it renders;
 - a failure can fall back to the existing “Homework & practice” card with no broken state.
 
-The teacher cockpit and the founder tower need new room/session data and are later phases.
+The teacher cockpit and founder live floor now read their own canonical session RPCs; this student
+component remains a separate read-only view of the learner's upcoming sessions.
 
 ## 2. What the page does today
 
@@ -95,6 +96,12 @@ is in the access plan. An empty hero is worse than no hero.
 The hero therefore says “Resume lesson” and “Answered: 12 · 75% correct”, never “8 of 10 slides” and
 never “completed”. If the product wants those claims later, that is a new persisted field
 (`lesson_progress.last_slide` or a `lesson_sessions` table), not a UI change.
+
+The student-home prototype also shows skill percentages, weekly lesson/word totals and a streak.
+Only the weekly activity shape has a current student-owned source: `daily_challenge_completions`
+records completed daily challenge slots by date. `shared/js/student-weekly.js` uses those rows for
+seven-day completion bars and labels them as challenge completions; it does not infer lessons or
+words learned. Skill proficiency remains unmeasured because progress is not stored by skill.
 
 ## 5. Component design
 
@@ -327,6 +334,16 @@ ten new keys are needed.
 
 These are written to the catalogue pattern, but the French, Italian, Russian and Greek values still
 need a native read before release. That is a review step, not a code step.
+
+## 9. Upcoming student sessions
+
+The `student-home.html` prototype includes a next-session card, but its teacher, time and lesson are
+static examples. Production renders `#student-upcoming` with `shared/js/student-schedule.js`, which
+calls `list_my_scheduled_sessions(p_limit: 3)` and shows up to three future sessions with their
+course, lesson, teacher and local date/time. The component is read-only: it does not invent a join
+link or reuse the prototype's mock message/notes actions. Empty schedules get a positive state;
+RPC failures are announced rather than rendered as an empty schedule. Copy is in all five shipped
+locales.
 
 ## 9. Accessibility and mobile
 

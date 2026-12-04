@@ -23,6 +23,7 @@
     'homework.noLessons': 'No lessons in this course yet.',
     'homework.lessonList': 'Lessons',
     'homework.progress': 'Progress',
+    'homework.reading': 'Reading',
     'homework.sectionsDone': '{count} of 5 sections done',
     'homework.speaking': 'Speaking',
     'homework.writing': 'Writing',
@@ -69,7 +70,11 @@
     'homework.overdue': 'Overdue',
     'homework.done': 'Done',
     'homework.teacherFeedback': 'Teacher feedback',
+    'homework.assignment': 'Assigned homework',
     'homework.previewMode': 'Preview mode — answers are not saved.',
+    'homework.studentReadOnly': 'Student work — read-only. Answers cannot be changed here.',
+    'homework.studentDataError': 'This student’s homework could not be loaded. Check the teaching link or enrollment.',
+    'homework.backToTeacher': 'Teacher workspace',
     'homework.loading': 'Loading homework…',
     'homework.error': 'Homework could not be loaded.',
     'homework.noAccess': 'You do not have access to this course.',
@@ -446,17 +451,23 @@
     const done = doneCount(model, state);
     const assignment = state.assignment || null;
     const overdue = assignment && assignment.due_at && assignment.status !== 'done' && new Date(assignment.due_at).getTime() < Date.now();
-    const backCourse = lesson.courseId ? `${basePath()}homework.html?course=${encodeURIComponent(lesson.courseId)}${state.enrollmentId ? `&enrollment=${encodeURIComponent(state.enrollmentId)}` : ''}` : `${basePath()}homework.html`;
+    const studentPart = state.previewStudentId ? `&student=${encodeURIComponent(state.previewStudentId)}` : '';
+    const enrollmentPart = state.enrollmentId ? `&enrollment=${encodeURIComponent(state.enrollmentId)}` : '';
+    const backCourse = lesson.courseId
+      ? `${basePath()}homework.html?course=${encodeURIComponent(lesson.courseId)}${enrollmentPart}${studentPart}`
+      : `${basePath()}homework.html`;
+    const workspaceHref = `${basePath()}${state.preview ? 'teacher.html' : 'student.html'}`;
+    const workspaceLabel = state.preview ? t('homework.backToTeacher') : t('homework.studentWorkspace');
     return `
       <div class="hw-shell">
         <header class="hw-topbar">
-          <a class="hw-brand" href="${basePath()}student.html">
+          <a class="hw-brand" href="${escapeHtml(workspaceHref)}">
             <img src="${basePath()}shared/img/logo.svg" alt="" width="30" height="30" />
             <span>COSY <strong>Homework</strong></span>
           </a>
           <div class="hw-topbar__actions">
             <a class="hw-topbar__link" href="${escapeHtml(backCourse)}">← ${escapeHtml(t('homework.backToHomework'))}</a>
-            <a class="hw-topbar__link" href="${basePath()}student.html">${escapeHtml(t('homework.studentWorkspace'))}</a>
+            <a class="hw-topbar__link" href="${escapeHtml(workspaceHref)}">${escapeHtml(workspaceLabel)}</a>
             <div id="hw-lang"></div>
           </div>
         </header>
@@ -482,7 +493,14 @@
             </div>
           </section>
 
-          ${state.preview ? `<div class="hw-banner">${escapeHtml(t('homework.previewMode'))}</div>` : ''}
+          ${state.previewStudentId
+            ? `<div class="hw-banner">${escapeHtml(t('homework.studentReadOnly'))}</div>`
+            : (state.preview ? `<div class="hw-banner">${escapeHtml(t('homework.previewMode'))}</div>` : '')}
+          ${assignment ? `<section class="hw-banner hw-banner--feedback hw-assignment" aria-label="${escapeHtml(t('homework.assignment'))}">
+            <p class="hw-assignment__title">${escapeHtml(assignment.title || t('homework.assignment'))}</p>
+            ${assignment.instructions ? `<p>${escapeHtml(assignment.instructions)}</p>` : ''}
+          </section>` : ''}
+          ${state.error ? `<div class="hw-banner hw-banner--error" role="alert">${escapeHtml(state.error)}</div>` : ''}
           ${assignment && assignment.feedback ? `<div class="hw-banner hw-banner--feedback"><strong>${escapeHtml(t('homework.teacherFeedback'))}</strong><p>${escapeHtml(assignment.feedback)}</p></div>` : ''}
 
           <nav class="hw-skill-strip" aria-label="${escapeHtml(t('homework.progress'))}">
@@ -511,7 +529,7 @@
             <span>${escapeHtml(t('homework.sectionsDone', { count: done }))}</span>
           </div>
           <div class="hw-submitbar__actions">
-            <button type="button" class="hw-btn hw-btn--quiet" data-hw-action="save-draft">${escapeHtml(t('homework.saveDraft'))}</button>
+            ${state.preview ? '' : `<button type="button" class="hw-btn hw-btn--quiet" data-hw-action="save-draft">${escapeHtml(t('homework.saveDraft'))}</button>`}
             ${state.preview || state.status === 'reviewed' || state.status === 'done' ? '' : `<button type="button" class="hw-btn hw-btn--primary" data-hw-action="submit">${escapeHtml(t('homework.submitHomework'))}</button>`}
           </div>
         </footer>
@@ -536,7 +554,9 @@
 
   function renderLessonRow(lesson, state) {
     const status = lessonStatus(lesson, state);
-    const href = `${basePath()}homework.html?course=${encodeURIComponent(state.courseId)}&lesson=${encodeURIComponent(lesson.id || lesson.lessonNumber)}${state.enrollmentId ? `&enrollment=${encodeURIComponent(state.enrollmentId)}` : ''}`;
+    const enrollmentPart = state.enrollmentId ? `&enrollment=${encodeURIComponent(state.enrollmentId)}` : '';
+    const studentPart = state.previewStudentId ? `&student=${encodeURIComponent(state.previewStudentId)}` : '';
+    const href = `${basePath()}homework.html?course=${encodeURIComponent(state.courseId)}&lesson=${encodeURIComponent(lesson.id || lesson.lessonNumber)}${enrollmentPart}${studentPart}`;
     return `<a class="hw-lesson" href="${escapeHtml(href)}">
       <span class="hw-lesson__number">${lesson.lessonNumber || '•'}</span>
       <span class="hw-lesson__body">
@@ -552,6 +572,8 @@
 
   function renderInbox(state) {
     const isCourse = state.view === 'course';
+    const workspaceHref = `${basePath()}${state.preview ? 'teacher.html' : 'student.html'}`;
+    const workspaceLabel = state.preview ? t('homework.backToTeacher') : t('homework.studentWorkspace');
     const lessons = Array.isArray(state.roadmap && state.roadmap.sequence) ? state.roadmap.sequence.filter((item) => item && (item.lessonFile || item.id)) : [];
     const units = [];
     lessons.forEach((lesson) => {
@@ -566,12 +588,12 @@
     return `
       <div class="hw-shell">
         <header class="hw-topbar">
-          <a class="hw-brand" href="${basePath()}student.html">
+          <a class="hw-brand" href="${escapeHtml(workspaceHref)}">
             <img src="${basePath()}shared/img/logo.svg" alt="" width="30" height="30" />
             <span>COSY <strong>Homework</strong></span>
           </a>
           <div class="hw-topbar__actions">
-            <a class="hw-topbar__link" href="${basePath()}student.html">${escapeHtml(t('homework.studentWorkspace'))}</a>
+            <a class="hw-topbar__link" href="${escapeHtml(workspaceHref)}">${escapeHtml(workspaceLabel)}</a>
             <div id="hw-lang"></div>
           </div>
         </header>
@@ -586,6 +608,7 @@
             </div>
           </section>
 
+          ${state.previewStudentId ? `<div class="hw-banner">${escapeHtml(t('homework.studentReadOnly'))}</div>` : ''}
           ${state.error ? `<div class="hw-banner hw-banner--error">${escapeHtml(state.error)}</div>` : ''}
 
           ${isCourse ? `

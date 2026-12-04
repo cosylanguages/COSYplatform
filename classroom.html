@@ -39,6 +39,7 @@
   <script src="shared/js/classroom-breakout-panel.js?v=20261202-2"></script>
   <script src="shared/js/classroom-breakout-timer.js?v=20261202-2"></script>
   <script src="shared/js/classroom-live-answers.js?v=20261202-1"></script>
+  <script src="shared/js/classroom-presence.js?v=20261204-1"></script>
   <!-- Design Tokens -->
   <link rel="stylesheet" href="shared/css/tokens.css?v=20261125-2">
   <link rel="stylesheet" href="shared/css/classroom-journey.css?v=20261202-13">
@@ -1122,6 +1123,9 @@
     let activeVideoLink = '';
     let currentLessonPath = 'default';
     let currentLessonTitle = 'Live lesson';
+    let classroomCourseId = '';
+    let classroomPresence = null;
+    let classroomPresenceWarningShown = false;
 
     // Whiteboard: board rules in shared/js/whiteboard-core.js, drawing in whiteboard-view.js.
     // The host (teacher) keeps the board; students send ops to the host, which checks and shares them.
@@ -1195,6 +1199,11 @@
       }
       userProfile = auth.profile;
       window.userProfile = userProfile;
+      classroomPresence = window.CosyClassroomPresence.create({
+        client: window.CosyAuth.client,
+        onError: (action, error) => reportClassroomPresenceError(action, error),
+        onSuccess: () => { classroomPresenceWarningShown = false; }
+      });
 
       initWhiteboard();
       populateMediaDevices();
@@ -1205,6 +1214,12 @@
       // Check for dynamic lesson loading parameter & room parameters
       const params = new URLSearchParams(window.location.search);
       const lessonParam = params.get('lesson');
+      const requestedCourseId = params.get('course');
+      const manifest = window.CosyAuth.FULL_MANIFEST;
+      classroomCourseId = requestedCourseId && Array.isArray(manifest) &&
+        manifest.some(course => course.id === requestedCourseId)
+        ? requestedCourseId
+        : '';
       const urlRoom = params.get('room');
       const urlKey = params.get('k');
       const urlProvider = params.get('provider') || params.get('vprovider');
@@ -1230,7 +1245,7 @@
       }
 
       if (urlRoom) {
-        document.getElementById('target-room-input').value = urlRoom + (urlKey ? `&k=${urlKey}` : '');
+        document.getElementById('target-room-input').value = urlRoom;
         joinRoomFromInput();
       }
 
@@ -2774,6 +2789,32 @@
       return hex; // 32 hex chars
     }
 
+    function reportClassroomPresenceError(action, error) {
+      console.error(`Classroom presence ${action} failed:`, error);
+      if (classroomPresenceWarningShown) return;
+      classroomPresenceWarningShown = true;
+      const message = (window.CosyI18n && window.CosyI18n.t)
+        ? window.CosyI18n.t('classroom.presenceWarning')
+        : 'Room tracking is unavailable. The class can continue, but the founder live floor may not show it.';
+      if (window.CosyUI && window.CosyUI.toast) window.CosyUI.toast(message, 'warning');
+    }
+
+    function registerClassroomHostPresence() {
+      if (!classroomPresence) return Promise.reject(new Error('Classroom presence tracking is not initialized.'));
+      return classroomPresence.startHost(roomId, {
+        courseId: classroomCourseId,
+        lessonId: currentLessonPath === 'default' ? '' : currentLessonPath,
+        lessonTitle: currentLessonTitle,
+        provider: currentVideoProvider,
+        maxParticipants: 10
+      });
+    }
+
+    function registerClassroomParticipantPresence() {
+      if (!classroomPresence) return Promise.reject(new Error('Classroom presence tracking is not initialized.'));
+      return classroomPresence.join(roomId, userProfile && userProfile.role ? userProfile.role : 'student');
+    }
+
     async function resolveIceServers() {
       if (window.CosyTurn && typeof window.CosyTurn.getIceServers === 'function') {
         return window.CosyTurn.getIceServers();
@@ -2812,6 +2853,7 @@
       peer.on('open', (id) => {
         updateStatus('Hosting Room (Connected)', 'green');
         addChatMessage('System', `Room created with ID: ${id}`);
+        registerClassroomHostPresence().catch(error => reportClassroomPresenceError('start', error));
       });
 
       peer.on('connection', (c) => {
@@ -2920,6 +2962,7 @@
         // teacher so the live view catches up without waiting for another edit.
         // The host's packet allow-list already accepts only blank/choice inputs.
         if (!isHost && c && c.open) {
+          registerClassroomParticipantPresence().catch(error => reportClassroomPresenceError('join', error));
           document.querySelectorAll('#slide-container input, #slide-container textarea, #slide-container select').forEach(el => {
             if (!el.id || el.disabled) return;
             if ((el.type === 'radio' || el.type === 'checkbox') && !el.checked) return;
@@ -3220,6 +3263,15 @@
     }
 
     async function startVideoCallNow() {
+      const role = userProfile && userProfile.role ? userProfile.role.toLowerCase() : '';
+      if (!roomId && (role === 'teacher' || role === 'founder')) {
+        try {
+          await initHost();
+        } catch (error) {
+          reportClassroomPresenceError('room setup', error);
+        }
+      }
+
       if (currentVideoProvider === 'peerjs-video') {
         await startPeerJsVideoCall();
         return;
@@ -4552,10 +4604,24 @@
       if (document.visibilityState === 'hidden') {
         saveLessonNoteToSupabase();
       } else if (document.visibilityState === 'visible') {
+        if (classroomPresence) {
+          classroomPresence.heartbeat().catch(error => reportClassroomPresenceError('heartbeat', error));
+        }
         if (localUnsavedNote || !currentNoteRecord) {
           joinAndLoadLessonNote();
         }
         await checkAndReconnectPeerSession();
+      }
+    });
+
+    window.addEventListener('pagehide', event => {
+      if (event.persisted || !classroomPresence) return;
+      classroomPresence.leave().catch(error => reportClassroomPresenceError('leave', error));
+    });
+
+    window.addEventListener('pageshow', event => {
+      if (event.persisted && classroomPresence) {
+        classroomPresence.heartbeat().catch(error => reportClassroomPresenceError('heartbeat', error));
       }
     });
 

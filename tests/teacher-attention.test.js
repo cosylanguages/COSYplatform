@@ -28,6 +28,17 @@ function translate(key, params = {}) {
     'teacher.attention.accuracyTitle': `${params.count} students below 60% accuracy`,
     'teacher.attention.accuracyTitleOne': '1 student below 60% accuracy',
     'teacher.attention.openStudents': 'Open students',
+    'teacher.attention.overdueLabel': 'Overdue homework',
+    'teacher.attention.openHomework': 'Open assignment',
+    'teacher.attention.dueDate': `Due ${params.date}`,
+    'teacher.attention.moreOverdue': `+ ${params.count} more overdue`,
+    'teacher.attention.assignmentError': 'Overdue homework could not be loaded.',
+    'teacher.attention.missedSession': 'Missed session',
+    'teacher.attention.reviewSchedule': 'Review schedule',
+    'teacher.attention.moreMissedSessions': `+ ${params.count} more missed sessions`,
+    'teacher.attention.scheduleError': 'Missed sessions could not be loaded.',
+    'teacher.attention.scheduleChecking': "Checking this week's schedule…",
+    'teacher.attention.unavailable': 'Data unavailable',
     'teacher.attention.allClear': 'All clear',
     'teacher.attention.allClearHint': 'Nothing needs you right now.'
   };
@@ -117,6 +128,118 @@ test('a recent student above the accuracy floor is not flagged', () => {
   assert.equal(state.total, 0);
 });
 
+test('only assigned work past its due date is overdue', () => {
+  const state = attention({
+    assignments: [
+      { homework_id: 'h1', student_id: 's1', status: 'assigned', due_at: new Date(NOW - DAY).toISOString() },
+      { homework_id: 'h2', student_id: 's1', status: 'assigned', due_at: new Date(NOW + DAY).toISOString() },
+      { homework_id: 'h3', student_id: 's1', status: 'submitted', due_at: new Date(NOW - DAY).toISOString() },
+      { homework_id: 'h4', student_id: 's1', status: 'cancelled', due_at: new Date(NOW - DAY).toISOString() },
+      { homework_id: 'h5', student_id: 's1', status: 'assigned', due_at: 'not-a-date' }
+    ]
+  });
+
+  assert.equal(state.overdueAssignments.length, 1);
+  assert.equal(state.overdueAssignments[0].homework_id, 'h1');
+  assert.equal(state.total, 1);
+});
+
+test('only named no-show sessions become follow-up items', () => {
+  const state = attention({
+    sessions: [
+      {
+        id: 'missed-1',
+        studentId: 's1',
+        student: 'Mina',
+        status: 'no_show',
+        dateLabel: '1 Dec',
+        time: '10:00',
+        lessonTitle: 'Speaking practice',
+        startsAt: new Date(NOW - DAY).toISOString()
+      },
+      { studentId: 's2', student: 'Marco', status: 'completed' },
+      { student: '', status: 'no_show' }
+    ]
+  });
+
+  assert.equal(state.missedSessions.length, 1);
+  assert.equal(state.missedSessions[0].student_name, 'Mina');
+  assert.equal(state.missedSessions[0].lesson, 'Speaking practice');
+  assert.equal(state.total, 1);
+});
+
+test('missed-session follow-up links to the schedule without changing attendance', () => {
+  const html = render(attention({
+    sessions: [{
+      studentId: 's1',
+      student: 'Mina',
+      status: 'no_show',
+      dateLabel: '1 Dec',
+      time: '10:00',
+      lessonTitle: 'Speaking practice',
+      startsAt: new Date(NOW - DAY).toISOString()
+    }]
+  }), translate, label);
+
+  assert.match(html, /href="#teacher-schedule-section"/);
+  assert.match(html, /Missed session/);
+  assert.match(html, /Mina · 1 Dec · 10:00 · Speaking practice/);
+  assert.match(html, /Review schedule/);
+  assert.doesNotMatch(html, /Reschedule/);
+});
+
+test('schedule loading and errors never show a false all-clear', () => {
+  const loading = render(attention({ scheduleState: 'loading' }), translate, label);
+  assert.match(loading, /Checking this week&#39;s schedule/);
+  assert.doesNotMatch(loading, /All clear/);
+
+  const unavailable = render(attention({ scheduleState: 'error' }), translate, label);
+  assert.match(unavailable, /Missed sessions could not be loaded/);
+  assert.match(unavailable, /role="alert"/);
+  assert.doesNotMatch(unavailable, /All clear/);
+});
+
+test('overdue homework opens the exact student assignment in its enrollment context', () => {
+  const html = render(attention({
+    assignments: [{
+      homework_id: 'h1',
+      student_id: 's1',
+      student_profile: { display_name: 'Mina' },
+      enrollment_id: 'e1',
+      course_id: 'general-en-b2',
+      lesson_id: 'en-b2-budget',
+      title: 'Review the budget',
+      status: 'assigned',
+      due_at: new Date(NOW - DAY).toISOString()
+    }]
+  }), translate, label);
+
+  assert.match(html, /href="homework\.html\?course=general-en-b2&amp;lesson=en-b2-budget&amp;homework=h1&amp;enrollment=e1&amp;student=s1"/);
+  assert.match(html, /Overdue homework/);
+  assert.match(html, /Mina · Review the budget · Due/);
+  assert.match(html, /Open assignment/);
+});
+
+test('overdue rows without course context link to the roster, and query errors never say all clear', () => {
+  const missingContext = render(attention({
+    assignments: [{
+      homework_id: 'h1',
+      student_id: 's1',
+      student_profile: { display_name: 'Mina' },
+      title: 'Review',
+      status: 'assigned',
+      due_at: new Date(NOW - DAY).toISOString()
+    }]
+  }), translate, label);
+  assert.match(missingContext, /href="#my-students-section"/);
+  assert.match(missingContext, /Open students/);
+
+  const unavailable = render(attention({ assignmentState: 'error' }), translate, label);
+  assert.match(unavailable, /Data unavailable/);
+  assert.match(unavailable, /role="alert"/);
+  assert.doesNotMatch(unavailable, /All clear/);
+});
+
 test('the all-clear state is positive and needs no data', () => {
   const html = render(attention(), translate, label);
   assert.match(html, /Needs you/);
@@ -185,6 +308,8 @@ test('the visual preview loads the real module and renders every state', () => {
   assert.match(html, /id="mixed-preview"/);
   assert.match(html, /id="clear-preview"/);
   assert.match(html, /id="mobile-preview"/);
+  assert.match(html, /homework_id: 'hw-overdue-1'/);
+  assert.match(html, /assignments: data\.assignments/);
   assert.match(html, /CosyTeacherAttention\.mount/);
   assert.doesNotMatch(html, /\bproto\./);
 });
@@ -198,4 +323,33 @@ test('teacher.html mounts the queue by default with an off switch', () => {
   assert.equal((html.match(/CosyTeacherAttention\.mount/g) || []).length, 1);
   assert.match(html, /progressRows: window\.myStudentsProgressData/);
   assert.match(html, /submissions: window\.allTeacherSubmissions/);
+  assert.match(html, /assignments: window\.overdueTeacherAssignments/);
+  assert.match(html, /assignmentState: teacherAssignmentMetricsState/);
+  assert.match(html, /sessions: window\.teacherScheduleRows/);
+  assert.match(html, /scheduleState: teacherScheduleMetricsState/);
+  assert.match(html, /window\.teacherScheduleRows = weekSessions/);
+  assert.match(html, /\.from\("homework_assignments"\)[\s\S]*?\.eq\("status", "assigned"\)[\s\S]*?\.lt\("due_at", new Date\(\)\.toISOString\(\)\)/);
+});
+
+test('attention queue messages exist in all shipped locales', () => {
+  const keys = [
+    'teacher.attention.overdueLabel',
+    'teacher.attention.openHomework',
+    'teacher.attention.dueDate',
+    'teacher.attention.moreOverdue',
+    'teacher.attention.assignmentError',
+    'teacher.attention.missedSession',
+    'teacher.attention.reviewSchedule',
+    'teacher.attention.moreMissedSessions',
+    'teacher.attention.scheduleError',
+    'teacher.attention.scheduleChecking',
+    'teacher.attention.unavailable'
+  ];
+  for (const locale of ['en', 'fr', 'it', 'el', 'ru']) {
+    const messages = JSON.parse(fs.readFileSync(
+      path.join(ROOT, 'shared', 'i18n', `${locale}.json`),
+      'utf8'
+    ));
+    for (const key of keys) assert.ok(messages[key], `${locale} is missing ${key}`);
+  }
 });

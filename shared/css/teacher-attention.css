@@ -70,6 +70,16 @@
   color: var(--cosy-color-ink-muted);
 }
 
+.teacher-attention__error {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #fca5a5;
+  border-radius: 10px;
+  background: #fef2f2;
+  color: #991b1b;
+  font-size: 0.84rem;
+}
+
 @media (max-width: 640px) {
   .teacher-attention__item {
     grid-template-columns: 34px minmax(0, 1fr);

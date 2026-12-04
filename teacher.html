@@ -10,7 +10,7 @@
   <title>Teacher Workspace · COSYlanguages</title>
   <link rel="stylesheet" href="shared/css/tokens.css?v=20261125-2">
   <link rel="stylesheet" href="shared/styles/style.css?v=20261125-2">
-  <link rel="stylesheet" href="shared/css/teacher-attention.css?v=20261202-1">
+  <link rel="stylesheet" href="shared/css/teacher-attention.css?v=20261204-1">
   <link rel="stylesheet" href="shared/css/teacher-next.css?v=20261202-1">
   <style>
     /* Teacher Page Specific Styles */
@@ -1400,13 +1400,15 @@
   <script src="shared/js/studio-games.js"></script>
   <script src="shared/js/ui-toast.js"></script>
   <script src="shared/js/i18n.js"></script>
-  <script src="shared/js/teacher-attention.js?v=20261202-2"></script>
+  <script src="shared/js/teacher-attention.js?v=20261204-2"></script>
   <script src="shared/js/teacher-next.js?v=20261202-1"></script>
+  <script src="shared/js/teacher-homework.js?v=20261202-1"></script>
   <script src="shared/js/lang-switcher.js"></script>
   <script src="shared/js/mode-switcher.js"></script>
   <script src="shared/js/authoring.js"></script>
   <link rel="stylesheet" href="https://cosylanguages.github.io/COSYlanguages/css/ecosystem-strip.css?v=20261202-3">
   <link rel="stylesheet" href="shared/css/editorial.css?v=20261125-3">
+  <link rel="stylesheet" href="shared/css/teacher-homework.css?v=20261202-1">
 </head>
 <body>
 <div data-ecosystem-strip data-self="platform" data-theme-toggle></div>
@@ -1458,6 +1460,8 @@
     const TEACHER_NEXT_ENABLED = urlParams.get('teacherNext') !== '0';
     const TEACHER_NEXT_FORCE = urlParams.get('teacherNext') === '1';
     let teacherNextRequestToken = 0;
+    let teacherNextScheduledSessions = null;
+    let teacherNextScheduleLoadedAt = 0;
 
     async function initTeacherApp() {
       if (window.CosyI18n && window.CosyI18n.ready) {
@@ -1616,6 +1620,56 @@
       if (el) el.style.width = Math.max(0, Math.min(100, Number(value) || 0)) + '%';
     }
 
+    let teacherScheduleMissedSessions = null;
+    let teacherQualityUnreviewedPercent = 0;
+    let teacherQualityAttentionPercent = 0;
+    let teacherProgressMetricsState = 'loading';
+    let teacherSubmissionMetricsState = 'loading';
+    let teacherAssignmentMetricsState = 'loading';
+    let teacherScheduleMetricsState = 'loading';
+    window.teacherScheduleRows = [];
+
+    function updateTeacherQualityStatus() {
+      const pill = document.getElementById('quality-status-pill');
+      if (!pill) return;
+      const state = window.CosyTeacherNext.summariseClassHealth({
+        progress: teacherProgressMetricsState,
+        submissions: teacherSubmissionMetricsState,
+        schedule: teacherScheduleMetricsState
+      }, {
+        unreviewedPercent: teacherQualityUnreviewedPercent,
+        attentionPercent: teacherQualityAttentionPercent,
+        missedSessions: teacherScheduleMissedSessions
+      });
+      const labels = {
+        checking: 'Checking…',
+        unavailable: 'Data unavailable',
+        needs_attention: 'Needs attention',
+        on_track: 'On track'
+      };
+      pill.textContent = labels[state];
+      pill.classList.toggle('teacher-status-pill--green', state === 'on_track');
+      pill.classList.toggle('teacher-status-pill--amber', state === 'needs_attention');
+    }
+
+    function updateTeacherScheduleHealth(sessions, requestState = 'loading') {
+      if (!Array.isArray(sessions)) {
+        teacherScheduleMetricsState = requestState;
+        teacherScheduleMissedSessions = null;
+        setTeacherText('quality-missed-value', '—');
+        setTeacherBar('quality-missed-bar', 0);
+        updateTeacherQualityStatus();
+        return;
+      }
+
+      teacherScheduleMetricsState = 'ready';
+      const attendance = window.CosyTeacherNext.summariseSessionAttendance(sessions);
+      teacherScheduleMissedSessions = attendance.missed;
+      setTeacherText('quality-missed-value', attendance.missed);
+      setTeacherBar('quality-missed-bar', attendance.missedPercent);
+      updateTeacherQualityStatus();
+    }
+
     async function fetchTeacherNextRoadmap(courseId) {
       if (!courseId) return null;
       const cache = window.teacherNextRoadmapCache || (window.teacherNextRoadmapCache = Object.create(null));
@@ -1641,20 +1695,46 @@
       return null;
     }
 
+    async function loadTeacherNextScheduledSessions() {
+      const now = Date.now();
+      if (teacherNextScheduledSessions && now - teacherNextScheduleLoadedAt < 30000) {
+        return teacherNextScheduledSessions;
+      }
+
+      const client = window.CosyAuth && window.CosyAuth.client;
+      if (!client || typeof client.rpc !== 'function') return null;
+
+      const { data, error } = await client.rpc('next_teaching_session');
+      if (error) throw error;
+
+      const rows = Array.isArray(data) ? data : [];
+      const sessions = rows
+        .map(row => window.CosyTeacherNext.normaliseScheduledSession(row))
+        .filter(Boolean);
+      teacherNextScheduledSessions = sessions;
+      teacherNextScheduleLoadedAt = now;
+      return sessions;
+    }
+
     async function refreshTeacherNext() {
       if (!TEACHER_NEXT_ENABLED || !window.CosyTeacherNext) return;
       const container = document.getElementById('teacher-next');
       if (!container) return;
 
-      const sessions = Array.isArray(window.teacherWeekSessions) ? window.teacherWeekSessions : [];
-      const hasRealSchedule = sessions.some(item => item && (item.studentId || item.student_id || item.courseId));
-      if (!hasRealSchedule && !TEACHER_NEXT_FORCE) {
-        container.hidden = true;
-        return;
-      }
-
       try {
         const token = ++teacherNextRequestToken;
+        let sessions = [];
+
+        if (TEACHER_NEXT_FORCE) {
+          sessions = Array.isArray(window.teacherWeekSessions) ? window.teacherWeekSessions : [];
+        } else {
+          sessions = await loadTeacherNextScheduledSessions();
+          if (!sessions || sessions.length === 0) {
+            container.hidden = true;
+            return;
+          }
+        }
+
         const progressRows = Array.isArray(window.myStudentsProgressData) ? window.myStudentsProgressData : [];
         const submissions = Array.isArray(window.allTeacherSubmissions) ? window.allTeacherSubmissions : [];
         const profilesMap = Object.assign({}, window.studentProfilesMap || {});
@@ -1694,6 +1774,30 @@
       }
     }
 
+    function refreshTeacherAttentionQueue() {
+      if (!TEACHER_ATTENTION_ENABLED || !window.CosyTeacherAttention) return;
+      const attentionContainer = document.getElementById('teacher-attention');
+      const progressReady = teacherProgressMetricsState === 'ready';
+      const submissionsReady = teacherSubmissionMetricsState === 'ready';
+
+      if (progressReady && submissionsReady && teacherAssignmentMetricsState !== 'loading') {
+        window.CosyTeacherAttention.mount({
+          container: attentionContainer,
+          progressRows: window.myStudentsProgressData,
+          submissions: window.allTeacherSubmissions,
+          assignments: window.overdueTeacherAssignments,
+          assignmentState: teacherAssignmentMetricsState,
+          sessions: window.teacherScheduleRows,
+          scheduleState: teacherScheduleMetricsState,
+          profilesMap: window.studentProfilesMap,
+          studentLabel: studentLabelFor,
+          now: Date.now()
+        });
+      } else if (attentionContainer) {
+        attentionContainer.hidden = true;
+      }
+    }
+
     function refreshTeacherDashboardMetrics() {
       const progressRows = Array.isArray(window.myStudentsProgressData) ? window.myStudentsProgressData : [];
       const submissions = Array.isArray(window.allTeacherSubmissions) ? window.allTeacherSubmissions : [];
@@ -1720,39 +1824,29 @@
       const unreviewed = submissions.filter(item => item.status !== 'reviewed').length;
       const unreviewedPct = submissions.length ? Math.round((unreviewed / submissions.length) * 100) : 0;
       const attentionPct = studentCount ? Math.round((attention / studentCount) * 100) : 0;
+      const progressReady = teacherProgressMetricsState === 'ready';
+      const submissionsReady = teacherSubmissionMetricsState === 'ready';
+      teacherQualityUnreviewedPercent = submissionsReady ? unreviewedPct : 0;
+      teacherQualityAttentionPercent = progressReady ? attentionPct : 0;
 
-      setTeacherText('kpi-students', studentCount);
-      setTeacherText('kpi-reviews', unreviewed);
-      setTeacherText('topbar-review-count', unreviewed);
-      setTeacherText('sidebar-review-count', unreviewed);
-      setTeacherText('quality-unreviewed-value', unreviewedPct + '%');
-      setTeacherText('quality-attention-value', attentionPct + '%');
-      setTeacherBar('quality-unreviewed-bar', unreviewedPct);
-      setTeacherBar('quality-attention-bar', attentionPct);
+      setTeacherText('kpi-students', progressReady ? studentCount : '—');
+      setTeacherText('quality-attention-value', progressReady ? attentionPct + '%' : '—');
+      setTeacherBar('quality-attention-bar', progressReady ? attentionPct : 0);
+      setTeacherText('kpi-reviews', submissionsReady ? unreviewed : '—');
+      setTeacherText('topbar-review-count', submissionsReady ? unreviewed : '—');
+      setTeacherText('sidebar-review-count', submissionsReady ? unreviewed : '—');
+      setTeacherText('quality-unreviewed-value', submissionsReady ? unreviewedPct + '%' : '—');
+      setTeacherBar('quality-unreviewed-bar', submissionsReady ? unreviewedPct : 0);
 
       const topbarCount = document.getElementById('topbar-review-count');
-      if (topbarCount) topbarCount.hidden = unreviewed === 0;
+      if (topbarCount) topbarCount.hidden = !submissionsReady || unreviewed === 0;
       const sidebarCount = document.getElementById('sidebar-review-count');
-      if (sidebarCount) sidebarCount.hidden = unreviewed === 0;
+      if (sidebarCount) sidebarCount.hidden = !submissionsReady || unreviewed === 0;
+      const submissionsBadge = document.getElementById('unreviewed-count-badge');
+      if (submissionsBadge && !submissionsReady) submissionsBadge.style.display = 'none';
+      updateTeacherQualityStatus();
 
-      const pill = document.getElementById('quality-status-pill');
-      if (pill) {
-        const needsAttention = unreviewedPct > 0 || attentionPct > 0;
-        pill.textContent = needsAttention ? 'Needs attention' : 'On track';
-        pill.classList.toggle('teacher-status-pill--green', !needsAttention);
-        pill.classList.toggle('teacher-status-pill--amber', needsAttention);
-      }
-
-      if (TEACHER_ATTENTION_ENABLED && window.CosyTeacherAttention) {
-        window.CosyTeacherAttention.mount({
-          container: document.getElementById('teacher-attention'),
-          progressRows: window.myStudentsProgressData,
-          submissions: window.allTeacherSubmissions,
-          profilesMap: window.studentProfilesMap,
-          studentLabel: studentLabelFor,
-          now: Date.now()
-        });
-      }
+      refreshTeacherAttentionQueue();
 
       refreshTeacherNext();
     }
@@ -2056,8 +2150,8 @@
                 <section class="teacher-card teacher-appreciation">
                   <div class="teacher-appreciation__metric">
                     <span class="teacher-appreciation__label">Sessions this week</span>
-                    <strong id="teacher-week-sessions">4</strong>
-                    <small>Upcoming live lessons</small>
+                    <strong id="teacher-week-sessions">—</strong>
+                    <small>Cancelled sessions excluded</small>
                   </div>
                   <div class="teacher-appreciation__divider"></div>
                   <div class="teacher-appreciation__metric">
@@ -2165,7 +2259,7 @@
                     <div class="teacher-kpi">
                       <span class="teacher-kpi__icon">👥</span>
                       <strong id="kpi-students">—</strong>
-                      <small>Active students</small>
+                      <small>Students with progress</small>
                     </div>
                     <div class="teacher-kpi">
                       <span class="teacher-kpi__icon">📝</span>
@@ -2174,7 +2268,7 @@
                     </div>
                     <div class="teacher-kpi">
                       <span class="teacher-kpi__icon">🎥</span>
-                      <strong id="kpi-sessions">4</strong>
+                      <strong id="kpi-sessions">—</strong>
                       <small>Sessions this week</small>
                     </div>
                     <div class="teacher-kpi">
@@ -2188,24 +2282,20 @@
                 <section class="teacher-card teacher-quality-card">
                   <div class="teacher-card__head">
                     <div><p class="teacher-card__eyebrow">Quality watch</p><h2>Class health</h2></div>
-                    <span id="quality-status-pill" class="teacher-status-pill teacher-status-pill--green">On track</span>
+                    <span id="quality-status-pill" class="teacher-status-pill">Checking…</span>
                   </div>
                   <div class="teacher-quality-list">
                     <div class="teacher-quality-row">
-                      <div class="teacher-quality-row__top"><span>Unreviewed work</span><strong id="quality-unreviewed-value">0%</strong></div>
+                      <div class="teacher-quality-row__top"><span>Unreviewed work</span><strong id="quality-unreviewed-value">—</strong></div>
                       <div class="teacher-quality-bar"><span id="quality-unreviewed-bar" style="width:0%"></span></div>
                     </div>
                     <div class="teacher-quality-row">
-                      <div class="teacher-quality-row__top"><span>Students needing attention</span><strong id="quality-attention-value">0%</strong></div>
+                      <div class="teacher-quality-row__top"><span>Students needing attention</span><strong id="quality-attention-value">—</strong></div>
                       <div class="teacher-quality-bar"><span id="quality-attention-bar" class="is-amber" style="width:0%"></span></div>
                     </div>
                     <div class="teacher-quality-row">
-                      <div class="teacher-quality-row__top"><span>Missed sessions</span><strong>0</strong></div>
-                      <div class="teacher-quality-bar"><span style="width:0%"></span></div>
-                    </div>
-                    <div class="teacher-quality-row">
-                      <div class="teacher-quality-row__top"><span>Open complaints</span><strong>0</strong></div>
-                      <div class="teacher-quality-bar"><span style="width:0%"></span></div>
+                      <div class="teacher-quality-row__top"><span>Missed sessions</span><strong id="quality-missed-value">—</strong></div>
+                      <div class="teacher-quality-bar"><span id="quality-missed-bar" style="width:0%"></span></div>
                     </div>
                   </div>
                   <p class="teacher-quality-note">Keep the review queue clear and reach out early when a student goes quiet.</p>
@@ -2359,35 +2449,13 @@
       renderTeacherSchedule();
     }
 
-    const TEACHER_REMOVED_SESSIONS_KEY = 'cosy_teacher_removed_sessions_v1';
+    let teacherScheduleRequestToken = 0;
 
-    function readTeacherRemovedSessions() {
-      try {
-        const raw = window.localStorage.getItem(TEACHER_REMOVED_SESSIONS_KEY);
-        const parsed = raw ? JSON.parse(raw) : null;
-        return {
-          sessionIds: parsed && Array.isArray(parsed.sessionIds) ? parsed.sessionIds : [],
-          students: parsed && Array.isArray(parsed.students) ? parsed.students : []
-        };
-      } catch (error) {
-        return { sessionIds: [], students: [] };
-      }
-    }
-
-    function writeTeacherRemovedSessions(value) {
-      try { window.localStorage.setItem(TEACHER_REMOVED_SESSIONS_KEY, JSON.stringify(value)); } catch (error) {}
-    }
-
-    function teacherSessionId(day, event) {
-      const month = String(day.getMonth() + 1).padStart(2, '0');
-      const date = String(day.getDate()).padStart(2, '0');
-      return day.getFullYear() + '-' + month + '-' + date + '|' + event.time + '|' + event.student;
-    }
-
-    function renderTeacherSchedule() {
+    async function renderTeacherSchedule() {
       const container = document.getElementById("schedule-grid-target");
       if (!container) return;
 
+      const requestToken = ++teacherScheduleRequestToken;
       const now = new Date();
       const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       start.setDate(start.getDate() + (window.currentScheduleOffsetDays || 0));
@@ -2396,35 +2464,69 @@
 
       const dayNames = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
       const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-      const eventsByDay = {
-        0: [{ time: "16:00", student: "Valerii", kind: "Individual lesson", tone: "green" }],
-        2: [
-          { time: "17:00", student: "Valerii", kind: "Individual lesson", tone: "amber" },
-          { time: "18:00", student: "Kirill", kind: "Individual lesson", tone: "amber" }
-        ],
-        5: [{ time: "11:00", student: "Kirill", kind: "Individual lesson", tone: "green" }]
-      };
+      const end = new Date(start);
+      end.setDate(end.getDate() + 7);
+      const range = document.getElementById('schedule-week-range');
+      if (range) {
+        const rangeEnd = new Date(end);
+        rangeEnd.setDate(rangeEnd.getDate() - 1);
+        range.textContent = start.getDate() + ' ' + monthNames[start.getMonth()] + ' – ' + rangeEnd.getDate() + ' ' + monthNames[rangeEnd.getMonth()];
+      }
 
-      const removed = readTeacherRemovedSessions();
-      let eventCount = 0;
-      let weekSessions = [];
+      container.innerHTML = '<p class="teacher-empty">Loading schedule…</p>';
+      window.teacherScheduleRows = [];
+      updateTeacherScheduleHealth(null);
+      refreshTeacherAttentionQueue();
+      const client = window.CosyAuth && window.CosyAuth.client;
+      if (!client || typeof client.rpc !== 'function') {
+        container.innerHTML = '<p class="teacher-empty" role="alert">Schedule is unavailable because the secure session is not ready.</p>';
+        setTeacherText('kpi-sessions', '—');
+        setTeacherText('teacher-week-sessions', '—');
+        window.teacherWeekSessions = [];
+        updateTeacherScheduleHealth(null, 'error');
+        refreshTeacherAttentionQueue();
+        return;
+      }
+
+      let weekSessions;
+      try {
+        const { data, error } = await client.rpc('list_my_teaching_sessions', {
+          p_from: start.toISOString(),
+          p_to: end.toISOString()
+        });
+        if (error) throw error;
+        if (requestToken !== teacherScheduleRequestToken) return;
+        if (!Array.isArray(data)) throw new Error('The schedule response was not a list.');
+        weekSessions = data.map(row => window.CosyTeacherNext.normaliseScheduleSession(row, start));
+        if (weekSessions.some(session => !session)) {
+          throw new Error('A scheduled session could not be placed in the displayed week.');
+        }
+      } catch (error) {
+        if (requestToken !== teacherScheduleRequestToken) return;
+        console.error('Unable to load teacher schedule:', error);
+        container.innerHTML = '<p class="teacher-empty" role="alert">Schedule could not be loaded. Please try again.</p>';
+        setTeacherText('kpi-sessions', '—');
+        setTeacherText('teacher-week-sessions', '—');
+        window.teacherWeekSessions = [];
+        updateTeacherScheduleHealth(null, 'error');
+        refreshTeacherAttentionQueue();
+        refreshTeacherNext();
+        return;
+      }
+
+      window.teacherScheduleRows = weekSessions;
+      updateTeacherScheduleHealth(weekSessions);
+      refreshTeacherAttentionQueue();
+      const eventsByDay = Array.from({ length: 7 }, () => []);
+      weekSessions.forEach(event => eventsByDay[event.dayIndex].push(event));
+      const eventCount = window.CosyTeacherNext.countWeekSessions(weekSessions);
       let timeline = '<div class="teacher-timeline">';
       for (let i = 0; i < 7; i++) {
         const day = new Date(start);
         day.setDate(start.getDate() + i);
         const isToday = day.toDateString() === now.toDateString();
         const dateLabel = day.getDate() + ' ' + monthNames[day.getMonth()];
-        const events = (eventsByDay[i] || []).map(event => {
-          const [startHour, startMinute] = String(event.time || '00:00').split(':').map(Number);
-          return {
-            ...event,
-            dateLabel,
-            id: teacherSessionId(day, event),
-            startsAt: new Date(day.getFullYear(), day.getMonth(), day.getDate(), startHour || 0, startMinute || 0, 0, 0).toISOString()
-          };
-        }).filter(event => !removed.sessionIds.includes(event.id) && !removed.students.includes(event.student));
-        eventCount += events.length;
-        weekSessions = weekSessions.concat(events);
+        const events = eventsByDay[i];
         timeline += '<div class="teacher-day' + (isToday ? ' is-today' : '') + '">';
         timeline += '<div class="teacher-day__head"><strong>' + dayNames[i] + (isToday ? ' · Today' : '') + '</strong><span>' + dateLabel + '</span></div>';
         timeline += '<div class="teacher-day__body">';
@@ -2435,12 +2537,20 @@
             timeline += '<button type="button" class="teacher-event teacher-event--' + event.tone + '"' +
               ' data-session-id="' + escapeHtml(event.id) + '"' +
               ' data-student="' + escapeHtml(event.student) + '"' +
+              ' data-student-id="' + escapeHtml(event.studentId) + '"' +
+              ' data-enrollment-id="' + escapeHtml(event.enrollmentId) + '"' +
               ' data-time="' + escapeHtml(event.time) + '"' +
               ' data-date="' + escapeHtml(event.dateLabel) + '"' +
               ' data-kind="' + escapeHtml(event.kind) + '"' +
-              ' title="Open classroom session with ' + escapeHtml(event.student) + '">' +
+              ' data-course="' + escapeHtml(event.course) + '"' +
+              ' data-course-id="' + escapeHtml(event.courseId) + '"' +
+              ' data-lesson-id="' + escapeHtml(event.lessonId) + '"' +
+              ' data-lesson-title="' + escapeHtml(event.lessonTitle) + '"' +
+              ' data-duration="' + escapeHtml(event.durationMinutes) + '"' +
+              ' data-status="' + escapeHtml(event.status) + '"' +
+              ' title="View scheduled session with ' + escapeHtml(event.student) + '">' +
               '<span class="teacher-event__time">' + event.time + '</span>' +
-              '<span class="teacher-event__body"><strong>' + escapeHtml(event.student) + '</strong><small>' + escapeHtml(event.kind) + ' · 50 min</small></span>' +
+              '<span class="teacher-event__body"><strong>' + escapeHtml(event.student) + '</strong><small>' + escapeHtml(event.kind) + ' · ' + escapeHtml(event.durationMinutes) + ' min · ' + escapeHtml(event.status.replace(/_/g, ' ')) + '</small></span>' +
               '<span class="teacher-event__arrow">→</span>' +
               '</button>';
           });
@@ -2455,24 +2565,25 @@
           button.getAttribute('data-student'),
           button.getAttribute('data-time'),
           button.getAttribute('data-date'),
-          button.getAttribute('data-kind')
+          button.getAttribute('data-kind'),
+          button.getAttribute('data-course'),
+          button.getAttribute('data-course-id'),
+          button.getAttribute('data-lesson-id'),
+          button.getAttribute('data-duration'),
+          button.getAttribute('data-status'),
+          button.getAttribute('data-student-id'),
+          button.getAttribute('data-enrollment-id'),
+          button.getAttribute('data-lesson-title')
         ));
       });
-      window.teacherWeekSessions = weekSessions;
+      window.teacherWeekSessions = weekSessions.filter(session => session.status === 'scheduled');
       refreshTeacherNext();
-
-      const range = document.getElementById('schedule-week-range');
-      if (range) {
-        const end = new Date(start);
-        end.setDate(start.getDate() + 6);
-        range.textContent = start.getDate() + ' ' + monthNames[start.getMonth()] + ' – ' + end.getDate() + ' ' + monthNames[end.getMonth()];
-      }
 
       setTeacherText('kpi-sessions', eventCount);
       setTeacherText('teacher-week-sessions', eventCount);
     }
 
-    function openClassroomSession(sessionId, studentName, timeLabel, dateLabel, kind) {
+    function openClassroomSession(sessionId, studentName, timeLabel, dateLabel, kind, course, courseId, lessonId, duration, status, studentId, enrollmentId, lessonTitle) {
       let modal = document.getElementById('teacher-event-modal');
       if (!modal) {
         modal = document.createElement('div');
@@ -2495,10 +2606,32 @@
       }
 
       const student = escapeHtml(studentName || 'Student');
-      const when = escapeHtml((dateLabel || 'Scheduled') + ' at ' + (timeLabel || '—') + ' (UTC+2)');
-      const lessonKind = escapeHtml(kind || 'Individual lesson');
+      const when = escapeHtml((dateLabel || 'Scheduled') + ' at ' + (timeLabel || '—'));
+      const lessonKind = escapeHtml(kind || 'Scheduled lesson');
+      const courseTitle = escapeHtml(course || 'Course not specified');
+      const lessonParams = new URLSearchParams();
+      if (courseId) lessonParams.set('course', courseId);
+      if (lessonId) lessonParams.set('lesson', lessonId);
+      if (Number.isFinite(Number(duration)) && Number(duration) > 0) {
+        lessonParams.set('durationMinutes', String(Number(duration)));
+      }
+      const lessonHref = lessonId ? 'classroom.html?' + lessonParams.toString() : '';
+      const homeworkParams = new URLSearchParams();
+      if (courseId) homeworkParams.set('course', courseId);
+      if (lessonId) homeworkParams.set('lesson', lessonId);
+      if (enrollmentId) homeworkParams.set('enrollment', enrollmentId);
+      if (studentId) homeworkParams.set('student', studentId);
+      const homeworkHref = studentId && courseId && lessonId
+        ? 'homework.html?' + homeworkParams.toString()
+        : '';
+      const translateTeacherAction = (key, fallback) => {
+        const translated = window.CosyI18n && typeof window.CosyI18n.t === 'function'
+          ? window.CosyI18n.t(key)
+          : '';
+        return escapeHtml(translated || fallback);
+      };
       modal.innerHTML = `
-        <div role="dialog" aria-modal="true" aria-label="Scheduled lesson" style="background: var(--card-bg, white); border-radius: 14px; width: 100%; max-width: 480px; padding: 24px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3); border: 1px solid #cbd5e1;">
+        <div role="dialog" aria-modal="true" aria-label="Scheduled lesson" data-teaching-session-id="${escapeHtml(sessionId || '')}" style="background: var(--card-bg, white); border-radius: 14px; width: 100%; max-width: 480px; padding: 24px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3); border: 1px solid #cbd5e1;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 2px solid #f1f5f9; padding-bottom: 10px;">
             <h3 style="margin: 0; font-size: 1.2rem; color: var(--cosy-color-ink, #0f172a);">📅 Scheduled Lesson</h3>
             <button onclick="closeTeacherEventModal()" style="border: none; background: var(--subtle-surface, #f1f5f9); border-radius: 8px; width: 32px; height: 32px; font-size: 1.1rem; cursor: pointer;">✖</button>
@@ -2506,88 +2639,28 @@
 
           <p style="font-size: 0.9rem; color: var(--cosy-color-ink-soft, #334155); margin-bottom: 16px; line-height: 1.7;">
             Student: <strong>${student}</strong><br>
+            Course: <strong>${courseTitle}</strong><br>
             Lesson: <strong>${lessonKind}</strong><br>
-            Time: <strong>${when}</strong>
+            Time: <strong>${when}</strong><br>
+            Duration: <strong>${escapeHtml(duration || '60')} min</strong><br>
+            Status: <strong>${escapeHtml(String(status || 'scheduled').replace(/_/g, ' '))}</strong>
           </p>
 
-          <div style="display: flex; flex-direction: column; gap: 8px;">
-            <a href="classroom.html?student=${encodeURIComponent(studentName || '')}" class="btn" style="background: #047857; color: white; padding: 10px; font-size: 0.9rem; font-weight: 700; border-radius: 8px; text-decoration: none; text-align: center;">Enter Live Classroom 🎥</a>
-            <button onclick="rescheduleTeacherSession(teacherDeleteContext.studentName)" class="btn btn-outline" style="padding: 8px; font-size: 0.85rem; font-weight: 600;">Reschedule Session 🔄</button>
-            <button onclick="openTeacherDeleteScope()" class="btn" style="background: #fff7ed; color: #9a3412; padding: 8px; font-size: 0.85rem; font-weight: 700; border: 1px solid #fdba74; border-radius: 8px; cursor: pointer;">Delete Session…</button>
-          </div>
-          <p style="margin: 12px 0 0; color: var(--cosy-color-ink-muted, #64748b); font-size: 0.72rem; line-height: 1.45;">Deleting a session never changes the student's lesson credits.</p>
-        </div>
-      `;
-      window.teacherDeleteContext = {
-        sessionId: sessionId || '',
-        studentName: studentName || 'Student',
-        timeLabel: timeLabel || '',
-        dateLabel: dateLabel || '',
-        kind: kind || 'Individual lesson'
-      };
-      modal.style.display = 'flex';
-    }
-
-    function openTeacherDeleteScope() {
-      const context = window.teacherDeleteContext;
-      const modal = document.getElementById('teacher-event-modal');
-      if (!context || !modal) return;
-      const sessions = (window.teacherWeekSessions || []).filter(item => item.student === context.studentName);
-      const count = sessions.length;
-      const countLabel = count + ' ' + (count === 1 ? 'session' : 'sessions') + ' this week';
-      const thisSession = escapeHtml((context.dateLabel || 'Scheduled') + ' · ' + (context.timeLabel || ''));
-      modal.innerHTML = `
-        <div role="dialog" aria-modal="true" aria-label="Delete from schedule" style="background: var(--card-bg, white); border-radius: 14px; width: 100%; max-width: 480px; padding: 24px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3); border: 1px solid #cbd5e1;">
-          <div class="teacher-delete-panel">
-            <button type="button" onclick="openClassroomSession(teacherDeleteContext.sessionId, teacherDeleteContext.studentName, teacherDeleteContext.timeLabel, teacherDeleteContext.dateLabel, teacherDeleteContext.kind)" class="btn btn-outline" style="justify-self: start; padding: 5px 9px; font-size: 0.74rem;">← Back to lesson</button>
-            <h3>Delete from your schedule</h3>
-            <p>Choose how much to remove. Past sessions, lesson materials and student notes are not affected.</p>
-            <div class="teacher-delete-options">
-              <label class="teacher-scope-option">
-                <input type="radio" name="teacher-delete-scope" value="one" checked onchange="updateTeacherDeleteAction()">
-                <span><strong>This session only</strong><small>${thisSession}</small></span>
-              </label>
-              <label class="teacher-scope-option">
-                <input type="radio" name="teacher-delete-scope" value="all" onchange="updateTeacherDeleteAction()">
-                <span><strong>All sessions with ${escapeHtml(context.studentName)}</strong><small>Remove every scheduled session with this student. ${countLabel}.</small></span>
-              </label>
-            </div>
-            <div class="teacher-delete-note">Student credits are preserved. The lesson record stays in the student's history.</div>
-            <div class="teacher-delete-actions">
-              <button type="button" class="btn btn-outline" onclick="closeTeacherEventModal()">Keep sessions</button>
-              <button type="button" class="btn" id="teacher-delete-confirm" onclick="confirmTeacherSessionDelete()" style="background: #b91c1c; color: #fff; border-color: #b91c1c;">Delete this session</button>
-            </div>
-          </div>
+          ${lessonHref ? `<div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <a href="${escapeHtml(lessonHref)}" class="btn" style="background: #047857; color: white; padding: 10px; font-size: 0.9rem; font-weight: 700; border-radius: 8px; text-decoration: none; text-align: center;">Open lesson in classroom</a>
+            ${homeworkHref ? `<a href="${escapeHtml(homeworkHref)}" class="teacher-next__btn teacher-next__btn--quiet">${translateTeacherAction('teacher.homework.openStudent', 'View student homework')}</a>` : ''}
+            ${homeworkHref ? `<button type="button" class="teacher-next__btn teacher-next__btn--ghost" data-teacher-homework-assign
+              data-student-id="${escapeHtml(studentId)}"
+              data-student-name="${student}"
+              data-enrollment-id="${escapeHtml(enrollmentId || '')}"
+              data-course-id="${escapeHtml(courseId)}"
+              data-course-title="${courseTitle}"
+              data-lesson-id="${escapeHtml(lessonId)}"
+              data-lesson-title="${escapeHtml(lessonTitle || lessonKind)}">${translateTeacherAction('teacher.homework.assign', 'Assign homework')}</button>` : ''}
+          </div>` : '<p class="teacher-empty">No lesson is linked to this scheduled session.</p>'}
         </div>
       `;
       modal.style.display = 'flex';
-    }
-
-    function updateTeacherDeleteAction() {
-      const action = document.getElementById('teacher-delete-confirm');
-      const selected = document.querySelector('input[name="teacher-delete-scope"]:checked');
-      if (!action || !selected) return;
-      action.textContent = selected.value === 'all' ? 'Delete all sessions' : 'Delete this session';
-    }
-
-    function confirmTeacherSessionDelete() {
-      const context = window.teacherDeleteContext;
-      const selected = document.querySelector('input[name="teacher-delete-scope"]:checked');
-      if (!context || !selected) return;
-      const removed = readTeacherRemovedSessions();
-      if (selected.value === 'all') {
-        if (!removed.students.includes(context.studentName)) removed.students.push(context.studentName);
-      } else if (context.sessionId && !removed.sessionIds.includes(context.sessionId)) {
-        removed.sessionIds.push(context.sessionId);
-      }
-      writeTeacherRemovedSessions(removed);
-      renderTeacherSchedule();
-      closeTeacherEventModal();
-      if (window.CosyUI && typeof window.CosyUI.toast === 'function') {
-        window.CosyUI.toast(selected.value === 'all'
-          ? 'All sessions with ' + context.studentName + ' removed. Credits preserved.'
-          : 'Session with ' + context.studentName + ' removed. Credit preserved.');
-      }
     }
 
     function closeTeacherEventModal() {
@@ -2595,22 +2668,14 @@
       if (modal) modal.style.display = 'none';
     }
 
-    function rescheduleTeacherSession(studentName) {
-      if (window.CosyUI) window.CosyUI.toast(`Reschedule request sent to ${studentName}`);
-      closeTeacherEventModal();
-    }
-
     window.closeTeacherEventModal = closeTeacherEventModal;
-    window.rescheduleTeacherSession = rescheduleTeacherSession;
-    window.openTeacherDeleteScope = openTeacherDeleteScope;
-    window.updateTeacherDeleteAction = updateTeacherDeleteAction;
-    window.confirmTeacherSessionDelete = confirmTeacherSessionDelete;
 
     window.renderTeacherSchedule = renderTeacherSchedule;
     window.changeScheduleWeek = changeScheduleWeek;
     window.openClassroomSession = openClassroomSession;
 
     window.myStudentsProgressData = [];
+    window.myStudentsRosterData = [];
     window.myStudentsSortOrder = 'desc'; // 'desc' | 'asc'
     window.teacherDailyData = { students: [], rows: [], today: '' };
 
@@ -2757,9 +2822,14 @@
       const container = document.getElementById("my-students-table-container");
       if (!container) return;
 
+      teacherProgressMetricsState = 'loading';
+      window.myStudentsRosterData = [];
+      refreshTeacherDashboardMetrics();
       const client = window.CosyAuth ? window.CosyAuth.client : null;
       if (!client) {
         container.innerHTML = `<p style="color: #ef4444; font-size: 0.85rem;">${(window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("teacher.errLoadingStudents", { error: "Offline" }) : "Could not load student progress: Offline"}</p>`;
+        teacherProgressMetricsState = 'error';
+        refreshTeacherDashboardMetrics();
         return;
       }
 
@@ -2808,9 +2878,12 @@
           }
         }
 
+        window.myStudentsRosterData = isFounder ? [] : Object.values(studentsMap);
+
         if (targetStudentIds.length === 0) {
           window.myStudentsProgressData = [];
           await loadTeacherDailyPractice([], {});
+          teacherProgressMetricsState = 'ready';
           renderMyStudentsProgressTable();
           return;
         }
@@ -2819,7 +2892,7 @@
 
         const { data: progressRows, error: pErr } = await client
           .from("lesson_progress")
-          .select("student_id, lesson_id, answered, correct, incorrect, last_activity")
+          .select("student_id, lesson_id, course_id, enrollment_id, answered, correct, incorrect, last_activity")
           .in("student_id", targetStudentIds);
 
         if (pErr) throw pErr;
@@ -2829,11 +2902,14 @@
           student_profile: studentsMap[row.student_id] || null
         }));
 
+        teacherProgressMetricsState = 'ready';
         renderMyStudentsProgressTable();
       } catch (err) {
         console.warn("loadMyStudentsProgress error:", err);
+        teacherProgressMetricsState = 'error';
         const errMsg = (window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t('teacher.errLoadingStudents') : 'Student progress could not be loaded. Refresh the page or try again.';
         container.innerHTML = `<div class="cosy-inline-error" role="alert"><div><strong>${escapeHtml(errMsg)}</strong><p>Refresh the page or try again in a moment.</p></div></div>`;
+        refreshTeacherDashboardMetrics();
       }
     }
 
@@ -2847,6 +2923,15 @@
       if (!container) return;
 
       let rows = [...(window.myStudentsProgressData || [])];
+      const progressStudentIds = new Set(rows.map(row => row.student_id).filter(Boolean));
+      const noProgressRows = (window.myStudentsRosterData || [])
+        .filter(profile => profile && profile.id && !progressStudentIds.has(profile.id))
+        .map(profile => ({
+          student_id: profile.id,
+          student_profile: profile,
+          no_progress: true
+        }));
+      rows = rows.concat(noProgressRows);
 
       if (rows.length === 0) {
         const noDataMsg = (window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("teacher.noStudents") : "No student progress recorded yet.";
@@ -2868,10 +2953,8 @@
       const thLesson = (window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("teacher.thLesson") : "Lesson";
       const thAnswered = (window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("teacher.thAnswered") : "Answered";
       const thCorrect = (window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("teacher.thCorrect") : "% Correct";
-      const thTogether = "Lessons Together 🤝";
-      const thNext = "Next Scheduled 📅";
       const thLastActivity = (window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("teacher.thLastActivity") : "Last Activity";
-      const thActions = "Safety";
+      const thActions = "Actions";
 
       let html = `
         <div class="admin-table-wrapper">
@@ -2880,8 +2963,6 @@
               <tr>
                 <th>${escapeHtml(thStudent)}</th>
                 <th>${escapeHtml(thLesson)}</th>
-                <th style="text-align: center;">${thTogether}</th>
-                <th style="text-align: center;">${thNext}</th>
                 <th style="text-align: right;">${escapeHtml(thAnswered)}</th>
                 <th style="text-align: right;">${escapeHtml(thCorrect)}</th>
                 <th style="cursor: pointer; user-select: none;" onclick="toggleMyStudentsSort()">
@@ -2896,28 +2977,54 @@
       rows.forEach(r => {
         const sProfile = r.student_profile;
         const studentLabel = studentLabelFor(sProfile, r.student_id);
-        const answered = r.answered || 0;
+        const noProgress = r.no_progress === true;
+        const answered = noProgress ? null : Number(r.answered || 0);
         const correct = r.correct || 0;
         const pct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
-        const dateStr = r.last_activity ? (window.CosyI18n && window.CosyI18n.formatDate ? window.CosyI18n.formatDate(r.last_activity) : new Date(r.last_activity).toLocaleString()) : 'N/A';
+        const dateStr = noProgress
+          ? '—'
+          : r.last_activity ? (window.CosyI18n && window.CosyI18n.formatDate ? window.CosyI18n.formatDate(r.last_activity) : new Date(r.last_activity).toLocaleString()) : 'N/A';
+        const noProgressLabel = window.CosyI18n && typeof window.CosyI18n.t === 'function'
+          ? window.CosyI18n.t('teacher.noLessonActivity')
+          : 'No lesson activity yet';
+        const studentHomeworkParams = new URLSearchParams();
+        if (r.course_id) studentHomeworkParams.set('course', r.course_id);
+        if (r.lesson_id) studentHomeworkParams.set('lesson', r.lesson_id);
+        if (r.enrollment_id) studentHomeworkParams.set('enrollment', r.enrollment_id);
+        if (r.student_id) studentHomeworkParams.set('student', r.student_id);
+        const studentHomeworkHref = r.course_id && r.lesson_id && r.enrollment_id && r.student_id
+          ? 'homework.html?' + studentHomeworkParams.toString()
+          : '';
+        const viewWorkLabel = window.CosyI18n && typeof window.CosyI18n.t === 'function'
+          ? window.CosyI18n.t('teacher.homework.openStudent')
+          : 'View student homework';
+        const assignHomeworkLabel = window.CosyI18n && typeof window.CosyI18n.t === 'function'
+          ? window.CosyI18n.t('teacher.homework.assign')
+          : 'Assign homework';
 
-        const lessonsTogether = Math.max(1, Math.floor((answered || 0) / 4) + 2);
-        const nextSessionText = "Wed, 18:00 (UTC+2)";
-
-        const badgeStyle = pct >= 70
+        const badgeStyle = noProgress
+          ? 'background: #f1f5f9; color: #64748b; padding: 2px 6px; border-radius: 4px;'
+          : pct >= 70
           ? 'background: #dcfce7; color: #166534; padding: 2px 6px; border-radius: 4px;'
           : 'background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px;';
 
         html += `
           <tr>
             <td style="font-weight: 600; color: var(--accent-ink, #0369a1);">${escapeHtml(studentLabel)}</td>
-            <td style="font-family: monospace; font-size: 0.85rem;">${escapeHtml(r.lesson_id)}</td>
-            <td style="text-align: center; font-weight: 700; color: #6d28d9;"><span style="background: #f3e8ff; padding: 3px 8px; border-radius: 12px;">${lessonsTogether} lessons</span></td>
-            <td style="text-align: center; font-size: 0.8rem; font-weight: 600; color: var(--accent-ink, #0369a1);"><span style="background: var(--accent-tint, #e0f2fe); padding: 3px 8px; border-radius: 12px;">${nextSessionText}</span></td>
-            <td style="text-align: right;">${answered}</td>
-            <td style="text-align: right; font-weight: 700;"><span style="${badgeStyle}">${answered > 0 ? pct + '%' : '-'}</span></td>
+            <td style="font-size: 0.85rem;${noProgress ? '' : ' font-family: monospace;'}">${escapeHtml(noProgress ? noProgressLabel : r.lesson_id || '—')}</td>
+            <td style="text-align: right;">${noProgress ? '—' : answered}</td>
+            <td style="text-align: right; font-weight: 700;"><span style="${badgeStyle}">${noProgress ? '—' : answered > 0 ? pct + '%' : '-'}</span></td>
             <td style="font-size: 0.85rem; color: var(--cosy-color-ink-muted, #64748b);">${escapeHtml(dateStr)}</td>
             <td style="display: flex; gap: 6px; flex-wrap: wrap;">
+              ${studentHomeworkHref ? `<a class="teacher-chip" href="${escapeHtml(studentHomeworkHref)}">${escapeHtml(viewWorkLabel)}</a>` : ''}
+              ${studentHomeworkHref ? `<button type="button" class="teacher-chip" data-teacher-homework-assign
+                data-student-id="${escapeHtml(r.student_id)}"
+                data-student-name="${escapeHtml(studentLabel)}"
+                data-enrollment-id="${escapeHtml(r.enrollment_id)}"
+                data-course-id="${escapeHtml(r.course_id)}"
+                data-course-title="${escapeHtml(r.course_id)}"
+                data-lesson-id="${escapeHtml(r.lesson_id)}"
+                data-lesson-title="${escapeHtml(r.lesson_id)}">${escapeHtml(assignHomeworkLabel)}</button>` : ''}
               <button type="button" class="teacher-chip" data-student-id="${escapeHtml(r.student_id)}" data-student-name="${escapeHtml(studentLabel)}" onclick="openTeacherStudentReport(this.dataset.studentId, this.dataset.studentName)">Report</button>
               <button type="button" class="teacher-chip" data-student-id="${escapeHtml(r.student_id)}" data-student-name="${escapeHtml(studentLabel)}" onclick="blockTeacherStudent(this.dataset.studentId, this.dataset.studentName)">Block</button>
             </td>
@@ -4355,45 +4462,71 @@
     }
 
     window.allTeacherSubmissions = [];
+    window.overdueTeacherAssignments = [];
     window.studentProfilesMap = {};
 
     async function fetchTeacherStudents() {
       const client = window.CosyAuth ? window.CosyAuth.client : null;
-      if (!client) return [];
+      if (!client) throw new Error('The secure session is not ready.');
 
       const authData = window.currentTeacherAuthData || (await window.CosyAuth.getAuthAndProfile());
       const isFounder = authData?.profile?.role === "founder";
       const userId = authData?.user?.id;
 
+      if (isFounder) {
+        const { data, error } = await client
+          .from("profiles")
+          .select("id, display_name, role, language_access, course_level, created_at")
+          .eq("role", "student")
+          .order("created_at", { ascending: false });
+
+        if (error) throw error;
+        return data || [];
+      }
+
+      const { data: links, error: linkErr } = await client
+        .from("teacher_students")
+        .select("student_id")
+        .eq("teacher_id", userId)
+        .eq("status", "active");
+
+      if (linkErr) throw linkErr;
+      if (!links || links.length === 0) return [];
+
+      const studentIds = links.map(l => l.student_id);
+      const { data: students, error: studErr } = await client
+        .from("profiles")
+        .select("id, display_name, role, language_access, course_level, created_at")
+        .in("id", studentIds);
+
+      if (studErr) throw studErr;
+      return students || [];
+    }
+
+    async function loadTeacherOverdueAssignments(client, studentIds) {
+      if (studentIds.length === 0) {
+        window.overdueTeacherAssignments = [];
+        teacherAssignmentMetricsState = 'ready';
+        return;
+      }
+
       try {
-        if (isFounder) {
-          const { data, error } = await client
-            .from("profiles")
-            .select("id, display_name, role, language_access, course_level, created_at")
-            .eq("role", "student")
-            .order("created_at", { ascending: false });
+        const { data, error } = await client
+          .from("homework_assignments")
+          .select("homework_id, student_id, enrollment_id, course_id, lesson_id, title, due_at, status")
+          .in("student_id", studentIds)
+          .eq("status", "assigned")
+          .lt("due_at", new Date().toISOString())
+          .order("due_at", { ascending: true });
 
-          return (!error && data) ? data : [];
-        } else {
-          const { data: links, error: linkErr } = await client
-            .from("teacher_students")
-            .select("student_id")
-            .eq("teacher_id", userId)
-            .eq("status", "active");
-
-          if (linkErr || !links || links.length === 0) return [];
-
-          const studentIds = links.map(l => l.student_id);
-          const { data: students, error: studErr } = await client
-            .from("profiles")
-            .select("id, display_name, role, language_access, course_level, created_at")
-            .in("id", studentIds);
-
-          return (!studErr && students) ? students : [];
-        }
-      } catch (err) {
-        console.warn("fetchTeacherStudents error:", err);
-        return [];
+        if (error) throw error;
+        if (!Array.isArray(data)) throw new Error('Overdue homework response was not a list.');
+        window.overdueTeacherAssignments = data;
+        teacherAssignmentMetricsState = 'ready';
+      } catch (error) {
+        console.warn("loadTeacherOverdueAssignments error:", error);
+        window.overdueTeacherAssignments = [];
+        teacherAssignmentMetricsState = 'error';
       }
     }
 
@@ -4401,9 +4534,15 @@
       const container = document.getElementById("student-submissions-container");
       if (!container) return;
 
+      teacherSubmissionMetricsState = 'loading';
+      teacherAssignmentMetricsState = 'loading';
+      window.overdueTeacherAssignments = [];
+      refreshTeacherDashboardMetrics();
       const client = window.CosyAuth ? window.CosyAuth.client : null;
       if (!client) {
         container.innerHTML = `<p style="color: #ef4444; font-size: 0.85rem;">${(window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("teacher.offlineCannotLoadSubmissions") : "Offline - cannot load submissions."}</p>`;
+        teacherSubmissionMetricsState = 'error';
+        refreshTeacherDashboardMetrics();
         return;
       }
 
@@ -4421,6 +4560,9 @@
 
         if (studentIds.length === 0) {
           window.allTeacherSubmissions = [];
+          window.overdueTeacherAssignments = [];
+          teacherAssignmentMetricsState = 'ready';
+          teacherSubmissionMetricsState = 'ready';
           updateSubmissionsUI();
           return;
         }
@@ -4431,7 +4573,11 @@
           .in("student_id", studentIds)
           .order("created_at", { ascending: false });
 
-        const { data: subs, error } = await query;
+        const [submissionResult] = await Promise.all([
+          query,
+          loadTeacherOverdueAssignments(client, studentIds)
+        ]);
+        const { data: subs, error } = submissionResult;
         if (error) throw error;
 
         // If there are students in submissions that weren't in studentProfilesMap, fetch their profiles
@@ -4450,12 +4596,15 @@
         }
 
         window.allTeacherSubmissions = (subs || []).filter(sub => sub.field_key !== 'homework:progress');
+        teacherSubmissionMetricsState = 'ready';
         updateSubmissionsUI();
 
       } catch (err) {
         console.warn("loadTeacherSubmissions error:", err);
+        teacherSubmissionMetricsState = 'error';
         const errMsg = (window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t('teacher.couldNotLoadSubmissions') : 'Submissions could not be loaded. Refresh the page or try again.';
         container.innerHTML = `<div class="cosy-inline-error" role="alert"><div><strong>${escapeHtml(errMsg)}</strong><p>Refresh the page or try again in a moment.</p></div></div>`;
+        refreshTeacherDashboardMetrics();
       }
     }
 

@@ -129,6 +129,44 @@
     }
   }
 
+  async function loadStudentWork(client, state) {
+    const { data: rows, error: submissionError } = await client
+      .from('lesson_submissions')
+      .select('*')
+      .eq('student_id', state.studentId)
+      .eq('lesson_id', state.lessonId);
+    if (submissionError) throw submissionError;
+    (rows || []).filter((row) => belongsToLearningContext(row, state))
+      .forEach((row) => applySubmission(state, row));
+    if (state.audio.path) {
+      state.audio.url = await signedAudioUrl(client, state.audio.path);
+    }
+
+    let assignmentQuery = client
+      .from('homework_assignments')
+      .select('*')
+      .eq('student_id', state.studentId)
+      .eq('lesson_id', state.lessonId)
+      .neq('status', 'cancelled');
+    if (state.homeworkId) assignmentQuery = assignmentQuery.eq('homework_id', state.homeworkId);
+    const { data: assignments, error: assignmentError } = await assignmentQuery
+      .order('created_at', { ascending: false });
+    if (assignmentError) throw assignmentError;
+    state.assignment = (assignments || []).find((row) =>
+      belongsToLearningContext(row, state) &&
+      (!state.homeworkId || String(row.homework_id) === state.homeworkId)
+    ) || null;
+    if (state.assignment && state.assignment.status === 'reviewed') state.status = 'reviewed';
+    if (state.assignment && state.assignment.status === 'done') state.status = 'done';
+    if (state.assignment && state.assignment.status === 'submitted') state.status = 'submitted';
+  }
+
+  function belongsToLearningContext(row, state) {
+    if (state.courseId && row.course_id && row.course_id !== state.courseId) return false;
+    if (state.enrollmentId && row.enrollment_id && row.enrollment_id !== state.enrollmentId) return false;
+    return true;
+  }
+
   async function signedAudioUrl(client, path) {
     if (!client || !path) return '';
     try {
@@ -177,35 +215,15 @@
     });
     global.__cosyHomeworkModel = state.model;
     global.__cosyHomeworkState = state;
-    if (client && authData.profile.role === 'student') {
+    if (client && (authData.profile.role === 'student' || state.previewStudentId)) {
       try {
-        const { data: rows } = await client
-          .from('lesson_submissions')
-          .select('*')
-          .eq('student_id', authData.user.id)
-          .eq('lesson_id', state.lessonId);
-        (rows || []).forEach((row) => applySubmission(state, row));
-        if (state.audio.path) {
-          state.audio.url = await signedAudioUrl(client, state.audio.path);
-        }
-      } catch (e) {}
-      try {
-        const { data: assignment } = await client
-          .from('homework_assignments')
-          .select('*')
-          .eq('student_id', authData.user.id)
-          .eq('lesson_id', state.lessonId)
-          .neq('status', 'cancelled')
-          .order('created_at', { ascending: false })
-          .limit(1)
-          .maybeSingle();
-        state.assignment = assignment || null;
-        if (state.assignment && state.assignment.status === 'reviewed') state.status = 'reviewed';
-        if (state.assignment && state.assignment.status === 'done') state.status = 'done';
-        if (state.assignment && state.assignment.status === 'submitted') state.status = 'submitted';
-      } catch (e) {}
+        await loadStudentWork(client, state);
+      } catch (error) {
+        console.warn('[Homework] student work could not be loaded', error);
+        state.error = state.previewStudentId ? t('homework.studentDataError') : t('homework.error');
+      }
     }
-    mergeDraft(state, loadDraft(state));
+    if (!state.preview) mergeDraft(state, loadDraft(state));
     if (!state.status) state.status = 'not_started';
   }
 
@@ -476,32 +494,42 @@
 
   async function loadLessonStatuses(authData, state) {
     const client = global.CosyAuth.client;
-    if (!client || authData.profile.role !== 'student') return;
+    const studentId = state.previewStudentId ||
+      (authData.profile.role === 'student' ? authData.user.id : '');
+    if (!client || !studentId) return;
     try {
-      const { data: rows } = await client
+      const { data: rows, error } = await client
         .from('lesson_submissions')
-        .select('lesson_id,field_key,status')
-        .eq('student_id', authData.user.id)
+        .select('lesson_id,field_key,status,course_id,enrollment_id')
+        .eq('student_id', studentId)
         .like('field_key', 'homework:%');
-      (rows || []).forEach((row) => {
+      if (error) throw error;
+      (rows || []).filter((row) => belongsToLearningContext(row, state)).forEach((row) => {
         if (row.field_key === 'homework:progress') state.lessonStatus[row.lesson_id] = 'submitted';
         else if (!state.lessonStatus[row.lesson_id]) state.lessonStatus[row.lesson_id] = 'draft';
       });
-    } catch (e) {}
+    } catch (error) {
+      console.warn('[Homework] student progress could not be loaded', error);
+      state.error = state.previewStudentId ? t('homework.studentDataError') : t('homework.error');
+    }
     try {
-      const { data: assignments } = await client
+      const { data: assignments, error } = await client
         .from('homework_assignments')
-        .select('lesson_id,status,due_at')
-        .eq('student_id', authData.user.id)
+        .select('lesson_id,status,due_at,course_id,enrollment_id')
+        .eq('student_id', studentId)
         .neq('status', 'cancelled');
-      (assignments || []).forEach((row) => {
+      if (error) throw error;
+      (assignments || []).filter((row) => belongsToLearningContext(row, state)).forEach((row) => {
         if (!row.lesson_id) return;
         if (row.status === 'reviewed' || row.status === 'done') state.lessonStatus[row.lesson_id] = row.status;
         else if (row.status === 'submitted') state.lessonStatus[row.lesson_id] = 'submitted';
         else if (row.due_at && new Date(row.due_at).getTime() < Date.now()) state.lessonStatus[row.lesson_id] = 'overdue';
         else if (!state.lessonStatus[row.lesson_id]) state.lessonStatus[row.lesson_id] = 'assigned';
       });
-    } catch (e) {}
+    } catch (error) {
+      console.warn('[Homework] student assignments could not be loaded', error);
+      state.error = state.previewStudentId ? t('homework.studentDataError') : t('homework.error');
+    }
   }
 
   async function init() {
@@ -511,12 +539,15 @@
     if (!authData) return;
     if (global.CosyI18n && global.CosyI18n.recompute) await global.CosyI18n.recompute(authData.profile);
     const params = new URLSearchParams(global.location.search);
+    const previewStudentId = authData.profile.role === 'student' ? '' : (params.get('student') || '');
     const state = {
       role: authData.profile.role,
       preview: authData.profile.role !== 'student',
-      studentId: authData.user.id,
+      studentId: previewStudentId || authData.user.id,
+      previewStudentId,
       courseId: params.get('course') || '',
       lessonParam: params.get('lesson') || '',
+      homeworkId: params.get('homework') || '',
       enrollmentId: params.get('enrollment') || '',
       answers: { speaking: '', writing: {}, listening: {}, grammar: {}, corrections: {}, vocabulary: {}, grammarProduction: '', vocabularyWriting: '' },
       checked: {},
