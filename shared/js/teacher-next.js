@@ -20,7 +20,7 @@
     pt: 'Portuguese'
   };
 
-  const LEVELS = ['a1', 'a1', 'a2', 'b1', 'b2', 'c1', 'c2'];
+  const LEVELS = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'];
 
   const MONTHS = {
     jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5,

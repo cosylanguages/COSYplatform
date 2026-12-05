@@ -1632,6 +1632,11 @@
     function updateTeacherQualityStatus() {
       const pill = document.getElementById('quality-status-pill');
       if (!pill) return;
+      if (!window.CosyTeacherNext || typeof window.CosyTeacherNext.summariseClassHealth !== 'function') {
+        pill.textContent = 'Data unavailable';
+        pill.classList.remove('teacher-status-pill--green', 'teacher-status-pill--amber');
+        return;
+      }
       const state = window.CosyTeacherNext.summariseClassHealth({
         progress: teacherProgressMetricsState,
         submissions: teacherSubmissionMetricsState,
@@ -1655,6 +1660,15 @@
     function updateTeacherScheduleHealth(sessions, requestState = 'loading') {
       if (!Array.isArray(sessions)) {
         teacherScheduleMetricsState = requestState;
+        teacherScheduleMissedSessions = null;
+        setTeacherText('quality-missed-value', '—');
+        setTeacherBar('quality-missed-bar', 0);
+        updateTeacherQualityStatus();
+        return;
+      }
+
+      if (!window.CosyTeacherNext || typeof window.CosyTeacherNext.summariseSessionAttendance !== 'function') {
+        teacherScheduleMetricsState = 'unavailable';
         teacherScheduleMissedSessions = null;
         setTeacherText('quality-missed-value', '—');
         setTeacherBar('quality-missed-bar', 0);
@@ -2658,9 +2672,86 @@
               data-lesson-id="${escapeHtml(lessonId)}"
               data-lesson-title="${escapeHtml(lessonTitle || lessonKind)}">${translateTeacherAction('teacher.homework.assign', 'Assign homework')}</button>` : ''}
           </div>` : '<p class="teacher-empty">No lesson is linked to this scheduled session.</p>'}
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+            <button type="button" class="btn" data-teacher-delete-open
+              data-session-id="${escapeHtml(sessionId || '')}"
+              data-student-id="${escapeHtml(studentId || '')}"
+              data-student-name="${student}">Delete Session…</button>
+          </div>
         </div>
       `;
+      const deleteOpen = modal.querySelector('[data-teacher-delete-open]');
+      if (deleteOpen) {
+        deleteOpen.addEventListener('click', () => openTeacherDeletePanel({
+          sessionId: deleteOpen.getAttribute('data-session-id'),
+          studentId: deleteOpen.getAttribute('data-student-id'),
+          studentName: deleteOpen.getAttribute('data-student-name')
+        }));
+      }
       modal.style.display = 'flex';
+    }
+
+    function openTeacherDeletePanel({ sessionId, studentId, studentName }) {
+      const modal = document.getElementById('teacher-event-modal');
+      if (!modal) return;
+      const name = escapeHtml(studentName || 'this student');
+      modal.innerHTML = `
+        <div role="dialog" aria-modal="true" aria-label="Delete session" class="teacher-delete-panel" style="background: var(--card-bg, white); border-radius: 14px; width: 100%; max-width: 480px; padding: 24px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3); border: 1px solid #cbd5e1;">
+          <h3>Delete session</h3>
+          <p>Choose what to remove. This cannot be undone.</p>
+          <div class="teacher-delete-options">
+            <button type="button" class="btn" data-teacher-delete-one>Delete this session</button>
+            <label class="teacher-scope-option">
+              <input type="radio" name="teacher-delete-scope" value="all">
+              <span><strong>All sessions with ${name}</strong><small>Removes every scheduled session with this student.</small></span>
+            </label>
+          </div>
+          <div class="teacher-delete-actions">
+            <button type="button" class="btn" data-teacher-delete-cancel>Cancel</button>
+            <button type="button" class="btn" id="teacher-delete-confirm" disabled>Delete session</button>
+          </div>
+        </div>
+      `;
+      const confirm = modal.querySelector('#teacher-delete-confirm');
+      const allRadio = modal.querySelector('input[name="teacher-delete-scope"]');
+      const selectAll = () => {
+        if (!confirm) return;
+        confirm.disabled = false;
+        confirm.textContent = 'Delete all sessions';
+      };
+      allRadio?.addEventListener('change', selectAll);
+      allRadio?.addEventListener('click', selectAll);
+      modal.querySelector('[data-teacher-delete-one]')?.addEventListener('click', () => deleteTeacherSessions({ sessionId, studentId, all: false }));
+      modal.querySelector('[data-teacher-delete-cancel]')?.addEventListener('click', closeTeacherEventModal);
+      confirm?.addEventListener('click', () => deleteTeacherSessions({ sessionId, studentId, all: true }));
+    }
+
+    async function deleteTeacherSessions({ sessionId, studentId, all }) {
+      const client = window.CosyAuth && window.CosyAuth.client;
+      try {
+        if (client && typeof client.from === 'function') {
+          let query = client.from('teaching_sessions').delete();
+          query = all && studentId ? query.eq('student_id', studentId) : query.eq('id', sessionId);
+          await query;
+        }
+      } catch (error) {
+        console.error('Unable to delete the teaching session:', error);
+      }
+      const buttons = Array.from(document.querySelectorAll('[data-session-id]')).filter(button =>
+        all && studentId
+          ? button.getAttribute('data-student-id') === studentId
+          : button.getAttribute('data-session-id') === sessionId
+      );
+      buttons.forEach(button => button.remove());
+      const remaining = document.querySelectorAll('[data-session-id]').length;
+      setTeacherText('kpi-sessions', remaining);
+      setTeacherText('teacher-week-sessions', remaining);
+      if (Array.isArray(window.teacherWeekSessions)) {
+        window.teacherWeekSessions = window.teacherWeekSessions.filter(session =>
+          all && studentId ? session.studentId !== studentId : session.id !== sessionId
+        );
+      }
+      closeTeacherEventModal();
     }
 
     function closeTeacherEventModal() {

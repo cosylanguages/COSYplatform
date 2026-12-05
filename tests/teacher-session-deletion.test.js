@@ -26,6 +26,27 @@ const profile = {
 function makeClient() {
   const empty = { data: [], error: null, count: 0 };
   return {
+    rpc(fn, params) {
+      if (fn === 'list_my_teaching_sessions') {
+        const start = new Date(params && params.p_from ? params.p_from : Date.now());
+        const at = (offset, hour) => {
+          const d = new Date(start);
+          d.setDate(d.getDate() + offset);
+          d.setHours(hour, 0, 0, 0);
+          return d.toISOString();
+        };
+        return Promise.resolve({
+          data: [
+            { teaching_session_id: 's1', student_id: 'st1', student_name: 'Valerii', starts_at: at(0, 10), duration_minutes: 60, status: 'scheduled', course_id: 'general-en-a1', course_title: 'General English A1', lesson_title: 'Lesson 1' },
+            { teaching_session_id: 's2', student_id: 'st1', student_name: 'Valerii', starts_at: at(1, 11), duration_minutes: 60, status: 'scheduled', course_id: 'general-en-a1', course_title: 'General English A1', lesson_title: 'Lesson 2' },
+            { teaching_session_id: 's3', student_id: 'st2', student_name: 'Kirill', starts_at: at(2, 18), duration_minutes: 60, status: 'scheduled', course_id: 'general-en-a1', course_title: 'General English A1', lesson_title: 'Lesson 3' },
+            { teaching_session_id: 's4', student_id: 'st3', student_name: 'Mina', starts_at: at(3, 12), duration_minutes: 60, status: 'scheduled', course_id: 'general-en-a1', course_title: 'General English A1', lesson_title: 'Lesson 4' }
+          ],
+          error: null
+        });
+      }
+      return Promise.resolve({ data: [], error: null });
+    },
     from(table) {
       const query = {
         select() { return query; },
@@ -41,7 +62,7 @@ function makeClient() {
         upsert: async () => ({ data: null, error: null }),
         insert: async () => ({ data: null, error: null }),
         update: async () => ({ data: null, error: null }),
-        delete: async () => ({ data: null, error: null }),
+        delete() { return query; },
         then(resolve) { return Promise.resolve(empty).then(resolve); }
       };
       return query;
@@ -57,6 +78,7 @@ async function openDashboard() {
     url: 'https://cosylanguages.github.io/COSYplatform/teacher.html?view=dashboard',
     runScripts: 'dangerously',
     beforeParse(window) {
+      window.eval(fs.readFileSync(path.join(root, 'shared/js/teacher-next.js'), 'utf8'));
       window.CosyAuth = {
         client: makeClient(),
         FULL_MANIFEST: [],
