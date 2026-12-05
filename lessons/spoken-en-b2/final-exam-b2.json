@@ -1,0 +1,341 @@
+{
+  "id": "final-exam-b2",
+  "title": "Final exam",
+  "level": "A2",
+  "language": "en",
+  "unit": "B2 Spoken English. Presentation, Society & Exam",
+  "canDo": "I can practise a B2 final spoken exam.",
+  "defaultDuration": 60,
+  "defaultMode": "all",
+  "objectives": [
+    "structure a long turn",
+    "argue, evaluate and compare",
+    "conclude and handle questions"
+  ],
+  "materials": "Prompt cards, a shared notes sheet and a voice recorder.",
+  "assessment": "The learner completes the task and answers three follow-up questions. Evidence: recorded task and teacher observation.",
+  "homework": "Record a two-minute response using the lesson language.",
+  "recycling": {
+    "prior": "Recycles the previous lesson.",
+    "next": "Moves to the next lesson."
+  },
+  "differentiation": {
+    "individual": "The teacher plays the other role and adds one unexpected detail.",
+    "group": "Small groups repeat the task with different roles and compare outcomes.",
+    "children": "Use picture cards and a shorter version of the task.",
+    "teens": "Use a realistic situation from school, travel or free time.",
+    "adults": "Use a realistic situation from work, travel or family life.",
+    "seniors": "Use large-print prompts and a slower pace."
+  },
+  "links": {
+    "vocabulary": [
+      "exam",
+      "argue",
+      "evaluate",
+      "compare",
+      "example",
+      "structure",
+      "fluency",
+      "accuracy",
+      "conclude",
+      "check"
+    ],
+    "grammar": [
+      {
+        "topic_id": "master-review-and-examination",
+        "manual_url": "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/b2/topics/master-review-and-examination.html"
+      }
+    ],
+    "phonetics": "Stress the key words and keep a natural, clear intonation."
+  },
+  "slides": [
+    {
+      "id": "final-exam-b2-slide-1",
+      "title": "1. Communication Goal & Warm-Up",
+      "stage": "warm-up",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Communication goal: I can practise a B2 final spoken exam."
+        },
+        {
+          "type": "blockquote",
+          "content": "Lesson overview:\n- Level: A2 Spoken English\n- Unit: B2 Spoken English. Presentation, Society & Exam\n- Time: 60 minutes"
+        },
+        {
+          "type": "instruction",
+          "content": "Warm-up: What topic would you choose for a B2 exam?"
+        },
+        {
+          "type": "input",
+          "placeholder": "My answer: ..."
+        }
+      ]
+    },
+    {
+      "id": "final-exam-b2-slide-2",
+      "title": "2. Retrieval: Five Quick Questions",
+      "stage": "recycling",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Answer the five questions out loud in full sentences."
+        },
+        {
+          "type": "blockquote",
+          "content": "1. How do you structure a long answer?\n2. How do you give examples?\n3. How do you present a counter-argument?\n4. How do you conclude?\n5. What makes a B2 answer strong?"
+        },
+        {
+          "type": "instruction",
+          "content": "Keep going for two minutes. The teacher will only prompt if you stop."
+        }
+      ]
+    },
+    {
+      "id": "final-exam-b2-slide-3",
+      "title": "3. Core Chunks",
+      "stage": "input",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Use these chunks to keep the conversation moving."
+        },
+        {
+          "type": "blockquote",
+          "content": "I'd like to discuss ...\nThe main argument is ...\nFor example, ...\nOn the other hand, ...\nTo conclude, ...\nCould you clarify ...?"
+        },
+        {
+          "type": "instruction",
+          "content": "Question-first practice: answer each question with one chunk."
+        },
+        {
+          "type": "blockquote",
+          "content": "1. What is your main argument?\n2. Can you give an example?\n3. What is the counter-argument?\n4. How do you evaluate it?\n5. Can you conclude?"
+        },
+        {
+          "type": "test",
+          "content": "Which phrase introduces a counter-argument?",
+          "options": [
+            "For example...",
+            "On the other hand...",
+            "To conclude..."
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "One sentence: ..."
+        }
+      ]
+    },
+    {
+      "id": "final-exam-b2-slide-4",
+      "title": "4. Pronunciation: Stress the Key Word",
+      "stage": "pronunciation",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Listen and repeat. Stress the key word and keep the sentence musical."
+        },
+        {
+          "type": "blockquote",
+          "content": "I'd like to disCUSS...\nThe MAIN argument is...\nON the other hand...\nTo conCLUDE..."
+        },
+        {
+          "type": "instruction",
+          "content": "Say each line with a different emotion: neutral, surprised, polite."
+        },
+        {
+          "type": "test",
+          "content": "Which word is strongest in 'The main argument is cost'?",
+          "options": [
+            "main",
+            "argument",
+            "cost"
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "Record yourself saying the four lines."
+        }
+      ]
+    },
+    {
+      "id": "final-exam-b2-slide-5",
+      "title": "5. Grammar Frame",
+      "stage": "grammar",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Grammar frame: notice the form, then use it in the conversation."
+        },
+        {
+          "type": "grammar-focus",
+          "grammarId": "en-b2-master-review-and-examination",
+          "content": "I'd like to discuss remote work.\nThe main argument is flexibility.\nFor example, employees save time.\nOn the other hand, teamwork can suffer.\nTo conclude, a hybrid model works best."
+        },
+        {
+          "type": "test",
+          "content": "Choose the best exam answer.",
+          "options": [
+            "Yes.",
+            "The main argument is flexibility, but teamwork can suffer. To conclude, hybrid work works best.",
+            "I don't know."
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "Write one sentence: ..."
+        }
+      ]
+    },
+    {
+      "id": "final-exam-b2-slide-6",
+      "title": "6. Model Dialogue",
+      "stage": "reading-listening",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Listen to or read the model dialogue. Notice the target chunks and grammar."
+        },
+        {
+          "type": "blockquote",
+          "content": "Examiner: Discuss the advantages and disadvantages of remote work.\nCandidate: The main argument is flexibility. For example, employees save commuting time.\nExaminer: And the disadvantages?\nCandidate: On the other hand, teamwork can suffer. To conclude, a hybrid model works best."
+        },
+        {
+          "type": "instruction",
+          "content": "Answer the comprehension questions."
+        },
+        {
+          "type": "test",
+          "content": "What is the main advantage?",
+          "options": [
+            "Flexibility",
+            "Higher salary",
+            "Longer hours"
+          ]
+        },
+        {
+          "type": "test",
+          "content": "What is the conclusion?",
+          "options": [
+            "Hybrid work works best",
+            "Remote work is perfect",
+            "Office work is best"
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "One detail from the dialogue: ..."
+        }
+      ]
+    },
+    {
+      "id": "final-exam-b2-slide-7",
+      "title": "7. Conversation Task",
+      "stage": "freer-practice",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Conversation task: use the language in a realistic exchange."
+        },
+        {
+          "type": "blockquote",
+          "content": "Complete a full mock exam.\nPresent a balanced argument.\nGive two examples.\nConclude clearly."
+        },
+        {
+          "type": "instruction",
+          "content": "The teacher will not interrupt. Corrections go in the shared notes."
+        },
+        {
+          "type": "input",
+          "placeholder": "The main argument is ... . On the other hand, ... ."
+        }
+      ]
+    },
+    {
+      "id": "final-exam-b2-slide-8",
+      "title": "8. Frequent Errors & Upgrade",
+      "stage": "adaptation",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Frequent errors: fix the sentence, then say it correctly."
+        },
+        {
+          "type": "blockquote",
+          "content": "The main argument are...\nOn other hand...\nTo conclude, ...\nCould you clarify?"
+        },
+        {
+          "type": "input",
+          "placeholder": "Correct one sentence and explain why."
+        },
+        {
+          "type": "instruction",
+          "content": "Upgrade: Add one detail and one follow-up question."
+        }
+      ]
+    },
+    {
+      "id": "final-exam-b2-slide-9",
+      "title": "9. Adapt the Task",
+      "stage": "adaptation",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Choose one version and repeat the conversation."
+        },
+        {
+          "type": "blockquote",
+          "content": "Easier: use fewer details.\nHarder: add a problem and a solution.\nGroup: repeat with different roles."
+        },
+        {
+          "type": "input",
+          "placeholder": "One extra detail I will add: ..."
+        }
+      ]
+    },
+    {
+      "id": "final-exam-b2-slide-10",
+      "title": "10. Review & Recording Homework",
+      "stage": "cool-down",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Review: which phrase was most useful?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Homework: Record a two-minute response using the lesson language."
+        },
+        {
+          "type": "input",
+          "placeholder": "One sentence I want to say more naturally next time: ..."
+        },
+        {
+          "type": "instruction",
+          "content": "Close: Close: say one phrase for concluding an exam answer."
+        }
+      ]
+    }
+  ]
+}
