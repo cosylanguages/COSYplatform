@@ -985,9 +985,9 @@
       "kind": "core",
       "core": true,
       "summary": {
-        "courses": 80,
+        "courses": 74,
         "activeCourses": 27,
-        "hiddenCourses": 53,
+        "hiddenCourses": 47,
         "completeCourses": 27,
         "partialCourses": 0,
         "announcedCourses": 0,
@@ -995,7 +995,7 @@
         "emptyCourses": 0,
         "availableLessons": 2307,
         "plannedLessons": 0,
-        "hiddenLessons": 127,
+        "hiddenLessons": 48,
         "speaking": {
           "count": 25,
           "min": 50,
@@ -1127,7 +1127,7 @@
           },
           "en": {
             "activeCourses": 7,
-            "hiddenCourses": 7,
+            "hiddenCourses": 1,
             "availableLessons": 853,
             "plannedLessons": 0,
             "availableLevels": [
@@ -1149,10 +1149,7 @@
             "partialLevels": [],
             "announcedLevels": [],
             "hiddenLevels": [
-              "a1",
-              "a2",
-              "b1",
-              "b2"
+              "a1"
             ],
             "hiddenOnlyLevels": [],
             "duplicateLevels": [
@@ -2083,44 +2080,6 @@
           }
         },
         {
-          "courseId": "vocabulary-en-a1",
-          "title": "Vocabulary Practice A1 - Elementary",
-          "language": "en",
-          "level": "a1",
-          "track": "General",
-          "family": "general",
-          "status": "hidden",
-          "state": "hidden",
-          "lessons": {
-            "available": 0,
-            "planned": 4,
-            "total": 4
-          },
-          "roadmap": "roadmaps/vocabulary-en-a1.json",
-          "curriculum": {
-            "file": "curriculums/en/general/A1.json",
-            "lessons": 180,
-            "speaking": {
-              "count": 52,
-              "min": 60,
-              "median": 60,
-              "max": 60
-            },
-            "durations": [
-              45,
-              50
-            ],
-            "practiceTypes": [
-              "grammar",
-              "listening",
-              "reading",
-              "speaking",
-              "vocabulary",
-              "writing"
-            ]
-          }
-        },
-        {
           "courseId": "general-en-a2",
           "title": "General English A2",
           "language": "en",
@@ -2199,84 +2158,6 @@
           }
         },
         {
-          "courseId": "phrasal-verbs-en-a2",
-          "title": "Phrasal Verbs A2 - Pre-Intermediate",
-          "language": "en",
-          "level": "a2",
-          "track": "General",
-          "family": "general",
-          "status": "hidden",
-          "state": "hidden",
-          "lessons": {
-            "available": 0,
-            "planned": 5,
-            "total": 5
-          },
-          "roadmap": "roadmaps/phrasal-verbs-en-a2.json",
-          "curriculum": {
-            "file": "curriculums/en/general/A2.json",
-            "lessons": 141,
-            "speaking": {
-              "count": 141,
-              "min": 45,
-              "median": 55,
-              "max": 70
-            },
-            "durations": [
-              50,
-              60,
-              90
-            ],
-            "practiceTypes": [
-              "grammar",
-              "listening",
-              "reading",
-              "speaking",
-              "vocabulary",
-              "writing"
-            ]
-          }
-        },
-        {
-          "courseId": "vocabulary-en-a2",
-          "title": "Vocabulary Practice A2 - Pre-Intermediate",
-          "language": "en",
-          "level": "a2",
-          "track": "General",
-          "family": "general",
-          "status": "hidden",
-          "state": "hidden",
-          "lessons": {
-            "available": 0,
-            "planned": 32,
-            "total": 32
-          },
-          "roadmap": "roadmaps/vocabulary-en-a2.json",
-          "curriculum": {
-            "file": "curriculums/en/general/A2.json",
-            "lessons": 141,
-            "speaking": {
-              "count": 141,
-              "min": 45,
-              "median": 55,
-              "max": 70
-            },
-            "durations": [
-              50,
-              60,
-              90
-            ],
-            "practiceTypes": [
-              "grammar",
-              "listening",
-              "reading",
-              "speaking",
-              "vocabulary",
-              "writing"
-            ]
-          }
-        },
-        {
           "courseId": "general-en-b1",
           "title": "General English B1",
           "language": "en",
@@ -2316,84 +2197,6 @@
           }
         },
         {
-          "courseId": "phrasal-verbs-en-b1",
-          "title": "Phrasal Verbs B1 - Intermediate",
-          "language": "en",
-          "level": "b1",
-          "track": "General",
-          "family": "general",
-          "status": "hidden",
-          "state": "hidden",
-          "lessons": {
-            "available": 0,
-            "planned": 15,
-            "total": 15
-          },
-          "roadmap": "roadmaps/phrasal-verbs-en-b1.json",
-          "curriculum": {
-            "file": "curriculums/en/general/B1.json",
-            "lessons": 120,
-            "speaking": {
-              "count": 120,
-              "min": 45,
-              "median": 60,
-              "max": 70
-            },
-            "durations": [
-              55,
-              60,
-              90
-            ],
-            "practiceTypes": [
-              "grammar",
-              "listening",
-              "reading",
-              "speaking",
-              "vocabulary",
-              "writing"
-            ]
-          }
-        },
-        {
-          "courseId": "vocabulary-en-b1",
-          "title": "Vocabulary Practice B1 - Intermediate",
-          "language": "en",
-          "level": "b1",
-          "track": "General",
-          "family": "general",
-          "status": "hidden",
-          "state": "hidden",
-          "lessons": {
-            "available": 0,
-            "planned": 2,
-            "total": 2
-          },
-          "roadmap": "roadmaps/vocabulary-en-b1.json",
-          "curriculum": {
-            "file": "curriculums/en/general/B1.json",
-            "lessons": 120,
-            "speaking": {
-              "count": 120,
-              "min": 45,
-              "median": 60,
-              "max": 70
-            },
-            "durations": [
-              55,
-              60,
-              90
-            ],
-            "practiceTypes": [
-              "grammar",
-              "listening",
-              "reading",
-              "speaking",
-              "vocabulary",
-              "writing"
-            ]
-          }
-        },
-        {
           "courseId": "general-en-b2",
           "title": "General English B2",
           "language": "en",
@@ -2408,44 +2211,6 @@
             "total": 160
           },
           "roadmap": "roadmaps/general-en-b2.json",
-          "curriculum": {
-            "file": "curriculums/en/general/B2.json",
-            "lessons": 160,
-            "speaking": {
-              "count": 160,
-              "min": 45,
-              "median": 60,
-              "max": 75
-            },
-            "durations": [
-              60,
-              90
-            ],
-            "practiceTypes": [
-              "grammar",
-              "listening",
-              "reading",
-              "speaking",
-              "vocabulary",
-              "writing"
-            ]
-          }
-        },
-        {
-          "courseId": "phrasal-verbs-en-b2",
-          "title": "Phrasal Verbs B2 - Upper-Intermediate",
-          "language": "en",
-          "level": "b2",
-          "track": "General",
-          "family": "general",
-          "status": "hidden",
-          "state": "hidden",
-          "lessons": {
-            "available": 0,
-            "planned": 21,
-            "total": 21
-          },
-          "roadmap": "roadmaps/phrasal-verbs-en-b2.json",
           "curriculum": {
             "file": "curriculums/en/general/B2.json",
             "lessons": 160,
@@ -3994,6 +3759,105 @@
             "total": 25
           },
           "roadmap": "roadmaps/grammar-en-c1.json",
+          "curriculum": null
+        }
+      ]
+    },
+    "phrasal-verbs": {
+      "key": "phrasal-verbs",
+      "label": "Phrasal-verbs",
+      "kind": "practice",
+      "core": false,
+      "summary": {
+        "courses": 3,
+        "activeCourses": 0,
+        "hiddenCourses": 3,
+        "completeCourses": 0,
+        "partialCourses": 0,
+        "announcedCourses": 0,
+        "noRoadmapCourses": 0,
+        "emptyCourses": 0,
+        "availableLessons": 0,
+        "plannedLessons": 0,
+        "hiddenLessons": 41,
+        "speaking": null,
+        "languages": {
+          "en": {
+            "activeCourses": 0,
+            "hiddenCourses": 3,
+            "availableLessons": 0,
+            "plannedLessons": 0,
+            "availableLevels": [],
+            "completeLevels": [],
+            "partialLevels": [],
+            "announcedLevels": [],
+            "hiddenLevels": [
+              "a2",
+              "b1",
+              "b2"
+            ],
+            "hiddenOnlyLevels": [
+              "a2",
+              "b1",
+              "b2"
+            ],
+            "duplicateLevels": [],
+            "entryBand": null,
+            "exitBand": null,
+            "completeBand": null
+          }
+        }
+      },
+      "courses": [
+        {
+          "courseId": "phrasal-verbs-en-a2",
+          "title": "Phrasal Verbs A2 - Pre-Intermediate",
+          "language": "en",
+          "level": "a2",
+          "track": "General",
+          "family": "phrasal-verbs",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 5,
+            "total": 5
+          },
+          "roadmap": "roadmaps/phrasal-verbs-en-a2.json",
+          "curriculum": null
+        },
+        {
+          "courseId": "phrasal-verbs-en-b1",
+          "title": "Phrasal Verbs B1 - Intermediate",
+          "language": "en",
+          "level": "b1",
+          "track": "General",
+          "family": "phrasal-verbs",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 15,
+            "total": 15
+          },
+          "roadmap": "roadmaps/phrasal-verbs-en-b1.json",
+          "curriculum": null
+        },
+        {
+          "courseId": "phrasal-verbs-en-b2",
+          "title": "Phrasal Verbs B2 - Upper-Intermediate",
+          "language": "en",
+          "level": "b2",
+          "track": "General",
+          "family": "phrasal-verbs",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 21,
+            "total": 21
+          },
+          "roadmap": "roadmaps/phrasal-verbs-en-b2.json",
           "curriculum": null
         }
       ]
@@ -6316,6 +6180,105 @@
             "durations": [],
             "practiceTypes": []
           }
+        }
+      ]
+    },
+    "vocabulary": {
+      "key": "vocabulary",
+      "label": "Vocabulary",
+      "kind": "practice",
+      "core": false,
+      "summary": {
+        "courses": 3,
+        "activeCourses": 0,
+        "hiddenCourses": 3,
+        "completeCourses": 0,
+        "partialCourses": 0,
+        "announcedCourses": 0,
+        "noRoadmapCourses": 0,
+        "emptyCourses": 0,
+        "availableLessons": 0,
+        "plannedLessons": 0,
+        "hiddenLessons": 38,
+        "speaking": null,
+        "languages": {
+          "en": {
+            "activeCourses": 0,
+            "hiddenCourses": 3,
+            "availableLessons": 0,
+            "plannedLessons": 0,
+            "availableLevels": [],
+            "completeLevels": [],
+            "partialLevels": [],
+            "announcedLevels": [],
+            "hiddenLevels": [
+              "a1",
+              "a2",
+              "b1"
+            ],
+            "hiddenOnlyLevels": [
+              "a1",
+              "a2",
+              "b1"
+            ],
+            "duplicateLevels": [],
+            "entryBand": null,
+            "exitBand": null,
+            "completeBand": null
+          }
+        }
+      },
+      "courses": [
+        {
+          "courseId": "vocabulary-en-a1",
+          "title": "Vocabulary Practice A1 - Elementary",
+          "language": "en",
+          "level": "a1",
+          "track": "General",
+          "family": "vocabulary",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 4,
+            "total": 4
+          },
+          "roadmap": "roadmaps/vocabulary-en-a1.json",
+          "curriculum": null
+        },
+        {
+          "courseId": "vocabulary-en-a2",
+          "title": "Vocabulary Practice A2 - Pre-Intermediate",
+          "language": "en",
+          "level": "a2",
+          "track": "General",
+          "family": "vocabulary",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 32,
+            "total": 32
+          },
+          "roadmap": "roadmaps/vocabulary-en-a2.json",
+          "curriculum": null
+        },
+        {
+          "courseId": "vocabulary-en-b1",
+          "title": "Vocabulary Practice B1 - Intermediate",
+          "language": "en",
+          "level": "b1",
+          "track": "General",
+          "family": "vocabulary",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 2,
+            "total": 2
+          },
+          "roadmap": "roadmaps/vocabulary-en-b1.json",
+          "curriculum": null
         }
       ]
     }

@@ -10,11 +10,21 @@ const ROADMAPS_DIR = path.join(ROOT, 'roadmaps');
 const LESSONS_DIR = path.join(ROOT, 'lessons');
 const OUTPUT = path.join(ROOT, 'data', 'platform-stats.json');
 const CHECK_MODE = process.argv.includes('--check');
-const CORE_TRACKS = new Set(['General', 'Spoken', 'Relocation', 'Exam', 'Professional', 'Travelling']);
+const CORE_PREFIXES = ['general-', 'spoken-', 'exam-', 'professional-', 'travelling-', 'relocation-'];
+const NON_COURSE_PREFIXES = [
+  'introductory-',
+  'vocabulary-',
+  'phrasal-verbs-',
+  'grammar-',
+  'pronunciation-',
+  'cinema-',
+  'discussion-'
+];
 
 function isCoreCourse(course) {
-  if (!course || course.id === 'introductory-english') return false;
-  return CORE_TRACKS.has(course.track);
+  if (!course) return false;
+  if (NON_COURSE_PREFIXES.some(prefix => course.id.startsWith(prefix))) return false;
+  return CORE_PREFIXES.some(prefix => course.id.startsWith(prefix));
 }
 
 function readManifest() {

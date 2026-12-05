@@ -8,7 +8,7 @@ This report follows the content: a course is **complete** only when every roadma
 
 | Family | Active | Complete | Partial | Announced | Hidden | Lessons available | Lessons planned | Median course speaking share |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| General | 27 | 27 | 0 | 0 | 53 | 2307 | 0 | 50% |
+| General | 27 | 27 | 0 | 0 | 47 | 2307 | 0 | 50% |
 | Spoken | 13 | 8 | 5 | 0 | 5 | 549 | 235 | 85% |
 | Relocation | 0 | 0 | 0 | 0 | 4 | 0 | 0 | — |
 | Exam | 8 | 8 | 0 | 0 | 1 | 200 | 0 | 20% |
@@ -88,7 +88,7 @@ The bands below come from available lesson files, not from the declared plan. A 
 
 Duplicate active levels: EN a2.
 
-Hidden courses: BA a1, a2, b1, b2; BR a1, a2, b1, b2; DE a2, b1, b2, c1, c2; EL b1, b2, c1, c2; EN a1, a2, b1, b2; ES a2, b1, b2, c1, c2; HY a1, a2, b1, b2, c1, c2; IT b2, c1, c2; KA a1, a2, b1, b2, c1, c2; PT a2, b1, b2, c1, c2; TT a1, a2, b1, b2.
+Hidden courses: BA a1, a2, b1, b2; BR a1, a2, b1, b2; DE a2, b1, b2, c1, c2; EL b1, b2, c1, c2; EN a1; ES a2, b1, b2, c1, c2; HY a1, a2, b1, b2, c1, c2; IT b2, c1, c2; KA a1, a2, b1, b2, c1, c2; PT a2, b1, b2, c1, c2; TT a1, a2, b1, b2.
 
 ### Spoken
 
@@ -180,7 +180,9 @@ These are not standalone courses. They are add-ons, practice tracks, or the firs
 | Diagnostic | diagnostic | 1 | 0 | 1 | 0 | 0 | 1 | 5 |
 | Discussion | addon | 4 | 4 | 0 | 0 | 2 | 58 | 0 |
 | Grammar | practice | 0 | 0 | 0 | 0 | 5 | 0 | 0 |
+| Phrasal-verbs | practice | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
 | Pronunciation | addon | 18 | 18 | 0 | 0 | 0 | 105 | 0 |
+| Vocabulary | practice | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
 
 ## Largest announced gaps
 
@@ -200,7 +202,7 @@ These are not standalone courses. They are add-ons, practice tracks, or the firs
 - Exam: EN b1–c2; FR b1–c2.
 - Professional: EN b1–c2; FR b1–c2.
 - Travelling: EN a1–b1; FR a1–b1.
-- Outside the six core families: Cinema (addon) 3/8 active; Diagnostic (diagnostic) 1/1 active; Discussion (addon) 4/6 active; Grammar (practice) 0/5 active; Pronunciation (addon) 18/18 active.
+- Outside the six core families: Cinema (addon) 3/8 active; Diagnostic (diagnostic) 1/1 active; Discussion (addon) 4/6 active; Grammar (practice) 0/5 active; Phrasal-verbs (practice) 0/3 active; Pronunciation (addon) 18/18 active; Vocabulary (practice) 0/3 active.
 - Introductory is the diagnostic used in the first lesson of any course, not a General course.
 - General tracks with no active course or only A1 are self-study candidates, not teacher-led products: BA, BR, DE, ES, HY, KA, PT, TT.
 - Median course speaking share: General 50%; Spoken 85%; Relocation —; Exam 20%; Professional —; Travelling —.

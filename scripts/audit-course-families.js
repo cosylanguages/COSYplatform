@@ -27,6 +27,15 @@ const TRACK_TO_FAMILY = {
   Pronunciation: 'pronunciation',
   Grammar: 'grammar'
 };
+const PREFIX_TO_FAMILY = [
+  ['introductory-', 'diagnostic'],
+  ['vocabulary-', 'vocabulary'],
+  ['phrasal-verbs-', 'phrasal-verbs'],
+  ['grammar-', 'grammar'],
+  ['pronunciation-', 'pronunciation'],
+  ['cinema-', 'cinema'],
+  ['discussion-', 'discussion']
+];
 
 function readJson(file) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -70,14 +79,16 @@ function summarizeNumbers(values) {
 }
 
 function familyKey(course) {
-  if (course.id === 'introductory-english') return 'diagnostic';
+  for (const [prefix, family] of PREFIX_TO_FAMILY) {
+    if (course.id.startsWith(prefix)) return family;
+  }
   return TRACK_TO_FAMILY[course.track] || String(course.track || 'other').toLowerCase();
 }
 
 function familyKind(key) {
   if (CORE_FAMILIES.includes(key)) return 'core';
   if (key === 'diagnostic') return 'diagnostic';
-  if (key === 'grammar') return 'practice';
+  if (['grammar', 'vocabulary', 'phrasal-verbs'].includes(key)) return 'practice';
   return 'addon';
 }
 
