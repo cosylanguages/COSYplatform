@@ -1,7 +1,7 @@
 # Course coverage
 
 Manifest entries: **170**. The declared plan is in `data/course-plan.json`.
-There is no standalone A1 level: the entry band is one A1 course covering A1.
+There is no standalone beginner sub-level: the entry band is one A1 course.
 
 ## The plan, course by course
 
