@@ -1,0 +1,350 @@
+{
+  "id": "technologies-at-home",
+  "title": "What technologies do you have at home?",
+  "level": "A2",
+  "language": "en",
+  "unit": "B1 Spoken English. School, AI, Technology & Shopping",
+  "canDo": "I can describe the technology I use at home.",
+  "defaultDuration": 55,
+  "defaultMode": "all",
+  "objectives": [
+    "describe devices and appliances",
+    "use present perfect and passive forms",
+    "discuss updates and repairs"
+  ],
+  "materials": "Prompt cards, a shared notes sheet and a voice recorder.",
+  "assessment": "The learner completes the task and answers three follow-up questions. Evidence: recorded task and teacher observation.",
+  "homework": "Record a two-minute response using the lesson language.",
+  "recycling": {
+    "prior": "Recycles the previous lesson.",
+    "next": "Moves to the next lesson."
+  },
+  "differentiation": {
+    "individual": "The teacher plays the other role and adds one unexpected detail.",
+    "group": "Small groups repeat the task with different roles and compare outcomes.",
+    "children": "Use picture cards and a shorter version of the task.",
+    "teens": "Use a realistic situation from school, travel or free time.",
+    "adults": "Use a realistic situation from work, travel or family life.",
+    "seniors": "Use large-print prompts and a slower pace."
+  },
+  "links": {
+    "vocabulary": [
+      "device",
+      "appliance",
+      "smart",
+      "connect",
+      "charge",
+      "update",
+      "automate",
+      "energy",
+      "repair",
+      "replace"
+    ],
+    "grammar": [
+      {
+        "topic_id": "present-perfect-simple-vs-continuous",
+        "manual_url": "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/b1/topics/present-perfect-simple-vs-continuous.html"
+      },
+      {
+        "topic_id": "passive-simple-and-future-tenses",
+        "manual_url": "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/b1/topics/passive-simple-and-future-tenses.html"
+      }
+    ],
+    "phonetics": "Stress the key words and keep a natural, clear intonation."
+  },
+  "slides": [
+    {
+      "id": "technologies-at-home-slide-1",
+      "title": "1. Communication Goal & Warm-Up",
+      "stage": "warm-up",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Communication goal: I can describe the technology I use at home."
+        },
+        {
+          "type": "blockquote",
+          "content": "Lesson overview:\n- Level: A2 Spoken English\n- Unit: B1 Spoken English. School, AI, Technology & Shopping\n- Time: 55 minutes"
+        },
+        {
+          "type": "instruction",
+          "content": "Warm-up: What is the most useful device in your home?"
+        },
+        {
+          "type": "input",
+          "placeholder": "My answer: ..."
+        }
+      ]
+    },
+    {
+      "id": "technologies-at-home-slide-2",
+      "title": "2. Retrieval: Five Quick Questions",
+      "stage": "recycling",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Answer the five questions out loud in full sentences."
+        },
+        {
+          "type": "blockquote",
+          "content": "1. What technology do you use at home?\n2. Which device saves most time?\n3. Do you have smart appliances?\n4. What needs repairing?\n5. Is technology making homes better?"
+        },
+        {
+          "type": "instruction",
+          "content": "Keep going for two minutes. The teacher will only prompt if you stop."
+        }
+      ]
+    },
+    {
+      "id": "technologies-at-home-slide-3",
+      "title": "3. Core Chunks",
+      "stage": "input",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Use these chunks to keep the conversation moving."
+        },
+        {
+          "type": "blockquote",
+          "content": "We've had ...\nIt's used for ...\nIt can be ...\nI've just ...\nIt needs updating.\nIt saves ..."
+        },
+        {
+          "type": "instruction",
+          "content": "Question-first practice: answer each question with one chunk."
+        },
+        {
+          "type": "blockquote",
+          "content": "1. What technology do you have?\n2. How long have you had it?\n3. What is it used for?\n4. Does it save energy?\n5. Does it need repairing?"
+        },
+        {
+          "type": "test",
+          "content": "Which sentence uses the present perfect?",
+          "options": [
+            "We have a smart TV.",
+            "We've had it for two years.",
+            "We bought it last year."
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "One sentence: ..."
+        }
+      ]
+    },
+    {
+      "id": "technologies-at-home-slide-4",
+      "title": "4. Pronunciation: Stress the Key Word",
+      "stage": "pronunciation",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Listen and repeat. Stress the key word and keep the sentence musical."
+        },
+        {
+          "type": "blockquote",
+          "content": "We've HAD it for two years.\nIt's USED for streaming.\nIt can be conTROLLED by voice.\nIt SAVES energy."
+        },
+        {
+          "type": "instruction",
+          "content": "Say each line with a different emotion: neutral, surprised, polite."
+        },
+        {
+          "type": "test",
+          "content": "Which word is strongest in 'It saves energy'?",
+          "options": [
+            "saves",
+            "energy",
+            "it"
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "Record yourself saying the four lines."
+        }
+      ]
+    },
+    {
+      "id": "technologies-at-home-slide-5",
+      "title": "5. Grammar Frame",
+      "stage": "grammar",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Grammar frame: notice the form, then use it in the conversation."
+        },
+        {
+          "type": "grammar-focus",
+          "grammarId": "en-b1-present-perfect-simple-vs-continuous",
+          "content": "We've had this robot vacuum for a year.\nIt's been cleaning the floors every day.\nI've just updated the app."
+        },
+        {
+          "type": "grammar-focus",
+          "grammarId": "en-b1-passive-simple-and-future-tenses",
+          "content": "The lights are controlled by an app.\nThe heating will be replaced next month.\nThe devices are connected to Wi-Fi."
+        },
+        {
+          "type": "test",
+          "content": "Choose the correct sentence.",
+          "options": [
+            "We've had it since two years.",
+            "We've had it for two years.",
+            "We have it for two years."
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "Write one sentence: ..."
+        }
+      ]
+    },
+    {
+      "id": "technologies-at-home-slide-6",
+      "title": "6. Model Dialogue",
+      "stage": "reading-listening",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Listen to or read the model dialogue. Notice the target chunks and grammar."
+        },
+        {
+          "type": "blockquote",
+          "content": "A: What technology do you have at home?\nB: We've had a robot vacuum for a year. It saves a lot of time.\nA: Is it easy to use?\nB: Yes, it can be controlled by an app. I've just updated it.\nA: Does it need repairing?\nB: Not yet."
+        },
+        {
+          "type": "instruction",
+          "content": "Answer the comprehension questions."
+        },
+        {
+          "type": "test",
+          "content": "What does B have?",
+          "options": [
+            "A robot vacuum",
+            "A smart fridge",
+            "A new TV"
+          ]
+        },
+        {
+          "type": "test",
+          "content": "How is it controlled?",
+          "options": [
+            "By an app",
+            "By a remote",
+            "By hand"
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "One detail from the dialogue: ..."
+        }
+      ]
+    },
+    {
+      "id": "technologies-at-home-slide-7",
+      "title": "7. Conversation Task",
+      "stage": "freer-practice",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Conversation task: use the language in a realistic exchange."
+        },
+        {
+          "type": "blockquote",
+          "content": "Describe three home devices.\nUse two present perfect sentences.\nExplain one benefit.\nSay what needs updating."
+        },
+        {
+          "type": "instruction",
+          "content": "The teacher will not interrupt. Corrections go in the shared notes."
+        },
+        {
+          "type": "input",
+          "placeholder": "We've had ... for ... . It's used for ... ."
+        }
+      ]
+    },
+    {
+      "id": "technologies-at-home-slide-8",
+      "title": "8. Frequent Errors & Upgrade",
+      "stage": "adaptation",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Frequent errors: fix the sentence, then say it correctly."
+        },
+        {
+          "type": "blockquote",
+          "content": "We've had it since two years.\nIt's use for cleaning.\nIt can controlled by app.\nI've just update it."
+        },
+        {
+          "type": "input",
+          "placeholder": "Correct one sentence and explain why."
+        },
+        {
+          "type": "instruction",
+          "content": "Upgrade: Add one detail and one follow-up question."
+        }
+      ]
+    },
+    {
+      "id": "technologies-at-home-slide-9",
+      "title": "9. Adapt the Task",
+      "stage": "adaptation",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Choose one version and repeat the conversation."
+        },
+        {
+          "type": "blockquote",
+          "content": "Easier: use fewer details.\nHarder: add a problem and a solution.\nGroup: repeat with different roles."
+        },
+        {
+          "type": "input",
+          "placeholder": "One extra detail I will add: ..."
+        }
+      ]
+    },
+    {
+      "id": "technologies-at-home-slide-10",
+      "title": "10. Review & Recording Homework",
+      "stage": "cool-down",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Review: which phrase was most useful?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Homework: Record a two-minute response using the lesson language."
+        },
+        {
+          "type": "input",
+          "placeholder": "One sentence I want to say more naturally next time: ..."
+        },
+        {
+          "type": "instruction",
+          "content": "Close: Close: say one device you would replace."
+        }
+      ]
+    }
+  ]
+}
