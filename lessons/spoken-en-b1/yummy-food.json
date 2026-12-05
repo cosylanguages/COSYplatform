@@ -1,0 +1,341 @@
+{
+  "id": "yummy-food",
+  "title": "Yummy Food",
+  "level": "A2",
+  "language": "en",
+  "unit": "B1 Spoken English. Home, Neighbours & Food",
+  "canDo": "I can describe a dish I love in detail.",
+  "defaultDuration": 55,
+  "defaultMode": "all",
+  "objectives": [
+    "describe flavour, texture and smell",
+    "use strong adjectives",
+    "recommend a dish"
+  ],
+  "materials": "Prompt cards, a shared notes sheet and a voice recorder.",
+  "assessment": "The learner completes the task and answers three follow-up questions. Evidence: recorded task and teacher observation.",
+  "homework": "Record a two-minute response using the lesson language.",
+  "recycling": {
+    "prior": "Recycles the previous lesson.",
+    "next": "Moves to the next lesson."
+  },
+  "differentiation": {
+    "individual": "The teacher plays the other role and adds one unexpected detail.",
+    "group": "Small groups repeat the task with different roles and compare outcomes.",
+    "children": "Use picture cards and a shorter version of the task.",
+    "teens": "Use a realistic situation from school, travel or free time.",
+    "adults": "Use a realistic situation from work, travel or family life.",
+    "seniors": "Use large-print prompts and a slower pace."
+  },
+  "links": {
+    "vocabulary": [
+      "tasty",
+      "delicious",
+      "flavour",
+      "texture",
+      "fresh",
+      "spicy",
+      "sweet",
+      "savoury",
+      "dish",
+      "try"
+    ],
+    "grammar": [
+      {
+        "topic_id": "confusing-grammar-guide",
+        "manual_url": "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/b1/topics/confusing-grammar-guide.html"
+      }
+    ],
+    "phonetics": "Stress the key words and keep a natural, clear intonation."
+  },
+  "slides": [
+    {
+      "id": "yummy-food-slide-1",
+      "title": "1. Communication Goal & Warm-Up",
+      "stage": "warm-up",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Communication goal: I can describe a dish I love in detail."
+        },
+        {
+          "type": "blockquote",
+          "content": "Lesson overview:\n- Level: A2 Spoken English\n- Unit: B1 Spoken English. Home, Neighbours & Food\n- Time: 55 minutes"
+        },
+        {
+          "type": "instruction",
+          "content": "Warm-up: What is the most delicious dish you know?"
+        },
+        {
+          "type": "input",
+          "placeholder": "My answer: ..."
+        }
+      ]
+    },
+    {
+      "id": "yummy-food-slide-2",
+      "title": "2. Retrieval: Five Quick Questions",
+      "stage": "recycling",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Answer the five questions out loud in full sentences."
+        },
+        {
+          "type": "blockquote",
+          "content": "1. What is your favourite food?\n2. Do you like spicy food?\n3. What dish do you cook well?\n4. Have you tried food from other countries?\n5. What food do you dislike?"
+        },
+        {
+          "type": "instruction",
+          "content": "Keep going for two minutes. The teacher will only prompt if you stop."
+        }
+      ]
+    },
+    {
+      "id": "yummy-food-slide-3",
+      "title": "3. Core Chunks",
+      "stage": "input",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Use these chunks to keep the conversation moving."
+        },
+        {
+          "type": "blockquote",
+          "content": "It's absolutely delicious.\nIt has a ... flavour.\nIt's a bit spicy.\nThe texture is ...\nIt's worth trying.\nIt tastes like ..."
+        },
+        {
+          "type": "instruction",
+          "content": "Question-first practice: answer each question with one chunk."
+        },
+        {
+          "type": "blockquote",
+          "content": "1. What's your favourite dish?\n2. What does it taste like?\n3. Is it spicy?\n4. How is it cooked?\n5. Would I like it?"
+        },
+        {
+          "type": "test",
+          "content": "Which sentence describes flavour?",
+          "options": [
+            "It's a big dish.",
+            "It has a smoky flavour.",
+            "It's on the table."
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "One sentence: ..."
+        }
+      ]
+    },
+    {
+      "id": "yummy-food-slide-4",
+      "title": "4. Pronunciation: Stress the Key Word",
+      "stage": "pronunciation",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Listen and repeat. Stress the key word and keep the sentence musical."
+        },
+        {
+          "type": "blockquote",
+          "content": "It's AB-so-lute-ly deLI-cious.\nIt has a SMOK-y flavour.\nIt's a BIT spicy.\nIt's WORTH trying."
+        },
+        {
+          "type": "instruction",
+          "content": "Say each line with a different emotion: neutral, surprised, polite."
+        },
+        {
+          "type": "test",
+          "content": "Which word is strongest in 'It's absolutely delicious'?",
+          "options": [
+            "absolutely",
+            "delicious",
+            "it's"
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "Record yourself saying the four lines."
+        }
+      ]
+    },
+    {
+      "id": "yummy-food-slide-5",
+      "title": "5. Grammar Frame",
+      "stage": "grammar",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Grammar frame: notice the form, then use it in the conversation."
+        },
+        {
+          "type": "grammar-focus",
+          "grammarId": "en-b1-confusing-grammar-guide",
+          "content": "It tastes delicious.\nIt smells amazing.\nIt looks a bit spicy.\nThe texture feels smooth."
+        },
+        {
+          "type": "test",
+          "content": "Choose the correct sentence.",
+          "options": [
+            "It tastes deliciously.",
+            "It tastes delicious.",
+            "It taste delicious."
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "Write one sentence: ..."
+        }
+      ]
+    },
+    {
+      "id": "yummy-food-slide-6",
+      "title": "6. Model Dialogue",
+      "stage": "reading-listening",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Listen to or read the model dialogue. Notice the target chunks and grammar."
+        },
+        {
+          "type": "blockquote",
+          "content": "A: What's your favourite dish?\nB: My grandmother's chicken curry. It's absolutely delicious.\nA: What does it taste like?\nB: It's a bit spicy, with a rich, creamy texture.\nA: Would I like it?\nB: If you like Indian food, it's worth trying."
+        },
+        {
+          "type": "instruction",
+          "content": "Answer the comprehension questions."
+        },
+        {
+          "type": "test",
+          "content": "What is B's favourite dish?",
+          "options": [
+            "Chicken curry",
+            "Pizza",
+            "Soup"
+          ]
+        },
+        {
+          "type": "test",
+          "content": "What is the texture like?",
+          "options": [
+            "Rich and creamy",
+            "Dry",
+            "Crunchy"
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "One detail from the dialogue: ..."
+        }
+      ]
+    },
+    {
+      "id": "yummy-food-slide-7",
+      "title": "7. Conversation Task",
+      "stage": "freer-practice",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Conversation task: use the language in a realistic exchange."
+        },
+        {
+          "type": "blockquote",
+          "content": "Describe a dish you love.\nUse three strong adjectives.\nDescribe flavour and texture.\nRecommend it to your partner."
+        },
+        {
+          "type": "instruction",
+          "content": "The teacher will not interrupt. Corrections go in the shared notes."
+        },
+        {
+          "type": "input",
+          "placeholder": "It's ... . It has a ... flavour. It's worth ... ."
+        }
+      ]
+    },
+    {
+      "id": "yummy-food-slide-8",
+      "title": "8. Frequent Errors & Upgrade",
+      "stage": "adaptation",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Frequent errors: fix the sentence, then say it correctly."
+        },
+        {
+          "type": "blockquote",
+          "content": "It tastes deliciously.\nIt have a spicy flavour.\nIt's worth to try.\nIt taste like chicken."
+        },
+        {
+          "type": "input",
+          "placeholder": "Correct one sentence and explain why."
+        },
+        {
+          "type": "instruction",
+          "content": "Upgrade: Add one detail and one follow-up question."
+        }
+      ]
+    },
+    {
+      "id": "yummy-food-slide-9",
+      "title": "9. Adapt the Task",
+      "stage": "adaptation",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Choose one version and repeat the conversation."
+        },
+        {
+          "type": "blockquote",
+          "content": "Easier: use fewer details.\nHarder: add a problem and a solution.\nGroup: repeat with different roles."
+        },
+        {
+          "type": "input",
+          "placeholder": "One extra detail I will add: ..."
+        }
+      ]
+    },
+    {
+      "id": "yummy-food-slide-10",
+      "title": "10. Review & Recording Homework",
+      "stage": "cool-down",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Review: which phrase was most useful?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Homework: Record a two-minute response using the lesson language."
+        },
+        {
+          "type": "input",
+          "placeholder": "One sentence I want to say more naturally next time: ..."
+        },
+        {
+          "type": "instruction",
+          "content": "Close: Close: say one dish everyone should try."
+        }
+      ]
+    }
+  ]
+}

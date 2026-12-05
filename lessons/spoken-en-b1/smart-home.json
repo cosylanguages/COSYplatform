@@ -1,0 +1,350 @@
+{
+  "id": "smart-home",
+  "title": "Smart Home",
+  "level": "A2",
+  "language": "en",
+  "unit": "B1 Spoken English. Home, Neighbours & Food",
+  "canDo": "I can describe how a smart home works.",
+  "defaultDuration": 55,
+  "defaultMode": "all",
+  "objectives": [
+    "explain what smart devices do",
+    "use passive and future forms",
+    "discuss energy and security"
+  ],
+  "materials": "Prompt cards, a shared notes sheet and a voice recorder.",
+  "assessment": "The learner completes the task and answers three follow-up questions. Evidence: recorded task and teacher observation.",
+  "homework": "Record a two-minute response using the lesson language.",
+  "recycling": {
+    "prior": "Recycles the previous lesson.",
+    "next": "Moves to the next lesson."
+  },
+  "differentiation": {
+    "individual": "The teacher plays the other role and adds one unexpected detail.",
+    "group": "Small groups repeat the task with different roles and compare outcomes.",
+    "children": "Use picture cards and a shorter version of the task.",
+    "teens": "Use a realistic situation from school, travel or free time.",
+    "adults": "Use a realistic situation from work, travel or family life.",
+    "seniors": "Use large-print prompts and a slower pace."
+  },
+  "links": {
+    "vocabulary": [
+      "smart home",
+      "device",
+      "sensor",
+      "app",
+      "automate",
+      "security",
+      "heating",
+      "voice control",
+      "energy",
+      "install"
+    ],
+    "grammar": [
+      {
+        "topic_id": "passive-simple-and-future-tenses",
+        "manual_url": "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/b1/topics/passive-simple-and-future-tenses.html"
+      },
+      {
+        "topic_id": "future-forms-review",
+        "manual_url": "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/b1/topics/future-forms-review.html"
+      }
+    ],
+    "phonetics": "Stress the key words and keep a natural, clear intonation."
+  },
+  "slides": [
+    {
+      "id": "smart-home-slide-1",
+      "title": "1. Communication Goal & Warm-Up",
+      "stage": "warm-up",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Communication goal: I can describe how a smart home works."
+        },
+        {
+          "type": "blockquote",
+          "content": "Lesson overview:\n- Level: A2 Spoken English\n- Unit: B1 Spoken English. Home, Neighbours & Food\n- Time: 55 minutes"
+        },
+        {
+          "type": "instruction",
+          "content": "Warm-up: Would you like to live in a smart home?"
+        },
+        {
+          "type": "input",
+          "placeholder": "My answer: ..."
+        }
+      ]
+    },
+    {
+      "id": "smart-home-slide-2",
+      "title": "2. Retrieval: Five Quick Questions",
+      "stage": "recycling",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Answer the five questions out loud in full sentences."
+        },
+        {
+          "type": "blockquote",
+          "content": "1. Do you have smart devices?\n2. What could be automated at home?\n3. Is smart technology safe?\n4. Does it save money?\n5. What are the disadvantages?"
+        },
+        {
+          "type": "instruction",
+          "content": "Keep going for two minutes. The teacher will only prompt if you stop."
+        }
+      ]
+    },
+    {
+      "id": "smart-home-slide-3",
+      "title": "3. Core Chunks",
+      "stage": "input",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Use these chunks to keep the conversation moving."
+        },
+        {
+          "type": "blockquote",
+          "content": "It can be controlled by ...\nThe heating is set to ...\nYou can automate ...\nIt's installed ...\nIt saves energy.\nIf ..., it will ..."
+        },
+        {
+          "type": "instruction",
+          "content": "Question-first practice: answer each question with one chunk."
+        },
+        {
+          "type": "blockquote",
+          "content": "1. How does it work?\n2. What can be controlled?\n3. Is it easy to install?\n4. Does it save energy?\n5. What happens if the internet stops?"
+        },
+        {
+          "type": "test",
+          "content": "Which sentence is passive?",
+          "options": [
+            "The app controls the heating.",
+            "The heating is controlled by the app.",
+            "The heating controls the app."
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "One sentence: ..."
+        }
+      ]
+    },
+    {
+      "id": "smart-home-slide-4",
+      "title": "4. Pronunciation: Stress the Key Word",
+      "stage": "pronunciation",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Listen and repeat. Stress the key word and keep the sentence musical."
+        },
+        {
+          "type": "blockquote",
+          "content": "It can be conTROLLED by the app.\nThe HEAT-ing is set to...\nIt SAVES energy.\nIf you leave, it will TURN off."
+        },
+        {
+          "type": "instruction",
+          "content": "Say each line with a different emotion: neutral, surprised, polite."
+        },
+        {
+          "type": "test",
+          "content": "Which word is strongest in 'It saves energy'?",
+          "options": [
+            "saves",
+            "energy",
+            "it"
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "Record yourself saying the four lines."
+        }
+      ]
+    },
+    {
+      "id": "smart-home-slide-5",
+      "title": "5. Grammar Frame",
+      "stage": "grammar",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Grammar frame: notice the form, then use it in the conversation."
+        },
+        {
+          "type": "grammar-focus",
+          "grammarId": "en-b1-passive-simple-and-future-tenses",
+          "content": "The lights are controlled by an app.\nThe heating will be turned down at night.\nThe system is installed in the hall."
+        },
+        {
+          "type": "grammar-focus",
+          "grammarId": "en-b1-future-forms-review",
+          "content": "I'm going to install a smart sensor.\nIt will save energy.\nWe're having a system fitted next week."
+        },
+        {
+          "type": "test",
+          "content": "Choose the correct sentence.",
+          "options": [
+            "The heating is control by the app.",
+            "The heating is controlled by the app.",
+            "The heating controls by the app."
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "Write one sentence: ..."
+        }
+      ]
+    },
+    {
+      "id": "smart-home-slide-6",
+      "title": "6. Model Dialogue",
+      "stage": "reading-listening",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Listen to or read the model dialogue. Notice the target chunks and grammar."
+        },
+        {
+          "type": "blockquote",
+          "content": "A: How does your smart home work?\nB: The heating and lights are controlled by an app.\nA: Is it easy to install?\nB: It was installed by a technician. It saves a lot of energy.\nA: What happens if the internet stops?\nB: The system still works, but you can't control it remotely."
+        },
+        {
+          "type": "instruction",
+          "content": "Answer the comprehension questions."
+        },
+        {
+          "type": "test",
+          "content": "What is controlled by the app?",
+          "options": [
+            "Heating and lights",
+            "The fridge",
+            "The door"
+          ]
+        },
+        {
+          "type": "test",
+          "content": "What happens without internet?",
+          "options": [
+            "It still works",
+            "It stops completely",
+            "It catches fire"
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "One detail from the dialogue: ..."
+        }
+      ]
+    },
+    {
+      "id": "smart-home-slide-7",
+      "title": "7. Conversation Task",
+      "stage": "freer-practice",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Conversation task: use the language in a realistic exchange."
+        },
+        {
+          "type": "blockquote",
+          "content": "Describe three smart-home devices.\nUse two passive sentences.\nExplain one energy benefit.\nAnswer two questions."
+        },
+        {
+          "type": "instruction",
+          "content": "The teacher will not interrupt. Corrections go in the shared notes."
+        },
+        {
+          "type": "input",
+          "placeholder": "The ... is controlled by ... . It will ... ."
+        }
+      ]
+    },
+    {
+      "id": "smart-home-slide-8",
+      "title": "8. Frequent Errors & Upgrade",
+      "stage": "adaptation",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Frequent errors: fix the sentence, then say it correctly."
+        },
+        {
+          "type": "blockquote",
+          "content": "The heating is control by app.\nIt save energy.\nIt will turns off.\nThe system is install."
+        },
+        {
+          "type": "input",
+          "placeholder": "Correct one sentence and explain why."
+        },
+        {
+          "type": "instruction",
+          "content": "Upgrade: Add one detail and one follow-up question."
+        }
+      ]
+    },
+    {
+      "id": "smart-home-slide-9",
+      "title": "9. Adapt the Task",
+      "stage": "adaptation",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Choose one version and repeat the conversation."
+        },
+        {
+          "type": "blockquote",
+          "content": "Easier: use fewer details.\nHarder: add a problem and a solution.\nGroup: repeat with different roles."
+        },
+        {
+          "type": "input",
+          "placeholder": "One extra detail I will add: ..."
+        }
+      ]
+    },
+    {
+      "id": "smart-home-slide-10",
+      "title": "10. Review & Recording Homework",
+      "stage": "cool-down",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Review: which phrase was most useful?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Homework: Record a two-minute response using the lesson language."
+        },
+        {
+          "type": "input",
+          "placeholder": "One sentence I want to say more naturally next time: ..."
+        },
+        {
+          "type": "instruction",
+          "content": "Close: Close: say one smart device you would like."
+        }
+      ]
+    }
+  ]
+}
