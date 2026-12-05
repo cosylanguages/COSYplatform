@@ -10,6 +10,12 @@ const ROADMAPS_DIR = path.join(ROOT, 'roadmaps');
 const LESSONS_DIR = path.join(ROOT, 'lessons');
 const OUTPUT = path.join(ROOT, 'data', 'platform-stats.json');
 const CHECK_MODE = process.argv.includes('--check');
+const CORE_TRACKS = new Set(['General', 'Spoken', 'Relocation', 'Exam', 'Professional', 'Travelling']);
+
+function isCoreCourse(course) {
+  if (!course || course.id === 'introductory-english') return false;
+  return CORE_TRACKS.has(course.track);
+}
 
 function readManifest() {
   const source = fs.readFileSync(AUTH_GUARD, 'utf8');
@@ -45,11 +51,14 @@ function relative(file) {
 
 function buildStats() {
   const manifest = readManifest();
+  const manifestById = new Map(manifest.map(course => [course.id, course]));
   const active = new Map(
     manifest
       .filter(course => course.status !== 'not_yet_available')
       .map(course => [course.id, course])
   );
+  const activeCore = [...active.values()].filter(isCoreCourse);
+  const activeTracks = [...active.values()].filter(course => !isCoreCourse(course));
 
   const roadmapFiles = fs.readdirSync(ROADMAPS_DIR).filter(file => file.endsWith('.json'));
   const referencedLessons = new Set();
@@ -58,17 +67,37 @@ function buildStats() {
   let availableLessons = 0;
   let plannedLessons = 0;
   let hiddenLessons = 0;
+  let unlistedLessons = 0;
+  let coreTotal = 0;
+  let coreAvailable = 0;
+  let corePlanned = 0;
+  let coreHidden = 0;
+  let addOnTotal = 0;
+  let addOnAvailable = 0;
+  let addOnPlanned = 0;
+  let addOnHidden = 0;
+  let unlistedTotal = 0;
 
   for (const file of roadmapFiles) {
     const courseId = path.basename(file, '.json');
+    const course = manifestById.get(courseId);
+    const core = isCoreCourse(course);
     const roadmap = JSON.parse(fs.readFileSync(path.join(ROADMAPS_DIR, file), 'utf8'));
     const sequence = Array.isArray(roadmap.sequence) ? roadmap.sequence : [];
     const isActive = active.has(courseId);
     totalLessons += sequence.length;
+    if (!course) unlistedTotal += sequence.length;
+    else if (core) coreTotal += sequence.length;
+    else addOnTotal += sequence.length;
+
     if (isActive) {
-      courseProgress.set(courseId, { available: 0, total: sequence.length });
+      courseProgress.set(courseId, { core, available: 0, total: sequence.length });
+    } else if (!course) {
+      unlistedLessons += sequence.length;
     } else {
       hiddenLessons += sequence.length;
+      if (core) coreHidden += sequence.length;
+      else addOnHidden += sequence.length;
     }
 
     for (const item of sequence) {
@@ -79,49 +108,89 @@ function buildStats() {
       const isPlanned = ['planned', 'upcoming', 'todo'].includes(item.status);
       if (hasFile && !isPlanned) {
         availableLessons += 1;
+        if (core) coreAvailable += 1;
+        else addOnAvailable += 1;
         courseProgress.get(courseId).available += 1;
       } else {
         plannedLessons += 1;
+        if (core) corePlanned += 1;
+        else addOnPlanned += 1;
       }
     }
   }
 
-  let completeCourses = 0;
-  let partialCourses = 0;
-  let emptyCourses = 0;
-  for (const progress of courseProgress.values()) {
-    if (progress.total === 0 || progress.available === 0) emptyCourses += 1;
-    else if (progress.available === progress.total) completeCourses += 1;
-    else partialCourses += 1;
+  function summarizeProgress(core) {
+    let complete = 0;
+    let partial = 0;
+    let empty = 0;
+    let withRoadmap = 0;
+    for (const progress of courseProgress.values()) {
+      if (progress.core !== core) continue;
+      withRoadmap += 1;
+      if (progress.total === 0 || progress.available === 0) empty += 1;
+      else if (progress.available === progress.total) complete += 1;
+      else partial += 1;
+    }
+    return { complete, partial, empty, withRoadmap };
   }
+
+  const coreProgress = summarizeProgress(true);
+  const trackProgress = summarizeProgress(false);
+  const hiddenCore = manifest
+    .filter(course => course.status === 'not_yet_available' && isCoreCourse(course)).length;
+  const hiddenTracks = manifest
+    .filter(course => course.status === 'not_yet_available' && !isCoreCourse(course)).length;
 
   const diskFiles = lessonFilesOnDisk();
   const unlinked = diskFiles.filter(file => !referencedLessons.has(relative(file)));
   const languages = [...new Set(manifest.map(course => course.lang).filter(Boolean))].sort();
-  const availableLanguages = [...new Set([...active.values()].map(course => course.lang).filter(Boolean))].sort();
-  const withoutRoadmap = active.size - courseProgress.size;
+  const coreLanguages = [...new Set(activeCore.map(course => course.lang).filter(Boolean))].sort();
+  const trackLanguages = [...new Set(activeTracks.map(course => course.lang).filter(Boolean))].sort();
 
   return {
     languages: {
       total: languages.length,
-      withAvailableCourse: availableLanguages.length,
-      codes: availableLanguages
+      withAvailableCourse: coreLanguages.length,
+      withCoreCourse: coreLanguages.length,
+      withTrack: trackLanguages.length,
+      codes: coreLanguages,
+      trackCodes: trackLanguages
     },
     courses: {
-      available: active.size,
-      complete: completeCourses,
-      partial: partialCourses,
-      empty: emptyCourses,
-      withoutRoadmap,
-      hidden: manifest.length - active.size,
-      total: manifest.length
+      available: activeCore.length,
+      complete: coreProgress.complete,
+      partial: coreProgress.partial,
+      empty: coreProgress.empty,
+      withoutRoadmap: activeCore.length - coreProgress.withRoadmap,
+      hidden: hiddenCore,
+      total: activeCore.length + hiddenCore
+    },
+    tracks: {
+      available: activeTracks.length,
+      complete: trackProgress.complete,
+      partial: trackProgress.partial,
+      empty: trackProgress.empty,
+      withoutRoadmap: activeTracks.length - trackProgress.withRoadmap,
+      hidden: hiddenTracks,
+      total: activeTracks.length + hiddenTracks
     },
     lessons: {
       available: availableLessons,
+      coreAvailable,
+      addOnAvailable,
       planned: plannedLessons,
+      corePlanned,
+      addOnPlanned,
       hidden: hiddenLessons,
-      total: totalLessons
+      coreHidden,
+      addOnHidden,
+      unlisted: unlistedLessons,
+      total: totalLessons,
+      coreTotal,
+      addOnTotal,
+      unlistedTotal
     },
+    manifestEntries: manifest.length,
     lessonFilesOnDisk: diskFiles.length,
     unlinkedLessonFiles: unlinked.length,
     generatedAt: new Date().toISOString().slice(0, 10)
@@ -154,11 +223,12 @@ function main() {
   }
 
   fs.writeFileSync(OUTPUT, JSON.stringify(stats, null, 2) + '\n');
-  console.log(`Wrote ${path.relative(ROOT, OUTPUT)}: ${stats.courses.available}/${stats.courses.total} courses ` +
+  console.log(`Wrote ${path.relative(ROOT, OUTPUT)}: ${stats.courses.available}/${stats.courses.total} core courses ` +
     `(${stats.courses.complete} complete, ${stats.courses.partial} partial, ${stats.courses.empty} empty, ` +
     `${stats.courses.withoutRoadmap} without roadmap), ` +
+    `${stats.tracks.available}/${stats.tracks.total} add-on/diagnostic tracks, ` +
     `${stats.lessons.available}/${stats.lessons.total} lessons available ` +
-    `(${stats.lessons.planned} planned, ${stats.lessons.hidden} hidden), ` +
+    `(${stats.lessons.planned} planned, ${stats.lessons.hidden} hidden, ${stats.lessons.unlisted} unlisted), ` +
     `${stats.lessonFilesOnDisk} lesson files.`);
 }
 

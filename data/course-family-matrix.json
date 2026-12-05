@@ -1,0 +1,6323 @@
+{
+  "generatedAt": "2026-12-05",
+  "levelOrder": [
+    "introductory",
+    "a1",
+    "a2",
+    "b1",
+    "b2",
+    "c1",
+    "c2"
+  ],
+  "coreFamilies": [
+    "general",
+    "spoken",
+    "relocation",
+    "exam",
+    "professional",
+    "travelling"
+  ],
+  "families": {
+    "cinema": {
+      "key": "cinema",
+      "label": "Cinema",
+      "kind": "addon",
+      "core": false,
+      "summary": {
+        "courses": 8,
+        "activeCourses": 3,
+        "hiddenCourses": 5,
+        "completeCourses": 3,
+        "partialCourses": 0,
+        "announcedCourses": 0,
+        "noRoadmapCourses": 0,
+        "emptyCourses": 0,
+        "availableLessons": 113,
+        "plannedLessons": 0,
+        "hiddenLessons": 0,
+        "speaking": null,
+        "languages": {
+          "en": {
+            "activeCourses": 1,
+            "hiddenCourses": 5,
+            "availableLessons": 106,
+            "plannedLessons": 0,
+            "availableLevels": [
+              "b1"
+            ],
+            "completeLevels": [
+              "b1"
+            ],
+            "partialLevels": [],
+            "announcedLevels": [],
+            "hiddenLevels": [
+              "a1",
+              "a2",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "hiddenOnlyLevels": [
+              "a1",
+              "a2",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "duplicateLevels": [],
+            "entryBand": "b1",
+            "exitBand": "b1",
+            "completeBand": {
+              "from": "b1",
+              "to": "b1"
+            }
+          },
+          "fr": {
+            "activeCourses": 1,
+            "hiddenCourses": 0,
+            "availableLessons": 4,
+            "plannedLessons": 0,
+            "availableLevels": [
+              "b1"
+            ],
+            "completeLevels": [
+              "b1"
+            ],
+            "partialLevels": [],
+            "announcedLevels": [],
+            "hiddenLevels": [],
+            "hiddenOnlyLevels": [],
+            "duplicateLevels": [],
+            "entryBand": "b1",
+            "exitBand": "b1",
+            "completeBand": {
+              "from": "b1",
+              "to": "b1"
+            }
+          },
+          "ru": {
+            "activeCourses": 1,
+            "hiddenCourses": 0,
+            "availableLessons": 3,
+            "plannedLessons": 0,
+            "availableLevels": [
+              "b1"
+            ],
+            "completeLevels": [
+              "b1"
+            ],
+            "partialLevels": [],
+            "announcedLevels": [],
+            "hiddenLevels": [],
+            "hiddenOnlyLevels": [],
+            "duplicateLevels": [],
+            "entryBand": "b1",
+            "exitBand": "b1",
+            "completeBand": {
+              "from": "b1",
+              "to": "b1"
+            }
+          }
+        }
+      },
+      "courses": [
+        {
+          "courseId": "cinema-en-a1",
+          "title": "Cinema Club English A1",
+          "language": "en",
+          "level": "a1",
+          "track": "Cinema",
+          "family": "cinema",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": "roadmaps/cinema-en-a1.json",
+          "curriculum": null
+        },
+        {
+          "courseId": "cinema-en-a2",
+          "title": "Cinema Club English A2",
+          "language": "en",
+          "level": "a2",
+          "track": "Cinema",
+          "family": "cinema",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": "roadmaps/cinema-en-a2.json",
+          "curriculum": null
+        },
+        {
+          "courseId": "cinema-en-b1",
+          "title": "Cinema Club English B1",
+          "language": "en",
+          "level": "b1",
+          "track": "Cinema",
+          "family": "cinema",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 106,
+            "planned": 0,
+            "total": 106
+          },
+          "roadmap": "roadmaps/cinema-en-b1.json",
+          "curriculum": null
+        },
+        {
+          "courseId": "cinema-en-b2",
+          "title": "Cinema Club English B2",
+          "language": "en",
+          "level": "b2",
+          "track": "Cinema",
+          "family": "cinema",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": "roadmaps/cinema-en-b2.json",
+          "curriculum": null
+        },
+        {
+          "courseId": "cinema-en-c1",
+          "title": "Cinema Club English C1",
+          "language": "en",
+          "level": "c1",
+          "track": "Cinema",
+          "family": "cinema",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": "roadmaps/cinema-en-c1.json",
+          "curriculum": null
+        },
+        {
+          "courseId": "cinema-en-c2",
+          "title": "Cinema Club English C2",
+          "language": "en",
+          "level": "c2",
+          "track": "Cinema",
+          "family": "cinema",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": "roadmaps/cinema-en-c2.json",
+          "curriculum": null
+        },
+        {
+          "courseId": "cinema-fr-b1",
+          "title": "Cinema Club French B1",
+          "language": "fr",
+          "level": "b1",
+          "track": "Cinema",
+          "family": "cinema",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 4,
+            "planned": 0,
+            "total": 4
+          },
+          "roadmap": "roadmaps/cinema-fr-b1.json",
+          "curriculum": null
+        },
+        {
+          "courseId": "cinema-ru-b1",
+          "title": "Cinema Club Russian B1",
+          "language": "ru",
+          "level": "b1",
+          "track": "Cinema",
+          "family": "cinema",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 3,
+            "planned": 0,
+            "total": 3
+          },
+          "roadmap": "roadmaps/cinema-ru-b1.json",
+          "curriculum": null
+        }
+      ]
+    },
+    "diagnostic": {
+      "key": "diagnostic",
+      "label": "Diagnostic",
+      "kind": "diagnostic",
+      "core": false,
+      "summary": {
+        "courses": 1,
+        "activeCourses": 1,
+        "hiddenCourses": 0,
+        "completeCourses": 0,
+        "partialCourses": 1,
+        "announcedCourses": 0,
+        "noRoadmapCourses": 0,
+        "emptyCourses": 0,
+        "availableLessons": 1,
+        "plannedLessons": 5,
+        "hiddenLessons": 0,
+        "speaking": null,
+        "languages": {
+          "en": {
+            "activeCourses": 1,
+            "hiddenCourses": 0,
+            "availableLessons": 1,
+            "plannedLessons": 5,
+            "availableLevels": [
+              "introductory"
+            ],
+            "completeLevels": [],
+            "partialLevels": [
+              "introductory"
+            ],
+            "announcedLevels": [],
+            "hiddenLevels": [],
+            "hiddenOnlyLevels": [],
+            "duplicateLevels": [],
+            "entryBand": null,
+            "exitBand": null,
+            "completeBand": null
+          }
+        }
+      },
+      "courses": [
+        {
+          "courseId": "introductory-english",
+          "title": "CosyLanguages Introductory Diagnostic Lessons",
+          "language": "en",
+          "level": "introductory",
+          "track": "General",
+          "family": "diagnostic",
+          "status": "active",
+          "state": "partial",
+          "lessons": {
+            "available": 1,
+            "planned": 5,
+            "total": 6
+          },
+          "roadmap": "roadmaps/introductory-english.json",
+          "curriculum": null
+        }
+      ]
+    },
+    "discussion": {
+      "key": "discussion",
+      "label": "Discussion",
+      "kind": "addon",
+      "core": false,
+      "summary": {
+        "courses": 6,
+        "activeCourses": 4,
+        "hiddenCourses": 2,
+        "completeCourses": 4,
+        "partialCourses": 0,
+        "announcedCourses": 0,
+        "noRoadmapCourses": 0,
+        "emptyCourses": 0,
+        "availableLessons": 58,
+        "plannedLessons": 0,
+        "hiddenLessons": 0,
+        "speaking": {
+          "count": 4,
+          "min": 82,
+          "median": 85,
+          "max": 88
+        },
+        "languages": {
+          "en": {
+            "activeCourses": 4,
+            "hiddenCourses": 2,
+            "availableLessons": 58,
+            "plannedLessons": 0,
+            "availableLevels": [
+              "a2",
+              "b1",
+              "b2",
+              "c1"
+            ],
+            "completeLevels": [
+              "a2",
+              "b1",
+              "b2",
+              "c1"
+            ],
+            "partialLevels": [],
+            "announcedLevels": [],
+            "hiddenLevels": [
+              "a1",
+              "c2"
+            ],
+            "hiddenOnlyLevels": [
+              "a1",
+              "c2"
+            ],
+            "duplicateLevels": [],
+            "entryBand": "a2",
+            "exitBand": "c1",
+            "completeBand": {
+              "from": "a2",
+              "to": "c1"
+            }
+          }
+        }
+      },
+      "courses": [
+        {
+          "courseId": "discussion-en-a1",
+          "title": "Special Discussion English A1",
+          "language": "en",
+          "level": "a1",
+          "track": "Discussion",
+          "family": "discussion",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": "roadmaps/discussion-en-a1.json",
+          "curriculum": {
+            "file": "curriculums/en/discussion/A1.json",
+            "lessons": 0,
+            "speaking": null,
+            "durations": [],
+            "practiceTypes": []
+          }
+        },
+        {
+          "courseId": "discussion-en-a2",
+          "title": "Special Discussion English A2",
+          "language": "en",
+          "level": "a2",
+          "track": "Discussion",
+          "family": "discussion",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 8,
+            "planned": 0,
+            "total": 8
+          },
+          "roadmap": "roadmaps/discussion-en-a2.json",
+          "curriculum": {
+            "file": "curriculums/en/discussion/A2.json",
+            "lessons": 8,
+            "speaking": {
+              "count": 8,
+              "min": 82,
+              "median": 82,
+              "max": 82
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "debate",
+              "discussion",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "discussion-en-b1",
+          "title": "Special Discussion English B1",
+          "language": "en",
+          "level": "b1",
+          "track": "Discussion",
+          "family": "discussion",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 28,
+            "planned": 0,
+            "total": 28
+          },
+          "roadmap": "roadmaps/discussion-en-b1.json",
+          "curriculum": {
+            "file": "curriculums/en/discussion/B1.json",
+            "lessons": 28,
+            "speaking": {
+              "count": 28,
+              "min": 85,
+              "median": 85,
+              "max": 85
+            },
+            "durations": [
+              50,
+              60
+            ],
+            "practiceTypes": [
+              "debate",
+              "discussion",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "discussion-en-b2",
+          "title": "Special Discussion English B2",
+          "language": "en",
+          "level": "b2",
+          "track": "Discussion",
+          "family": "discussion",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 15,
+            "planned": 0,
+            "total": 15
+          },
+          "roadmap": "roadmaps/discussion-en-b2.json",
+          "curriculum": {
+            "file": "curriculums/en/discussion/B2.json",
+            "lessons": 15,
+            "speaking": {
+              "count": 15,
+              "min": 85,
+              "median": 85,
+              "max": 85
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "debate",
+              "discussion",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "discussion-en-c1",
+          "title": "Special Discussion English C1",
+          "language": "en",
+          "level": "c1",
+          "track": "Discussion",
+          "family": "discussion",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 7,
+            "planned": 0,
+            "total": 7
+          },
+          "roadmap": "roadmaps/discussion-en-c1.json",
+          "curriculum": {
+            "file": "curriculums/en/discussion/C1.json",
+            "lessons": 7,
+            "speaking": {
+              "count": 7,
+              "min": 88,
+              "median": 88,
+              "max": 88
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "debate",
+              "discussion",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "discussion-en-c2",
+          "title": "Special Discussion English C2",
+          "language": "en",
+          "level": "c2",
+          "track": "Discussion",
+          "family": "discussion",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": "roadmaps/discussion-en-c2.json",
+          "curriculum": {
+            "file": "curriculums/en/discussion/C2.json",
+            "lessons": 0,
+            "speaking": null,
+            "durations": [],
+            "practiceTypes": []
+          }
+        }
+      ]
+    },
+    "exam": {
+      "key": "exam",
+      "label": "Exam",
+      "kind": "core",
+      "core": true,
+      "summary": {
+        "courses": 9,
+        "activeCourses": 8,
+        "hiddenCourses": 1,
+        "completeCourses": 8,
+        "partialCourses": 0,
+        "announcedCourses": 0,
+        "noRoadmapCourses": 0,
+        "emptyCourses": 0,
+        "availableLessons": 200,
+        "plannedLessons": 0,
+        "hiddenLessons": 0,
+        "speaking": {
+          "count": 8,
+          "min": 15,
+          "median": 20,
+          "max": 20
+        },
+        "languages": {
+          "el": {
+            "activeCourses": 0,
+            "hiddenCourses": 1,
+            "availableLessons": 0,
+            "plannedLessons": 0,
+            "availableLevels": [],
+            "completeLevels": [],
+            "partialLevels": [],
+            "announcedLevels": [],
+            "hiddenLevels": [
+              "c1"
+            ],
+            "hiddenOnlyLevels": [
+              "c1"
+            ],
+            "duplicateLevels": [],
+            "entryBand": null,
+            "exitBand": null,
+            "completeBand": null
+          },
+          "en": {
+            "activeCourses": 4,
+            "hiddenCourses": 0,
+            "availableLessons": 100,
+            "plannedLessons": 0,
+            "availableLevels": [
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "completeLevels": [
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "partialLevels": [],
+            "announcedLevels": [],
+            "hiddenLevels": [],
+            "hiddenOnlyLevels": [],
+            "duplicateLevels": [],
+            "entryBand": "b1",
+            "exitBand": "c2",
+            "completeBand": {
+              "from": "b1",
+              "to": "c2"
+            }
+          },
+          "fr": {
+            "activeCourses": 4,
+            "hiddenCourses": 0,
+            "availableLessons": 100,
+            "plannedLessons": 0,
+            "availableLevels": [
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "completeLevels": [
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "partialLevels": [],
+            "announcedLevels": [],
+            "hiddenLevels": [],
+            "hiddenOnlyLevels": [],
+            "duplicateLevels": [],
+            "entryBand": "b1",
+            "exitBand": "c2",
+            "completeBand": {
+              "from": "b1",
+              "to": "c2"
+            }
+          }
+        }
+      },
+      "courses": [
+        {
+          "courseId": "exam-el-c1",
+          "title": "Exam EL C1",
+          "language": "el",
+          "level": "c1",
+          "track": "Exam",
+          "family": "exam",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": null
+        },
+        {
+          "courseId": "exam-en-b1",
+          "title": "Exam EN B1",
+          "language": "en",
+          "level": "b1",
+          "track": "Exam",
+          "family": "exam",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 25,
+            "planned": 0,
+            "total": 25
+          },
+          "roadmap": "roadmaps/exam-en-b1.json",
+          "curriculum": {
+            "file": "curriculums/en/exam/B1.json",
+            "lessons": 25,
+            "speaking": {
+              "count": 25,
+              "min": 15,
+              "median": 20,
+              "max": 90
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "exam",
+              "listening",
+              "reading",
+              "speaking",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "exam-en-b2",
+          "title": "Exam EN B2",
+          "language": "en",
+          "level": "b2",
+          "track": "Exam",
+          "family": "exam",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 25,
+            "planned": 0,
+            "total": 25
+          },
+          "roadmap": "roadmaps/exam-en-b2.json",
+          "curriculum": {
+            "file": "curriculums/en/exam/B2.json",
+            "lessons": 25,
+            "speaking": {
+              "count": 25,
+              "min": 15,
+              "median": 20,
+              "max": 90
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "exam",
+              "listening",
+              "reading",
+              "speaking",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "exam-en-c1",
+          "title": "Exam EN C1",
+          "language": "en",
+          "level": "c1",
+          "track": "Exam",
+          "family": "exam",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 25,
+            "planned": 0,
+            "total": 25
+          },
+          "roadmap": "roadmaps/exam-en-c1.json",
+          "curriculum": {
+            "file": "curriculums/en/exam/C1.json",
+            "lessons": 25,
+            "speaking": {
+              "count": 25,
+              "min": 15,
+              "median": 20,
+              "max": 90
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "exam",
+              "listening",
+              "reading",
+              "speaking",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "exam-en-c2",
+          "title": "Exam EN C2",
+          "language": "en",
+          "level": "c2",
+          "track": "Exam",
+          "family": "exam",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 25,
+            "planned": 0,
+            "total": 25
+          },
+          "roadmap": "roadmaps/exam-en-c2.json",
+          "curriculum": {
+            "file": "curriculums/en/exam/C2.json",
+            "lessons": 25,
+            "speaking": {
+              "count": 25,
+              "min": 15,
+              "median": 20,
+              "max": 90
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "exam",
+              "listening",
+              "reading",
+              "speaking",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "exam-fr-b1",
+          "title": "Exam FR B1",
+          "language": "fr",
+          "level": "b1",
+          "track": "Exam",
+          "family": "exam",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 25,
+            "planned": 0,
+            "total": 25
+          },
+          "roadmap": "roadmaps/exam-fr-b1.json",
+          "curriculum": {
+            "file": "curriculums/fr/exam/B1.json",
+            "lessons": 25,
+            "speaking": {
+              "count": 25,
+              "min": 10,
+              "median": 15,
+              "max": 80
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "exam",
+              "listening",
+              "reading",
+              "speaking",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "exam-fr-b2",
+          "title": "Exam FR B2",
+          "language": "fr",
+          "level": "b2",
+          "track": "Exam",
+          "family": "exam",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 25,
+            "planned": 0,
+            "total": 25
+          },
+          "roadmap": "roadmaps/exam-fr-b2.json",
+          "curriculum": {
+            "file": "curriculums/fr/exam/B2.json",
+            "lessons": 25,
+            "speaking": {
+              "count": 25,
+              "min": 10,
+              "median": 15,
+              "max": 80
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "exam",
+              "listening",
+              "reading",
+              "speaking",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "exam-fr-c1",
+          "title": "Exam FR C1",
+          "language": "fr",
+          "level": "c1",
+          "track": "Exam",
+          "family": "exam",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 25,
+            "planned": 0,
+            "total": 25
+          },
+          "roadmap": "roadmaps/exam-fr-c1.json",
+          "curriculum": {
+            "file": "curriculums/fr/exam/C1.json",
+            "lessons": 25,
+            "speaking": {
+              "count": 25,
+              "min": 10,
+              "median": 15,
+              "max": 80
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "exam",
+              "listening",
+              "reading",
+              "speaking",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "exam-fr-c2",
+          "title": "Exam FR C2",
+          "language": "fr",
+          "level": "c2",
+          "track": "Exam",
+          "family": "exam",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 25,
+            "planned": 0,
+            "total": 25
+          },
+          "roadmap": "roadmaps/exam-fr-c2.json",
+          "curriculum": {
+            "file": "curriculums/fr/exam/C2.json",
+            "lessons": 25,
+            "speaking": {
+              "count": 25,
+              "min": 10,
+              "median": 15,
+              "max": 80
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "exam",
+              "listening",
+              "reading",
+              "speaking",
+              "writing"
+            ]
+          }
+        }
+      ]
+    },
+    "general": {
+      "key": "general",
+      "label": "General",
+      "kind": "core",
+      "core": true,
+      "summary": {
+        "courses": 80,
+        "activeCourses": 27,
+        "hiddenCourses": 53,
+        "completeCourses": 27,
+        "partialCourses": 0,
+        "announcedCourses": 0,
+        "noRoadmapCourses": 0,
+        "emptyCourses": 0,
+        "availableLessons": 2307,
+        "plannedLessons": 0,
+        "hiddenLessons": 127,
+        "speaking": {
+          "count": 25,
+          "min": 50,
+          "median": 50,
+          "max": 65
+        },
+        "languages": {
+          "ba": {
+            "activeCourses": 0,
+            "hiddenCourses": 4,
+            "availableLessons": 0,
+            "plannedLessons": 0,
+            "availableLevels": [],
+            "completeLevels": [],
+            "partialLevels": [],
+            "announcedLevels": [],
+            "hiddenLevels": [
+              "a1",
+              "a2",
+              "b1",
+              "b2"
+            ],
+            "hiddenOnlyLevels": [
+              "a1",
+              "a2",
+              "b1",
+              "b2"
+            ],
+            "duplicateLevels": [],
+            "entryBand": null,
+            "exitBand": null,
+            "completeBand": null
+          },
+          "br": {
+            "activeCourses": 0,
+            "hiddenCourses": 4,
+            "availableLessons": 0,
+            "plannedLessons": 0,
+            "availableLevels": [],
+            "completeLevels": [],
+            "partialLevels": [],
+            "announcedLevels": [],
+            "hiddenLevels": [
+              "a1",
+              "a2",
+              "b1",
+              "b2"
+            ],
+            "hiddenOnlyLevels": [
+              "a1",
+              "a2",
+              "b1",
+              "b2"
+            ],
+            "duplicateLevels": [],
+            "entryBand": null,
+            "exitBand": null,
+            "completeBand": null
+          },
+          "de": {
+            "activeCourses": 1,
+            "hiddenCourses": 5,
+            "availableLessons": 65,
+            "plannedLessons": 0,
+            "availableLevels": [
+              "a1"
+            ],
+            "completeLevels": [
+              "a1"
+            ],
+            "partialLevels": [],
+            "announcedLevels": [],
+            "hiddenLevels": [
+              "a2",
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "hiddenOnlyLevels": [
+              "a2",
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "duplicateLevels": [],
+            "entryBand": "a1",
+            "exitBand": "a1",
+            "completeBand": {
+              "from": "a1",
+              "to": "a1"
+            }
+          },
+          "el": {
+            "activeCourses": 2,
+            "hiddenCourses": 4,
+            "availableLessons": 130,
+            "plannedLessons": 0,
+            "availableLevels": [
+              "a1",
+              "a2"
+            ],
+            "completeLevels": [
+              "a1",
+              "a2"
+            ],
+            "partialLevels": [],
+            "announcedLevels": [],
+            "hiddenLevels": [
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "hiddenOnlyLevels": [
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "duplicateLevels": [],
+            "entryBand": "a1",
+            "exitBand": "a2",
+            "completeBand": {
+              "from": "a1",
+              "to": "a2"
+            }
+          },
+          "en": {
+            "activeCourses": 7,
+            "hiddenCourses": 7,
+            "availableLessons": 853,
+            "plannedLessons": 0,
+            "availableLevels": [
+              "a1",
+              "a2",
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "completeLevels": [
+              "a1",
+              "a2",
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "partialLevels": [],
+            "announcedLevels": [],
+            "hiddenLevels": [
+              "a1",
+              "a2",
+              "b1",
+              "b2"
+            ],
+            "hiddenOnlyLevels": [],
+            "duplicateLevels": [
+              "a2"
+            ],
+            "entryBand": "a1",
+            "exitBand": "c2",
+            "completeBand": {
+              "from": "a1",
+              "to": "c2"
+            }
+          },
+          "es": {
+            "activeCourses": 1,
+            "hiddenCourses": 5,
+            "availableLessons": 65,
+            "plannedLessons": 0,
+            "availableLevels": [
+              "a1"
+            ],
+            "completeLevels": [
+              "a1"
+            ],
+            "partialLevels": [],
+            "announcedLevels": [],
+            "hiddenLevels": [
+              "a2",
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "hiddenOnlyLevels": [
+              "a2",
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "duplicateLevels": [],
+            "entryBand": "a1",
+            "exitBand": "a1",
+            "completeBand": {
+              "from": "a1",
+              "to": "a1"
+            }
+          },
+          "fr": {
+            "activeCourses": 6,
+            "hiddenCourses": 0,
+            "availableLessons": 467,
+            "plannedLessons": 0,
+            "availableLevels": [
+              "a1",
+              "a2",
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "completeLevels": [
+              "a1",
+              "a2",
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "partialLevels": [],
+            "announcedLevels": [],
+            "hiddenLevels": [],
+            "hiddenOnlyLevels": [],
+            "duplicateLevels": [],
+            "entryBand": "a1",
+            "exitBand": "c2",
+            "completeBand": {
+              "from": "a1",
+              "to": "c2"
+            }
+          },
+          "hy": {
+            "activeCourses": 0,
+            "hiddenCourses": 6,
+            "availableLessons": 0,
+            "plannedLessons": 0,
+            "availableLevels": [],
+            "completeLevels": [],
+            "partialLevels": [],
+            "announcedLevels": [],
+            "hiddenLevels": [
+              "a1",
+              "a2",
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "hiddenOnlyLevels": [
+              "a1",
+              "a2",
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "duplicateLevels": [],
+            "entryBand": null,
+            "exitBand": null,
+            "completeBand": null
+          },
+          "it": {
+            "activeCourses": 3,
+            "hiddenCourses": 3,
+            "availableLessons": 195,
+            "plannedLessons": 0,
+            "availableLevels": [
+              "a1",
+              "a2",
+              "b1"
+            ],
+            "completeLevels": [
+              "a1",
+              "a2",
+              "b1"
+            ],
+            "partialLevels": [],
+            "announcedLevels": [],
+            "hiddenLevels": [
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "hiddenOnlyLevels": [
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "duplicateLevels": [],
+            "entryBand": "a1",
+            "exitBand": "b1",
+            "completeBand": {
+              "from": "a1",
+              "to": "b1"
+            }
+          },
+          "ka": {
+            "activeCourses": 0,
+            "hiddenCourses": 6,
+            "availableLessons": 0,
+            "plannedLessons": 0,
+            "availableLevels": [],
+            "completeLevels": [],
+            "partialLevels": [],
+            "announcedLevels": [],
+            "hiddenLevels": [
+              "a1",
+              "a2",
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "hiddenOnlyLevels": [
+              "a1",
+              "a2",
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "duplicateLevels": [],
+            "entryBand": null,
+            "exitBand": null,
+            "completeBand": null
+          },
+          "pt": {
+            "activeCourses": 1,
+            "hiddenCourses": 5,
+            "availableLessons": 65,
+            "plannedLessons": 0,
+            "availableLevels": [
+              "a1"
+            ],
+            "completeLevels": [
+              "a1"
+            ],
+            "partialLevels": [],
+            "announcedLevels": [],
+            "hiddenLevels": [
+              "a2",
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "hiddenOnlyLevels": [
+              "a2",
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "duplicateLevels": [],
+            "entryBand": "a1",
+            "exitBand": "a1",
+            "completeBand": {
+              "from": "a1",
+              "to": "a1"
+            }
+          },
+          "ru": {
+            "activeCourses": 6,
+            "hiddenCourses": 0,
+            "availableLessons": 467,
+            "plannedLessons": 0,
+            "availableLevels": [
+              "a1",
+              "a2",
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "completeLevels": [
+              "a1",
+              "a2",
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "partialLevels": [],
+            "announcedLevels": [],
+            "hiddenLevels": [],
+            "hiddenOnlyLevels": [],
+            "duplicateLevels": [],
+            "entryBand": "a1",
+            "exitBand": "c2",
+            "completeBand": {
+              "from": "a1",
+              "to": "c2"
+            }
+          },
+          "tt": {
+            "activeCourses": 0,
+            "hiddenCourses": 4,
+            "availableLessons": 0,
+            "plannedLessons": 0,
+            "availableLevels": [],
+            "completeLevels": [],
+            "partialLevels": [],
+            "announcedLevels": [],
+            "hiddenLevels": [
+              "a1",
+              "a2",
+              "b1",
+              "b2"
+            ],
+            "hiddenOnlyLevels": [
+              "a1",
+              "a2",
+              "b1",
+              "b2"
+            ],
+            "duplicateLevels": [],
+            "entryBand": null,
+            "exitBand": null,
+            "completeBand": null
+          }
+        }
+      },
+      "courses": [
+        {
+          "courseId": "general-ba-a1",
+          "title": "General BA A1",
+          "language": "ba",
+          "level": "a1",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": {
+            "file": "curriculums/ba/general/A1.json",
+            "lessons": 55,
+            "speaking": null,
+            "durations": [],
+            "practiceTypes": []
+          }
+        },
+        {
+          "courseId": "general-ba-a2",
+          "title": "General BA A2",
+          "language": "ba",
+          "level": "a2",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": null
+        },
+        {
+          "courseId": "general-ba-b1",
+          "title": "General BA B1",
+          "language": "ba",
+          "level": "b1",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": null
+        },
+        {
+          "courseId": "general-ba-b2",
+          "title": "General BA B2",
+          "language": "ba",
+          "level": "b2",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": {
+            "file": "curriculums/ba/general/B2.json",
+            "lessons": 21,
+            "speaking": {
+              "count": 21,
+              "min": 40,
+              "median": 45,
+              "max": 80
+            },
+            "durations": [
+              60,
+              90
+            ],
+            "practiceTypes": [
+              "listening",
+              "reading",
+              "speaking",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-br-a1",
+          "title": "General BR A1",
+          "language": "br",
+          "level": "a1",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": {
+            "file": "curriculums/br/general/A1.json",
+            "lessons": 65,
+            "speaking": {
+              "count": 65,
+              "min": 55,
+              "median": 55,
+              "max": 55
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "grammar",
+              "listening",
+              "reading",
+              "speaking",
+              "vocabulary",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-br-a2",
+          "title": "General BR A2",
+          "language": "br",
+          "level": "a2",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": {
+            "file": "curriculums/br/general/A2.json",
+            "lessons": 65,
+            "speaking": {
+              "count": 65,
+              "min": 55,
+              "median": 55,
+              "max": 55
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "grammar",
+              "listening",
+              "reading",
+              "speaking",
+              "vocabulary",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-br-b1",
+          "title": "General BR B1",
+          "language": "br",
+          "level": "b1",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": {
+            "file": "curriculums/br/general/B1.json",
+            "lessons": 65,
+            "speaking": {
+              "count": 65,
+              "min": 55,
+              "median": 55,
+              "max": 55
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "grammar",
+              "listening",
+              "reading",
+              "speaking",
+              "vocabulary",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-br-b2",
+          "title": "General BR B2",
+          "language": "br",
+          "level": "b2",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": {
+            "file": "curriculums/br/general/B2.json",
+            "lessons": 65,
+            "speaking": {
+              "count": 65,
+              "min": 55,
+              "median": 55,
+              "max": 55
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "grammar",
+              "listening",
+              "reading",
+              "speaking",
+              "vocabulary",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-de-a1",
+          "title": "General German A1",
+          "language": "de",
+          "level": "a1",
+          "track": "General",
+          "family": "general",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 65,
+            "planned": 0,
+            "total": 65
+          },
+          "roadmap": "roadmaps/general-de-a1.json",
+          "curriculum": {
+            "file": "curriculums/de/general/A1.json",
+            "lessons": 65,
+            "speaking": {
+              "count": 65,
+              "min": 55,
+              "median": 55,
+              "max": 55
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "grammar",
+              "listening",
+              "reading",
+              "speaking",
+              "vocabulary",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-de-a2",
+          "title": "General DE A2",
+          "language": "de",
+          "level": "a2",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": {
+            "file": "curriculums/de/general/A2.json",
+            "lessons": 65,
+            "speaking": {
+              "count": 65,
+              "min": 55,
+              "median": 55,
+              "max": 55
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "grammar",
+              "listening",
+              "reading",
+              "speaking",
+              "vocabulary",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-de-b1",
+          "title": "General DE B1",
+          "language": "de",
+          "level": "b1",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": {
+            "file": "curriculums/de/general/B1.json",
+            "lessons": 65,
+            "speaking": {
+              "count": 65,
+              "min": 55,
+              "median": 55,
+              "max": 55
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "grammar",
+              "listening",
+              "reading",
+              "speaking",
+              "vocabulary",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-de-b2",
+          "title": "General DE B2",
+          "language": "de",
+          "level": "b2",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": {
+            "file": "curriculums/de/general/B2.json",
+            "lessons": 65,
+            "speaking": {
+              "count": 65,
+              "min": 55,
+              "median": 55,
+              "max": 55
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "grammar",
+              "listening",
+              "reading",
+              "speaking",
+              "vocabulary",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-de-c1",
+          "title": "General DE C1",
+          "language": "de",
+          "level": "c1",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": {
+            "file": "curriculums/de/general/C1.json",
+            "lessons": 65,
+            "speaking": {
+              "count": 65,
+              "min": 55,
+              "median": 55,
+              "max": 55
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "grammar",
+              "listening",
+              "reading",
+              "speaking",
+              "vocabulary",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-de-c2",
+          "title": "General DE C2",
+          "language": "de",
+          "level": "c2",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": null
+        },
+        {
+          "courseId": "general-el-a1",
+          "title": "General Greek A1",
+          "language": "el",
+          "level": "a1",
+          "track": "General",
+          "family": "general",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 65,
+            "planned": 0,
+            "total": 65
+          },
+          "roadmap": "roadmaps/general-el-a1.json",
+          "curriculum": {
+            "file": "curriculums/el/general/A1.json",
+            "lessons": 65,
+            "speaking": {
+              "count": 65,
+              "min": 50,
+              "median": 50,
+              "max": 50
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "listening",
+              "reading",
+              "speaking",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-el-a2",
+          "title": "General Greek A2",
+          "language": "el",
+          "level": "a2",
+          "track": "General",
+          "family": "general",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 65,
+            "planned": 0,
+            "total": 65
+          },
+          "roadmap": "roadmaps/general-el-a2.json",
+          "curriculum": {
+            "file": "curriculums/el/general/A2.json",
+            "lessons": 65,
+            "speaking": {
+              "count": 65,
+              "min": 50,
+              "median": 50,
+              "max": 50
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "listening",
+              "reading",
+              "speaking",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-el-b1",
+          "title": "General EL B1",
+          "language": "el",
+          "level": "b1",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": null
+        },
+        {
+          "courseId": "general-el-b2",
+          "title": "General EL B2",
+          "language": "el",
+          "level": "b2",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": null
+        },
+        {
+          "courseId": "general-el-c1",
+          "title": "General EL C1",
+          "language": "el",
+          "level": "c1",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": null
+        },
+        {
+          "courseId": "general-el-c2",
+          "title": "General EL C2",
+          "language": "el",
+          "level": "c2",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": null
+        },
+        {
+          "courseId": "general-en-a1",
+          "title": "General English A1",
+          "language": "en",
+          "level": "a1",
+          "track": "General",
+          "family": "general",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 180,
+            "planned": 0,
+            "total": 180
+          },
+          "roadmap": "roadmaps/general-en-a1.json",
+          "curriculum": {
+            "file": "curriculums/en/general/A1.json",
+            "lessons": 180,
+            "speaking": {
+              "count": 52,
+              "min": 60,
+              "median": 60,
+              "max": 60
+            },
+            "durations": [
+              45,
+              50
+            ],
+            "practiceTypes": [
+              "grammar",
+              "listening",
+              "reading",
+              "speaking",
+              "vocabulary",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-en-a1-entry",
+          "title": "General English A1 Starter",
+          "language": "en",
+          "level": "a1",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 48,
+            "planned": 0,
+            "total": 48
+          },
+          "roadmap": "roadmaps/general-en-a1-entry.json",
+          "curriculum": {
+            "file": "curriculums/en/general/A1.json",
+            "lessons": 180,
+            "speaking": {
+              "count": 52,
+              "min": 60,
+              "median": 60,
+              "max": 60
+            },
+            "durations": [
+              45,
+              50
+            ],
+            "practiceTypes": [
+              "grammar",
+              "listening",
+              "reading",
+              "speaking",
+              "vocabulary",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "vocabulary-en-a1",
+          "title": "Vocabulary Practice A1 - Elementary",
+          "language": "en",
+          "level": "a1",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 4,
+            "total": 4
+          },
+          "roadmap": "roadmaps/vocabulary-en-a1.json",
+          "curriculum": {
+            "file": "curriculums/en/general/A1.json",
+            "lessons": 180,
+            "speaking": {
+              "count": 52,
+              "min": 60,
+              "median": 60,
+              "max": 60
+            },
+            "durations": [
+              45,
+              50
+            ],
+            "practiceTypes": [
+              "grammar",
+              "listening",
+              "reading",
+              "speaking",
+              "vocabulary",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-en-a2",
+          "title": "General English A2",
+          "language": "en",
+          "level": "a2",
+          "track": "General",
+          "family": "general",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 93,
+            "planned": 0,
+            "total": 93
+          },
+          "roadmap": "roadmaps/general-en-a2.json",
+          "curriculum": {
+            "file": "curriculums/en/general/A2.json",
+            "lessons": 141,
+            "speaking": {
+              "count": 141,
+              "min": 45,
+              "median": 55,
+              "max": 70
+            },
+            "durations": [
+              50,
+              60,
+              90
+            ],
+            "practiceTypes": [
+              "grammar",
+              "listening",
+              "reading",
+              "speaking",
+              "vocabulary",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-en-a2-curriculum",
+          "title": "General English A2 — Curriculum Edition",
+          "language": "en",
+          "level": "a2",
+          "track": "General",
+          "family": "general",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 141,
+            "planned": 0,
+            "total": 141
+          },
+          "roadmap": "roadmaps/general-en-a2-curriculum.json",
+          "curriculum": {
+            "file": "curriculums/en/general/A2.json",
+            "lessons": 141,
+            "speaking": {
+              "count": 141,
+              "min": 45,
+              "median": 55,
+              "max": 70
+            },
+            "durations": [
+              50,
+              60,
+              90
+            ],
+            "practiceTypes": [
+              "grammar",
+              "listening",
+              "reading",
+              "speaking",
+              "vocabulary",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "phrasal-verbs-en-a2",
+          "title": "Phrasal Verbs A2 - Pre-Intermediate",
+          "language": "en",
+          "level": "a2",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 5,
+            "total": 5
+          },
+          "roadmap": "roadmaps/phrasal-verbs-en-a2.json",
+          "curriculum": {
+            "file": "curriculums/en/general/A2.json",
+            "lessons": 141,
+            "speaking": {
+              "count": 141,
+              "min": 45,
+              "median": 55,
+              "max": 70
+            },
+            "durations": [
+              50,
+              60,
+              90
+            ],
+            "practiceTypes": [
+              "grammar",
+              "listening",
+              "reading",
+              "speaking",
+              "vocabulary",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "vocabulary-en-a2",
+          "title": "Vocabulary Practice A2 - Pre-Intermediate",
+          "language": "en",
+          "level": "a2",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 32,
+            "total": 32
+          },
+          "roadmap": "roadmaps/vocabulary-en-a2.json",
+          "curriculum": {
+            "file": "curriculums/en/general/A2.json",
+            "lessons": 141,
+            "speaking": {
+              "count": 141,
+              "min": 45,
+              "median": 55,
+              "max": 70
+            },
+            "durations": [
+              50,
+              60,
+              90
+            ],
+            "practiceTypes": [
+              "grammar",
+              "listening",
+              "reading",
+              "speaking",
+              "vocabulary",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-en-b1",
+          "title": "General English B1",
+          "language": "en",
+          "level": "b1",
+          "track": "General",
+          "family": "general",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 120,
+            "planned": 0,
+            "total": 120
+          },
+          "roadmap": "roadmaps/general-en-b1.json",
+          "curriculum": {
+            "file": "curriculums/en/general/B1.json",
+            "lessons": 120,
+            "speaking": {
+              "count": 120,
+              "min": 45,
+              "median": 60,
+              "max": 70
+            },
+            "durations": [
+              55,
+              60,
+              90
+            ],
+            "practiceTypes": [
+              "grammar",
+              "listening",
+              "reading",
+              "speaking",
+              "vocabulary",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "phrasal-verbs-en-b1",
+          "title": "Phrasal Verbs B1 - Intermediate",
+          "language": "en",
+          "level": "b1",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 15,
+            "total": 15
+          },
+          "roadmap": "roadmaps/phrasal-verbs-en-b1.json",
+          "curriculum": {
+            "file": "curriculums/en/general/B1.json",
+            "lessons": 120,
+            "speaking": {
+              "count": 120,
+              "min": 45,
+              "median": 60,
+              "max": 70
+            },
+            "durations": [
+              55,
+              60,
+              90
+            ],
+            "practiceTypes": [
+              "grammar",
+              "listening",
+              "reading",
+              "speaking",
+              "vocabulary",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "vocabulary-en-b1",
+          "title": "Vocabulary Practice B1 - Intermediate",
+          "language": "en",
+          "level": "b1",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 2,
+            "total": 2
+          },
+          "roadmap": "roadmaps/vocabulary-en-b1.json",
+          "curriculum": {
+            "file": "curriculums/en/general/B1.json",
+            "lessons": 120,
+            "speaking": {
+              "count": 120,
+              "min": 45,
+              "median": 60,
+              "max": 70
+            },
+            "durations": [
+              55,
+              60,
+              90
+            ],
+            "practiceTypes": [
+              "grammar",
+              "listening",
+              "reading",
+              "speaking",
+              "vocabulary",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-en-b2",
+          "title": "General English B2",
+          "language": "en",
+          "level": "b2",
+          "track": "General",
+          "family": "general",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 160,
+            "planned": 0,
+            "total": 160
+          },
+          "roadmap": "roadmaps/general-en-b2.json",
+          "curriculum": {
+            "file": "curriculums/en/general/B2.json",
+            "lessons": 160,
+            "speaking": {
+              "count": 160,
+              "min": 45,
+              "median": 60,
+              "max": 75
+            },
+            "durations": [
+              60,
+              90
+            ],
+            "practiceTypes": [
+              "grammar",
+              "listening",
+              "reading",
+              "speaking",
+              "vocabulary",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "phrasal-verbs-en-b2",
+          "title": "Phrasal Verbs B2 - Upper-Intermediate",
+          "language": "en",
+          "level": "b2",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 21,
+            "total": 21
+          },
+          "roadmap": "roadmaps/phrasal-verbs-en-b2.json",
+          "curriculum": {
+            "file": "curriculums/en/general/B2.json",
+            "lessons": 160,
+            "speaking": {
+              "count": 160,
+              "min": 45,
+              "median": 60,
+              "max": 75
+            },
+            "durations": [
+              60,
+              90
+            ],
+            "practiceTypes": [
+              "grammar",
+              "listening",
+              "reading",
+              "speaking",
+              "vocabulary",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-en-c1",
+          "title": "General English C1",
+          "language": "en",
+          "level": "c1",
+          "track": "General",
+          "family": "general",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 94,
+            "planned": 0,
+            "total": 94
+          },
+          "roadmap": "roadmaps/general-en-c1.json",
+          "curriculum": {
+            "file": "curriculums/en/general/C1.json",
+            "lessons": 94,
+            "speaking": {
+              "count": 94,
+              "min": 40,
+              "median": 65,
+              "max": 80
+            },
+            "durations": [
+              60,
+              65,
+              90
+            ],
+            "practiceTypes": [
+              "grammar",
+              "listening",
+              "reading",
+              "speaking",
+              "vocabulary",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-en-c2",
+          "title": "General English C2",
+          "language": "en",
+          "level": "c2",
+          "track": "General",
+          "family": "general",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 65,
+            "planned": 0,
+            "total": 65
+          },
+          "roadmap": "roadmaps/general-en-c2.json",
+          "curriculum": {
+            "file": "curriculums/en/general/C2.json",
+            "lessons": 65,
+            "speaking": {
+              "count": 65,
+              "min": 45,
+              "median": 50,
+              "max": 80
+            },
+            "durations": [
+              60,
+              90
+            ],
+            "practiceTypes": [
+              "listening",
+              "reading",
+              "speaking",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-es-a1",
+          "title": "General Spanish A1",
+          "language": "es",
+          "level": "a1",
+          "track": "General",
+          "family": "general",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 65,
+            "planned": 0,
+            "total": 65
+          },
+          "roadmap": "roadmaps/general-es-a1.json",
+          "curriculum": {
+            "file": "curriculums/es/general/A1.json",
+            "lessons": 65,
+            "speaking": {
+              "count": 65,
+              "min": 55,
+              "median": 55,
+              "max": 55
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "grammar",
+              "listening",
+              "reading",
+              "speaking",
+              "vocabulary",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-es-a2",
+          "title": "General ES A2",
+          "language": "es",
+          "level": "a2",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": {
+            "file": "curriculums/es/general/A2.json",
+            "lessons": 65,
+            "speaking": {
+              "count": 65,
+              "min": 55,
+              "median": 55,
+              "max": 55
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "grammar",
+              "listening",
+              "reading",
+              "speaking",
+              "vocabulary",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-es-b1",
+          "title": "General ES B1",
+          "language": "es",
+          "level": "b1",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": {
+            "file": "curriculums/es/general/B1.json",
+            "lessons": 65,
+            "speaking": {
+              "count": 65,
+              "min": 55,
+              "median": 55,
+              "max": 55
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "grammar",
+              "listening",
+              "reading",
+              "speaking",
+              "vocabulary",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-es-b2",
+          "title": "General ES B2",
+          "language": "es",
+          "level": "b2",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": {
+            "file": "curriculums/es/general/B2.json",
+            "lessons": 65,
+            "speaking": {
+              "count": 65,
+              "min": 55,
+              "median": 55,
+              "max": 55
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "grammar",
+              "listening",
+              "reading",
+              "speaking",
+              "vocabulary",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-es-c1",
+          "title": "General ES C1",
+          "language": "es",
+          "level": "c1",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": {
+            "file": "curriculums/es/general/C1.json",
+            "lessons": 65,
+            "speaking": {
+              "count": 65,
+              "min": 55,
+              "median": 55,
+              "max": 55
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "grammar",
+              "listening",
+              "reading",
+              "speaking",
+              "vocabulary",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-es-c2",
+          "title": "General ES C2",
+          "language": "es",
+          "level": "c2",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": null
+        },
+        {
+          "courseId": "general-fr-a1",
+          "title": "General French A1",
+          "language": "fr",
+          "level": "a1",
+          "track": "General",
+          "family": "general",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 142,
+            "planned": 0,
+            "total": 142
+          },
+          "roadmap": "roadmaps/general-fr-a1.json",
+          "curriculum": {
+            "file": "curriculums/fr/general/A1.json",
+            "lessons": 142,
+            "speaking": null,
+            "durations": [],
+            "practiceTypes": []
+          }
+        },
+        {
+          "courseId": "general-fr-a2",
+          "title": "General French A2",
+          "language": "fr",
+          "level": "a2",
+          "track": "General",
+          "family": "general",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 65,
+            "planned": 0,
+            "total": 65
+          },
+          "roadmap": "roadmaps/general-fr-a2.json",
+          "curriculum": {
+            "file": "curriculums/fr/general/A2.json",
+            "lessons": 65,
+            "speaking": {
+              "count": 65,
+              "min": 45,
+              "median": 50,
+              "max": 70
+            },
+            "durations": [
+              60,
+              90
+            ],
+            "practiceTypes": [
+              "listening",
+              "reading",
+              "speaking",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-fr-b1",
+          "title": "General French B1",
+          "language": "fr",
+          "level": "b1",
+          "track": "General",
+          "family": "general",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 65,
+            "planned": 0,
+            "total": 65
+          },
+          "roadmap": "roadmaps/general-fr-b1.json",
+          "curriculum": {
+            "file": "curriculums/fr/general/B1.json",
+            "lessons": 65,
+            "speaking": {
+              "count": 65,
+              "min": 45,
+              "median": 50,
+              "max": 70
+            },
+            "durations": [
+              60,
+              90
+            ],
+            "practiceTypes": [
+              "listening",
+              "reading",
+              "speaking",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-fr-b2",
+          "title": "General French B2",
+          "language": "fr",
+          "level": "b2",
+          "track": "General",
+          "family": "general",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 65,
+            "planned": 0,
+            "total": 65
+          },
+          "roadmap": "roadmaps/general-fr-b2.json",
+          "curriculum": {
+            "file": "curriculums/fr/general/B2.json",
+            "lessons": 65,
+            "speaking": {
+              "count": 65,
+              "min": 45,
+              "median": 50,
+              "max": 75
+            },
+            "durations": [
+              60,
+              90
+            ],
+            "practiceTypes": [
+              "listening",
+              "reading",
+              "speaking",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-fr-c1",
+          "title": "General French C1",
+          "language": "fr",
+          "level": "c1",
+          "track": "General",
+          "family": "general",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 65,
+            "planned": 0,
+            "total": 65
+          },
+          "roadmap": "roadmaps/general-fr-c1.json",
+          "curriculum": {
+            "file": "curriculums/fr/general/C1.json",
+            "lessons": 65,
+            "speaking": {
+              "count": 65,
+              "min": 55,
+              "median": 55,
+              "max": 55
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "grammar",
+              "listening",
+              "reading",
+              "speaking",
+              "vocabulary",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-fr-c2",
+          "title": "General French C2",
+          "language": "fr",
+          "level": "c2",
+          "track": "General",
+          "family": "general",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 65,
+            "planned": 0,
+            "total": 65
+          },
+          "roadmap": "roadmaps/general-fr-c2.json",
+          "curriculum": {
+            "file": "curriculums/fr/general/C2.json",
+            "lessons": 65,
+            "speaking": {
+              "count": 65,
+              "min": 45,
+              "median": 50,
+              "max": 80
+            },
+            "durations": [
+              60,
+              90
+            ],
+            "practiceTypes": [
+              "listening",
+              "reading",
+              "speaking",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-hy-a1",
+          "title": "General HY A1",
+          "language": "hy",
+          "level": "a1",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": {
+            "file": "curriculums/hy/general/A1.json",
+            "lessons": 55,
+            "speaking": null,
+            "durations": [],
+            "practiceTypes": []
+          }
+        },
+        {
+          "courseId": "general-hy-a2",
+          "title": "General HY A2",
+          "language": "hy",
+          "level": "a2",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": null
+        },
+        {
+          "courseId": "general-hy-b1",
+          "title": "General HY B1",
+          "language": "hy",
+          "level": "b1",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": null
+        },
+        {
+          "courseId": "general-hy-b2",
+          "title": "General HY B2",
+          "language": "hy",
+          "level": "b2",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": null
+        },
+        {
+          "courseId": "general-hy-c1",
+          "title": "General HY C1",
+          "language": "hy",
+          "level": "c1",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": {
+            "file": "curriculums/hy/general/C1.json",
+            "lessons": 21,
+            "speaking": {
+              "count": 21,
+              "min": 40,
+              "median": 45,
+              "max": 80
+            },
+            "durations": [
+              60,
+              90
+            ],
+            "practiceTypes": [
+              "listening",
+              "reading",
+              "speaking",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-hy-c2",
+          "title": "General HY C2",
+          "language": "hy",
+          "level": "c2",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": null
+        },
+        {
+          "courseId": "general-it-a1",
+          "title": "General Italian A1",
+          "language": "it",
+          "level": "a1",
+          "track": "General",
+          "family": "general",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 65,
+            "planned": 0,
+            "total": 65
+          },
+          "roadmap": "roadmaps/general-it-a1.json",
+          "curriculum": {
+            "file": "curriculums/it/general/A1.json",
+            "lessons": 65,
+            "speaking": {
+              "count": 65,
+              "min": 60,
+              "median": 60,
+              "max": 60
+            },
+            "durations": [
+              50
+            ],
+            "practiceTypes": [
+              "listening",
+              "reading",
+              "speaking",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-it-a2",
+          "title": "General Italian A2",
+          "language": "it",
+          "level": "a2",
+          "track": "General",
+          "family": "general",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 65,
+            "planned": 0,
+            "total": 65
+          },
+          "roadmap": "roadmaps/general-it-a2.json",
+          "curriculum": {
+            "file": "curriculums/it/general/A2.json",
+            "lessons": 65,
+            "speaking": {
+              "count": 65,
+              "min": 50,
+              "median": 50,
+              "max": 50
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "listening",
+              "reading",
+              "speaking",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-it-b1",
+          "title": "General Italian B1",
+          "language": "it",
+          "level": "b1",
+          "track": "General",
+          "family": "general",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 65,
+            "planned": 0,
+            "total": 65
+          },
+          "roadmap": "roadmaps/general-it-b1.json",
+          "curriculum": {
+            "file": "curriculums/it/general/B1.json",
+            "lessons": 65,
+            "speaking": {
+              "count": 65,
+              "min": 50,
+              "median": 50,
+              "max": 50
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "listening",
+              "reading",
+              "speaking",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-it-b2",
+          "title": "General IT B2",
+          "language": "it",
+          "level": "b2",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": null
+        },
+        {
+          "courseId": "general-it-c1",
+          "title": "General IT C1",
+          "language": "it",
+          "level": "c1",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": null
+        },
+        {
+          "courseId": "general-it-c2",
+          "title": "General IT C2",
+          "language": "it",
+          "level": "c2",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": null
+        },
+        {
+          "courseId": "general-ka-a1",
+          "title": "General KA A1",
+          "language": "ka",
+          "level": "a1",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": {
+            "file": "curriculums/ka/general/A1.json",
+            "lessons": 55,
+            "speaking": null,
+            "durations": [],
+            "practiceTypes": []
+          }
+        },
+        {
+          "courseId": "general-ka-a2",
+          "title": "General KA A2",
+          "language": "ka",
+          "level": "a2",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": null
+        },
+        {
+          "courseId": "general-ka-b1",
+          "title": "General KA B1",
+          "language": "ka",
+          "level": "b1",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": null
+        },
+        {
+          "courseId": "general-ka-b2",
+          "title": "General KA B2",
+          "language": "ka",
+          "level": "b2",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": null
+        },
+        {
+          "courseId": "general-ka-c1",
+          "title": "General KA C1",
+          "language": "ka",
+          "level": "c1",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": {
+            "file": "curriculums/ka/general/C1.json",
+            "lessons": 21,
+            "speaking": {
+              "count": 21,
+              "min": 40,
+              "median": 45,
+              "max": 80
+            },
+            "durations": [
+              60,
+              90
+            ],
+            "practiceTypes": [
+              "listening",
+              "reading",
+              "speaking",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-ka-c2",
+          "title": "General KA C2",
+          "language": "ka",
+          "level": "c2",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": null
+        },
+        {
+          "courseId": "general-pt-a1",
+          "title": "General Portuguese A1",
+          "language": "pt",
+          "level": "a1",
+          "track": "General",
+          "family": "general",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 65,
+            "planned": 0,
+            "total": 65
+          },
+          "roadmap": "roadmaps/general-pt-a1.json",
+          "curriculum": {
+            "file": "curriculums/pt/general/A1.json",
+            "lessons": 65,
+            "speaking": {
+              "count": 65,
+              "min": 55,
+              "median": 55,
+              "max": 55
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "grammar",
+              "listening",
+              "reading",
+              "speaking",
+              "vocabulary",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-pt-a2",
+          "title": "General PT A2",
+          "language": "pt",
+          "level": "a2",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": {
+            "file": "curriculums/pt/general/A2.json",
+            "lessons": 65,
+            "speaking": {
+              "count": 65,
+              "min": 55,
+              "median": 55,
+              "max": 55
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "grammar",
+              "listening",
+              "reading",
+              "speaking",
+              "vocabulary",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-pt-b1",
+          "title": "General PT B1",
+          "language": "pt",
+          "level": "b1",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": {
+            "file": "curriculums/pt/general/B1.json",
+            "lessons": 65,
+            "speaking": {
+              "count": 65,
+              "min": 55,
+              "median": 55,
+              "max": 55
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "grammar",
+              "listening",
+              "reading",
+              "speaking",
+              "vocabulary",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-pt-b2",
+          "title": "General PT B2",
+          "language": "pt",
+          "level": "b2",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": {
+            "file": "curriculums/pt/general/B2.json",
+            "lessons": 65,
+            "speaking": {
+              "count": 65,
+              "min": 55,
+              "median": 55,
+              "max": 55
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "grammar",
+              "listening",
+              "reading",
+              "speaking",
+              "vocabulary",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-pt-c1",
+          "title": "General PT C1",
+          "language": "pt",
+          "level": "c1",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": {
+            "file": "curriculums/pt/general/C1.json",
+            "lessons": 65,
+            "speaking": {
+              "count": 65,
+              "min": 55,
+              "median": 55,
+              "max": 55
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "grammar",
+              "listening",
+              "reading",
+              "speaking",
+              "vocabulary",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-pt-c2",
+          "title": "General PT C2",
+          "language": "pt",
+          "level": "c2",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": null
+        },
+        {
+          "courseId": "general-ru-a1",
+          "title": "General RU A1",
+          "language": "ru",
+          "level": "a1",
+          "track": "General",
+          "family": "general",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 142,
+            "planned": 0,
+            "total": 142
+          },
+          "roadmap": "roadmaps/general-ru-a1.json",
+          "curriculum": {
+            "file": "curriculums/ru/general/A1.json",
+            "lessons": 142,
+            "speaking": null,
+            "durations": [],
+            "practiceTypes": []
+          }
+        },
+        {
+          "courseId": "general-ru-a2",
+          "title": "General RU A2",
+          "language": "ru",
+          "level": "a2",
+          "track": "General",
+          "family": "general",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 65,
+            "planned": 0,
+            "total": 65
+          },
+          "roadmap": "roadmaps/general-ru-a2.json",
+          "curriculum": {
+            "file": "curriculums/ru/general/A2.json",
+            "lessons": 65,
+            "speaking": {
+              "count": 65,
+              "min": 45,
+              "median": 50,
+              "max": 70
+            },
+            "durations": [
+              60,
+              90
+            ],
+            "practiceTypes": [
+              "listening",
+              "reading",
+              "speaking",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-ru-b1",
+          "title": "General RU B1",
+          "language": "ru",
+          "level": "b1",
+          "track": "General",
+          "family": "general",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 65,
+            "planned": 0,
+            "total": 65
+          },
+          "roadmap": "roadmaps/general-ru-b1.json",
+          "curriculum": {
+            "file": "curriculums/ru/general/B1.json",
+            "lessons": 65,
+            "speaking": {
+              "count": 65,
+              "min": 45,
+              "median": 50,
+              "max": 75
+            },
+            "durations": [
+              60,
+              90
+            ],
+            "practiceTypes": [
+              "listening",
+              "reading",
+              "speaking",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-ru-b2",
+          "title": "General RU B2",
+          "language": "ru",
+          "level": "b2",
+          "track": "General",
+          "family": "general",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 65,
+            "planned": 0,
+            "total": 65
+          },
+          "roadmap": "roadmaps/general-ru-b2.json",
+          "curriculum": {
+            "file": "curriculums/ru/general/B2.json",
+            "lessons": 65,
+            "speaking": {
+              "count": 65,
+              "min": 45,
+              "median": 50,
+              "max": 75
+            },
+            "durations": [
+              60,
+              90
+            ],
+            "practiceTypes": [
+              "listening",
+              "reading",
+              "speaking",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-ru-c1",
+          "title": "General RU C1",
+          "language": "ru",
+          "level": "c1",
+          "track": "General",
+          "family": "general",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 65,
+            "planned": 0,
+            "total": 65
+          },
+          "roadmap": "roadmaps/general-ru-c1.json",
+          "curriculum": {
+            "file": "curriculums/ru/general/C1.json",
+            "lessons": 65,
+            "speaking": {
+              "count": 65,
+              "min": 55,
+              "median": 55,
+              "max": 55
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "grammar",
+              "listening",
+              "reading",
+              "speaking",
+              "vocabulary",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-ru-c2",
+          "title": "General RU C2",
+          "language": "ru",
+          "level": "c2",
+          "track": "General",
+          "family": "general",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 65,
+            "planned": 0,
+            "total": 65
+          },
+          "roadmap": "roadmaps/general-ru-c2.json",
+          "curriculum": {
+            "file": "curriculums/ru/general/C2.json",
+            "lessons": 65,
+            "speaking": {
+              "count": 65,
+              "min": 45,
+              "median": 50,
+              "max": 80
+            },
+            "durations": [
+              60,
+              90
+            ],
+            "practiceTypes": [
+              "listening",
+              "reading",
+              "speaking",
+              "writing"
+            ]
+          }
+        },
+        {
+          "courseId": "general-tt-a1",
+          "title": "General TT A1",
+          "language": "tt",
+          "level": "a1",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": {
+            "file": "curriculums/tt/general/A1.json",
+            "lessons": 55,
+            "speaking": null,
+            "durations": [],
+            "practiceTypes": []
+          }
+        },
+        {
+          "courseId": "general-tt-a2",
+          "title": "General TT A2",
+          "language": "tt",
+          "level": "a2",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": null
+        },
+        {
+          "courseId": "general-tt-b1",
+          "title": "General TT B1",
+          "language": "tt",
+          "level": "b1",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": null
+        },
+        {
+          "courseId": "general-tt-b2",
+          "title": "General TT B2",
+          "language": "tt",
+          "level": "b2",
+          "track": "General",
+          "family": "general",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": {
+            "file": "curriculums/tt/general/B2.json",
+            "lessons": 21,
+            "speaking": {
+              "count": 21,
+              "min": 40,
+              "median": 45,
+              "max": 80
+            },
+            "durations": [
+              60,
+              90
+            ],
+            "practiceTypes": [
+              "listening",
+              "reading",
+              "speaking",
+              "writing"
+            ]
+          }
+        }
+      ]
+    },
+    "grammar": {
+      "key": "grammar",
+      "label": "Grammar",
+      "kind": "practice",
+      "core": false,
+      "summary": {
+        "courses": 5,
+        "activeCourses": 0,
+        "hiddenCourses": 5,
+        "completeCourses": 0,
+        "partialCourses": 0,
+        "announcedCourses": 0,
+        "noRoadmapCourses": 0,
+        "emptyCourses": 0,
+        "availableLessons": 0,
+        "plannedLessons": 0,
+        "hiddenLessons": 206,
+        "speaking": null,
+        "languages": {
+          "en": {
+            "activeCourses": 0,
+            "hiddenCourses": 5,
+            "availableLessons": 0,
+            "plannedLessons": 0,
+            "availableLevels": [],
+            "completeLevels": [],
+            "partialLevels": [],
+            "announcedLevels": [],
+            "hiddenLevels": [
+              "a1",
+              "a2",
+              "b1",
+              "b2",
+              "c1"
+            ],
+            "hiddenOnlyLevels": [
+              "a1",
+              "a2",
+              "b1",
+              "b2",
+              "c1"
+            ],
+            "duplicateLevels": [],
+            "entryBand": null,
+            "exitBand": null,
+            "completeBand": null
+          }
+        }
+      },
+      "courses": [
+        {
+          "courseId": "grammar-en-a1",
+          "title": "Grammar Practice A1",
+          "language": "en",
+          "level": "a1",
+          "track": "Grammar",
+          "family": "grammar",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 42,
+            "total": 42
+          },
+          "roadmap": "roadmaps/grammar-en-a1.json",
+          "curriculum": null
+        },
+        {
+          "courseId": "grammar-en-a2",
+          "title": "Grammar Practice A2",
+          "language": "en",
+          "level": "a2",
+          "track": "Grammar",
+          "family": "grammar",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 34,
+            "total": 34
+          },
+          "roadmap": "roadmaps/grammar-en-a2.json",
+          "curriculum": null
+        },
+        {
+          "courseId": "grammar-en-b1",
+          "title": "Grammar Practice B1",
+          "language": "en",
+          "level": "b1",
+          "track": "Grammar",
+          "family": "grammar",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 52,
+            "total": 52
+          },
+          "roadmap": "roadmaps/grammar-en-b1.json",
+          "curriculum": null
+        },
+        {
+          "courseId": "grammar-en-b2",
+          "title": "Grammar Practice B2",
+          "language": "en",
+          "level": "b2",
+          "track": "Grammar",
+          "family": "grammar",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 53,
+            "total": 53
+          },
+          "roadmap": "roadmaps/grammar-en-b2.json",
+          "curriculum": null
+        },
+        {
+          "courseId": "grammar-en-c1",
+          "title": "Grammar Practice C1",
+          "language": "en",
+          "level": "c1",
+          "track": "Grammar",
+          "family": "grammar",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 25,
+            "total": 25
+          },
+          "roadmap": "roadmaps/grammar-en-c1.json",
+          "curriculum": null
+        }
+      ]
+    },
+    "professional": {
+      "key": "professional",
+      "label": "Professional",
+      "kind": "core",
+      "core": true,
+      "summary": {
+        "courses": 12,
+        "activeCourses": 8,
+        "hiddenCourses": 4,
+        "completeCourses": 8,
+        "partialCourses": 0,
+        "announcedCourses": 0,
+        "noRoadmapCourses": 0,
+        "emptyCourses": 0,
+        "availableLessons": 208,
+        "plannedLessons": 0,
+        "hiddenLessons": 0,
+        "speaking": null,
+        "languages": {
+          "en": {
+            "activeCourses": 4,
+            "hiddenCourses": 0,
+            "availableLessons": 112,
+            "plannedLessons": 0,
+            "availableLevels": [
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "completeLevels": [
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "partialLevels": [],
+            "announcedLevels": [],
+            "hiddenLevels": [],
+            "hiddenOnlyLevels": [],
+            "duplicateLevels": [],
+            "entryBand": "b1",
+            "exitBand": "c2",
+            "completeBand": {
+              "from": "b1",
+              "to": "c2"
+            }
+          },
+          "fr": {
+            "activeCourses": 4,
+            "hiddenCourses": 0,
+            "availableLessons": 96,
+            "plannedLessons": 0,
+            "availableLevels": [
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "completeLevels": [
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "partialLevels": [],
+            "announcedLevels": [],
+            "hiddenLevels": [],
+            "hiddenOnlyLevels": [],
+            "duplicateLevels": [],
+            "entryBand": "b1",
+            "exitBand": "c2",
+            "completeBand": {
+              "from": "b1",
+              "to": "c2"
+            }
+          },
+          "ru": {
+            "activeCourses": 0,
+            "hiddenCourses": 4,
+            "availableLessons": 0,
+            "plannedLessons": 0,
+            "availableLevels": [],
+            "completeLevels": [],
+            "partialLevels": [],
+            "announcedLevels": [],
+            "hiddenLevels": [
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "hiddenOnlyLevels": [
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "duplicateLevels": [],
+            "entryBand": null,
+            "exitBand": null,
+            "completeBand": null
+          }
+        }
+      },
+      "courses": [
+        {
+          "courseId": "professional-en-b1",
+          "title": "Professional EN B1",
+          "language": "en",
+          "level": "b1",
+          "track": "Professional",
+          "family": "professional",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 32,
+            "planned": 0,
+            "total": 32
+          },
+          "roadmap": "roadmaps/professional-en-b1.json",
+          "curriculum": {
+            "file": "curriculums/en/professional/B1.json",
+            "lessons": 32,
+            "speaking": null,
+            "durations": [],
+            "practiceTypes": []
+          }
+        },
+        {
+          "courseId": "professional-en-b2",
+          "title": "Professional EN B2",
+          "language": "en",
+          "level": "b2",
+          "track": "Professional",
+          "family": "professional",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 32,
+            "planned": 0,
+            "total": 32
+          },
+          "roadmap": "roadmaps/professional-en-b2.json",
+          "curriculum": {
+            "file": "curriculums/en/professional/B2.json",
+            "lessons": 32,
+            "speaking": null,
+            "durations": [],
+            "practiceTypes": []
+          }
+        },
+        {
+          "courseId": "professional-en-c1",
+          "title": "Professional EN C1",
+          "language": "en",
+          "level": "c1",
+          "track": "Professional",
+          "family": "professional",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 24,
+            "planned": 0,
+            "total": 24
+          },
+          "roadmap": "roadmaps/professional-en-c1.json",
+          "curriculum": {
+            "file": "curriculums/en/professional/C1.json",
+            "lessons": 24,
+            "speaking": null,
+            "durations": [],
+            "practiceTypes": []
+          }
+        },
+        {
+          "courseId": "professional-en-c2",
+          "title": "Professional EN C2",
+          "language": "en",
+          "level": "c2",
+          "track": "Professional",
+          "family": "professional",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 24,
+            "planned": 0,
+            "total": 24
+          },
+          "roadmap": "roadmaps/professional-en-c2.json",
+          "curriculum": {
+            "file": "curriculums/en/professional/C2.json",
+            "lessons": 24,
+            "speaking": null,
+            "durations": [],
+            "practiceTypes": []
+          }
+        },
+        {
+          "courseId": "professional-fr-b1",
+          "title": "Professional FR B1",
+          "language": "fr",
+          "level": "b1",
+          "track": "Professional",
+          "family": "professional",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 24,
+            "planned": 0,
+            "total": 24
+          },
+          "roadmap": "roadmaps/professional-fr-b1.json",
+          "curriculum": {
+            "file": "curriculums/fr/professional/B1.json",
+            "lessons": 24,
+            "speaking": null,
+            "durations": [],
+            "practiceTypes": []
+          }
+        },
+        {
+          "courseId": "professional-fr-b2",
+          "title": "Professional FR B2",
+          "language": "fr",
+          "level": "b2",
+          "track": "Professional",
+          "family": "professional",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 24,
+            "planned": 0,
+            "total": 24
+          },
+          "roadmap": "roadmaps/professional-fr-b2.json",
+          "curriculum": {
+            "file": "curriculums/fr/professional/B2.json",
+            "lessons": 24,
+            "speaking": null,
+            "durations": [],
+            "practiceTypes": []
+          }
+        },
+        {
+          "courseId": "professional-fr-c1",
+          "title": "Professional FR C1",
+          "language": "fr",
+          "level": "c1",
+          "track": "Professional",
+          "family": "professional",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 24,
+            "planned": 0,
+            "total": 24
+          },
+          "roadmap": "roadmaps/professional-fr-c1.json",
+          "curriculum": {
+            "file": "curriculums/fr/professional/C1.json",
+            "lessons": 24,
+            "speaking": null,
+            "durations": [],
+            "practiceTypes": []
+          }
+        },
+        {
+          "courseId": "professional-fr-c2",
+          "title": "Professional FR C2",
+          "language": "fr",
+          "level": "c2",
+          "track": "Professional",
+          "family": "professional",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 24,
+            "planned": 0,
+            "total": 24
+          },
+          "roadmap": "roadmaps/professional-fr-c2.json",
+          "curriculum": {
+            "file": "curriculums/fr/professional/C2.json",
+            "lessons": 24,
+            "speaking": null,
+            "durations": [],
+            "practiceTypes": []
+          }
+        },
+        {
+          "courseId": "professional-ru-b1",
+          "title": "Professional RU B1",
+          "language": "ru",
+          "level": "b1",
+          "track": "Professional",
+          "family": "professional",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": {
+            "file": "curriculums/ru/professional/B1.json",
+            "lessons": 24,
+            "speaking": null,
+            "durations": [],
+            "practiceTypes": []
+          }
+        },
+        {
+          "courseId": "professional-ru-b2",
+          "title": "Professional RU B2",
+          "language": "ru",
+          "level": "b2",
+          "track": "Professional",
+          "family": "professional",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": {
+            "file": "curriculums/ru/professional/B2.json",
+            "lessons": 24,
+            "speaking": null,
+            "durations": [],
+            "practiceTypes": []
+          }
+        },
+        {
+          "courseId": "professional-ru-c1",
+          "title": "Professional RU C1",
+          "language": "ru",
+          "level": "c1",
+          "track": "Professional",
+          "family": "professional",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": {
+            "file": "curriculums/ru/professional/C1.json",
+            "lessons": 24,
+            "speaking": null,
+            "durations": [],
+            "practiceTypes": []
+          }
+        },
+        {
+          "courseId": "professional-ru-c2",
+          "title": "Professional RU C2",
+          "language": "ru",
+          "level": "c2",
+          "track": "Professional",
+          "family": "professional",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": {
+            "file": "curriculums/ru/professional/C2.json",
+            "lessons": 24,
+            "speaking": null,
+            "durations": [],
+            "practiceTypes": []
+          }
+        }
+      ]
+    },
+    "pronunciation": {
+      "key": "pronunciation",
+      "label": "Pronunciation",
+      "kind": "addon",
+      "core": false,
+      "summary": {
+        "courses": 18,
+        "activeCourses": 18,
+        "hiddenCourses": 0,
+        "completeCourses": 18,
+        "partialCourses": 0,
+        "announcedCourses": 0,
+        "noRoadmapCourses": 0,
+        "emptyCourses": 0,
+        "availableLessons": 105,
+        "plannedLessons": 0,
+        "hiddenLessons": 0,
+        "speaking": {
+          "count": 18,
+          "min": 80,
+          "median": 80,
+          "max": 90
+        },
+        "languages": {
+          "en": {
+            "activeCourses": 6,
+            "hiddenCourses": 0,
+            "availableLessons": 30,
+            "plannedLessons": 0,
+            "availableLevels": [
+              "a1",
+              "a2",
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "completeLevels": [
+              "a1",
+              "a2",
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "partialLevels": [],
+            "announcedLevels": [],
+            "hiddenLevels": [],
+            "hiddenOnlyLevels": [],
+            "duplicateLevels": [],
+            "entryBand": "a1",
+            "exitBand": "c2",
+            "completeBand": {
+              "from": "a1",
+              "to": "c2"
+            }
+          },
+          "fr": {
+            "activeCourses": 6,
+            "hiddenCourses": 0,
+            "availableLessons": 59,
+            "plannedLessons": 0,
+            "availableLevels": [
+              "a1",
+              "a2",
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "completeLevels": [
+              "a1",
+              "a2",
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "partialLevels": [],
+            "announcedLevels": [],
+            "hiddenLevels": [],
+            "hiddenOnlyLevels": [],
+            "duplicateLevels": [],
+            "entryBand": "a1",
+            "exitBand": "c2",
+            "completeBand": {
+              "from": "a1",
+              "to": "c2"
+            }
+          },
+          "ru": {
+            "activeCourses": 6,
+            "hiddenCourses": 0,
+            "availableLessons": 16,
+            "plannedLessons": 0,
+            "availableLevels": [
+              "a1",
+              "a2",
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "completeLevels": [
+              "a1",
+              "a2",
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "partialLevels": [],
+            "announcedLevels": [],
+            "hiddenLevels": [],
+            "hiddenOnlyLevels": [],
+            "duplicateLevels": [],
+            "entryBand": "a1",
+            "exitBand": "c2",
+            "completeBand": {
+              "from": "a1",
+              "to": "c2"
+            }
+          }
+        }
+      },
+      "courses": [
+        {
+          "courseId": "pronunciation-en-a1",
+          "title": "Pronunciation EN A1",
+          "language": "en",
+          "level": "a1",
+          "track": "Pronunciation",
+          "family": "pronunciation",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 8,
+            "planned": 0,
+            "total": 8
+          },
+          "roadmap": "roadmaps/pronunciation-en-a1.json",
+          "curriculum": {
+            "file": "curriculums/en/pronunciation/A1.json",
+            "lessons": 8,
+            "speaking": {
+              "count": 8,
+              "min": 80,
+              "median": 80,
+              "max": 85
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "listening",
+              "pronunciation",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "pronunciation-en-a2",
+          "title": "Pronunciation EN A2",
+          "language": "en",
+          "level": "a2",
+          "track": "Pronunciation",
+          "family": "pronunciation",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 6,
+            "planned": 0,
+            "total": 6
+          },
+          "roadmap": "roadmaps/pronunciation-en-a2.json",
+          "curriculum": {
+            "file": "curriculums/en/pronunciation/A2.json",
+            "lessons": 6,
+            "speaking": {
+              "count": 6,
+              "min": 80,
+              "median": 80,
+              "max": 80
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "pronunciation",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "pronunciation-en-b1",
+          "title": "Pronunciation EN B1",
+          "language": "en",
+          "level": "b1",
+          "track": "Pronunciation",
+          "family": "pronunciation",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 6,
+            "planned": 0,
+            "total": 6
+          },
+          "roadmap": "roadmaps/pronunciation-en-b1.json",
+          "curriculum": {
+            "file": "curriculums/en/pronunciation/B1.json",
+            "lessons": 6,
+            "speaking": {
+              "count": 6,
+              "min": 80,
+              "median": 85,
+              "max": 85
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "listening",
+              "pronunciation",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "pronunciation-en-b2",
+          "title": "Pronunciation EN B2",
+          "language": "en",
+          "level": "b2",
+          "track": "Pronunciation",
+          "family": "pronunciation",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 5,
+            "planned": 0,
+            "total": 5
+          },
+          "roadmap": "roadmaps/pronunciation-en-b2.json",
+          "curriculum": {
+            "file": "curriculums/en/pronunciation/B2.json",
+            "lessons": 5,
+            "speaking": {
+              "count": 5,
+              "min": 80,
+              "median": 80,
+              "max": 85
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "listening",
+              "pronunciation",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "pronunciation-en-c1",
+          "title": "Pronunciation EN C1",
+          "language": "en",
+          "level": "c1",
+          "track": "Pronunciation",
+          "family": "pronunciation",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 3,
+            "planned": 0,
+            "total": 3
+          },
+          "roadmap": "roadmaps/pronunciation-en-c1.json",
+          "curriculum": {
+            "file": "curriculums/en/pronunciation/C1.json",
+            "lessons": 3,
+            "speaking": {
+              "count": 3,
+              "min": 80,
+              "median": 85,
+              "max": 85
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "pronunciation",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "pronunciation-en-c2",
+          "title": "Pronunciation EN C2",
+          "language": "en",
+          "level": "c2",
+          "track": "Pronunciation",
+          "family": "pronunciation",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 2,
+            "planned": 0,
+            "total": 2
+          },
+          "roadmap": "roadmaps/pronunciation-en-c2.json",
+          "curriculum": {
+            "file": "curriculums/en/pronunciation/C2.json",
+            "lessons": 2,
+            "speaking": {
+              "count": 2,
+              "min": 80,
+              "median": 90,
+              "max": 90
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "discussion",
+              "pronunciation",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "pronunciation-fr-a1",
+          "title": "Pronunciation FR A1",
+          "language": "fr",
+          "level": "a1",
+          "track": "Pronunciation",
+          "family": "pronunciation",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 18,
+            "planned": 0,
+            "total": 18
+          },
+          "roadmap": "roadmaps/pronunciation-fr-a1.json",
+          "curriculum": {
+            "file": "curriculums/fr/pronunciation/A1.json",
+            "lessons": 18,
+            "speaking": {
+              "count": 18,
+              "min": 80,
+              "median": 80,
+              "max": 90
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "discussion",
+              "listening",
+              "pronunciation",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "pronunciation-fr-a2",
+          "title": "Pronunciation FR A2",
+          "language": "fr",
+          "level": "a2",
+          "track": "Pronunciation",
+          "family": "pronunciation",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 10,
+            "planned": 0,
+            "total": 10
+          },
+          "roadmap": "roadmaps/pronunciation-fr-a2.json",
+          "curriculum": {
+            "file": "curriculums/fr/pronunciation/A2.json",
+            "lessons": 10,
+            "speaking": {
+              "count": 10,
+              "min": 80,
+              "median": 80,
+              "max": 85
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "pronunciation",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "pronunciation-fr-b1",
+          "title": "Pronunciation FR B1",
+          "language": "fr",
+          "level": "b1",
+          "track": "Pronunciation",
+          "family": "pronunciation",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 10,
+            "planned": 0,
+            "total": 10
+          },
+          "roadmap": "roadmaps/pronunciation-fr-b1.json",
+          "curriculum": {
+            "file": "curriculums/fr/pronunciation/B1.json",
+            "lessons": 10,
+            "speaking": {
+              "count": 10,
+              "min": 80,
+              "median": 80,
+              "max": 85
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "pronunciation",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "pronunciation-fr-b2",
+          "title": "Pronunciation FR B2",
+          "language": "fr",
+          "level": "b2",
+          "track": "Pronunciation",
+          "family": "pronunciation",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 10,
+            "planned": 0,
+            "total": 10
+          },
+          "roadmap": "roadmaps/pronunciation-fr-b2.json",
+          "curriculum": {
+            "file": "curriculums/fr/pronunciation/B2.json",
+            "lessons": 10,
+            "speaking": {
+              "count": 10,
+              "min": 80,
+              "median": 80,
+              "max": 85
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "pronunciation",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "pronunciation-fr-c1",
+          "title": "Pronunciation FR C1",
+          "language": "fr",
+          "level": "c1",
+          "track": "Pronunciation",
+          "family": "pronunciation",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 5,
+            "planned": 0,
+            "total": 5
+          },
+          "roadmap": "roadmaps/pronunciation-fr-c1.json",
+          "curriculum": {
+            "file": "curriculums/fr/pronunciation/C1.json",
+            "lessons": 5,
+            "speaking": {
+              "count": 5,
+              "min": 80,
+              "median": 80,
+              "max": 85
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "pronunciation",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "pronunciation-fr-c2",
+          "title": "Pronunciation FR C2",
+          "language": "fr",
+          "level": "c2",
+          "track": "Pronunciation",
+          "family": "pronunciation",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 6,
+            "planned": 0,
+            "total": 6
+          },
+          "roadmap": "roadmaps/pronunciation-fr-c2.json",
+          "curriculum": {
+            "file": "curriculums/fr/pronunciation/C2.json",
+            "lessons": 6,
+            "speaking": {
+              "count": 6,
+              "min": 80,
+              "median": 80,
+              "max": 90
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "discussion",
+              "pronunciation",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "pronunciation-ru-a1",
+          "title": "Pronunciation RU A1",
+          "language": "ru",
+          "level": "a1",
+          "track": "Pronunciation",
+          "family": "pronunciation",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 5,
+            "planned": 0,
+            "total": 5
+          },
+          "roadmap": "roadmaps/pronunciation-ru-a1.json",
+          "curriculum": {
+            "file": "curriculums/ru/pronunciation/A1.json",
+            "lessons": 5,
+            "speaking": {
+              "count": 5,
+              "min": 80,
+              "median": 80,
+              "max": 85
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "listening",
+              "pronunciation",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "pronunciation-ru-a2",
+          "title": "Pronunciation RU A2",
+          "language": "ru",
+          "level": "a2",
+          "track": "Pronunciation",
+          "family": "pronunciation",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 5,
+            "planned": 0,
+            "total": 5
+          },
+          "roadmap": "roadmaps/pronunciation-ru-a2.json",
+          "curriculum": {
+            "file": "curriculums/ru/pronunciation/A2.json",
+            "lessons": 5,
+            "speaking": {
+              "count": 5,
+              "min": 80,
+              "median": 85,
+              "max": 85
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "pronunciation",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "pronunciation-ru-b1",
+          "title": "Pronunciation RU B1",
+          "language": "ru",
+          "level": "b1",
+          "track": "Pronunciation",
+          "family": "pronunciation",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 3,
+            "planned": 0,
+            "total": 3
+          },
+          "roadmap": "roadmaps/pronunciation-ru-b1.json",
+          "curriculum": {
+            "file": "curriculums/ru/pronunciation/B1.json",
+            "lessons": 3,
+            "speaking": {
+              "count": 3,
+              "min": 80,
+              "median": 80,
+              "max": 80
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "pronunciation",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "pronunciation-ru-b2",
+          "title": "Pronunciation RU B2",
+          "language": "ru",
+          "level": "b2",
+          "track": "Pronunciation",
+          "family": "pronunciation",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 1,
+            "planned": 0,
+            "total": 1
+          },
+          "roadmap": "roadmaps/pronunciation-ru-b2.json",
+          "curriculum": {
+            "file": "curriculums/ru/pronunciation/B2.json",
+            "lessons": 3,
+            "speaking": {
+              "count": 3,
+              "min": 80,
+              "median": 85,
+              "max": 85
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "pronunciation",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "pronunciation-ru-c1",
+          "title": "Pronunciation RU C1",
+          "language": "ru",
+          "level": "c1",
+          "track": "Pronunciation",
+          "family": "pronunciation",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 1,
+            "planned": 0,
+            "total": 1
+          },
+          "roadmap": "roadmaps/pronunciation-ru-c1.json",
+          "curriculum": {
+            "file": "curriculums/ru/pronunciation/C1.json",
+            "lessons": 2,
+            "speaking": {
+              "count": 2,
+              "min": 85,
+              "median": 85,
+              "max": 85
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "pronunciation",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "pronunciation-ru-c2",
+          "title": "Pronunciation RU C2",
+          "language": "ru",
+          "level": "c2",
+          "track": "Pronunciation",
+          "family": "pronunciation",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 1,
+            "planned": 0,
+            "total": 1
+          },
+          "roadmap": "roadmaps/pronunciation-ru-c2.json",
+          "curriculum": {
+            "file": "curriculums/ru/pronunciation/C2.json",
+            "lessons": 2,
+            "speaking": {
+              "count": 2,
+              "min": 85,
+              "median": 90,
+              "max": 90
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "discussion",
+              "pronunciation",
+              "speaking"
+            ]
+          }
+        }
+      ]
+    },
+    "relocation": {
+      "key": "relocation",
+      "label": "Relocation",
+      "kind": "core",
+      "core": true,
+      "summary": {
+        "courses": 4,
+        "activeCourses": 0,
+        "hiddenCourses": 4,
+        "completeCourses": 0,
+        "partialCourses": 0,
+        "announcedCourses": 0,
+        "noRoadmapCourses": 0,
+        "emptyCourses": 0,
+        "availableLessons": 0,
+        "plannedLessons": 0,
+        "hiddenLessons": 7,
+        "speaking": null,
+        "languages": {
+          "en": {
+            "activeCourses": 0,
+            "hiddenCourses": 4,
+            "availableLessons": 0,
+            "plannedLessons": 0,
+            "availableLevels": [],
+            "completeLevels": [],
+            "partialLevels": [],
+            "announcedLevels": [],
+            "hiddenLevels": [
+              "a2",
+              "b1",
+              "b2",
+              "c1"
+            ],
+            "hiddenOnlyLevels": [
+              "a2",
+              "b1",
+              "b2",
+              "c1"
+            ],
+            "duplicateLevels": [],
+            "entryBand": null,
+            "exitBand": null,
+            "completeBand": null
+          }
+        }
+      },
+      "courses": [
+        {
+          "courseId": "relocation-en-a2",
+          "title": "Relocation EN A2",
+          "language": "en",
+          "level": "a2",
+          "track": "Relocation",
+          "family": "relocation",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 2,
+            "planned": 0,
+            "total": 2
+          },
+          "roadmap": "roadmaps/relocation-en-a2.json",
+          "curriculum": {
+            "file": "curriculums/en/relocation/A2.json",
+            "lessons": 2,
+            "speaking": null,
+            "durations": [],
+            "practiceTypes": []
+          }
+        },
+        {
+          "courseId": "relocation-en-b1",
+          "title": "Relocation EN B1",
+          "language": "en",
+          "level": "b1",
+          "track": "Relocation",
+          "family": "relocation",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 2,
+            "planned": 0,
+            "total": 2
+          },
+          "roadmap": "roadmaps/relocation-en-b1.json",
+          "curriculum": {
+            "file": "curriculums/en/relocation/B1.json",
+            "lessons": 2,
+            "speaking": null,
+            "durations": [],
+            "practiceTypes": []
+          }
+        },
+        {
+          "courseId": "relocation-en-b2",
+          "title": "Relocation EN B2",
+          "language": "en",
+          "level": "b2",
+          "track": "Relocation",
+          "family": "relocation",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 2,
+            "planned": 0,
+            "total": 2
+          },
+          "roadmap": "roadmaps/relocation-en-b2.json",
+          "curriculum": {
+            "file": "curriculums/en/relocation/B2.json",
+            "lessons": 2,
+            "speaking": null,
+            "durations": [],
+            "practiceTypes": []
+          }
+        },
+        {
+          "courseId": "relocation-en-c1",
+          "title": "Relocation EN C1",
+          "language": "en",
+          "level": "c1",
+          "track": "Relocation",
+          "family": "relocation",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 1,
+            "planned": 0,
+            "total": 1
+          },
+          "roadmap": "roadmaps/relocation-en-c1.json",
+          "curriculum": {
+            "file": "curriculums/en/relocation/C1.json",
+            "lessons": 1,
+            "speaking": null,
+            "durations": [],
+            "practiceTypes": []
+          }
+        }
+      ]
+    },
+    "spoken": {
+      "key": "spoken",
+      "label": "Spoken",
+      "kind": "core",
+      "core": true,
+      "summary": {
+        "courses": 18,
+        "activeCourses": 13,
+        "hiddenCourses": 5,
+        "completeCourses": 8,
+        "partialCourses": 5,
+        "announcedCourses": 0,
+        "noRoadmapCourses": 0,
+        "emptyCourses": 0,
+        "availableLessons": 549,
+        "plannedLessons": 235,
+        "hiddenLessons": 0,
+        "speaking": {
+          "count": 13,
+          "min": 80,
+          "median": 85,
+          "max": 88
+        },
+        "languages": {
+          "en": {
+            "activeCourses": 6,
+            "hiddenCourses": 0,
+            "availableLessons": 368,
+            "plannedLessons": 235,
+            "availableLevels": [
+              "a1",
+              "a2",
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "completeLevels": [
+              "c2"
+            ],
+            "partialLevels": [
+              "a1",
+              "a2",
+              "b1",
+              "b2",
+              "c1"
+            ],
+            "announcedLevels": [],
+            "hiddenLevels": [],
+            "hiddenOnlyLevels": [],
+            "duplicateLevels": [],
+            "entryBand": "a1",
+            "exitBand": "c2",
+            "completeBand": {
+              "from": "c2",
+              "to": "c2"
+            }
+          },
+          "fr": {
+            "activeCourses": 6,
+            "hiddenCourses": 0,
+            "availableLessons": 180,
+            "plannedLessons": 0,
+            "availableLevels": [
+              "a1",
+              "a2",
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "completeLevels": [
+              "a1",
+              "a2",
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "partialLevels": [],
+            "announcedLevels": [],
+            "hiddenLevels": [],
+            "hiddenOnlyLevels": [],
+            "duplicateLevels": [],
+            "entryBand": "a1",
+            "exitBand": "c2",
+            "completeBand": {
+              "from": "a1",
+              "to": "c2"
+            }
+          },
+          "ru": {
+            "activeCourses": 1,
+            "hiddenCourses": 5,
+            "availableLessons": 1,
+            "plannedLessons": 0,
+            "availableLevels": [
+              "b1"
+            ],
+            "completeLevels": [
+              "b1"
+            ],
+            "partialLevels": [],
+            "announcedLevels": [],
+            "hiddenLevels": [
+              "a1",
+              "a2",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "hiddenOnlyLevels": [
+              "a1",
+              "a2",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "duplicateLevels": [],
+            "entryBand": "b1",
+            "exitBand": "b1",
+            "completeBand": {
+              "from": "b1",
+              "to": "b1"
+            }
+          }
+        }
+      },
+      "courses": [
+        {
+          "courseId": "spoken-en-a1",
+          "title": "Spoken English A1 - Elementary",
+          "language": "en",
+          "level": "a1",
+          "track": "Spoken",
+          "family": "spoken",
+          "status": "active",
+          "state": "partial",
+          "lessons": {
+            "available": 27,
+            "planned": 22,
+            "total": 49
+          },
+          "roadmap": "roadmaps/spoken-en-a1.json",
+          "curriculum": {
+            "file": "curriculums/en/spoken/A1.json",
+            "lessons": 52,
+            "speaking": {
+              "count": 52,
+              "min": 80,
+              "median": 80,
+              "max": 90
+            },
+            "durations": [
+              50,
+              60
+            ],
+            "practiceTypes": [
+              "discussion",
+              "listening",
+              "role-play",
+              "roleplay",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "spoken-en-a2",
+          "title": "Spoken English A2 - Pre-Intermediate",
+          "language": "en",
+          "level": "a2",
+          "track": "Spoken",
+          "family": "spoken",
+          "status": "active",
+          "state": "partial",
+          "lessons": {
+            "available": 6,
+            "planned": 68,
+            "total": 74
+          },
+          "roadmap": "roadmaps/spoken-en-a2.json",
+          "curriculum": {
+            "file": "curriculums/en/spoken/A2.json",
+            "lessons": 98,
+            "speaking": {
+              "count": 98,
+              "min": 82,
+              "median": 82,
+              "max": 90
+            },
+            "durations": [
+              50,
+              60
+            ],
+            "practiceTypes": [
+              "discussion",
+              "role-play",
+              "roleplay",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "spoken-en-b1",
+          "title": "Spoken English B1 - Intermediate",
+          "language": "en",
+          "level": "b1",
+          "track": "Spoken",
+          "family": "spoken",
+          "status": "active",
+          "state": "partial",
+          "lessons": {
+            "available": 226,
+            "planned": 80,
+            "total": 306
+          },
+          "roadmap": "roadmaps/spoken-en-b1.json",
+          "curriculum": {
+            "file": "curriculums/en/spoken/B1.json",
+            "lessons": 109,
+            "speaking": {
+              "count": 109,
+              "min": 85,
+              "median": 85,
+              "max": 90
+            },
+            "durations": [
+              55,
+              60
+            ],
+            "practiceTypes": [
+              "discussion",
+              "role-play",
+              "roleplay",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "spoken-en-b2",
+          "title": "Spoken English B2 - Upper-Intermediate",
+          "language": "en",
+          "level": "b2",
+          "track": "Spoken",
+          "family": "spoken",
+          "status": "active",
+          "state": "partial",
+          "lessons": {
+            "available": 36,
+            "planned": 33,
+            "total": 69
+          },
+          "roadmap": "roadmaps/spoken-en-b2.json",
+          "curriculum": {
+            "file": "curriculums/en/spoken/B2.json",
+            "lessons": 63,
+            "speaking": {
+              "count": 63,
+              "min": 85,
+              "median": 86,
+              "max": 90
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "discussion",
+              "role-play",
+              "roleplay",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "spoken-en-c1",
+          "title": "Spoken English C1 - Advanced",
+          "language": "en",
+          "level": "c1",
+          "track": "Spoken",
+          "family": "spoken",
+          "status": "active",
+          "state": "partial",
+          "lessons": {
+            "available": 43,
+            "planned": 32,
+            "total": 75
+          },
+          "roadmap": "roadmaps/spoken-en-c1.json",
+          "curriculum": {
+            "file": "curriculums/en/spoken/C1.json",
+            "lessons": 60,
+            "speaking": {
+              "count": 60,
+              "min": 85,
+              "median": 88,
+              "max": 90
+            },
+            "durations": [
+              60,
+              65
+            ],
+            "practiceTypes": [
+              "discussion",
+              "role-play",
+              "roleplay",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "spoken-en-c2",
+          "title": "Spoken EN C2",
+          "language": "en",
+          "level": "c2",
+          "track": "Spoken",
+          "family": "spoken",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 30,
+            "planned": 0,
+            "total": 30
+          },
+          "roadmap": "roadmaps/spoken-en-c2.json",
+          "curriculum": {
+            "file": "curriculums/en/spoken/C2.json",
+            "lessons": 30,
+            "speaking": {
+              "count": 30,
+              "min": 85,
+              "median": 85,
+              "max": 90
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "discussion",
+              "roleplay",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "spoken-fr-a1",
+          "title": "Spoken FR A1",
+          "language": "fr",
+          "level": "a1",
+          "track": "Spoken",
+          "family": "spoken",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 30,
+            "planned": 0,
+            "total": 30
+          },
+          "roadmap": "roadmaps/spoken-fr-a1.json",
+          "curriculum": {
+            "file": "curriculums/fr/spoken/A1.json",
+            "lessons": 30,
+            "speaking": {
+              "count": 30,
+              "min": 80,
+              "median": 85,
+              "max": 90
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "discussion",
+              "listening",
+              "roleplay",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "spoken-fr-a2",
+          "title": "Spoken FR A2",
+          "language": "fr",
+          "level": "a2",
+          "track": "Spoken",
+          "family": "spoken",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 30,
+            "planned": 0,
+            "total": 30
+          },
+          "roadmap": "roadmaps/spoken-fr-a2.json",
+          "curriculum": {
+            "file": "curriculums/fr/spoken/A2.json",
+            "lessons": 30,
+            "speaking": {
+              "count": 30,
+              "min": 85,
+              "median": 85,
+              "max": 90
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "discussion",
+              "roleplay",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "spoken-fr-b1",
+          "title": "Spoken FR B1",
+          "language": "fr",
+          "level": "b1",
+          "track": "Spoken",
+          "family": "spoken",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 30,
+            "planned": 0,
+            "total": 30
+          },
+          "roadmap": "roadmaps/spoken-fr-b1.json",
+          "curriculum": {
+            "file": "curriculums/fr/spoken/B1.json",
+            "lessons": 30,
+            "speaking": {
+              "count": 30,
+              "min": 85,
+              "median": 85,
+              "max": 90
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "discussion",
+              "roleplay",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "spoken-fr-b2",
+          "title": "Spoken FR B2",
+          "language": "fr",
+          "level": "b2",
+          "track": "Spoken",
+          "family": "spoken",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 30,
+            "planned": 0,
+            "total": 30
+          },
+          "roadmap": "roadmaps/spoken-fr-b2.json",
+          "curriculum": {
+            "file": "curriculums/fr/spoken/B2.json",
+            "lessons": 30,
+            "speaking": {
+              "count": 30,
+              "min": 85,
+              "median": 85,
+              "max": 90
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "discussion",
+              "roleplay",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "spoken-fr-c1",
+          "title": "Spoken FR C1",
+          "language": "fr",
+          "level": "c1",
+          "track": "Spoken",
+          "family": "spoken",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 30,
+            "planned": 0,
+            "total": 30
+          },
+          "roadmap": "roadmaps/spoken-fr-c1.json",
+          "curriculum": {
+            "file": "curriculums/fr/spoken/C1.json",
+            "lessons": 30,
+            "speaking": {
+              "count": 30,
+              "min": 85,
+              "median": 85,
+              "max": 90
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "discussion",
+              "roleplay",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "spoken-fr-c2",
+          "title": "Spoken FR C2",
+          "language": "fr",
+          "level": "c2",
+          "track": "Spoken",
+          "family": "spoken",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 30,
+            "planned": 0,
+            "total": 30
+          },
+          "roadmap": "roadmaps/spoken-fr-c2.json",
+          "curriculum": {
+            "file": "curriculums/fr/spoken/C2.json",
+            "lessons": 30,
+            "speaking": {
+              "count": 30,
+              "min": 85,
+              "median": 85,
+              "max": 90
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "discussion",
+              "roleplay",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "spoken-ru-a1",
+          "title": "Spoken RU A1",
+          "language": "ru",
+          "level": "a1",
+          "track": "Spoken",
+          "family": "spoken",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": {
+            "file": "curriculums/ru/spoken/A1.json",
+            "lessons": 30,
+            "speaking": {
+              "count": 30,
+              "min": 80,
+              "median": 85,
+              "max": 90
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "discussion",
+              "listening",
+              "roleplay",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "spoken-ru-a2",
+          "title": "Spoken RU A2",
+          "language": "ru",
+          "level": "a2",
+          "track": "Spoken",
+          "family": "spoken",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": {
+            "file": "curriculums/ru/spoken/A2.json",
+            "lessons": 30,
+            "speaking": {
+              "count": 30,
+              "min": 85,
+              "median": 85,
+              "max": 90
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "discussion",
+              "roleplay",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "spoken-ru-b1",
+          "title": "Spoken RU B1",
+          "language": "ru",
+          "level": "b1",
+          "track": "Spoken",
+          "family": "spoken",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 1,
+            "planned": 0,
+            "total": 1
+          },
+          "roadmap": "roadmaps/spoken-ru-b1.json",
+          "curriculum": {
+            "file": "curriculums/ru/spoken/B1.json",
+            "lessons": 30,
+            "speaking": {
+              "count": 30,
+              "min": 85,
+              "median": 85,
+              "max": 90
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "discussion",
+              "roleplay",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "spoken-ru-b2",
+          "title": "Spoken RU B2",
+          "language": "ru",
+          "level": "b2",
+          "track": "Spoken",
+          "family": "spoken",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": {
+            "file": "curriculums/ru/spoken/B2.json",
+            "lessons": 30,
+            "speaking": {
+              "count": 30,
+              "min": 85,
+              "median": 85,
+              "max": 90
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "discussion",
+              "roleplay",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "spoken-ru-c1",
+          "title": "Spoken RU C1",
+          "language": "ru",
+          "level": "c1",
+          "track": "Spoken",
+          "family": "spoken",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": {
+            "file": "curriculums/ru/spoken/C1.json",
+            "lessons": 30,
+            "speaking": {
+              "count": 30,
+              "min": 85,
+              "median": 85,
+              "max": 90
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "discussion",
+              "roleplay",
+              "speaking"
+            ]
+          }
+        },
+        {
+          "courseId": "spoken-ru-c2",
+          "title": "Spoken RU C2",
+          "language": "ru",
+          "level": "c2",
+          "track": "Spoken",
+          "family": "spoken",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": {
+            "file": "curriculums/ru/spoken/C2.json",
+            "lessons": 30,
+            "speaking": {
+              "count": 30,
+              "min": 85,
+              "median": 85,
+              "max": 90
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "discussion",
+              "roleplay",
+              "speaking"
+            ]
+          }
+        }
+      ]
+    },
+    "travelling": {
+      "key": "travelling",
+      "label": "Travelling",
+      "kind": "core",
+      "core": true,
+      "summary": {
+        "courses": 9,
+        "activeCourses": 6,
+        "hiddenCourses": 3,
+        "completeCourses": 6,
+        "partialCourses": 0,
+        "announcedCourses": 0,
+        "noRoadmapCourses": 0,
+        "emptyCourses": 0,
+        "availableLessons": 120,
+        "plannedLessons": 0,
+        "hiddenLessons": 0,
+        "speaking": null,
+        "languages": {
+          "en": {
+            "activeCourses": 3,
+            "hiddenCourses": 0,
+            "availableLessons": 60,
+            "plannedLessons": 0,
+            "availableLevels": [
+              "a1",
+              "a2",
+              "b1"
+            ],
+            "completeLevels": [
+              "a1",
+              "a2",
+              "b1"
+            ],
+            "partialLevels": [],
+            "announcedLevels": [],
+            "hiddenLevels": [],
+            "hiddenOnlyLevels": [],
+            "duplicateLevels": [],
+            "entryBand": "a1",
+            "exitBand": "b1",
+            "completeBand": {
+              "from": "a1",
+              "to": "b1"
+            }
+          },
+          "fr": {
+            "activeCourses": 3,
+            "hiddenCourses": 0,
+            "availableLessons": 60,
+            "plannedLessons": 0,
+            "availableLevels": [
+              "a1",
+              "a2",
+              "b1"
+            ],
+            "completeLevels": [
+              "a1",
+              "a2",
+              "b1"
+            ],
+            "partialLevels": [],
+            "announcedLevels": [],
+            "hiddenLevels": [],
+            "hiddenOnlyLevels": [],
+            "duplicateLevels": [],
+            "entryBand": "a1",
+            "exitBand": "b1",
+            "completeBand": {
+              "from": "a1",
+              "to": "b1"
+            }
+          },
+          "ru": {
+            "activeCourses": 0,
+            "hiddenCourses": 3,
+            "availableLessons": 0,
+            "plannedLessons": 0,
+            "availableLevels": [],
+            "completeLevels": [],
+            "partialLevels": [],
+            "announcedLevels": [],
+            "hiddenLevels": [
+              "a1",
+              "a2",
+              "b1"
+            ],
+            "hiddenOnlyLevels": [
+              "a1",
+              "a2",
+              "b1"
+            ],
+            "duplicateLevels": [],
+            "entryBand": null,
+            "exitBand": null,
+            "completeBand": null
+          }
+        }
+      },
+      "courses": [
+        {
+          "courseId": "travelling-en-a1",
+          "title": "Travelling EN A1",
+          "language": "en",
+          "level": "a1",
+          "track": "Travelling",
+          "family": "travelling",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 20,
+            "planned": 0,
+            "total": 20
+          },
+          "roadmap": "roadmaps/travelling-en-a1.json",
+          "curriculum": {
+            "file": "curriculums/en/travelling/A1.json",
+            "lessons": 20,
+            "speaking": null,
+            "durations": [],
+            "practiceTypes": []
+          }
+        },
+        {
+          "courseId": "travelling-en-a2",
+          "title": "Travelling EN A2",
+          "language": "en",
+          "level": "a2",
+          "track": "Travelling",
+          "family": "travelling",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 20,
+            "planned": 0,
+            "total": 20
+          },
+          "roadmap": "roadmaps/travelling-en-a2.json",
+          "curriculum": {
+            "file": "curriculums/en/travelling/A2.json",
+            "lessons": 20,
+            "speaking": null,
+            "durations": [],
+            "practiceTypes": []
+          }
+        },
+        {
+          "courseId": "travelling-en-b1",
+          "title": "Travelling EN B1",
+          "language": "en",
+          "level": "b1",
+          "track": "Travelling",
+          "family": "travelling",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 20,
+            "planned": 0,
+            "total": 20
+          },
+          "roadmap": "roadmaps/travelling-en-b1.json",
+          "curriculum": {
+            "file": "curriculums/en/travelling/B1.json",
+            "lessons": 20,
+            "speaking": null,
+            "durations": [],
+            "practiceTypes": []
+          }
+        },
+        {
+          "courseId": "travelling-fr-a1",
+          "title": "Travelling FR A1",
+          "language": "fr",
+          "level": "a1",
+          "track": "Travelling",
+          "family": "travelling",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 20,
+            "planned": 0,
+            "total": 20
+          },
+          "roadmap": "roadmaps/travelling-fr-a1.json",
+          "curriculum": {
+            "file": "curriculums/fr/travelling/A1.json",
+            "lessons": 20,
+            "speaking": null,
+            "durations": [],
+            "practiceTypes": []
+          }
+        },
+        {
+          "courseId": "travelling-fr-a2",
+          "title": "Travelling FR A2",
+          "language": "fr",
+          "level": "a2",
+          "track": "Travelling",
+          "family": "travelling",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 20,
+            "planned": 0,
+            "total": 20
+          },
+          "roadmap": "roadmaps/travelling-fr-a2.json",
+          "curriculum": {
+            "file": "curriculums/fr/travelling/A2.json",
+            "lessons": 20,
+            "speaking": null,
+            "durations": [],
+            "practiceTypes": []
+          }
+        },
+        {
+          "courseId": "travelling-fr-b1",
+          "title": "Travelling FR B1",
+          "language": "fr",
+          "level": "b1",
+          "track": "Travelling",
+          "family": "travelling",
+          "status": "active",
+          "state": "complete",
+          "lessons": {
+            "available": 20,
+            "planned": 0,
+            "total": 20
+          },
+          "roadmap": "roadmaps/travelling-fr-b1.json",
+          "curriculum": {
+            "file": "curriculums/fr/travelling/B1.json",
+            "lessons": 20,
+            "speaking": null,
+            "durations": [],
+            "practiceTypes": []
+          }
+        },
+        {
+          "courseId": "travelling-ru-a1",
+          "title": "Travelling RU A1",
+          "language": "ru",
+          "level": "a1",
+          "track": "Travelling",
+          "family": "travelling",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": {
+            "file": "curriculums/ru/travelling/A1.json",
+            "lessons": 20,
+            "speaking": null,
+            "durations": [],
+            "practiceTypes": []
+          }
+        },
+        {
+          "courseId": "travelling-ru-a2",
+          "title": "Travelling RU A2",
+          "language": "ru",
+          "level": "a2",
+          "track": "Travelling",
+          "family": "travelling",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": {
+            "file": "curriculums/ru/travelling/A2.json",
+            "lessons": 20,
+            "speaking": null,
+            "durations": [],
+            "practiceTypes": []
+          }
+        },
+        {
+          "courseId": "travelling-ru-b1",
+          "title": "Travelling RU B1",
+          "language": "ru",
+          "level": "b1",
+          "track": "Travelling",
+          "family": "travelling",
+          "status": "hidden",
+          "state": "hidden",
+          "lessons": {
+            "available": 0,
+            "planned": 0,
+            "total": 0
+          },
+          "roadmap": null,
+          "curriculum": {
+            "file": "curriculums/ru/travelling/B1.json",
+            "lessons": 20,
+            "speaking": null,
+            "durations": [],
+            "practiceTypes": []
+          }
+        }
+      ]
+    }
+  }
+}

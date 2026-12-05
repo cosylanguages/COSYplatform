@@ -120,7 +120,16 @@ function makeDom(role) {
         json: async () => ({
           languages: { total: 13, withAvailableCourse: 2, codes: ['en', 'fr'] },
           courses: { available: 3, total: 4 },
-          lessons: { available: 6, planned: 10, total: 10 },
+          tracks: { available: 1, total: 2 },
+          lessons: {
+            available: 6,
+            coreAvailable: 5,
+            addOnAvailable: 1,
+            planned: 10,
+            total: 10,
+            coreTotal: 9,
+            addOnTotal: 1
+          },
           lessonFilesOnDisk: 6,
           unlinkedLessonFiles: 0,
           generatedAt: '2026-10-02'

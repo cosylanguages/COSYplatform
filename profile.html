@@ -2636,11 +2636,15 @@
     }
     const unlinked = Number(stats.unlinkedLessonFiles || 0);
     const courses = stats.courses || {};
+    const tracks = stats.tracks || {};
     const lessons = stats.lessons || {};
     const rows = [
       ['Catalog snapshot', esc(stats.generatedAt ? formatDate(stats.generatedAt) : '—')],
-      ['Courses available', esc((courses.available != null ? courses.available : '—') + ' / ' + (courses.total != null ? courses.total : '—'))],
+      ['Core courses available', esc((courses.available != null ? courses.available : '—') + ' / ' + (courses.total != null ? courses.total : '—'))],
+      ['Add-on tracks', esc((tracks.available != null ? tracks.available : '—') + ' / ' + (tracks.total != null ? tracks.total : '—'))],
       ['Lessons available', esc((lessons.available != null ? lessons.available : '—') + ' / ' + (lessons.total != null ? lessons.total : '—'))],
+      ['Core lessons available', esc((lessons.coreAvailable != null ? lessons.coreAvailable : '—') + ' / ' + (lessons.coreTotal != null ? lessons.coreTotal : '—'))],
+      ['Add-on lessons', esc((lessons.addOnAvailable != null ? lessons.addOnAvailable : '—') + ' / ' + (lessons.addOnTotal != null ? lessons.addOnTotal : '—'))],
       ['Lesson files on disk', esc(stats.lessonFilesOnDisk != null ? stats.lessonFilesOnDisk : '—')],
       ['Unlinked lesson files', '<span class="grant-status ' + (unlinked ? 'pending' : 'active') + '">' + esc(unlinked) + '</span>']
     ];

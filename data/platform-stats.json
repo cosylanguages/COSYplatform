@@ -2,6 +2,8 @@
   "languages": {
     "total": 13,
     "withAvailableCourse": 8,
+    "withCoreCourse": 8,
+    "withTrack": 3,
     "codes": [
       "de",
       "el",
@@ -11,23 +13,48 @@
       "it",
       "pt",
       "ru"
+    ],
+    "trackCodes": [
+      "en",
+      "fr",
+      "ru"
     ]
   },
   "courses": {
-    "available": 88,
-    "complete": 82,
-    "partial": 6,
+    "available": 62,
+    "complete": 57,
+    "partial": 5,
     "empty": 0,
     "withoutRoadmap": 0,
-    "hidden": 82,
-    "total": 170
+    "hidden": 70,
+    "total": 132
+  },
+  "tracks": {
+    "available": 26,
+    "complete": 25,
+    "partial": 1,
+    "empty": 0,
+    "withoutRoadmap": 0,
+    "hidden": 12,
+    "total": 38
   },
   "lessons": {
     "available": 3661,
+    "coreAvailable": 3384,
+    "addOnAvailable": 277,
     "planned": 240,
-    "hidden": 444,
-    "total": 4345
+    "corePlanned": 235,
+    "addOnPlanned": 5,
+    "hidden": 340,
+    "coreHidden": 134,
+    "addOnHidden": 206,
+    "unlisted": 104,
+    "total": 4345,
+    "coreTotal": 3753,
+    "addOnTotal": 488,
+    "unlistedTotal": 104
   },
+  "manifestEntries": 170,
   "lessonFilesOnDisk": 3718,
   "unlinkedLessonFiles": 7,
   "generatedAt": "2026-12-05"
