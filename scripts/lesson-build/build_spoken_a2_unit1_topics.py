@@ -1559,6 +1559,392 @@ LESSONS = [
         "homework_text": "Record a two-minute fridge description. Use five food items and three some/any sentences.",
         "closing": "Close: say one thing in your fridge you should use today."
     },
+    {
+        "id": "en-spoken-a2-planning-a-bbq",
+        "title": "Planning a Bbq",
+        "duration": 50,
+        "canDo": "I can plan a barbecue with friends.",
+        "objectives": [
+            "use going to for plans",
+            "invite people and assign what to bring",
+            "use the chunks: Do you want to come?, Could you bring...?, I'll bring..."
+        ],
+        "materials": "Barbecue checklist, weather cards, a shared notes sheet and a voice recorder.",
+        "assessment": "The learner plans a barbecue, invites a friend and assigns three items. Evidence: recorded planning conversation and teacher observation of going to and invitations.",
+        "homework": "Record a two-minute barbecue plan. Invite two people, assign three items and add a weather plan.",
+        "prior": "Recycles plans and comparatives from Lesson 1 and food from Lesson 25.",
+        "next": "Lesson 27 moves to table manners.",
+        "vocab": ["barbecue", "grill", "meat", "vegetables", "salad", "drinks", "invite", "weather", "park", "bring"],
+        "grammar": [
+            ("will-vs-going-to", "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a2/topics/will-vs-going-to.html"),
+            ("could", "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a2/topics/could.html"),
+        ],
+        "phonetics": "Stress the plan and invitation: We're GOing to have a barbecue. Do you want to COME? Could you BRING salad? If it RAINS, we'll stay inside.",
+        "warmup": "Have you ever been to a barbecue? What did you eat, and who did you go with?",
+        "warmup_placeholder": "I went to a barbecue ... . We ate ... .",
+        "retrieval": [
+            "What food do you take to a barbecue?",
+            "Where do people have barbecues in your town?",
+            "What do you do if it rains?",
+            "Who usually does the cooking?",
+            "What drinks go well with barbecue food?"
+        ],
+        "chunks": [
+            "We're going to ...",
+            "Do you want to come?",
+            "Could you bring ...?",
+            "I'll bring ...",
+            "What about ...?",
+            "If it rains, we'll ..."
+        ],
+        "chunk_questions": [
+            "What are you going to do this weekend?",
+            "Do you want to come to a barbecue?",
+            "Could you bring some salad?",
+            "What should I bring?",
+            "What will we do if it rains?"
+        ],
+        "chunk_test": ("Which sentence makes an invitation?", ["We're going to have a barbecue.", "Do you want to come?", "I'll bring the drinks."]),
+        "chunk_input": "One invitation: ...",
+        "pron_lines": ["We're GOing to have a barbecue.", "Do you want to COME?", "Could you BRING salad?", "If it RAINS, we'll stay inside."],
+        "pron_test": ("Which word is strongest in 'Do you want to come?'", ["Do", "want", "come"]),
+        "pron_input": "Record yourself saying the four lines.",
+        "grammar_focus": [
+            ("en-a2-will-vs-going-to", "Plan: We're going to have a barbecue on Saturday.\nPrediction: It's going to be sunny.\nOffer: I'll bring the drinks."),
+            ("en-a2-could", "Could you bring some salad?\nCould we meet at the park?\nDo you want to come?"),
+        ],
+        "grammar_test": ("Choose the correct sentence.", ["We're going to have a barbecue.", "We go to have a barbecue.", "We're go to have a barbecue."]),
+        "grammar_input": "Write your plan: We're going to ... .",
+        "dialogue": "A: We're going to have a barbecue on Saturday. Do you want to come?\nB: I'd love to. What should I bring?\nA: Could you bring some salad and drinks?\nB: Sure. I'll bring a big salad. What about meat?\nA: I'll bring the meat and vegetables. If it rains, we'll eat inside.",
+        "comp_tests": [
+            ("When is the barbecue?", ["Saturday", "Sunday", "Friday"]),
+            ("What will B bring?", ["Salad and drinks", "Meat and vegetables", "Plates and napkins"]),
+        ],
+        "comp_input": "What will they do if it rains? ...",
+        "task_bullets": [
+            "Plan a barbecue with your partner.",
+            "Invite two people and assign three items.",
+            "Use going to for plans and could for requests.",
+            "Add a plan for bad weather."
+        ],
+        "task_input": "We're going to ... . Could you bring ...?",
+        "errors": ["We go to have a barbecue.", "Do you want come?", "Could you to bring salad?", "If it will rain, we'll stay inside."],
+        "error_input": "Correct one sentence and explain why.",
+        "upgrade": "Add one dietary option and one weather backup.",
+        "adapt": ["Easier: plan food and drinks only.", "Harder: plan for twelve people with a budget.", "Group: organise a class barbecue and divide the tasks."],
+        "adapt_input": "One extra detail I will add: ...",
+        "review": "Review: which invitation was clearest? Which item was easiest to assign?",
+        "homework_text": "Record a two-minute barbecue plan. Invite two people, assign three items and add a weather plan.",
+        "closing": "Close: say one thing you always bring to a barbecue."
+    },
+    {
+        "id": "en-spoken-a2-table-manners-utensils",
+        "title": "Table Manners Utensils",
+        "duration": 50,
+        "canDo": "I can explain table manners.",
+        "objectives": [
+            "use imperatives to give instructions",
+            "use should and shouldn't for polite behaviour",
+            "describe cutlery and table items"
+        ],
+        "materials": "Table-setting picture, cutlery cards, a shared notes sheet and a voice recorder.",
+        "assessment": "The learner explains five table manners and answers two questions. Evidence: recorded explanation and teacher observation of imperatives and should.",
+        "homework": "Record a two-minute explanation of table manners. Use five imperatives and three should/shouldn't sentences.",
+        "prior": "Recycles food and restaurant language from Lessons 3 and 25.",
+        "next": "Lesson 28 moves to tea and coffee.",
+        "vocab": ["knife", "fork", "spoon", "plate", "napkin", "glass", "elbow", "polite", "rude", "custom"],
+        "grammar": [
+            ("imperatives", "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a1/topics/imperatives.html"),
+            ("have-to-must-mustnt", "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a2/topics/have-to-must-mustnt.html"),
+        ],
+        "phonetics": "Stress the instruction: Use the KNIFE and FORK. Don't put your ELBOWS on the table. It's POLITE to wait. It's RUDE to...",
+        "warmup": "What table manners are important in your country? Which ones surprise visitors?",
+        "warmup_placeholder": "In my country, it's polite to ... . It's rude to ... .",
+        "retrieval": [
+            "What do you use to eat soup?",
+            "Where do you put the napkin?",
+            "Is it polite to talk with food in your mouth?",
+            "What do you say before a meal?",
+            "How do you ask for something at the table?"
+        ],
+        "chunks": [
+            "You should ...",
+            "You shouldn't ...",
+            "Use the ...",
+            "Don't put ...",
+            "It's polite to ...",
+            "It's rude to ..."
+        ],
+        "chunk_questions": [
+            "What should I do with my napkin?",
+            "Which fork should I use?",
+            "Is it rude to use my phone?",
+            "What should I say before eating?",
+            "How do I ask for the salt?"
+        ],
+        "chunk_test": ("Which sentence explains a rule?", ["I use a fork.", "You should wait for everyone.", "The fork is small."]),
+        "chunk_input": "One table manner: ...",
+        "pron_lines": ["Use the KNIFE and FORK.", "Don't put your ELBOWS on the table.", "It's POLITE to wait.", "It's RUDE to point."],
+        "pron_test": ("Which word is strongest in 'It's rude to point'?", ["It's", "rude", "point"]),
+        "pron_input": "Record yourself saying the four lines.",
+        "grammar_focus": [
+            ("en-a1-imperatives", "Use the knife and fork.\nPut your napkin on your lap.\nDon't put your elbows on the table."),
+            ("en-a2-have-to-must-mustnt", "You should wait for everyone.\nYou shouldn't talk with food in your mouth.\nYou mustn't use your phone at the table."),
+        ],
+        "grammar_test": ("Choose the correct sentence.", ["You should to use a fork.", "You should use a fork.", "You should using a fork."]),
+        "grammar_input": "Write one rule: You should ... .",
+        "dialogue": "A: I'm having dinner with my boss tonight. What should I do?\nB: Use the knife and fork, and put your napkin on your lap.\nA: Is it rude to use my phone?\nB: Yes. You shouldn't use your phone at the table.\nA: What about the bread?\nB: Don't cut it with a knife. Break it with your hands.",
+        "comp_tests": [
+            ("Where should the napkin go?", ["On your lap", "On the plate", "On the table"]),
+            ("What shouldn't A do?", ["Use a phone", "Use a fork", "Break bread"]),
+        ],
+        "comp_input": "How should A eat the bread? ...",
+        "task_bullets": [
+            "Explain five table manners to a visitor.",
+            "Use five imperatives and three should/shouldn't sentences.",
+            "Compare one custom in your country with another country.",
+            "Your partner asks two questions."
+        ],
+        "task_input": "In my country, you should ... . You shouldn't ... .",
+        "errors": ["You should to use a fork.", "Don't putting your elbows on the table.", "It's polite wait.", "You must to use a napkin."],
+        "error_input": "Correct one sentence and explain why.",
+        "upgrade": "Add one custom that visitors often find strange.",
+        "adapt": ["Easier: explain three rules.", "Harder: compare formal and informal meals.", "Group: create a guide for international visitors."],
+        "adapt_input": "One extra rule I will add: ...",
+        "review": "Review: which rule is most important? Which custom is most different?",
+        "homework_text": "Record a two-minute explanation of table manners. Use five imperatives and three should/shouldn't sentences.",
+        "closing": "Close: say one polite thing to do at the table."
+    },
+    {
+        "id": "en-spoken-a2-tea-coffee-time",
+        "title": "Tea Coffee Time",
+        "duration": 50,
+        "canDo": "I can offer and make tea or coffee.",
+        "objectives": [
+            "offer drinks with Would you like...?",
+            "ask How do you take it?",
+            "use could for polite requests"
+        ],
+        "materials": "Drink picture cards, a tea/coffee preference sheet, a shared notes sheet and a voice recorder.",
+        "assessment": "The learner offers drinks to three people and checks their preferences. Evidence: recorded role-play and teacher observation of would like and could.",
+        "homework": "Record a two-minute tea-and-coffee conversation. Offer three drinks and ask two preference questions.",
+        "prior": "Recycles offers and polite requests from Lessons 20–27.",
+        "next": "Lesson 29 moves to exam preparation.",
+        "vocab": ["tea", "coffee", "milk", "sugar", "biscuit", "cup", "kettle", "strong", "weak", "offer"],
+        "grammar": [
+            ("could", "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a2/topics/could.html"),
+        ],
+        "phonetics": "Stress the offer and preference: Would you LIKE tea? HOW do you take it? MILK and sugar? I'll put the KETTLE on.",
+        "warmup": "How do you like your tea or coffee? Do you drink it every day?",
+        "warmup_placeholder": "I like ... with ... . I drink it ... .",
+        "retrieval": [
+            "How many cups of tea or coffee do you drink a day?",
+            "Do you prefer tea or coffee? Why?",
+            "Do you take milk or sugar?",
+            "What do you offer guests in your country?",
+            "Do you have a favourite cup?"
+        ],
+        "chunks": [
+            "Would you like ...?",
+            "How do you take it?",
+            "Milk and sugar?",
+            "I'll put the kettle on.",
+            "Strong or weak?",
+            "Here you are."
+        ],
+        "chunk_questions": [
+            "Would you like tea or coffee?",
+            "How do you take it?",
+            "Do you take milk?",
+            "Strong or weak?",
+            "Would you like a biscuit?"
+        ],
+        "chunk_test": ("Which question asks about preference?", ["Here you are.", "How do you take it?", "I'll put the kettle on."]),
+        "chunk_input": "One drink offer: ...",
+        "pron_lines": ["Would you LIKE tea?", "HOW do you take it?", "MILK and sugar?", "I'll put the KETTLE on."],
+        "pron_test": ("Which word is strongest in 'Would you like tea?'", ["Would", "like", "tea"]),
+        "pron_input": "Record yourself saying the four lines.",
+        "grammar_focus": [
+            ("en-a2-could", "Would you like tea or coffee?\nCould I have a glass of water?\nCould you pass the sugar?"),
+        ],
+        "grammar_test": ("Choose the correct sentence.", ["Would you like drink tea?", "Would you like some tea?", "Would you like to tea?"]),
+        "grammar_input": "Offer a drink: Would you like ...?",
+        "dialogue": "A: Would you like tea or coffee?\nB: Tea, please.\nA: How do you take it?\nB: Milk, no sugar. Not too strong.\nA: Would you like a biscuit?\nB: Yes, please. Could I have another cup later?\nA: Of course. I'll put the kettle on.",
+        "comp_tests": [
+            ("What does B want?", ["Tea with milk, no sugar", "Coffee with sugar", "Tea with lemon"]),
+            ("What does B ask for later?", ["Another cup", "A biscuit", "A glass of water"]),
+        ],
+        "comp_input": "How strong does B want the tea? ...",
+        "task_bullets": [
+            "Offer drinks to three people.",
+            "Ask how each person takes their tea or coffee.",
+            "Use would like and could.",
+            "Remember all three orders and repeat them back."
+        ],
+        "task_input": "Would you like ...? How do you take it?",
+        "errors": ["Would you like drink?", "How you take it?", "I like milk no sugar.", "Could I have a tea?"],
+        "error_input": "Correct one sentence and explain why.",
+        "upgrade": "Add one offer of food and one follow-up question.",
+        "adapt": ["Easier: offer two drinks.", "Harder: take orders for five people and check them.", "Group: role-play a café with a waiter and three customers."],
+        "adapt_input": "One extra detail I will add: ...",
+        "review": "Review: which offer was most polite? Which preference question was clearest?",
+        "homework_text": "Record a two-minute tea-and-coffee conversation. Offer three drinks and ask two preference questions.",
+        "closing": "Close: say how you take your tea or coffee."
+    },
+    {
+        "id": "en-spoken-a2-get-ready-for-exam",
+        "title": "Get Ready for Exam",
+        "duration": 50,
+        "canDo": "I can plan exam preparation.",
+        "objectives": [
+            "use should and need to for study advice",
+            "organise a study plan with first, then, after that",
+            "talk about stress and breaks"
+        ],
+        "materials": "Study timetable, exam prompt cards, a shared notes sheet and a voice recorder.",
+        "assessment": "The learner creates a two-week study plan and explains three priorities. Evidence: recorded plan and teacher observation of should and need to.",
+        "homework": "Record a two-minute study plan. Use five need to sentences and three should sentences.",
+        "prior": "Recycles advice language from Lesson 23.",
+        "next": "Lesson 30 practises a full A2 speaking exam task.",
+        "vocab": ["exam", "revise", "notes", "practice", "timetable", "focus", "break", "stress", "ready", "pass"],
+        "grammar": [
+            ("have-to-must-mustnt", "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a2/topics/have-to-must-mustnt.html"),
+            ("verb-patterns-infinitive-ing", "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a1/topics/verb-patterns-infinitive-ing.html"),
+        ],
+        "phonetics": "Stress the study action: I NEED to revise. You SHOULD make notes. Take a BREAK. Don't leave it until the LAST minute.",
+        "warmup": "How do you prepare for an exam? Do you study best in the morning or at night?",
+        "warmup_placeholder": "I prepare by ... . I study best ... .",
+        "retrieval": [
+            "How many hours a day do you study?",
+            "Do you make notes or read the book?",
+            "What do you do when you feel stressed?",
+            "Do you study alone or with friends?",
+            "What is your biggest exam problem?"
+        ],
+        "chunks": [
+            "I need to ...",
+            "You should ...",
+            "First, ...",
+            "Then, ...",
+            "Take a break.",
+            "Don't leave it until ..."
+        ],
+        "chunk_questions": [
+            "What do you need to revise?",
+            "How should I organise my time?",
+            "What should I do first?",
+            "How often should I take a break?",
+            "What shouldn't I do before the exam?"
+        ],
+        "chunk_test": ("Which sentence gives study advice?", ["I have an exam.", "You should make a timetable.", "I passed the exam."]),
+        "chunk_input": "One study priority: ...",
+        "pron_lines": ["I NEED to revise.", "You SHOULD make notes.", "Take a BREAK.", "Don't leave it until the LAST minute."],
+        "pron_test": ("Which word is strongest in 'Take a break'?", ["Take", "a", "break"]),
+        "pron_input": "Record yourself saying the four lines.",
+        "grammar_focus": [
+            ("en-a2-have-to-must-mustnt", "You should make a timetable.\nYou shouldn't study all night.\nI must focus on grammar this week."),
+            ("en-a1-verb-patterns-infinitive-ing", "I need to revise.\nI need more practice.\nYou need to take breaks."),
+        ],
+        "grammar_test": ("Choose the correct sentence.", ["I need revise more.", "I need to revise more.", "I need revising more."]),
+        "grammar_input": "Write one study plan: First, I need to ... .",
+        "dialogue": "A: I have an exam in two weeks. I don't know where to start.\nB: You should make a timetable. First, revise the grammar.\nA: How often should I take a break?\nB: Every forty-five minutes. You need to rest your brain.\nA: What about practice papers?\nB: Do one every weekend. Don't leave them until the last day.",
+        "comp_tests": [
+            ("When is the exam?", ["In two weeks", "Tomorrow", "Next month"]),
+            ("How often should A take a break?", ["Every forty-five minutes", "Every two hours", "Once a day"]),
+        ],
+        "comp_input": "When should A do practice papers? ...",
+        "task_bullets": [
+            "Create a two-week study plan.",
+            "Use five need to sentences and three should sentences.",
+            "Include grammar, vocabulary, practice and breaks.",
+            "Explain your top three priorities."
+        ],
+        "task_input": "My plan: First, I need to ... . Then, ... .",
+        "errors": ["I need revise more.", "You should to make notes.", "I must to study.", "Don't leave it until last minute."],
+        "error_input": "Correct one sentence and explain why.",
+        "upgrade": "Add one stress-management idea and one reward.",
+        "adapt": ["Easier: plan one week.", "Harder: plan around work or school and add a mock exam.", "Group: compare plans and choose the most realistic."],
+        "adapt_input": "One extra detail I will add: ...",
+        "review": "Review: which study habit is most useful? Which advice will you follow?",
+        "homework_text": "Record a two-minute study plan. Use five need to sentences and three should sentences.",
+        "closing": "Close: say one thing you need to do before your next exam."
+    },
+    {
+        "id": "exam-opt",
+        "title": "Exam Opt",
+        "duration": 50,
+        "canDo": "I can practise an A2 speaking exam task.",
+        "objectives": [
+            "describe a picture with detail",
+            "compare two options and give an opinion",
+            "ask and answer exam-style questions"
+        ],
+        "materials": "Two exam picture prompts, a task card, a shared notes sheet and a voice recorder.",
+        "assessment": "The learner completes a three-part A2 speaking task: describe, compare and discuss. Evidence: recorded task and teacher observation of extended answers.",
+        "homework": "Record a three-minute exam practice. Describe a picture, compare two options and give one opinion with an example.",
+        "prior": "Recycles all Unit 1 language: plans, stories, descriptions, advice and questions.",
+        "next": "Unit 2 moves to transactions, services and problem solving.",
+        "vocab": ["exam", "task", "question", "answer", "describe", "compare", "opinion", "example", "detail", "check"],
+        "grammar": [
+            ("question-forms", "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a2/topics/question-forms.html"),
+        ],
+        "phonetics": "Stress the exam signposts: In the PIC-ture. I THINK. For ex-AM-ple. Com-PARED to...",
+        "warmup": "What do you find difficult in speaking exams: starting, organising or finding words?",
+        "warmup_placeholder": "I find ... difficult because ... .",
+        "retrieval": [
+            "How do you describe a picture?",
+            "How do you compare two things?",
+            "How do you give an opinion?",
+            "How do you ask for clarification?",
+            "What do you do if you don't know a word?"
+        ],
+        "chunks": [
+            "In the picture, ...",
+            "I think ...",
+            "For example, ...",
+            "Compared to ...",
+            "Can you tell me ...?",
+            "Let me check ..."
+        ],
+        "chunk_questions": [
+            "What can you see in the picture?",
+            "What are the people doing?",
+            "Which option is better? Why?",
+            "Can you give an example?",
+            "Can you tell me more about that?"
+        ],
+        "chunk_test": ("Which phrase introduces an example?", ["In the picture...", "For example...", "Compared to..."]),
+        "chunk_input": "One exam sentence: ...",
+        "pron_lines": ["In the PIC-ture, ...", "I THINK ...", "For ex-AM-ple, ...", "Com-PARED to ..."],
+        "pron_test": ("Which word is strongest in 'I think it is better'?", ["I", "think", "better"]),
+        "pron_input": "Record yourself saying the four lines.",
+        "grammar_focus": [
+            ("en-a2-question-forms", "What can you see in the picture?\nWhich option do you prefer? Why?\nCan you tell me more about that?"),
+        ],
+        "grammar_test": ("Choose the best exam answer.", ["Yes.", "In the picture, I can see two families in a park.", "I don't know."]),
+        "grammar_input": "Write one extended answer: In the picture, ... .",
+        "dialogue": "Examiner: Here are two pictures. What can you see?\nCandidate: In the first picture, a family is having a picnic. In the second, people are eating in a restaurant.\nExaminer: Which do you prefer? Why?\nCandidate: I prefer the picnic because it's more relaxed. For example, children can play outside.\nExaminer: Can you tell me more about the food?\nCandidate: The picnic food is simpler, but the restaurant food looks better.",
+        "comp_tests": [
+            ("What is in the first picture?", ["A family picnic", "A restaurant", "A birthday party"]),
+            ("Why does the candidate prefer the picnic?", ["It is more relaxed", "It is cheaper", "It is closer"]),
+        ],
+        "comp_input": "What does the candidate say about the food? ...",
+        "task_bullets": [
+            "Part 1: describe one picture for one minute.",
+            "Part 2: compare the two pictures for two minutes.",
+            "Part 3: answer three examiner questions with examples.",
+            "Use at least four signpost phrases."
+        ],
+        "task_input": "In the picture, ... . Compared to ... .",
+        "errors": ["Yes. (one-word answer)", "I think it is good. (no example)", "In picture... (missing the)", "I don't know word."],
+        "error_input": "Improve one answer with a detail and an example.",
+        "upgrade": "Add one opinion and one comparison to every answer.",
+        "adapt": ["Easier: describe one picture with five details.", "Harder: do the full task under timed conditions.", "Group: practise as examiner and candidate."],
+        "adapt_input": "One extra detail I will add: ...",
+        "review": "Review: which part was easiest? Which signpost phrase helped most?",
+        "homework_text": "Record a three-minute exam practice. Describe a picture, compare two options and give one opinion with an example.",
+        "closing": "Close: say one exam phrase you will use next time."
+    },
 ]
 
 
