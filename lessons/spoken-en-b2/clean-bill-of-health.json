@@ -1,0 +1,350 @@
+{
+  "id": "clean-bill-of-health",
+  "title": "Clean bill of health",
+  "level": "A2",
+  "language": "en",
+  "unit": "B2 Spoken English. Arrival, Home, Work & Health",
+  "canDo": "I can discuss the results of a health check.",
+  "defaultDuration": 60,
+  "defaultMode": "all",
+  "objectives": [
+    "describe symptoms and results",
+    "ask about treatment and prevention",
+    "use passive and modal forms"
+  ],
+  "materials": "Prompt cards, a shared notes sheet and a voice recorder.",
+  "assessment": "The learner completes the task and answers three follow-up questions. Evidence: recorded task and teacher observation.",
+  "homework": "Record a two-minute response using the lesson language.",
+  "recycling": {
+    "prior": "Recycles the previous lesson.",
+    "next": "Moves to the next lesson."
+  },
+  "differentiation": {
+    "individual": "The teacher plays the other role and adds one unexpected detail.",
+    "group": "Small groups repeat the task with different roles and compare outcomes.",
+    "children": "Use picture cards and a shorter version of the task.",
+    "teens": "Use a realistic situation from school, travel or free time.",
+    "adults": "Use a realistic situation from work, travel or family life.",
+    "seniors": "Use large-print prompts and a slower pace."
+  },
+  "links": {
+    "vocabulary": [
+      "health",
+      "check-up",
+      "result",
+      "treatment",
+      "prevention",
+      "symptom",
+      "recovery",
+      "lifestyle",
+      "doctor",
+      "advice"
+    ],
+    "grammar": [
+      {
+        "topic_id": "passive-verbs-with-two-objects",
+        "manual_url": "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/b2/topics/passive-verbs-with-two-objects.html"
+      },
+      {
+        "topic_id": "permission-obligation-and-prohibition",
+        "manual_url": "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/b2/topics/permission-obligation-and-prohibition.html"
+      }
+    ],
+    "phonetics": "Stress the key words and keep a natural, clear intonation."
+  },
+  "slides": [
+    {
+      "id": "clean-bill-of-health-slide-1",
+      "title": "1. Communication Goal & Warm-Up",
+      "stage": "warm-up",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Communication goal: I can discuss the results of a health check."
+        },
+        {
+          "type": "blockquote",
+          "content": "Lesson overview:\n- Level: A2 Spoken English\n- Unit: B2 Spoken English. Arrival, Home, Work & Health\n- Time: 60 minutes"
+        },
+        {
+          "type": "instruction",
+          "content": "Warm-up: When did you last have a health check?"
+        },
+        {
+          "type": "input",
+          "placeholder": "My answer: ..."
+        }
+      ]
+    },
+    {
+      "id": "clean-bill-of-health-slide-2",
+      "title": "2. Retrieval: Five Quick Questions",
+      "stage": "recycling",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Answer the five questions out loud in full sentences."
+        },
+        {
+          "type": "blockquote",
+          "content": "1. Do you have regular check-ups?\n2. How do you stay healthy?\n3. What do you do when you feel unwell?\n4. Is prevention important?\n5. Do you trust health advice online?"
+        },
+        {
+          "type": "instruction",
+          "content": "Keep going for two minutes. The teacher will only prompt if you stop."
+        }
+      ]
+    },
+    {
+      "id": "clean-bill-of-health-slide-3",
+      "title": "3. Core Chunks",
+      "stage": "input",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Use these chunks to keep the conversation moving."
+        },
+        {
+          "type": "blockquote",
+          "content": "I've been feeling ...\nThe results show ...\nI was advised to ...\nYou should ...\nIt can be treated ...\nI'm relieved ..."
+        },
+        {
+          "type": "instruction",
+          "content": "Question-first practice: answer each question with one chunk."
+        },
+        {
+          "type": "blockquote",
+          "content": "1. How have you been feeling?\n2. What do the results show?\n3. What treatment is needed?\n4. What should I change?\n5. When is the follow-up?"
+        },
+        {
+          "type": "test",
+          "content": "Which sentence is passive?",
+          "options": [
+            "The doctor gave me advice.",
+            "I was given advice.",
+            "I asked the doctor."
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "One sentence: ..."
+        }
+      ]
+    },
+    {
+      "id": "clean-bill-of-health-slide-4",
+      "title": "4. Pronunciation: Stress the Key Word",
+      "stage": "pronunciation",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Listen and repeat. Stress the key word and keep the sentence musical."
+        },
+        {
+          "type": "blockquote",
+          "content": "I've been FEEL-ing tired.\nThe reSULTS show...\nI was adVISED to...\nIt can be TREAT-ed..."
+        },
+        {
+          "type": "instruction",
+          "content": "Say each line with a different emotion: neutral, surprised, polite."
+        },
+        {
+          "type": "test",
+          "content": "Which word is strongest in 'The results show low iron'?",
+          "options": [
+            "results",
+            "low",
+            "iron"
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "Record yourself saying the four lines."
+        }
+      ]
+    },
+    {
+      "id": "clean-bill-of-health-slide-5",
+      "title": "5. Grammar Frame",
+      "stage": "grammar",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Grammar frame: notice the form, then use it in the conversation."
+        },
+        {
+          "type": "grammar-focus",
+          "grammarId": "en-b2-passive-verbs-with-two-objects",
+          "content": "I was given a check-up.\nThe doctor was sent the results.\nI was advised to rest."
+        },
+        {
+          "type": "grammar-focus",
+          "grammarId": "en-b2-permission-obligation-and-prohibition",
+          "content": "You should take iron supplements.\nYou mustn't ignore the symptoms.\nYou're allowed to exercise gently."
+        },
+        {
+          "type": "test",
+          "content": "Choose the correct sentence.",
+          "options": [
+            "I was gave advice.",
+            "I was given advice.",
+            "I gave was advice."
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "Write one sentence: ..."
+        }
+      ]
+    },
+    {
+      "id": "clean-bill-of-health-slide-6",
+      "title": "6. Model Dialogue",
+      "stage": "reading-listening",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Listen to or read the model dialogue. Notice the target chunks and grammar."
+        },
+        {
+          "type": "blockquote",
+          "content": "A: How have you been feeling?\nB: Tired and dizzy. The results show low iron.\nA: What treatment was recommended?\nB: I was advised to take supplements and rest.\nA: Is it serious?\nB: No, it can be treated easily."
+        },
+        {
+          "type": "instruction",
+          "content": "Answer the comprehension questions."
+        },
+        {
+          "type": "test",
+          "content": "What are the symptoms?",
+          "options": [
+            "Tiredness and dizziness",
+            "A cough",
+            "A headache"
+          ]
+        },
+        {
+          "type": "test",
+          "content": "What was recommended?",
+          "options": [
+            "Supplements and rest",
+            "Surgery",
+            "Nothing"
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "One detail from the dialogue: ..."
+        }
+      ]
+    },
+    {
+      "id": "clean-bill-of-health-slide-7",
+      "title": "7. Conversation Task",
+      "stage": "freer-practice",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Conversation task: use the language in a realistic exchange."
+        },
+        {
+          "type": "blockquote",
+          "content": "Describe a health check.\nUse two passive sentences.\nAsk about treatment.\nGive one prevention tip."
+        },
+        {
+          "type": "instruction",
+          "content": "The teacher will not interrupt. Corrections go in the shared notes."
+        },
+        {
+          "type": "input",
+          "placeholder": "I've been feeling ... . The results show ... ."
+        }
+      ]
+    },
+    {
+      "id": "clean-bill-of-health-slide-8",
+      "title": "8. Frequent Errors & Upgrade",
+      "stage": "adaptation",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Frequent errors: fix the sentence, then say it correctly."
+        },
+        {
+          "type": "blockquote",
+          "content": "I was give advice.\nThe results shows...\nI advised to rest.\nIt can treat easily."
+        },
+        {
+          "type": "input",
+          "placeholder": "Correct one sentence and explain why."
+        },
+        {
+          "type": "instruction",
+          "content": "Upgrade: Add one detail and one follow-up question."
+        }
+      ]
+    },
+    {
+      "id": "clean-bill-of-health-slide-9",
+      "title": "9. Adapt the Task",
+      "stage": "adaptation",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Choose one version and repeat the conversation."
+        },
+        {
+          "type": "blockquote",
+          "content": "Easier: use fewer details.\nHarder: add a problem and a solution.\nGroup: repeat with different roles."
+        },
+        {
+          "type": "input",
+          "placeholder": "One extra detail I will add: ..."
+        }
+      ]
+    },
+    {
+      "id": "clean-bill-of-health-slide-10",
+      "title": "10. Review & Recording Homework",
+      "stage": "cool-down",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Review: which phrase was most useful?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Homework: Record a two-minute response using the lesson language."
+        },
+        {
+          "type": "input",
+          "placeholder": "One sentence I want to say more naturally next time: ..."
+        },
+        {
+          "type": "instruction",
+          "content": "Close: Close: say one healthy habit you keep."
+        }
+      ]
+    }
+  ]
+}

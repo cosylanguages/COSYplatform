@@ -8,9 +8,9 @@ English only, six core families. Add-ons, practice tracks and the introductory d
 
 - English core courses: **29** (24 active, 5 hidden).
 - Complete: **22**; partial: **2**; announced: **0**.
-- Available lessons: **1687**; planned lessons: **65**.
+- Available lessons: **1698**; planned lessons: **54**.
 - Aligned roadmap/curriculum pairs: **19**; needing alignment: **5**.
-- Available files that do not match the curriculum: **426**.
+- Available files that do not match the curriculum: **430**.
 
 ## English core courses
 
@@ -27,7 +27,7 @@ English only, six core families. Add-ons, practice tracks and the introductory d
 | spoken-en-a1 | spoken | a1 | complete | 49/49 | 52 | 7/49 | partial | complete |
 | spoken-en-a2 | spoken | a2 | complete | 98/98 | 98 | 98/98 | aligned | complete |
 | spoken-en-b1 | spoken | b1 | complete | 306/306 | 109 | 36/306 | partial | complete |
-| spoken-en-b2 | spoken | b2 | partial | 36/69 | 63 | 24/69 | partial | align-then-build |
+| spoken-en-b2 | spoken | b2 | partial | 47/69 | 63 | 24/69 | partial | align-then-build |
 | spoken-en-c1 | spoken | c1 | partial | 43/75 | 60 | 22/75 | partial | align-then-build |
 | spoken-en-c2 | spoken | c2 | complete | 30/30 | 30 | 30/30 | aligned | complete |
 | relocation-en-a2 | relocation | a2 | hidden | 2/2 | 2 | 2/2 | aligned | hidden |
@@ -56,14 +56,14 @@ A title match is a normalised title that appears in both the roadmap and the cur
 | general-en-a2 | 35 | 83 | 35 | 0 | 0 |
 | spoken-en-a1 | 42 | 45 | 42 | 0 | 0 |
 | spoken-en-b1 | 270 | 73 | 270 | 0 | 0 |
-| spoken-en-b2 | 45 | 39 | 36 | 24 | 9 |
+| spoken-en-b2 | 45 | 39 | 40 | 17 | 5 |
 | spoken-en-c1 | 53 | 38 | 43 | 22 | 10 |
 
 ## English build queue
 
 | Course | Level | Missing | Buildable now | Needs alignment | First action |
 | --- | --- | ---: | ---: | ---: | --- |
-| spoken-en-b2 | b2 | 33 | 24 | 9 | align-then-build |
+| spoken-en-b2 | b2 | 22 | 17 | 5 | align-then-build |
 | spoken-en-c1 | c1 | 32 | 22 | 10 | align-then-build |
 
 ## What the content says
@@ -74,7 +74,7 @@ A title match is a normalised title that appears in both the roadmap and the cur
 
 ### Recommended order
 
-1. Align the remaining spoken roadmaps: spoken-en-a1, spoken-en-b1, spoken-en-b2, spoken-en-c1. 426 available files do not match the current curricula.
+1. Align the remaining spoken roadmaps: spoken-en-a1, spoken-en-b1, spoken-en-b2, spoken-en-c1. 430 available files do not match the current curricula.
 2. Build in curriculum order: **spoken-en-b2**, **spoken-en-c1**.
 3. Resolve the duplicate English A2 general courses before publishing another A2 build.
 4. Publish English relocation only after at least one full level is built.

@@ -1,0 +1,350 @@
+{
+  "id": "hello-neighbors",
+  "title": "Hello, neighbors!",
+  "level": "A2",
+  "language": "en",
+  "unit": "B2 Spoken English. Arrival, Home, Work & Health",
+  "canDo": "I can meet new neighbours and make a good impression.",
+  "defaultDuration": 60,
+  "defaultMode": "all",
+  "objectives": [
+    "introduce yourself and ask questions",
+    "discuss local area and boundaries",
+    "offer and accept help"
+  ],
+  "materials": "Prompt cards, a shared notes sheet and a voice recorder.",
+  "assessment": "The learner completes the task and answers three follow-up questions. Evidence: recorded task and teacher observation.",
+  "homework": "Record a two-minute response using the lesson language.",
+  "recycling": {
+    "prior": "Recycles the previous lesson.",
+    "next": "Moves to the next lesson."
+  },
+  "differentiation": {
+    "individual": "The teacher plays the other role and adds one unexpected detail.",
+    "group": "Small groups repeat the task with different roles and compare outcomes.",
+    "children": "Use picture cards and a shorter version of the task.",
+    "teens": "Use a realistic situation from school, travel or free time.",
+    "adults": "Use a realistic situation from work, travel or family life.",
+    "seniors": "Use large-print prompts and a slower pace."
+  },
+  "links": {
+    "vocabulary": [
+      "neighbour",
+      "introduce",
+      "community",
+      "help",
+      "noise",
+      "boundary",
+      "friendly",
+      "local",
+      "respect",
+      "chat"
+    ],
+    "grammar": [
+      {
+        "topic_id": "present-tenses-review",
+        "manual_url": "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/b2/topics/present-tenses-review.html"
+      },
+      {
+        "topic_id": "wh-questions-in-the-past",
+        "manual_url": "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/b1/topics/wh-questions-in-the-past.html"
+      }
+    ],
+    "phonetics": "Stress the key words and keep a natural, clear intonation."
+  },
+  "slides": [
+    {
+      "id": "hello-neighbors-slide-1",
+      "title": "1. Communication Goal & Warm-Up",
+      "stage": "warm-up",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Communication goal: I can meet new neighbours and make a good impression."
+        },
+        {
+          "type": "blockquote",
+          "content": "Lesson overview:\n- Level: A2 Spoken English\n- Unit: B2 Spoken English. Arrival, Home, Work & Health\n- Time: 60 minutes"
+        },
+        {
+          "type": "instruction",
+          "content": "Warm-up: How would you welcome a new neighbour?"
+        },
+        {
+          "type": "input",
+          "placeholder": "My answer: ..."
+        }
+      ]
+    },
+    {
+      "id": "hello-neighbors-slide-2",
+      "title": "2. Retrieval: Five Quick Questions",
+      "stage": "recycling",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Answer the five questions out loud in full sentences."
+        },
+        {
+          "type": "blockquote",
+          "content": "1. Do you know your neighbours?\n2. How do you welcome new neighbours?\n3. What makes a good neighbour?\n4. Have you ever had a neighbour problem?\n5. What community groups exist near you?"
+        },
+        {
+          "type": "instruction",
+          "content": "Keep going for two minutes. The teacher will only prompt if you stop."
+        }
+      ]
+    },
+    {
+      "id": "hello-neighbors-slide-3",
+      "title": "3. Core Chunks",
+      "stage": "input",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Use these chunks to keep the conversation moving."
+        },
+        {
+          "type": "blockquote",
+          "content": "I'm your new neighbour.\nI just moved in.\nHave you lived here long?\nLet me know if ...\nI'd love to ...\nWelcome to ..."
+        },
+        {
+          "type": "instruction",
+          "content": "Question-first practice: answer each question with one chunk."
+        },
+        {
+          "type": "blockquote",
+          "content": "1. How long have you lived here?\n2. What's the area like?\n3. Do you know a good café?\n4. Is there a community group?\n5. How can we keep in touch?"
+        },
+        {
+          "type": "test",
+          "content": "Which phrase introduces yourself?",
+          "options": [
+            "I just moved in.",
+            "The area is quiet.",
+            "I like it here."
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "One sentence: ..."
+        }
+      ]
+    },
+    {
+      "id": "hello-neighbors-slide-4",
+      "title": "4. Pronunciation: Stress the Key Word",
+      "stage": "pronunciation",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Listen and repeat. Stress the key word and keep the sentence musical."
+        },
+        {
+          "type": "blockquote",
+          "content": "I'm your NEW neigh-bour.\nI just MOVED in.\nHave you LIVED here long?\nLet me KNOW if..."
+        },
+        {
+          "type": "instruction",
+          "content": "Say each line with a different emotion: neutral, surprised, polite."
+        },
+        {
+          "type": "test",
+          "content": "Which word is strongest in 'I just moved in'?",
+          "options": [
+            "just",
+            "moved",
+            "in"
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "Record yourself saying the four lines."
+        }
+      ]
+    },
+    {
+      "id": "hello-neighbors-slide-5",
+      "title": "5. Grammar Frame",
+      "stage": "grammar",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Grammar frame: notice the form, then use it in the conversation."
+        },
+        {
+          "type": "grammar-focus",
+          "grammarId": "en-b2-present-tenses-review",
+          "content": "I've lived here for a week.\nI'm still unpacking.\nThe area feels friendly."
+        },
+        {
+          "type": "grammar-focus",
+          "grammarId": "en-b1-wh-questions-in-the-past",
+          "content": "How long did you live there?\nWhy did you move?\nWhat did you like about it?"
+        },
+        {
+          "type": "test",
+          "content": "Choose the correct sentence.",
+          "options": [
+            "I've lived here since a week.",
+            "I've lived here for a week.",
+            "I live here since a week."
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "Write one sentence: ..."
+        }
+      ]
+    },
+    {
+      "id": "hello-neighbors-slide-6",
+      "title": "6. Model Dialogue",
+      "stage": "reading-listening",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Listen to or read the model dialogue. Notice the target chunks and grammar."
+        },
+        {
+          "type": "blockquote",
+          "content": "A: Hi, I'm your new neighbour. I just moved in.\nB: Welcome! How long have you lived here?\nA: Only a week. The area seems friendly.\nB: It is. There's a community group that meets on Sundays.\nA: I'd love to join. Let me know when."
+        },
+        {
+          "type": "instruction",
+          "content": "Answer the comprehension questions."
+        },
+        {
+          "type": "test",
+          "content": "How long has A lived there?",
+          "options": [
+            "A week",
+            "A year",
+            "A month"
+          ]
+        },
+        {
+          "type": "test",
+          "content": "What does B invite A to join?",
+          "options": [
+            "A community group",
+            "A gym",
+            "A book club"
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "One detail from the dialogue: ..."
+        }
+      ]
+    },
+    {
+      "id": "hello-neighbors-slide-7",
+      "title": "7. Conversation Task",
+      "stage": "freer-practice",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Conversation task: use the language in a realistic exchange."
+        },
+        {
+          "type": "blockquote",
+          "content": "Meet a new neighbour.\nAsk three questions about the area.\nOffer one piece of help.\nAgree on one way to stay in touch."
+        },
+        {
+          "type": "instruction",
+          "content": "The teacher will not interrupt. Corrections go in the shared notes."
+        },
+        {
+          "type": "input",
+          "placeholder": "I just ... . Have you ...?"
+        }
+      ]
+    },
+    {
+      "id": "hello-neighbors-slide-8",
+      "title": "8. Frequent Errors & Upgrade",
+      "stage": "adaptation",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Frequent errors: fix the sentence, then say it correctly."
+        },
+        {
+          "type": "blockquote",
+          "content": "I've lived here since a week.\nI just move in.\nHow long you lived here?\nLet me know when."
+        },
+        {
+          "type": "input",
+          "placeholder": "Correct one sentence and explain why."
+        },
+        {
+          "type": "instruction",
+          "content": "Upgrade: Add one detail and one follow-up question."
+        }
+      ]
+    },
+    {
+      "id": "hello-neighbors-slide-9",
+      "title": "9. Adapt the Task",
+      "stage": "adaptation",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Choose one version and repeat the conversation."
+        },
+        {
+          "type": "blockquote",
+          "content": "Easier: use fewer details.\nHarder: add a problem and a solution.\nGroup: repeat with different roles."
+        },
+        {
+          "type": "input",
+          "placeholder": "One extra detail I will add: ..."
+        }
+      ]
+    },
+    {
+      "id": "hello-neighbors-slide-10",
+      "title": "10. Review & Recording Homework",
+      "stage": "cool-down",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Review: which phrase was most useful?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Homework: Record a two-minute response using the lesson language."
+        },
+        {
+          "type": "input",
+          "placeholder": "One sentence I want to say more naturally next time: ..."
+        },
+        {
+          "type": "instruction",
+          "content": "Close: Close: say one thing a good neighbour does."
+        }
+      ]
+    }
+  ]
+}
