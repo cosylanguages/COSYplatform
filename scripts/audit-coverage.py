@@ -6,8 +6,7 @@ then reports four things:
   - every planned course: is it in the manifest, is it visible, how many lessons exist on disk;
   - planned courses that are hidden (not_yet_available) although content exists;
   - published courses outside the plan, which are visible without being decided;
-  - the entry band: the platform has no A1 level, so a1 and a1 entries are the same band and
-    two visible ones would be a duplicate.
+  - the entry band: A1 is the entry band, so two visible a1 entries would be a duplicate.
 
 Writes `docs/COURSE_COVERAGE.md`. Changes nothing.
 
@@ -91,10 +90,7 @@ def collect() -> dict:
         lang, track = key.split("/")
         entries = by_lang_track.get((lang, track), [])
         for band in bands:
-            # the entry band answers to a1 and to a1, since there is no A1 level
             candidates = [e for e in entries if band_of(e) == band]
-            if band == "a1":
-                candidates += [e for e in entries if band_of(e) in ("a1", "a1")]
             # prefer the band's own name, and a visible entry over a retired one
             candidates.sort(key=lambda e: (band_of(e) != band, not visible(e)))
             chosen = candidates[0] if candidates else None
@@ -126,10 +122,10 @@ def collect() -> dict:
 
     allowed = set(plan.get("visible_outside_ok") or [])
     outside = [r for r in outside if not (r["visible"] and r["id"] in allowed)]
-    a0_named = [e["id"] for e in manifest if band_of(e) in ("a1", "a1")]
-    visible_a0 = [e["id"] for e in manifest if band_of(e) in ("a1", "a1") and visible(e)]
+    a1_named = [e["id"] for e in manifest if band_of(e) == "a1"]
+    visible_a1 = [e["id"] for e in manifest if band_of(e) == "a1" and visible(e)]
     return {"planned": planned, "outside": outside, "manifest_size": len(manifest),
-            "a0_named": a0_named, "visible_a0": visible_a0}
+            "a1_named": a1_named, "visible_a1": visible_a1}
 
 
 def render(result: dict) -> str:
@@ -182,8 +178,8 @@ def render(result: dict) -> str:
 
     entry = next((r for r in planned if r["key"].startswith("en/") and r["band"] == "a1"), None)
     lines += ["", "## Decisions already applied", "",
-              f"- A1-named entries in the manifest: **{len(result['a0_named'])}** "
-              f"(visible: {len(result['visible_a0'])}), all retired starters kept for their decks.",
+              f"- A1 entry-band entries in the manifest: **{len(result['a1_named'])}** "
+              f"(visible: {len(result['visible_a1'])}), including retired starters kept for their decks.",
               f"- The English entry band resolves to **{entry['id'] if entry else '—'}** "
               f"({entry['present']}/{entry['planned']} lessons, "
               f"{'visible' if entry and entry['visible'] else 'hidden'})." if entry else "",
@@ -197,11 +193,11 @@ def render(result: dict) -> str:
         lines.append(f"- **{row['key']} {row['band'].upper()}** — {detail}")
 
     dupes = [r for r in planned if r["duplicates"]]
-    lines += ["", "## The entry band has two names", ""]
+    lines += ["", "## Duplicate entry-band entries", ""]
     if not dupes:
-        lines.append("No language carries both an `a1` and an `a1` entry.")
+        lines.append("No language carries more than one `a1` entry.")
     else:
-        lines.append("These languages expose the same band twice. Since there is no A1 level, one of the")
+        lines.append("These languages expose the same band twice. Since A1 is the entry band, one of the")
         lines.append("two must be the visible entry course; the other is either the same course renamed or a")
         lines.append("second series that has to be merged or retired.")
         lines.append("")
@@ -210,14 +206,15 @@ def render(result: dict) -> str:
                          f"{row['present']}/{row['planned']} lessons) and "
                          + ", ".join(f"`{d}`" for d in row["duplicates"]))
 
-    a0_named = [r["id"] for r in phantoms if (r["level"] or "").startswith("a1")]
+    a1_named = [r["id"] for r in phantoms if (r["level"] or "").startswith("a1")]
     lines += ["", "## Nothing behind the entry", "",
               f"**{len(phantoms)}** manifest entries have no curriculum, no roadmap and no lessons: they are",
               "placeholders for work not started. Harmless while hidden, but they inflate every count of",
               "\"courses\" the platform claims.", "",
-              f"Of those, **{len(a0_named)}** are named A1: {', '.join(a0_named) if a0_named else 'none'}.",
-              "No language has an A1 curriculum file, and the entry band is A1, so these entries name a level",
-              "that does not exist. They are the strongest candidates for removal.", "",
+              (f"Of those, **{len(a1_named)}** are named A1: {', '.join(a1_named)}." if a1_named else
+               "None of those entries name the entry band."),
+              ("These entries name the entry band but have no curriculum, roadmap or lesson files. "
+               "They are the strongest candidates for removal." if a1_named else ""), "",
               "## Written but unbuilt", "",
               f"**{len(written_unbuilt)}** hidden entries have a curriculum and no roadmap, so the syllabus exists",
               "and the course cannot be opened. This is the largest real gap in the plan, and the cheapest to",
@@ -274,8 +271,7 @@ def render(result: dict) -> str:
     lines += ["## What this cannot tell you", "",
               "- whether a lesson's content is any good, only whether the file exists;",
               "- whether a visible course is listed in the plan by accident or by decision;",
-              "- whether the A1 and A1 series teach the same thing: that needs a curriculum diff, and the",
-              "  two curricula are `curriculums/<lang>/general/A1.json` and `A1.json`.", ""]
+              "- whether two courses at the same level teach the same thing: that needs a curriculum diff.", ""]
     return "\n".join(lines)
 
 

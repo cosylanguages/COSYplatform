@@ -8,7 +8,7 @@ There is no standalone beginner sub-level: the entry band is one A1 course.
 | course | level | manifest id | entry named | visible | lessons on disk | state |
 |---|---|---|---|---|---|---|
 | en/general | A1 | general-en-a1 | A1 | yes | 180/180 | visible, complete |
-| en/general | A2 | general-en-a2 | A2 | yes | 93/93 | visible, complete |
+| en/general | A2 | general-en-a2-curriculum | A2 | yes | 141/141 | visible, complete |
 | en/general | B1 | general-en-b1 | B1 | yes | 120/120 | visible, complete |
 | en/general | B2 | general-en-b2 | B2 | yes | 160/160 | visible, complete |
 | en/general | C1 | general-en-c1 | C1 | yes | 94/94 | visible, complete |
@@ -50,11 +50,11 @@ There is no standalone beginner sub-level: the entry band is one A1 course.
 | en/pronunciation | B2 | pronunciation-en-b2 | B2 | yes | 5/5 | visible, complete |
 | en/pronunciation | C1 | pronunciation-en-c1 | C1 | yes | 3/3 | visible, complete |
 | en/pronunciation | C2 | pronunciation-en-c2 | C2 | yes | 2/2 | visible, complete |
-| en/spoken | A1 | spoken-en-a1 | A1 | yes | 27/49 | visible, 27/49 lessons ready (22 announced, not built) |
-| en/spoken | A2 | spoken-en-a2 | A2 | yes | 6/74 | visible, 6/74 lessons ready (68 announced, not built) |
-| en/spoken | B1 | spoken-en-b1 | B1 | yes | 226/306 | visible, 226/306 lessons ready (80 announced, not built) |
-| en/spoken | B2 | spoken-en-b2 | B2 | yes | 36/69 | visible, 36/69 lessons ready (33 announced, not built) |
-| en/spoken | C1 | spoken-en-c1 | C1 | yes | 43/75 | visible, 43/75 lessons ready (32 announced, not built) |
+| en/spoken | A1 | spoken-en-a1 | A1 | yes | 49/49 | visible, complete |
+| en/spoken | A2 | spoken-en-a2 | A2 | yes | 98/98 | visible, complete |
+| en/spoken | B1 | spoken-en-b1 | B1 | yes | 306/306 | visible, complete |
+| en/spoken | B2 | spoken-en-b2 | B2 | yes | 69/69 | visible, complete |
+| en/spoken | C1 | spoken-en-c1 | C1 | yes | 75/75 | visible, complete |
 | en/spoken | C2 | spoken-en-c2 | C2 | yes | 30/30 | visible, complete |
 | en/travelling | A1 | travelling-en-a1 | A1 | yes | 20/20 | visible, complete |
 | en/travelling | A2 | travelling-en-a2 | A2 | yes | 20/20 | visible, complete |
@@ -96,21 +96,21 @@ There is no standalone beginner sub-level: the entry band is one A1 course.
 
 ## Decisions already applied
 
-- A1-named entries in the manifest: **1** (visible: 0), all retired starters kept for their decks.
+- A1 entry-band entries in the manifest: **27** (visible: 15), including retired starters kept for their decks.
 - The English entry band resolves to **general-en-a1** (180/180 lessons, visible).
 
 ### Planned courses that are not fully delivered
 
 None: every planned course is visible and complete.
 
-## The entry band has two names
+## Duplicate entry-band entries
 
-These languages expose the same band twice. Since there is no A1 level, one of the
+These languages expose the same band twice. Since A1 is the entry band, one of the
 two must be the visible entry course; the other is either the same course renamed or a
 second series that has to be merged or retired.
 
-- **en**: `general-en-a1` (a1, 180/180 lessons) and `vocabulary-en-a1`, `general-en-a1-entry`
-- **en**: `general-en-a2` (a2, 93/93 lessons) and `general-en-a2-curriculum`, `phrasal-verbs-en-a2`, `vocabulary-en-a2`
+- **en**: `general-en-a1` (a1, 180/180 lessons) and `general-en-a1-entry`, `vocabulary-en-a1`
+- **en**: `general-en-a2-curriculum` (a2, 141/141 lessons) and `general-en-a2`, `phrasal-verbs-en-a2`, `vocabulary-en-a2`
 - **en**: `general-en-b1` (b1, 120/120 lessons) and `phrasal-verbs-en-b1`, `vocabulary-en-b1`
 - **en**: `general-en-b2` (b2, 160/160 lessons) and `phrasal-verbs-en-b2`
 
@@ -120,9 +120,8 @@ second series that has to be merged or retired.
 placeholders for work not started. Harmless while hidden, but they inflate every count of
 "courses" the platform claims.
 
-Of those, **0** are named A1: none.
-No language has an A1 curriculum file, and the entry band is A1, so these entries name a level
-that does not exist. They are the strongest candidates for removal.
+None of those entries name the entry band.
+
 
 ## Written but unbuilt
 
@@ -180,7 +179,7 @@ not decided either: each should be either added to the plan or hidden.
 
 ## Hidden, outside the plan
 
-82 entries are not yet available and outside the plan. That is the intended
+83 entries are not yet available and outside the plan. That is the intended
 default for work not started, so nothing here needs a decision.
 
 Languages with a hidden general track: ba, br, de, el, en, es, hy, it, ka, pt, tt
@@ -195,12 +194,9 @@ Left open:
 
 1. **36 hidden entries have a syllabus and no roadmap** (ba, br, de, es, hy, ka, pt, ru, tt): the thinking is done, only the decks are missing.
 
-2. **235 announced slots across 5 courses are not built yet** (en/spoken A1 22, en/spoken A2 68, en/spoken B1 80, en/spoken B2 33, en/spoken C1 32). They are counted as planned in `data/platform-stats.json`, not as available.
-
 ## What this cannot tell you
 
 - whether a lesson's content is any good, only whether the file exists;
 - whether a visible course is listed in the plan by accident or by decision;
-- whether the A1 and A1 series teach the same thing: that needs a curriculum diff, and the
-  two curricula are `curriculums/<lang>/general/A1.json` and `A1.json`.
+- whether two courses at the same level teach the same thing: that needs a curriculum diff.
 

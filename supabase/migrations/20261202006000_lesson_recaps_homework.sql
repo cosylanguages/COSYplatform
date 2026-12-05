@@ -497,7 +497,6 @@ AS $$
   ORDER BY
     c.language,
     CASE lower(c.cefr)
-      WHEN 'a0' THEN 0
       WHEN 'a1' THEN 1
       WHEN 'a2' THEN 2
       WHEN 'b1' THEN 3

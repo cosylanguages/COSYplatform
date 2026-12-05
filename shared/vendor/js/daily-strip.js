@@ -206,17 +206,17 @@
     }
 
     // ---- Dictionary-backed calendar (COSYdata/daily/<lang>/calendar/<slot>/YYYY-MM.json) ----
-    const CALENDAR_LEVELS = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+    const CALENDAR_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
     // Calendar levels to try for a strip level band, most wanted first. Bands that span two
-    // levels alternate by day so both get exposure. Phrasal verbs start at A2, so A0-A1 maps to A2 for
-    // them; words have A0 and A1 of their own.
+    // levels alternate by day so both get exposure. Phrasal verbs start at A2, so A1 maps to A2 for
+    // them; words have A1 of their own.
     function calendarLevelPreference(selectedLevel, dayOfYear, slot) {
         const odd = dayOfYear % 2 === 1;
         const pair = (a, b) => (odd ? [b, a] : [a, b]);
         if (selectedLevel === 'b1-b2') return pair('B1', 'B2');
         if (selectedLevel === 'c1-c2') return pair('C1', 'C2');
-        if (slot === 'word' || slot === 'verb' || slot === 'verb-prep') return selectedLevel === 'a2' ? ['A2'] : pair('A0', 'A1');
+        if (slot === 'word' || slot === 'verb' || slot === 'verb-prep') return selectedLevel === 'a2' ? ['A2'] : ['A1'];
         return ['A2'];
     }
 
@@ -385,38 +385,38 @@
     // so this is only used when every fetch fails.
     const BUILT_IN_PROMPTS = {
         speaking: {
-            'a0-a1': [{ prompt: "Introduce yourself: say your name, where you are from, and what languages you are learning.", level: 'A0-A1' }],
+            'a1': [{ prompt: "Introduce yourself: say your name, where you are from, and what languages you are learning.", level: 'A1' }],
             'a2': [{ prompt: "Describe your typical morning routine and what helps you wake up smoothly.", level: 'A2' }],
             'b1-b2': [{ prompt: "How has modern technology transformed how you stay in touch with friends and family?", level: 'B1-B2' }],
             'c1-c2': [{ prompt: "To what extent does speaking multiple languages alter an individual's worldview or cognitive perception?", level: 'C1-C2' }]
         },
         writing: {
-            'a0-a1': [{ prompt: "Write 3-4 simple sentences about what you do every morning.", level: 'A0-A1' }],
+            'a1': [{ prompt: "Write 3-4 simple sentences about what you do every morning.", level: 'A1' }],
             'a2': [{ prompt: "Write a short paragraph describing your ideal relaxing day from morning to evening.", level: 'A2' }],
             'b1-b2': [{ prompt: "Write a short reflective paragraph on a personal goal you set this year and your progress.", level: 'B1-B2' }],
             'c1-c2': [{ prompt: "Write a persuasive opinion piece on whether public transit should be free in major urban centers.", level: 'C1-C2' }]
         }
     };
 
-    const BAND_ORDER = ['a0-a1', 'a2', 'b1-b2', 'c1-c2'];
-    const LEVEL_LABELS = { 'a0-a1': 'A0-A1', 'a2': 'A2', 'b1-b2': 'B1-B2', 'c1-c2': 'C1-C2' };
+    const BAND_ORDER = ['a1', 'a2', 'b1-b2', 'c1-c2'];
+    const LEVEL_LABELS = { 'a1': 'A1', 'a2': 'A2', 'b1-b2': 'B1-B2', 'c1-c2': 'C1-C2' };
     // Fallback copy of window.COSY_LANGUAGE_LEVELS in js/data/languages.js. Sibling repos
     // embed this file without the registry, so the ceiling must travel with the component.
     const LEVELS_BY_LANG = {
-        en: ['a0-a1', 'a2', 'b1-b2', 'c1-c2'],
-        fr: ['a0-a1', 'a2', 'b1-b2', 'c1-c2'],
-        ru: ['a0-a1', 'a2', 'b1-b2', 'c1-c2'],
-        it: ['a0-a1', 'a2', 'b1-b2'],
-        el: ['a0-a1', 'a2', 'b1-b2'],
-        de: ['a0-a1', 'a2'],
-        es: ['a0-a1', 'a2'],
-        pt: ['a0-a1', 'a2'],
-        hy: ['a0-a1', 'a2'],
-        ka: ['a0-a1', 'a2'],
-        tt: ['a0-a1', 'a2'],
-        ba: ['a0-a1', 'a2'],
-        cv: ['a0-a1', 'a2'],
-        br: ['a0-a1', 'a2']
+        en: ['a1', 'a2', 'b1-b2', 'c1-c2'],
+        fr: ['a1', 'a2', 'b1-b2', 'c1-c2'],
+        ru: ['a1', 'a2', 'b1-b2', 'c1-c2'],
+        it: ['a1', 'a2', 'b1-b2'],
+        el: ['a1', 'a2', 'b1-b2'],
+        de: ['a1', 'a2'],
+        es: ['a1', 'a2'],
+        pt: ['a1', 'a2'],
+        hy: ['a1', 'a2'],
+        ka: ['a1', 'a2'],
+        tt: ['a1', 'a2'],
+        ba: ['a1', 'a2'],
+        cv: ['a1', 'a2'],
+        br: ['a1', 'a2']
     };
 
     function levelsForLanguage(lang, override) {
@@ -445,7 +445,7 @@
     function levelInBand(itemLevel, band) {
         if (!itemLevel) return false;
         const lvl = itemLevel.toLowerCase();
-        if (band === 'a0-a1') return lvl.includes('a0') || lvl.includes('a1');
+        if (band === 'a1') return lvl.includes('a1');
         if (band === 'a2') return lvl.includes('a2') && !lvl.includes('b2');
         if (band === 'b1-b2') return lvl.includes('b1') || lvl.includes('b2');
         if (band === 'c1-c2') return lvl.includes('c1') || lvl.includes('c2');
@@ -460,7 +460,7 @@
             const byTrack = items.filter((it) => (it && it.track === 'general' ? 'general' : 'exam') === track);
             if (byTrack.length > 0) items = byTrack;
         }
-        const norm = (selectedLevel || 'a0-a1').toLowerCase();
+        const norm = (selectedLevel || 'a1').toLowerCase();
         const start = Math.max(0, BAND_ORDER.indexOf(norm));
 
         // How well a card fits the requested audience:
@@ -506,12 +506,12 @@
     // Last-resort content when no data file could be fetched. Real content comes from the data files
     // (COSYpractice for prompts, the hub for facts, COSYdata for vocabulary), never from this function.
     function getLocalFallback(lang, category, selectedLevel, dayIdx) {
-        const lvl = (selectedLevel || 'a0-a1').toLowerCase();
+        const lvl = (selectedLevel || 'a1').toLowerCase();
         if (category === 'fact') {
             return ['Learning a new language expands memory and cognitive flexibility.'];
         }
         const prompts = BUILT_IN_PROMPTS[category];
-        return prompts ? (prompts[lvl] || prompts['a0-a1']) : [];
+        return prompts ? (prompts[lvl] || prompts['a1']) : [];
     }
 
     // Meta is assembled on every render, not once at parse time: the dictionary that
@@ -638,12 +638,12 @@
             // data-recall="true": vocabulary cards start with the answer hidden, so the learner recalls before revealing.
             this.recall = this.container.getAttribute('data-recall') === 'true';
             this.activeTab = this.tabs[0].id;
-            // data-levels="a0-a1,a2" lets a host narrow or widen the ceiling for one mount.
+            // data-levels="a1,a2" lets a host narrow or widen the ceiling for one mount.
             this.levelOverride = this.container.getAttribute('data-levels');
             this.selectedLevel = this.container.getAttribute('data-level')
                 || localStorage.getItem(`cosy.dailyLevel.${this.lang}`)
                 || localStorage.getItem('cosy.dailyLevel')
-                || 'a0-a1';
+                || 'a1';
             this.selectedLevel = clampLevel(this.selectedLevel, this.allowedLevels());
             this.audience = resolveAudience(this.container);
             // data-track="general" hides exam tasks; "exam" keeps only them. Unset means both.
@@ -1054,8 +1054,8 @@
                 const chips = [];
                 const isSpeaking = tab.id === 'speaking';
                 const isWriting = tab.id === 'writing';
-                // A0-A1 writing drops the time limit and the self-check list.
-                const isBeginnerWriting = isWriting && levelInBand(item.level, 'a0-a1');
+                // A1 writing drops the time limit and the self-check list.
+                const isBeginnerWriting = isWriting && levelInBand(item.level, 'a1');
                 // General-course cards practise the skill for its own sake: show the activity instead of an exam.
                 if (isSpeaking && !item.exam && item.activity) chips.push(`<span class="daily-strip-chip daily-strip-chip-activity">${this.escapeHTML(this.activityLabel(ACTIVITY_LABELS, 'strip_activity_', item.activity))}</span>`);
                 if (isWriting && !item.exam && item.activity) chips.push(`<span class="daily-strip-chip daily-strip-chip-activity">${this.escapeHTML(this.activityLabel(WRITING_ACTIVITY_LABELS, 'strip_writing_activity_', item.activity))}</span>`);

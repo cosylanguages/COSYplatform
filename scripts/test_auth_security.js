@@ -96,11 +96,9 @@ async function main() {
   assert.equal(authData.user.id, 'user-1');
   assert.equal(authData.profile.role, 'student');
 
-  const combinedCourse = { lang: 'en', level: 'a1', levels: ['a1', 'a1'] };
-  const a0Profile = { role: 'student', language_access: ['en'], course_level: 'a1' };
+  const combinedCourse = { lang: 'en', level: 'a1', levels: ['a1'] };
   const a1Profile = { role: 'student', language_access: ['en'], course_level: 'a1' };
   const a2Profile = { role: 'student', language_access: ['en'], course_level: 'a2' };
-  assert.equal(validStudent.auth.isCourseAccessible(combinedCourse, a0Profile), true, 'A1 entitlement opens the combined A1 course');
   assert.equal(validStudent.auth.isCourseAccessible(combinedCourse, a1Profile), true, 'A1 entitlement opens the combined A1 course');
   assert.equal(validStudent.auth.isCourseAccessible(combinedCourse, a2Profile), false, 'A2 entitlement must not open the combined A1 course');
   assert.equal(
