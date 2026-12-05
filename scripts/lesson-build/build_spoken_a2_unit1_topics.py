@@ -1957,7 +1957,7 @@ def build(lesson):
     slides = [
         slide(f"{base}-slide-1", "1. Communication Goal & Warm-Up", "warm-up", [
             {"type": "instruction", "content": f"Communication goal: {lesson['canDo']}"},
-            {"type": "blockquote", "content": f"Lesson overview:\n- Level: A2 Spoken English\n- Unit: {UNIT}\n- Time: {lesson['duration']} minutes"},
+            {"type": "blockquote", "content": f"Lesson overview:\n- Level: A2 Spoken English\n- Unit: {lesson.get('unit', UNIT)}\n- Time: {lesson['duration']} minutes"},
             {"type": "instruction", "content": f"Warm-up: {lesson['warmup']}"},
             {"type": "input", "placeholder": lesson["warmup_placeholder"]},
         ]),
@@ -2023,7 +2023,7 @@ def build(lesson):
         "title": lesson["title"],
         "level": "A2",
         "language": "en",
-        "unit": UNIT,
+        "unit": lesson.get("unit", UNIT),
         "canDo": lesson["canDo"],
         "defaultDuration": lesson["duration"],
         "defaultMode": "all",
