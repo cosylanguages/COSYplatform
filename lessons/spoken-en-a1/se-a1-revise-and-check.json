@@ -1,0 +1,341 @@
+{
+  "id": "se-a1-revise-and-check",
+  "title": "Revise and Check",
+  "level": "A2",
+  "language": "en",
+  "unit": "A1 Spoken English",
+  "canDo": "I can complete an A1 speaking review.",
+  "defaultDuration": 50,
+  "defaultMode": "all",
+  "objectives": [
+    "review A1 questions and answers",
+    "identify strengths and gaps",
+    "practise repair strategies"
+  ],
+  "materials": "Prompt cards, a shared notes sheet and a voice recorder.",
+  "assessment": "The learner completes the task and answers three questions. Evidence: recorded task and teacher observation.",
+  "homework": "Record a two-minute response using the lesson language.",
+  "recycling": {
+    "prior": "Recycles the previous lesson.",
+    "next": "Moves to the next lesson."
+  },
+  "differentiation": {
+    "individual": "The teacher plays the other role and adds one unexpected detail.",
+    "group": "Small groups repeat the task with different roles and compare outcomes.",
+    "children": "Use picture cards and a shorter version of the task.",
+    "teens": "Use a realistic situation from school, travel or free time.",
+    "adults": "Use a realistic situation from work, travel or family life.",
+    "seniors": "Use large-print prompts and a slower pace."
+  },
+  "links": {
+    "vocabulary": [
+      "greeting",
+      "introduce",
+      "order",
+      "directions",
+      "price",
+      "time",
+      "routine",
+      "health",
+      "shopping",
+      "review"
+    ],
+    "grammar": [
+      {
+        "topic_id": "question-words",
+        "manual_url": "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a1/topics/question-words.html"
+      }
+    ],
+    "phonetics": "Stress the key words and keep a clear fall-rise intonation."
+  },
+  "slides": [
+    {
+      "id": "se-a1-revise-and-check-slide-1",
+      "title": "1. Communication Goal & Warm-Up",
+      "stage": "warm-up",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Communication goal: I can complete an A1 speaking review."
+        },
+        {
+          "type": "blockquote",
+          "content": "Lesson overview:\n- Level: A2 Spoken English\n- Unit: A1 Spoken English\n- Time: 50 minutes"
+        },
+        {
+          "type": "instruction",
+          "content": "Warm-up: What is one thing you can do confidently in English now?"
+        },
+        {
+          "type": "input",
+          "placeholder": "My answer: ..."
+        }
+      ]
+    },
+    {
+      "id": "se-a1-revise-and-check-slide-2",
+      "title": "2. Retrieval: Five Quick Questions",
+      "stage": "recycling",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Answer the five questions out loud in full sentences."
+        },
+        {
+          "type": "blockquote",
+          "content": "1. What can you do in English now?\n2. What is still difficult?\n3. How do you ask for help?\n4. What do you want to learn next?\n5. How do you practise speaking?"
+        },
+        {
+          "type": "instruction",
+          "content": "Keep going for two minutes. The teacher will only prompt if you stop."
+        }
+      ]
+    },
+    {
+      "id": "se-a1-revise-and-check-slide-3",
+      "title": "3. Core Chunks",
+      "stage": "input",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Use these chunks to keep the conversation moving."
+        },
+        {
+          "type": "blockquote",
+          "content": "I can ...\nI need to practise ...\nHow do you ...?\nWhat does ... mean?\nCan you repeat?\nLet's review ..."
+        },
+        {
+          "type": "instruction",
+          "content": "Question-first practice: answer each question with one chunk."
+        },
+        {
+          "type": "blockquote",
+          "content": "1. What can you do well?\n2. What do you need to practise?\n3. How do you ask for directions?\n4. What does this word mean?\n5. Can you repeat the question?"
+        },
+        {
+          "type": "test",
+          "content": "Which phrase asks for repetition?",
+          "options": [
+            "I can do it.",
+            "Can you repeat?",
+            "Let's review."
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "One sentence: ..."
+        }
+      ]
+    },
+    {
+      "id": "se-a1-revise-and-check-slide-4",
+      "title": "4. Pronunciation: Stress the Key Word",
+      "stage": "pronunciation",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Listen and repeat. Stress the key word and keep the sentence musical."
+        },
+        {
+          "type": "blockquote",
+          "content": "I CAN introduce myself.\nI need to PRAC-tise directions.\nCan you rePEAT?\nLet's reVIEW."
+        },
+        {
+          "type": "instruction",
+          "content": "Say each line with a different emotion: neutral, surprised, polite."
+        },
+        {
+          "type": "test",
+          "content": "Which word is strongest in 'I need to practise directions'?",
+          "options": [
+            "need",
+            "practise",
+            "directions"
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "Record yourself saying the four lines."
+        }
+      ]
+    },
+    {
+      "id": "se-a1-revise-and-check-slide-5",
+      "title": "5. Grammar Frame",
+      "stage": "grammar",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Grammar frame: notice the form, then use it in the conversation."
+        },
+        {
+          "type": "grammar-focus",
+          "grammarId": "en-a1-question-words",
+          "content": "What's your name?\nWhere are you from?\nHow do I get to the station?\nHow much is it?"
+        },
+        {
+          "type": "test",
+          "content": "Choose the best review sentence.",
+          "options": [
+            "I can introduce myself and ask for directions.",
+            "I can.",
+            "I don't know."
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "Write one sentence: ..."
+        }
+      ]
+    },
+    {
+      "id": "se-a1-revise-and-check-slide-6",
+      "title": "6. Model Dialogue",
+      "stage": "reading-listening",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Listen to or read the model dialogue. Notice the target chunks and grammar."
+        },
+        {
+          "type": "blockquote",
+          "content": "A: Let's review your A1 speaking. What can you do well?\nB: I can introduce myself and order food.\nA: What do you need to practise?\nB: Directions and prices.\nA: How do you ask for directions?\nB: How do I get to the station?"
+        },
+        {
+          "type": "instruction",
+          "content": "Answer the comprehension questions."
+        },
+        {
+          "type": "test",
+          "content": "What can B do well?",
+          "options": [
+            "Introduce themselves and order food",
+            "Write essays",
+            "Give speeches"
+          ]
+        },
+        {
+          "type": "test",
+          "content": "What does B need to practise?",
+          "options": [
+            "Directions and prices",
+            "Grammar",
+            "Listening"
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "One detail from the dialogue: ..."
+        }
+      ]
+    },
+    {
+      "id": "se-a1-revise-and-check-slide-7",
+      "title": "7. Conversation Task",
+      "stage": "freer-practice",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Conversation task: use the language in a realistic exchange."
+        },
+        {
+          "type": "blockquote",
+          "content": "Review three A1 speaking skills.\nName two strengths and two gaps.\nPractise one repair phrase.\nSet a next goal."
+        },
+        {
+          "type": "instruction",
+          "content": "The teacher will not interrupt. Corrections go in the shared notes."
+        },
+        {
+          "type": "input",
+          "placeholder": "I can ... . I need to practise ... ."
+        }
+      ]
+    },
+    {
+      "id": "se-a1-revise-and-check-slide-8",
+      "title": "8. Frequent Errors & Upgrade",
+      "stage": "adaptation",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Frequent errors: fix the sentence, then say it correctly."
+        },
+        {
+          "type": "blockquote",
+          "content": "I can to introduce myself.\nI need practise directions.\nHow I get to the station?\nCan you repeat?"
+        },
+        {
+          "type": "input",
+          "placeholder": "Correct one sentence and explain why."
+        },
+        {
+          "type": "instruction",
+          "content": "Upgrade: Add one detail and one example."
+        }
+      ]
+    },
+    {
+      "id": "se-a1-revise-and-check-slide-9",
+      "title": "9. Adapt the Task",
+      "stage": "adaptation",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Choose one version and repeat the conversation."
+        },
+        {
+          "type": "blockquote",
+          "content": "Easier: use fewer details.\nHarder: add a problem and a solution.\nGroup: repeat with different roles."
+        },
+        {
+          "type": "input",
+          "placeholder": "One extra detail I will add: ..."
+        }
+      ]
+    },
+    {
+      "id": "se-a1-revise-and-check-slide-10",
+      "title": "10. Review & Recording Homework",
+      "stage": "cool-down",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Review: which phrase was most useful?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Homework: Record a two-minute response using the lesson language."
+        },
+        {
+          "type": "input",
+          "placeholder": "One sentence I want to say more naturally next time: ..."
+        },
+        {
+          "type": "instruction",
+          "content": "Close: Close: say one thing you will review this week."
+        }
+      ]
+    }
+  ]
+}

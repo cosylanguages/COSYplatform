@@ -7,7 +7,7 @@ the stems its can-do would use. This is the other half of `docs/CAN_DO_AUDIT.md`
 can-do names a grammar form, this one asks which function the can-do performs and whether the band's
 functions are covered at all.
 
-**3047 decks carry a can-do in one of the five shipped languages; 2235 (73%) resolve to a function, 812 do not.**
+**3069 decks carry a can-do in one of the five shipped languages; 2247 (73%) resolve to a function, 822 do not.**
 An unmatched can-do is not a defect in the course: it is either a function the registry does not name yet
 or a can-do that states a skill rather than a function. Every one is listed below so it can be read.
 
@@ -22,7 +22,7 @@ and counting it would read as a gap in the band.
 | band | functions | courses | covered by every course | covered by some | covered by none |
 |---|---|---|---|---|---|
 | A1 | 13 | 10 | 2 | 11 | - |
-| A2 | 11 | 10 | 1 | 10 | - |
+| A2 | 11 | 11 | 1 | 10 | - |
 | B1 | 12 | 11 | 0 | 12 | - |
 | B2 | 11 | 8 | 0 | 11 | - |
 | C1 | 8 | 8 | 0 | 8 | - |
@@ -41,7 +41,7 @@ The share of each band's measured can-dos that land in each family. A band that 
 |---|---|---|---|---|---|---|---|---|
 | A1 | 756 | 8% | 15% | 35% | 6% | 9% | 1% | 3% |
 | A1 | 756 | 8% | 15% | 35% | 6% | 9% | 1% | 3% |
-| A2 | 664 | 2% | 15% | 29% | 11% | 12% | 1% | 0% |
+| A2 | 686 | 2% | 15% | 29% | 10% | 13% | 1% | 0% |
 | B1 | 493 | 3% | 6% | 22% | 26% | 14% | 4% | 1% |
 | B2 | 428 | 3% | 5% | 19% | 34% | 14% | 2% | 0% |
 | C1 | 353 | 1% | 4% | 21% | 25% | 22% | 2% | 0% |
@@ -124,6 +124,7 @@ The share of each band's measured can-dos that land in each family. A band that 
 | relocation-en-b2 | en | B2 | 2 | 2 | 2 | 1 of 11 | transactional 1, opinion 1 |
 | relocation-en-c1 | en | ? | 1 | 1 | 0 | 0 of 0 | - |
 | science-english-b2 | None | ? | 4 | 0 | 0 | 0 of 0 | - |
+| curriculum-spoken-english-a1 | en | A2 | 22 | 22 | 12 | 4 of 11 | informational 6, discourse 3, transactional 3 |
 | spoken-en-a2 | en | A2 | 98 | 98 | 69 | 8 of 11 | informational 21, transactional 19, opinion 17 |
 | spoken-en-c2 | en | C2 | 30 | 30 | 25 | 5 of 6 | discourse 15, opinion 9, informational 1 |
 | spoken-fr-a1 | fr | A1 | 30 | 30 | 20 | 7 of 13 | transactional 6, informational 6, social 4 |
@@ -156,21 +157,21 @@ captures the whole course. Read these rows as unclassified, not as an opinion-he
 
 ## What the unmatched can-dos say
 
-The most common openings of the 812 can-dos that name no function. A cluster here is a function the
+The most common openings of the 822 can-dos that name no function. A cluster here is a function the
 registry does not name yet; a spread of one-offs is a can-do that states a skill or a grammar point.
 
 | opening | decks |
 |---|---|
-| i can use | 46 |
+| i can use | 47 |
 | i can say | 20 |
-| i can talk | 16 |
+| i can talk | 17 |
 | je peux dire | 15 |
 | i can tell | 12 |
 | can complete a | 9 |
-| i can ask | 8 |
+| i can ask | 9 |
+| i can make | 9 |
 | i can choose | 8 |
 | je peux analyser | 8 |
-| i can make | 7 |
 | je peux exprimer | 6 |
 | je peux faire | 5 |
 | je peux parler | 5 |
@@ -178,7 +179,7 @@ registry does not name yet; a spread of one-offs is a can-do that states a skill
 | i can express | 4 |
 
 
-**29 of the 812 unmatched can-dos announce a topic rather than perform a function** - `I can talk about my
+**30 of the 822 unmatched can-dos announce a topic rather than perform a function** - `I can talk about my
 family`, `Je peux parler de mes vacances`. That is a real shape in this catalogue and not a registry gap: a
 topic statement says what the lesson is about, not what the learner does with the language, and no function
 list can classify it. `npm run audit:cando` finds the same lessons from the other side when the topic is a
@@ -249,4 +250,4 @@ look thinner than it is.
 - `general-el-a1` (A1): Χρησιμοποιώ τα ανώμαλα ρήματα κίνησης.
 - `general-el-a1` (A1): Κλίνω τα ρήματα σε -άμαι.
 - `general-el-a1` (A1): Διαλέγω δεν ή μην στη σωστή περίπτωση.
-- ... and 752 more; `--course <id> --show 0` lists them for one course.
+- ... and 762 more; `--course <id> --show 0` lists them for one course.
