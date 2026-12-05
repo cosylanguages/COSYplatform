@@ -1,0 +1,341 @@
+{
+  "id": "survivors",
+  "title": "Survivors",
+  "level": "A2",
+  "language": "en",
+  "unit": "B1 Spoken English. Society, Security & Exam",
+  "canDo": "I can tell a survival story.",
+  "defaultDuration": 55,
+  "defaultMode": "all",
+  "objectives": [
+    "tell a survival narrative",
+    "describe danger and rescue",
+    "use narrative tenses"
+  ],
+  "materials": "Prompt cards, a shared notes sheet and a voice recorder.",
+  "assessment": "The learner completes the task and answers three follow-up questions. Evidence: recorded task and teacher observation.",
+  "homework": "Record a two-minute response using the lesson language.",
+  "recycling": {
+    "prior": "Recycles the previous lesson.",
+    "next": "Moves to the next lesson."
+  },
+  "differentiation": {
+    "individual": "The teacher plays the other role and adds one unexpected detail.",
+    "group": "Small groups repeat the task with different roles and compare outcomes.",
+    "children": "Use picture cards and a shorter version of the task.",
+    "teens": "Use a realistic situation from school, travel or free time.",
+    "adults": "Use a realistic situation from work, travel or family life.",
+    "seniors": "Use large-print prompts and a slower pace."
+  },
+  "links": {
+    "vocabulary": [
+      "survivor",
+      "disaster",
+      "rescue",
+      "courage",
+      "resource",
+      "survive",
+      "rescue team",
+      "injury",
+      "hope",
+      "recover"
+    ],
+    "grammar": [
+      {
+        "topic_id": "narrative-tenses",
+        "manual_url": "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/b1/topics/narrative-tenses.html"
+      }
+    ],
+    "phonetics": "Stress the key words and keep a natural, clear intonation."
+  },
+  "slides": [
+    {
+      "id": "survivors-slide-1",
+      "title": "1. Communication Goal & Warm-Up",
+      "stage": "warm-up",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Communication goal: I can tell a survival story."
+        },
+        {
+          "type": "blockquote",
+          "content": "Lesson overview:\n- Level: A2 Spoken English\n- Unit: B1 Spoken English. Society, Security & Exam\n- Time: 55 minutes"
+        },
+        {
+          "type": "instruction",
+          "content": "Warm-up: What makes a good survival story?"
+        },
+        {
+          "type": "input",
+          "placeholder": "My answer: ..."
+        }
+      ]
+    },
+    {
+      "id": "survivors-slide-2",
+      "title": "2. Retrieval: Five Quick Questions",
+      "stage": "recycling",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Answer the five questions out loud in full sentences."
+        },
+        {
+          "type": "blockquote",
+          "content": "1. Do you like survival stories?\n2. What would you do in a disaster?\n3. What skills help people survive?\n4. Have you ever been in danger?\n5. What did you learn from it?"
+        },
+        {
+          "type": "instruction",
+          "content": "Keep going for two minutes. The teacher will only prompt if you stop."
+        }
+      ]
+    },
+    {
+      "id": "survivors-slide-3",
+      "title": "3. Core Chunks",
+      "stage": "input",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Use these chunks to keep the conversation moving."
+        },
+        {
+          "type": "blockquote",
+          "content": "It happened ...\nThey had been ...\nSuddenly, ...\nThey managed to ...\nIn the end, ...\nIt taught me ..."
+        },
+        {
+          "type": "instruction",
+          "content": "Question-first practice: answer each question with one chunk."
+        },
+        {
+          "type": "blockquote",
+          "content": "1. What happened?\n2. How did they survive?\n3. Who rescued them?\n4. What was the hardest part?\n5. What did they learn?"
+        },
+        {
+          "type": "test",
+          "content": "Which phrase describes an earlier past action?",
+          "options": [
+            "They were walking.",
+            "They had been walking for hours.",
+            "They walk."
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "One sentence: ..."
+        }
+      ]
+    },
+    {
+      "id": "survivors-slide-4",
+      "title": "4. Pronunciation: Stress the Key Word",
+      "stage": "pronunciation",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Listen and repeat. Stress the key word and keep the sentence musical."
+        },
+        {
+          "type": "blockquote",
+          "content": "It HAP-pened in the mountains.\nThey had been WALK-ing for hours.\nSUDDEN-ly...\nThey MAN-aged to survive."
+        },
+        {
+          "type": "instruction",
+          "content": "Say each line with a different emotion: neutral, surprised, polite."
+        },
+        {
+          "type": "test",
+          "content": "Which word is strongest in 'They managed to survive'?",
+          "options": [
+            "managed",
+            "survive",
+            "they"
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "Record yourself saying the four lines."
+        }
+      ]
+    },
+    {
+      "id": "survivors-slide-5",
+      "title": "5. Grammar Frame",
+      "stage": "grammar",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Grammar frame: notice the form, then use it in the conversation."
+        },
+        {
+          "type": "grammar-focus",
+          "grammarId": "en-b1-narrative-tenses",
+          "content": "They had been walking for hours when the storm started.\nThey found shelter and waited.\nA rescue team arrived the next morning."
+        },
+        {
+          "type": "test",
+          "content": "Choose the correct sentence.",
+          "options": [
+            "They had been walking for hours when the storm started.",
+            "They were walking for hours when the storm had started.",
+            "They had walking for hours when the storm started."
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "Write one sentence: ..."
+        }
+      ]
+    },
+    {
+      "id": "survivors-slide-6",
+      "title": "6. Model Dialogue",
+      "stage": "reading-listening",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Listen to or read the model dialogue. Notice the target chunks and grammar."
+        },
+        {
+          "type": "blockquote",
+          "content": "A: Tell me about a survival story.\nB: Two hikers had been walking for hours when a storm started.\nA: What did they do?\nB: They found shelter and waited. A rescue team arrived the next morning.\nA: What did they learn?\nB: They learned to check the weather."
+        },
+        {
+          "type": "instruction",
+          "content": "Answer the comprehension questions."
+        },
+        {
+          "type": "test",
+          "content": "Who was in danger?",
+          "options": [
+            "Two hikers",
+            "A rescue team",
+            "A driver"
+          ]
+        },
+        {
+          "type": "test",
+          "content": "When did the rescue team arrive?",
+          "options": [
+            "The next morning",
+            "That evening",
+            "A week later"
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "One detail from the dialogue: ..."
+        }
+      ]
+    },
+    {
+      "id": "survivors-slide-7",
+      "title": "7. Conversation Task",
+      "stage": "freer-practice",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Conversation task: use the language in a realistic exchange."
+        },
+        {
+          "type": "blockquote",
+          "content": "Tell a two-minute survival story.\nUse three narrative tenses.\nDescribe the rescue.\nEnd with a lesson."
+        },
+        {
+          "type": "instruction",
+          "content": "The teacher will not interrupt. Corrections go in the shared notes."
+        },
+        {
+          "type": "input",
+          "placeholder": "It happened ... . They had been ... ."
+        }
+      ]
+    },
+    {
+      "id": "survivors-slide-8",
+      "title": "8. Frequent Errors & Upgrade",
+      "stage": "adaptation",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Frequent errors: fix the sentence, then say it correctly."
+        },
+        {
+          "type": "blockquote",
+          "content": "They had walking for hours.\nSuddenly they find shelter.\nThey manage to survive.\nIt teach me a lesson."
+        },
+        {
+          "type": "input",
+          "placeholder": "Correct one sentence and explain why."
+        },
+        {
+          "type": "instruction",
+          "content": "Upgrade: Add one detail and one follow-up question."
+        }
+      ]
+    },
+    {
+      "id": "survivors-slide-9",
+      "title": "9. Adapt the Task",
+      "stage": "adaptation",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Choose one version and repeat the conversation."
+        },
+        {
+          "type": "blockquote",
+          "content": "Easier: use fewer details.\nHarder: add a problem and a solution.\nGroup: repeat with different roles."
+        },
+        {
+          "type": "input",
+          "placeholder": "One extra detail I will add: ..."
+        }
+      ]
+    },
+    {
+      "id": "survivors-slide-10",
+      "title": "10. Review & Recording Homework",
+      "stage": "cool-down",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Review: which phrase was most useful?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Homework: Record a two-minute response using the lesson language."
+        },
+        {
+          "type": "input",
+          "placeholder": "One sentence I want to say more naturally next time: ..."
+        },
+        {
+          "type": "instruction",
+          "content": "Close: Close: say one quality a survivor needs."
+        }
+      ]
+    }
+  ]
+}

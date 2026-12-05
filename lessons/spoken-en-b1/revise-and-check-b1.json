@@ -1,0 +1,341 @@
+{
+  "id": "revise-and-check-b1",
+  "title": "Revise and Check",
+  "level": "A2",
+  "language": "en",
+  "unit": "B1 Spoken English. Society, Security & Exam",
+  "canDo": "I can complete a B1 speaking review with a partner.",
+  "defaultDuration": 55,
+  "defaultMode": "all",
+  "objectives": [
+    "review B1 language",
+    "identify and correct mistakes",
+    "set a confidence goal"
+  ],
+  "materials": "Prompt cards, a shared notes sheet and a voice recorder.",
+  "assessment": "The learner completes the task and answers three follow-up questions. Evidence: recorded task and teacher observation.",
+  "homework": "Record a two-minute response using the lesson language.",
+  "recycling": {
+    "prior": "Recycles the previous lesson.",
+    "next": "Moves to the next lesson."
+  },
+  "differentiation": {
+    "individual": "The teacher plays the other role and adds one unexpected detail.",
+    "group": "Small groups repeat the task with different roles and compare outcomes.",
+    "children": "Use picture cards and a shorter version of the task.",
+    "teens": "Use a realistic situation from school, travel or free time.",
+    "adults": "Use a realistic situation from work, travel or family life.",
+    "seniors": "Use large-print prompts and a slower pace."
+  },
+  "links": {
+    "vocabulary": [
+      "review",
+      "grammar",
+      "vocabulary",
+      "fluency",
+      "accuracy",
+      "progress",
+      "mistake",
+      "practice",
+      "confidence",
+      "goal"
+    ],
+    "grammar": [
+      {
+        "topic_id": "confusing-grammar-guide",
+        "manual_url": "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/b1/topics/confusing-grammar-guide.html"
+      }
+    ],
+    "phonetics": "Stress the key words and keep a natural, clear intonation."
+  },
+  "slides": [
+    {
+      "id": "revise-and-check-b1-slide-1",
+      "title": "1. Communication Goal & Warm-Up",
+      "stage": "warm-up",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Communication goal: I can complete a B1 speaking review with a partner."
+        },
+        {
+          "type": "blockquote",
+          "content": "Lesson overview:\n- Level: A2 Spoken English\n- Unit: B1 Spoken English. Society, Security & Exam\n- Time: 55 minutes"
+        },
+        {
+          "type": "instruction",
+          "content": "Warm-up: What is one B1 skill you feel confident about?"
+        },
+        {
+          "type": "input",
+          "placeholder": "My answer: ..."
+        }
+      ]
+    },
+    {
+      "id": "revise-and-check-b1-slide-2",
+      "title": "2. Retrieval: Five Quick Questions",
+      "stage": "recycling",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Answer the five questions out loud in full sentences."
+        },
+        {
+          "type": "blockquote",
+          "content": "1. What are you confident about?\n2. What still confuses you?\n3. How do you check mistakes?\n4. What is your next goal?\n5. How do you practise speaking?"
+        },
+        {
+          "type": "instruction",
+          "content": "Keep going for two minutes. The teacher will only prompt if you stop."
+        }
+      ]
+    },
+    {
+      "id": "revise-and-check-b1-slide-3",
+      "title": "3. Core Chunks",
+      "stage": "input",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Use these chunks to keep the conversation moving."
+        },
+        {
+          "type": "blockquote",
+          "content": "I can ...\nI need to review ...\nHow do you ...?\nWhat does ... mean?\nCan you repeat ...?\nLet's check ..."
+        },
+        {
+          "type": "instruction",
+          "content": "Question-first practice: answer each question with one chunk."
+        },
+        {
+          "type": "blockquote",
+          "content": "1. What can you do well?\n2. What do you need to review?\n3. How do you form the passive?\n4. What does this phrase mean?\n5. Can you correct this sentence?"
+        },
+        {
+          "type": "test",
+          "content": "Which phrase asks for review?",
+          "options": [
+            "I can do it.",
+            "I need to review the passive.",
+            "I like English."
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "One sentence: ..."
+        }
+      ]
+    },
+    {
+      "id": "revise-and-check-b1-slide-4",
+      "title": "4. Pronunciation: Stress the Key Word",
+      "stage": "pronunciation",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Listen and repeat. Stress the key word and keep the sentence musical."
+        },
+        {
+          "type": "blockquote",
+          "content": "I CAN talk about the future.\nI need to reVIEW the passive.\nHow do you FORM it?\nLet's CHECK this sentence."
+        },
+        {
+          "type": "instruction",
+          "content": "Say each line with a different emotion: neutral, surprised, polite."
+        },
+        {
+          "type": "test",
+          "content": "Which word is strongest in 'I need to review the passive'?",
+          "options": [
+            "review",
+            "passive",
+            "need"
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "Record yourself saying the four lines."
+        }
+      ]
+    },
+    {
+      "id": "revise-and-check-b1-slide-5",
+      "title": "5. Grammar Frame",
+      "stage": "grammar",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Grammar frame: notice the form, then use it in the conversation."
+        },
+        {
+          "type": "grammar-focus",
+          "grammarId": "en-b1-confusing-grammar-guide",
+          "content": "I can use the passive.\nI need to review conditionals.\nI should check my verb tenses."
+        },
+        {
+          "type": "test",
+          "content": "Choose the correct sentence.",
+          "options": [
+            "I need to review the conditionals.",
+            "I need review the conditionals.",
+            "I need reviewing the conditionals."
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "Write one sentence: ..."
+        }
+      ]
+    },
+    {
+      "id": "revise-and-check-b1-slide-6",
+      "title": "6. Model Dialogue",
+      "stage": "reading-listening",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Listen to or read the model dialogue. Notice the target chunks and grammar."
+        },
+        {
+          "type": "blockquote",
+          "content": "A: Let's review your B1 speaking. What can you do well?\nB: I can talk about the future and give opinions.\nA: What do you need to review?\nB: Conditionals. I sometimes use the wrong form.\nA: Let's check one. If I had more time, I'd travel.\nB: That's correct."
+        },
+        {
+          "type": "instruction",
+          "content": "Answer the comprehension questions."
+        },
+        {
+          "type": "test",
+          "content": "What can B do well?",
+          "options": [
+            "Talk about the future and give opinions",
+            "Write essays",
+            "Translate"
+          ]
+        },
+        {
+          "type": "test",
+          "content": "What does B need to review?",
+          "options": [
+            "Conditionals",
+            "Spelling",
+            "Numbers"
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "One detail from the dialogue: ..."
+        }
+      ]
+    },
+    {
+      "id": "revise-and-check-b1-slide-7",
+      "title": "7. Conversation Task",
+      "stage": "freer-practice",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Conversation task: use the language in a realistic exchange."
+        },
+        {
+          "type": "blockquote",
+          "content": "Review three B1 areas.\nCorrect three mistakes.\nName two strengths.\nSet one confidence goal."
+        },
+        {
+          "type": "instruction",
+          "content": "The teacher will not interrupt. Corrections go in the shared notes."
+        },
+        {
+          "type": "input",
+          "placeholder": "I can ... . I need to review ... ."
+        }
+      ]
+    },
+    {
+      "id": "revise-and-check-b1-slide-8",
+      "title": "8. Frequent Errors & Upgrade",
+      "stage": "adaptation",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Frequent errors: fix the sentence, then say it correctly."
+        },
+        {
+          "type": "blockquote",
+          "content": "I need review conditionals.\nIf I had time, I will travel.\nI can to give opinions.\nLet's check this sentence."
+        },
+        {
+          "type": "input",
+          "placeholder": "Correct one sentence and explain why."
+        },
+        {
+          "type": "instruction",
+          "content": "Upgrade: Add one detail and one follow-up question."
+        }
+      ]
+    },
+    {
+      "id": "revise-and-check-b1-slide-9",
+      "title": "9. Adapt the Task",
+      "stage": "adaptation",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Choose one version and repeat the conversation."
+        },
+        {
+          "type": "blockquote",
+          "content": "Easier: use fewer details.\nHarder: add a problem and a solution.\nGroup: repeat with different roles."
+        },
+        {
+          "type": "input",
+          "placeholder": "One extra detail I will add: ..."
+        }
+      ]
+    },
+    {
+      "id": "revise-and-check-b1-slide-10",
+      "title": "10. Review & Recording Homework",
+      "stage": "cool-down",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Review: which phrase was most useful?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Homework: Record a two-minute response using the lesson language."
+        },
+        {
+          "type": "input",
+          "placeholder": "One sentence I want to say more naturally next time: ..."
+        },
+        {
+          "type": "instruction",
+          "content": "Close: Close: say one thing you will review this week."
+        }
+      ]
+    }
+  ]
+}
