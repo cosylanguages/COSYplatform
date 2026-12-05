@@ -8,7 +8,7 @@ English only, six core families. Add-ons, practice tracks and the introductory d
 
 - English core courses: **29** (24 active, 5 hidden).
 - Complete: **19**; partial: **5**; announced: **0**.
-- Available lessons: **1537**; planned lessons: **215**.
+- Available lessons: **1550**; planned lessons: **202**.
 - Aligned roadmap/curriculum pairs: **19**; needing alignment: **5**.
 - Available files that do not match the curriculum: **367**.
 
@@ -25,7 +25,7 @@ English only, six core families. Add-ons, practice tracks and the introductory d
 | general-en-c1 | general | c1 | complete | 94/94 | 94 | 94/94 | aligned | complete |
 | general-en-c2 | general | c2 | complete | 65/65 | 65 | 65/65 | aligned | complete |
 | spoken-en-a1 | spoken | a1 | partial | 27/49 | 52 | 7/49 | partial | align-then-build |
-| spoken-en-a2 | spoken | a2 | partial | 50/98 | 98 | 98/98 | aligned | build |
+| spoken-en-a2 | spoken | a2 | partial | 63/98 | 98 | 98/98 | aligned | build |
 | spoken-en-b1 | spoken | b1 | partial | 226/306 | 109 | 36/306 | partial | align-then-build |
 | spoken-en-b2 | spoken | b2 | partial | 36/69 | 63 | 24/69 | partial | align-then-build |
 | spoken-en-c1 | spoken | c1 | partial | 43/75 | 60 | 22/75 | partial | align-then-build |
@@ -64,7 +64,7 @@ A title match is a normalised title that appears in both the roadmap and the cur
 | Course | Level | Missing | Buildable now | Needs alignment | First action |
 | --- | --- | ---: | ---: | ---: | --- |
 | spoken-en-a1 | a1 | 22 | 7 | 15 | align-then-build |
-| spoken-en-a2 | a2 | 48 | 48 | 0 | build |
+| spoken-en-a2 | a2 | 35 | 35 | 0 | build |
 | spoken-en-b1 | b1 | 80 | 36 | 44 | align-then-build |
 | spoken-en-b2 | b2 | 33 | 24 | 9 | align-then-build |
 | spoken-en-c1 | c1 | 32 | 22 | 10 | align-then-build |
