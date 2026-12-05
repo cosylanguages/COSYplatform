@@ -1170,6 +1170,395 @@ LESSONS = [
         "homework_text": "Record a two-minute salon booking. Book one treatment, change the time and ask the price.",
         "closing": "Close: say one treatment you would like to try."
     },
+    {
+        "id": "en-spoken-a2-at-the-hairdressers",
+        "title": "At the Hairdressers",
+        "duration": 50,
+        "canDo": "I can explain the haircut I want.",
+        "objectives": [
+            "use I'd like + noun",
+            "use How would you like...? to ask about style",
+            "use could for polite requests",
+            "use the chunks: Just a trim, A bit shorter, Not too short, Same style"
+        ],
+        "materials": "Haircut picture cards, a style checklist, a shared notes sheet and a voice recorder.",
+        "assessment": "The learner explains a haircut and answers three hairdresser questions. Evidence: recorded consultation and teacher observation of I'd like and could.",
+        "homework": "Record a two-minute haircut consultation. Explain the style, length and one change.",
+        "prior": "Recycles I'd like and appointment language from Lesson 20.",
+        "next": "Lesson 22 moves to the pharmacy and symptoms.",
+        "vocab": ["hairdresser", "haircut", "wash", "dry", "trim", "colour", "fringe", "short", "long", "style"],
+        "grammar": [
+            ("id-like", "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a1/topics/id-like.html"),
+            ("could", "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a2/topics/could.html"),
+        ],
+        "phonetics": "Stress the length and style: I'd LIKE a TRIM. Just a BIT shorter. NOT too short. How would you LIKE it?",
+        "warmup": "How often do you get a haircut? What style do you usually ask for?",
+        "warmup_placeholder": "I get a haircut every ... . I usually ask for ... .",
+        "retrieval": [
+            "Who cuts your hair?",
+            "Do you prefer short or long hair? Why?",
+            "Have you ever had a bad haircut?",
+            "Do you colour your hair?",
+            "How long does a haircut take?"
+        ],
+        "chunks": [
+            "I'd like ...",
+            "Just a trim.",
+            "A bit shorter.",
+            "Not too short.",
+            "Same style, please.",
+            "How would you like ...?"
+        ],
+        "chunk_questions": [
+            "What would you like today?",
+            "How short would you like it?",
+            "Would you like a wash and dry?",
+            "Do you want the same style?",
+            "How would you like the fringe?"
+        ],
+        "chunk_test": ("Which phrase asks about the customer's preference?", ["Just a trim.", "How would you like it?", "I'd like a haircut."]),
+        "chunk_input": "One haircut request: ...",
+        "pron_lines": ["I'd LIKE a TRIM.", "Just a BIT shorter.", "NOT too short.", "How would you LIKE it?"],
+        "pron_test": ("Which word is strongest in 'Not too short'?", ["Not", "too", "short"]),
+        "pron_input": "Record yourself saying the four lines.",
+        "grammar_focus": [
+            ("en-a1-id-like", "I'd like a haircut.\nI'd like a wash and dry.\nI'd like the same style, please."),
+            ("en-a2-could", "Could you take a little off the top?\nCould I have a fringe trim?\nHow would you like the back?"),
+        ],
+        "grammar_test": ("Choose the correct sentence.", ["I'd like cut my hair.", "I'd like a haircut.", "I'd like to haircut."]),
+        "grammar_input": "Write your request: I'd like ... .",
+        "dialogue": "A: Good afternoon. What would you like today?\nB: I'd like a trim, please. Just a bit shorter.\nA: How short would you like it?\nB: Not too short. Same style, but shorter at the back.\nA: Would you like a wash and dry?\nB: Yes, please. Could you leave the fringe long?",
+        "comp_tests": [
+            ("What does B want?", ["A trim", "A colour", "A fringe cut"]),
+            ("How short does B want it?", ["Very short", "Not too short", "Longer"]),
+        ],
+        "comp_input": "What should the hairdresser leave long? ...",
+        "task_bullets": [
+            "Explain the haircut you want.",
+            "Use I'd like, just a trim, a bit shorter and not too short.",
+            "Answer three hairdresser questions.",
+            "Agree on one change and one thing to keep."
+        ],
+        "task_input": "I'd like ... . Please don't ... .",
+        "errors": ["I want cut my hair.", "I'd like a haircut short.", "How you like it?", "I'd like to trimming."],
+        "error_input": "Correct one sentence and explain why.",
+        "upgrade": "Add one style detail and one reason.",
+        "adapt": ["Easier: ask for a simple trim.", "Harder: change the style and add a colour.", "Group: role-play a busy salon with three customers."],
+        "adapt_input": "One extra detail I will add: ...",
+        "review": "Review: which request was clearest? Which length word was most useful?",
+        "homework_text": "Record a two-minute haircut consultation. Explain the style, length and one change.",
+        "closing": "Close: say one thing you would never do to your hair."
+    },
+    {
+        "id": "en-spoken-a2-at-the-pharmacy",
+        "title": "At the Pharmacy",
+        "duration": 50,
+        "canDo": "I can buy medicine at a pharmacy.",
+        "objectives": [
+            "use I've got and Have you got...?",
+            "describe symptoms",
+            "ask about medicine, dose and prescriptions"
+        ],
+        "materials": "Medicine picture cards, symptom cards, a shared notes sheet and a voice recorder.",
+        "assessment": "The learner buys medicine, explains two symptoms and asks about the dose. Evidence: recorded pharmacy role-play and teacher observation of have got.",
+        "homework": "Record a two-minute pharmacy visit. Explain two symptoms, buy one medicine and ask how often to take it.",
+        "prior": "Recycles health vocabulary and requests from Lesson 21.",
+        "next": "Lesson 23 moves to cold symptoms and advice.",
+        "vocab": ["pharmacy", "medicine", "prescription", "painkiller", "cough", "cold", "allergy", "dose", "chemist", "advice"],
+        "grammar": [
+            ("have-got", "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a1/topics/have-got.html"),
+        ],
+        "phonetics": "Stress the symptom: I've GOT a cough. Have you GOT anything for...? How OFten should I take it? Is it SAFE for children?",
+        "warmup": "When did you last go to a pharmacy? What did you buy?",
+        "warmup_placeholder": "I last went to a pharmacy ... . I bought ... .",
+        "retrieval": [
+            "What do you take when you have a headache?",
+            "Do you have a prescription?",
+            "Are you allergic to anything?",
+            "Where is the nearest pharmacy?",
+            "Do you prefer tablets or syrup?"
+        ],
+        "chunks": [
+            "I've got ...",
+            "Have you got ...?",
+            "I need something for ...",
+            "How often ...?",
+            "Is it safe for ...?",
+            "Do I need a prescription?"
+        ],
+        "chunk_questions": [
+            "Can I help you?",
+            "What symptoms have you got?",
+            "Have you got a prescription?",
+            "How often should I take it?",
+            "Is it safe for children?"
+        ],
+        "chunk_test": ("Which sentence describes a symptom?", ["I've got a sore throat.", "I need a prescription.", "How much is it?"]),
+        "chunk_input": "One symptom: ...",
+        "pron_lines": ["I've GOT a cough.", "Have you GOT anything for it?", "How OFten should I take it?", "Is it SAFE for children?"],
+        "pron_test": ("Which word is strongest in 'I've got a cough'?", ["I've", "got", "cough"]),
+        "pron_input": "Record yourself saying the four lines.",
+        "grammar_focus": [
+            ("en-a1-have-got", "I've got a cough and a sore throat.\nHave you got anything for a headache?\nShe's got an allergy to penicillin."),
+        ],
+        "grammar_test": ("Choose the correct sentence.", ["I've got cough.", "I've got a cough.", "I have got coughs."]),
+        "grammar_input": "Describe two symptoms: I've got ... and ... .",
+        "dialogue": "A: Good morning. Can I help you?\nB: I've got a cough and a sore throat. Have you got anything for it?\nA: Yes. This syrup is good for a cough. Are you allergic to anything?\nB: No. How often should I take it?\nA: Three times a day. Do you need a prescription?\nB: No, I don't think so.",
+        "comp_tests": [
+            ("What symptoms has B got?", ["A cough and sore throat", "A headache and fever", "An allergy"]),
+            ("How often should B take the syrup?", ["Once a day", "Three times a day", "Every hour"]),
+        ],
+        "comp_input": "Does B need a prescription? ...",
+        "task_bullets": [
+            "Buy medicine at a pharmacy.",
+            "Explain two symptoms with I've got.",
+            "Ask about the dose and one safety question.",
+            "The pharmacist offers one alternative."
+        ],
+        "task_input": "I've got ... . Have you got ...?",
+        "errors": ["I've got cough.", "I have got a pain.", "How many times I take it?", "Have you got something for cough?"],
+        "error_input": "Correct one sentence and explain why.",
+        "upgrade": "Add one allergy and one question about side effects.",
+        "adapt": ["Easier: buy one medicine for one symptom.", "Harder: ask about a prescription and a child's dose.", "Group: role-play a busy pharmacy with three customers."],
+        "adapt_input": "One extra detail I will add: ...",
+        "review": "Review: which symptom was clearest? Which dose question was correct?",
+        "homework_text": "Record a two-minute pharmacy visit. Explain two symptoms, buy one medicine and ask how often to take it.",
+        "closing": "Close: say one medicine you always keep at home."
+    },
+    {
+        "id": "en-spoken-a2-if-youve-got-a-cold",
+        "title": "If Youve Got a Cold",
+        "duration": 50,
+        "canDo": "I can talk about cold symptoms and give advice.",
+        "objectives": [
+            "use the first conditional for advice",
+            "use should and shouldn't",
+            "describe cold symptoms"
+        ],
+        "materials": "Symptom cards, advice cards, a shared notes sheet and a voice recorder.",
+        "assessment": "The learner describes cold symptoms and gives three pieces of advice. Evidence: recorded conversation and teacher observation of first conditional and should.",
+        "homework": "Record a two-minute cold-and-advice conversation. Use three first conditional sentences and three should sentences.",
+        "prior": "Recycles symptoms and pharmacy language from Lesson 22.",
+        "next": "Lesson 24 moves to the post office.",
+        "vocab": ["cold", "cough", "sneeze", "fever", "sore throat", "rest", "water", "medicine", "symptom", "recover"],
+        "grammar": [
+            ("first-conditional", "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a2/topics/first-conditional.html"),
+            ("have-to-must-mustnt", "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a2/topics/have-to-must-mustnt.html"),
+        ],
+        "phonetics": "Stress the symptom and advice: I've got a SORE throat. You SHOULD rest. If you rest, you'll reCOver. DON'T go to work.",
+        "warmup": "What do you do when you have a cold? What helps you recover?",
+        "warmup_placeholder": "When I have a cold, I ... . It helps because ... .",
+        "retrieval": [
+            "What are common cold symptoms?",
+            "What do you take for a cough?",
+            "How much water should you drink?",
+            "When should you stay at home?",
+            "How long does a cold usually last?"
+        ],
+        "chunks": [
+            "I've got a ...",
+            "You should ...",
+            "You shouldn't ...",
+            "If you ... , you'll ...",
+            "Get some rest.",
+            "Drink plenty of water."
+        ],
+        "chunk_questions": [
+            "What symptoms have you got?",
+            "What should I do?",
+            "Should I go to work?",
+            "How much water should I drink?",
+            "What happens if I don't rest?"
+        ],
+        "chunk_test": ("Which sentence gives advice?", ["I've got a fever.", "You should get some rest.", "I had a cold last week."]),
+        "chunk_input": "One piece of advice: ...",
+        "pron_lines": ["I've got a SORE throat.", "You SHOULD rest.", "If you rest, you'll reCOver.", "DON'T go to work."],
+        "pron_test": ("Which word is strongest in 'You should rest'?", ["You", "should", "rest"]),
+        "pron_input": "Record yourself saying the four lines.",
+        "grammar_focus": [
+            ("en-a2-first-conditional", "If you rest, you'll recover faster.\nIf you go to work, you'll feel worse.\nIf you drink water, you'll feel better."),
+            ("en-a2-have-to-must-mustnt", "You should stay at home.\nYou shouldn't go to work.\nYou must drink plenty of water."),
+        ],
+        "grammar_test": ("Choose the correct sentence.", ["If you will rest, you recover.", "If you rest, you'll recover.", "If you rest, you recover will."]),
+        "grammar_input": "Write one conditional: If you ... , you'll ... .",
+        "dialogue": "A: You look terrible. What's wrong?\nB: I've got a cold. I'm sneezing and my throat is sore.\nA: You should go home and rest.\nB: But I have a meeting this afternoon.\nA: If you go to the meeting, you'll feel worse. Drink plenty of water.\nB: You're right. I'll cancel it.",
+        "comp_tests": [
+            ("What symptoms has B got?", ["A cold and sore throat", "A fever and cough", "An allergy"]),
+            ("What does A advise?", ["Go home and rest", "Go to the meeting", "Take a long walk"]),
+        ],
+        "comp_input": "What will B cancel? ...",
+        "task_bullets": [
+            "Describe your cold symptoms.",
+            "Give three pieces of advice with should and shouldn't.",
+            "Use two first conditional sentences.",
+            "Your partner asks two follow-up questions."
+        ],
+        "task_input": "I've got ... . You should ... .",
+        "errors": ["You should to rest.", "If you will rest, you'll recover.", "I have got fever.", "You shouldn't go to work, no?"],
+        "error_input": "Correct one sentence and explain why.",
+        "upgrade": "Add one warning and one home remedy.",
+        "adapt": ["Easier: give two pieces of advice.", "Harder: add a child or an elderly person to the conversation.", "Group: compare home remedies."],
+        "adapt_input": "One extra detail I will add: ...",
+        "review": "Review: which advice was most useful? Which conditional was correct?",
+        "homework_text": "Record a two-minute cold-and-advice conversation. Use three first conditional sentences and three should sentences.",
+        "closing": "Close: say one thing you do to recover from a cold."
+    },
+    {
+        "id": "en-spoken-a2-post-office-talk",
+        "title": "Post Office Talk",
+        "duration": 50,
+        "canDo": "I can send a letter or parcel.",
+        "objectives": [
+            "use I'd like to send...",
+            "ask about price, weight and delivery",
+            "ask about tracking and postcodes"
+        ],
+        "materials": "Post-office forms, parcel cards, a shared notes sheet and a voice recorder.",
+        "assessment": "The learner sends a parcel, chooses a service and asks about tracking. Evidence: recorded post-office role-play and teacher observation of I'd like and how much.",
+        "homework": "Record a two-minute post-office visit. Send one parcel and ask three questions.",
+        "prior": "Recycles I'd like and quantities from Lessons 20–21.",
+        "next": "Lesson 25 moves to food in the fridge.",
+        "vocab": ["post office", "stamp", "envelope", "parcel", "letter", "send", "postcode", "delivery", "weight", "track"],
+        "grammar": [
+            ("id-like", "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a1/topics/id-like.html"),
+            ("much-many-little-few", "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a2/topics/much-many-little-few.html"),
+        ],
+        "phonetics": "Stress the service: I'd LIKE to SEND this. How MUCH is it? FIRST class. Can I TRACK it?",
+        "warmup": "When did you last send a letter or parcel? Where did you send it?",
+        "warmup_placeholder": "I last sent ... to ... . It cost ... .",
+        "retrieval": [
+            "How much does a stamp cost?",
+            "Do you send letters or emails more often?",
+            "What do you need to send a parcel?",
+            "Have you ever lost a parcel?",
+            "How long does delivery take?"
+        ],
+        "chunks": [
+            "I'd like to send ...",
+            "How much is ...?",
+            "By first class, please.",
+            "Do I need ...?",
+            "Can I track it?",
+            "Here's the postcode."
+        ],
+        "chunk_questions": [
+            "Can I help you?",
+            "What would you like to send?",
+            "How much is it?",
+            "Do you want first or second class?",
+            "Can I track it?"
+        ],
+        "chunk_test": ("Which question asks about tracking?", ["How much is it?", "Can I track it?", "Do I need a stamp?"]),
+        "chunk_input": "One postal request: ...",
+        "pron_lines": ["I'd LIKE to SEND this.", "How MUCH is it?", "FIRST class, please.", "Can I TRACK it?"],
+        "pron_test": ("Which word is strongest in 'How much is it?'", ["How", "much", "is"]),
+        "pron_input": "Record yourself saying the four lines.",
+        "grammar_focus": [
+            ("en-a1-id-like", "I'd like to send this parcel.\nI'd like two stamps, please.\nI'd like first class."),
+            ("en-a2-much-many-little-few", "How much does it cost?\nHow many stamps do I need?\nThere is little time before the last collection."),
+        ],
+        "grammar_test": ("Choose the correct sentence.", ["I'd like send this parcel.", "I'd like to send this parcel.", "I'd like sending this parcel."]),
+        "grammar_input": "Write your request: I'd like to send ... .",
+        "dialogue": "A: Good morning. I'd like to send this parcel to Manchester.\nB: First or second class?\nA: First class, please. How much is it?\nB: It's six pounds. Do you need tracking?\nA: Yes. Can I track it online?\nB: Yes, here's your receipt and tracking number.",
+        "comp_tests": [
+            ("Where is the parcel going?", ["Manchester", "London", "Edinburgh"]),
+            ("How much does it cost?", ["Six pounds", "Ten pounds", "Two pounds"]),
+        ],
+        "comp_input": "What does B give A? ...",
+        "task_bullets": [
+            "Send a parcel at the post office.",
+            "Ask about price, class and tracking.",
+            "Give a postcode and choose a service.",
+            "The clerk offers one cheaper alternative."
+        ],
+        "task_input": "I'd like to send ... . How much ...?",
+        "errors": ["I want send this.", "How much cost?", "I'd like sending it.", "I need a mail."],
+        "error_input": "Correct one sentence and explain why.",
+        "upgrade": "Add one delivery deadline and one tracking question.",
+        "adapt": ["Easier: send a letter with one stamp.", "Harder: compare first and second class and choose.", "Group: post-office role-play with three customers."],
+        "adapt_input": "One extra detail I will add: ...",
+        "review": "Review: which service was best value? Which request was most polite?",
+        "homework_text": "Record a two-minute post-office visit. Send one parcel and ask three questions.",
+        "closing": "Close: say one thing you would send by post, not email."
+    },
+    {
+        "id": "en-spoken-a2-in-the-fridge",
+        "title": "In the Fridge",
+        "duration": 50,
+        "canDo": "I can describe what is in my fridge.",
+        "objectives": [
+            "use some and any",
+            "use countable and uncountable nouns",
+            "use the chunks: There is/are..., We haven't got any..., It's gone off"
+        ],
+        "materials": "Fridge picture, food cards, a shopping list, a shared notes sheet and a voice recorder.",
+        "assessment": "The learner describes fridge contents and makes a shopping list. Evidence: recorded description and teacher observation of some/any and countable/uncountable nouns.",
+        "homework": "Record a two-minute fridge description. Use five food items and three some/any sentences.",
+        "prior": "Recycles food quantities from Lesson 9 and shopping from Lesson 13.",
+        "next": "Lesson 26 moves to parties and invitations.",
+        "vocab": ["fridge", "milk", "cheese", "butter", "egg", "vegetable", "fruit", "leftovers", "fresh", "shopping list"],
+        "grammar": [
+            ("much-many-little-few", "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a2/topics/much-many-little-few.html"),
+            ("countable-uncountable", "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a1/topics/countable-uncountable.html"),
+        ],
+        "phonetics": "Stress the quantity: There's some MILK. We haven't got ANY eggs. It's gone OFF. We need to BUY some.",
+        "warmup": "What is in your fridge right now? What do you need to buy?",
+        "warmup_placeholder": "In my fridge there is ... . I need to buy ... .",
+        "retrieval": [
+            "What food do you always keep in the fridge?",
+            "How much milk do you buy?",
+            "How many eggs are in your fridge?",
+            "What do you do with leftovers?",
+            "How often do you clean your fridge?"
+        ],
+        "chunks": [
+            "There is / There are ...",
+            "We've got some ...",
+            "We haven't got any ...",
+            "How much ...?",
+            "It's gone off.",
+            "We need to buy ..."
+        ],
+        "chunk_questions": [
+            "What's in the fridge?",
+            "Have we got any milk?",
+            "How much cheese is there?",
+            "Is the fruit fresh?",
+            "What do we need to buy?"
+        ],
+        "chunk_test": ("Which sentence is correct?", ["There is some eggs.", "There are some eggs.", "There are some milk."]),
+        "chunk_input": "One fridge item: ...",
+        "pron_lines": ["There's some MILK.", "We haven't got ANY eggs.", "It's gone OFF.", "We need to BUY some."],
+        "pron_test": ("Which word is strongest in 'We need to buy some'?", ["need", "buy", "some"]),
+        "pron_input": "Record yourself saying the four lines.",
+        "grammar_focus": [
+            ("en-a2-much-many-little-few", "How much milk is there?\nHow many eggs are there?\nThere is little cheese and few vegetables."),
+            ("en-a1-countable-uncountable", "Countable: eggs, vegetables, apples.\nUncountable: milk, cheese, butter.\nSome in positive sentences, any in negatives and questions."),
+        ],
+        "grammar_test": ("Choose the correct sentence.", ["We haven't got some milk.", "We haven't got any milk.", "We haven't got any milks."]),
+        "grammar_input": "Write your fridge list: There is ... and there are ... .",
+        "dialogue": "A: What's in the fridge?\nB: There's some cheese and a little milk, but we haven't got any eggs.\nA: Is the fruit fresh?\nB: The apples are fresh, but the lettuce has gone off.\nA: Let's make a shopping list. We need eggs, milk and lettuce.\nB: And some butter. There isn't any.",
+        "comp_tests": [
+            ("What have they got?", ["Cheese and a little milk", "Eggs and butter", "Lettuce and fruit"]),
+            ("What has gone off?", ["The lettuce", "The cheese", "The apples"]),
+        ],
+        "comp_input": "What do they need to buy? ...",
+        "task_bullets": [
+            "Describe what is in your fridge.",
+            "Use five food items and three some/any sentences.",
+            "Make a shopping list for what is missing.",
+            "Your partner asks two questions about quantities."
+        ],
+        "task_input": "In my fridge there is ... . We need ... .",
+        "errors": ["There is some eggs.", "We haven't got some milk.", "How many milk?", "It's off gone."],
+        "error_input": "Correct one sentence and explain why.",
+        "upgrade": "Add one expired item and one meal idea.",
+        "adapt": ["Easier: describe five items.", "Harder: plan three meals from what is in the fridge.", "Group: compare fridges and find the healthiest."],
+        "adapt_input": "One extra item I will add: ...",
+        "review": "Review: which item was most surprising? Which some/any sentence was correct?",
+        "homework_text": "Record a two-minute fridge description. Use five food items and three some/any sentences.",
+        "closing": "Close: say one thing in your fridge you should use today."
+    },
 ]
 
 
