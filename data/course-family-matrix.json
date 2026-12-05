@@ -5128,13 +5128,13 @@
         "courses": 18,
         "activeCourses": 13,
         "hiddenCourses": 5,
-        "completeCourses": 8,
-        "partialCourses": 5,
+        "completeCourses": 9,
+        "partialCourses": 4,
         "announcedCourses": 0,
         "noRoadmapCourses": 0,
         "emptyCourses": 0,
-        "availableLessons": 619,
-        "plannedLessons": 189,
+        "availableLessons": 641,
+        "plannedLessons": 167,
         "hiddenLessons": 0,
         "speaking": {
           "count": 13,
@@ -5146,8 +5146,8 @@
           "en": {
             "activeCourses": 6,
             "hiddenCourses": 0,
-            "availableLessons": 438,
-            "plannedLessons": 189,
+            "availableLessons": 460,
+            "plannedLessons": 167,
             "availableLevels": [
               "a1",
               "a2",
@@ -5157,11 +5157,11 @@
               "c2"
             ],
             "completeLevels": [
+              "a2",
               "c2"
             ],
             "partialLevels": [
               "a1",
-              "a2",
               "b1",
               "b2",
               "c1"
@@ -5173,7 +5173,7 @@
             "entryBand": "a1",
             "exitBand": "c2",
             "completeBand": {
-              "from": "c2",
+              "from": "a2",
               "to": "c2"
             }
           },
@@ -5293,10 +5293,10 @@
           "track": "Spoken",
           "family": "spoken",
           "status": "active",
-          "state": "partial",
+          "state": "complete",
           "lessons": {
-            "available": 76,
-            "planned": 22,
+            "available": 98,
+            "planned": 0,
             "total": 98
           },
           "roadmap": "roadmaps/spoken-en-a2.json",

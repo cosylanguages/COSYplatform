@@ -9,7 +9,7 @@ This report follows the content: a course is **complete** only when every roadma
 | Family | Active | Complete | Partial | Announced | Hidden | Lessons available | Lessons planned | Median course speaking share |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | General | 27 | 27 | 0 | 0 | 47 | 2307 | 0 | 50% |
-| Spoken | 13 | 8 | 5 | 0 | 5 | 619 | 189 | 85% |
+| Spoken | 13 | 9 | 4 | 0 | 5 | 641 | 167 | 85% |
 | Relocation | 0 | 0 | 0 | 0 | 4 | 0 | 0 | — |
 | Exam | 8 | 8 | 0 | 0 | 1 | 200 | 0 | 20% |
 | Professional | 8 | 8 | 0 | 0 | 4 | 208 | 0 | — |
@@ -36,7 +36,7 @@ The bands below come from available lesson files, not from the declared plan. A 
 | General | PT | a1 | a1 | a1 | — | — | a2, b1, b2, c1, c2 |
 | General | RU | a1 | c2 | a1–c2 | — | — | — |
 | General | TT | — | — | none | — | — | a1, a2, b1, b2 |
-| Spoken | EN | a1 | c2 | c2 | a1, a2, b1, b2, c1 | — | — |
+| Spoken | EN | a1 | c2 | a2–c2 | a1, b1, b2, c1 | — | — |
 | Spoken | FR | a1 | c2 | a1–c2 | — | — | — |
 | Spoken | RU | b1 | b1 | b1 | — | — | a1, a2, b2, c1, c2 |
 | Relocation | EN | — | — | none | — | — | a2, b1, b2, c1 |
@@ -92,12 +92,12 @@ Hidden courses: BA a1, a2, b1, b2; BR a1, a2, b1, b2; DE a2, b1, b2, c1, c2; EL 
 
 ### Spoken
 
-**Content suggests:** EN a1–c2 (complete c2); FR a1–c2; RU b1.
+**Content suggests:** EN a1–c2 (complete a2–c2); FR a1–c2; RU b1.
 
 | Language | Level | Course | State | Lessons | Curriculum | Speaking | Duration |
 | --- | --- | --- | --- | ---: | --- | --- | --- |
 | EN | a1 | spoken-en-a1 | partial | 27/49 | curriculums/en/spoken/A1.json | 80–90 (med 80) | 50, 60 |
-| EN | a2 | spoken-en-a2 | partial | 76/98 | curriculums/en/spoken/A2.json | 82–90 (med 82) | 50, 60 |
+| EN | a2 | spoken-en-a2 | complete | 98/98 | curriculums/en/spoken/A2.json | 82–90 (med 82) | 50, 60 |
 | EN | b1 | spoken-en-b1 | partial | 226/306 | curriculums/en/spoken/B1.json | 85–90 (med 85) | 55, 60 |
 | EN | b2 | spoken-en-b2 | partial | 36/69 | curriculums/en/spoken/B2.json | 85–90 (med 86) | 60 |
 | EN | c1 | spoken-en-c1 | partial | 43/75 | curriculums/en/spoken/C1.json | 85–90 (med 88) | 60, 65 |
@@ -192,12 +192,11 @@ These are not standalone courses. They are add-ons, practice tracks, or the firs
 | spoken-en-b2 | EN | b2 | 36 | 33 |
 | spoken-en-c1 | EN | c1 | 43 | 32 |
 | spoken-en-a1 | EN | a1 | 27 | 22 |
-| spoken-en-a2 | EN | a2 | 76 | 22 |
 
 ## What the content suggests
 
 - General: DE a1; EL a1–a2; EN a1–c2; ES a1; FR a1–c2; IT a1–b1; PT a1; RU a1–c2.
-- Spoken: EN a1–c2 (complete c2); FR a1–c2; RU b1.
+- Spoken: EN a1–c2 (complete a2–c2); FR a1–c2; RU b1.
 - Relocation: no active course.
 - Exam: EN b1–c2; FR b1–c2.
 - Professional: EN b1–c2; FR b1–c2.

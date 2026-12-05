@@ -4,13 +4,13 @@
     "courses": 29,
     "active": 24,
     "hidden": 5,
-    "complete": 19,
-    "partial": 5,
+    "complete": 20,
+    "partial": 4,
     "announced": 0,
     "aligned": 19,
     "needsAlignment": 5,
-    "availableLessons": 1563,
-    "plannedLessons": 189,
+    "availableLessons": 1585,
+    "plannedLessons": 167,
     "availableUnmatched": 367
   },
   "courses": [
@@ -843,11 +843,11 @@
       "family": "spoken",
       "level": "a2",
       "status": "active",
-      "state": "partial",
-      "action": "build",
+      "state": "complete",
+      "action": "complete",
       "lessons": {
-        "available": 76,
-        "planned": 22,
+        "available": 98,
+        "planned": 0,
         "total": 98
       },
       "roadmap": "roadmaps/spoken-en-a2.json",
@@ -861,7 +861,7 @@
         "roadmapOnly": 0,
         "curriculumOnly": 0,
         "availableUnmatched": 0,
-        "plannedMatched": 22,
+        "plannedMatched": 0,
         "plannedUnmatched": 0,
         "roadmapOnlyTitles": [],
         "curriculumOnlyTitles": [],
@@ -2457,38 +2457,6 @@
           "\"AI is the opposite of taking risks...\": Madonna",
           "Turn Off AI (A2)"
         ]
-      }
-    },
-    {
-      "courseId": "spoken-en-a2",
-      "title": "Spoken English A2 - Pre-Intermediate",
-      "language": "en",
-      "family": "spoken",
-      "level": "a2",
-      "status": "active",
-      "state": "partial",
-      "action": "build",
-      "lessons": {
-        "available": 76,
-        "planned": 22,
-        "total": 98
-      },
-      "roadmap": "roadmaps/spoken-en-a2.json",
-      "curriculum": {
-        "file": "curriculums/en/spoken/A2.json",
-        "lessons": 98
-      },
-      "alignment": {
-        "status": "aligned",
-        "matched": 98,
-        "roadmapOnly": 0,
-        "curriculumOnly": 0,
-        "availableUnmatched": 0,
-        "plannedMatched": 22,
-        "plannedUnmatched": 0,
-        "roadmapOnlyTitles": [],
-        "curriculumOnlyTitles": [],
-        "availableUnmatchedTitles": []
       }
     },
     {
