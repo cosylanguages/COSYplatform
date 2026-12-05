@@ -6,11 +6,11 @@ English only, six core families. Add-ons, practice tracks and the introductory d
 
 ## Summary
 
-- English core courses: **29** (24 active, 5 hidden).
-- Complete: **24**; partial: **0**; announced: **0**.
-- Available lessons: **1752**; planned lessons: **0**.
-- Aligned roadmap/curriculum pairs: **19**; needing alignment: **5**.
-- Available files that do not match the curriculum: **445**.
+- English core courses: **29** (23 active, 6 hidden).
+- Complete: **23**; partial: **0**; announced: **0**.
+- Available lessons: **1659**; planned lessons: **0**.
+- Aligned roadmap/curriculum pairs: **23**; needing alignment: **0**.
+- Available files that do not match the curriculum: **0**.
 
 ## English core courses
 
@@ -18,17 +18,17 @@ English only, six core families. Add-ons, practice tracks and the introductory d
 | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- |
 | general-en-a1 | general | a1 | complete | 180/180 | 180 | 180/180 | aligned | complete |
 | general-en-a1-entry | general | a1 | hidden | 48/48 | 180 | 6/48 | partial | hidden |
-| general-en-a2 | general | a2 | complete | 93/93 | 141 | 58/93 | partial | complete |
+| general-en-a2 | general | a2 | hidden | 93/93 | 141 | 58/93 | partial | hidden |
 | general-en-a2-curriculum | general | a2 | complete | 141/141 | 141 | 141/141 | aligned | complete |
 | general-en-b1 | general | b1 | complete | 120/120 | 120 | 120/120 | aligned | complete |
 | general-en-b2 | general | b2 | complete | 160/160 | 160 | 160/160 | aligned | complete |
 | general-en-c1 | general | c1 | complete | 94/94 | 94 | 94/94 | aligned | complete |
 | general-en-c2 | general | c2 | complete | 65/65 | 65 | 65/65 | aligned | complete |
-| spoken-en-a1 | spoken | a1 | complete | 49/49 | 52 | 7/49 | partial | complete |
+| spoken-en-a1 | spoken | a1 | complete | 49/49 | 49 | 49/49 | aligned | complete |
 | spoken-en-a2 | spoken | a2 | complete | 98/98 | 98 | 98/98 | aligned | complete |
-| spoken-en-b1 | spoken | b1 | complete | 306/306 | 109 | 36/306 | partial | complete |
-| spoken-en-b2 | spoken | b2 | complete | 69/69 | 63 | 24/69 | partial | complete |
-| spoken-en-c1 | spoken | c1 | complete | 75/75 | 60 | 22/75 | partial | complete |
+| spoken-en-b1 | spoken | b1 | complete | 306/306 | 306 | 306/306 | aligned | complete |
+| spoken-en-b2 | spoken | b2 | complete | 69/69 | 69 | 69/69 | aligned | complete |
+| spoken-en-c1 | spoken | c1 | complete | 75/75 | 75 | 75/75 | aligned | complete |
 | spoken-en-c2 | spoken | c2 | complete | 30/30 | 30 | 30/30 | aligned | complete |
 | relocation-en-a2 | relocation | a2 | hidden | 2/2 | 2 | 2/2 | aligned | hidden |
 | relocation-en-b1 | relocation | b1 | hidden | 2/2 | 2 | 2/2 | aligned | hidden |
@@ -54,10 +54,6 @@ A title match is a normalised title that appears in both the roadmap and the cur
 | --- | ---: | ---: | ---: | ---: | ---: |
 | general-en-a1-entry | 42 | 174 | 42 | 0 | 0 |
 | general-en-a2 | 35 | 83 | 35 | 0 | 0 |
-| spoken-en-a1 | 42 | 45 | 42 | 0 | 0 |
-| spoken-en-b1 | 270 | 73 | 270 | 0 | 0 |
-| spoken-en-b2 | 45 | 39 | 45 | 0 | 0 |
-| spoken-en-c1 | 53 | 38 | 53 | 0 | 0 |
 
 ## English build queue
 
@@ -66,13 +62,13 @@ A title match is a normalised title that appears in both the roadmap and the cur
 
 ## What the content says
 
-- Aligned and active: general-en-a1, general-en-a2-curriculum, general-en-b1, general-en-b2, general-en-c1, general-en-c2, spoken-en-a2, spoken-en-c2, exam-en-b1, exam-en-b2, exam-en-c1, exam-en-c2, professional-en-b1, professional-en-b2, professional-en-c1, professional-en-c2, travelling-en-a1, travelling-en-a2, travelling-en-b1.
-- Active but needing alignment: general-en-a2, spoken-en-a1, spoken-en-b1, spoken-en-b2, spoken-en-c1.
-- Hidden English courses: general-en-a1-entry, relocation-en-a2, relocation-en-b1, relocation-en-b2, relocation-en-c1.
+- Aligned and active: general-en-a1, general-en-a2-curriculum, general-en-b1, general-en-b2, general-en-c1, general-en-c2, spoken-en-a1, spoken-en-a2, spoken-en-b1, spoken-en-b2, spoken-en-c1, spoken-en-c2, exam-en-b1, exam-en-b2, exam-en-c1, exam-en-c2, professional-en-b1, professional-en-b2, professional-en-c1, professional-en-c2, travelling-en-a1, travelling-en-a2, travelling-en-b1.
+- Active but needing alignment: none.
+- Hidden English courses: general-en-a1-entry, general-en-a2, relocation-en-a2, relocation-en-b1, relocation-en-b2, relocation-en-c1.
 
 ### Recommended order
 
-1. Align the remaining spoken roadmaps: spoken-en-a1, spoken-en-b1, spoken-en-b2, spoken-en-c1. 445 available files do not match the current curricula.
+1. Align the remaining spoken roadmaps: none. 0 available files do not match the current curricula.
 3. Resolve the duplicate English A2 general courses before publishing another A2 build.
 4. Publish English relocation only after at least one full level is built.
 

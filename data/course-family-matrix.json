@@ -986,18 +986,18 @@
       "core": true,
       "summary": {
         "courses": 74,
-        "activeCourses": 27,
-        "hiddenCourses": 47,
-        "completeCourses": 27,
+        "activeCourses": 26,
+        "hiddenCourses": 48,
+        "completeCourses": 26,
         "partialCourses": 0,
         "announcedCourses": 0,
         "noRoadmapCourses": 0,
         "emptyCourses": 0,
-        "availableLessons": 2307,
+        "availableLessons": 2214,
         "plannedLessons": 0,
-        "hiddenLessons": 48,
+        "hiddenLessons": 141,
         "speaking": {
-          "count": 25,
+          "count": 24,
           "min": 50,
           "median": 50,
           "max": 65
@@ -1126,9 +1126,9 @@
             }
           },
           "en": {
-            "activeCourses": 7,
-            "hiddenCourses": 1,
-            "availableLessons": 853,
+            "activeCourses": 6,
+            "hiddenCourses": 2,
+            "availableLessons": 760,
             "plannedLessons": 0,
             "availableLevels": [
               "a1",
@@ -1149,12 +1149,11 @@
             "partialLevels": [],
             "announcedLevels": [],
             "hiddenLevels": [
-              "a1"
-            ],
-            "hiddenOnlyLevels": [],
-            "duplicateLevels": [
+              "a1",
               "a2"
             ],
+            "hiddenOnlyLevels": [],
+            "duplicateLevels": [],
             "entryBand": "a1",
             "exitBand": "c2",
             "completeBand": {
@@ -2081,13 +2080,13 @@
         },
         {
           "courseId": "general-en-a2",
-          "title": "General English A2",
+          "title": "General English A2 (legacy)",
           "language": "en",
           "level": "a2",
           "track": "General",
           "family": "general",
-          "status": "active",
-          "state": "complete",
+          "status": "hidden",
+          "state": "hidden",
           "lessons": {
             "available": 93,
             "planned": 0,
@@ -2120,7 +2119,7 @@
         },
         {
           "courseId": "general-en-a2-curriculum",
-          "title": "General English A2 — Curriculum Edition",
+          "title": "General English A2",
           "language": "en",
           "level": "a2",
           "track": "General",
@@ -5264,22 +5263,19 @@
           "roadmap": "roadmaps/spoken-en-a1.json",
           "curriculum": {
             "file": "curriculums/en/spoken/A1.json",
-            "lessons": 52,
+            "lessons": 49,
             "speaking": {
-              "count": 52,
+              "count": 7,
               "min": 80,
               "median": 80,
-              "max": 90
+              "max": 80
             },
             "durations": [
-              50,
-              60
+              50
             ],
             "practiceTypes": [
               "discussion",
-              "listening",
               "role-play",
-              "roleplay",
               "speaking"
             ]
           }
@@ -5337,21 +5333,19 @@
           "roadmap": "roadmaps/spoken-en-b1.json",
           "curriculum": {
             "file": "curriculums/en/spoken/B1.json",
-            "lessons": 109,
+            "lessons": 306,
             "speaking": {
-              "count": 109,
+              "count": 36,
               "min": 85,
               "median": 85,
-              "max": 90
+              "max": 85
             },
             "durations": [
-              55,
-              60
+              55
             ],
             "practiceTypes": [
               "discussion",
               "role-play",
-              "roleplay",
               "speaking"
             ]
           }
@@ -5373,12 +5367,12 @@
           "roadmap": "roadmaps/spoken-en-b2.json",
           "curriculum": {
             "file": "curriculums/en/spoken/B2.json",
-            "lessons": 63,
+            "lessons": 69,
             "speaking": {
-              "count": 63,
-              "min": 85,
+              "count": 24,
+              "min": 86,
               "median": 86,
-              "max": 90
+              "max": 86
             },
             "durations": [
               60
@@ -5386,7 +5380,6 @@
             "practiceTypes": [
               "discussion",
               "role-play",
-              "roleplay",
               "speaking"
             ]
           }
@@ -5408,10 +5401,10 @@
           "roadmap": "roadmaps/spoken-en-c1.json",
           "curriculum": {
             "file": "curriculums/en/spoken/C1.json",
-            "lessons": 60,
+            "lessons": 75,
             "speaking": {
-              "count": 60,
-              "min": 85,
+              "count": 23,
+              "min": 88,
               "median": 88,
               "max": 90
             },
