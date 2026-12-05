@@ -869,7 +869,7 @@ stated goal of the ecosystem.
 | priority | work | size |
 |---|---|---|
 | P0 | Re-theme FR/RU/IT/EL B1–C2: replace POS buckets with theme files, keep idioms as `form: idiom` inside the theme | 4 langs × 4 levels × 12 themes ≈ 190 files |
-| P0 | Fill the missing themes per level (the 4.5 quotas). Counting the real idiom banks as chunks, FR B1–C2 needs ≈ 3 700 more items; counting only core items, ≈ 4 400. Russian ≈ 3 500 / ≈ 4 000. Italian B1 ≈ 550, B2 ≈ 950. Greek B1–C2 is out of scope: mark it unpublished rather than filling it | 4 langs |
+| P0 | Fill the missing themes per level (the 4.5 quotas). Counting the real idiom banks as chunks, FR B1–C2 needs ≈ 3 700 more items; counting only core items, ≈ 4 400. Russian ≈ 3 500 / ≈ 4 000. Italian B1 ≈ 550, B2 ≈ 950. Greek B2–C2 is out of scope: mark it unpublished rather than filling it; B1 is built | 4 langs |
 | P0 | Fix curriculum↔dictionary mismatch. Unique items taught by the curricula but absent from the dictionary: FR 1 628 of 2 352, RU 1 909 of 2 262, IT 641 of 1 122, EL 488 of 693, EN 905 of 3 203. Each one is either added to COSYdata or replaced by a dictionary item | 5 571 unique |
 | P1 | Add `frequency`, `difficulty`, `register`, `defining_level`, `first_needed_by`, `manual_refs` | schema + backfill |
 | P1 | Merge overlapping theme files (`food*`, `health*`, `leisure*`, `noun/common_nouns`) | EN ≈ 40 files |

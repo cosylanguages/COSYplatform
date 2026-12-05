@@ -43,7 +43,7 @@ The product brief promises English, French and Russian at A1–C2 and Italian an
 | French | A1–C2 | 23/36 | 0/36 | 23/36 | yes | Complete except relocation. |
 | Russian | A1–C2 | 7/36 | 12/36 | 19/36 | yes | Substantial content exists but is hidden in the platform. |
 | Italian | A1–B1 | 3/18 | 0/18 | 3/18 | yes | General A1–B1 is live. Grammar, vocabulary, communication and derived general manuals exist for A1–B1; no other course types. |
-| Greek | A1–B1 | 3/18 | 0/18 | 3/18 | no | General A1–B1 is live. Grammar and derived general manuals exist for A1–B1; vocabulary and communication are A1–A2; the other course types are missing; group lessons are off. |
+| Greek | A1–B1 | 3/18 | 0/18 | 3/18 | no | General A1–B1 is live. Grammar, derived general manuals, vocabulary and communication exist for A1–B1; the other course types are missing; group lessons are off. |
 
 Counts are course-level cells, not lessons. For English, the active 23/36 are general A1–C2, spoken A1–C2, exam B1–C2, professional B1–C2 and travelling A1–B1; relocation A2–C1 is hidden.
 
@@ -69,7 +69,7 @@ Rows are the six product course types. Columns are CEFR levels. Each cell shows 
 | Russian | Professional | — | — | p0*<br>M4 | p0*<br>M4 | p0*<br>M4 | p0*<br>M4 |
 | Russian | Travelling | p0*<br>M4 | p0*<br>M4 | p0*<br>M4 | — | — | — |
 | Italian | General | P65<br>M4<br>G29<br>V56<br>C17 | P65<br>M4<br>G36<br>V32<br>C5 | P65<br>M4<br>G41<br>V23<br>C5 | p0 | p0 | p0 |
-| Greek | General | P65<br>M4<br>G56<br>V51<br>C17 | P65<br>M4<br>G45<br>V18<br>C5 | P65<br>M4<br>G26<br>V0<br>C0 | p0 | p0 | p0 |
+| Greek | General | P65<br>M4<br>G56<br>V51<br>C17 | P65<br>M4<br>G45<br>V18<br>C5 | P65<br>M4<br>G26<br>V5<br>C5 | p0 | p0 | p0 |
 | Greek | Exam | — | — | — | — | p0<br>M4 | — |
 
 Notes:
@@ -109,7 +109,7 @@ The platform lesson decks link to grammar topic pages, not only to the derived `
 | Italian | B1 | 41 | 23 | 5 |
 | Greek | A1 | 56 | 51 | 17 |
 | Greek | A2 | 45 | 18 | 5 |
-| Greek | B1 | 26 | 0 | 0 |
+| Greek | B1 | 26 | 5 | 5 |
 
 `Vocabulary pages` counts topic pages plus generated thematic pages. Zero means the track is absent, not that the level has no vocabulary at all.
 
@@ -231,8 +231,8 @@ The practical consequence: GitHub can be correct while the live site is not. Pub
 ### P0 — publish what already exists
 
 1. **Finish Russian before publishing it.** Russian spoken A1–C2, professional B1–C2 and travelling A1–B1 have curricula and derived manuals, but most lesson decks do not exist. Build the decks first, then seed Supabase while the manifest stays hidden, then flip the manifest. Do not treat the curricula as publishable courses.
-2. **Close the remaining Greek manual gap.** Italian A1–B1 and Greek A1–B1 now have grammar and derived general manuals. The remaining gap is Greek B1 vocabulary and communication shelves.
-3. **Greek B1 is built.** The platform has a 13-unit / 65-lesson B1 curriculum, 26 B1 grammar topics and derived general manuals. The follow-on work is the B1 vocabulary and communication shelves, not the course itself.
+2. **Close the remaining Greek manual gap.** Italian A1–B1 and Greek A1–B1 now have grammar, derived general manuals, vocabulary and communication shelves. Greek B1 has 5 vocabulary topics plus a 278-word/24-theme generated lexicon and 5 communication topics.
+3. **Greek B1 is built.** The platform has a 13-unit / 65-lesson B1 curriculum; COSYmanuals has 26 grammar topics, 5 vocabulary topics, a 278-word generated lexicon and 5 communication topics. The follow-on work is practice and speaking-club integration.
 4. **Remove the A0 rows from live Supabase.** `general-en-a0` and `grammar-en-a0` are still in the production `courses` table. Remove them with a reviewed SQL migration and verify the content tables are also A0-clean. This is the only A0 work that cannot be done from GitHub alone.
 
 ### P1 — make the product model consistent
@@ -252,7 +252,7 @@ The practical consequence: GitHub can be correct while the live site is not. Pub
 
 - **English** is the reference implementation: 23 active platform courses, 27 manual course-levels, all six course types represented in the manuals (five active in the platform), A1–C2 general and spoken, and the only complete leveled speaking-club ladder.
 - **French** is close behind: 23 active platform courses and 23 manual course-levels; only relocation is missing.
-- **Italian and Greek are stronger than the first matrix pass showed.** Italian has grammar topics for A1–B1 (29/36/41), vocabulary pages (25/6/24) and communication topics (17/5/5); Greek has grammar topics for A1–B1 (56/45/26), vocabulary pages (23/19/0) and communication topics (17/5/0). Derived general manuals are live for Italian A1–B1 and Greek A1–B1. The missing piece is Greek B1 vocabulary/communication, not the B1 course.
+- **Italian and Greek are stronger than the first matrix pass showed.** Italian has grammar topics for A1–B1 (29/36/41), vocabulary pages (25/6/24) and communication topics (17/5/5); Greek has grammar topics for A1–B1 (56/45/26), vocabulary topics (23/4/5 plus a 278-word B1 generated lexicon) and communication topics (17/5/5). Derived general manuals are live for Italian A1–B1 and Greek A1–B1.
 - **COSYdata** covers 14 languages and 37,656 vocabulary entries; **COSYpractice** has daily speaking and writing prompts in all 14; **COSYmagazine** publishes in all 14.
 - **COSYtools** has 33 tools across 14 languages, 16 of them stable; **COSYgames** offers 18 games, with English, French, Russian, Greek and Italian offered in 15–17 games each.
 - **COSYevents** has 705 sessions, but the depth is concentrated in English (533 sessions) and in B1–C2 material.
