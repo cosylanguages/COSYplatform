@@ -7,7 +7,7 @@ the stems its can-do would use. This is the other half of `docs/CAN_DO_AUDIT.md`
 can-do names a grammar form, this one asks which function the can-do performs and whether the band's
 functions are covered at all.
 
-**2964 decks carry a can-do in one of the five shipped languages; 2178 (73%) resolve to a function, 786 do not.**
+**2969 decks carry a can-do in one of the five shipped languages; 2183 (74%) resolve to a function, 786 do not.**
 An unmatched can-do is not a defect in the course: it is either a function the registry does not name yet
 or a can-do that states a skill rather than a function. Every one is listed below so it can be read.
 
@@ -22,7 +22,7 @@ and counting it would read as a gap in the band.
 | band | functions | courses | covered by every course | covered by some | covered by none |
 |---|---|---|---|---|---|
 | A1 | 13 | 10 | 2 | 11 | - |
-| A2 | 11 | 9 | 1 | 10 | - |
+| A2 | 11 | 10 | 1 | 10 | - |
 | B1 | 12 | 11 | 0 | 12 | - |
 | B2 | 11 | 8 | 0 | 11 | - |
 | C1 | 8 | 8 | 0 | 8 | - |
@@ -41,7 +41,7 @@ The share of each band's measured can-dos that land in each family. A band that 
 |---|---|---|---|---|---|---|---|---|
 | A1 | 756 | 8% | 15% | 35% | 6% | 9% | 1% | 3% |
 | A1 | 756 | 8% | 15% | 35% | 6% | 9% | 1% | 3% |
-| A2 | 581 | 2% | 15% | 30% | 10% | 13% | 2% | 0% |
+| A2 | 586 | 2% | 15% | 30% | 10% | 13% | 2% | 0% |
 | B1 | 493 | 3% | 6% | 22% | 26% | 14% | 4% | 1% |
 | B2 | 428 | 3% | 5% | 19% | 34% | 14% | 2% | 0% |
 | C1 | 353 | 1% | 4% | 21% | 25% | 22% | 2% | 0% |
@@ -124,7 +124,7 @@ The share of each band's measured can-dos that land in each family. A band that 
 | relocation-en-b2 | en | B2 | 2 | 2 | 2 | 1 of 11 | transactional 1, opinion 1 |
 | relocation-en-c1 | en | ? | 1 | 1 | 0 | 0 of 0 | - |
 | science-english-b2 | None | ? | 4 | 0 | 0 | 0 of 0 | - |
-| spoken-en-a2 | en | A2 | 15 | 15 | 12 | 5 of 11 | informational 4, transactional 4, discourse 3 |
+| spoken-en-a2 | en | A2 | 20 | 20 | 17 | 5 of 11 | informational 6, discourse 4, transactional 4 |
 | spoken-en-c2 | en | C2 | 30 | 30 | 25 | 5 of 6 | discourse 15, opinion 9, informational 1 |
 | spoken-fr-a1 | fr | A1 | 30 | 30 | 20 | 7 of 13 | transactional 6, informational 6, social 4 |
 | spoken-fr-a2 | fr | A2 | 30 | 30 | 22 | 8 of 11 | informational 7, transactional 6, discourse 5 |

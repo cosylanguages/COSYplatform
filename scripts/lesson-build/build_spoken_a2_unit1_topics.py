@@ -785,6 +785,391 @@ LESSONS = [
         "homework_text": "Record a two-minute description of your bed and sleep habits. Use three too/enough sentences.",
         "closing": "Close: say one thing you need for better sleep."
     },
+    {
+        "id": "en-spoken-a2-baby-stuff",
+        "title": "Baby Stuff",
+        "duration": 50,
+        "canDo": "I can discuss baby essentials.",
+        "objectives": [
+            "use have got to say what you already have",
+            "use need + noun and need + infinitive",
+            "use the chunks: We've got..., We need..., Do we have enough...?, Could you pick up...?"
+        ],
+        "materials": "Baby-item picture cards, a weekend checklist, a shared notes sheet and a voice recorder.",
+        "assessment": "The learner plans baby essentials for a weekend and checks what is missing. Evidence: recorded conversation and teacher observation of have got and need.",
+        "homework": "Record a two-minute baby-essentials conversation. Use five items, three need sentences and two questions.",
+        "prior": "Recycles have got and shopping language from Lesson 12.",
+        "next": "Lesson 17 moves to gardening tools and use for.",
+        "vocab": ["baby", "nappy", "bottle", "pram", "cot", "toy", "feed", "change", "sleep", "care"],
+        "grammar": [
+            ("have-got", "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a1/topics/have-got.html"),
+            ("verb-patterns-infinitive-ing", "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a1/topics/verb-patterns-infinitive-ing.html"),
+        ],
+        "phonetics": "Stress the item and the need: We've GOT a pram. The baby NEEDS a nappy. Do we have e-NOUGH bottles? Could you PICK UP some wipes?",
+        "warmup": "What does a baby need every day? What do new parents always forget?",
+        "warmup_placeholder": "A baby needs ... every day. New parents often forget ... .",
+        "retrieval": [
+            "What do you need for a baby at night?",
+            "How often does a baby need feeding?",
+            "What do you take when you go out with a baby?",
+            "Have you got any friends with a baby?",
+            "What is a good gift for new parents?"
+        ],
+        "chunks": [
+            "We've got ...",
+            "We need ...",
+            "Do we have enough ...?",
+            "Could you pick up ...?",
+            "The baby needs ...",
+            "It's for ..."
+        ],
+        "chunk_questions": [
+            "What have we got for the baby?",
+            "What do we need?",
+            "Do we have enough nappies?",
+            "Could you pick up some bottles?",
+            "What is the pram for?"
+        ],
+        "chunk_test": ("Which sentence says something is missing?", ["We've got a cot.", "We need more nappies.", "The baby is sleeping."]),
+        "chunk_input": "One baby item: ...",
+        "pron_lines": ["We've GOT a pram.", "The baby NEEDS a nappy.", "Do we have e-NOUGH bottles?", "Could you PICK UP some wipes?"],
+        "pron_test": ("Which word is strongest in 'The baby needs a nappy'?", ["baby", "needs", "nappy"]),
+        "pron_input": "Record yourself saying the four lines.",
+        "grammar_focus": [
+            ("en-a1-have-got", "We've got a cot and a pram.\nHave we got enough bottles? Yes, we have. / No, we haven't."),
+            ("en-a1-verb-patterns-infinitive-ing", "We need more nappies. (need + noun)\nWe need to change the baby. (need + infinitive)\nThe baby needs to sleep."),
+        ],
+        "grammar_test": ("Choose the correct sentence.", ["We need buy nappies.", "We need to buy nappies.", "We need buying nappies."]),
+        "grammar_input": "Write one need: We need ... and we need to ... .",
+        "dialogue": "A: We're going away for the weekend. Have we got everything for the baby?\nB: We've got the pram and the cot, but we need more nappies.\nA: Do we have enough bottles?\nB: Only two. Could you pick up some milk and wipes?\nA: Sure. Does the baby need anything else?\nB: A warm blanket. It's for the evening.",
+        "comp_tests": [
+            ("What do they need more of?", ["Nappies", "Toys", "Clothes"]),
+            ("What is the blanket for?", ["The evening", "The car", "The cot"]),
+        ],
+        "comp_input": "What do they already have? ...",
+        "task_bullets": [
+            "Plan baby essentials for a weekend away.",
+            "Use five items, three need sentences and two questions.",
+            "Decide what you have got and what you need to buy.",
+            "Your partner asks two follow-up questions."
+        ],
+        "task_input": "We've got ... , but we need ... .",
+        "errors": ["We need buy nappies.", "The baby have got a bottle.", "Do we have enough of nappies?", "We need a pram for sleeping."],
+        "error_input": "Correct one sentence and explain why.",
+        "upgrade": "Add one reason why each item is necessary.",
+        "adapt": ["Easier: plan for one day.", "Harder: add a budget and a travel problem.", "Group: compare two baby checklists and find three differences."],
+        "adapt_input": "One extra item I will add: ...",
+        "review": "Review: which item was most important? Which need sentence was correct?",
+        "homework_text": "Record a two-minute baby-essentials conversation. Use five items, three need sentences and two questions.",
+        "closing": "Close: say one thing a baby needs and one thing it doesn't."
+    },
+    {
+        "id": "en-spoken-a2-gardening-tools",
+        "title": "Gardening Tools",
+        "duration": 50,
+        "canDo": "I can explain what gardening tools are for.",
+        "objectives": [
+            "use need to + verb",
+            "use use for + -ing",
+            "use the chunks: You use it for..., I need to..., What's this for?, This is a..."
+        ],
+        "materials": "Gardening-tool picture cards, seed packets, a shared notes sheet and a voice recorder.",
+        "assessment": "The learner explains five gardening tools to a beginner and answers two questions. Evidence: recorded explanation and teacher observation of need to and use for.",
+        "homework": "Record a two-minute explanation of five gardening tools. Use three use for sentences and three need to sentences.",
+        "prior": "Recycles need + noun/infinitive from Lesson 16.",
+        "next": "Lesson 18 moves to cleaning routines and used to.",
+        "vocab": ["garden", "spade", "fork", "watering can", "hose", "seeds", "soil", "plant", "cut", "grow"],
+        "grammar": [
+            ("verb-patterns-infinitive-ing", "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a1/topics/verb-patterns-infinitive-ing.html"),
+        ],
+        "phonetics": "Stress the purpose: You USE it for CUT-ting. I NEED to water the plants. This is a SPADE. What's it FOR?",
+        "warmup": "Do you have a garden or balcony? What do you grow, or what would you like to grow?",
+        "warmup_placeholder": "I have ... . I grow / would like to grow ... .",
+        "retrieval": [
+            "What plants grow well in your country?",
+            "How often do plants need water?",
+            "What do you need to plant seeds?",
+            "Do you prefer flowers or vegetables? Why?",
+            "What is the hardest part of gardening?"
+        ],
+        "chunks": [
+            "You use it for ...",
+            "I need to ...",
+            "What's this for?",
+            "This is a ...",
+            "Do you have ...?",
+            "It's used to ..."
+        ],
+        "chunk_questions": [
+            "What's this tool for?",
+            "What do you use a spade for?",
+            "What do you need to do in spring?",
+            "Do you have a watering can?",
+            "How do you use a hose?"
+        ],
+        "chunk_test": ("Which sentence explains a purpose?", ["I need a spade.", "You use it for digging.", "This is a garden."]),
+        "chunk_input": "One tool and its purpose: ...",
+        "pron_lines": ["You USE it for CUT-ting.", "I NEED to water the plants.", "This is a SPADE.", "What's it FOR?"],
+        "pron_test": ("Which word is strongest in 'You use it for cutting'?", ["use", "it", "cutting"]),
+        "pron_input": "Record yourself saying the four lines.",
+        "grammar_focus": [
+            ("en-a1-verb-patterns-infinitive-ing", "need to + verb: I need to water the plants.\nuse for + -ing: A spade is used for digging. You use it for digging.\nWhat's this for? It's for cutting branches."),
+        ],
+        "grammar_test": ("Choose the correct sentence.", ["You use it for dig.", "You use it for digging.", "You use it to digging."]),
+        "grammar_input": "Explain one tool: You use it for ... .",
+        "dialogue": "A: I want to start a small garden. What do I need?\nB: First, you need a spade. You use it for digging.\nA: What's this long tool for?\nB: That's a hoe. You use it for removing weeds.\nA: And this?\nB: A watering can. You need to water the plants every morning.\nA: Do I need a hose?\nB: Only for a big garden.",
+        "comp_tests": [
+            ("What is the spade for?", ["Digging", "Watering", "Cutting"]),
+            ("How often should you water the plants?", ["Every morning", "Once a month", "At night"]),
+        ],
+        "comp_input": "When do you need a hose? ...",
+        "task_bullets": [
+            "Explain five gardening tools to a beginner.",
+            "Use three use for sentences and three need to sentences.",
+            "Answer two questions from your partner.",
+            "Put the tools in the order a beginner should use them."
+        ],
+        "task_input": "First, you need ... . You use it for ... .",
+        "errors": ["You use it for dig.", "I need watering the plants.", "What's this for do?", "It's used to digging."],
+        "error_input": "Correct one sentence and explain why.",
+        "upgrade": "Add one warning about safety or weather.",
+        "adapt": ["Easier: explain three tools.", "Harder: plan a garden for a small balcony with a budget.", "Group: design a garden and explain the tools."],
+        "adapt_input": "One extra tool I will add: ...",
+        "review": "Review: which tool was most useful? Which purpose sentence was clearest?",
+        "homework_text": "Record a two-minute explanation of five gardening tools. Use three use for sentences and three need to sentences.",
+        "closing": "Close: say one tool you need and what it is for."
+    },
+    {
+        "id": "en-spoken-a2-cleaning-without-clean",
+        "title": "Cleaning Without Clean",
+        "duration": 50,
+        "canDo": "I can talk about cleaning routines.",
+        "objectives": [
+            "use the present simple for routines",
+            "use used to for past habits",
+            "use cleaning verbs: dust, sweep, mop, vacuum, tidy"
+        ],
+        "materials": "Cleaning-task cards, a weekly rota, a shared notes sheet and a voice recorder.",
+        "assessment": "The learner agrees a cleaning rota with a partner and explains two past habits. Evidence: recorded conversation and teacher observation of present simple and used to.",
+        "homework": "Record a two-minute cleaning routine. Use five present simple verbs and two used to sentences.",
+        "prior": "Recycles daily routines and present simple from Lesson 14.",
+        "next": "Lesson 19 moves to laundry and separable phrasal verbs.",
+        "vocab": ["clean", "dust", "sweep", "mop", "vacuum", "stain", "soap", "cloth", "tidy", "mess"],
+        "grammar": [
+            ("present-simple", "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a1/topics/present-simple.html"),
+            ("used-to", "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a2/topics/used-to.html"),
+        ],
+        "phonetics": "Stress the action: I DUST the shelves. I MOP the floor. I VACuum the carpet. I USED to clean on Saturdays.",
+        "warmup": "How often do you clean your home? Which job do you dislike most?",
+        "warmup_placeholder": "I clean ... . I dislike ... most because ... .",
+        "retrieval": [
+            "What cleaning jobs do you do every week?",
+            "Who cleans your home?",
+            "What do you use to clean the floor?",
+            "How do you remove a stain?",
+            "Do you tidy before guests arrive?"
+        ],
+        "chunks": [
+            "I usually ...",
+            "I need to ...",
+            "Could you ...?",
+            "It's covered in ...",
+            "I used to ...",
+            "Let's tidy up."
+        ],
+        "chunk_questions": [
+            "How often do you dust?",
+            "Who vacuums the carpet?",
+            "Could you sweep the floor?",
+            "What do you use for stains?",
+            "Did you use to clean more often?"
+        ],
+        "chunk_test": ("Which sentence describes a past habit?", ["I clean every Saturday.", "I used to clean every Saturday.", "I'm cleaning now."]),
+        "chunk_input": "One cleaning habit: ...",
+        "pron_lines": ["I DUST the shelves.", "I MOP the floor.", "I VACuum the carpet.", "I USED to clean on Saturdays."],
+        "pron_test": ("Which word is strongest in 'I used to clean on Saturdays'?", ["used", "clean", "Saturdays"]),
+        "pron_input": "Record yourself saying the four lines.",
+        "grammar_focus": [
+            ("en-a1-present-simple", "I dust the shelves every week.\nShe vacuums on Sundays.\nDo you mop the floor? Yes, I do."),
+            ("en-a2-used-to", "I used to clean every day, but now I clean once a week.\nDid you use to share the cleaning? Yes, I did."),
+        ],
+        "grammar_test": ("Choose the correct sentence.", ["I used to cleaning every day.", "I used to clean every day.", "I use to cleaned every day."]),
+        "grammar_input": "Write one past habit: I used to ... .",
+        "dialogue": "A: We need to agree on a cleaning rota.\nB: I usually dust and tidy the living room. Could you vacuum?\nA: Sure. How often?\nB: Twice a week. I used to clean every day, but that was too much.\nA: I'll mop the kitchen on Saturdays.\nB: Great. Let's tidy up now and start on Monday.",
+        "comp_tests": [
+            ("What does B usually do?", ["Dust and tidy", "Vacuum", "Mop the kitchen"]),
+            ("How often will A vacuum?", ["Every day", "Twice a week", "Once a month"]),
+        ],
+        "comp_input": "What will A do on Saturdays? ...",
+        "task_bullets": [
+            "Agree a cleaning rota with your partner.",
+            "Use five cleaning verbs and two used to sentences.",
+            "Explain who does which job and how often.",
+            "Find one job you both dislike."
+        ],
+        "task_input": "Our rota: I ... on ... , and you ... on ... .",
+        "errors": ["I am clean every Saturday.", "I used to cleaning every day.", "He don't dust the shelves.", "I need clean the floor."],
+        "error_input": "Correct one sentence and explain why.",
+        "upgrade": "Add one past habit and one reason it changed.",
+        "adapt": ["Easier: agree on three jobs.", "Harder: add a messy flatmate and a complaint.", "Group: compare rotas and choose the fairest one."],
+        "adapt_input": "One extra job I will add: ...",
+        "review": "Review: which job is hardest? Which used to sentence was correct?",
+        "homework_text": "Record a two-minute cleaning routine. Use five present simple verbs and two used to sentences.",
+        "closing": "Close: say one job you do and one job you avoid."
+    },
+    {
+        "id": "en-spoken-a2-laundry-day-kit",
+        "title": "Laundry Day Kit",
+        "duration": 50,
+        "canDo": "I can explain how to do the laundry.",
+        "objectives": [
+            "use separable phrasal verbs: put in, turn on, take out, hang up, fold up",
+            "order instructions with first, then, after that, finally",
+            "use the chunks: Don't mix..., Check the..., Hang it up"
+        ],
+        "materials": "Laundry picture cards, a washing-machine prompt sheet, a shared notes sheet and a voice recorder.",
+        "assessment": "The learner explains the laundry process and answers two questions. Evidence: recorded explanation and teacher observation of separable phrasal verbs.",
+        "homework": "Record a two-minute laundry explanation. Use five phrasal verbs and four sequencing words.",
+        "prior": "Recycles cleaning routines and present simple from Lesson 18.",
+        "next": "Lesson 20 moves to booking a beauty treatment.",
+        "vocab": ["laundry", "washing machine", "detergent", "softener", "iron", "basket", "dry", "fold", "stain", "spin"],
+        "grammar": [
+            ("review-of-verb-tenses", "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a2/topics/review-of-verb-tenses.html"),
+        ],
+        "phonetics": "Stress the particle: PUT it IN. TURN it ON. TAKE it OUT. HANG it UP. FOLD it UP.",
+        "warmup": "How often do you do laundry? What do you always check before washing?",
+        "warmup_placeholder": "I do laundry ... . I always check ... .",
+        "retrieval": [
+            "What do you need to do laundry?",
+            "How do you remove a stain?",
+            "Do you separate colours? Why?",
+            "Do you iron your clothes?",
+            "What do you do with clean clothes?"
+        ],
+        "chunks": [
+            "First, ...",
+            "Put ... in the machine.",
+            "Turn on the machine.",
+            "Take ... out.",
+            "Hang ... up.",
+            "Fold ... up.",
+            "Don't mix ..."
+        ],
+        "chunk_questions": [
+            "What do you do first?",
+            "Where do you put the detergent?",
+            "When do you take the clothes out?",
+            "Do you hang or tumble dry?",
+            "What shouldn't you mix?"
+        ],
+        "chunk_test": ("Which sentence uses a separable phrasal verb correctly?", ["Put in it the machine.", "Put it in the machine.", "Put it the machine in."]),
+        "chunk_input": "One laundry step: ...",
+        "pron_lines": ["PUT it IN.", "TURN it ON.", "TAKE it OUT.", "HANG it UP.", "FOLD it UP."],
+        "pron_test": ("Which word is strongest in 'Turn it on'?", ["Turn", "it", "on"]),
+        "pron_input": "Record yourself saying the five lines.",
+        "grammar_focus": [
+            ("en-a2-review-of-verb-tenses", "Separable phrasal verbs: put it in, turn it on, take it out, hang it up, fold it up.\nWith a pronoun, the object goes in the middle: put it in (not put in it)."),
+        ],
+        "grammar_test": ("Choose the correct sentence.", ["Take out them.", "Take them out.", "Take them out the basket."]),
+        "grammar_input": "Write one instruction: First, ... .",
+        "dialogue": "A: Can you show me how to do the laundry?\nB: First, separate the colours. Then put the clothes in the machine.\nA: How much detergent?\nB: A small cap. Don't mix dark and light clothes.\nA: When do I take them out?\nB: After the spin. Hang them up or fold them up.",
+        "comp_tests": [
+            ("What do you do first?", ["Separate colours", "Turn on the machine", "Fold the clothes"]),
+            ("What should you not mix?", ["Dark and light clothes", "Detergent and softener", "Socks and shirts"]),
+        ],
+        "comp_input": "What do you do after the spin? ...",
+        "task_bullets": [
+            "Explain the laundry process to a flatmate.",
+            "Use five separable phrasal verbs.",
+            "Use first, then, after that and finally.",
+            "Your partner puts the picture cards in order."
+        ],
+        "task_input": "First, ... . Then, ... . After that, ... . Finally, ... .",
+        "errors": ["Put in it the machine.", "Turn on it.", "Take out them.", "I have did the laundry."],
+        "error_input": "Correct one sentence and explain why.",
+        "upgrade": "Add one stain tip and one drying tip.",
+        "adapt": ["Easier: explain four steps.", "Harder: add a delicate item and a stain problem.", "Group: write a laundry guide for the flat."],
+        "adapt_input": "One extra step I will add: ...",
+        "review": "Review: which step is easiest to forget? Which phrasal verb was new?",
+        "homework_text": "Record a two-minute laundry explanation. Use five phrasal verbs and four sequencing words.",
+        "closing": "Close: say one thing you always check before washing."
+    },
+    {
+        "id": "en-spoken-a2-at-the-beauty-salon",
+        "title": "At the Beauty Salon",
+        "duration": 50,
+        "canDo": "I can book and discuss a beauty treatment.",
+        "objectives": [
+            "use I'd like + noun and I'd like to + verb",
+            "book, change and cancel an appointment",
+            "ask about treatments, times and prices"
+        ],
+        "materials": "Salon service menu, appointment cards, a shared notes sheet and a voice recorder.",
+        "assessment": "The learner books a treatment, changes the time and asks the price. Evidence: recorded salon role-play and teacher observation of I'd like and appointment language.",
+        "homework": "Record a two-minute salon booking. Book one treatment, change the time and ask the price.",
+        "prior": "Recycles requests and appointments from Lessons 13–19.",
+        "next": "Lesson 21 moves to the hairdresser's and hair vocabulary.",
+        "vocab": ["salon", "appointment", "haircut", "manicure", "massage", "treatment", "book", "cancel", "beautician", "price"],
+        "grammar": [
+            ("id-like", "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a1/topics/id-like.html"),
+        ],
+        "phonetics": "Stress the request: I'd LIKE to book. Do you have an apPOINT-ment? How MUCH is it? Could I CAN-cel?",
+        "warmup": "Have you ever been to a beauty salon? What did you have done?",
+        "warmup_placeholder": "I have / haven't been to ... . I had ... .",
+        "retrieval": [
+            "How often do you get a haircut?",
+            "Do you prefer booking online or by phone?",
+            "What treatments do salons offer in your town?",
+            "Do you mind waiting for an appointment?",
+            "What makes good service?"
+        ],
+        "chunks": [
+            "I'd like to book ...",
+            "Do you have an appointment ...?",
+            "How much is ...?",
+            "I'd like a ...",
+            "Could I change ...?",
+            "What time works ...?"
+        ],
+        "chunk_questions": [
+            "Can I help you?",
+            "What would you like?",
+            "Do you have an appointment?",
+            "How much is a haircut?",
+            "Could I change the time?"
+        ],
+        "chunk_test": ("Which sentence books a treatment?", ["I'd like to book a manicure.", "I had a manicure.", "I'm manicuring."]),
+        "chunk_input": "One treatment I would like: ...",
+        "pron_lines": ["I'd LIKE to book.", "Do you have an apPOINT-ment?", "How MUCH is it?", "Could I CAN-cel?"],
+        "pron_test": ("Which word is strongest in 'Do you have an appointment?'", ["Do", "have", "appointment"]),
+        "pron_input": "Record yourself saying the four lines.",
+        "grammar_focus": [
+            ("en-a1-id-like", "I'd like a haircut.\nI'd like to book a manicure.\nWould you like to change the time?"),
+        ],
+        "grammar_test": ("Choose the correct sentence.", ["I'd like book a haircut.", "I'd like to book a haircut.", "I like booking a haircut now."]),
+        "grammar_input": "Write a request: I'd like ... .",
+        "dialogue": "A: Good morning. I'd like to book a haircut and a manicure.\nB: Of course. Do you have an appointment?\nA: No. What time works this week?\nB: Thursday at three. A haircut is twenty pounds and a manicure is fifteen.\nA: That's fine. Could I change it to Friday if I need to?\nB: Yes, just call us the day before.",
+        "comp_tests": [
+            ("What treatments does A book?", ["Haircut and manicure", "Massage and facial", "Haircut and massage"]),
+            ("When is the appointment?", ["Thursday at three", "Friday at three", "Thursday at two"]),
+        ],
+        "comp_input": "How much is the manicure? ...",
+        "task_bullets": [
+            "Book a treatment at the salon.",
+            "Ask about the time and price.",
+            "Change the appointment once.",
+            "The beautician offers one alternative treatment."
+        ],
+        "task_input": "I'd like to book ... .",
+        "errors": ["I want book a haircut.", "I'd like a appointment.", "How much cost?", "I'd like to cancelling."],
+        "error_input": "Correct one sentence and explain why.",
+        "upgrade": "Add one preference and one question about the treatment.",
+        "adapt": ["Easier: book one treatment.", "Harder: change the time twice and compare two prices.", "Group: role-play a busy salon with three customers."],
+        "adapt_input": "One extra detail I will add: ...",
+        "review": "Review: which request was most polite? Which appointment detail was clearest?",
+        "homework_text": "Record a two-minute salon booking. Book one treatment, change the time and ask the price.",
+        "closing": "Close: say one treatment you would like to try."
+    },
 ]
 
 

@@ -9,7 +9,7 @@ This report follows the content: a course is **complete** only when every roadma
 | Family | Active | Complete | Partial | Announced | Hidden | Lessons available | Lessons planned | Median course speaking share |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | General | 27 | 27 | 0 | 0 | 47 | 2307 | 0 | 50% |
-| Spoken | 13 | 8 | 5 | 0 | 5 | 558 | 250 | 85% |
+| Spoken | 13 | 8 | 5 | 0 | 5 | 563 | 245 | 85% |
 | Relocation | 0 | 0 | 0 | 0 | 4 | 0 | 0 | — |
 | Exam | 8 | 8 | 0 | 0 | 1 | 200 | 0 | 20% |
 | Professional | 8 | 8 | 0 | 0 | 4 | 208 | 0 | — |
@@ -97,7 +97,7 @@ Hidden courses: BA a1, a2, b1, b2; BR a1, a2, b1, b2; DE a2, b1, b2, c1, c2; EL 
 | Language | Level | Course | State | Lessons | Curriculum | Speaking | Duration |
 | --- | --- | --- | --- | ---: | --- | --- | --- |
 | EN | a1 | spoken-en-a1 | partial | 27/49 | curriculums/en/spoken/A1.json | 80–90 (med 80) | 50, 60 |
-| EN | a2 | spoken-en-a2 | partial | 15/98 | curriculums/en/spoken/A2.json | 82–90 (med 82) | 50, 60 |
+| EN | a2 | spoken-en-a2 | partial | 20/98 | curriculums/en/spoken/A2.json | 82–90 (med 82) | 50, 60 |
 | EN | b1 | spoken-en-b1 | partial | 226/306 | curriculums/en/spoken/B1.json | 85–90 (med 85) | 55, 60 |
 | EN | b2 | spoken-en-b2 | partial | 36/69 | curriculums/en/spoken/B2.json | 85–90 (med 86) | 60 |
 | EN | c1 | spoken-en-c1 | partial | 43/75 | curriculums/en/spoken/C1.json | 85–90 (med 88) | 60, 65 |
@@ -188,8 +188,8 @@ These are not standalone courses. They are add-ons, practice tracks, or the firs
 
 | Course | Language | Level | Available | Planned |
 | --- | --- | --- | ---: | ---: |
-| spoken-en-a2 | EN | a2 | 15 | 83 |
 | spoken-en-b1 | EN | b1 | 226 | 80 |
+| spoken-en-a2 | EN | a2 | 20 | 78 |
 | spoken-en-b2 | EN | b2 | 36 | 33 |
 | spoken-en-c1 | EN | c1 | 43 | 32 |
 | spoken-en-a1 | EN | a1 | 27 | 22 |
