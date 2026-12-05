@@ -7,7 +7,7 @@ the stems its can-do would use. This is the other half of `docs/CAN_DO_AUDIT.md`
 can-do names a grammar form, this one asks which function the can-do performs and whether the band's
 functions are covered at all.
 
-**3204 decks carry a can-do in one of the five shipped languages; 2343 (73%) resolve to a function, 861 do not.**
+**3214 decks carry a can-do in one of the five shipped languages; 2351 (73%) resolve to a function, 863 do not.**
 An unmatched can-do is not a defect in the course: it is either a function the registry does not name yet
 or a can-do that states a skill rather than a function. Every one is listed below so it can be read.
 
@@ -41,7 +41,7 @@ The share of each band's measured can-dos that land in each family. A band that 
 |---|---|---|---|---|---|---|---|---|
 | A1 | 756 | 8% | 15% | 35% | 6% | 9% | 1% | 3% |
 | A1 | 756 | 8% | 15% | 35% | 6% | 9% | 1% | 3% |
-| A2 | 821 | 2% | 14% | 27% | 15% | 11% | 1% | 0% |
+| A2 | 831 | 2% | 14% | 27% | 15% | 11% | 1% | 0% |
 | B1 | 493 | 3% | 6% | 22% | 26% | 14% | 4% | 1% |
 | B2 | 428 | 3% | 5% | 19% | 34% | 14% | 2% | 0% |
 | C1 | 353 | 1% | 4% | 21% | 25% | 22% | 2% | 0% |
@@ -128,7 +128,7 @@ The share of each band's measured can-dos that land in each family. A band that 
 | spoken-en-a2 | en | A2 | 98 | 98 | 69 | 8 of 11 | informational 21, transactional 19, opinion 17 |
 | curriculum-spoken-english-b1 | en | A2 | 80 | 80 | 57 | 6 of 11 | informational 21, opinion 20, transactional 9 |
 | curriculum-spoken-english-b2 | en | A2 | 33 | 33 | 21 | 3 of 11 | opinion 12, informational 7, discourse 2 |
-| curriculum-spoken-english-c1 | en | A2 | 22 | 22 | 18 | 2 of 11 | opinion 16, informational 1, transactional 1 |
+| curriculum-spoken-english-c1 | en | A2 | 32 | 32 | 26 | 3 of 11 | opinion 20, informational 4, transactional 1 |
 | spoken-en-c2 | en | C2 | 30 | 30 | 25 | 5 of 6 | discourse 15, opinion 9, informational 1 |
 | spoken-fr-a1 | fr | A1 | 30 | 30 | 20 | 7 of 13 | transactional 6, informational 6, social 4 |
 | spoken-fr-a2 | fr | A2 | 30 | 30 | 22 | 8 of 11 | informational 7, transactional 6, discourse 5 |
@@ -155,13 +155,13 @@ captures the whole course. Read these rows as unclassified, not as an opinion-he
 | exam-fr-b2 | Handle hostile questions and challenge | 25 | 25 |
 | exam-fr-c1 | Summarise and paraphrase | 25 | 25 |
 | exam-fr-c2 | Negotiate and reach agreement | 25 | 25 |
-| curriculum-spoken-english-c1 | Discuss abstract and social issues | 16 | 18 |
+| curriculum-spoken-english-c1 | Discuss abstract and social issues | 22 | 26 |
 | relocation-en-b1 | Describe people, places and things | 2 | 2 |
 | relocation-en-a2 | Express likes, dislikes and preferences | 1 | 1 |
 
 ## What the unmatched can-dos say
 
-The most common openings of the 861 can-dos that name no function. A cluster here is a function the
+The most common openings of the 863 can-dos that name no function. A cluster here is a function the
 registry does not name yet; a spread of one-offs is a can-do that states a skill or a grammar point.
 
 | opening | decks |
@@ -177,13 +177,13 @@ registry does not name yet; a spread of one-offs is a can-do that states a skill
 | i can choose | 9 |
 | je peux analyser | 8 |
 | i can plan | 8 |
+| i can practise | 7 |
 | je peux exprimer | 6 |
-| i can practise | 6 |
 | i can analyse | 5 |
 | je peux faire | 5 |
 
 
-**31 of the 861 unmatched can-dos announce a topic rather than perform a function** - `I can talk about my
+**31 of the 863 unmatched can-dos announce a topic rather than perform a function** - `I can talk about my
 family`, `Je peux parler de mes vacances`. That is a real shape in this catalogue and not a registry gap: a
 topic statement says what the lesson is about, not what the learner does with the language, and no function
 list can classify it. `npm run audit:cando` finds the same lessons from the other side when the topic is a
@@ -254,4 +254,4 @@ look thinner than it is.
 - `general-el-a1` (A1): Χρησιμοποιώ τα ανώμαλα ρήματα κίνησης.
 - `general-el-a1` (A1): Κλίνω τα ρήματα σε -άμαι.
 - `general-el-a1` (A1): Διαλέγω δεν ή μην στη σωστή περίπτωση.
-- ... and 801 more; `--course <id> --show 0` lists them for one course.
+- ... and 803 more; `--course <id> --show 0` lists them for one course.

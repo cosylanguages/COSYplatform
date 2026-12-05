@@ -9,7 +9,7 @@ This report follows the content: a course is **complete** only when every roadma
 | Family | Active | Complete | Partial | Announced | Hidden | Lessons available | Lessons planned | Median course speaking share |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | General | 27 | 27 | 0 | 0 | 47 | 2307 | 0 | 50% |
-| Spoken | 13 | 12 | 1 | 0 | 5 | 798 | 10 | 85% |
+| Spoken | 13 | 13 | 0 | 0 | 5 | 808 | 0 | 85% |
 | Relocation | 0 | 0 | 0 | 0 | 4 | 0 | 0 | — |
 | Exam | 8 | 8 | 0 | 0 | 1 | 200 | 0 | 20% |
 | Professional | 8 | 8 | 0 | 0 | 4 | 208 | 0 | — |
@@ -36,7 +36,7 @@ The bands below come from available lesson files, not from the declared plan. A 
 | General | PT | a1 | a1 | a1 | — | — | a2, b1, b2, c1, c2 |
 | General | RU | a1 | c2 | a1–c2 | — | — | — |
 | General | TT | — | — | none | — | — | a1, a2, b1, b2 |
-| Spoken | EN | a1 | c2 | a1–c2 | c1 | — | — |
+| Spoken | EN | a1 | c2 | a1–c2 | — | — | — |
 | Spoken | FR | a1 | c2 | a1–c2 | — | — | — |
 | Spoken | RU | b1 | b1 | b1 | — | — | a1, a2, b2, c1, c2 |
 | Relocation | EN | — | — | none | — | — | a2, b1, b2, c1 |
@@ -100,7 +100,7 @@ Hidden courses: BA a1, a2, b1, b2; BR a1, a2, b1, b2; DE a2, b1, b2, c1, c2; EL 
 | EN | a2 | spoken-en-a2 | complete | 98/98 | curriculums/en/spoken/A2.json | 82–90 (med 82) | 50, 60 |
 | EN | b1 | spoken-en-b1 | complete | 306/306 | curriculums/en/spoken/B1.json | 85–90 (med 85) | 55, 60 |
 | EN | b2 | spoken-en-b2 | complete | 69/69 | curriculums/en/spoken/B2.json | 85–90 (med 86) | 60 |
-| EN | c1 | spoken-en-c1 | partial | 65/75 | curriculums/en/spoken/C1.json | 85–90 (med 88) | 60, 65 |
+| EN | c1 | spoken-en-c1 | complete | 75/75 | curriculums/en/spoken/C1.json | 85–90 (med 88) | 60, 65 |
 | EN | c2 | spoken-en-c2 | complete | 30/30 | curriculums/en/spoken/C2.json | 85–90 (med 85) | 60 |
 | FR | a1 | spoken-fr-a1 | complete | 30/30 | curriculums/fr/spoken/A1.json | 80–90 (med 85) | 60 |
 | FR | a2 | spoken-fr-a2 | complete | 30/30 | curriculums/fr/spoken/A2.json | 85–90 (med 85) | 60 |
@@ -188,7 +188,6 @@ These are not standalone courses. They are add-ons, practice tracks, or the firs
 
 | Course | Language | Level | Available | Planned |
 | --- | --- | --- | ---: | ---: |
-| spoken-en-c1 | EN | c1 | 65 | 10 |
 
 ## What the content suggests
 
