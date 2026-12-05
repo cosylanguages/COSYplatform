@@ -130,16 +130,13 @@ presence in text is not learner production.
 
 ## Course coverage
 `npm run audit:coverage` -> `docs/COURSE_COVERAGE.md`, checked against `data/course-plan.json`
-(EN/FR/RU general A1-C2, IT A1-B1, EL A1-A2). There is no A1 level and no A1 curriculum file
-anywhere: the entry band is A1, and A1 courses carry 142-180 lessons, i.e. two blocks. Twelve
-`general-*-a1` manifest entries are pure placeholders.
+(EN/FR/RU general A1-C2, IT A1-B1, EL A1-B1). There is no A0 level and no A0 curriculum file
+anywhere: the entry band is A1, and A1 courses carry 142-180 lessons, i.e. two blocks.
 
-The A1 level does not exist and the manifest no longer claims it: the twelve `general-*-a1` entries and
-`grammar-en-a1-foundations` were deleted, `general-en-a1-entry` retired to `not_yet_available` (it has 48 decks under
-`lessons/general-english-a1` but no curriculum JSON), and `general-en-c1` hidden until built. The English
-entry band is `general-en-a1` (180 lessons from `curriculums/en/general/A1.json`). Manifest totals after
-the change: **169 entries, 50 visible, 2357/2859 lesson slots, 2167 lesson files** - the previous
-"2470 available lessons" included 65 C1 slots whose files never existed.
+The English entry band is `general-en-a1` (180 lessons from `curriculums/en/general/A1.json`).
+`general-en-a1-entry` remains `not_yet_available` (48 decks under `lessons/general-english-a1` but
+no curriculum JSON). Current manifest: **170 entries, 62 active courses, 3892/4434 lesson slots,
+4048 lesson files**.
 
 Two things this audit corrected in earlier notes: `general-en-c1` is visible with **1 of 65**
 lessons (its roadmap lists 64 entries with an empty `lessonFile`, and an empty path used to join to

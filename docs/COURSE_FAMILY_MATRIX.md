@@ -8,7 +8,7 @@ This report follows the content: a course is **complete** only when every roadma
 
 | Family | Active | Complete | Partial | Announced | Hidden | Lessons available | Lessons planned | Median course speaking share |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| General | 26 | 26 | 0 | 0 | 48 | 2214 | 0 | 50% |
+| General | 27 | 27 | 0 | 0 | 47 | 2279 | 0 | 50% |
 | Spoken | 13 | 13 | 0 | 0 | 5 | 808 | 0 | 85% |
 | Relocation | 0 | 0 | 0 | 0 | 4 | 0 | 0 | — |
 | Exam | 8 | 8 | 0 | 0 | 1 | 200 | 0 | 20% |
@@ -26,7 +26,7 @@ The bands below come from available lesson files, not from the declared plan. A 
 | General | BA | — | — | none | — | — | a1, a2, b1, b2 |
 | General | BR | — | — | none | — | — | a1, a2, b1, b2 |
 | General | DE | a1 | a1 | a1 | — | — | a2, b1, b2, c1, c2 |
-| General | EL | a1 | a2 | a1–a2 | — | — | b1, b2, c1, c2 |
+| General | EL | a1 | b1 | a1–b1 | — | — | b2, c1, c2 |
 | General | EN | a1 | c2 | a1–c2 | — | — | — |
 | General | ES | a1 | a1 | a1 | — | — | a2, b1, b2, c1, c2 |
 | General | FR | a1 | c2 | a1–c2 | — | — | — |
@@ -54,13 +54,14 @@ The bands below come from available lesson files, not from the declared plan. A 
 
 ### General
 
-**Content suggests:** DE a1; EL a1–a2; EN a1–c2; ES a1; FR a1–c2; IT a1–b1; PT a1; RU a1–c2.
+**Content suggests:** DE a1; EL a1–b1; EN a1–c2; ES a1; FR a1–c2; IT a1–b1; PT a1; RU a1–c2.
 
 | Language | Level | Course | State | Lessons | Curriculum | Speaking | Duration |
 | --- | --- | --- | --- | ---: | --- | --- | --- |
 | DE | a1 | general-de-a1 | complete | 65/65 | curriculums/de/general/A1.json | 55–55 (med 55) | 60 |
 | EL | a1 | general-el-a1 | complete | 65/65 | curriculums/el/general/A1.json | 50–50 (med 50) | 60 |
 | EL | a2 | general-el-a2 | complete | 65/65 | curriculums/el/general/A2.json | 50–50 (med 50) | 60 |
+| EL | b1 | general-el-b1 | complete | 65/65 | curriculums/el/general/B1.json | 50–50 (med 50) | 60 |
 | EN | a1 | general-en-a1 | complete | 180/180 | curriculums/en/general/A1.json | 60–60 (med 60) | 45, 50 |
 | EN | a2 | general-en-a2-curriculum | complete | 141/141 | curriculums/en/general/A2.json | 45–70 (med 55) | 50, 60, 90 |
 | EN | b1 | general-en-b1 | complete | 120/120 | curriculums/en/general/B1.json | 45–70 (med 60) | 55, 60, 90 |
@@ -85,7 +86,7 @@ The bands below come from available lesson files, not from the declared plan. A 
 | RU | c1 | general-ru-c1 | complete | 65/65 | curriculums/ru/general/C1.json | 55–55 (med 55) | 60 |
 | RU | c2 | general-ru-c2 | complete | 65/65 | curriculums/ru/general/C2.json | 45–80 (med 50) | 60, 90 |
 
-Hidden courses: BA a1, a2, b1, b2; BR a1, a2, b1, b2; DE a2, b1, b2, c1, c2; EL b1, b2, c1, c2; EN a1, a2; ES a2, b1, b2, c1, c2; HY a1, a2, b1, b2, c1, c2; IT b2, c1, c2; KA a1, a2, b1, b2, c1, c2; PT a2, b1, b2, c1, c2; TT a1, a2, b1, b2.
+Hidden courses: BA a1, a2, b1, b2; BR a1, a2, b1, b2; DE a2, b1, b2, c1, c2; EL b2, c1, c2; EN a1, a2; ES a2, b1, b2, c1, c2; HY a1, a2, b1, b2, c1, c2; IT b2, c1, c2; KA a1, a2, b1, b2, c1, c2; PT a2, b1, b2, c1, c2; TT a1, a2, b1, b2.
 
 ### Spoken
 
@@ -188,7 +189,7 @@ These are not standalone courses. They are add-ons, practice tracks, or the firs
 
 ## What the content suggests
 
-- General: DE a1; EL a1–a2; EN a1–c2; ES a1; FR a1–c2; IT a1–b1; PT a1; RU a1–c2.
+- General: DE a1; EL a1–b1; EN a1–c2; ES a1; FR a1–c2; IT a1–b1; PT a1; RU a1–c2.
 - Spoken: EN a1–c2; FR a1–c2; RU b1.
 - Relocation: no active course.
 - Exam: EN b1–c2; FR b1–c2.

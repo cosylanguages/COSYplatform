@@ -6,16 +6,16 @@ The XML shelf converts to JSON without losing a word (see `XML_MIGRATION_DRY_RUN
 This report asks whether what it holds is enough: for each shelf, the share of lessons that
 carry each part a CosyLanguages deck is built from.
 
-## JSON: 1711 lessons, 9.5 slides on average
+## JSON: 3592 lessons, 9.8 slides on average
 
 | part | lessons that have it | share |
 |---|---|---|
-| a can-do string | 1542 | 90% |
-| an objectives list | 1650 | 96% |
-| a grammar-focus element | 1509 | 88% |
-| a reading or listening stage, or a reading element | 1589 | 93% |
-| a pronunciation stage | 1531 | 89% |
-| a test element or a controlled-practice stage | 1699 | 99% |
+| a can-do string | 3423 | 95% |
+| an objectives list | 3531 | 98% |
+| a grammar-focus element | 3418 | 95% |
+| a reading or listening stage, or a reading element | 3470 | 97% |
+| a pronunciation stage | 3412 | 95% |
+| a test element or a controlled-practice stage | 3580 | 100% |
 
 ## XML (converted): 456 lessons, 8.0 slides on average
 

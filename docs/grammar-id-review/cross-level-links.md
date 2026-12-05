@@ -1,6 +1,6 @@
 # Grammar links that cross a level
 
-5481 grammar links resolve to a manual page. 548 point down a level and are revisits:
+5317 grammar links resolve to a manual page. 493 point down a level and are revisits:
 B2 reviewing the B1 passive with new detail is intended, so the script does not flag them.
 
 37 point **up** a level. That is the list below.

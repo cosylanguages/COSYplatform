@@ -30,6 +30,7 @@ There is no standalone beginner sub-level: the entry band is one A1 course.
 | it/general | B1 | general-it-b1 | B1 | yes | 65/65 | visible, complete |
 | el/general | A1 | general-el-a1 | A1 | yes | 65/65 | visible, complete |
 | el/general | A2 | general-el-a2 | A2 | yes | 65/65 | visible, complete |
+| el/general | B1 | general-el-b1 | B1 | yes | 65/65 | visible, complete |
 | de/general | A1 | general-de-a1 | A1 | yes | 65/65 | visible, complete |
 | en/cinema | B1 | cinema-en-b1 | B1 | yes | 106/106 | visible, complete |
 | en/discussion | A2 | discussion-en-a2 | A2 | yes | 8/8 | visible, complete |
@@ -116,7 +117,7 @@ second series that has to be merged or retired.
 
 ## Nothing behind the entry
 
-**23** manifest entries have no curriculum, no roadmap and no lessons: they are
+**22** manifest entries have no curriculum, no roadmap and no lessons: they are
 placeholders for work not started. Harmless while hidden, but they inflate every count of
 "courses" the platform claims.
 
@@ -179,7 +180,7 @@ not decided either: each should be either added to the plan or hidden.
 
 ## Hidden, outside the plan
 
-83 entries are not yet available and outside the plan. That is the intended
+82 entries are not yet available and outside the plan. That is the intended
 default for work not started, so nothing here needs a decision.
 
 Languages with a hidden general track: ba, br, de, el, en, es, hy, it, ka, pt, tt

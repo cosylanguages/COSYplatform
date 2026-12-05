@@ -4,42 +4,42 @@ How much of the curriculum vocabulary is asked about after the lesson that intro
 A word counted here is one present somewhere in a deck's text; that is a floor, not proof of
 learner production. A word **absent** from every later deck cannot have been recycled at all.
 
-- decks scanned: **1711**
-- curriculum vocabulary items: **21040** across 13 languages
-- items seen in at least one deck: **9423**
-- items seen in exactly one deck: **3246** (34.4%)
+- decks scanned: **3592**
+- curriculum vocabulary items: **21006** across 13 languages
+- items seen in at least one deck: **13859**
+- items seen in exactly one deck: **4270** (30.8%)
 
-**34% of the vocabulary is met once and never asked about again.**
+**31% of the vocabulary is met once and never asked about again.**
 
 ## By language
 
 | language | decks | items seen | one deck only | rate |
 |---|---|---|---|---|
-| en | 588 | 3050 | 749 | 25% |
-| fr | 526 | 2786 | 831 | 30% |
-| it | 195 | 1119 | 482 | 43% |
-| el | 130 | 692 | 258 | 37% |
+| en | 1501 | 4403 | 939 | 21% |
+| fr | 962 | 3465 | 856 | 25% |
+| ru | 483 | 2368 | 1058 | 45% |
+| it | 195 | 1119 | 358 | 32% |
+| el | 195 | 911 | 266 | 29% |
 | pt | 65 | 546 | 273 | 50% |
 | es | 65 | 539 | 253 | 47% |
 | de | 65 | 508 | 267 | 53% |
-| ru | 16 | 183 | 133 | 73% |
 
 ## Distribution
 
 | appearances | items | share |
 |---|---|---|
-| 1 deck only | 3246 | 34.4% |
-| 2 | 1444 | 15.3% |
-| 3-4 | 1294 | 13.7% |
-| 5+ | 3439 | 36.5% |
+| 1 deck only | 4270 | 30.8% |
+| 2 | 2069 | 14.9% |
+| 3-4 | 1851 | 13.4% |
+| 5+ | 5669 | 40.9% |
 
 ## The recycling field
 
-- decks with a structured retrieval set (`recycling.priorBlocks`): **9**, carrying 55 planned returns
-- distinct `recycling.prior` strings: **857**
-- decks whose prior line is a generic phrase rather than named items: **121**
+- decks with a structured retrieval set (`recycling.priorBlocks`): **14**, carrying 80 planned returns
+- distinct `recycling.prior` strings: **1857**
+- decks whose prior line is a generic phrase rather than named items: **116**
 
-That is 7% of decks pointing at a level or a unit instead of at the words and structures to reactivate, so nothing downstream can check it.
+That is 3% of decks pointing at a level or a unit instead of at the words and structures to reactivate, so nothing downstream can check it.
 
 ## What this cannot see
 

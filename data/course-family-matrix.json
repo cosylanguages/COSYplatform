@@ -986,18 +986,18 @@
       "core": true,
       "summary": {
         "courses": 74,
-        "activeCourses": 26,
-        "hiddenCourses": 48,
-        "completeCourses": 26,
+        "activeCourses": 27,
+        "hiddenCourses": 47,
+        "completeCourses": 27,
         "partialCourses": 0,
         "announcedCourses": 0,
         "noRoadmapCourses": 0,
         "emptyCourses": 0,
-        "availableLessons": 2214,
+        "availableLessons": 2279,
         "plannedLessons": 0,
         "hiddenLessons": 141,
         "speaking": {
-          "count": 24,
+          "count": 25,
           "min": 50,
           "median": 50,
           "max": 65
@@ -1091,38 +1091,38 @@
             }
           },
           "el": {
-            "activeCourses": 2,
-            "hiddenCourses": 4,
-            "availableLessons": 130,
+            "activeCourses": 3,
+            "hiddenCourses": 3,
+            "availableLessons": 195,
             "plannedLessons": 0,
             "availableLevels": [
               "a1",
-              "a2"
+              "a2",
+              "b1"
             ],
             "completeLevels": [
               "a1",
-              "a2"
+              "a2",
+              "b1"
             ],
             "partialLevels": [],
             "announcedLevels": [],
             "hiddenLevels": [
-              "b1",
               "b2",
               "c1",
               "c2"
             ],
             "hiddenOnlyLevels": [
-              "b1",
               "b2",
               "c1",
               "c2"
             ],
             "duplicateLevels": [],
             "entryBand": "a1",
-            "exitBand": "a2",
+            "exitBand": "b1",
             "completeBand": {
               "from": "a1",
-              "to": "a2"
+              "to": "b1"
             }
           },
           "en": {
@@ -1936,20 +1936,38 @@
         },
         {
           "courseId": "general-el-b1",
-          "title": "General EL B1",
+          "title": "General Greek B1",
           "language": "el",
           "level": "b1",
           "track": "General",
           "family": "general",
-          "status": "hidden",
-          "state": "hidden",
+          "status": "active",
+          "state": "complete",
           "lessons": {
-            "available": 0,
+            "available": 65,
             "planned": 0,
-            "total": 0
+            "total": 65
           },
-          "roadmap": null,
-          "curriculum": null
+          "roadmap": "roadmaps/general-el-b1.json",
+          "curriculum": {
+            "file": "curriculums/el/general/B1.json",
+            "lessons": 65,
+            "speaking": {
+              "count": 65,
+              "min": 50,
+              "median": 50,
+              "max": 50
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "listening",
+              "reading",
+              "speaking",
+              "writing"
+            ]
+          }
         },
         {
           "courseId": "general-el-b2",

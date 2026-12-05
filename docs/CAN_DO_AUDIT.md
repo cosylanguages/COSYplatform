@@ -10,14 +10,15 @@ the grammar in a thread inside a themed unit.
 themed unit should look like. The classifier is a triage aid, not a verdict: every flagged
 deck is sampled below so the call can be checked by eye.
 
-Decks read: 3157.
-form-first: 128 | task-with-grammar: 69 | task: 2896 | empty: 64
+Decks read: 3487.
+form-first: 150 | task-with-grammar: 69 | task: 3204 | empty: 64
 
 | course | decks | task | task+grammar | form-first | form share |
 |---|---|---|---|---|---|
 | general-english-b1 | 120 | 91 | 3 | 26 | 22% |
 | general-greek-a1 | 65 | 39 | 0 | 26 | 40% |
 | general-english-a2-curriculum | 141 | 111 | 5 | 25 | 18% |
+| general-greek-b1 | 65 | 48 | 0 | 17 | 26% |
 | general-greek-a2 | 65 | 47 | 2 | 16 | 25% |
 | general-english-c1 | 94 | 83 | 2 | 9 | 10% |
 | general-english-c2 | 65 | 60 | 1 | 4 | 6% |
@@ -26,14 +27,18 @@ form-first: 128 | task-with-grammar: 69 | task: 2896 | empty: 64
 | exam-english-b2 | 25 | 22 | 1 | 2 | 8% |
 | general-english-b2 | 160 | 151 | 7 | 2 | 1% |
 | general-russian-a1 | 142 | 140 | 0 | 2 | 1% |
+| spoken-en-b1 | 80 | 78 | 0 | 2 | 2% |
 | exam-english-c2 | 25 | 24 | 0 | 1 | 4% |
-| general-english-a1 | 181 | 180 | 0 | 1 | 1% |
+| general-english-a1 | 213 | 212 | 0 | 1 | 0% |
 | general-russian-b1 | 65 | 64 | 0 | 1 | 2% |
 | general-russian-c1 | 65 | 64 | 0 | 1 | 2% |
 | professional-english-b2 | 32 | 31 | 0 | 1 | 3% |
 | professional-english-c2 | 24 | 23 | 0 | 1 | 4% |
 | professional-french-b2 | 24 | 23 | 0 | 1 | 4% |
 | professional-french-c2 | 24 | 23 | 0 | 1 | 4% |
+| spoken-en-a1 | 22 | 21 | 0 | 1 | 5% |
+| spoken-en-a2 | 98 | 97 | 0 | 1 | 1% |
+| spoken-en-b2 | 33 | 32 | 0 | 1 | 3% |
 | spoken-french-a1 | 30 | 29 | 0 | 1 | 3% |
 | spoken-french-b1 | 30 | 29 | 0 | 1 | 3% |
 | spoken-french-c1 | 30 | 29 | 0 | 1 | 3% |
@@ -45,7 +50,6 @@ form-first: 128 | task-with-grammar: 69 | task: 2896 | empty: 64
 | exam-french-c1 | 25 | 25 | 0 | 0 | 0% |
 | exam-french-c2 | 25 | 25 | 0 | 0 | 0% |
 | general-english-a1-inspired | 8 | 7 | 1 | 0 | 0% |
-| general-english-a1 | 32 | 32 | 0 | 0 | 0% |
 | general-english-a2 | 93 | 89 | 4 | 0 | 0% |
 | general-french-a1 | 142 | 140 | 2 | 0 | 0% |
 | general-french-a2 | 65 | 57 | 8 | 0 | 0% |
@@ -71,6 +75,7 @@ form-first: 128 | task-with-grammar: 69 | task: 2896 | empty: 64
 | relocation-english-b2 | 2 | 2 | 0 | 0 | 0% |
 | relocation-english-c1 | 1 | 1 | 0 | 0 | 0% |
 | science-en | 61 | 0 | 0 | 0 | 0% |
+| spoken-en-c1 | 32 | 32 | 0 | 0 | 0% |
 | spoken-english-c2 | 30 | 30 | 0 | 0 | 0% |
 | spoken-french-a2 | 30 | 30 | 0 | 0 | 0% |
 | spoken-french-b2 | 30 | 30 | 0 | 0 | 0% |
@@ -113,6 +118,16 @@ form-first: 128 | task-with-grammar: 69 | task: 2896 | empty: 64
 - `en-a2c-except-besides.json` - I can use except and besides correctly.
 - `en-a2c-go-come.json` - I can choose between go and come.
 - `en-a2c-homophones-in-english.json` - I can recognise and spell common homophones.
+
+### general-greek-b1 (17 flagged)
+- `el-b1-anaforikes-me-o-ti-kai-opoios.json` - Χρησιμοποιώ ελεύθερες αναφορικές.
+- `el-b1-anaforikes-me-poy-kai-o-opoios.json` - Συνδέω προτάσεις με αναφορικές.
+- `el-b1-anaforikes-se-keimena.json` - Καταλαβαίνω αναφορικές σε κείμενα.
+- `el-b1-epanalipsi-chronon-kai-egkliseon.json` - Χρησιμοποιώ σωστά χρόνους και εγκλίσεις.
+- `el-b1-metoches-se-episimo-logo.json` - Χρησιμοποιώ μετοχές σε επίσημο κείμενο.
+- `el-b1-metochi-aoristoy.json` - Χρησιμοποιώ μετοχή αορίστου.
+- `el-b1-metochi-enestota.json` - Χρησιμοποιώ μετοχή ενεστώτα.
+- `el-b1-pathitiki-aoristoy.json` - Χρησιμοποιώ παθητικό αόριστο.
 
 ### general-greek-a2 (16 flagged)
 - `el-a2-anomaloi-typoi-sygkrisis.json` - Χρησιμοποιώ τους ανώμαλους τύπους σύγκρισης.
@@ -161,6 +176,10 @@ form-first: 128 | task-with-grammar: 69 | task: 2896 | empty: 64
 - `ru-a1-4-2-kalendar-dni-mesyatsy-i-daty.json` - Может называть дни недели, месяцы, времена года и даты
 - `ru-a1-7-3-opisanie-odezhdy-tsvet-razmer-i-stil.json` - Может описывать одежду, используя прилагательные цвета, размера и стиля.
 
+### spoken-en-b1 (2 flagged)
+- `shopping-smart-needs-wants.json` - I can distinguish needs and wants.
+- `using-transportation-apps.json` - I can use a transport app and explain the steps.
+
 ### exam-english-c2 (1 flagged)
 - `en-exam-c2-c2-writing-critical-article-and-stylistic-polish.json` - Can produce publication-ready articles for high-brow publications with stylistic flair.
 
@@ -184,6 +203,15 @@ form-first: 128 | task-with-grammar: 69 | task: 2896 | empty: 64
 
 ### professional-french-c2 (1 flagged)
 - `fr-professional-c2-rediger-des-ouvrages-de-reference-et-essais-d-economie.json` - Peut publier des livres de pensée stratégique et des articles de référence internationale.
+
+### spoken-en-a1 (1 flagged)
+- `lifehacks-language-barrier.json` - I can use repair strategies when I don't understand.
+
+### spoken-en-a2 (1 flagged)
+- `en-spoken-a2-first-conditional-negotiations.json` - I can make conditional plans and negotiate simple outcomes.
+
+### spoken-en-b2 (1 flagged)
+- `lets-go-to-movies.json` - I can choose a film and review it.
 
 ### spoken-french-a1 (1 flagged)
 - `fr-spoken-a1-politesse-au-quotidien-formules-sociales.json` - Peut employer les formules de politesse courantes naturellement dans la vie quotidienne.

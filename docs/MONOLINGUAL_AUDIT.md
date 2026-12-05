@@ -24,6 +24,7 @@ another script is a defect, not a style choice. A vocabulary list counts as fore
 | de/general/C1.json | 65 | 0 | 0 |
 | el/general/A1.json | 65 | 0 | 0 |
 | el/general/A2.json | 65 | 0 | 0 |
+| el/general/B1.json | 65 | 0 | 0 |
 | en/discussion/A2.json | 8 | 0 | 0 |
 | en/discussion/B1.json | 28 | 0 | 0 |
 | en/discussion/B2.json | 15 | 0 | 0 |
@@ -52,11 +53,11 @@ another script is a defect, not a style choice. A vocabulary list counts as fore
 | en/relocation/B1.json | 2 | 0 | 0 |
 | en/relocation/B2.json | 2 | 0 | 0 |
 | en/relocation/C1.json | 1 | 0 | 0 |
-| en/spoken/A1.json | 52 | 0 | 0 |
+| en/spoken/A1.json | 49 | 0 | 0 |
 | en/spoken/A2.json | 98 | 0 | 0 |
-| en/spoken/B1.json | 109 | 0 | 0 |
-| en/spoken/B2.json | 63 | 0 | 0 |
-| en/spoken/C1.json | 60 | 0 | 0 |
+| en/spoken/B1.json | 306 | 0 | 0 |
+| en/spoken/B2.json | 69 | 0 | 0 |
+| en/spoken/C1.json | 75 | 0 | 0 |
 | en/spoken/C2.json | 30 | 0 | 0 |
 | en/travelling/A1.json | 20 | 0 | 0 |
 | en/travelling/A2.json | 20 | 0 | 0 |
@@ -156,8 +157,8 @@ above cannot see.
 | language | decks | decks with a Latin leak | decks with a mixed-script element |
 |---|---|---|---|
 | de | 65 | 0 | 0 |
-| el | 130 | 0 | 0 |
-| en | 1206 | 0 | 0 |
+| el | 195 | 0 | 0 |
+| en | 1471 | 0 | 0 |
 | es | 65 | 0 | 0 |
 | fr | 903 | 0 | 0 |
 | it | 195 | 0 | 0 |
