@@ -1,9 +1,9 @@
 """Normalise the Russian A1 unit titles.
 
-The curriculum mixed three spellings of the same thing: `Раздел 0: Первые шаги (A1)`, `MODULE 1. ПЕРВЫЙ
-КОНТАКТ И ЛИЧНЫЙ ПРОФИЛЬ` (Latin, shouted) and `МОДУЛЬ 2. СЕМЬЯ И СОЦИАЛЬНЫЕ СВЯЗИ` (Cyrillic, shouted).
-The entry band is A1 — there is no A1 level — so the level marker goes, and every title reads
-`Модуль N. Sentence case`, the shape the French shelf uses.
+The curriculum mixed three spellings of the same thing: the old zero-numbered intro title, `MODULE 1.
+ПЕРВЫЙ КОНТАКТ И ЛИЧНЫЙ ПРОФИЛЬ` (Latin, shouted) and `МОДУЛЬ 2. СЕМЬЯ И СОЦИАЛЬНЫЕ СВЯЗИ` (Cyrillic, shouted).
+The entry band is A1, so the level marker goes. The introductory unit stays unnumbered;
+every later title reads `Модуль N. Sentence case`, the shape the French shelf uses.
 """
 import json
 from pathlib import Path
@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CURRICULUM = ROOT / "curriculums/ru/general/A1.json"
 
 TITLES = {
-    0: "Модуль 0. Первые шаги",
+    0: "Первые шаги",
     1: "Модуль 1. Первый контакт и личный профиль",
     2: "Модуль 2. Семья и социальные связи",
     3: "Модуль 3. Дом и повседневная жизнь",

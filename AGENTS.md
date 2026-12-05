@@ -153,8 +153,8 @@ with no roadmap, so all six entries are hidden. English also carries the entry b
 `roadmaps/general-ru-a1.json`; see `docs/RUSSIAN_A1_BUILD.md`. **Published** after two content passes:
 `scripts/content/fill_ru_a1_vocabulary.py` replaced 102 English vocabulary lists (module 6 listed
 `supermarket, bakery, pharmacy`; the curriculum now holds 868 Russian words) and
-`scripts/content/normalize_ru_a1_titles.py` turned `Раздел 0: Первые шаги (A1)`, `MODULE 1. ...` and
-`МОДУЛЬ 2. ...` into `Модуль N. Sentence case`. Both scripts are idempotent. The 142 decks carry no empty
+`scripts/content/normalize_ru_a1_titles.py` turned the old zero-numbered intro title, `MODULE 1. ...` and
+`МОДУЛЬ 2. ...` into an unnumbered intro plus `Модуль N. Sentence case`. Both scripts are idempotent. The 142 decks carry no empty
 element; six still print an English quiz prompt, `Переведите «I like this book»:`, which lives in
 COSYmanuals and should become a Russian sentence.
 

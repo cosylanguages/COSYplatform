@@ -46,7 +46,7 @@ Read these as questions, not verdicts: a revision unit recycles, and a B1 argume
 | general-ru-a1 | Модуль 12. Город и места | t11 | t10 | 79% | 29 |
 | general-it-b1 | Unità 11: Cultura e patrimonio | t16 | t17 | 77% | 22 |
 | general-fr-a2 | Médias, technologies et communication | t15 | t22 | 75% | 8 |
-| general-ru-a1 | Модуль 0. Первые шаги | t01 | t22 | 75% | 12 |
+| general-ru-a1 | Первые шаги | t01 | t22 | 75% | 12 |
 | general-ru-c2 | Модуль 3. Философская герменевтика и эпистемологический анализ | t20 | t21 | 75% | 12 |
 | general-ru-a1 | Модуль 10. Языки и общение | t22 | t12 | 70% | 20 |
 | general-fr-a1 | MODULE 12. VILLE & LIEUX | t11 | t10 | 69% | 32 |

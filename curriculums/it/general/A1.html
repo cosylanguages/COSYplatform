@@ -187,14 +187,14 @@ function updateProgress(){
     const ucodes=u.lessons.map(l=>l.code);
     const udone=ucodes.filter(c=>done.has(c)).length;
     const pct=Math.round(udone/ucodes.length*100);
-    return `<div class="psu"><div class="psu-bar"><div class="psu-fill" style="width:${pct}%;background:${u.color}"></div></div><div class="psu-label">U${u.num} ${udone}/${ucodes.length}</div></div>`;
+    return `<div class="psu"><div class="psu-bar"><div class="psu-fill" style="width:${pct}%;background:${u.color}"></div></div><div class="psu-label">${u.num === 0 ? '★' : 'U' + u.num} ${udone}/${ucodes.length}</div></div>`;
   }).join('');
 }
 function buildSidebar(){
   const sb=document.getElementById('sb-content');
   sb.innerHTML=UNITS.map(u=>`
     <div class="sb-unit">
-      <div class="sb-unit-header" onclick="jumpUnit('${u.id}')"><span class="sb-unit-dot" style="background:${u.color}"></span>Unità ${u.num}: ${u.label}</div>
+      <div class="sb-unit-header" onclick="jumpUnit('${u.id}')"><span class="sb-unit-dot" style="background:${u.color}"></span>${u.num === 0 ? u.label : 'Unità ' + u.num + ': ' + u.label}</div>
       ${u.lessons.map(l=>{
         const isDone=done.has(l.code);
         return `<a class="sb-lesson" id="sb-${l.code}" onclick="jumpLesson('${l.code}')">
@@ -257,7 +257,7 @@ function buildContent(){
       </div>`;
     }).join('');
     return `<div class="unit-block ${u.id}" id="${u.id}">
-      <div class="unit-header"><div class="uh-num" style="color:${u.color}">0${u.num}</div><div class="uh-body"><h2>Unità ${u.num}: ${u.label}</h2><div class="uh-arc">${u.arc}</div></div></div>
+      <div class="unit-header"><div class="uh-num" style="color:${u.color}">${u.num === 0 ? '' : '0' + u.num}</div><div class="uh-body"><h2>${u.num === 0 ? u.label : 'Unità ' + u.num + ': ' + u.label}</h2><div class="uh-arc">${u.arc}</div></div></div>
       ${lessonsHtml}</div>`;
   }).join('');
   area.innerHTML = unitsHtml;

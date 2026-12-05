@@ -290,8 +290,8 @@ share one file (the A2 coursebook and the A2 curriculum edition both read
 ### thematic units, tags missing
 
 - `general-de-a1` (0/13 tagged) — units are situations (Mein Alltag, Familie und Freunde); only the tags were never written. First untagged units: Erste Schritte (A1); Mein Alltag
-- `general-es-a1` (0/13 tagged) — units are situations; only the tags were never written. First untagged units: Unidad 0: Primeros Pasos (A1); Unidad 1: Mi Vida Diaria
-- `general-pt-a1` (0/13 tagged) — units are situations; only the tags were never written. First untagged units: Unidade 0: Primeiros Passos (A1); Unidade 1: A Minha Vida
+- `general-es-a1` (0/13 tagged) — units are situations; only the tags were never written. First untagged units: Primeros Pasos (A1); Unidad 1: Mi Vida Diaria
+- `general-pt-a1` (0/13 tagged) — units are situations; only the tags were never written. First untagged units: Primeiros Passos (A1); Unidade 1: A Minha Vida
 
 
 - Where a unit is grammar-organised, inventing a theme would break the filter it feeds: a learner who
