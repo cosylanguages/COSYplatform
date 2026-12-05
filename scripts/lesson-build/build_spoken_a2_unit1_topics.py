@@ -399,6 +399,392 @@ LESSONS = [
         "homework_text": "Record a two-minute gift-shop dialogue. Ask three questions and buy one item under twenty pounds.",
         "closing": "Close: say what you bought and why."
     },
+    {
+        "id": "presents",
+        "title": "Presents",
+        "duration": 50,
+        "canDo": "I can talk about presents I have given and received.",
+        "objectives": [
+            "use the present perfect for life experience",
+            "contrast have given and gave",
+            "use the chunks: Have you ever...?, I've just..., I've never..., It was a surprise"
+        ],
+        "materials": "Present picture cards, a short model gift story, a shared notes sheet and a voice recorder.",
+        "assessment": "The learner talks about two presents they have given or received and answers three questions. Evidence: recorded talk and teacher observation of present perfect.",
+        "homework": "Record a two-minute talk about the best present you have received. Use five present perfect sentences.",
+        "prior": "Recycles gift-shop language from Lesson 10.",
+        "next": "Lesson 12 moves to pet supplies and have got.",
+        "vocab": ["present", "birthday", "anniversary", "surprise", "give", "receive", "wrap", "thoughtful", "expensive", "favourite"],
+        "grammar": [
+            ("present-perfect-form-use", "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a2/topics/present-perfect-form-use.html"),
+        ],
+        "phonetics": "Stress the experience word: Have you EVER received a surprise? I've JUST bought it. I've NEVER had one. It was so THOUGHT-ful.",
+        "warmup": "What is the best present you have ever received? Who gave it to you?",
+        "warmup_placeholder": "The best present I've ever received is ... .",
+        "retrieval": [
+            "What present did you buy last year?",
+            "Who do you usually buy presents for?",
+            "Do you prefer giving or receiving presents? Why?",
+            "What was the last surprise you had?",
+            "What is a good present for a friend?"
+        ],
+        "chunks": [
+            "Have you ever received ...?",
+            "I've just bought ...",
+            "I've never had ...",
+            "It was a surprise.",
+            "It was really thoughtful.",
+            "I gave ... a ... for ...",
+            "It's my favourite ..."
+        ],
+        "chunk_questions": [
+            "Have you ever received a surprise present?",
+            "What's the best present you've ever had?",
+            "Have you ever given a present you loved?",
+            "What did you buy for the last birthday?",
+            "Why was it thoughtful?"
+        ],
+        "chunk_test": ("Which sentence describes life experience?", ["I bought it yesterday.", "I've never received a surprise.", "I'm buying it now."]),
+        "chunk_input": "One present story: ...",
+        "pron_lines": ["Have you EVER received a surprise?", "I've JUST bought it.", "I've NEVER had one.", "It was so THOUGHT-ful."],
+        "pron_test": ("Which word is strongest in 'It was so thoughtful'?", ["It", "was", "thoughtful"]),
+        "pron_input": "Record yourself saying the four lines.",
+        "grammar_focus": [
+            ("en-a2-present-perfect-form-use", "Experience: I've received some strange presents.\nRecent news: I've just bought a gift.\nNever: I've never had a surprise party.\nPast time: I gave her a book last year. (not I have given her a book last year)"),
+        ],
+        "grammar_test": ("Choose the correct sentence.", ["I have received it yesterday.", "I received it yesterday.", "I have receive it yesterday."]),
+        "grammar_input": "Write one present experience: I've ... .",
+        "dialogue": "A: Have you ever received a surprise present?\nB: Yes, once. My friends gave me a trip for my birthday.\nA: That sounds amazing! Was it expensive?\nB: Not really, but it was really thoughtful.\nA: What's the best present you've ever given?\nB: I've just bought my sister a photo book. She loves it.",
+        "comp_tests": [
+            ("What surprise did B receive?", ["A trip", "A photo book", "A party"]),
+            ("Why was it thoughtful?", ["It was expensive.", "It was personal.", "It was late."]),
+        ],
+        "comp_input": "What has B just bought? ...",
+        "task_bullets": [
+            "Talk about two presents: one you have received and one you have given.",
+            "Use five present perfect sentences.",
+            "Use at least four chunks from the lesson.",
+            "Your partner asks three follow-up questions."
+        ],
+        "task_input": "The best present I've ever ... was ... .",
+        "errors": ["I have received it yesterday.", "I ever received a surprise.", "I have gave her a book.", "I didn't never receive one."],
+        "error_input": "Correct one sentence and explain why.",
+        "upgrade": "Add one reason why the present was thoughtful.",
+        "adapt": ["Easier: talk about one present for one minute.", "Harder: compare two presents and recommend one.", "Group: present circle — each person describes one gift."],
+        "adapt_input": "One extra detail I will add: ...",
+        "review": "Review: which present story was clearest? Which present perfect sentence was new?",
+        "homework_text": "Record a two-minute talk about the best present you have received. Use five present perfect sentences.",
+        "closing": "Close: say one present you will never forget."
+    },
+    {
+        "id": "en-spoken-a2-pet-shop-vocabulary",
+        "title": "Pet Shop Vocabulary",
+        "duration": 50,
+        "canDo": "I can ask for pet supplies in a shop.",
+        "objectives": [
+            "use have got to describe a pet",
+            "use need + noun and need + infinitive",
+            "use the chunks: I've got a..., I need..., Do you have...?, Can I have...?"
+        ],
+        "materials": "Pet picture cards, supply price cards, a shared notes sheet and a voice recorder.",
+        "assessment": "The learner buys supplies for a pet and asks three questions. Evidence: recorded shop role-play and teacher observation of have got and need.",
+        "homework": "Record a two-minute pet-shop dialogue. Use have got, need and five supply words.",
+        "prior": "Recycles shopping and quantities from Lessons 9–10.",
+        "next": "Lesson 13 moves to office stationery and requests.",
+        "vocab": ["pet", "food", "bowl", "lead", "cage", "toy", "vet", "breed", "feed", "adopt"],
+        "grammar": [
+            ("have-got", "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a1/topics/have-got.html"),
+            ("verb-patterns-infinitive-ing", "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a1/topics/verb-patterns-infinitive-ing.html"),
+        ],
+        "phonetics": "Stress the pet and the need: I've GOT a cat. I NEED some food. Do you HAVE a lead? How MUCH is it?",
+        "warmup": "Do you have a pet? What do you need to look after it?",
+        "warmup_placeholder": "I've got ... . I need ... for ... .",
+        "retrieval": [
+            "What pets do people keep in your country?",
+            "What does a cat need every day?",
+            "Where do you buy pet food?",
+            "Have you ever visited a vet?",
+            "What is a good name for a dog?"
+        ],
+        "chunks": [
+            "I've got a ...",
+            "I need ...",
+            "Do you have ...?",
+            "How much is ...?",
+            "Can I have ...?",
+            "I'm looking for ..."
+        ],
+        "chunk_questions": [
+            "What pet have you got?",
+            "What do you need for it?",
+            "Do you have a bowl?",
+            "How much is this lead?",
+            "Can I have a bag of food?"
+        ],
+        "chunk_test": ("Which sentence describes possession?", ["I need some food.", "I've got a cat.", "How much is it?"]),
+        "chunk_input": "One pet supply: ...",
+        "pron_lines": ["I've GOT a cat.", "I NEED some food.", "Do you HAVE a lead?", "How MUCH is it?"],
+        "pron_test": ("Which word is strongest in 'I've got a cat'?", ["I've", "got", "cat"]),
+        "pron_input": "Record yourself saying the four lines.",
+        "grammar_focus": [
+            ("en-a1-have-got", "I've got a dog. She's got two cats.\nHave you got a pet? Yes, I have. / No, I haven't."),
+            ("en-a1-verb-patterns-infinitive-ing", "I need some food. (need + noun)\nI need to feed the cat. (need + infinitive)\nThe cat needs a new toy."),
+        ],
+        "grammar_test": ("Choose the correct sentence.", ["I've got a dog.", "I have got a dog food.", "I got have a dog."]),
+        "grammar_input": "Describe your pet: I've got ... and I need ... .",
+        "dialogue": "A: I'm looking for food for a small dog.\nB: Do you have a breed in mind?\nA: She's a terrier. I've got a lead, but I need a new bowl.\nB: How about this one? It's eight pounds.\nA: Can I have two bags of food and this bowl?\nB: Of course. That's twenty-two pounds.",
+        "comp_tests": [
+            ("What pet does A have?", ["A cat", "A small dog", "A rabbit"]),
+            ("What does A need?", ["A lead", "A bowl", "A cage"]),
+        ],
+        "comp_input": "How much does A pay? ...",
+        "task_bullets": [
+            "Buy supplies for a pet in a pet shop.",
+            "Use have got, need and five supply words.",
+            "Ask three questions: Do you have...? How much...? Can I have...?",
+            "The shop assistant recommends one alternative."
+        ],
+        "task_input": "I've got a ... and I need ... .",
+        "errors": ["I have got a dog food.", "I need buy food.", "Do you have got a bowl?", "How much cost?"],
+        "error_input": "Correct one sentence and explain why.",
+        "upgrade": "Add one reason why the pet needs the item.",
+        "adapt": ["Easier: buy two items for one pet.", "Harder: compare two products and choose the better value.", "Group: buy supplies for three different pets."],
+        "adapt_input": "One extra item I will add: ...",
+        "review": "Review: which supply was most useful? Which have got sentence was correct?",
+        "homework_text": "Record a two-minute pet-shop dialogue. Use have got, need and five supply words.",
+        "closing": "Close: say what your pet needs most."
+    },
+    {
+        "id": "en-spoken-a2-office-stationery-words",
+        "title": "Office Stationery Words",
+        "duration": 50,
+        "canDo": "I can order office stationery.",
+        "objectives": [
+            "make polite requests with can and could",
+            "use some, any, much and many",
+            "use the chunks: Can I have...?, We need some..., Do we have any...?, We're out of..."
+        ],
+        "materials": "Stationery picture cards, an order form, a shared notes sheet and a voice recorder.",
+        "assessment": "The learner orders stationery for a team and checks quantities. Evidence: recorded order and teacher observation of requests and quantifiers.",
+        "homework": "Record a two-minute stationery order. Use five items, three requests and two quantity questions.",
+        "prior": "Recycles shopping and quantities from Lessons 9–12.",
+        "next": "Lesson 14 moves to daily routines and the present simple.",
+        "vocab": ["pen", "pencil", "paper", "folder", "stapler", "envelope", "notebook", "printer", "order", "supply"],
+        "grammar": [
+            ("could", "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a2/topics/could.html"),
+            ("much-many-little-few", "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a2/topics/much-many-little-few.html"),
+        ],
+        "phonetics": "Stress the request and quantity: Can I HAVE some paper? We need a FOLD-er. Do we have ANY pens? Could you OR-der more?",
+        "warmup": "What stationery is on your desk right now? What do you use most?",
+        "warmup_placeholder": "On my desk I have ... . I use ... most.",
+        "retrieval": [
+            "What do you write with?",
+            "How much paper do you use in a week?",
+            "Do you prefer a notebook or a computer? Why?",
+            "Where do you keep your files?",
+            "What office item do you always lose?"
+        ],
+        "chunks": [
+            "Can I have ...?",
+            "We need some ...",
+            "Do we have any ...?",
+            "How many ... do we need?",
+            "Could you order ...?",
+            "We're out of ..."
+        ],
+        "chunk_questions": [
+            "Can I have some paper?",
+            "Do we have any folders?",
+            "How many pens do we need?",
+            "Could you order more envelopes?",
+            "What are we out of?"
+        ],
+        "chunk_test": ("Which question asks about a countable item?", ["How much paper?", "How many pens?", "How much stationery?"]),
+        "chunk_input": "One item we need: ...",
+        "pron_lines": ["Can I HAVE some paper?", "We need a FOLD-er.", "Do we have ANY pens?", "Could you OR-der more?"],
+        "pron_test": ("Which word is strongest in 'We need a folder'?", ["We", "need", "folder"]),
+        "pron_input": "Record yourself saying the four lines.",
+        "grammar_focus": [
+            ("en-a2-could", "Can I have some paper?\nCould you order more envelopes?\nCould we have a new printer?"),
+            ("en-a2-much-many-little-few", "How much paper do we need?\nHow many pens do we need?\nWe have little paper and few folders."),
+        ],
+        "grammar_test": ("Choose the correct sentence.", ["How many paper do we need?", "How much paper do we need?", "How much pens do we need?"]),
+        "grammar_input": "Write one order: We need ... and ... .",
+        "dialogue": "A: We're out of paper and folders.\nB: How much paper do we need?\nA: Two boxes. And could you order ten folders?\nB: Do we have any envelopes?\nA: Only a few. Can I have one more box?\nB: Of course. I'll send the order this afternoon.",
+        "comp_tests": [
+            ("What are they out of?", ["Paper and folders", "Pens and printers", "Envelopes and staplers"]),
+            ("How many folders do they need?", ["Two", "Ten", "Twenty"]),
+        ],
+        "comp_input": "When will B send the order? ...",
+        "task_bullets": [
+            "Order stationery for a team of five.",
+            "Use five items and three requests with can or could.",
+            "Ask two how much and two how many questions.",
+            "Check the order form together at the end."
+        ],
+        "task_input": "Our order: ...",
+        "errors": ["How many paper?", "We need any pens.", "Could you to order more?", "We're out of the paper."],
+        "error_input": "Correct one sentence and explain why.",
+        "upgrade": "Add one reason for the order and one deadline.",
+        "adapt": ["Easier: order three items.", "Harder: add a budget and a delivery problem.", "Group: compare two orders and choose the cheaper one."],
+        "adapt_input": "One extra item I will add: ...",
+        "review": "Review: which request was most polite? Which quantity question was correct?",
+        "homework_text": "Record a two-minute stationery order. Use five items, three requests and two quantity questions.",
+        "closing": "Close: say one item you need and how many."
+    },
+    {
+        "id": "en-spoken-a2-shower-talk",
+        "title": "Shower Talk",
+        "duration": 50,
+        "canDo": "I can talk about my daily routine.",
+        "objectives": [
+            "use the present simple for routines",
+            "use frequency adverbs: always, usually, sometimes, never",
+            "use the chunks: I usually..., After that..., Before I..., How often...?"
+        ],
+        "materials": "Routine picture cards, a daily schedule, a shared notes sheet and a voice recorder.",
+        "assessment": "The learner describes a morning routine and compares it with a partner. Evidence: recorded routine and teacher observation of present simple and frequency adverbs.",
+        "homework": "Record a two-minute description of your morning routine. Use six present simple verbs and four frequency adverbs.",
+        "prior": "Recycles daily vocabulary and time phrases.",
+        "next": "Lesson 15 moves to beds, sleep and too/enough.",
+        "vocab": ["shower", "shampoo", "soap", "towel", "brush", "morning", "evening", "routine", "hot", "cold"],
+        "grammar": [
+            ("present-simple", "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a1/topics/present-simple.html"),
+        ],
+        "phonetics": "Stress the routine word: I USUally shower at seven. I ALways brush my teeth. I NEVER skip breakfast. How OFten do you...?",
+        "warmup": "What is the first thing you do in the morning? What is the last thing you do at night?",
+        "warmup_placeholder": "In the morning, I usually ... . At night, I ... .",
+        "retrieval": [
+            "What time do you get up?",
+            "Do you shower in the morning or at night?",
+            "What do you have for breakfast?",
+            "How often do you exercise?",
+            "What do you do before bed?"
+        ],
+        "chunks": [
+            "I usually ...",
+            "I always ...",
+            "I sometimes ...",
+            "I never ...",
+            "After that, ...",
+            "Before I ... , I ...",
+            "How often ...?"
+        ],
+        "chunk_questions": [
+            "What time do you usually get up?",
+            "Do you always have breakfast?",
+            "How often do you shower?",
+            "What do you do after that?",
+            "What do you never do in the morning?"
+        ],
+        "chunk_test": ("Which sentence describes a routine?", ["I'm showering now.", "I usually shower at seven.", "I showered yesterday."]),
+        "chunk_input": "One routine sentence: ...",
+        "pron_lines": ["I USUally shower at seven.", "I ALways brush my teeth.", "I NEVER skip breakfast.", "How OFten do you exercise?"],
+        "pron_test": ("Which word is strongest in 'I never skip breakfast'?", ["I", "never", "breakfast"]),
+        "pron_input": "Record yourself saying the four lines.",
+        "grammar_focus": [
+            ("en-a1-present-simple", "I get up at seven. She gets up at eight.\nI don't drink coffee. Do you drink tea?\nFrequency: always, usually, sometimes, never."),
+        ],
+        "grammar_test": ("Choose the correct sentence.", ["She get up at seven.", "She gets up at seven.", "She is get up at seven."]),
+        "grammar_input": "Write your routine: I usually ... , then I ... .",
+        "dialogue": "A: What time do you usually get up?\nB: At seven. I always shower first, then I have breakfast.\nA: How often do you exercise?\nB: Three times a week, usually before work.\nA: I never exercise in the morning. I'm too tired.\nB: What do you do before bed?\nA: I read for twenty minutes.",
+        "comp_tests": [
+            ("What does B do first?", ["Have breakfast", "Shower", "Exercise"]),
+            ("How often does B exercise?", ["Every day", "Three times a week", "Never"]),
+        ],
+        "comp_input": "What does A do before bed? ...",
+        "task_bullets": [
+            "Describe your morning routine for two minutes.",
+            "Use six present simple verbs and four frequency adverbs.",
+            "Use at least four chunks from the lesson.",
+            "Compare routines with your partner and find three differences."
+        ],
+        "task_input": "My morning: I usually ... . After that, ... .",
+        "errors": ["I am usually shower at seven.", "I go always to work by bus.", "How often you exercise?", "She get up early."],
+        "error_input": "Correct one sentence and explain why.",
+        "upgrade": "Add one healthy habit and one bad habit.",
+        "adapt": ["Easier: describe three steps only.", "Harder: compare a weekday and a weekend routine.", "Group: find the most unusual routine in the group."],
+        "adapt_input": "One extra detail I will add: ...",
+        "review": "Review: which routine was most similar to yours? Which frequency adverb did you use most?",
+        "homework_text": "Record a two-minute description of your morning routine. Use six present simple verbs and four frequency adverbs.",
+        "closing": "Close: say one thing you always do and one thing you never do."
+    },
+    {
+        "id": "en-spoken-a2-bedsheets-pillows-sleep",
+        "title": "Bedsheets Pillows Sleep",
+        "duration": 50,
+        "canDo": "I can describe my bed and sleep habits.",
+        "objectives": [
+            "use too + adjective and not + adjective + enough",
+            "describe comfort with soft, hard, comfortable",
+            "use the chunks: My bed is too..., It isn't ... enough, I can't sleep because..."
+        ],
+        "materials": "Bed and bedding picture cards, a comfort rating sheet, a shared notes sheet and a voice recorder.",
+        "assessment": "The learner describes a bed problem and chooses a solution. Evidence: recorded description and teacher observation of too/enough.",
+        "homework": "Record a two-minute description of your bed and sleep habits. Use three too/enough sentences.",
+        "prior": "Recycles daily routine and present simple from Lesson 14.",
+        "next": "Lesson 16 moves to laundry and household routines.",
+        "vocab": ["bed", "sheet", "pillow", "blanket", "mattress", "comfortable", "soft", "hard", "sleep", "bedroom"],
+        "grammar": [
+            ("too-and-enough", "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/a2/topics/too-and-enough.html"),
+        ],
+        "phonetics": "Stress the comfort word: My bed is TOO hard. It isn't SOFT enough. I sleep LIKE a log. I need a NEW pillow.",
+        "warmup": "How many hours do you sleep? Is your bed comfortable?",
+        "warmup_placeholder": "I sleep about ... hours. My bed is ... .",
+        "retrieval": [
+            "What time do you go to bed?",
+            "Do you sleep well? Why?",
+            "What is on your bed?",
+            "Do you prefer a soft or hard mattress?",
+            "What helps you sleep?"
+        ],
+        "chunks": [
+            "My bed is too ...",
+            "It isn't ... enough.",
+            "I sleep ...",
+            "I need a ...",
+            "It's comfortable.",
+            "I can't sleep because ..."
+        ],
+        "chunk_questions": [
+            "Is your bed comfortable?",
+            "Is your pillow soft enough?",
+            "Why can't you sleep?",
+            "What do you need for better sleep?",
+            "How many hours do you sleep?"
+        ],
+        "chunk_test": ("Which sentence describes a problem?", ["My bed is very comfortable.", "My bed is too hard.", "I sleep eight hours."]),
+        "chunk_input": "One sleep problem: ...",
+        "pron_lines": ["My bed is TOO hard.", "It isn't SOFT enough.", "I sleep LIKE a log.", "I need a NEW pillow."],
+        "pron_test": ("Which word is strongest in 'It isn't soft enough'?", ["isn't", "soft", "enough"]),
+        "pron_input": "Record yourself saying the four lines.",
+        "grammar_focus": [
+            ("en-a2-too-and-enough", "Too + adjective: The mattress is too hard.\nNot + adjective + enough: The pillow isn't soft enough.\nEnough + noun: We don't have enough blankets."),
+        ],
+        "grammar_test": ("Choose the correct sentence.", ["The pillow isn't enough soft.", "The pillow isn't soft enough.", "The pillow is too much soft."]),
+        "grammar_input": "Describe your bed: My bed is ... and ... .",
+        "dialogue": "A: How is your new bed?\nB: Not great. The mattress is too hard and the pillow isn't soft enough.\nA: Can you change it?\nB: I can exchange the pillow, but the mattress is too big for my room.\nA: Maybe a mattress topper will help.\nB: Good idea. I need something softer.",
+        "comp_tests": [
+            ("What is the problem with the mattress?", ["It is too soft.", "It is too hard.", "It is too small."]),
+            ("What does B need?", ["A bigger room", "Something softer", "A new bed"]),
+        ],
+        "comp_input": "What can B exchange? ...",
+        "task_bullets": [
+            "Describe your bed and sleep habits for two minutes.",
+            "Use three too/enough sentences.",
+            "Explain one problem and choose one solution.",
+            "Your partner asks three questions."
+        ],
+        "task_input": "My bed is ... . I can't sleep because ... .",
+        "errors": ["My bed is too much hard.", "The pillow isn't enough soft.", "I sleep too much late.", "I need a pillow more soft."],
+        "error_input": "Correct one sentence and explain why.",
+        "upgrade": "Add one comparison between your bed and a hotel bed.",
+        "adapt": ["Easier: describe one bed problem.", "Harder: compare three mattresses and choose one.", "Group: design the perfect bedroom and explain the choices."],
+        "adapt_input": "One extra detail I will add: ...",
+        "review": "Review: which too/enough sentence was clearest? Which solution was best?",
+        "homework_text": "Record a two-minute description of your bed and sleep habits. Use three too/enough sentences.",
+        "closing": "Close: say one thing you need for better sleep."
+    },
 ]
 
 
