@@ -1,0 +1,350 @@
+{
+  "id": "jury-duty",
+  "title": "Jury duty",
+  "level": "A2",
+  "language": "en",
+  "unit": "B2 Spoken English. Money, Civic Life & Stories",
+  "canDo": "I can discuss the role of a jury.",
+  "defaultDuration": 60,
+  "defaultMode": "all",
+  "objectives": [
+    "explain trial roles and evidence",
+    "use passives and modals",
+    "discuss a verdict"
+  ],
+  "materials": "Prompt cards, a shared notes sheet and a voice recorder.",
+  "assessment": "The learner completes the task and answers three follow-up questions. Evidence: recorded task and teacher observation.",
+  "homework": "Record a two-minute response using the lesson language.",
+  "recycling": {
+    "prior": "Recycles the previous lesson.",
+    "next": "Moves to the next lesson."
+  },
+  "differentiation": {
+    "individual": "The teacher plays the other role and adds one unexpected detail.",
+    "group": "Small groups repeat the task with different roles and compare outcomes.",
+    "children": "Use picture cards and a shorter version of the task.",
+    "teens": "Use a realistic situation from school, travel or free time.",
+    "adults": "Use a realistic situation from work, travel or family life.",
+    "seniors": "Use large-print prompts and a slower pace."
+  },
+  "links": {
+    "vocabulary": [
+      "jury",
+      "trial",
+      "evidence",
+      "verdict",
+      "guilty",
+      "innocent",
+      "court",
+      "duty",
+      "law",
+      "deliberation"
+    ],
+    "grammar": [
+      {
+        "topic_id": "passive-verbs-with-two-objects",
+        "manual_url": "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/b2/topics/passive-verbs-with-two-objects.html"
+      },
+      {
+        "topic_id": "permission-obligation-and-prohibition",
+        "manual_url": "https://cosylanguages.github.io/COSYManuals/manuals/en/grammar/b2/topics/permission-obligation-and-prohibition.html"
+      }
+    ],
+    "phonetics": "Stress the key words and keep a natural, clear intonation."
+  },
+  "slides": [
+    {
+      "id": "jury-duty-slide-1",
+      "title": "1. Communication Goal & Warm-Up",
+      "stage": "warm-up",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Communication goal: I can discuss the role of a jury."
+        },
+        {
+          "type": "blockquote",
+          "content": "Lesson overview:\n- Level: A2 Spoken English\n- Unit: B2 Spoken English. Money, Civic Life & Stories\n- Time: 60 minutes"
+        },
+        {
+          "type": "instruction",
+          "content": "Warm-up: Would you like to serve on a jury?"
+        },
+        {
+          "type": "input",
+          "placeholder": "My answer: ..."
+        }
+      ]
+    },
+    {
+      "id": "jury-duty-slide-2",
+      "title": "2. Retrieval: Five Quick Questions",
+      "stage": "recycling",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Answer the five questions out loud in full sentences."
+        },
+        {
+          "type": "blockquote",
+          "content": "1. Have you served on a jury?\n2. Is trial by jury fair?\n3. How should evidence be presented?\n4. Should verdicts be unanimous?\n5. What makes a fair trial?"
+        },
+        {
+          "type": "instruction",
+          "content": "Keep going for two minutes. The teacher will only prompt if you stop."
+        }
+      ]
+    },
+    {
+      "id": "jury-duty-slide-3",
+      "title": "3. Core Chunks",
+      "stage": "input",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Use these chunks to keep the conversation moving."
+        },
+        {
+          "type": "blockquote",
+          "content": "The jury is ...\nThe evidence was ...\nThe verdict is ...\nYou must ...\nIt is decided by ...\nIn my opinion, ..."
+        },
+        {
+          "type": "instruction",
+          "content": "Question-first practice: answer each question with one chunk."
+        },
+        {
+          "type": "blockquote",
+          "content": "1. What is the jury's role?\n2. What evidence was presented?\n3. Must the jury agree?\n4. What is the verdict?\n5. Is the system fair?"
+        },
+        {
+          "type": "test",
+          "content": "Which sentence is passive?",
+          "options": [
+            "The jury decides the verdict.",
+            "The verdict is decided by the jury.",
+            "The jury is twelve people."
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "One sentence: ..."
+        }
+      ]
+    },
+    {
+      "id": "jury-duty-slide-4",
+      "title": "4. Pronunciation: Stress the Key Word",
+      "stage": "pronunciation",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Listen and repeat. Stress the key word and keep the sentence musical."
+        },
+        {
+          "type": "blockquote",
+          "content": "The JU-ry is...\nThe EV-i-dence was...\nThe VER-dict is...\nIt is deCID-ed by..."
+        },
+        {
+          "type": "instruction",
+          "content": "Say each line with a different emotion: neutral, surprised, polite."
+        },
+        {
+          "type": "test",
+          "content": "Which word is strongest in 'The verdict is guilty'?",
+          "options": [
+            "verdict",
+            "guilty",
+            "is"
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "Record yourself saying the four lines."
+        }
+      ]
+    },
+    {
+      "id": "jury-duty-slide-5",
+      "title": "5. Grammar Frame",
+      "stage": "grammar",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Grammar frame: notice the form, then use it in the conversation."
+        },
+        {
+          "type": "grammar-focus",
+          "grammarId": "en-b2-passive-verbs-with-two-objects",
+          "content": "The jury was shown the evidence.\nThe witness was asked questions.\nThe verdict was announced to the court."
+        },
+        {
+          "type": "grammar-focus",
+          "grammarId": "en-b2-permission-obligation-and-prohibition",
+          "content": "Jurors must listen carefully.\nThey mustn't discuss the case outside court.\nThey have to reach a unanimous verdict."
+        },
+        {
+          "type": "test",
+          "content": "Choose the correct sentence.",
+          "options": [
+            "The jury was shown the evidence.",
+            "The jury was show the evidence.",
+            "The jury shown was the evidence."
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "Write one sentence: ..."
+        }
+      ]
+    },
+    {
+      "id": "jury-duty-slide-6",
+      "title": "6. Model Dialogue",
+      "stage": "reading-listening",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Listen to or read the model dialogue. Notice the target chunks and grammar."
+        },
+        {
+          "type": "blockquote",
+          "content": "A: What is the jury's role?\nB: They listen to the evidence and decide the verdict.\nA: Must they all agree?\nB: In many cases, yes. The verdict has to be unanimous.\nA: What happens if they can't agree?\nB: The judge may declare a mistrial."
+        },
+        {
+          "type": "instruction",
+          "content": "Answer the comprehension questions."
+        },
+        {
+          "type": "test",
+          "content": "What does the jury decide?",
+          "options": [
+            "The verdict",
+            "The sentence",
+            "The law"
+          ]
+        },
+        {
+          "type": "test",
+          "content": "What must jurors do?",
+          "options": [
+            "Listen to the evidence",
+            "Write the law",
+            "Defend the accused"
+          ]
+        },
+        {
+          "type": "input",
+          "placeholder": "One detail from the dialogue: ..."
+        }
+      ]
+    },
+    {
+      "id": "jury-duty-slide-7",
+      "title": "7. Conversation Task",
+      "stage": "freer-practice",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Conversation task: use the language in a realistic exchange."
+        },
+        {
+          "type": "blockquote",
+          "content": "Explain the jury's role.\nUse two passive sentences.\nDiscuss one trial issue.\nGive your view on the system."
+        },
+        {
+          "type": "instruction",
+          "content": "The teacher will not interrupt. Corrections go in the shared notes."
+        },
+        {
+          "type": "input",
+          "placeholder": "The jury is ... . The evidence was ... ."
+        }
+      ]
+    },
+    {
+      "id": "jury-duty-slide-8",
+      "title": "8. Frequent Errors & Upgrade",
+      "stage": "adaptation",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Frequent errors: fix the sentence, then say it correctly."
+        },
+        {
+          "type": "blockquote",
+          "content": "The jury was show the evidence.\nJurors must to listen.\nThe verdict are...\nIt is decide by..."
+        },
+        {
+          "type": "input",
+          "placeholder": "Correct one sentence and explain why."
+        },
+        {
+          "type": "instruction",
+          "content": "Upgrade: Add one detail and one follow-up question."
+        }
+      ]
+    },
+    {
+      "id": "jury-duty-slide-9",
+      "title": "9. Adapt the Task",
+      "stage": "adaptation",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Choose one version and repeat the conversation."
+        },
+        {
+          "type": "blockquote",
+          "content": "Easier: use fewer details.\nHarder: add a problem and a solution.\nGroup: repeat with different roles."
+        },
+        {
+          "type": "input",
+          "placeholder": "One extra detail I will add: ..."
+        }
+      ]
+    },
+    {
+      "id": "jury-duty-slide-10",
+      "title": "10. Review & Recording Homework",
+      "stage": "cool-down",
+      "duration": 60,
+      "mode": "all",
+      "elements": [
+        {
+          "type": "instruction",
+          "content": "Review: which phrase was most useful?"
+        },
+        {
+          "type": "blockquote",
+          "content": "Homework: Record a two-minute response using the lesson language."
+        },
+        {
+          "type": "input",
+          "placeholder": "One sentence I want to say more naturally next time: ..."
+        },
+        {
+          "type": "instruction",
+          "content": "Close: Close: say one quality a juror needs."
+        }
+      ]
+    }
+  ]
+}
