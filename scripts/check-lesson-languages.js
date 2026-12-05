@@ -8,6 +8,12 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const FOLDER_LANGUAGE = {
   'spoken-en': 'en',
+  'spoken-en-a1': 'en',
+  'spoken-en-a2': 'en',
+  'spoken-en-b1': 'en',
+  'spoken-en-b2': 'en',
+  'spoken-en-c1': 'en',
+  'spoken-en-c2': 'en',
   'discussion-en': 'en',
   'spoken-fr': 'fr',
   'spoken-ru': 'ru',

@@ -275,9 +275,16 @@ function renderMarkdown(plan) {
   lines.push('');
   lines.push('### Recommended order');
   lines.push('');
-  lines.push(`1. Align the spoken EN A1–C1 roadmaps to their curricula first. ${plan.summary.availableUnmatched} available files do not match the current curricula.`);
+  const misalignedSpoken = plan.courses
+    .filter(course => course.family === 'spoken' && course.status === 'active' && course.alignment.status !== 'aligned')
+    .map(course => course.courseId);
+  lines.push(`1. Align the remaining spoken roadmaps: ${misalignedSpoken.join(', ') || 'none'}. ${plan.summary.availableUnmatched} available files do not match the current curricula.`);
   if (plan.buildQueue.length) {
     lines.push(`2. Build in curriculum order: ${plan.buildQueue.map(course => `**${course.courseId}**`).join(', ')}.`);
+    const ready = plan.buildQueue
+      .filter(course => course.alignment.status === 'aligned')
+      .map(course => course.courseId);
+    if (ready.length) lines.push(`   Aligned and ready now: ${ready.join(', ')}.`);
   }
   lines.push('3. Resolve the duplicate English A2 general courses before publishing another A2 build.');
   lines.push('4. Publish English relocation only after at least one full level is built.');
