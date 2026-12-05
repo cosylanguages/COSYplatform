@@ -28,7 +28,7 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEVELS = ["a1", "a2", "b1", "b2", "c1", "c2"]
-RANK = {"a0": 0, "a0_a1": 0.5, "a1": 1, "a2": 2, "b1": 3, "b2": 4, "c1": 5, "c2": 6}
+RANK = {"a1": 0, "a1": 0.5, "a1": 1, "a2": 2, "b1": 3, "b2": 4, "c1": 5, "c2": 6}
 LANGS = ["en", "fr", "ru", "it", "el"]
 EXCEPTIONS = os.path.join(ROOT, "scripts", "data", "level-refile-exceptions.json")
 

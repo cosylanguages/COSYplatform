@@ -30,7 +30,7 @@ VOCAB_LESSONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data',
 MANUALS_URL = 'https://cosylanguages.github.io/COSYManuals/'
 
 LEVEL = 'b2'
-PREVIOUS_BY_LEVEL = {'a1': 'the general A0-A1 course', 'a2': 'the general A1 course',
+PREVIOUS_BY_LEVEL = {'a1': 'the general A1 course', 'a2': 'the general A1 course',
                      'b1': 'the general A2 course', 'b2': 'the general B1 course',
                      'c1': 'the general B2 course', 'c2': 'the general C1 course'}
 COURSE = f'general-en-{LEVEL}'

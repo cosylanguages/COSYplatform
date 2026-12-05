@@ -40,12 +40,12 @@ FAMILIES = (
 SEPARATORS = re.compile(r"\s*/\s*|\s*,\s*|\s*;\s*")
 # these pages tag a British or American form after the word: `cinema UK`, `apartment US`
 VARIANT = re.compile(r"\s+(?:UK|US|UK/US|US/UK)$")
-LEVEL_RANK = {name: i for i, name in enumerate(["A0", "A1", "A2", "B1", "B2", "C1", "C2"])}
+LEVEL_RANK = {name: i for i, name in enumerate(["A1", "A1", "A2", "B1", "B2", "C1", "C2"])}
 # the generated layer writes one div per dictionary entry and stamps it at build time
 GENERATED_ROW = re.compile(r'<div class="word"[^>]*\bdata-vocab-id="([^"]+)"')
 GENERATED_ANY_ROW = re.compile(r'<div class="word"')
-# build-vocab-manual.py folds the A0 shelf into A1; the coverage check has to fold it the same way
-OWN_BANDS = {"a1": {"a0", "a0_a1", "a1"}}
+# build-vocab-manual.py folds the A1 shelf into A1; the coverage check has to fold it the same way
+OWN_BANDS = {"a1": {"a1", "a1", "a1"}}
 
 
 def load_matcher():
@@ -275,7 +275,7 @@ def main() -> int:
               "levels are projected (%d missing).**" % (
                   gen_pages, gen_rows, gen_entries - gen_missing, gen_entries, gen_missing),
               "",
-              "The A0 shelf is folded into A1 on purpose, because the platform has no A0 course and the entry band is A1;",
+              "The A1 shelf is folded into A1 on purpose, because the platform has no A1 course and the entry band is A1;",
               "`OWN_BANDS` in `build-vocab-manual.py` is where that is declared, and this audit folds it the same way so",
               "the two cannot disagree.",
               "",

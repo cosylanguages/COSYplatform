@@ -1,8 +1,8 @@
 # CEFR syllabus and vocabulary architecture
 
 Scope: how COSYdata (dictionary), COSYmanuals (grammar / vocabulary / communication manuals) and
-COSYplatform (curricula and decks) should describe levels A0–C2 for English, French, Russian,
-Italian (A0–B1) and Greek (A0–A2), so that the three repositories describe the *same* word and the
+COSYplatform (curricula and decks) should describe levels A1–C2 for English, French, Russian,
+Italian (A1–B1) and Greek (A1-A2), so that the three repositories describe the *same* word and the
 *same* level, in a modern, necessity-led order rather than a copy of the traditional A1→C2 list.
 
 Status (2026-11-28): phase 1 has started. The optional curriculum fields (`theme`,
@@ -28,7 +28,7 @@ curriculum numbers from `curriculums/<iso>/<track>/<LEVEL>.json`.
 
 ### 1.1 COSYdata: supply per language and level
 
-| lang | A0 | A0–A1 | A1 | A2 | B1 | B2 | C1 | C2 | total |
+| lang | A1 | A1 | A1 | A2 | B1 | B2 | C1 | C2 | total |
 |---|---|---|---|---|---|---|---|---|---|
 | en | 4 | 1 686 | 52 | 3 083 | 2 693 | 2 280 | 1 811 | 1 163 | 12 772 |
 | fr | 36 | 1 605 | 32 | 972 | 278 | 210 | 187 | 301 | 3 621 |
@@ -40,7 +40,7 @@ The id schema is `<lang>:<slug>:<form>` (`en:pros-and-cons:phrase`), with `level
 `form` (noun, verb, adjective, adverb, phrase, idiom, number, pronoun, preposition, determiner,
 conjunction, article), `theme`, `sub_theme`, `definitions[]`, `examples[]`, `transcription`,
 `domain` (spoken / professional / relocation …), `tags`. Multi-level membership already exists
-(412 entries in the English A0–A1 band, 497 in B1), so a word *can* sit at two levels today.
+(412 entries in the English A1 band, 497 in B1), so a word *can* sit at two levels today.
 
 **The critical shape difference.** English keeps a theme per file at every level (`b1/politics.json`,
 `b1/collocations.json`, `c1/rhetoric.json`). French, Russian, Italian and Greek collapse at B1 and
@@ -115,8 +115,8 @@ Other measured defects:
 - `data/platform-stats.json`: 87/169 courses available, 3 721/4 165 lesson slots, 3 538 lesson
   files on disk, 7 unlinked files. (Measured 2026-11-28, after Russian, Italian and the English
   tracks shipped; the earlier figure of 52/182 predates them.)
-- 47 lesson files are already referenced by two roadmaps (all in `general-en-a0` ↔
-  `general-en-a0-a1`), so cross-course reuse exists but only as an A0 duplicate.
+- 47 lesson files are already referenced by two roadmaps (all in `general-en-a1-foundations` ↔
+  `general-en-a1-entry`), so cross-course reuse exists but only as an A1 duplicate.
 - Course sizes are not comparable across languages: English A1 180 lessons, A2 141, B1 120,
   B2 121, C1 94, C2 65; French and Russian 142 at A1 and 65 at every level above; Italian and
   Greek 65 at each level. 16 (A1), 46 (A2), 40 (B1), 40 (B2) and 40 (C1) of the English lessons
@@ -124,7 +124,7 @@ Other measured defects:
 - The `vocabulary` array is quota-filled, not selected from the dictionary. French, Russian,
   Italian and Greek curricula carry exactly 8 items per lesson (520 per 65-lesson level), English
   A2–C1 carry about 10, A1 6.8, C2 7.1. This is half of the 10–20 core items + 5–10 chunks that
-  `docs/lesson-spec-a0-a1-general.md` requires.
+  `docs/lesson-spec-a1-general.md` requires.
 - **Vocabulary overlap with COSYdata is the headline number.** Matching each curriculum item
   against the dictionary of the same language (exact form, case-folded):
 
@@ -210,7 +210,7 @@ judgement* to be recorded on an entry, never a syllabus to reproduce.
   artefact: A1–C2 level per *sense*, not per word, with part of speech. Its known weakness is
   exactly the modern-usability point: technical and digital senses are often labelled late.
 - **CEFR-J Wordlist** (Tokyo University of Foreign Studies). A1.1/A1.2/A1.3 sub-bands inside A1,
-  useful because our A0–A1 band is 142 lessons, far more than a single A1 step.
+  useful because our A1 band is 142 lessons, far more than a single A1 step.
 - **Oxford 3000 / Oxford 5000** (CEFR-tagged), **Cambridge KET/PET/FCE/CAE/CPE wordlists**,
   **NGSL/NAWL**. Use Oxford/NGSL as the frequency spine, Cambridge lists as exam alignment.
 - Size benchmarks: A1 ≈ 1 000, A2 ≈ 2 000, B1 ≈ 3 000, B2 ≈ 4 000, C1 ≈ 5 000–6 000,
@@ -295,7 +295,7 @@ judgement* to be recorded on an entry, never a syllabus to reproduce.
    loanword), polysemy, derivational productivity, and concreteness. The score decides whether an
    item can enter half a level earlier or later.
 4. **Monolingual by design.** No L1 gloss, so definitions must be written inside a controlled
-   defining vocabulary. Target: every definition at A0–B1 uses only items from the A1–A2 core
+   defining vocabulary. Target: every definition at A1–B1 uses only items from the A1–A2 core
    (~1 500 lemmas). This is the Longman/VdB idea applied to all five languages, and it is
    checkable by script.
 5. **Visuals and examples carry meaning.** For concrete nouns and actions, the image is the
@@ -333,7 +333,7 @@ hours) and 142 lessons at A1 (≈ 140 hours), the defensible load is:
 
 | level | lessons | new items / lesson | chunks / lesson | net new per level | cumulative |
 |---|---|---|---|---|---|
-| A0–A1 | 142 | 8–10 | 3–4 | 1 200–1 500 | ≈ 1 500 |
+| A1 | 142 | 8–10 | 3–4 | 1 200–1 500 | ≈ 1 500 |
 | A2 | 65 | 12–14 | 4–5 | 800–950 | ≈ 2 400 |
 | B1 | 65 | 14–16 | 5–6 | 900–1 050 | ≈ 3 400 |
 | B2 | 65 | 15–18 | 5–6 | 1 000–1 150 | ≈ 4 500 |
@@ -343,7 +343,7 @@ hours) and 142 lessons at A1 (≈ 140 hours), the defensible load is:
 This lands on the external benchmarks (EVP/Oxford for English, VdB ≈ 7 000 for Italian,
 ТРКИ-1 ≈ 2 300 for Russian B1, Beacco's B1 notion lists for French) without copying any of them.
 It also doubles the current load of 8 items per lesson and brings the curriculum inside the
-A0–A1 lesson spec.
+A1 lesson spec.
 
 ### 4.2 Recycling quota
 
@@ -411,7 +411,7 @@ Recommended quota per theme per level (items, excluding chunks):
 
 | level | items/theme | themes/level | total |
 |---|---|---|---|
-| A0–A1 | 60–80 | 20 | 1 300 |
+| A1 | 60–80 | 20 | 1 300 |
 | A2 | 60–70 | 14 | 900 |
 | B1 | 65–80 | 14 | 1 000 |
 | B2 | 75–90 | 13 | 1 050 |
@@ -438,7 +438,7 @@ use it. Three grids exist.
    writing 11 / 49, culture 7 / 21, receptive 3 / 19, mediation 2 / 10.
 
 Grid 3 is the one to build on. Its `level_min` distribution is the spiral argument in numbers:
-vocabulary sub-themes start A1 42 · A2 27 · B1 25 · B2 23 · C1 27 · **C2 3**, and grammar A0 2 ·
+vocabulary sub-themes start A1 42 · A2 27 · B1 25 · B2 23 · C1 27 · **C2 3**, and grammar A1 2 ·
 A1 27 · A2 19 · B1 18 · B2 18 · C1 12 · **C2 1**. C2 adds almost no new themes because it
 re-enters existing ones with a new moment — which is what the courses need and what a
 one-theme-per-level model cannot express.
@@ -474,7 +474,7 @@ The lesson is worth keeping: a crosswalk generated by keyword overlap reports a 
 where it has actually mis-filed one, and the fix is a mapping edit, not an authoring project.
 
 The second finding is about `V03 Numbers, quantity & measures`: no platform theme is about
-number, so the A1 grid has no slot for numbers 0–20 although `docs/lesson-spec-a0-a1-general.md`
+number, so the A1 grid has no slot for numbers 0–20 although `docs/lesson-spec-a1-general.md`
 requires them. They are currently taught inside t04 and t06 by accident. That is a grid question
 for §6.4, not a dictionary one.
 
@@ -500,7 +500,7 @@ Same theme, different item counts, because the languages differ in what one item
 
 Fourteen threads, each running across levels. A "moment" is one manual page with a `level_role`:
 
-| # | thread | A0–A1 | A2 | B1 | B2 | C1 | C2 |
+| # | thread | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|---|
 | T1 | reference & noun phrase | articles, gender, number, demonstratives | quantifiers, partitives | pronoun systems (y/en, ne/ci) | generic reference | textual reference | stylistic ellipsis |
 | T2 | tense & aspect | present, basic past | perfect, narrative past | pluperfect, aspect contrasts | past of past, future in the past | remote/narrative tenses | literary tense use |
@@ -684,7 +684,7 @@ new; the thread is the same).
 | FR/RU 65 vs EN 120–141 | course sizes | set the standard to 65 per level (A1 142) and retire the surplus, or formally declare EN "extended" |
 | FR unit titles are can-do, EN are nouns | A2/B1 | adopt rule 1 platform-wide |
 | IT/EL grammar labels | B1/A1–A2 | adopt rule 5 |
-| A0 duplicate courses | `general-en-a0` and `general-en-a0-a1` share 48 files | A0 is a sub-band (`sublevel: "start"`), not a separate course id |
+| A1 duplicate courses | `general-en-a1-foundations` and `general-en-a1-entry` share 48 files | A1 is a sub-band (`sublevel: "start"`), not a separate course id |
 
 ### 6.3 Worked example: the B1 unit map
 
@@ -737,15 +737,15 @@ B2/C1/C2 no longer repeat these titles verbatim in translation — each higher l
 same themes with a new macro-function (B2: *evaluate and argue*; C1: *mediate and critique*;
 C2: *style and interpretation*).
 
-### 6.4 The A0–A1 shape
+### 6.4 The A1 shape
 
-The 142 A0–A1 lessons are 22 theme modules, of which the first five (first contact, family,
-objects, home, food) are the A0 sub-band and the rest A1. Keep that split explicit:
+The 142 A1 lessons are 22 theme modules, of which the first five (first contact, family,
+objects, home, food) are the A1 sub-band and the rest A1. Keep that split explicit:
 
 - `sublevel: "start"` on modules 1–5 (≈ 40 lessons), `sublevel: null` on modules 6–22.
 - The 22 module titles follow rule 1; the 16 "legacy" English lessons must be distributed here or
   retired.
-- A1 re-enters every A0 theme once (one lesson per module) before introducing new material, which
+- A1 re-enters every A1 theme once (one lesson per module) before introducing new material, which
   is the first spiral turn and the reason A1 is twice the size of A2–C2.
 
 ### 6.5 Unit size: the unit is the design object
@@ -891,7 +891,7 @@ stated goal of the ecosystem.
 | priority | work | size |
 |---|---|---|
 | P0 | Raise per-lesson vocabulary to 12–16 items + 4–6 chunks, drawn by id from COSYdata | all 65-lesson courses; 2 470 lessons |
-| P0 | Dissolve the English legacy units and retire the A0 duplicate course | 5 units, 182 lessons |
+| P0 | Dissolve the English legacy units and retire the A1 duplicate course | 5 units, 182 lessons |
 | P1 | Add `theme` (t01–t22) to every unit, `focus` to every lesson, `grammarThread` to every grammar id reference | curriculum schema |
 | P1 | Normalise FR C-level ids (92-char slugs) and unit titles across languages | FR/EN/RU B2–C2 |
 | P1 | Add the recycling quota and validate it | script + CI |
@@ -901,8 +901,8 @@ stated goal of the ecosystem.
 
 ## 10. Implementation order
 
-1. **Freeze the level model.** Write `levels.json` additions: `sublevel` for A0, `band` for
-   A0–A1, and the rule that a course is `general-<iso>-<level>` with A0 as `a1-start`.
+1. **Freeze the level model.** Write `levels.json` additions: `sublevel` for A1, `band` for
+   A1, and the rule that a course is `general-<iso>-<level>` with A1 as `a1-start`.
 2. **Use the audit script** `scripts/audit-lexicon.py` (already in this repository) as the
    scoreboard. It reproduces every number in Part 1 from the three checkouts, runs without
    third-party dependencies, and can be added to CI as a report now and as a gate later.

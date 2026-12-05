@@ -61,7 +61,7 @@ Represents a structured course or curriculum track.
 CREATE TABLE IF NOT EXISTS public.courses (
     id TEXT PRIMARY KEY,                 -- e.g. 'general-en-a1', 'spoken-en-b1'
     language TEXT NOT NULL,              -- ISO 639-1 code: 'en', 'fr', 'ru', 'es', 'el', etc.
-    cefr TEXT NOT NULL,                  -- 'a0', 'a1', 'a2', 'b1', 'b2', 'c1', 'c2'
+    cefr TEXT NOT NULL,                  -- 'a1', 'a1', 'a2', 'b1', 'b2', 'c1', 'c2'
     course_type TEXT NOT NULL,           -- 'general', 'spoken', 'professional', 'travelling', 'relocation', 'exam', 'cinema', 'karaoke', 'discussion', 'pronunciation'
     title TEXT NOT NULL,                 -- e.g. 'General English A1 Elementary Roadmap'
     description TEXT,                    -- Short summary for public catalog preview
@@ -93,7 +93,7 @@ Stores unique lesson metadata records across the ecosystem.
 CREATE TABLE IF NOT EXISTS public.lessons (
     id TEXT PRIMARY KEY,                 -- Canonical lesson ID: '<lang>:<cefr>:<slug>' (e.g., 'en:a1:nice-to-meet-you')
     language TEXT NOT NULL,              -- ISO 639-1 code
-    cefr TEXT NOT NULL,                  -- 'a0', 'a1', 'a2', 'b1', 'b2', 'c1', 'c2'
+    cefr TEXT NOT NULL,                  -- 'a1', 'a1', 'a2', 'b1', 'b2', 'c1', 'c2'
     kind TEXT NOT NULL,                  -- 'lesson', 'roadmap-detail', 'answer-key', 'teacher-notes', 'workbook', 'manual', 'session-body'
     slug TEXT NOT NULL,                  -- e.g. 'nice-to-meet-you'
     title TEXT NOT NULL,

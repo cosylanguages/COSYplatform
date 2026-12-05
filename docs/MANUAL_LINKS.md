@@ -30,8 +30,8 @@ name to a file, reads the page, and compares it with the grammar the slides teac
 | exam-french-b2 | 25 | 25 | 0 | 0 | 0 | 0 | 0 | 0 |
 | exam-french-c1 | 25 | 25 | 0 | 0 | 0 | 0 | 0 | 0 |
 | exam-french-c2 | 25 | 25 | 0 | 0 | 0 | 0 | 0 | 0 |
-| general-english-a0 | 32 | 32 | 0 | 0 | 0 | 0 | 0 | 0 |
-| general-english-a0-a1-inspired | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
+| general-english-a1 | 32 | 32 | 0 | 0 | 0 | 0 | 0 | 0 |
+| general-english-a1-inspired | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
 | general-english-a1 | 181 | 181 | 0 | 0 | 0 | 0 | 0 | 0 |
 | general-english-a2 | 93 | 93 | 0 | 0 | 0 | 0 | 0 | 0 |
 | general-english-a2-curriculum | 141 | 136 | 0 | 0 | 0 | 0 | 0 | 0 |

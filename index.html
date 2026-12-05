@@ -391,7 +391,7 @@
       'General', 'Spoken', 'Exam', 'Relocation', 'Professional', 'Pronunciation',
       'Travelling', 'Grammar', 'Vocabulary', 'Phrasal Verbs', 'Cinema', 'Discussion', 'Introductory'
     ];
-    const CATALOG_LEVEL_ORDER = { a0: 0, a1: 1, a2: 2, b1: 3, b2: 4, c1: 5, c2: 6 };
+    const CATALOG_LEVEL_ORDER = { a1: 0, a1: 1, a2: 2, b1: 3, b2: 4, c1: 5, c2: 6 };
 
     function catalogEscape(value) {
       return String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({
@@ -429,7 +429,7 @@
       if (Array.isArray(course.levels) && course.levels.length) {
         return course.levels.map(level => String(level).toLowerCase());
       }
-      const matches = String(course.level || '').toLowerCase().match(/a0|a1|a2|b1|b2|c1|c2/g);
+      const matches = String(course.level || '').toLowerCase().match(/a1|a1|a2|b1|b2|c1|c2/g);
       return matches || [];
     }
 

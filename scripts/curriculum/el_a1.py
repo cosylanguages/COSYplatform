@@ -1,6 +1,6 @@
 """Write the Greek A1 curriculum: 13 units, 65 lessons, five per unit.
 
-The file it replaces held twenty-three units and 142 lessons with an A0 module folded in at the front and
+The file it replaces held twenty-three units and 142 lessons with an A1 module folded in at the front and
 English vocabulary lists imported from the English course. The order here follows the manual shelf: sounds and
 identity, articles and nouns, adjectives, the present, negation and the imperative, numbers and time, place,
 adverbs, then the first past and future forms, politeness, Greece and language, and a revision unit.

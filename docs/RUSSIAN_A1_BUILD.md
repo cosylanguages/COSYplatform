@@ -13,9 +13,9 @@ marks, nouns in the nominative singular, verbs in the infinitive, adjectives in 
 words per lesson, chosen from the lesson's own theme so the vocabulary slide agrees with its manual page.
 The curriculum now holds **868 words**, all Russian.
 
-**The unit titles spoke three dialects.** `Раздел 0: Первые шаги (A0)`, `MODULE 1. ПЕРВЫЙ КОНТАКТ И ЛИЧНЫЙ
+**The unit titles spoke three dialects.** `Раздел 0: Первые шаги (A1)`, `MODULE 1. ПЕРВЫЙ КОНТАКТ И ЛИЧНЫЙ
 ПРОФИЛЬ` and `МОДУЛЬ 2. СЕМЬЯ И СОЦИАЛЬНЫЕ СВЯЗИ`. `scripts/content/normalize_ru_a1_titles.py` makes every
-title `Модуль N. Sentence case`, and drops the A0 marker: the entry band is A1.
+title `Модуль N. Sentence case`, and drops the A1 marker: the entry band is A1.
 
 **The deck could not read the shelf.** Eleven of the 39 grammar pages the curriculum leans on were
 parseable at first. The Russian pages write guided-discovery lines in a `<ul class="gv-lines">`, the rule in

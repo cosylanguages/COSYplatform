@@ -2,7 +2,7 @@ unit,lesson,code,item,status,matched_id,matched_word,matched_level,candidates,de
 1,1,FR-B1-001,il est nécessaire,missing,,,,,
 1,1,FR-B1-001,souhaiter,exact,fr:souhaiter:verb,souhaiter,B1,,accept
 1,1,FR-B1-001,exiger,exact,fr:exiger:verb,exiger,A2,,accept
-1,1,FR-B1-001,important,exact,fr:important:adjective,important,A0,,accept
+1,1,FR-B1-001,important,exact,fr:important:adjective,important,A1,,accept
 1,1,FR-B1-001,essentiel,missing,,,,,
 1,1,FR-B1-001,volonté,exact,fr:volonte:noun,volonté,B1,,accept
 1,1,FR-B1-001,obligation,exact,fr:obligation:noun,obligation,B1,,accept
@@ -29,19 +29,19 @@ unit,lesson,code,item,status,matched_id,matched_word,matched_level,candidates,de
 1,4,FR-B1-004,soulagement,exact,fr:soulagement:noun,soulagement,B1,,accept
 1,4,FR-B1-004,crainte,exact,fr:crainte:noun,crainte,B1,,accept
 1,4,FR-B1-004,s'inquiéter,exact,fr:s-inquieter:verb,s'inquiéter,A2,,accept
-1,4,FR-B1-004,ressentir,exact,fr:ressentir:verb,ressentir,A0,,accept
+1,4,FR-B1-004,ressentir,exact,fr:ressentir:verb,ressentir,A1,,accept
 1,4,FR-B1-004,affection,exact,fr:affection:noun,affection,B1,,accept
 1,5,FR-B1-005,hypothèse,exact,fr:hypothese:noun,hypothèse,B1,,accept
 1,5,FR-B1-005,scénario,exact,fr:scenario:noun,scénario,B1,,accept
 1,5,FR-B1-005,si j'étais vous,exact,fr:si-j-etais-vous:phrase,si j'étais vous,B1,,accept
 1,5,FR-B1-005,imaginez,missing,,,,,
 1,5,FR-B1-005,éventualité,exact,fr:eventualite:noun,éventualité,B1,,accept
-1,5,FR-B1-005,changer,exact,fr:changer:verb,changer,A0,,accept
+1,5,FR-B1-005,changer,exact,fr:changer:verb,changer,A1,,accept
 1,5,FR-B1-005,conseiller,missing,,,,,
 1,5,FR-B1-005,utopie,exact,fr:utopie:noun,utopie,B1,,accept
 2,1,FR-B1-006,à mon avis,exact,fr:mon-avis:adverb,à mon avis,B1,,accept
 2,1,FR-B1-006,il me semble que,exact,fr:il-me-semble-que:phrase,il me semble que,B1,,accept
-2,1,FR-B1-006,tout à fait,exact,fr:tout-a-fait:phrase,tout à fait,A0,,accept
+2,1,FR-B1-006,tout à fait,exact,fr:tout-a-fait:phrase,tout à fait,A1,,accept
 2,1,FR-B1-006,pas du tout,exact,fr:pas-du-tout:phrase,pas du tout,B1,,accept
 2,1,FR-B1-006,c'est discutable,exact,fr:c-est-discutable:phrase,c'est discutable,B1,,accept
 2,1,FR-B1-006,ça dépend,exact,fr:ca-depend:phrase,ça dépend,B1,,accept
@@ -57,7 +57,7 @@ unit,lesson,code,item,status,matched_id,matched_word,matched_level,candidates,de
 2,2,FR-B1-007,thèse,exact,fr:these:noun,thèse,B1,,accept
 2,3,FR-B1-008,préalablement,exact,fr:prealablement:adverb,préalablement,B1,,accept
 2,3,FR-B1-008,antérieurement,exact,fr:anterieurement:adverb,antérieurement,B1,,accept
-2,3,FR-B1-008,déjà,exact,fr:deja:adverb,déjà,A0,,accept
+2,3,FR-B1-008,déjà,exact,fr:deja:adverb,déjà,A1,,accept
 2,3,FR-B1-008,rétrospective,missing,,,,,
 2,3,FR-B1-008,avant de,missing,,,,,
 2,3,FR-B1-008,étape,exact,fr:etape:noun,étape,B1,,accept
@@ -205,7 +205,7 @@ unit,lesson,code,item,status,matched_id,matched_word,matched_level,candidates,de
 6,1,FR-B1-026,stereotype de genre,missing,,,,,
 6,1,FR-B1-026,plafond de verre,missing,,,,,
 6,1,FR-B1-026,discrimination,missing,,,,,
-6,1,FR-B1-026,droits,related,,,,fr:droit:noun (A2); fr:droit:adjective (A0),
+6,1,FR-B1-026,droits,related,,,,fr:droit:noun (A2); fr:droit:adjective (A1),
 6,1,FR-B1-026,équité,exact,fr:equite:noun,équité,B2,,accept
 6,2,FR-B1-027,enseignement,missing,,,,,
 6,2,FR-B1-027,apprentissage,missing,,,,,
@@ -254,7 +254,7 @@ unit,lesson,code,item,status,matched_id,matched_word,matched_level,candidates,de
 7,2,FR-B1-032,style,exact,fr:style:noun,style,B1,,accept
 7,2,FR-B1-032,édifice,exact,fr:edifice:noun,édifice,B1,,accept
 7,2,FR-B1-032,conservation,exact,fr:conservation:noun,conservation,B1,,accept
-7,2,FR-B1-032,histoire,exact,fr:histoire:noun,histoire,A0,,accept
+7,2,FR-B1-032,histoire,exact,fr:histoire:noun,histoire,A1,,accept
 7,3,FR-B1-033,concert,exact,fr:concert:noun,concert,A1,,accept
 7,3,FR-B1-033,scène,missing,,,,,
 7,3,FR-B1-033,mélodie,missing,,,,,
@@ -281,8 +281,8 @@ unit,lesson,code,item,status,matched_id,matched_word,matched_level,candidates,de
 7,5,FR-B1-035,pièce unique,missing,,,,,
 8,1,FR-B1-036,pouvoir d'achat,missing,,,,,
 8,1,FR-B1-036,inflation,exact,fr:inflation:noun,inflation,B2,,accept
-8,1,FR-B1-036,dépense,exact,fr:depense:noun,dépense,A0,,accept
-8,1,FR-B1-036,épargne,exact,fr:epargne:noun,épargne,A0,,accept
+8,1,FR-B1-036,dépense,exact,fr:depense:noun,dépense,A1,,accept
+8,1,FR-B1-036,épargne,exact,fr:epargne:noun,épargne,A1,,accept
 8,1,FR-B1-036,ressources,missing,,,,,
 8,1,FR-B1-036,coût de la vie,missing,,,,,
 8,1,FR-B1-036,fixe,missing,,,,,
@@ -299,7 +299,7 @@ unit,lesson,code,item,status,matched_id,matched_word,matched_level,candidates,de
 8,3,FR-B1-038,paiement sans contact,missing,,,,,
 8,3,FR-B1-038,sécurité bancaire,missing,,,,,
 8,3,FR-B1-038,transaction,missing,,,,,
-8,3,FR-B1-038,frais,exact,fr:frais:adjective,frais,A0,,accept
+8,3,FR-B1-038,frais,exact,fr:frais:adjective,frais,A1,,accept
 8,3,FR-B1-038,virtuel,missing,,,,,
 8,3,FR-B1-038,piratage,exact,fr:piratage:noun,piratage,B2,,accept
 8,3,FR-B1-038,portefeuille numérique,missing,,,,,
@@ -345,11 +345,11 @@ unit,lesson,code,item,status,matched_id,matched_word,matched_level,candidates,de
 9,3,FR-B1-043,progrès,exact,fr:progres:noun,progrès,B1,,accept
 9,4,FR-B1-044,hyperloop,missing,,,,,
 9,4,FR-B1-044,autonomie,exact,fr:autonomie:noun,autonomie,B1,,accept
-9,4,FR-B1-044,vitesse,exact,fr:vitesse:noun,vitesse,A0,,accept
+9,4,FR-B1-044,vitesse,exact,fr:vitesse:noun,vitesse,A1,,accept
 9,4,FR-B1-044,invention,missing,,,,,
 9,4,FR-B1-044,lévitation,missing,,,,,
 9,4,FR-B1-044,prototype,missing,,,,,
-9,4,FR-B1-044,propre,exact,fr:propre:adjective,propre,A0,,accept
+9,4,FR-B1-044,propre,exact,fr:propre:adjective,propre,A1,,accept
 9,4,FR-B1-044,mobilité,exact,fr:mobilite:noun,mobilité,B2,,accept
 9,5,FR-B1-045,vie privée,missing,,,,,
 9,5,FR-B1-045,surveillance,exact,fr:surveillance:noun,surveillance,B2,,accept
@@ -369,7 +369,7 @@ unit,lesson,code,item,status,matched_id,matched_word,matched_level,candidates,de
 10,1,FR-B1-046,mutuelle,missing,,,,,
 10,2,FR-B1-047,anxiété,missing,,,,,
 10,2,FR-B1-047,épuisement,missing,,,,,
-10,2,FR-B1-047,sommeil,exact,fr:sommeil:noun,sommeil,A0,,accept
+10,2,FR-B1-047,sommeil,exact,fr:sommeil:noun,sommeil,A1,,accept
 10,2,FR-B1-047,équilibre,missing,,,,,
 10,2,FR-B1-047,soutien,exact,fr:soutien:noun,soutien,A2,,accept
 10,2,FR-B1-047,thérapie,exact,fr:thrapie:noun,thérapie,B1,,accept
@@ -386,11 +386,11 @@ unit,lesson,code,item,status,matched_id,matched_word,matched_level,candidates,de
 10,4,FR-B1-049,équilibré,missing,,,,,
 10,4,FR-B1-049,portion,missing,,,,,
 10,4,FR-B1-049,nutriment,missing,,,,,
-10,4,FR-B1-049,sucre,exact,fr:sucre:noun,sucre,A0,,accept
+10,4,FR-B1-049,sucre,exact,fr:sucre:noun,sucre,A1,,accept
 10,4,FR-B1-049,gras,missing,,,,,
 10,4,FR-B1-049,habitude,exact,fr:habitude:noun,habitude,A2,,accept
-10,4,FR-B1-049,marché,exact,fr:marche:noun,marché,A0,,accept
-10,4,FR-B1-049,cuisiner,exact,fr:cuisiner:verb,cuisiner,A0,,accept
+10,4,FR-B1-049,marché,exact,fr:marche:noun,marché,A1,,accept
+10,4,FR-B1-049,cuisiner,exact,fr:cuisiner:verb,cuisiner,A1,,accept
 10,5,FR-B1-050,vaccination,missing,,,,,
 10,5,FR-B1-050,dépistage,missing,,,,,
 10,5,FR-B1-050,consultation,missing,,,,,
@@ -454,7 +454,7 @@ unit,lesson,code,item,status,matched_id,matched_word,matched_level,candidates,de
 12,2,FR-B1-057,réseau,exact,fr:reseau:noun,réseau,B1,,accept
 12,2,FR-B1-057,repère,missing,,,,,
 12,2,FR-B1-057,adaptation,missing,,,,,
-12,2,FR-B1-057,ouverture,related,,,,fr:ouvert:adjective (A0),
+12,2,FR-B1-057,ouverture,related,,,,fr:ouvert:adjective (A1),
 12,3,FR-B1-058,contrat,exact,fr:contrat:noun,contrat,A2,,accept
 12,3,FR-B1-058,mobilité,exact,fr:mobilite:noun,mobilité,B2,,accept
 12,3,FR-B1-058,compétence,exact,fr:comptence:noun,compétence,B1,,accept
@@ -510,7 +510,7 @@ unit,lesson,code,item,status,matched_id,matched_word,matched_level,candidates,de
 13,4,FR-B1-064,relancer,missing,,,,,
 13,4,FR-B1-064,clarifier,missing,,,,,
 13,4,FR-B1-064,convaincre,exact,fr:convaincre:verb,convaincre,B1,,accept
-13,4,FR-B1-064,répondre,exact,fr:repondre:verb,répondre,A0,,accept
+13,4,FR-B1-064,répondre,exact,fr:repondre:verb,répondre,A1,,accept
 13,5,FR-B1-065,connecteurs logiques,missing,,,,,
 13,5,FR-B1-065,subjonctif,missing,,,,,
 13,5,FR-B1-065,conditionnel,missing,,,,,

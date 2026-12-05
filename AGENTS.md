@@ -120,13 +120,13 @@ presence in text is not learner production.
 
 ## Course coverage
 `npm run audit:coverage` -> `docs/COURSE_COVERAGE.md`, checked against `data/course-plan.json`
-(EN/FR/RU general A1-C2, IT A1-B1, EL A1-A2). There is no A0 level and no A0 curriculum file
+(EN/FR/RU general A1-C2, IT A1-B1, EL A1-A2). There is no A1 level and no A1 curriculum file
 anywhere: the entry band is A1, and A1 courses carry 142-180 lessons, i.e. two blocks. Twelve
-`general-*-a0` manifest entries are pure placeholders.
+`general-*-a1` manifest entries are pure placeholders.
 
-The A0 level does not exist and the manifest no longer claims it: the twelve `general-*-a0` entries and
-`grammar-en-a0` were deleted, `general-en-a0-a1` retired to `not_yet_available` (it has 48 decks under
-`lessons/general-english-a0` but no curriculum JSON), and `general-en-c1` hidden until built. The English
+The A1 level does not exist and the manifest no longer claims it: the twelve `general-*-a1` entries and
+`grammar-en-a1-foundations` were deleted, `general-en-a1-entry` retired to `not_yet_available` (it has 48 decks under
+`lessons/general-english-a1` but no curriculum JSON), and `general-en-c1` hidden until built. The English
 entry band is `general-en-a1` (180 lessons from `curriculums/en/general/A1.json`). Manifest totals after
 the change: **169 entries, 50 visible, 2357/2859 lesson slots, 2167 lesson files** - the previous
 "2470 available lessons" included 65 C1 slots whose files never existed.
@@ -135,15 +135,15 @@ Two things this audit corrected in earlier notes: `general-en-c1` is visible wit
 lessons (its roadmap lists 64 entries with an empty `lessonFile`, and an empty path used to join to
 the repo root and count as present), and Russian has **six curricula written** (A1 142 lessons)
 with no roadmap, so all six entries are hidden. English also carries the entry band twice:
-`general-en-a1` (180, from `curriculums/en/general/A1.json`) and `general-en-a0-a1` (48 decks under
-`lessons/general-english-a0`, from a curriculum id with no JSON file).
+`general-en-a1` (180, from `curriculums/en/general/A1.json`) and `general-en-a1-entry` (48 decks under
+`lessons/general-english-a1`, from a curriculum id with no JSON file).
 
 ## Russian A1 and the monolingual rule
 `build_decks.py --lang ru --level a1 --write` builds the 142 decks of `lessons/general-russian-a1/` and
 `roadmaps/general-ru-a1.json`; see `docs/RUSSIAN_A1_BUILD.md`. **Published** after two content passes:
 `scripts/content/fill_ru_a1_vocabulary.py` replaced 102 English vocabulary lists (module 6 listed
 `supermarket, bakery, pharmacy`; the curriculum now holds 868 Russian words) and
-`scripts/content/normalize_ru_a1_titles.py` turned `Раздел 0: Первые шаги (A0)`, `MODULE 1. ...` and
+`scripts/content/normalize_ru_a1_titles.py` turned `Раздел 0: Первые шаги (A1)`, `MODULE 1. ...` and
 `МОДУЛЬ 2. ...` into `Модуль N. Sentence case`. Both scripts are idempotent. The 142 decks carry no empty
 element; six still print an English quiz prompt, `Переведите «I like this book»:`, which lives in
 COSYmanuals and should become a Russian sentence.
@@ -364,7 +364,7 @@ one lesson file (`lessons/science-en/manifest.json`) is a manifest, not a deck; 
 comparison is always on the bare slug. After the three fixes the registry-miss count fell from 541 to 1.
 
 The remaining 572 slide mismatches are real and concentrated: every general French A2 deck (0 of 65 clean),
-every English A0 deck, 308 English and 203 French decks in total. A deck is clean when links, slides and pages
+every English A1 deck, 308 English and 203 French decks in total. A deck is clean when links, slides and pages
 agree; the decks built by the newest generators (French C1/C2, English B1/B2, Greek, Italian, Russian A2-C2)
 are clean because one source writes both the link and the slide, and the older decks attached their links
 afterwards. French B2 cites `rhetorical-devices-in-youth-advocacy`, which does not exist in the manual.
@@ -822,12 +822,12 @@ Italian B1 Environment, Politics and Science, Russian B1 Environment - because t
 label and on a label without a theme; `tests/theme-labels.test.js` covers it. All five languages label all 48 themes, and
 the four `services` labels for a slug no schema has were renamed to `administration`.
 
-Seven sets are committed, one per level the dictionary can fill: Italian A0-A1 (1 278 entries, 31 themes), Italian
-A2 (977, 24), French A2 (984, 21), Russian A0-A1 (878, 26), Russian A2 (1 445, 24), Greek A0-A1 (1 123, 28) and
+Seven sets are committed, one per level the dictionary can fill: Italian A1 (1 278 entries, 31 themes), Italian
+A2 (977, 24), French A2 (984, 21), Russian A1 (878, 26), Russian A2 (1 445, 24), Greek A1 (1 123, 28) and
 Greek A2 (321, 14) - 175 pages, 7 006 rows, 0 unknown ids, against the 2 740 hand-written rows the manual held
 before. Greek A2 had no manual folder at all and got one for this; its page claims no authored module, unlike the
-A0-A1 pages that carry six written units each. Each level index links
-its set beside the authored modules (*Lessico completo A0-A1*, *Lessico completo A2*, *Lexique complet A2*); the
+A1 pages that carry six written units each. Each level index links
+its set beside the authored modules (*Lessico completo A1*, *Lessico completo A2*, *Lexique complet A2*); the
 authored pages stay, because the comparison is the point. A dry run writes nothing and prints the theme/entry table.
 
 Page chrome is per language too (`ui` in the same file: manual name, entries, themes, back link, level, subtitle,
@@ -910,7 +910,7 @@ Two batches of that backlog are written: 34 Greek A1 entries in COSYdata (`vocab
 communication,descriptors,grammar}`, commit 9014162) -- the 24 letters plus ήχος, θέση, νόημα, ρόλος, σειρά,
 άνθρωπος, ομάδα, λέγομαι, έτοιμος, καλά. That moved Greek A1 from 40 % to 43 % resolved and 48 % to 52 % of
 linkable, and cut its content gap from 219 to 201. Two COSYdata rules cost a round trip each: a countable noun at
-A0-A1 must carry `plural_form` and an invariable noun must not, and a transcription equal to the id slug is
+A1 must carry `plural_form` and an invariable noun must not, and a transcription equal to the id slug is
 flagged as pseudo-transcription (Greek letter names take a stress mark anyway: `/ˈmi/`). Any branch that
 regenerates the indexes must be cut from current main -- a branch built on stale indexes conflicts on every
 generated file.
@@ -919,7 +919,7 @@ The second batch (COSYdata d0e58df) added 96 more Greek A1 entries -- the partic
 pronoun τίποτα, the connectors, 20 adverbs, the time words, the abstract nouns the units name, the culture
 shelf and the everyday words -- and moved Greek A1 from 43 % to 64 % resolved, 48 % to 77 % of linkable, and
 its content gap from 201 to 92; Greek A2 went from 30 % to 41 %. Two traps: a Greek lemma may already exist
-under the other spelling (`άνδρας` in `vocabulary/el/a0_a1/family.json`, so `άντρας` was a duplicate id), and
+under the other spelling (`άνδρας` in `vocabulary/el/a1/family.json`, so `άντρας` was a duplicate id), and
 `να` `μην` `ας` are unstressed clitics whose true transcription `/na/` is flagged as pseudo-transcription --
 they sit in the quality baseline rather than carrying false IPA. Writing entries changes resolution only: the
 course vocabulary count stays at 520 items per level, so the percentages move while the basis does not.
@@ -929,7 +929,7 @@ the feminine/neuter forms of `εύκολος`/`δύσκολος`: Greek A1 is no
 content gaps, after 40 % at the start. COSYdata schema traps, each one a wasted validation cycle: `theme` and
 `sub_theme` must be a pair listed in `schemas/themes.json` (not invented sub-themes such as `grammar/quantifiers`);
 `plural_form` is rejected on a determiner, which keeps its plural in `related_forms`; an entry needs `antonyms`
-unless it carries `status: needs_review` or `no_antonym`; and the `a0_a1` shelf is easy to miss -- `χρόνος`
+unless it carries `status: needs_review` or `no_antonym`; and the `a1` shelf is easy to miss -- `χρόνος`
 lived there with the regular plural `χρόνοι`, so the course form `χρόνια` belongs in `related_forms`.
 
 The first Italian batch (COSYdata bfd1d0d, 36 entries) went into the existing `vocabulary/it/a2/*.json` files, one
@@ -999,7 +999,7 @@ The audit now covers Russian A1 (`general-ru-a1`), which had never been measured
 content gaps at the first run, 83 % and 138 gaps after 96 entries (COSYdata b364968). Russian needed three things in
 `scripts/audit-vocab-links.py`: a `METALANGUAGE['ru']` list, a `ENDINGS['ru']` table (nominal plurals and cases,
 adjective endings, verb present and past) and the course id in `COURSES`. Russian entries live in the flat
-`vocabulary/ru/a0_a1/` folder, not in per-theme directories like Italian and Greek.
+`vocabulary/ru/a1/` folder, not in per-theme directories like Italian and Greek.
 
 The retired-id check earned its keep there: `ru:otkryt:verb` and `ru:zakryt:verb` are in `shared/id-aliases.json` as
 renamed to the imperfective `otkryvat` / `zakryvat`, so writing the perfective as a new headword is a validation
@@ -1091,7 +1091,7 @@ Russian stem `писа` matched **`записаться`** and **`расписа
 with a trailing space, which "записаться" cannot satisfy.
 
 The new family immediately found a course gap of its own: f55 is covered by **no A2 course**, and the
-`written` share is 0% at A0 and A1 - no entry-level course states a writing can-do at all, in any of the
+`written` share is 0% at A1 and A1 - no entry-level course states a writing can-do at all, in any of the
 five languages. The registry can now see that; before the family existed it could not be asked.
 
 The four smaller holes are a family too. **`system`** holds f58 A1 *Pronounce words and sounds clearly*,
@@ -1175,7 +1175,7 @@ related to me`). French A1 followed with 22, then 8 more English A1, 18 of Engli
 (`audit-functions.py --proposal`): 12 topic can-dos over 3 published courses, plus 14 over courses the manifest
 does not carry.
 
-That split matters: `curriculum-english-a0`, `-a0-a1` and `-a2` are not in `FULL_MANIFEST` at all, so a queue
+That split matters: `curriculum-english-a1-foundations`, `-a1` and `-a2` are not in `FULL_MANIFEST` at all, so a queue
 that mixed them with published work sent the reader to decks no learner can reach. The proposal now reads the
 manifest and prints the two groups separately.
 
@@ -1205,7 +1205,7 @@ step from keywords rather than rewrites - if a keyword set is written only again
 ## Target programme scoreboard
 
 `scripts/audit-target-programme.py` (`npm run audit:programme`) scores the platform against the programme it is
-meant to deliver: English, French and Russian from the entry band to C2, Italian to B1, Greek to A2, with A0
+meant to deliver: English, French and Russian from the entry band to C2, Italian to B1, Greek to A2, with A1
 folded into the A1 course. Today: **23 of 23 promised level courses complete**, 3 721 lesson slots published.
 
 It also compares the written syllabus with the published roadmap by title, and that is where the one real
@@ -1255,7 +1255,7 @@ The four refusals are the sense class the floor cannot catch - `project:verb` (p
 project, `key-important`, `table-list`, `life` (life expectancy) - because the other sense is filed *above* the target
 as well, so no lower entry exists to answer the lesson.
 
-The move exposed four rules worth keeping: a noun moved down to A0-B1 must carry `plural_form` (the schema caught
+The move exposed four rules worth keeping: a noun moved down to A1-B1 must carry `plural_form` (the schema caught
 three), a `plural_form` equal to the singular is a defect (two), a level lives in the field *and* the folder so both
 must be written by one script, and a move can reveal a wrong part of speech (`en:disappear:adjective` defined as a
 verb, renamed to `en:disappear:verb` with an alias). The manual's generated pages are a projection of the dictionary,
@@ -1324,8 +1324,8 @@ per theme, one flashcard per dictionary entry, each carrying `data-vocab-id`. Tw
 level the dictionary can fill: en a1-c2, fr a1-c2, ru a1-c2, it a1-b1, el a1-a2 - 549 files (526 word pages plus 23
 theme indexes), 25 768 rows, and 0 rows naming an id that COSYdata does not hold. `npm run audit:vocab-manual` now
 measures the other direction too, which nothing did before: every entry at those levels appears in its level's pages,
-25 768 of 25 768, 0 missing. A0 is folded into A1 on both sides - `OWN_BANDS` in the builder, the same table copied in
-the audit - because the platform has no A0 course and the entry band is A1. English is 13 605 of those rows over 201 pages, and it is the only language
+25 768 of 25 768, 0 missing. A1 is folded into A1 on both sides - `OWN_BANDS` in the builder, the same table copied in
+the audit - because the platform has no A1 course and the entry band is A1. English is 13 605 of those rows over 201 pages, and it is the only language
 that uses all 46 theme slugs, so `scripts/data/theme-labels.json` carries 48 labels per language now - the table is
 complete for every slug the schema has, whether or not the level files an entry under it.
 
@@ -1406,7 +1406,7 @@ resolved to discourse, and the curriculum was right: 23 of the unit's 40 words s
 the bucket for fixed social expressions, and *source, désinformation, censure, slogan, cible* are not one. 24 entries
 were refiled through `scripts/theme-mismatch-corrections.json` - 16 to `media/general`, 7 to `communication/general`,
 `consommateur` to `business/commerce` - and the run also caught a stale correction (`fr:infirmier:noun` expected in
-a0_a1/work.json, actually in a2/communication.json filed as a greeting). `general-fr-b1` went 2 of 3 to 3 of 3 and the
+a1/work.json, actually in a2/communication.json filed as a greeting). `general-fr-b1` went 2 of 3 to 3 of 3 and the
 platform total 88 to 89. The lesson: a unit that disagrees with its words is a question, and the answer may be the
 dictionary's filing rather than the unit's tag - read the entries before retagging the unit.
 
@@ -1512,11 +1512,11 @@ repositories plus the proposed level model. Facts worth remembering before touch
 - French recycles no grammar between levels (1 id at A2, 0 after); EN/RU/IT/EL recycle 9–23 ids by
   accident, pointing at the lower-level page instead of a deeper moment.
 - Per-lesson vocabulary is a quota, not a selection: FR/RU/IT/EL carry exactly 8 items per lesson,
-  EN about 10. The A0–A1 lesson spec asks for 10–20 items + 5–10 chunks.
+  EN about 10. The A1 lesson spec asks for 10–20 items + 5–10 chunks.
 - Course sizes disagree: EN A1 180 / A2 141 / B1 120 / B2 121 / C1 94 / C2 65, with 16/46/40/40/40
   lessons in "Additional Legacy Topics & Draft Lessons"; FR/RU 142 at A1 then 65; IT/EL 65.
-- 48 lesson files are already reused by two roadmaps (`general-en-a0` and `general-en-a0-a1`),
-  which duplicate each other; A0 should be `sublevel: "start"` of A1, not a course id.
+- 48 lesson files are already reused by two roadmaps (`general-en-a1-foundations` and `general-en-a1-entry`),
+  which duplicate each other; A1 should be `sublevel: "start"` of A1, not a course id.
 
 ## Phase 1 (2026-11-28): schema + French B1 pilot
 - Optional curriculum fields now exist in `curriculums/_schema/curriculum.schema.json`: unit
@@ -1586,7 +1586,7 @@ repositories plus the proposed level model. Facts worth remembering before touch
   the catalogue sits outside the model. 0 entries point at a missing file, 0 deck-level mismatches,
   166 JSON decks have no can-do (science-en decks reused by the discussion courses, and the 28
   French pronunciation decks under `lessons/french-pronunciation/<level>/`). 47 decks are reused
-  across courses and all of them are the A0 -> A0-A1 -> A1 ladder. A JSON loader must not treat
+  across courses and all of them are the A1 -> A1 -> A1 ladder. A JSON loader must not treat
   `.xml` as a missing file - that mistake first read as "455 lessons missing", which was false.
 - `scripts/xml-lesson-to-json.py --dry-run --write` renders `docs/XML_MIGRATION_DRY_RUN.md`: all
   456 legacy XML lessons convert into the JSON deck shape with character-exact text parity (the

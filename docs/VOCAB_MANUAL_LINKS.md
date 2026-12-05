@@ -13,7 +13,7 @@ the link the platform rule asks for, and it holds.
 
 **0 generated pages carry 0 rows, every one of them stamped; 0 of 0 dictionary entries at those levels are projected (0 missing).**
 
-The A0 shelf is folded into A1 on purpose, because the platform has no A0 course and the entry band is A1;
+The A1 shelf is folded into A1 on purpose, because the platform has no A1 course and the entry band is A1;
 `OWN_BANDS` in `build-vocab-manual.py` is where that is declared, and this audit folds it the same way so
 the two cannot disagree.
 

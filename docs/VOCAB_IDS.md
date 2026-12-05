@@ -51,7 +51,7 @@ architecture doc. Absent fields mean "not mapped yet", so nothing existing break
         { "text": "Exiger", "status": "exact", "id": "fr:exiger:verb", "level": "A2",
           "alternatives": [] },
         { "text": "Réserves", "status": "related", "id": null, "level": null,
-          "alternatives": [{ "id": "fr:réserver:verb", "word": "réserver", "level": "A0" }] }
+          "alternatives": [{ "id": "fr:réserver:verb", "word": "réserver", "level": "A1" }] }
       ] } } }
 ```
 

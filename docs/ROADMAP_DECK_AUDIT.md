@@ -82,7 +82,7 @@ level, unit theme - can be checked for them.
 
 | courses sharing decks | decks |
 |---|---|
-| general-en-a0 + general-en-a0-a1 | 32 |
-| general-en-a0-a1 + general-en-a1 | 7 |
-| general-en-a0 + general-en-a0-a1 + general-en-a0-a1-inspired | 4 |
-| general-en-a0-a1 + general-en-a0-a1-inspired | 4 |
+| general-en-a1-foundations + general-en-a1-entry | 32 |
+| general-en-a1-entry + general-en-a1 | 7 |
+| general-en-a1-foundations + general-en-a1-entry + general-en-a1-inspired | 4 |
+| general-en-a1-entry + general-en-a1-inspired | 4 |

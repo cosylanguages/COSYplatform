@@ -28,7 +28,7 @@ from collections import Counter, defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEVELS = ["a1", "a2", "b1", "b2", "c1", "c2"]
-BAND_RANK = {"a0": 0, "a0_a1": 0.5, "a1": 1, "a2": 2, "b1": 3, "b2": 4, "c1": 5, "c2": 6}
+BAND_RANK = {"a1": 0, "a1": 0.5, "a1": 1, "a2": 2, "b1": 3, "b2": 4, "c1": 5, "c2": 6}
 DEFAULT_LANGS = ["en", "fr", "ru", "it", "el"]
 
 
@@ -78,8 +78,8 @@ def curriculum_files(lang: str) -> list[tuple[str, str, str]]:
     return sorted(out)
 
 
-# COSYdata files the entry band as a0/a0_a1/a1; an A1 lesson is at its level in any of the three
-OWN_BANDS = {"a1": {"a0", "a0_a1", "a1"}}
+# COSYdata files the entry band as a1/a1/a1; an A1 lesson is at its level in any of the three
+OWN_BANDS = {"a1": {"a1", "a1", "a1"}}
 
 
 def classify(item_bands: set[str], level: str) -> str:

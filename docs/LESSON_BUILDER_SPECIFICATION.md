@@ -17,11 +17,11 @@ This document specifies the architecture, data models, template designs, UI/UX w
 ## 2. Template Specifications
 
 ### Template 1: General Lesson Template
-Used for structured language learning (CEFR levels A0-C2).
+Used for structured language learning (CEFR levels A1-C2).
 
 **Sections & Block Sequence**:
 1. **Header & Metadata**:
-   - Title, CEFR Level (A0-C2), Language (EN, FR, RU), Unit/Roadmap association, Estimated duration (e.g., 50 mins).
+   - Title, CEFR Level (A1-C2), Language (EN, FR, RU), Unit/Roadmap association, Estimated duration (e.g., 50 mins).
 2. **Warm-up / Lead-in**:
    - Visual prompt (image/quote) + 2-3 opening questions.
 3. **Vocabulary & Expressions**:

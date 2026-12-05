@@ -47,7 +47,7 @@ const customSource = getSourceArg();
 function parseFilenameMetadata(filename) {
   const basename = path.basename(filename, '.json');
   if (basename === 'introductory-english') {
-    return { courseId: 'introductory-english', courseType: 'general', language: 'en', cefr: 'a0' };
+    return { courseId: 'introductory-english', courseType: 'general', language: 'en', cefr: 'a1' };
   }
 
   const parts = basename.split('-');

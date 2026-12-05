@@ -115,12 +115,12 @@ test('an antonym annotation and a UK/US variant tag are not part of the headword
 function generatedFixture() {
   const base = fs.mkdtempSync(path.join(os.tmpdir(), 'cosy-vocab-generated-'));
   const data = path.join(base, 'COSYdata', 'vocabulary', 'fr');
-  fs.mkdirSync(path.join(data, 'a0'), { recursive: true });
   fs.mkdirSync(path.join(data, 'a1'), { recursive: true });
-  fs.writeFileSync(path.join(data, 'a0', 'animals.json'),
-    JSON.stringify([{ id: 'fr:chat:noun', word: 'chat', level: 'A0' }]), 'utf8');
   fs.writeFileSync(path.join(data, 'a1', 'animals.json'),
-    JSON.stringify([{ id: 'fr:chien:noun', word: 'chien', level: 'A1' }]), 'utf8');
+    JSON.stringify([
+      { id: 'fr:chat:noun', word: 'chat', level: 'A1' },
+      { id: 'fr:chien:noun', word: 'chien', level: 'A1' }
+    ]), 'utf8');
   const page = path.join(base, 'manuals', 'fr', 'vocabulary', 'a1', 'generated');
   fs.mkdirSync(page, { recursive: true });
   fs.writeFileSync(path.join(page, 'animals.html'), `<html><body>
@@ -130,7 +130,7 @@ function generatedFixture() {
   return base;
 }
 
-test('the generated layer is measured, and the A0 shelf counts towards A1', (t) => {
+test('the generated layer is measured, and the A1 shelf counts towards A1', (t) => {
   if (!hasPython) { t.skip('python3 is not available'); return; }
   const base = generatedFixture();
   const run = spawnSync('python3', ['scripts/audit-vocab-manual-links.py', '--manuals', base,
@@ -138,7 +138,7 @@ test('the generated layer is measured, and the A0 shelf counts towards A1', (t) 
   { cwd: root, encoding: 'utf8' });
   assert.equal(run.status, 0, run.stderr);
   assert.match(run.stdout, /\| fr \| 1 \| A1 \| 2 \| 1 \| 2 \| 50\.0% \| 1 \|/,
-    'one page, two rows, one stamped, two entries wanted because A0 folds into A1, one projected, one missing');
+    'one page, two rows, one stamped, two entries wanted because both entries are in A1, one projected, one missing');
   assert.match(run.stdout, /1 generated pages carry 2 rows, every one of them stamped; 1 of 2 dictionary entries/);
   fs.rmSync(base, { recursive: true, force: true });
 });

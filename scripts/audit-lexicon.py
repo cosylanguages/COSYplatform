@@ -24,7 +24,7 @@ import unicodedata
 from collections import Counter, defaultdict
 
 LEVELS = ["a1", "a2", "b1", "b2", "c1", "c2"]
-BANDS = ["a0", "a0_a1", "a1", "a2", "b1", "b2", "c1", "c2"]
+BANDS = ["a1", "a1", "a1", "a2", "b1", "b2", "c1", "c2"]
 DEFAULT_LANGS = ["en", "fr", "ru", "it", "el"]
 
 

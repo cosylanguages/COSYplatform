@@ -65,8 +65,8 @@ test('course aliases normalize to the canonical course type', () => {
 });
 
 test('level bands map course levels to the four dashboard bands', () => {
-  assert.equal(core.levelToBand('A0'), 'a0-a1');
-  assert.equal(core.levelToBand('A1'), 'a0-a1');
+  assert.equal(core.levelToBand('A1'), 'a1');
+  assert.equal(core.levelToBand('A1'), 'a1');
   assert.equal(core.levelToBand('A2'), 'a2');
   assert.equal(core.levelToBand('B1'), 'b1-b2');
   assert.equal(core.levelToBand('B2-C1'), 'b1-b2');
@@ -166,7 +166,7 @@ test('course challenge bank is complete and internally consistent', () => {
     assert.ok(!ids.has(card.id), `duplicate id: ${card.id}`);
     ids.add(card.id);
     assert.ok(['speaking', 'writing', 'issue'].includes(card.skill), `bad skill: ${card.id}`);
-    assert.ok(['a0-a1', 'a2', 'b1-b2', 'c1-c2'].includes(card.level), `bad level: ${card.id}`);
+    assert.ok(['a1', 'a2', 'b1-b2', 'c1-c2'].includes(card.level), `bad level: ${card.id}`);
     assert.ok(card.title && card.prompt, `missing copy: ${card.id}`);
     if (card.course === 'professional') {
       assert.ok(card.vertical, `professional card needs a vertical: ${card.id}`);
@@ -191,12 +191,12 @@ test('every professional vertical has speaking and writing cards for both bands'
 });
 
 test('spoken, travelling and relocation cover every band they are offered at', () => {
-  for (const level of ['a0-a1', 'a2', 'b1-b2', 'c1-c2']) {
+  for (const level of ['a1', 'a2', 'b1-b2', 'c1-c2']) {
     const spoken = bank.cards.filter((card) => card.course === 'spoken' && card.level === level);
     assert.equal(spoken.filter((card) => card.focus === 'fluency').length, 1, `spoken/${level} fluency`);
     assert.equal(spoken.filter((card) => card.focus === 'interaction').length, 1, `spoken/${level} interaction`);
   }
-  for (const level of ['a0-a1', 'a2', 'b1-b2']) {
+  for (const level of ['a1', 'a2', 'b1-b2']) {
     const travelling = bank.cards.filter((card) => card.course === 'travelling' && card.level === level);
     assert.ok(travelling.some((card) => card.skill === 'speaking'), `travelling/${level} speaking`);
     assert.ok(travelling.some((card) => card.skill === 'issue'), `travelling/${level} issue`);
@@ -245,7 +245,7 @@ test('French bank is complete and internally consistent', () => {
     assert.ok(!ids.has(card.id), `duplicate id: ${card.id}`);
     ids.add(card.id);
     assert.ok(['speaking', 'writing', 'issue'].includes(card.skill), `bad skill: ${card.id}`);
-    assert.ok(['a0-a1', 'a2', 'b1-b2', 'c1-c2'].includes(card.level), `bad level: ${card.id}`);
+    assert.ok(['a1', 'a2', 'b1-b2', 'c1-c2'].includes(card.level), `bad level: ${card.id}`);
     assert.ok(card.title && card.prompt, `missing copy: ${card.id}`);
     if (card.course === 'professional') {
       assert.ok(card.vertical, `professional card needs a vertical: ${card.id}`);
@@ -301,7 +301,7 @@ test('Russian bank is complete and internally consistent', () => {
     assert.ok(!ids.has(card.id), `duplicate id: ${card.id}`);
     ids.add(card.id);
     assert.ok(['speaking', 'writing', 'issue'].includes(card.skill), `bad skill: ${card.id}`);
-    assert.ok(['a0-a1', 'a2', 'b1-b2', 'c1-c2'].includes(card.level), `bad level: ${card.id}`);
+    assert.ok(['a1', 'a2', 'b1-b2', 'c1-c2'].includes(card.level), `bad level: ${card.id}`);
     assert.ok(card.title && card.prompt, `missing copy: ${card.id}`);
     if (card.skill === 'writing') {
       assert.ok(card.minutes > 0, `writing card needs minutes: ${card.id}`);

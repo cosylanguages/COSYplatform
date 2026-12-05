@@ -1912,7 +1912,7 @@
     }
 
     function teacherLevelOrder(level) {
-      const order = ['a0', 'a1', 'a2', 'b1', 'b2', 'c1', 'c2'];
+      const order = ['a1', 'a1', 'a2', 'b1', 'b2', 'c1', 'c2'];
       const first = String(level || '').toLowerCase().split('-')[0];
       const index = order.indexOf(first);
       return index === -1 ? 99 : index;

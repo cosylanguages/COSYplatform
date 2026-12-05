@@ -3,8 +3,8 @@
   "language": "it",
   "generatedBy": "scripts/build-form-lemmas.py",
   "source": "COSYdata form fields",
-  "forms": 1353,
-  "ambiguousDropped": 8,
+  "forms": 1570,
+  "ambiguousDropped": 12,
   "ambiguous": [
    {
     "form": "pesci",
@@ -35,17 +35,17 @@
     ]
    },
    {
-    "form": "leggi",
-    "lemmas": [
-     "it:legge:noun",
-     "it:leggere:verb"
-    ]
-   },
-   {
     "form": "bilanci",
     "lemmas": [
      "it:bilancio-budget:noun",
      "it:bilancio:noun"
+    ]
+   },
+   {
+    "form": "suoni",
+    "lemmas": [
+     "it:suonare:verb",
+     "it:suono:noun"
     ]
    },
    {
@@ -56,10 +56,38 @@
     ]
    },
    {
+    "form": "leggi",
+    "lemmas": [
+     "it:legge:noun",
+     "it:leggere:verb"
+    ]
+   },
+   {
+    "form": "date",
+    "lemmas": [
+     "it:dare:verb",
+     "it:data:noun"
+    ]
+   },
+   {
+    "form": "andate",
+    "lemmas": [
+     "it:andare:verb",
+     "it:andata:noun"
+    ]
+   },
+   {
     "form": "conoscenze",
     "lemmas": [
      "it:conoscenza-persona:noun",
      "it:conoscenza-sapere:noun"
+    ]
+   },
+   {
+    "form": "aspetti",
+    "lemmas": [
+     "it:aspettare:verb",
+     "it:aspetto:noun"
     ]
    }
   ]
@@ -68,28 +96,28 @@
   "abbia": {
    "lemmaId": "it:avere:verb",
    "lemma": "avere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "abbiamo": {
    "lemmaId": "it:avere:verb",
    "lemma": "avere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "abbiano": {
    "lemmaId": "it:avere:verb",
    "lemma": "avere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "abbiate": {
    "lemmaId": "it:avere:verb",
    "lemma": "avere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
@@ -135,6 +163,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "accuse": {
+   "lemmaId": "it:accusa:noun",
+   "lemma": "accusa",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "aceti": {
    "lemmaId": "it:aceto:noun",
    "lemma": "aceto",
@@ -146,6 +181,13 @@
    "lemmaId": "it:acquisto:noun",
    "lemma": "acquisto",
    "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "adattamenti": {
+   "lemmaId": "it:adattamento:noun",
+   "lemma": "adattamento",
+   "level": "B2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -205,10 +247,17 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "agevolazioni": {
+   "lemmaId": "it:agevolazione:noun",
+   "lemma": "agevolazione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "aggettivi": {
    "lemmaId": "it:aggettivo:noun",
    "lemma": "aggettivo",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -247,10 +296,31 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "alfabetizzazioni": {
+   "lemmaId": "it:alfabetizzazione:noun",
+   "lemma": "alfabetizzazione",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "allarmi antincendio": {
    "lemmaId": "it:allarme-antincendio:noun",
    "lemma": "allarme antincendio",
    "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "allegati": {
+   "lemmaId": "it:allegato:noun",
+   "lemma": "allegato",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "allenamenti": {
+   "lemmaId": "it:allenamento:noun",
+   "lemma": "allenamento",
+   "level": "A2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -289,17 +359,24 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "altoparlanti": {
+   "lemmaId": "it:altoparlante:noun",
+   "lemma": "altoparlante",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "alunni": {
    "lemmaId": "it:alunno:noun",
    "lemma": "alunno",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
   "amaretti": {
    "lemmaId": "it:amaretto:noun",
    "lemma": "amaretto",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -327,7 +404,7 @@
   "amici": {
    "lemmaId": "it:amico:noun",
    "lemma": "amico",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -348,98 +425,91 @@
   "andasse": {
    "lemmaId": "it:andare:verb",
    "lemma": "andare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "andassero": {
    "lemmaId": "it:andare:verb",
    "lemma": "andare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "andassi": {
    "lemmaId": "it:andare:verb",
    "lemma": "andare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "andassimo": {
    "lemmaId": "it:andare:verb",
    "lemma": "andare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "andaste": {
    "lemmaId": "it:andare:verb",
    "lemma": "andare",
-   "level": "A0",
-   "form": "verb",
-   "field": "conjugation"
-  },
-  "andate": {
-   "lemmaId": "it:andare:verb",
-   "lemma": "andare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "andiamo": {
    "lemmaId": "it:andare:verb",
    "lemma": "andare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "andiate": {
    "lemmaId": "it:andare:verb",
    "lemma": "andare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "andrebbe": {
    "lemmaId": "it:andare:verb",
    "lemma": "andare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "andrebbero": {
    "lemmaId": "it:andare:verb",
    "lemma": "andare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "andrei": {
    "lemmaId": "it:andare:verb",
    "lemma": "andare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "andremmo": {
    "lemmaId": "it:andare:verb",
    "lemma": "andare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "andreste": {
    "lemmaId": "it:andare:verb",
    "lemma": "andare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "andresti": {
    "lemmaId": "it:andare:verb",
    "lemma": "andare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
@@ -478,6 +548,20 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "annunci": {
+   "lemmaId": "it:annuncio:noun",
+   "lemma": "annuncio",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ansie": {
+   "lemmaId": "it:ansia:noun",
+   "lemma": "ansia",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "antefatti": {
    "lemmaId": "it:antefatto:noun",
    "lemma": "antefatto",
@@ -499,10 +583,17 @@
    "form": "adjective",
    "field": "related_forms"
   },
+  "anticipi": {
+   "lemmaId": "it:anticipo:noun",
+   "lemma": "anticipo",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "aperitivi": {
    "lemmaId": "it:aperitivo:noun",
    "lemma": "aperitivo",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -516,7 +607,7 @@
   "appartamenti": {
    "lemmaId": "it:appartamento:noun",
    "lemma": "appartamento",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -541,6 +632,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "appunti": {
+   "lemmaId": "it:appunto:noun",
+   "lemma": "appunto",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "arance": {
    "lemmaId": "it:arancia:noun",
    "lemma": "arancia",
@@ -548,9 +646,23 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "arbitri": {
+   "lemmaId": "it:arbitro:noun",
+   "lemma": "arbitro",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "architetti": {
    "lemmaId": "it:architetto:noun",
    "lemma": "architetto",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "arcobaleni": {
+   "lemmaId": "it:arcobaleno:noun",
+   "lemma": "arcobaleno",
    "level": "A2",
    "form": "noun",
    "field": "plural_form"
@@ -653,13 +765,6 @@
    "form": "verb",
    "field": "conjugation"
   },
-  "aspetti": {
-   "lemmaId": "it:aspettare:verb",
-   "lemma": "aspettare",
-   "level": "A1",
-   "form": "verb",
-   "field": "conjugation"
-  },
   "aspettiamo": {
    "lemmaId": "it:aspettare:verb",
    "lemma": "aspettare",
@@ -674,9 +779,23 @@
    "form": "verb",
    "field": "conjugation"
   },
+  "assenze": {
+   "lemmaId": "it:assenza:noun",
+   "lemma": "assenza",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "assicurazioni": {
    "lemmaId": "it:assicurazione:noun",
    "lemma": "assicurazione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "associazioni": {
+   "lemmaId": "it:associazione:noun",
+   "lemma": "associazione",
    "level": "B1",
    "form": "noun",
    "field": "plural_form"
@@ -702,6 +821,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "attaccanti": {
+   "lemmaId": "it:attaccante:noun",
+   "lemma": "attaccante",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "atteggiamenti": {
    "lemmaId": "it:atteggiamento:noun",
    "lemma": "atteggiamento",
@@ -712,7 +838,7 @@
   "atterraggi": {
    "lemmaId": "it:atterraggio:noun",
    "lemma": "atterraggio",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -765,101 +891,108 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "avanguardie": {
+   "lemmaId": "it:avanguardia:noun",
+   "lemma": "avanguardia",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "avesse": {
    "lemmaId": "it:avere:verb",
    "lemma": "avere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "avessero": {
    "lemmaId": "it:avere:verb",
    "lemma": "avere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "avessi": {
    "lemmaId": "it:avere:verb",
    "lemma": "avere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "avessimo": {
    "lemmaId": "it:avere:verb",
    "lemma": "avere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "aveste": {
    "lemmaId": "it:avere:verb",
    "lemma": "avere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "avete": {
    "lemmaId": "it:avere:verb",
    "lemma": "avere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "avrebbe": {
    "lemmaId": "it:avere:verb",
    "lemma": "avere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "avrebbero": {
    "lemmaId": "it:avere:verb",
    "lemma": "avere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "avrei": {
    "lemmaId": "it:avere:verb",
    "lemma": "avere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "avremmo": {
    "lemmaId": "it:avere:verb",
    "lemma": "avere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "avreste": {
    "lemmaId": "it:avere:verb",
    "lemma": "avere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "avresti": {
    "lemmaId": "it:avere:verb",
    "lemma": "avere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "avverbi": {
    "lemmaId": "it:avverbio:noun",
    "lemma": "avverbio",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
   "avvocati": {
    "lemmaId": "it:avvocato:noun",
    "lemma": "avvocato",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -880,14 +1013,21 @@
   "bagagli": {
    "lemmaId": "it:valigia-da-viaggio:noun",
    "lemma": "bagaglio",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
   "bagni": {
    "lemmaId": "it:bagno:noun",
    "lemma": "bagno",
-   "level": "A0",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "baie": {
+   "lemmaId": "it:baia:noun",
+   "lemma": "baia",
+   "level": "A2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -912,6 +1052,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "bambine": {
+   "lemmaId": "it:bambina:noun",
+   "lemma": "bambina",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "bambini": {
    "lemmaId": "it:bambino:noun",
    "lemma": "bambino",
@@ -930,6 +1077,13 @@
    "lemmaId": "it:banana:noun",
    "lemma": "banana",
    "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "bancarotte": {
+   "lemmaId": "it:bancarotta:noun",
+   "lemma": "bancarotta",
+   "level": "B2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -975,6 +1129,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "benefici": {
+   "lemmaId": "it:beneficio:noun",
+   "lemma": "beneficio",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "benzinai": {
    "lemmaId": "it:benzinaio:noun",
    "lemma": "benzinaio",
@@ -999,42 +1160,42 @@
   "beve": {
    "lemmaId": "it:bere:verb",
    "lemma": "bere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "bevete": {
    "lemmaId": "it:bere:verb",
    "lemma": "bere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "bevi": {
    "lemmaId": "it:bere:verb",
    "lemma": "bere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "beviamo": {
    "lemmaId": "it:bere:verb",
    "lemma": "bere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "bevo": {
    "lemmaId": "it:bere:verb",
    "lemma": "bere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "bevono": {
    "lemmaId": "it:bere:verb",
    "lemma": "bere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
@@ -1143,6 +1304,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "boschi": {
+   "lemmaId": "it:bosco:noun",
+   "lemma": "bosco",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "bottiglie": {
    "lemmaId": "it:bottiglia:noun",
    "lemma": "bottiglia",
@@ -1168,6 +1336,13 @@
    "lemmaId": "it:buco:noun",
    "lemma": "buco",
    "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "bufale": {
+   "lemmaId": "it:bufala:noun",
+   "lemma": "bufala",
+   "level": "B1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -1206,6 +1381,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "calendari": {
+   "lemmaId": "it:calendario:noun",
+   "lemma": "calendario",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "cambi": {
    "lemmaId": "it:cambio:noun",
    "lemma": "cambio",
@@ -1220,6 +1402,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "camere": {
+   "lemmaId": "it:camera:noun",
+   "lemma": "camera",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "camere d'albergo": {
    "lemmaId": "it:camera-dalbergo:noun",
    "lemma": "camera d'albergo",
@@ -1230,7 +1419,7 @@
   "camere da letto": {
    "lemmaId": "it:camera-da-letto:noun",
    "lemma": "camera da letto",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -1276,6 +1465,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "campi": {
+   "lemmaId": "it:campo:noun",
+   "lemma": "campo",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "campi da tennis": {
    "lemmaId": "it:campo-da-tennis:noun",
    "lemma": "campo da tennis",
@@ -1283,9 +1479,30 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "campionati": {
+   "lemmaId": "it:campionato:noun",
+   "lemma": "campionato",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "campioni": {
+   "lemmaId": "it:campione:noun",
+   "lemma": "campione",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "canali": {
    "lemmaId": "it:canale:noun",
    "lemma": "canale",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "candidature": {
+   "lemmaId": "it:candidatura:noun",
+   "lemma": "candidatura",
    "level": "B1",
    "form": "noun",
    "field": "plural_form"
@@ -1328,35 +1545,35 @@
   "capiamo": {
    "lemmaId": "it:capire:verb",
    "lemma": "capire",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "capisce": {
    "lemmaId": "it:capire:verb",
    "lemma": "capire",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "capisci": {
    "lemmaId": "it:capire:verb",
    "lemma": "capire",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "capisco": {
    "lemmaId": "it:capire:verb",
    "lemma": "capire",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "capiscono": {
    "lemmaId": "it:capire:verb",
    "lemma": "capire",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
@@ -1370,9 +1587,16 @@
   "capite": {
    "lemmaId": "it:capire:verb",
    "lemma": "capire",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
+  },
+  "capolavori": {
+   "lemmaId": "it:capolavoro:noun",
+   "lemma": "capolavoro",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
   },
   "cappelli": {
    "lemmaId": "it:cappello:noun",
@@ -1391,7 +1615,7 @@
   "cappuccini": {
    "lemmaId": "it:cappuccino:noun",
    "lemma": "cappuccino",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -1433,7 +1657,7 @@
   "carte d'imbarco": {
    "lemmaId": "it:carta-d-imbarco:noun",
    "lemma": "carta d'imbarco",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -1454,7 +1678,7 @@
   "cartoline": {
    "lemmaId": "it:cartolina:noun",
    "lemma": "cartolina",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -1468,7 +1692,7 @@
   "case": {
    "lemmaId": "it:casa:noun",
    "lemma": "casa",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -1654,6 +1878,20 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "cerotti": {
+   "lemmaId": "it:cerotto:noun",
+   "lemma": "cerotto",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "certificazioni": {
+   "lemmaId": "it:certificazione:noun",
+   "lemma": "certificazione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "cestini": {
    "lemmaId": "it:cestino:noun",
    "lemma": "cestino",
@@ -1745,6 +1983,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "cime": {
+   "lemmaId": "it:cima:noun",
+   "lemma": "cima",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "cinture": {
    "lemmaId": "it:cintura:noun",
    "lemma": "cintura",
@@ -1769,7 +2014,7 @@
   "citofoni": {
    "lemmaId": "it:citofono:noun",
    "lemma": "citofono",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -1825,7 +2070,7 @@
   "cognomi": {
    "lemmaId": "it:cognome:noun",
    "lemma": "cognome",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -1875,6 +2120,13 @@
    "lemmaId": "it:collo:noun",
    "lemma": "collo",
    "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "colline": {
+   "lemmaId": "it:collina:noun",
+   "lemma": "collina",
+   "level": "A2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -1934,10 +2186,17 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "compiti": {
+   "lemmaId": "it:compito:noun",
+   "lemma": "compito",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "compleanni": {
    "lemmaId": "it:compleanno:noun",
    "lemma": "compleanno",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -2042,7 +2301,7 @@
   "condizioni": {
    "lemmaId": "it:condizione:noun",
    "lemma": "condizione",
-   "level": "B1",
+   "level": "A2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -2151,6 +2410,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "consumi": {
+   "lemmaId": "it:consumo:noun",
+   "lemma": "consumo",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "contadini": {
    "lemmaId": "it:contadino:noun",
    "lemma": "contadino",
@@ -2207,6 +2473,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "controargomenti": {
+   "lemmaId": "it:controargomento:noun",
+   "lemma": "controargomento",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "conversazioni": {
    "lemmaId": "it:conversazione:noun",
    "lemma": "conversazione",
@@ -2228,10 +2501,17 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "coppie": {
+   "lemmaId": "it:coppia:noun",
+   "lemma": "coppia",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "cornetti": {
    "lemmaId": "it:cornetto:noun",
    "lemma": "cornetto",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -2242,10 +2522,24 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "correlazioni": {
+   "lemmaId": "it:correlazione:noun",
+   "lemma": "correlazione",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "corridoi": {
    "lemmaId": "it:corridoio:noun",
    "lemma": "corridoio",
    "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "corruzioni": {
+   "lemmaId": "it:corruzione:noun",
+   "lemma": "corruzione",
+   "level": "B2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -2291,6 +2585,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "costumi": {
+   "lemmaId": "it:costume:noun",
+   "lemma": "costume",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "costumi da bagno": {
    "lemmaId": "it:costume-da-bagno:noun",
    "lemma": "costume da bagno",
@@ -2319,6 +2620,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "crescite": {
+   "lemmaId": "it:crescita:noun",
+   "lemma": "crescita",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "crimini": {
    "lemmaId": "it:crimine:noun",
    "lemma": "crimine",
@@ -2333,10 +2641,24 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "criteri": {
+   "lemmaId": "it:criterio:noun",
+   "lemma": "criterio",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "crociere": {
+   "lemmaId": "it:crociera:noun",
+   "lemma": "crociera",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "crostate": {
    "lemmaId": "it:crostata:noun",
    "lemma": "crostata",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -2350,7 +2672,7 @@
   "cucine": {
    "lemmaId": "it:cucina:noun",
    "lemma": "cucina",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -2438,17 +2760,10 @@
    "form": "verb",
    "field": "conjugation"
   },
-  "date": {
-   "lemmaId": "it:dare:verb",
-   "lemma": "dare",
-   "level": "A1",
-   "form": "verb",
-   "field": "conjugation"
-  },
   "date di nascita": {
    "lemmaId": "it:data-di-nascita:noun",
    "lemma": "data di nascita",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -2470,6 +2785,13 @@
    "lemmaId": "it:debito:noun",
    "lemma": "debito",
    "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "decenni": {
+   "lemmaId": "it:decennio:noun",
+   "lemma": "decennio",
+   "level": "A2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -2515,10 +2837,17 @@
    "form": "verb",
    "field": "conjugation"
   },
+  "decisioni": {
+   "lemmaId": "it:decisione:noun",
+   "lemma": "decisione",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "decolli": {
    "lemmaId": "it:decollo:noun",
    "lemma": "decollo",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -2526,6 +2855,13 @@
    "lemmaId": "it:delfino:noun",
    "lemma": "delfino",
    "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "democrazie": {
+   "lemmaId": "it:democrazia:noun",
+   "lemma": "democrazia",
+   "level": "B2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -2550,10 +2886,24 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "depressioni": {
+   "lemmaId": "it:depressione:noun",
+   "lemma": "depressione",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "deserti": {
    "lemmaId": "it:deserto:noun",
    "lemma": "deserto",
    "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "desertificazioni": {
+   "lemmaId": "it:desertificazione:noun",
+   "lemma": "desertificazione",
+   "level": "B2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -2844,6 +3194,13 @@
    "form": "verb",
    "field": "conjugation"
   },
+  "dimensioni": {
+   "lemmaId": "it:dimensione:noun",
+   "lemma": "dimensione",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "dimentica": {
    "lemmaId": "it:dimenticare:verb",
    "lemma": "dimenticare",
@@ -2890,6 +3247,13 @@
    "lemmaId": "it:dimora:noun",
    "lemma": "dimora",
    "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "dipendenze": {
+   "lemmaId": "it:dipendenza:noun",
+   "lemma": "dipendenza",
+   "level": "B2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -2970,10 +3334,31 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "disagi": {
+   "lemmaId": "it:disagio:noun",
+   "lemma": "disagio",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "disastri naturali": {
    "lemmaId": "it:disastro-naturale:noun",
    "lemma": "disastro naturale",
    "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "discariche": {
+   "lemmaId": "it:discarica:noun",
+   "lemma": "discarica",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "discriminazioni": {
+   "lemmaId": "it:discriminazione:noun",
+   "lemma": "discriminazione",
+   "level": "B2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -2998,10 +3383,24 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "distanze": {
+   "lemmaId": "it:distanza:noun",
+   "lemma": "distanza",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "distributori di benzina": {
    "lemmaId": "it:distributore-di-benzina:noun",
    "lemma": "distributore di benzina",
-   "level": "A0",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "disturbi": {
+   "lemmaId": "it:disturbo:noun",
+   "lemma": "disturbo",
+   "level": "B2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -3029,7 +3428,7 @@
   "divani": {
    "lemmaId": "it:divano:noun",
    "lemma": "divano",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -3078,14 +3477,14 @@
   "docce": {
    "lemmaId": "it:doccia:noun",
    "lemma": "doccia",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
   "documenti": {
    "lemmaId": "it:documento:noun",
    "lemma": "documento",
-   "level": "B1",
+   "level": "A2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -3127,14 +3526,14 @@
   "domeniche": {
    "lemmaId": "it:domenica:noun",
    "lemma": "domenica",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
   "donne": {
    "lemmaId": "it:donna:noun",
    "lemma": "donna",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -3229,6 +3628,13 @@
    "form": "verb",
    "field": "conjugation"
   },
+  "dozzine": {
+   "lemmaId": "it:dozzina:noun",
+   "lemma": "dozzina",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "dubbi": {
    "lemmaId": "it:dubbio:noun",
    "lemma": "dubbio",
@@ -3236,18 +3642,25 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "durate": {
+   "lemmaId": "it:durata:noun",
+   "lemma": "durata",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "e": {
    "lemmaId": "it:essere:verb",
    "lemma": "essere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "e d'accordo": {
-   "lemmaId": "it:essere-d-accordo:phrase",
+   "lemmaId": "it:essere-daccordo:verb",
    "lemma": "essere d'accordo",
    "level": "A2",
-   "form": "phrase",
+   "form": "verb",
    "field": "conjugation"
   },
   "ecosistemi": {
@@ -3260,7 +3673,7 @@
   "edicole": {
    "lemmaId": "it:edicola:noun",
    "lemma": "edicola",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -3285,6 +3698,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "elenchi": {
+   "lemmaId": "it:elenco:noun",
+   "lemma": "elenco",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "elettricisti": {
    "lemmaId": "it:elettricista:noun",
    "lemma": "elettricista",
@@ -3306,6 +3726,20 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "emarginazioni": {
+   "lemmaId": "it:emarginazione:noun",
+   "lemma": "emarginazione",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "emissioni": {
+   "lemmaId": "it:emissione:noun",
+   "lemma": "emissione",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "emozioni": {
    "lemmaId": "it:emozione:noun",
    "lemma": "emozione",
@@ -3320,9 +3754,30 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "eolica": {
+   "lemmaId": "it:eolico:adjective",
+   "lemma": "eolico",
+   "level": "B1",
+   "form": "adjective",
+   "field": "feminine_form"
+  },
+  "epidemie": {
+   "lemmaId": "it:epidemia:noun",
+   "lemma": "epidemia",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "episodi": {
    "lemmaId": "it:episodio:noun",
    "lemma": "episodio",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "epoche": {
+   "lemmaId": "it:epoca:noun",
+   "lemma": "epoca",
    "level": "A2",
    "form": "noun",
    "field": "plural_form"
@@ -3338,6 +3793,20 @@
    "lemmaId": "it:esame:noun",
    "lemma": "esame",
    "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "esclusioni": {
+   "lemmaId": "it:esclusione:noun",
+   "lemma": "esclusione",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "escursioni": {
+   "lemmaId": "it:escursione:noun",
+   "lemma": "escursione",
+   "level": "A2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -3386,7 +3855,7 @@
   "espressi": {
    "lemmaId": "it:caffe-espresso:noun",
    "lemma": "espresso",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -3435,7 +3904,7 @@
   "fa": {
    "lemmaId": "it:fare:verb",
    "lemma": "fare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
@@ -3456,140 +3925,147 @@
   "faccia": {
    "lemmaId": "it:fare:verb",
    "lemma": "fare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "facciamo": {
    "lemmaId": "it:fare:verb",
    "lemma": "fare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "facciano": {
    "lemmaId": "it:fare:verb",
    "lemma": "fare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "facciate": {
    "lemmaId": "it:fare:verb",
    "lemma": "fare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "faccio": {
    "lemmaId": "it:fare:verb",
    "lemma": "fare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "facesse": {
    "lemmaId": "it:fare:verb",
    "lemma": "fare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "facessero": {
    "lemmaId": "it:fare:verb",
    "lemma": "fare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "facessi": {
    "lemmaId": "it:fare:verb",
    "lemma": "fare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "facessimo": {
    "lemmaId": "it:fare:verb",
    "lemma": "fare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "faceste": {
    "lemmaId": "it:fare:verb",
    "lemma": "fare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "fai": {
    "lemmaId": "it:fare:verb",
    "lemma": "fare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
+  },
+  "fallimenti": {
+   "lemmaId": "it:fallimento:noun",
+   "lemma": "fallimento",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
   },
   "famiglie": {
    "lemmaId": "it:famiglia:noun",
    "lemma": "famiglia",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
   "fanno": {
    "lemmaId": "it:fare:verb",
    "lemma": "fare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "farebbe": {
    "lemmaId": "it:fare:verb",
    "lemma": "fare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "farebbero": {
    "lemmaId": "it:fare:verb",
    "lemma": "fare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "farei": {
    "lemmaId": "it:fare:verb",
    "lemma": "fare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "faremmo": {
    "lemmaId": "it:fare:verb",
    "lemma": "fare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "fareste": {
    "lemmaId": "it:fare:verb",
    "lemma": "fare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "faresti": {
    "lemmaId": "it:fare:verb",
    "lemma": "fare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "farfalle": {
    "lemmaId": "it:farfalla:noun",
    "lemma": "farfalla",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -3617,7 +4093,7 @@
   "fate": {
    "lemmaId": "it:fare:verb",
    "lemma": "fare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
@@ -3625,6 +4101,13 @@
    "lemmaId": "it:fatto:noun",
    "lemma": "fatto",
    "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "fattori": {
+   "lemmaId": "it:fattore:noun",
+   "lemma": "fattore",
+   "level": "B2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -3652,7 +4135,7 @@
   "femminili": {
    "lemmaId": "it:femminile:noun",
    "lemma": "femminile",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -3673,7 +4156,7 @@
   "fermate del tram": {
    "lemmaId": "it:fermata-del-tram:noun",
    "lemma": "fermata del tram",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -3712,24 +4195,45 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "fidanzati": {
+   "lemmaId": "it:fidanzato:noun",
+   "lemma": "fidanzato",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "figli": {
    "lemmaId": "it:figlio:noun",
    "lemma": "figlio",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
   "figlie": {
    "lemmaId": "it:figlia:noun",
    "lemma": "figlia",
-   "level": "A0",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "filiere": {
+   "lemmaId": "it:filiera:noun",
+   "lemma": "filiera",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "finali": {
+   "lemmaId": "it:finale:noun",
+   "lemma": "finale",
+   "level": "B1",
    "form": "noun",
    "field": "plural_form"
   },
   "finestre": {
    "lemmaId": "it:finestra:noun",
    "lemma": "finestra",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -3803,6 +4307,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "formazioni": {
+   "lemmaId": "it:formazione:noun",
+   "lemma": "formazione",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "forme": {
    "lemmaId": "it:forma:noun",
    "lemma": "forma",
@@ -3841,35 +4352,35 @@
   "fosse": {
    "lemmaId": "it:essere:verb",
    "lemma": "essere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "fossero": {
    "lemmaId": "it:essere:verb",
    "lemma": "essere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "fossi": {
    "lemmaId": "it:essere:verb",
    "lemma": "essere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "fossimo": {
    "lemmaId": "it:essere:verb",
    "lemma": "essere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "foste": {
    "lemmaId": "it:essere:verb",
    "lemma": "essere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
@@ -3897,7 +4408,7 @@
   "francobolli": {
    "lemmaId": "it:francobollo:noun",
    "lemma": "francobollo",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -3911,7 +4422,7 @@
   "fratelli": {
    "lemmaId": "it:fratello:noun",
    "lemma": "fratello",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -3960,7 +4471,14 @@
   "gabinetti": {
    "lemmaId": "it:gabinetto:noun",
    "lemma": "gabinetto",
-   "level": "A0",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "gallerie": {
+   "lemmaId": "it:galleria:noun",
+   "lemma": "galleria",
+   "level": "A2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -3978,6 +4496,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "garanzie": {
+   "lemmaId": "it:garanzia:noun",
+   "lemma": "garanzia",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "gatti": {
    "lemmaId": "it:gatto:noun",
    "lemma": "gatto",
@@ -3988,7 +4513,7 @@
   "gelaterie": {
    "lemmaId": "it:gelateria:noun",
    "lemma": "gelateria",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -3996,6 +4521,13 @@
    "lemmaId": "it:gelato:noun",
    "lemma": "gelato",
    "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "gemelli": {
+   "lemmaId": "it:gemello:noun",
+   "lemma": "gemello",
+   "level": "A2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -4027,6 +4559,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "ghiacciai": {
+   "lemmaId": "it:ghiacciaio:noun",
+   "lemma": "ghiacciaio",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "giacche": {
    "lemmaId": "it:giacca:noun",
    "lemma": "giacca",
@@ -4037,7 +4576,7 @@
   "giardini": {
    "lemmaId": "it:giardino:noun",
    "lemma": "giardino",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -4079,6 +4618,27 @@
   "giorni feriali": {
    "lemmaId": "it:giorno-feriale:noun",
    "lemma": "giorno feriale",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "gite": {
+   "lemmaId": "it:gita:noun",
+   "lemma": "gita",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "giurisdizioni": {
+   "lemmaId": "it:giurisdizione:noun",
+   "lemma": "giurisdizione",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "golfi": {
+   "lemmaId": "it:golfo:noun",
+   "lemma": "golfo",
    "level": "A2",
    "form": "noun",
    "field": "plural_form"
@@ -4128,7 +4688,7 @@
   "grattugie": {
    "lemmaId": "it:grattugia:noun",
    "lemma": "grattugia",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -4146,6 +4706,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "guerre": {
+   "lemmaId": "it:guerra:noun",
+   "lemma": "guerra",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "guide": {
    "lemmaId": "it:guida:noun",
    "lemma": "guida",
@@ -4156,28 +4723,28 @@
   "ha": {
    "lemmaId": "it:avere:verb",
    "lemma": "avere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "hai": {
    "lemmaId": "it:avere:verb",
    "lemma": "avere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "hanno": {
    "lemmaId": "it:avere:verb",
    "lemma": "avere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "ho": {
    "lemmaId": "it:avere:verb",
    "lemma": "avere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
@@ -4195,6 +4762,20 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "il": {
+   "lemmaId": "it:portone:noun",
+   "lemma": "portone",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "imballaggi": {
+   "lemmaId": "it:imballaggio:noun",
+   "lemma": "imballaggio",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "immaginazioni": {
    "lemmaId": "it:immaginazione:noun",
    "lemma": "immaginazione",
@@ -4206,6 +4787,13 @@
    "lemmaId": "it:immigrato:noun",
    "lemma": "immigrato",
    "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "immigrazioni": {
+   "lemmaId": "it:immigrazione:noun",
+   "lemma": "immigrazione",
+   "level": "B2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -4279,9 +4867,30 @@
    "form": "adjective",
    "field": "related_forms"
   },
+  "imputati": {
+   "lemmaId": "it:imputato:noun",
+   "lemma": "imputato",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "incanti": {
    "lemmaId": "it:incanto:noun",
    "lemma": "incanto",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "inchieste": {
+   "lemmaId": "it:inchiesta:noun",
+   "lemma": "inchiesta",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "inclusioni": {
+   "lemmaId": "it:inclusione:noun",
+   "lemma": "inclusione",
    "level": "B2",
    "form": "noun",
    "field": "plural_form"
@@ -4349,6 +4958,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "indebitamenti": {
+   "lemmaId": "it:indebitamento:noun",
+   "lemma": "indebitamento",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "indirizzi": {
    "lemmaId": "it:indirizzo:noun",
    "lemma": "indirizzo",
@@ -4398,6 +5014,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "informazioni": {
+   "lemmaId": "it:informazione:noun",
+   "lemma": "informazione",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "inganni": {
    "lemmaId": "it:inganno:noun",
    "lemma": "inganno",
@@ -4419,6 +5042,20 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "innovazioni": {
+   "lemmaId": "it:innovazione:noun",
+   "lemma": "innovazione",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "inondazioni": {
+   "lemmaId": "it:inondazione:noun",
+   "lemma": "inondazione",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "inquilini": {
    "lemmaId": "it:inquilino:noun",
    "lemma": "inquilino",
@@ -4433,10 +5070,24 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "insegnamenti": {
+   "lemmaId": "it:insegnamento:noun",
+   "lemma": "insegnamento",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "insegnanti": {
    "lemmaId": "it:insegnante:noun",
    "lemma": "insegnante",
    "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "insicurezze": {
+   "lemmaId": "it:insicurezza:noun",
+   "lemma": "insicurezza",
+   "level": "B2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -4447,6 +5098,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "integrazioni": {
+   "lemmaId": "it:integrazione:noun",
+   "lemma": "integrazione",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "interni": {
    "lemmaId": "it:interno:noun",
    "lemma": "interno",
@@ -4454,10 +5112,24 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "interpretazioni": {
+   "lemmaId": "it:interpretazione:noun",
+   "lemma": "interpretazione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "interpreti": {
    "lemmaId": "it:interprete:noun",
    "lemma": "interprete",
    "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "interrogazioni": {
+   "lemmaId": "it:interrogazione:noun",
+   "lemma": "interrogazione",
+   "level": "A2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -4510,9 +5182,44 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "istanti": {
+   "lemmaId": "it:istante:noun",
+   "lemma": "istante",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "istinti": {
    "lemmaId": "it:istinto:noun",
    "lemma": "istinto",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "istituzioni": {
+   "lemmaId": "it:istituzione:noun",
+   "lemma": "istituzione",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "istruzioni": {
+   "lemmaId": "it:istruzione:noun",
+   "lemma": "istruzione",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "itinerari": {
+   "lemmaId": "it:itinerario:noun",
+   "lemma": "itinerario",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "la": {
+   "lemmaId": "it:giornataccia:noun",
+   "lemma": "giornataccia",
    "level": "B1",
    "form": "noun",
    "field": "plural_form"
@@ -4541,13 +5248,20 @@
   "lampade": {
    "lemmaId": "it:lampada:noun",
    "lemma": "lampada",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
   "lampadine": {
    "lemmaId": "it:lampadina:noun",
    "lemma": "lampadina",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "larghezze": {
+   "lemmaId": "it:larghezza:noun",
+   "lemma": "larghezza",
    "level": "A2",
    "form": "noun",
    "field": "plural_form"
@@ -4563,6 +5277,13 @@
    "lemmaId": "it:laurea:noun",
    "lemma": "laurea",
    "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "lavagne": {
+   "lemmaId": "it:lavagna:noun",
+   "lemma": "lavagna",
+   "level": "A2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -4664,6 +5385,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "letterature": {
+   "lemmaId": "it:letteratura:noun",
+   "lemma": "letteratura",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "lettere": {
    "lemmaId": "it:lettera:noun",
    "lemma": "lettera",
@@ -4674,7 +5402,7 @@
   "letti": {
    "lemmaId": "it:letto:noun",
    "lemma": "letto",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -4716,7 +5444,14 @@
   "libri": {
    "lemmaId": "it:libro:noun",
    "lemma": "libro",
-   "level": "A0",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "licenze di condurre": {
+   "lemmaId": "it:licenza-di-condurre:noun",
+   "lemma": "licenza di condurre",
+   "level": "B1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -4741,6 +5476,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "liti": {
+   "lemmaId": "it:lite:noun",
+   "lemma": "lite",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "litigi": {
    "lemmaId": "it:litigio:noun",
    "lemma": "litigio",
@@ -4752,6 +5494,20 @@
    "lemmaId": "it:litro:noun",
    "lemma": "litro",
    "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "locande": {
+   "lemmaId": "it:locanda:noun",
+   "lemma": "locanda",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "luci": {
+   "lemmaId": "it:luce:noun",
+   "lemma": "luce",
+   "level": "A2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -4772,7 +5528,7 @@
   "luoghi di nascita": {
    "lemmaId": "it:luogo-di-nascita:noun",
    "lemma": "luogo di nascita",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -4807,14 +5563,14 @@
   "macellerie": {
    "lemmaId": "it:macelleria:noun",
    "lemma": "macelleria",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
   "madri": {
    "lemmaId": "it:madre:noun",
    "lemma": "madre",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -4863,7 +5619,7 @@
   "mamme": {
    "lemmaId": "it:mamma:noun",
    "lemma": "mamma",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -4912,42 +5668,42 @@
   "mangi": {
    "lemmaId": "it:mangiare:verb",
    "lemma": "mangiare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "mangia": {
    "lemmaId": "it:mangiare:verb",
    "lemma": "mangiare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "mangiamo": {
    "lemmaId": "it:mangiare:verb",
    "lemma": "mangiare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "mangiano": {
    "lemmaId": "it:mangiare:verb",
    "lemma": "mangiare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "mangiate": {
    "lemmaId": "it:mangiare:verb",
    "lemma": "mangiare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "mangio": {
    "lemmaId": "it:mangiare:verb",
    "lemma": "mangiare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
@@ -4955,6 +5711,13 @@
    "lemmaId": "it:mano:noun",
    "lemma": "mano",
    "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "mansioni": {
+   "lemmaId": "it:mansione:noun",
+   "lemma": "mansione",
+   "level": "B1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -5010,7 +5773,14 @@
   "maschili": {
    "lemmaId": "it:maschile:noun",
    "lemma": "maschile",
-   "level": "A0",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "massimi": {
+   "lemmaId": "it:massimo:noun",
+   "lemma": "massimo",
+   "level": "B1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -5063,6 +5833,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "medaglie": {
+   "lemmaId": "it:medaglia:noun",
+   "lemma": "medaglia",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "medici": {
    "lemmaId": "it:medico:noun",
    "lemma": "medico",
@@ -5073,6 +5850,13 @@
   "medicine": {
    "lemmaId": "it:medicina:noun",
    "lemma": "medicina",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "medie": {
+   "lemmaId": "it:media:noun",
+   "lemma": "media",
    "level": "A2",
    "form": "noun",
    "field": "plural_form"
@@ -5133,6 +5917,20 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "metodi": {
+   "lemmaId": "it:metodo:noun",
+   "lemma": "metodo",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "metodologie": {
+   "lemmaId": "it:metodologia:noun",
+   "lemma": "metodologia",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "metropolitane": {
    "lemmaId": "it:metropolitana:noun",
    "lemma": "metropolitana",
@@ -5140,10 +5938,38 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "mezzi": {
+   "lemmaId": "it:mezzo:noun",
+   "lemma": "mezzo",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "migrazioni": {
+   "lemmaId": "it:migrazione:noun",
+   "lemma": "migrazione",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "minimi": {
+   "lemmaId": "it:minimo:noun",
+   "lemma": "minimo",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "minuti": {
    "lemmaId": "it:minuto:noun",
    "lemma": "minuto",
    "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "misurazioni": {
+   "lemmaId": "it:misurazione:noun",
+   "lemma": "misurazione",
+   "level": "B2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -5161,6 +5987,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "mitigazioni": {
+   "lemmaId": "it:mitigazione:noun",
+   "lemma": "mitigazione",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "mobili": {
    "lemmaId": "it:mobile:noun",
    "lemma": "mobile",
@@ -5172,6 +6005,13 @@
    "lemmaId": "it:modello-di-ia:noun",
    "lemma": "modello di IA",
    "level": "C2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "modellizzazioni": {
+   "lemmaId": "it:modellizzazione:noun",
+   "lemma": "modellizzazione",
+   "level": "B2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -5193,6 +6033,13 @@
    "lemmaId": "it:molecola:noun",
    "lemma": "molecola",
    "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "momenti": {
+   "lemmaId": "it:momento:noun",
+   "lemma": "momento",
+   "level": "A2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -5269,7 +6116,7 @@
   "muri": {
    "lemmaId": "it:muro:noun",
    "lemma": "muro",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -5346,43 +6193,43 @@
   "nomi": {
    "lemmaId": "it:nome:noun",
    "lemma": "nome",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
   "non e d'accordo": {
-   "lemmaId": "it:non-essere-d-accordo:phrase",
+   "lemmaId": "it:non-essere-daccordo:verb",
    "lemma": "non essere d'accordo",
    "level": "A2",
-   "form": "phrase",
+   "form": "verb",
    "field": "conjugation"
   },
   "non sei d'accordo": {
-   "lemmaId": "it:non-essere-d-accordo:phrase",
+   "lemmaId": "it:non-essere-daccordo:verb",
    "lemma": "non essere d'accordo",
    "level": "A2",
-   "form": "phrase",
+   "form": "verb",
    "field": "conjugation"
   },
   "non siamo d'accordo": {
-   "lemmaId": "it:non-essere-d-accordo:phrase",
+   "lemmaId": "it:non-essere-daccordo:verb",
    "lemma": "non essere d'accordo",
    "level": "A2",
-   "form": "phrase",
+   "form": "verb",
    "field": "conjugation"
   },
   "non siete d'accordo": {
-   "lemmaId": "it:non-essere-d-accordo:phrase",
+   "lemmaId": "it:non-essere-daccordo:verb",
    "lemma": "non essere d'accordo",
    "level": "A2",
-   "form": "phrase",
+   "form": "verb",
    "field": "conjugation"
   },
   "non sono d'accordo": {
-   "lemmaId": "it:non-essere-d-accordo:phrase",
+   "lemmaId": "it:non-essere-daccordo:verb",
    "lemma": "non essere d'accordo",
    "level": "A2",
-   "form": "phrase",
+   "form": "verb",
    "field": "conjugation"
   },
   "nonne": {
@@ -5396,6 +6243,20 @@
    "lemmaId": "it:nonno:noun",
    "lemma": "nonno",
    "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "notifiche": {
+   "lemmaId": "it:notifica:noun",
+   "lemma": "notifica",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "notiziari": {
+   "lemmaId": "it:notiziario:noun",
+   "lemma": "notiziario",
+   "level": "B2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -5423,7 +6284,7 @@
   "numeri di telefono": {
    "lemmaId": "it:numero-di-telefono:noun",
    "lemma": "numero di telefono",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -5438,6 +6299,20 @@
    "lemmaId": "it:nuvola:noun",
    "lemma": "nuvola",
    "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "obiettivi": {
+   "lemmaId": "it:obiettivo:noun",
+   "lemma": "obiettivo",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "obiezioni": {
+   "lemmaId": "it:obiezione:noun",
+   "lemma": "obiezione",
+   "level": "B1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -5483,10 +6358,24 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "onde": {
+   "lemmaId": "it:onda:noun",
+   "lemma": "onda",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "operai": {
    "lemmaId": "it:operaio:noun",
    "lemma": "operaio",
    "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "opere": {
+   "lemmaId": "it:opera:noun",
+   "lemma": "opera",
+   "level": "B2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -5539,6 +6428,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "orientamenti": {
+   "lemmaId": "it:orientamento:noun",
+   "lemma": "orientamento",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "orologi da polso": {
    "lemmaId": "it:orologio-da-polso:noun",
    "lemma": "orologio da polso",
@@ -5567,10 +6463,24 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "osservazioni": {
+   "lemmaId": "it:osservazione:noun",
+   "lemma": "osservazione",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ostelli": {
+   "lemmaId": "it:ostello:noun",
+   "lemma": "ostello",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "osterie": {
    "lemmaId": "it:osteria:noun",
    "lemma": "osteria",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -5616,10 +6526,17 @@
    "form": "verb",
    "field": "conjugation"
   },
+  "ottima": {
+   "lemmaId": "it:ottimo:adjective",
+   "lemma": "ottimo",
+   "level": "B1",
+   "form": "adjective",
+   "field": "feminine_form"
+  },
   "pacchetti": {
    "lemmaId": "it:pacchetto:noun",
    "lemma": "pacchetto",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -5640,7 +6557,14 @@
   "padri": {
    "lemmaId": "it:padre:noun",
    "lemma": "padre",
-   "level": "A0",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "paesaggi": {
+   "lemmaId": "it:paesaggio:noun",
+   "lemma": "paesaggio",
+   "level": "A2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -5696,7 +6620,7 @@
   "pagine": {
    "lemmaId": "it:pagina:noun",
    "lemma": "pagina",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -5742,10 +6666,17 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "pandemie": {
+   "lemmaId": "it:pandemia:noun",
+   "lemma": "pandemia",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "pandori": {
    "lemmaId": "it:pandoro:noun",
    "lemma": "pandoro",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -5759,7 +6690,7 @@
   "panettoni": {
    "lemmaId": "it:panettone:noun",
    "lemma": "panettone",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -5773,7 +6704,14 @@
   "panne cotte": {
    "lemmaId": "it:panna-cotta:noun",
    "lemma": "panna cotta",
-   "level": "A0",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "parametri": {
+   "lemmaId": "it:parametro:noun",
+   "lemma": "parametro",
+   "level": "B2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -5885,7 +6823,7 @@
   "pasticcerie": {
    "lemmaId": "it:pasticceria:noun",
    "lemma": "pasticceria",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -5920,7 +6858,7 @@
   "pavimenti": {
    "lemmaId": "it:pavimento:noun",
    "lemma": "pavimento",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -5931,10 +6869,17 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "penisole": {
+   "lemmaId": "it:penisola:noun",
+   "lemma": "penisola",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "penne": {
    "lemmaId": "it:penna:noun",
    "lemma": "penna",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -5994,6 +6939,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "percentuali": {
+   "lemmaId": "it:percentuale:noun",
+   "lemma": "percentuale",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "percezioni": {
    "lemmaId": "it:percezione:noun",
    "lemma": "percezione",
@@ -6032,6 +6984,13 @@
   "permessi": {
    "lemmaId": "it:permesso:noun",
    "lemma": "permesso",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "personaggi": {
+   "lemmaId": "it:personaggio:noun",
+   "lemma": "personaggio",
    "level": "B1",
    "form": "noun",
    "field": "plural_form"
@@ -6039,7 +6998,7 @@
   "persone": {
    "lemmaId": "it:persona:noun",
    "lemma": "persona",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -6056,6 +7015,13 @@
    "level": "A2",
    "form": "noun",
    "field": "plural_form"
+  },
+  "pessima": {
+   "lemmaId": "it:pessimo:adjective",
+   "lemma": "pessimo",
+   "level": "B1",
+   "form": "adjective",
+   "field": "feminine_form"
   },
   "pettegolezzi": {
    "lemmaId": "it:pettegolezzo:noun",
@@ -6074,55 +7040,62 @@
   "piacciamo": {
    "lemmaId": "it:piacere:verb",
    "lemma": "piacere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "piaccio": {
    "lemmaId": "it:piacere:verb",
    "lemma": "piacere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "piacciono": {
    "lemmaId": "it:piacere:verb",
    "lemma": "piacere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "piace (mi piace)": {
    "lemmaId": "it:piacere:verb",
    "lemma": "piacere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "piacete": {
    "lemmaId": "it:piacere:verb",
    "lemma": "piacere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "piaci": {
    "lemmaId": "it:piacere:verb",
    "lemma": "piacere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "pianerottoli": {
    "lemmaId": "it:pianerottolo:noun",
    "lemma": "pianerottolo",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
   "pianeti": {
    "lemmaId": "it:pianeta:noun",
    "lemma": "pianeta",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "piani": {
+   "lemmaId": "it:piano:noun",
+   "lemma": "piano",
    "level": "A2",
    "form": "noun",
    "field": "plural_form"
@@ -6141,6 +7114,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "pianure": {
+   "lemmaId": "it:pianura:noun",
+   "lemma": "pianura",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "piatti": {
    "lemmaId": "it:piatto:noun",
    "lemma": "piatto",
@@ -6151,7 +7131,7 @@
   "piatti fondi": {
    "lemmaId": "it:piatto-fondo:noun",
    "lemma": "piatto fondo",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -6200,21 +7180,28 @@
   "pizze margherite": {
    "lemmaId": "it:pizza-margherita:noun",
    "lemma": "pizza margherita",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
   "pizzerie": {
    "lemmaId": "it:pizzeria:noun",
    "lemma": "pizzeria",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
   "plurali": {
    "lemmaId": "it:plurale:noun",
    "lemma": "plurale",
-   "level": "A0",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "poesie": {
+   "lemmaId": "it:poesia:noun",
+   "lemma": "poesia",
+   "level": "B2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -6228,7 +7215,7 @@
   "poliziotti": {
    "lemmaId": "it:poliziotto:noun",
    "lemma": "poliziotto",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -6298,7 +7285,21 @@
   "porte": {
    "lemmaId": "it:porta:noun",
    "lemma": "porta",
-   "level": "A0",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "porti": {
+   "lemmaId": "it:porto:noun",
+   "lemma": "porto",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "portieri": {
+   "lemmaId": "it:portiere:noun",
+   "lemma": "portiere",
+   "level": "A2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -6312,44 +7313,51 @@
   "possa": {
    "lemmaId": "it:potere:verb",
    "lemma": "potere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "possano": {
    "lemmaId": "it:potere:verb",
    "lemma": "potere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "possiamo": {
    "lemmaId": "it:potere:verb",
    "lemma": "potere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "possiate": {
    "lemmaId": "it:potere:verb",
    "lemma": "potere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "posso": {
    "lemmaId": "it:potere:verb",
    "lemma": "potere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "possono": {
    "lemmaId": "it:potere:verb",
    "lemma": "potere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
+  },
+  "posteggi": {
+   "lemmaId": "it:posteggio:noun",
+   "lemma": "posteggio",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
   },
   "posti a sedere": {
    "lemmaId": "it:posto-a-sedere:noun",
@@ -6361,84 +7369,84 @@
   "potesse": {
    "lemmaId": "it:potere:verb",
    "lemma": "potere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "potessero": {
    "lemmaId": "it:potere:verb",
    "lemma": "potere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "potessi": {
    "lemmaId": "it:potere:verb",
    "lemma": "potere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "potessimo": {
    "lemmaId": "it:potere:verb",
    "lemma": "potere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "poteste": {
    "lemmaId": "it:potere:verb",
    "lemma": "potere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "potete": {
    "lemmaId": "it:potere:verb",
    "lemma": "potere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "potrebbe": {
    "lemmaId": "it:potere:verb",
    "lemma": "potere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "potrebbero": {
    "lemmaId": "it:potere:verb",
    "lemma": "potere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "potrei": {
    "lemmaId": "it:potere:verb",
    "lemma": "potere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "potremmo": {
    "lemmaId": "it:potere:verb",
    "lemma": "potere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "potreste": {
    "lemmaId": "it:potere:verb",
    "lemma": "potere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "potresti": {
    "lemmaId": "it:potere:verb",
    "lemma": "potere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
@@ -6446,6 +7454,20 @@
    "lemmaId": "it:pranzo:noun",
    "lemma": "pranzo",
    "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "prati": {
+   "lemmaId": "it:prato:noun",
+   "lemma": "prato",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "premesse": {
+   "lemmaId": "it:premessa:noun",
+   "lemma": "premessa",
+   "level": "B2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -6501,7 +7523,7 @@
   "preposizioni": {
    "lemmaId": "it:preposizione:noun",
    "lemma": "preposizione",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -6523,6 +7545,20 @@
    "lemmaId": "it:prestito:noun",
    "lemma": "prestito",
    "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "presupposti": {
+   "lemmaId": "it:presupposto:noun",
+   "lemma": "presupposto",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "prevenzioni": {
+   "lemmaId": "it:prevenzione:noun",
+   "lemma": "prevenzione",
+   "level": "B2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -6596,6 +7632,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "profili": {
+   "lemmaId": "it:profilo:noun",
+   "lemma": "profilo",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "profitti": {
    "lemmaId": "it:profitto:noun",
    "lemma": "profitto",
@@ -6641,7 +7684,7 @@
   "pronomi": {
    "lemmaId": "it:pronome:noun",
    "lemma": "pronome",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -6666,6 +7709,20 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "prospettive": {
+   "lemmaId": "it:prospettiva:noun",
+   "lemma": "prospettiva",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "protagonisti": {
+   "lemmaId": "it:protagonista:noun",
+   "lemma": "protagonista",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "prove": {
    "lemmaId": "it:prova:noun",
    "lemma": "prova",
@@ -6677,6 +7734,27 @@
    "lemmaId": "it:psicologo:noun",
    "lemma": "psicologo",
    "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "pubblicazioni": {
+   "lemmaId": "it:pubblicazione:noun",
+   "lemma": "pubblicazione",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "pulsanti": {
+   "lemmaId": "it:pulsante:noun",
+   "lemma": "pulsante",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "punizioni": {
+   "lemmaId": "it:punizione:noun",
+   "lemma": "punizione",
+   "level": "B2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -6697,14 +7775,14 @@
   "puo": {
    "lemmaId": "it:potere:verb",
    "lemma": "potere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "puoi": {
    "lemmaId": "it:potere:verb",
    "lemma": "potere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
@@ -6718,7 +7796,7 @@
   "quaderni degli appunti": {
    "lemmaId": "it:quaderno-degli-appunti:noun",
    "lemma": "quaderno degli appunti",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -6726,6 +7804,13 @@
    "lemmaId": "it:quadrato:noun",
    "lemma": "quadrato",
    "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "quadri": {
+   "lemmaId": "it:quadro:noun",
+   "lemma": "quadro",
+   "level": "B2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -6774,14 +7859,14 @@
   "ragazze": {
    "lemmaId": "it:ragazza:noun",
    "lemma": "ragazza",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
   "ragazzi": {
    "lemmaId": "it:ragazzo:noun",
    "lemma": "ragazzo",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -6813,10 +7898,38 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "rassegne": {
+   "lemmaId": "it:rassegna:noun",
+   "lemma": "rassegna",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "reati": {
+   "lemmaId": "it:reato:noun",
+   "lemma": "reato",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "reazioni": {
    "lemmaId": "it:reazione:noun",
    "lemma": "reazione",
    "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "recensioni": {
+   "lemmaId": "it:recensione:noun",
+   "lemma": "recensione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "recessioni": {
+   "lemmaId": "it:recessione:noun",
+   "lemma": "recessione",
+   "level": "B2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -6848,10 +7961,38 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "redistribuzioni": {
+   "lemmaId": "it:redistribuzione:noun",
+   "lemma": "redistribuzione",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "regali": {
    "lemmaId": "it:regalo:noun",
    "lemma": "regalo",
    "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "regioni": {
+   "lemmaId": "it:regione:noun",
+   "lemma": "regione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "registi": {
+   "lemmaId": "it:regista:noun",
+   "lemma": "regista",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "registri": {
+   "lemmaId": "it:registro:noun",
+   "lemma": "registro",
+   "level": "B1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -6865,7 +8006,7 @@
   "regole": {
    "lemmaId": "it:regola:noun",
    "lemma": "regola",
-   "level": "B1",
+   "level": "A2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -6880,6 +8021,41 @@
    "lemmaId": "it:religione:noun",
    "lemma": "religione",
    "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "rendite": {
+   "lemmaId": "it:rendita:noun",
+   "lemma": "rendita",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "reparti": {
+   "lemmaId": "it:reparto:noun",
+   "lemma": "reparto",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "repliche": {
+   "lemmaId": "it:replica:noun",
+   "lemma": "replica",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "requisiti": {
+   "lemmaId": "it:requisito:noun",
+   "lemma": "requisito",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "resi": {
+   "lemmaId": "it:reso:noun",
+   "lemma": "reso",
+   "level": "A2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -6900,6 +8076,13 @@
   "residenze universitarie": {
    "lemmaId": "it:residenza-universitaria:noun",
    "lemma": "residenza universitaria",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "restauri": {
+   "lemmaId": "it:restauro:noun",
+   "lemma": "restauro",
    "level": "B1",
    "form": "noun",
    "field": "plural_form"
@@ -6929,6 +8112,13 @@
    "lemmaId": "it:rettangolo:noun",
    "lemma": "rettangolo",
    "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "riassunti": {
+   "lemmaId": "it:riassunto:noun",
+   "lemma": "riassunto",
+   "level": "B1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -6974,6 +8164,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "ricicli": {
+   "lemmaId": "it:riciclo:noun",
+   "lemma": "riciclo",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "ricorda": {
    "lemmaId": "it:ricordare:verb",
    "lemma": "ricordare",
@@ -7008,6 +8205,27 @@
    "level": "A1",
    "form": "verb",
    "field": "conjugation"
+  },
+  "ricorsi": {
+   "lemmaId": "it:ricorso:noun",
+   "lemma": "ricorso",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ricreazioni": {
+   "lemmaId": "it:ricreazione:noun",
+   "lemma": "ricreazione",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "riforme": {
+   "lemmaId": "it:riforma:noun",
+   "lemma": "riforma",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
   },
   "rifugi": {
    "lemmaId": "it:rifugio:noun",
@@ -7044,6 +8262,20 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "ripetizioni": {
+   "lemmaId": "it:ripetizione:noun",
+   "lemma": "ripetizione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "riproduzioni": {
+   "lemmaId": "it:riproduzione:noun",
+   "lemma": "riproduzione",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "riscaldamenti": {
    "lemmaId": "it:riscaldamento:noun",
    "lemma": "riscaldamento",
@@ -7054,6 +8286,13 @@
   "rischi": {
    "lemmaId": "it:rischio:noun",
    "lemma": "rischio",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "riscontri": {
+   "lemmaId": "it:riscontro:noun",
+   "lemma": "riscontro",
    "level": "B1",
    "form": "noun",
    "field": "plural_form"
@@ -7121,6 +8360,20 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "ritmi": {
+   "lemmaId": "it:ritmo:noun",
+   "lemma": "ritmo",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "ritorni": {
+   "lemmaId": "it:ritorno:noun",
+   "lemma": "ritorno",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "rituali": {
    "lemmaId": "it:rituale:noun",
    "lemma": "rituale",
@@ -7142,10 +8395,24 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "rive": {
+   "lemmaId": "it:riva:noun",
+   "lemma": "riva",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "riviste": {
    "lemmaId": "it:rivista:noun",
    "lemma": "rivista",
    "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "romanzi": {
+   "lemmaId": "it:romanzo:noun",
+   "lemma": "romanzo",
+   "level": "B2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -7156,17 +8423,24 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "ruoli": {
+   "lemmaId": "it:ruolo:noun",
+   "lemma": "ruolo",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "sa": {
    "lemmaId": "it:sapere:verb",
    "lemma": "sapere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "sabati": {
    "lemmaId": "it:sabato:noun",
    "lemma": "sabato",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -7187,14 +8461,14 @@
   "sai": {
    "lemmaId": "it:sapere:verb",
    "lemma": "sapere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "salami": {
    "lemmaId": "it:salame:noun",
    "lemma": "salame",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -7222,49 +8496,49 @@
   "sanno": {
    "lemmaId": "it:sapere:verb",
    "lemma": "sapere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "sapesse": {
    "lemmaId": "it:sapere:verb",
    "lemma": "sapere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "sapessero": {
    "lemmaId": "it:sapere:verb",
    "lemma": "sapere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "sapessi": {
    "lemmaId": "it:sapere:verb",
    "lemma": "sapere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "sapessimo": {
    "lemmaId": "it:sapere:verb",
    "lemma": "sapere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "sapeste": {
    "lemmaId": "it:sapere:verb",
    "lemma": "sapere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "sapete": {
    "lemmaId": "it:sapere:verb",
    "lemma": "sapere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
@@ -7285,114 +8559,121 @@
   "sappia": {
    "lemmaId": "it:sapere:verb",
    "lemma": "sapere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "sappiamo": {
    "lemmaId": "it:sapere:verb",
    "lemma": "sapere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "sappiano": {
    "lemmaId": "it:sapere:verb",
    "lemma": "sapere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "sappiate": {
    "lemmaId": "it:sapere:verb",
    "lemma": "sapere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "saprebbe": {
    "lemmaId": "it:sapere:verb",
    "lemma": "sapere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "saprebbero": {
    "lemmaId": "it:sapere:verb",
    "lemma": "sapere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "saprei": {
    "lemmaId": "it:sapere:verb",
    "lemma": "sapere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "sapremmo": {
    "lemmaId": "it:sapere:verb",
    "lemma": "sapere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "sapreste": {
    "lemmaId": "it:sapere:verb",
    "lemma": "sapere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "sapresti": {
    "lemmaId": "it:sapere:verb",
    "lemma": "sapere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "sarebbe": {
    "lemmaId": "it:essere:verb",
    "lemma": "essere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "sarebbero": {
    "lemmaId": "it:essere:verb",
    "lemma": "essere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "sarei": {
    "lemmaId": "it:essere:verb",
    "lemma": "essere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "saremmo": {
    "lemmaId": "it:essere:verb",
    "lemma": "essere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "sareste": {
    "lemmaId": "it:essere:verb",
    "lemma": "essere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "saresti": {
    "lemmaId": "it:essere:verb",
    "lemma": "essere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
+  },
+  "sassi": {
+   "lemmaId": "it:sasso:noun",
+   "lemma": "sasso",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
   },
   "sbagli": {
    "lemmaId": "it:sbaglio:noun",
@@ -7425,7 +8706,7 @@
   "scalinate": {
    "lemmaId": "it:scalinata:noun",
    "lemma": "scalinata",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -7443,6 +8724,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "scavi": {
+   "lemmaId": "it:scavo:noun",
+   "lemma": "scavo",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "scelte": {
    "lemmaId": "it:scelta:noun",
    "lemma": "scelta",
@@ -7454,6 +8742,13 @@
    "lemmaId": "it:scena:noun",
    "lemma": "scena",
    "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "schemi": {
+   "lemmaId": "it:schema:noun",
+   "lemma": "schema",
+   "level": "B1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -7506,10 +8801,24 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "sciroppi": {
+   "lemmaId": "it:sciroppo:noun",
+   "lemma": "sciroppo",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "scogli": {
    "lemmaId": "it:scoglio:noun",
    "lemma": "scoglio",
    "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "sconfitte": {
+   "lemmaId": "it:sconfitta:noun",
+   "lemma": "sconfitta",
+   "level": "A2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -7625,10 +8934,17 @@
    "form": "verb",
    "field": "conjugation"
   },
+  "sculture": {
+   "lemmaId": "it:scultura:noun",
+   "lemma": "scultura",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "scuole": {
    "lemmaId": "it:scuola:noun",
    "lemma": "scuola",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -7636,6 +8952,13 @@
    "lemmaId": "it:secchio:noun",
    "lemma": "secchio",
    "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "secoli": {
+   "lemmaId": "it:secolo:noun",
+   "lemma": "secolo",
+   "level": "A2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -7649,7 +8972,7 @@
   "sedie": {
    "lemmaId": "it:sedia:noun",
    "lemma": "sedia",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -7667,6 +8990,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "segregazioni": {
+   "lemmaId": "it:segregazione:noun",
+   "lemma": "segregazione",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "segretari": {
    "lemmaId": "it:segretario:noun",
    "lemma": "segretario",
@@ -7674,18 +9004,25 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "segreterie": {
+   "lemmaId": "it:segreteria:noun",
+   "lemma": "segreteria",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "sei": {
    "lemmaId": "it:essere:verb",
    "lemma": "essere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "sei d'accordo": {
-   "lemmaId": "it:essere-d-accordo:phrase",
+   "lemmaId": "it:essere-daccordo:verb",
    "lemma": "essere d'accordo",
    "level": "A2",
-   "form": "phrase",
+   "form": "verb",
    "field": "conjugation"
   },
   "semafori": {
@@ -7782,7 +9119,7 @@
   "servizi": {
    "lemmaId": "it:servizio:noun",
    "lemma": "servizio",
-   "level": "B1",
+   "level": "A2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -7797,6 +9134,13 @@
    "lemmaId": "it:settimana:noun",
    "lemma": "settimana",
    "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "settori": {
+   "lemmaId": "it:settore:noun",
+   "lemma": "settore",
+   "level": "B1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -7824,50 +9168,50 @@
   "sia": {
    "lemmaId": "it:essere:verb",
    "lemma": "essere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "siamo": {
    "lemmaId": "it:essere:verb",
    "lemma": "essere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "siamo d'accordo": {
-   "lemmaId": "it:essere-d-accordo:phrase",
+   "lemmaId": "it:essere-daccordo:verb",
    "lemma": "essere d'accordo",
    "level": "A2",
-   "form": "phrase",
+   "form": "verb",
    "field": "conjugation"
   },
   "siano": {
    "lemmaId": "it:essere:verb",
    "lemma": "essere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "siate": {
    "lemmaId": "it:essere:verb",
    "lemma": "essere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "siete": {
    "lemmaId": "it:essere:verb",
    "lemma": "essere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "siete d'accordo": {
-   "lemmaId": "it:essere-d-accordo:phrase",
+   "lemmaId": "it:essere-daccordo:verb",
    "lemma": "essere d'accordo",
    "level": "A2",
-   "form": "phrase",
+   "form": "verb",
    "field": "conjugation"
   },
   "significati": {
@@ -7880,21 +9224,21 @@
   "signore": {
    "lemmaId": "it:signora:noun",
    "lemma": "signora",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
   "signori": {
    "lemmaId": "it:signore:noun",
    "lemma": "signore",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
   "signorine": {
    "lemmaId": "it:signorina:noun",
    "lemma": "signorina",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -7915,7 +9259,7 @@
   "singolari": {
    "lemmaId": "it:singolare:noun",
    "lemma": "singolare",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -7923,6 +9267,13 @@
    "lemmaId": "it:sinistra:noun",
    "lemma": "sinistra",
    "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "sinonimi": {
+   "lemmaId": "it:sinonimo:noun",
+   "lemma": "sinonimo",
+   "level": "B1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -7964,7 +9315,7 @@
   "so": {
    "lemmaId": "it:sapere:verb",
    "lemma": "sapere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
@@ -8010,6 +9361,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "solleciti": {
+   "lemmaId": "it:sollecito:noun",
+   "lemma": "sollecito",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "soluzioni": {
    "lemmaId": "it:soluzione:noun",
    "lemma": "soluzione",
@@ -8027,21 +9385,21 @@
   "sono": {
    "lemmaId": "it:essere:verb",
    "lemma": "essere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "sono d'accordo": {
-   "lemmaId": "it:essere-d-accordo:phrase",
+   "lemmaId": "it:essere-daccordo:verb",
    "lemma": "essere d'accordo",
    "level": "A2",
-   "form": "phrase",
+   "form": "verb",
    "field": "conjugation"
   },
   "sorelle": {
    "lemmaId": "it:sorella:noun",
    "lemma": "sorella",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -8055,7 +9413,7 @@
   "sostantivi": {
    "lemmaId": "it:sostantivo:noun",
    "lemma": "sostantivo",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -8070,6 +9428,13 @@
    "lemmaId": "it:sostegno:noun",
    "lemma": "sostegno",
    "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "sovvenzioni": {
+   "lemmaId": "it:sovvenzione:noun",
+   "lemma": "sovvenzione",
+   "level": "B2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -8101,6 +9466,27 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "specializzazioni": {
+   "lemmaId": "it:specializzazione:noun",
+   "lemma": "specializzazione",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "speculazioni": {
+   "lemmaId": "it:speculazione:noun",
+   "lemma": "speculazione",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "sperimentazioni": {
+   "lemmaId": "it:sperimentazione:noun",
+   "lemma": "sperimentazione",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "spese": {
    "lemmaId": "it:spesa:noun",
    "lemma": "spesa",
@@ -8108,10 +9494,31 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "spettacoli": {
+   "lemmaId": "it:spettacolo:noun",
+   "lemma": "spettacolo",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "spiagge": {
    "lemmaId": "it:spiaggia:noun",
    "lemma": "spiaggia",
-   "level": "A0",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "spine": {
+   "lemmaId": "it:spina:noun",
+   "lemma": "spina",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "sportelli": {
+   "lemmaId": "it:sportello:noun",
+   "lemma": "sportello",
+   "level": "B1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -8160,7 +9567,7 @@
   "spremute": {
    "lemmaId": "it:spremuta:noun",
    "lemma": "spremuta",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -8185,6 +9592,20 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "squilli": {
+   "lemmaId": "it:squillo:noun",
+   "lemma": "squillo",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "stadi": {
+   "lemmaId": "it:stadio:noun",
+   "lemma": "stadio",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "stagioni": {
    "lemmaId": "it:stagione:noun",
    "lemma": "stagione",
@@ -8202,14 +9623,14 @@
   "stanze": {
    "lemmaId": "it:stanza:noun",
    "lemma": "stanza",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
   "stati civili": {
    "lemmaId": "it:stato-civile:noun",
    "lemma": "stato civile",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -8223,7 +9644,7 @@
   "stazioni degli autobus": {
    "lemmaId": "it:stazione-degli-autobus:noun",
    "lemma": "stazione degli autobus",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -8388,13 +9809,6 @@
    "form": "verb",
    "field": "conjugation"
   },
-  "suoni": {
-   "lemmaId": "it:suonare:verb",
-   "lemma": "suonare",
-   "level": "A1",
-   "form": "verb",
-   "field": "conjugation"
-  },
   "suoniamo": {
    "lemmaId": "it:suonare:verb",
    "lemma": "suonare",
@@ -8408,6 +9822,13 @@
    "level": "A1",
    "form": "verb",
    "field": "conjugation"
+  },
+  "superfici": {
+   "lemmaId": "it:superficie:noun",
+   "lemma": "superficie",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
   },
   "supermercati": {
    "lemmaId": "it:supermercato:noun",
@@ -8461,7 +9882,7 @@
   "tabaccherie": {
    "lemmaId": "it:tabaccheria:noun",
    "lemma": "tabaccheria",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -8483,6 +9904,13 @@
    "lemmaId": "it:tappetino:noun",
    "lemma": "tappetino",
    "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "tassazioni": {
+   "lemmaId": "it:tassazione:noun",
+   "lemma": "tassazione",
+   "level": "B2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -8517,7 +9945,7 @@
   "tavoli": {
    "lemmaId": "it:tavolo:noun",
    "lemma": "tavolo",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -8525,6 +9953,13 @@
    "lemmaId": "it:tavolino-da-salotto:noun",
    "lemma": "tavolino da salotto",
    "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "tazze": {
+   "lemmaId": "it:tazza:noun",
+   "lemma": "tazza",
+   "level": "A2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -8542,10 +9977,24 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "telefonate": {
+   "lemmaId": "it:telefonata:noun",
+   "lemma": "telefonata",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "telefoni cellulari": {
    "lemmaId": "it:telefono-cellulare:noun",
    "lemma": "telefono cellulare",
    "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "telegiornali": {
+   "lemmaId": "it:telegiornale:noun",
+   "lemma": "telegiornale",
+   "level": "B1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -8636,7 +10085,14 @@
   "terrazze": {
    "lemmaId": "it:terrazza:noun",
    "lemma": "terrazza",
-   "level": "A0",
+   "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "terremoti": {
+   "lemmaId": "it:terremoto:noun",
+   "lemma": "terremoto",
+   "level": "B2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -8644,6 +10100,20 @@
    "lemmaId": "it:terreno:noun",
    "lemma": "terreno",
    "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "territori": {
+   "lemmaId": "it:territorio:noun",
+   "lemma": "territorio",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "tesorucci": {
+   "lemmaId": "it:tesoruccio:noun",
+   "lemma": "tesoruccio",
+   "level": "B1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -8682,6 +10152,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "tolleranze": {
+   "lemmaId": "it:tolleranza:noun",
+   "lemma": "tolleranza",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "toni": {
    "lemmaId": "it:tono:noun",
    "lemma": "tono",
@@ -8693,6 +10170,13 @@
    "lemmaId": "it:topo:noun",
    "lemma": "topo",
    "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "tornei": {
+   "lemmaId": "it:torneo:noun",
+   "lemma": "torneo",
+   "level": "A2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -8731,6 +10215,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "traghetti": {
+   "lemmaId": "it:traghetto:noun",
+   "lemma": "traghetto",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "tragitti": {
    "lemmaId": "it:tragitto:noun",
    "lemma": "tragitto",
@@ -8738,10 +10229,17 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "trame": {
+   "lemmaId": "it:trama:noun",
+   "lemma": "trama",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "tramezzini": {
    "lemmaId": "it:tramezzino:noun",
    "lemma": "tramezzino",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -8804,7 +10302,7 @@
   "trattorie": {
    "lemmaId": "it:trattoria:noun",
    "lemma": "trattoria",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -8843,6 +10341,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "tutoraggi": {
+   "lemmaId": "it:tutoraggio:noun",
+   "lemma": "tutoraggio",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "uccelli": {
    "lemmaId": "it:uccello:noun",
    "lemma": "uccello",
@@ -8864,6 +10369,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "un": {
+   "lemmaId": "it:attimino:noun",
+   "lemma": "attimino",
+   "level": "B1",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "unioni": {
    "lemmaId": "it:unione:noun",
    "lemma": "unione",
@@ -8881,7 +10393,7 @@
   "uomini": {
    "lemmaId": "it:uomo:noun",
    "lemma": "uomo",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -8923,7 +10435,7 @@
   "va": {
    "lemmaId": "it:andare:verb",
    "lemma": "andare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
@@ -8931,6 +10443,13 @@
    "lemmaId": "it:vacanza:noun",
    "lemma": "vacanza",
    "level": "A1",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "vaccinazioni": {
+   "lemmaId": "it:vaccinazione:noun",
+   "lemma": "vaccinazione",
+   "level": "B2",
    "form": "noun",
    "field": "plural_form"
   },
@@ -8944,28 +10463,28 @@
   "vada": {
    "lemmaId": "it:andare:verb",
    "lemma": "andare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "vadano": {
    "lemmaId": "it:andare:verb",
    "lemma": "andare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "vado": {
    "lemmaId": "it:andare:verb",
    "lemma": "andare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "vai": {
    "lemmaId": "it:andare:verb",
    "lemma": "andare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
@@ -8997,6 +10516,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "valutazioni": {
+   "lemmaId": "it:valutazione:noun",
+   "lemma": "valutazione",
+   "level": "B2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "valute": {
    "lemmaId": "it:valuta:noun",
    "lemma": "valuta",
@@ -9007,7 +10533,7 @@
   "vanno": {
    "lemmaId": "it:andare:verb",
    "lemma": "andare",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
@@ -9035,140 +10561,140 @@
   "veda": {
    "lemmaId": "it:vedere:verb",
    "lemma": "vedere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "vedano": {
    "lemmaId": "it:vedere:verb",
    "lemma": "vedere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "vede": {
    "lemmaId": "it:vedere:verb",
    "lemma": "vedere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "vedesse": {
    "lemmaId": "it:vedere:verb",
    "lemma": "vedere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "vedessero": {
    "lemmaId": "it:vedere:verb",
    "lemma": "vedere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "vedessi": {
    "lemmaId": "it:vedere:verb",
    "lemma": "vedere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "vedessimo": {
    "lemmaId": "it:vedere:verb",
    "lemma": "vedere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "vedeste": {
    "lemmaId": "it:vedere:verb",
    "lemma": "vedere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "vedete": {
    "lemmaId": "it:vedere:verb",
    "lemma": "vedere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "vedi": {
    "lemmaId": "it:vedere:verb",
    "lemma": "vedere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "vediamo": {
    "lemmaId": "it:vedere:verb",
    "lemma": "vedere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "vediate": {
    "lemmaId": "it:vedere:verb",
    "lemma": "vedere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "vedo": {
    "lemmaId": "it:vedere:verb",
    "lemma": "vedere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "vedono": {
    "lemmaId": "it:vedere:verb",
    "lemma": "vedere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "vedrebbe": {
    "lemmaId": "it:vedere:verb",
    "lemma": "vedere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "vedrebbero": {
    "lemmaId": "it:vedere:verb",
    "lemma": "vedere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "vedrei": {
    "lemmaId": "it:vedere:verb",
    "lemma": "vedere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "vedremmo": {
    "lemmaId": "it:vedere:verb",
    "lemma": "vedere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "vedreste": {
    "lemmaId": "it:vedere:verb",
    "lemma": "vedere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "vedresti": {
    "lemmaId": "it:vedere:verb",
    "lemma": "vedere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
@@ -9189,7 +10715,7 @@
   "verbi": {
    "lemmaId": "it:verbo:noun",
    "lemma": "verbo",
-   "level": "A0",
+   "level": "A1",
    "form": "noun",
    "field": "plural_form"
   },
@@ -9210,6 +10736,13 @@
   "veterinari": {
    "lemmaId": "it:veterinario:noun",
    "lemma": "veterinario",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
+  "vetrine": {
+   "lemmaId": "it:vetrina:noun",
+   "lemma": "vetrina",
    "level": "A2",
    "form": "noun",
    "field": "plural_form"
@@ -9319,6 +10852,13 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "vittorie": {
+   "lemmaId": "it:vittoria:noun",
+   "lemma": "vittoria",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "vocabolari": {
    "lemmaId": "it:vocabolario:noun",
    "lemma": "vocabolario",
@@ -9336,84 +10876,84 @@
   "voglia": {
    "lemmaId": "it:volere:verb",
    "lemma": "volere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "vogliamo": {
    "lemmaId": "it:volere:verb",
    "lemma": "volere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "vogliano": {
    "lemmaId": "it:volere:verb",
    "lemma": "volere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "vogliate": {
    "lemmaId": "it:volere:verb",
    "lemma": "volere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "voglio": {
    "lemmaId": "it:volere:verb",
    "lemma": "volere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "vogliono": {
    "lemmaId": "it:volere:verb",
    "lemma": "volere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "volesse": {
    "lemmaId": "it:volere:verb",
    "lemma": "volere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "volessero": {
    "lemmaId": "it:volere:verb",
    "lemma": "volere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "volessi": {
    "lemmaId": "it:volere:verb",
    "lemma": "volere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "volessimo": {
    "lemmaId": "it:volere:verb",
    "lemma": "volere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "voleste": {
    "lemmaId": "it:volere:verb",
    "lemma": "volere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "volete": {
    "lemmaId": "it:volere:verb",
    "lemma": "volere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
@@ -9441,42 +10981,42 @@
   "vorrebbe": {
    "lemmaId": "it:volere:verb",
    "lemma": "volere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "vorrebbero": {
    "lemmaId": "it:volere:verb",
    "lemma": "volere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "vorrei": {
    "lemmaId": "it:volere:verb",
    "lemma": "volere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "vorremmo": {
    "lemmaId": "it:volere:verb",
    "lemma": "volere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "vorreste": {
    "lemmaId": "it:volere:verb",
    "lemma": "volere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "vorresti": {
    "lemmaId": "it:volere:verb",
    "lemma": "volere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
@@ -9487,17 +11027,24 @@
    "form": "noun",
    "field": "plural_form"
   },
+  "vulcani": {
+   "lemmaId": "it:vulcano:noun",
+   "lemma": "vulcano",
+   "level": "A2",
+   "form": "noun",
+   "field": "plural_form"
+  },
   "vuoi": {
    "lemmaId": "it:volere:verb",
    "lemma": "volere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },
   "vuole": {
    "lemmaId": "it:volere:verb",
    "lemma": "volere",
-   "level": "A0",
+   "level": "A1",
    "form": "verb",
    "field": "conjugation"
   },

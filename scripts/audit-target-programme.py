@@ -5,7 +5,7 @@ The programme is a matrix, not a wish: English, French and Russian from the entr
 Greek to A2, all of it monolingual and published. This reads the manifest, the roadmaps and the lesson files and
 prints one row per language with a cell per band, so the answer to "where are we?" is a table and not a memory.
 
-A0 is not a level here: the plan folds it into the A1 entry band (`general-*-a1`), because no language has an A0
+A1 is not a level here: the plan folds it into the A1 entry band (`general-*-a1`), because no language has an A1
 curriculum. The cell therefore reports what the A1 course actually delivers.
 
     python3 scripts/audit-target-programme.py [--write]
@@ -142,7 +142,7 @@ def render(rows: dict) -> str:
         "# Target programme scoreboard",
         "",
         "The programme: English, French and Russian from the entry band to C2; Italian to B1; Greek to A2.",
-        "A0 is folded into the A1 entry band, because no language has an A0 curriculum.",
+        "A1 is folded into the A1 entry band, because no language has an A1 curriculum.",
         "",
         "A cell says `complete 65/65` when every slot the roadmap announces has a lesson file behind it,",
         "`partial` when some do, `hidden` when the course exists in the manifest but is switched off, and",

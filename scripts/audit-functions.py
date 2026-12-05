@@ -30,7 +30,7 @@ import unicodedata
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGISTRY = os.path.join(ROOT, "scripts", "data", "communication-functions.json")
 REPORT = os.path.join(ROOT, "docs", "COMMUNICATION_FUNCTIONS.md")
-BANDS = ["A0", "A1", "A2", "B1", "B2", "C1", "C2"]
+BANDS = ["A1", "A1", "A2", "B1", "B2", "C1", "C2"]
 SHIPPED = ("en", "fr", "ru", "it", "el")
 LATIN = re.compile(r"[a-z]")
 FULL_COURSE = 20
@@ -348,7 +348,7 @@ def write_proposal(summary: dict) -> str:
     if orphans:
         lines.append("The courses under *not in the manifest* carry decks no learner can reach. They are listed so")
         lines.append("the queue is complete, but rewriting them is not urgent, and some are leftovers of the retired")
-        lines.append("A0 placeholder entries.")
+        lines.append("A1 placeholder entries.")
         lines.append("")
     return "\n".join(lines)
 

@@ -1,6 +1,6 @@
 """Write the Italian A1 curriculum: 13 units, 65 lessons, five per unit.
 
-The legacy A1 file had 23 units and 142 lessons, mixed English vocabulary, an A0 unit folded in and numbered
+The legacy A1 file had 23 units and 142 lessons, mixed English vocabulary, an A1 unit folded in and numbered
 titles. This replaces it with the same 13 by 5 shape the A2 and B1 courses use, so the three levels line up
 and the deck builder can read all of them.
 

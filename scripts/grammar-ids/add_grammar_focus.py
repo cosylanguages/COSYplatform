@@ -6,7 +6,7 @@ COSYmanuals grammar page). This resolves each topic_id to a registry id
 (`<lang>-<level>-<slug>`) and inserts one slide with a `grammar-focus` element per
 resolved id, right after the lesson's input slide.
 
-Resolution: topic-aliases.json first (slugs that differ from the page slug), then same level first, then the nearest higher level (an A0 lesson uses the
+Resolution: topic-aliases.json first (slugs that differ from the page slug), then same level first, then the nearest higher level (an A1 lesson uses the
 A1 manual page). Topics with no page in the registry are reported and skipped.
 
 Safe to re-run: ids already shown by a grammar-focus element are not added again.
@@ -18,7 +18,7 @@ Usage:
 import argparse, json, sys
 from pathlib import Path
 
-LEVELS = ["a0", "a1", "a2", "b1", "b2", "c1", "c2"]
+LEVELS = ["a1", "a1", "a2", "b1", "b2", "c1", "c2"]
 
 
 def load_registry(manuals):

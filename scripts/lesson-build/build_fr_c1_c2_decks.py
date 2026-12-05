@@ -36,7 +36,7 @@ TRACK_LABEL = {'general': 'Français général', 'exam': 'Français — prépara
                'professional': 'Français professionnel', 'spoken': 'Français oral',
                'travelling': 'Français du voyage'}
 LEVELS = ('a1', 'a2', 'b1', 'b2', 'c1', 'c2')
-LEVEL_BEFORE = {'a1': 'le niveau A0', 'a2': 'le niveau A1', 'b1': 'le niveau A2',
+LEVEL_BEFORE = {'a1': 'le niveau A1', 'a2': 'le niveau A1', 'b1': 'le niveau A2',
                 'b2': 'le niveau B1', 'c1': 'le niveau B2', 'c2': 'le niveau C1'}
 
 

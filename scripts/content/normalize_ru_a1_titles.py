@@ -1,8 +1,8 @@
 """Normalise the Russian A1 unit titles.
 
-The curriculum mixed three spellings of the same thing: `Раздел 0: Первые шаги (A0)`, `MODULE 1. ПЕРВЫЙ
+The curriculum mixed three spellings of the same thing: `Раздел 0: Первые шаги (A1)`, `MODULE 1. ПЕРВЫЙ
 КОНТАКТ И ЛИЧНЫЙ ПРОФИЛЬ` (Latin, shouted) and `МОДУЛЬ 2. СЕМЬЯ И СОЦИАЛЬНЫЕ СВЯЗИ` (Cyrillic, shouted).
-The entry band is A1 — there is no A0 level — so the level marker goes, and every title reads
+The entry band is A1 — there is no A1 level — so the level marker goes, and every title reads
 `Модуль N. Sentence case`, the shape the French shelf uses.
 """
 import json

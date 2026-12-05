@@ -12,7 +12,7 @@
  * @property {number} schemaVersion - Schema version (must be 1)
  * @property {string} title - Lesson title
  * @property {string} language - Target language name or code
- * @property {string} level - CEFR level (A0-C2)
+ * @property {string} level - CEFR level (A1-C2)
  * @property {LessonStudioBlock[]} blocks - Sequential activity blocks
  */
 

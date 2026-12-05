@@ -24,7 +24,7 @@ import unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ID = re.compile(r'^([a-z]{2})-(a1|a2|b1|b2|c1|c2)-(.*)$')
-LEVELS = ['a0', 'a1', 'a2', 'b1', 'b2', 'c1', 'c2']
+LEVELS = ['a1', 'a1', 'a2', 'b1', 'b2', 'c1', 'c2']
 URL_ROOT = 'https://cosylanguages.github.io/COSYManuals/'
 
 

@@ -14,10 +14,10 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
 
-  const LEVEL_BANDS = ['a0-a1', 'a2', 'b1-b2', 'c1-c2'];
+  const LEVEL_BANDS = ['a1', 'a2', 'b1-b2', 'c1-c2'];
 
   const BAND_LABELS = {
-    'a0-a1': 'A0–A1',
+    'a1': 'A1',
     a2: 'A2',
     'b1-b2': 'B1–B2',
     'c1-c2': 'C1–C2'
@@ -123,7 +123,7 @@
 
   function levelToBand(level) {
     const value = String(level || '').toLowerCase();
-    if (/\ba0\b|\ba1\b/.test(value)) return 'a0-a1';
+    if (/\ba0\b|\ba1\b/.test(value)) return 'a1';
     if (/\ba2\b/.test(value)) return 'a2';
     if (/\bb1\b|\bb2\b/.test(value)) return 'b1-b2';
     if (/\bc1\b|\bc2\b/.test(value)) return 'c1-c2';

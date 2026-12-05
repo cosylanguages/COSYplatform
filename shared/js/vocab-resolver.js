@@ -55,14 +55,14 @@
 
   const LEVEL_METADATA = [
     {
-      id: "a0_a1",
-      cefrEquivalent: "A0-A1",
+      id: "a1",
+      cefrEquivalent: "A1",
       displayName: {
-        en: "A0-A1 Beginner & Elementary",
-        fr: "A0-A1 Débutant & Élémentaire",
-        ru: "A0-A1 Начальный и элементарный",
-        el: "A0-A1 Αρχάριο & Στοιχειώδες",
-        it: "A0-A1 Principiante & Elementare"
+        en: "A1 Beginner & Elementary",
+        fr: "A1 Débutant & Élémentaire",
+        ru: "A1 Начальный и элементарный",
+        el: "A1 Αρχάριο & Στοιχειώδες",
+        it: "A1 Principiante & Elementare"
       }
     },
     {
@@ -194,8 +194,8 @@
      */
     getLevels() {
       const index = global.CosyVocabIndex || {};
-      const levelCounts = { a0_a1: 0, a2: 0, b1: 0, b2: 0, c1: 0, c2: 0 };
-      const levelFiles = { a0_a1: new Set(), a2: new Set(), b1: new Set(), b2: new Set(), c1: new Set(), c2: new Set() };
+      const levelCounts = { a1: 0, a2: 0, b1: 0, b2: 0, c1: 0, c2: 0 };
+      const levelFiles = { a1: new Set(), a2: new Set(), b1: new Set(), b2: new Set(), c1: new Set(), c2: new Set() };
 
       for (const word in index) {
         index[word].forEach(entry => {

@@ -51,18 +51,18 @@ point is that the lesson's material enables the function the can-do names.
 - **New goals of a new person** (A2): I can set personal goals and talk about plans and future conditions.
 - **Life crisis: Is that a thing?** (A2): I can talk about life crises and how people's lives have changed.
 
-### curriculum-english-a0-a1 (3)
+### curriculum-english-a1-entry (3)
 
-- **Holidays are coming** (A0): I can talk about future plans, goals, and steps using going to, want, and need.
-- **Try this shirt** (A0): I can talk about clothes, sizes, and trying things on.
-- **What a record!** (A0): I can talk about records and exceptional abilities.
+- **Holidays are coming** (A1): I can talk about future plans, goals, and steps using going to, want, and need.
+- **Try this shirt** (A1): I can talk about clothes, sizes, and trying things on.
+- **What a record!** (A1): I can talk about records and exceptional abilities.
 
-### curriculum-english-a0 (3)
+### curriculum-english-a1-foundations (3)
 
-- **Holidays are coming** (A0): I can talk about future plans, goals, and steps using going to, want, and need.
-- **Try this shirt** (A0): I can talk about clothes, sizes, and trying things on.
-- **What a record!** (A0): I can talk about records and exceptional abilities.
+- **Holidays are coming** (A1): I can talk about future plans, goals, and steps using going to, want, and need.
+- **Try this shirt** (A1): I can talk about clothes, sizes, and trying things on.
+- **What a record!** (A1): I can talk about records and exceptional abilities.
 
 The courses under *not in the manifest* carry decks no learner can reach. They are listed so
 the queue is complete, but rewriting them is not urgent, and some are leftovers of the retired
-A0 placeholder entries.
+A1 placeholder entries.

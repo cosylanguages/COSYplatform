@@ -44,8 +44,8 @@ form-first: 128 | task-with-grammar: 69 | task: 2896 | empty: 64
 | exam-french-b2 | 25 | 25 | 0 | 0 | 0% |
 | exam-french-c1 | 25 | 25 | 0 | 0 | 0% |
 | exam-french-c2 | 25 | 25 | 0 | 0 | 0% |
-| general-english-a0-a1-inspired | 8 | 7 | 1 | 0 | 0% |
-| general-english-a0 | 32 | 32 | 0 | 0 | 0% |
+| general-english-a1-inspired | 8 | 7 | 1 | 0 | 0% |
+| general-english-a1 | 32 | 32 | 0 | 0 | 0% |
 | general-english-a2 | 93 | 89 | 4 | 0 | 0% |
 | general-french-a1 | 142 | 140 | 2 | 0 | 0% |
 | general-french-a2 | 65 | 57 | 8 | 0 | 0% |

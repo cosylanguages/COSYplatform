@@ -1,7 +1,7 @@
 # Course coverage
 
 Manifest entries: **170**. The declared plan is in `data/course-plan.json`.
-There is no standalone A0 level: the entry band is one A1 course covering A0-A1.
+There is no standalone A1 level: the entry band is one A1 course covering A1.
 
 ## The plan, course by course
 
@@ -96,7 +96,7 @@ There is no standalone A0 level: the entry band is one A1 course covering A0-A1.
 
 ## Decisions already applied
 
-- A0-named entries in the manifest: **1** (visible: 0), all retired starters kept for their decks.
+- A1-named entries in the manifest: **1** (visible: 0), all retired starters kept for their decks.
 - The English entry band resolves to **general-en-a1** (180/180 lessons, visible).
 
 ### Planned courses that are not fully delivered
@@ -105,11 +105,11 @@ None: every planned course is visible and complete.
 
 ## The entry band has two names
 
-These languages expose the same band twice. Since there is no A0 level, one of the
+These languages expose the same band twice. Since there is no A1 level, one of the
 two must be the visible entry course; the other is either the same course renamed or a
 second series that has to be merged or retired.
 
-- **en**: `general-en-a1` (a1, 180/180 lessons) and `vocabulary-en-a1`, `general-en-a0-a1`
+- **en**: `general-en-a1` (a1, 180/180 lessons) and `vocabulary-en-a1`, `general-en-a1-entry`
 - **en**: `general-en-a2` (a2, 93/93 lessons) and `general-en-a2-curriculum`, `phrasal-verbs-en-a2`, `vocabulary-en-a2`
 - **en**: `general-en-b1` (b1, 120/120 lessons) and `phrasal-verbs-en-b1`, `vocabulary-en-b1`
 - **en**: `general-en-b2` (b2, 160/160 lessons) and `phrasal-verbs-en-b2`
@@ -120,8 +120,8 @@ second series that has to be merged or retired.
 placeholders for work not started. Harmless while hidden, but they inflate every count of
 "courses" the platform claims.
 
-Of those, **0** are named A0: none.
-No language has an A0 curriculum file, and the entry band is A1, so these entries name a level
+Of those, **0** are named A1: none.
+No language has an A1 curriculum file, and the entry band is A1, so these entries name a level
 that does not exist. They are the strongest candidates for removal.
 
 ## Written but unbuilt
@@ -187,8 +187,8 @@ Languages with a hidden general track: ba, br, de, el, en, es, hy, it, ka, pt, t
 
 ## Decisions taken, and what is left
 
-Taken: the A0 level is gone, because no language has an A0 curriculum. The one A0-named entry
-left is the retired `general-en-a0-a1` starter, hidden and kept for its decks. Every published
+Taken: the A1 level is gone, because no language has an A1 curriculum. The one A1-named entry
+left is the retired `general-en-a1-entry` starter, hidden and kept for its decks. Every published
 language and track is now declared in the plan, so the visible catalogue and the plan agree.
 
 Left open:
@@ -201,6 +201,6 @@ Left open:
 
 - whether a lesson's content is any good, only whether the file exists;
 - whether a visible course is listed in the plan by accident or by decision;
-- whether the A0-A1 and A1 series teach the same thing: that needs a curriculum diff, and the
-  two curricula are `curriculums/<lang>/general/A0.json` and `A1.json`.
+- whether the A1 and A1 series teach the same thing: that needs a curriculum diff, and the
+  two curricula are `curriculums/<lang>/general/A1.json` and `A1.json`.
 

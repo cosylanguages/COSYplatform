@@ -142,7 +142,7 @@ const GENERIC = {
   C2: ['rhetoric', 'register', 'ambiguity', 'synthesis', 'critique', 'stance', 'idiom', 'precision']
 };
 
-const STOPWORDS = new Set(('a an the and or but to of in on at for with from by is are was were be been being do does did have has had i you he she it we they my your his her its our their this that these those what how why when where who which not no so than as if then there here up down out off over under again more most some any all one two three ge a0 a1 a2 b1 b2 c1 c2 vs versus part lesson').split(/\s+/));
+const STOPWORDS = new Set(('a an the and or but to of in on at for with from by is are was were be been being do does did have has had i you he she it we they my your his her its our their this that these those what how why when where who which not no so than as if then there here up down out off over under again more most some any all one two three ge a1 a1 a2 b1 b2 c1 c2 vs versus part lesson').split(/\s+/));
 
 function normalize(value) {
   return String(value || '')
@@ -173,8 +173,8 @@ const GRAMMAR_HINT = /\b(present|past|future|perfect|continuous|conditionals?|pa
 
 function isGrammarTitle(title) {
   const normalized = normalize(title);
-  return /^ge\s+(a0|a1|a2|b1|b2|c1|c2)\b/.test(normalized)
-    || /^(time|dates?|numerals?|numbers?)\s+(a0|a1|a2|b1|b2|c1|c2)\b/.test(normalized)
+  return /^ge\s+(a1|a1|a2|b1|b2|c1|c2)\b/.test(normalized)
+    || /^(time|dates?|numerals?|numbers?)\s+(a1|a1|a2|b1|b2|c1|c2)\b/.test(normalized)
     || GRAMMAR_HINT.test(normalized);
 }
 

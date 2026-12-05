@@ -1,7 +1,7 @@
 # Target programme scoreboard
 
 The programme: English, French and Russian from the entry band to C2; Italian to B1; Greek to A2.
-A0 is folded into the A1 entry band, because no language has an A0 curriculum.
+A1 is folded into the A1 entry band, because no language has an A1 curriculum.
 
 A cell says `complete 65/65` when every slot the roadmap announces has a lesson file behind it,
 `partial` when some do, `hidden` when the course exists in the manifest but is switched off, and

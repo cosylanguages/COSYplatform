@@ -25,8 +25,8 @@ import json
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LEVEL_NAMES = {"a1": "A0-A1", "a2": "A2", "b1": "B1", "b2": "B2", "c1": "C1", "c2": "C2"}
-OWN_BANDS = {"a1": {"a0", "a0_a1", "a1"}}
+LEVEL_NAMES = {"a1": "A1", "a2": "A2", "b1": "B1", "b2": "B2", "c1": "C1", "c2": "C2"}
+OWN_BANDS = {"a1": {"a1", "a1", "a1"}}
 
 
 def labels() -> dict:

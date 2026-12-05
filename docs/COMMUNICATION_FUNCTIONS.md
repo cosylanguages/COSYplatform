@@ -21,7 +21,7 @@ and counting it would read as a gap in the band.
 
 | band | functions | courses | covered by every course | covered by some | covered by none |
 |---|---|---|---|---|---|
-| A1 | 13 | 8 | 2 | 11 | - |
+| A1 | 13 | 10 | 2 | 11 | - |
 | A2 | 11 | 9 | 1 | 10 | - |
 | B1 | 12 | 11 | 0 | 12 | - |
 | B2 | 11 | 8 | 0 | 11 | - |
@@ -39,8 +39,8 @@ The share of each band's measured can-dos that land in each family. A band that 
 
 | band | measured | social | transactional | informational | opinion | discourse | written | system |
 |---|---|---|---|---|---|---|---|---|
-| A0 | 84 | 10% | 13% | 51% | 7% | 8% | 0% | 0% |
-| A1 | 672 | 8% | 15% | 32% | 6% | 9% | 1% | 3% |
+| A1 | 756 | 8% | 15% | 35% | 6% | 9% | 1% | 3% |
+| A1 | 756 | 8% | 15% | 35% | 6% | 9% | 1% | 3% |
 | A2 | 566 | 2% | 14% | 30% | 10% | 13% | 2% | 0% |
 | B1 | 493 | 3% | 6% | 22% | 26% | 14% | 4% | 1% |
 | B2 | 428 | 3% | 5% | 19% | 34% | 14% | 2% | 0% |
@@ -66,9 +66,9 @@ The share of each band's measured can-dos that land in each family. A band that 
 | general-de-a1 | de | ? | 65 | 0 | 0 | 0 of 0 | - |
 | general-el-a1 | el | A1 | 65 | 65 | 22 | 9 of 13 | informational 8, discourse 4, social 3 |
 | general-el-a2 | el | A2 | 65 | 65 | 42 | 10 of 11 | informational 16, transactional 9, discourse 7 |
-| curriculum-english-a0-a1-inspired | en | A1 | 8 | 8 | 8 | 8 of 13 | informational 4, social 1, opinion 1 |
-| curriculum-english-a0-a1 | en | A0 | 48 | 48 | 43 | 0 of 0 | informational 24, transactional 7, social 5 |
-| curriculum-english-a0 | en | A0 | 36 | 36 | 32 | 0 of 0 | informational 19, transactional 4, social 3 |
+| curriculum-english-a1-entry | en | A1 | 48 | 48 | 43 | 10 of 13 | informational 24, transactional 7, social 5 |
+| curriculum-english-a1-foundations | en | A1 | 36 | 36 | 32 | 10 of 13 | informational 19, transactional 4, social 3 |
+| curriculum-english-a1-inspired | en | A1 | 8 | 8 | 8 | 8 of 13 | informational 4, social 1, opinion 1 |
 | general-en-a1 | en | A1 | 180 | 180 | 152 | 12 of 13 | informational 66, transactional 32, discourse 21 |
 | general-en-a2-curriculum | en | A2 | 141 | 141 | 107 | 9 of 11 | informational 47, discourse 21, opinion 20 |
 | curriculum-english-a2 | en | A2 | 93 | 93 | 67 | 7 of 11 | informational 28, discourse 15, opinion 14 |
