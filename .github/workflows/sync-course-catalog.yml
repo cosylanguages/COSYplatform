@@ -38,3 +38,10 @@ jobs:
           else
             node scripts/ingest_roadmaps.js --visible-only
           fi
+
+      - name: Verify catalog
+        if: ${{ inputs.dry_run != true }}
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: node scripts/verify-course-catalog.js
