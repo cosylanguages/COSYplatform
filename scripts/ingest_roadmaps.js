@@ -298,20 +298,29 @@ async function ingestRoadmaps() {
     return;
   }
 
-  let createClient;
-  try {
-    createClient = require('@supabase/supabase-js').createClient;
-  } catch (e) {
-    console.error('Package @supabase/supabase-js not installed. Run with --dry-run or install dependency.');
-    process.exit(1);
-  }
-
-  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
-
   async function upsertRows(table, rows, onConflict) {
     if (rows.length === 0) return;
-    const { error } = await supabase.from(table).upsert(rows, onConflict ? { onConflict } : undefined);
-    if (error) throw new Error(`${table} upsert failed: ${error.message}`);
+    const endpoint = new URL(`${SUPABASE_URL.replace(/\/$/, '')}/rest/v1/${table}`);
+    if (onConflict) endpoint.searchParams.set('on_conflict', onConflict);
+
+    const chunkSize = 50;
+    for (let i = 0; i < rows.length; i += chunkSize) {
+      const chunk = rows.slice(i, i + chunkSize);
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Authorization': `Bearer ${SUPABASE_KEY}`,
+          'Content-Type': 'application/json',
+          'Prefer': 'resolution=merge-duplicates,return=minimal'
+        },
+        body: JSON.stringify(chunk)
+      });
+      if (!response.ok) {
+        const detail = await response.text();
+        throw new Error(`${table} upsert failed at rows ${i}-${i + chunk.length}: ${response.status} ${detail}`);
+      }
+    }
     console.log(`- ${table}: ${rows.length} rows`);
   }
 
