@@ -298,9 +298,11 @@ async function ingestRoadmaps() {
     return;
   }
 
+  const restBase = SUPABASE_URL.replace(/\/+$/, '').replace(/\/rest\/v1$/, '');
+
   async function upsertRows(table, rows, onConflict) {
     if (rows.length === 0) return;
-    const endpoint = new URL(`${SUPABASE_URL.replace(/\/$/, '')}/rest/v1/${table}`);
+    const endpoint = new URL(`${restBase}/rest/v1/${table}`);
     if (onConflict) endpoint.searchParams.set('on_conflict', onConflict);
 
     const chunkSize = 50;
