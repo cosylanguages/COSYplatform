@@ -207,8 +207,8 @@ This is the strongest cross-language layer in the ecosystem: the daily surfaces 
 | `COSYlanguages/js/data/languages.js` | Italian and Greek A1–B1 | Platform plan, manuals registry, homepage tabs, language pages and structured data now agree on Italian A1–B1 and Greek A1–B1. |
 | `COSYmanuals/data/courses/courses.json` | Many levels wrong or incomplete | `ba`/`tt` say A1 and C1 but have general A1 and B2; `br` says A1 and C1 but has general A1–B2; `de`/`es`/`pt` say A1 and C1 but have general A1–C1; `el` now lists A1–B1 and has grammar plus derived general A1–B1, vocabulary/communication A1–A2, and a legacy exam C1 page with no platform course; `it` now lists A1–B1 and has grammar/vocabulary/communication plus derived general A2/B1; `fr` omits exam from its course types. |
 | `COSYplatform/AGENTS.md` | “There is no A0 level and no A0 curriculum file anywhere; the entry band is A1” | Correct after the A0→A1 reclassification. A1 is the entry band and A1 curricula exist. |
-| `COSYplatform/shared/js/auth-guard.js` | `general-en-a1-entry` has `"levels":["a1","a1"]` | Duplicate level token left by the mechanical replacement. |
-| `COSYdata/README.md` | `a1/, a1/` and `A1, A1` | Duplicate level tokens left by the mechanical replacement. |
+| `COSYplatform/shared/js/auth-guard.js` | `general-en-a1-entry` has `"levels":["a1"]` | Resolved: the duplicate A1 token is gone. |
+| `COSYdata/README.md` | `a1/, a1/` and `A1, A1` | Resolved: the duplicate level tokens are gone. |
 
 These are documentation and registry defects, not missing content, but they make the matrix look inconsistent and will mislead the next content pass.
 
