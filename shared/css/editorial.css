@@ -3149,3 +3149,8 @@ body.classroom-shell .slide-content .text-cosy-900, body.classroom-shell .slide-
 .cosy-global-link-icon,
 .cosy-global-login > span[aria-hidden="true"],
 .cosy-global-contact > span[aria-hidden="true"] { display: none !important; }
+
+/* theme toggle: draw the symbol in the page font instead of the strip's emoji */
+[data-cosy-theme-toggle] { font-size: 0 !important; }
+[data-cosy-theme-toggle]::after { content: "☾"; font-size: 1rem; line-height: 1; }
+[data-cosy-theme-toggle][aria-pressed="true"]::after { content: "☀"; }
