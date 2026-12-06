@@ -206,7 +206,7 @@ This is the strongest cross-language layer in the ecosystem: the daily surfaces 
 | --- | --- | --- |
 | `COSYlanguages/js/data/languages.js` | Italian and Greek A1–B1 | Platform plan, manuals registry, homepage tabs, language pages and structured data now agree on Italian A1–B1 and Greek A1–B1. |
 | `COSYmanuals/data/courses/courses.json` | Many levels wrong or incomplete | `ba`/`tt` say A1 and C1 but have general A1 and B2; `br` says A1 and C1 but has general A1–B2; `de`/`es`/`pt` say A1 and C1 but have general A1–C1; `el` now lists A1–B1 and has grammar plus derived general A1–B1, vocabulary/communication A1–A2, and a legacy exam C1 page with no platform course; `it` now lists A1–B1 and has grammar/vocabulary/communication plus derived general A2/B1; `fr` omits exam from its course types. |
-| `COSYplatform/AGENTS.md` | “There is no A1 level and no A1 curriculum file anywhere” | False after the A0→A1 reclassification. A1 is the entry band and A1 curricula exist. |
+| `COSYplatform/AGENTS.md` | “There is no A0 level and no A0 curriculum file anywhere; the entry band is A1” | Correct after the A0→A1 reclassification. A1 is the entry band and A1 curricula exist. |
 | `COSYplatform/shared/js/auth-guard.js` | `general-en-a1-entry` has `"levels":["a1","a1"]` | Duplicate level token left by the mechanical replacement. |
 | `COSYdata/README.md` | `a1/, a1/` and `A1, A1` | Duplicate level tokens left by the mechanical replacement. |
 
@@ -214,12 +214,12 @@ These are documentation and registry defects, not missing content, but they make
 
 ## 10. Live Supabase state (read-only)
 
-Checked on 2026-12-05 with the public anon key. No writes were made.
+Checked on 2026-12-06 with the public anon key. No writes were made during the check.
 
 | Check | Result | Meaning |
 | --- | --- | --- |
-| `courses` table | 53 rows: 41 English, 6 French, 6 Russian; every row has `total_lessons = 0`. | The table looks like a stale seed, not the catalog. The catalog reads `FULL_MANIFEST`; this table is only used to add granted courses that are missing from the manifest. |
-| A0 rows | `general-en-a0`, `grammar-en-a0` | Production still contains A0 course rows even though GitHub is A0-clean. Removing them needs a reviewed SQL migration with the service role. |
+| `courses` table | 51 rows: 39 English, 6 French, 6 Russian; every row has `total_lessons = 0`. | The table looks like a stale seed, not the catalog. The catalog reads `FULL_MANIFEST`; this table is only used to add granted courses that are missing from the manifest. |
+| A0 rows | 0 rows. `general-en-a0` and `grammar-en-a0` were removed on 2026-12-06. | Production is A0-clean. The migration remains in `supabase/migrations/20261205000000_remove_a0_courses.sql` for local and staging databases. |
 | `course_lessons` | Empty. | Canonical roadmap ingestion has not populated the live database, or it was cleared. |
 | Italian and Greek courses | None in `courses`. | The live catalog can still show them from the manifest, but access, enrollment and granted-course joins that rely on `courses` will not find them. |
 | `lessons` and `lesson_student_content` as anon | Permission denied; the policy references `teacher_languages`. | Expected for anonymous access. It still needs a signed-in student test before the lesson path is called healthy. |
@@ -233,11 +233,11 @@ The practical consequence: GitHub can be correct while the live site is not. Pub
 1. **Finish Russian before publishing it.** Russian spoken A1–C2, professional B1–C2 and travelling A1–B1 have curricula and derived manuals, but most lesson decks do not exist. Build the decks first, then seed Supabase while the manifest stays hidden, then flip the manifest. Do not treat the curricula as publishable courses.
 2. **Close the remaining Greek manual gap.** Italian A1–B1 and Greek A1–B1 now have grammar, derived general manuals, vocabulary and communication shelves. Greek B1 has 5 vocabulary topics plus a 278-word/24-theme generated lexicon and 5 communication topics.
 3. **Greek B1 is built.** The platform has a 13-unit / 65-lesson B1 curriculum; COSYmanuals has 26 grammar topics, 5 vocabulary topics, a 278-word generated lexicon and 5 communication topics. The follow-on work is practice and speaking-club integration.
-4. **Remove the A0 rows from live Supabase.** `general-en-a0` and `grammar-en-a0` are still in the production `courses` table. Remove them with a reviewed SQL migration and verify the content tables are also A0-clean. This is the only A0 work that cannot be done from GitHub alone.
+4. **A0 rows removed from live Supabase.** `general-en-a0` and `grammar-en-a0` were deleted on 2026-12-06. A post-delete check found 0 A0 courses and 0 A0 lessons. The migration remains in `supabase/migrations/20261205000000_remove_a0_courses.sql` for local and staging databases.
 
 ### P1 — make the product model consistent
 
-5. **Decide what `courses` is for.** It currently holds 53 stale rows, all with zero lessons, while the catalog reads the manifest. Either deprecate it and document that manifest plus legacy content tables are authoritative, or regenerate it from the manifest and roadmaps. Do not leave it as a half-used third source of truth.
+5. **Decide what `courses` is for.** It currently holds 51 stale rows, all with zero lessons, while the catalog reads the manifest. Either deprecate it and document that manifest plus legacy content tables are authoritative, or regenerate it from the manifest and roadmaps. Do not leave it as a half-used third source of truth.
 6. **Single-source the level registry.** Regenerate `COSYmanuals/data/courses/courses.json` from actual folders and align `COSYlanguages/js/data/languages.js`, `COSYplatform/data/course-plan.json` and the manuals registry on Italian/Greek levels.
 7. **Decide the scope of relocation, exam, professional and travelling.** English and French have them; Russian has content but hides it; Italian and Greek have none. Either build the missing tracks or state the course-type availability per language.
 8. **Resolve Greek group lessons.** The commercial registry says Greek has no group lessons, while the product brief describes group formats. Either add the group product or correct the brief and the Greek page.
