@@ -250,8 +250,8 @@ SELECT results_eq(
 
 SELECT results_eq(
     'SELECT COUNT(*)::INTEGER FROM public.courses',
-    ARRAY[54],
-    'TC-15 [PASS]: Founder has unrestricted access to the seeded course catalog'
+    ARRAY[45],
+    'TC-15 [PASS]: Founder has unrestricted access to the seeded course catalog (cinema and vocabulary retired)'
 );
 
 SELECT results_eq(
