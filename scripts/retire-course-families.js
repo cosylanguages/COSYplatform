@@ -57,8 +57,13 @@ async function main() {
   const idFilter = `in.(${ids.join(',')})`;
   const blocked = [];
   for (const table of GUARD_TABLES) {
-    const rows = await rest(`/rest/v1/${table}?select=course_id&course_id=${idFilter}&limit=1`);
-    if (rows.length) blocked.push(`${table}:${rows[0].course_id}`);
+    try {
+      const rows = await rest(`/rest/v1/${table}?select=course_id&course_id=${idFilter}&limit=1`);
+      if (rows.length) blocked.push(`${table}:${rows[0].course_id}`);
+    } catch (error) {
+      if (!/PGRST205/.test(error.message)) throw error;
+      console.warn(`Guard table ${table} is not deployed; skipping it.`);
+    }
   }
   if (blocked.length) {
     console.error(`Refusing to retire referenced courses: ${blocked.join(', ')}`);
