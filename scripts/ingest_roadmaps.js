@@ -1,21 +1,24 @@
 /**
  * Roadmap Ingestion Script for COSYplatform
  *
- * Ingests all 54 roadmaps under roadmaps/*.json into Supabase schema format:
+ * Ingests roadmaps under roadmaps/*.json into Supabase schema format:
  * - courses
  * - lessons (metadata)
  * - course_lessons (placement junction)
  * - lesson_student_content (sanitized body)
- * - lesson_protected (answer keys & teacher notes)
+ *
+ * Use --visible-only to ingest only courses whose FULL_MANIFEST entry is not
+ * marked "not_yet_available".
  *
  * Support for reading lesson content from external sources without merging branches:
  *   --source <local folder path OR git ref>
  *
  * Usage:
  *   node scripts/ingest_roadmaps.js --dry-run
+ *   node scripts/ingest_roadmaps.js --visible-only --dry-run
  *   node scripts/ingest_roadmaps.js --source ./seed_data --dry-run
  *   node scripts/ingest_roadmaps.js --source origin/pr/13 --dry-run
- *   SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... node scripts/ingest_roadmaps.js --source origin/pr/13
+ *   SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... node scripts/ingest_roadmaps.js --visible-only
  */
 
 const fs = require('fs');
@@ -43,6 +46,19 @@ function getSourceArg() {
 }
 
 const customSource = getSourceArg();
+const visibleOnly = process.argv.includes('--visible-only');
+
+function getVisibleManifestIds() {
+  const manifestPath = path.join(__dirname, '../shared/js/auth-guard.js');
+  const source = fs.readFileSync(manifestPath, 'utf8');
+  const start = source.indexOf('window.CosyAuth.FULL_MANIFEST = [');
+  const end = source.indexOf('\n];', start);
+  if (start === -1 || end === -1) {
+    throw new Error(`Could not read FULL_MANIFEST from ${manifestPath}`);
+  }
+  const entries = JSON.parse(source.slice(source.indexOf('[', start), end + 2));
+  return new Set(entries.filter(entry => entry.status !== 'not_yet_available').map(entry => entry.id));
+}
 
 function parseFilenameMetadata(filename) {
   const basename = path.basename(filename, '.json');
@@ -130,7 +146,17 @@ async function ingestRoadmaps() {
     console.log(`Source location / git ref: ${customSource}`);
   }
 
-  const files = fs.readdirSync(ROADMAPS_DIR).filter(f => f.endsWith('.json'));
+  let files = fs.readdirSync(ROADMAPS_DIR).filter(f => f.endsWith('.json'));
+  if (visibleOnly) {
+    const visibleIds = getVisibleManifestIds();
+    const before = files.length;
+    files = files.filter(file => visibleIds.has(path.basename(file, '.json')));
+    console.log(`Visible-only: ${files.length} of ${before} roadmap files match live manifest entries.`);
+    const missing = [...visibleIds].filter(id => !files.includes(`${id}.json`));
+    if (missing.length) {
+      console.warn(`Live manifest entries without a roadmap: ${missing.join(', ')}`);
+    }
+  }
   console.log(`Found ${files.length} roadmap files in roadmaps/\n`);
 
   const coursesMap = new Map();
@@ -282,14 +308,18 @@ async function ingestRoadmaps() {
 
   const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
-  console.log('\nWriting records to Supabase...');
-  await supabase.from('courses').upsert(Array.from(coursesMap.values()));
-  await supabase.from('lessons').upsert(Array.from(lessonsMap.values()));
-  await supabase.from('course_lessons').upsert(Array.from(courseLessonsMap.values()));
-
-  if (studentContentMap.size > 0) {
-    await supabase.from('lesson_student_content').upsert(Array.from(studentContentMap.values()));
+  async function upsertRows(table, rows, onConflict) {
+    if (rows.length === 0) return;
+    const { error } = await supabase.from(table).upsert(rows, onConflict ? { onConflict } : undefined);
+    if (error) throw new Error(`${table} upsert failed: ${error.message}`);
+    console.log(`- ${table}: ${rows.length} rows`);
   }
+
+  console.log('\nWriting records to Supabase...');
+  await upsertRows('courses', Array.from(coursesMap.values()), 'id');
+  await upsertRows('lessons', Array.from(lessonsMap.values()), 'id');
+  await upsertRows('course_lessons', Array.from(courseLessonsMap.values()), 'course_id,placement_id');
+  await upsertRows('lesson_student_content', Array.from(studentContentMap.values()), 'lesson_id');
 
   console.log('✅ Ingestion into Supabase completed successfully.');
 }
@@ -301,4 +331,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { ingestRoadmaps };
+module.exports = { ingestRoadmaps, getVisibleManifestIds };
