@@ -1,6 +1,6 @@
 # Course coverage
 
-Manifest entries: **170**. The declared plan is in `data/course-plan.json`.
+Manifest entries: **159**. The declared plan is in `data/course-plan.json`.
 There is no standalone beginner sub-level: the entry band is one A1 course.
 
 ## The plan, course by course
@@ -32,7 +32,6 @@ There is no standalone beginner sub-level: the entry band is one A1 course.
 | el/general | A2 | general-el-a2 | A2 | yes | 65/65 | visible, complete |
 | el/general | B1 | general-el-b1 | B1 | yes | 65/65 | visible, complete |
 | de/general | A1 | general-de-a1 | A1 | yes | 65/65 | visible, complete |
-| en/cinema | B1 | cinema-en-b1 | B1 | yes | 106/106 | visible, complete |
 | en/discussion | A2 | discussion-en-a2 | A2 | yes | 8/8 | visible, complete |
 | en/discussion | B1 | discussion-en-b1 | B1 | yes | 28/28 | visible, complete |
 | en/discussion | B2 | discussion-en-b2 | B2 | yes | 15/15 | visible, complete |
@@ -61,7 +60,6 @@ There is no standalone beginner sub-level: the entry band is one A1 course.
 | en/travelling | A2 | travelling-en-a2 | A2 | yes | 20/20 | visible, complete |
 | en/travelling | B1 | travelling-en-b1 | B1 | yes | 20/20 | visible, complete |
 | es/general | A1 | general-es-a1 | A1 | yes | 65/65 | visible, complete |
-| fr/cinema | B1 | cinema-fr-b1 | B1 | yes | 4/4 | visible, complete |
 | fr/exam | B1 | exam-fr-b1 | B1 | yes | 25/25 | visible, complete |
 | fr/exam | B2 | exam-fr-b2 | B2 | yes | 25/25 | visible, complete |
 | fr/exam | C1 | exam-fr-c1 | C1 | yes | 25/25 | visible, complete |
@@ -86,7 +84,6 @@ There is no standalone beginner sub-level: the entry band is one A1 course.
 | fr/travelling | A2 | travelling-fr-a2 | A2 | yes | 20/20 | visible, complete |
 | fr/travelling | B1 | travelling-fr-b1 | B1 | yes | 20/20 | visible, complete |
 | pt/general | A1 | general-pt-a1 | A1 | yes | 65/65 | visible, complete |
-| ru/cinema | B1 | cinema-ru-b1 | B1 | yes | 3/3 | visible, complete |
 | ru/pronunciation | A1 | pronunciation-ru-a1 | A1 | yes | 5/5 | visible, complete |
 | ru/pronunciation | A2 | pronunciation-ru-a2 | A2 | yes | 5/5 | visible, complete |
 | ru/pronunciation | B1 | pronunciation-ru-b1 | B1 | yes | 3/3 | visible, complete |
@@ -97,7 +94,7 @@ There is no standalone beginner sub-level: the entry band is one A1 course.
 
 ## Decisions already applied
 
-- A1 entry-band entries in the manifest: **27** (visible: 15), including retired starters kept for their decks.
+- A1 entry-band entries in the manifest: **25** (visible: 15), including retired starters kept for their decks.
 - The English entry band resolves to **general-en-a1** (180/180 lessons, visible).
 
 ### Planned courses that are not fully delivered
@@ -110,9 +107,9 @@ These languages expose the same band twice. Since A1 is the entry band, one of t
 two must be the visible entry course; the other is either the same course renamed or a
 second series that has to be merged or retired.
 
-- **en**: `general-en-a1` (a1, 180/180 lessons) and `general-en-a1-entry`, `vocabulary-en-a1`
-- **en**: `general-en-a2-curriculum` (a2, 141/141 lessons) and `general-en-a2`, `phrasal-verbs-en-a2`, `vocabulary-en-a2`
-- **en**: `general-en-b1` (b1, 120/120 lessons) and `phrasal-verbs-en-b1`, `vocabulary-en-b1`
+- **en**: `general-en-a1` (a1, 180/180 lessons) and `general-en-a1-entry`
+- **en**: `general-en-a2-curriculum` (a2, 141/141 lessons) and `general-en-a2`, `phrasal-verbs-en-a2`
+- **en**: `general-en-b1` (b1, 120/120 lessons) and `phrasal-verbs-en-b1`
 - **en**: `general-en-b2` (b2, 160/160 lessons) and `phrasal-verbs-en-b2`
 
 ## Nothing behind the entry
@@ -180,7 +177,7 @@ not decided either: each should be either added to the plan or hidden.
 
 ## Hidden, outside the plan
 
-82 entries are not yet available and outside the plan. That is the intended
+74 entries are not yet available and outside the plan. That is the intended
 default for work not started, so nothing here needs a decision.
 
 Languages with a hidden general track: ba, br, de, el, en, es, hy, it, ka, pt, tt

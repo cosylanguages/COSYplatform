@@ -137,8 +137,10 @@ anywhere: the entry band is A1, and A1 courses carry 142-180 lessons, i.e. two b
 
 The English entry band is `general-en-a1` (180 lessons from `curriculums/en/general/A1.json`).
 `general-en-a1-entry` remains `not_yet_available` (48 decks under `lessons/general-english-a1` but
-no curriculum JSON). Current manifest: **170 entries, 62 active courses, 3892/4434 lesson slots,
-4048 lesson files**.
+no curriculum JSON). Current manifest: **159 entries, 62 active courses, 3779/4434 lesson slots,
+4048 lesson files**. Cinema and vocabulary are not course families: cinema belongs to COSYevents,
+vocabulary belongs to the practice/manual tracks, and grammar stays a practice track rather than a
+standalone course.
 
 Two things this audit corrected in earlier notes: `general-en-c1` is visible with **1 of 65**
 lessons (its roadmap lists 64 entries with an empty `lessonFile`, and an empty path used to join to

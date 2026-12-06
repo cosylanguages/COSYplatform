@@ -18,7 +18,7 @@
  * @typedef {Object} CourseManifestItem
  * @property {string} id - Course identifier (e.g. 'general-en-a1-entry')
  * @property {string} title - Human readable course title
- * @property {string} track - Course track ('General'|'Grammar'|'Spoken'|'Exam'|'Professional'|'Pronunciation'|'Relocation'|'Travelling'|'Cinema'|'Discussion')
+ * @property {string} track - Course track ('General'|'Grammar'|'Spoken'|'Exam'|'Professional'|'Pronunciation'|'Relocation'|'Travelling'|'Discussion')
  * @property {string} lang - ISO 2-letter language code
  * @property {string} level - CEFR level code
  * @property {string[]} [levels] - CEFR levels covered by a combined course (e.g. ['a1','a2'])
@@ -67,14 +67,11 @@ window.CosyAuth.FULL_MANIFEST = [
   {"id":"exam-fr-c2","title":"Exam FR C2","track":"Exam","lang":"fr","level":"c2"},
   {"id":"general-en-a1-entry","title":"General English A1 Starter","track":"General","lang":"en","level":"a1","levels":["a1"],"status":"not_yet_available"},
   {"id":"general-en-a1","title":"General English A1","track":"General","lang":"en","level":"a1"},
-  {"id":"vocabulary-en-a1","title":"Vocabulary Practice A1 - Elementary","track":"General","lang":"en","level":"a1","status":"not_yet_available"},
   {"id":"general-en-a2","title":"General English A2 (legacy)","track":"General","lang":"en","level":"a2","status":"not_yet_available"},
   {"id":"general-en-a2-curriculum","title":"General English A2","track":"General","lang":"en","level":"a2"},
   {"id":"phrasal-verbs-en-a2","title":"Phrasal Verbs A2 - Pre-Intermediate","track":"General","lang":"en","level":"a2","status":"not_yet_available"},
-  {"id":"vocabulary-en-a2","title":"Vocabulary Practice A2 - Pre-Intermediate","track":"General","lang":"en","level":"a2","status":"not_yet_available"},
   {"id":"general-en-b1","title":"General English B1","track":"General","lang":"en","level":"b1"},
   {"id":"phrasal-verbs-en-b1","title":"Phrasal Verbs B1 - Intermediate","track":"General","lang":"en","level":"b1","status":"not_yet_available"},
-  {"id":"vocabulary-en-b1","title":"Vocabulary Practice B1 - Intermediate","track":"General","lang":"en","level":"b1","status":"not_yet_available"},
   {"id":"general-en-b2","title":"General English B2","track":"General","lang":"en","level":"b2"},
   {"id":"phrasal-verbs-en-b2","title":"Phrasal Verbs B2 - Upper-Intermediate","track":"General","lang":"en","level":"b2","status":"not_yet_available"},
   {"id":"general-en-c1","title":"General English C1","track":"General","lang":"en","level":"c1"},
@@ -192,14 +189,6 @@ window.CosyAuth.FULL_MANIFEST = [
   {"id":"general-tt-a2","title":"General TT A2","track":"General","lang":"tt","level":"a2","status":"not_yet_available"},
   {"id":"general-tt-b1","title":"General TT B1","track":"General","lang":"tt","level":"b1","status":"not_yet_available"},
   {"id":"general-tt-b2","title":"General TT B2","track":"General","lang":"tt","level":"b2","status":"not_yet_available"},
-  {"id":"cinema-en-a1","title":"Cinema Club English A1","track":"Cinema","lang":"en","level":"a1","status":"not_yet_available"},
-  {"id":"cinema-en-a2","title":"Cinema Club English A2","track":"Cinema","lang":"en","level":"a2","status":"not_yet_available"},
-  {"id":"cinema-en-b1","title":"Cinema Club English B1","track":"Cinema","lang":"en","level":"b1"},
-  {"id":"cinema-fr-b1","title":"Cinema Club French B1","track":"Cinema","lang":"fr","level":"b1"},
-  {"id":"cinema-ru-b1","title":"Cinema Club Russian B1","track":"Cinema","lang":"ru","level":"b1"},
-  {"id":"cinema-en-b2","title":"Cinema Club English B2","track":"Cinema","lang":"en","level":"b2","status":"not_yet_available"},
-  {"id":"cinema-en-c1","title":"Cinema Club English C1","track":"Cinema","lang":"en","level":"c1","status":"not_yet_available"},
-  {"id":"cinema-en-c2","title":"Cinema Club English C2","track":"Cinema","lang":"en","level":"c2","status":"not_yet_available"},
   {"id":"discussion-en-a1","title":"Special Discussion English A1","track":"Discussion","lang":"en","level":"a1","status":"not_yet_available"},
   {"id":"discussion-en-a2","title":"Special Discussion English A2","track":"Discussion","lang":"en","level":"a2"},
   {"id":"discussion-en-b1","title":"Special Discussion English B1","track":"Discussion","lang":"en","level":"b1"},

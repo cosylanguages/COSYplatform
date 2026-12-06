@@ -33,7 +33,7 @@
     pronunciation: 'Pronunciation',
     discussion: 'Discussion',
     cinema: 'Cinema',
-    grammar: 'Grammar',
+    grammar: 'Grammar practice',
     vocabulary: 'Vocabulary',
     'phrasal-verbs': 'Phrasal verbs'
   };

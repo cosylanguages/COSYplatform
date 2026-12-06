@@ -79,6 +79,7 @@ Notes:
 - Italian A2/B1 and Greek A2 now have derived general manuals as well as live grammar, vocabulary and communication tracks. Italian B1 has 5 communication topics; Greek A2 has 5.
 - Italian and Greek have no spoken, relocation, professional or travelling courses in the platform, and no derived manuals for them. Greek has one legacy exam C1 manual page, but no platform exam course.
 - French exam manuals use one page per level (`M1`), not the four-page pattern used elsewhere.
+- Cinema and vocabulary were removed from `FULL_MANIFEST` on 2026-12-06. Cinema remains a COSYevents format and vocabulary remains a COSYdata/COSYmanuals practice track. Grammar remains a practice track (`grammar-en-*` is hidden) and is not a standalone course.
 
 ### Manual track coverage
 

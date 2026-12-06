@@ -174,13 +174,11 @@ These are not standalone courses. They are add-ons, practice tracks, or the firs
 
 | Track | Kind | Active | Complete | Partial | Announced | Hidden | Lessons available | Lessons planned |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Cinema | addon | 3 | 3 | 0 | 0 | 5 | 113 | 0 |
 | Diagnostic | diagnostic | 1 | 0 | 1 | 0 | 0 | 1 | 5 |
 | Discussion | addon | 4 | 4 | 0 | 0 | 2 | 58 | 0 |
 | Grammar | practice | 0 | 0 | 0 | 0 | 5 | 0 | 0 |
 | Phrasal-verbs | practice | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
 | Pronunciation | addon | 18 | 18 | 0 | 0 | 0 | 105 | 0 |
-| Vocabulary | practice | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
 
 ## Largest announced gaps
 
@@ -195,7 +193,7 @@ These are not standalone courses. They are add-ons, practice tracks, or the firs
 - Exam: EN b1–c2; FR b1–c2.
 - Professional: EN b1–c2; FR b1–c2.
 - Travelling: EN a1–b1; FR a1–b1.
-- Outside the six core families: Cinema (addon) 3/8 active; Diagnostic (diagnostic) 1/1 active; Discussion (addon) 4/6 active; Grammar (practice) 0/5 active; Phrasal-verbs (practice) 0/3 active; Pronunciation (addon) 18/18 active; Vocabulary (practice) 0/3 active.
+- Outside the six core families: Diagnostic (diagnostic) 1/1 active; Discussion (addon) 4/6 active; Grammar (practice) 0/5 active; Phrasal-verbs (practice) 0/3 active; Pronunciation (addon) 18/18 active.
 - Introductory is the diagnostic used in the first lesson of any course, not a General course.
 - General tracks with no active course or only A1 are self-study candidates, not teacher-led products: BA, BR, DE, ES, HY, KA, PT, TT.
 - Median course speaking share: General 50%; Spoken 85%; Relocation —; Exam 20%; Professional —; Travelling —.

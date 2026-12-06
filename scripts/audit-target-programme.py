@@ -211,7 +211,7 @@ def render(rows: dict) -> str:
     lines += [
         "## What sits outside the programme", "",
         "The programme is the general course. The platform also publishes exam, professional, spoken,",
-        "pronunciation, travelling, discussion and cinema tracks; `docs/COURSE_COVERAGE.md` counts those, and",
+        "pronunciation, travelling and discussion tracks; `docs/COURSE_COVERAGE.md` counts those, and",
         "this scoreboard deliberately does not, so a complete general matrix is not read as a complete platform.",
         "",
     ]

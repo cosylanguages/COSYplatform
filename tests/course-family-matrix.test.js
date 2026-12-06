@@ -28,7 +28,8 @@ test('course family matrix keeps availability states consistent', () => {
     'travelling'
   ]);
   assert.equal(matrix.families.diagnostic.kind, 'diagnostic');
-  assert.equal(matrix.families.cinema.kind, 'addon');
+  assert.equal(matrix.families.cinema, undefined);
+  assert.equal(matrix.families.vocabulary, undefined);
   assert.equal(matrix.families.discussion.kind, 'addon');
   assert.equal(matrix.families.pronunciation.kind, 'addon');
   assert.equal(matrix.families.grammar.kind, 'practice');
