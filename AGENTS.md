@@ -140,7 +140,9 @@ The English entry band is `general-en-a1` (180 lessons from `curriculums/en/gene
 no curriculum JSON). Current manifest: **159 entries, 62 active courses, 3779/4434 lesson slots,
 4048 lesson files**. Cinema and vocabulary are not course families: cinema belongs to COSYevents,
 vocabulary belongs to the practice/manual tracks, and grammar stays a practice track rather than a
-standalone course.
+standalone course. `scripts/retire-course-families.js` removes their live catalog rows, refuses a
+row that still has learner data, and is exposed as the `retire_course_families` input on
+`sync-course-catalog.yml`.
 
 Two things this audit corrected in earlier notes: `general-en-c1` is visible with **1 of 65**
 lessons (its roadmap lists 64 entries with an empty `lessonFile`, and an empty path used to join to
