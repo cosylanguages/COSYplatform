@@ -1,0 +1,73 @@
+/* COSYplatform — print layer for the sign-in front door.
+   Squares the soft SaaS panels into letterpress cards and adds the
+   double-rule / hard-offset language used by COSYmanuals. Loaded last. */
+
+body.login-page {
+  background-image: var(--cosy-paper-grain);
+}
+
+/* kicker gets a printed double rule under it */
+.login-kicker {
+  display: inline-block;
+  padding-bottom: 8px;
+  border-bottom: 3px double var(--cosy-color-ink);
+  margin-bottom: 18px;
+}
+
+/* the card becomes a letterpress block, not a floating app panel */
+.login-card {
+  border-radius: 3px !important;
+  border: 2px solid var(--cosy-color-ink) !important;
+  border-top: 2px solid var(--cosy-color-ink) !important;
+  box-shadow: 6px 6px 0 var(--cosy-color-ink) !important;
+  background: var(--cosy-paper-card) !important;
+}
+
+.login-card .form-group input {
+  border-radius: 3px !important;
+  border: 2px solid var(--cosy-color-ink) !important;
+  background: var(--cosy-paper) !important;
+  box-shadow: none !important;
+}
+.login-card .form-group input:focus,
+.login-card .form-group input:focus-visible {
+  outline: 2px solid var(--editorial-sage);
+  outline-offset: 1px;
+}
+
+.login-card .btn-submit {
+  border-radius: 3px !important;
+  border: 2px solid var(--cosy-color-ink) !important;
+  background: var(--cosy-color-ink) !important;
+  color: var(--cosy-paper) !important;
+  box-shadow: 3px 3px 0 var(--editorial-sage) !important;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.login-card .btn-submit:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--editorial-sage) !important;
+}
+.login-card .btn-submit:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--editorial-sage) !important;
+}
+
+/* role cards: squared, hard shadow, colour moved to a spine */
+.login-role {
+  border-radius: 3px !important;
+  border: 2px solid var(--cosy-color-ink) !important;
+  border-top: 2px solid var(--cosy-color-ink) !important;
+  box-shadow: 3px 3px 0 rgba(28, 25, 23, .16) !important;
+}
+.login-role--student { border-left: 7px solid var(--cosy-platform-student) !important; }
+.login-role--teacher { border-left: 7px solid var(--cosy-platform-teacher) !important; }
+.login-role--founder { border-left: 7px solid var(--cosy-platform-accent) !important; }
+
+/* the quote gets a heavier printed rule */
+.login-quote {
+  border-left: 4px double var(--cosy-color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-card .btn-submit { transition: none; }
+}
