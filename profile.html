@@ -1182,7 +1182,7 @@
   <script src="shared/js/auth-sso.js"></script>
   <script src="shared/js/lazy-script.js"></script>
   <script src="shared/js/i18n.js"></script>
-  <link rel="stylesheet" href="shared/css/editorial.css?v=20261206-3">
+  <link rel="stylesheet" href="shared/css/editorial.css?v=20261206-4">
 </head>
 <body>
 <div data-ecosystem-strip data-self="platform" data-theme-toggle></div>
@@ -1214,8 +1214,8 @@
           <h1 id="profile-name">My Profile</h1>
           <p id="profile-email" class="profile-email"></p>
           <div class="profile-hero-meta">
-            <span id="profile-role-pill" class="profile-pill">👤 Member</span>
-            <span id="profile-member-pill" class="profile-pill">📅 Member</span>
+            <span id="profile-role-pill" class="profile-pill">Member</span>
+            <span id="profile-member-pill" class="profile-pill">Member</span>
             <span id="profile-viewing-pill" class="profile-pill" hidden aria-live="polite">Viewing as Student</span>
           </div>
         </div>
@@ -1621,7 +1621,7 @@
               </section>
 
               <section class="profile-card" aria-labelledby="profile-privacy-title">
-                <h2 id="profile-privacy-title">🔒 Your Data</h2>
+                <h2 id="profile-privacy-title">Your Data</h2>
                 <p style="font-size:0.82rem;line-height:1.55;margin:0;">
                   Your profile and learning records are stored in your COSY account and protected by row-level security.
                   Profile details are managed by platform administration.
@@ -1646,9 +1646,9 @@
 </div>
 
 <footer class="cosy-ecosystem-strip-footer">
-  🌐 Part of the COSY ecosystem •
-  <a href="https://cosylanguages.github.io/COSYlanguages/" target="_blank" rel="noopener">COSYlanguages 🏠</a> •
-  <a href="https://cosylanguages.github.io/COSYdata/" target="_blank" rel="noopener">COSYdata 📚</a> •
+  Part of the COSY ecosystem •
+  <a href="https://cosylanguages.github.io/COSYlanguages/" target="_blank" rel="noopener">COSYlanguages</a> •
+  <a href="https://cosylanguages.github.io/COSYdata/" target="_blank" rel="noopener">COSYdata</a> •
   <a href="https://cosylanguages.github.io/COSYtools/" target="_blank" rel="noopener">COSYtools 🔎</a> •
   <a href="https://cosylanguages.github.io/COSYgames/" target="_blank" rel="noopener">COSYgames 🎮</a> •
   <a href="https://cosylanguages.github.io/COSYevents/" target="_blank" rel="noopener">COSYevents 🎉</a>
@@ -2673,7 +2673,7 @@
     $('profile-name').textContent = displayName;
     $('profile-email').textContent = email;
     $('profile-role-pill').textContent = ROLE_META[role].icon + ' ' + ROLE_META[role].label;
-    $('profile-member-pill').textContent = '📅 Joined ' + formatDate(profile.created_at || user.created_at);
+    $('profile-member-pill').textContent = 'Joined ' + formatDate(profile.created_at || user.created_at);
 
     const navAvatar = $('nav-avatar');
     if (navAvatar) navAvatar.textContent = initials(profile, user);

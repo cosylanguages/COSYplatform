@@ -3144,3 +3144,8 @@ body.classroom-shell .slide-content .bg-cosy-600, body.classroom-shell .slide-bo
 body.classroom-shell .slide-content .text-cosy-900, body.classroom-shell .slide-body .text-cosy-900 {
   color: var(--cosy-color-ink, #1c1917) !important;
 }
+
+/* the shared ecosystem strip ships emoji glyphs; hide them so the bar is type-only */
+.cosy-global-link-icon,
+.cosy-global-login > span[aria-hidden="true"],
+.cosy-global-contact > span[aria-hidden="true"] { display: none !important; }
