@@ -212,21 +212,25 @@ This is the strongest cross-language layer in the ecosystem: the daily surfaces 
 
 These are documentation and registry defects, not missing content, but they make the matrix look inconsistent and will mislead the next content pass.
 
-## 10. Live Supabase state (read-only)
+## 10. Live Supabase state
 
-Checked on 2026-12-06 with the public anon key. No writes were made during the check.
+Checked on 2026-12-06. The catalog sync wrote `courses`, `lessons`, `course_lessons` and `lesson_student_content` with the service role; the checks below use the service role or the public anon key as noted.
 
 | Check | Result | Meaning |
 | --- | --- | --- |
-| `courses` table | 51 rows: 39 English, 6 French, 6 Russian; every row has `total_lessons = 0`. | The table looks like a stale seed, not the catalog. The catalog reads `FULL_MANIFEST`; this table is only used to add granted courses that are missing from the manifest. |
+| `courses` table | 107 rows total: 88 live manifest courses plus 19 legacy/hidden rows. Every live row has `total_lessons > 0`. | Regenerated on 2026-12-06 from `FULL_MANIFEST` plus `roadmaps/*.json` by `scripts/ingest_roadmaps.js --visible-only`. The 19 extra rows are hidden or unlisted courses; they are not part of the live catalog. |
 | A0 rows | 0 rows. `general-en-a0` and `grammar-en-a0` were removed on 2026-12-06. | Production is A0-clean. The migration remains in `supabase/migrations/20261205000000_remove_a0_courses.sql` for local and staging databases. |
-| `course_lessons` | Empty. | Canonical roadmap ingestion has not populated the live database, or it was cleared. |
-| `lesson_content` | 8,152 rows; 0 A0-like lesson IDs. | Canonical lesson bodies were published on 2026-12-06. |
-| `student_lesson_content` | 3,931 rows; 0 A0-like lesson IDs. | Student-facing lesson bodies were published on 2026-12-06. |
-| Italian and Greek courses | None in `courses`. | The live catalog can still show them from the manifest, but access, enrollment and granted-course joins that rely on `courses` will not find them. |
+| `course_lessons` | 3,897 placements. Every live manifest course has at least one placement. | Populated on 2026-12-06 from the same visible roadmaps. |
+| `lessons` | 3,860 unique lesson metadata rows. | Populated with the canonical `language:cefr:slug` ids. |
+| `lesson_student_content` | 3,855 canonical student bodies. | Populated from roadmap `lessonFile` references with teacher notes stripped. |
+| `lesson_content` | 8,152 rows; 0 A0-like lesson IDs. | Legacy lesson bodies were published on 2026-12-06. |
+| `student_lesson_content` | 3,931 rows; 0 A0-like lesson IDs. | Legacy student-facing lesson bodies were published on 2026-12-06. |
+| Italian and Greek courses | Italian 3 and Greek 3 live courses are present in `courses`. | Access, enrollment and granted-course joins can now find them. |
 | `lessons` and `lesson_student_content` as anon | Permission denied; the policy references `teacher_languages`. | Expected for anonymous access. It still needs a signed-in student test before the lesson path is called healthy. |
 
-The practical consequence: GitHub can be correct while the live site is not. Publishing a course needs three separate states to agree: manifest visibility, lesson bodies in Supabase, and the learner entitlement.
+The practical consequence: GitHub can be correct while the live site is not. Publishing a course needs three separate states to agree: manifest visibility, lesson bodies in Supabase, and the learner entitlement. The catalog sync now covers the manifest and roadmap metadata; grants remain manual.
+
+The repeatable path is `.github/workflows/sync-course-catalog.yml`, which runs `node scripts/ingest_roadmaps.js --visible-only` and then `node scripts/verify-course-catalog.js`. The verifier checks live-course coverage, non-zero lesson counts, placement coverage, and the absence of A0 rows.
 
 ## 11. Priority recommendations
 
@@ -239,7 +243,7 @@ The practical consequence: GitHub can be correct while the live site is not. Pub
 
 ### P1 — make the product model consistent
 
-5. **Decide what `courses` is for.** It currently holds 51 stale rows, all with zero lessons, while the catalog reads the manifest. Either deprecate it and document that manifest plus legacy content tables are authoritative, or regenerate it from the manifest and roadmaps. Do not leave it as a half-used third source of truth.
+5. **Decide what `courses` is for.** Resolved on 2026-12-06: `FULL_MANIFEST` decides visibility, `roadmaps/*.json` supplies sequence and placement, and `courses` / `lessons` / `course_lessons` are derived from those sources by `scripts/ingest_roadmaps.js --visible-only`. Hidden or unlisted courses can remain as legacy rows, but they are not treated as live catalog entries.
 6. **Single-source the level registry.** Regenerate `COSYmanuals/data/courses/courses.json` from actual folders and align `COSYlanguages/js/data/languages.js`, `COSYplatform/data/course-plan.json` and the manuals registry on Italian/Greek levels.
 7. **Decide the scope of relocation, exam, professional and travelling.** English and French have them; Russian has content but hides it; Italian and Greek have none. Either build the missing tracks or state the course-type availability per language.
 8. **Resolve Greek group lessons.** The commercial registry says Greek has no group lessons, while the product brief describes group formats. Either add the group product or correct the brief and the Greek page.

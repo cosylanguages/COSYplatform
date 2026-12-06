@@ -26,6 +26,8 @@
 npm run validate     # content integrity checks, workspace schema guard, JS tests
 npm run test:e2e     # Playwright browser flow against a stateful Supabase mock
 npm run stats:build  # regenerate data/platform-stats.json
+node scripts/ingest_roadmaps.js --visible-only  # sync live manifest roadmaps into courses/lessons/course_lessons
+node scripts/verify-course-catalog.js           # check live catalog coverage; needs service role
 ```
 
 ## Database baseline
