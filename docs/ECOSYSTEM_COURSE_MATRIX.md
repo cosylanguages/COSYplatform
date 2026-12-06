@@ -205,7 +205,7 @@ This is the strongest cross-language layer in the ecosystem: the daily surfaces 
 | Source | Claim | Actual state |
 | --- | --- | --- |
 | `COSYlanguages/js/data/languages.js` | Italian and Greek A1–B1 | Platform plan, manuals registry, homepage tabs, language pages and structured data now agree on Italian A1–B1 and Greek A1–B1. |
-| `COSYmanuals/data/courses/courses.json` | Many levels wrong or incomplete | `ba`/`tt` say A1 and C1 but have general A1 and B2; `br` says A1 and C1 but has general A1–B2; `de`/`es`/`pt` say A1 and C1 but have general A1–C1; `el` now lists A1–B1 and has grammar plus derived general A1–B1, vocabulary/communication A1–A2, and a legacy exam C1 page with no platform course; `it` now lists A1–B1 and has grammar/vocabulary/communication plus derived general A2/B1; `fr` omits exam from its course types. |
+| `COSYmanuals/data/courses/courses.json` | Resolved on 2026-12-06 | The registry now matches the curriculum folders: `ba` A1/B2, `br` A1–B2, `de` A1–C1, `el` A1–B1, `es` A1–C1, `fr` general/spoken/exam/travelling/professional, `it` A1–B1, `pt` A1–C1, `tt` A1/B2. `tests/course-registry.test.mjs` fails if the registry drifts from `curriculums/{iso}/{course_type}/{level}.json`. |
 | `COSYplatform/AGENTS.md` | “There is no A0 level and no A0 curriculum file anywhere; the entry band is A1” | Correct after the A0→A1 reclassification. A1 is the entry band and A1 curricula exist. |
 | `COSYplatform/shared/js/auth-guard.js` | `general-en-a1-entry` has `"levels":["a1"]` | Resolved: the duplicate A1 token is gone. |
 | `COSYdata/README.md` | `a1/, a1/` and `A1, A1` | Resolved: the duplicate level tokens are gone. |
@@ -244,7 +244,7 @@ The repeatable path is `.github/workflows/sync-course-catalog.yml`, which runs `
 ### P1 — make the product model consistent
 
 5. **Decide what `courses` is for.** Resolved on 2026-12-06: `FULL_MANIFEST` decides visibility, `roadmaps/*.json` supplies sequence and placement, and `courses` / `lessons` / `course_lessons` are derived from those sources by `scripts/ingest_roadmaps.js --visible-only`. Hidden or unlisted courses can remain as legacy rows, but they are not treated as live catalog entries.
-6. **Single-source the level registry.** Regenerate `COSYmanuals/data/courses/courses.json` from actual folders and align `COSYlanguages/js/data/languages.js`, `COSYplatform/data/course-plan.json` and the manuals registry on Italian/Greek levels.
+6. **Single-source the level registry.** Partially resolved on 2026-12-06: `COSYmanuals/data/courses/courses.json` now matches the actual curriculum folders and `tests/course-registry.test.mjs` enforces it. Italian and Greek A1–B1 agree across the platform plan, manuals registry and language pages. The remaining work is to decide whether `COSYplatform/data/course-plan.json` should mirror the manifest exactly or stay a broader declared plan.
 7. **Decide the scope of relocation, exam, professional and travelling.** English and French have them; Russian has content but hides it; Italian and Greek have none. Either build the missing tracks or state the course-type availability per language.
 8. **Resolve Greek group lessons.** The commercial registry says Greek has no group lessons, while the product brief describes group formats. Either add the group product or correct the brief and the Greek page.
 
