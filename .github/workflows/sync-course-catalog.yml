@@ -13,6 +13,11 @@ on:
         required: false
         default: false
         type: boolean
+      retire_course_families:
+        description: 'Delete cinema and vocabulary course rows from the live catalog'
+        required: false
+        default: false
+        type: boolean
 
 jobs:
   sync:
@@ -44,6 +49,13 @@ jobs:
           else
             node scripts/ingest_roadmaps.js --visible-only
           fi
+
+      - name: Retire cinema and vocabulary course rows
+        if: ${{ !inputs.verify_only && inputs.dry_run != true && inputs.retire_course_families }}
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: node scripts/retire-course-families.js
 
       - name: Verify catalog
         if: ${{ inputs.dry_run != true }}
