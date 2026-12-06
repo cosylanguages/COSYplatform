@@ -3,12 +3,12 @@
  */
 (function () {
   const LANG_NAMES = {
-    auto: '🌐 Auto',
-    en: '🇬🇧 English',
-    fr: '🇫🇷 Français',
-    ru: '🇷🇺 Русский',
-    it: '🇮🇹 Italiano',
-    el: '🇬🇷 Ελληνικά'
+    auto: 'Auto',
+    en: 'EN',
+    fr: 'FR',
+    ru: 'RU',
+    it: 'IT',
+    el: 'EL'
   };
 
   function createLanguageSwitcherSelect() {

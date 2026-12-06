@@ -30,7 +30,7 @@
 
       const css2 = document.createElement('link');
       css2.rel = 'stylesheet';
-      css2.href = basePath + 'shared/styles/style.css';
+      css2.href = basePath + 'shared/styles/style.css?v=20261206-1';
       head.appendChild(css2);
 
       const jsSb = document.createElement('script');
@@ -75,7 +75,7 @@
       const js4 = document.createElement('script');
       js4.async = false;
       js4.onload = () => { if (window.mountCosyLangSwitcher) window.mountCosyLangSwitcher(); };
-      js4.src = basePath + 'shared/js/lang-switcher.js';
+      js4.src = basePath + 'shared/js/lang-switcher.js?v=20261206-1';
       head.appendChild(js4);
     })();
   </script>
