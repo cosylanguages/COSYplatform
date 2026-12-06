@@ -9,6 +9,7 @@
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const restBase = (SUPABASE_URL || '').replace(/\/+$/, '').replace(/\/rest\/v1$/, '');
 const RETIRED_TYPES = ['cinema', 'vocabulary'];
 const GUARD_TABLES = [
   'enrollments',
@@ -28,7 +29,7 @@ if (!SUPABASE_URL || !SERVICE_KEY) {
 }
 
 async function rest(path, options = {}) {
-  const response = await fetch(`${SUPABASE_URL}${path}`, {
+  const response = await fetch(`${restBase}${path}`, {
     ...options,
     headers: {
       apikey: SERVICE_KEY,
@@ -45,9 +46,8 @@ async function rest(path, options = {}) {
 }
 
 async function main() {
-  const courses = await rest(
-    `/rest/v1/courses?select=id,course_type&or=(course_type.eq.cinema,course_type.eq.vocabulary)`
-  );
+  const typeFilter = RETIRED_TYPES.map(type => `course_type.eq.${type}`).join(',');
+  const courses = await rest(`/rest/v1/courses?select=id,course_type&or=(${typeFilter})`);
   if (!courses.length) {
     console.log('No cinema or vocabulary course rows found.');
     return;
