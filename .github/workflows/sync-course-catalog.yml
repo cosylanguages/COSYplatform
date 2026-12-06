@@ -8,6 +8,11 @@ on:
         required: false
         default: false
         type: boolean
+      verify_only:
+        description: 'Skip ingestion and only verify the current catalog'
+        required: false
+        default: false
+        type: boolean
 
 jobs:
   sync:
@@ -29,6 +34,7 @@ jobs:
           node scripts/check_protected_keys.js
 
       - name: Sync visible roadmaps to courses, lessons and course_lessons
+        if: ${{ !inputs.verify_only }}
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}

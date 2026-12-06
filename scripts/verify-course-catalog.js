@@ -64,6 +64,16 @@ async function main() {
   const courseIds = new Set(courses.map(course => course.id));
   const missingCourses = liveIds.filter(id => !courseIds.has(id));
   const emptyCourses = courses.filter(course => liveSet.has(course.id) && !(Number(course.total_lessons) > 0));
+  const extraCourses = [];
+  for (const course of courses.filter(item => !liveSet.has(item.id))) {
+    const encoded = encodeURIComponent(course.id);
+    extraCourses.push({
+      id: course.id,
+      total_lessons: course.total_lessons,
+      placements: await count('course_lessons', `&course_id=eq.${encoded}`),
+      grants: await count('access_grants', `&or=(course_id.eq.${encoded},course.eq.${encoded})`)
+    });
+  }
   const a0Courses = await count('courses', '&or=(cefr.eq.a0,id.ilike.*a0*)');
   const a0Lessons = await count('lessons', '&or=(cefr.eq.a0,id.ilike.*a0*)');
   const a0Placements = await count('course_lessons', '&or=(course_id.ilike.*a0*,lesson_id.ilike.*a0*)');
@@ -86,6 +96,7 @@ async function main() {
     missingCourses: missingCourses.length,
     emptyCourses: emptyCourses.length,
     missingPlacements: missingPlacements.length,
+    extraCourses,
     a0Courses,
     a0Lessons,
     a0Placements,
