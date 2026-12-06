@@ -58,8 +58,11 @@ async function main() {
   const blocked = [];
   for (const table of GUARD_TABLES) {
     try {
-      const rows = await rest(`/rest/v1/${table}?select=course_id&course_id=${idFilter}&limit=1`);
-      if (rows.length) blocked.push(`${table}:${rows[0].course_id}`);
+      const query = table === 'access_grants'
+        ? `select=course_id,course&or=(course_id.${idFilter},course.${idFilter})&limit=1`
+        : `select=course_id&course_id=${idFilter}&limit=1`;
+      const rows = await rest(`/rest/v1/${table}?${query}`);
+      if (rows.length) blocked.push(`${table}:${rows[0].course_id || rows[0].course}`);
     } catch (error) {
       if (!/PGRST205/.test(error.message)) throw error;
       console.warn(`Guard table ${table} is not deployed; skipping it.`);
