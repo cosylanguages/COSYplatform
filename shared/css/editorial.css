@@ -3051,3 +3051,96 @@ body.classroom-shell .bg-red-600 {
 body.classroom-shell .hover\:bg-red-700:hover {
   background-color: #8F3212 !important;
 }
+
+/* ── Lesson slides and classroom states: printed sheets ─────────────────── */
+.slide-card {
+  border-radius: 3px !important;
+  border: 2px solid var(--cosy-color-ink, #1c1917) !important;
+  box-shadow: 6px 6px 0 rgba(28, 25, 23, .14) !important;
+  background: var(--cosy-paper-card, #fffdf8) !important;
+}
+.slide-title {
+  border-bottom: 3px double var(--cosy-color-ink, #1c1917) !important;
+  padding-bottom: 12px !important;
+}
+.slide-stage-tag {
+  border-radius: 2px !important;
+  background: var(--cosy-paper-aged, #f2ece0) !important;
+  color: var(--cosy-color-ink, #1c1917) !important;
+  border: 1px solid var(--cosy-color-ink, #1c1917) !important;
+  letter-spacing: .1em !important;
+}
+#prev-slide-btn, #next-slide-btn {
+  border-radius: 2px !important;
+  background: var(--cosy-paper-card, #fffdf8) !important;
+  border: 2px solid var(--cosy-color-ink, #1c1917) !important;
+  color: var(--cosy-color-ink, #1c1917) !important;
+}
+.cosy-state__card {
+  border-radius: 3px !important;
+  border: 2px solid var(--cosy-color-ink, #1c1917) !important;
+  border-top: 6px solid var(--editorial-sage) !important;
+  box-shadow: 6px 6px 0 rgba(28, 25, 23, .14) !important;
+}
+.cosy-state__card .btn,
+.cosy-state__actions .btn {
+  border-radius: 2px !important;
+  box-shadow: 3px 3px 0 rgba(28, 25, 23, .18) !important;
+}
+.slide-content .rounded-2xl, .slide-content .rounded-xl, .slide-content .rounded-lg, .slide-content .rounded-full,
+.slide-body .rounded-2xl, .slide-body .rounded-xl, .slide-body .rounded-lg, .slide-body .rounded-full {
+  border-radius: 3px !important;
+}
+.slide-content .bg-white, .slide-body .bg-white {
+  background: var(--cosy-paper-card, #fffdf8) !important;
+  border: 2px solid var(--cosy-color-ink, #1c1917) !important;
+  box-shadow: 4px 4px 0 rgba(28, 25, 23, .14) !important;
+}
+.slide-content .bg-cosy-50, .slide-body .bg-cosy-50 {
+  background: var(--cosy-paper-aged, #f2ece0) !important;
+  border: 2px solid var(--cosy-color-ink, #1c1917) !important;
+}
+.slide-content .bg-cosy-600, .slide-body .bg-cosy-600 {
+  background: var(--cosy-color-ink, #1c1917) !important;
+  color: var(--cosy-paper-card, #fffdf8) !important;
+}
+.slide-content .text-cosy-900, .slide-body .text-cosy-900 {
+  color: var(--cosy-color-ink, #1c1917) !important;
+}
+.min-h-screen > .bg-white.rounded-2xl {
+  border-radius: 3px !important;
+  border: 2px solid var(--cosy-color-ink, #1c1917) !important;
+  box-shadow: 6px 6px 0 rgba(28, 25, 23, .14) !important;
+}
+.min-h-screen > .bg-white.rounded-2xl .rounded-full {
+  border-radius: 2px !important;
+  background: var(--cosy-paper-aged, #f2ece0) !important;
+  color: var(--cosy-color-ink, #1c1917) !important;
+}
+.min-h-screen > .bg-white.rounded-2xl a.rounded-xl {
+  border-radius: 2px !important;
+  background: var(--cosy-color-ink, #1c1917) !important;
+  box-shadow: 3px 3px 0 rgba(28, 25, 23, .18) !important;
+}
+body.classroom-shell .slide-content .rounded-2xl, body.classroom-shell .slide-content .rounded-xl,
+body.classroom-shell .slide-content .rounded-lg, body.classroom-shell .slide-content .rounded-full,
+body.classroom-shell .slide-body .rounded-2xl, body.classroom-shell .slide-body .rounded-xl,
+body.classroom-shell .slide-body .rounded-lg, body.classroom-shell .slide-body .rounded-full {
+  border-radius: 3px !important;
+}
+body.classroom-shell .slide-content .bg-white, body.classroom-shell .slide-body .bg-white {
+  background: var(--cosy-paper-card, #fffdf8) !important;
+  border: 2px solid var(--cosy-color-ink, #1c1917) !important;
+  box-shadow: 4px 4px 0 rgba(28, 25, 23, .14) !important;
+}
+body.classroom-shell .slide-content .bg-cosy-50, body.classroom-shell .slide-body .bg-cosy-50 {
+  background: var(--cosy-paper-aged, #f2ece0) !important;
+  border: 2px solid var(--cosy-color-ink, #1c1917) !important;
+}
+body.classroom-shell .slide-content .bg-cosy-600, body.classroom-shell .slide-body .bg-cosy-600 {
+  background: var(--cosy-color-ink, #1c1917) !important;
+  color: var(--cosy-paper-card, #fffdf8) !important;
+}
+body.classroom-shell .slide-content .text-cosy-900, body.classroom-shell .slide-body .text-cosy-900 {
+  color: var(--cosy-color-ink, #1c1917) !important;
+}
