@@ -221,6 +221,8 @@ Checked on 2026-12-06 with the public anon key. No writes were made during the c
 | `courses` table | 51 rows: 39 English, 6 French, 6 Russian; every row has `total_lessons = 0`. | The table looks like a stale seed, not the catalog. The catalog reads `FULL_MANIFEST`; this table is only used to add granted courses that are missing from the manifest. |
 | A0 rows | 0 rows. `general-en-a0` and `grammar-en-a0` were removed on 2026-12-06. | Production is A0-clean. The migration remains in `supabase/migrations/20261205000000_remove_a0_courses.sql` for local and staging databases. |
 | `course_lessons` | Empty. | Canonical roadmap ingestion has not populated the live database, or it was cleared. |
+| `lesson_content` | 8,152 rows; 0 A0-like lesson IDs. | Canonical lesson bodies were published on 2026-12-06. |
+| `student_lesson_content` | 3,931 rows; 0 A0-like lesson IDs. | Student-facing lesson bodies were published on 2026-12-06. |
 | Italian and Greek courses | None in `courses`. | The live catalog can still show them from the manifest, but access, enrollment and granted-course joins that rely on `courses` will not find them. |
 | `lessons` and `lesson_student_content` as anon | Permission denied; the policy references `teacher_languages`. | Expected for anonymous access. It still needs a signed-in student test before the lesson path is called healthy. |
 
