@@ -86,8 +86,10 @@ class SupabaseMock {
       }
     ];
     this.courses = [
-      { id: 'general-en-a1', title: 'General English A1', language: 'en', cefr: 'a1', course_type: 'General' },
-      { id: 'general-fr-a1', title: 'General French A1', language: 'fr', cefr: 'a1', course_type: 'General' }
+      { id: 'general-en-a1', title: 'General English A1', language: 'en', cefr: 'a1', course_type: 'General', is_public_preview: true },
+      { id: 'general-fr-a1', title: 'General French A1', language: 'fr', cefr: 'a1', course_type: 'General', is_public_preview: true },
+      // Hidden from the preview, so the request panel must not offer it.
+      { id: 'general-de-a1', title: 'General German A1', language: 'de', cefr: 'a1', course_type: 'General', is_public_preview: false }
     ];
     this.teacherStudents = [
       {
