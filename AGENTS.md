@@ -1898,3 +1898,13 @@ renders the teacher's live feed (latest result per learner/exercise, correct/wro
 collapse). `shared/css/classroom-live-answers.css` also carries the badge. Preview:
 `prototypes/live-sync-preview.html`; tests: `tests/classroom-live-answers.test.js` and
 `tests/classroom-live-sync.test.js`.
+
+## Catalog access for visitors
+`index.html` no longer redirects an anonymous visit to `login.html`. `CosyAccess.catalogRoute`
+in `shared/js/access-rules.js` owns the entry decision and is the single place to change it:
+a visitor reads the catalog and a course roadmap, a lesson deep link goes to
+`login.html?redirect=…`, a signed-in student is sent to their workspace, staff stay. The
+roadmap header carries a sign-in CTA for visitors. Nothing else moved: lesson bodies are still
+served only to entitled roles, and `shared/js/lesson-resolver.js` still falls back to a static
+`fetch(lessonPath)`, so the deck files themselves are readable by URL — see
+`docs/ACCESS_TIERS.md` for the tier plan and the open deck-hosting decision.
