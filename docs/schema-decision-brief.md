@@ -102,9 +102,6 @@ Below is a side-by-side worked example comparing the same course—**General Eng
           ],
           "teacher_notes": "code: \"EN-01\"\ncando: \"Can greet people, say goodbye, introduce oneself, and use classroom language\"\nspeaking: \"Greeting and self-introductions in class\"\nlistening: \"Short dialogue of people meeting for first time\"\nreading: \"Reading classroom instructions and greetings\"\nwriting: \"Write 5 sentences introducing yourself\"",
           "recycled": "Module 1 foundational progression",
-          "ageAdaptation": {
-            "adults": "Focus on real-life transactional workplace introductions, business card exchange roleplays, and explicit phonics/spelling rules."
-          },
           "growingTask": {
             "selfPortrait": "Hello, good morning! My name is Alex, A-L-E-X.",
             "dialogue": "A: Hello, good morning!\nB: Hi! Good morning!"
@@ -160,7 +157,6 @@ Below is a side-by-side worked example comparing the same course—**General Eng
 | `units[].lessons[].speaking_percent` | Lesson | Integer | Target Student Talk Time (STT) percentage. |
 | `units[].lessons[].teacher_notes` | Lesson | String | Structured teacher guide notes and metadata. |
 | `units[].lessons[].recycled` | Lesson | String | Summary of language recycled from prior modules. |
-| `units[].lessons[].ageAdaptation` | Lesson | Object | Adult methodology note (`adults`). |
 | `units[].lessons[].growingTask` | Lesson | Object | Cumulative learning output prompts (`selfPortrait`, `dialogue`). |
 | `units[].lessons[].bigSpiralReview` | Lesson | Boolean | Flag indicating spiral review checkpoint. |
 | `units[].lessons[].bigSpiralScope` | Lesson | String | Scope description for spiral review. |
