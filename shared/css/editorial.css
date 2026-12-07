@@ -15,21 +15,9 @@
   --editorial-on-accent: #FFFDF8;
 }
 
-html[data-theme="dark"] {
-  --editorial-rule: rgba(168, 192, 171, 0.18);
-  --editorial-rule-strong: rgba(168, 192, 171, 0.30);
-  --editorial-sage: #A8C0AB;
-  --editorial-on-accent: #141B16;
-}
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --editorial-rule: rgba(168, 192, 171, 0.18);
-    --editorial-rule-strong: rgba(168, 192, 171, 0.30);
-    --editorial-sage: #A8C0AB;
-    --editorial-on-accent: #141B16;
-  }
-}
+
+
 
 /* ── Page canvas ─────────────────────────────────────────────────────── */
 body {
@@ -1867,86 +1855,17 @@ html[data-mode="founder"] {
   border-color: var(--editorial-rule) !important;
 }
 
-/* ── Dark theme corrections ──────────────────────────────────────────── */
-html[data-theme="dark"] body,
-body.theme-dark {
-  background-color: var(--cosy-paper) !important;
-}
 
-html[data-theme="dark"] header.manual-header,
-html[data-theme="dark"] .hub-header,
-html[data-theme="dark"] .founder-header,
-html[data-theme="dark"] .profile-header,
-html[data-theme="dark"] .studio-topbar,
-body.theme-dark header.manual-header,
-body.theme-dark .hub-header,
-body.theme-dark .founder-header,
-body.theme-dark .profile-header,
-body.theme-dark .studio-topbar {
-  background: color-mix(in srgb, var(--cosy-paper) 94%, transparent) !important;
-  color: var(--cosy-color-ink) !important;
-  border-bottom-color: var(--editorial-rule) !important;
-}
 
-html[data-theme="dark"] .teacher-catalog-box,
-body.theme-dark .teacher-catalog-box {
-  background: var(--cosy-paper-aged) !important;
-  border-color: var(--editorial-rule) !important;
-}
 
-html[data-theme="dark"] .teacher-category-card,
-html[data-theme="dark"] .category-card,
-html[data-theme="dark"] .profile-card,
-html[data-theme="dark"] .teacher-card,
-html[data-theme="dark"] .teacher-catalog-panel,
-html[data-theme="dark"] .studio-metadata,
-html[data-theme="dark"] .studio-editor-panel,
-html[data-theme="dark"] .studio-preview-panel,
-html[data-theme="dark"] .login-card,
-html[data-theme="dark"] .login-role,
-html[data-theme="dark"] .slide-card,
-html[data-theme="dark"] .right-sections-sidebar,
-html[data-theme="dark"] .left-utility-rail,
-html[data-theme="dark"] .profile-section-nav,
-body.theme-dark .teacher-category-card,
-body.theme-dark .category-card,
-body.theme-dark .profile-card,
-body.theme-dark .teacher-card,
-body.theme-dark .teacher-catalog-panel,
-body.theme-dark .studio-metadata,
-body.theme-dark .studio-editor-panel,
-body.theme-dark .studio-preview-panel,
-body.theme-dark .login-card,
-body.theme-dark .login-role,
-body.theme-dark .slide-card,
-body.theme-dark .right-sections-sidebar,
-body.theme-dark .left-utility-rail,
-body.theme-dark .profile-section-nav {
-  background: var(--cosy-paper-card) !important;
-  border-color: var(--editorial-rule) !important;
-}
 
-html[data-theme="dark"] .profile-stat,
-html[data-theme="dark"] .profile-action,
-html[data-theme="dark"] .focus-card,
-html[data-theme="dark"] .shortcut-card,
-html[data-theme="dark"] .teacher-kpi,
-body.theme-dark .profile-stat,
-body.theme-dark .profile-action,
-body.theme-dark .focus-card,
-body.theme-dark .shortcut-card,
-body.theme-dark .teacher-kpi {
-  background: var(--cosy-paper-aged) !important;
-}
 
-html[data-theme="dark"] .teacher-sidebar__user,
-html[data-theme="dark"] .teacher-sidebar__nav a:hover,
-html[data-theme="dark"] .teacher-course-link:hover,
-body.theme-dark .teacher-sidebar__user,
-body.theme-dark .teacher-sidebar__nav a:hover,
-body.theme-dark .teacher-course-link:hover {
-  background: var(--cosy-color-sage-mist) !important;
-}
+
+
+
+
+
+
 
 /* ── Motion & print ──────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
@@ -2030,13 +1949,7 @@ body.theme-dark .teacher-course-link:hover {
   color: var(--editorial-on-accent) !important;
 }
 
-/* ── Dark theme action buttons ───────────────────────────────────────── */
-html[data-theme="dark"] .btn-logout,
-body.theme-dark .btn-logout {
-  background: transparent !important;
-  border-color: var(--editorial-rule) !important;
-  color: var(--cosy-color-ink) !important;
-}
+
 
 /* ── Founder balance and timetable actions ───────────────────────────── */
 #founder-student-id + .btn {
@@ -2052,35 +1965,13 @@ body.theme-dark .btn-logout {
   border-radius: 999px !important;
 }
 
-/* ── Dark theme student workspace ────────────────────────────────────── */
-html[data-theme="dark"] .student-hero,
-body.theme-dark .student-hero {
-  color: #141B16 !important;
-}
 
-html[data-theme="dark"] .student-hero *,
-body.theme-dark .student-hero * {
-  color: #141B16 !important;
-}
 
-html[data-theme="dark"] .student-widget-card .btn,
-body.theme-dark .student-widget-card .btn {
-  color: var(--editorial-on-accent) !important;
-}
 
-/* ── Dark theme accent buttons ───────────────────────────────────────── */
-html[data-theme="dark"] .btn[style*="--teacher-primary"],
-html[data-theme="dark"] .btn[style*="--student-primary"],
-html[data-theme="dark"] .btn[style*="--cosy-platform-teacher"],
-html[data-theme="dark"] .btn[style*="--cosy-platform-student"],
-html[data-theme="dark"] .btn[style*="--cosy-color-sage"],
-body.theme-dark .btn[style*="--teacher-primary"],
-body.theme-dark .btn[style*="--student-primary"],
-body.theme-dark .btn[style*="--cosy-platform-teacher"],
-body.theme-dark .btn[style*="--cosy-platform-student"],
-body.theme-dark .btn[style*="--cosy-color-sage"] {
-  color: #141B16 !important;
-}
+
+
+
+
 
 /* ── Catalog: language-first browsing ───────────────────────────────── */
 .catalog-page {
@@ -2832,10 +2723,7 @@ body.theme-dark .btn[style*="--cosy-color-sage"] {
   box-shadow: none;
 }
 
-html[data-theme="dark"] .cosy-inline-error,
-body.theme-dark .cosy-inline-error {
-  background: color-mix(in srgb, var(--cosy-semantic-error) 20%, var(--cosy-paper-card));
-}
+
 
 @media (max-width: 560px) {
   .cosy-inline-error {
@@ -3151,9 +3039,6 @@ body.classroom-shell .slide-content .text-cosy-900, body.classroom-shell .slide-
 .cosy-global-contact > span[aria-hidden="true"] { display: none !important; }
 
 /* theme toggle: draw the symbol in the page font instead of the strip's emoji */
-[data-cosy-theme-toggle] { font-size: 0 !important; }
-[data-cosy-theme-toggle]::after { content: "☾"; font-size: 1rem; line-height: 1; }
-[data-cosy-theme-toggle][aria-pressed="true"]::after { content: "☀"; }
 
 /* emoji-free templates leave empty icon slots; collapse them */
 .shortcut-icon:empty, .profile-action-icon:empty { display: none !important; }

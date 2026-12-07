@@ -56,22 +56,7 @@
       white-space: nowrap;
     }
     .cosy-platform-brand img { border-radius: 7px; }
-    html[data-theme="dark"] .cosy-platform-topbar {
-      background: rgba(24, 26, 24, 0.94);
-    }
-    .cosy-platform-theme {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      margin-left: 4px;
-      border: 1px solid var(--cosy-color-border, rgba(74, 107, 80, 0.2));
-      border-radius: 50%;
-      background: var(--cosy-color-warm-white, #fff);
-      color: inherit;
-      cursor: pointer;
-    }
+
     @media (max-width: 767px) {
       .cosy-platform-topbar { min-height: 54px; }
       body { padding-top: 74px; }
@@ -167,27 +152,15 @@
       font-size: 0.8rem;
       color: var(--cosy-color-ink-muted, #475569);
     }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        --login-btn-bg: #38bdf8;
-        --login-btn-ink: #082f49;
-        --login-btn-bg-hover: #7dd3fc;
-        --login-btn-disabled: #475569;
-      }
-    }
-    html[data-theme="dark"] {
-      --login-btn-bg: #38bdf8;
-      --login-btn-ink: #082f49;
-      --login-btn-bg-hover: #7dd3fc;
-      --login-btn-disabled: #475569;
-    }
+
+
   </style>
   <link rel="stylesheet" href="https://cosylanguages.github.io/COSYlanguages/css/ecosystem-strip.css?v=20261202-3">
   <link rel="stylesheet" href="shared/css/editorial.css?v=20261207-6">
   <link rel="stylesheet" href="shared/css/print-look.css?v=20261207-1">
 </head>
 <body class="login-page">
-<div data-ecosystem-strip data-self="platform" data-theme-toggle></div>
+<div data-ecosystem-strip data-self="platform"></div>
 
 <div class="cosy-platform-topbar">
   <a class="cosy-platform-brand" href="index.html" aria-label="COSYplatform home">
@@ -196,7 +169,6 @@
   </a>
   <nav class="cosy-global-links" data-ecosystem-links aria-label="COSYlanguages ecosystem"></nav>
   <div class="cosy-global-tools" data-ecosystem-tools></div>
-  <button type="button" class="cosy-platform-theme" data-cosy-theme-toggle aria-label="Switch theme">☾</button>
 </div>
 
   <main class="login-shell">

@@ -1079,35 +1079,3 @@ body.projector-mode .teacher-note-speech {
   color: #64748b;
   margin-top: 8px;
 }
-
-/* Dark Mode Card Overrides */
-html[data-theme="dark"] .notice-card,
-html[data-theme="dark"] .section-card,
-html[data-theme="dark"] .unit-card,
-body.theme-dark .notice-card,
-body.theme-dark .section-card,
-body.theme-dark .unit-card,
-body.theme-dark .vocab-card,
-body.theme-dark .discussion-item,
-body.theme-dark .modern-essay-box {
-  background: #1e293b !important;
-  border-color: rgba(56, 189, 248, 0.25) !important;
-  color: #f8fafc !important;
-}
-
-body.theme-dark .vocab-word-badge,
-body.theme-dark .discussion-text,
-body.theme-dark .modern-essay-label {
-  color: #f8fafc !important;
-}
-
-body.theme-dark .vocab-def,
-body.theme-dark .vocab-example {
-  color: #cbd5e1 !important;
-}
-
-body.theme-dark .modern-essay-textarea {
-  background: #0f172a !important;
-  color: #f8fafc !important;
-  border-color: #334155 !important;
-}
