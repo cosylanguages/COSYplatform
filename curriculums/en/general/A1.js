@@ -24,9 +24,6 @@ window.COSY_CURRICULUM_A1 = {
           "recycled": "Module 1 foundational progression",
           "num": 1,
           "code": "M01-L01",
-          "ageAdaptation": {
-            "adults": "Focus on real-life transactional workplace introductions, business card exchange roleplays, and explicit phonics/spelling rules."
-          },
           "growingTask": {
             "selfPortrait": "Hello, good morning! My name is Alex, A-L-E-X.",
             "dialogue": "A: Hello, good morning!\nB: Hi! Good morning!"
@@ -49,9 +46,6 @@ window.COSY_CURRICULUM_A1 = {
           "recycled": "Module 1 foundational progression",
           "num": 2,
           "code": "M01-L02",
-          "ageAdaptation": {
-            "adults": "Explicit grammar rule breakdown of contractions ('I'm' vs 'I am') applied directly to professional self-introductions and identity forms."
-          },
           "growingTask": {
             "selfPortrait": "I am a student. I am not a teacher.",
             "dialogue": "A: Are you a student?\nB: Yes, I am. You are a friend."
@@ -74,9 +68,6 @@ window.COSY_CURRICULUM_A1 = {
           "recycled": "Module 1 foundational progression",
           "num": 3,
           "code": "M01-L03",
-          "ageAdaptation": {
-            "adults": "Formal vs informal context comparison (networking event vs casual meetup) with explicit intonation practice for polite inquiries."
-          },
           "growingTask": {
             "selfPortrait": "Nice to meet you! I'm fine, thanks.",
             "dialogue": "A: What's your name?\nB: I'm Alex. How are you?\nA: I'm fine, thanks. And you?"
@@ -99,9 +90,6 @@ window.COSY_CURRICULUM_A1 = {
           "recycled": "Module 1 foundational progression",
           "num": 4,
           "code": "M01-L04",
-          "ageAdaptation": {
-            "adults": "Transactional spoken simulations (arriving at a reception desk or customer service counter) focusing on natural polite intonation."
-          },
           "growingTask": {
             "dialogue": "A: Welcome! Excuse me, is this the English class?\nB: Yes, it is! Take care and see you later."
           }
@@ -122,10 +110,7 @@ window.COSY_CURRICULUM_A1 = {
           "teacher_notes": "code: \"EN-05\"\ncando: \"Can talk about languages spoken and state abilities\"\nspeaking: \"Surveying classmates about languages spoken\"\nlistening: \"Interviews with polyglots\"\nreading: \"Language portfolio descriptions\"\nwriting: \"Write 5 sentences about your language abilities\"",
           "recycled": "Module 1 foundational progression",
           "num": 5,
-          "code": "M01-L05",
-          "ageAdaptation": {
-            "adults": "Self-assessment check-grid with targeted error-analysis exercise and practical written/spoken grammar review tasks."
-          }
+          "code": "M01-L05"
         },
         {
           "lesson": 6,
@@ -254,9 +239,6 @@ window.COSY_CURRICULUM_A1 = {
           "recycled": "Numbers 0-100, personal details, possessive adjectives",
           "num": 1,
           "code": "M02-L01",
-          "ageAdaptation": {
-            "adults": "Business origin introductions and travel document reading exercises focusing on capital letter capitalization rules."
-          },
           "growingTask": {
             "selfPortrait": "I am from France. I speak French and English.",
             "dialogue": "A: Where are you from?\nB: I am from France. I speak French."
@@ -289,9 +271,6 @@ window.COSY_CURRICULUM_A1 = {
           "recycled": "Family vocabulary, verb have, possessive adjectives",
           "num": 2,
           "code": "M02-L02",
-          "ageAdaptation": {
-            "adults": "International team profile review practicing third-person singular and plural 'to be' origin statements."
-          },
           "growingTask": {
             "selfPortrait": "My friend is from Italy. She is Italian.",
             "dialogue": "A: Where is she from?\nB: She is from Italy. She is Italian."
@@ -319,9 +298,6 @@ window.COSY_CURRICULUM_A1 = {
           "recycled": "Personal appearance, verb to be",
           "num": 3,
           "code": "M02-L03",
-          "ageAdaptation": {
-            "adults": "Expat relocation profile workshop contrasting 'come from' (origin) and 'live in' (current residence)."
-          },
           "growingTask": {
             "selfPortrait": "I come from France, but I live in London.",
             "dialogue": "A: Where do you live?\nB: I live in London, but I come from France."
@@ -363,9 +339,6 @@ window.COSY_CURRICULUM_A1 = {
           "recycled": "Subject pronouns, verb to be, basic adjectives",
           "num": 1,
           "code": "M03-L01",
-          "ageAdaptation": {
-            "adults": "Practical family background introductions focusing on numbers 1–100 and plural noun forms."
-          },
           "growingTask": {
             "selfPortrait": "My mother is 50 years old. I have one brother and one sister.",
             "dialogue": "A: How old is your mother?\nB: She is 50 years old."
@@ -389,9 +362,6 @@ window.COSY_CURRICULUM_A1 = {
           "recycled": "Everyday objects, demonstratives, possessive adjectives",
           "num": 2,
           "code": "M03-L02",
-          "ageAdaptation": {
-            "adults": "Structural possessive breakdown contrasting possessive 's ('John's father') vs verb 'to be' ('John's tall')."
-          },
           "growingTask": {
             "selfPortrait": "My brother's name is Mark. His wife is my aunt's daughter.",
             "dialogue": "A: What is your brother's name?\nB: His name is Mark."
@@ -420,9 +390,6 @@ window.COSY_CURRICULUM_A1 = {
           "recycled": "Everyday objects, articles, possessive pronouns",
           "num": 3,
           "code": "M03-L03",
-          "ageAdaptation": {
-            "adults": "Structured writing task building a 5-sentence family description with 'have/has got'."
-          },
           "growingTask": {
             "selfPortrait": "My younger sister is single. We live together in a close family.",
             "dialogue": "A: Is your sister married?\nB: No, she is single. We live together."
@@ -460,9 +427,6 @@ window.COSY_CURRICULUM_A1 = {
           "recycled": "Personal details, basic adjectives, demonstratives",
           "num": 1,
           "code": "M04-L01",
-          "ageAdaptation": {
-            "adults": "Real estate location description drills placing furniture accurately using prepositions of place."
-          },
           "growingTask": {
             "selfPortrait": "My desk is in front of the window in my bedroom.",
             "dialogue": "A: Where is the table?\nB: The table is in the kitchen next to the door."
@@ -487,9 +451,6 @@ window.COSY_CURRICULUM_A1 = {
           "recycled": "Types of homes, everyday objects, articles",
           "num": 2,
           "code": "M04-L02",
-          "ageAdaptation": {
-            "adults": "Rental apartment verification roleplay listing amenities using 'there is/are' positive and negative forms."
-          },
           "growingTask": {
             "selfPortrait": "There is a sofa and a television in my living room.",
             "dialogue": "A: Is there a balcony in the flat?\nB: Yes, there is. There are two rooms."
@@ -517,9 +478,6 @@ window.COSY_CURRICULUM_A1 = {
           "recycled": "Rooms, there is / there are, everyday objects",
           "num": 3,
           "code": "M04-L03",
-          "ageAdaptation": {
-            "adults": "Writing a descriptive email to a penpal detailing apartment rental features, size, and environment."
-          },
           "growingTask": {
             "selfPortrait": "I live in a small, quiet flat. It is very cozy and clean.",
             "dialogue": "A: Is your house big?\nB: No, it is small, but it is comfortable and quiet."
@@ -548,9 +506,6 @@ window.COSY_CURRICULUM_A1 = {
           "recycled": "Furniture and household items, prepositions of place",
           "num": 4,
           "code": "M04-L04",
-          "ageAdaptation": {
-            "adults": "Conversational roleplays discussing housing choices, views, and proximity to amenities."
-          },
           "growingTask": {
             "dialogue": "A: What is your dream house like?\nB: I like a cozy house near the park. It has got a beautiful view."
           }
@@ -592,9 +547,6 @@ window.COSY_CURRICULUM_A1 = {
           "task": "Kitchen inventory check",
           "cando": "I can identify basic food items by category (fruit, vegetables, meat, fish, dairy).",
           "hw": "List 10 food items in your fridge",
-          "ageAdaptation": {
-            "adults": "Work-life balance timetable analysis practicing precise time prepositions ('at 7 o'clock')."
-          },
           "growingTask": {
             "selfPortrait": "I wake up at 7 o'clock in the morning. I go to bed at 11 o'clock.",
             "dialogue": "A: What time do you wake up?\nB: I wake up at 7 o'clock."
@@ -627,9 +579,6 @@ window.COSY_CURRICULUM_A1 = {
           "task": "Meal schedule survey",
           "cando": "I can describe my daily meals and express what I like to eat and drink.",
           "hw": "Write 5 sentences about what you eat for breakfast and dinner",
-          "ageAdaptation": {
-            "adults": "Grammar position drill placing adverbs of frequency correctly before main verbs."
-          },
           "growingTask": {
             "selfPortrait": "I usually drink coffee in the morning. On weekdays, I always start work at 9.",
             "dialogue": "A: Do you always drink coffee in the morning?\nB: Yes, I always do."
@@ -662,9 +611,6 @@ window.COSY_CURRICULUM_A1 = {
           "task": "Café ordering roleplay",
           "cando": "I can order hot and cold drinks politely in a café or bar.",
           "hw": "Write a dialogue ordering coffee and water at a café",
-          "ageAdaptation": {
-            "adults": "Paragraph construction exercise describing a typical busy workday using sequence markers."
-          },
           "growingTask": {
             "selfPortrait": "First, I have breakfast. Then, I go to work. After that, I go home.",
             "dialogue": "A: What do you do on your day off?\nB: First I wake up late. Then I meet friends."
@@ -697,9 +643,6 @@ window.COSY_CURRICULUM_A1 = {
           "task": "Restaurant dining roleplay",
           "cando": "I can read a menu, ask about dishes, and order a full meal at a restaurant.",
           "hw": "Design a 3-course dinner menu with prices",
-          "ageAdaptation": {
-            "adults": "Communicative interview simulation asking precise Present Simple routine questions."
-          },
           "growingTask": {
             "dialogue": "A: What time do you usually wake up?\nB: I usually wake up at 7. What do you do after that?\nA: Then I have breakfast."
           }
@@ -732,10 +675,7 @@ window.COSY_CURRICULUM_A1 = {
           "writing": "Write 5 imperative steps for a simple recipe",
           "task": "Recipe instruction exchange",
           "cando": "I can explain basic cooking steps and list ingredients for a simple recipe.",
-          "hw": "Write down ingredients and steps for your favorite simple dish",
-          "ageAdaptation": {
-            "adults": "Self-assessment checklist and written error-correction exercise on routines."
-          }
+          "hw": "Write down ingredients and steps for your favorite simple dish"
         },
         {
           "code": "EN-056",
