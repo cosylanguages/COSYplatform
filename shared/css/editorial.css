@@ -3177,3 +3177,32 @@ body.classroom-shell .slide-content .text-cosy-900, body.classroom-shell .slide-
 @media (max-width: 900px) {
   .login-story::after { display: none; }
 }
+
+
+/* hand-drawn marks on the three login role cards */
+:root { --cosy-doodle-book: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20120%2080'%20fill%3D'none'%20stroke%3D'%23000'%20stroke-width%3D'4'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M14%2020h40v44H14zM62%2020h40v44H62zM54%2024v40M22%2030h24M22%2040h18M70%2030h24M70%2040h18'%2F%3E%3C%2Fsvg%3E");
+--cosy-doodle-board: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20120%2080'%20fill%3D'none'%20stroke%3D'%23000'%20stroke-width%3D'4'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M12%2016h96v44H12zM22%2028h36M22%2038h48M22%2048h26M44%2060v10M76%2060v10'%2F%3E%3C%2Fsvg%3E");
+--cosy-doodle-building: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20120%2080'%20fill%3D'none'%20stroke%3D'%23000'%20stroke-width%3D'4'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M30%2068V26h28v42M58%2038h30v30M20%2068h80M38%2034h4M38%2044h4M38%2054h4M66%2046h4M66%2056h4M78%2046h4M78%2056h4'%2F%3E%3C%2Fsvg%3E"); }
+.login-role::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 28px;
+  background: var(--cosy-platform-student);
+  opacity: 0.45;
+  pointer-events: none;
+  -webkit-mask: var(--cosy-doodle-book) no-repeat center / contain;
+  mask: var(--cosy-doodle-book) no-repeat center / contain;
+}
+.login-role--teacher::after {
+  background: var(--cosy-platform-teacher);
+  -webkit-mask-image: var(--cosy-doodle-board);
+  mask-image: var(--cosy-doodle-board);
+}
+.login-role--founder::after {
+  background: var(--cosy-platform-accent);
+  -webkit-mask-image: var(--cosy-doodle-building);
+  mask-image: var(--cosy-doodle-building);
+}
