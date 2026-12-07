@@ -3157,3 +3157,23 @@ body.classroom-shell .slide-content .text-cosy-900, body.classroom-shell .slide-
 
 /* emoji-free templates leave empty icon slots; collapse them */
 .shortcut-icon:empty, .profile-action-icon:empty { display: none !important; }
+
+
+/* hand-drawn key doodle behind the login story */
+:root { --cosy-doodle-key: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20260%20180'%20fill%3D'none'%20stroke%3D'%231c1917'%20stroke-width%3D'3'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Ccircle%20cx%3D'70'%20cy%3D'90'%20r%3D'30'%2F%3E%3Ccircle%20cx%3D'70'%20cy%3D'90'%20r%3D'10'%2F%3E%3Cpath%20d%3D'M100%2090h118M178%2090v28M206%2090v18'%2F%3E%3Cpath%20d%3D'M34%2040l10%2010M106%2040l-10%2010M34%20140l10-10M106%20140l-10-10'%2F%3E%3C%2Fsvg%3E"); }
+.login-story::after {
+  content: "";
+  position: absolute;
+  top: -18px;
+  right: -24px;
+  width: 260px;
+  height: 190px;
+  background: var(--cosy-doodle-key) no-repeat center / contain;
+  opacity: 0.11;
+  pointer-events: none;
+  z-index: 0;
+}
+.login-story > * { position: relative; z-index: 1; }
+@media (max-width: 900px) {
+  .login-story::after { display: none; }
+}
