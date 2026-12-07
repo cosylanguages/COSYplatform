@@ -265,7 +265,7 @@ window.CosyAuth.renderState = function(options) {
       <section class="cosy-state__card" role="${alert ? 'alert' : 'status'}">
         <span class="cosy-state__brand">
           <img src="shared/img/logo.svg" alt="">
-          <span>COSY platform</span>
+          <span>COSYlanguages</span>
         </span>
         <p class="cosy-state__kicker">${escapeStateText(opts.kicker || 'Platform')}</p>
         <h1>${escapeStateText(opts.title || '')}</h1>
