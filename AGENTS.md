@@ -1909,6 +1909,14 @@ served only to entitled roles, and `shared/js/lesson-resolver.js` still falls ba
 `fetch(lessonPath)`, so the deck files themselves are readable by URL — see
 `docs/ACCESS_TIERS.md` for the tier plan and the open deck-hosting decision.
 
+`signup.html` is the only self-serve door: password sign-up, then the `handle_new_user`
+trigger writes a `student` profile with `language_access = '{}'`, so the account can read the
+catalog and nothing else. A new session lands on `student.html`, whose request panel lists
+`public.courses` rows with `is_public_preview = true` (a request has a foreign key into that
+table), and the founder approves from `founder.html`. Hosted Supabase needs email sign-ups
+enabled and `student.html` in the redirect allowlist; the page reports a closed project
+instead of failing silently.
+
 `courses.is_public_preview = false` removes a course from the visitor catalog and sends its
 roadmap link to sign-in. The catalog cannot read those rows (RLS hides them), so it calls
 `public.hidden_course_ids()`, which returns ids only; `CosyAccess.visibleCourses` does the

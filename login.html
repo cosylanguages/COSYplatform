@@ -152,6 +152,8 @@
       font-size: 0.8rem;
       color: var(--cosy-color-ink-muted, #475569);
     }
+    .footer-note + .footer-note { margin-top: 10px; }
+    .footer-note a { color: var(--cosy-platform-accent, #0284c7); font-weight: 600; }
 
 
   </style>
@@ -228,8 +230,11 @@
         <button type="submit" id="submit-btn" class="btn-submit" data-i18n="login.submitBtn">Sign In</button>
       </form>
 
+      <div class="footer-note">
+        <a href="signup.html" data-i18n="login.createAccount">New here? Create an account</a>
+      </div>
       <div class="footer-note" data-i18n="login.footerNote">
-        Account creation is managed by platform administration.
+        Teacher and founder accounts are created by the founder.
       </div>
     </section>
   </main>

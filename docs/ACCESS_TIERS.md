@@ -135,8 +135,25 @@ queue, audit log, live floor, CMS overrides.
    restriction" in `check_lesson_answer` but "no access" in the legacy
    `student_lesson_content` policy, which is a contradiction worth resolving before a new
    student hits it.
-4. **Self-serve sign-up.** OTP sign-up that creates a `student` profile with no grants, then
-   the existing `course_access_requests` flow and the founder approval queue take over.
+4. **Self-serve sign-up.** *Done, with password sign-up rather than OTP, because the
+   existing sign-in form is password-based and a student needs a password to come back.*
+   `signup.html` creates the account; the `handle_new_user` trigger writes the `student`
+   profile with `language_access = '{}'` and no `course_level`, so the new account can read
+   the catalog and nothing else. A session lands on `student.html`, which already carries the
+   request panel and the founder queue behind it. A project with email confirmation on shows
+   "check your email" and the link returns to `student.html`.
+
+   Three things must be true in the hosted project before the page does anything: email
+   sign-ups enabled, `https://<site>/student.html` in the redirect allowlist, and SMTP
+   configured if confirmations are on. When sign-ups are closed the page says so instead of
+   failing silently (`signup.errClosed`).
+
+   The request panel now lists `public.courses` rows with `is_public_preview = true`, because
+   a request row has a foreign key into that table. Before this, a new student could pick one
+   of the 55 published courses with no `courses` row and get a raw `23503` from Postgres. The
+   same read drops courses the founder hid, so the two switches agree. `rls_policies.test.sql`
+   TC-36 and TC-37 hold the policy the panel depends on: a student with no grants reads
+   exactly the public preview.
 5. **Decide the deck question** (see below), because it decides whether step 1 is honest.
 
 ## 7. Open decisions
