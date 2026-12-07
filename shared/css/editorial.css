@@ -3206,3 +3206,20 @@ body.classroom-shell .slide-content .text-cosy-900, body.classroom-shell .slide-
   -webkit-mask-image: var(--cosy-doodle-building);
   mask-image: var(--cosy-doodle-building);
 }
+
+
+/* hand-drawn squiggle under workspace headings */
+:root { --cosy-doodle-squiggle: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20120%2024'%20fill%3D'none'%20stroke%3D'%23000'%20stroke-width%3D'4'%20stroke-linecap%3D'round'%3E%3Cpath%20d%3D'M6%2014c10-10%2018%208%2028%200s18%208%2028%200%2018%208%2028%200%2014%202%2020-2'%2F%3E%3C%2Fsvg%3E"); }
+.catalog-header h1::after,
+.teacher-catalog-head h1::after {
+  content: "";
+  display: inline-block;
+  width: 1.8em;
+  height: 0.3em;
+  margin-left: 0.35em;
+  vertical-align: 0.08em;
+  background: currentColor;
+  opacity: 0.5;
+  -webkit-mask: var(--cosy-doodle-squiggle) no-repeat center / contain;
+  mask: var(--cosy-doodle-squiggle) no-repeat center / contain;
+}
