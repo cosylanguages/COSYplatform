@@ -11,21 +11,53 @@
 (function () {
     'use strict';
 
-    // Chrome labels come from data/ui/<lang>.json through window.t(). The English
-    // literal stays as the fallback: sibling repositories load this file without the
-    // i18n engine, and a missing key must degrade to English, not to an empty label.
+    // Chrome labels follow the language the strip is practising, not the interface
+    // language. The dictionary is fetched from data/ui/<lang>.json and cached for the
+    // session; English literals remain the last-resort fallback. `dailyUi` is null
+    // until the fetch settles, so the first paint can use window.t() if a host has it.
+    let dailyUi = null;
     const t = (key, fallback) => {
+        if (dailyUi) return dailyUi[key] || fallback;
         const value = (typeof window !== 'undefined' && window.t) ? window.t(key) : '';
         return value || fallback;
     };
 
     const COSY_DATA_DAILY_BASE = 'https://cosylanguages.github.io/COSYdata/daily/';
-    const COSY_PLATFORM_DAILY_BASE = 'https://cosylanguages.github.io/COSYplatform/data/daily/';
+
+    // Inline line-art icons keep the strip independent of emoji fonts.
+    const ICON_SVG = {
+        spark: '<path d="M12 3.5l1.7 5.1 5.1 1.7-5.1 1.7L12 17.1l-1.7-5.1-5.1-1.7 5.1-1.7z"/>',
+        speak: '<path d="M4 5h16v10H9l-5 4V5z"/><path d="M8 9h8M8 12h5"/>',
+        write: '<path d="M4 20l4-1 10-10-3-3L5 16l-1 4z"/><path d="M13 6l3 3"/>',
+        fact: '<path d="M9 18h6M10 21h4"/><path d="M8 14a5 5 0 1 1 8 0c-.8.8-1.3 1.7-1.4 3H9.4c-.1-1.3-.6-2.2-1.4-3z"/>',
+        book: '<path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/>',
+        palette: '<path d="M12 3a9 9 0 1 0 0 18h1.5a2 2 0 0 0 0-4H12a2 2 0 0 1 0-4h4a5 5 0 0 0 5-5c0-3-4-5-9-5z"/><circle cx="7.5" cy="10" r=".8"/><circle cx="10" cy="6.5" r=".8"/><circle cx="15" cy="7" r=".8"/>',
+        chat: '<path d="M4 5h16v10H9l-5 4V5z"/><path d="M8 9h8M8 12h5"/>',
+        link: '<path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/>',
+        letter: '<path d="M5 19L12 5l7 14"/><path d="M8 14h8"/>',
+        puzzle: '<path d="M10 4h4v3a2 2 0 1 0 4 0V4h2v6h-3a2 2 0 1 0 0 4h3v6h-6v-3a2 2 0 1 0-4 0v3H4v-6h3a2 2 0 1 0 0-4H4V4h6z"/>',
+        flame: '<path d="M12 3c1 4 4 5 4 9a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-2-1-4 0-8z"/>',
+        globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 4 6 4 9s-1 6-4 9c-3-3-4-6-4-9s1-6 4-9z"/>',
+        eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+        eyeOff: '<path d="M3 3l18 18"/><path d="M10.6 6.2A10.8 10.8 0 0 1 12 6c6 0 10 6 10 6a18 18 0 0 1-3.2 3.8"/><path d="M6.2 6.2C3.4 8 2 12 2 12s4 6 10 6c1.3 0 2.5-.3 3.6-.7"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+        listen: '<path d="M4 10v4h3l5 4V6l-5 4H4z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>',
+        clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+        ruler: '<path d="M4 17L17 4l3 3L7 20z"/><path d="M8 13l3 3M11 10l3 3M14 7l3 3"/>'
+    };
+
+    function icon(name) {
+        const svg = ICON_SVG[name] || ICON_SVG.spark;
+        return `<span class="daily-strip-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false">${svg}</svg></span>`;
+    }
 
     const COSY_PRACTICE_BASE = 'https://cosylanguages.github.io/COSYpractice/';
-    const COSY_TOOLS_DAILY_URL = 'https://cosylanguages.github.io/COSYtools/practice/daily/';
     const COSY_HUB_DATA_BASE = 'https://cosylanguages.github.io/COSYlanguages/data/daily/';
+    const COSY_UI_BASE = 'https://cosylanguages.github.io/COSYlanguages/data/ui/';
     const COSY_DAILY_BOARD_URL = 'https://cosylanguages.github.io/COSYlanguages/daily/';
+
+    // A failed calendar fetch is remembered only for the life of the page. Caching it
+    // for the session left the strip empty after a deploy until the tab was closed.
+    const missingCalendarKeys = new Set();
 
     // Each daily file has exactly one owner: COSYpractice publishes the speaking and
     // writing prompts, this repository publishes the fun facts. COSYdata holds the
@@ -33,35 +65,34 @@
     const DAILY_SOURCES = {
         speaking: [COSY_PRACTICE_BASE + 'data/daily/'],
         writing: [COSY_PRACTICE_BASE + 'data/daily/'],
-        facts: [COSY_HUB_DATA_BASE],
-        'tongue-twister': [COSY_PLATFORM_DAILY_BASE]
+        facts: [COSY_HUB_DATA_BASE]
     };
 
     // Every tab a strip can show. A host picks and orders them with data-slots="word,phrasal-verb";
     // without it a strip shows the default four below. `calendar` names the COSYdata calendar slot a tab reads.
     const TAB_REGISTRY = {
-        speaking: { id: 'speaking', label: 'Speaking Prompt', labelKey: 'strip_tab_speaking', icon: '' },
-        writing: { id: 'writing', label: 'Writing Prompt', labelKey: 'strip_tab_writing', icon: 'Write' },
-        fact: { id: 'fact', label: 'Fun Fact', labelKey: 'strip_tab_fact', icon: '' },
-        word: { id: 'word', label: 'Word of the Day', labelKey: 'strip_tab_word', icon: '', calendar: 'word' },
-        idiom: { id: 'idiom', label: 'Idiom of the Day', labelKey: 'strip_tab_idiom', icon: '', calendar: 'idiom' },
-        'phrasal-verb': { id: 'phrasal-verb', label: 'Phrasal Verb of the Day', labelKey: 'strip_tab_phrasal_verb', icon: '', calendar: 'phrasal-verb', toolsLabel: 'Drill it in COSYtools', toolsKey: 'strip_tools_phrasal' },
-        // verbs COSYtools can drill; `toolsLabel` swaps the footer link for one into the COSYtools Daily page
-        verb: { id: 'verb', label: 'Verb of the Day', labelKey: 'strip_tab_verb', icon: '', calendar: 'verb', toolsLabel: ' Conjugate it in COSYtools', toolsKey: 'strip_tools_conjugate' },
-        'verb-prep': { id: 'verb-prep', label: 'Verb + Preposition', labelKey: 'strip_tab_verb_prep', icon: '', calendar: 'verb-prep', toolsLabel: 'Guess the preposition in COSYtools', toolsKey: 'strip_tools_preposition' },
-        'tongue-twister': { id: 'tongue-twister', label: 'Tongue Twister', labelKey: 'strip_tab_tongue_twister', icon: '' }
+        speaking: { id: 'speaking', label: 'Speaking Prompt', labelKey: 'strip_tab_speaking', icon: 'speak' },
+        writing: { id: 'writing', label: 'Writing Prompt', labelKey: 'strip_tab_writing', icon: 'write' },
+        fact: { id: 'fact', label: 'Fun Fact', labelKey: 'strip_tab_fact', icon: 'fact' },
+        word: { id: 'word', label: 'Word of the Day', labelKey: 'strip_tab_word', icon: 'book', calendar: 'word' },
+        noun: { id: 'noun', label: 'Noun of the Day', labelKey: 'strip_tab_noun', icon: 'book', calendar: 'noun' },
+        adjective: { id: 'adjective', label: 'Adjective of the Day', labelKey: 'strip_tab_adjective', icon: 'palette', calendar: 'adjective' },
+        idiom: { id: 'idiom', label: 'Idiom of the Day', labelKey: 'strip_tab_idiom', icon: 'chat', calendar: 'idiom' },
+        'phrasal-verb': { id: 'phrasal-verb', label: 'Phrasal Verb of the Day', labelKey: 'strip_tab_phrasal_verb', icon: 'link', calendar: 'phrasal-verb' },
+        verb: { id: 'verb', label: 'Verb of the Day', labelKey: 'strip_tab_verb', icon: 'letter', calendar: 'verb' },
+        'verb-prep': { id: 'verb-prep', label: 'Verb + Preposition', labelKey: 'strip_tab_verb_prep', icon: 'puzzle', calendar: 'verb-prep' }
     };
     const TABS_CONFIG = ['speaking', 'writing', 'fact'].map(id => TAB_REGISTRY[id]);
 
     // COSYpractice 7-day rotating schedule mapping
     const DAILY_SCHEDULE = {
-        0: { cat: 'speaking', label: 'Speaking Fluency', labelKey: 'strip_sched_speaking_fluency', icon: '', theme: 'speaking' },
-        1: { cat: 'writing', label: 'Writing & Expression', labelKey: 'strip_sched_writing_expression', icon: 'Write', theme: 'writing' },
-        2: { cat: 'grammar', label: 'Grammar Accuracy', labelKey: 'strip_sched_grammar_accuracy', icon: '', theme: 'all' },
-        3: { cat: 'speaking', label: 'Speaking Conversation', labelKey: 'strip_sched_speaking_conversation', icon: '', theme: 'speaking' },
-        4: { cat: 'writing', label: 'Writing & Opinion', labelKey: 'strip_sched_writing_opinion', icon: 'Write', theme: 'writing' },
-        5: { cat: 'vocabulary', label: 'Vocabulary Expansion', labelKey: 'strip_sched_vocabulary_expansion', icon: '', theme: 'all' },
-        6: { cat: 'speaking', label: 'Weekend Speaking Club', labelKey: 'strip_sched_weekend_speaking', icon: '', theme: 'speaking' }
+        0: { cat: 'speaking', label: 'Speaking Fluency', labelKey: 'strip_sched_speaking_fluency', icon: 'speak', theme: 'speaking' },
+        1: { cat: 'writing', label: 'Writing & Expression', labelKey: 'strip_sched_writing_expression', icon: 'write', theme: 'writing' },
+        2: { cat: 'grammar', label: 'Grammar Accuracy', labelKey: 'strip_sched_grammar_accuracy', icon: 'ruler', theme: 'all' },
+        3: { cat: 'speaking', label: 'Speaking Conversation', labelKey: 'strip_sched_speaking_conversation', icon: 'speak', theme: 'speaking' },
+        4: { cat: 'writing', label: 'Writing & Opinion', labelKey: 'strip_sched_writing_opinion', icon: 'write', theme: 'writing' },
+        5: { cat: 'vocabulary', label: 'Vocabulary Expansion', labelKey: 'strip_sched_vocabulary_expansion', icon: 'book', theme: 'all' },
+        6: { cat: 'speaking', label: 'Weekend Speaking Club', labelKey: 'strip_sched_weekend_speaking', icon: 'speak', theme: 'speaking' }
     };
 
     function getDayOfYear() {
@@ -205,6 +236,40 @@
         }
     }
 
+    // The strip's own chrome (tabs, Level:, Follow-up questions, Listen, Mark done,
+    // Hide answer) is translated from the dictionary of the language being practised.
+    // The five interface languages have a full data/ui dictionary; the other daily
+    // languages fall back to data/daily/<lang>/strip-ui.json, then to the English
+    // literals in this file.
+    const UI_DICTIONARY_LANGS = ['en', 'fr', 'it', 'ru', 'el'];
+    async function fetchUiDictionary(lang) {
+        const cacheKey = `cosy_strip_ui_v2_${lang}`;
+        try {
+            const cached = sessionStorage.getItem(cacheKey);
+            if (cached) return JSON.parse(cached);
+        } catch (e) {
+            // Ignore sessionStorage access errors
+        }
+
+        try {
+            const url = UI_DICTIONARY_LANGS.includes(lang)
+                ? `${COSY_UI_BASE}${lang}.json`
+                : `${COSY_HUB_DATA_BASE}${lang}/strip-ui.json`;
+            const res = await fetch(url, { cache: 'no-cache' });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+            if (!data || typeof data !== 'object') return {};
+            try {
+                sessionStorage.setItem(cacheKey, JSON.stringify(data));
+            } catch (e) {
+                // Ignore storage quota errors
+            }
+            return data;
+        } catch (err) {
+            return {};
+        }
+    }
+
     // ---- Dictionary-backed calendar (COSYdata/daily/<lang>/calendar/<slot>/YYYY-MM.json) ----
     const CALENDAR_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
@@ -216,7 +281,7 @@
         const pair = (a, b) => (odd ? [b, a] : [a, b]);
         if (selectedLevel === 'b1-b2') return pair('B1', 'B2');
         if (selectedLevel === 'c1-c2') return pair('C1', 'C2');
-        if (slot === 'word' || slot === 'verb' || slot === 'verb-prep') return selectedLevel === 'a2' ? ['A2'] : ['A1'];
+        if (slot === 'word' || slot === 'noun' || slot === 'adjective' || slot === 'verb' || slot === 'verb-prep') return selectedLevel === 'a2' ? ['A2'] : ['A1'];
         return ['A2'];
     }
 
@@ -245,13 +310,18 @@
         } catch (e) {
             // Ignore sessionStorage access/parse errors
         }
+        // Older versions cached a failed fetch as {missing:true}; ignore it so the
+        // calendar can heal as soon as the file exists.
+        if (cal && (cal.missing || !cal.days)) cal = null;
         if (!cal) {
+            if (missingCalendarKeys.has(cacheKey)) return null;
             try {
-                const res = await fetch(`${COSY_DATA_DAILY_BASE}${lang}/calendar/${slot}/${month}.json`);
+                const res = await fetch(`${COSY_DATA_DAILY_BASE}${lang}/calendar/${slot}/${month}.json`, { cache: 'no-store' });
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 cal = await res.json();
             } catch (err) {
-                cal = { missing: true };
+                missingCalendarKeys.add(cacheKey);
+                return null;
             }
             try {
                 sessionStorage.setItem(cacheKey, JSON.stringify(cal));
@@ -278,9 +348,12 @@
             pattern: c.pattern,
             common_mistake: c.common_mistake,
             review: Boolean(c.review),
-            slotLevel: c.slot_level || pick.level
+            slotLevel: c.slot_level || pick.level,
+            derivatives: c.derivatives,
+            antonyms: c.antonyms,
+            synonyms: c.synonyms
         };
-        if (slot === 'word') {
+        if (slot === 'word' || slot === 'noun' || slot === 'adjective') {
             // "la gare", "l'orage": no space after an elided article
             const article = c.article ? c.article + (/['’]$/.test(c.article) ? '' : ' ') : '';
             item.text = article + c.word;
@@ -293,27 +366,10 @@
         } else {
             item.idiom = c.word;
             item.transcription = c.transcription;
-            item.synonyms = c.synonyms;
         }
         return item;
     }
 
-
-    // General-course writing cards carry an activity key; the chip shows a readable label for it.
-    const WRITING_ACTIVITY_LABELS = {
-        describe: 'Describe',
-        narrate: 'Tell a story',
-        inform: 'Inform',
-        persuade: 'Persuade',
-        explain: 'Explain',
-        instruct: 'Give instructions',
-        summarise: ' Summarise',
-        review: 'Review',
-        'personal-message': 'Personal message',
-        'formal-message': 'Formal message',
-        'creative-writing': 'Creative writing',
-        journal: 'Journal'
-    };
 
     // General-course speaking cards carry an activity key; the chip shows a readable label for it.
     const ACTIVITY_LABELS = {
@@ -326,51 +382,10 @@
         'role-play': 'Role-play',
         'problem-solving': 'Problem-solving',
         interview: 'Interview',
-        plan: ' Plan together',
+        plan: 'Plan together',
         present: 'Present',
         identify: 'Identify'
     };
-
-    // The site-wide audience preference (js/core/audience.js) uses children/teens/adults/seniors; prompt cards
-    // tag themselves young/teen/adult/senior. A container may also pin its own data-audience.
-    const AUDIENCE_ALIASES = {
-        children: 'young', child: 'young', young: 'young',
-        teens: 'teen', teen: 'teen',
-        adults: 'adult', adult: 'adult',
-        seniors: 'senior', senior: 'senior'
-    };
-
-    // The switcher's public values match the site-wide preference in js/core/audience.js.
-    // "all" is the neutral default and maps to an empty card audience, which the ranking
-    // treats as suitable for everyone.
-    const AUDIENCE_OPTIONS = [
-        { value: 'all', labelKey: 'strip_audience_all', label: 'Everyone' },
-        { value: 'children', labelKey: 'strip_audience_children', label: 'Children' },
-        { value: 'teens', labelKey: 'strip_audience_teens', label: 'Teens' },
-        { value: 'adults', labelKey: 'strip_audience_adults', label: 'Adults' },
-        { value: 'seniors', labelKey: 'strip_audience_seniors', label: 'Seniors' }
-    ];
-
-    function audiencePreference(audience) {
-        const map = {
-            children: 'children', child: 'children', young: 'children',
-            teens: 'teens', teen: 'teens',
-            adults: 'adults', adult: 'adults',
-            seniors: 'seniors', senior: 'seniors'
-        };
-        return map[audience] || 'all';
-    }
-
-    function resolveAudience(container) {
-        const own = (container.getAttribute('data-audience') || '').toLowerCase();
-        if (AUDIENCE_ALIASES[own]) return AUDIENCE_ALIASES[own];
-        try {
-            const stored = (localStorage.getItem('cosy_audience_preference') || '').toLowerCase();
-            if (AUDIENCE_ALIASES[stored]) return AUDIENCE_ALIASES[stored];
-        } catch (e) { /* storage blocked */ }
-        const root = (document.documentElement && document.documentElement.getAttribute('data-audience')) || '';
-        return AUDIENCE_ALIASES[root.toLowerCase()] || '';
-    }
 
     // "45s", "1 min 30s", "2 min" — speaking times are stored in seconds.
     function formatDuration(seconds) {
@@ -445,14 +460,14 @@
     function levelInBand(itemLevel, band) {
         if (!itemLevel) return false;
         const lvl = itemLevel.toLowerCase();
-        if (band === 'a1') return lvl.includes('a1');
+        if (band === 'a1') return lvl.includes('a1') || lvl.includes('a1');
         if (band === 'a2') return lvl.includes('a2') && !lvl.includes('b2');
         if (band === 'b1-b2') return lvl.includes('b1') || lvl.includes('b2');
         if (band === 'c1-c2') return lvl.includes('c1') || lvl.includes('c2');
         return false;
     }
 
-    function pickItemForLevel(items, selectedLevel, dayIdx, audience, track) {
+    function pickItemForLevel(items, selectedLevel, dayIdx, track) {
         if (!items || items.length === 0) return null;
         // data-track="general" asks for course material with no exam at all; "exam" keeps only exam tasks.
         // Without it every card in the band stays eligible.
@@ -463,40 +478,20 @@
         const norm = (selectedLevel || 'a1').toLowerCase();
         const start = Math.max(0, BAND_ORDER.indexOf(norm));
 
-        // How well a card fits the requested audience:
-        //   2  it names this audience
-        //   1  it names no audience at all (older cards, neutral wording — safe for anyone)
-        //   0  it names other audiences only
-        const fit = (it) => {
-            if (!audience) return 1;
-            if (!Array.isArray(it.audience) || it.audience.length === 0) return 1;
-            return it.audience.includes(audience) ? 2 : 0;
-        };
-
         const distances = BAND_ORDER.map((b, i) => i)
             .sort((a, b) => Math.abs(a - start) - Math.abs(b - start) || a - b);
         const others = distances.filter((i) => i !== start);
 
-        const poolAt = (i, minFit) => {
-            const matching = items.filter((it) => levelInBand(it && it.level, BAND_ORDER[i])
-                && fit(it) >= minFit);
+        const poolAt = (i) => {
+            const matching = items.filter((it) => levelInBand(it && it.level, BAND_ORDER[i]));
             if (matching.length === 0) return null;
             // hand-curated prompts written for one band win over loosely tagged ones
             const curated = matching.filter((it) => it.curated);
             return curated.length > 0 ? curated : matching;
         };
 
-        // Explicitly age-appropriate first, then neutral wording, then material for other ages as a last
-        // resort. Age comes before level inside each tier on purpose: a young learner who picks C1-C2 is
-        // better served a B1-B2 card about school than an adult-only card about compulsory voting, because a
-        // level measures language, not maturity.
-        const passes = [
-            [start, 2], ...others.map((i) => [i, 2]),
-            [start, 1], ...others.map((i) => [i, 1]),
-            [start, 0], ...others.map((i) => [i, 0])
-        ];
-        for (const [i, minFit] of passes) {
-            const pool = poolAt(i, minFit);
+        for (const i of [start, ...others]) {
+            const pool = poolAt(i);
             if (pool) return pool[dayIdx % pool.length];
         }
 
@@ -517,65 +512,68 @@
     // Meta is assembled on every render, not once at parse time: the dictionary that
     // localizes its labels arrives after the data is fetched.
     function buildMeta(item) {
-        if (!item || typeof item === 'string') return '';
-        let meta = '';
-        if (item.level) meta += `${t('strip_cefr', 'CEFR')} ${item.level.toUpperCase()}`;
-        if (item.review) {
-            if (meta) meta += ' • ';
-            meta += item.slotLevel
+        const parts = buildMetaParts(item);
+        const bits = [];
+        parts.facts.forEach(fact => {
+            bits.push(fact.label ? `${fact.label}${fact.join || ': '}${fact.value}` : fact.value);
+        });
+        parts.details.forEach(detail => {
+            bits.push(`${detail.label}: ${detail.value}`);
+        });
+        if (parts.example) {
+            bits.push(`${t('strip_example', 'Example')}: "${parts.example}"`);
+        }
+        return bits.join(' • ');
+    }
+
+    // The card used to print every fact as one long bullet-separated line. Keep the
+    // string for callers that read item.meta, but render a structured version:
+    // small facts (level, part of speech, IPA, case, pattern) on one row, the
+    // dictionary notes as labelled rows, and the example as its own quiet quote.
+    function buildMetaParts(item) {
+        if (!item || typeof item === 'string') return { facts: [], details: [], example: '' };
+        const facts = [];
+        const details = [];
+        if (item.level) facts.push({ label: t('strip_cefr', 'CEFR'), value: item.level.toUpperCase(), join: ' ' });
+        if (item.review) facts.push({
+            value: item.slotLevel
                 ? t('strip_review_for', 'Review for {level}').replace('{level}', item.slotLevel.toUpperCase())
-                : t('strip_review', 'Review');
-        }
-        if (item.pos) {
-            if (meta) meta += ' • ';
-            meta += posLabel(item.pos);
-        }
-        if (item.transcription) {
-            if (meta) meta += ' • ';
-            meta += item.transcription;
-        }
+                : t('strip_review', 'Review')
+        });
+        if (item.pos) facts.push({ value: posLabel(item.pos) });
+        if (item.transcription) facts.push({ value: item.transcription, kind: 'ipa' });
         if (item.preposition) {
-            if (meta) meta += ' • ';
             const preps = Array.isArray(item.prepositions) && item.prepositions.length > 1
                 ? item.prepositions
                 : [item.preposition];
-            meta += item.preposition === 'none'
-                ? t('strip_no_preposition', 'No preposition (direct object)')
-                : `+ ${preps.join(' / ')}`;
+            facts.push({
+                value: item.preposition === 'none'
+                    ? t('strip_no_preposition', 'No preposition (direct object)')
+                    : `+ ${preps.join(' / ')}`
+            });
         }
-        if (item.case) {
-            if (meta) meta += ' • ';
-            meta += `${t('strip_case', 'Case')}: ${item.case}`;
+        if (item.case) facts.push({ label: t('strip_case', 'Case'), value: item.case });
+        if (item.pattern) facts.push({ label: t('strip_pattern', 'Pattern'), value: item.pattern });
+        if (Array.isArray(item.derivatives) && item.derivatives.length) {
+            details.push({ label: t('strip_derivatives', 'Derivatives'), value: item.derivatives.join(', ') });
         }
-        if (item.pattern) {
-            if (meta) meta += ' • ';
-            meta += `${t('strip_pattern', 'Pattern')}: ${item.pattern}`;
+        if (Array.isArray(item.antonyms) && item.antonyms.length) {
+            details.push({ label: t('strip_antonyms', 'Antonyms'), value: item.antonyms.join(', ') });
         }
         if (Array.isArray(item.synonyms) && item.synonyms.length) {
-            if (meta) meta += ' • ';
-            meta += `${t('strip_similar', 'Similar')}: ${item.synonyms.join(', ')}`;
+            details.push({ label: t('strip_synonyms', 'Synonyms'), value: item.synonyms.join(', ') });
         }
         if (item.literal_meaning) {
-            if (meta) meta += ' • ';
-            meta += `${t('strip_literally', 'Literally')}: "${item.literal_meaning}"`;
-        }
-        if (item.example) {
-            if (meta) meta += ' • ';
-            meta += `${t('strip_example', 'Example')}: "${item.example}"`;
+            details.push({ label: t('strip_literally', 'Literally'), value: `"${item.literal_meaning}"` });
         }
         if (item.common_mistake) {
-            if (meta) meta += ' • ';
-            meta += `${t('strip_common_mistake', 'Common mistake')}: ${item.common_mistake}`;
+            details.push({ label: t('strip_common_mistake', 'Common mistake'), value: item.common_mistake });
         }
         if (Array.isArray(item.phonemes) && item.phonemes.length) {
-            if (meta) meta += ' • ';
-            meta += `${t('strip_sounds', 'Sounds')}: ${item.phonemes.join(' ')}`;
+            details.push({ label: t('strip_sounds', 'Sounds'), value: item.phonemes.join(' ') });
         }
-        if (item.tip) {
-            if (meta) meta += ' • ';
-            meta += `${t('strip_tip', 'Tip')}: ${item.tip}`;
-        }
-        return meta;
+        if (item.tip) details.push({ label: t('strip_tip', 'Tip'), value: item.tip });
+        return { facts, details, example: item.example || '' };
     }
 
     // Parts of speech come from the data in English ("adverb"); show them in the UI language.
@@ -587,9 +585,9 @@
     function parseDailyItem(item) {
         if (!item) return {
             text: t('strip_no_content', 'No content available today.'),
-            translation: '', meta: '', raw: null, audience: [], followUps: []
+            translation: '', meta: '', raw: null, followUps: []
         };
-        if (typeof item === 'string') return { text: item, translation: '', meta: '', raw: null, audience: [], followUps: [] };
+        if (typeof item === 'string') return { text: item, translation: '', meta: '', raw: null, followUps: [] };
         const text = item.prompt || item.fact || item.idiom || item.text || item.question || item.phrase || '';
         const translation = item.translation || item.real_meaning || item.meaning || item.explanation || item.ru || item.en || '';
         return {
@@ -612,7 +610,6 @@
             part: item.part || '',
             task: item.task || '',
             activity: item.activity || '',
-            audience: Array.isArray(item.audience) ? item.audience.filter(a => typeof a === 'string') : [],
             followUps: Array.isArray(item.follow_ups) ? item.follow_ups.filter(q => typeof q === 'string' && q.trim()) : [],
             prepSeconds: Number.isFinite(Number(item.prep_seconds)) && Number(item.prep_seconds) > 0 ? Number(item.prep_seconds) : 0,
             speakSeconds: Number.isFinite(Number(item.speak_seconds)) && Number(item.speak_seconds) > 0 ? Number(item.speak_seconds) : 0,
@@ -645,23 +642,45 @@
                 || localStorage.getItem('cosy.dailyLevel')
                 || 'a1';
             this.selectedLevel = clampLevel(this.selectedLevel, this.allowedLevels());
-            this.audience = resolveAudience(this.container);
             // data-track="general" hides exam tasks; "exam" keeps only them. Unset means both.
             const trk = (this.container.getAttribute('data-track') || '').toLowerCase();
             this.track = ['general', 'exam'].includes(trk) ? trk : '';
             this.categoryData = {};
             this.bandGuide = null;
+            this.destroyed = false;
             this.uniqueId = 'ds_' + Math.random().toString(36).substring(2, 9);
             this.init();
         }
 
+        destroy() {
+            this.destroyed = true;
+        }
+
         async init() {
-            this.renderShell();
-            this.bindEvents();
-            await this.loadBandGuide();
-            await this.loadAllCategories();
-            this.renderContent();
-            this.updateStreakUI();
+            const ready = await this.loadDailyUi();
+            if (this.destroyed) return;
+            if (ready) {
+                this.renderShell();
+                this.bindEvents();
+                await this.loadBandGuide();
+                if (this.destroyed) return;
+                await this.loadAllCategories();
+                if (this.destroyed) return;
+                this.renderContent();
+                this.updateStreakUI();
+            } else {
+                // A language switch landed while this dictionary was loading; the
+                // newer reload owns the first paint. Keep the shared listeners alive.
+                this.bindEvents();
+            }
+        }
+
+        async loadDailyUi() {
+            const lang = this.lang;
+            const dict = await fetchUiDictionary(lang);
+            if (this.destroyed || this.lang !== lang) return false;
+            dailyUi = dict;
+            return true;
         }
 
         // Resolved per render: the constructor runs before the dictionary is loaded.
@@ -672,8 +691,6 @@
         renderShell() {
             const currentStreak = getUnifiedStreak();
             const isDoneToday = isPracticeDoneToday();
-            const todaySchedule = getTodaySchedule();
-            const challengeUrl = `${COSY_PRACTICE_BASE}#daily-challenge`;
             const doneCount = this.tabs.filter(tab => isTabDone(tab.id)).length;
             const progressPct = this.tabs.length ? Math.round((doneCount / this.tabs.length) * 100) : 0;
 
@@ -681,7 +698,7 @@
             this.container.innerHTML = `
                 <div class="daily-strip-header">
                     <div class="daily-strip-title-wrap">
-                        <span class="daily-strip-title-icon"></span>
+                        <span class="daily-strip-title-icon">${icon('spark')}</span>
                         <h2 class="daily-strip-title">${this.escapeHTML(this.title)}</h2>
                         <span class="daily-strip-lang-badge">${this.lang.toUpperCase()}</span>
                         <a href="${COSY_DAILY_BOARD_URL}" class="daily-strip-all-link" title="${this.escapeHTML(t('strip_all_daily_title', 'Open the unified daily board'))}">${this.escapeHTML(t('strip_all_daily', 'All daily'))} <span aria-hidden="true">↗</span></a>
@@ -694,15 +711,11 @@
                             </svg>
                             <span class="daily-strip-progress-text">${doneCount}/${this.tabs.length}</span>
                         </div>
-                        <a href="${challengeUrl}" class="daily-strip-challenge-pill" title="${this.escapeHTML(t('strip_challenge_title', 'COSYpractice Daily Challenge: {topic}').replace('{topic}', this.scheduleLabel(todaySchedule)))}">
-                            <span class="daily-strip-challenge-icon">${todaySchedule.icon}</span>
-                            <span class="daily-strip-challenge-text">${this.escapeHTML(t('strip_today', 'Today:'))} <strong>${this.escapeHTML(this.scheduleLabel(todaySchedule))}</strong></span>
-                        </a>
                         <div class="daily-strip-streak" title="${this.escapeHTML(t('strip_streak_title', 'Your current practice streak across COSYpractice and COSYlanguages'))}">
-                            <span class="daily-strip-streak-count">${currentStreak}</span> ${this.escapeHTML(t('strip_streak_days', 'day streak'))}
+                            ${icon('flame')} <span class="daily-strip-streak-count">${currentStreak}</span> ${this.escapeHTML(t('strip_streak_days', 'day streak'))}
                         </div>
                         <button type="button" class="daily-strip-done-btn ${isDoneToday ? 'completed' : ''}" aria-label="${this.escapeHTML(t('strip_mark_done_aria', 'Mark daily practice done'))}">
-                            ${isDoneToday ? this.escapeHTML(t('strip_done_today', 'Done today')) : this.escapeHTML(t('strip_mark_done', 'Mark done today'))}
+                            ${isDoneToday ? this.escapeHTML(t('strip_done_today', '✓ Done today')) : this.escapeHTML(t('strip_mark_done', 'Mark done today'))}
                         </button>
                     </div>`}
                 </div>
@@ -717,7 +730,7 @@
                                 aria-controls="${this.uniqueId}_panel_${tab.id}"
                                 tabindex="${tab.id === this.activeTab ? '0' : '-1'}"
                                 data-tab="${tab.id}">
-                            <span>${tab.icon}</span> ${this.escapeHTML(this.tabLabel(tab))}
+                            ${icon(tab.icon)} ${this.escapeHTML(this.tabLabel(tab))}
                         </button>
                     `).join('')}
                 </div>
@@ -735,7 +748,7 @@
                         </div>
                     `).join('')}
                 </div>
-                ${this.container.getAttribute('data-directory') === 'true' ? '<div class="daily-strip-directory" data-daily-directory data-compact="true" data-self="languages"></div>' : ''}
+                ${this.container.getAttribute('data-directory') === 'true' ? `<div class="daily-strip-directory" data-daily-directory data-compact="true" data-self="${this.escapeHTML(this.container.getAttribute('data-directory-self') || 'languages')}"${this.container.getAttribute('data-directory-exclude') ? ` data-exclude="${this.escapeHTML(this.container.getAttribute('data-directory-exclude'))}"` : ''}></div>` : ''}
             `;
             this.mountDirectory();
         }
@@ -746,8 +759,9 @@
             const slot = this.container.querySelector && this.container.querySelector('[data-daily-directory]');
             const dir = typeof window !== 'undefined' && window.COSY_DailyDirectory;
             if (slot && dir && typeof dir.renderCompact === 'function') {
-                // The directory's headings follow the interface language, not the
-                // language the prompts are practising, so its slot stays unpinned.
+                // The directory is part of the daily box, so its heading follows the
+                // language being practised, not the interface language.
+                slot.setAttribute('data-lang', this.lang);
                 dir.renderCompact(slot);
             }
         }
@@ -762,37 +776,16 @@
                 if (e.key === 'cosy-streak' || e.key === 'practice_streak' || e.key === 'cosy-last-practice' || e.key === 'dc_last_completed') {
                     this.updateStreakUI();
                 }
-                if (e.key === 'cosy_audience_preference') {
-                    this.audience = resolveAudience(this.container);
-                    this.loadAllCategories().then(() => this.renderContent());
-                }
-            });
-
-            // The site-wide audience engine announces a change. Ignore the event this
-            // component fired itself; its own click handler reloads the prompts.
-            document.addEventListener('cosyAudienceChanged', () => {
-                if (this._settingAudience) return;
-                const next = resolveAudience(this.container);
-                if (next === this.audience) return;
-                this.audience = next;
-                this.loadAllCategories().then(() => this.renderContent());
             });
 
             // The i18n engine announces a switch as cosyLanguageChanged; cosy:langchange is
-            // the older name other pages still fire. Either one relabels the chrome in place.
+            // the older name other pages still fire. A host with its own daily-language
+            // picker pins data-lang and owns the strip; otherwise the strip follows.
             const onLanguageChanged = async (e) => {
                 if (this.container.getAttribute('data-lang')) return;
                 const newLang = (e.detail && e.detail.lang) || localStorage.getItem('cosy.pinnedLang') || 'en';
-                if (newLang === this.lang) {
-                    this.renderShell();
-                    this.bindDomEvents();
-                    this.renderContent();
-                    this.updateStreakUI();
-                    return;
-                }
+                if (newLang === this.lang) return;
                 this.lang = newLang;
-                this.renderShell();
-                this.bindDomEvents();
                 await this.reloadForLang();
                 this.updateStreakUI();
             };
@@ -879,14 +872,10 @@
             this.bandGuide = await fetchBandGuide(this.lang);
         }
 
-        // Tab and schedule labels are resolved at render time, not at module load: the
-        // i18n engine fills the dictionary asynchronously, after this file is parsed.
+        // Tab labels are resolved at render time, not at module load: the i18n engine
+        // fills the dictionary asynchronously, after this file is parsed.
         tabLabel(tab) {
             return tab.labelKey ? t(tab.labelKey, tab.label) : tab.label;
-        }
-
-        scheduleLabel(schedule) {
-            return schedule.labelKey ? t(schedule.labelKey, schedule.label) : schedule.label;
         }
 
         activityLabel(map, prefix, key) {
@@ -902,33 +891,12 @@
             return this.selectedLevel;
         }
 
-        audienceValue() {
-            return audiencePreference(this.audience);
-        }
-
-        // The switcher writes the same key as the site-wide audience engine, so a choice
-        // made here also updates the audience attributes and any other page that reads it.
-        setAudience(value) {
-            const next = ['all', 'children', 'teens', 'adults', 'seniors'].includes(value) ? value : 'all';
-            // The site-wide engine calls the neutral choice "default"; the switcher calls it "all".
-            const stored = next === 'all' ? 'default' : next;
-            this._settingAudience = true;
-            try {
-                const api = typeof window !== 'undefined' && window.COSY && window.COSY.Audience;
-                if (api && typeof api.setAudience === 'function') api.setAudience(stored);
-                else localStorage.setItem('cosy_audience_preference', stored);
-            } catch (e) { /* storage blocked */ }
-            this.audience = next === 'all' ? '' : (AUDIENCE_ALIASES[next] || '');
-            this._settingAudience = false;
-        }
-
         // Panel chrome (Level:, Prep, Speak, words, Follow-up questions, ...) follows the
-        // interface language. The band guide's chrome is written in the language being
-        // practised, so it is only a fallback for hosts that embed the strip with no UI
-        // dictionary of their own.
+        // language being practised. A language without a data/ui dictionary falls back
+        // to its band-guide chrome, then to the English literals.
         chrome() {
             const c = (this.bandGuide && this.bandGuide.chrome) || {};
-            const ui = key => t(key, '');
+            const ui = key => (dailyUi && dailyUi[key]) || '';
             return {
                 level: ui('strip_level') || c.level || 'Level:',
                 speak: ui('strip_speak') || c.speak || 'Speak', words: ui('strip_words') || c.words || 'words',
@@ -947,8 +915,8 @@
                         this.categoryData[config.id] = parseDailyItem(calendarCardToItem(pick, config.calendar));
                         continue;
                     }
-                    if (config.id === 'word') {
-                        // the word tab has no legacy list to fall back on
+                    if (config.id === 'word' || config.id === 'noun' || config.id === 'adjective') {
+                        // these tabs have no legacy list to fall back on
                         this.categoryData[config.id] = parseDailyItem(null);
                         continue;
                     }
@@ -956,9 +924,9 @@
 
                 // Data files first (COSYpractice prompts, hub facts, COSYdata vocabulary), built-in last resort after
                 const isPrompt = config.id === 'speaking' || config.id === 'writing';
-                const levelAware = isPrompt || config.id === 'tongue-twister';
+                const levelAware = isPrompt;
                 const pickFrom = (list) => (levelAware
-                    ? pickItemForLevel(list, this.selectedLevel, dayIdx, this.audience, this.track)
+                    ? pickItemForLevel(list, this.selectedLevel, dayIdx, this.track)
                     : list[dayIdx % list.length]);
                 let rawItem = null;
                 const remoteList = await fetchCategoryData(this.lang, config.id);
@@ -971,27 +939,6 @@
             }
         }
 
-        ownerLink(tab) {
-            const lang = encodeURIComponent(this.lang);
-            if (tab.id === 'speaking' || tab.id === 'writing') {
-                return { url: `${COSY_PRACTICE_BASE}#daily-challenge`, label: t('strip_open_practice', 'Practice in COSYpractice') };
-            }
-            if (tab.id === 'fact') {
-                return { url: 'https://cosylanguages.github.io/COSYlanguages/', label: t('strip_open_languages', 'Explore COSYlanguages') };
-            }
-            if (tab.id === 'tongue-twister') {
-                return { url: 'https://cosylanguages.github.io/COSYplatform/profile.html', label: t('strip_open_platform', 'Open COSYplatform') };
-            }
-            if (tab.id === 'word' || tab.id === 'idiom') {
-                return { url: 'https://cosylanguages.github.io/COSYdata/', label: t('strip_open_data', 'Open COSYdata') };
-            }
-            return {
-                url: `${COSY_TOOLS_DAILY_URL}?lang=${lang}`,
-                label: t(tab.toolsKey || 'strip_open_tools', tab.toolsLabel || 'Drill it in COSYtools'),
-                title: t('strip_tools_title', 'Open today\'s verb in the COSYtools Daily page')
-            };
-        }
-
         renderContent() {
             this.tabs.forEach(tab => {
                 const panel = this.container.querySelector(`#${this.uniqueId}_panel_${tab.id}`);
@@ -999,7 +946,7 @@
 
                 const item = this.categoryData[tab.id] || {
                     text: t('strip_content_unavailable', 'Content unavailable.'),
-                    translation: '', meta: '', raw: null, audience: [], followUps: []
+                    translation: '', meta: '', raw: null, followUps: []
                 };
                 const chrome = this.chrome();
                 const hasTranslation = Boolean(item.translation);
@@ -1008,9 +955,9 @@
                 const levelNote = item.fromCalendar && item.level && !item.review && !levelInBand(item.level, this.selectedLevel)
                     ? t('strip_nearest_level', 'Nearest available level: {level}').replace('{level}', item.level)
                     : '';
-                const meta = [item.raw ? buildMeta(item.raw) : item.meta, levelNote].filter(Boolean).join(' • ');
+                const metaHTML = this.buildMetaHTML(item.raw, levelNote);
 
-                const showLevelBar = (tab.id === 'speaking' || tab.id === 'writing' || tab.id === 'tongue-twister' || item.fromCalendar);
+                const showLevelBar = (tab.id === 'speaking' || tab.id === 'writing' || item.fromCalendar);
                 const allowedLevels = this.allowedLevels();
                 const levelButtons = allowedLevels.map((band) => `
                     <button type="button" class="daily-strip-level-btn ${this.selectedLevel === band ? 'active' : ''}" data-level="${band}">${LEVEL_LABELS[band]}</button>
@@ -1029,44 +976,22 @@
                     </div>
                 ` : '';
 
-                // Only the prompt tabs have age-tagged content. A host that pins data-audience
-                // has already chosen the audience, so the switcher is not shown there.
-                const pinnedAudience = (this.container.getAttribute('data-audience') || '').toLowerCase();
-                const showAudienceBar = (tab.id === 'speaking' || tab.id === 'writing')
-                    && !AUDIENCE_ALIASES[pinnedAudience];
-                const activeAudience = this.audienceValue();
-                const audienceSelectId = `${this.uniqueId}_audience_${tab.id}`;
-                const audienceBarHTML = showAudienceBar ? `
-                    <div class="daily-strip-audience-bar" role="group" aria-label="${this.escapeHTML(t('strip_audience_filter', 'Audience filter'))}">
-                        <label class="daily-strip-audience-label" for="${audienceSelectId}">${this.escapeHTML(t('strip_audience', 'For:'))}</label>
-                        <span class="daily-strip-audience-control">
-                            <select id="${audienceSelectId}" class="daily-strip-audience-select" data-audience-select aria-label="${this.escapeHTML(t('strip_audience_filter', 'Audience filter'))}">
-                                ${AUDIENCE_OPTIONS.map((option) => `
-                                    <option value="${option.value}"${activeAudience === option.value ? ' selected' : ''}>${this.escapeHTML(t(option.labelKey, option.label))}</option>
-                                `).join('')}
-                            </select>
-                        </span>
-                    </div>
-                ` : '';
-
-                // Writing keeps the word target and the time limit; speaking keeps the speaking
-                // timer. The prompt carries the task, so exam, part, task and genre are not chips.
+                // Writing shows only the word target and the time limit; speaking keeps the
+                // speaking timer. The prompt carries the task, so exam, part, task and genre
+                // are not chips.
                 const chips = [];
                 const isSpeaking = tab.id === 'speaking';
                 const isWriting = tab.id === 'writing';
-                // A1 writing drops the time limit and the self-check list.
-                const isBeginnerWriting = isWriting && levelInBand(item.level, 'a1');
                 // General-course cards practise the skill for its own sake: show the activity instead of an exam.
                 if (isSpeaking && !item.exam && item.activity) chips.push(`<span class="daily-strip-chip daily-strip-chip-activity">${this.escapeHTML(this.activityLabel(ACTIVITY_LABELS, 'strip_activity_', item.activity))}</span>`);
-                if (isWriting && !item.exam && item.activity) chips.push(`<span class="daily-strip-chip daily-strip-chip-activity">${this.escapeHTML(this.activityLabel(WRITING_ACTIVITY_LABELS, 'strip_writing_activity_', item.activity))}</span>`);
-                if (isSpeaking && item.speakSeconds) chips.push(`<span class="daily-strip-chip"> ${this.escapeHTML(chrome.speak)} ${this.escapeHTML(formatDuration(item.speakSeconds))}</span>`);
+                if (isSpeaking && item.speakSeconds) chips.push(`<span class="daily-strip-chip">${icon('speak')} ${this.escapeHTML(chrome.speak)} ${this.escapeHTML(formatDuration(item.speakSeconds))}</span>`);
                 if (isWriting && (item.wordMin || item.wordMax)) {
                     const target = item.wordMin && item.wordMax
                         ? `${item.wordMin}-${item.wordMax} ${chrome.words}`
                         : `${item.wordMin || item.wordMax}+ ${chrome.words}`;
-                    chips.push(`<span class="daily-strip-chip">${this.escapeHTML(target)}</span>`);
+                    chips.push(`<span class="daily-strip-chip">${icon('write')} ${this.escapeHTML(target)}</span>`);
                 }
-                if (isWriting && item.writeMinutes && !isBeginnerWriting) chips.push(`<span class="daily-strip-chip">${this.escapeHTML(item.writeMinutes)} min</span>`);
+                if (isWriting && item.writeMinutes) chips.push(`<span class="daily-strip-chip">${icon('clock')} ${this.escapeHTML(item.writeMinutes)} min</span>`);
                 const chipsHTML = chips.length ? `<div class="daily-strip-chips">${chips.join('')}</div>` : '';
 
                 // Both prompt tabs can carry follow-ups: speaking answers them aloud, writing uses them to extend the draft.
@@ -1080,38 +1005,32 @@
                 ` : '';
 
                 const isVocab = Boolean(tab.calendar);
-                const audienceFallback = showAudienceBar && this.audience
-                    && item.audience.length && !item.audience.includes(this.audience)
-                    ? t('strip_audience_fallback', 'No card for this age at this level yet, so this is the closest match.')
-                    : '';
                 const answerId = `${this.uniqueId}_answer_${tab.id}`;
                 const translationButtonHTML = hasTranslation ? `
                     <button type="button" class="daily-strip-toggle-translation-btn" data-target="${this.uniqueId}_trans_${tab.id}">
-                        ${this.escapeHTML(t('strip_show_translation', 'Show Translation'))}
+                        ${icon('globe')} ${this.escapeHTML(t('strip_show_translation', 'Show Translation'))}
                     </button>
                 ` : '';
                 const answerHTML = `
                     ${item.definition ? `<div class="daily-strip-definition">${this.escapeHTML(item.definition)}</div>` : ''}
                     ${hasTranslation ? `<div class="daily-strip-translation" id="${this.uniqueId}_trans_${tab.id}" hidden>${this.escapeHTML(item.translation)}</div>` : ''}
-                    ${meta ? `<div class="daily-strip-meta">${this.escapeHTML(meta)}</div>` : ''}
+                    ${metaHTML}
                     ${isVocab ? translationButtonHTML : ''}
                 `;
                 const answerBlockHTML = isVocab
                     ? `<div class="daily-strip-answer" id="${answerId}"${this.recall ? ' hidden' : ''}>${answerHTML}</div>`
                     : answerHTML;
                 const revealHTML = isVocab
-                    ? `<button type="button" class="daily-strip-reveal-btn" data-target="${answerId}" aria-expanded="${this.recall ? 'false' : 'true'}" aria-label="${this.escapeHTML(this.recall ? t('strip_show_answer', 'Show answer') : t('strip_hide_answer', 'Hide answer'))}" title="${this.escapeHTML(this.recall ? t('strip_show_answer', 'Show answer') : t('strip_hide_answer', 'Hide answer'))}">${this.recall ? ` ${this.escapeHTML(t('strip_show_answer', 'Show answer'))}` : `${this.escapeHTML(t('strip_hide_answer', 'Hide answer'))}`}</button>`
+                    ? `<button type="button" class="daily-strip-reveal-btn" data-target="${answerId}" aria-expanded="${this.recall ? 'false' : 'true'}" aria-label="${this.escapeHTML(this.recall ? t('strip_show_answer', 'Show answer') : t('strip_hide_answer', 'Hide answer'))}" title="${this.escapeHTML(this.recall ? t('strip_show_answer', 'Show answer') : t('strip_hide_answer', 'Hide answer'))}">${this.recall ? `${icon('eye')} ${this.escapeHTML(t('strip_show_answer', 'Show answer'))}` : `${icon('eyeOff')} ${this.escapeHTML(t('strip_hide_answer', 'Hide answer'))}`}</button>`
                     : '';
                 const tabDone = isTabDone(tab.id);
-                const owner = this.ownerLink(tab);
                 const speakText = [item.text, item.definition].filter(Boolean).join('. ').slice(0, 500);
 
                 panel.innerHTML = `
-                    ${audienceBarHTML || levelBarHTML ? `<div class="daily-strip-filters">${audienceBarHTML}${levelBarHTML}</div>` : ''}
+                    ${levelBarHTML ? `<div class="daily-strip-filters">${levelBarHTML}</div>` : ''}
                     ${chipsHTML}
                     <div class="daily-strip-content-main">
-                        <p class="daily-strip-prompt">${item.emoji ? `<span class="daily-strip-emoji" aria-hidden="true">${this.escapeHTML(item.emoji)}</span> ` : ''}${this.escapeHTML(item.text)}</p>
-                        ${audienceFallback ? `<p class="daily-strip-audience-note">${this.escapeHTML(audienceFallback)}</p>` : ''}
+                        <p class="daily-strip-prompt">${this.escapeHTML(item.text)}</p>
                         ${revealHTML}
                         ${answerBlockHTML}
                         ${followUpsHTML}
@@ -1119,17 +1038,9 @@
                     <div class="daily-strip-footer">
                         <div class="daily-strip-actions-left">
                             ${hasTranslation && !isVocab ? translationButtonHTML : ''}
-                            ${speakText ? `<button type="button" class="daily-strip-listen-btn" data-speak="${this.escapeHTML(speakText)}">${this.escapeHTML(t('strip_listen', 'Listen'))}</button>` : ''}
-                            <button type="button" class="daily-strip-card-done ${tabDone ? 'completed' : ''}" data-done-tab="${tab.id}" aria-pressed="${tabDone}">${tabDone ? `${this.escapeHTML(t('strip_card_done', 'Done'))}` : `${this.escapeHTML(t('strip_card_mark_done', 'Mark done'))}`}</button>
-                            <button type="button" class="daily-strip-next-btn" data-next-tab>${this.escapeHTML(t('strip_next', 'Next'))} →</button>
+                            ${speakText ? `<button type="button" class="daily-strip-listen-btn" data-speak="${this.escapeHTML(speakText)}">${icon('listen')} ${this.escapeHTML(t('strip_listen', 'Listen'))}</button>` : ''}
+                            <button type="button" class="daily-strip-card-done ${tabDone ? 'completed' : ''}" data-done-tab="${tab.id}" aria-pressed="${tabDone}">${tabDone ? `✓ ${this.escapeHTML(t('strip_card_done', 'Done'))}` : `○ ${this.escapeHTML(t('strip_card_mark_done', 'Mark done'))}`}</button>
                         </div>
-                        ${owner ? `
-                        <div class="daily-strip-actions-right">
-                            <a href="${owner.url}" class="daily-strip-practice-link" title="${this.escapeHTML(owner.title || owner.label)}">
-                                ${this.escapeHTML(owner.label)} <span class="daily-strip-ext-icon">↗</span>
-                            </a>
-                        </div>
-                        ` : ''}
                     </div>
                 `;
 
@@ -1151,21 +1062,6 @@
                     });
                 }
 
-                // Bind the audience select: the same key as the site-wide audience engine, so the
-                // choice follows the visitor to the rest of the site.
-                if (showAudienceBar) {
-                    const audienceSelect = panel.querySelector('.daily-strip-audience-select');
-                    if (audienceSelect) {
-                        audienceSelect.addEventListener('change', async (e) => {
-                            const newAudience = e.target.value;
-                            if (!newAudience || newAudience === this.audienceValue()) return;
-                            this.setAudience(newAudience);
-                            await this.loadAllCategories();
-                            this.renderContent();
-                        });
-                    }
-                }
-
                 // Bind translation toggle button
                 const transBtn = panel.querySelector('.daily-strip-toggle-translation-btn');
                 if (transBtn) {
@@ -1175,10 +1071,10 @@
                             const isHidden = transDiv.hasAttribute('hidden');
                             if (isHidden) {
                                 transDiv.removeAttribute('hidden');
-                                transBtn.textContent = `${t('strip_hide_translation', 'Hide Translation')}`;
+                                transBtn.innerHTML = `${icon('globe')} ${this.escapeHTML(t('strip_hide_translation', 'Hide Translation'))}`;
                             } else {
                                 transDiv.setAttribute('hidden', '');
-                                transBtn.textContent = `${t('strip_show_translation', 'Show Translation')}`;
+                                transBtn.innerHTML = `${icon('globe')} ${this.escapeHTML(t('strip_show_translation', 'Show Translation'))}`;
                             }
                         }
                     });
@@ -1193,13 +1089,13 @@
                         const hidden = answer.hasAttribute('hidden');
                         if (hidden) {
                             answer.removeAttribute('hidden');
-                            revealBtn.textContent = `${t('strip_hide_answer', 'Hide answer')}`;
+                            revealBtn.innerHTML = `${icon('eyeOff')} ${this.escapeHTML(t('strip_hide_answer', 'Hide answer'))}`;
                             revealBtn.setAttribute('aria-expanded', 'true');
                             revealBtn.setAttribute('aria-label', t('strip_hide_answer', 'Hide answer'));
                             revealBtn.setAttribute('title', t('strip_hide_answer', 'Hide answer'));
                         } else {
                             answer.setAttribute('hidden', '');
-                            revealBtn.textContent = ` ${t('strip_show_answer', 'Show answer')}`;
+                            revealBtn.innerHTML = `${icon('eye')} ${this.escapeHTML(t('strip_show_answer', 'Show answer'))}`;
                             revealBtn.setAttribute('aria-expanded', 'false');
                             revealBtn.setAttribute('aria-label', t('strip_show_answer', 'Show answer'));
                             revealBtn.setAttribute('title', t('strip_show_answer', 'Show answer'));
@@ -1216,7 +1112,7 @@
                         cardDoneBtn.classList.toggle('completed', next);
                         cardDoneBtn.setAttribute('aria-pressed', String(next));
                         cardDoneBtn.textContent = next
-                            ? `${t('strip_card_done', 'Done')}`
+                            ? `✓ ${t('strip_card_done', 'Done')}`
                             : `○ ${t('strip_card_mark_done', 'Mark done')}`;
                         this.updateProgressUI();
                         if (this.tabs.every(itemTab => isTabDone(itemTab.id))) this.handleMarkDone();
@@ -1236,18 +1132,38 @@
                         window.speechSynthesis.speak(utterance);
                     });
                 }
-
-                const nextBtn = panel.querySelector('.daily-strip-next-btn');
-                if (nextBtn) {
-                    nextBtn.addEventListener('click', () => {
-                        const index = this.tabs.findIndex(itemTab => itemTab.id === tab.id);
-                        const next = this.tabs[(index + 1) % this.tabs.length];
-                        this.switchTab(next.id);
-                        const nextTabBtn = this.container.querySelector(`#${this.uniqueId}_tab_${next.id}`);
-                        if (nextTabBtn) nextTabBtn.focus();
-                    });
-                }
             });
+        }
+
+        buildMetaHTML(rawItem, levelNote) {
+            const parts = rawItem ? buildMetaParts(rawItem) : { facts: [], details: [], example: '' };
+            const factsHTML = parts.facts.length
+                ? `<div class="daily-strip-meta-facts">${parts.facts.map(fact => {
+                    const kind = fact.kind ? ` daily-strip-fact-${fact.kind}` : '';
+                    const label = fact.label
+                        ? `<span class="daily-strip-fact-label">${this.escapeHTML(fact.label)}</span>`
+                        : '';
+                    return `<span class="daily-strip-fact${kind}">${label}<span class="daily-strip-fact-value">${this.escapeHTML(fact.value)}</span></span>`;
+                }).join('')}</div>`
+                : '';
+            const detailsHTML = parts.details.length
+                ? `<div class="daily-strip-meta-details">${parts.details.map(detail => `
+                    <div class="daily-strip-meta-row">
+                        <span class="daily-strip-meta-label">${this.escapeHTML(detail.label)}</span>
+                        <span class="daily-strip-meta-value">${this.escapeHTML(detail.value)}</span>
+                    </div>`).join('')}</div>`
+                : '';
+            const exampleHTML = parts.example
+                ? `<div class="daily-strip-example">
+                        <span class="daily-strip-example-label">${this.escapeHTML(t('strip_example', 'Example'))}</span>
+                        <span class="daily-strip-example-text">“${this.escapeHTML(parts.example)}”</span>
+                    </div>`
+                : '';
+            const noteHTML = levelNote
+                ? `<div class="daily-strip-meta-note">${this.escapeHTML(levelNote)}</div>`
+                : '';
+            if (!factsHTML && !detailsHTML && !exampleHTML && !noteHTML) return '';
+            return `<div class="daily-strip-meta">${factsHTML}${detailsHTML}${exampleHTML}${noteHTML}</div>`;
         }
 
         handleMarkDone() {
@@ -1301,24 +1217,10 @@
             if (doneBtn) {
                 if (isDoneToday) {
                     doneBtn.classList.add('completed');
-                    doneBtn.textContent = t('strip_done_today', 'Done today');
+                    doneBtn.textContent = t('strip_done_today', '✓ Done today');
                 } else {
                     doneBtn.classList.remove('completed');
                     doneBtn.textContent = t('strip_mark_done', 'Mark done today');
-                }
-            }
-
-            const challengePill = this.container.querySelector('.daily-strip-challenge-pill');
-            if (challengePill) {
-                const todaySchedule = getTodaySchedule();
-                const dcLast = localStorage.getItem('dc_last_completed');
-                const todayStr = getTodayKey();
-                if (dcLast === todayStr) {
-                    challengePill.classList.add('completed');
-                    challengePill.innerHTML = `
-                        <span class="daily-strip-challenge-icon">Done</span>
-                        <span class="daily-strip-challenge-text">${this.escapeHTML(t('strip_today', 'Today:'))} <strong>${this.escapeHTML(this.scheduleLabel(todaySchedule))}</strong> ${this.escapeHTML(t('strip_completed', 'completed'))}</span>
-                    `;
                 }
             }
         }
@@ -1328,6 +1230,7 @@
             if (!code || code === this.lang) return Promise.resolve();
             this.lang = code;
             this.container.setAttribute('data-lang', code);
+            dailyUi = null;
             return this.reloadForLang();
         }
 
@@ -1335,12 +1238,15 @@
             const stored = localStorage.getItem(`cosy.dailyLevel.${this.lang}`);
             if (stored) this.selectedLevel = stored;
             this.clampLevelToLanguage();
-            const langBadge = this.container.querySelector('.daily-strip-lang-badge');
-            if (langBadge) langBadge.textContent = this.lang.toUpperCase();
-            this.mountDirectory();
+            if (!await this.loadDailyUi() || this.destroyed) return;
+            this.renderShell();
+            this.bindDomEvents();
             await this.loadBandGuide();
+            if (this.destroyed) return;
             await this.loadAllCategories();
+            if (this.destroyed) return;
             this.renderContent();
+            this.updateStreakUI();
         }
 
         escapeHTML(str) {
@@ -1381,6 +1287,7 @@
         pickCalendarCard,
         fetchCategoryData,
         fetchBandGuide,
+        fetchUiDictionary,
         getDoneTabs,
         isTabDone,
         markTabDone,
@@ -1388,14 +1295,11 @@
         fetchCalendarDay,
         calendarCardToItem,
         parseDailyItem,
+        buildMetaParts,
         pickItemForLevel,
         getLocalFallback,
         formatDuration,
         DAILY_SCHEDULE,
-        AUDIENCE_OPTIONS,
-        AUDIENCE_ALIASES,
-        audiencePreference,
-        resolveAudience,
         BAND_ORDER,
         LEVEL_LABELS,
         LEVELS_BY_LANG,

@@ -102,10 +102,7 @@ SCAFFOLD = {
         upcoming='La lezione successiva tratta {next}.',
         diff_individual='Una scheda: cinque frasi sul tema della lezione.',
         diff_group='Un compito in coppia o in piccolo gruppo con la struttura.',
-        diff_children='Una frase da completare, poi letta ad alta voce.',
-        diff_teens='Un breve dibattito sul tema della lezione.',
         diff_adults='Cinque frasi trasposte in un contesto professionale.',
-        diff_seniors='Una scheda di riuso costruita sugli esempi del manuale.',
     ),
     'el': dict(
         recycled_default='{previous}.',
@@ -165,10 +162,7 @@ SCAFFOLD = {
         upcoming='Το επόμενο μάθημα ασχολείται με {next}.',
         diff_individual='Ένα φύλλο: πέντε φράσεις στο θέμα του μαθήματος.',
         diff_group='Μια εργασία σε ζευγάρι ή μικρή ομάδα με τη δομή.',
-        diff_children='Μια φράση για συμπλήρωση, μετά διαβασμένη δυνατά.',
-        diff_teens='Μια σύντομη συζήτηση στο θέμα του μαθήματος.',
         diff_adults='Πέντε φράσεις μεταφερμένες σε επαγγελματικό πλαίσιο.',
-        diff_seniors='Ένα φύλλο επανάχρησης χτισμένο στα παραδείγματα του εγχειριδίου.',
     ),
     'ru': dict(
         recycled_default='{previous}.',
@@ -228,10 +222,7 @@ SCAFFOLD = {
         upcoming='Следующий урок посвящён теме {next}.',
         diff_individual='Карточка: пять фраз по теме урока.',
         diff_group='Задание в парах или малой группе с этой конструкцией.',
-        diff_children='Одна фраза, которую нужно закончить, а потом прочитать вслух.',
-        diff_teens='Короткое обсуждение по теме урока.',
         diff_adults='Пять фраз, перенесённых в рабочую ситуацию.',
-        diff_seniors='Карточка повторения по примерам руководства.',
     ),
 }
 
@@ -453,10 +444,7 @@ def build_deck(lang, level, t, lesson, unit, next_title, code):
         'differentiation': {
             'individual': t['diff_individual'],
             'group': t['diff_group'],
-            'children': t['diff_children'],
-            'teens': t['diff_teens'],
             'adults': t['diff_adults'],
-            'seniors': t['diff_seniors'],
         },
         'links': {
             'vocabulary': vocab,
