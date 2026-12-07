@@ -13,9 +13,9 @@ Part of the COSY Languages ecosystem: https://cosylanguages.github.io/COSYlangua
 
 ## Community and safeguarding
 
-COSY is for adults and teenagers. Teen accounts, speaking clubs and magazine contributions follow
-`docs/SAFEGUARDING.md` and the learner-facing `docs/COMMUNITY_GUIDELINES.md`. Teen community access is
-not opened until guardian consent, blocking, reporting and two-adult club rooms exist.
+COSY is for adults. There are no accounts for anyone under 18, and no age data is collected
+(`docs/AGE_POLICY.md`). Speaking clubs, magazine contributions and moderation follow
+`docs/SAFEGUARDING.md` and the learner-facing `docs/COMMUNITY_GUIDELINES.md`.
 
 ## Content source files
 

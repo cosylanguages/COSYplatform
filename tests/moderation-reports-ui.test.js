@@ -15,7 +15,7 @@ test('student can open a report form from the assigned teacher card', () => {
   assert.match(student, /id="report-teacher-category"/);
   assert.match(student, /function submitTeacherReport/);
   assert.match(student, /\.from\('moderation_reports'\)/);
-  assert.match(student, /adult_teen_contact/);
+  assert.match(student, /boundary_violation/);
   assert.match(student, /target_user_id: teacherId/);
 });
 

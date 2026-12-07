@@ -143,8 +143,7 @@ not with this note.
 
 ## 7. Safety and privacy
 
-- No recording by default. Recording, transcript and captions need explicit consent and a separate
-  policy for teen accounts.
+- No recording by default. Recording, transcript and captions need explicit consent.
 - The media check preview is local and is not uploaded.
 - The teacher can mute all, but cannot unmute a student's microphone without the student's action.
 - A founder observer is read-only and announced according to the safeguarding policy.

@@ -298,10 +298,7 @@ function enrichLesson(lesson, unit, course, level, code, canDo, grammar, vocabul
 
   if (course === 'general' && lesson.type !== 'spoken') {
     lesson.ageAdaptation = {
-      children: `Use pictures, songs and a short game to practise ${quoted} in a supportive group.`,
-      teens: `Use a quick pair challenge and a short digital quiz to practise ${quoted}.`,
-      adults: `Use a real-life role-play and a short discussion to practise ${quoted}.`,
-      seniors: `Use large-print prompts, a slower pace and repetition to practise ${quoted}.`
+      adults: `Use a real-life role-play and a short discussion to practise ${quoted}.`
     };
     lesson.growingTask = {
       selfPortrait: `My one-minute talk: ${lesson.title}. I can use three new words from this lesson.`,
