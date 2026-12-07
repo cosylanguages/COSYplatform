@@ -1407,7 +1407,7 @@
   <script src="shared/js/mode-switcher.js"></script>
   <script src="shared/js/authoring.js"></script>
   <link rel="stylesheet" href="https://cosylanguages.github.io/COSYlanguages/css/ecosystem-strip.css?v=20261202-3">
-  <link rel="stylesheet" href="shared/css/editorial.css?v=20261206-5">
+  <link rel="stylesheet" href="shared/css/editorial.css?v=20261206-6">
   <link rel="stylesheet" href="shared/css/teacher-homework.css?v=20261202-1">
 </head>
 <body>
@@ -1424,7 +1424,7 @@
       </div>
       <div style="display: flex; align-items: center; gap: 12px;">
         <div id="founder-mode-switcher"></div>
-        <a href="homework.html" class="btn" style="background: #ecfdf5; color: #047857; padding: 4px 12px; text-decoration: none; font-size: 0.8rem; border-radius: 6px; font-weight: 700; white-space: nowrap;">📚 <span data-i18n="homework.nav">Homework</span></a>
+        <a href="homework.html" class="btn" style="background: #ecfdf5; color: #047857; padding: 4px 12px; text-decoration: none; font-size: 0.8rem; border-radius: 6px; font-weight: 700; white-space: nowrap;"><span data-i18n="homework.nav">Homework</span></a>
         <div id="user-info" style="font-size: 0.85rem; color: var(--cosy-color-ink-muted, #64748b); white-space: nowrap;"></div>
         <button onclick="window.CosyAuth.logout()" class="btn-logout" style="white-space: nowrap;">Log Out</button>
       </div>
@@ -1439,9 +1439,9 @@
     Part of the COSY ecosystem •
     <a href="https://cosylanguages.github.io/COSYlanguages/" target="_blank" rel="noopener">COSYlanguages</a> •
     <a href="https://cosylanguages.github.io/COSYdata/" target="_blank" rel="noopener">COSYdata</a> •
-    <a href="https://cosylanguages.github.io/COSYtools/" target="_blank" rel="noopener">COSYtools 🔎</a> •
-    <a href="https://cosylanguages.github.io/COSYgames/" target="_blank" rel="noopener">COSYgames 🎮</a> •
-    <a href="https://cosylanguages.github.io/COSYevents/" target="_blank" rel="noopener">COSYevents 🎉</a>
+    <a href="https://cosylanguages.github.io/COSYtools/" target="_blank" rel="noopener">COSYtools </a> •
+    <a href="https://cosylanguages.github.io/COSYgames/" target="_blank" rel="noopener">COSYgames </a> •
+    <a href="https://cosylanguages.github.io/COSYevents/" target="_blank" rel="noopener">COSYevents </a>
   </footer>
 
   <script>
@@ -1522,7 +1522,7 @@
       if (isAuthor && authData.profile && authData.profile.role !== 'founder') {
         const badgeText = (window.CosyI18n && window.CosyI18n.t)
           ? window.CosyI18n.t('teacher.mainTeacherBadge')
-          : 'Main Teacher 🌟';
+          : 'Main Teacher ';
         userInfoText += ` <span style="background: #dbeafe; color: #1e40af; font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 9999px; border: 1px solid #bfdbfe; margin-left: 6px;" data-i18n="teacher.mainTeacherBadge">${badgeText}</span>`;
       }
       document.getElementById('user-info').innerHTML = userInfoText;
@@ -1551,7 +1551,7 @@
     function renderAccessDenied(title, message) {
       document.getElementById('app-root').innerHTML = `
         <div class="access-denied">
-          <h2>🔒 ${title}</h2>
+          <h2>${title}</h2>
           <p>${message}</p>
         </div>
       `;
@@ -1560,14 +1560,14 @@
     function getLangFlag(code) {
       if (!code) return '';
       const flags = {
-        en: '🇬🇧',
-        fr: '🇫🇷',
-        ru: '🇷🇺',
-        es: '🇪🇸',
-        de: '🇩🇪',
-        it: '🇮🇹',
-        pt: '🇵🇹',
-        el: '🇬🇷'
+        en: '',
+        fr: '',
+        ru: '',
+        es: '',
+        de: '',
+        it: '',
+        pt: '',
+        el: ''
       };
       return flags[code.toLowerCase()] || '';
     }
@@ -1885,20 +1885,20 @@
             <span><strong>${escapeHtml(teacherName)}</strong><small>${escapeHtml(roleLabel)}</small></span>
           </div>
           <nav class="teacher-sidebar__nav" aria-label="Teacher sections">
-            <a href="teacher.html?view=dashboard" class="${dashboardActive ? 'is-active' : ''}">🏠 <span>Dashboard</span></a>
-            <a href="teacher.html" class="${catalogActive ? 'is-active' : ''}">📚 <span>Lesson catalog</span></a>
-            <a href="${dashboardViewPrefix}#my-students-section" data-teacher-nav>👥 <span>My students</span></a>
-            <a href="${dashboardViewPrefix}#daily-practice-section" data-teacher-nav>🎯 <span>Daily practice</span></a>
-            <a href="${dashboardViewPrefix}#student-roster-section" data-teacher-nav>📝 <span>Assignments</span><span class="teacher-nav-badge" id="sidebar-review-count" hidden>0</span></a>
-            <a href="${dashboardViewPrefix}#my-notes-section" data-teacher-nav>🗒️ <span>Class notes</span></a>
+            <a href="teacher.html?view=dashboard" class="${dashboardActive ? 'is-active' : ''}"><span>Dashboard</span></a>
+            <a href="teacher.html" class="${catalogActive ? 'is-active' : ''}"><span>Lesson catalog</span></a>
+            <a href="${dashboardViewPrefix}#my-students-section" data-teacher-nav><span>My students</span></a>
+            <a href="${dashboardViewPrefix}#daily-practice-section" data-teacher-nav><span>Daily practice</span></a>
+            <a href="${dashboardViewPrefix}#student-roster-section" data-teacher-nav><span>Assignments</span><span class="teacher-nav-badge" id="sidebar-review-count" hidden>0</span></a>
+            <a href="${dashboardViewPrefix}#my-notes-section" data-teacher-nav> <span>Class notes</span></a>
             <a href="lesson-studio.html">✨ <span>Lesson Studio</span></a>
-            <a href="classroom.html">🎥 <span>Live Classroom</span></a>
+            <a href="classroom.html"><span>Live Classroom</span></a>
           </nav>
           <div class="teacher-sidebar__label">Account</div>
           <nav class="teacher-sidebar__nav teacher-sidebar__nav--secondary" aria-label="Account and help">
-            <a href="profile.html?mode=teacher">👤 <span>My profile</span></a>
-            ${isFounder ? '<a href="founder.html">👑 <span>Founder portal</span></a>' : ''}
-            <a href="https://cosylanguages.github.io/COSYmanuals/" target="_blank" rel="noopener">📖 <span>Help center</span></a>
+            <a href="profile.html?mode=teacher"><span>My profile</span></a>
+            ${isFounder ? '<a href="founder.html"><span>Founder portal</span></a>' : ''}
+            <a href="https://cosylanguages.github.io/COSYmanuals/" target="_blank" rel="noopener"><span>Help center</span></a>
           </nav>
           <div class="teacher-sidebar__foot"><span class="teacher-sidebar__dot"></span><span>Private teacher workspace</span></div>
         </aside>
@@ -1984,7 +1984,7 @@
                   <p>Choose a course, open the roadmap and prepare your next class.</p>
                 </div>
                 <label class="teacher-catalog-language">
-                  <span class="teacher-catalog-language__globe" aria-hidden="true">🌐</span>
+                  <span class="teacher-catalog-language__globe" aria-hidden="true"></span>
                   <select id="teacher-catalog-language" onchange="changeTeacherCatalogLanguage(this.value)" aria-label="Catalog language">${languageOptions}</select>
                   <span class="teacher-catalog-language__chevron" aria-hidden="true">▾</span>
                 </label>
@@ -1997,7 +1997,7 @@
               <div class="teacher-catalog-toolbar">
                 <button type="button" class="teacher-catalog-hide" id="teacher-catalog-toggle" onclick="toggleTeacherCatalogVisibility()" aria-expanded="true">× Hide catalog</button>
                 <label class="teacher-catalog-search">
-                  <span aria-hidden="true">🔍</span>
+                  <span aria-hidden="true"></span>
                   <input id="teacher-catalog-search" type="search" placeholder="Search material" autocomplete="off" oninput="filterTeacherCatalog(this.value)">
                 </label>
               </div>
@@ -2131,9 +2131,9 @@
                 <p class="teacher-subtitle">Your lessons, students and review queue in one place.</p>
               </div>
               <div class="teacher-topbar__actions">
-                <a class="teacher-chip teacher-chip--green" href="classroom.html">🎥 Open classroom</a>
-                <a class="teacher-chip" href="#student-roster-section" data-teacher-nav>🕘 Review queue <span id="topbar-review-count" hidden>0</span></a>
-                <a class="teacher-chip teacher-chip--ghost" href="profile.html?mode=teacher">👤 My profile</a>
+                <a class="teacher-chip teacher-chip--green" href="classroom.html">Open classroom</a>
+                <a class="teacher-chip" href="#student-roster-section" data-teacher-nav>Review queue <span id="topbar-review-count" hidden>0</span></a>
+                <a class="teacher-chip teacher-chip--ghost" href="profile.html?mode=teacher">My profile</a>
               </div>
             </div>
 
@@ -2147,7 +2147,7 @@
                   <div class="teacher-card__head">
                     <div>
                       <p class="teacher-card__eyebrow">This week</p>
-                      <h2>🗓️ Schedule</h2>
+                      <h2> Schedule</h2>
                       <p class="teacher-card__hint">Your local time · 50 minute lessons</p>
                     </div>
                     <div class="teacher-schedule-controls">
@@ -2173,14 +2173,14 @@
                     <strong>${courseList.length}</strong>
                     <small>Across your assigned languages</small>
                   </div>
-                  <p class="teacher-appreciation__note">🌟 Thank you for showing up for your students. Small moments make a big difference.</p>
+                  <p class="teacher-appreciation__note">Thank you for showing up for your students. Small moments make a big difference.</p>
                 </section>
 
                 <section class="teacher-card" id="teacher-catalog-section">
                   <div class="teacher-card__head">
                     <div>
                       <p class="teacher-card__eyebrow">Curriculum</p>
-                      <h2>📚 ${escapeHtml(catalogHeading)}</h2>
+                      <h2>${escapeHtml(catalogHeading)}</h2>
                       <p class="teacher-card__hint">Open a roadmap, review lesson scripts and prepare your next class.</p>
                     </div>
                     <div class="teacher-card__actions">
@@ -2235,7 +2235,7 @@
                       <span class="course-item-title">${c.title}</span>
                     </div>
                   </div>
-                  <a href="teacher.html?course=${c.id}&level=${c.level.toLowerCase()}" class="btn" style="background:var(--teacher-primary);padding:6px 12px;font-size:0.8rem;white-space:nowrap;">Roadmap 📚</a>
+                  <a href="teacher.html?course=${c.id}&level=${c.level.toLowerCase()}" class="btn" style="background:var(--teacher-primary);padding:6px 12px;font-size:0.8rem;white-space:nowrap;">Roadmap </a>
                 </div>
               `;
             } else {
@@ -2271,22 +2271,22 @@
                   </div>
                   <div class="teacher-kpi-grid">
                     <div class="teacher-kpi">
-                      <span class="teacher-kpi__icon">👥</span>
+                      <span class="teacher-kpi__icon"></span>
                       <strong id="kpi-students">—</strong>
                       <small>Students with progress</small>
                     </div>
                     <div class="teacher-kpi">
-                      <span class="teacher-kpi__icon">📝</span>
+                      <span class="teacher-kpi__icon"></span>
                       <strong id="kpi-reviews">—</strong>
                       <small>Awaiting review</small>
                     </div>
                     <div class="teacher-kpi">
-                      <span class="teacher-kpi__icon">🎥</span>
+                      <span class="teacher-kpi__icon"></span>
                       <strong id="kpi-sessions">—</strong>
                       <small>Sessions this week</small>
                     </div>
                     <div class="teacher-kpi">
-                      <span class="teacher-kpi__icon">📚</span>
+                      <span class="teacher-kpi__icon"></span>
                       <strong id="kpi-courses">${courseList.length}</strong>
                       <small>Courses available</small>
                     </div>
@@ -2318,10 +2318,10 @@
                 <section class="teacher-card teacher-quick-card">
                   <div class="teacher-card__head"><div><p class="teacher-card__eyebrow">Shortcuts</p><h2>Quick actions</h2></div></div>
                   <div class="teacher-quick-links">
-                    <a href="classroom.html"><span>🎥</span><strong>Open classroom</strong><small>Join a live session</small></a>
+                    <a href="classroom.html"><span></span><strong>Open classroom</strong><small>Join a live session</small></a>
                     <a href="lesson-studio.html"><span>✨</span><strong>Lesson Studio</strong><small>Build or edit a lesson</small></a>
-                    <a href="#my-students-section" data-teacher-nav><span>👥</span><strong>My students</strong><small>Progress and next steps</small></a>
-                    <a href="https://cosylanguages.github.io/COSYmanuals/" target="_blank" rel="noopener"><span>📖</span><strong>Teacher manuals</strong><small>Guides and scripts</small></a>
+                    <a href="#my-students-section" data-teacher-nav><span></span><strong>My students</strong><small>Progress and next steps</small></a>
+                    <a href="https://cosylanguages.github.io/COSYmanuals/" target="_blank" rel="noopener"><span></span><strong>Teacher manuals</strong><small>Guides and scripts</small></a>
                   </div>
                 </section>
               </aside>
@@ -2331,10 +2331,10 @@
               <div class="teacher-card__head">
                 <div>
                   <p class="teacher-card__eyebrow">Progress</p>
-                  <h2>👥 My students</h2>
+                  <h2>My students</h2>
                   <p class="teacher-card__hint">Recent practice, accuracy and next sessions.</p>
                 </div>
-                <button onclick="loadMyStudentsProgress()" class="teacher-chip">Refresh 🔄</button>
+                <button onclick="loadMyStudentsProgress()" class="teacher-chip">Refresh </button>
               </div>
               <div id="my-students-table-container">
                 <p class="teacher-empty">Loading student progress…</p>
@@ -2376,10 +2376,10 @@
               <div class="teacher-card__head">
                 <div>
                   <p class="teacher-card__eyebrow">Daily practice</p>
-                  <h2>🎯 Daily challenges</h2>
+                  <h2>Daily challenges</h2>
                   <p class="teacher-card__hint">Who completed today’s challenges, their seven-day activity and current streak.</p>
                 </div>
-                <button onclick="loadMyStudentsProgress()" class="teacher-chip">Refresh 🔄</button>
+                <button onclick="loadMyStudentsProgress()" class="teacher-chip">Refresh </button>
               </div>
               <div id="teacher-daily-table-container">
                 <p class="teacher-empty">Loading daily practice…</p>
@@ -2391,12 +2391,12 @@
                 <div class="teacher-card__head">
                   <div>
                     <p class="teacher-card__eyebrow">Review queue</p>
-                    <h2>📝 Assignments to check</h2>
+                    <h2>Assignments to check</h2>
                     <p class="teacher-card__hint">Student submissions waiting for your feedback.</p>
                   </div>
                   <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
                     <span id="unreviewed-count-badge" style="background:#ef4444;color:#fff;font-size:0.7rem;font-weight:800;padding:3px 8px;border-radius:999px;display:none;"></span>
-                    <button onclick="loadTeacherSubmissions()" class="teacher-chip">Refresh 🔄</button>
+                    <button onclick="loadTeacherSubmissions()" class="teacher-chip">Refresh </button>
                   </div>
                 </div>
                 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
@@ -2418,10 +2418,10 @@
                 <div class="teacher-card__head">
                   <div>
                     <p class="teacher-card__eyebrow">Private</p>
-                    <h2>🗒️ Class notes</h2>
+                    <h2> Class notes</h2>
                     <p class="teacher-card__hint">Only you can see these notes.</p>
                   </div>
-                  <button onclick="loadUserNotes('teacher')" class="teacher-chip">Refresh 🔄</button>
+                  <button onclick="loadUserNotes('teacher')" class="teacher-chip">Refresh </button>
                 </div>
                 <div id="user-notes-container">
                   <p class="teacher-empty">Loading your notes…</p>
@@ -2647,7 +2647,7 @@
       modal.innerHTML = `
         <div role="dialog" aria-modal="true" aria-label="Scheduled lesson" data-teaching-session-id="${escapeHtml(sessionId || '')}" style="background: var(--card-bg, white); border-radius: 14px; width: 100%; max-width: 480px; padding: 24px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3); border: 1px solid #cbd5e1;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 2px solid #f1f5f9; padding-bottom: 10px;">
-            <h3 style="margin: 0; font-size: 1.2rem; color: var(--cosy-color-ink, #0f172a);">📅 Scheduled Lesson</h3>
+            <h3 style="margin: 0; font-size: 1.2rem; color: var(--cosy-color-ink, #0f172a);">Scheduled Lesson</h3>
             <button onclick="closeTeacherEventModal()" style="border: none; background: var(--subtle-surface, #f1f5f9); border-radius: 8px; width: 32px; height: 32px; font-size: 1.1rem; cursor: pointer;">✖</button>
           </div>
 
@@ -2879,7 +2879,7 @@
         const cards = stat.cards.length
           ? stat.cards.map((card) => `${String(card.language || '').toUpperCase()} ${card.title || card.card_id}`.trim()).join(' · ')
           : 'No challenges completed today';
-        const streak = stat.streak ? `🔥 ${stat.streak} day${stat.streak === 1 ? '' : 's'}` : '—';
+        const streak = stat.streak ? `${stat.streak} day${stat.streak === 1 ? '' : 's'}` : '—';
         return `
           <tr>
             <td style="font-weight:600;color:var(--accent-ink,#0369a1);">${escapeHtml(label)}</td>
@@ -3404,19 +3404,19 @@
       const levelRaw = parts[0] ? parts[0].toUpperCase().replace('_', '-') : 'A1';
       const theme = parts[1] ? parts[1].replace('.json', '') : '';
 
-      let emoji = '📖';
-      if (theme.includes('animal')) emoji = '🐱';
-      else if (theme.includes('food') || theme.includes('drink')) emoji = '🍔';
-      else if (theme.includes('job') || theme.includes('work')) emoji = '💼';
-      else if (theme.includes('health') || theme.includes('body')) emoji = '🏥';
-      else if (theme.includes('living') || theme.includes('house')) emoji = '🏠';
-      else if (theme.includes('school') || theme.includes('education')) emoji = '📚';
-      else if (theme.includes('nature') || theme.includes('geography') || theme.includes('environment')) emoji = '🌿';
-      else if (theme.includes('travel') || theme.includes('place') || theme.includes('transport')) emoji = '✈️';
+      let emoji = '';
+      if (theme.includes('animal')) emoji = '';
+      else if (theme.includes('food') || theme.includes('drink')) emoji = '';
+      else if (theme.includes('job') || theme.includes('work')) emoji = '';
+      else if (theme.includes('health') || theme.includes('body')) emoji = '';
+      else if (theme.includes('living') || theme.includes('house')) emoji = '';
+      else if (theme.includes('school') || theme.includes('education')) emoji = '';
+      else if (theme.includes('nature') || theme.includes('geography') || theme.includes('environment')) emoji = '';
+      else if (theme.includes('travel') || theme.includes('place') || theme.includes('transport')) emoji = '✈';
       else if (theme.includes('sport') || theme.includes('hobby')) emoji = '⚽';
-      else if (theme.includes('feeling') || theme.includes('emotion')) emoji = '😊';
+      else if (theme.includes('feeling') || theme.includes('emotion')) emoji = '';
       else if (theme.includes('time')) emoji = '⏰';
-      else if (theme.includes('cloth') || theme.includes('appearance')) emoji = '👗';
+      else if (theme.includes('cloth') || theme.includes('appearance')) emoji = '';
 
       const word = item.word;
       const pos = item.pos || 'noun';
@@ -3525,7 +3525,7 @@
               <div style="display: flex; align-items: center; gap: 6px;">
                 <span style="font-size: 0.7rem; background: #f3e8ff; color: var(--teacher-primary, #6d28d9); padding: 2px 6px; border-radius: 4px; font-weight: 700;">${meta.level}</span>
                 <span style="font-size: 0.7rem; background: var(--subtle-surface, #f1f5f9); color: var(--cosy-color-ink-muted, #475569); padding: 2px 6px; border-radius: 4px; font-weight: 600;">${m.pos}</span>
-                <button onclick="event.stopPropagation(); speakText('${m.word.replace(/'/g, "\\'")}', 'en-US')" style="background: var(--teacher-primary, #6d28d9); color: white; border: none; border-radius: 6px; padding: 3px 8px; font-size: 0.75rem; cursor: pointer;">🔊</button>
+                <button onclick="event.stopPropagation(); speakText('${m.word.replace(/'/g, "\\'")}', 'en-US')" style="background: var(--teacher-primary, #6d28d9); color: white; border: none; border-radius: 6px; padding: 3px 8px; font-size: 0.75rem; cursor: pointer;">▸</button>
               </div>
             </div>
 
@@ -3630,7 +3630,7 @@
         } else {
           clearInterval(window.timerInterval);
           window.timerInterval = null;
-          if (window.CosyUI) window.CosyUI.toast('⏱️ Time is up!');
+          if (window.CosyUI) window.CosyUI.toast('⏱ Time is up!');
         }
       }, 1000);
     }
@@ -3757,9 +3757,9 @@
             <a href="${backHref}" class="back-btn" style="color: var(--cosy-color-ink-muted, #64748b); font-weight: 500;">← Back to Course</a>
             <span style="font-weight: 700; color: var(--cosy-color-ink, #0f172a); font-size: 1.1rem;">${lessonTitle}</span>
             <div style="display: flex; gap: 8px; align-items: center;">
-              <button class="slide-nav-btn" onclick="toggleTeacherViewMode()">${window.teacherViewModeAll ? '📄 Single Slide' : '📜 Scroll All'}</button>
-              <button class="slide-nav-btn" onclick="toggleProjectorMode()" title="Classroom Projector">🖥️ Projector</button>
-              <button class="slide-nav-btn" onclick="toggleAnswerKeys()" title="Toggle Answer Key Visibility">👁️ Answer Keys</button>
+              <button class="slide-nav-btn" onclick="toggleTeacherViewMode()">${window.teacherViewModeAll ? 'Single Slide' : 'Scroll All'}</button>
+              <button class="slide-nav-btn" onclick="toggleProjectorMode()" title="Classroom Projector"> Projector</button>
+              <button class="slide-nav-btn" onclick="toggleAnswerKeys()" title="Toggle Answer Key Visibility"> Answer Keys</button>
               <button class="slide-nav-btn" onclick="adjustTextZoom(-1)">Aa-</button>
               <button class="slide-nav-btn" onclick="adjustTextZoom(1)">Aa+</button>
             </div>
@@ -3769,16 +3769,16 @@
         <div class="edvibe-workspace">
           <!-- Left Utility Rail -->
           <div class="left-utility-rail">
-            <button class="rail-btn ${window.activeDrawer==='dict'?'active':''}" onclick="toggleUtilityDrawer('dict')" title="COSYdata Dictionary">📖</button>
+            <button class="rail-btn ${window.activeDrawer==='dict'?'active':''}" onclick="toggleUtilityDrawer('dict')" title="COSYdata Dictionary"></button>
             <button class="rail-btn ${window.activeDrawer==='verbs'?'active':''}" onclick="toggleUtilityDrawer('verbs')" title="Irregular Verbs">⚡</button>
-            <button class="rail-btn ${window.activeDrawer==='timer'?'active':''}" onclick="toggleUtilityDrawer('timer')" title="Lesson Timer">⏱️</button>
+            <button class="rail-btn ${window.activeDrawer==='timer'?'active':''}" onclick="toggleUtilityDrawer('timer')" title="Lesson Timer">⏱</button>
           </div>
 
           <!-- Main Slide Content Area -->
           <div style="position: relative;">
             <div id="dict-drawer" style="display: ${window.activeDrawer==='dict'?'block':'none'}; background: var(--card-bg, white); border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
               <h3 style="font-size: 1rem; color: var(--cosy-color-ink, #0f172a); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;">
-                <span>📖 COSYdata Dictionary Lookup</span>
+                <span>COSYdata Dictionary Lookup</span>
                 <button onclick="toggleUtilityDrawer(null)" style="border:none; background:none; cursor:pointer; font-size: 1.1rem;">✖</button>
               </h3>
               <input type="text" id="dictSearchInput" placeholder="Type a word (e.g. mother, family)..." oninput="searchCosyDict(this.value)" style="width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.9rem; margin-bottom: 12px;" />
@@ -3799,7 +3799,7 @@
 
             <div id="timer-drawer" style="display: ${window.activeDrawer==='timer'?'block':'none'}; background: var(--card-bg, white); border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
               <h3 style="font-size: 1rem; color: var(--cosy-color-ink, #0f172a); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;">
-                <span>⏱️ Classroom Timer</span>
+                <span>⏱ Classroom Timer</span>
                 <button onclick="toggleUtilityDrawer(null)" style="border:none; background:none; cursor:pointer; font-size: 1.1rem;">✖</button>
               </h3>
               <div style="text-align: center; margin: 12px 0;">
@@ -3962,7 +3962,7 @@
           const type = child.getAttribute("type") || "instruction";
           const title = child.getAttribute("title") || (type === "speech" ? "Suggested Speech Script & CCQs" : "Stage Aim & Guidance");
           const noteClass = type === "speech" ? "teacher-note-speech" : "teacher-note-instruction";
-          const icon = type === "speech" ? "💬" : "💡";
+          const icon = type === "speech" ? "" : "";
 
           output += `
             <div class="teacher-note-box ${noteClass}">
@@ -3973,7 +3973,7 @@
         } else if (tagName === "p" || tagName === "ul" || tagName === "ol" || tagName === "li" || tagName === "h1" || tagName === "h2" || tagName === "h3") {
           output += `<${tagName}>${renderXmlNodeToTeacherHtml(child)}</${tagName}>`;
         } else if (tagName === "cosy-instruction") {
-          output += `<cosy-instruction>📋 ${renderXmlNodeToTeacherHtml(child)}</cosy-instruction>`;
+          output += `<cosy-instruction>${renderXmlNodeToTeacherHtml(child)}</cosy-instruction>`;
         } else if (tagName === "cosy-blockquote") {
           output += `<cosy-blockquote>${renderXmlNodeToTeacherHtml(child)}</cosy-blockquote>`;
         } else if (tagName === "cosy-text") {
@@ -3990,7 +3990,7 @@
             <div style="margin: 12px 0;">
               <input type="text" disabled placeholder="${child.getAttribute("placeholder") || "Student input..."}" style="padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px;" />
               <div class="answer-key-box">
-                <div class="answer-key-title">🔑 Answer Key:</div>
+                <div class="answer-key-title">Answer Key:</div>
                 <div>${ansList.join(" / ") || "Free response"}</div>
               </div>
             </div>
@@ -4004,7 +4004,7 @@
 
           output += `<div style="margin: 10px 0;">${renderXmlNodeToTeacherHtml(child)}`;
           if (correct) {
-            output += `<div class="answer-key-box"><div class="answer-key-title">🔑 Answer Key:</div><div>${correct}</div></div>`;
+            output += `<div class="answer-key-box"><div class="answer-key-title">Answer Key:</div><div>${correct}</div></div>`;
           }
           output += `</div>`;
         } else if (tagName === "cosy-test") {
@@ -4015,7 +4015,7 @@
             const answers = q.querySelectorAll("cosy-test-item");
             answers.forEach(a => {
               const isCorrect = a.getAttribute("correct") === "true";
-              output += `<div style="padding: 4px 8px; margin: 4px 0; ${isCorrect ? 'background: #dcfce7; font-weight: 600; color: #15803d;' : ''}">${a.textContent} ${isCorrect ? '✔️ (Correct Answer)' : ''}</div>`;
+              output += `<div style="padding: 4px 8px; margin: 4px 0; ${isCorrect ? 'background: #dcfce7; font-weight: 600; color: #15803d;' : ''}">${a.textContent} ${isCorrect ? '✔ (Correct Answer)' : ''}</div>`;
             });
             output += `</div>`;
           });
@@ -4058,7 +4058,7 @@
         slideNotes.forEach(tn => {
           output += `
             <div class="teacher-note-box ${tn.type === 'speech' ? 'teacher-note-speech' : 'teacher-note-instruction'}">
-              <div class="teacher-note-header">${tn.type === 'speech' ? '💬 Suggested Speech Script' : '💡 Stage Aim & Guidance'}</div>
+              <div class="teacher-note-header">${tn.type === 'speech' ? 'Suggested Speech Script' : 'Stage Aim & Guidance'}</div>
               <div>${escapeHtml(tn.content)}</div>
             </div>
           `;
@@ -4076,12 +4076,12 @@
             if (line.includes("❌") && line.includes("➔")) {
               const parts = line.split("➔");
               const wrongPart = parts[0].replace(/❌/g, "").trim();
-              const rightPart = parts.slice(1).join("➔").replace(/✔️/g, "").trim();
+              const rightPart = parts.slice(1).join("➔").replace(/✔/g, "").trim();
               cardsHtml += `
                 <div class="correction-card">
                   <span class="correction-wrong">❌ ${escapeHtml(wrongPart)}</span>
                   <span class="correction-arrow">➔</span>
-                  <span class="correction-right">✔️ ${escapeHtml(rightPart)}</span>
+                  <span class="correction-right">✔ ${escapeHtml(rightPart)}</span>
                 </div>
               `;
             } else {
@@ -4103,7 +4103,7 @@
 
           return `
             <div class="vocab-card">
-              <div class="vocab-word-badge"><span class="vocab-icon">📖</span> ${escapeHtml(word)}</div>
+              <div class="vocab-word-badge"><span class="vocab-icon"></span> ${escapeHtml(word)}</div>
               ${def ? `<div class="vocab-def">${escapeHtml(def)}</div>` : ''}
               ${exampleText ? `<div class="vocab-example">“${escapeHtml(exampleText)}”</div>` : ''}
             </div>
@@ -4137,7 +4137,7 @@
         if (trimmed.includes("Specimen / Topic") || trimmed.includes("Session Overview:")) {
           return `
             <div class="journal-panel">
-              <div class="journal-header">🔬 Research Log &amp; Context</div>
+              <div class="journal-header">Research Log &amp; Context</div>
               <div style="white-space: pre-wrap;">${escapeHtml(trimmed)}</div>
             </div>
           `;
@@ -4146,7 +4146,7 @@
         if (trimmed.includes("Your Task:") || trimmed.includes("Imagine you are") || trimmed.includes("Which computing unit") || trimmed.includes("Visual comparison:") || trimmed.includes("What evidence would convince you?")) {
           return `
             <div class="scenario-card">
-              <div class="scenario-card-header">🎯 Interactive Scenario &amp; Focus</div>
+              <div class="scenario-card-header">Interactive Scenario &amp; Focus</div>
               <div class="scenario-card-body">${escapeHtml(trimmed)}</div>
             </div>
           `;
@@ -4172,14 +4172,14 @@
             mode = "word_bank";
             return;
           }
-          if (line.includes("Task 1") || line.includes("Task 2") || line.startsWith("📝") || line.startsWith("🗣️")) {
-            if (line.includes("Speaking") || line.startsWith("🗣️")) {
+          if (line.includes("Task 1") || line.includes("Task 2") || line.startsWith("") || line.startsWith("")) {
+            if (line.includes("Speaking") || line.startsWith("")) {
               mode = "speaking";
               currentTask = null;
               return;
             } else {
               mode = "tasks";
-              currentTask = { title: line.replace(/^📝\s*/, ""), sentences: [] };
+              currentTask = { title: line.replace(/^\s*/, ""), sentences: [] };
               tasks.push(currentTask);
               return;
             }
@@ -4212,7 +4212,7 @@
         if (wordBank.length > 0) {
           html += `
             <div class="grammar-word-bank">
-              <div class="word-bank-title">🧩 Word Bank (Tap / Copy into gaps):</div>
+              <div class="word-bank-title">Word Bank (Tap / Copy into gaps):</div>
               <div class="word-bank-chips">
                 ${wordBank.map(w => `<span class="word-bank-chip">${escapeHtml(w)}</span>`).join("")}
               </div>
@@ -4224,7 +4224,7 @@
           tasks.forEach(t => {
             html += `
               <div class="grammar-task-block">
-                <div class="grammar-task-title">📝 ${escapeHtml(t.title)}</div>
+                <div class="grammar-task-title">${escapeHtml(t.title)}</div>
                 <div class="grammar-task-sentences">
                   ${t.sentences.map((s, sIdx) => {
                     const formatted = escapeHtml(s).replace(/_{3,}/g, '<span class="grammar-gap">[ _____ ]</span>');
@@ -4244,7 +4244,7 @@
         if (speakingPrompt) {
           html += `
             <div class="grammar-speaking-box">
-              <strong>🗣️ Active Speaking Prompt:</strong> ${escapeHtml(speakingPrompt)}
+              <strong> Active Speaking Prompt:</strong> ${escapeHtml(speakingPrompt)}
             </div>
           `;
         }
@@ -4270,7 +4270,7 @@
             (el.items || []).forEach(v => {
               output += `
                 <div class="vocab-card">
-                  <div class="vocab-word-badge"><span class="vocab-icon">📖</span> ${escapeHtml(v.word || '')}</div>
+                  <div class="vocab-word-badge"><span class="vocab-icon"></span> ${escapeHtml(v.word || '')}</div>
                   ${v.definition ? `<div class="vocab-def">${escapeHtml(v.definition)}</div>` : ''}
                   ${v.example ? `<div class="vocab-example">“${escapeHtml(v.example)}”</div>` : ''}
                 </div>
@@ -4299,7 +4299,7 @@
             flushVocabBatch();
             output += `
               <div style="background: var(--subtle-surface, #f8fafc); border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; margin: 12px 0;">
-                <div style="font-weight: 700; color: var(--cosy-color-ink, #1e293b); margin-bottom: 6px;">📰 ${escapeHtml(el.prompt || 'Complete the Headline:')}</div>
+                <div style="font-weight: 700; color: var(--cosy-color-ink, #1e293b); margin-bottom: 6px;">${escapeHtml(el.prompt || 'Complete the Headline:')}</div>
                 <div style="font-size: 0.95rem; color: var(--cosy-color-ink-muted, #475569); margin-bottom: 8px;">${escapeHtml(el.headline || '')}</div>
                 <div style="font-size: 0.85rem; color: var(--cosy-color-ink-muted, #64748b);">(Student response field active in student view)</div>
               </div>
@@ -4312,8 +4312,8 @@
                 <div class="correction-card">
                   <span class="correction-wrong">❌ ${escapeHtml(pair.incorrect || '')}</span>
                   <span class="correction-arrow">➔</span>
-                  <span class="correction-right">✔️ ${escapeHtml(pair.correct || '')}</span>
-                  ${pair.note ? `<div style="flex-basis: 100%; font-size: 0.84rem; color: var(--cosy-color-ink-muted, #64748b); margin-top: 4px;">💡 ${escapeHtml(pair.note)}</div>` : ''}
+                  <span class="correction-right">✔ ${escapeHtml(pair.correct || '')}</span>
+                  ${pair.note ? `<div style="flex-basis: 100%; font-size: 0.84rem; color: var(--cosy-color-ink-muted, #64748b); margin-top: 4px;">${escapeHtml(pair.note)}</div>` : ''}
                 </div>
               `;
             });
@@ -4342,15 +4342,15 @@
             flushVocabBatch();
             output += `
               <div class="reading-insight-card">
-                <div class="article-badge">📖 ${escapeHtml(el.source || 'Article Insight')}</div>
+                <div class="article-badge">${escapeHtml(el.source || 'Article Insight')}</div>
                 ${el.title ? `<h3 style="margin-top:0; color: var(--cosy-color-ink, #0f172a); font-size:1.15rem;">${escapeHtml(el.title)}</h3>` : ''}
                 <div class="article-body">${escapeHtml(el.text || el.content || '')}</div>
-                ${el.takeaway ? `<div class="key-takeaway">💡 <strong>Core Takeaway:</strong> ${escapeHtml(el.takeaway)}</div>` : ''}
+                ${el.takeaway ? `<div class="key-takeaway"><strong>Core Takeaway:</strong> ${escapeHtml(el.takeaway)}</div>` : ''}
               </div>
             `;
           } else if (el.type === "instruction") {
             flushVocabBatch();
-            output += `<cosy-instruction>📋 ${escapeHtml(el.content)}</cosy-instruction>`;
+            output += `<cosy-instruction>${escapeHtml(el.content)}</cosy-instruction>`;
           } else if (el.type === "blockquote") {
             const trimmed = (el.content || "").trim();
             if (trimmed.startsWith("•") && (trimmed.includes(":") || trimmed.includes("Example:"))) {
@@ -4363,7 +4363,7 @@
             flushVocabBatch();
             output += `
               <div class="modern-essay-box">
-                <div class="modern-essay-label">✍️ Student Response &amp; Presentation Practice</div>
+                <div class="modern-essay-label">✍ Student Response &amp; Presentation Practice</div>
                 <textarea class="modern-essay-textarea" placeholder="Student notes or oral presentation draft..." readonly></textarea>
                 <div class="modern-essay-hint">
                   <span>Teacher View: live monitoring</span>
@@ -4378,14 +4378,14 @@
             if (el.options) {
               el.options.forEach(opt => {
                 const isCorrect = (el.answers && el.answers.includes(opt)) || el.answer === opt || (Array.isArray(el.teacherKey) && el.teacherKey.includes(opt));
-                output += `<div style="padding: 4px 8px; margin: 4px 0; ${isCorrect ? 'background: #dcfce7; font-weight: 600; color: #15803d;' : ''}">${escapeHtml(opt)} ${isCorrect ? '✔️ (Correct Answer)' : ''}</div>`;
+                output += `<div style="padding: 4px 8px; margin: 4px 0; ${isCorrect ? 'background: #dcfce7; font-weight: 600; color: #15803d;' : ''}">${escapeHtml(opt)} ${isCorrect ? '✔ (Correct Answer)' : ''}</div>`;
               });
             }
             output += `</div>`;
           } else if (el.type === "input") {
             flushVocabBatch();
             if (el.answers && el.answers.length > 0) {
-              output += `<div class="answer-key-box"><div class="answer-key-title">🔑 Answer Key:</div><div>${escapeHtml(el.answers.join(" / "))}</div></div>`;
+              output += `<div class="answer-key-box"><div class="answer-key-title">Answer Key:</div><div>${escapeHtml(el.answers.join(" / "))}</div></div>`;
             } else {
               output += `<div class="cosy-input-box" style="margin: 12px 0;"><input type="text" placeholder="${escapeHtml(el.placeholder || 'Student input...')}" readonly style="width: 100%; max-width: 480px; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px;" /></div>`;
             }
@@ -4398,7 +4398,7 @@
           } else if (el.type === "studio-input") {
             flushVocabBatch();
             const key = Array.isArray(el.teacherKey) && el.teacherKey.length
-              ? `<div class="answer-key-box"><div class="answer-key-title">🔑 Answer Key:</div><div>${el.teacherKey.map(escapeHtml).join(" / ")}</div></div>` : '';
+              ? `<div class="answer-key-box"><div class="answer-key-title">Answer Key:</div><div>${el.teacherKey.map(escapeHtml).join(" / ")}</div></div>` : '';
             output += `<div style="margin:12px 0;"><input type="text" readonly placeholder="${escapeHtml(el.placeholder || el.label || 'Student input...')}" style="width:100%; max-width:480px; padding:8px 12px; border:1px solid #cbd5e1; border-radius:6px;" />${key}</div>`;
           } else if ((el.type === "media" || el.type === "video-embed") && window.CosyStudioMedia) {
             flushVocabBatch();
@@ -4812,7 +4812,7 @@
         html += `
           <div style="border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; background: var(--subtle-surface, #fafafa);">
             <div style="font-weight: 700; color: var(--accent-ink, #0369a1); font-size: 0.95rem; margin-bottom: 12px; border-bottom: 1px solid #cbd5e1; padding-bottom: 6px;">
-              <span>👤 ${escapeHtml(studentLabel)}</span>
+              <span>${escapeHtml(studentLabel)}</span>
             </div>
             <div style="display: flex; flex-direction: column; gap: 14px;">
         `;
@@ -4823,7 +4823,7 @@
           html += `
             <div style="background: var(--card-bg, white); border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px;">
               <div style="font-weight: 700; font-size: 0.88rem; color: var(--cosy-color-ink, #0f172a); margin-bottom: 10px;">
-                <span>📚 ${escapeHtml(lid)}</span>
+                <span>${escapeHtml(lid)}</span>
               </div>
               <div style="display: flex; flex-direction: column; gap: 10px;">
           `;
@@ -4858,7 +4858,7 @@
             const homeworkLabelKey = homeworkLabelKeys[sub.field_key];
             const taskLabel = homeworkLabelKey
               ? ((window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t(homeworkLabelKey) : homeworkLabelKey)
-              : (isAudio ? ((window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("submission.audioTask") : "🎙️ Audio Task") : ((window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("submission.essayAssignment") : "📝 Essay Assignment"));
+              : (isAudio ? ((window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("submission.audioTask") : " Audio Task") : ((window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("submission.essayAssignment") : "Essay Assignment"));
 
             html += `
               <div style="background: var(--subtle-surface, #f8fafc); border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px;">
@@ -4879,14 +4879,14 @@
                   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
                     <label style="font-size: 0.8rem; font-weight: 600; color: var(--cosy-color-ink-muted, #475569);">${(window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("submission.teacherFeedback") : "Teacher Feedback:"}</label>
                     <div style="display: flex; gap: 4px; flex-wrap: wrap;">
-                      <button onclick="insertQuickFeedback('${textareaId}', 'Great pronunciation & clear intonation! 🌟')" style="font-size: 0.7rem; background: var(--accent-tint, #e0f2fe); color: var(--accent-ink, #0369a1); border: none; border-radius: 4px; padding: 2px 6px; cursor: pointer;">+ Pronunciation</button>
-                      <button onclick="insertQuickFeedback('${textareaId}', 'Excellent use of target vocabulary! 👏')" style="font-size: 0.7rem; background: #f3e8ff; color: #6d28d9; border: none; border-radius: 4px; padding: 2px 6px; cursor: pointer;">+ Vocabulary</button>
-                      <button onclick="insertQuickFeedback('${textareaId}', 'Well structured response, good grammar! 👍')" style="font-size: 0.7rem; background: #dcfce7; color: #166534; border: none; border-radius: 4px; padding: 2px 6px; cursor: pointer;">+ Grammar</button>
+                      <button onclick="insertQuickFeedback('${textareaId}', 'Great pronunciation & clear intonation! ')" style="font-size: 0.7rem; background: var(--accent-tint, #e0f2fe); color: var(--accent-ink, #0369a1); border: none; border-radius: 4px; padding: 2px 6px; cursor: pointer;">+ Pronunciation</button>
+                      <button onclick="insertQuickFeedback('${textareaId}', 'Excellent use of target vocabulary! ')" style="font-size: 0.7rem; background: #f3e8ff; color: #6d28d9; border: none; border-radius: 4px; padding: 2px 6px; cursor: pointer;">+ Vocabulary</button>
+                      <button onclick="insertQuickFeedback('${textareaId}', 'Well structured response, good grammar! ')" style="font-size: 0.7rem; background: #dcfce7; color: #166534; border: none; border-radius: 4px; padding: 2px 6px; cursor: pointer;">+ Grammar</button>
                     </div>
                   </div>
                   <textarea id="${textareaId}" style="width: 100%; height: 55px; padding: 6px; font-size: 0.85rem; border: 1px solid #cbd5e1; border-radius: 6px; resize: vertical; font-family: inherit;">${escapeHtml(sub.feedback || "")}</textarea>
                   <div style="display: flex; justify-content: flex-end; margin-top: 6px;">
-                    <button onclick="saveSubmissionReview('${sub.id}', '${textareaId}')" style="background: #0369a1; color: white; border: none; border-radius: 6px; padding: 4px 12px; font-size: 0.8rem; font-weight: 600; cursor: pointer;">${(window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("teacher.markReviewed") : "Mark reviewed ✔️"}</button>
+                    <button onclick="saveSubmissionReview('${sub.id}', '${textareaId}')" style="background: #0369a1; color: white; border: none; border-radius: 6px; padding: 4px 12px; font-size: 0.8rem; font-weight: 600; cursor: pointer;">${(window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("teacher.markReviewed") : "Mark reviewed ✔"}</button>
                   </div>
                 </div>
               </div>
@@ -4997,8 +4997,8 @@
               <div>
                 <label style="font-weight: 700; font-size: 0.85rem; color: var(--cosy-color-ink-soft, #334155);">Template Type</label>
                 <select id="creator-template-type" onchange="switchCreatorTemplatePreset()" style="width: 100%; padding: 8px 12px; border-radius: 6px; border: 1px solid #cbd5e1; margin-top: 4px; font-weight: 600;">
-                  <option value="general">📘 General Lesson (Warm-up, Vocab, Grammar, Reading/Listening)</option>
-                  <option value="speaking_club">🗣️ Speaking Club Session (Icebreakers, Phrasebank, Discussion Cards)</option>
+                  <option value="general">General Lesson (Warm-up, Vocab, Grammar, Reading/Listening)</option>
+                  <option value="speaking_club"> Speaking Club Session (Icebreakers, Phrasebank, Discussion Cards)</option>
                 </select>
               </div>
 
@@ -5010,9 +5010,9 @@
               <div>
                 <label style="font-weight: 700; font-size: 0.85rem; color: var(--cosy-color-ink-soft, #334155);">Language</label>
                 <select id="creator-lang" style="width: 100%; padding: 8px 12px; border-radius: 6px; border: 1px solid #cbd5e1; margin-top: 4px;">
-                  <option value="en">🇬🇧 English</option>
-                  <option value="fr">🇫🇷 French</option>
-                  <option value="ru">🇷🇺 Russian</option>
+                  <option value="en">English</option>
+                  <option value="fr">French</option>
+                  <option value="ru">Russian</option>
                 </select>
               </div>
 
@@ -5035,7 +5035,7 @@
 
             <div style="display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid #e2e8f0; padding-top: 16px;">
               <button type="button" onclick="closeLessonCreatorModal()" style="padding: 8px 16px; border-radius: 6px; border: 1px solid #cbd5e1; background: var(--subtle-surface, #f8fafc); font-weight: 600; cursor: pointer;">Cancel</button>
-              <button type="submit" style="padding: 8px 20px; border-radius: 6px; border: none; background: #059669; color: white; font-weight: 700; cursor: pointer;">💾 Save & Publish to Supabase</button>
+              <button type="submit" style="padding: 8px 20px; border-radius: 6px; border: none; background: #059669; color: white; font-weight: 700; cursor: pointer;">Save & Publish to Supabase</button>
             </div>
           </form>
         </div>

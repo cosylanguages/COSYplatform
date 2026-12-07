@@ -3154,3 +3154,6 @@ body.classroom-shell .slide-content .text-cosy-900, body.classroom-shell .slide-
 [data-cosy-theme-toggle] { font-size: 0 !important; }
 [data-cosy-theme-toggle]::after { content: "☾"; font-size: 1rem; line-height: 1; }
 [data-cosy-theme-toggle][aria-pressed="true"]::after { content: "☀"; }
+
+/* emoji-free templates leave empty icon slots; collapse them */
+.shortcut-icon:empty, .profile-action-icon:empty { display: none !important; }

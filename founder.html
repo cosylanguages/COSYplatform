@@ -364,7 +364,7 @@
   <script src="shared/js/mode-switcher.js"></script>
   <script src="shared/js/authoring.js"></script>
   <link rel="stylesheet" href="https://cosylanguages.github.io/COSYlanguages/css/ecosystem-strip.css?v=20261202-3">
-  <link rel="stylesheet" href="shared/css/editorial.css?v=20261206-5">
+  <link rel="stylesheet" href="shared/css/editorial.css?v=20261206-6">
 </head>
 <body>
 <div data-ecosystem-strip data-self="platform" data-theme-toggle></div>
@@ -403,9 +403,9 @@
     <span data-i18n="footer.partOfEcosystem">Part of the COSY ecosystem •</span>
     <a href="https://cosylanguages.github.io/COSYlanguages/" target="_blank" rel="noopener" data-i18n="footer.cosylanguages">COSYlanguages</a> •
     <a href="https://cosylanguages.github.io/COSYdata/" target="_blank" rel="noopener" data-i18n="footer.cosydata">COSYdata</a> •
-    <a href="https://cosylanguages.github.io/COSYtools/" target="_blank" rel="noopener" data-i18n="footer.cosytools">COSYtools 🔎</a> •
-    <a href="https://cosylanguages.github.io/COSYgames/" target="_blank" rel="noopener" data-i18n="footer.cosygames">COSYgames 🎮</a> •
-    <a href="https://cosylanguages.github.io/COSYevents/" target="_blank" rel="noopener" data-i18n="footer.cosyevents">COSYevents 🎉</a>
+    <a href="https://cosylanguages.github.io/COSYtools/" target="_blank" rel="noopener" data-i18n="footer.cosytools">COSYtools </a> •
+    <a href="https://cosylanguages.github.io/COSYgames/" target="_blank" rel="noopener" data-i18n="footer.cosygames">COSYgames </a> •
+    <a href="https://cosylanguages.github.io/COSYevents/" target="_blank" rel="noopener" data-i18n="footer.cosyevents">COSYevents </a>
   </footer>
 
   <script>
@@ -612,12 +612,12 @@
 
         <!-- Schedules & Course Access Section -->
         <div class="portal-section" id="schedules-access-section">
-          <h2>📅 Schedules & Course Access</h2>
+          <h2>Schedules & Course Access</h2>
           <p style="color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 1rem;">Open the teacher timetable or grant canonical course access to a student.</p>
 
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;">
             <div style="background: var(--subtle-surface, #f8fafc); border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px;">
-              <h4 style="margin: 0 0 10px 0; color: var(--cosy-color-ink, #0f172a); font-size: 1rem;">🔑 Course Access</h4>
+              <h4 style="margin: 0 0 10px 0; color: var(--cosy-color-ink, #0f172a); font-size: 1rem;">Course Access</h4>
               <p style="font-size: 0.85rem; color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 12px;">Grant a student access to one course. This writes the canonical <code>access_grants</code> row the lesson RLS reads.</p>
               <div style="display: grid; gap: 10px;">
                 <label style="font-size: 0.78rem; color: var(--cosy-color-ink-muted, #64748b); font-weight: 600;">Student
@@ -639,9 +639,9 @@
             </div>
 
             <div style="background: var(--subtle-surface, #f8fafc); border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px;">
-              <h4 style="margin: 0 0 10px 0; color: var(--cosy-color-ink, #0f172a); font-size: 1rem;">📊 Live Timetable Overview</h4>
+              <h4 style="margin: 0 0 10px 0; color: var(--cosy-color-ink, #0f172a); font-size: 1rem;">Live Timetable Overview</h4>
               <p style="font-size: 0.85rem; color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 12px;">View current active teacher timetables and classroom allocations.</p>
-              <a href="teacher.html" class="btn" style="background: #0f172a; color: white; padding: 6px 14px; font-size: 0.85rem; font-weight: 700; border-radius: 6px; text-decoration: none; display: inline-block;">Open Timetable Grid 📅</a>
+              <a href="teacher.html" class="btn" style="background: #0f172a; color: white; padding: 6px 14px; font-size: 0.85rem; font-weight: 700; border-radius: 6px; text-decoration: none; display: inline-block;">Open Timetable Grid </a>
             </div>
           </div>
 
@@ -654,7 +654,7 @@
           </div>
 
           <div style="margin-top: 24px; padding-top: 18px; border-top: 1px solid #e2e8f0;">
-            <h3 style="margin: 0 0 6px 0; font-size: 1rem; color: var(--cosy-color-ink, #0f172a);">📨 Course access requests</h3>
+            <h3 style="margin: 0 0 6px 0; font-size: 1rem; color: var(--cosy-color-ink, #0f172a);">Course access requests</h3>
             <p style="font-size: 0.85rem; color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 12px;">Students can ask for a course from their workspace. Approving writes the grant and closes the request in one step.</p>
             <div id="access-requests-container">
               <p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;">Loading requests…</p>
@@ -663,7 +663,7 @@
         </div>
 
         <div class="portal-section" id="admin-audit-section">
-          <h2>🧾 Admin change log</h2>
+          <h2>Admin change log</h2>
           <p style="color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 1rem;">Role, language, level, session and teacher-link changes, newest first. This is append-only.</p>
           <div id="admin-audit-container">
             <p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;">Loading recent changes…</p>
@@ -671,7 +671,7 @@
         </div>
 
         <div class="portal-section" id="moderation-reports-section">
-          <h2>🛡️ Moderation reports</h2>
+          <h2> Moderation reports</h2>
           <p style="color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 1rem;">Student reports about teachers and other users. Urgent categories are marked first. This queue is readable only by a founder.</p>
           <label style="display: inline-flex; align-items: center; gap: 6px; margin-bottom: 12px; font-size: 0.82rem; color: var(--cosy-color-ink-muted, #64748b);">Show
             <select id="moderation-report-filter" onchange="loadModerationReports()" style="padding: 5px 8px; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; background: white;">
@@ -703,7 +703,7 @@
         </div>
 
         <div class="portal-section" id="teacher-links-section">
-          <h2>🔗 Teacher–Student Links</h2>
+          <h2>Teacher–Student Links</h2>
           <p style="color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 1rem;">Link a teacher to a student so the teacher roster, progress and submission review see the student.</p>
           <div style="background: var(--subtle-surface, #f8fafc); border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; max-width: 720px;">
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; align-items: end;">

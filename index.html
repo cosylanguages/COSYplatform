@@ -242,7 +242,7 @@
   <script src="shared/js/lesson-resolver.js"></script>
 
   <link rel="stylesheet" href="https://cosylanguages.github.io/COSYlanguages/css/ecosystem-strip.css?v=20261202-3">
-  <link rel="stylesheet" href="shared/css/editorial.css?v=20261206-5">
+  <link rel="stylesheet" href="shared/css/editorial.css?v=20261206-6">
 </head>
 <body>
 <div data-ecosystem-strip data-self="platform" data-theme-toggle></div>
@@ -257,9 +257,9 @@
     <span data-i18n="footer.partOfEcosystem">Part of the COSY ecosystem •</span>
     <a href="https://cosylanguages.github.io/COSYlanguages/" target="_blank" rel="noopener" data-i18n="footer.cosylanguages">COSYlanguages</a> •
     <a href="https://cosylanguages.github.io/COSYdata/" target="_blank" rel="noopener" data-i18n="footer.cosydata">COSYdata</a> •
-    <a href="https://cosylanguages.github.io/COSYtools/" target="_blank" rel="noopener" data-i18n="footer.cosytools">COSYtools 🔎</a> •
-    <a href="https://cosylanguages.github.io/COSYgames/" target="_blank" rel="noopener" data-i18n="footer.cosygames">COSYgames 🎮</a> •
-    <a href="https://cosylanguages.github.io/COSYevents/" target="_blank" rel="noopener" data-i18n="footer.cosyevents">COSYevents 🎉</a>
+    <a href="https://cosylanguages.github.io/COSYtools/" target="_blank" rel="noopener" data-i18n="footer.cosytools">COSYtools </a> •
+    <a href="https://cosylanguages.github.io/COSYgames/" target="_blank" rel="noopener" data-i18n="footer.cosygames">COSYgames </a> •
+    <a href="https://cosylanguages.github.io/COSYevents/" target="_blank" rel="noopener" data-i18n="footer.cosyevents">COSYevents </a>
   </footer>
 
   <script>
@@ -356,19 +356,19 @@
     }
 
     const CATALOG_LANGUAGE_META = {
-      en: { name: 'English', native: 'English', flag: '🇬🇧', order: 1 },
-      fr: { name: 'French', native: 'Français', flag: '🇫🇷', order: 2 },
-      ru: { name: 'Russian', native: 'Русский', flag: '🇷🇺', order: 3 },
-      es: { name: 'Spanish', native: 'Español', flag: '🇪🇸', order: 4 },
-      el: { name: 'Greek', native: 'Ελληνικά', flag: '🇬🇷', order: 5 },
-      de: { name: 'German', native: 'Deutsch', flag: '🇩🇪', order: 6 },
-      it: { name: 'Italian', native: 'Italiano', flag: '🇮🇹', order: 7 },
-      pt: { name: 'Portuguese', native: 'Português', flag: '🇵🇹', order: 8 },
-      hy: { name: 'Armenian', native: 'Հայերեն', flag: '🇦🇲', order: 9 },
-      ka: { name: 'Georgian', native: 'ქართული', flag: '🇬🇪', order: 10 },
-      ba: { name: 'Bashkir', native: 'Башҡортса', flag: '🌐', order: 11 },
-      br: { name: 'Breton', native: 'Brezhoneg', flag: '🌐', order: 12 },
-      tt: { name: 'Tatar', native: 'Татарча', flag: '🌐', order: 13 }
+      en: { name: 'English', native: 'English', flag: '', order: 1 },
+      fr: { name: 'French', native: 'Français', flag: '', order: 2 },
+      ru: { name: 'Russian', native: 'Русский', flag: '', order: 3 },
+      es: { name: 'Spanish', native: 'Español', flag: '', order: 4 },
+      el: { name: 'Greek', native: 'Ελληνικά', flag: '', order: 5 },
+      de: { name: 'German', native: 'Deutsch', flag: '', order: 6 },
+      it: { name: 'Italian', native: 'Italiano', flag: '', order: 7 },
+      pt: { name: 'Portuguese', native: 'Português', flag: '', order: 8 },
+      hy: { name: 'Armenian', native: 'Հայերեն', flag: '', order: 9 },
+      ka: { name: 'Georgian', native: 'ქართული', flag: '', order: 10 },
+      ba: { name: 'Bashkir', native: 'Башҡортса', flag: '', order: 11 },
+      br: { name: 'Breton', native: 'Brezhoneg', flag: '', order: 12 },
+      tt: { name: 'Tatar', native: 'Татарча', flag: '', order: 13 }
     };
 
     const CATALOG_TRACK_META = {
@@ -408,7 +408,7 @@
       return CATALOG_LANGUAGE_META[key] || {
         name: key ? key.toUpperCase() : 'Language',
         native: '',
-        flag: '🌐',
+        flag: '',
         order: 99
       };
     }

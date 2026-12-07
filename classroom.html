@@ -151,7 +151,7 @@
     }
   </style>
   <link rel="stylesheet" href="https://cosylanguages.github.io/COSYlanguages/css/ecosystem-strip.css?v=20261202-3">
-  <link rel="stylesheet" href="shared/css/editorial.css?v=20261206-5">
+  <link rel="stylesheet" href="shared/css/editorial.css?v=20261206-6">
 </head>
 
 <body class="classroom-shell bg-gray-100 text-gray-800 h-[100dvh] flex flex-col font-sans overflow-hidden role-pending">
@@ -183,20 +183,20 @@
             <span class="text-[10px] text-gray-400">PeerJS</span>
           </button>
           <button onclick="switchVideoProviderAndNotify('jitsi')" class="w-full text-left px-2 py-1.5 rounded-lg hover:bg-cosy-50 text-gray-800 font-medium flex items-center justify-between">
-            <span>📹 Embedded Jitsi</span>
+            <span>Embedded Jitsi</span>
             <span class="text-[10px] text-gray-400">Jitsi</span>
           </button>
           <button onclick="switchVideoProviderAndNotify('google')" class="w-full text-left px-2 py-1.5 rounded-lg hover:bg-cosy-50 text-gray-800 font-medium flex items-center justify-between">
-            <span>🟢 Google Meet</span>
+            <span>Google Meet</span>
             <span class="text-[10px] text-gray-400">Meet</span>
           </button>
           <button onclick="switchVideoProviderAndNotify('yandex')" class="w-full text-left px-2 py-1.5 rounded-lg hover:bg-cosy-50 text-gray-800 font-medium flex items-center justify-between">
-            <span>🟡 Yandex Telemost</span>
+            <span>Yandex Telemost</span>
             <span class="text-[10px] text-gray-400">Telemost</span>
           </button>
           <div class="border-t border-gray-100 pt-1 mt-1">
             <button onclick="copyShareLink(); toggleProviderMenu();" class="w-full text-left px-2 py-1.5 rounded-lg hover:bg-gray-100 text-cosy-700 font-semibold flex items-center gap-1.5">
-              <span>📋</span>
+              <span></span>
               <span data-i18n="classroom.copyInviteLink">Copy Invite Link</span>
             </button>
           </div>
@@ -212,24 +212,24 @@
     <div class="flex items-center space-x-1 bg-gray-100 p-1 rounded-xl">
       <div id="host-mode-controls" class="flex items-center space-x-1">
         <button id="mode-individual-btn" data-requires="lesson-mode" onclick="switchLessonMode('individual')" class="px-2.5 py-1 rounded-lg font-semibold text-xs transition shadow-sm bg-white text-cosy-700 touch-target" title="1-on-1 Mode" aria-label="1-on-1 mode" data-i18n="classroom.modeOneToOne">
-          👤👤 1-on-1
+          1-on-1
         </button>
         <button id="mode-group-btn" data-requires="lesson-mode" onclick="switchLessonMode('group')" class="px-2.5 py-1 rounded-lg font-semibold text-xs text-gray-600 hover:text-gray-900 transition touch-target" title="Group Mode" aria-label="Group mode" data-i18n="classroom.modeGroup">
-          👥 Group
+          Group
         </button>
         <button id="breakout-rooms-btn" data-requires="breakout" onclick="toggleBreakoutRoomsModal()" class="px-2.5 py-1 rounded-lg font-semibold text-xs text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 transition hidden touch-target" title="Breakout Rooms" aria-label="Breakout rooms" data-i18n="classroom.modeBreakout">
-          🚪 Breakout Rooms
+          Breakout Rooms
         </button>
       </div>
       <div id="student-mode-label" class="hidden px-2.5 py-1 text-xs font-semibold text-cosy-800">
-        <span id="active-mode-text">👤👤 1-on-1</span>
+        <span id="active-mode-text">1-on-1</span>
       </div>
     </div>
 
     <!-- Desktop Tool Buttons (>=1024px) -->
     <div class="hidden lg:flex items-center space-x-1 bg-gray-50 p-1 rounded-xl border border-gray-200">
       <button id="tab-btn-chat" onclick="switchSidebarTab('chat')" class="px-2.5 py-1 rounded-lg text-gray-600 hover:text-gray-900 font-medium transition flex items-center space-x-1 relative touch-target" title="Chat (C)" aria-label="Chat" data-i18n-title="classroom.toolChat">
-        <span>💬</span>
+        <span></span>
         <span data-i18n="classroom.toolChat">Chat</span>
         <span id="chat-count" class="bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full hidden">0</span>
       </button>
@@ -240,22 +240,22 @@
       </button>
 
       <button id="tab-btn-dict" onclick="switchSidebarTab('dict')" class="px-2.5 py-1 rounded-lg text-gray-600 hover:text-gray-900 font-medium transition flex items-center space-x-1 touch-target" title="Dictionary" aria-label="Dictionary" data-i18n-title="classroom.toolDictionary">
-        <span>📖</span>
+        <span></span>
         <span data-i18n="classroom.toolDictionary">Dictionary</span>
       </button>
 
       <button id="tab-btn-verbs" onclick="switchSidebarTab('verbs')" class="px-2.5 py-1 rounded-lg text-gray-600 hover:text-gray-900 font-medium transition flex items-center space-x-1 touch-target" title="Irregular Verbs" aria-label="Irregular Verbs" data-i18n-title="classroom.toolVerbs">
-        <span>🔤</span>
+        <span></span>
         <span data-i18n="classroom.toolVerbs">Verbs</span>
       </button>
 
       <button id="tab-btn-notes" onclick="switchSidebarTab('notes')" class="px-2.5 py-1 rounded-lg text-gray-600 hover:text-gray-900 font-medium transition flex items-center space-x-1 touch-target" title="Lesson Notes" aria-label="Lesson Notes" data-i18n-title="classroom.toolNotes">
-        <span>📝</span>
+        <span></span>
         <span data-i18n="classroom.toolNotes">Notes</span>
       </button>
 
       <button id="tab-btn-activities" data-requires="activities" onclick="switchSidebarTab('activities')" class="px-2.5 py-1 rounded-lg text-gray-600 hover:text-gray-900 font-medium transition flex items-center space-x-1 hidden touch-target" title="Prompts / Activities" aria-label="Prompts" data-i18n-title="classroom.toolActivities">
-        <span>💡</span>
+        <span></span>
         <span data-i18n="classroom.toolActivities">Prompts</span>
       </button>
     </div>
@@ -263,13 +263,13 @@
     <!-- Tablet Landscape Collapsed Tools Button (600px - 1023px) -->
     <div class="lg:hidden flex items-center relative">
       <button id="tab-btn-tools-menu" onclick="toggleTabletToolsMenu()" class="px-3 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold rounded-xl text-sm transition flex items-center space-x-1 touch-target" title="Tools Menu" aria-label="Tools menu" data-i18n-title="classroom.toolsMenu">
-        <span>🧰</span>
+        <span></span>
         <span data-i18n="classroom.toolsMenu">Tools</span>
       </button>
       <!-- Tablet Icon Grid Dropdown -->
       <div id="tools-icon-grid" class="hidden absolute right-0 top-full mt-2 w-64 bg-white rounded-2xl shadow-2xl border border-gray-200 p-2 z-50 grid grid-cols-3 gap-1">
         <button onclick="switchSidebarTab('chat'); toggleTabletToolsMenu();" class="p-2 hover:bg-cosy-50 rounded-xl flex flex-col items-center justify-center text-xs font-semibold text-gray-700">
-          <span class="text-xl">💬</span>
+          <span class="text-xl"></span>
           <span>Chat</span>
         </button>
         <button onclick="switchSidebarTab('timer'); toggleTabletToolsMenu();" class="p-2 hover:bg-cosy-50 rounded-xl flex flex-col items-center justify-center text-xs font-semibold text-gray-700">
@@ -277,19 +277,19 @@
           <span>Timer</span>
         </button>
         <button onclick="switchSidebarTab('dict'); toggleTabletToolsMenu();" class="p-2 hover:bg-cosy-50 rounded-xl flex flex-col items-center justify-center text-xs font-semibold text-gray-700">
-          <span class="text-xl">📖</span>
+          <span class="text-xl"></span>
           <span>Dict</span>
         </button>
         <button onclick="switchSidebarTab('verbs'); toggleTabletToolsMenu();" class="p-2 hover:bg-cosy-50 rounded-xl flex flex-col items-center justify-center text-xs font-semibold text-gray-700">
-          <span class="text-xl">🔤</span>
+          <span class="text-xl"></span>
           <span>Verbs</span>
         </button>
         <button onclick="switchSidebarTab('notes'); toggleTabletToolsMenu();" class="p-2 hover:bg-cosy-50 rounded-xl flex flex-col items-center justify-center text-xs font-semibold text-gray-700">
-          <span class="text-xl">📝</span>
+          <span class="text-xl"></span>
           <span>Notes</span>
         </button>
         <button data-requires="activities" onclick="switchSidebarTab('activities'); toggleTabletToolsMenu();" class="p-2 hover:bg-cosy-50 rounded-xl flex flex-col items-center justify-center text-xs font-semibold text-gray-700 hidden">
-          <span class="text-xl">💡</span>
+          <span class="text-xl"></span>
           <span>Prompts</span>
         </button>
       </div>
@@ -320,10 +320,10 @@
           ⋯
         </button>
         <div id="more-menu-dropdown" class="hidden absolute right-0 top-full mt-2 w-48 bg-white rounded-2xl shadow-2xl border border-gray-200 p-2 z-50 text-xs space-y-1">
-          <button data-requires="lesson-mode" onclick="switchLessonMode('individual'); toggleMobileMoreMenu();" class="w-full text-left px-3 py-2 hover:bg-cosy-50 rounded-xl font-semibold text-gray-700">👤👤 1-on-1 Mode</button>
-          <button data-requires="lesson-mode" onclick="switchLessonMode('group'); toggleMobileMoreMenu();" class="w-full text-left px-3 py-2 hover:bg-cosy-50 rounded-xl font-semibold text-gray-700">👥 Group Mode</button>
-          <button data-requires="breakout" onclick="toggleBreakoutRoomsModal(); toggleMobileMoreMenu();" class="w-full text-left px-3 py-2 hover:bg-amber-50 rounded-xl font-semibold text-amber-800">🚪 Breakout Rooms</button>
-          <button onclick="copyShareLink(); toggleMobileMoreMenu();" class="w-full text-left px-3 py-2 hover:bg-cosy-50 rounded-xl font-semibold text-cosy-700">🔗 Copy Invite Link</button>
+          <button data-requires="lesson-mode" onclick="switchLessonMode('individual'); toggleMobileMoreMenu();" class="w-full text-left px-3 py-2 hover:bg-cosy-50 rounded-xl font-semibold text-gray-700">1-on-1 Mode</button>
+          <button data-requires="lesson-mode" onclick="switchLessonMode('group'); toggleMobileMoreMenu();" class="w-full text-left px-3 py-2 hover:bg-cosy-50 rounded-xl font-semibold text-gray-700">Group Mode</button>
+          <button data-requires="breakout" onclick="toggleBreakoutRoomsModal(); toggleMobileMoreMenu();" class="w-full text-left px-3 py-2 hover:bg-amber-50 rounded-xl font-semibold text-amber-800">Breakout Rooms</button>
+          <button onclick="copyShareLink(); toggleMobileMoreMenu();" class="w-full text-left px-3 py-2 hover:bg-cosy-50 rounded-xl font-semibold text-cosy-700">Copy Invite Link</button>
         </div>
       </div>
 
@@ -371,7 +371,7 @@
       <div id="video-frame-box" class="flex-1 min-h-[160px] md:min-h-[320px] bg-black rounded-xl overflow-hidden relative flex flex-col">
         <div id="jitsi-container" class="w-full h-full flex flex-col"></div>
         <div id="jitsi-placeholder" class="w-full h-full flex flex-col items-center justify-center p-3 text-gray-400 text-center space-y-2">
-          <span class="text-2xl">🎥</span>
+          <span class="text-2xl"></span>
           <span id="video-placeholder-text" class="text-xs font-medium">Video call not connected</span>
           <button id="launch-video-btn" onclick="startVideoCall()" class="px-3 py-1.5 bg-cosy-600 hover:bg-cosy-700 text-white font-semibold text-xs rounded-xl transition shadow-sm touch-target">
             Start Video Call ⚡
@@ -382,7 +382,7 @@
       <!-- Timeout Trouble Banner -->
       <div id="peer-timeout-banner" class="hidden p-2 bg-amber-900/90 border border-amber-500/80 rounded-xl text-amber-100 text-xs flex flex-col gap-1.5 shadow-lg">
         <div class="flex items-center gap-1.5 font-bold text-amber-200 text-[11px]">
-          <span>⚠️</span>
+          <span>⚠</span>
           <span>Having trouble? Switch to Jitsi / Google Meet / Yandex Telemost</span>
         </div>
         <div id="timeout-host-controls" data-requires="video-provider" class="hidden flex flex-wrap gap-1 mt-0.5">
@@ -396,14 +396,14 @@
       <!-- Video Control Strip (Between / Below Video Frame) -->
       <div id="video-control-strip" class="p-1.5 bg-gray-800/90 rounded-xl border border-gray-700/60 flex items-center justify-around text-xs text-white relative flex-none gap-1">
         <button id="strip-mic-btn" onclick="toggleMicMute()" class="px-2 py-1 bg-gray-700 hover:bg-gray-600 rounded-lg text-white font-semibold transition text-[11px] touch-target flex items-center gap-1 disabled:opacity-50 disabled:cursor-not-allowed" title="Toggle Microphone (M)" aria-label="Toggle microphone">
-          🎤 Mic
+          Mic
         </button>
         <button id="strip-cam-btn" onclick="toggleCameraMute()" class="px-2 py-1 bg-gray-700 hover:bg-gray-600 rounded-lg text-white font-semibold transition text-[11px] touch-target flex items-center gap-1 disabled:opacity-50 disabled:cursor-not-allowed" title="Toggle Camera (V)" aria-label="Toggle camera">
-          📷 Cam
+          Cam
         </button>
         <div class="relative">
           <button id="strip-device-btn" onclick="toggleDeviceListModal()" class="px-2 py-1 bg-gray-700 hover:bg-gray-600 rounded-lg text-white font-semibold transition text-[11px] touch-target flex items-center gap-1 disabled:opacity-50 disabled:cursor-not-allowed" title="Switch camera/microphone device" aria-label="Switch camera or microphone">
-            🔄 Switch
+            Switch
           </button>
           <div id="strip-device-menu" class="hidden absolute bottom-full mb-1 left-1/2 -translate-x-1/2 w-56 bg-gray-900 border border-gray-700 rounded-xl p-2 shadow-2xl z-50 text-[11px] space-y-2">
             <div>
@@ -417,16 +417,16 @@
           </div>
         </div>
         <button id="strip-mirror-btn" onclick="toggleMirrorLocalVideo()" class="px-2 py-1 bg-gray-700 hover:bg-gray-600 rounded-lg text-white font-semibold transition text-[11px] touch-target flex items-center gap-1 disabled:opacity-50 disabled:cursor-not-allowed" title="Mirror my video tile" aria-label="Mirror my view">
-          🪞 Mirror
+          Mirror
         </button>
         <div class="relative">
           <button id="strip-layout-btn" onclick="toggleVideoLayoutMenu()" class="px-2 py-1 bg-gray-700 hover:bg-gray-600 rounded-lg text-white font-semibold transition text-[11px] touch-target flex items-center gap-1 disabled:opacity-50 disabled:cursor-not-allowed" title="Toggle layout (50/50, video over lesson, video only)" aria-label="Layout toggle">
             ⇆ Layout
           </button>
           <div id="strip-layout-menu" class="hidden absolute bottom-full mb-1 right-0 w-44 bg-gray-900 border border-gray-700 rounded-xl p-1.5 shadow-2xl z-50 text-[11px] space-y-1">
-            <button onclick="switchLayoutPreset('side'); toggleVideoLayoutMenu();" class="w-full text-left px-2 py-1 rounded hover:bg-gray-800 text-gray-200 font-medium">📐 50/50 Split</button>
-            <button onclick="switchLayoutPreset('video-over-lesson'); toggleVideoLayoutMenu();" class="w-full text-left px-2 py-1 rounded hover:bg-gray-800 text-gray-200 font-medium">🖼️ Video Over Lesson</button>
-            <button onclick="switchLayoutPreset('video-only'); toggleVideoLayoutMenu();" class="w-full text-left px-2 py-1 rounded hover:bg-gray-800 text-gray-200 font-medium">📺 Video Only</button>
+            <button onclick="switchLayoutPreset('side'); toggleVideoLayoutMenu();" class="w-full text-left px-2 py-1 rounded hover:bg-gray-800 text-gray-200 font-medium">50/50 Split</button>
+            <button onclick="switchLayoutPreset('video-over-lesson'); toggleVideoLayoutMenu();" class="w-full text-left px-2 py-1 rounded hover:bg-gray-800 text-gray-200 font-medium"> Video Over Lesson</button>
+            <button onclick="switchLayoutPreset('video-only'); toggleVideoLayoutMenu();" class="w-full text-left px-2 py-1 rounded hover:bg-gray-800 text-gray-200 font-medium">Video Only</button>
           </div>
         </div>
       </div>
@@ -437,10 +437,10 @@
           <span class="text-[11px] text-gray-300 font-semibold">Media Controls</span>
           <div class="flex items-center space-x-1.5">
             <button id="toggle-mic-btn" onclick="toggleMicMute()" class="px-2 py-1 bg-gray-700 hover:bg-gray-600 rounded-lg text-white font-semibold transition text-[11px] touch-target" title="Toggle Mic (M)" aria-label="Toggle mic">
-              🎤 Mute (M)
+              Mute (M)
             </button>
             <button id="toggle-cam-btn" onclick="toggleCameraMute()" class="px-2 py-1 bg-gray-700 hover:bg-gray-600 rounded-lg text-white font-semibold transition text-[11px] touch-target" title="Toggle Cam (V)" aria-label="Toggle camera">
-              📹 Cam (V)
+              Cam (V)
             </button>
           </div>
         </div>
@@ -504,25 +504,25 @@
       <div class="p-2 px-3 bg-gray-50 border-b border-gray-200 flex items-center justify-between text-xs gap-2 flex-wrap flex-none">
         <div id="material-select-wrapper" data-requires="material-select" class="flex items-center space-x-2">
           <span class="font-bold text-gray-700 flex items-center space-x-1">
-            <span>📚</span>
+            <span></span>
             <span data-i18n="classroom.materialSelect" class="hidden sm:inline">Material:</span>
           </span>
           <select id="quick-lesson-select" onchange="quickSwitchLesson(this.value)" class="px-2.5 py-1 bg-white border border-gray-300 hover:border-cosy-500 text-gray-800 font-semibold text-xs rounded-lg transition focus:ring-2 focus:ring-cosy-500 max-w-[180px] sm:max-w-xs">
-            <option value="default">🇪🇸 Spanish Greetings (Demo)</option>
-            <optgroup label="🇬🇧 General English A1">
+            <option value="default">Spanish Greetings (Demo)</option>
+            <optgroup label="General English A1">
               <option value="lessons/general-english-a1/daily-routine.json">Daily Routine</option>
             </optgroup>
-            <optgroup label="💬 Special Discussion">
+            <optgroup label="Special Discussion">
               <option value="lessons/discussion-en/4-day-work-week.xml">4-Day Work Week</option>
             </optgroup>
-            <optgroup label="🔬 Special: Keeping Up with Science">
+            <optgroup label="Special: Keeping Up with Science">
               <option value="lessons/science-en/ai-and-the-brain-intermediate.json">AI And The Brain (B1)</option>
               <option value="lessons/science-en/ai-and-the-brain-upper-intermediate.json">AI And The Brain (B2)</option>
               <option value="lessons/science-en/brain-cells-motivation-advanced.json">Brain Cells That Keep You Motivated (C1)</option>
               <option value="lessons/science-en/multilingual-younger-brains-elementary.json">Multilingual People Have Younger Brains (A2)</option>
               <option value="lessons/science-en/fusion-energy.json">Fusion Energy (B2)</option>
             </optgroup>
-            <optgroup label="🗣️ Spoken English">
+            <optgroup label=" Spoken English">
               <option value="lessons/spoken-en/how-to-love-your-work.xml">How To Love Your Work</option>
               <option value="lessons/spoken-en/4-day-work-week.xml">4-Day Work Week</option>
             </optgroup>
@@ -545,7 +545,7 @@
       <!-- Active Banners -->
       <div id="breakout-banner" class="bg-amber-50 border-b border-amber-200 p-2 px-4 hidden text-xs text-amber-900 flex flex-wrap justify-between items-center gap-2">
         <div class="flex items-center gap-2">
-          <span>🚪</span>
+          <span></span>
           <span class="font-semibold">Active Breakout Room: <span id="breakout-banner-room-name">Main</span></span>
         </div>
         <div id="breakout-banner-quick-links" class="flex items-center space-x-1"></div>
@@ -636,13 +636,12 @@
       <!-- Drawer Header -->
       <div class="p-2.5 bg-gray-50 border-b border-gray-200 flex items-center justify-between flex-none">
         <span id="drawer-title" class="font-bold text-gray-800 text-xs flex items-center space-x-1">
-          <span>💬</span>
+          <span></span>
           <span data-i18n="classroom.toolChat">Chat</span>
         </span>
         <div class="flex items-center space-x-1">
           <button id="pin-drawer-btn" onclick="togglePinDrawer()" class="p-1 text-gray-500 hover:text-cosy-700 hover:bg-gray-200 rounded-lg transition text-xs touch-target" title="Pin drawer" aria-label="Pin drawer" data-i18n-title="classroom.pinDrawer">
-            📌
-          </button>
+            </button>
           <button id="close-drawer-btn" onclick="closeDrawer()" class="p-1 text-gray-500 hover:text-red-600 hover:bg-gray-200 rounded-lg transition text-xs font-bold touch-target" title="Close" aria-label="Close">
             ✕
           </button>
@@ -725,14 +724,14 @@
   <div id="floating-video-container" class="sm:hidden pointer-events-auto">
     <div id="floating-teacher-tile" onclick="toggleEnlargeTile('floating-teacher-tile')" class="floating-video-tile cursor-pointer top-12 right-2">
       <div id="teacher-video-slot" class="w-full h-full bg-gray-900 flex items-center justify-center text-white text-[10px]">
-        <span class="font-bold">Teacher 📹</span>
+        <span class="font-bold">Teacher </span>
       </div>
       <span class="absolute bottom-1 left-1 bg-black/60 text-white text-[9px] px-1 rounded font-bold">Teacher</span>
     </div>
 
     <div id="floating-student-tile" onclick="toggleOwnTileControls(event)" class="floating-video-tile cursor-pointer top-48 right-2">
       <div id="student-video-slot" class="w-full h-full bg-gray-900 flex items-center justify-center text-white text-[10px]">
-        <span class="font-bold">You 📹</span>
+        <span class="font-bold">You </span>
       </div>
       <span class="absolute bottom-1 left-1 bg-black/60 text-white text-[9px] px-1 rounded font-bold">You</span>
     </div>
@@ -745,8 +744,8 @@
       <button onclick="toggleOwnTileControls(event)" class="text-gray-400 hover:text-white font-bold text-xs">✕</button>
     </div>
     <div class="flex space-x-2">
-      <button onclick="toggleMicMute()" class="flex-1 px-2 py-1.5 bg-gray-800 hover:bg-gray-700 rounded-xl text-xs font-semibold">🎤 Mic</button>
-      <button onclick="toggleCameraMute()" class="flex-1 px-2 py-1.5 bg-gray-800 hover:bg-gray-700 rounded-xl text-xs font-semibold">📹 Cam</button>
+      <button onclick="toggleMicMute()" class="flex-1 px-2 py-1.5 bg-gray-800 hover:bg-gray-700 rounded-xl text-xs font-semibold">Mic</button>
+      <button onclick="toggleCameraMute()" class="flex-1 px-2 py-1.5 bg-gray-800 hover:bg-gray-700 rounded-xl text-xs font-semibold">Cam</button>
     </div>
   </div>
 
@@ -756,7 +755,7 @@
       <div class="w-10 h-1 bg-gray-300 rounded-full mb-1"></div>
       <div class="w-full flex items-center justify-between px-2">
         <span id="bottom-sheet-title" class="font-bold text-gray-800 text-xs flex items-center space-x-1">
-          <span>💬</span>
+          <span></span>
           <span data-i18n="classroom.toolChat">Chat</span>
         </span>
         <button onclick="closeBottomSheet()" class="text-gray-500 hover:text-red-600 font-bold p-1 text-xs touch-target">✕</button>
@@ -768,7 +767,7 @@
 
   <footer id="phone-bottom-bar" class="bg-white border-t border-gray-200 flex sm:hidden items-center justify-around p-1 z-20 flex-none">
     <button onclick="switchSidebarTab('chat')" class="flex flex-col items-center justify-center p-1 text-gray-600 hover:text-cosy-700 touch-target" title="Chat" aria-label="Chat">
-      <span class="text-lg">💬</span>
+      <span class="text-lg"></span>
       <span class="text-[10px] font-medium">Chat</span>
     </button>
     <button onclick="switchSidebarTab('timer')" class="flex flex-col items-center justify-center p-1 text-gray-600 hover:text-cosy-700 touch-target" title="Timer" aria-label="Timer">
@@ -776,19 +775,19 @@
       <span class="text-[10px] font-medium">Timer</span>
     </button>
     <button onclick="switchSidebarTab('dict')" class="flex flex-col items-center justify-center p-1 text-gray-600 hover:text-cosy-700 touch-target" title="Dictionary" aria-label="Dictionary">
-      <span class="text-lg">📖</span>
+      <span class="text-lg"></span>
       <span class="text-[10px] font-medium">Dict</span>
     </button>
     <button onclick="switchSidebarTab('verbs')" class="flex flex-col items-center justify-center p-1 text-gray-600 hover:text-cosy-700 touch-target" title="Verbs" aria-label="Verbs">
-      <span class="text-lg">🔤</span>
+      <span class="text-lg"></span>
       <span class="text-[10px] font-medium">Verbs</span>
     </button>
     <button onclick="switchSidebarTab('notes')" class="flex flex-col items-center justify-center p-1 text-gray-600 hover:text-cosy-700 touch-target" title="Notes" aria-label="Notes">
-      <span class="text-lg">📝</span>
+      <span class="text-lg"></span>
       <span class="text-[10px] font-medium">Notes</span>
     </button>
     <button data-requires="activities" onclick="switchSidebarTab('activities')" class="flex flex-col items-center justify-center p-1 text-gray-600 hover:text-cosy-700 hidden touch-target" title="Prompts" aria-label="Prompts">
-      <span class="text-lg">💡</span>
+      <span class="text-lg"></span>
       <span class="text-[10px] font-medium">Prompts</span>
     </button>
   </footer>
@@ -798,7 +797,7 @@
     <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col p-4 space-y-3 shadow-2xl">
       <div class="flex items-center justify-between border-b border-gray-100 pb-2">
         <h3 class="font-extrabold text-base text-gray-900 flex items-center space-x-2">
-          <span>📚</span>
+          <span></span>
           <span>Platform Lesson Catalog</span>
         </h3>
         <button onclick="toggleLessonCatalogModal()" class="p-1 text-gray-400 hover:text-gray-700 font-bold touch-target">✕</button>
@@ -812,7 +811,7 @@
     <div class="bg-white rounded-2xl max-w-lg w-full p-4 space-y-3 shadow-2xl">
       <div class="flex items-center justify-between border-b border-gray-100 pb-2">
         <h3 class="font-extrabold text-base text-gray-900 flex items-center space-x-2">
-          <span>🚪</span>
+          <span></span>
           <span>Breakout Rooms Manager</span>
         </h3>
         <button onclick="toggleBreakoutRoomsModal()" class="p-1 text-gray-400 hover:text-gray-700 font-bold touch-target">✕</button>
@@ -1825,7 +1824,7 @@
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
         link.className = 'inline-block px-4 py-2 bg-green-600 hover:bg-green-700 text-white text-xs font-bold rounded-xl transition shadow';
-        link.textContent = `📹 Join ${providerName} Session`;
+        link.textContent = `Join ${providerName} Session`;
         wrapper.appendChild(link);
 
         placeholder.appendChild(wrapper);
@@ -1864,7 +1863,7 @@
           <div class="border border-gray-200 rounded-xl p-3 bg-gray-50/50 catalog-course-item" data-title="${safeTitle.toLowerCase()}">
             <div class="flex justify-between items-center mb-2">
               <div class="font-bold text-gray-800 text-xs">${safeTitle} <span class="text-[10px] bg-cosy-100 text-cosy-700 px-1.5 py-0.5 rounded font-mono ml-1">${safeLevel.toUpperCase()}</span></div>
-              <button onclick="loadCourseRoadmapIntoModal('${safeId}')" class="px-2 py-1 bg-cosy-600 text-white rounded text-[11px] font-semibold hover:bg-cosy-700 transition">View Lessons 📖</button>
+              <button onclick="loadCourseRoadmapIntoModal('${safeId}')" class="px-2 py-1 bg-cosy-600 text-white rounded text-[11px] font-semibold hover:bg-cosy-700 transition">View Lessons </button>
             </div>
             <div id="course-sequence-${safeId}" class="hidden mt-2 pt-2 border-t border-gray-200 space-y-1"></div>
           </div>
@@ -1916,7 +1915,7 @@
               <div>
                 <div class="font-bold text-gray-800 text-[11px]">#${safeNum}: ${safeTitle}</div>
               </div>
-              <span class="text-[10px] bg-green-50 text-green-700 font-bold px-1.5 py-0.5 rounded">Launch 🎥</span>
+              <span class="text-[10px] bg-green-50 text-green-700 font-bold px-1.5 py-0.5 rounded">Launch </span>
             </div>
           `;
         });
@@ -2013,7 +2012,7 @@
             // Dynamically add option if loaded from full catalog
             const opt = document.createElement('option');
             opt.value = lessonPath;
-            opt.textContent = `📖 ${lessonPath.split('/').pop().replace('.json', '')}`;
+            opt.textContent = `${lessonPath.split('/').pop().replace('.json', '')}`;
             opt.selected = true;
             selectEl.appendChild(opt);
           }
@@ -2187,7 +2186,7 @@
         if (tag === "cosy-teacher-notes") {
           const type = child.getAttribute("type") || "instruction";
           const noteClass = type === "speech" ? "teacher-note-speech" : "teacher-note-instruction";
-          const icon = type === "speech" ? "💬" : "💡";
+          const icon = type === "speech" ? "" : "";
           const title = type === "speech" ? "Suggested Speech Script & CCQs" : "Stage Aim & Guidance";
 
           if (currentRole === 'teacher') {
@@ -2201,7 +2200,7 @@
         } else if (["p", "ul", "ol", "li", "h1", "h2", "h3"].includes(tag)) {
           output += `<${tag}>${renderXmlNodeToClassroomHtml(child, fKey)}</${tag}>`;
         } else if (tag === "cosy-instruction") {
-          output += `<div class="font-semibold text-cosy-600 my-2">📋 ${renderXmlNodeToClassroomHtml(child, fKey)}</div>`;
+          output += `<div class="font-semibold text-cosy-600 my-2">${renderXmlNodeToClassroomHtml(child, fKey)}</div>`;
         } else if (tag === "cosy-blockquote") {
           output += `<blockquote class="bg-gray-50 border-l-4 border-cosy-500 p-3 my-2 rounded-r-lg text-sm">${renderXmlNodeToClassroomHtml(child, fKey)}</blockquote>`;
         } else if (tag === "cosy-vocabulary") {
@@ -2239,7 +2238,7 @@
           output += `
             <div class="my-3 space-y-1">
               <input type="text" id="${fKey}" oninput="handleBlankInput('${fKey}', this.value)" placeholder="${safePlaceholder}" class="px-3 py-1.5 border border-gray-300 rounded-lg text-sm w-full max-w-sm focus:ring-2 focus:ring-cosy-500 font-medium">
-              ${currentRole === 'teacher' && ansList.length > 0 ? `<div class="answer-key-box">🔑 Key: ${safeAnsKey}</div>` : ''}
+              ${currentRole === 'teacher' && ansList.length > 0 ? `<div class="answer-key-box">Key: ${safeAnsKey}</div>` : ''}
               <div id="feedback-${fKey}" class="text-xs font-medium"></div>
             </div>
           `;
@@ -2273,7 +2272,7 @@
               const isCorrect = opt.getAttribute("correct") === "true";
               const optVal = escapeHtml(opt.textContent.trim());
               if (isCorrect) correctOpts.push(opt.textContent.trim());
-              output += `<label class="flex items-center space-x-2 text-xs p-2 rounded-lg border border-gray-200 bg-white hover:bg-cosy-50 cursor-pointer"><input type="radio" name="${qKey}" value="${optVal}" onchange="handleChoiceInput('${qKey}', this.value)"><span>${optVal}</span> ${currentRole === 'teacher' && isCorrect ? '<span class="text-green-600 font-bold ml-auto">✔️ Correct</span>' : ''}</label>`;
+              output += `<label class="flex items-center space-x-2 text-xs p-2 rounded-lg border border-gray-200 bg-white hover:bg-cosy-50 cursor-pointer"><input type="radio" name="${qKey}" value="${optVal}" onchange="handleChoiceInput('${qKey}', this.value)"><span>${optVal}</span> ${currentRole === 'teacher' && isCorrect ? '<span class="text-green-600 font-bold ml-auto">✔ Correct</span>' : ''}</label>`;
             });
             if (correctOpts.length > 0) answersMap[qKey] = correctOpts;
             const questionExplanation = q.getAttribute("explanation");
@@ -2283,7 +2282,7 @@
         } else if (tag === "cosy-essay") {
           output += `
             <div class="bg-gray-50 border border-dashed border-gray-300 rounded-xl p-4 my-3 text-xs">
-              <div class="font-bold text-gray-700 mb-1">📝 Open Text Practice</div>
+              <div class="font-bold text-gray-700 mb-1">Open Text Practice</div>
               <textarea id="${fKey}" oninput="handleBlankInput('${fKey}', this.value)" placeholder="Write your paragraph response here..." class="w-full h-24 p-2 border border-gray-300 rounded-lg text-xs font-sans"></textarea>
             </div>
           `;
@@ -2302,7 +2301,7 @@
       if (currentRole === 'teacher' && Array.isArray(slideNotes)) {
         slideNotes.forEach((tn) => {
           const noteClass = tn.type === "speech" ? "teacher-note-speech" : "teacher-note-instruction";
-          const icon = tn.type === "speech" ? "💬" : "💡";
+          const icon = tn.type === "speech" ? "" : "";
           const title = tn.title || (tn.type === "speech" ? "Suggested Speech Script & CCQs" : "Stage Aim & Guidance");
           output += `
             <div class="teacher-note-box ${noteClass}">
@@ -2317,7 +2316,7 @@
         slide.elements.forEach((el, idx) => {
           const fKey = `${prefix}_el_${idx}`;
           if (el.type === "instruction") {
-            output += `<div class="font-semibold text-cosy-600 my-2">📋 ${escapeHtml(el.content || '')}</div>`;
+            output += `<div class="font-semibold text-cosy-600 my-2">${escapeHtml(el.content || '')}</div>`;
           } else if (el.type === "blockquote") {
             output += `<blockquote class="bg-gray-50 border-l-4 border-cosy-500 p-3 my-2 rounded-r-lg text-sm whitespace-pre-wrap">${escapeHtml(el.content || '')}</blockquote>`;
           } else if (el.type === "input") {
@@ -2326,7 +2325,7 @@
             output += `
               <div class="my-3 space-y-1">
                 <input type="text" id="${fKey}" oninput="handleBlankInput('${fKey}', this.value)" placeholder="${el.placeholder || "Type response..."}" class="px-3 py-1.5 border border-gray-300 rounded-lg text-sm w-full max-w-sm focus:ring-2 focus:ring-cosy-500 font-medium">
-                ${currentRole === 'teacher' && el.answers ? `<div class="answer-key-box">🔑 Key: ${el.answers.join(' / ')}</div>` : ''}
+                ${currentRole === 'teacher' && el.answers ? `<div class="answer-key-box">Key: ${el.answers.join(' / ')}</div>` : ''}
               </div>
             `;
           } else if (el.type === "test") {
@@ -2336,7 +2335,7 @@
             if (el.options) {
               el.options.forEach(opt => {
                 const isCorrect = el.answers && el.answers.includes(opt);
-                output += `<label class="flex items-center space-x-2 text-xs p-2 rounded-lg border border-gray-200 bg-white hover:bg-cosy-50 cursor-pointer"><input type="radio" name="${fKey}" value="${escapeHtml(opt)}" onchange="handleChoiceInput('${fKey}', this.value)"><span>${escapeHtml(opt)}</span> ${currentRole === 'teacher' && isCorrect ? '<span class="text-green-600 font-bold ml-auto">✔️ Correct</span>' : ''}</label>`;
+                output += `<label class="flex items-center space-x-2 text-xs p-2 rounded-lg border border-gray-200 bg-white hover:bg-cosy-50 cursor-pointer"><input type="radio" name="${fKey}" value="${escapeHtml(opt)}" onchange="handleChoiceInput('${fKey}', this.value)"><span>${escapeHtml(opt)}</span> ${currentRole === 'teacher' && isCorrect ? '<span class="text-green-600 font-bold ml-auto">✔ Correct</span>' : ''}</label>`;
               });
             }
             output += `</div><div id="feedback-${fKey}" class="text-xs font-medium mt-2"></div></div>`;
@@ -2350,7 +2349,7 @@
             output += `<p class="text-sm leading-relaxed whitespace-pre-wrap font-semibold my-2">${escapeHtml(el.content || '')}</p>`;
           } else if (el.type === "studio-input") {
             const keyHtml = currentRole === 'teacher' && Array.isArray(el.teacherKey) && el.teacherKey.length
-              ? `<div class="answer-key-box">🔑 Key: ${el.teacherKey.map(escapeHtml).join(' / ')}</div>` : '';
+              ? `<div class="answer-key-box">Key: ${el.teacherKey.map(escapeHtml).join(' / ')}</div>` : '';
             output += `
               <div class="my-3 space-y-1">
                 <input type="text" id="${fKey}" aria-label="${escapeHtml(el.label || 'Your answer')}" oninput="handleBlankInput('${fKey}', this.value)" placeholder="${escapeHtml(el.placeholder || 'Type response...')}" class="px-3 py-1.5 border border-gray-300 rounded-lg text-sm w-full max-w-sm focus:ring-2 focus:ring-cosy-500 font-medium">
@@ -2360,7 +2359,7 @@
             const correct = currentRole === 'teacher' && Array.isArray(el.teacherKey) ? el.teacherKey : [];
             output += `<div class="bg-gray-50 border border-gray-200 rounded-xl p-4 my-3"><strong class="text-sm text-gray-800">${escapeHtml(el.question || '')}</strong><div class="space-y-1.5 mt-2" role="radiogroup">`;
             (Array.isArray(el.options) ? el.options : []).forEach(opt => {
-              output += `<label class="flex items-center space-x-2 text-xs p-2 rounded-lg border border-gray-200 bg-white hover:bg-cosy-50 cursor-pointer"><input type="radio" name="${fKey}" value="${escapeHtml(opt)}" onchange="handleChoiceInput('${fKey}', this.value)"><span>${escapeHtml(opt)}</span> ${correct.includes(opt) ? '<span class="text-green-600 font-bold ml-auto">✔️ Correct</span>' : ''}</label>`;
+              output += `<label class="flex items-center space-x-2 text-xs p-2 rounded-lg border border-gray-200 bg-white hover:bg-cosy-50 cursor-pointer"><input type="radio" name="${fKey}" value="${escapeHtml(opt)}" onchange="handleChoiceInput('${fKey}', this.value)"><span>${escapeHtml(opt)}</span> ${correct.includes(opt) ? '<span class="text-green-600 font-bold ml-auto">✔ Correct</span>' : ''}</label>`;
             });
             output += `</div></div>`;
           } else if ((el.type === "media" || el.type === "video-embed") && window.CosyStudioMedia) {
@@ -2370,7 +2369,7 @@
           } else if (el.type === "essay") {
             output += `
               <div class="bg-gray-50 border border-dashed border-gray-300 rounded-xl p-4 my-3 text-xs">
-                <div class="font-bold text-gray-700 mb-1">📝 Open Text Practice</div>
+                <div class="font-bold text-gray-700 mb-1">Open Text Practice</div>
                 <textarea id="${fKey}" oninput="handleBlankInput('${fKey}', this.value)" placeholder="Write your response here..." class="w-full h-24 p-2 border border-gray-300 rounded-lg text-xs font-sans"></textarea>
               </div>
             `;
@@ -2481,7 +2480,7 @@
         } else {
           clearInterval(timerInterval);
           timerInterval = null;
-          if (window.CosyUI && window.CosyUI.toast) CosyUI.toast('⏱️ Time is up!', 'info');
+          if (window.CosyUI && window.CosyUI.toast) CosyUI.toast('⏱ Time is up!', 'info');
         }
       }, 1000);
     }
@@ -2510,19 +2509,19 @@
       const levelRaw = parts[0] ? parts[0].toUpperCase().replace('_', '-') : 'A1';
       const theme = parts[1] ? parts[1].replace('.json', '') : '';
 
-      let emoji = '📖';
-      if (theme.includes('animal')) emoji = '🐱';
-      else if (theme.includes('food') || theme.includes('drink')) emoji = '🍔';
-      else if (theme.includes('job') || theme.includes('work')) emoji = '💼';
-      else if (theme.includes('health') || theme.includes('body')) emoji = '🏥';
-      else if (theme.includes('living') || theme.includes('house')) emoji = '🏠';
-      else if (theme.includes('school') || theme.includes('education')) emoji = '📚';
-      else if (theme.includes('nature') || theme.includes('geography') || theme.includes('environment')) emoji = '🌿';
-      else if (theme.includes('travel') || theme.includes('place') || theme.includes('transport')) emoji = '✈️';
+      let emoji = '';
+      if (theme.includes('animal')) emoji = '';
+      else if (theme.includes('food') || theme.includes('drink')) emoji = '';
+      else if (theme.includes('job') || theme.includes('work')) emoji = '';
+      else if (theme.includes('health') || theme.includes('body')) emoji = '';
+      else if (theme.includes('living') || theme.includes('house')) emoji = '';
+      else if (theme.includes('school') || theme.includes('education')) emoji = '';
+      else if (theme.includes('nature') || theme.includes('geography') || theme.includes('environment')) emoji = '';
+      else if (theme.includes('travel') || theme.includes('place') || theme.includes('transport')) emoji = '✈';
       else if (theme.includes('sport') || theme.includes('hobby')) emoji = '⚽';
-      else if (theme.includes('feeling') || theme.includes('emotion')) emoji = '😊';
+      else if (theme.includes('feeling') || theme.includes('emotion')) emoji = '';
       else if (theme.includes('time')) emoji = '⏰';
-      else if (theme.includes('cloth') || theme.includes('appearance')) emoji = '👗';
+      else if (theme.includes('cloth') || theme.includes('appearance')) emoji = '';
 
       const word = item.word;
       const pos = item.pos || 'noun';
@@ -3126,13 +3125,13 @@
         case 'breakout-assignment':
           if (data.roomName) {
             showActivityBanner(`Breakout Room Assigned`, `You have been assigned to ${data.roomName}. Focus on pair/group discussion!`);
-            addChatMessage('System', `🔀 Assigned to Breakout ${data.roomName}`);
+            addChatMessage('System', `Assigned to Breakout ${data.roomName}`);
           }
           break;
         case 'breakout-task':
           if (data.roomName && (currentBreakoutRoom === data.roomName || currentRole === 'teacher')) {
             showActivityBanner(`Task for ${data.roomName}`, data.prompt);
-            addChatMessage('System', `🎯 Task dispatched to ${data.roomName}: "${data.prompt}"`);
+            addChatMessage('System', `Task dispatched to ${data.roomName}: "${data.prompt}"`);
           }
           break;
         case 'breakout-move':
@@ -3144,8 +3143,8 @@
         case 'breakout-recall':
           closeActivityBanner();
           if (window.cosyBreakoutTimer) window.cosyBreakoutTimer.hide();
-          addChatMessage('System', `📢 Teacher recalled all participants back to the main room.`);
-          if (window.CosyUI && window.CosyUI.toast) CosyUI.toast('📢 All participants recalled to the main room!', 'info');
+          addChatMessage('System', `Teacher recalled all participants back to the main room.`);
+          if (window.CosyUI && window.CosyUI.toast) CosyUI.toast('All participants recalled to the main room!', 'info');
           break;
         case 'call-teacher':
           if (isHost || currentRole === 'teacher' || (userProfile && userProfile.role === 'founder')) {
@@ -3353,12 +3352,12 @@
           container.innerHTML = `
             <div id="video-grid-container" class="w-full h-full flex flex-col gap-1.5 bg-black p-1 overflow-y-auto">
               <div id="peer-soft-limit-notice" class="hidden bg-amber-900/90 border border-amber-500/80 text-amber-100 text-[10px] p-1.5 rounded-lg flex items-center justify-between" data-i18n="classroom.peerLimitNotice">
-                <span>⚠️ More than 4 P2P participants detected. Consider switching to Jitsi for optimal performance.</span>
+                <span>⚠ More than 4 P2P participants detected. Consider switching to Jitsi for optimal performance.</span>
                 <button onclick="switchVideoProviderAndNotify('jitsi')" class="px-2 py-0.5 bg-amber-800 hover:bg-amber-700 text-white font-bold rounded">Switch Jitsi</button>
               </div>
               <div id="pinned-teacher-tile" class="relative w-full h-40 bg-gray-900 rounded-lg overflow-hidden flex items-center justify-center border-2 border-amber-400/80 shadow-lg flex-none">
                 <video id="${currentRole === 'teacher' ? 'local-video' : 'remote-video'}" autoplay playsinline ${currentRole === 'teacher' ? 'muted' : ''} class="w-full h-full object-cover" style="${currentRole === 'teacher' && isLocalVideoMirrored ? 'transform: scaleX(-1);' : ''}"></video>
-                <span class="absolute bottom-1 left-1 bg-amber-900/80 text-amber-200 text-[10px] px-2 py-0.5 rounded font-bold">📌 Teacher ${currentRole === 'teacher' ? '(You)' : ''}</span>
+                <span class="absolute bottom-1 left-1 bg-amber-900/80 text-amber-200 text-[10px] px-2 py-0.5 rounded font-bold">Teacher ${currentRole === 'teacher' ? '(You)' : ''}</span>
               </div>
               <div id="student-tiles-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 flex-1 min-h-[120px]">
                 <div class="relative w-full h-32 bg-gray-900 rounded-lg overflow-hidden flex items-center justify-center border border-gray-800">
@@ -3977,7 +3976,7 @@
         const span = document.createElement('span');
         if (isCorrect) {
           span.className = 'text-green-600 font-bold';
-          span.textContent = '✔️ Correct!';
+          span.textContent = '✔ Correct!';
         } else {
           span.className = 'text-red-600 font-bold';
           const displayKey = Array.isArray(answerKey) ? answerKey.join(' / ') : answerKey;
@@ -4186,23 +4185,23 @@
         html += `
           <div class="p-3 ${isCurrent ? 'bg-amber-100 border-amber-400' : 'bg-amber-50/50 border-amber-200'} border rounded-xl space-y-2 transition">
             <div class="flex justify-between items-center font-bold text-amber-900">
-              <span>🏠 ${r.name}</span>
+              <span>${r.name}</span>
               ${isCurrent ? '<span class="text-[10px] bg-green-200 text-green-900 px-1.5 py-0.5 rounded font-bold">You are here</span>' : '<span class="text-[10px] bg-amber-200 text-amber-900 px-1.5 py-0.5 rounded font-mono">Active</span>'}
             </div>
 
             <div class="space-y-1">
               <input type="text" id="task-input-${r.key}" placeholder="Specific task for ${r.name.split(' ')[0]} ${r.name.split(' ')[1]}..." class="w-full px-2 py-1 text-[11px] border border-amber-300 rounded-lg focus:ring-1 focus:ring-amber-500 bg-white">
               <button onclick="dispatchBreakoutTask('${r.key}', '${r.name}')" class="w-full py-0.5 bg-amber-800 hover:bg-amber-900 text-white font-bold rounded-lg text-[10px] transition shadow-sm">
-                🎯 Dispatch Sub-Room Task
+                Dispatch Sub-Room Task
               </button>
             </div>
 
             <div class="flex items-center gap-1.5 pt-1">
               <button onclick="joinBreakoutRoom('${r.key}', '${r.name}')" class="flex-1 py-1 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-lg text-[11px] transition shadow-sm">
-                🚪 ${isCurrent ? 'Current Room' : 'Enter / Move Here'}
+                ${isCurrent ? 'Current Room' : 'Enter / Move Here'}
               </button>
               <button onclick="broadcastBreakoutAssignment('${r.name}')" title="Assign students" class="px-2 py-1 bg-white border border-amber-300 text-amber-900 hover:bg-amber-100 font-bold rounded-lg text-[11px] transition">
-                📢 Assign
+                Assign
               </button>
             </div>
           </div>
@@ -4213,7 +4212,7 @@
       container.innerHTML = html;
 
       sendData({ type: 'breakout-generated', numRooms: numRooms, rooms: activeBreakoutRoomsList });
-      addChatMessage('System', `🔀 Created ${numRooms} active Breakout Rooms.`);
+      addChatMessage('System', `Created ${numRooms} active Breakout Rooms.`);
     }
 
     function joinBreakoutRoom(key, roomName) {
@@ -4247,7 +4246,7 @@
       }
 
       sendData({ type: 'breakout-move', user: currentRole, roomName: roomName });
-      addChatMessage('System', `🔀 Entered Breakout Sub-room: ${roomName}`);
+      addChatMessage('System', `Entered Breakout Sub-room: ${roomName}`);
     }
 
     function startVideoCallForBreakout(key) {
@@ -4287,7 +4286,7 @@
       startVideoCall({ skipMediaCheck: true });
 
       sendData({ type: 'breakout-move', user: currentRole, roomName: 'Main Room' });
-      addChatMessage('System', `🏠 Returned to Main Classroom.`);
+      addChatMessage('System', `Returned to Main Classroom.`);
     }
 
     function dispatchBreakoutTask(key, roomName) {
@@ -4299,7 +4298,7 @@
       }
 
       sendData({ type: 'breakout-task', roomKey: key, roomName: roomName, prompt: promptText });
-      addChatMessage('System', `🎯 Dispatched task to ${roomName}: "${promptText}"`);
+      addChatMessage('System', `Dispatched task to ${roomName}: "${promptText}"`);
       if (currentBreakoutRoom === roomName || currentRole === 'teacher') {
         showActivityBanner(`Task for ${roomName}`, promptText);
       }
@@ -4308,14 +4307,14 @@
 
     function broadcastBreakoutAssignment(roomName) {
       sendData({ type: 'breakout-assignment', roomName: roomName });
-      addChatMessage('System', `🔀 Assigned students to ${roomName}.`);
+      addChatMessage('System', `Assigned students to ${roomName}.`);
       if (window.CosyUI && window.CosyUI.toast) CosyUI.toast(`Sent assignment for ${roomName} to all connected peers.`, 'info');
     }
 
     function recallAllFromBreakouts() {
       sendData({ type: 'breakout-recall' });
       returnToMainRoom();
-      addChatMessage('System', `📢 Recalled all participants to the main room.`);
+      addChatMessage('System', `Recalled all participants to the main room.`);
       if (window.CosyUI && window.CosyUI.toast) CosyUI.toast('Recalled all participants back to the main room.', 'info');
       if (document.getElementById('breakout-rooms-modal')) {
         document.getElementById('breakout-rooms-modal').classList.add('hidden');
