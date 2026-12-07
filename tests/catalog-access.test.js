@@ -134,3 +134,22 @@ test('the student catalog merges granted courses that the manifest lacks', () =>
   assert.ok(html.includes('const fullManifest = await withGrantedCourses(manifest);'));
   assert.ok(html.includes('Array.isArray(window.CosyAuth.FULL_MANIFEST)'));
 });
+
+test('a visitor does not see a course the founder hid from the preview', () => {
+  const access = loadAccessRules();
+  const courses = [{ id: 'general-en-a1' }, { id: 'paid-fr-c1' }];
+  const ids = list => list.map(course => course.id).join(',');
+
+  assert.equal(ids(access.visibleCourses(courses, ['paid-fr-c1'], false)), 'general-en-a1');
+  assert.equal(ids(access.visibleCourses(courses, new Set(['paid-fr-c1']), false)), 'general-en-a1');
+  assert.equal(ids(access.visibleCourses(courses, null, false)), 'general-en-a1,paid-fr-c1');
+  assert.equal(ids(access.visibleCourses(courses, ['paid-fr-c1'], true)), 'general-en-a1,paid-fr-c1');
+  assert.equal(ids(access.visibleCourses(null, ['x'], false)), '');
+});
+
+test('the catalog reads the hidden list and refuses a hidden roadmap', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.ok(html.includes("client.rpc('hidden_course_ids')"));
+  assert.ok(html.includes('window.CosyAccess.visibleCourses(manifest, hiddenIds, !isVisitor)'));
+  assert.ok(html.includes('window.catalogHiddenCourseIds.has(courseParam)'));
+});
