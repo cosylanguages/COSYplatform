@@ -241,7 +241,7 @@
       const names = namesFor(state.review, 3, studentLabel, (item, name) => `${name} (${item.count})`);
       rows.push(`
         <a class="teacher-attention__item" href="#student-roster-section">
-          <span class="teacher-attention__icon" aria-hidden="true">📝</span>
+          <span class="teacher-attention__icon" aria-hidden="true"></span>
           <span class="teacher-attention__body">
             <strong>${escapeHtml(title)}</strong>
             <small>${escapeHtml(names)}</small>
@@ -271,7 +271,7 @@
         const detail = [item.student_name, sessionTime, item.lesson].filter(Boolean).join(' · ');
         rows.push(`
           <a class="teacher-attention__item" href="#teacher-schedule-section">
-            <span class="teacher-attention__icon" aria-hidden="true">📅</span>
+            <span class="teacher-attention__icon" aria-hidden="true"></span>
             <span class="teacher-attention__body">
               <strong>${escapeHtml(t('teacher.attention.missedSession'))}</strong>
               <small>${escapeHtml(detail)}</small>
@@ -298,7 +298,7 @@
       const names = namesFor(state.lowAccuracy, 3, studentLabel, (item, name) => `${name} ${item.pct}%`);
       rows.push(`
         <a class="teacher-attention__item" href="#my-students-section">
-          <span class="teacher-attention__icon" aria-hidden="true">🎯</span>
+          <span class="teacher-attention__icon" aria-hidden="true"></span>
           <span class="teacher-attention__body">
             <strong>${escapeHtml(title)}</strong>
             <small>${escapeHtml(names)}</small>

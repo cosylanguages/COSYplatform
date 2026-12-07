@@ -39,62 +39,62 @@
   };
 
   const VERTICALS = [
-    { id: 'academic', label: 'Academic & Research', icon: '🎓' },
-    { id: 'it', label: 'IT', icon: '💻' },
-    { id: 'hospitality', label: 'Hospitality & Tourism', icon: '🛎️' },
-    { id: 'legal', label: 'Legal & Translation', icon: '⚖️' },
-    { id: 'marketing', label: 'Marketing & Content', icon: '📣' },
-    { id: 'career', label: 'Career & Interviews', icon: '🧭' }
+    { id: 'academic', label: 'Academic & Research', icon: '' },
+    { id: 'it', label: 'IT', icon: '' },
+    { id: 'hospitality', label: 'Hospitality & Tourism', icon: '' },
+    { id: 'legal', label: 'Legal & Translation', icon: '⚖' },
+    { id: 'marketing', label: 'Marketing & Content', icon: '' },
+    { id: 'career', label: 'Career & Interviews', icon: '' }
   ];
 
   const RECIPES = {
     general: [
-      { skill: 'speaking', label: 'Speak', icon: '🗣️' },
-      { skill: 'writing', label: 'Write', icon: '✍️' }
+      { skill: 'speaking', label: 'Speak', icon: '' },
+      { skill: 'writing', label: 'Write', icon: '✍' }
     ],
     exam: [
-      { skill: 'speaking', label: 'Exam speaking', icon: '🗣️' },
-      { skill: 'writing', label: 'Exam writing', icon: '✍️' }
+      { skill: 'speaking', label: 'Exam speaking', icon: '' },
+      { skill: 'writing', label: 'Exam writing', icon: '✍' }
     ],
     spoken: [
       { skill: 'speaking', focus: 'fluency', label: 'Fluency sprint', icon: '⚡' },
-      { skill: 'speaking', focus: 'interaction', label: 'Interaction drill', icon: '💬' }
+      { skill: 'speaking', focus: 'interaction', label: 'Interaction drill', icon: '' }
     ],
     travelling: [
-      { skill: 'speaking', label: 'Travel role-play', icon: '🧳' },
-      { skill: 'issue', label: 'Fix it', icon: '🧩' }
+      { skill: 'speaking', label: 'Travel role-play', icon: '' },
+      { skill: 'issue', label: 'Fix it', icon: '' }
     ],
     relocation: [
-      { skill: 'speaking', label: 'Relocation role-play', icon: '🏠' },
-      { skill: 'issue', label: 'Fix it', icon: '🧩' }
+      { skill: 'speaking', label: 'Relocation role-play', icon: '' },
+      { skill: 'issue', label: 'Fix it', icon: '' }
     ],
     professional: [
-      { skill: 'speaking', label: 'Workplace speaking', icon: '🗣️' },
-      { skill: 'writing', label: 'Workplace writing', icon: '✍️' }
+      { skill: 'speaking', label: 'Workplace speaking', icon: '' },
+      { skill: 'writing', label: 'Workplace writing', icon: '✍' }
     ],
     cinema: [
-      { skill: 'speaking', label: 'Scene talk', icon: '🎬' },
-      { skill: 'writing', label: 'Film review', icon: '✍️' }
+      { skill: 'speaking', label: 'Scene talk', icon: '' },
+      { skill: 'writing', label: 'Film review', icon: '✍' }
     ],
     discussion: [
-      { skill: 'speaking', label: 'Open the debate', icon: '💬' },
-      { skill: 'speaking', label: 'Respond and rebut', icon: '🗣️' }
+      { skill: 'speaking', label: 'Open the debate', icon: '' },
+      { skill: 'speaking', label: 'Respond and rebut', icon: '' }
     ],
     pronunciation: [
-      { skill: 'speaking', focus: 'sound', label: 'Sound drill', icon: '🔊' },
-      { skill: 'speaking', focus: 'shadowing', label: 'Shadowing', icon: '🎧' }
+      { skill: 'speaking', focus: 'sound', label: 'Sound drill', icon: '▸' },
+      { skill: 'speaking', focus: 'shadowing', label: 'Shadowing', icon: '' }
     ],
     grammar: [
-      { skill: 'writing', label: 'Grammar in context', icon: '✍️' },
-      { skill: 'speaking', label: 'Use it aloud', icon: '🗣️' }
+      { skill: 'writing', label: 'Grammar in context', icon: '✍' },
+      { skill: 'speaking', label: 'Use it aloud', icon: '' }
     ],
     vocabulary: [
-      { skill: 'speaking', label: 'Use the new words', icon: '💬' },
-      { skill: 'writing', label: 'Write with them', icon: '✍️' }
+      { skill: 'speaking', label: 'Use the new words', icon: '' },
+      { skill: 'writing', label: 'Write with them', icon: '✍' }
     ],
     'phrasal-verbs': [
-      { skill: 'speaking', label: 'Phrasal verb drill', icon: '💬' },
-      { skill: 'writing', label: 'Put them in a scene', icon: '✍️' }
+      { skill: 'speaking', label: 'Phrasal verb drill', icon: '' },
+      { skill: 'writing', label: 'Put them in a scene', icon: '✍' }
     ]
   };
 
@@ -145,7 +145,7 @@
 
   function verticalIcon(id) {
     const found = VERTICALS.find((item) => item.id === id);
-    return found ? found.icon : '💼';
+    return found ? found.icon : '';
   }
 
   function getRecipe(course) {

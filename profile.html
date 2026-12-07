@@ -1177,11 +1177,11 @@
   </style>
   <link rel="stylesheet" href="https://cosylanguages.github.io/COSYlanguages/css/ecosystem-strip.css?v=20261202-3">
   <script src="vendor/supabase-js-2.49.1/supabase.js"></script>
-  <script src="shared/js/config.js"></script>
-  <script src="shared/js/auth-guard.js"></script>
-  <script src="shared/js/auth-sso.js"></script>
-  <script src="shared/js/lazy-script.js"></script>
-  <script src="shared/js/i18n.js"></script>
+  <script src="shared/js/config.js?v=20261206-7"></script>
+  <script src="shared/js/auth-guard.js?v=20261206-7"></script>
+  <script src="shared/js/auth-sso.js?v=20261206-7"></script>
+  <script src="shared/js/lazy-script.js?v=20261206-7"></script>
+  <script src="shared/js/i18n.js?v=20261206-7"></script>
   <link rel="stylesheet" href="shared/css/editorial.css?v=20261206-6">
 </head>
 <body>
@@ -3506,12 +3506,12 @@
     if (window.CosyVocabIndex) return Promise.resolve();
     if (vocabIndexPromise) return vocabIndexPromise;
     if (window.CosyLazy && typeof window.CosyLazy.load === 'function') {
-      vocabIndexPromise = window.CosyLazy.load('shared/js/vocab-index.js');
+      vocabIndexPromise = window.CosyLazy.load('shared/js/vocab-index.js?v=20261206-7');
       return vocabIndexPromise;
     }
     vocabIndexPromise = new Promise((resolve, reject) => {
       const script = document.createElement('script');
-      script.src = 'shared/js/vocab-index.js';
+      script.src = 'shared/js/vocab-index.js?v=20261206-7';
       script.onload = () => resolve();
       script.onerror = () => reject(new Error('Vocabulary index failed to load'));
       (document.head || document.documentElement).appendChild(script);

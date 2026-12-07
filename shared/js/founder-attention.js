@@ -119,7 +119,7 @@
       );
       rows.push(`
         <a class="founder-attention__item" href="#access-requests-container">
-          <span class="founder-attention__icon" aria-hidden="true">🔑</span>
+          <span class="founder-attention__icon" aria-hidden="true"></span>
           <span class="founder-attention__body">
             <strong>${escapeHtml(title)}</strong>
             <small>${escapeHtml(names)}</small>
@@ -135,7 +135,7 @@
       const names = namesFor(state.urgent, 3, report => reportPair(report, reportNames));
       rows.push(`
         <a class="founder-attention__item founder-attention__item--urgent" href="#moderation-reports-section">
-          <span class="founder-attention__icon" aria-hidden="true">🛡️</span>
+          <span class="founder-attention__icon" aria-hidden="true"></span>
           <span class="founder-attention__body">
             <strong>${escapeHtml(title)}</strong>
             <small>${escapeHtml(names)}</small>
@@ -151,7 +151,7 @@
       const names = namesFor(state.other, 3, report => reportPair(report, reportNames));
       rows.push(`
         <a class="founder-attention__item" href="#moderation-reports-section">
-          <span class="founder-attention__icon" aria-hidden="true">📝</span>
+          <span class="founder-attention__icon" aria-hidden="true"></span>
           <span class="founder-attention__body">
             <strong>${escapeHtml(title)}</strong>
             <small>${escapeHtml(names)}</small>

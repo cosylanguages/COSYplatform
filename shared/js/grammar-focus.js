@@ -58,7 +58,7 @@
     var linkOnly = el.display === 'link';
     var title = el.title ? '<div class="grammar-focus__title">' + esc(el.title) + '</div>' : '';
     var link = '<a class="grammar-focus__link" href="' + esc(url) + '" target="_blank" rel="noopener">' +
-      '📘 ' + esc(id) + ' ↗</a>';
+      '' + esc(id) + ' ↗</a>';
     var body = linkOnly
       ? '<div class="grammar-focus__bar">' + link + '</div>'
       : '<div data-grammar-embed="' + esc(id) + '" data-grammar-embed-chrome="off"></div>' +

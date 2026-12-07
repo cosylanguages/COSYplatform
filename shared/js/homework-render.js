@@ -265,7 +265,7 @@
       </div>`;
     }
     return `<div class="hw-recorder">
-      <button type="button" class="hw-btn hw-btn--primary" data-hw-action="record-start">🎙️ ${escapeHtml(t('homework.record'))}</button>
+      <button type="button" class="hw-btn hw-btn--primary" data-hw-action="record-start">▸ ${escapeHtml(t('homework.record'))}</button>
     </div>`;
   }
 
@@ -291,7 +291,7 @@
           <article class="hw-task hw-task--soft">
             <p class="hw-task__prompt">${escapeHtml(t(read.promptKey || 'homework.readAloud'))}</p>
             <blockquote class="hw-quote">${escapeHtml(read.text)}</blockquote>
-            <button type="button" class="hw-btn hw-btn--quiet" data-hw-action="speak-model" data-hw-text="${escapeHtml(read.text)}">🔊 ${escapeHtml(t('homework.playModel'))}</button>
+            <button type="button" class="hw-btn hw-btn--quiet" data-hw-action="speak-model" data-hw-text="${escapeHtml(read.text)}">▸ ${escapeHtml(t('homework.playModel'))}</button>
           </article>
         ` : ''}
       </section>
@@ -337,7 +337,7 @@
           <div class="hw-listen-actions">
             ${listening.playing
               ? `<button type="button" class="hw-btn hw-btn--danger" data-hw-action="listen-stop">⏹ ${escapeHtml(t('homework.stopListening'))}</button>`
-              : `<button type="button" class="hw-btn hw-btn--primary" data-hw-action="listen-play">🔊 ${escapeHtml(t('homework.playListening'))}</button>`}
+              : `<button type="button" class="hw-btn hw-btn--primary" data-hw-action="listen-play">▸ ${escapeHtml(t('homework.playListening'))}</button>`}
             <button type="button" class="hw-btn hw-btn--quiet" data-hw-action="toggle-transcript">${escapeHtml(listening.showTranscript ? t('homework.hideTranscript') : t('homework.showTranscript'))}</button>
           </div>
           <div class="hw-transcript" ${listening.showTranscript ? '' : 'hidden'}>${escapeHtml(section.script || '').replace(/\n/g, '<br>')}</div>
@@ -562,7 +562,7 @@
       <span class="hw-lesson__body">
         <span class="hw-lesson__title">${escapeHtml(lesson.title || lesson.id)}</span>
         <span class="hw-lesson__chips">
-          <span>🗣️</span><span>✍️</span><span>🎧</span><span>🧩</span><span>📚</span>
+          <span></span><span>✍</span><span></span><span></span><span></span>
         </span>
       </span>
       <span class="${statusClass(status)}">${escapeHtml(t(statusKey(status)))}</span>

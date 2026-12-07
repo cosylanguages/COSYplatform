@@ -563,7 +563,7 @@
           const arrow = document.createElement('span');
           arrow.textContent = '➔';
           const rightInput = document.createElement('input');
-          rightInput.placeholder = '✔️ Correct expression';
+          rightInput.placeholder = '✔ Correct expression';
           rightInput.value = pair.correct || '';
           rightInput.addEventListener('input', () => { pair.correct = rightInput.value; changed(false); });
           const delBtn = document.createElement('button');
@@ -1106,7 +1106,7 @@
       item.className = 'preview-block';
       const number = document.createElement('span');
       number.className = 'preview-block-number';
-      if (block.type === 'teacher_note') number.textContent = '🔒';
+      if (block.type === 'teacher_note') number.textContent = '';
       else number.textContent = String(++shown).padStart(2, '0');
       item.appendChild(number);
 
@@ -1130,7 +1130,7 @@
         input.setAttribute('aria-label', 'Preview answer for activity ' + (index + 1));
         item.appendChild(input);
         if (previewMode === 'teacher' && Array.isArray(block.answers) && block.answers.length) {
-          item.appendChild(teacherKeyBox('🔑 Key: ' + block.answers.join(' / ')));
+          item.appendChild(teacherKeyBox('Key: ' + block.answers.join(' / ')));
         }
       } else if (block.type === 'vocab_list') {
         const grid = document.createElement('div');
@@ -1139,7 +1139,7 @@
           const card = document.createElement('div');
           card.className = 'vocab-card';
           card.innerHTML = `
-            <div class="vocab-word-badge"><span class="vocab-icon">📖</span> ${escapeHtml(v.word || 'Word')}</div>
+            <div class="vocab-word-badge"><span class="vocab-icon"></span> ${escapeHtml(v.word || 'Word')}</div>
             ${v.definition ? `<div class="vocab-def">${escapeHtml(v.definition)}</div>` : ''}
             ${v.example ? `<div class="vocab-example">“${escapeHtml(v.example)}”</div>` : ''}
           `;
@@ -1186,7 +1186,7 @@
         const box = document.createElement('div');
         box.className = 'modern-essay-box';
         box.innerHTML = `
-          <div class="modern-essay-label">✍️ Your Written Response</div>
+          <div class="modern-essay-label">✍ Your Written Response</div>
           <textarea class="modern-essay-textarea" placeholder="Draft your answer here..."></textarea>
         `;
         item.appendChild(box);
@@ -1199,7 +1199,7 @@
           card.innerHTML = `
             <span class="correction-wrong">❌ ${escapeHtml(pair.incorrect || '')}</span>
             <span class="correction-arrow">➔</span>
-            <span class="correction-right">✔️ ${escapeHtml(pair.correct || '')}</span>
+            <span class="correction-right">✔ ${escapeHtml(pair.correct || '')}</span>
           `;
           list.appendChild(card);
         });

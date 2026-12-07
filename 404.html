@@ -40,27 +40,27 @@
 
       const js1 = document.createElement('script');
       js1.async = false;
-      js1.src = basePath + 'shared/js/config.js';
+      js1.src = basePath + 'shared/js/config.js?v=20261206-7';
       head.appendChild(js1);
 
       const js2 = document.createElement('script');
       js2.async = false;
-      js2.src = basePath + 'shared/js/auth-guard.js';
+      js2.src = basePath + 'shared/js/auth-guard.js?v=20261206-7';
       head.appendChild(js2);
 
       const jsSso = document.createElement('script');
       jsSso.async = false;
-      jsSso.src = basePath + 'shared/js/auth-sso.js';
+      jsSso.src = basePath + 'shared/js/auth-sso.js?v=20261206-7';
       head.appendChild(jsSso);
 
       const jsCms = document.createElement('script');
       jsCms.async = false;
-      jsCms.src = basePath + 'shared/js/cms-editor.js';
+      jsCms.src = basePath + 'shared/js/cms-editor.js?v=20261206-7';
       head.appendChild(jsCms);
 
       const js3 = document.createElement('script');
       js3.async = false;
-      js3.src = basePath + 'shared/js/i18n.js';
+      js3.src = basePath + 'shared/js/i18n.js?v=20261206-7';
       head.appendChild(js3);
 
       window.mountCosyLangSwitcher = function() {
@@ -75,7 +75,7 @@
       const js4 = document.createElement('script');
       js4.async = false;
       js4.onload = () => { if (window.mountCosyLangSwitcher) window.mountCosyLangSwitcher(); };
-      js4.src = basePath + 'shared/js/lang-switcher.js?v=20261206-1';
+      js4.src = basePath + 'shared/js/lang-switcher.js?v=20261206-7';
       head.appendChild(js4);
     })();
   </script>

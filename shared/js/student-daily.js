@@ -318,9 +318,9 @@
 
   function cardIcon(card, slot) {
     if (slot && slot.icon) return slot.icon;
-    if (card.skill === 'writing') return '✍️';
-    if (card.skill === 'issue') return '🧩';
-    return '🗣️';
+    if (card.skill === 'writing') return '✍';
+    if (card.skill === 'issue') return '';
+    return '';
   }
 
   function cardLabel(card, slot) {
@@ -391,7 +391,7 @@
           <div class="student-today__controls">
             <label class="student-today__select-label" for="student-today-product">Learning product</label>
             <select id="student-today-product" class="student-today__select">${options}</select>
-            <span class="student-today__streak" title="Consecutive days with at least one challenge completed">🔥 ${streak}-day streak</span>
+            <span class="student-today__streak" title="Consecutive days with at least one challenge completed">${streak}-day streak</span>
           </div>
         </div>
         ${verticals}

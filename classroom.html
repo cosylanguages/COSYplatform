@@ -20,26 +20,26 @@
   <!-- Supabase JS Client -->
   <script src="vendor/supabase-js-2.49.1/supabase.js"></script>
   <!-- Config & Auth Guard -->
-  <script src="shared/js/config.js"></script>
-  <script src="shared/js/auth-guard.js"></script>
-  <script src="shared/js/turn.js"></script>
-  <script src="shared/js/progress.js"></script>
-  <script src="shared/js/auth-sso.js"></script>
-  <script src="shared/js/cms-editor.js"></script>
-  <script src="shared/js/ui-toast.js"></script>
-  <script src="shared/js/lesson-resolver.js"></script>
-  <script src="shared/js/grammar-focus.js"></script>
-  <script src="shared/js/studio-media.js"></script>
-  <script src="shared/js/studio-games.js"></script>
-  <script src="shared/js/whiteboard-core.js"></script>
-  <script src="shared/js/whiteboard-view.js"></script>
-  <script src="shared/js/classroom-journey.js?v=20261202-13"></script>
-  <script src="shared/js/classroom-media-check.js?v=20261202-1"></script>
-  <script src="shared/js/classroom-session-clock.js?v=20261202-1"></script>
-  <script src="shared/js/classroom-breakout-panel.js?v=20261202-2"></script>
-  <script src="shared/js/classroom-breakout-timer.js?v=20261202-2"></script>
-  <script src="shared/js/classroom-live-answers.js?v=20261202-1"></script>
-  <script src="shared/js/classroom-presence.js?v=20261204-1"></script>
+  <script src="shared/js/config.js?v=20261206-7"></script>
+  <script src="shared/js/auth-guard.js?v=20261206-7"></script>
+  <script src="shared/js/turn.js?v=20261206-7"></script>
+  <script src="shared/js/progress.js?v=20261206-7"></script>
+  <script src="shared/js/auth-sso.js?v=20261206-7"></script>
+  <script src="shared/js/cms-editor.js?v=20261206-7"></script>
+  <script src="shared/js/ui-toast.js?v=20261206-7"></script>
+  <script src="shared/js/lesson-resolver.js?v=20261206-7"></script>
+  <script src="shared/js/grammar-focus.js?v=20261206-7"></script>
+  <script src="shared/js/studio-media.js?v=20261206-7"></script>
+  <script src="shared/js/studio-games.js?v=20261206-7"></script>
+  <script src="shared/js/whiteboard-core.js?v=20261206-7"></script>
+  <script src="shared/js/whiteboard-view.js?v=20261206-7"></script>
+  <script src="shared/js/classroom-journey.js?v=20261206-7"></script>
+  <script src="shared/js/classroom-media-check.js?v=20261206-7"></script>
+  <script src="shared/js/classroom-session-clock.js?v=20261206-7"></script>
+  <script src="shared/js/classroom-breakout-panel.js?v=20261206-7"></script>
+  <script src="shared/js/classroom-breakout-timer.js?v=20261206-7"></script>
+  <script src="shared/js/classroom-live-answers.js?v=20261206-7"></script>
+  <script src="shared/js/classroom-presence.js?v=20261206-7"></script>
   <!-- Design Tokens -->
   <link rel="stylesheet" href="shared/css/tokens.css?v=20261125-2">
   <link rel="stylesheet" href="shared/css/classroom-journey.css?v=20261202-13">
@@ -1126,7 +1126,7 @@
     let classroomPresence = null;
     let classroomPresenceWarningShown = false;
 
-    // Whiteboard: board rules in shared/js/whiteboard-core.js, drawing in whiteboard-view.js.
+    // Whiteboard: board rules in shared/js/whiteboard-core.js?v=20261206-7, drawing in whiteboard-view.js.
     // The host (teacher) keeps the board; students send ops to the host, which checks and shares them.
     let boardView = null;
     let stageView = 'lesson'; // 'lesson' or 'board'
@@ -2561,7 +2561,7 @@
       if (!vocabIndexPromise) {
         vocabIndexPromise = new Promise((resolve, reject) => {
           const script = document.createElement('script');
-          script.src = 'shared/js/vocab-index.js';
+          script.src = 'shared/js/vocab-index.js?v=20261206-7';
           script.onload = () => resolve();
           script.onerror = () => reject(new Error('Failed to load vocab index'));
           document.head.appendChild(script);
@@ -2576,7 +2576,7 @@
       if (!irregularVerbsPromise) {
         irregularVerbsPromise = new Promise((resolve, reject) => {
           const script = document.createElement('script');
-          script.src = 'shared/js/irregular-verbs.js';
+          script.src = 'shared/js/irregular-verbs.js?v=20261206-7';
           script.onload = () => resolve();
           script.onerror = () => reject(new Error('Failed to load irregular verbs'));
           document.head.appendChild(script);

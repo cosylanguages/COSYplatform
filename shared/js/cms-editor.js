@@ -226,7 +226,7 @@ window.CosyCMS = window.CosyCMS || {};
 
     toolbar.innerHTML = `
       <span style="font-weight: 700; color: #38bdf8; display: flex; align-items: center; gap: 4px;">
-        👑 CMS
+        CMS
       </span>
       <button id="cosy-cms-btn-edit" style="
         background: #0284c7;
@@ -238,7 +238,7 @@ window.CosyCMS = window.CosyCMS || {};
         cursor: pointer;
         font-size: 0.8rem;
         transition: background 0.15s ease;
-      ">✏️ Edit Page Content</button>
+      ">✏ Edit Page Content</button>
       <button id="cosy-cms-btn-save" style="
         background: #059669;
         color: white;
@@ -249,7 +249,7 @@ window.CosyCMS = window.CosyCMS || {};
         cursor: pointer;
         font-size: 0.8rem;
         transition: background 0.15s ease;
-      ">💾 Save & Publish Live</button>
+      ">Save & Publish Live</button>
       <span id="cosy-cms-status" style="font-size: 0.75rem; color: #94a3b8;"></span>
     `;
 
@@ -286,7 +286,7 @@ window.CosyCMS = window.CosyCMS || {};
 
     if (editBtn) {
       editBtn.style.background = isEditing ? '#e11d48' : '#0284c7';
-      editBtn.textContent = isEditing ? '🛑 Stop Editing' : '✏️ Edit Page Content';
+      editBtn.textContent = isEditing ? 'Stop Editing' : '✏ Edit Page Content';
     }
 
     if (statusSpan) {

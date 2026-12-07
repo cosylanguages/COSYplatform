@@ -317,7 +317,7 @@
     const sections = [
       {
         id: 'speaking',
-        icon: '🗣️',
+        icon: '',
         titleKey: 'homework.speaking',
         leadKey: 'homework.speakingLead',
         tasks: [
@@ -344,7 +344,7 @@
       },
       {
         id: 'writing',
-        icon: '✍️',
+        icon: '✍',
         titleKey: 'homework.writing',
         leadKey: 'homework.writingLead',
         tasks: [
@@ -374,7 +374,7 @@
       },
       {
         id: 'listening',
-        icon: '🎧',
+        icon: '',
         titleKey: 'homework.listening',
         leadKey: 'homework.listeningLead',
         script: listeningScript,
@@ -388,7 +388,7 @@
       },
       {
         id: 'grammar',
-        icon: '🧩',
+        icon: '',
         titleKey: 'homework.grammar',
         leadKey: 'homework.grammarLead',
         questions: grammarQuestions,
@@ -403,7 +403,7 @@
       },
       {
         id: 'vocabulary',
-        icon: '📚',
+        icon: '',
         titleKey: 'homework.vocabulary',
         leadKey: 'homework.vocabularyLead',
         gaps,

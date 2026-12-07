@@ -1389,23 +1389,23 @@
     }
   </style>
   <script src="vendor/supabase-js-2.49.1/supabase.js"></script>
-  <script src="shared/js/config.js"></script>
-  <script src="shared/js/auth-guard.js"></script>
-  <script src="shared/js/auth-sso.js"></script>
-  <script src="shared/js/cms-editor.js"></script>
-  <script src="shared/js/lazy-script.js"></script>
-  <script src="shared/js/grammar-focus.js"></script>
-  <script src="shared/js/lesson-resolver.js"></script>
-  <script src="shared/js/studio-media.js"></script>
-  <script src="shared/js/studio-games.js"></script>
-  <script src="shared/js/ui-toast.js"></script>
-  <script src="shared/js/i18n.js"></script>
-  <script src="shared/js/teacher-attention.js?v=20261204-2"></script>
-  <script src="shared/js/teacher-next.js?v=20261202-1"></script>
-  <script src="shared/js/teacher-homework.js?v=20261202-1"></script>
-  <script src="shared/js/lang-switcher.js?v=20261206-1"></script>
-  <script src="shared/js/mode-switcher.js"></script>
-  <script src="shared/js/authoring.js"></script>
+  <script src="shared/js/config.js?v=20261206-7"></script>
+  <script src="shared/js/auth-guard.js?v=20261206-7"></script>
+  <script src="shared/js/auth-sso.js?v=20261206-7"></script>
+  <script src="shared/js/cms-editor.js?v=20261206-7"></script>
+  <script src="shared/js/lazy-script.js?v=20261206-7"></script>
+  <script src="shared/js/grammar-focus.js?v=20261206-7"></script>
+  <script src="shared/js/lesson-resolver.js?v=20261206-7"></script>
+  <script src="shared/js/studio-media.js?v=20261206-7"></script>
+  <script src="shared/js/studio-games.js?v=20261206-7"></script>
+  <script src="shared/js/ui-toast.js?v=20261206-7"></script>
+  <script src="shared/js/i18n.js?v=20261206-7"></script>
+  <script src="shared/js/teacher-attention.js?v=20261206-7"></script>
+  <script src="shared/js/teacher-next.js?v=20261206-7"></script>
+  <script src="shared/js/teacher-homework.js?v=20261206-7"></script>
+  <script src="shared/js/lang-switcher.js?v=20261206-7"></script>
+  <script src="shared/js/mode-switcher.js?v=20261206-7"></script>
+  <script src="shared/js/authoring.js?v=20261206-7"></script>
   <link rel="stylesheet" href="https://cosylanguages.github.io/COSYlanguages/css/ecosystem-strip.css?v=20261202-3">
   <link rel="stylesheet" href="shared/css/editorial.css?v=20261206-6">
   <link rel="stylesheet" href="shared/css/teacher-homework.css?v=20261202-1">
@@ -3456,7 +3456,7 @@
       if (!window.CosyVocabIndex) {
         if (resultsDiv) resultsDiv.innerHTML = `<p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;">Loading dictionary…</p>`;
         try {
-          await window.CosyLazy.load('shared/js/vocab-index.js');
+          await window.CosyLazy.load('shared/js/vocab-index.js?v=20261206-7');
         } catch (err) {
           if (resultsDiv) resultsDiv.innerHTML = `<p style="color: #ef4444;">Could not load the dictionary.</p>`;
           return;
@@ -3567,7 +3567,7 @@
       if (!window.CosyIrregularVerbs) {
         if (resultsDiv) resultsDiv.innerHTML = `<p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;">Loading dictionary…</p>`;
         try {
-          await window.CosyLazy.load('shared/js/irregular-verbs.js');
+          await window.CosyLazy.load('shared/js/irregular-verbs.js?v=20261206-7');
         } catch (err) {
           if (resultsDiv) resultsDiv.innerHTML = `<p style="color: #ef4444;">Could not load the dictionary.</p>`;
           return;
