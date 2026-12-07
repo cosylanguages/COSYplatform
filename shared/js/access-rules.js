@@ -41,6 +41,48 @@
     return workspaceForRole(value) + (search || '');
   }
 
+  /**
+   * Decides what the catalog entry point does for the current session.
+   *
+   * A visitor reads the catalog and a roadmap; a lesson link still asks for an
+   * account. A signed-in student is sent to their workspace, staff stay.
+   *
+   * @param {{authenticated?: boolean, role?: string, bareRoot?: boolean, hasLesson?: boolean,
+   *   hasCourse?: boolean, hasLevel?: boolean, search?: string}} options
+   * @returns {{action: 'redirect', target: string, needsLogin?: boolean} |
+   *   {action: 'render', view: 'catalog'|'roadmap', role: string, isStaff: boolean, isVisitor: boolean}}
+   */
+  function catalogRoute(options) {
+    const opts = options || {};
+    const search = opts.search || '';
+    const authenticated = Boolean(opts.authenticated);
+    const role = authenticated ? normalizeRole(opts.role) : 'visitor';
+    const isStaff = authenticated && STAFF_ROLES.includes(role);
+
+    if (opts.bareRoot) {
+      return authenticated
+        ? { action: 'redirect', target: 'profile.html' }
+        : { action: 'redirect', target: 'index.html' + search };
+    }
+
+    if (opts.hasLesson) {
+      if (!authenticated) return { action: 'redirect', target: 'login.html', needsLogin: true };
+      return { action: 'redirect', target: (isStaff ? WORKSPACES.teacher : WORKSPACES.student) + search };
+    }
+
+    if (authenticated && !isStaff) {
+      return { action: 'redirect', target: workspaceForRole(role) + search };
+    }
+
+    return {
+      action: 'render',
+      view: opts.hasCourse && opts.hasLevel ? 'roadmap' : 'catalog',
+      role,
+      isStaff,
+      isVisitor: !authenticated
+    };
+  }
+
   global.CosyAccess = {
     ROLES,
     STAFF_ROLES,
@@ -48,6 +90,7 @@
     isStaff,
     isStudent,
     workspaceForRole,
-    catalogRedirect
+    catalogRedirect,
+    catalogRoute
   };
 })(typeof window !== 'undefined' ? window : globalThis);

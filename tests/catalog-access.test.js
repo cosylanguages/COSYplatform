@@ -45,18 +45,78 @@ test('students are sent to their workspace from the catalog', () => {
 test('the bare app root opens the profile while index.html stays the catalog', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   assert.ok(html.includes('const isBareAppRoot ='));
-  assert.ok(html.includes("window.location.replace('profile.html')"));
-  assert.ok(html.indexOf('if (isBareAppRoot') < html.indexOf('if (!isStaff)'));
+  assert.ok(html.includes('bareRoot: isBareAppRoot && !lessonParam && !courseParam && !levelParam'));
+  assert.ok(html.indexOf('catalogRoute({') < html.indexOf('renderPublicCatalog(authState)'));
 });
 
-test('the catalog page checks the signed-in role before rendering', () => {
+test('a visitor reads the catalog and a roadmap but not a lesson', () => {
+  const access = loadAccessRules();
+
+  const catalog = access.catalogRoute({ authenticated: false });
+  assert.equal(catalog.action, 'render');
+  assert.equal(catalog.view, 'catalog');
+  assert.equal(catalog.role, 'visitor');
+  assert.equal(catalog.isStaff, false);
+  assert.equal(catalog.isVisitor, true);
+
+  const roadmap = access.catalogRoute({ authenticated: false, hasCourse: true, hasLevel: true });
+  assert.equal(roadmap.view, 'roadmap');
+  assert.equal(roadmap.isVisitor, true);
+  assert.equal(
+    access.catalogRoute({ authenticated: false, hasLesson: true }).action,
+    'redirect'
+  );
+  assert.equal(
+    access.catalogRoute({ authenticated: false, hasLesson: true }).target,
+    'login.html'
+  );
+  assert.equal(
+    access.catalogRoute({ authenticated: false, hasLesson: true }).needsLogin,
+    true
+  );
+});
+
+test('the bare app root sends a visitor to the catalog and a member to the profile', () => {
+  const access = loadAccessRules();
+  assert.equal(access.catalogRoute({ authenticated: false, bareRoot: true }).target, 'index.html');
+  assert.equal(access.catalogRoute({ authenticated: false, bareRoot: true, search: '?lang=fr' }).target, 'index.html?lang=fr');
+  assert.equal(access.catalogRoute({ authenticated: true, role: 'student', bareRoot: true }).target, 'profile.html');
+  assert.equal(access.catalogRoute({ authenticated: true, role: 'teacher', bareRoot: true }).target, 'profile.html');
+});
+
+test('signed-in members keep today’s routing', () => {
+  const access = loadAccessRules();
+  assert.equal(
+    access.catalogRoute({ authenticated: true, role: 'student', search: '?course=en-a1' }).target,
+    'student.html?course=en-a1'
+  );
+  assert.equal(
+    access.catalogRoute({ authenticated: true, role: 'student', hasLesson: true, search: '?lesson=x' }).target,
+    'student.html?lesson=x'
+  );
+  assert.equal(
+    access.catalogRoute({ authenticated: true, role: 'teacher', hasLesson: true, search: '?lesson=x' }).target,
+    'teacher.html?lesson=x'
+  );
+  assert.equal(access.catalogRoute({ authenticated: true, role: 'teacher' }).view, 'catalog');
+  assert.equal(access.catalogRoute({ authenticated: true, role: 'founder', hasCourse: true, hasLevel: true }).view, 'roadmap');
+});
+
+test('the catalog page delegates its routing to the shared rule', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   assert.ok(html.includes('shared/js/access-rules.js'));
-  assert.ok(html.includes('const authState = await checkAuthentication();'));
-  assert.ok(html.includes('if (!authState.authenticated)'));
-  assert.ok(html.includes('window.CosyAccess.isStaff(role)'));
-  assert.ok(html.includes('window.CosyAccess.catalogRedirect(role, window.location.search)'));
-  assert.ok(html.indexOf('if (!authState.authenticated)') < html.indexOf('renderPublicCatalog(authState)'));
+  assert.ok(html.includes('window.CosyAccess.catalogRoute({'));
+  assert.ok(html.indexOf('catalogRoute({') < html.indexOf('renderPublicCatalog(authState)'));
+  assert.ok(html.includes('route.needsLogin'));
+  assert.ok(html.includes('(route && route.isVisitor)'));
+  // A lesson deep link still asks for an account.
+  assert.match(html, /if \(route\.needsLogin\) \{\s*window\.location\.href = `login\.html\?redirect=/);
+});
+
+test('the roadmap offers a visitor a way to sign in', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.ok(html.includes('const isVisitor = !(window.catalogAuthState && window.catalogAuthState.authenticated);'));
+  assert.ok(html.includes('data-i18n="common.signIn"'));
 });
 
 test('the hub page checks the signed-in role before rendering', () => {

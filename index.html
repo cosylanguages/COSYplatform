@@ -304,44 +304,38 @@
       await window.CosyI18n.ready;
 
       const authState = await checkAuthentication();
-      if (!authState.authenticated) {
-        const loginUrl = `login.html?redirect=${encodeURIComponent(window.location.href)}&v=20261125-2`;
-        window.location.href = loginUrl;
-        return;
-      }
-
-      const role = window.CosyAccess
-        ? window.CosyAccess.normalizeRole(authState.role)
-        : authState.role;
-      const isStaff = window.CosyAccess
-        ? window.CosyAccess.isStaff(role)
-        : (role === 'teacher' || role === 'founder');
-
-      // The bare app root is the entry point: signed-in people land on their
-      // profile. The catalog stays available at the explicit index.html URL.
+      // The catalog is the public face of the platform: a visitor may read the
+      // course list and a roadmap, but every lesson link still asks for an
+      // account. `CosyAccess.catalogRoute` owns that decision.
       const currentPath = window.location.pathname;
       const isBareAppRoot = /\/$/.test(currentPath) || /\/COSYplatform$/.test(currentPath);
-      if (isBareAppRoot && !lessonParam && !courseParam && !levelParam) {
-        window.location.replace('profile.html');
+      const route = window.CosyAccess
+        ? window.CosyAccess.catalogRoute({
+          authenticated: authState.authenticated,
+          role: authState.role,
+          bareRoot: isBareAppRoot && !lessonParam && !courseParam && !levelParam,
+          hasLesson: Boolean(lessonParam),
+          hasCourse: Boolean(courseParam),
+          hasLevel: Boolean(levelParam),
+          search: window.location.search
+        })
+        : null;
+
+      if (route && route.action === 'redirect') {
+        if (route.needsLogin) {
+          window.location.href = `login.html?redirect=${encodeURIComponent(window.location.href)}&v=20261125-2`;
+          return;
+        }
+        window.location.replace(route.target);
         return;
       }
 
-      if (lessonParam) {
-        const targetPage = isStaff ? 'teacher.html' : 'student.html';
-        window.location.replace(`${targetPage}${window.location.search}`);
-        return;
-      }
-
-      if (!isStaff) {
-        const destination = window.CosyAccess
-          ? window.CosyAccess.catalogRedirect(role, window.location.search)
-          : `student.html${window.location.search}`;
-        window.location.replace(destination);
-        return;
-      }
+      const role = route ? route.role : (authState.role || 'student');
+      window.catalogAuthState = authState;
 
       if (courseParam && levelParam) {
-        const canOpenCourse = role === 'founder' ||
+        const canOpenCourse = (route && route.isVisitor) ||
+          role === 'founder' ||
           !window.CosyAuth ||
           typeof window.CosyAuth.canAccessCourseId !== 'function' ||
           window.CosyAuth.canAccessCourseId(courseParam, authState);
@@ -823,6 +817,7 @@
         const roadmap = await roadmapRes.json();
 
         const role = 'student';
+        const isVisitor = !(window.catalogAuthState && window.catalogAuthState.authenticated);
         const totalLessons = roadmap.sequence.length;
         const availableCount = roadmap.sequence.filter(item => window.CosyLessons.getLessonState(item, role) === 'available').length;
         const summaryText = roadmap.teacherLed
@@ -841,6 +836,7 @@
               </div>
               <div style="display: flex; align-items: center; gap: 12px;">
                 <div id="header-lang-switcher"></div>
+                ${isVisitor ? `<a href="login.html?redirect=${encodeURIComponent(window.location.href)}&v=20261125-2" class="btn" style="background: var(--hub-primary) !important; color: var(--editorial-on-accent) !important; border-color: transparent !important;" data-i18n="common.signIn">${window.CosyI18n.t('common.signIn')}</a>` : ''}
                 <a href="index.html" style="color: var(--cosy-color-ink-muted, #64748b); text-decoration: none; font-size: 0.9rem;" data-i18n="common.backToCatalog">${window.CosyI18n.t('common.backToCatalog')}</a>
               </div>
             </div>

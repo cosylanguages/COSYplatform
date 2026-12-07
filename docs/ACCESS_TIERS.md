@@ -119,6 +119,8 @@ queue, audit log, live floor, CMS overrides.
 1. **Visitor state in `index.html`.** Stop redirecting anonymous visitors. Render the catalog
    with `role: 'visitor'`; keep the existing sign-in CTA; send lesson links to
    `login.html?redirect=…`; keep signed-in students going to `student.html`.
+   *Done: `CosyAccess.catalogRoute` in `shared/js/access-rules.js` owns the decision and
+   `tests/catalog-access.test.js` covers the visitor, student and staff paths.*
 2. **Make `is_public_preview` a real switch.** Today it is `true` on every row and no page
    reads it. Use it to decide which courses a visitor sees, and add a pgTAP test that an
    anonymous client reads catalog metadata and no lesson body.
