@@ -226,6 +226,7 @@ window.CosySSO = window.CosySSO || {};
   /**
    * Export functions on window.CosySSO
    */
+  window.CosySSO.getSupabaseClient = getSupabaseClient;
   window.CosySSO.parseHashTokens = parseHashTokens;
   window.CosySSO.restoreSessionFromHash = restoreSessionFromHash;
   window.CosySSO.buildEcosystemUrlWithTokens = buildEcosystemUrlWithTokens;

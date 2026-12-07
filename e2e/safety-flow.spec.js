@@ -17,6 +17,12 @@ test('student requests access, reports and blocks; founder approves and resolves
   await studentPage.waitForURL(/\/student\.html/);
   await expect(studentPage.locator('#assigned-teacher-name')).toHaveText('Test Teacher');
 
+  const offered = await studentPage.locator('#course-request-select option').evaluateAll(
+    options => options.map(option => option.value)
+  );
+  expect(offered).toContain('general-fr-a1');
+  expect(offered).not.toContain('general-de-a1');
+
   await studentPage.selectOption('#course-request-select', 'general-fr-a1');
   await studentPage.fill('#course-request-note', 'Please add me to French A1.');
   await studentPage.click('#course-request-submit');

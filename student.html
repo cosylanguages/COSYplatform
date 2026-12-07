@@ -666,11 +666,7 @@
         if (error) throw error;
         if (status) status.textContent = 'Request sent. A teacher or founder will review it.';
       } catch (error) {
-        if (status) {
-          status.textContent = error.code === '23505'
-            ? 'You already have a pending request for this course.'
-            : `Could not send the request: ${error.message || 'unknown error'}`;
-        }
+        if (status) status.textContent = courseRequestErrorMessage(error);
       }
     }
 
@@ -1613,6 +1609,29 @@
       }).join('')}</div>`;
     }
 
+    // A request row points at public.courses, so only those courses can be asked
+    // for. Reading the table also drops courses the founder took out of the
+    // public preview. If the read fails the panel keeps the older behaviour.
+    async function loadRequestableCourseIds(client) {
+      if (!client) return null;
+      const { data, error } = await client
+        .from('courses')
+        .select('id')
+        .eq('is_public_preview', true);
+      if (error || !Array.isArray(data)) {
+        console.warn('[student] Could not load the requestable course list:', error);
+        return null;
+      }
+      return new Set(data.map(row => row.id));
+    }
+
+    function courseRequestErrorMessage(error) {
+      if (!error) return 'Could not send the request: unknown error';
+      if (error.code === '23505') return 'You already have a pending request for that course.';
+      if (error.code === '23503') return 'That course is not open for requests yet. Choose another one.';
+      return `Could not send the request: ${error.message || 'unknown error'}`;
+    }
+
     async function initCourseRequestPanel() {
       const profile = window.currentStudentProfile;
       const card = document.getElementById('course-request-card');
@@ -1621,6 +1640,7 @@
 
       const requests = await loadMyCourseAccessRequests();
       renderCourseRequestList(requests);
+      const requestableIds = await loadRequestableCourseIds(window.CosyAuth ? window.CosyAuth.client : null);
 
       const unavailable = new Set(requests
         .filter(request => request.status === 'pending' || request.status === 'approved')
@@ -1628,6 +1648,7 @@
       const manifest = window.currentStudentManifest || [];
       const requestable = manifest
         .filter(course => course.status !== 'not_yet_available')
+        .filter(course => !requestableIds || requestableIds.has(course.id))
         .filter(course => !unavailable.has(course.id))
         .filter(course => !window.CosyAuth.isCourseAccessible(course, profile))
         .sort((a, b) => String(a.title || '').localeCompare(String(b.title || '')));
@@ -1670,11 +1691,7 @@
         await initCourseRequestPanel();
       } catch (error) {
         console.error('[student] Course request failed:', error);
-        if (status) {
-          status.textContent = error.code === '23505'
-            ? 'You already have a pending request for that course.'
-            : `Could not send the request: ${error.message || 'unknown error'}`;
-        }
+        if (status) status.textContent = courseRequestErrorMessage(error);
       } finally {
         if (button) button.disabled = false;
       }

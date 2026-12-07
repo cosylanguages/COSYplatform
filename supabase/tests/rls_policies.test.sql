@@ -3,7 +3,7 @@
 
 BEGIN;
 
-SELECT plan(35);
+SELECT plan(37);
 
 -- Setup test helper schema for auth mocking
 CREATE SCHEMA IF NOT EXISTS tests;
@@ -366,6 +366,25 @@ SELECT is(
 SELECT ok(
     NOT has_function_privilege('anon', 'public.check_lesson_answer(text,text,text)', 'EXECUTE'),
     'TC-29 [PASS]: Anonymous users are not granted execute permission on answer checking'
+);
+
+-- The course request panel lists public.courses rows, so a student with no
+-- grants must be able to read them, and only them.
+SELECT tests.authenticate_as('44444444-4444-4444-4444-444444444444'::UUID);
+
+SELECT results_eq(
+    $$SELECT id FROM public.courses
+      WHERE is_public_preview
+        AND id IN ('general-en-a1', 'general-en-b1', 'general-fr-a1', 'test-hidden-de-a1')
+      ORDER BY id$$,
+    ARRAY['general-en-a1', 'general-en-b1', 'general-fr-a1'],
+    'TC-36 [PASS]: A student without grants reads exactly the public preview courses'
+);
+
+SELECT is(
+    (SELECT COUNT(*)::INTEGER FROM public.courses WHERE id = 'test-hidden-de-a1'),
+    0,
+    'TC-37 [PASS]: A student without grants cannot read a course hidden from the preview'
 );
 
 SELECT * FROM finish();
