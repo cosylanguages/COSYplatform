@@ -40,28 +40,28 @@
     // Every tab a strip can show. A host picks and orders them with data-slots="word,phrasal-verb";
     // without it a strip shows the default four below. `calendar` names the COSYdata calendar slot a tab reads.
     const TAB_REGISTRY = {
-        speaking: { id: 'speaking', label: 'Speaking Prompt', labelKey: 'strip_tab_speaking', icon: '🗣️' },
-        writing: { id: 'writing', label: 'Writing Prompt', labelKey: 'strip_tab_writing', icon: '✍️' },
-        fact: { id: 'fact', label: 'Fun Fact', labelKey: 'strip_tab_fact', icon: '💡' },
-        word: { id: 'word', label: 'Word of the Day', labelKey: 'strip_tab_word', icon: '📖', calendar: 'word' },
-        idiom: { id: 'idiom', label: 'Idiom of the Day', labelKey: 'strip_tab_idiom', icon: '💬', calendar: 'idiom' },
-        'phrasal-verb': { id: 'phrasal-verb', label: 'Phrasal Verb of the Day', labelKey: 'strip_tab_phrasal_verb', icon: '🔗', calendar: 'phrasal-verb', toolsLabel: '🔗 Drill it in COSYtools', toolsKey: 'strip_tools_phrasal' },
+        speaking: { id: 'speaking', label: 'Speaking Prompt', labelKey: 'strip_tab_speaking', icon: '' },
+        writing: { id: 'writing', label: 'Writing Prompt', labelKey: 'strip_tab_writing', icon: '✍' },
+        fact: { id: 'fact', label: 'Fun Fact', labelKey: 'strip_tab_fact', icon: '' },
+        word: { id: 'word', label: 'Word of the Day', labelKey: 'strip_tab_word', icon: '', calendar: 'word' },
+        idiom: { id: 'idiom', label: 'Idiom of the Day', labelKey: 'strip_tab_idiom', icon: '', calendar: 'idiom' },
+        'phrasal-verb': { id: 'phrasal-verb', label: 'Phrasal Verb of the Day', labelKey: 'strip_tab_phrasal_verb', icon: '', calendar: 'phrasal-verb', toolsLabel: 'Drill it in COSYtools', toolsKey: 'strip_tools_phrasal' },
         // verbs COSYtools can drill; `toolsLabel` swaps the footer link for one into the COSYtools Daily page
-        verb: { id: 'verb', label: 'Verb of the Day', labelKey: 'strip_tab_verb', icon: '🔤', calendar: 'verb', toolsLabel: '🛠️ Conjugate it in COSYtools', toolsKey: 'strip_tools_conjugate' },
-        'verb-prep': { id: 'verb-prep', label: 'Verb + Preposition', labelKey: 'strip_tab_verb_prep', icon: '🧩', calendar: 'verb-prep', toolsLabel: '🎯 Guess the preposition in COSYtools', toolsKey: 'strip_tools_preposition' },
-        'tongue-twister': { id: 'tongue-twister', label: 'Tongue Twister', labelKey: 'strip_tab_tongue_twister', icon: '👅' }
+        verb: { id: 'verb', label: 'Verb of the Day', labelKey: 'strip_tab_verb', icon: '', calendar: 'verb', toolsLabel: ' Conjugate it in COSYtools', toolsKey: 'strip_tools_conjugate' },
+        'verb-prep': { id: 'verb-prep', label: 'Verb + Preposition', labelKey: 'strip_tab_verb_prep', icon: '', calendar: 'verb-prep', toolsLabel: 'Guess the preposition in COSYtools', toolsKey: 'strip_tools_preposition' },
+        'tongue-twister': { id: 'tongue-twister', label: 'Tongue Twister', labelKey: 'strip_tab_tongue_twister', icon: '' }
     };
     const TABS_CONFIG = ['speaking', 'writing', 'fact'].map(id => TAB_REGISTRY[id]);
 
     // COSYpractice 7-day rotating schedule mapping
     const DAILY_SCHEDULE = {
-        0: { cat: 'speaking', label: 'Speaking Fluency', labelKey: 'strip_sched_speaking_fluency', icon: '🗣️', theme: 'speaking' },
-        1: { cat: 'writing', label: 'Writing & Expression', labelKey: 'strip_sched_writing_expression', icon: '✍️', theme: 'writing' },
-        2: { cat: 'grammar', label: 'Grammar Accuracy', labelKey: 'strip_sched_grammar_accuracy', icon: '📐', theme: 'all' },
-        3: { cat: 'speaking', label: 'Speaking Conversation', labelKey: 'strip_sched_speaking_conversation', icon: '🗣️', theme: 'speaking' },
-        4: { cat: 'writing', label: 'Writing & Opinion', labelKey: 'strip_sched_writing_opinion', icon: '✍️', theme: 'writing' },
-        5: { cat: 'vocabulary', label: 'Vocabulary Expansion', labelKey: 'strip_sched_vocabulary_expansion', icon: '📖', theme: 'all' },
-        6: { cat: 'speaking', label: 'Weekend Speaking Club', labelKey: 'strip_sched_weekend_speaking', icon: '🗣️', theme: 'speaking' }
+        0: { cat: 'speaking', label: 'Speaking Fluency', labelKey: 'strip_sched_speaking_fluency', icon: '', theme: 'speaking' },
+        1: { cat: 'writing', label: 'Writing & Expression', labelKey: 'strip_sched_writing_expression', icon: '✍', theme: 'writing' },
+        2: { cat: 'grammar', label: 'Grammar Accuracy', labelKey: 'strip_sched_grammar_accuracy', icon: '', theme: 'all' },
+        3: { cat: 'speaking', label: 'Speaking Conversation', labelKey: 'strip_sched_speaking_conversation', icon: '', theme: 'speaking' },
+        4: { cat: 'writing', label: 'Writing & Opinion', labelKey: 'strip_sched_writing_opinion', icon: '✍', theme: 'writing' },
+        5: { cat: 'vocabulary', label: 'Vocabulary Expansion', labelKey: 'strip_sched_vocabulary_expansion', icon: '', theme: 'all' },
+        6: { cat: 'speaking', label: 'Weekend Speaking Club', labelKey: 'strip_sched_weekend_speaking', icon: '', theme: 'speaking' }
     };
 
     function getDayOfYear() {
@@ -301,34 +301,34 @@
 
     // General-course writing cards carry an activity key; the chip shows a readable label for it.
     const WRITING_ACTIVITY_LABELS = {
-        describe: '🎨 Describe',
-        narrate: '📖 Tell a story',
-        inform: '📰 Inform',
-        persuade: '⚖️ Persuade',
-        explain: '🔍 Explain',
-        instruct: '🧭 Give instructions',
-        summarise: '🗂️ Summarise',
+        describe: 'Describe',
+        narrate: 'Tell a story',
+        inform: 'Inform',
+        persuade: '⚖ Persuade',
+        explain: 'Explain',
+        instruct: 'Give instructions',
+        summarise: ' Summarise',
         review: '⭐ Review',
-        'personal-message': '✉️ Personal message',
-        'formal-message': '📧 Formal message',
+        'personal-message': '✉ Personal message',
+        'formal-message': 'Formal message',
         'creative-writing': '✨ Creative writing',
-        journal: '📔 Journal'
+        journal: 'Journal'
     };
 
     // General-course speaking cards carry an activity key; the chip shows a readable label for it.
     const ACTIVITY_LABELS = {
-        brainstorm: '💡 Brainstorm',
-        analyse: '🔍 Analyse',
-        describe: '🎨 Describe',
-        compare: '⚖️ Compare',
-        discuss: '💬 Discuss',
-        narrate: '📖 Tell a story',
-        'role-play': '🎭 Role-play',
-        'problem-solving': '🧩 Problem-solving',
-        interview: '🎤 Interview',
-        plan: '🗂️ Plan together',
-        present: '📢 Present',
-        identify: '🔎 Identify'
+        brainstorm: 'Brainstorm',
+        analyse: 'Analyse',
+        describe: 'Describe',
+        compare: '⚖ Compare',
+        discuss: 'Discuss',
+        narrate: 'Tell a story',
+        'role-play': 'Role-play',
+        'problem-solving': 'Problem-solving',
+        interview: 'Interview',
+        plan: ' Plan together',
+        present: 'Present',
+        identify: 'Identify'
     };
 
     // The site-wide audience preference (js/core/audience.js) uses children/teens/adults/seniors; prompt cards
@@ -681,7 +681,7 @@
             this.container.innerHTML = `
                 <div class="daily-strip-header">
                     <div class="daily-strip-title-wrap">
-                        <span class="daily-strip-title-icon">🌟</span>
+                        <span class="daily-strip-title-icon"></span>
                         <h2 class="daily-strip-title">${this.escapeHTML(this.title)}</h2>
                         <span class="daily-strip-lang-badge">${this.lang.toUpperCase()}</span>
                         <a href="${COSY_DAILY_BOARD_URL}" class="daily-strip-all-link" title="${this.escapeHTML(t('strip_all_daily_title', 'Open the unified daily board'))}">${this.escapeHTML(t('strip_all_daily', 'All daily'))} <span aria-hidden="true">↗</span></a>
@@ -699,7 +699,7 @@
                             <span class="daily-strip-challenge-text">${this.escapeHTML(t('strip_today', 'Today:'))} <strong>${this.escapeHTML(this.scheduleLabel(todaySchedule))}</strong></span>
                         </a>
                         <div class="daily-strip-streak" title="${this.escapeHTML(t('strip_streak_title', 'Your current practice streak across COSYpractice and COSYlanguages'))}">
-                            🔥 <span class="daily-strip-streak-count">${currentStreak}</span> ${this.escapeHTML(t('strip_streak_days', 'day streak'))}
+                            <span class="daily-strip-streak-count">${currentStreak}</span> ${this.escapeHTML(t('strip_streak_days', 'day streak'))}
                         </div>
                         <button type="button" class="daily-strip-done-btn ${isDoneToday ? 'completed' : ''}" aria-label="${this.escapeHTML(t('strip_mark_done_aria', 'Mark daily practice done'))}">
                             ${isDoneToday ? this.escapeHTML(t('strip_done_today', '✓ Done today')) : this.escapeHTML(t('strip_mark_done', 'Mark done today'))}
@@ -1059,14 +1059,14 @@
                 // General-course cards practise the skill for its own sake: show the activity instead of an exam.
                 if (isSpeaking && !item.exam && item.activity) chips.push(`<span class="daily-strip-chip daily-strip-chip-activity">${this.escapeHTML(this.activityLabel(ACTIVITY_LABELS, 'strip_activity_', item.activity))}</span>`);
                 if (isWriting && !item.exam && item.activity) chips.push(`<span class="daily-strip-chip daily-strip-chip-activity">${this.escapeHTML(this.activityLabel(WRITING_ACTIVITY_LABELS, 'strip_writing_activity_', item.activity))}</span>`);
-                if (isSpeaking && item.speakSeconds) chips.push(`<span class="daily-strip-chip">🗣️ ${this.escapeHTML(chrome.speak)} ${this.escapeHTML(formatDuration(item.speakSeconds))}</span>`);
+                if (isSpeaking && item.speakSeconds) chips.push(`<span class="daily-strip-chip"> ${this.escapeHTML(chrome.speak)} ${this.escapeHTML(formatDuration(item.speakSeconds))}</span>`);
                 if (isWriting && (item.wordMin || item.wordMax)) {
                     const target = item.wordMin && item.wordMax
                         ? `${item.wordMin}-${item.wordMax} ${chrome.words}`
                         : `${item.wordMin || item.wordMax}+ ${chrome.words}`;
-                    chips.push(`<span class="daily-strip-chip">📝 ${this.escapeHTML(target)}</span>`);
+                    chips.push(`<span class="daily-strip-chip">${this.escapeHTML(target)}</span>`);
                 }
-                if (isWriting && item.writeMinutes && !isBeginnerWriting) chips.push(`<span class="daily-strip-chip">⏱️ ${this.escapeHTML(item.writeMinutes)} min</span>`);
+                if (isWriting && item.writeMinutes && !isBeginnerWriting) chips.push(`<span class="daily-strip-chip">⏱ ${this.escapeHTML(item.writeMinutes)} min</span>`);
                 const chipsHTML = chips.length ? `<div class="daily-strip-chips">${chips.join('')}</div>` : '';
 
                 // Both prompt tabs can carry follow-ups: speaking answers them aloud, writing uses them to extend the draft.
@@ -1087,7 +1087,7 @@
                 const answerId = `${this.uniqueId}_answer_${tab.id}`;
                 const translationButtonHTML = hasTranslation ? `
                     <button type="button" class="daily-strip-toggle-translation-btn" data-target="${this.uniqueId}_trans_${tab.id}">
-                        🌐 ${this.escapeHTML(t('strip_show_translation', 'Show Translation'))}
+                        ${this.escapeHTML(t('strip_show_translation', 'Show Translation'))}
                     </button>
                 ` : '';
                 const answerHTML = `
@@ -1100,7 +1100,7 @@
                     ? `<div class="daily-strip-answer" id="${answerId}"${this.recall ? ' hidden' : ''}>${answerHTML}</div>`
                     : answerHTML;
                 const revealHTML = isVocab
-                    ? `<button type="button" class="daily-strip-reveal-btn" data-target="${answerId}" aria-expanded="${this.recall ? 'false' : 'true'}" aria-label="${this.escapeHTML(this.recall ? t('strip_show_answer', 'Show answer') : t('strip_hide_answer', 'Hide answer'))}" title="${this.escapeHTML(this.recall ? t('strip_show_answer', 'Show answer') : t('strip_hide_answer', 'Hide answer'))}">${this.recall ? `👁️ ${this.escapeHTML(t('strip_show_answer', 'Show answer'))}` : `🙈 ${this.escapeHTML(t('strip_hide_answer', 'Hide answer'))}`}</button>`
+                    ? `<button type="button" class="daily-strip-reveal-btn" data-target="${answerId}" aria-expanded="${this.recall ? 'false' : 'true'}" aria-label="${this.escapeHTML(this.recall ? t('strip_show_answer', 'Show answer') : t('strip_hide_answer', 'Hide answer'))}" title="${this.escapeHTML(this.recall ? t('strip_show_answer', 'Show answer') : t('strip_hide_answer', 'Hide answer'))}">${this.recall ? ` ${this.escapeHTML(t('strip_show_answer', 'Show answer'))}` : `${this.escapeHTML(t('strip_hide_answer', 'Hide answer'))}`}</button>`
                     : '';
                 const tabDone = isTabDone(tab.id);
                 const owner = this.ownerLink(tab);
@@ -1119,7 +1119,7 @@
                     <div class="daily-strip-footer">
                         <div class="daily-strip-actions-left">
                             ${hasTranslation && !isVocab ? translationButtonHTML : ''}
-                            ${speakText ? `<button type="button" class="daily-strip-listen-btn" data-speak="${this.escapeHTML(speakText)}">🔊 ${this.escapeHTML(t('strip_listen', 'Listen'))}</button>` : ''}
+                            ${speakText ? `<button type="button" class="daily-strip-listen-btn" data-speak="${this.escapeHTML(speakText)}">${this.escapeHTML(t('strip_listen', 'Listen'))}</button>` : ''}
                             <button type="button" class="daily-strip-card-done ${tabDone ? 'completed' : ''}" data-done-tab="${tab.id}" aria-pressed="${tabDone}">${tabDone ? `✓ ${this.escapeHTML(t('strip_card_done', 'Done'))}` : `○ ${this.escapeHTML(t('strip_card_mark_done', 'Mark done'))}`}</button>
                             <button type="button" class="daily-strip-next-btn" data-next-tab>${this.escapeHTML(t('strip_next', 'Next'))} →</button>
                         </div>
@@ -1175,10 +1175,10 @@
                             const isHidden = transDiv.hasAttribute('hidden');
                             if (isHidden) {
                                 transDiv.removeAttribute('hidden');
-                                transBtn.textContent = `🌐 ${t('strip_hide_translation', 'Hide Translation')}`;
+                                transBtn.textContent = `${t('strip_hide_translation', 'Hide Translation')}`;
                             } else {
                                 transDiv.setAttribute('hidden', '');
-                                transBtn.textContent = `🌐 ${t('strip_show_translation', 'Show Translation')}`;
+                                transBtn.textContent = `${t('strip_show_translation', 'Show Translation')}`;
                             }
                         }
                     });
@@ -1193,13 +1193,13 @@
                         const hidden = answer.hasAttribute('hidden');
                         if (hidden) {
                             answer.removeAttribute('hidden');
-                            revealBtn.textContent = `🙈 ${t('strip_hide_answer', 'Hide answer')}`;
+                            revealBtn.textContent = `${t('strip_hide_answer', 'Hide answer')}`;
                             revealBtn.setAttribute('aria-expanded', 'true');
                             revealBtn.setAttribute('aria-label', t('strip_hide_answer', 'Hide answer'));
                             revealBtn.setAttribute('title', t('strip_hide_answer', 'Hide answer'));
                         } else {
                             answer.setAttribute('hidden', '');
-                            revealBtn.textContent = `👁️ ${t('strip_show_answer', 'Show answer')}`;
+                            revealBtn.textContent = ` ${t('strip_show_answer', 'Show answer')}`;
                             revealBtn.setAttribute('aria-expanded', 'false');
                             revealBtn.setAttribute('aria-label', t('strip_show_answer', 'Show answer'));
                             revealBtn.setAttribute('title', t('strip_show_answer', 'Show answer'));
