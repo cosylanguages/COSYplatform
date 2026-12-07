@@ -1908,3 +1908,10 @@ roadmap header carries a sign-in CTA for visitors. Nothing else moved: lesson bo
 served only to entitled roles, and `shared/js/lesson-resolver.js` still falls back to a static
 `fetch(lessonPath)`, so the deck files themselves are readable by URL — see
 `docs/ACCESS_TIERS.md` for the tier plan and the open deck-hosting decision.
+
+`courses.is_public_preview = false` removes a course from the visitor catalog and sends its
+roadmap link to sign-in. The catalog cannot read those rows (RLS hides them), so it calls
+`public.hidden_course_ids()`, which returns ids only; `CosyAccess.visibleCourses` does the
+filtering, and the call fails open so an unreachable database never blanks the catalog. The
+flag only covers courses that exist in `courses`, so run the roadmap ingest before treating it
+as a per-course paywall.

@@ -332,8 +332,15 @@
 
       const role = route ? route.role : (authState.role || 'student');
       window.catalogAuthState = authState;
+      window.catalogHiddenCourseIds = route && route.isVisitor
+        ? await loadHiddenCourseIds()
+        : new Set();
 
       if (courseParam && levelParam) {
+        if (route && route.isVisitor && window.catalogHiddenCourseIds.has(courseParam)) {
+          window.location.href = `login.html?redirect=${encodeURIComponent(window.location.href)}&v=20261125-2`;
+          return;
+        }
         const canOpenCourse = (route && route.isVisitor) ||
           role === 'founder' ||
           !window.CosyAuth ||
@@ -568,10 +575,31 @@
       `;
     }
 
+    // Courses the founder has taken out of the public preview. Row level security
+    // hides the rows themselves, so the ids come from a small security-definer
+    // function. If the call fails the catalog keeps today's behaviour.
+    async function loadHiddenCourseIds() {
+      const client = window.CosyAuth && window.CosyAuth.client;
+      if (!client || typeof client.rpc !== 'function') return new Set();
+      try {
+        const { data, error } = await client.rpc('hidden_course_ids');
+        if (error || !Array.isArray(data)) return new Set();
+        return new Set(data.map(row => row && row.course_id).filter(Boolean));
+      } catch (error) {
+        console.warn('Could not load the hidden course list:', error);
+        return new Set();
+      }
+    }
+
     function renderPublicCatalog(authState) {
       window.catalogAuthState = authState || window.catalogAuthState || {};
       authState = window.catalogAuthState;
-      const fullManifest = (window.CosyAuth && window.CosyAuth.FULL_MANIFEST) || [];
+      const hiddenIds = window.catalogHiddenCourseIds || new Set();
+      const isVisitor = !(authState && authState.authenticated);
+      const manifest = (window.CosyAuth && window.CosyAuth.FULL_MANIFEST) || [];
+      const fullManifest = window.CosyAccess
+        ? window.CosyAccess.visibleCourses(manifest, hiddenIds, !isVisitor)
+        : manifest;
       const languages = [...new Set(fullManifest.map(course => String(course.lang || '').toLowerCase()))]
         .sort((a, b) => catalogSortLanguages(a, b, fullManifest));
 

@@ -121,11 +121,20 @@ queue, audit log, live floor, CMS overrides.
    `login.html?redirect=…`; keep signed-in students going to `student.html`.
    *Done: `CosyAccess.catalogRoute` in `shared/js/access-rules.js` owns the decision and
    `tests/catalog-access.test.js` covers the visitor, student and staff paths.*
-2. **Make `is_public_preview` a real switch.** Today it is `true` on every row and no page
-   reads it. Use it to decide which courses a visitor sees, and add a pgTAP test that an
-   anonymous client reads catalog metadata and no lesson body.
-3. **Hygiene.** Revoke the `anon` grant on `lesson_answers`; decide the meaning of
-   `language_access IS NULL` and align the policy with it.
+2. **Make `is_public_preview` a real switch.** Row level security already hides a
+   `false` row from anon, but nothing read the flag, so it could not be used. The catalog now
+   calls `hidden_course_ids()` (`20261208000000_public_catalog_switch.sql`), a
+   security-definer function that returns ids only, and `CosyAccess.visibleCourses` drops
+   those courses from a visitor's catalog and refuses their roadmap. `rls_policies.test.sql`
+   proves the flag hides metadata from anon and still shows it to a granted student.
+   *Caveat: the flag only reaches the 31 of 85 published courses that have a `courses` row.
+   Run the roadmap ingest for the rest before relying on it as a per-course paywall.*
+3. **Hygiene.** *Done for `lesson_answers`: the stray `anon` grant is revoked and the test now
+   asserts the privilege is absent.* Still open: decide the meaning of
+   `language_access IS NULL` and align the policies with it. Today `'{}'` means "no
+   restriction" in `check_lesson_answer` but "no access" in the legacy
+   `student_lesson_content` policy, which is a contradiction worth resolving before a new
+   student hits it.
 4. **Self-serve sign-up.** OTP sign-up that creates a `student` profile with no grants, then
    the existing `course_access_requests` flow and the founder approval queue take over.
 5. **Decide the deck question** (see below), because it decides whether step 1 is honest.

@@ -83,6 +83,24 @@
     };
   }
 
+  /**
+   * Removes the courses the founder took out of the public preview.
+   *
+   * Signed-in people see the whole manifest; a visitor does not see a course
+   * whose syllabus is not public. `hiddenCourseIds` may be a Set or an array.
+   *
+   * @param {Array<{id: string}>} courses
+   * @param {Iterable<string>} hiddenCourseIds
+   * @param {boolean} authenticated
+   * @returns {Array<{id: string}>}
+   */
+  function visibleCourses(courses, hiddenCourseIds, authenticated) {
+    const list = Array.isArray(courses) ? courses : [];
+    if (authenticated) return list.slice();
+    const hidden = new Set(hiddenCourseIds || []);
+    return list.filter(course => course && !hidden.has(course.id));
+  }
+
   global.CosyAccess = {
     ROLES,
     STAFF_ROLES,
@@ -91,6 +109,7 @@
     isStudent,
     workspaceForRole,
     catalogRedirect,
-    catalogRoute
+    catalogRoute,
+    visibleCourses
   };
 })(typeof window !== 'undefined' ? window : globalThis);
