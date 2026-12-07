@@ -50,7 +50,7 @@ INSERT INTO public.moderation_reports
   (reporter_id, category, target_type, target_id, target_user_id, note, evidence, status, resolved_by, resolved_at)
 VALUES (
   'aaaaaaaa-0000-0000-0000-0000000000e2',
-  'adult_teen_contact',
+  'boundary_violation',
   'profile',
   'aaaaaaaa-0000-0000-0000-0000000000e3',
   'aaaaaaaa-0000-0000-0000-0000000000e3',
@@ -70,7 +70,7 @@ SELECT is(
 SELECT is(
   (SELECT priority FROM public.moderation_reports WHERE reporter_id = 'aaaaaaaa-0000-0000-0000-0000000000e2'),
   'urgent',
-  'An adult-to-teen report is urgent'
+  'A boundary violation report is urgent'
 );
 
 SELECT is(

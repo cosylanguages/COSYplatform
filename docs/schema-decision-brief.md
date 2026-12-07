@@ -103,10 +103,7 @@ Below is a side-by-side worked example comparing the same course—**General Eng
           "teacher_notes": "code: \"EN-01\"\ncando: \"Can greet people, say goodbye, introduce oneself, and use classroom language\"\nspeaking: \"Greeting and self-introductions in class\"\nlistening: \"Short dialogue of people meeting for first time\"\nreading: \"Reading classroom instructions and greetings\"\nwriting: \"Write 5 sentences introducing yourself\"",
           "recycled": "Module 1 foundational progression",
           "ageAdaptation": {
-            "children": "Learn the alphabet song with gestures and TPR body movements for each letter, followed by a fast-paced flashcard greeting game.",
-            "teens": "Interactive digital spell-off competition using smartphones/tablets and online group polls to race spelling names aloud.",
-            "adults": "Focus on real-life transactional workplace introductions, business card exchange roleplays, and explicit phonics/spelling rules.",
-            "seniors": "Practice greetings in familiar concrete social contexts with large-print letter cards, a deliberate pace, and comfortable acoustic repetition."
+            "adults": "Focus on real-life transactional workplace introductions, business card exchange roleplays, and explicit phonics/spelling rules."
           },
           "growingTask": {
             "selfPortrait": "Hello, good morning! My name is Alex, A-L-E-X.",
@@ -163,7 +160,7 @@ Below is a side-by-side worked example comparing the same course—**General Eng
 | `units[].lessons[].speaking_percent` | Lesson | Integer | Target Student Talk Time (STT) percentage. |
 | `units[].lessons[].teacher_notes` | Lesson | String | Structured teacher guide notes and metadata. |
 | `units[].lessons[].recycled` | Lesson | String | Summary of language recycled from prior modules. |
-| `units[].lessons[].ageAdaptation` | Lesson | Object | Age-differentiated methodology notes (`children`, `teens`, `adults`, `seniors`). |
+| `units[].lessons[].ageAdaptation` | Lesson | Object | Adult methodology note (`adults`). |
 | `units[].lessons[].growingTask` | Lesson | Object | Cumulative learning output prompts (`selfPortrait`, `dialogue`). |
 | `units[].lessons[].bigSpiralReview` | Lesson | Boolean | Flag indicating spiral review checkpoint. |
 | `units[].lessons[].bigSpiralScope` | Lesson | String | Scope description for spiral review. |

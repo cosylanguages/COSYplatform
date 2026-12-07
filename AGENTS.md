@@ -70,12 +70,11 @@ their own `granted_by`/`revoked_by`, so the generic log does not duplicate them.
 `course_access_requests_guard_write` lets a student withdraw a pending request only: it restores the
 request id, student, course, note and creation time, clears the review fields, and a pending row cannot
 carry a reviewer.
-`docs/SAFEGUARDING.md` is the operator policy for teen accounts, speaking clubs, recording consent and
-moderation; `docs/COMMUNITY_GUIDELINES.md` is the learner-facing version; `docs/AGE_AND_CONSENT_DESIGN.md`
-is the concrete age-band, guardian-consent and `can_join_community()` design, and it says not to collect
-a birth date or guardian email until legal review. Teen community access is
-gated on age band, guardian consent, blocking, reporting and two-adult club rooms; blocking is built, the
-other four are not. `public.user_blocks` lets a user create and remove their own block; the blocked user
+`docs/SAFEGUARDING.md` is the operator policy for speaking clubs, recording consent and
+moderation; `docs/COMMUNITY_GUIDELINES.md` is the learner-facing version; `docs/AGE_POLICY.md`
+records the adults-only rule and why the schema stores no age data. Community access depends on an
+active account, blocking and reporting. `public.user_blocks` lets a user create
+and remove their own block; the blocked user
 cannot read the row, a founder can read all rows but cannot edit them, and `is_blocked_between(a,b)` is
 the mutual predicate future room and message policies should call. Block create/delete writes
 `user_block.created` / `user_block.deleted` to `admin_audit_log`. The student teacher card has the first
@@ -83,10 +82,9 @@ block action, and the workspace lists the caller's blocks with an unblock button
 `public.moderation_reports` holds a report about a profile, lesson, room, message or magazine comment.
 The reporter creates and reads only their own row; the insert trigger forces `open`; a founder is the only
 role that can triage, resolve or dismiss, and each state change is audited. `priority` is generated from
-the category, with adult-to-teen contact, self-harm and threats urgent. The student teacher card and the teacher's student progress table have the
+the category, with boundary violations, self-harm and threats urgent. The student teacher card and the teacher's student progress table have the
 first report forms, both surfaces have a block action and a block list, and
-the founder portal has the queue. Do not switch on a teen club or open direct
-messages before the remaining primitives and the legal review exist.
+the founder portal has the queue.
 `public.has_active_course_grant(course_id)` is the one definition of the date window used by every
 lesson, course and Studio policy; `public.list_my_active_course_grants()` is the matching browser
 call, so `CosyAuth.grantedCourseIds` cannot disagree with RLS about expiry.

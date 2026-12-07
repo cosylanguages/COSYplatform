@@ -255,7 +255,7 @@ class SupabaseMock {
       return row;
     }
     if (table === 'moderation_reports') {
-      const urgent = ['adult_teen_contact', 'self_harm', 'threat'].includes(body.category);
+      const urgent = ['boundary_violation', 'self_harm', 'threat'].includes(body.category);
       const row = {
         report_id: randomUUID(),
         reporter_id: body.reporter_id,
