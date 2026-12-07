@@ -857,7 +857,7 @@ body.theme-dark .daily-strip-reveal-btn:hover {
     position: relative;
     overflow: hidden;
     container-type: inline-size;
-    background: linear-gradient(180deg, var(--cosy-color-sage-mist, #F0F5F1) 0, var(--cosy-color-warm-white, #FFFEFB) 120px);
+    background: var(--cosy-color-sage-mist, #F0F5F1);
     box-shadow: 0 10px 30px rgba(46, 74, 51, 0.10), 0 1px 3px rgba(46, 74, 51, 0.06);
 }
 
@@ -866,7 +866,7 @@ body.theme-dark .daily-strip-reveal-btn:hover {
     position: absolute;
     inset: 0 0 auto 0;
     height: 4px;
-    background: linear-gradient(90deg, var(--cosy-color-sage, #416B49), var(--cosy-color-honey-mid, #E9B949));
+    background: var(--cosy-color-sage, #416B49);
 }
 
 .daily-strip-header {
@@ -983,7 +983,7 @@ body.theme-dark .daily-strip-reveal-btn:hover {
 
 html[data-theme="dark"] .daily-strip-container,
 body.theme-dark .daily-strip-container {
-    background: linear-gradient(180deg, #223026 0, #1B241E 120px);
+    background: #223026;
 }
 
 html[data-theme="dark"] .daily-strip-tabs,
