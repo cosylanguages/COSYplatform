@@ -336,7 +336,7 @@
           <p class="hw-task__prompt">${escapeHtml(promptFor(section.tasks[0]) || t('homework.listeningPrompt'))}</p>
           <div class="hw-listen-actions">
             ${listening.playing
-              ? `<button type="button" class="hw-btn hw-btn--danger" data-hw-action="listen-stop">⏹ ${escapeHtml(t('homework.stopListening'))}</button>`
+              ? `<button type="button" class="hw-btn hw-btn--danger" data-hw-action="listen-stop">Stop ${escapeHtml(t('homework.stopListening'))}</button>`
               : `<button type="button" class="hw-btn hw-btn--primary" data-hw-action="listen-play">▸ ${escapeHtml(t('homework.playListening'))}</button>`}
             <button type="button" class="hw-btn hw-btn--quiet" data-hw-action="toggle-transcript">${escapeHtml(listening.showTranscript ? t('homework.hideTranscript') : t('homework.showTranscript'))}</button>
           </div>
@@ -365,12 +365,12 @@
             <h3 class="hw-subtitle">${escapeHtml(t('homework.correct'))}</h3>
             ${section.corrections.map((pair, index) => `
               <article class="hw-correction">
-                <p class="hw-correction__wrong">❌ ${escapeHtml(pair.wrong)}</p>
+                <p class="hw-correction__wrong">Wrong: ${escapeHtml(pair.wrong)}</p>
                 <label class="hw-label" for="hw-correction-${index}">${escapeHtml(t('homework.writeHere'))}</label>
                 <input id="hw-correction-${index}" class="hw-input" type="text" data-hw-field="correction" data-hw-index="${index}"
                   value="${escapeHtml((answers.corrections || {})[index] || '')}" />
                 <button type="button" class="hw-btn hw-btn--quiet" data-hw-action="show-answer" data-hw-index="${index}">${escapeHtml(t('homework.showAnswer'))}</button>
-                <p class="hw-feedback hw-feedback--answer" ${revealed[index] ? '' : 'hidden'}>✅ ${escapeHtml(pair.right)}</p>
+                <p class="hw-feedback hw-feedback--answer" ${revealed[index] ? '' : 'hidden'}>Answer: ${escapeHtml(pair.right)}</p>
               </article>
             `).join('')}
           </div>
@@ -441,7 +441,7 @@
           <p class="hw-eyebrow">${escapeHtml(t(section.titleKey))}</p>
           <p class="hw-section__lead">${escapeHtml(t(section.leadKey))}</p>
         </div>
-        <span class="hw-section__state ${done ? 'is-done' : ''}">${done ? '✓' : '○'}</span>
+        <span class="hw-section__state ${done ? 'is-done' : ''}">${done ? 'Done' : 'To do'}</span>
       </div>
     `;
   }
@@ -509,7 +509,7 @@
               return `<a class="hw-skill ${isDone ? 'is-done' : ''}" href="#hw-${section.id}">
                 <span class="hw-skill__icon">${section.icon}</span>
                 <span>${escapeHtml(t(section.titleKey))}</span>
-                <span class="hw-skill__tick">${isDone ? '✓' : '○'}</span>
+                <span class="hw-skill__tick">${isDone ? 'Done' : 'To do'}</span>
               </a>`;
             }).join('')}
           </nav>
@@ -562,7 +562,7 @@
       <span class="hw-lesson__body">
         <span class="hw-lesson__title">${escapeHtml(lesson.title || lesson.id)}</span>
         <span class="hw-lesson__chips">
-          <span></span><span>✍</span><span></span><span></span><span></span>
+          <span></span><span>Write</span><span></span><span></span><span></span>
         </span>
       </span>
       <span class="${statusClass(status)}">${escapeHtml(t(statusKey(status)))}</span>

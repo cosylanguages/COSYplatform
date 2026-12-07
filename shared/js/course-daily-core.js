@@ -42,7 +42,7 @@
     { id: 'academic', label: 'Academic & Research', icon: '' },
     { id: 'it', label: 'IT', icon: '' },
     { id: 'hospitality', label: 'Hospitality & Tourism', icon: '' },
-    { id: 'legal', label: 'Legal & Translation', icon: '⚖' },
+    { id: 'legal', label: 'Legal & Translation', icon: 'Law' },
     { id: 'marketing', label: 'Marketing & Content', icon: '' },
     { id: 'career', label: 'Career & Interviews', icon: '' }
   ];
@@ -50,14 +50,14 @@
   const RECIPES = {
     general: [
       { skill: 'speaking', label: 'Speak', icon: '' },
-      { skill: 'writing', label: 'Write', icon: '✍' }
+      { skill: 'writing', label: 'Write', icon: 'Write' }
     ],
     exam: [
       { skill: 'speaking', label: 'Exam speaking', icon: '' },
-      { skill: 'writing', label: 'Exam writing', icon: '✍' }
+      { skill: 'writing', label: 'Exam writing', icon: 'Write' }
     ],
     spoken: [
-      { skill: 'speaking', focus: 'fluency', label: 'Fluency sprint', icon: '⚡' },
+      { skill: 'speaking', focus: 'fluency', label: 'Fluency sprint', icon: 'Sprint' },
       { skill: 'speaking', focus: 'interaction', label: 'Interaction drill', icon: '' }
     ],
     travelling: [
@@ -70,11 +70,11 @@
     ],
     professional: [
       { skill: 'speaking', label: 'Workplace speaking', icon: '' },
-      { skill: 'writing', label: 'Workplace writing', icon: '✍' }
+      { skill: 'writing', label: 'Workplace writing', icon: 'Write' }
     ],
     cinema: [
       { skill: 'speaking', label: 'Scene talk', icon: '' },
-      { skill: 'writing', label: 'Film review', icon: '✍' }
+      { skill: 'writing', label: 'Film review', icon: 'Write' }
     ],
     discussion: [
       { skill: 'speaking', label: 'Open the debate', icon: '' },
@@ -85,16 +85,16 @@
       { skill: 'speaking', focus: 'shadowing', label: 'Shadowing', icon: '' }
     ],
     grammar: [
-      { skill: 'writing', label: 'Grammar in context', icon: '✍' },
+      { skill: 'writing', label: 'Grammar in context', icon: 'Write' },
       { skill: 'speaking', label: 'Use it aloud', icon: '' }
     ],
     vocabulary: [
       { skill: 'speaking', label: 'Use the new words', icon: '' },
-      { skill: 'writing', label: 'Write with them', icon: '✍' }
+      { skill: 'writing', label: 'Write with them', icon: 'Write' }
     ],
     'phrasal-verbs': [
       { skill: 'speaking', label: 'Phrasal verb drill', icon: '' },
-      { skill: 'writing', label: 'Put them in a scene', icon: '✍' }
+      { skill: 'writing', label: 'Put them in a scene', icon: 'Write' }
     ]
   };
 

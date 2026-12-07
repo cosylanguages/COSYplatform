@@ -1377,23 +1377,23 @@
     }
   </style>
   <script src="vendor/supabase-js-2.49.1/supabase.js"></script>
-  <script src="shared/js/config.js?v=20261206-7"></script>
-  <script src="shared/js/auth-guard.js?v=20261206-7"></script>
-  <script src="shared/js/auth-sso.js?v=20261206-7"></script>
-  <script src="shared/js/cms-editor.js?v=20261206-7"></script>
-  <script src="shared/js/lazy-script.js?v=20261206-7"></script>
-  <script src="shared/js/grammar-focus.js?v=20261206-7"></script>
-  <script src="shared/js/lesson-resolver.js?v=20261206-7"></script>
-  <script src="shared/js/studio-media.js?v=20261206-7"></script>
-  <script src="shared/js/studio-games.js?v=20261206-7"></script>
-  <script src="shared/js/ui-toast.js?v=20261206-7"></script>
-  <script src="shared/js/i18n.js?v=20261206-7"></script>
-  <script src="shared/js/teacher-attention.js?v=20261206-7"></script>
-  <script src="shared/js/teacher-next.js?v=20261206-7"></script>
-  <script src="shared/js/teacher-homework.js?v=20261206-7"></script>
-  <script src="shared/js/lang-switcher.js?v=20261206-7"></script>
-  <script src="shared/js/mode-switcher.js?v=20261206-7"></script>
-  <script src="shared/js/authoring.js?v=20261206-7"></script>
+  <script src="shared/js/config.js?v=20261207-3"></script>
+  <script src="shared/js/auth-guard.js?v=20261207-3"></script>
+  <script src="shared/js/auth-sso.js?v=20261207-2"></script>
+  <script src="shared/js/cms-editor.js?v=20261207-3"></script>
+  <script src="shared/js/lazy-script.js?v=20261207-3"></script>
+  <script src="shared/js/grammar-focus.js?v=20261207-3"></script>
+  <script src="shared/js/lesson-resolver.js?v=20261207-3"></script>
+  <script src="shared/js/studio-media.js?v=20261207-3"></script>
+  <script src="shared/js/studio-games.js?v=20261207-3"></script>
+  <script src="shared/js/ui-toast.js?v=20261207-3"></script>
+  <script src="shared/js/i18n.js?v=20261207-3"></script>
+  <script src="shared/js/teacher-attention.js?v=20261207-3"></script>
+  <script src="shared/js/teacher-next.js?v=20261207-3"></script>
+  <script src="shared/js/teacher-homework.js?v=20261207-3"></script>
+  <script src="shared/js/lang-switcher.js?v=20261207-3"></script>
+  <script src="shared/js/mode-switcher.js?v=20261207-3"></script>
+  <script src="shared/js/authoring.js?v=20261207-3"></script>
   <link rel="stylesheet" href="https://cosylanguages.github.io/COSYlanguages/css/ecosystem-strip.css?v=20261202-3">
   <link rel="stylesheet" href="shared/css/editorial.css?v=20261207-6">
   <link rel="stylesheet" href="shared/css/teacher-homework.css?v=20261207-1">
@@ -1879,7 +1879,7 @@
             <a href="${dashboardViewPrefix}#daily-practice-section" data-teacher-nav><span>Daily practice</span></a>
             <a href="${dashboardViewPrefix}#student-roster-section" data-teacher-nav><span>Assignments</span><span class="teacher-nav-badge" id="sidebar-review-count" hidden>0</span></a>
             <a href="${dashboardViewPrefix}#my-notes-section" data-teacher-nav> <span>Class notes</span></a>
-            <a href="lesson-studio.html">✨ <span>Lesson Studio</span></a>
+            <a href="lesson-studio.html"><span>Lesson Studio</span></a>
             <a href="classroom.html"><span>Live Classroom</span></a>
           </nav>
           <div class="teacher-sidebar__label">Account</div>
@@ -2172,8 +2172,8 @@
                       <p class="teacher-card__hint">Open a roadmap, review lesson scripts and prepare your next class.</p>
                     </div>
                     <div class="teacher-card__actions">
-                      <button id="create-lesson-btn" onclick="openLessonCreatorModal()" class="teacher-chip teacher-chip--green" style="display:none;">➕ Create lesson</button>
-                      <a href="lesson-studio.html" class="teacher-chip">✨ Lesson Studio</a>
+                      <button id="create-lesson-btn" onclick="openLessonCreatorModal()" class="teacher-chip teacher-chip--green" style="display:none;">+ Create lesson</button>
+                      <a href="lesson-studio.html" class="teacher-chip">Lesson Studio</a>
                     </div>
                   </div>
                   <div class="catalog-grid">
@@ -2307,7 +2307,7 @@
                   <div class="teacher-card__head"><div><p class="teacher-card__eyebrow">Shortcuts</p><h2>Quick actions</h2></div></div>
                   <div class="teacher-quick-links">
                     <a href="classroom.html"><span></span><strong>Open classroom</strong><small>Join a live session</small></a>
-                    <a href="lesson-studio.html"><span>✨</span><strong>Lesson Studio</strong><small>Build or edit a lesson</small></a>
+                    <a href="lesson-studio.html"><strong>Lesson Studio</strong><small>Build or edit a lesson</small></a>
                     <a href="#my-students-section" data-teacher-nav><span></span><strong>My students</strong><small>Progress and next steps</small></a>
                     <a href="https://cosylanguages.github.io/COSYmanuals/" target="_blank" rel="noopener"><span></span><strong>Teacher manuals</strong><small>Guides and scripts</small></a>
                   </div>
@@ -2636,7 +2636,7 @@
         <div role="dialog" aria-modal="true" aria-label="Scheduled lesson" data-teaching-session-id="${escapeHtml(sessionId || '')}" style="background: var(--card-bg, white); border-radius: 14px; width: 100%; max-width: 480px; padding: 24px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3); border: 1px solid #cbd5e1;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 2px solid #f1f5f9; padding-bottom: 10px;">
             <h3 style="margin: 0; font-size: 1.2rem; color: var(--cosy-color-ink, #0f172a);">Scheduled Lesson</h3>
-            <button onclick="closeTeacherEventModal()" style="border: none; background: var(--subtle-surface, #f1f5f9); border-radius: 8px; width: 32px; height: 32px; font-size: 1.1rem; cursor: pointer;">✖</button>
+            <button onclick="closeTeacherEventModal()" style="border: none; background: var(--subtle-surface, #f1f5f9); border-radius: 8px; width: 32px; height: 32px; font-size: 1.1rem; cursor: pointer;">&times;</button>
           </div>
 
           <p style="font-size: 0.9rem; color: var(--cosy-color-ink-soft, #334155); margin-bottom: 16px; line-height: 1.7;">
@@ -3400,10 +3400,10 @@
       else if (theme.includes('living') || theme.includes('house')) emoji = '';
       else if (theme.includes('school') || theme.includes('education')) emoji = '';
       else if (theme.includes('nature') || theme.includes('geography') || theme.includes('environment')) emoji = '';
-      else if (theme.includes('travel') || theme.includes('place') || theme.includes('transport')) emoji = '✈';
-      else if (theme.includes('sport') || theme.includes('hobby')) emoji = '⚽';
+      else if (theme.includes('travel') || theme.includes('place') || theme.includes('transport')) emoji = '';
+      else if (theme.includes('sport') || theme.includes('hobby')) emoji = '';
       else if (theme.includes('feeling') || theme.includes('emotion')) emoji = '';
-      else if (theme.includes('time')) emoji = '⏰';
+      else if (theme.includes('time')) emoji = '';
       else if (theme.includes('cloth') || theme.includes('appearance')) emoji = '';
 
       const word = item.word;
@@ -3444,7 +3444,7 @@
       if (!window.CosyVocabIndex) {
         if (resultsDiv) resultsDiv.innerHTML = `<p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;">Loading dictionary…</p>`;
         try {
-          await window.CosyLazy.load('shared/js/vocab-index.js?v=20261206-7');
+          await window.CosyLazy.load('shared/js/vocab-index.js?v=20261207-3');
         } catch (err) {
           if (resultsDiv) resultsDiv.innerHTML = `<p style="color: #ef4444;">Could not load the dictionary.</p>`;
           return;
@@ -3555,7 +3555,7 @@
       if (!window.CosyIrregularVerbs) {
         if (resultsDiv) resultsDiv.innerHTML = `<p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;">Loading dictionary…</p>`;
         try {
-          await window.CosyLazy.load('shared/js/irregular-verbs.js?v=20261206-7');
+          await window.CosyLazy.load('shared/js/irregular-verbs.js?v=20261207-3');
         } catch (err) {
           if (resultsDiv) resultsDiv.innerHTML = `<p style="color: #ef4444;">Could not load the dictionary.</p>`;
           return;
@@ -3618,7 +3618,7 @@
         } else {
           clearInterval(window.timerInterval);
           window.timerInterval = null;
-          if (window.CosyUI) window.CosyUI.toast('⏱ Time is up!');
+          if (window.CosyUI) window.CosyUI.toast('Time is up.');
         }
       }, 1000);
     }
@@ -3758,8 +3758,8 @@
           <!-- Left Utility Rail -->
           <div class="left-utility-rail">
             <button class="rail-btn ${window.activeDrawer==='dict'?'active':''}" onclick="toggleUtilityDrawer('dict')" title="COSYdata Dictionary"></button>
-            <button class="rail-btn ${window.activeDrawer==='verbs'?'active':''}" onclick="toggleUtilityDrawer('verbs')" title="Irregular Verbs">⚡</button>
-            <button class="rail-btn ${window.activeDrawer==='timer'?'active':''}" onclick="toggleUtilityDrawer('timer')" title="Lesson Timer">⏱</button>
+            <button class="rail-btn ${window.activeDrawer==='verbs'?'active':''}" onclick="toggleUtilityDrawer('verbs')" title="Irregular Verbs">V1</button>
+            <button class="rail-btn ${window.activeDrawer==='timer'?'active':''}" onclick="toggleUtilityDrawer('timer')" title="Lesson Timer">Timer</button>
           </div>
 
           <!-- Main Slide Content Area -->
@@ -3767,7 +3767,7 @@
             <div id="dict-drawer" style="display: ${window.activeDrawer==='dict'?'block':'none'}; background: var(--card-bg, white); border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
               <h3 style="font-size: 1rem; color: var(--cosy-color-ink, #0f172a); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;">
                 <span>COSYdata Dictionary Lookup</span>
-                <button onclick="toggleUtilityDrawer(null)" style="border:none; background:none; cursor:pointer; font-size: 1.1rem;">✖</button>
+                <button onclick="toggleUtilityDrawer(null)" style="border:none; background:none; cursor:pointer; font-size: 1.1rem;">&times;</button>
               </h3>
               <input type="text" id="dictSearchInput" placeholder="Type a word (e.g. mother, family)..." oninput="searchCosyDict(this.value)" style="width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.9rem; margin-bottom: 12px;" />
               <div id="dictSearchResults" style="max-height: 250px; overflow-y: auto; font-size: 0.88rem;">
@@ -3777,8 +3777,8 @@
 
             <div id="verbs-drawer" style="display: ${window.activeDrawer==='verbs'?'block':'none'}; background: var(--card-bg, white); border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
               <h3 style="font-size: 1rem; color: var(--cosy-color-ink, #0f172a); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;">
-                <span>⚡ Irregular Verbs Reference (V1 - V2 - V3)</span>
-                <button onclick="toggleUtilityDrawer(null)" style="border:none; background:none; cursor:pointer; font-size: 1.1rem;">✖</button>
+                <span>Irregular Verbs Reference (V1 - V2 - V3)</span>
+                <button onclick="toggleUtilityDrawer(null)" style="border:none; background:none; cursor:pointer; font-size: 1.1rem;">&times;</button>
               </h3>
               <input type="text" id="verbSearchInput" placeholder="Search verb (e.g. go, speak, write)..." oninput="searchIrregularVerbs(this.value)" style="width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.9rem; margin-bottom: 12px;" />
               <div id="verbSearchResults" style="max-height: 250px; overflow-y: auto;">
@@ -3787,8 +3787,8 @@
 
             <div id="timer-drawer" style="display: ${window.activeDrawer==='timer'?'block':'none'}; background: var(--card-bg, white); border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
               <h3 style="font-size: 1rem; color: var(--cosy-color-ink, #0f172a); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;">
-                <span>⏱ Classroom Timer</span>
-                <button onclick="toggleUtilityDrawer(null)" style="border:none; background:none; cursor:pointer; font-size: 1.1rem;">✖</button>
+                <span>Classroom Timer</span>
+                <button onclick="toggleUtilityDrawer(null)" style="border:none; background:none; cursor:pointer; font-size: 1.1rem;">&times;</button>
               </h3>
               <div style="text-align: center; margin: 12px 0;">
                 <div id="timerDisplay" style="font-size: 2.2rem; font-weight: 800; color: var(--teacher-primary); font-family: monospace;">05:00</div>
@@ -4003,7 +4003,7 @@
             const answers = q.querySelectorAll("cosy-test-item");
             answers.forEach(a => {
               const isCorrect = a.getAttribute("correct") === "true";
-              output += `<div style="padding: 4px 8px; margin: 4px 0; ${isCorrect ? 'background: #dcfce7; font-weight: 600; color: #15803d;' : ''}">${a.textContent} ${isCorrect ? '✔ (Correct Answer)' : ''}</div>`;
+              output += `<div style="padding: 4px 8px; margin: 4px 0; ${isCorrect ? 'background: #dcfce7; font-weight: 600; color: #15803d;' : ''}">${a.textContent} ${isCorrect ? '(Correct Answer)' : ''}</div>`;
             });
             output += `</div>`;
           });
@@ -4067,9 +4067,9 @@
               const rightPart = parts.slice(1).join("➔").replace(/✔/g, "").trim();
               cardsHtml += `
                 <div class="correction-card">
-                  <span class="correction-wrong">❌ ${escapeHtml(wrongPart)}</span>
-                  <span class="correction-arrow">➔</span>
-                  <span class="correction-right">✔ ${escapeHtml(rightPart)}</span>
+                  <span class="correction-wrong">Wrong: ${escapeHtml(wrongPart)}</span>
+                  <span class="correction-arrow">&rarr;</span>
+                  <span class="correction-right">Right: ${escapeHtml(rightPart)}</span>
                 </div>
               `;
             } else {
@@ -4116,7 +4116,7 @@
         if (trimmed.startsWith("⚡") || trimmed.toLowerCase().includes("grammar explanation")) {
           return `
             <div class="grammar-box">
-              <div class="grammar-box-header">⚡ Language Focus</div>
+              <div class="grammar-box-header">Language Focus</div>
               <div class="grammar-box-body" style="white-space: pre-wrap;">${escapeHtml(trimmed.replace(/^⚡\s*/, ""))}</div>
             </div>
           `;
@@ -4145,7 +4145,7 @@
 
       function renderGrammarSpotlight(title, content) {
         if (!content || typeof content !== "string") {
-          return `<div class="grammar-box"><div class="grammar-box-header">⚡ ${escapeHtml(title || 'Language Focus')}</div></div>`;
+          return `<div class="grammar-box"><div class="grammar-box-header">${escapeHtml(title || 'Language Focus')}</div></div>`;
         }
         const lines = content.split("\n").map(l => l.trim()).filter(Boolean);
         const explanationLines = [];
@@ -4191,7 +4191,7 @@
         });
 
         let html = '<div class="grammar-box">';
-        html += `<div class="grammar-box-header">⚡ ${escapeHtml(title || 'Language Focus & Structural Patterns')}</div>`;
+        html += `<div class="grammar-box-header">${escapeHtml(title || 'Language Focus & Structural Patterns')}</div>`;
 
         if (explanationLines.length > 0) {
           html += `<div class="grammar-rule-text">${escapeHtml(explanationLines.join(" "))}</div>`;
@@ -4298,9 +4298,9 @@
             (el.pairs || []).forEach(pair => {
               output += `
                 <div class="correction-card">
-                  <span class="correction-wrong">❌ ${escapeHtml(pair.incorrect || '')}</span>
-                  <span class="correction-arrow">➔</span>
-                  <span class="correction-right">✔ ${escapeHtml(pair.correct || '')}</span>
+                  <span class="correction-wrong">Wrong: ${escapeHtml(pair.incorrect || '')}</span>
+                  <span class="correction-arrow">&rarr;</span>
+                  <span class="correction-right">Right: ${escapeHtml(pair.correct || '')}</span>
                   ${pair.note ? `<div style="flex-basis: 100%; font-size: 0.84rem; color: var(--cosy-color-ink-muted, #64748b); margin-top: 4px;">${escapeHtml(pair.note)}</div>` : ''}
                 </div>
               `;
@@ -4311,7 +4311,7 @@
             output += `
               <div class="lead-in-hero-box">
                 <div class="lead-in-header">
-                  <span>☕ ${escapeHtml(el.title || 'Lead-in & Warm-up')}</span>
+                  <span>${escapeHtml(el.title || 'Lead-in & Warm-up')}</span>
                 </div>
                 ${el.context ? `<div class="lead-in-context-text">${escapeHtml(el.context)}</div>` : ''}
                 ${el.questions && el.questions.length ? `
@@ -4351,7 +4351,7 @@
             flushVocabBatch();
             output += `
               <div class="modern-essay-box">
-                <div class="modern-essay-label">✍ Student Response &amp; Presentation Practice</div>
+                <div class="modern-essay-label">Student Response &amp; Presentation Practice</div>
                 <textarea class="modern-essay-textarea" placeholder="Student notes or oral presentation draft..." readonly></textarea>
                 <div class="modern-essay-hint">
                   <span>Teacher View: live monitoring</span>
@@ -4366,7 +4366,7 @@
             if (el.options) {
               el.options.forEach(opt => {
                 const isCorrect = (el.answers && el.answers.includes(opt)) || el.answer === opt || (Array.isArray(el.teacherKey) && el.teacherKey.includes(opt));
-                output += `<div style="padding: 4px 8px; margin: 4px 0; ${isCorrect ? 'background: #dcfce7; font-weight: 600; color: #15803d;' : ''}">${escapeHtml(opt)} ${isCorrect ? '✔ (Correct Answer)' : ''}</div>`;
+                output += `<div style="padding: 4px 8px; margin: 4px 0; ${isCorrect ? 'background: #dcfce7; font-weight: 600; color: #15803d;' : ''}">${escapeHtml(opt)} ${isCorrect ? '(Correct Answer)' : ''}</div>`;
               });
             }
             output += `</div>`;
@@ -4509,7 +4509,7 @@
           if (statusEl) statusEl.innerText = 'Conflict merged';
           textarea.value = data.content || content;
         } else {
-          if (statusEl) statusEl.innerText = 'Saved ✓';
+          if (statusEl) statusEl.innerText = 'Saved';
         }
       } catch (err) {
         console.warn('Portal note save error:', err);
@@ -4874,7 +4874,7 @@
                   </div>
                   <textarea id="${textareaId}" style="width: 100%; height: 55px; padding: 6px; font-size: 0.85rem; border: 1px solid #cbd5e1; border-radius: 6px; resize: vertical; font-family: inherit;">${escapeHtml(sub.feedback || "")}</textarea>
                   <div style="display: flex; justify-content: flex-end; margin-top: 6px;">
-                    <button onclick="saveSubmissionReview('${sub.id}', '${textareaId}')" style="background: #0369a1; color: white; border: none; border-radius: 6px; padding: 4px 12px; font-size: 0.8rem; font-weight: 600; cursor: pointer;">${(window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("teacher.markReviewed") : "Mark reviewed ✔"}</button>
+                    <button onclick="saveSubmissionReview('${sub.id}', '${textareaId}')" style="background: #0369a1; color: white; border: none; border-radius: 6px; padding: 4px 12px; font-size: 0.8rem; font-weight: 600; cursor: pointer;">${(window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("teacher.markReviewed") : "Mark reviewed"}</button>
                   </div>
                 </div>
               </div>
@@ -4975,9 +4975,9 @@
         <div style="background: var(--card-bg, white); border-radius: 14px; width: 100%; max-width: 760px; max-height: 90vh; overflow-y: auto; padding: 28px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3); border: 1px solid #cbd5e1;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid #f1f5f9; padding-bottom: 12px;">
             <h2 style="margin: 0; font-size: 1.35rem; color: var(--cosy-color-ink, #0f172a); display: flex; align-items: center; gap: 8px;">
-              <span>✨ Create New Web Lesson</span>
+              <span>Create New Web Lesson</span>
             </h2>
-            <button onclick="closeLessonCreatorModal()" style="border: none; background: var(--subtle-surface, #f1f5f9); border-radius: 8px; width: 32px; height: 32px; font-size: 1.1rem; cursor: pointer;">✖</button>
+            <button onclick="closeLessonCreatorModal()" style="border: none; background: var(--subtle-surface, #f1f5f9); border-radius: 8px; width: 32px; height: 32px; font-size: 1.1rem; cursor: pointer;">&times;</button>
           </div>
 
           <form id="lesson-creator-form" onsubmit="handleLessonSubmit(event)">
@@ -5151,7 +5151,7 @@
 
         if (window.CosyLessons && typeof window.CosyLessons.saveLessonToSupabase === 'function') {
           await window.CosyLessons.saveLessonToSupabase(lessonPayload);
-          if (window.CosyUI) window.CosyUI.toast('✅ Lesson created & published to Supabase!', 'success');
+          if (window.CosyUI) window.CosyUI.toast('Lesson created and published to Supabase.', 'success');
           closeLessonCreatorModal();
         } else {
           alert('Lesson published successfully to local storage/state.');

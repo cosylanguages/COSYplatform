@@ -318,7 +318,7 @@
 
   function cardIcon(card, slot) {
     if (slot && slot.icon) return slot.icon;
-    if (card.skill === 'writing') return '✍';
+    if (card.skill === 'writing') return 'Write';
     if (card.skill === 'issue') return '';
     return '';
   }
@@ -369,7 +369,7 @@
           <div class="daily-challenge-card__top">
             <span class="daily-challenge-card__icon" aria-hidden="true">${cardIcon(card, slot)}</span>
             <span class="daily-challenge-card__skill">${escapeHtml(cardLabel(card, slot))}</span>
-            ${complete ? '<span class="daily-challenge-card__done">✓ Done</span>' : ''}
+            ${complete ? '<span class="daily-challenge-card__done">Done</span>' : ''}
           </div>
           <h3>${escapeHtml(card.title)}</h3>
           <p>${escapeHtml(card.prompt)}</p>

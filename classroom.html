@@ -20,26 +20,26 @@
   <!-- Supabase JS Client -->
   <script src="vendor/supabase-js-2.49.1/supabase.js"></script>
   <!-- Config & Auth Guard -->
-  <script src="shared/js/config.js?v=20261206-7"></script>
-  <script src="shared/js/auth-guard.js?v=20261206-7"></script>
-  <script src="shared/js/turn.js?v=20261206-7"></script>
-  <script src="shared/js/progress.js?v=20261206-7"></script>
-  <script src="shared/js/auth-sso.js?v=20261206-7"></script>
-  <script src="shared/js/cms-editor.js?v=20261206-7"></script>
-  <script src="shared/js/ui-toast.js?v=20261206-7"></script>
-  <script src="shared/js/lesson-resolver.js?v=20261206-7"></script>
-  <script src="shared/js/grammar-focus.js?v=20261206-7"></script>
-  <script src="shared/js/studio-media.js?v=20261206-7"></script>
-  <script src="shared/js/studio-games.js?v=20261206-7"></script>
-  <script src="shared/js/whiteboard-core.js?v=20261206-7"></script>
-  <script src="shared/js/whiteboard-view.js?v=20261206-7"></script>
-  <script src="shared/js/classroom-journey.js?v=20261206-7"></script>
-  <script src="shared/js/classroom-media-check.js?v=20261206-7"></script>
-  <script src="shared/js/classroom-session-clock.js?v=20261206-7"></script>
-  <script src="shared/js/classroom-breakout-panel.js?v=20261206-7"></script>
-  <script src="shared/js/classroom-breakout-timer.js?v=20261206-7"></script>
-  <script src="shared/js/classroom-live-answers.js?v=20261206-7"></script>
-  <script src="shared/js/classroom-presence.js?v=20261206-7"></script>
+  <script src="shared/js/config.js?v=20261207-3"></script>
+  <script src="shared/js/auth-guard.js?v=20261207-3"></script>
+  <script src="shared/js/turn.js?v=20261207-3"></script>
+  <script src="shared/js/progress.js?v=20261207-3"></script>
+  <script src="shared/js/auth-sso.js?v=20261207-2"></script>
+  <script src="shared/js/cms-editor.js?v=20261207-3"></script>
+  <script src="shared/js/ui-toast.js?v=20261207-3"></script>
+  <script src="shared/js/lesson-resolver.js?v=20261207-3"></script>
+  <script src="shared/js/grammar-focus.js?v=20261207-3"></script>
+  <script src="shared/js/studio-media.js?v=20261207-3"></script>
+  <script src="shared/js/studio-games.js?v=20261207-3"></script>
+  <script src="shared/js/whiteboard-core.js?v=20261207-3"></script>
+  <script src="shared/js/whiteboard-view.js?v=20261207-3"></script>
+  <script src="shared/js/classroom-journey.js?v=20261207-3"></script>
+  <script src="shared/js/classroom-media-check.js?v=20261207-3"></script>
+  <script src="shared/js/classroom-session-clock.js?v=20261207-3"></script>
+  <script src="shared/js/classroom-breakout-panel.js?v=20261207-3"></script>
+  <script src="shared/js/classroom-breakout-timer.js?v=20261207-3"></script>
+  <script src="shared/js/classroom-live-answers.js?v=20261207-3"></script>
+  <script src="shared/js/classroom-presence.js?v=20261207-3"></script>
   <!-- Design Tokens -->
   <link rel="stylesheet" href="shared/css/tokens.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/classroom-journey.css?v=20261207-1">
@@ -179,7 +179,7 @@
         <div id="provider-dropdown-menu" data-requires="video-provider" class="hidden absolute top-full left-0 mt-1 w-56 bg-white border border-gray-200 rounded-xl shadow-xl z-50 p-1.5 text-xs space-y-1">
           <div class="px-2 py-1 text-[10px] font-bold text-gray-400 uppercase tracking-wider" data-i18n="classroom.providerSelectHeader">Switch Video Provider</div>
           <button onclick="switchVideoProviderAndNotify('peerjs-video')" class="w-full text-left px-2 py-1.5 rounded-lg hover:bg-cosy-50 text-gray-800 font-medium flex items-center justify-between">
-            <span>⚡ Cosy Direct WebRTC</span>
+            <span>Cosy Direct WebRTC</span>
             <span class="text-[10px] text-gray-400">PeerJS</span>
           </button>
           <button onclick="switchVideoProviderAndNotify('jitsi')" class="w-full text-left px-2 py-1.5 rounded-lg hover:bg-cosy-50 text-gray-800 font-medium flex items-center justify-between">
@@ -235,7 +235,7 @@
       </button>
 
       <button id="tab-btn-timer" onclick="switchSidebarTab('timer')" class="px-2.5 py-1 rounded-lg text-gray-600 hover:text-gray-900 font-medium transition flex items-center space-x-1 touch-target" title="Timer" aria-label="Timer" data-i18n-title="classroom.toolTimer">
-        <span>⏱</span>
+        <span>Timer</span>
         <span data-i18n="classroom.toolTimer">Timer</span>
       </button>
 
@@ -273,7 +273,7 @@
           <span>Chat</span>
         </button>
         <button onclick="switchSidebarTab('timer'); toggleTabletToolsMenu();" class="p-2 hover:bg-cosy-50 rounded-xl flex flex-col items-center justify-center text-xs font-semibold text-gray-700">
-          <span class="text-xl">⏱</span>
+          <span class="text-xl">Timer</span>
           <span>Timer</span>
         </button>
         <button onclick="switchSidebarTab('dict'); toggleTabletToolsMenu();" class="p-2 hover:bg-cosy-50 rounded-xl flex flex-col items-center justify-center text-xs font-semibold text-gray-700">
@@ -298,7 +298,7 @@
     <!-- Leave Button -->
     <div class="flex items-center space-x-2 pl-2 border-l border-gray-200">
       <button id="logout-btn" onclick="confirmLeaveLesson()" class="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-xl text-xs transition shadow-sm flex items-center space-x-1 touch-target" title="Leave Class" aria-label="Leave class" data-i18n="classroom.leaveBtn">
-        <span>⎋</span>
+        <span>Leave</span>
         <span data-i18n="classroom.leaveBtn" class="hidden sm:inline">Leave Class</span>
       </button>
     </div>
@@ -327,9 +327,9 @@
         </div>
       </div>
 
-      <!-- Phone Leave Button ⎋ -->
+      <!-- Phone Leave Button -->
       <button onclick="confirmLeaveLesson()" class="p-1.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl text-sm transition touch-target" title="Leave Class" aria-label="Leave class">
-        ⎋
+        Leave
       </button>
     </div>
   </header>
@@ -344,7 +344,7 @@
           <h2 id="classroom-recap-title" class="classroom-recap__title">Live lesson</h2>
           <p class="classroom-recap__hint" data-i18n="classroom.recapHint">Where the time went. Send a short note when you are ready.</p>
         </div>
-        <button type="button" class="classroom-recap__close" onclick="closeClassroomRecap()" aria-label="Close" data-i18n-aria="classroom.recapClose">✕</button>
+        <button type="button" class="classroom-recap__close" onclick="closeClassroomRecap()" aria-label="Close" data-i18n-aria="classroom.recapClose">&times;</button>
       </div>
       <div id="classroom-recap-body" class="classroom-recap__body"></div>
       <div class="classroom-recap__send">
@@ -374,7 +374,7 @@
           <span class="text-2xl"></span>
           <span id="video-placeholder-text" class="text-xs font-medium">Video call not connected</span>
           <button id="launch-video-btn" onclick="startVideoCall()" class="px-3 py-1.5 bg-cosy-600 hover:bg-cosy-700 text-white font-semibold text-xs rounded-xl transition shadow-sm touch-target">
-            Start Video Call ⚡
+            Start Video Call
           </button>
         </div>
       </div>
@@ -382,7 +382,7 @@
       <!-- Timeout Trouble Banner -->
       <div id="peer-timeout-banner" class="hidden p-2 bg-amber-900/90 border border-amber-500/80 rounded-xl text-amber-100 text-xs flex flex-col gap-1.5 shadow-lg">
         <div class="flex items-center gap-1.5 font-bold text-amber-200 text-[11px]">
-          <span>⚠</span>
+          <span>!</span>
           <span>Having trouble? Switch to Jitsi / Google Meet / Yandex Telemost</span>
         </div>
         <div id="timeout-host-controls" data-requires="video-provider" class="hidden flex flex-wrap gap-1 mt-0.5">
@@ -550,7 +550,7 @@
         </div>
         <div id="breakout-banner-quick-links" class="flex items-center space-x-1"></div>
         <button id="call-teacher-btn" onclick="callTeacherHelp()" class="px-2.5 py-1 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-lg text-xs transition flex items-center gap-1 shadow-sm touch-target" title="Ask teacher for help in this sub-room">
-          <span>✋</span>
+          <span>Help</span>
           <span data-i18n="classroom.callTeacher">Call Teacher</span>
         </button>
       </div>
@@ -560,7 +560,7 @@
           <span id="activity-banner-title" class="font-bold block">Prompt</span>
           <span id="activity-banner-text"></span>
         </div>
-        <button onclick="closeActivityBanner()" class="text-yellow-700 hover:text-yellow-900 font-bold px-2 py-1 touch-target">✕</button>
+        <button onclick="closeActivityBanner()" class="text-yellow-700 hover:text-yellow-900 font-bold px-2 py-1 touch-target">&times;</button>
       </div>
 
       <!-- Slide & Stage Container -->
@@ -643,7 +643,7 @@
           <button id="pin-drawer-btn" onclick="togglePinDrawer()" class="p-1 text-gray-500 hover:text-cosy-700 hover:bg-gray-200 rounded-lg transition text-xs touch-target" title="Pin drawer" aria-label="Pin drawer" data-i18n-title="classroom.pinDrawer">
             </button>
           <button id="close-drawer-btn" onclick="closeDrawer()" class="p-1 text-gray-500 hover:text-red-600 hover:bg-gray-200 rounded-lg transition text-xs font-bold touch-target" title="Close" aria-label="Close">
-            ✕
+            &times;
           </button>
         </div>
       </div>
@@ -741,7 +741,7 @@
   <div id="mobile-camera-controls-popup" class="hidden absolute z-40 top-40 right-2 bg-gray-900 text-white rounded-2xl p-3 shadow-2xl border border-gray-700 text-xs space-y-2">
     <div class="flex items-center justify-between pb-1 border-b border-gray-700">
       <span class="font-bold text-[11px]" data-i18n="classroom.cameraControls">Camera Controls</span>
-      <button onclick="toggleOwnTileControls(event)" class="text-gray-400 hover:text-white font-bold text-xs">✕</button>
+      <button onclick="toggleOwnTileControls(event)" class="text-gray-400 hover:text-white font-bold text-xs">&times;</button>
     </div>
     <div class="flex space-x-2">
       <button onclick="toggleMicMute()" class="flex-1 px-2 py-1.5 bg-gray-800 hover:bg-gray-700 rounded-xl text-xs font-semibold">Mic</button>
@@ -758,7 +758,7 @@
           <span></span>
           <span data-i18n="classroom.toolChat">Chat</span>
         </span>
-        <button onclick="closeBottomSheet()" class="text-gray-500 hover:text-red-600 font-bold p-1 text-xs touch-target">✕</button>
+        <button onclick="closeBottomSheet()" class="text-gray-500 hover:text-red-600 font-bold p-1 text-xs touch-target">&times;</button>
       </div>
     </div>
     <div id="bottom-sheet-body" class="p-3 overflow-y-auto flex-1 text-xs min-h-[280px]">
@@ -771,7 +771,7 @@
       <span class="text-[10px] font-medium">Chat</span>
     </button>
     <button onclick="switchSidebarTab('timer')" class="flex flex-col items-center justify-center p-1 text-gray-600 hover:text-cosy-700 touch-target" title="Timer" aria-label="Timer">
-      <span class="text-lg">⏱</span>
+      <span class="text-lg">Timer</span>
       <span class="text-[10px] font-medium">Timer</span>
     </button>
     <button onclick="switchSidebarTab('dict')" class="flex flex-col items-center justify-center p-1 text-gray-600 hover:text-cosy-700 touch-target" title="Dictionary" aria-label="Dictionary">
@@ -800,7 +800,7 @@
           <span></span>
           <span>Platform Lesson Catalog</span>
         </h3>
-        <button onclick="toggleLessonCatalogModal()" class="p-1 text-gray-400 hover:text-gray-700 font-bold touch-target">✕</button>
+        <button onclick="toggleLessonCatalogModal()" class="p-1 text-gray-400 hover:text-gray-700 font-bold touch-target">&times;</button>
       </div>
       <input type="text" id="catalog-search" oninput="filterCatalogModal()" placeholder="Search catalog by title, level, language..." class="w-full px-3 py-2 border border-gray-300 rounded-xl text-xs focus:ring-1 focus:ring-cosy-500">
       <div id="catalog-modal-body" class="flex-1 overflow-y-auto space-y-3 pr-1 text-xs"></div>
@@ -814,7 +814,7 @@
           <span></span>
           <span>Breakout Rooms Manager</span>
         </h3>
-        <button onclick="toggleBreakoutRoomsModal()" class="p-1 text-gray-400 hover:text-gray-700 font-bold touch-target">✕</button>
+        <button onclick="toggleBreakoutRoomsModal()" class="p-1 text-gray-400 hover:text-gray-700 font-bold touch-target">&times;</button>
       </div>
 
       <div class="flex items-center space-x-2 text-xs">
@@ -1126,7 +1126,7 @@
     let classroomPresence = null;
     let classroomPresenceWarningShown = false;
 
-    // Whiteboard: board rules in shared/js/whiteboard-core.js?v=20261206-7, drawing in whiteboard-view.js.
+    // Whiteboard: board rules in shared/js/whiteboard-core.js?v=20261207-3, drawing in whiteboard-view.js.
     // The host (teacher) keeps the board; students send ops to the host, which checks and shares them.
     let boardView = null;
     let stageView = 'lesson'; // 'lesson' or 'board'
@@ -1720,7 +1720,7 @@
         if (jitsiServerContainer) jitsiServerContainer.classList.add('hidden');
         if (btn) {
           btn.classList.remove('hidden');
-          btn.innerText = 'Launch Direct PeerJS Video Call ⚡';
+          btn.innerText = 'Launch Direct PeerJS Video Call';
         }
         if (placeholderText) placeholderText.innerText = 'Direct P2P WebRTC Video (Free & Unlimited).';
       } else if (provider === 'jitsi') {
@@ -2272,7 +2272,7 @@
               const isCorrect = opt.getAttribute("correct") === "true";
               const optVal = escapeHtml(opt.textContent.trim());
               if (isCorrect) correctOpts.push(opt.textContent.trim());
-              output += `<label class="flex items-center space-x-2 text-xs p-2 rounded-lg border border-gray-200 bg-white hover:bg-cosy-50 cursor-pointer"><input type="radio" name="${qKey}" value="${optVal}" onchange="handleChoiceInput('${qKey}', this.value)"><span>${optVal}</span> ${currentRole === 'teacher' && isCorrect ? '<span class="text-green-600 font-bold ml-auto">✔ Correct</span>' : ''}</label>`;
+              output += `<label class="flex items-center space-x-2 text-xs p-2 rounded-lg border border-gray-200 bg-white hover:bg-cosy-50 cursor-pointer"><input type="radio" name="${qKey}" value="${optVal}" onchange="handleChoiceInput('${qKey}', this.value)"><span>${optVal}</span> ${currentRole === 'teacher' && isCorrect ? '<span class="text-green-600 font-bold ml-auto">Correct</span>' : ''}</label>`;
             });
             if (correctOpts.length > 0) answersMap[qKey] = correctOpts;
             const questionExplanation = q.getAttribute("explanation");
@@ -2335,7 +2335,7 @@
             if (el.options) {
               el.options.forEach(opt => {
                 const isCorrect = el.answers && el.answers.includes(opt);
-                output += `<label class="flex items-center space-x-2 text-xs p-2 rounded-lg border border-gray-200 bg-white hover:bg-cosy-50 cursor-pointer"><input type="radio" name="${fKey}" value="${escapeHtml(opt)}" onchange="handleChoiceInput('${fKey}', this.value)"><span>${escapeHtml(opt)}</span> ${currentRole === 'teacher' && isCorrect ? '<span class="text-green-600 font-bold ml-auto">✔ Correct</span>' : ''}</label>`;
+                output += `<label class="flex items-center space-x-2 text-xs p-2 rounded-lg border border-gray-200 bg-white hover:bg-cosy-50 cursor-pointer"><input type="radio" name="${fKey}" value="${escapeHtml(opt)}" onchange="handleChoiceInput('${fKey}', this.value)"><span>${escapeHtml(opt)}</span> ${currentRole === 'teacher' && isCorrect ? '<span class="text-green-600 font-bold ml-auto">Correct</span>' : ''}</label>`;
               });
             }
             output += `</div><div id="feedback-${fKey}" class="text-xs font-medium mt-2"></div></div>`;
@@ -2359,7 +2359,7 @@
             const correct = currentRole === 'teacher' && Array.isArray(el.teacherKey) ? el.teacherKey : [];
             output += `<div class="bg-gray-50 border border-gray-200 rounded-xl p-4 my-3"><strong class="text-sm text-gray-800">${escapeHtml(el.question || '')}</strong><div class="space-y-1.5 mt-2" role="radiogroup">`;
             (Array.isArray(el.options) ? el.options : []).forEach(opt => {
-              output += `<label class="flex items-center space-x-2 text-xs p-2 rounded-lg border border-gray-200 bg-white hover:bg-cosy-50 cursor-pointer"><input type="radio" name="${fKey}" value="${escapeHtml(opt)}" onchange="handleChoiceInput('${fKey}', this.value)"><span>${escapeHtml(opt)}</span> ${correct.includes(opt) ? '<span class="text-green-600 font-bold ml-auto">✔ Correct</span>' : ''}</label>`;
+              output += `<label class="flex items-center space-x-2 text-xs p-2 rounded-lg border border-gray-200 bg-white hover:bg-cosy-50 cursor-pointer"><input type="radio" name="${fKey}" value="${escapeHtml(opt)}" onchange="handleChoiceInput('${fKey}', this.value)"><span>${escapeHtml(opt)}</span> ${correct.includes(opt) ? '<span class="text-green-600 font-bold ml-auto">Correct</span>' : ''}</label>`;
             });
             output += `</div></div>`;
           } else if ((el.type === "media" || el.type === "video-embed") && window.CosyStudioMedia) {
@@ -2480,7 +2480,7 @@
         } else {
           clearInterval(timerInterval);
           timerInterval = null;
-          if (window.CosyUI && window.CosyUI.toast) CosyUI.toast('⏱ Time is up!', 'info');
+          if (window.CosyUI && window.CosyUI.toast) CosyUI.toast('Time is up.', 'info');
         }
       }, 1000);
     }
@@ -2517,10 +2517,10 @@
       else if (theme.includes('living') || theme.includes('house')) emoji = '';
       else if (theme.includes('school') || theme.includes('education')) emoji = '';
       else if (theme.includes('nature') || theme.includes('geography') || theme.includes('environment')) emoji = '';
-      else if (theme.includes('travel') || theme.includes('place') || theme.includes('transport')) emoji = '✈';
-      else if (theme.includes('sport') || theme.includes('hobby')) emoji = '⚽';
+      else if (theme.includes('travel') || theme.includes('place') || theme.includes('transport')) emoji = '';
+      else if (theme.includes('sport') || theme.includes('hobby')) emoji = '';
       else if (theme.includes('feeling') || theme.includes('emotion')) emoji = '';
-      else if (theme.includes('time')) emoji = '⏰';
+      else if (theme.includes('time')) emoji = '';
       else if (theme.includes('cloth') || theme.includes('appearance')) emoji = '';
 
       const word = item.word;
@@ -2561,7 +2561,7 @@
       if (!vocabIndexPromise) {
         vocabIndexPromise = new Promise((resolve, reject) => {
           const script = document.createElement('script');
-          script.src = 'shared/js/vocab-index.js?v=20261206-7';
+          script.src = 'shared/js/vocab-index.js?v=20261207-3';
           script.onload = () => resolve();
           script.onerror = () => reject(new Error('Failed to load vocab index'));
           document.head.appendChild(script);
@@ -2576,7 +2576,7 @@
       if (!irregularVerbsPromise) {
         irregularVerbsPromise = new Promise((resolve, reject) => {
           const script = document.createElement('script');
-          script.src = 'shared/js/irregular-verbs.js?v=20261206-7';
+          script.src = 'shared/js/irregular-verbs.js?v=20261207-3';
           script.onload = () => resolve();
           script.onerror = () => reject(new Error('Failed to load irregular verbs'));
           document.head.appendChild(script);
@@ -3153,8 +3153,8 @@
             if (existingRequest) existingRequest.at = Date.now();
             else pendingHelpRequests.push({ roomName: helpRoom, at: Date.now() });
             updateClassroomJourney();
-            addChatMessage('System', `✋ Student in ${helpRoom} requested help!`);
-            if (window.CosyUI && window.CosyUI.toast) CosyUI.toast(`✋ Student in ${helpRoom} requested help!`, 'warning');
+            addChatMessage('System', `Student in ${helpRoom} requested help.`);
+            if (window.CosyUI && window.CosyUI.toast) CosyUI.toast(`Student in ${helpRoom} requested help.`, 'warning');
           }
           break;
         case 'help-ack':
@@ -3166,8 +3166,8 @@
               const message = (window.CosyI18n && window.CosyI18n.t)
                 ? window.CosyI18n.t('classroom.teacherComing')
                 : 'Teacher has seen your request.';
-              addChatMessage('System', `✅ ${message}`);
-              if (window.CosyUI && window.CosyUI.toast) CosyUI.toast(`✅ ${message}`, 'info');
+              addChatMessage('System', message);
+              if (window.CosyUI && window.CosyUI.toast) CosyUI.toast(message, 'info');
             }
           }
           break;
@@ -3352,7 +3352,7 @@
           container.innerHTML = `
             <div id="video-grid-container" class="w-full h-full flex flex-col gap-1.5 bg-black p-1 overflow-y-auto">
               <div id="peer-soft-limit-notice" class="hidden bg-amber-900/90 border border-amber-500/80 text-amber-100 text-[10px] p-1.5 rounded-lg flex items-center justify-between" data-i18n="classroom.peerLimitNotice">
-                <span>⚠ More than 4 P2P participants detected. Consider switching to Jitsi for optimal performance.</span>
+                <span>Note: more than 4 P2P participants detected. Consider switching to Jitsi for optimal performance.</span>
                 <button onclick="switchVideoProviderAndNotify('jitsi')" class="px-2 py-0.5 bg-amber-800 hover:bg-amber-700 text-white font-bold rounded">Switch Jitsi</button>
               </div>
               <div id="pinned-teacher-tile" class="relative w-full h-40 bg-gray-900 rounded-lg overflow-hidden flex items-center justify-center border-2 border-amber-400/80 shadow-lg flex-none">
@@ -3470,8 +3470,8 @@
       const message = (window.CosyI18n && window.CosyI18n.t)
         ? window.CosyI18n.t('classroom.helpAcknowledged')
         : 'Help request acknowledged.';
-      addChatMessage('System', `✅ ${message}`);
-      if (window.CosyUI && window.CosyUI.toast) CosyUI.toast(`✅ ${message}`, 'info');
+      addChatMessage('System', message);
+      if (window.CosyUI && window.CosyUI.toast) CosyUI.toast(message, 'info');
     }
 
     function updateFloatingHelpAlert(label) {
@@ -3485,7 +3485,7 @@
         return;
       }
       button.hidden = false;
-      button.textContent = `✋ ${text}`;
+      button.textContent = text;
       button.setAttribute('aria-label', text);
     }
 
@@ -3619,8 +3619,8 @@
         recapAcks = new Map();
         updateRecapAckStatus();
         const message = stageTimerText('classroom.recapSent', 'Recap sent to students.');
-        addChatMessage('System', `✓ ${message}`);
-        if (window.CosyUI && window.CosyUI.toast) CosyUI.toast(`✓ ${message}`, 'info');
+        addChatMessage('System', message);
+        if (window.CosyUI && window.CosyUI.toast) CosyUI.toast(message, 'info');
       }
     }
 
@@ -3654,8 +3654,8 @@
         });
       }
       const message = stageTimerText('classroom.recapNoteToast', 'Lesson wrap-up sent by your teacher.');
-      addChatMessage('System', `✓ ${message}`);
-      if (window.CosyUI && window.CosyUI.toast) CosyUI.toast(`✓ ${message}`, 'info');
+      addChatMessage('System', message);
+      if (window.CosyUI && window.CosyUI.toast) CosyUI.toast(message, 'info');
     }
 
     function openClassroomRecap() {
@@ -3719,7 +3719,7 @@
       const label = stageTimerRunning
         ? stageTimerText('classroom.pauseStageTimer', 'Pause stage timer')
         : stageTimerText('classroom.startStageTimer', 'Start stage timer');
-      toggle.textContent = stageTimerRunning ? '⏸' : '▶';
+      toggle.textContent = stageTimerRunning ? 'Pause' : 'Play';
       toggle.setAttribute('aria-label', label);
       toggle.title = label;
     }
@@ -3976,12 +3976,12 @@
         const span = document.createElement('span');
         if (isCorrect) {
           span.className = 'text-green-600 font-bold';
-          span.textContent = '✔ Correct!';
+          span.textContent = 'Correct.';
         } else {
           span.className = 'text-red-600 font-bold';
           const displayKey = Array.isArray(answerKey) ? answerKey.join(' / ') : answerKey;
           span.textContent = revealAnswer && displayKey
-            ? `❌ Incorrect. Answer: ${displayKey}`
+            ? `Incorrect. Answer: ${displayKey}`
             : '↻ Not quite—try again.';
         }
         feedback.appendChild(span);
@@ -4325,8 +4325,8 @@
       helpRequested = true;
       helpRequestedRoom = currentBreakoutRoom || 'Main Room';
       sendData({ type: 'call-teacher', roomName: helpRequestedRoom });
-      addChatMessage('System', '✋ Teacher notified that you need help in your room.');
-      if (window.CosyUI && window.CosyUI.toast) CosyUI.toast('✋ Teacher notified of your help request!', 'info');
+      addChatMessage('System', 'Teacher notified that you need help in your room.');
+      if (window.CosyUI && window.CosyUI.toast) CosyUI.toast('Teacher notified of your help request.', 'info');
     }
 
 

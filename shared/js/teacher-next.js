@@ -409,7 +409,7 @@
   function renderMaterials(materials, t) {
     return materials.map(item => `
       <li class="teacher-next__material${item.ready ? ' is-ready' : ' is-pending'}">
-        <span class="teacher-next__tick" aria-hidden="true">${item.ready ? '✓' : '•'}</span>
+        <span class="teacher-next__tick" aria-hidden="true">${item.ready ? 'Ready' : 'Waiting'}</span>
         <span>${escapeHtml(t(item.key))}</span>
       </li>`).join('');
   }

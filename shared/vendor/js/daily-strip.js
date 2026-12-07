@@ -41,7 +41,7 @@
     // without it a strip shows the default four below. `calendar` names the COSYdata calendar slot a tab reads.
     const TAB_REGISTRY = {
         speaking: { id: 'speaking', label: 'Speaking Prompt', labelKey: 'strip_tab_speaking', icon: '' },
-        writing: { id: 'writing', label: 'Writing Prompt', labelKey: 'strip_tab_writing', icon: '✍' },
+        writing: { id: 'writing', label: 'Writing Prompt', labelKey: 'strip_tab_writing', icon: 'Write' },
         fact: { id: 'fact', label: 'Fun Fact', labelKey: 'strip_tab_fact', icon: '' },
         word: { id: 'word', label: 'Word of the Day', labelKey: 'strip_tab_word', icon: '', calendar: 'word' },
         idiom: { id: 'idiom', label: 'Idiom of the Day', labelKey: 'strip_tab_idiom', icon: '', calendar: 'idiom' },
@@ -56,10 +56,10 @@
     // COSYpractice 7-day rotating schedule mapping
     const DAILY_SCHEDULE = {
         0: { cat: 'speaking', label: 'Speaking Fluency', labelKey: 'strip_sched_speaking_fluency', icon: '', theme: 'speaking' },
-        1: { cat: 'writing', label: 'Writing & Expression', labelKey: 'strip_sched_writing_expression', icon: '✍', theme: 'writing' },
+        1: { cat: 'writing', label: 'Writing & Expression', labelKey: 'strip_sched_writing_expression', icon: 'Write', theme: 'writing' },
         2: { cat: 'grammar', label: 'Grammar Accuracy', labelKey: 'strip_sched_grammar_accuracy', icon: '', theme: 'all' },
         3: { cat: 'speaking', label: 'Speaking Conversation', labelKey: 'strip_sched_speaking_conversation', icon: '', theme: 'speaking' },
-        4: { cat: 'writing', label: 'Writing & Opinion', labelKey: 'strip_sched_writing_opinion', icon: '✍', theme: 'writing' },
+        4: { cat: 'writing', label: 'Writing & Opinion', labelKey: 'strip_sched_writing_opinion', icon: 'Write', theme: 'writing' },
         5: { cat: 'vocabulary', label: 'Vocabulary Expansion', labelKey: 'strip_sched_vocabulary_expansion', icon: '', theme: 'all' },
         6: { cat: 'speaking', label: 'Weekend Speaking Club', labelKey: 'strip_sched_weekend_speaking', icon: '', theme: 'speaking' }
     };
@@ -304,14 +304,14 @@
         describe: 'Describe',
         narrate: 'Tell a story',
         inform: 'Inform',
-        persuade: '⚖ Persuade',
+        persuade: 'Persuade',
         explain: 'Explain',
         instruct: 'Give instructions',
         summarise: ' Summarise',
-        review: '⭐ Review',
-        'personal-message': '✉ Personal message',
+        review: 'Review',
+        'personal-message': 'Personal message',
         'formal-message': 'Formal message',
-        'creative-writing': '✨ Creative writing',
+        'creative-writing': 'Creative writing',
         journal: 'Journal'
     };
 
@@ -320,7 +320,7 @@
         brainstorm: 'Brainstorm',
         analyse: 'Analyse',
         describe: 'Describe',
-        compare: '⚖ Compare',
+        compare: 'Compare',
         discuss: 'Discuss',
         narrate: 'Tell a story',
         'role-play': 'Role-play',
@@ -702,7 +702,7 @@
                             <span class="daily-strip-streak-count">${currentStreak}</span> ${this.escapeHTML(t('strip_streak_days', 'day streak'))}
                         </div>
                         <button type="button" class="daily-strip-done-btn ${isDoneToday ? 'completed' : ''}" aria-label="${this.escapeHTML(t('strip_mark_done_aria', 'Mark daily practice done'))}">
-                            ${isDoneToday ? this.escapeHTML(t('strip_done_today', '✓ Done today')) : this.escapeHTML(t('strip_mark_done', 'Mark done today'))}
+                            ${isDoneToday ? this.escapeHTML(t('strip_done_today', 'Done today')) : this.escapeHTML(t('strip_mark_done', 'Mark done today'))}
                         </button>
                     </div>`}
                 </div>
@@ -1066,7 +1066,7 @@
                         : `${item.wordMin || item.wordMax}+ ${chrome.words}`;
                     chips.push(`<span class="daily-strip-chip">${this.escapeHTML(target)}</span>`);
                 }
-                if (isWriting && item.writeMinutes && !isBeginnerWriting) chips.push(`<span class="daily-strip-chip">⏱ ${this.escapeHTML(item.writeMinutes)} min</span>`);
+                if (isWriting && item.writeMinutes && !isBeginnerWriting) chips.push(`<span class="daily-strip-chip">${this.escapeHTML(item.writeMinutes)} min</span>`);
                 const chipsHTML = chips.length ? `<div class="daily-strip-chips">${chips.join('')}</div>` : '';
 
                 // Both prompt tabs can carry follow-ups: speaking answers them aloud, writing uses them to extend the draft.
@@ -1120,7 +1120,7 @@
                         <div class="daily-strip-actions-left">
                             ${hasTranslation && !isVocab ? translationButtonHTML : ''}
                             ${speakText ? `<button type="button" class="daily-strip-listen-btn" data-speak="${this.escapeHTML(speakText)}">${this.escapeHTML(t('strip_listen', 'Listen'))}</button>` : ''}
-                            <button type="button" class="daily-strip-card-done ${tabDone ? 'completed' : ''}" data-done-tab="${tab.id}" aria-pressed="${tabDone}">${tabDone ? `✓ ${this.escapeHTML(t('strip_card_done', 'Done'))}` : `○ ${this.escapeHTML(t('strip_card_mark_done', 'Mark done'))}`}</button>
+                            <button type="button" class="daily-strip-card-done ${tabDone ? 'completed' : ''}" data-done-tab="${tab.id}" aria-pressed="${tabDone}">${tabDone ? `${this.escapeHTML(t('strip_card_done', 'Done'))}` : `${this.escapeHTML(t('strip_card_mark_done', 'Mark done'))}`}</button>
                             <button type="button" class="daily-strip-next-btn" data-next-tab>${this.escapeHTML(t('strip_next', 'Next'))} →</button>
                         </div>
                         ${owner ? `
@@ -1216,7 +1216,7 @@
                         cardDoneBtn.classList.toggle('completed', next);
                         cardDoneBtn.setAttribute('aria-pressed', String(next));
                         cardDoneBtn.textContent = next
-                            ? `✓ ${t('strip_card_done', 'Done')}`
+                            ? `${t('strip_card_done', 'Done')}`
                             : `○ ${t('strip_card_mark_done', 'Mark done')}`;
                         this.updateProgressUI();
                         if (this.tabs.every(itemTab => isTabDone(itemTab.id))) this.handleMarkDone();
@@ -1301,7 +1301,7 @@
             if (doneBtn) {
                 if (isDoneToday) {
                     doneBtn.classList.add('completed');
-                    doneBtn.textContent = t('strip_done_today', '✓ Done today');
+                    doneBtn.textContent = t('strip_done_today', 'Done today');
                 } else {
                     doneBtn.classList.remove('completed');
                     doneBtn.textContent = t('strip_mark_done', 'Mark done today');
@@ -1316,7 +1316,7 @@
                 if (dcLast === todayStr) {
                     challengePill.classList.add('completed');
                     challengePill.innerHTML = `
-                        <span class="daily-strip-challenge-icon">✓</span>
+                        <span class="daily-strip-challenge-icon">Done</span>
                         <span class="daily-strip-challenge-text">${this.escapeHTML(t('strip_today', 'Today:'))} <strong>${this.escapeHTML(this.scheduleLabel(todaySchedule))}</strong> ${this.escapeHTML(t('strip_completed', 'completed'))}</span>
                     `;
                 }

@@ -501,7 +501,7 @@
             <p class="cosy-breakout-panel__kicker">${escapeHtml(labels.title)}</p>
             <h2>${counts(model).rooms} / ${model.maxRooms} ${escapeHtml(labels.rooms)}</h2>
           </div>
-          <button type="button" class="cosy-breakout-panel__collapse" data-collapse="1" aria-label="Toggle">⌄</button>
+          <button type="button" class="cosy-breakout-panel__collapse" data-collapse="1" aria-label="Toggle">v</button>
         </header>
         <div class="cosy-breakout-panel__body">
           <p class="cosy-breakout-panel__status">

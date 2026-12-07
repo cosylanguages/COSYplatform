@@ -238,7 +238,7 @@ window.CosyCMS = window.CosyCMS || {};
         cursor: pointer;
         font-size: 0.8rem;
         transition: background 0.15s ease;
-      ">✏ Edit Page Content</button>
+      ">Edit Page Content</button>
       <button id="cosy-cms-btn-save" style="
         background: #059669;
         color: white;
@@ -286,7 +286,7 @@ window.CosyCMS = window.CosyCMS || {};
 
     if (editBtn) {
       editBtn.style.background = isEditing ? '#e11d48' : '#0284c7';
-      editBtn.textContent = isEditing ? 'Stop Editing' : '✏ Edit Page Content';
+      editBtn.textContent = isEditing ? 'Stop Editing' : 'Edit Page Content';
     }
 
     if (statusSpan) {
@@ -331,11 +331,11 @@ window.CosyCMS = window.CosyCMS || {};
     const statusSpan = document.getElementById('cosy-cms-status');
 
     if (!client) {
-      if (statusSpan) statusSpan.textContent = '❌ Supabase client missing';
+      if (statusSpan) statusSpan.textContent = 'Supabase client missing';
       return;
     }
 
-    if (statusSpan) statusSpan.textContent = '⏳ Saving...';
+    if (statusSpan) statusSpan.textContent = 'Saving...';
 
     const editableElements = getEditableElements();
     const overrides = {};
@@ -358,9 +358,9 @@ window.CosyCMS = window.CosyCMS || {};
 
       if (error) {
         console.error('[CosyCMS] Error saving overrides:', error);
-        if (statusSpan) statusSpan.textContent = '❌ Save failed';
+        if (statusSpan) statusSpan.textContent = 'Save failed';
       } else {
-        if (statusSpan) statusSpan.textContent = '✅ Saved & Published!';
+        if (statusSpan) statusSpan.textContent = 'Saved and published.';
         if (isEditing) {
           toggleInlineEditing();
         }
@@ -370,7 +370,7 @@ window.CosyCMS = window.CosyCMS || {};
       }
     } catch (err) {
       console.error('[CosyCMS] Exception saving overrides:', err);
-      if (statusSpan) statusSpan.textContent = '❌ Save error';
+      if (statusSpan) statusSpan.textContent = 'Save error';
     }
   }
 

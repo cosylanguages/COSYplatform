@@ -136,7 +136,7 @@
             <p class="classroom-recap-note__kicker">${escapeHtml(L.kicker)}</p>
             <p class="classroom-recap-note__title">${escapeHtml(title)}</p>
           </div>
-          <button type="button" class="classroom-recap-note__close" data-recap-note-close aria-label="${escapeHtml(L.close)}" title="${escapeHtml(L.close)}">✕</button>
+          <button type="button" class="classroom-recap-note__close" data-recap-note-close aria-label="${escapeHtml(L.close)}" title="${escapeHtml(L.close)}">&times;</button>
         </div>
         <p class="classroom-recap-note__text">${escapeHtml(summary)}</p>
         <p class="classroom-recap-note__meta">${visitedCount} / ${stageCount} · ${formatDuration(totalSeconds)}</p>
@@ -158,11 +158,11 @@
     const duration = list[current - 1].duration;
     const timerTitle = String(timerLabel || 'Stage timer').trim() || 'Stage timer';
     const timerHtml = (interactive && duration > 0)
-      ? `<span class="classroom-journey__timer" data-journey-timer data-duration="${duration}" title="${escapeHtml(timerTitle)}"><span aria-hidden="true">⏱</span><span class="classroom-journey__timer-time" data-journey-time>${formatDuration(duration)}</span><button type="button" class="classroom-journey__timer-toggle" data-journey-timer-toggle aria-label="${escapeHtml(timerTitle)}" title="${escapeHtml(timerTitle)}">▶</button></span>`
+      ? `<span class="classroom-journey__timer" data-journey-timer data-duration="${duration}" title="${escapeHtml(timerTitle)}"><span aria-hidden="true">Timer</span><span class="classroom-journey__timer-time" data-journey-time>${formatDuration(duration)}</span><button type="button" class="classroom-journey__timer-toggle" data-journey-timer-toggle aria-label="${escapeHtml(timerTitle)}" title="${escapeHtml(timerTitle)}">▶</button></span>`
       : '';
     const recapTitle = String(recapLabel || 'Wrap up').trim() || 'Wrap up';
     const recapHtml = (interactive && recap)
-      ? `<button type="button" class="classroom-journey__recap" data-journey-recap title="${escapeHtml(recapTitle)}" aria-label="${escapeHtml(recapTitle)}"><span aria-hidden="true">✓</span><span class="classroom-journey__recap-label">${escapeHtml(recapTitle)}</span></button>`
+      ? `<button type="button" class="classroom-journey__recap" data-journey-recap title="${escapeHtml(recapTitle)}" aria-label="${escapeHtml(recapTitle)}"><span aria-hidden="true">Recap</span><span class="classroom-journey__recap-label">${escapeHtml(recapTitle)}</span></button>`
       : '';
 
     const steps = list.map((slide, index) => {
@@ -191,7 +191,7 @@
         </span>
         ${timerHtml}
         ${recapHtml}
-        ${alertLabel ? `<button type="button" class="classroom-journey__alert" data-journey-alert title="${escapeHtml(alertLabel)}" aria-label="${escapeHtml(alertLabel)}"><span aria-hidden="true">✋</span><span class="classroom-journey__alert-label">${escapeHtml(alertLabel)}</span></button>` : (helpLabel ? `<button type="button" class="classroom-journey__help" data-journey-help title="${escapeHtml(helpLabel)}" aria-label="${escapeHtml(helpLabel)}"><span aria-hidden="true">✋</span><span class="classroom-journey__help-label">${escapeHtml(helpLabel)}</span></button>` : '')}
+        ${alertLabel ? `<button type="button" class="classroom-journey__alert" data-journey-alert title="${escapeHtml(alertLabel)}" aria-label="${escapeHtml(alertLabel)}"><span aria-hidden="true">Help</span><span class="classroom-journey__alert-label">${escapeHtml(alertLabel)}</span></button>` : (helpLabel ? `<button type="button" class="classroom-journey__help" data-journey-help title="${escapeHtml(helpLabel)}" aria-label="${escapeHtml(helpLabel)}"><span aria-hidden="true">Help</span><span class="classroom-journey__help-label">${escapeHtml(helpLabel)}</span></button>` : '')}
       </div>`;
   }
 

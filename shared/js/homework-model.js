@@ -344,7 +344,7 @@
       },
       {
         id: 'writing',
-        icon: '✍',
+        icon: 'Write',
         titleKey: 'homework.writing',
         leadKey: 'homework.writingLead',
         tasks: [

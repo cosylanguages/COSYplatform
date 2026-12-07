@@ -201,6 +201,28 @@ window.CosySSO = window.CosySSO || {};
     window.location.href = isCatalogRoot(safeTarget) ? 'profile.html' : safeTarget;
   }
 
+
+  /**
+   * The shared ecosystem strip still ships emoji glyphs in its link labels.
+   * Strip them from the rendered platform header so the local chrome stays
+   * typographic, without touching the shared strip itself.
+   */
+  function cleanEcosystemNav() {
+    const roots = document.querySelectorAll('[data-ecosystem-links], [data-ecosystem-tools]');
+    if (!roots.length) return;
+    const emoji = /[\u{1F000}-\u{1FAFF}\u{2300}-\u{23FF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu;
+    roots.forEach(root => {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(node => {
+        const cleaned = node.nodeValue.replace(emoji, '').replace(/\s{2,}/g, ' ').trim();
+        if (cleaned) node.nodeValue = cleaned;
+        else node.remove();
+      });
+    });
+  }
+
   /**
    * Export functions on window.CosySSO
    */
@@ -216,9 +238,13 @@ window.CosySSO = window.CosySSO || {};
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', () => {
         document.addEventListener('click', handleEcosystemClick, { capture: true });
+        cleanEcosystemNav();
+        setTimeout(cleanEcosystemNav, 500);
       });
     } else {
       document.addEventListener('click', handleEcosystemClick, { capture: true });
+      cleanEcosystemNav();
+      setTimeout(cleanEcosystemNav, 500);
     }
   }
 })();

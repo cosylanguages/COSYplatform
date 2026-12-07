@@ -550,20 +550,20 @@
         const container = document.createElement('div');
         container.className = 'studio-field';
         const label = document.createElement('span');
-        label.textContent = 'Linguistic Pitfall Pairs (Incorrect ➔ Correct & Note)';
+        label.textContent = 'Linguistic Pitfall Pairs (Incorrect → Correct & Note)';
         container.appendChild(label);
 
         block.pairs.forEach((pair, pairIdx) => {
           const row = document.createElement('div');
           row.className = 'studio-item-row';
           const wrongInput = document.createElement('input');
-          wrongInput.placeholder = '❌ Incorrect expression';
+          wrongInput.placeholder = 'Incorrect expression';
           wrongInput.value = pair.incorrect || '';
           wrongInput.addEventListener('input', () => { pair.incorrect = wrongInput.value; changed(false); });
           const arrow = document.createElement('span');
-          arrow.textContent = '➔';
+          arrow.textContent = '→';
           const rightInput = document.createElement('input');
-          rightInput.placeholder = '✔ Correct expression';
+          rightInput.placeholder = 'Correct expression';
           rightInput.value = pair.correct || '';
           rightInput.addEventListener('input', () => { pair.correct = rightInput.value; changed(false); });
           const delBtn = document.createElement('button');
@@ -597,7 +597,7 @@
         const container = document.createElement('div');
         container.className = 'studio-field';
         const label = document.createElement('span');
-        label.textContent = 'Pairs (Item ➔ Its match). Students see the matches shuffled.';
+        label.textContent = 'Pairs (Item → Its match). Students see the matches shuffled.';
         container.appendChild(label);
         block.pairs.forEach((pair, pairIdx) => {
           const row = document.createElement('div');
@@ -607,7 +607,7 @@
           leftInput.value = pair.left || '';
           leftInput.addEventListener('input', () => { pair.left = leftInput.value; changed(false); });
           const arrow = document.createElement('span');
-          arrow.textContent = '➔';
+          arrow.textContent = '→';
           const rightInput = document.createElement('input');
           rightInput.placeholder = 'Its match';
           rightInput.value = pair.right || '';
@@ -1030,7 +1030,7 @@
         container.className = 'studio-field';
         const label = document.createElement('span');
         label.textContent = isDeck
-          ? 'Cards (front ➔ back). Students flip through them and mark what they know.'
+          ? 'Cards (front → back). Students flip through them and mark what they know.'
           : 'Pairs (3 to 12). Students flip tiles to find the matches. Every word must be different.';
         container.appendChild(label);
         block[key].forEach((row, idx) => {
@@ -1041,7 +1041,7 @@
           one.value = row[f1] || '';
           one.addEventListener('input', () => { row[f1] = one.value; changed(false); });
           const arrow = document.createElement('span');
-          arrow.textContent = '➔';
+          arrow.textContent = '→';
           const two = document.createElement('input');
           two.placeholder = isDeck ? 'Back' : 'Its match';
           two.value = row[f2] || '';
@@ -1161,7 +1161,7 @@
           label.style.alignItems = 'center';
           label.style.gap = '8px';
           label.style.fontSize = '0.95rem';
-          label.innerHTML = `<input type="radio" name="preview_quiz_${index}" /> ${escapeHtml(opt)}${previewMode === 'teacher' && opt === block.answer ? ' <strong>✔ correct</strong>' : ''}`;
+          label.innerHTML = `<input type="radio" name="preview_quiz_${index}" /> ${escapeHtml(opt)}${previewMode === 'teacher' && opt === block.answer ? ' <strong>correct</strong>' : ''}`;
           optList.appendChild(label);
         });
         item.appendChild(optList);
@@ -1186,7 +1186,7 @@
         const box = document.createElement('div');
         box.className = 'modern-essay-box';
         box.innerHTML = `
-          <div class="modern-essay-label">✍ Your Written Response</div>
+          <div class="modern-essay-label">Your Written Response</div>
           <textarea class="modern-essay-textarea" placeholder="Draft your answer here..."></textarea>
         `;
         item.appendChild(box);
@@ -1197,9 +1197,9 @@
           const card = document.createElement('div');
           card.className = 'correction-card';
           card.innerHTML = `
-            <span class="correction-wrong">❌ ${escapeHtml(pair.incorrect || '')}</span>
-            <span class="correction-arrow">➔</span>
-            <span class="correction-right">✔ ${escapeHtml(pair.correct || '')}</span>
+            <span class="correction-wrong">Wrong: ${escapeHtml(pair.incorrect || '')}</span>
+            <span class="correction-arrow">&rarr;</span>
+            <span class="correction-right">Right: ${escapeHtml(pair.correct || '')}</span>
           `;
           list.appendChild(card);
         });
@@ -1233,7 +1233,7 @@
           ['True', 'False'].forEach((v) => {
             const b = document.createElement('button');
             b.type = 'button'; b.textContent = v;
-            if (previewMode === 'teacher' && (v === 'True') === (st.answer === true)) b.textContent = v + ' ✔';
+            if (previewMode === 'teacher' && (v === 'True') === (st.answer === true)) b.textContent = v + ' (correct)';
             line.appendChild(b);
           });
           item.appendChild(line);

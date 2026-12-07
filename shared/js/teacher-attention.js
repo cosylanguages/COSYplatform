@@ -214,7 +214,7 @@
       const detail = `${name} · ${item.title || ''} · ${t('teacher.attention.dueDate', { date: dueDate })}`;
       rows.push(`
         <a class="teacher-attention__item" href="${escapeHtml(href)}">
-          <span class="teacher-attention__icon" aria-hidden="true">⌛</span>
+          <span class="teacher-attention__icon" aria-hidden="true">Timer</span>
           <span class="teacher-attention__body">
             <strong>${escapeHtml(t('teacher.attention.overdueLabel'))}</strong>
             <small>${escapeHtml(detail)}</small>
@@ -257,7 +257,7 @@
       const names = namesFor(state.quiet, 3, studentLabel, (item, name) => name);
       rows.push(`
         <a class="teacher-attention__item" href="#my-students-section">
-          <span class="teacher-attention__icon" aria-hidden="true">⏰</span>
+          <span class="teacher-attention__icon" aria-hidden="true">Timer</span>
           <span class="teacher-attention__body">
             <strong>${escapeHtml(title)}</strong>
             <small>${escapeHtml(names)}</small>

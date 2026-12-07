@@ -42,7 +42,7 @@
             <h2 class="cosy-media-check__title"></h2>
             <p class="cosy-media-check__subtitle"></p>
           </div>
-          <button type="button" class="cosy-media-check__close" aria-label="Close">✕</button>
+          <button type="button" class="cosy-media-check__close" aria-label="Close">&times;</button>
         </div>
         <div class="cosy-media-check__body">
           <div class="cosy-media-check__preview">

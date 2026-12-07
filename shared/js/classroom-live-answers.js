@@ -42,7 +42,7 @@
         </div>
         <div class="cosy-live-answers__head-actions">
           <button type="button" data-live-clear>${escapeHtml(labels.clear)}</button>
-          <button type="button" class="cosy-live-answers__collapse" data-live-collapse aria-label="Toggle">⌃</button>
+          <button type="button" class="cosy-live-answers__collapse" data-live-collapse aria-label="Toggle">^</button>
         </div>
       </header>
       <div class="cosy-live-answers__body" data-live-body></div>
