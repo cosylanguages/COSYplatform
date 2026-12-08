@@ -3137,3 +3137,19 @@ body.classroom-shell .slide-content .text-cosy-900, body.classroom-shell .slide-
   box-shadow: 0 2px 8px rgba(46, 74, 51, 0.08) !important;
   border: 1px solid rgba(74, 107, 80, 0.12) !important;
 }
+
+/* COSY badge sub-type language (canonical) */
+.badge-teacher, .badge-student, .badge-public {
+  border-radius: 100px;
+  padding: 4px 12px;
+  font-weight: 800;
+  font-size: 0.72rem;
+}
+
+/* COSY badge-hub language (canonical) */
+.badge-hub {
+  border-radius: 100px;
+  padding: 4px 12px;
+  font-weight: 800;
+  font-size: 0.72rem;
+}
