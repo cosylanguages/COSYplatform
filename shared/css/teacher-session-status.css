@@ -44,7 +44,24 @@
 .teacher-session-status .tss-error { margin: 10px 0 0; color: #9a1c12; font-weight: 600; }
 .teacher-session-status .tss-more,
 .teacher-session-status .tss-done { margin: 10px 0 0; color: var(--cosy-color-ink-muted, #6F6862); }
+/* Optional comment sits under the row, aligned with the student's name. */
+.teacher-session-status .tss-extra { grid-column: 2 / -1; display: grid; gap: 8px; }
+.teacher-session-status .tss-toggle { display: inline-flex; align-items: center; gap: 8px; width: fit-content; color: var(--cosy-color-ink-muted, #6F6862); cursor: pointer; }
+.teacher-session-status .tss-comment {
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 12px;
+  border: 1px solid var(--cosy-platform-teacher-border);
+  border-radius: 12px;
+  background: var(--cosy-paper-card);
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+.teacher-session-status .tss-comment:focus-visible,
+.teacher-session-status .tss-toggle-input:focus-visible { outline: 3px solid var(--cosy-platform-teacher); outline-offset: 2px; }
 @media (max-width: 640px) {
+  .teacher-session-status .tss-extra { grid-column: 1; }
   .teacher-session-status .tss-row { grid-template-columns: 1fr; gap: 8px; }
   .teacher-session-status .tss-actions { justify-content: flex-start; }
 }

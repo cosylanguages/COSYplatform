@@ -11,14 +11,16 @@
  * or permission. The write only applies while the row is still 'scheduled', so a stale
  * tab can never overwrite a status that was set somewhere else.
  *
- * It does not touch the `notes` column: the list function does not return it, so saving
- * a comment from here would overwrite any plan notes already stored on the row.
+ * An optional comment is appended to the row's existing `notes`, never written over them.
+ * The list function does not return `notes`, so the current notes and `updated_at` are read
+ * just before saving, and the write only applies if `updated_at` has not moved since.
  */
 (function () {
   'use strict';
 
   const LOOKBACK_DAYS = 14;
   const MAX_ROWS_SHOWN = 5;
+  const MAX_COMMENT = 500;
   const MINUTE = 60 * 1000;
   const DAY = 24 * 60 * MINUTE;
 
@@ -105,21 +107,44 @@
     return findAwaiting(data, now);
   }
 
+  function cleanComment(comment) {
+    return String(comment == null ? '' : comment).trim().slice(0, MAX_COMMENT);
+  }
+
   // Only changes a row that is still 'scheduled'. Row-level security hides rows the
   // teacher does not own by returning nothing, so "no row updated" covers both cases.
-  async function setStatus(client, sessionId, status) {
+  async function setStatus(client, sessionId, status, comment) {
     if (!VALID.has(status)) throw new Error('Choose what happened first.');
     if (!sessionId) throw new Error('This lesson could not be identified.');
-    const { data, error } = await client
-      .from('teaching_sessions')
-      .update({ status })
-      .eq('teaching_session_id', sessionId)
-      .eq('status', 'scheduled')
-      .select('teaching_session_id');
-    if (error) throw error;
-    if (!Array.isArray(data) || data.length === 0) {
-      throw new Error('This lesson could not be updated. It may already have a status.');
+    const note = cleanComment(comment);
+    const notUpdated = 'This lesson could not be updated. It may already have a status, or it was edited in the meantime.';
+    const values = { status };
+    let version = null;
+
+    if (note) {
+      const read = await client
+        .from('teaching_sessions')
+        .select('notes, updated_at')
+        .eq('teaching_session_id', sessionId)
+        .eq('status', 'scheduled');
+      if (read.error) throw read.error;
+      if (!Array.isArray(read.data) || read.data.length === 0) throw new Error(notUpdated);
+      const existing = read.data[0].notes;
+      version = read.data[0].updated_at || null;
+      values.notes = existing && String(existing).trim()
+        ? `${String(existing).trimEnd()}\n\n${note}`
+        : note;
     }
+
+    let query = client
+      .from('teaching_sessions')
+      .update(values)
+      .eq('teaching_session_id', sessionId)
+      .eq('status', 'scheduled');
+    if (version) query = query.eq('updated_at', version);
+    const { data, error } = await query.select('teaching_session_id');
+    if (error) throw error;
+    if (!Array.isArray(data) || data.length === 0) throw new Error(notUpdated);
     return data[0];
   }
 
@@ -129,7 +154,10 @@
     const items = shown.map(s => {
       const when = formatWhen(s.startsAt);
       const detail = [s.lesson || s.course, when.day].filter(Boolean).join(' · ');
-      const options = CHOICES.map(c => `<option value="${c.value}">${escapeHtml(c.label)}</option>`).join('');
+      const draft = (state && state.drafts && state.drafts[s.id]) || {};
+      const options = CHOICES.map(c =>
+        `<option value="${c.value}"${draft.status === c.value ? ' selected' : ''}>${escapeHtml(c.label)}</option>`).join('');
+      const open = !!draft.open;
       return `
         <div class="tss-row" data-session-id="${escapeHtml(s.id)}">
           <div class="tss-when"><strong>${escapeHtml(when.time)}</strong></div>
@@ -137,6 +165,10 @@
           <div class="tss-actions">
             <select class="tss-select" aria-label="What happened in the lesson with ${escapeHtml(s.student)}">${options}</select>
             <button type="button" class="tss-confirm" data-confirm>Confirm</button>
+          </div>
+          <div class="tss-extra">
+            <label class="tss-toggle"><input type="checkbox" class="tss-toggle-input"${open ? ' checked' : ''}> Add a comment</label>
+            <textarea class="tss-comment" rows="2" maxlength="${MAX_COMMENT}"${open ? '' : ' hidden'} aria-label="Comment about the lesson with ${escapeHtml(s.student)}" placeholder="Visible only to you. Added to this lesson's notes.">${escapeHtml(draft.comment || '')}</textarea>
           </div>
         </div>`;
     }).join('');
@@ -170,11 +202,34 @@
 
     let rows = [];
     let busy = false;
+    let drafts = {};
+
+    // Re-rendering rebuilds every row, so what the teacher already chose or typed is kept.
+    function capture() {
+      container.querySelectorAll('[data-session-id]').forEach(row => {
+        const select = row.querySelector('.tss-select');
+        const area = row.querySelector('.tss-comment');
+        drafts[row.getAttribute('data-session-id')] = {
+          status: select ? select.value : '',
+          comment: area ? area.value : '',
+          open: !!(area && !area.hidden)
+        };
+      });
+    }
 
     function paint(state) {
-      container.innerHTML = render(rows, state);
+      capture();
+      container.innerHTML = render(rows, Object.assign({ drafts }, state));
       container.hidden = false;
     }
+
+    container.addEventListener('change', event => {
+      const toggle = event.target.closest('.tss-toggle-input');
+      if (!toggle) return;
+      const area = toggle.closest('[data-session-id]').querySelector('.tss-comment');
+      area.hidden = !toggle.checked;
+      if (toggle.checked) area.focus();
+    });
 
     async function refresh() {
       try {
@@ -197,10 +252,13 @@
       const row = button.closest('[data-session-id]');
       const select = row && row.querySelector('.tss-select');
       if (!row || !select) return;
+      const area = row.querySelector('.tss-comment');
+      const comment = area && !area.hidden ? area.value : '';
       busy = true;
       button.disabled = true;
       try {
-        await setStatus(client, row.getAttribute('data-session-id'), select.value);
+        await setStatus(client, row.getAttribute('data-session-id'), select.value, comment);
+        delete drafts[row.getAttribute('data-session-id')];
         rows = rows.filter(s => s.id !== row.getAttribute('data-session-id'));
         onCount(rows.length);
         paint();
@@ -230,6 +288,7 @@
 
   window.CosyTeacherSessionStatus = {
     CHOICES,
+    MAX_COMMENT,
     LOOKBACK_DAYS,
     normaliseSession,
     isAwaitingStatus,

@@ -71,16 +71,26 @@ test('it also reads the camelCase sessions the schedule already builds', () => {
   assert.equal(S.isAwaitingStatus(session, NOW), true);
 });
 
-function fakeClient({ rows = [], updateRows = [{ teaching_session_id: 's1' }], updateError = null, rpcError = null } = {}) {
+const VERSION = '2026-12-07T20:00:00.123456+00:00';
+
+// Chainable and awaitable like the Supabase query builder. A select() before any update() reads the row.
+function fakeClient({ rows = [], updateRows = [{ teaching_session_id: 's1' }], updateError = null, rpcError = null, readRows } = {}) {
   const calls = [];
   return {
     calls,
     rpc: async (name, args) => { calls.push(['rpc', name, args]); return { data: rows, error: rpcError }; },
     from(table) {
+      let mode = null;
       const query = {
-        update(values) { calls.push(['update', table, values]); return query; },
+        update(values) { mode = 'update'; calls.push(['update', table, values]); return query; },
         eq(column, value) { calls.push(['eq', column, value]); return query; },
-        select(columns) { calls.push(['select', columns]); return Promise.resolve({ data: updateRows, error: updateError }); }
+        select(columns) { calls.push(['select', columns]); if (!mode) mode = 'read'; return query; },
+        then(resolve, reject) {
+          const result = mode === 'read'
+            ? { data: readRows !== undefined ? readRows : [{ notes: null, updated_at: VERSION }], error: null }
+            : { data: updateRows, error: updateError };
+          return Promise.resolve(result).then(resolve, reject);
+        }
       };
       return query;
     }
@@ -106,6 +116,44 @@ test('setStatus refuses unknown statuses and reports a lesson that could not be 
   assert.equal(client.calls.length, 0, 'nothing is sent for invalid input');
   await assert.rejects(() => S.setStatus(fakeClient({ updateRows: [] }), 's1', 'completed'), /already have a status/);
   await assert.rejects(() => S.setStatus(fakeClient({ updateError: new Error('permission denied') }), 's1', 'completed'), /permission denied/);
+});
+
+test('a comment is appended to existing notes and the write is tied to the version that was read', async () => {
+  const client = fakeClient({ readRows: [{ notes: 'Plan: unit 4 review.  ', updated_at: VERSION }] });
+  await S.setStatus(client, 's1', 'completed', '  Ready for B1 speaking.  ');
+  assert.deepEqual(client.calls, [
+    ['select', 'notes, updated_at'],
+    ['eq', 'teaching_session_id', 's1'],
+    ['eq', 'status', 'scheduled'],
+    ['update', 'teaching_sessions', { status: 'completed', notes: 'Plan: unit 4 review.\n\nReady for B1 speaking.' }],
+    ['eq', 'teaching_session_id', 's1'],
+    ['eq', 'status', 'scheduled'],
+    ['eq', 'updated_at', VERSION],
+    ['select', 'teaching_session_id']
+  ]);
+});
+
+test('a comment on a lesson with no notes becomes the notes, and is capped at 500 characters', async () => {
+  const client = fakeClient();
+  await S.setStatus(client, 's1', 'no_show', 'x'.repeat(900));
+  const update = client.calls.find(c => c[0] === 'update');
+  assert.equal(update[2].notes.length, S.MAX_COMMENT);
+  assert.equal(update[2].status, 'no_show');
+});
+
+test('a blank comment never reads or touches notes', async () => {
+  const client = fakeClient();
+  await S.setStatus(client, 's1', 'completed', '   ');
+  assert.equal(client.calls[0][0], 'update');
+  assert.equal(client.calls.some(c => c[0] === 'update' && 'notes' in c[2]), false);
+});
+
+test('a comment is refused when the lesson changed after it was read or already left scheduled', async () => {
+  const gone = fakeClient({ readRows: [] });
+  await assert.rejects(() => S.setStatus(gone, 's1', 'completed', 'hi'), /edited in the meantime/);
+  assert.equal(gone.calls.some(c => c[0] === 'update'), false, 'nothing is written when the row is gone');
+  const moved = fakeClient({ updateRows: [] });
+  await assert.rejects(() => S.setStatus(moved, 's1', 'completed', 'hi'), /edited in the meantime/);
 });
 
 function setupDom() {
@@ -206,4 +254,62 @@ test('teacher.html wires the card into Home, the weekly counter and the sidebar 
   assert.match(html, /home: pick\('#teacher-overview', '#teacher-session-status'/);
   assert.match(html, /\{ id: 'home', label: 'Home', icon: 'home', badge: 0 \}/);
   assert.match(html, /CosyTeacherSessionStatus\.describeWeek\(weekSessions/);
+});
+
+test('the comment box opens on request, and a collapsed comment is not sent', async () => {
+  const { container } = setupDom();
+  const client = fakeClient({ rows: [row()] });
+  S.mount({ container, client, now: () => NOW });
+  await tick();
+  const area = container.querySelector('.tss-comment');
+  assert.equal(area.hidden, true);
+  container.querySelector('.tss-toggle-input').click();
+  assert.equal(area.hidden, false);
+  area.value = 'Needs more speaking practice.';
+  container.querySelector('.tss-toggle-input').click();
+  assert.equal(area.hidden, true);
+  container.querySelector('[data-confirm]').click();
+  await tick();
+  assert.equal(client.calls.some(c => c[0] === 'update' && 'notes' in c[2]), false, 'collapsed means not sent');
+
+  const open = setupDom().container;
+  const client2 = fakeClient({ rows: [row()] });
+  S.mount({ container: open, client: client2, now: () => NOW });
+  await tick();
+  open.querySelector('.tss-toggle-input').click();
+  open.querySelector('.tss-comment').value = 'Great lesson.';
+  open.querySelector('[data-confirm]').click();
+  await tick();
+  assert.equal(client2.calls.find(c => c[0] === 'update')[2].notes, 'Great lesson.');
+});
+
+test('confirming one lesson does not reset what the teacher chose or typed for another', async () => {
+  const { container } = setupDom();
+  const client = fakeClient({ rows: [row(), row({ teaching_session_id: 's2', student_name: 'Dana' })] });
+  S.mount({ container, client, now: () => NOW });
+  await tick();
+  const second = () => container.querySelector('[data-session-id="s2"]');
+  second().querySelector('.tss-select').value = 'no_show';
+  second().querySelector('.tss-toggle-input').click();
+  second().querySelector('.tss-comment').value = 'Did not answer messages.';
+  container.querySelector('[data-session-id="s1"] [data-confirm]').click();
+  await tick();
+  assert.equal(second().querySelector('.tss-select').value, 'no_show');
+  assert.equal(second().querySelector('.tss-comment').value, 'Did not answer messages.');
+  assert.equal(second().querySelector('.tss-comment').hidden, false);
+});
+
+test('a failed save keeps the teacher\'s choice and comment on screen', async () => {
+  const { container } = setupDom();
+  const client = fakeClient({ rows: [row()], updateRows: [] });
+  S.mount({ container, client, now: () => NOW });
+  await tick();
+  container.querySelector('.tss-select').value = 'cancelled';
+  container.querySelector('.tss-toggle-input').click();
+  container.querySelector('.tss-comment').value = 'Student asked to cancel.';
+  container.querySelector('[data-confirm]').click();
+  await tick();
+  assert.ok(container.querySelector('[role="alert"]'));
+  assert.equal(container.querySelector('.tss-select').value, 'cancelled');
+  assert.equal(container.querySelector('.tss-comment').value, 'Student asked to cancel.');
 });
