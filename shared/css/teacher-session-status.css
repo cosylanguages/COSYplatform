@@ -1,0 +1,50 @@
+/* Teacher "Lessons without a status" card. Uses the same tokens as the next-lesson hero. */
+.teacher-session-status {
+  margin-bottom: 16px;
+  border: 1px solid var(--cosy-platform-teacher-border);
+  background: var(--cosy-paper-card);
+  box-shadow: var(--cosy-shadow-lift);
+}
+.teacher-session-status .tss-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid var(--cosy-platform-teacher-border);
+}
+.teacher-session-status .tss-who { min-width: 0; }
+.teacher-session-status .tss-who strong,
+.teacher-session-status .tss-who small { display: block; overflow-wrap: anywhere; }
+.teacher-session-status .tss-who small { color: var(--cosy-color-ink-muted, #6F6862); }
+.teacher-session-status .tss-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.teacher-session-status .tss-select {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--cosy-platform-teacher-border);
+  border-radius: 12px;
+  background: var(--cosy-paper-card);
+  color: inherit;
+  font: inherit;
+}
+.teacher-session-status .tss-confirm {
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--cosy-platform-teacher);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.teacher-session-status .tss-confirm:disabled { opacity: .6; cursor: progress; }
+.teacher-session-status .tss-select:focus-visible,
+.teacher-session-status .tss-confirm:focus-visible { outline: 3px solid var(--cosy-platform-teacher); outline-offset: 2px; }
+.teacher-session-status .tss-error { margin: 10px 0 0; color: #9a1c12; font-weight: 600; }
+.teacher-session-status .tss-more,
+.teacher-session-status .tss-done { margin: 10px 0 0; color: var(--cosy-color-ink-muted, #6F6862); }
+@media (max-width: 640px) {
+  .teacher-session-status .tss-row { grid-template-columns: 1fr; gap: 8px; }
+  .teacher-session-status .tss-actions { justify-content: flex-start; }
+}

@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="shared/css/dashboard-shell.css?v=20261208-1">
   <link rel="stylesheet" href="shared/css/teacher-attention.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/teacher-next.css?v=20261207-1">
+  <link rel="stylesheet" href="shared/css/teacher-session-status.css?v=20261208-1">
   <style>
     /* Teacher Page Specific Styles */
     :root {
@@ -1392,6 +1393,7 @@
   <script src="shared/js/i18n.js?v=20261207-3"></script>
   <script src="shared/js/teacher-attention.js?v=20261207-3"></script>
   <script src="shared/js/teacher-next.js?v=20261207-3"></script>
+  <script src="shared/js/teacher-session-status.js?v=20261208-1"></script>
   <script src="shared/js/teacher-homework.js?v=20261207-3"></script>
   <script src="shared/js/lang-switcher.js?v=20261207-3"></script>
   <script src="shared/js/mode-switcher.js?v=20261207-3"></script>
@@ -2130,6 +2132,7 @@
               </div>
             </div>
 
+            <div id="teacher-session-status" hidden></div>
             <div id="teacher-next" hidden></div>
 
             <div id="teacher-attention" hidden></div>
@@ -2159,6 +2162,7 @@
                     <span class="teacher-appreciation__label">Sessions this week</span>
                     <strong id="teacher-week-sessions">—</strong>
                     <small>Cancelled sessions excluded</small>
+                    <small id="teacher-week-progress"></small>
                   </div>
                   <div class="teacher-appreciation__divider"></div>
                   <div class="teacher-appreciation__metric">
@@ -2447,7 +2451,28 @@
       loadMyStudentsProgress();
       loadTeacherBlocks();
       loadTeacherSubmissions();
+      mountTeacherSessionStatus();
       mountTeacherShell({ teacherName, isFounder });
+    }
+
+    // Ended lessons still marked 'scheduled' wait here for the teacher to say what happened.
+    function mountTeacherSessionStatus() {
+      const container = document.getElementById('teacher-session-status');
+      const client = window.CosyAuth && window.CosyAuth.client;
+      if (!container || !client || !window.CosyTeacherSessionStatus) return;
+      window.CosyTeacherSessionStatus.mount({
+        container,
+        client,
+        onCount: count => {
+          window.teacherSessionsAwaiting = count || 0;
+          if (window.CosyShell) window.CosyShell.setBadge('home', count || 0);
+        },
+        onChanged: () => {
+          // Reload the week so the counter and Class health reflect the new status.
+          teacherNextScheduleLoadedAt = 0;
+          renderTeacherSchedule();
+        }
+      });
     }
 
     // Old in-page anchors now resolve to a view, so existing links and bookmarks keep working.
@@ -2471,7 +2496,7 @@
 
       const pick = (...sels) => sels.flatMap(sel => [...appRoot.querySelectorAll(sel)]);
       const groups = {
-        home: pick('#teacher-overview', '#teacher-next', '#teacher-attention', '.teacher-quick-card', '.teacher-appreciation'),
+        home: pick('#teacher-overview', '#teacher-session-status', '#teacher-next', '#teacher-attention', '.teacher-quick-card', '.teacher-appreciation'),
         schedule: pick('#teacher-schedule-section'),
         students: pick('#my-students-section'),
         review: pick('#student-roster-section'),
@@ -2506,7 +2531,7 @@
         user: { name: teacherName || 'Teacher', label: isFounder ? 'Founder view' : 'Teacher' },
         defaultView: 'home',
         nav: [
-          { id: 'home', label: 'Home', icon: 'home' },
+          { id: 'home', label: 'Home', icon: 'home', badge: 0 },
           { id: 'schedule', label: 'Schedule', icon: 'cal' },
           { id: 'students', label: 'My students', icon: 'users' },
           { id: 'catalog', label: 'Lesson catalog', icon: 'grid', href: 'teacher.html' },
@@ -2524,6 +2549,9 @@
         ],
         views: Object.fromEntries(Object.keys(groups).map(id => [id, view(id)]))
       });
+
+      // The status count may have arrived before the sidebar existed.
+      window.CosyShell.setBadge('home', window.teacherSessionsAwaiting || 0);
 
       // In-content shortcuts that used to scroll (e.g. "Review queue") now open their view.
       appRoot.addEventListener('click', event => {
@@ -2674,6 +2702,9 @@
 
       setTeacherText('kpi-sessions', eventCount);
       setTeacherText('teacher-week-sessions', eventCount);
+      if (window.CosyTeacherSessionStatus) {
+        setTeacherText('teacher-week-progress', window.CosyTeacherSessionStatus.describeWeek(weekSessions, Date.now()));
+      }
     }
 
     function openClassroomSession(sessionId, studentName, timeLabel, dateLabel, kind, course, courseId, lessonId, duration, status, studentId, enrollmentId, lessonTitle) {
