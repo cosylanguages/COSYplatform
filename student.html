@@ -10,6 +10,7 @@
   <title>Student Workspace · COSYlanguages</title>
   <link rel="stylesheet" href="shared/css/tokens.css?v=20261207-1">
   <link rel="stylesheet" href="shared/styles/style.css?v=20261207-1">
+  <link rel="stylesheet" href="shared/css/dashboard-shell.css?v=20261208-1">
   <link rel="stylesheet" href="shared/css/student-continue.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/student-schedule.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/student-homework.css?v=20261207-1">
@@ -518,6 +519,7 @@
   <script src="shared/js/grammar-focus.js?v=20261207-3"></script>
   <script src="shared/js/lesson-resolver.js?v=20261207-3"></script>
   <script src="shared/js/ui-toast.js?v=20261207-3"></script>
+  <script src="shared/js/dashboard-shell.js?v=20261208-1"></script>
   <script src="shared/js/i18n.js?v=20261207-3"></script>
   <script src="shared/js/lang-switcher.js?v=20261207-3"></script>
   <script src="shared/js/mode-switcher.js?v=20261207-3"></script>
@@ -1320,6 +1322,75 @@
           }
         });
       });
+      mountStudentShell(profile);
+    }
+
+    // Regroups the dashboard rendered by renderStudentCatalog() into one view per sidebar item.
+    // Nodes are moved, never recreated, so ids, listeners and the Daily/Weekly/Continue/Schedule/Homework
+    // widgets keep working. The stash stays inside the document so getElementById still finds hidden blocks.
+    function mountStudentShell(profile) {
+      const appRoot = document.getElementById('app-root');
+      const catalog = document.getElementById('catalog');
+      if (!window.CosyShell || !appRoot || !catalog) return;
+      document.getElementById('student-view-stash')?.remove();
+      const stash = document.createElement('div');
+      stash.id = 'student-view-stash';
+      stash.hidden = true;
+      document.body.appendChild(stash);
+
+      const byId = (...ids) => ids.map(id => document.getElementById(id)).filter(Boolean);
+      const kids = [...catalog.children];
+      const headers = kids.filter(n => n.matches('.catalog-header'));
+      const tailStart = headers[1] ? kids.indexOf(headers[1]) : -1;
+      const regs = document.getElementById('cosy-regulations-card');
+      const widgets = regs && regs.nextElementSibling && !regs.nextElementSibling.id ? regs.nextElementSibling : null;
+      const groups = {
+        home: [...byId('student-continue', 'student-upcoming', 'student-today'), ...kids.filter(n => n.matches('.student-session-card'))],
+        schedule: byId('student-weekly'),
+        homework: byId('student-homework'),
+        courses: [...kids.filter(n => n.matches('section[aria-labelledby="student-products-title"]')), ...(widgets ? [widgets] : [])],
+        catalog: [...byId('course-request-card'), ...(tailStart >= 0 ? kids.slice(tailStart) : [])],
+        progress: byId('student-stats-summary'),
+        notes: byId('my-notes-section'),
+        teacher: [...kids.filter(n => n.matches('.student-hero')), ...byId('report-teacher-panel', 'student-blocks-card')],
+        rules: byId('cosy-regulations-card')
+      };
+      // Safety net: anything not claimed above (except the old page title) goes to My courses, never lost.
+      const claimed = new Set(Object.values(groups).flat());
+      kids.forEach(n => { if (!claimed.has(n) && n !== headers[0]) groups.courses.push(n); });
+      kids.forEach(n => stash.appendChild(n));
+
+      const view = id => el => {
+        groups[id].forEach(n => el.appendChild(n));
+        return () => groups[id].forEach(n => stash.appendChild(n));
+      };
+      appRoot.classList.remove('container');
+      appRoot.style.maxWidth = '1280px';
+      CosyShell.mount({
+        root: appRoot,
+        role: 'student',
+        brand: false,
+        viewTitles: true,
+        user: { name: profile.full_name || profile.display_name || 'Student', label: 'Student' },
+        defaultView: 'home',
+        nav: [
+          { id: 'home', label: 'Home', icon: 'home' },
+          { id: 'schedule', label: 'Schedule', icon: 'cal' },
+          { id: 'homework', label: 'Homework', icon: 'check' },
+          { id: 'courses', label: 'My courses', icon: 'book' },
+          { id: 'catalog', label: 'Course catalog', icon: 'grid' },
+          { id: 'progress', label: 'Progress', icon: 'chart' },
+          { id: 'notes', label: 'My notes', icon: 'pen' },
+          { id: 'teacher', label: 'My teacher', icon: 'user' },
+          { group: 'Extras' },
+          { id: 'rules', label: 'Lesson rules', icon: 'help' },
+          { id: 'classroom', label: 'Live classroom', icon: 'live', href: 'classroom.html' },
+          { id: 'vocab', label: 'Vocabulary', icon: 'list', href: 'profile.html#vocabulary' }
+        ],
+        views: Object.fromEntries(Object.keys(groups).map(id => [id, view(id)]))
+      });
+      // "Today's two" buttons live in My courses; the daily widget lives on Home.
+      document.querySelectorAll('[data-today-product]').forEach(b => b.addEventListener('click', () => CosyShell.go('home')));
     }
 
     async function fetchStudentRoadmap(courseId) {

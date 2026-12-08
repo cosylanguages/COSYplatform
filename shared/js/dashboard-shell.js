@@ -1,0 +1,134 @@
+/*
+ * CosyShell: one sidebar + one view at a time, for teacher, student and founder.
+ *
+ * CosyShell.mount({
+ *   root: document.getElementById('app-root'),
+ *   role: 'teacher',                       // teacher | student | founder (sets the accent colour)
+ *   user: { name: 'Damir', label: 'Teacher' },
+ *   defaultView: 'home',
+ *   viewTitles: true,                       // add an <h1> with the nav label to every view
+ *   brand: false,                           // hide the logo when the page already has a header
+ *   nav: [
+ *     { id: 'home', label: 'Home', icon: 'home' },
+ *     { id: 'review', label: 'Work to review', icon: 'check', badge: 0, badgeId: 'sidebar-review-count' },
+ *     { group: 'Extras' },
+ *     { id: 'studio', label: 'Lesson Studio', icon: 'pen', href: 'lesson-studio.html' }
+ *   ],
+ *   views: {
+ *     home:   (el, ctx) => { el.innerHTML = '...'; },        // render only this view
+ *     review: async (el, ctx) => { el.innerHTML = '...'; await loadTeacherSubmissions(); }
+ *   }
+ * });
+ *
+ * A view may return a function; it is called when the person leaves that view.
+ * Only the active view exists in the DOM, so loaders never look for missing elements.
+ * The URL is ?view=<id>, which keeps links shareable and the Back button working.
+ */
+(function () {
+  'use strict';
+  var ICONS = {
+    home: 'M3 11l9-8 9 8M5 10v10h14V10', cal: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
+    book: 'M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h13',
+    users: 'M9 11a3 3 0 100-6 3 3 0 000 6zM3 20c0-3 3-5 6-5s6 2 6 5M17 8a3 3 0 010 6M21 20c0-2-1.5-3.5-3-4',
+    grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', check: 'M5 12l5 5 9-10',
+    chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2', shield: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',
+    key: 'M14 10a4 4 0 11-3 6.5L4 17v3H2v-3l7-7M16 8h.01', list: 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',
+    pen: 'M4 20l4-1L20 7l-3-3L5 16z', link: 'M10 14a4 4 0 005.6 0l3-3a4 4 0 00-5.6-5.6l-1 1M14 10a4 4 0 00-5.6 0l-3 3a4 4 0 005.6 5.6l1-1',
+    live: 'M5 12a7 7 0 0114 0M8.5 12a3.5 3.5 0 017 0M12 12h.01M3 20h18',
+    help: 'M12 17h.01M9.5 9a2.5 2.5 0 115 0c0 2-2.5 2-2.5 4M12 22a10 10 0 100-20 10 10 0 000 20z',
+    globe: 'M12 22a10 10 0 100-20 10 10 0 000 20zM2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20',
+    flame: 'M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z',
+    user: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6'
+  };
+  var state = null, cleanup = null, listening = false;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function icon(name) {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (ICONS[name] || ICONS.grid) + '"/></svg>';
+  }
+  function viewFromUrl(cfg) {
+    var id = new URLSearchParams(location.search).get('view');
+    return id && cfg.views[id] ? id : cfg.defaultView;
+  }
+  function navHtml(cfg, active) {
+    return cfg.nav.map(function (n) {
+      if (n.group) return '<h6>' + esc(n.group) + '</h6>';
+      var ext = !!n.href, href = ext ? n.href : '?view=' + encodeURIComponent(n.id);
+      var cur = !ext && n.id === active ? ' aria-current="page"' : '';
+      var blank = /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : '';
+      var badge = '<span class="cosy-shell__badge"' + (n.badgeId ? ' id="' + esc(n.badgeId) + '"' : '') + ' data-badge="' + esc(n.id) + '"' + (n.badge ? '' : ' hidden') + '>' + esc(n.badge || 0) + '</span>';
+      return '<a href="' + esc(href) + '"' + (ext ? '' : ' data-view="' + esc(n.id) + '"') + cur + blank + '>' +
+        icon(n.icon) + '<span>' + esc(n.label) + '</span>' + badge + '</a>';
+    }).join('');
+  }
+  function frame(cfg) {
+    var u = cfg.user || {}, initial = esc((u.name || '?').trim().charAt(0).toUpperCase());
+    cfg.root.classList.add('cosy-shell');
+    cfg.root.dataset.role = cfg.role || 'teacher';
+    cfg.root.innerHTML =
+      '<aside class="cosy-shell__side" aria-label="Workspace navigation">' +
+      (cfg.brand === false ? '' : '<a class="cosy-shell__brand" href="index.html"><strong>COSYlanguages</strong></a>') +
+      '<div class="cosy-shell__user"><span class="cosy-shell__avatar">' + initial + '</span><span><strong>' + esc(u.name) + '</strong><small>' + esc(u.label) + '</small></span></div>' +
+      (cfg.switcher ? '<div class="cosy-shell__switch" id="cosy-shell-switch">' + cfg.switcher + '</div>' : '') +
+      '<nav class="cosy-shell__nav" id="cosy-shell-nav" aria-label="Sections"></nav></aside>' +
+      '<main class="cosy-shell__main" id="cosy-shell-view" tabindex="-1"></main>';
+    cfg.root.querySelector('#cosy-shell-nav').addEventListener('click', function (e) {
+      var a = e.target.closest('a[data-view]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      e.preventDefault();
+      show(a.dataset.view, true);
+    });
+  }
+  async function show(id, push) {
+    var cfg = state;
+    if (!cfg.views[id]) id = cfg.defaultView;
+    if (push) history.pushState({ view: id }, '', '?view=' + encodeURIComponent(id));
+    if (typeof cleanup === 'function') { try { cleanup(); } catch (e) { console.warn('[shell] cleanup', e); } }
+    cleanup = null;
+    var navEl = cfg.root.querySelector('#cosy-shell-nav');
+    if (!navEl.children.length) {
+      navEl.innerHTML = navHtml(cfg, id);
+    } else {
+      navEl.querySelectorAll('a[data-view]').forEach(function (a) {
+        if (a.dataset.view === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      });
+    }
+    var el = cfg.root.querySelector('#cosy-shell-view');
+    el.innerHTML = '';
+    var item = cfg.nav.filter(function (n) { return n.id === id; })[0];
+    document.title = (item ? item.label + ' | ' : '') + 'COSY';
+    if (cfg.viewTitles && item) {
+      var h = document.createElement('h1');
+      h.className = 'cosy-shell__title';
+      h.textContent = item.label;
+      el.appendChild(h);
+    }
+    try {
+      cleanup = await cfg.views[id](el, { view: id, go: function (v) { show(v, true); }, setBadge: setBadge });
+    } catch (err) {
+      console.error('[shell] view failed', id, err);
+      el.innerHTML = '<div class="cosy-shell__error" role="alert"><strong>This page could not load.</strong><p>' + esc(err && err.message) + '</p></div>';
+    }
+    if (push) { el.focus({ preventScroll: true }); window.scrollTo(0, 0); }
+  }
+  function setBadge(id, n) {
+    var b = state && state.root.querySelector('[data-badge="' + id + '"]');
+    if (!b) return;
+    b.textContent = n; b.hidden = !n;
+    state.nav.forEach(function (x) { if (x.id === id) x.badge = n; });
+  }
+  function mount(cfg) {
+    state = cfg;
+    frame(cfg);
+    if (!listening) {
+      listening = true;
+      window.addEventListener('popstate', function () { show(viewFromUrl(state), false); });
+    }
+    return show(viewFromUrl(cfg), false);
+  }
+  window.CosyShell = { mount: mount, go: function (v) { show(v, true); }, setBadge: setBadge };
+})();

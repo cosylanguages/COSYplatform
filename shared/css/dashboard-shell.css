@@ -1,0 +1,36 @@
+/* CosyShell layout. Colours come from shared/css/tokens.css; fallbacks keep it standalone. */
+.cosy-shell { --shell-accent: var(--cosy-platform-teacher, #416B49); --shell-tint: var(--cosy-platform-teacher-light, #E8F0E9);
+  display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 20px; align-items: start; max-width: 1280px; margin: 0 auto; padding: 20px; }
+.cosy-shell[data-role="student"] { --shell-accent: var(--cosy-platform-student, #B84318); --shell-tint: var(--cosy-platform-student-light, #FAEEE8); }
+.cosy-shell[data-role="founder"] { --shell-accent: var(--cosy-platform-accent, #1E2F6B); --shell-tint: var(--cosy-platform-accent-light, #E8ECF5); }
+
+.cosy-shell__side { position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow: auto; padding: 18px 12px;
+  background: var(--cosy-color-surface, #fff); border: 1px solid var(--cosy-color-border, rgba(65,107,73,.16)); border-radius: 22px; }
+.cosy-shell__brand { display: flex; align-items: center; gap: 10px; padding: 2px 10px 14px; color: var(--cosy-color-ink, #1C1917); text-decoration: none; }
+.cosy-shell__user { display: flex; align-items: center; gap: 10px; margin: 0 6px 14px; padding: 10px; border-radius: 14px; background: var(--shell-tint); }
+.cosy-shell__user small { display: block; color: var(--cosy-color-ink-muted, #6F6862); }
+.cosy-shell__avatar { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--shell-accent); color: #fff; font-weight: 700; }
+.cosy-shell__switch { margin: 0 6px 14px; }
+
+.cosy-shell__nav a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; font-weight: 600;
+  color: var(--cosy-color-ink-muted, #6F6862); text-decoration: none; }
+.cosy-shell__nav a:hover { background: var(--cosy-color-cream-dark, #F3EDE4); }
+.cosy-shell__nav a[aria-current="page"] { background: var(--shell-tint); color: var(--shell-accent); }
+.cosy-shell__nav a:focus-visible { outline: 3px solid var(--shell-accent); outline-offset: 2px; }
+.cosy-shell__nav svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cosy-shell__nav h6 { margin: 16px 12px 4px; font-size: 12px; font-weight: 600; color: var(--cosy-color-ink-muted, #6F6862); }
+.cosy-shell__badge { margin-left: auto; padding: 1px 7px; border-radius: 99px; background: #b42318; color: #fff; font-size: 11px; }
+.cosy-shell__badge[hidden] { display: none; }
+
+.cosy-shell__main { min-width: 0; outline: none; }
+.cosy-shell__error { padding: 20px; border-radius: 14px; background: #fde1de; color: #9a1c12; }
+
+@media (max-width: 860px) {
+  .cosy-shell { grid-template-columns: 1fr; padding: 12px; }
+  .cosy-shell__side { position: static; max-height: none; }
+  .cosy-shell__nav { display: flex; gap: 4px; overflow-x: auto; }
+  .cosy-shell__nav a { white-space: nowrap; }
+  .cosy-shell__nav h6 { display: none; }
+}
+
+.cosy-shell__title { margin: 6px 0 18px; font-family: var(--font-serif, Georgia, serif); font-size: 1.9rem; font-weight: 560; color: var(--cosy-color-ink, #1C1917); }
