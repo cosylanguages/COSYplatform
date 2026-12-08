@@ -22,8 +22,8 @@ function loadAuthGuard() {
     localStorage: { getItem() { return null; }, setItem() {}, removeItem() {} }
   };
   window.window = window;
-  const document = { body: { innerHTML: '' }, addEventListener() {}, readyState: 'complete' };
-  const context = { window, document, console, URL, URLSearchParams, Promise, Array, String, Object };
+  const document = { body: { innerHTML: '' }, addEventListener() {}, readyState: 'complete', querySelectorAll: () => [], querySelector: () => null };
+  const context = { window, document, console, URL, URLSearchParams, Promise, Array, String, Object, setTimeout: (fn) => { try { fn(); } catch (e) {} }, clearTimeout: () => {} };
   vm.createContext(context);
   vm.runInContext(fs.readFileSync(path.join(root, 'shared/js/auth-guard.js'), 'utf8'), context);
   return window;
@@ -72,8 +72,8 @@ function loadSso(search) {
     localStorage: { getItem() { return null; }, setItem() {}, removeItem() {} }
   };
   window.window = window;
-  const document = { readyState: 'complete', addEventListener() {}, title: 'COSY' };
-  const context = { window, document, console, URL, URLSearchParams, Promise, Array, String, Object, Set };
+  const document = { readyState: 'complete', addEventListener() {}, title: 'COSY', querySelectorAll: () => [], querySelector: () => null };
+  const context = { window, document, console, URL, URLSearchParams, Promise, Array, String, Object, Set, setTimeout: (fn) => { try { fn(); } catch (e) {} }, clearTimeout: () => {} };
   vm.createContext(context);
   vm.runInContext(fs.readFileSync(path.join(root, 'shared/js/auth-sso.js'), 'utf8'), context);
   return window;
