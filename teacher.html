@@ -10,6 +10,7 @@
   <title>Teacher Workspace · COSYlanguages</title>
   <link rel="stylesheet" href="shared/css/tokens.css?v=20261207-1">
   <link rel="stylesheet" href="shared/styles/style.css?v=20261207-1">
+  <link rel="stylesheet" href="shared/css/dashboard-shell.css?v=20261208-1">
   <link rel="stylesheet" href="shared/css/teacher-attention.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/teacher-next.css?v=20261207-1">
   <style>
@@ -1387,6 +1388,7 @@
   <script src="shared/js/studio-media.js?v=20261207-3"></script>
   <script src="shared/js/studio-games.js?v=20261207-3"></script>
   <script src="shared/js/ui-toast.js?v=20261207-3"></script>
+  <script src="shared/js/dashboard-shell.js?v=20261208-1"></script>
   <script src="shared/js/i18n.js?v=20261207-3"></script>
   <script src="shared/js/teacher-attention.js?v=20261207-3"></script>
   <script src="shared/js/teacher-next.js?v=20261207-3"></script>
@@ -1529,10 +1531,10 @@
           return;
         }
         renderCourseRoadmap(courseParam, levelParam, authData.profile);
-      } else if ((viewParam || '').toLowerCase() === 'dashboard') {
-        await renderTeacherOverview(authData.profile, fullManifest);
-      } else {
+      } else if ((viewParam || '').toLowerCase() === 'classic') {
         await renderTeacherCatalog(authData.profile, fullManifest);
+      } else {
+        await renderTeacherOverview(authData.profile, fullManifest);
       }
     }
 
@@ -2442,6 +2444,91 @@
       loadMyStudentsProgress();
       loadTeacherBlocks();
       loadTeacherSubmissions();
+      mountTeacherShell({ teacherName, isFounder });
+    }
+
+    // Old in-page anchors now resolve to a view, so existing links and bookmarks keep working.
+    const TEACHER_LEGACY_ANCHORS = {
+      'teacher-overview': 'home', 'teacher-schedule-section': 'schedule', 'my-students-section': 'students',
+      'student-roster-section': 'review', 'daily-practice-section': 'practice',
+      'teacher-catalog-section': 'catalog', 'my-notes-section': 'notes'
+    };
+
+    // Regroups the overview rendered by renderTeacherOverview() into one view per sidebar item.
+    // Nodes are moved, never recreated, so every id, listener and loader keeps working.
+    // The stash stays inside the document so getElementById still finds hidden sections.
+    function mountTeacherShell({ teacherName, isFounder }) {
+      const appRoot = document.getElementById('app-root');
+      if (!window.CosyShell || !appRoot) return;
+      document.getElementById('teacher-view-stash')?.remove();
+      const stash = document.createElement('div');
+      stash.id = 'teacher-view-stash';
+      stash.hidden = true;
+      document.body.appendChild(stash);
+
+      const pick = (...sels) => sels.flatMap(sel => [...appRoot.querySelectorAll(sel)]);
+      const groups = {
+        home: pick('#teacher-overview', '#teacher-next', '#teacher-attention', '.teacher-quick-card', '.teacher-appreciation'),
+        schedule: pick('#teacher-schedule-section'),
+        students: pick('#my-students-section'),
+        review: pick('#student-roster-section'),
+        practice: pick('#daily-practice-section'),
+        catalog: pick('#teacher-catalog-section'),
+        stats: pick('.teacher-kpi-card', '.teacher-quality-card'),
+        notes: pick('#my-notes-section')
+      };
+      // Safety net: any card not claimed above (and not inside a claimed node) goes to Home, never lost.
+      const claimed = Object.values(groups).flat();
+      pick('.teacher-card').forEach(card => {
+        if (!claimed.some(n => n === card || n.contains(card))) groups.home.push(card);
+      });
+      Object.values(groups).flat().forEach(n => stash.appendChild(n));
+
+      const view = id => el => {
+        groups[id].forEach(n => el.appendChild(n));
+        return () => groups[id].forEach(n => stash.appendChild(n));
+      };
+
+      // Land on the right view for old links such as teacher.html?view=dashboard#my-students-section.
+      const legacy = TEACHER_LEGACY_ANCHORS[(location.hash || '').slice(1)];
+      if (legacy) history.replaceState(null, '', 'teacher.html?view=' + legacy);
+
+      appRoot.classList.remove('container');
+      appRoot.style.maxWidth = '1280px';
+      CosyShell.mount({
+        root: appRoot,
+        role: 'teacher',
+        brand: false,
+        user: { name: teacherName || 'Teacher', label: isFounder ? 'Founder view' : 'Teacher' },
+        defaultView: 'home',
+        nav: [
+          { id: 'home', label: 'Home', icon: 'home' },
+          { id: 'schedule', label: 'Schedule', icon: 'cal' },
+          { id: 'students', label: 'My students', icon: 'users' },
+          { id: 'catalog', label: 'Lesson catalog', icon: 'grid' },
+          { id: 'review', label: 'Work to review', icon: 'check', badge: 0, badgeId: 'sidebar-review-count' },
+          { id: 'practice', label: 'Daily practice', icon: 'flame' },
+          { id: 'stats', label: 'Statistics', icon: 'chart' },
+          { id: 'notes', label: 'Class notes', icon: 'pen' },
+          { group: 'Extras' },
+          { id: 'studio', label: 'Lesson Studio', icon: 'pen', href: 'lesson-studio.html' },
+          { id: 'classroom', label: 'Live classroom', icon: 'live', href: 'classroom.html' },
+          { group: 'Account' },
+          { id: 'profile', label: 'My profile', icon: 'user', href: 'profile.html?mode=teacher' },
+          ...(isFounder ? [{ id: 'founder', label: 'Founder portal', icon: 'shield', href: 'founder.html' }] : []),
+          { id: 'help', label: 'Help center', icon: 'help', href: 'https://cosylanguages.github.io/COSYmanuals/' }
+        ],
+        views: Object.fromEntries(Object.keys(groups).map(id => [id, view(id)]))
+      });
+
+      // In-content shortcuts that used to scroll (e.g. "Review queue") now open their view.
+      appRoot.addEventListener('click', event => {
+        const link = event.target.closest('a[data-teacher-nav]');
+        const target = link && TEACHER_LEGACY_ANCHORS[(link.getAttribute('href') || '').replace(/^.*#/, '')];
+        if (target) CosyShell.go(target);
+      });
+      // Counts computed before the sidebar existed need one more pass.
+      try { window.refreshTeacherDashboardMetrics && window.refreshTeacherDashboardMetrics(); } catch (e) { console.warn('[teacher] metrics refresh', e); }
     }
 
     window.currentScheduleOffsetDays = 0;

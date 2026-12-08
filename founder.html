@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="shared/styles/style.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/founder-attention.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/founder-live-floor.css?v=20261207-1">
+  <link rel="stylesheet" href="shared/css/dashboard-shell.css?v=20261208-1">
   <style>
     :root {
       --founder-primary: #0f172a;
@@ -357,6 +358,7 @@
   <script src="shared/js/auth-sso.js?v=20261207-2"></script>
   <script src="shared/js/cms-editor.js?v=20261207-3"></script>
   <script src="shared/js/ui-toast.js?v=20261207-3"></script>
+  <script src="shared/js/dashboard-shell.js?v=20261208-1"></script>
   <script src="shared/js/i18n.js?v=20261207-3"></script>
   <script src="shared/js/founder-attention.js?v=20261207-3"></script>
   <script src="shared/js/founder-live-floor.js?v=20261207-3"></script>
@@ -502,6 +504,57 @@
       await loadTeacherLinks();
       await loadAdminAudit();
       await loadModerationReports();
+      mountFounderShell(emailText);
+    }
+
+    // Regroups the sections rendered by renderFounderDashboard() into one view per sidebar item.
+    // Nodes are moved, never recreated, so every id, listener and loader keeps working.
+    // The stash stays inside the document so getElementById still finds hidden sections.
+    function mountFounderShell(emailText) {
+      const appRoot = document.getElementById('app-root');
+      if (!window.CosyShell || !appRoot) return;
+      const stash = document.createElement('div');
+      stash.id = 'founder-view-stash';
+      stash.hidden = true;
+      document.body.appendChild(stash);
+
+      const byId = (...ids) => ids.map(id => document.getElementById(id)).filter(Boolean);
+      const unnamed = [...appRoot.querySelectorAll(':scope > .portal-section:not([id])')];
+      const groups = {
+        overview: [...appRoot.querySelectorAll(':scope > .dashboard-grid')], 
+        people: byId('user-management-section'),
+        links: byId('teacher-links-section'),
+        access: byId('schedules-access-section'),
+        moderation: byId('moderation-reports-section'),
+        audit: byId('admin-audit-section'),
+        spaces: unnamed
+      };
+      groups.overview.push(...byId('founder-live-floor', 'founder-attention'));
+      Object.values(groups).flat().forEach(n => stash.appendChild(n));
+
+      const view = id => el => {
+        groups[id].forEach(n => el.appendChild(n));
+        return () => groups[id].forEach(n => stash.appendChild(n));
+      };
+      appRoot.classList.remove('container');
+      appRoot.style.maxWidth = '1280px';
+      CosyShell.mount({
+        root: appRoot,
+        role: 'founder',
+        brand: false,
+        user: { name: (emailText || 'Founder').split('@')[0], label: 'Founder' },
+        defaultView: 'overview',
+        nav: [
+          { id: 'overview', label: 'Overview', icon: 'home' },
+          { id: 'people', label: 'People', icon: 'users' },
+          { id: 'links', label: 'Teacher–student links', icon: 'link' },
+          { id: 'access', label: 'Schedules & course access', icon: 'key' },
+          { id: 'moderation', label: 'Moderation', icon: 'shield' },
+          { id: 'audit', label: 'Change log', icon: 'list' },
+          { id: 'spaces', label: 'Teacher & student spaces', icon: 'globe' }
+        ],
+        views: Object.fromEntries(Object.keys(groups).map(id => [id, view(id)]))
+      });
     }
 
     async function renderFounderDashboard() {
