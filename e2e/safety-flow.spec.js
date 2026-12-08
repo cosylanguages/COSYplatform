@@ -3,6 +3,13 @@
 const { test, expect } = require('@playwright/test');
 const { SupabaseMock } = require('./support/supabase-mock');
 
+// Every dashboard section lives in its own sidebar view, so a person opens the view first.
+async function openView(page, id) {
+  const link = page.locator(`.cosy-shell__nav a[data-view="${id}"]`);
+  await link.click();
+  await expect(link).toHaveAttribute('aria-current', 'page');
+}
+
 test('student requests access, reports and blocks; founder approves and resolves', async ({ browser }) => {
   const mock = new SupabaseMock();
 
@@ -15,8 +22,8 @@ test('student requests access, reports and blocks; founder approves and resolves
   await studentPage.fill('#password', 'cosy-test');
   await studentPage.click('#submit-btn');
   await studentPage.waitForURL(/\/student\.html/);
-  await expect(studentPage.locator('#assigned-teacher-name')).toHaveText('Test Teacher');
 
+  await openView(studentPage, 'catalog');
   const offered = await studentPage.locator('#course-request-select option').evaluateAll(
     options => options.map(option => option.value)
   );
@@ -34,6 +41,8 @@ test('student requests access, reports and blocks; founder approves and resolves
     status: 'pending'
   });
 
+  await openView(studentPage, 'teacher');
+  await expect(studentPage.locator('#assigned-teacher-name')).toHaveText('Test Teacher');
   await expect(studentPage.locator('#report-teacher-btn')).toBeVisible();
   await studentPage.click('#report-teacher-btn');
   await expect(studentPage.locator('#report-teacher-panel')).toBeVisible();
@@ -77,6 +86,7 @@ test('student requests access, reports and blocks; founder approves and resolves
   await founderPage.click('#submit-btn');
   await founderPage.waitForURL(/\/founder\.html/);
 
+  await openView(founderPage, 'access');
   await expect(founderPage.locator('#access-requests-container')).toContainText('Test Student → General French A1');
   await founderPage.click('#access-requests-container button:has-text("Approve")');
   await expect(founderPage.locator('#access-requests-container')).toContainText('No pending requests.');
@@ -84,6 +94,7 @@ test('student requests access, reports and blocks; founder approves and resolves
   expect(mock.grants).toHaveLength(1);
   expect(mock.grants[0]).toMatchObject({ student_id: '11111111-1111-4111-8111-111111111111', course_id: 'general-fr-a1' });
 
+  await openView(founderPage, 'moderation');
   await expect(founderPage.locator('#moderation-reports-container')).toContainText('Harassment');
   await expect(founderPage.locator('#moderation-reports-container')).toContainText('Test Student → Test Teacher');
   await founderPage.click('#moderation-reports-container button:has-text("Resolve")');
@@ -101,11 +112,11 @@ test('teacher reports a student from the progress table', async ({ browser }) =>
   const page = await context.newPage();
   await mock.install(page);
 
-  await page.goto('/login.html?redirect=teacher.html%3Fview%3Ddashboard');
+  await page.goto('/login.html?redirect=teacher.html%3Fview%3Dstudents');
   await page.fill('#email', 'teacher@cosy.test');
   await page.fill('#password', 'cosy-test');
   await page.click('#submit-btn');
-  await page.waitForURL(/\/teacher\.html\?view=dashboard/);
+  await page.waitForURL(/\/teacher\.html\?view=students/);
 
   await expect(page.locator('#my-students-table-container')).toContainText('Test Student');
   await page.click('#my-students-table-container button:has-text("Report")');
