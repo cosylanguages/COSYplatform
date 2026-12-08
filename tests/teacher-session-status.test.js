@@ -313,3 +313,12 @@ test('a failed save keeps the teacher\'s choice and comment on screen', async ()
   assert.equal(container.querySelector('.tss-select').value, 'cancelled');
   assert.equal(container.querySelector('.tss-comment').value, 'Student asked to cancel.');
 });
+
+test('the comment box never promises privacy: the student account can read lesson notes', async () => {
+  const { container } = setupDom();
+  S.mount({ container, client: fakeClient({ rows: [row()] }), now: () => NOW });
+  await tick();
+  const hint = container.querySelector('.tss-comment').getAttribute('placeholder');
+  assert.doesNotMatch(hint, /only to you|private|only you/i);
+  assert.match(hint, /student.*can read/i);
+});

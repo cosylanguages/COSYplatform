@@ -12,6 +12,9 @@
  * tab can never overwrite a status that was set somewhere else.
  *
  * An optional comment is appended to the row's existing `notes`, never written over them.
+ * Note: the student read policy on teaching_sessions returns whole rows, so lesson notes are
+ * readable by the student's own account. The page never shows them, but they are not private,
+ * and the wording shown to the teacher says so.
  * The list function does not return `notes`, so the current notes and `updated_at` are read
  * just before saving, and the write only applies if `updated_at` has not moved since.
  */
@@ -168,7 +171,7 @@
           </div>
           <div class="tss-extra">
             <label class="tss-toggle"><input type="checkbox" class="tss-toggle-input"${open ? ' checked' : ''}> Add a comment</label>
-            <textarea class="tss-comment" rows="2" maxlength="${MAX_COMMENT}"${open ? '' : ' hidden'} aria-label="Comment about the lesson with ${escapeHtml(s.student)}" placeholder="Visible only to you. Added to this lesson's notes.">${escapeHtml(draft.comment || '')}</textarea>
+            <textarea class="tss-comment" rows="2" maxlength="${MAX_COMMENT}"${open ? '' : ' hidden'} aria-label="Comment about the lesson with ${escapeHtml(s.student)}" placeholder="Saved to this lesson's notes. Keep it factual: the student's account can read lesson notes.">${escapeHtml(draft.comment || '')}</textarea>
           </div>
         </div>`;
     }).join('');
