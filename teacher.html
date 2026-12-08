@@ -1441,6 +1441,8 @@
     const lessonParam = urlParams.get('lesson');
     const langParam = urlParams.get('lang');
     const viewParam = urlParams.get('view');
+    // Sidebar views of the teacher workspace. `?view=dashboard` is the older name for the first one (home).
+    const TEACHER_SHELL_VIEWS = new Set(['home', 'schedule', 'students', 'review', 'practice', 'stats', 'notes']);
     // The named "Needs you" queue is on by default now that it reads only data
     // the dashboard already loads. `?teacherAttention=0` remains the off switch.
     const TEACHER_ATTENTION_ENABLED = urlParams.get('teacherAttention') !== '0';
@@ -1531,10 +1533,10 @@
           return;
         }
         renderCourseRoadmap(courseParam, levelParam, authData.profile);
-      } else if ((viewParam || '').toLowerCase() === 'classic') {
-        await renderTeacherCatalog(authData.profile, fullManifest);
-      } else {
+      } else if ((viewParam || '').toLowerCase() === 'dashboard' || TEACHER_SHELL_VIEWS.has((viewParam || '').toLowerCase())) {
         await renderTeacherOverview(authData.profile, fullManifest);
+      } else {
+        await renderTeacherCatalog(authData.profile, fullManifest);
       }
     }
 
@@ -1862,7 +1864,6 @@
       const roleLabel = isFounder ? 'Founder view' : 'Teacher';
       const dashboardActive = active === 'dashboard';
       const catalogActive = active === 'catalog';
-      const dashboardViewPrefix = dashboardActive ? '' : 'teacher.html?view=dashboard';
 
       return `
         <aside class="teacher-sidebar" aria-label="Teacher workspace navigation">
@@ -1875,12 +1876,14 @@
             <span><strong>${escapeHtml(teacherName)}</strong><small>${escapeHtml(roleLabel)}</small></span>
           </div>
           <nav class="teacher-sidebar__nav" aria-label="Teacher sections">
-            <a href="teacher.html?view=dashboard" class="${dashboardActive ? 'is-active' : ''}"><span>Dashboard</span></a>
+            <a href="teacher.html?view=home" class="${dashboardActive ? 'is-active' : ''}"><span>Home</span></a>
+            <a href="teacher.html?view=schedule"><span>Schedule</span></a>
+            <a href="teacher.html?view=students"><span>My students</span></a>
             <a href="teacher.html" class="${catalogActive ? 'is-active' : ''}"><span>Lesson catalog</span></a>
-            <a href="${dashboardViewPrefix}#my-students-section" data-teacher-nav><span>My students</span></a>
-            <a href="${dashboardViewPrefix}#daily-practice-section" data-teacher-nav><span>Daily practice</span></a>
-            <a href="${dashboardViewPrefix}#student-roster-section" data-teacher-nav><span>Assignments</span><span class="teacher-nav-badge" id="sidebar-review-count" hidden>0</span></a>
-            <a href="${dashboardViewPrefix}#my-notes-section" data-teacher-nav> <span>Class notes</span></a>
+            <a href="teacher.html?view=review"><span>Work to review</span><span class="teacher-nav-badge" id="sidebar-review-count" hidden>0</span></a>
+            <a href="teacher.html?view=practice"><span>Daily practice</span></a>
+            <a href="teacher.html?view=stats"><span>Statistics</span></a>
+            <a href="teacher.html?view=notes"><span>Class notes</span></a>
             <a href="lesson-studio.html"><span>Lesson Studio</span></a>
             <a href="classroom.html"><span>Live Classroom</span></a>
           </nav>
@@ -2451,7 +2454,7 @@
     const TEACHER_LEGACY_ANCHORS = {
       'teacher-overview': 'home', 'teacher-schedule-section': 'schedule', 'my-students-section': 'students',
       'student-roster-section': 'review', 'daily-practice-section': 'practice',
-      'teacher-catalog-section': 'catalog', 'my-notes-section': 'notes'
+      'my-notes-section': 'notes'
     };
 
     // Regroups the overview rendered by renderTeacherOverview() into one view per sidebar item.
@@ -2473,16 +2476,17 @@
         students: pick('#my-students-section'),
         review: pick('#student-roster-section'),
         practice: pick('#daily-practice-section'),
-        catalog: pick('#teacher-catalog-section'),
         stats: pick('.teacher-kpi-card', '.teacher-quality-card'),
         notes: pick('#my-notes-section')
       };
+      // The overview's compact catalog stays parked (hidden, in the document): the full catalog lives on teacher.html.
+      const parked = pick('#teacher-catalog-section');
       // Safety net: any card not claimed above (and not inside a claimed node) goes to Home, never lost.
-      const claimed = Object.values(groups).flat();
+      const claimed = [...Object.values(groups).flat(), ...parked];
       pick('.teacher-card').forEach(card => {
         if (!claimed.some(n => n === card || n.contains(card))) groups.home.push(card);
       });
-      Object.values(groups).flat().forEach(n => stash.appendChild(n));
+      [...Object.values(groups).flat(), ...parked].forEach(n => stash.appendChild(n));
 
       const view = id => el => {
         groups[id].forEach(n => el.appendChild(n));
@@ -2505,7 +2509,7 @@
           { id: 'home', label: 'Home', icon: 'home' },
           { id: 'schedule', label: 'Schedule', icon: 'cal' },
           { id: 'students', label: 'My students', icon: 'users' },
-          { id: 'catalog', label: 'Lesson catalog', icon: 'grid' },
+          { id: 'catalog', label: 'Lesson catalog', icon: 'grid', href: 'teacher.html' },
           { id: 'review', label: 'Work to review', icon: 'check', badge: 0, badgeId: 'sidebar-review-count' },
           { id: 'practice', label: 'Daily practice', icon: 'flame' },
           { id: 'stats', label: 'Statistics', icon: 'chart' },
