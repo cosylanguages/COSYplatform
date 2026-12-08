@@ -3130,3 +3130,10 @@ body.classroom-shell .slide-content .text-cosy-900, body.classroom-shell .slide-
   transform: translateY(1px);
   box-shadow: 0 1px 4px rgba(35, 56, 39, 0.15);
 }
+
+/* COSY card language (canonical, mirrors COSYlanguages .info-card) */
+.notice-card {
+  border-radius: 14px !important;
+  box-shadow: 0 2px 8px rgba(46, 74, 51, 0.08) !important;
+  border: 1px solid rgba(74, 107, 80, 0.12) !important;
+}
