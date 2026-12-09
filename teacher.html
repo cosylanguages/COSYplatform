@@ -1861,41 +1861,56 @@
 
     window.refreshTeacherDashboardMetrics = refreshTeacherDashboardMetrics;
     window.refreshTeacherNext = refreshTeacherNext;
+    // Sidebar text: the page's translation when it exists, English otherwise. data-i18n lets applyDom() keep it in sync.
+    function sidebarText(key, fallback) {
+      let text = fallback;
+      try {
+        const translated = window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key) : key;
+        if (translated && translated !== key) text = translated;
+      } catch (error) { /* keep the English fallback */ }
+      return `<span data-i18n="${key}">${escapeHtml(text)}</span>`;
+    }
+    function sidebarRaw(key, fallback) {
+      try {
+        const translated = window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key) : key;
+        return translated && translated !== key ? translated : fallback;
+      } catch (error) { return fallback; }
+    }
     function renderTeacherSidebar({ active = 'catalog', teacherName = 'Teacher', isFounder = false } = {}) {
       const initial = teacherName.trim().charAt(0).toUpperCase() || 'T';
-      const roleLabel = isFounder ? 'Founder view' : 'Teacher';
+      const roleLabel = isFounder ? sidebarRaw('shell.role.founderView', 'Founder view') : sidebarRaw('shell.role.teacher', 'Teacher');
       const dashboardActive = active === 'dashboard';
       const catalogActive = active === 'catalog';
 
       return `
-        <aside class="teacher-sidebar" aria-label="Teacher workspace navigation">
+        <aside class="teacher-sidebar" aria-label="${escapeHtml(sidebarRaw('shell.aria.workspace', 'Workspace navigation'))}">
           <a class="teacher-sidebar__brand" href="teacher.html">
             <img src="shared/img/logo.svg" alt="" width="34" height="34">
-            <span><strong>COSYlanguages</strong><small>Teacher space</small></span>
+            <span><strong>COSYlanguages</strong><small data-i18n="shell.brand.teacherSpace">${escapeHtml(sidebarRaw('shell.brand.teacherSpace', 'Teacher space'))}</small></span>
           </a>
           <div class="teacher-sidebar__user">
             <span class="teacher-avatar">${escapeHtml(initial)}</span>
             <span><strong>${escapeHtml(teacherName)}</strong><small>${escapeHtml(roleLabel)}</small></span>
           </div>
-          <nav class="teacher-sidebar__nav" aria-label="Teacher sections">
-            <a href="teacher.html?view=home" class="${dashboardActive ? 'is-active' : ''}"><span>Home</span></a>
-            <a href="teacher.html?view=schedule"><span>Schedule</span></a>
-            <a href="teacher.html?view=students"><span>My students</span></a>
-            <a href="teacher.html" class="${catalogActive ? 'is-active' : ''}"><span>Lesson catalog</span></a>
-            <a href="teacher.html?view=review"><span>Work to review</span><span class="teacher-nav-badge" id="sidebar-review-count" hidden>0</span></a>
-            <a href="teacher.html?view=practice"><span>Daily practice</span></a>
-            <a href="teacher.html?view=stats"><span>Statistics</span></a>
-            <a href="teacher.html?view=notes"><span>Class notes</span></a>
-            <a href="lesson-studio.html"><span>Lesson Studio</span></a>
-            <a href="classroom.html"><span>Live Classroom</span></a>
+          <nav class="teacher-sidebar__nav" aria-label="${escapeHtml(sidebarRaw('shell.aria.sections', 'Sections'))}">
+            <a href="teacher.html?view=home" class="${dashboardActive ? 'is-active' : ''}">${sidebarText('shell.nav.home', 'Home')}</a>
+            <a href="teacher.html?view=schedule">${sidebarText('shell.nav.schedule', 'Schedule')}</a>
+            <a href="teacher.html?view=students">${sidebarText('shell.nav.students', 'My students')}</a>
+            <a href="teacher.html" class="${catalogActive ? 'is-active' : ''}">${sidebarText('shell.nav.lessonCatalog', 'Lesson catalog')}</a>
+            <a href="teacher.html?view=review">${sidebarText('shell.nav.review', 'Work to review')}<span class="teacher-nav-badge" id="sidebar-review-count" hidden>0</span></a>
+            <a href="teacher.html?view=practice">${sidebarText('shell.nav.practice', 'Daily practice')}</a>
+            <a href="teacher.html?view=stats">${sidebarText('shell.nav.stats', 'Statistics')}</a>
+            <a href="teacher.html?view=notes">${sidebarText('shell.nav.notesTeacher', 'Class notes')}</a>
+            <a href="lesson-studio.html">${sidebarText('shell.nav.studio', 'Lesson Studio')}</a>
+            <a href="classroom.html">${sidebarText('shell.nav.classroom', 'Live classroom')}</a>
           </nav>
-          <div class="teacher-sidebar__label">Account</div>
-          <nav class="teacher-sidebar__nav teacher-sidebar__nav--secondary" aria-label="Account and help">
-            <a href="profile.html?mode=teacher"><span>My profile</span></a>
-            ${isFounder ? '<a href="founder.html"><span>Founder portal</span></a>' : ''}
-            <a href="https://cosylanguages.github.io/COSYmanuals/" target="_blank" rel="noopener"><span>Help center</span></a>
+          <div class="teacher-sidebar__label" data-i18n="shell.group.account">${escapeHtml(sidebarRaw('shell.group.account', 'Account'))}</div>
+          <nav class="teacher-sidebar__nav teacher-sidebar__nav--secondary" aria-label="${escapeHtml(sidebarRaw('shell.group.account', 'Account'))}">
+            <a href="profile.html?mode=teacher">${sidebarText('shell.nav.profile', 'My profile')}</a>
+            ${isFounder ? `<a href="founder.html">${sidebarText('shell.nav.founderPortal', 'Founder portal')}</a>` : ''}
+            <a href="https://cosylanguages.github.io/COSYmanuals/" target="_blank" rel="noopener">${sidebarText('shell.nav.help', 'Help center')}</a>
           </nav>
-          <div class="teacher-sidebar__foot"><span class="teacher-sidebar__dot"></span><span>Private teacher workspace</span></div>
+          <div class="teacher-sidebar__foot"><span class="teacher-sidebar__dot"></span>${sidebarText('shell.foot.teacherPrivate', 'Private teacher workspace')}</div>
         </aside>
       `;
     }
@@ -2528,24 +2543,24 @@
         root: appRoot,
         role: 'teacher',
         brand: false,
-        user: { name: teacherName || 'Teacher', label: isFounder ? 'Founder view' : 'Teacher' },
+        user: { name: teacherName || 'Teacher', label: isFounder ? 'Founder view' : 'Teacher', labelKey: isFounder ? 'shell.role.founderView' : 'shell.role.teacher' },
         defaultView: 'home',
         nav: [
-          { id: 'home', label: 'Home', icon: 'home', badge: 0 },
-          { id: 'schedule', label: 'Schedule', icon: 'cal' },
-          { id: 'students', label: 'My students', icon: 'users' },
-          { id: 'catalog', label: 'Lesson catalog', icon: 'grid', href: 'teacher.html' },
-          { id: 'review', label: 'Work to review', icon: 'check', badge: 0, badgeId: 'sidebar-review-count' },
-          { id: 'practice', label: 'Daily practice', icon: 'flame' },
-          { id: 'stats', label: 'Statistics', icon: 'chart' },
-          { id: 'notes', label: 'Class notes', icon: 'pen' },
-          { group: 'Extras' },
-          { id: 'studio', label: 'Lesson Studio', icon: 'pen', href: 'lesson-studio.html' },
-          { id: 'classroom', label: 'Live classroom', icon: 'live', href: 'classroom.html' },
-          { group: 'Account' },
-          { id: 'profile', label: 'My profile', icon: 'user', href: 'profile.html?mode=teacher' },
-          ...(isFounder ? [{ id: 'founder', label: 'Founder portal', icon: 'shield', href: 'founder.html' }] : []),
-          { id: 'help', label: 'Help center', icon: 'help', href: 'https://cosylanguages.github.io/COSYmanuals/' }
+          { id: 'home', label: 'Home', key: 'shell.nav.home', icon: 'home', badge: 0 },
+          { id: 'schedule', label: 'Schedule', key: 'shell.nav.schedule', icon: 'cal' },
+          { id: 'students', label: 'My students', key: 'shell.nav.students', icon: 'users' },
+          { id: 'catalog', label: 'Lesson catalog', key: 'shell.nav.lessonCatalog', icon: 'grid', href: 'teacher.html' },
+          { id: 'review', label: 'Work to review', key: 'shell.nav.review', icon: 'check', badge: 0, badgeId: 'sidebar-review-count' },
+          { id: 'practice', label: 'Daily practice', key: 'shell.nav.practice', icon: 'flame' },
+          { id: 'stats', label: 'Statistics', key: 'shell.nav.stats', icon: 'chart' },
+          { id: 'notes', label: 'Class notes', key: 'shell.nav.notesTeacher', icon: 'pen' },
+          { group: 'Extras', key: 'shell.group.extras' },
+          { id: 'studio', label: 'Lesson Studio', key: 'shell.nav.studio', icon: 'pen', href: 'lesson-studio.html' },
+          { id: 'classroom', label: 'Live classroom', key: 'shell.nav.classroom', icon: 'live', href: 'classroom.html' },
+          { group: 'Account', key: 'shell.group.account' },
+          { id: 'profile', label: 'My profile', key: 'shell.nav.profile', icon: 'user', href: 'profile.html?mode=teacher' },
+          ...(isFounder ? [{ id: 'founder', label: 'Founder portal', key: 'shell.nav.founderPortal', icon: 'shield', href: 'founder.html' }] : []),
+          { id: 'help', label: 'Help center', key: 'shell.nav.help', icon: 'help', href: 'https://cosylanguages.github.io/COSYmanuals/' }
         ],
         views: Object.fromEntries(Object.keys(groups).map(id => [id, view(id)]))
       });
