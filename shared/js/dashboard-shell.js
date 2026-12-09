@@ -4,12 +4,13 @@
  * CosyShell.mount({
  *   root: document.getElementById('app-root'),
  *   role: 'teacher',                       // teacher | student | founder (sets the accent colour)
- *   user: { name: 'Damir', label: 'Teacher' },
+ *   user: { name: 'Damir', label: 'Teacher', labelKey: 'shell.role.teacher' },
  *   defaultView: 'home',
  *   viewTitles: true,                       // add an <h1> with the nav label to every view
  *   brand: false,                           // hide the logo when the page already has a header
+ *   translate: (key) => text,              // optional; defaults to CosyI18n.t when the page loads it
  *   nav: [
- *     { id: 'home', label: 'Home', icon: 'home' },
+ *     { id: 'home', label: 'Home', key: 'shell.nav.home', icon: 'home' },   // key is optional; label is the English fallback
  *     { id: 'review', label: 'Work to review', icon: 'check', badge: 0, badgeId: 'sidebar-review-count' },
  *     { group: 'Extras' },
  *     { id: 'studio', label: 'Lesson Studio', icon: 'pen', href: 'lesson-studio.html' }
@@ -50,19 +51,40 @@
   function icon(name) {
     return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (ICONS[name] || ICONS.grid) + '"/></svg>';
   }
+  // Labels come from the page's translator when it knows the key, and from the English label otherwise.
+  function translator(cfg) {
+    if (typeof cfg.translate === 'function') return cfg.translate;
+    if (window.CosyI18n && typeof window.CosyI18n.t === 'function') {
+      return function (key) { return window.CosyI18n.t(key); };
+    }
+    return null;
+  }
+  function say(cfg, key, fallback) {
+    var t = translator(cfg);
+    if (!key || !t) return fallback;
+    try {
+      var out = t(key);
+      return out && out !== key ? out : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+  function i18nAttr(key) {
+    return key ? ' data-i18n="' + esc(key) + '"' : '';
+  }
   function viewFromUrl(cfg) {
     var id = new URLSearchParams(location.search).get('view');
     return id && cfg.views[id] ? id : cfg.defaultView;
   }
   function navHtml(cfg, active) {
     return cfg.nav.map(function (n) {
-      if (n.group) return '<h6>' + esc(n.group) + '</h6>';
+      if (n.group) return '<h6' + i18nAttr(n.key) + '>' + esc(say(cfg, n.key, n.group)) + '</h6>';
       var ext = !!n.href, href = ext ? n.href : '?view=' + encodeURIComponent(n.id);
       var cur = !ext && n.id === active ? ' aria-current="page"' : '';
       var blank = /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : '';
       var badge = '<span class="cosy-shell__badge"' + (n.badgeId ? ' id="' + esc(n.badgeId) + '"' : '') + ' data-badge="' + esc(n.id) + '"' + (n.badge ? '' : ' hidden') + '>' + esc(n.badge || 0) + '</span>';
       return '<a href="' + esc(href) + '"' + (ext ? '' : ' data-view="' + esc(n.id) + '"') + cur + blank + '>' +
-        icon(n.icon) + '<span>' + esc(n.label) + '</span>' + badge + '</a>';
+        icon(n.icon) + '<span' + i18nAttr(n.key) + '>' + esc(say(cfg, n.key, n.label)) + '</span>' + badge + '</a>';
     }).join('');
   }
   function frame(cfg) {
@@ -70,11 +92,11 @@
     cfg.root.classList.add('cosy-shell');
     cfg.root.dataset.role = cfg.role || 'teacher';
     cfg.root.innerHTML =
-      '<aside class="cosy-shell__side" aria-label="Workspace navigation">' +
+      '<aside class="cosy-shell__side" aria-label="' + esc(say(cfg, 'shell.aria.workspace', 'Workspace navigation')) + '">' +
       (cfg.brand === false ? '' : '<a class="cosy-shell__brand" href="index.html"><strong>COSYlanguages</strong></a>') +
-      '<div class="cosy-shell__user"><span class="cosy-shell__avatar">' + initial + '</span><span><strong>' + esc(u.name) + '</strong><small>' + esc(u.label) + '</small></span></div>' +
+      '<div class="cosy-shell__user"><span class="cosy-shell__avatar">' + initial + '</span><span><strong>' + esc(u.name) + '</strong><small' + i18nAttr(u.labelKey) + '>' + esc(say(cfg, u.labelKey, u.label)) + '</small></span></div>' +
       (cfg.switcher ? '<div class="cosy-shell__switch" id="cosy-shell-switch">' + cfg.switcher + '</div>' : '') +
-      '<nav class="cosy-shell__nav" id="cosy-shell-nav" aria-label="Sections"></nav></aside>' +
+      '<nav class="cosy-shell__nav" id="cosy-shell-nav" aria-label="' + esc(say(cfg, 'shell.aria.sections', 'Sections')) + '"></nav></aside>' +
       '<main class="cosy-shell__main" id="cosy-shell-view" tabindex="-1"></main>';
     cfg.root.querySelector('#cosy-shell-nav').addEventListener('click', function (e) {
       var a = e.target.closest('a[data-view]');
@@ -100,18 +122,19 @@
     var el = cfg.root.querySelector('#cosy-shell-view');
     el.innerHTML = '';
     var item = cfg.nav.filter(function (n) { return n.id === id; })[0];
-    document.title = (item ? item.label + ' | ' : '') + 'COSY';
+    var itemLabel = item ? say(cfg, item.key, item.label) : '';
+    document.title = (item ? itemLabel + ' | ' : '') + 'COSY';
     if (cfg.viewTitles && item) {
       var h = document.createElement('h1');
       h.className = 'cosy-shell__title';
-      h.textContent = item.label;
+      h.textContent = itemLabel;
       el.appendChild(h);
     }
     try {
       cleanup = await cfg.views[id](el, { view: id, go: function (v) { show(v, true); }, setBadge: setBadge });
     } catch (err) {
       console.error('[shell] view failed', id, err);
-      el.innerHTML = '<div class="cosy-shell__error" role="alert"><strong>This page could not load.</strong><p>' + esc(err && err.message) + '</p></div>';
+      el.innerHTML = '<div class="cosy-shell__error" role="alert"><strong>' + esc(say(cfg, 'shell.loadError', 'This page could not load.')) + '</strong><p>' + esc(err && err.message) + '</p></div>';
     }
     if (push) { el.focus({ preventScroll: true }); window.scrollTo(0, 0); }
   }

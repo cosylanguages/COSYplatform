@@ -34,3 +34,7 @@
 }
 
 .cosy-shell__title { margin: 6px 0 18px; font-family: var(--font-serif, Georgia, serif); font-size: 1.9rem; font-weight: 560; color: var(--cosy-color-ink, #1C1917); }
+
+/* Longer translated labels wrap inside the sidebar instead of overflowing it. */
+.cosy-shell__nav a > span:not(.cosy-shell__badge) { min-width: 0; overflow-wrap: anywhere; line-height: 1.25; }
+.cosy-shell__nav h6 { overflow-wrap: anywhere; }

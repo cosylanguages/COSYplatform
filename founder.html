@@ -542,16 +542,16 @@
         root: appRoot,
         role: 'founder',
         brand: false,
-        user: { name: (emailText || 'Founder').split('@')[0], label: 'Founder' },
+        user: { name: (emailText || 'Founder').split('@')[0], label: 'Founder', labelKey: 'shell.role.founder' },
         defaultView: 'overview',
         nav: [
-          { id: 'overview', label: 'Overview', icon: 'home' },
-          { id: 'people', label: 'People', icon: 'users' },
-          { id: 'links', label: 'Teacher–student links', icon: 'link' },
-          { id: 'access', label: 'Schedules & course access', icon: 'key' },
-          { id: 'moderation', label: 'Moderation', icon: 'shield' },
-          { id: 'audit', label: 'Change log', icon: 'list' },
-          { id: 'spaces', label: 'Teacher & student spaces', icon: 'globe' }
+          { id: 'overview', label: 'Overview', key: 'shell.nav.overview', icon: 'home' },
+          { id: 'people', label: 'People', key: 'shell.nav.people', icon: 'users' },
+          { id: 'links', label: 'Teacher–student links', key: 'shell.nav.links', icon: 'link' },
+          { id: 'access', label: 'Schedules & course access', key: 'shell.nav.access', icon: 'key' },
+          { id: 'moderation', label: 'Moderation', key: 'shell.nav.moderation', icon: 'shield' },
+          { id: 'audit', label: 'Change log', key: 'shell.nav.audit', icon: 'list' },
+          { id: 'spaces', label: 'Teacher & student spaces', key: 'shell.nav.spaces', icon: 'globe' }
         ],
         views: Object.fromEntries(Object.keys(groups).map(id => [id, view(id)]))
       });

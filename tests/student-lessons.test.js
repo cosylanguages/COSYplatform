@@ -193,6 +193,6 @@ test('student.html adds a My lessons view without moving the other sections', ()
   assert.match(html, /shared\/css\/student-lessons\.css/);
   assert.match(html, /<section id="student-lessons" aria-labelledby="student-lessons-title"><\/section>/);
   assert.match(html, /lessons: byId\('student-lessons'\)/);
-  assert.match(html, /\{ id: 'lessons', label: 'My lessons', icon: 'list' \}/);
+  assert.match(html, /\{ id: 'lessons', label: 'My lessons', key: 'shell\.nav\.lessons', icon: 'list' \}/);
   assert.match(html, /CosyStudentLessons\.mount\(\{[\s\S]*studentId: profile && profile\.id/);
 });
