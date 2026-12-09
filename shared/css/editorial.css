@@ -3108,3 +3108,48 @@ body.classroom-shell .slide-content .text-cosy-900, body.classroom-shell .slide-
   -webkit-mask: var(--cosy-doodle-squiggle) no-repeat center / contain;
   mask: var(--cosy-doodle-squiggle) no-repeat center / contain;
 }
+
+/* COSY handmade button language (canonical, mirrors COSYlanguages) */
+.btn {
+  border-radius: 100px;
+  padding: 0 28px;
+  min-height: 46px;
+  font-weight: 700;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(35, 56, 39, 0.20), 0 2px 0 rgba(35, 56, 39, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 1px 2px rgba(35, 56, 39, 0.16), 0 12px 22px -10px rgba(35, 56, 39, 0.45);
+}
+.btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 4px rgba(35, 56, 39, 0.15);
+}
+
+/* COSY card language (canonical, mirrors COSYlanguages .info-card) */
+.notice-card {
+  border-radius: 14px !important;
+  box-shadow: 0 2px 8px rgba(46, 74, 51, 0.08) !important;
+  border: 1px solid rgba(74, 107, 80, 0.12) !important;
+}
+
+/* COSY badge sub-type language (canonical) */
+.badge-teacher, .badge-student, .badge-public {
+  border-radius: 100px;
+  padding: 4px 12px;
+  font-weight: 800;
+  font-size: 0.72rem;
+}
+
+/* COSY badge-hub language (canonical) */
+.badge-hub {
+  border-radius: 100px;
+  padding: 4px 12px;
+  font-weight: 800;
+  font-size: 0.72rem;
+}

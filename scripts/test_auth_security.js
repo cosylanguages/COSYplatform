@@ -17,8 +17,8 @@ function loadSso() {
     hash: ''
   };
   const window = { location, addEventListener() {}, history: { replaceState() {} } };
-  const document = { readyState: 'complete', addEventListener() {}, title: 'COSY' };
-  const context = { window, document, URL, URLSearchParams, console, Promise };
+  const document = { readyState: 'complete', addEventListener() {}, title: 'COSY', querySelectorAll: () => [], querySelector: () => null };
+  const context = { window, document, URL, URLSearchParams, console, Promise, setTimeout: (fn) => { try { fn(); } catch (e) {} }, clearTimeout: () => {} };
   vm.createContext(context);
   vm.runInContext(fs.readFileSync(path.join(root, 'shared/js/auth-sso.js'), 'utf8'), context);
   return window.CosySSO;
@@ -47,7 +47,7 @@ function loadAuthGuard({ profileResult, sessionError = null } = {}) {
   };
   window.window = window;
   const document = { body: { innerHTML: '' } };
-  const context = { window, document, console, URL, URLSearchParams, Promise, Array, String, Object };
+  const context = { window, document, console, URL, URLSearchParams, Promise, Array, String, Object, setTimeout: (fn) => { try { fn(); } catch (e) {} }, clearTimeout: () => {} };
   vm.createContext(context);
   vm.runInContext(fs.readFileSync(path.join(root, 'shared/js/auth-guard.js'), 'utf8'), context);
   return { auth: window.CosyAuth, document };
