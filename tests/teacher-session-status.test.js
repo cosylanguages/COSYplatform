@@ -252,7 +252,7 @@ test('teacher.html wires the card into Home, the weekly counter and the sidebar 
   assert.match(html, /id="teacher-session-status" hidden/);
   assert.match(html, /id="teacher-week-progress"/);
   assert.match(html, /home: pick\('#teacher-overview', '#teacher-session-status'/);
-  assert.match(html, /\{ id: 'home', label: 'Home', icon: 'home', badge: 0 \}/);
+  assert.match(html, /\{ id: 'home', label: 'Home', key: 'shell\.nav\.home', icon: 'home', badge: 0 \}/);
   assert.match(html, /CosyTeacherSessionStatus\.describeWeek\(weekSessions/);
 });
 
