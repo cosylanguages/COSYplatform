@@ -42,11 +42,12 @@ INSERT INTO public.enrollments (enrollment_id, student_id, course_id, status, va
 VALUES ('cccccccc-0000-0000-0000-0000000000e3', 'cccccccc-0000-0000-0000-0000000000a3', 'taught-en-a1', 'active', CURRENT_DATE)
 ON CONFLICT (student_id, course_id) DO NOTHING;
 
--- Student A was in the room for 'lesson-live'. The teacher was too (a different role).
+-- Student A was in the room for 'lesson-live' (the teacher too, with a different role).
+-- Only student B was in the room for 'lesson-only-b'. Room 3 has no lesson set.
 INSERT INTO public.classroom_sessions (session_id, room_id, host_id, course_id, lesson_id, status)
 VALUES
   ('cccccccc-0000-0000-0000-0000000000b1', 'taught-room-1', 'cccccccc-0000-0000-0000-0000000000a1', 'taught-en-a1', 'lesson-live', 'ended'),
-  ('cccccccc-0000-0000-0000-0000000000b2', 'taught-room-2', 'cccccccc-0000-0000-0000-0000000000a1', 'taught-en-a1', 'lesson-not-joined', 'ended'),
+  ('cccccccc-0000-0000-0000-0000000000b2', 'taught-room-2', 'cccccccc-0000-0000-0000-0000000000a1', 'taught-en-a1', 'lesson-only-b', 'ended'),
   ('cccccccc-0000-0000-0000-0000000000b3', 'taught-room-3', 'cccccccc-0000-0000-0000-0000000000a1', 'taught-en-a1', '   ', 'ended');
 
 INSERT INTO public.classroom_presence (session_id, user_id, role, status)
@@ -82,9 +83,9 @@ SELECT is(
 );
 
 SELECT is(
-  (SELECT COUNT(*)::INT FROM public.list_my_taught_lessons() WHERE lesson_id IN ('lesson-scheduled', 'lesson-cancelled', 'lesson-not-joined')),
+  (SELECT COUNT(*)::INT FROM public.list_my_taught_lessons() WHERE lesson_id IN ('lesson-scheduled', 'lesson-cancelled', 'lesson-only-b')),
   0,
-  'a scheduled, cancelled or never-joined lesson is not taught'
+  'a scheduled or cancelled lesson, or one only another student attended, is not taught'
 );
 
 SELECT is(
@@ -97,8 +98,14 @@ SELECT tests.taught_authenticate_as('cccccccc-0000-0000-0000-0000000000a3'::UUID
 
 SELECT is(
   (SELECT array_agg(lesson_id ORDER BY lesson_id) FROM public.list_my_taught_lessons()),
-  ARRAY['lesson-recap']::TEXT[],
-  'student B sees only the recap that was shared, and nothing of student A'
+  ARRAY['lesson-only-b', 'lesson-recap']::TEXT[],
+  'student B sees the lesson they attended and the recap that was shared, not the draft recap'
+);
+
+SELECT is(
+  (SELECT COUNT(*)::INT FROM public.list_my_taught_lessons() WHERE lesson_id IN ('lesson-live', 'lesson-completed')),
+  0,
+  'student B sees nothing of student A'
 );
 
 SELECT tests.taught_authenticate_as('cccccccc-0000-0000-0000-0000000000a1'::UUID);

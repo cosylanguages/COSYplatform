@@ -73,8 +73,12 @@
       </div>`;
   }
 
-  function render(state, translate, formatDate) {
+  // canOpenLesson (optional) says whether a lesson path may be opened. When the current lesson may not,
+  // the card offers the course only, and a next lesson that may not be opened is not offered.
+  function render(state, translate, formatDate, canOpenLesson) {
     if (!state || !state.course || !state.current || !state.current.lessonFile) return '';
+    const canOpen = typeof canOpenLesson === 'function' ? canOpenLesson : () => true;
+    if (!canOpen(state.current.lessonFile)) return renderFallback(state.course, translate);
     const t = typeof translate === 'function' ? translate : defaultTranslate;
     const when = typeof formatDate === 'function'
       ? formatDate(state.progress && state.progress.last_activity)
@@ -99,7 +103,7 @@
       if (when) progressParts.push(t('progress.lastActivity', { date: when }));
     }
 
-    const next = state.next && state.next.lessonFile
+    const next = state.next && state.next.lessonFile && canOpen(state.next.lessonFile)
       ? `<a class="student-continue__next" href="${escapeHtml(lessonUrl(state.course.id, state.next.lessonFile, enrollmentId))}">${escapeHtml(t('student.continue.next', { lesson: state.next.title }))}</a>`
       : '';
 
@@ -212,7 +216,8 @@
     isCourseAccessible,
     fallbackCourse,
     translate,
-    formatDate
+    formatDate,
+    canOpenLesson
   }) {
     if (!container) return;
     const t = typeof translate === 'function' ? translate : defaultTranslate;
@@ -237,7 +242,7 @@
         });
       })
       .then(state => {
-        if (state) container.innerHTML = render(state, t, format);
+        if (state) container.innerHTML = render(state, t, format, canOpenLesson);
       })
       .catch(error => {
         console.warn('[StudentContinue] Could not load the resume state:', error);

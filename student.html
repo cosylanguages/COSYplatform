@@ -513,6 +513,7 @@
   <script src="shared/js/student-schedule.js?v=20261207-3" defer></script>
   <script src="shared/js/student-homework.js?v=20261207-3" defer></script>
   <script src="shared/js/student-lessons.js?v=20261209-1" defer></script>
+  <script src="shared/js/student-taught-lessons.js?v=20261209-2" defer></script>
   <script src="shared/js/progress.js?v=20261207-3"></script>
   <script src="shared/js/audio-upload.js?v=20261207-3"></script>
   <script src="shared/js/auth-sso.js?v=20261207-2"></script>
@@ -618,11 +619,22 @@
       const userEmail = authData.user ? authData.user.email : '';
       document.getElementById('user-info').innerText = `Learner: ${userEmail || 'Student'}`;
 
+      // Students open only the lessons they have been taught. null means the rule is not in force
+      // (teachers, founders, or the server function is unavailable), and nothing changes.
+      window.currentTaughtLessons = null;
+      if (window.CosyTaughtLessons && window.CosyTaughtLessons.appliesTo(authData.profile)) {
+        window.currentTaughtLessons = await window.CosyTaughtLessons.load(window.CosyAuth.client);
+      }
+
       if (lessonParam) {
         // Studio content is served through lesson_student_content RLS, which checks
         // published course placement and the signed-in student's active entitlement.
         if (!lessonParam.startsWith('studio:') && !window.CosyAuth.canAccessCourseId(courseParam, authData.profile)) {
           renderAccessDenied('Course unavailable', 'You do not have access to this course.', courseParam);
+          return;
+        }
+        if (window.CosyTaughtLessons && !window.CosyTaughtLessons.isOpen(window.currentTaughtLessons, lessonParam)) {
+          document.getElementById('app-root').innerHTML = window.CosyTaughtLessons.lockedLessonHtml(courseParam, studentTaughtTranslate);
           return;
         }
         renderLesson(lessonParam, authData.profile);
@@ -636,6 +648,10 @@
       } else {
         renderStudentCatalog(authData.profile);
       }
+    }
+
+    function studentTaughtTranslate(key) {
+      return window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key) : key;
     }
 
     function renderAccessDenied(title, message, courseId) {
@@ -766,6 +782,10 @@
       const allowedCourses = fullManifest.filter(c => {
         const isEntitled = window.CosyAuth.isCourseAccessible(c, profile);
         if (!isEntitled) return false;
+        if (window.currentTaughtLessons && !window.CosyTaughtLessons.scopeCourses(window.currentTaughtLessons, [c], {
+          enrollmentIds: window.CosyAuth.enrollmentCourseIds,
+          grantedIds: window.CosyAuth.grantedCourseIds
+        }).length) return false;
         if (currentLang !== 'all' && c.lang !== currentLang) return false;
         if (currentTrack !== 'all' && c.track.toLowerCase() !== currentTrack.toLowerCase()) return false;
         if (currentLevel !== 'all') {
@@ -1301,7 +1321,10 @@
           loadRoadmap: fetchStudentRoadmap,
           getLessonState: window.CosyLessons ? window.CosyLessons.getLessonState : null,
           isCourseAccessible: window.CosyAuth ? window.CosyAuth.isCourseAccessible : null,
-          fallbackCourse: nextCourse
+          fallbackCourse: nextCourse,
+          canOpenLesson: window.CosyTaughtLessons
+            ? lessonPath => window.CosyTaughtLessons.isOpen(window.currentTaughtLessons, lessonPath)
+            : null
         });
       }
       if (window.CosyStudentSchedule) {
@@ -1504,12 +1527,17 @@
               <p style="color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 20px;">${summaryText}</p>
               ${progressError ? `<div style="color: #ef4444; font-size: 0.85rem; margin-bottom: 16px;">${window.CosyI18n ? window.CosyI18n.t('progress.error') : 'Could not load progress'}</div>` : ''}
 
+              ${window.currentTaughtLessons ? window.CosyTaughtLessons.roadmapNoteHtml(studentTaughtTranslate) : ''}
               <div class="unit-grid">
         `;
 
         roadmap.sequence.forEach((item) => {
           const state = window.CosyLessons.getLessonState(item, role);
           const lessonPath = window.CosyLessons.getLessonPath(item);
+          if (window.CosyTaughtLessons && !window.CosyTaughtLessons.isOpen(window.currentTaughtLessons, lessonPath)) {
+            html += window.CosyTaughtLessons.lockedCardHtml(item.lessonNumber, studentTaughtTranslate);
+            return;
+          }
           const prog = lessonPath ? progressMap[lessonPath] : null;
 
           let progressHtml = '';
