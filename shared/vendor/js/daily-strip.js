@@ -42,7 +42,9 @@
         eyeOff: '<path d="M3 3l18 18"/><path d="M10.6 6.2A10.8 10.8 0 0 1 12 6c6 0 10 6 10 6a18 18 0 0 1-3.2 3.8"/><path d="M6.2 6.2C3.4 8 2 12 2 12s4 6 10 6c1.3 0 2.5-.3 3.6-.7"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
         listen: '<path d="M4 10v4h3l5 4V6l-5 4H4z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>',
         clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-        ruler: '<path d="M4 17L17 4l3 3L7 20z"/><path d="M8 13l3 3M11 10l3 3M14 7l3 3"/>'
+        ruler: '<path d="M4 17L17 4l3 3L7 20z"/><path d="M8 13l3 3M11 10l3 3M14 7l3 3"/>',
+        share: '<path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M5 20h14"/>',
+        download: '<path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/>'
     };
 
     function icon(name) {
@@ -54,6 +56,7 @@
     const COSY_HUB_DATA_BASE = 'https://cosylanguages.github.io/COSYlanguages/data/daily/';
     const COSY_UI_BASE = 'https://cosylanguages.github.io/COSYlanguages/data/ui/';
     const COSY_DAILY_BOARD_URL = 'https://cosylanguages.github.io/COSYlanguages/daily/';
+    const COSY_GAMES_BASE = 'https://cosylanguages.github.io/COSYgames/';
 
     // A failed calendar fetch is remembered only for the life of the page. Caching it
     // for the session left the strip empty after a deploy until the tab was closed.
@@ -243,7 +246,7 @@
     // literals in this file.
     const UI_DICTIONARY_LANGS = ['en', 'fr', 'it', 'ru', 'el'];
     async function fetchUiDictionary(lang) {
-        const cacheKey = `cosy_strip_ui_v2_${lang}`;
+        const cacheKey = `cosy_strip_ui_v3_${lang}`;
         try {
             const cached = sessionStorage.getItem(cacheKey);
             if (cached) return JSON.parse(cached);
@@ -273,16 +276,15 @@
     // ---- Dictionary-backed calendar (COSYdata/daily/<lang>/calendar/<slot>/YYYY-MM.json) ----
     const CALENDAR_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
-    // Calendar levels to try for a strip level band, most wanted first. Bands that span two
-    // levels alternate by day so both get exposure. Phrasal verbs start at A2, so A1 maps to A2 for
-    // them; words have A1 of their own.
+    // Calendar levels to try for a strip level band, most wanted first. Each of the six
+    // bands asks for its own level; pickCalendarCard falls back to the nearest published
+    // one when a slot has no card at that level (idioms start at B1, phrasal verbs at A2).
     function calendarLevelPreference(selectedLevel, dayOfYear, slot) {
-        const odd = dayOfYear % 2 === 1;
-        const pair = (a, b) => (odd ? [b, a] : [a, b]);
-        if (selectedLevel === 'b1-b2') return pair('B1', 'B2');
-        if (selectedLevel === 'c1-c2') return pair('C1', 'C2');
-        if (slot === 'word' || slot === 'noun' || slot === 'adjective' || slot === 'verb' || slot === 'verb-prep') return selectedLevel === 'a2' ? ['A2'] : ['A1'];
-        return ['A2'];
+        const band = normalizeBand(selectedLevel);
+        if (!band) return ['A1'];
+        // Idioms and phrasal verbs start at A2; A1 readers take the easiest card there.
+        if (band === 'a1' && (!slot || slot === 'idiom' || slot === 'phrasal-verb')) return ['A2'];
+        return [band.toUpperCase()];
     }
 
     // Choose one level's card from a calendar day; falls back to the nearest level the language has.
@@ -372,6 +374,35 @@
 
 
     // General-course speaking cards carry an activity key; the chip shows a readable label for it.
+    // A role-play or interview card has a matching COSYgames surface. These links
+    // are derived from the card activity, so the daily data stays free of game URLs.
+    function gamePracticeLink(item, lang) {
+        const level = item.level || '';
+        if (!level) return null;
+        if (item.activity === 'role-play' && ['en', 'fr', 'it', 'ru', 'el'].includes(lang)) {
+            return {
+                href: `${COSY_GAMES_BASE}roleplay/?level=${encodeURIComponent(level)}&lang=${encodeURIComponent(lang)}`,
+                labelKey: 'strip_game_role_play',
+                fallback: 'Practise the scene in Roleplay'
+            };
+        }
+        if (item.activity === 'interview' && ['en', 'fr', 'ru'].includes(lang)) {
+            return {
+                href: `${COSY_GAMES_BASE}100-questions/?deck=interview&level=${encodeURIComponent(level)}`,
+                labelKey: 'strip_game_interview',
+                fallback: 'Practise interview questions'
+            };
+        }
+        if (item.activity === 'describe' && ['en', 'fr', 'it', 'ru', 'el'].includes(lang)) {
+            return {
+                href: `${COSY_GAMES_BASE}scene-match/?mode=photo&track=general&level=${encodeURIComponent(level)}`,
+                labelKey: 'strip_game_photo_description',
+                fallback: 'Practise with a photo'
+            };
+        }
+        return null;
+    }
+
     const ACTIVITY_LABELS = {
         brainstorm: 'Brainstorm',
         analyse: 'Analyse',
@@ -396,86 +427,144 @@
         return rest ? `${minutes} min ${rest}s` : `${minutes} min`;
     }
 
+    function buildPracticeRecordText({ lang, level, item, tabId, draft }) {
+        const raw = item.raw || {};
+        const track = item.track === 'general' ? 'General course' : 'Exam preparation';
+        const lines = [
+            'COSYlanguages daily practice',
+            `Date: ${getTodayKey()}`,
+            `Language: ${String(lang || '').toUpperCase()}`,
+            `Level: ${String(level || item.level || '').toUpperCase()}`,
+            `Track: ${track}`
+        ];
+        if (raw.exam) lines.push(`Exam: ${raw.exam}`);
+        if (raw.part) lines.push(`Part: ${raw.part}`);
+        if (raw.task) lines.push(`Task: ${raw.task}`);
+        lines.push('', 'Prompt:', item.text);
+        if (tabId === 'writing') {
+            lines.push('', 'My draft:', (draft || '').trim() || '(not written yet)');
+            if (item.checklist.length) {
+                lines.push('', 'Self-check:');
+                item.checklist.forEach(point => lines.push(`- ${point}`));
+            }
+        } else {
+            lines.push('', 'My answer:', '(record your answer and attach the audio file)');
+        }
+        if (item.followUps.length) {
+            lines.push('', 'Follow-up questions:');
+            item.followUps.forEach((question, index) => lines.push(`${index + 1}. ${question}`));
+        }
+        return lines.join('\n');
+    }
+
     // Offline last resort: one English prompt per CEFR band. The real prompts live in COSYpractice (data/daily),
     // so this is only used when every fetch fails.
     const BUILT_IN_PROMPTS = {
         speaking: {
             'a1': [{ prompt: "Introduce yourself: say your name, where you are from, and what languages you are learning.", level: 'A1' }],
             'a2': [{ prompt: "Describe your typical morning routine and what helps you wake up smoothly.", level: 'A2' }],
-            'b1-b2': [{ prompt: "How has modern technology transformed how you stay in touch with friends and family?", level: 'B1-B2' }],
-            'c1-c2': [{ prompt: "To what extent does speaking multiple languages alter an individual's worldview or cognitive perception?", level: 'C1-C2' }]
+            'b1': [{ prompt: "Talk about a hobby you enjoy. Explain when you started it and why it matters to you.", level: 'B1' }],
+            'b2': [{ prompt: "Describe a decision you made recently. What were the options, and how did you choose?", level: 'B2' }],
+            'c1': [{ prompt: "Discuss how technology has changed the way people build and keep friendships.", level: 'C1' }],
+            'c2': [{ prompt: "To what extent does speaking multiple languages alter an individual's worldview or cognitive perception?", level: 'C2' }]
         },
         writing: {
             'a1': [{ prompt: "Write 3-4 simple sentences about what you do every morning.", level: 'A1' }],
             'a2': [{ prompt: "Write a short paragraph describing your ideal relaxing day from morning to evening.", level: 'A2' }],
-            'b1-b2': [{ prompt: "Write a short reflective paragraph on a personal goal you set this year and your progress.", level: 'B1-B2' }],
-            'c1-c2': [{ prompt: "Write a persuasive opinion piece on whether public transit should be free in major urban centers.", level: 'C1-C2' }]
+            'b1': [{ prompt: "Write a short email to a friend recommending a book or film you enjoyed, and explain why.", level: 'B1' }],
+            'b2': [{ prompt: "Write an article for a local magazine about the advantages and disadvantages of working from home.", level: 'B2' }],
+            'c1': [{ prompt: "Write a formal letter to a council explaining a local problem and proposing a solution.", level: 'C1' }],
+            'c2': [{ prompt: "Write a persuasive essay on whether public transit should be free in major cities.", level: 'C2' }]
         }
     };
 
-    const BAND_ORDER = ['a1', 'a2', 'b1-b2', 'c1-c2'];
-    const LEVEL_LABELS = { 'a1': 'A1', 'a2': 'A2', 'b1-b2': 'B1-B2', 'c1-c2': 'C1-C2' };
-    // Fallback copy of window.COSY_LANGUAGE_LEVELS in js/data/languages.js. Sibling repos
-    // embed this file without the registry, so the ceiling must travel with the component.
+    const BAND_ORDER = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'];
+    const LEVEL_LABELS = { 'a1': 'A1', 'a2': 'A2', 'b1': 'B1', 'b2': 'B2', 'c1': 'C1', 'c2': 'C2' };
+    // Two-level values were the old filter. They are migrated to their lower level so a
+    // stored preference keeps working, and expanded when a host passes them in data-levels.
+    const LEGACY_BANDS = { 'b1-b2': ['b1', 'b2'], 'c1-c2': ['c1', 'c2'] };
+
+    function normalizeBand(value) {
+        const v = String(value || '').toLowerCase().trim();
+        if (BAND_ORDER.includes(v)) return v;
+        const pair = LEGACY_BANDS[v];
+        return pair ? pair[0] : null;
+    }
+
+    // Fallback copy of window.COSY_DAILY_LEVELS in js/data/languages.js. Sibling repos
+    // embed this file without the registry, so the daily ceiling must travel with the
+    // component. Every language has curated daily cards at all six levels.
     const LEVELS_BY_LANG = {
-        en: ['a1', 'a2', 'b1-b2', 'c1-c2'],
-        fr: ['a1', 'a2', 'b1-b2', 'c1-c2'],
-        ru: ['a1', 'a2', 'b1-b2', 'c1-c2'],
-        it: ['a1', 'a2', 'b1-b2'],
-        el: ['a1', 'a2', 'b1-b2'],
-        de: ['a1', 'a2'],
-        es: ['a1', 'a2'],
-        pt: ['a1', 'a2'],
-        hy: ['a1', 'a2'],
-        ka: ['a1', 'a2'],
-        tt: ['a1', 'a2'],
-        ba: ['a1', 'a2'],
-        cv: ['a1', 'a2'],
-        br: ['a1', 'a2']
+        en: ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'],
+        fr: ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'],
+        ru: ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'],
+        it: ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'],
+        el: ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'],
+        de: ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'],
+        es: ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'],
+        pt: ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'],
+        hy: ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'],
+        ka: ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'],
+        tt: ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'],
+        ba: ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'],
+        cv: ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'],
+        br: ['a1', 'a2', 'b1', 'b2', 'c1', 'c2']
     };
 
     function levelsForLanguage(lang, override) {
         if (override) {
-            const requested = String(override).split(',').map((x) => x.trim().toLowerCase()).filter((x) => BAND_ORDER.includes(x));
+            const requested = String(override).split(',')
+                .flatMap((x) => {
+                    const token = x.trim().toLowerCase();
+                    return LEGACY_BANDS[token] || (BAND_ORDER.includes(token) ? [token] : []);
+                });
             if (requested.length) return BAND_ORDER.filter((band) => requested.includes(band));
         }
-        const map = (typeof window !== 'undefined' && window.COSY_LANGUAGE_LEVELS) || LEVELS_BY_LANG;
+        const map = (typeof window !== 'undefined' && (window.COSY_DAILY_LEVELS || window.COSY_LANGUAGE_LEVELS)) || LEVELS_BY_LANG;
         const list = map[String(lang || '').toLowerCase()];
-        return Array.isArray(list) && list.length ? BAND_ORDER.filter((band) => list.includes(band)) : BAND_ORDER.slice();
+        if (!Array.isArray(list) || !list.length) return BAND_ORDER.slice();
+        // A sibling repo may still ship the old two-level map; expand it rather than
+        // silently dropping every band above A2.
+        const expanded = list.flatMap((token) => {
+            const value = String(token).toLowerCase().trim();
+            return LEGACY_BANDS[value] || (BAND_ORDER.includes(value) ? [value] : []);
+        });
+        return BAND_ORDER.filter((band) => expanded.includes(band));
     }
 
     // A level chosen in one language may be above another language's ceiling. Keep the
     // learner at the nearest available band instead of showing an empty prompt.
     function clampLevel(level, allowed) {
         const bands = Array.isArray(allowed) && allowed.length ? allowed : BAND_ORDER;
-        if (bands.includes(level)) return level;
-        const target = BAND_ORDER.indexOf(level);
-        if (target === -1) return bands[0];
+        const norm = normalizeBand(level);
+        if (!norm) return bands[0];
+        if (bands.includes(norm)) return norm;
+        const target = BAND_ORDER.indexOf(norm);
         return bands.reduce((best, band) => (
             Math.abs(BAND_ORDER.indexOf(band) - target) < Math.abs(BAND_ORDER.indexOf(best) - target) ? band : best
         ), bands[0]);
     }
 
-    // Does a card's level fall inside the requested band?
+    // CEFR levels are separate. B1 and B2 are two levels, not a range: a card tagged
+    // B1 is B1 content and must not appear when the learner selected B2.
     function levelInBand(itemLevel, band) {
         if (!itemLevel) return false;
-        const lvl = itemLevel.toLowerCase();
-        if (band === 'a1') return lvl.includes('a1') || lvl.includes('a1');
-        if (band === 'a2') return lvl.includes('a2') && !lvl.includes('b2');
-        if (band === 'b1-b2') return lvl.includes('b1') || lvl.includes('b2');
-        if (band === 'c1-c2') return lvl.includes('c1') || lvl.includes('c2');
-        return false;
+        const lvl = String(itemLevel).toLowerCase().trim();
+        const target = normalizeBand(band);
+        return Boolean(target) && lvl === target;
     }
 
     function pickItemForLevel(items, selectedLevel, dayIdx, track) {
         if (!items || items.length === 0) return null;
-        // data-track="general" asks for course material with no exam at all; "exam" keeps only exam tasks.
-        // Without it every card in the band stays eligible.
+        // A1 is general-only. If the pool has no general card, return nothing rather
+        // than falling back to an exam card. Above A1 the track filter keeps its old
+        // forgiving fallback so a sparse level still shows a prompt.
         if (track === 'general' || track === 'exam') {
             const byTrack = items.filter((it) => (it && it.track === 'general' ? 'general' : 'exam') === track);
             if (byTrack.length > 0) items = byTrack;
+            else if (normalizeBand(selectedLevel) === 'a1') return null;
         }
-        const norm = (selectedLevel || 'a1').toLowerCase();
+        const norm = normalizeBand(selectedLevel) || 'a1';
         const start = Math.max(0, BAND_ORDER.indexOf(norm));
 
         const distances = BAND_ORDER.map((b, i) => i)
@@ -501,12 +590,18 @@
     // Last-resort content when no data file could be fetched. Real content comes from the data files
     // (COSYpractice for prompts, the hub for facts, COSYdata for vocabulary), never from this function.
     function getLocalFallback(lang, category, selectedLevel, dayIdx) {
-        const lvl = (selectedLevel || 'a1').toLowerCase();
+        const lvl = normalizeBand(selectedLevel) || 'a1';
         if (category === 'fact') {
             return ['Learning a new language expands memory and cognitive flexibility.'];
         }
         const prompts = BUILT_IN_PROMPTS[category];
-        return prompts ? (prompts[lvl] || prompts['a1']) : [];
+        const list = prompts ? (prompts[lvl] || prompts['a1']) : [];
+        // Built-ins are general practice, not exam tasks. Tag them so the A1 track filter
+        // does not mistake an untagged string for an exam card.
+        return list.map((prompt) => {
+            if (typeof prompt === 'string') return { prompt, level: lvl.toUpperCase(), track: 'general' };
+            return { track: 'general', ...prompt };
+        });
     }
 
     // Meta is assembled on every render, not once at parse time: the dictionary that
@@ -642,9 +737,13 @@
                 || localStorage.getItem('cosy.dailyLevel')
                 || 'a1';
             this.selectedLevel = clampLevel(this.selectedLevel, this.allowedLevels());
-            // data-track="general" hides exam tasks; "exam" keeps only them. Unset means both.
-            const trk = (this.container.getAttribute('data-track') || '').toLowerCase();
-            this.track = ['general', 'exam'].includes(trk) ? trk : '';
+            // data-track="general" hides exam tasks; "exam" keeps only them. The
+            // two-mode switch in the speaking and writing panels writes the same
+            // value back to storage, so the choice follows the learner across pages.
+            const trk = (this.container.getAttribute('data-track')
+                || localStorage.getItem('cosy.dailyTrack')
+                || 'general').toLowerCase();
+            this.track = ['general', 'exam'].includes(trk) ? trk : 'general';
             this.categoryData = {};
             this.bandGuide = null;
             this.destroyed = false;
@@ -926,7 +1025,8 @@
                 const isPrompt = config.id === 'speaking' || config.id === 'writing';
                 const levelAware = isPrompt;
                 const pickFrom = (list) => (levelAware
-                    ? pickItemForLevel(list, this.selectedLevel, dayIdx, this.track)
+                    ? pickItemForLevel(list, this.selectedLevel, dayIdx,
+                        normalizeBand(this.selectedLevel) === 'a1' ? 'general' : this.track)
                     : list[dayIdx % list.length]);
                 let rawItem = null;
                 const remoteList = await fetchCategoryData(this.lang, config.id);
@@ -968,11 +1068,33 @@
                             .replace('{levels}', allowedLevels.map((band) => LEVEL_LABELS[band]).join(' · '))
                     )}</span>`
                     : '';
+                const examsStartA2 = normalizeBand(this.selectedLevel) === 'a1'
+                    ? `<span class="daily-strip-levels-note">${this.escapeHTML(
+                        t('strip_exams_start_a2', 'Exams start at A2. A1 is general practice only.')
+                    )}</span>`
+                    : '';
                 const levelBarHTML = showLevelBar ? `
                     <div class="daily-strip-level-bar" role="group" aria-label="${this.escapeHTML(t('strip_level_filter', 'CEFR Level Filter'))}">
                         <span class="daily-strip-level-label">${this.escapeHTML(chrome.level)}</span>
                         ${levelButtons}
                         ${levelsLimited}
+                        ${examsStartA2}
+                    </div>
+                ` : '';
+                // Exam prep and general courses are different audiences. The switch
+                // only appears on the two prompt tabs; vocabulary cards have no track.
+                const showTrackBar = (tab.id === 'speaking' || tab.id === 'writing')
+                    && normalizeBand(this.selectedLevel) !== 'a1';
+                const trackOptions = [
+                    { id: 'general', label: t('strip_track_general', 'General course') },
+                    { id: 'exam', label: t('strip_track_exam', 'Exam prep') }
+                ];
+                const trackBarHTML = showTrackBar ? `
+                    <div class="daily-strip-level-bar daily-strip-track-bar" role="group" aria-label="${this.escapeHTML(t('strip_track_filter', 'Card track'))}">
+                        <span class="daily-strip-level-label">${this.escapeHTML(t('strip_track_label', 'Track'))}</span>
+                        ${trackOptions.map((option) => `
+                            <button type="button" class="daily-strip-level-btn daily-strip-track-btn ${this.track === option.id ? 'active' : ''}" data-track-mode="${option.id}" aria-pressed="${this.track === option.id}">${this.escapeHTML(option.label)}</button>
+                        `).join('')}
                     </div>
                 ` : '';
 
@@ -982,6 +1104,12 @@
                 const chips = [];
                 const isSpeaking = tab.id === 'speaking';
                 const isWriting = tab.id === 'writing';
+                const draftId = `${this.uniqueId}_draft_${tab.id}`;
+                const draftKey = `cosy.dailyDraft.${this.lang}.${(item.raw && item.raw.id) || item.text.slice(0, 60)}`;
+                const draftHTML = isWriting ? `
+                    <label class="daily-strip-draft-label" for="${draftId}">${this.escapeHTML(t('strip_draft_label', 'Your draft'))}</label>
+                    <textarea id="${draftId}" class="daily-strip-draft" rows="5" placeholder="${this.escapeHTML(t('strip_draft_placeholder', 'Write your answer here. It stays in this browser.'))}"></textarea>
+                ` : '';
                 // General-course cards practise the skill for its own sake: show the activity instead of an exam.
                 if (isSpeaking && !item.exam && item.activity) chips.push(`<span class="daily-strip-chip daily-strip-chip-activity">${this.escapeHTML(this.activityLabel(ACTIVITY_LABELS, 'strip_activity_', item.activity))}</span>`);
                 if (isSpeaking && item.speakSeconds) chips.push(`<span class="daily-strip-chip">${icon('speak')} ${this.escapeHTML(chrome.speak)} ${this.escapeHTML(formatDuration(item.speakSeconds))}</span>`);
@@ -1025,12 +1153,19 @@
                     : '';
                 const tabDone = isTabDone(tab.id);
                 const speakText = [item.text, item.definition].filter(Boolean).join('. ').slice(0, 500);
+                const gameLink = isSpeaking ? gamePracticeLink(item, this.lang) : null;
+                const practiceActionsHTML = (isSpeaking || isWriting) ? `
+                    <button type="button" class="daily-strip-copy-btn" data-copy-tab="${tab.id}">${icon('share')} ${this.escapeHTML(t('strip_copy_teacher', 'Copy for teacher'))}</button>
+                    <button type="button" class="daily-strip-copy-btn" data-download-tab="${tab.id}">${icon('download')} ${this.escapeHTML(t('strip_download', 'Download'))}</button>
+                    <span class="daily-strip-copy-status" role="status" aria-live="polite"></span>
+                ` : '';
 
                 panel.innerHTML = `
-                    ${levelBarHTML ? `<div class="daily-strip-filters">${levelBarHTML}</div>` : ''}
+                    ${levelBarHTML ? `<div class="daily-strip-filters">${levelBarHTML}${trackBarHTML}</div>` : ''}
                     ${chipsHTML}
                     <div class="daily-strip-content-main">
                         <p class="daily-strip-prompt">${this.escapeHTML(item.text)}</p>
+                        ${draftHTML}
                         ${revealHTML}
                         ${answerBlockHTML}
                         ${followUpsHTML}
@@ -1038,6 +1173,8 @@
                     <div class="daily-strip-footer">
                         <div class="daily-strip-actions-left">
                             ${hasTranslation && !isVocab ? translationButtonHTML : ''}
+                            ${practiceActionsHTML}
+                            ${gameLink ? `<a class="daily-strip-game-link" href="${this.escapeHTML(gameLink.href)}" target="_blank" rel="noopener noreferrer">${icon('spark')} ${this.escapeHTML(t(gameLink.labelKey, gameLink.fallback))}</a>` : ''}
                             ${speakText ? `<button type="button" class="daily-strip-listen-btn" data-speak="${this.escapeHTML(speakText)}">${icon('listen')} ${this.escapeHTML(t('strip_listen', 'Listen'))}</button>` : ''}
                             <button type="button" class="daily-strip-card-done ${tabDone ? 'completed' : ''}" data-done-tab="${tab.id}" aria-pressed="${tabDone}">${tabDone ? `✓ ${this.escapeHTML(t('strip_card_done', 'Done'))}` : `○ ${this.escapeHTML(t('strip_card_mark_done', 'Mark done'))}`}</button>
                         </div>
@@ -1046,7 +1183,7 @@
 
                 // Bind level buttons
                 if (showLevelBar) {
-                    panel.querySelectorAll('.daily-strip-level-btn').forEach(btn => {
+                    panel.querySelectorAll('.daily-strip-level-btn[data-level]').forEach(btn => {
                         btn.addEventListener('click', async (e) => {
                             const newLevel = e.target.getAttribute('data-level');
                             if (newLevel && this.allowedLevels().includes(newLevel) && newLevel !== this.selectedLevel) {
@@ -1058,6 +1195,22 @@
                                 await this.loadAllCategories();
                                 this.renderContent();
                             }
+                        });
+                    });
+                }
+
+                // Bind the exam/general track switch.
+                if (showTrackBar) {
+                    panel.querySelectorAll('.daily-strip-track-btn').forEach(btn => {
+                        btn.addEventListener('click', async (e) => {
+                            const next = e.target.getAttribute('data-track-mode');
+                            if (!['general', 'exam'].includes(next) || next === this.track) return;
+                            this.track = next;
+                            try {
+                                localStorage.setItem('cosy.dailyTrack', next);
+                            } catch (err) {}
+                            await this.loadAllCategories();
+                            this.renderContent();
                         });
                     });
                 }
@@ -1132,7 +1285,88 @@
                         window.speechSynthesis.speak(utterance);
                     });
                 }
+
+                // Writing practice stays in the browser: the draft is restored from localStorage,
+                // and the learner can copy or download a record to send to a teacher.
+                const draftEl = panel.querySelector('.daily-strip-draft');
+                if (draftEl) {
+                    try {
+                        const saved = localStorage.getItem(draftKey);
+                        if (saved) draftEl.value = saved;
+                    } catch (error) {}
+                    draftEl.addEventListener('input', () => {
+                        try { localStorage.setItem(draftKey, draftEl.value); } catch (error) {}
+                    });
+                }
+
+                const statusEl = panel.querySelector('.daily-strip-copy-status');
+                const copyBtn = panel.querySelector('[data-copy-tab]');
+                if (copyBtn) {
+                    copyBtn.addEventListener('click', () => {
+                        const text = this.buildPracticeRecord(item, tab, draftEl ? draftEl.value : '');
+                        void this.copyPracticeRecord(text, statusEl);
+                    });
+                }
+                const downloadBtn = panel.querySelector('[data-download-tab]');
+                if (downloadBtn) {
+                    downloadBtn.addEventListener('click', () => {
+                        const text = this.buildPracticeRecord(item, tab, draftEl ? draftEl.value : '');
+                        const level = this.selectedLevel || item.level || 'level';
+                        this.downloadPracticeRecord(text, `cosy-practice-${this.lang}-${getTodayKey()}-${level}-${tab.id}.txt`, statusEl);
+                    });
+                }
             });
+        }
+
+        buildPracticeRecord(item, tab, draft) {
+            return buildPracticeRecordText({
+                lang: this.lang,
+                level: this.selectedLevel || item.level,
+                item,
+                tabId: tab.id,
+                draft
+            });
+        }
+
+        async copyPracticeRecord(text, statusEl) {
+            let copied = false;
+            try {
+                await navigator.clipboard.writeText(text);
+                copied = true;
+            } catch (error) {
+                const fallback = document.createElement('textarea');
+                fallback.value = text;
+                fallback.setAttribute('readonly', '');
+                fallback.style.position = 'fixed';
+                fallback.style.opacity = '0';
+                document.body.appendChild(fallback);
+                fallback.select();
+                copied = document.execCommand('copy');
+                fallback.remove();
+            }
+            if (statusEl) {
+                statusEl.textContent = copied
+                    ? t('strip_copied', 'Copied')
+                    : t('strip_copy_failed', 'Could not copy');
+                setTimeout(() => { statusEl.textContent = ''; }, 3000);
+            }
+            return copied;
+        }
+
+        downloadPracticeRecord(text, filename, statusEl) {
+            const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            if (statusEl) {
+                statusEl.textContent = t('strip_downloaded', 'Downloaded');
+                setTimeout(() => { statusEl.textContent = ''; }, 3000);
+            }
         }
 
         buildMetaHTML(rawItem, levelNote) {
@@ -1295,7 +1529,9 @@
         fetchCalendarDay,
         calendarCardToItem,
         parseDailyItem,
+        gamePracticeLink,
         buildMetaParts,
+        buildPracticeRecordText,
         pickItemForLevel,
         getLocalFallback,
         formatDuration,
@@ -1303,7 +1539,10 @@
         BAND_ORDER,
         LEVEL_LABELS,
         LEVELS_BY_LANG,
+        LEGACY_BANDS,
+        normalizeBand,
         levelsForLanguage,
-        clampLevel
+        clampLevel,
+        levelInBand
     };
 })();
