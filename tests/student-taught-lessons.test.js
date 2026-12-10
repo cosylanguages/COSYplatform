@@ -154,7 +154,7 @@ test('every translation key the rule uses exists in all five languages', () => {
 test('the database function only reads, only for the caller, and only signed-in users can run it', () => {
   const sql = read('supabase/migrations/20261209000000_taught_lessons.sql');
   const start = sql.indexOf('CREATE OR REPLACE FUNCTION public.list_my_taught_lessons');
-  const body = sql.slice(start, sql.indexOf('$$;', sql.indexOf('AS $$', start)));
+  const body = sql.slice(start, sql.indexOf('$function$;', sql.indexOf('AS $function$', start) + 14));
   assert.match(body, /SECURITY DEFINER/);
   assert.match(body, /auth\.uid\(\)/);
   assert.doesNotMatch(body, /\b(INSERT|UPDATE|DELETE)\b/, 'the function only reads');

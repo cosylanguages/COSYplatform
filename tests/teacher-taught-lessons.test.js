@@ -238,4 +238,8 @@ test('the migration lets a teacher mark only their own students, and nobody edit
   assert.match(sql, /FOR INSERT[\s\S]{0,200}teacher_id = auth\.uid\(\)\s+AND public\.teaches_student\(student_id\)/);
   assert.match(sql, /UNIQUE \(student_id, lesson_id\)/);
   assert.match(sql, /FROM public\.taught_lessons tl\s+WHERE tl\.student_id = auth\.uid\(\)/);
+  // It must keep working on a database that lacks the classroom, recap or session tables.
+  for (const table of ['classroom_presence', 'classroom_sessions', 'lesson_recaps', 'teaching_sessions']) {
+    assert.match(sql, new RegExp(`to_regclass\\('public\\.${table}'\\) IS NOT NULL`), `${table} is only read when it exists`);
+  }
 });
