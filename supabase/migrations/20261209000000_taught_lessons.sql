@@ -30,7 +30,9 @@ CREATE INDEX IF NOT EXISTS taught_lessons_teacher_course_idx
 
 ALTER TABLE public.taught_lessons ENABLE ROW LEVEL SECURITY;
 
-REVOKE ALL ON public.taught_lessons FROM PUBLIC, anon;
+-- Supabase grants every privilege on a new table to the signed-in role by default, so take
+-- them all back first and then grant only what is needed. No UPDATE: a mark is added or undone.
+REVOKE ALL ON public.taught_lessons FROM PUBLIC, anon, authenticated;
 GRANT SELECT, INSERT, DELETE ON public.taught_lessons TO authenticated;
 
 -- A teacher sees the marks they made. Students have no direct access: they only learn the

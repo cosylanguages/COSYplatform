@@ -233,7 +233,7 @@ test('every translation key the button uses exists in all five languages', () =>
 test('the migration lets a teacher mark only their own students, and nobody edit a mark', () => {
   const sql = read('supabase/migrations/20261209000000_taught_lessons.sql');
   assert.match(sql, /ENABLE ROW LEVEL SECURITY/);
-  assert.match(sql, /GRANT SELECT, INSERT, DELETE ON public\.taught_lessons TO authenticated/);
+  assert.match(sql, /REVOKE ALL ON public\.taught_lessons FROM PUBLIC, anon, authenticated;\s*GRANT SELECT, INSERT, DELETE ON public\.taught_lessons TO authenticated/, 'revoke everything first: Supabase grants all privileges by default');
   assert.doesNotMatch(sql, /GRANT[^;]*UPDATE[^;]*taught_lessons/);
   assert.match(sql, /FOR INSERT[\s\S]{0,200}teacher_id = auth\.uid\(\)\s+AND public\.teaches_student\(student_id\)/);
   assert.match(sql, /UNIQUE \(student_id, lesson_id\)/);

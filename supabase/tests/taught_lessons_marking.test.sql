@@ -45,6 +45,8 @@ ON CONFLICT (teacher_id, student_id) DO UPDATE SET status = 'active';
 
 SELECT is(has_table_privilege('anon', 'public.taught_lessons', 'SELECT'), false, 'anonymous visitors cannot read taught lessons');
 SELECT is(has_table_privilege('authenticated', 'public.taught_lessons', 'UPDATE'), false, 'a mark cannot be edited, only added or undone');
+SELECT is(has_table_privilege('authenticated', 'public.taught_lessons', 'TRUNCATE'), false, 'a signed-in user cannot empty the table');
+SELECT is(has_table_privilege('authenticated', 'public.taught_lessons', 'INSERT'), true, 'a signed-in user can add a mark (row-level security decides who)');
 
 SELECT tests.marking_authenticate_as('dddddddd-0000-0000-0000-0000000000a1'::UUID);
 
