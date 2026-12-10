@@ -151,11 +151,13 @@ test('every translation key the rule uses exists in all five languages', () => {
   }
 });
 
-test('the database function is the single source, and nothing lets a student write to it', () => {
-  const sql = read('supabase/migrations/20261209000000_list_my_taught_lessons.sql');
-  assert.match(sql, /SECURITY DEFINER/);
-  assert.match(sql, /auth\.uid\(\)/);
+test('the database function only reads, only for the caller, and only signed-in users can run it', () => {
+  const sql = read('supabase/migrations/20261209000000_taught_lessons.sql');
+  const start = sql.indexOf('CREATE OR REPLACE FUNCTION public.list_my_taught_lessons');
+  const body = sql.slice(start, sql.indexOf('$$;', sql.indexOf('AS $$', start)));
+  assert.match(body, /SECURITY DEFINER/);
+  assert.match(body, /auth\.uid\(\)/);
+  assert.doesNotMatch(body, /\b(INSERT|UPDATE|DELETE)\b/, 'the function only reads');
   assert.match(sql, /REVOKE ALL ON FUNCTION public\.list_my_taught_lessons\(\) FROM PUBLIC, anon/);
   assert.match(sql, /GRANT EXECUTE ON FUNCTION public\.list_my_taught_lessons\(\) TO authenticated/);
-  assert.doesNotMatch(sql, /\b(INSERT|UPDATE|DELETE)\b/, 'the function only reads');
 });
