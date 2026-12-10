@@ -174,6 +174,8 @@
 
     var langSelect = doc.createElement('select');
     langSelect.setAttribute('data-grammar-language', '');
+    langSelect.setAttribute('data-language-menu', '');
+    langSelect.setAttribute('data-language-more-label', '+ 9 languages');
     langSelect.setAttribute('aria-label', 'Filter grammar by language');
     var levelSelect = doc.createElement('select');
     levelSelect.setAttribute('data-grammar-level', '');
@@ -357,6 +359,8 @@
       });
       var initialLang = languageCode(options.language);
       langSelect.value = codes[initialLang] ? initialLang : 'all';
+      var menu = typeof window !== 'undefined' && window.COSYLanguageMenu;
+      if (menu) menu.rebuild(langSelect);
 
       levelSelect.replaceChildren();
       addOption(levelSelect, 'all', 'All levels');
