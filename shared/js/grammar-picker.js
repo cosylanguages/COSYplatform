@@ -359,7 +359,8 @@
       });
       var initialLang = languageCode(options.language);
       langSelect.value = codes[initialLang] ? initialLang : 'all';
-      if (window.COSYLanguageMenu) window.COSYLanguageMenu.rebuild(langSelect);
+      var menu = typeof window !== 'undefined' && window.COSYLanguageMenu;
+      if (menu) menu.rebuild(langSelect);
 
       levelSelect.replaceChildren();
       addOption(levelSelect, 'all', 'All levels');
