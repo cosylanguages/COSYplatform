@@ -29,6 +29,7 @@
   <script src="shared/js/ui-toast.js?v=20261207-3"></script>
   <script src="shared/js/lesson-resolver.js?v=20261207-3"></script>
   <script src="shared/js/grammar-focus.js?v=20261207-3"></script>
+  <script src="shared/js/lesson-skin.js?v=20261211-1"></script>
   <script src="shared/js/studio-media.js?v=20261207-3"></script>
   <script src="shared/js/studio-games.js?v=20261207-3"></script>
   <script src="shared/js/whiteboard-core.js?v=20261207-3"></script>
@@ -42,6 +43,7 @@
   <script src="shared/js/classroom-presence.js?v=20261207-3"></script>
   <!-- Design Tokens -->
   <link rel="stylesheet" href="shared/css/tokens.css?v=20261207-1">
+  <link rel="stylesheet" href="shared/css/lesson-skin.css?v=20261211-1">
   <link rel="stylesheet" href="shared/css/classroom-journey.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/classroom-media-check.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/classroom-session-clock.css?v=20261207-1">
@@ -2107,7 +2109,11 @@
         const safeTitle = escapeHtml(slide.title);
         const safeStage = escapeHtml(slide.stage);
 
-        slideDiv.innerHTML = `
+        if (window.CosyLessonSkin && slide.jsonData) {
+          slideDiv.innerHTML = `<div class="bg-white rounded-3xl p-4 md:p-6 shadow-sm border border-cosy-200">${window.CosyLessonSkin.slideShell(
+            { title: slide.title, stage: slide.stage }, idx, dynamicSlides.length, innerContent)}</div>`;
+        } else {
+          slideDiv.innerHTML = `
           <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-cosy-200">
             <div class="flex flex-wrap items-center justify-between pb-4 mb-4 border-b border-gray-100 gap-2">
               <h2 class="text-2xl font-black text-gray-900 tracking-tight">${idx+1}. ${safeTitle}</h2>
@@ -2116,6 +2122,7 @@
             <div>${innerContent}</div>
           </div>
         `;
+        }
 
         container.appendChild(slideDiv);
       });
@@ -2303,6 +2310,10 @@
           const noteClass = tn.type === "speech" ? "teacher-note-speech" : "teacher-note-instruction";
           const icon = tn.type === "speech" ? "" : "";
           const title = tn.title || (tn.type === "speech" ? "Suggested Speech Script & CCQs" : "Stage Aim & Guidance");
+          if (window.CosyLessonSkin && tn.type === "speech") {
+            output += `<aside class="ls-say"><div class="ls-say__label">You can say</div><p>${escapeHtml(tn.content || '')}</p></aside>`;
+            return;
+          }
           output += `
             <div class="teacher-note-box ${noteClass}">
               <div class="font-bold uppercase text-xs mb-1">${icon} ${title}</div>
@@ -2316,9 +2327,13 @@
         slide.elements.forEach((el, idx) => {
           const fKey = `${prefix}_el_${idx}`;
           if (el.type === "instruction") {
-            output += `<div class="font-semibold text-cosy-600 my-2">${escapeHtml(el.content || '')}</div>`;
+            output += window.CosyLessonSkin
+              ? window.CosyLessonSkin.instruction(el.content)
+              : `<div class="font-semibold text-cosy-600 my-2">${escapeHtml(el.content || '')}</div>`;
           } else if (el.type === "blockquote") {
-            output += `<blockquote class="bg-gray-50 border-l-4 border-cosy-500 p-3 my-2 rounded-r-lg text-sm whitespace-pre-wrap">${escapeHtml(el.content || '')}</blockquote>`;
+            output += window.CosyLessonSkin
+              ? window.CosyLessonSkin.blockquote(el.content)
+              : `<blockquote class="bg-gray-50 border-l-4 border-cosy-500 p-3 my-2 rounded-r-lg text-sm whitespace-pre-wrap">${escapeHtml(el.content || '')}</blockquote>`;
           } else if (el.type === "input") {
             if (el.answers && el.answers.length > 0) answersMap[fKey] = el.answers[0];
             if (typeof el.explanation === 'string' && el.explanation.trim()) explanationsMap[fKey] = el.explanation.trim();

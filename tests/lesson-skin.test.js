@@ -1,0 +1,52 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const Skin = require('../shared/js/lesson-skin.js');
+
+test('classify recognises dialogue, questions, overview, wordlist and notes', () => {
+  assert.equal(Skin.classify('A: Hi\nB: Hello').kind, 'dialogue');
+  assert.equal(Skin.classify('1. One?\n2. Two?').kind, 'questions');
+  assert.equal(Skin.classify('Lesson overview:\n- Level: A2\n- Time: 60 minutes').kind, 'overview');
+  assert.equal(Skin.classify('You have the right to ...\nVoting is ...\nIt is protected by ...').kind, 'wordlist');
+  assert.equal(Skin.classify('This is one long sentence that is just a paragraph of prose, nothing more to it than that, really, truly.').kind, 'note');
+  assert.equal(Skin.classify('   ').kind, 'empty');
+});
+
+test('everything user-supplied is escaped', () => {
+  const evil = '<img src=x onerror=alert(1)>';
+  assert.ok(!Skin.instruction(evil).includes('<img'));
+  assert.ok(!Skin.blockquote('A: ' + evil + '\nB: ok').includes('<img'));
+  assert.ok(!Skin.slideHeader({ title: evil, stage: evil }, 0, 3).includes('<img'));
+  assert.ok(!Skin.cardList([{ title: evil, stage: 'input' }], 0).includes('<img'));
+});
+
+test('slide header drops the numeric prefix and maps stages to banners', () => {
+  const h = Skin.slideHeader({ title: '3. Core Chunks', stage: 'input' }, 2, 10);
+  assert.match(h, /Core Chunks/);
+  assert.ok(!/3\. Core/.test(h));
+  assert.match(h, /3\/10/);
+  assert.match(h, /ls-tone-sky/);
+  assert.match(Skin.slideHeader({ title: 'x', stage: 'unknown-stage' }, 0, 1), /unknown stage/);
+});
+
+test('every spoken-en-b2 blockquote renders to something non-empty', () => {
+  const dir = path.join(__dirname, '..', 'lessons', 'spoken-en-b2');
+  let n = 0;
+  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json') && x !== 'manifest.json')) {
+    const deck = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    for (const s of deck.slides || []) for (const el of s.elements || []) {
+      if (el.type === 'blockquote' && String(el.content || '').trim()) {
+        assert.ok(Skin.blockquote(el.content).length > 0, f);
+        n++;
+      }
+    }
+  }
+  assert.ok(n > 0);
+});
+
+test('card list marks the current card', () => {
+  const html = Skin.cardList([{ title: '1. A', stage: 'warm-up' }, { title: '2. B', stage: 'input' }], 1);
+  assert.match(html, /is-current[^>]*data-slide-index="1"/);
+  assert.match(html, /2 cards/);
+});

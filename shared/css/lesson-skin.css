@@ -1,0 +1,91 @@
+/* Lesson skin — shared slide look for classroom, student and teacher pages.
+   Rendered by shared/js/lesson-skin.js. Every selector is prefixed `ls-`. */
+
+.ls-slide {
+  --ls-blue: #2f8fe6;
+  --ls-blue-ink: #1a6fc2;
+  --ls-green: #1fa64a;
+  --ls-radius: 18px;
+  --ls-tint: #e4f9ff;
+  font-family: var(--cosy-font-body, system-ui, -apple-system, "Segoe UI", sans-serif);
+  color: var(--cosy-color-ink, #1c1917);
+}
+
+/* ── Hero banner ───────────────────────────────────────── */
+.ls-hero {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 150px; padding: 24px 32px; border-radius: var(--ls-radius);
+  background: var(--ls-hero-bg, #c9f3fb);
+}
+.ls-hero__text { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
+.ls-hero__eyebrow { font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
+.ls-hero__title { margin: 0; font-size: clamp(1.75rem, 4vw, 2.75rem); line-height: 1.05; font-weight: 800; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.ls-hero__art { font-size: clamp(3rem, 8vw, 5rem); line-height: 1; flex: none; filter: drop-shadow(0 8px 10px rgba(0,0,0,.14)); }
+.ls-chip { font-size: .75rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.7); }
+
+.ls-tone-sky    { --ls-hero-bg: #c9f3fb; --ls-rail-bg: #d8f6fc; }
+.ls-tone-sun    { --ls-hero-bg: #ffeaa8; --ls-rail-bg: #fff1c2; }
+.ls-tone-mint   { --ls-hero-bg: #cdf5dd; --ls-rail-bg: #dcf8e7; }
+.ls-tone-violet { --ls-hero-bg: #eadbff; --ls-rail-bg: #f0e6ff; }
+.ls-tone-rose   { --ls-hero-bg: #ffd9e2; --ls-rail-bg: #ffe5eb; }
+
+.ls-body { padding-top: 20px; display: flex; flex-direction: column; gap: 14px; }
+
+/* ── Task heading (blue instruction) ───────────────────── */
+.ls-task { margin: 14px 0 0; font-size: 1.1rem; font-weight: 800; color: #5b9cf0; line-height: 1.3; }
+
+/* ── "You can say" teacher prompt ──────────────────────── */
+.ls-say { border: 2px solid var(--ls-green); border-radius: 14px; padding: 14px 18px; background: #fff; }
+.ls-say__label { color: var(--ls-green); font-weight: 800; font-size: 1.05rem; margin-bottom: 6px; }
+.ls-say p { margin: 0; font-size: 1rem; line-height: 1.5; }
+
+/* ── Wordlist box ──────────────────────────────────────── */
+.ls-wordlist { background: #f5f5f7; border-radius: 14px; padding: 14px 18px 18px; }
+.ls-wordlist__title { font-size: .95rem; font-weight: 600; margin-bottom: 10px; }
+.ls-wordlist ol { list-style: none; margin: 0; padding: 0 0 0 4px; display: grid; gap: 6px 24px;
+  grid-template-columns: repeat(var(--ls-cols, 1), minmax(0, 1fr)); counter-reset: ls-w; grid-auto-flow: row; }
+.ls-wordlist li { counter-increment: ls-w; display: flex; gap: 8px; font-size: 1rem; line-height: 1.4; }
+.ls-wordlist li::before { content: counter(ls-w); font-size: .65rem; color: #9a9aa5; padding-top: .45em; min-width: 1ch; }
+
+/* ── Numbered questions on a tinted card ───────────────── */
+.ls-questions { list-style: none; margin: 0; padding: 18px 22px; background: var(--ls-tint); border-radius: 14px;
+  display: flex; flex-direction: column; gap: 14px; counter-reset: ls-q; }
+.ls-questions li { counter-increment: ls-q; display: flex; gap: 12px; font-size: 1.05rem; line-height: 1.4; }
+.ls-questions li::before { content: counter(ls-q); flex: none; width: 1.6em; height: 1.6em; border-radius: 50%;
+  background: #fff; color: var(--ls-blue-ink); font-weight: 800; font-size: .85rem; display: grid; place-items: center; }
+
+/* ── Dialogue bubbles ──────────────────────────────────── */
+.ls-dialogue { display: flex; flex-direction: column; gap: 10px; }
+.ls-bubble { display: flex; gap: 10px; align-items: flex-end; max-width: 88%; }
+.ls-bubble p { margin: 0; padding: 10px 16px; border-radius: 16px; background: #f1f3f6; font-size: 1rem; line-height: 1.5; }
+.ls-bubble__who { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  font-size: .75rem; font-weight: 800; background: #ffe2c2; }
+.ls-bubble--b { align-self: flex-end; flex-direction: row-reverse; }
+.ls-bubble--b .ls-bubble__who { background: #c7f0ff; }
+
+/* ── Overview list & plain note ────────────────────────── */
+.ls-overview { background: var(--ls-tint); border-radius: 14px; padding: 16px 20px; }
+.ls-overview__title { font-weight: 800; margin-bottom: 8px; }
+.ls-overview ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.ls-overview__k { display: inline-block; min-width: 5.5em; font-weight: 700; color: var(--ls-blue-ink); }
+.ls-note { background: #f5f5f7; border-radius: 14px; padding: 14px 18px; }
+.ls-note p { margin: 0 0 6px; line-height: 1.55; }
+.ls-note p:last-child { margin-bottom: 0; }
+
+/* ── Card rail (lesson outline) ────────────────────────── */
+.ls-rail ol { list-style: none; margin: 0; padding: 0; }
+.ls-rail__head { font-weight: 800; padding: 12px 14px; font-size: .95rem; }
+.ls-rail__item { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; border: 0; background: transparent;
+  padding: 9px 14px; border-radius: 10px; cursor: pointer; font: inherit; color: inherit; }
+.ls-rail__item:hover { background: #f1f6fb; }
+.ls-rail__item.is-current { background: #d8f1ff; color: #1a6fc2; font-weight: 700; }
+.ls-rail__n { width: 1.4em; font-size: .8rem; color: #8a8f99; }
+.ls-rail__icon { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: var(--ls-rail-bg, #d8f6fc); font-size: .95rem; }
+.ls-rail__t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (max-width: 640px) {
+  .ls-hero { padding: 18px 20px; min-height: 110px; }
+  .ls-wordlist ol { grid-template-columns: repeat(min(var(--ls-cols, 1), 2), minmax(0, 1fr)); }
+  .ls-bubble { max-width: 100%; }
+}
+@media print { .ls-rail { display: none; } .ls-hero { background: #eee !important; } }
