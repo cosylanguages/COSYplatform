@@ -27,7 +27,7 @@
   <script src="shared/js/auth-sso.js?v=20261207-2"></script>
   <script src="shared/js/cms-editor.js?v=20261207-3"></script>
   <script src="shared/js/ui-toast.js?v=20261207-3"></script>
-  <script src="shared/js/lesson-resolver.js?v=20261207-3"></script>
+  <script src="shared/js/lesson-resolver.js?v=20261211-2"></script>
   <script src="shared/js/grammar-focus.js?v=20261207-3"></script>
   <script src="shared/js/lesson-skin.js?v=20261211-1"></script>
   <script src="shared/js/studio-media.js?v=20261207-3"></script>
@@ -2023,7 +2023,7 @@
         }
 
         const content = await window.CosyLessons.loadLessonContent(lessonPath, currentRole);
-        if (lessonPath.endsWith('.xml')) {
+        if (window.CosyLessons.isXmlContent(content)) {
           parseXmlLessonToSlides(content);
         } else {
           const jsonData = JSON.parse(content);

@@ -1388,7 +1388,7 @@
   <script src="shared/js/lazy-script.js?v=20261207-3"></script>
   <script src="shared/js/grammar-focus.js?v=20261207-3"></script>
   <script src="shared/js/lesson-skin.js?v=20261211-1"></script>
-  <script src="shared/js/lesson-resolver.js?v=20261207-3"></script>
+  <script src="shared/js/lesson-resolver.js?v=20261211-2"></script>
   <script src="shared/js/studio-media.js?v=20261207-3"></script>
   <script src="shared/js/studio-games.js?v=20261207-3"></script>
   <script src="shared/js/ui-toast.js?v=20261207-3"></script>
@@ -3830,7 +3830,7 @@
         window.currentTeacherSlides = [];
         window.currentTeacherSlideIdx = 0;
 
-        if (lessonPath.endsWith('.xml')) {
+        if (window.CosyLessons.isXmlContent(text)) {
           const parser = new DOMParser();
           const xmlDoc = parser.parseFromString(text, "text/xml");
           const cosyLesson = xmlDoc.querySelector("cosy-lesson");
