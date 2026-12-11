@@ -72,3 +72,10 @@ test('bullet-only blocks become lists; sentence lists use a single column', () =
   const sentences = 'Je vous transmettrai les pièces d\'ici mercredi.\nLe dossier sera examiné sous quinze jours.\nNous publierons un avis.';
   assert.match(Skin.blockquote(sentences), /--ls-cols:1/);
 });
+
+test('free-text and catalog stage names map to known banners', () => {
+  assert.match(Skin.slideHeader({ title: 'x', stage: 'Warm-up & Context' }, 0, 1), /ls-tone-sun/);
+  assert.match(Skin.slideHeader({ title: 'x', stage: 'Interactive Discussion' }, 0, 1), /ls-tone-rose/);
+  assert.match(Skin.slideHeader({ title: 'x', stage: 'round-2' }, 0, 1), / Round/);
+  assert.match(Skin.slideHeader({ title: 'x', stage: 'homework' }, 0, 1), / Homework/);
+});

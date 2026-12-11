@@ -26,6 +26,25 @@
     'adaptation':       { label: 'Level up',      icon: '🎯', tone: 'violet' },
     'cool-down':        { label: 'Wrap-up',       icon: '✅', tone: 'mint' }
   };
+  // More stage names used across the catalog (practice decks, science lessons, XML lessons).
+  STAGES['practice']         = { label: 'Practice',        icon: '✏️', tone: 'mint' };
+  STAGES['homework']         = { label: 'Homework',        icon: '🏠', tone: 'sun' };
+  STAGES['presentation']     = { label: 'Presentation',    icon: '🎓', tone: 'sky' };
+  STAGES['assessment']       = { label: 'Check',           icon: '📝', tone: 'violet' };
+  STAGES['error-correction'] = { label: 'Fix it',          icon: '🔍', tone: 'rose' };
+  STAGES['round']            = { label: 'Round',           icon: '🔁', tone: 'sky' };
+  STAGES['speak-together']   = { label: 'Speak together',  icon: '🗣️', tone: 'rose' };
+
+  // Free-text stage names -> canonical stage id.
+  var STAGE_ALIASES = {
+    'lead-in': 'warm-up', 'warm-up & context': 'warm-up', 'vocabulary discovery': 'input',
+    'grammar & patterns': 'grammar', 'reading & discovery': 'reading-listening', 'critical analysis': 'adaptation',
+    'interactive discussion': 'freer-practice', 'speaking & production': 'freer-practice', 'wrap-up & feedback': 'cool-down',
+    'controlled-practice': 'practice', 'round-1': 'round', 'round-2': 'round', 'grammar-practice': 'practice',
+    'listening': 'reading-listening', 'vocabulary presentation': 'input', 'controlled practice': 'practice',
+    'reading & analysis': 'reading-listening', 'language focus': 'grammar', 'fluency practice': 'freer-practice',
+    'deep discussion': 'freer-practice', 'role-play & debate': 'freer-practice', 'teacher feedback': 'cool-down', 'wrap-up': 'cool-down'
+  };
   var DEFAULT_STAGE = { label: 'Activity', icon: '📘', tone: 'sky' };
 
   function esc(s) {
@@ -48,6 +67,7 @@
 
   function stageInfo(stage) {
     var key = String(stage || '').toLowerCase().trim();
+    key = STAGE_ALIASES[key] || (/^intro-/.test(key) ? 'warm-up' : key);
     var known = STAGES[key];
     if (known) return { label: L('stage.' + key, known.label), icon: known.icon, tone: known.tone };
     return { label: key ? key.replace(/-/g, ' ') : DEFAULT_STAGE.label, icon: DEFAULT_STAGE.icon, tone: DEFAULT_STAGE.tone };

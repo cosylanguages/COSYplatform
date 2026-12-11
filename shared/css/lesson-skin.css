@@ -101,6 +101,8 @@
 .ls-note--rich em, .ls-slide cosy-blockquote em { color: var(--ls-soft); }
 .ls-slide cosy-instruction { display: block; margin: 12px 0 0; font-size: 1.05rem; font-weight: 700; color: var(--ls-sage-dark);
   line-height: 1.35; padding-bottom: 4px; border-bottom: 2px solid var(--ls-sage-pale); }
+.ls-slide cosy-group-instruction { display: block; margin: 12px 0 0; padding: 8px 14px; font-weight: 700; color: var(--ls-sage-dark);
+  background: var(--ls-sage-pale); border-radius: 10px; line-height: 1.35; }
 .ls-slide cosy-blockquote { display: block; margin: 0; padding: 14px 18px; background: var(--ls-cream); border: 0; border-radius: var(--ls-radius); }
 
 /* ── Teacher notes (folded) ───────────────────────────── */
