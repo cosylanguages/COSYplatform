@@ -105,6 +105,33 @@
   background: var(--ls-sage-pale); border-radius: 10px; line-height: 1.35; }
 .ls-slide cosy-blockquote { display: block; margin: 0; padding: 14px 18px; background: var(--ls-cream); border: 0; border-radius: var(--ls-radius); }
 
+/* ── Catalog blocks ───────────────────────────────────── */
+.ls-leadin { background: var(--ls-cream); border: 1px solid var(--ls-rule); border-radius: var(--ls-radius); padding: 16px 20px; display: grid; gap: 10px; }
+.ls-leadin__title { font-family: var(--cosy-font-serif, Georgia, serif); font-weight: 600; font-size: 1.1rem; color: var(--ls-sage-dark); }
+.ls-leadin__ctx { margin: 0; line-height: 1.6; }
+.ls-insight { background: var(--ls-paper); border: 1px solid var(--ls-rule); border-left: 6px solid var(--ls-accent); border-radius: var(--ls-radius); padding: 16px 20px; }
+.ls-insight__tag { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ls-accent); }
+.ls-insight__title { margin: 6px 0 4px; font-family: var(--cosy-font-serif, Georgia, serif); font-size: 1.15rem; }
+.ls-insight__body { margin: 6px 0 0; line-height: 1.65; white-space: pre-line; }
+.ls-insight__take { margin: 12px 0 0; padding: 10px 14px; background: var(--ls-sage-pale); border-radius: 10px; }
+.ls-vocab { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.ls-vocab__card { background: var(--ls-paper); border: 1px solid var(--ls-rule); border-radius: var(--ls-radius); padding: 12px 16px; box-shadow: 3px 3px 0 var(--ls-sage-pale); }
+.ls-vocab__word { font-family: var(--cosy-font-serif, Georgia, serif); font-weight: 600; font-size: 1.05rem; color: var(--ls-sage-dark); }
+.ls-vocab__def { margin-top: 4px; font-size: .92rem; line-height: 1.45; }
+.ls-vocab__ex { margin-top: 6px; font-size: .88rem; font-style: italic; color: var(--ls-soft); }
+.ls-fix { display: grid; gap: 8px; }
+.ls-fix__row { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; padding: 10px 14px; background: var(--ls-paper); border: 1px solid var(--ls-rule); border-radius: 12px; }
+.ls-fix__wrong b, .ls-fix__right b { font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; margin-right: 6px; }
+.ls-fix__wrong { color: #a8432a; text-decoration: line-through; text-decoration-color: rgba(168, 67, 42, .45); }
+.ls-fix__wrong b { text-decoration: none; display: inline-block; }
+.ls-fix__right { color: var(--ls-sage-dark); font-weight: 600; }
+.ls-fix__note { flex-basis: 100%; font-size: .84rem; color: var(--ls-soft); }
+.ls-spot { background: var(--ls-paper); border: 1px solid var(--ls-rule); border-radius: var(--ls-radius); padding: 14px 18px; }
+.ls-spot p { margin: 6px 0; line-height: 1.55; }
+.ls-spot__task { padding-left: 12px; border-left: 3px solid var(--ls-sage-pale); }
+.ls-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.ls-chips__w { padding: 4px 12px; border-radius: 999px; background: var(--ls-sage-pale); color: var(--ls-sage-dark); font-weight: 600; font-size: .92rem; }
+
 /* ── Teacher notes (folded) ───────────────────────────── */
 .ls-notes { border: 1px solid var(--ls-accent); border-radius: var(--ls-radius); padding: 0 16px; background: var(--ls-paper); }
 .ls-notes summary { cursor: pointer; padding: 11px 0; font-weight: 700; color: var(--ls-accent); list-style: none; }

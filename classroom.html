@@ -2345,8 +2345,10 @@
             output += window.CosyLessonSkin
               ? window.CosyLessonSkin.blockquote(el.content)
               : `<blockquote class="bg-gray-50 border-l-4 border-cosy-500 p-3 my-2 rounded-r-lg text-sm whitespace-pre-wrap">${escapeHtml(el.content || '')}</blockquote>`;
-          } else if ((el.type === "choose-card" || el.type === "wheel") && window.CosyLessonSkin) {
-            output += el.type === "wheel" ? window.CosyLessonSkin.wheel(el) : window.CosyLessonSkin.choiceCards(el);
+          } else if (window.CosyLessonSkin && window.CosyLessonSkin.hasBlock(el.type)) {
+            // lead-in, vocab-cards, reading-insight, discussion-prompts, error-correction,
+            // headline-builder, grammar-spotlight, choose-card, wheel
+            output += window.CosyLessonSkin.block(el);
           } else if (el.type === "input") {
             if (el.answers && el.answers.length > 0) answersMap[fKey] = el.answers[0];
             if (typeof el.explanation === 'string' && el.explanation.trim()) explanationsMap[fKey] = el.explanation.trim();

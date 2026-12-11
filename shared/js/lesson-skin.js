@@ -238,6 +238,90 @@
     '</section>';
   }
 
+  /* ── Catalog block types (science, B2/C1, discussion decks) ───────────────── */
+
+  function arr(v) { return Array.isArray(v) ? v : []; }
+
+  function leadIn(el) {
+    var qs = arr(el.questions).filter(Boolean);
+    return '<section class="ls-leadin"><div class="ls-leadin__title">' + esc(el.title || L('leadIn', 'Lead-in & Warm-up')) + '</div>' +
+      (el.context ? '<p class="ls-leadin__ctx">' + esc(el.context) + '</p>' : '') +
+      (qs.length ? '<ol class="ls-questions">' + qs.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ol>' : '') +
+      '</section>';
+  }
+
+  function readingInsight(el) {
+    var body = el.text || el.content || '';
+    return '<article class="ls-insight"><span class="ls-insight__tag">' + esc(el.source || L('insight', 'Article insight')) + '</span>' +
+      (el.title ? '<h3 class="ls-insight__title">' + esc(el.title) + '</h3>' : '') +
+      '<p class="ls-insight__body">' + esc(body) + '</p>' +
+      (el.takeaway ? '<p class="ls-insight__take"><strong>' + esc(L('takeaway', 'Core takeaway')) + ':</strong> ' + esc(el.takeaway) + '</p>' : '') +
+      '</article>';
+  }
+
+  function vocabCards(el) {
+    var items = arr(el.items).filter(function (v) { return v && v.word; });
+    if (!items.length) return '';
+    return '<div class="ls-vocab">' + items.map(function (v) {
+      return '<div class="ls-vocab__card"><div class="ls-vocab__word">' + esc(v.word) + '</div>' +
+        (v.definition ? '<div class="ls-vocab__def">' + esc(v.definition) + '</div>' : '') +
+        (v.example ? '<div class="ls-vocab__ex">\u201c' + esc(v.example) + '\u201d</div>' : '') + '</div>';
+    }).join('') + '</div>';
+  }
+
+  function discussionPrompts(el) {
+    var ps = arr(el.prompts).filter(Boolean);
+    if (!ps.length) return '';
+    return '<ol class="ls-questions">' + ps.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ol>';
+  }
+
+  function errorCorrection(el) {
+    var pairs = arr(el.pairs).filter(function (p) { return p && (p.incorrect || p.correct); });
+    if (!pairs.length) return '';
+    return '<div class="ls-fix">' + pairs.map(function (p) {
+      return '<div class="ls-fix__row"><span class="ls-fix__wrong"><b>' + esc(L('wrong', 'Wrong')) + '</b> ' + esc(p.incorrect || '') + '</span>' +
+        '<span class="ls-fix__arrow" aria-hidden="true">\u2192</span>' +
+        '<span class="ls-fix__right"><b>' + esc(L('right', 'Right')) + '</b> ' + esc(p.correct || '') + '</span>' +
+        (p.note ? '<span class="ls-fix__note">' + esc(p.note) + '</span>' : '') + '</div>';
+    }).join('') + '</div>';
+  }
+
+  /** Display-only: the classroom shows the prompt, learners answer on their own screens. */
+  function headlineBuilder(el) {
+    var ls = lines(el.headline);
+    return '<section class="ls-note"><p><strong>' + esc(el.prompt || L('headline', 'Complete the headline')) + '</strong></p>' +
+      ls.map(function (l) { return '<p><em>' + esc(l) + '</em></p>'; }).join('') + '</section>';
+  }
+
+  /** Explanation text, then the word bank as chips; tasks stay as plain lines. */
+  function grammarSpotlight(el) {
+    var head = '<div class="ls-wordlist__title">' + esc(el.title || L('languageFocus', 'Language focus')) + '</div>';
+    var ls = lines(el.content), mode = 'text', text = [], bank = [], tasks = [];
+    ls.forEach(function (l) {
+      if (/word bank\s*:/i.test(l)) { mode = 'bank'; return; }
+      if (/^task\s*\d/i.test(l) || /^[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(l)) { mode = 'tasks'; if (!/^task\s*\d/i.test(l)) return; }
+      if (mode === 'bank') { if (l.length <= 30) bank.push(l); else { mode = 'tasks'; tasks.push(l); } }
+      else if (mode === 'tasks') tasks.push(l);
+      else text.push(l);
+    });
+    return '<section class="ls-spot">' + head +
+      text.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') +
+      (bank.length ? '<div class="ls-chips">' + bank.map(function (w) { return '<span class="ls-chips__w">' + esc(w) + '</span>'; }).join('') + '</div>' : '') +
+      tasks.map(function (l) { return '<p class="ls-spot__task">' + esc(l) + '</p>'; }).join('') + '</section>';
+  }
+
+  var BLOCKS = {
+    'lead-in': leadIn, 'reading-insight': readingInsight, 'vocab-cards': vocabCards, 'discussion-prompts': discussionPrompts,
+    'error-correction': errorCorrection, 'headline-builder': headlineBuilder, 'grammar-spotlight': grammarSpotlight,
+    'choose-card': choiceCards, 'wheel': wheel
+  };
+
+  /** True when the skin can draw this element type. */
+  function hasBlock(type) { return Object.prototype.hasOwnProperty.call(BLOCKS, type); }
+
+  /** Any supported catalog block -> HTML ('' for unsupported types). */
+  function block(el) { return el && hasBlock(el.type) ? BLOCKS[el.type](el) : ''; }
+
   var wheelState = typeof WeakMap === 'function' ? new WeakMap() : null;
 
   function onClick(e) {
@@ -294,6 +378,6 @@
   return {
     stageInfo: stageInfo, cleanTitle: cleanTitle, classify: classify,
     slideHeader: slideHeader, instruction: instruction, blockquote: blockquote,
-    slideShell: slideShell, label: L, cardList: cardList, teacherNotes: teacherNotes, choiceCards: choiceCards, wheel: wheel, hydrate: hydrate, escapeHtml: esc
+    slideShell: slideShell, label: L, block: block, hasBlock: hasBlock, cardList: cardList, teacherNotes: teacherNotes, choiceCards: choiceCards, wheel: wheel, hydrate: hydrate, escapeHtml: esc
   };
 }));
