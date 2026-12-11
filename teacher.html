@@ -3445,7 +3445,7 @@
               <h2 style="font-size: 1.4rem; color: var(--cosy-color-ink, #0f172a); margin-bottom: 6px;">${roadmap.title}</h2>
               <p style="color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 20px;">${summaryText}</p>
 
-              ${window.CosyTeacherTaughtLessons ? window.CosyTeacherTaughtLessons.hintHtml(taughtTranslate) : ''}
+              ${window.CosyTeacherTaughtLessons ? window.CosyTeacherTaughtLessons.hintHtml(taughtTranslate) + window.CosyTeacherTaughtLessons.bulkPlaceholderHtml() : ''}
               <div class="unit-grid">
         `;
 
@@ -3466,7 +3466,7 @@
                 <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 10px;">
                   <a href="teacher.html?lesson=${encodeURIComponent(lessonPath)}&course=${encodeURIComponent(courseId)}" class="btn" style="background: var(--teacher-primary); padding: 6px 12px; font-size: 0.8rem; text-align: center;">Open lesson</a>
                 </div>
-                ${window.CosyTeacherTaughtLessons ? window.CosyTeacherTaughtLessons.placeholderHtml(lessonPath) : ''}
+                ${window.CosyTeacherTaughtLessons ? window.CosyTeacherTaughtLessons.placeholderHtml(lessonPath, item.lessonNumber) : ''}
               </div>
             `;
           } else {
