@@ -14,6 +14,7 @@
   'use strict';
 
   const MAX_STUDENTS = 300;
+  const MAX_BULK = 300;
   const UNIQUE_VIOLATION = '23505';
 
   const ENGLISH = {
@@ -26,7 +27,20 @@
     'teacher.taught.noStudents': 'You have no students yet.',
     'teacher.taught.saved': 'Marked as taught. This lesson now opens for {student}.',
     'teacher.taught.removed': 'Removed for {student}.',
-    'teacher.taught.error': 'Could not save. Please try again.'
+    'teacher.taught.error': 'Could not save. Please try again.',
+    'teacher.taught.bulkTitle': 'Mark several lessons at once',
+    'teacher.taught.bulkHint': 'Opens every lesson from the first up to the one you choose, for one student.',
+    'teacher.taught.bulkStudent': 'Student',
+    'teacher.taught.bulkUpTo': 'Up to lesson…',
+    'teacher.taught.bulkButton': 'Mark lessons as taught',
+    'teacher.taught.bulkConfirm': 'Lessons to open for {student}: {count}',
+    'teacher.taught.confirm': 'Confirm',
+    'teacher.taught.cancel': 'Cancel',
+    'teacher.taught.bulkDone': 'Lessons marked as taught for {student}: {count}',
+    'teacher.taught.bulkNone': 'Nothing to add: those lessons are already marked for {student}.',
+    'teacher.taught.bulkUndo': 'Undo',
+    'teacher.taught.bulkUndone': 'Undone for {student}.',
+    'teacher.taught.lessonN': 'Lesson {number}'
   };
 
   function escapeHtml(value) {
@@ -52,8 +66,15 @@
   }
 
   // The empty box each lesson card carries; mount() fills it.
-  function placeholderHtml(lessonPath) {
-    return lessonPath ? `<div class="taught-marker" data-lesson="${escapeHtml(lessonPath)}"></div>` : '';
+  function placeholderHtml(lessonPath, lessonNumber) {
+    if (!lessonPath) return '';
+    const number = lessonNumber == null || lessonNumber === '' ? '' : ` data-number="${escapeHtml(lessonNumber)}"`;
+    return `<div class="taught-marker" data-lesson="${escapeHtml(lessonPath)}"${number}></div>`;
+  }
+
+  // The empty box above the lessons; mount() fills it when there is more than one lesson.
+  function bulkPlaceholderHtml() {
+    return '<div class="taught-bulk"></div>';
   }
 
   async function loadStudents(client, profile) {
@@ -121,6 +142,41 @@
     return `${label}${row}${note}`;
   }
 
+  // `bulk`: { studentId, upTo (index or -1), step: 'idle'|'confirm'|'done', toMark, message, lastIds }
+  function bulkInnerHtml({ students, lessons, bulk, say }) {
+    const studentOptions = students.map(student =>
+      `<option value="${escapeHtml(student.id)}"${student.id === bulk.studentId ? ' selected' : ''}>${escapeHtml(student.name)}</option>`).join('');
+    const lessonOptions = lessons.map((lesson, index) =>
+      `<option value="${index}"${index === bulk.upTo ? ' selected' : ''}>${escapeHtml(lesson.label)}</option>`).join('');
+    const student = students.find(item => item.id === bulk.studentId);
+    const name = student ? student.name : '';
+    const locked = bulk.step === 'confirm' ? ' disabled' : '';
+    const row = `<div class="taught-bulk__row">
+        <select class="taught-bulk__student" aria-label="${escapeHtml(say('teacher.taught.bulkStudent'))}"${locked}>
+          <option value="">${escapeHtml(say('teacher.taught.choose'))}</option>${studentOptions}
+        </select>
+        <select class="taught-bulk__upto" aria-label="${escapeHtml(say('teacher.taught.bulkUpTo'))}"${locked}>
+          <option value="-1">${escapeHtml(say('teacher.taught.bulkUpTo'))}</option>${lessonOptions}
+        </select>
+        ${bulk.step === 'confirm' ? '' : `<button type="button" class="taught-bulk__btn" data-bulk-preview>${escapeHtml(say('teacher.taught.bulkButton'))}</button>`}
+      </div>`;
+    let tail = '';
+    if (bulk.step === 'confirm') {
+      tail = `<div class="taught-bulk__confirm" role="status">
+          <p>${escapeHtml(say('teacher.taught.bulkConfirm', { student: name, count: bulk.toMark.length }))}</p>
+          <button type="button" class="taught-bulk__btn" data-bulk-confirm>${escapeHtml(say('teacher.taught.confirm'))}</button>
+          <button type="button" class="taught-bulk__btn taught-bulk__btn--quiet" data-bulk-cancel>${escapeHtml(say('teacher.taught.cancel'))}</button>
+        </div>`;
+    } else if (bulk.message) {
+      const undo = bulk.lastIds && bulk.lastIds.length
+        ? ` <button type="button" class="taught-bulk__btn taught-bulk__btn--quiet" data-bulk-undo>${escapeHtml(say('teacher.taught.bulkUndo'))}</button>`
+        : '';
+      tail = `<p class="taught-bulk__status${bulk.message.error ? ' taught-bulk__status--error' : ''}" role="${bulk.message.error ? 'alert' : 'status'}">${escapeHtml(bulk.message.text)}${undo}</p>`;
+    }
+    return `<div class="taught-bulk__title">${escapeHtml(say('teacher.taught.bulkTitle'))}</div>
+      <p class="taught-bulk__hint">${escapeHtml(say('teacher.taught.bulkHint'))}</p>${row}${tail}`;
+  }
+
   async function mount(options) {
     const root = options && options.root;
     const client = options && options.client;
@@ -148,7 +204,106 @@
     };
     markers.forEach(marker => paint(marker));
 
+    // The lessons of this roadmap, in the order they appear.
+    const lessons = markers.map((marker, index) => ({
+      path: marker.getAttribute('data-lesson'),
+      label: say('teacher.taught.lessonN', { number: marker.getAttribute('data-number') || index + 1 })
+    }));
+    const bulkBox = root.querySelector('.taught-bulk');
+    const bulk = { studentId: '', upTo: -1, step: 'idle', toMark: [], message: null, lastIds: [] };
+    const paintBulk = () => {
+      if (!bulkBox) return;
+      bulkBox.innerHTML = bulkInnerHtml({ students, lessons, bulk, say });
+    };
+    const repaintAll = () => { markers.forEach(marker => paint(marker)); };
+    if (bulkBox && students.length && lessons.length > 1) paintBulk(); else if (bulkBox) bulkBox.remove();
+
     const busy = new Set();
+    const BULK = {};
+
+    if (bulkBox) {
+      bulkBox.addEventListener('change', event => {
+        if (event.target.classList.contains('taught-bulk__student')) bulk.studentId = event.target.value;
+        if (event.target.classList.contains('taught-bulk__upto')) bulk.upTo = Number(event.target.value);
+        bulk.message = null;
+      });
+
+      bulkBox.addEventListener('click', async event => {
+        if (busy.has(BULK)) return;
+        const student = students.find(item => item.id === bulk.studentId);
+        const name = student ? student.name : '';
+        if (event.target.closest('[data-bulk-preview]')) {
+          if (!student || bulk.upTo < 0) return;
+          const already = new Set((() => {
+            const set = [];
+            marks.forEach((list, lesson) => { if (list.some(mark => mark.studentId === student.id)) set.push(lesson); });
+            return set;
+          })());
+          bulk.toMark = lessons.slice(0, bulk.upTo + 1).map(lesson => lesson.path).filter(path => !already.has(path)).slice(0, MAX_BULK);
+          bulk.lastIds = [];
+          if (!bulk.toMark.length) {
+            bulk.step = 'done';
+            bulk.message = { text: say('teacher.taught.bulkNone', { student: name }) };
+          } else {
+            bulk.step = 'confirm';
+            bulk.message = null;
+          }
+          paintBulk();
+          return;
+        }
+        if (event.target.closest('[data-bulk-cancel]')) {
+          bulk.step = 'idle'; bulk.toMark = []; bulk.message = null; paintBulk();
+          return;
+        }
+        if (event.target.closest('[data-bulk-confirm]')) {
+          if (!student || !bulk.toMark.length) return;
+          busy.add(BULK);
+          try {
+            const rows = bulk.toMark.map(lesson => ({ student_id: student.id, teacher_id: profile.id, course_id: courseId, lesson_id: lesson }));
+            const { data, error } = await client.from('taught_lessons')
+              .upsert(rows, { onConflict: 'student_id,lesson_id', ignoreDuplicates: true })
+              .select('taught_lesson_id, student_id, lesson_id');
+            if (error) throw error;
+            marks = await loadMarks(client, courseId);
+            repaintAll();
+            bulk.lastIds = (data || []).map(row => row.taught_lesson_id);
+            bulk.step = 'done';
+            bulk.message = { text: say('teacher.taught.bulkDone', { student: name, count: bulk.lastIds.length }) };
+          } catch (error) {
+            console.warn('[TeacherTaughtLessons] Could not mark the lessons:', error);
+            bulk.step = 'done';
+            bulk.lastIds = [];
+            bulk.message = { error: true, text: say('teacher.taught.error') };
+          } finally {
+            busy.delete(BULK);
+          }
+          bulk.toMark = [];
+          paintBulk();
+          return;
+        }
+        if (event.target.closest('[data-bulk-undo]')) {
+          if (!bulk.lastIds.length) return;
+          busy.add(BULK);
+          try {
+            const { data, error } = await client.from('taught_lessons')
+              .delete().in('taught_lesson_id', bulk.lastIds).select('taught_lesson_id');
+            if (error) throw error;
+            if (!Array.isArray(data) || !data.length) throw new Error('Nothing was removed.');
+            marks = await loadMarks(client, courseId);
+            repaintAll();
+            bulk.lastIds = [];
+            bulk.message = { text: say('teacher.taught.bulkUndone', { student: name }) };
+          } catch (error) {
+            console.warn('[TeacherTaughtLessons] Could not undo the batch:', error);
+            bulk.message = { error: true, text: say('teacher.taught.error') };
+          } finally {
+            busy.delete(BULK);
+          }
+          paintBulk();
+        }
+      });
+    }
+
     root.addEventListener('click', async event => {
       const markButton = event.target.closest('[data-taught-mark]');
       const undoButton = event.target.closest('[data-taught-undo]');
@@ -208,8 +363,11 @@
 
   window.CosyTeacherTaughtLessons = {
     MAX_STUDENTS,
+    MAX_BULK,
     hintHtml,
     placeholderHtml,
+    bulkPlaceholderHtml,
+    bulkInnerHtml,
     loadStudents,
     loadMarks,
     markerInnerHtml,
