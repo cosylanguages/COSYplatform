@@ -116,6 +116,26 @@ test('a failed lessons read is reported, not swallowed', async () => {
   await assert.rejects(() => L.loadHistory(null, NOW, SID), /unavailable/);
 });
 
+test('a database without a lessons table shows "no lessons yet", but a real failure is still an error', async () => {
+  const missing = [
+    { code: 'PGRST205', message: "Could not find the table 'public.teaching_sessions' in the schema cache" },
+    { code: '42P01', message: 'relation "public.teaching_sessions" does not exist' },
+    { message: 'relation "teaching_sessions" does not exist' }
+  ];
+  for (const sessionsError of missing) {
+    assert.deepEqual(await L.loadHistory(fakeClient({ sessionsError, sessions: null }), NOW, SID), [], JSON.stringify(sessionsError));
+  }
+  for (const sessionsError of [new Error('boom'), { code: '42501', message: 'permission denied for table teaching_sessions' }, { code: 'PGRST301', message: 'JWT expired' }]) {
+    await assert.rejects(() => L.loadHistory(fakeClient({ sessionsError }), NOW, SID), undefined, JSON.stringify(sessionsError));
+  }
+
+  const dom = new JSDOM('<body><div id="c"></div></body>');
+  const container = dom.window.document.getElementById('c');
+  await L.mount({ container, client: fakeClient({ sessionsError: missing[0], sessions: null }), studentId: SID, now: () => NOW });
+  assert.equal(container.querySelector('[role="alert"]'), null, 'no error message for the student');
+  assert.match(container.textContent, /No lessons yet/);
+});
+
 test('rendering: kind wording, escaping, summary and the empty and error states', async () => {
   const history = await L.loadHistory(fakeClient({
     sessions: [row({ status: 'no_show' }), row({ teaching_session_id: 's2', status: 'scheduled', starts_at: iso(NOW - 5 * 60 * MIN) })],
