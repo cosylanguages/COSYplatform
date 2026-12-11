@@ -34,9 +34,23 @@
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
+  // Label lookup: the site's i18n dictionaries when loaded, otherwise the English fallback.
+  function L(key, fallback, params) {
+    try {
+      var i18n = typeof window !== 'undefined' && window.CosyI18n;
+      if (i18n && typeof i18n.t === 'function') {
+        var v = i18n.t('lesson.skin.' + key, params);
+        if (v && v !== 'lesson.skin.' + key) return v;
+      }
+    } catch (e) { /* fall through to English */ }
+    return String(fallback).replace(/\{(\w+)\}/g, function (m, k) { return params && params[k] != null ? params[k] : m; });
+  }
+
   function stageInfo(stage) {
     var key = String(stage || '').toLowerCase().trim();
-    return STAGES[key] || { label: key ? key.replace(/-/g, ' ') : DEFAULT_STAGE.label, icon: DEFAULT_STAGE.icon, tone: DEFAULT_STAGE.tone };
+    var known = STAGES[key];
+    if (known) return { label: L('stage.' + key, known.label), icon: known.icon, tone: known.tone };
+    return { label: key ? key.replace(/-/g, ' ') : DEFAULT_STAGE.label, icon: DEFAULT_STAGE.icon, tone: DEFAULT_STAGE.tone };
   }
 
   // "3. Core Chunks" -> "Core Chunks"; the number is shown separately in the banner.
@@ -55,7 +69,7 @@
       '<span class="ls-hero__num" aria-hidden="true">' + esc(index + 1) + '</span>' +
       '<div class="ls-hero__text">' +
         '<span class="ls-hero__stamp"><span aria-hidden="true">' + info.icon + '</span> ' + esc(info.label) +
-          (total ? ' <i>' + esc(index + 1) + ' of ' + esc(total) + '</i>' : '') + '</span>' +
+          (total ? ' <i>' + esc(L('of', '{n} of {total}', { n: index + 1, total: total })) + '</i>' : '') + '</span>' +
         '<h2 class="ls-hero__title">' + esc(cleanTitle(slide.title)) + '</h2>' +
         chip +
       '</div>' +
@@ -71,7 +85,7 @@
     var t = String(text || '').trim();
     if (!t) return '';
     if (opts.say) {
-      return '<aside class="ls-say"><div class="ls-say__label">Try saying</div><p>' + esc(t) + '</p></aside>';
+      return '<aside class="ls-say"><div class="ls-say__label">' + esc(L('say', 'Try saying')) + '</div><p>' + esc(t) + '</p></aside>';
     }
     return '<h3 class="ls-task">' + esc(t) + '</h3>';
   }
@@ -147,7 +161,7 @@
       case 'questions': return questions(c.lines);
       case 'overview': return overview(c.lines);
       case 'bullets': return '<ul class="ls-bullets">' + c.lines.map(function (l) { return '<li>' + esc(BULLET_LINE.exec(l)[1]) + '</li>'; }).join('') + '</ul>';
-      case 'wordlist': return wordlist(c.lines, opts.title || (c.lines.some(function (l) { return CHUNK_LINE.test(l); }) ? 'Useful chunks' : ''));
+      case 'wordlist': return wordlist(c.lines, opts.title || (c.lines.some(function (l) { return CHUNK_LINE.test(l); }) ? L('chunks', 'Useful chunks') : ''));
       default: return '<div class="ls-note">' + c.lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>';
     }
   }
@@ -156,8 +170,8 @@
   function teacherNotes(notes) {
     var items = (notes || []).filter(function (n) { return n && String(n.content || '').trim(); });
     if (!items.length) return '';
-    return '<details class="ls-notes"><summary>Teacher\'s notes</summary>' + items.map(function (n) {
-      return '<div class="ls-notes__item"><strong>' + esc(n.title || 'Guidance') + '</strong><p>' + esc(n.content) + '</p></div>';
+    return '<details class="ls-notes"><summary>' + esc(L('notes', "Teacher's notes")) + '</summary>' + items.map(function (n) {
+      return '<div class="ls-notes__item"><strong>' + esc(n.title || L('guidance', 'Guidance')) + '</strong><p>' + esc(n.content) + '</p></div>';
     }).join('') + '</details>';
   }
 
@@ -198,7 +212,7 @@
       '<div class="ls-wheel__stage"><span class="ls-wheel__pin" aria-hidden="true"></span>' +
       '<svg class="ls-wheel__disc" viewBox="-104 -104 208 208" role="img" aria-label="Prompt wheel">' + slices +
       '<circle r="9" fill="#375742"/></svg></div>' +
-      '<button type="button" class="ls-btn" data-ls-spin>Spin</button>' +
+      '<button type="button" class="ls-btn" data-ls-spin>' + esc(L('spin', 'Spin')) + '</button>' +
       '<p class="ls-wheel__result" data-ls-result aria-live="polite"></p>' +
       '<script type="application/json" data-ls-items>' + JSON.stringify(items).replace(/</g, '\\u003c') + '</script>' +
     '</section>';
@@ -260,6 +274,6 @@
   return {
     stageInfo: stageInfo, cleanTitle: cleanTitle, classify: classify,
     slideHeader: slideHeader, instruction: instruction, blockquote: blockquote,
-    slideShell: slideShell, cardList: cardList, teacherNotes: teacherNotes, choiceCards: choiceCards, wheel: wheel, hydrate: hydrate, escapeHtml: esc
+    slideShell: slideShell, label: L, cardList: cardList, teacherNotes: teacherNotes, choiceCards: choiceCards, wheel: wheel, hydrate: hydrate, escapeHtml: esc
   };
 }));

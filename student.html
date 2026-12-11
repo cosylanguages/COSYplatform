@@ -2345,13 +2345,18 @@
     function renderStudentSlideCard(slide, idx) {
       return `
         <div class="slide-card" data-slide-idx="${idx}">
+          ${window.CosyLessonSkin ? `
+          <div class="ls-slide">
+            ${window.CosyLessonSkin.slideHeader(slide, idx, (window.currentStudentSlides || []).length)}
+            <div class="slide-body ls-body">${slide.htmlContent}</div>
+          </div>` : `
           <div class="slide-title">
             <span>Slide ${idx + 1}: ${slide.title}</span>
             ${slide.stage ? `<span class="slide-stage-tag">${slide.stage}</span>` : ''}
           </div>
           <div class="slide-body">
             ${slide.htmlContent}
-          </div>
+          </div>`}
           ${checkAnswersControl(slide)}
         </div>
       `;

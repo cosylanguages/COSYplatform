@@ -622,7 +622,7 @@
 
       <!-- Stage Navigation Bar (Bottom Right & Mobile Pill) -->
       <div class="p-2 px-3 bg-gray-50 border-t border-gray-200 flex items-center justify-between text-xs flex-none">
-        <button id="ls-rail-btn" type="button" aria-expanded="false" aria-controls="ls-rail-pop" onclick="toggleCardRail()" class="px-3 py-1 rounded-full border border-gray-300 bg-white text-gray-700 font-semibold text-[11px] hover:bg-gray-100 touch-target">☰ Cards</button>
+        <button id="ls-rail-btn" type="button" aria-expanded="false" aria-controls="ls-rail-pop" onclick="toggleCardRail()" class="px-3 py-1 rounded-full border border-gray-300 bg-white text-gray-700 font-semibold text-[11px] hover:bg-gray-100 touch-target">☰ <span data-i18n="lesson.skin.cards">Cards</span></button>
         <div id="ls-rail-pop" class="ls-rail-pop" hidden></div>
         <span class="text-gray-500 font-medium text-[11px] hidden sm:inline ml-2" data-i18n="classroom.swipeHint">Swipe or click to change page</span>
         <div id="stage-nav-pill" class="flex items-center space-x-2 bg-white px-2.5 py-1 rounded-full border border-gray-200 shadow-sm ml-auto">
@@ -2111,7 +2111,7 @@
         const safeTitle = escapeHtml(slide.title);
         const safeStage = escapeHtml(slide.stage);
 
-        if (window.CosyLessonSkin && slide.jsonData) {
+        if (window.CosyLessonSkin) {
           slideDiv.innerHTML = `<div class="bg-white rounded-3xl p-4 md:p-6 shadow-sm border border-cosy-200">${window.CosyLessonSkin.slideShell(
             { title: slide.title, stage: slide.stage }, idx, dynamicSlides.length, innerContent)}</div>`;
         } else {
@@ -2210,9 +2210,13 @@
         } else if (["p", "ul", "ol", "li", "h1", "h2", "h3"].includes(tag)) {
           output += `<${tag}>${renderXmlNodeToClassroomHtml(child, fKey)}</${tag}>`;
         } else if (tag === "cosy-instruction") {
-          output += `<div class="font-semibold text-cosy-600 my-2">${renderXmlNodeToClassroomHtml(child, fKey)}</div>`;
+          output += window.CosyLessonSkin
+            ? `<h3 class="ls-task">${renderXmlNodeToClassroomHtml(child, fKey)}</h3>`
+            : `<div class="font-semibold text-cosy-600 my-2">${renderXmlNodeToClassroomHtml(child, fKey)}</div>`;
         } else if (tag === "cosy-blockquote") {
-          output += `<blockquote class="bg-gray-50 border-l-4 border-cosy-500 p-3 my-2 rounded-r-lg text-sm">${renderXmlNodeToClassroomHtml(child, fKey)}</blockquote>`;
+          output += window.CosyLessonSkin
+            ? `<div class="ls-note ls-note--rich">${renderXmlNodeToClassroomHtml(child, fKey)}</div>`
+            : `<blockquote class="bg-gray-50 border-l-4 border-cosy-500 p-3 my-2 rounded-r-lg text-sm">${renderXmlNodeToClassroomHtml(child, fKey)}</blockquote>`;
         } else if (tag === "cosy-vocabulary") {
           const items = child.querySelectorAll("cosy-vocabulary-item");
           output += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-4">`;
@@ -2318,7 +2322,7 @@
             return;
           }
           if (window.CosyLessonSkin && tn.type === "speech") {
-            output += `<aside class="ls-say"><div class="ls-say__label">Try saying</div><p>${escapeHtml(tn.content || '')}</p></aside>`;
+            output += window.CosyLessonSkin.instruction(tn.content || '', { say: true });
             return;
           }
           output += `

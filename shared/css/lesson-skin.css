@@ -95,6 +95,14 @@
 .ls-bullets { margin: 0; padding: 12px 18px 12px 36px; background: var(--ls-cream); border-radius: var(--ls-radius); display: grid; gap: 6px; line-height: 1.5; }
 .ls-bullets li::marker { color: var(--ls-sage); }
 
+/* Rich notes and XML lessons (custom <cosy-*> elements on student/teacher pages) */
+.ls-note--rich { font-size: .98rem; }
+.ls-note--rich p, .ls-slide cosy-blockquote p { margin: 0 0 6px; line-height: 1.55; }
+.ls-note--rich em, .ls-slide cosy-blockquote em { color: var(--ls-soft); }
+.ls-slide cosy-instruction { display: block; margin: 12px 0 0; font-size: 1.05rem; font-weight: 700; color: var(--ls-sage-dark);
+  line-height: 1.35; padding-bottom: 4px; border-bottom: 2px solid var(--ls-sage-pale); }
+.ls-slide cosy-blockquote { display: block; margin: 0; padding: 14px 18px; background: var(--ls-cream); border: 0; border-radius: var(--ls-radius); }
+
 /* ── Teacher notes (folded) ───────────────────────────── */
 .ls-notes { border: 1px solid var(--ls-accent); border-radius: var(--ls-radius); padding: 0 16px; background: var(--ls-paper); }
 .ls-notes summary { cursor: pointer; padding: 11px 0; font-weight: 700; color: var(--ls-accent); list-style: none; }
