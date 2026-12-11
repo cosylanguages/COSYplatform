@@ -2968,6 +2968,11 @@
           } else if ((el.type === "choose-card" || el.type === "wheel") && window.CosyLessonSkin) {
             flushVocabBatch();
             output += el.type === "wheel" ? window.CosyLessonSkin.wheel(el) : window.CosyLessonSkin.choiceCards(el);
+          } else if (el.type === "record") {
+            flushVocabBatch();
+            // Same widget id the XML page used, so recordings submitted before the switch stay attached.
+            const recKey = String(el.fieldKey || `${elKey}_record`).replace(/[^a-zA-Z0-9_-]/g, '_');
+            output += getCosyRecordWidgetHtml(`rec_${recKey}`, String(el.time || 120));
           } else if (el.type === "instruction") {
             flushVocabBatch();
             output += window.CosyLessonSkin ? window.CosyLessonSkin.instruction(el.content) : `<cosy-instruction>${escapeHtml(el.content)}</cosy-instruction>`;

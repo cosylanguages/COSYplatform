@@ -310,7 +310,14 @@
       tasks.map(function (l) { return '<p class="ls-spot__task">' + esc(l) + '</p>'; }).join('') + '</section>';
   }
 
+  /** Display-only: recordings are made and submitted on the learner's own screen. */
+  function recordTask(el) {
+    var secs = Number(el && el.time) || 120;
+    return '<aside class="ls-say"><div class="ls-say__label">\uD83C\uDF99 ' + esc(L('voiceTask', 'Voice task \u00b7 {seconds} s', { seconds: secs })) + '</div></aside>';
+  }
+
   var BLOCKS = {
+    'record': recordTask,
     'lead-in': leadIn, 'reading-insight': readingInsight, 'vocab-cards': vocabCards, 'discussion-prompts': discussionPrompts,
     'error-correction': errorCorrection, 'headline-builder': headlineBuilder, 'grammar-spotlight': grammarSpotlight,
     'choose-card': choiceCards, 'wheel': wheel

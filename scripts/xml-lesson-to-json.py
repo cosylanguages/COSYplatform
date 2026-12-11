@@ -124,14 +124,45 @@ def strip_markup(text: str) -> str:
     return re.sub(r"\s+", " ", text.replace("**", "").replace("*", "")).strip()
 
 
+def legacy_record_keys(path: str) -> list[list[str]]:
+    """Per slide, the saved-field key the XML pages gave each `cosy-record`, in document order.
+
+    Voice submissions are keyed `slide_<n>_<tag>_<k>`, where k counts every non-text child of the slide
+    (comments included). Carrying that key over keeps already-submitted recordings attached.
+    """
+    parser = ET.XMLParser(target=ET.TreeBuilder(insert_comments=True))
+    root = ET.parse(path, parser=parser).getroot()
+    return [
+        [f"slide_{n}_cosy-record_{k}" for k, child in enumerate(slide) if child.tag == "cosy-record"]
+        for n, slide in enumerate(root.findall("cosy-slide"))
+    ]
+
+
 def convert(path: str, unit: str | None = None) -> dict:
     tree = ET.parse(path)
     root = tree.getroot()
+    record_keys = legacy_record_keys(path)
     slides = []
     for index, slide in enumerate(root.findall("cosy-slide"), start=1):
         elements = []
+        records_seen = 0
         for child in slide:
             tag = child.tag if isinstance(child.tag, str) else ""
+            if tag == "cosy-vocabulary":
+                items = [{"word": i.get("word", ""), "definition": i.get("definition", "")}
+                         for i in child.findall("cosy-vocabulary-item") if i.get("word")]
+                if items:
+                    elements.append({"type": "vocab-cards", "items": items})
+                continue
+            if tag == "cosy-record":
+                elements.append({
+                    "type": "record",
+                    "time": int(child.get("time") or 120),
+                    "counts": int(child.get("counts") or 0) or None,
+                    "fieldKey": record_keys[index - 1][records_seen],
+                })
+                records_seen += 1
+                continue
             content = render(child)
             if not content:
                 continue

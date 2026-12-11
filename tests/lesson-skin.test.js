@@ -131,3 +131,18 @@ test('classroom page draws every skin block type', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'classroom.html'), 'utf8');
   assert.match(html, /CosyLessonSkin\.hasBlock\(el\.type\)/);
 });
+
+test('record is a display-only voice task block', () => {
+  assert.ok(Skin.hasBlock('record'));
+  const html = Skin.block({ type: 'record', time: 90 });
+  assert.match(html, /Voice task/);
+  assert.match(html, /90/);
+  assert.match(Skin.block({ type: 'record' }), /120/);
+  assert.ok(!Skin.block({ type: 'record', time: '<img src=x>' }).includes('<img'));
+});
+
+test('student page draws JSON record blocks with the legacy widget id', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'student.html'), 'utf8');
+  assert.match(html, /el\.type === "record"[\s\S]{0,400}getCosyRecordWidgetHtml\(`rec_\$\{recKey\}`/);
+  assert.match(fs.readFileSync(path.join(__dirname, '..', 'teacher.html'), 'utf8'), /el\.type === "record"/);
+});

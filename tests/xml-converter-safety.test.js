@@ -51,3 +51,39 @@ test('--force replaces an existing file only when asked', () => {
     assert.equal(JSON.parse(fs.readFileSync(path.join(dir, 'x.json'), 'utf8')).id, 'x');
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
+
+test('cosy-vocabulary and cosy-record become blocks; the record keeps its legacy field key', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'xmlconv-'));
+  try {
+    // A comment inside the slide shifts the XML page's position counter: instruction 0, comment 1, vocabulary 2, record 3.
+    fs.writeFileSync(path.join(dir, 'w.xml'), `<cosy-lesson id="w" level="B1" language="en" title="W">
+  <cosy-slide id="a" stage="warm-up"><cosy-instruction>One.</cosy-instruction></cosy-slide>
+  <cosy-slide id="b" stage="warm-up">
+    <cosy-instruction>Say it.</cosy-instruction>
+    <!-- a comment -->
+    <cosy-vocabulary><cosy-vocabulary-item word="burnout" definition="exhaustion"/></cosy-vocabulary>
+    <cosy-record time="90" counts="3"/>
+  </cosy-slide></cosy-lesson>`);
+    const r = run(['--convert', path.join(dir, 'w.xml'), '--beside']);
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    const deck = JSON.parse(fs.readFileSync(path.join(dir, 'w.json'), 'utf8'));
+    const els = deck.slides[1].elements;
+    assert.deepEqual(els.find((e) => e.type === 'vocab-cards').items, [{ word: 'burnout', definition: 'exhaustion' }]);
+    const rec = els.find((e) => e.type === 'record');
+    assert.equal(rec.time, 90);
+    assert.equal(rec.fieldKey, 'slide_1_cosy-record_3');
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('the real discussion-en/4-day-work-week lesson converts with its widgets intact', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'xmlconv-'));
+  try {
+    const src = path.join(__dirname, '..', 'lessons', 'discussion-en', '4-day-work-week.xml');
+    const r = run(['--convert', src, '--out', dir]);
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    const els = JSON.parse(fs.readFileSync(path.join(dir, '4-day-work-week.json'), 'utf8')).slides.flatMap((s) => s.elements);
+    assert.equal(els.filter((e) => e.type === 'record').length, 1);
+    assert.equal(els.find((e) => e.type === 'record').fieldKey, 'slide_1_cosy-record_1');
+    assert.equal(els.find((e) => e.type === 'vocab-cards').items[0].word, 'Burnout');
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});

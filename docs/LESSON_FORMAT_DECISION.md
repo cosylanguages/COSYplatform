@@ -38,10 +38,12 @@ Placing the converted copies beside the XML:
 - 3 of the 456 target names already exist as hand-built JSON: `english-b2/relaxation-and-hygge`,
   `english-c1/opposites-attract`, `introductory/introductory-b1`. The converter used to overwrite
   them silently. It now skips and reports (exit code 2); `--force` is explicit.
-- Those same three, plus `discussion-en/4-day-work-week`, are the only XML files with quiz widgets
-  (`cosy-select`, `cosy-choice`, `cosy-test`, `cosy-dnd-text`, `cosy-vocabulary`). The first three
-  already have the interactive JSON version; `discussion-en/4-day-work-week` is the one lesson that
-  needs its widgets mapped by hand.
+- Those same three, plus `discussion-en/4-day-work-week`, are the only XML files with widgets
+  (`cosy-vocabulary`, `cosy-record`, quiz tags). The first three already have a hand-built interactive
+  JSON version. `4-day-work-week` had a vocabulary list and a voice-recording task; the converter now
+  maps them to `vocab-cards` and `record` blocks. The `record` block keeps the XML page's saved-field key
+  (`slide_1_cosy-record_1`), so a recording a student already submitted stays attached. Student pages draw
+  the real recorder; classroom and teacher pages show a display-only "Voice task" note.
 
 ## Why the cutover is not a rename
 
@@ -58,7 +60,7 @@ a JSON deck.
    extension. Today `classroom.html`, `student.html` and `teacher.html` each test
    `lessonPath.endsWith('.xml')`. This is backward compatible and has to ship first.
 2. Convert with `python3 scripts/xml-lesson-to-json.py --beside` (never overwrites; skips the 3 clashes).
-3. Map the widgets of `discussion-en/4-day-work-week` by hand.
+3. (done in the converter) widgets of `discussion-en/4-day-work-week` map to `vocab-cards` and `record`.
 4. Publish the JSON bodies under the existing `.xml` ids (a database step for an owner with Supabase
    access; see `scripts/publish_to_supabase.js`). Verify one course end to end before the rest.
 5. Regenerate platform stats; author can-do / unit / theme / grammar ids per course (conversion is the
