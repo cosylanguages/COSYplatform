@@ -25,7 +25,7 @@ test('slide header drops the numeric prefix and maps stages to banners', () => {
   const h = Skin.slideHeader({ title: '3. Core Chunks', stage: 'input' }, 2, 10);
   assert.match(h, /Core Chunks/);
   assert.ok(!/3\. Core/.test(h));
-  assert.match(h, /3\/10/);
+  assert.match(h, /3 of 10/);
   assert.match(h, /ls-tone-sky/);
   assert.match(Skin.slideHeader({ title: 'x', stage: 'unknown-stage' }, 0, 1), /unknown stage/);
 });
@@ -49,4 +49,19 @@ test('card list marks the current card', () => {
   const html = Skin.cardList([{ title: '1. A', stage: 'warm-up' }, { title: '2. B', stage: 'input' }], 1);
   assert.match(html, /is-current[^>]*data-slide-index="1"/);
   assert.match(html, /2 cards/);
+});
+
+test('choice cards and wheel render, escape, and degrade to empty', () => {
+  const cards = Skin.choiceCards({ content: 'Pick', options: ['<b>x</b>', { label: 'y', prompt: 'say <i>it</i>' }] });
+  assert.ok(!cards.includes('<b>x') && !cards.includes('<i>it'));
+  assert.match(cards, /data-ls-prompt="1"[^>]*hidden/);
+  assert.equal(Skin.choiceCards({ options: [] }), '');
+  const w = Skin.wheel({ items: ['a', 'b', '</script><script>alert(1)</script>'] });
+  assert.ok(!w.includes('</script><script>'));
+  assert.equal(Skin.wheel({ items: ['only one'] }), '');
+});
+
+test('teacher notes fold into details and skip empty notes', () => {
+  assert.equal(Skin.teacherNotes([{ content: '  ' }]), '');
+  assert.match(Skin.teacherNotes([{ title: 'Aim', content: 'Short' }]), /<details class="ls-notes">/);
 });

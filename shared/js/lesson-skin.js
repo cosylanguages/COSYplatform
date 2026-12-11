@@ -52,13 +52,13 @@
     // Decks store `duration` inconsistently, so a time chip is shown only when the caller passes minutes.
     var chip = opts.minutes ? '<span class="ls-chip">' + esc(opts.minutes) + ' min</span>' : '';
     return '<header class="ls-hero ls-tone-' + info.tone + '">' +
+      '<span class="ls-hero__num" aria-hidden="true">' + esc(index + 1) + '</span>' +
       '<div class="ls-hero__text">' +
-        '<span class="ls-hero__eyebrow">' + esc(info.label) +
-          (total ? ' · ' + esc(index + 1) + '/' + esc(total) : '') + '</span>' +
+        '<span class="ls-hero__stamp"><span aria-hidden="true">' + info.icon + '</span> ' + esc(info.label) +
+          (total ? ' <i>' + esc(index + 1) + ' of ' + esc(total) + '</i>' : '') + '</span>' +
         '<h2 class="ls-hero__title">' + esc(cleanTitle(slide.title)) + '</h2>' +
         chip +
       '</div>' +
-      '<span class="ls-hero__art" aria-hidden="true">' + info.icon + '</span>' +
     '</header>';
   }
 
@@ -71,7 +71,7 @@
     var t = String(text || '').trim();
     if (!t) return '';
     if (opts.say) {
-      return '<aside class="ls-say"><div class="ls-say__label">You can say</div><p>' + esc(t) + '</p></aside>';
+      return '<aside class="ls-say"><div class="ls-say__label">Try saying</div><p>' + esc(t) + '</p></aside>';
     }
     return '<h3 class="ls-task">' + esc(t) + '</h3>';
   }
@@ -143,10 +143,97 @@
       case 'dialogue': return dialogue(c.lines);
       case 'questions': return questions(c.lines);
       case 'overview': return overview(c.lines);
-      case 'wordlist': return wordlist(c.lines, opts.title || 'Wordlist');
+      case 'wordlist': return wordlist(c.lines, opts.title || (c.lines.some(function (l) { return CHUNK_LINE.test(l); }) ? 'Useful chunks' : ''));
       default: return '<div class="ls-note">' + c.lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>';
     }
   }
+
+  /** Teacher notes, folded by default so the learner-facing card stays clean. */
+  function teacherNotes(notes) {
+    var items = (notes || []).filter(function (n) { return n && String(n.content || '').trim(); });
+    if (!items.length) return '';
+    return '<details class="ls-notes"><summary>Teacher\'s notes</summary>' + items.map(function (n) {
+      return '<div class="ls-notes__item"><strong>' + esc(n.title || 'Guidance') + '</strong><p>' + esc(n.content) + '</p></div>';
+    }).join('') + '</details>';
+  }
+
+  /** "Choose a card": tap one to reveal its prompt. el = { content, options: [string | {label, prompt}] }. */
+  function choiceCards(el) {
+    el = el || {};
+    var opts = (el.options || []).map(function (o) { return typeof o === 'string' ? { label: o } : o; })
+      .filter(function (o) { return o && o.label; });
+    if (!opts.length) return '';
+    return '<section class="ls-choose" data-ls="choose">' +
+      (el.content ? '<h3 class="ls-task">' + esc(el.content) + '</h3>' : '') +
+      '<div class="ls-choose__cards">' + opts.map(function (o, i) {
+        return '<button type="button" class="ls-card" data-ls-card="' + i + '" aria-pressed="false">' + esc(o.label) + '</button>';
+      }).join('') + '</div>' +
+      opts.map(function (o, i) {
+        return o.prompt ? '<p class="ls-choose__prompt" data-ls-prompt="' + i + '" hidden>' + esc(o.prompt) + '</p>' : '';
+      }).join('') + '</section>';
+  }
+
+  /** Spin-the-wheel of prompts. el = { content, items: [string] }. Needs hydrate() once in the DOM. */
+  function wheel(el) {
+    el = el || {};
+    var items = (el.items || []).map(String).filter(Boolean).slice(0, 12);
+    if (items.length < 2) return '';
+    var n = items.length, r = 100, tones = ['#e8f0e9', '#fdf0d5', '#d9f0f2', '#f6dfd6'];
+    var slices = items.map(function (t, i) {
+      var a0 = (i / n) * 2 * Math.PI - Math.PI / 2, a1 = ((i + 1) / n) * 2 * Math.PI - Math.PI / 2, am = (a0 + a1) / 2;
+      var large = (a1 - a0) > Math.PI ? 1 : 0;
+      var d = 'M0 0 L' + (r * Math.cos(a0)).toFixed(2) + ' ' + (r * Math.sin(a0)).toFixed(2) +
+        ' A' + r + ' ' + r + ' 0 ' + large + ' 1 ' + (r * Math.cos(a1)).toFixed(2) + ' ' + (r * Math.sin(a1)).toFixed(2) + ' Z';
+      var deg = (am * 180 / Math.PI);
+      var label = t.length > 22 ? t.slice(0, 21) + '…' : t;
+      return '<path d="' + d + '" fill="' + tones[i % tones.length] + '" stroke="#fff" stroke-width="1"/>' +
+        '<text transform="rotate(' + deg.toFixed(1) + ') translate(' + (r * 0.34) + ' 0)" font-size="6.5" dominant-baseline="middle">' + esc(label) + '</text>';
+    }).join('');
+    return '<section class="ls-wheel" data-ls="wheel" data-ls-count="' + n + '">' +
+      (el.content ? '<h3 class="ls-task">' + esc(el.content) + '</h3>' : '') +
+      '<div class="ls-wheel__stage"><span class="ls-wheel__pin" aria-hidden="true"></span>' +
+      '<svg class="ls-wheel__disc" viewBox="-104 -104 208 208" role="img" aria-label="Prompt wheel">' + slices +
+      '<circle r="9" fill="#375742"/></svg></div>' +
+      '<button type="button" class="ls-btn" data-ls-spin>Spin</button>' +
+      '<p class="ls-wheel__result" data-ls-result aria-live="polite"></p>' +
+      '<script type="application/json" data-ls-items>' + JSON.stringify(items).replace(/</g, '\\u003c') + '</script>' +
+    '</section>';
+  }
+
+  var wheelState = typeof WeakMap === 'function' ? new WeakMap() : null;
+
+  function onClick(e) {
+    var t = e.target; if (!t || !t.closest) return;
+    var card = t.closest('[data-ls-card]');
+    if (card) {
+      var sec = card.closest('[data-ls="choose"]');
+      sec.querySelectorAll('[data-ls-card]').forEach(function (b) {
+        var on = b === card; b.classList.toggle('is-picked', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      sec.querySelectorAll('[data-ls-prompt]').forEach(function (p) { p.hidden = p.getAttribute('data-ls-prompt') !== card.getAttribute('data-ls-card'); });
+      return;
+    }
+    var spin = t.closest('[data-ls-spin]');
+    if (spin) {
+      var w = spin.closest('[data-ls="wheel"]'), st = wheelState.get(w) || { rot: 0, busy: false };
+      var items = []; try { items = JSON.parse(w.querySelector('[data-ls-items]').textContent); } catch (err) { items = []; }
+      if (st.busy || !items.length) return;
+      st.busy = true; wheelState.set(w, st);
+      var pick = Math.floor(Math.random() * items.length), seg = 360 / items.length;
+      st.rot += 360 * 4 + (360 - (pick * seg + seg / 2)) - (st.rot % 360);
+      w.querySelector('.ls-wheel__disc').style.transform = 'rotate(' + st.rot + 'deg)';
+      var out = w.querySelector('[data-ls-result]'); out.textContent = '';
+      setTimeout(function () { out.textContent = items[pick]; st.busy = false; }, 2300);
+    }
+  }
+
+  /** One document-level listener drives every choice card and wheel, so pages that re-render slides need no re-binding. */
+  function hydrate() {
+    if (typeof document === 'undefined' || hydrate.done) return;
+    hydrate.done = true;
+    document.addEventListener('click', onClick);
+  }
+  if (typeof document !== 'undefined') hydrate();
 
   /** Wrap a card's body so the stylesheet can scope itself. */
   function slideShell(slide, index, total, bodyHtml, opts) {
@@ -169,6 +256,6 @@
   return {
     stageInfo: stageInfo, cleanTitle: cleanTitle, classify: classify,
     slideHeader: slideHeader, instruction: instruction, blockquote: blockquote,
-    slideShell: slideShell, cardList: cardList, escapeHtml: esc
+    slideShell: slideShell, cardList: cardList, teacherNotes: teacherNotes, choiceCards: choiceCards, wheel: wheel, hydrate: hydrate, escapeHtml: esc
   };
 }));

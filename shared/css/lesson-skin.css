@@ -1,91 +1,148 @@
-/* Lesson skin — shared slide look for classroom, student and teacher pages.
-   Rendered by shared/js/lesson-skin.js. Every selector is prefixed `ls-`. */
+/* Lesson skin — COSY editorial look for lesson slides (classroom, student, teacher).
+   Rendered by shared/js/lesson-skin.js. Every selector is prefixed `ls-`.
+   Palette comes from tokens.css (cream paper, sage, teal accent); only fallbacks are hard-coded. */
 
 .ls-slide {
-  --ls-blue: #2f8fe6;
-  --ls-blue-ink: #1a6fc2;
-  --ls-green: #1fa64a;
-  --ls-radius: 18px;
-  --ls-tint: #e4f9ff;
-  font-family: var(--cosy-font-body, system-ui, -apple-system, "Segoe UI", sans-serif);
-  color: var(--cosy-color-ink, #1c1917);
+  --ls-ink: var(--cosy-color-ink, #1c1917);
+  --ls-soft: var(--cosy-color-ink-soft, #4a4a4a);
+  --ls-paper: var(--cosy-paper-card, #fffdf8);
+  --ls-cream: var(--cosy-color-cream, #faf7f2);
+  --ls-sage: var(--cosy-color-sage, #416b49);
+  --ls-sage-dark: var(--cosy-color-sage-dark, #375742);
+  --ls-sage-pale: var(--cosy-color-sage-pale, #e8f0e9);
+  --ls-accent: var(--cosy-color-accent, #0ca2b0);
+  --ls-rule: var(--cosy-paper-rule, rgba(65, 107, 73, .14));
+  --ls-radius: 14px;
+  font-family: var(--cosy-font-sans, system-ui, sans-serif);
+  color: var(--ls-ink);
 }
 
-/* ── Hero banner ───────────────────────────────────────── */
+/* ── Hero: paper card with a tinted edge, oversized serif numeral ─────── */
 .ls-hero {
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  min-height: 150px; padding: 24px 32px; border-radius: var(--ls-radius);
-  background: var(--ls-hero-bg, #c9f3fb);
+  position: relative; overflow: hidden; display: flex; align-items: flex-end;
+  min-height: 120px; padding: 22px 28px 20px 32px; border-radius: var(--ls-radius);
+  background: var(--ls-hero-bg, var(--ls-sage-pale));
+  border: 1px solid var(--ls-rule); border-left: 8px solid var(--ls-hero-edge, var(--ls-sage));
 }
-.ls-hero__text { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
-.ls-hero__eyebrow { font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
-.ls-hero__title { margin: 0; font-size: clamp(1.75rem, 4vw, 2.75rem); line-height: 1.05; font-weight: 800; letter-spacing: -.02em; overflow-wrap: anywhere; }
-.ls-hero__art { font-size: clamp(3rem, 8vw, 5rem); line-height: 1; flex: none; filter: drop-shadow(0 8px 10px rgba(0,0,0,.14)); }
-.ls-chip { font-size: .75rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.7); }
+.ls-hero__num {
+  position: absolute; right: 18px; top: -18px; font-family: var(--cosy-font-serif, Georgia, serif);
+  font-size: clamp(6rem, 16vw, 9rem); line-height: 1; font-weight: 700; color: var(--ls-hero-edge, var(--ls-sage)); opacity: .14;
+  pointer-events: none; user-select: none;
+}
+.ls-hero__text { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
+.ls-hero__stamp {
+  font-size: .72rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 999px; background: var(--ls-paper); border: 1px solid var(--ls-rule); color: var(--ls-sage-dark);
+}
+.ls-hero__stamp i { font-style: normal; opacity: .55; margin-left: 4px; }
+.ls-hero__title {
+  margin: 0; font-family: var(--cosy-font-serif, Georgia, serif); font-size: clamp(1.6rem, 3.6vw, 2.4rem);
+  line-height: 1.1; font-weight: 600; letter-spacing: -.01em; overflow-wrap: anywhere;
+}
+.ls-chip { font-size: .72rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--ls-paper); }
 
-.ls-tone-sky    { --ls-hero-bg: #c9f3fb; --ls-rail-bg: #d8f6fc; }
-.ls-tone-sun    { --ls-hero-bg: #ffeaa8; --ls-rail-bg: #fff1c2; }
-.ls-tone-mint   { --ls-hero-bg: #cdf5dd; --ls-rail-bg: #dcf8e7; }
-.ls-tone-violet { --ls-hero-bg: #eadbff; --ls-rail-bg: #f0e6ff; }
-.ls-tone-rose   { --ls-hero-bg: #ffd9e2; --ls-rail-bg: #ffe5eb; }
+.ls-tone-sky    { --ls-hero-bg: #e4f3f4; --ls-hero-edge: var(--ls-accent); --ls-rail-bg: #d9f0f2; }
+.ls-tone-sun    { --ls-hero-bg: #fdf3dc; --ls-hero-edge: #d79b1d;           --ls-rail-bg: #fdf0d5; }
+.ls-tone-mint   { --ls-hero-bg: var(--ls-sage-pale); --ls-hero-edge: var(--ls-sage); --ls-rail-bg: var(--ls-sage-pale); }
+.ls-tone-violet { --ls-hero-bg: #efe8f6; --ls-hero-edge: #7b5ea7;           --ls-rail-bg: #efe8f6; }
+.ls-tone-rose   { --ls-hero-bg: #f9e6df; --ls-hero-edge: #c4623f;           --ls-rail-bg: #f6dfd6; }
 
-.ls-body { padding-top: 20px; display: flex; flex-direction: column; gap: 14px; }
+.ls-body { padding-top: 18px; display: flex; flex-direction: column; gap: 14px; }
 
-/* ── Task heading (blue instruction) ───────────────────── */
-.ls-task { margin: 14px 0 0; font-size: 1.1rem; font-weight: 800; color: #5b9cf0; line-height: 1.3; }
+/* ── Task heading ─────────────────────────────────────── */
+.ls-task { margin: 12px 0 0; font-size: 1.05rem; font-weight: 700; color: var(--ls-sage-dark); line-height: 1.35;
+  padding-bottom: 4px; border-bottom: 2px solid var(--ls-sage-pale); }
 
-/* ── "You can say" teacher prompt ──────────────────────── */
-.ls-say { border: 2px solid var(--ls-green); border-radius: 14px; padding: 14px 18px; background: #fff; }
-.ls-say__label { color: var(--ls-green); font-weight: 800; font-size: 1.05rem; margin-bottom: 6px; }
-.ls-say p { margin: 0; font-size: 1rem; line-height: 1.5; }
+/* ── "Try saying" prompt: handwritten label, dashed edge ── */
+.ls-say { border: 2px dashed var(--ls-sage-soft, #6b9474); border-radius: var(--ls-radius); padding: 12px 18px 14px; background: var(--ls-paper); }
+.ls-say__label { font-family: var(--cosy-font-hand, cursive); color: var(--ls-sage); font-size: 1.35rem; line-height: 1; margin-bottom: 4px; }
+.ls-say p { margin: 0; font-size: 1rem; line-height: 1.55; }
 
-/* ── Wordlist box ──────────────────────────────────────── */
-.ls-wordlist { background: #f5f5f7; border-radius: 14px; padding: 14px 18px 18px; }
-.ls-wordlist__title { font-size: .95rem; font-weight: 600; margin-bottom: 10px; }
-.ls-wordlist ol { list-style: none; margin: 0; padding: 0 0 0 4px; display: grid; gap: 6px 24px;
-  grid-template-columns: repeat(var(--ls-cols, 1), minmax(0, 1fr)); counter-reset: ls-w; grid-auto-flow: row; }
-.ls-wordlist li { counter-increment: ls-w; display: flex; gap: 8px; font-size: 1rem; line-height: 1.4; }
-.ls-wordlist li::before { content: counter(ls-w); font-size: .65rem; color: #9a9aa5; padding-top: .45em; min-width: 1ch; }
+/* ── Wordlist: ruled notebook ─────────────────────────── */
+.ls-wordlist { background: var(--ls-paper); border: 1px solid var(--ls-rule); border-radius: var(--ls-radius); padding: 14px 18px 12px; }
+.ls-wordlist__title { font-family: var(--cosy-font-serif, Georgia, serif); font-size: .95rem; font-weight: 600; margin-bottom: 6px; color: var(--ls-sage-dark); }
+.ls-wordlist ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 28px;
+  grid-template-columns: repeat(var(--ls-cols, 1), minmax(0, 1fr)); counter-reset: ls-w; }
+.ls-wordlist li { counter-increment: ls-w; display: flex; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--ls-rule); font-size: 1rem; line-height: 1.4; }
+.ls-wordlist li::before { content: counter(ls-w, decimal-leading-zero); font-size: .65rem; color: var(--ls-sage); font-weight: 700; padding-top: .5em; }
 
-/* ── Numbered questions on a tinted card ───────────────── */
-.ls-questions { list-style: none; margin: 0; padding: 18px 22px; background: var(--ls-tint); border-radius: 14px;
-  display: flex; flex-direction: column; gap: 14px; counter-reset: ls-q; }
-.ls-questions li { counter-increment: ls-q; display: flex; gap: 12px; font-size: 1.05rem; line-height: 1.4; }
-.ls-questions li::before { content: counter(ls-q); flex: none; width: 1.6em; height: 1.6em; border-radius: 50%;
-  background: #fff; color: var(--ls-blue-ink); font-weight: 800; font-size: .85rem; display: grid; place-items: center; }
+/* ── Questions: stacked numbered tiles ────────────────── */
+.ls-questions { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; counter-reset: ls-q; }
+.ls-questions li { counter-increment: ls-q; display: flex; gap: 14px; align-items: center; padding: 11px 16px;
+  background: var(--ls-paper); border: 1px solid var(--ls-rule); border-radius: 12px; font-size: 1.02rem; line-height: 1.4; }
+.ls-questions li::before { content: counter(ls-q); flex: none; width: 1.9em; height: 1.9em; border-radius: 8px 8px 8px 2px;
+  background: var(--ls-sage); color: #fff; font-weight: 700; font-size: .85rem; display: grid; place-items: center; }
 
-/* ── Dialogue bubbles ──────────────────────────────────── */
+/* ── Dialogue ─────────────────────────────────────────── */
 .ls-dialogue { display: flex; flex-direction: column; gap: 10px; }
 .ls-bubble { display: flex; gap: 10px; align-items: flex-end; max-width: 88%; }
-.ls-bubble p { margin: 0; padding: 10px 16px; border-radius: 16px; background: #f1f3f6; font-size: 1rem; line-height: 1.5; }
+.ls-bubble p { margin: 0; padding: 10px 16px; border-radius: 16px 16px 16px 4px; background: var(--ls-sage-pale); font-size: 1rem; line-height: 1.5; }
 .ls-bubble__who { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
-  font-size: .75rem; font-weight: 800; background: #ffe2c2; }
+  font-size: .75rem; font-weight: 700; background: var(--ls-sage); color: #fff; }
 .ls-bubble--b { align-self: flex-end; flex-direction: row-reverse; }
-.ls-bubble--b .ls-bubble__who { background: #c7f0ff; }
+.ls-bubble--b p { background: #f9e6df; border-radius: 16px 16px 4px 16px; }
+.ls-bubble--b .ls-bubble__who { background: #c4623f; }
 
-/* ── Overview list & plain note ────────────────────────── */
-.ls-overview { background: var(--ls-tint); border-radius: 14px; padding: 16px 20px; }
-.ls-overview__title { font-weight: 800; margin-bottom: 8px; }
+/* ── Overview & note ──────────────────────────────────── */
+.ls-overview { background: var(--ls-cream); border: 1px solid var(--ls-rule); border-radius: var(--ls-radius); padding: 14px 20px; }
+.ls-overview__title { font-family: var(--cosy-font-serif, Georgia, serif); font-weight: 600; margin-bottom: 8px; }
 .ls-overview ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
-.ls-overview__k { display: inline-block; min-width: 5.5em; font-weight: 700; color: var(--ls-blue-ink); }
-.ls-note { background: #f5f5f7; border-radius: 14px; padding: 14px 18px; }
+.ls-overview__k { display: inline-block; min-width: 5.5em; font-weight: 700; color: var(--ls-sage); }
+.ls-note { background: var(--ls-cream); border-radius: var(--ls-radius); padding: 14px 18px; }
 .ls-note p { margin: 0 0 6px; line-height: 1.55; }
 .ls-note p:last-child { margin-bottom: 0; }
 
-/* ── Card rail (lesson outline) ────────────────────────── */
+/* ── Teacher notes (folded) ───────────────────────────── */
+.ls-notes { border: 1px solid var(--ls-accent); border-radius: var(--ls-radius); padding: 0 16px; background: var(--ls-paper); }
+.ls-notes summary { cursor: pointer; padding: 11px 0; font-weight: 700; color: var(--ls-accent); list-style: none; }
+.ls-notes summary::-webkit-details-marker { display: none; }
+.ls-notes summary::after { content: '▾'; float: right; transition: transform .2s; }
+.ls-notes[open] summary::after { transform: rotate(180deg); }
+.ls-notes__item { padding: 0 0 12px; }
+.ls-notes__item p { margin: 4px 0 0; font-size: .92rem; line-height: 1.5; color: var(--ls-soft); }
+
+/* ── Choose a card ────────────────────────────────────── */
+.ls-choose__cards { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+.ls-card { flex: 1 1 180px; max-width: 260px; min-height: 96px; padding: 14px 16px; border-radius: var(--ls-radius); cursor: pointer;
+  font: inherit; font-weight: 600; line-height: 1.35; text-align: center; color: var(--ls-sage-dark);
+  background: var(--ls-paper); border: 2px solid var(--ls-rule); box-shadow: 3px 3px 0 var(--ls-sage-pale); transition: transform .15s, box-shadow .15s, border-color .15s; }
+.ls-card:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ls-sage-pale); }
+.ls-card.is-picked { border-color: var(--ls-sage); background: var(--ls-sage-pale); }
+.ls-choose__prompt { margin: 12px 0 0; padding: 12px 16px; background: var(--ls-cream); border-left: 4px solid var(--ls-accent); border-radius: 0 12px 12px 0; }
+
+/* ── Wheel ────────────────────────────────────────────── */
+.ls-wheel { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.ls-wheel .ls-task { align-self: stretch; }
+.ls-wheel__stage { position: relative; width: min(100%, 340px); }
+.ls-wheel__pin { position: absolute; left: 50%; top: -6px; width: 0; height: 0; transform: translateX(-50%); z-index: 2;
+  border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 20px solid var(--ls-sage-dark); }
+.ls-wheel__disc { width: 100%; height: auto; display: block; border-radius: 50%; box-shadow: 0 8px 24px -10px rgba(28, 25, 23, .4);
+  transition: transform 2.2s cubic-bezier(.12, .7, .15, 1); }
+.ls-wheel__disc text { fill: var(--ls-ink); font-weight: 600; }
+.ls-btn { font: inherit; font-weight: 700; padding: 9px 28px; border: 0; border-radius: 999px; cursor: pointer; color: #fff; background: var(--ls-sage); }
+.ls-btn:hover { background: var(--ls-sage-dark); }
+.ls-wheel__result { min-height: 1.6em; margin: 0; font-family: var(--cosy-font-serif, Georgia, serif); font-size: 1.25rem; font-weight: 600; text-align: center; color: var(--ls-sage-dark); }
+@media (prefers-reduced-motion: reduce) { .ls-wheel__disc, .ls-card { transition: none; } }
+
+/* ── Card rail (lesson outline) ───────────────────────── */
 .ls-rail ol { list-style: none; margin: 0; padding: 0; }
-.ls-rail__head { font-weight: 800; padding: 12px 14px; font-size: .95rem; }
+.ls-rail__head { font-family: var(--cosy-font-serif, Georgia, serif); font-weight: 600; padding: 10px 14px; font-size: .95rem; border-bottom: 1px solid var(--ls-rule, #e5e7eb); }
 .ls-rail__item { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; border: 0; background: transparent;
-  padding: 9px 14px; border-radius: 10px; cursor: pointer; font: inherit; color: inherit; }
-.ls-rail__item:hover { background: #f1f6fb; }
-.ls-rail__item.is-current { background: #d8f1ff; color: #1a6fc2; font-weight: 700; }
-.ls-rail__n { width: 1.4em; font-size: .8rem; color: #8a8f99; }
-.ls-rail__icon { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: var(--ls-rail-bg, #d8f6fc); font-size: .95rem; }
+  padding: 8px 14px; cursor: pointer; font: inherit; font-size: .88rem; color: inherit; border-left: 3px solid transparent; }
+.ls-rail__item:hover { background: #f6f3ec; }
+.ls-rail__item.is-current { background: #e8f0e9; border-left-color: #416b49; font-weight: 700; color: #375742; }
+.ls-rail__n { width: 1.4em; font-size: .75rem; color: #8a8580; }
+.ls-rail__icon { width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center; background: var(--ls-rail-bg, #e8f0e9); font-size: .9rem; }
 .ls-rail__t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+/* Popover version used in the classroom's bottom bar */
+.ls-rail-pop { position: absolute; left: 12px; bottom: 54px; width: min(320px, calc(100% - 24px)); max-height: 60vh; overflow-y: auto;
+  background: #fff; border: 1px solid rgba(65, 107, 73, .25); border-radius: 14px; box-shadow: 0 18px 40px -16px rgba(28, 25, 23, .45); z-index: 40; }
+.ls-rail-pop[hidden] { display: none; }
+
 @media (max-width: 640px) {
-  .ls-hero { padding: 18px 20px; min-height: 110px; }
+  .ls-hero { padding: 16px 18px 16px 22px; min-height: 96px; }
   .ls-wordlist ol { grid-template-columns: repeat(min(var(--ls-cols, 1), 2), minmax(0, 1fr)); }
   .ls-bubble { max-width: 100%; }
 }
-@media print { .ls-rail { display: none; } .ls-hero { background: #eee !important; } }
+@media print { .ls-rail, .ls-rail-pop { display: none; } .ls-hero__num { display: none; } }
