@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="shared/css/teacher-attention.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/teacher-next.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/teacher-session-status.css?v=20261208-1">
+  <link rel="stylesheet" href="shared/css/teacher-taught-lessons.css?v=20261209-1">
   <style>
     /* Teacher Page Specific Styles */
     :root {
@@ -1394,6 +1395,7 @@
   <script src="shared/js/teacher-attention.js?v=20261207-3"></script>
   <script src="shared/js/teacher-next.js?v=20261207-3"></script>
   <script src="shared/js/teacher-session-status.js?v=20261208-1"></script>
+  <script src="shared/js/teacher-taught-lessons.js?v=20261209-1"></script>
   <script src="shared/js/teacher-homework.js?v=20261207-3"></script>
   <script src="shared/js/lang-switcher.js?v=20261207-3"></script>
   <script src="shared/js/mode-switcher.js?v=20261207-3"></script>
@@ -3397,6 +3399,10 @@
       if (noteEl) noteEl.value = '';
     }
 
+    function taughtTranslate(key, params) {
+      return window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key, params) : key;
+    }
+
     async function renderCourseRoadmap(courseId, level, profile) {
       const appRoot = document.getElementById('app-root');
 
@@ -3439,6 +3445,7 @@
               <h2 style="font-size: 1.4rem; color: var(--cosy-color-ink, #0f172a); margin-bottom: 6px;">${roadmap.title}</h2>
               <p style="color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 20px;">${summaryText}</p>
 
+              ${window.CosyTeacherTaughtLessons ? window.CosyTeacherTaughtLessons.hintHtml(taughtTranslate) : ''}
               <div class="unit-grid">
         `;
 
@@ -3459,6 +3466,7 @@
                 <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 10px;">
                   <a href="teacher.html?lesson=${encodeURIComponent(lessonPath)}&course=${encodeURIComponent(courseId)}" class="btn" style="background: var(--teacher-primary); padding: 6px 12px; font-size: 0.8rem; text-align: center;">Open lesson</a>
                 </div>
+                ${window.CosyTeacherTaughtLessons ? window.CosyTeacherTaughtLessons.placeholderHtml(lessonPath) : ''}
               </div>
             `;
           } else {
@@ -3479,6 +3487,18 @@
 
         html += `</div></div></div>`;
         appRoot.innerHTML = html;
+
+        // "Mark as taught": opens a lesson for a student. Nothing appears until the teacher's students and marks have loaded.
+        if (window.CosyTeacherTaughtLessons && window.CosyAuth && window.CosyAuth.client) {
+          const teacherId = (profile && profile.id) || (window.currentTeacherAuthData && window.currentTeacherAuthData.user && window.currentTeacherAuthData.user.id);
+          window.CosyTeacherTaughtLessons.mount({
+            root: appRoot,
+            client: window.CosyAuth.client,
+            profile: Object.assign({}, profile, { id: teacherId }),
+            courseId,
+            translate: taughtTranslate
+          });
+        }
 
       } catch (err) {
         appRoot.innerHTML = `<div class="access-denied"><h2>Error</h2><p>${window.cosyEscapeHtml(err.message)}</p></div>`;
