@@ -92,6 +92,9 @@
 .ls-note p { margin: 0 0 6px; line-height: 1.55; }
 .ls-note p:last-child { margin-bottom: 0; }
 
+.ls-bullets { margin: 0; padding: 12px 18px 12px 36px; background: var(--ls-cream); border-radius: var(--ls-radius); display: grid; gap: 6px; line-height: 1.5; }
+.ls-bullets li::marker { color: var(--ls-sage); }
+
 /* ── Teacher notes (folded) ───────────────────────────── */
 .ls-notes { border: 1px solid var(--ls-accent); border-radius: var(--ls-radius); padding: 0 16px; background: var(--ls-paper); }
 .ls-notes summary { cursor: pointer; padding: 11px 0; font-weight: 700; color: var(--ls-accent); list-style: none; }

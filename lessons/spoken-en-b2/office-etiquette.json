@@ -89,6 +89,24 @@
         {
           "type": "instruction",
           "content": "Keep going for two minutes. The teacher will only prompt if you stop."
+        },
+        {
+          "type": "choose-card",
+          "content": "Choose a card and answer",
+          "options": [
+            {
+              "label": "Punctuality",
+              "prompt": "Explain what 'on time' means in your workplace and what happens when someone is late."
+            },
+            {
+              "label": "Open-plan noise",
+              "prompt": "Give two polite ways to ask a colleague to talk more quietly."
+            },
+            {
+              "label": "Dress code",
+              "prompt": "Say what people wear at your workplace and whether you agree with the rules."
+            }
+          ]
         }
       ]
     },
@@ -260,6 +278,18 @@
         {
           "type": "input",
           "placeholder": "We're expected to ... . You shouldn't ... ."
+        },
+        {
+          "type": "wheel",
+          "content": "Spin the wheel and give two arguments for and two against",
+          "items": [
+            "Meetings should never last more than 30 minutes.",
+            "Emails must be answered within a day.",
+            "Phones should be banned in meetings.",
+            "Lunch at the desk is acceptable.",
+            "Colleagues should call each other by first name.",
+            "Remote work should be a right."
+          ]
         }
       ]
     },

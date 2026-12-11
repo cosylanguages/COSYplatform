@@ -65,3 +65,10 @@ test('teacher notes fold into details and skip empty notes', () => {
   assert.equal(Skin.teacherNotes([{ content: '  ' }]), '');
   assert.match(Skin.teacherNotes([{ title: 'Aim', content: 'Short' }]), /<details class="ls-notes">/);
 });
+
+test('bullet-only blocks become lists; sentence lists use a single column', () => {
+  assert.equal(Skin.classify('- one\n- two').kind, 'bullets');
+  assert.match(Skin.blockquote('- one\n- two'), /ls-bullets/);
+  const sentences = 'Je vous transmettrai les pièces d\'ici mercredi.\nLe dossier sera examiné sous quinze jours.\nNous publierons un avis.';
+  assert.match(Skin.blockquote(sentences), /--ls-cols:1/);
+});

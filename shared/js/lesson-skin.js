@@ -93,6 +93,7 @@
     if (ls.length >= 2 && ls.every(function (l) { return NUMBERED_LINE.test(l); })) return { kind: 'questions', lines: ls };
     var withHead = /^[^:\n]{2,40}:\s*$/.test(ls[0]) && ls.slice(1).every(function (l) { return BULLET_LINE.test(l); });
     if (withHead) return { kind: 'overview', lines: ls };
+    if (ls.length >= 2 && ls.every(function (l) { return BULLET_LINE.test(l); })) return { kind: 'bullets', lines: ls };
     if (ls.length >= 3 && ls.filter(function (l) { return CHUNK_LINE.test(l); }).length >= Math.ceil(ls.length / 2)) return { kind: 'wordlist', lines: ls };
     if (ls.length >= 3 && ls.every(function (l) { return l.length <= 60; })) return { kind: 'wordlist', lines: ls };
     return { kind: 'note', lines: ls };
@@ -118,7 +119,9 @@
   }
 
   function wordlist(ls, title) {
-    var cols = ls.length > 8 ? 3 : (ls.length > 4 ? 2 : 1);
+    var longest = ls.reduce(function (m, l) { return Math.max(m, l.length); }, 0);
+    // Long lines (whole sentences) need the full width; short chunks and single words can sit in columns.
+    var cols = longest > 34 ? 1 : (longest > 22 ? Math.min(2, ls.length > 4 ? 2 : 1) : (ls.length > 8 ? 3 : (ls.length > 4 ? 2 : 1)));
     return '<section class="ls-wordlist" style="--ls-cols:' + cols + '">' +
       (title ? '<div class="ls-wordlist__title">' + esc(title) + '</div>' : '') +
       '<ol>' + ls.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ol></section>';
@@ -143,6 +146,7 @@
       case 'dialogue': return dialogue(c.lines);
       case 'questions': return questions(c.lines);
       case 'overview': return overview(c.lines);
+      case 'bullets': return '<ul class="ls-bullets">' + c.lines.map(function (l) { return '<li>' + esc(BULLET_LINE.exec(l)[1]) + '</li>'; }).join('') + '</ul>';
       case 'wordlist': return wordlist(c.lines, opts.title || (c.lines.some(function (l) { return CHUNK_LINE.test(l); }) ? 'Useful chunks' : ''));
       default: return '<div class="ls-note">' + c.lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>';
     }
