@@ -115,6 +115,14 @@
     }
   }
 
+  // A database that does not track lessons yet (no teaching_sessions table) has no history to show.
+  // That is the normal "no lessons yet" state, not an error the student should see.
+  function isMissingTable(error) {
+    const code = String((error && error.code) || '');
+    const message = String((error && error.message) || '');
+    return code === 'PGRST205' || code === '42P01' || /could not find the table|schema cache|does not exist/i.test(message);
+  }
+
   async function loadHistory(client, now, studentId) {
     if (!client || typeof client.from !== 'function') throw new Error('The lessons client is unavailable.');
     let query = client.from('teaching_sessions').select(COLUMNS);
@@ -125,7 +133,10 @@
       .lte('starts_at', new Date(now).toISOString())
       .order('starts_at', { ascending: false })
       .limit(FETCH_LIMIT);
-    if (error) throw error;
+    if (error) {
+      if (isMissingTable(error)) return [];
+      throw error;
+    }
     if (!Array.isArray(data)) throw new Error('The lessons response was not a list.');
 
     const history = selectHistory(data, now);
@@ -216,6 +227,7 @@
     statusKey,
     selectHistory,
     summarise,
+    isMissingTable,
     loadHistory,
     render,
     mount
