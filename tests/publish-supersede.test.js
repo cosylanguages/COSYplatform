@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { findSupersedingDeck } = require('../scripts/publish_to_supabase.js');
+const { findSupersedingDeck, isSupersedingDeck } = require('../scripts/publish_to_supabase.js');
 const { sanitizeStudentLessonContent } = require('../scripts/sanitize-student-lesson.js');
 
 const REPO = path.join(__dirname, '..');
@@ -84,4 +84,22 @@ test('the three hand-built JSON lessons that share a name with an XML lesson are
       assert.equal(findSupersedingDeck(xmlPath, fs.readFileSync(xmlPath, 'utf8')), null, rel);
     }
   } finally { process.chdir(before); }
+});
+
+test('a stamped deck for a live XML lesson is not counted as a separate draft lesson', () => {
+  const files = { 'lessons/spoken-en/a.xml': XML('a'), 'lessons/spoken-en/a.json': deck({ supersedes: 'lessons/spoken-en/a.xml' }) };
+  inScratch(files, (root) => {
+    const json = path.join(root, 'lessons/spoken-en/a.json');
+    assert.equal(isSupersedingDeck(json, new Set(['lessons/spoken-en/a.xml'])), true);
+    // XML not live: the twin is still not a lesson of its own
+    assert.equal(isSupersedingDeck(json, new Set()), true);
+    assert.equal(isSupersedingDeck(path.join(root, 'lessons/spoken-en/a.xml'), new Set(['lessons/spoken-en/a.xml'])), false);
+  });
+  // unstamped sibling, or a stamp naming another file: still treated as its own (draft) lesson
+  inScratch({ 'lessons/spoken-en/a.xml': XML('a'), 'lessons/spoken-en/a.json': deck({}) }, (root) => {
+    assert.equal(isSupersedingDeck(path.join(root, 'lessons/spoken-en/a.json'), new Set(['lessons/spoken-en/a.xml'])), false);
+  });
+  inScratch({ 'lessons/spoken-en/a.xml': XML('a'), 'lessons/spoken-en/a.json': deck({ supersedes: 'lessons/spoken-en/x.xml' }) }, (root) => {
+    assert.equal(isSupersedingDeck(path.join(root, 'lessons/spoken-en/a.json'), new Set(['lessons/spoken-en/a.xml'])), false);
+  });
 });

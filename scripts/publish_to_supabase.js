@@ -188,6 +188,22 @@ function findSupersedingDeck(xmlFilePath, xmlContent) {
   return { content, relativePath: path.relative(process.cwd(), jsonPath).replace(/\\/g, '/') };
 }
 
+/**
+ * True for a stamped deck that supersedes a sibling XML lesson (live or not). Such a file is
+ * not a separate lesson, so it must not be counted as a draft or considered for pruning.
+ */
+function isSupersedingDeck(filePath) {
+  if (!filePath.endsWith('.json')) return false;
+  const relativePath = path.relative(process.cwd(), filePath).replace(/\\/g, '/');
+  const xmlRelative = relativePath.replace(/\.json$/, '.xml');
+  if (!fs.existsSync(path.join(process.cwd(), xmlRelative))) return false;
+  try {
+    return JSON.parse(fs.readFileSync(filePath, 'utf8')).supersedes === xmlRelative;
+  } catch (e) {
+    return false;
+  }
+}
+
 function buildLiveSet(roadmapsDir = path.join(process.cwd(), 'roadmaps')) {
   const LIVE = new Set();
   const teacherLedLessons = new Set();
@@ -341,6 +357,7 @@ async function publishToSupabase() {
 
     if (relativePath.startsWith('lessons/')) {
       if (!LIVE.has(relativePath)) {
+        if (isSupersedingDeck(filePath)) continue;
         skippedCount++;
         const parts = relativePath.split('/');
         const topFolder = parts[1] || 'lessons';
@@ -536,4 +553,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { findSupersedingDeck, parseContentMetadata, getAllFiles, getFolderLanguage, buildLiveSet, publishToSupabase };
+module.exports = { isSupersedingDeck, findSupersedingDeck, parseContentMetadata, getAllFiles, getFolderLanguage, buildLiveSet, publishToSupabase };
