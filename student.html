@@ -2090,6 +2090,14 @@
         const text = await window.CosyLessons.loadLessonContent(lessonPath, 'student');
 
         window.currentStudentLessonPath = lessonPath;
+        try { // answers saved before the .xml -> .json rename live under the old path
+          const oldKey = `cosy_ans_${lessonPath.replace(/\.json$/, '.xml')}`, newKey = `cosy_ans_${lessonPath}`;
+          const old = localStorage.getItem(oldKey);
+          if (old && oldKey !== newKey) {
+            localStorage.setItem(newKey, JSON.stringify({ ...JSON.parse(old), ...JSON.parse(localStorage.getItem(newKey) || '{}') }));
+            localStorage.removeItem(oldKey);
+          }
+        } catch (e) { /* storage unavailable */ }
 
         window.studentSubmissions = {};
         if (window.CosyAuth && window.CosyAuth.client) {
@@ -2130,6 +2138,7 @@
 
         let lessonTitle = "Interactive Lesson";
         window.currentStudentSlides = [];
+        window.currentStudentLessonMeta = null;
         window.currentStudentSlideIdx = 0;
 
         window.currentStudentLessonPath = lessonPath;
@@ -2150,6 +2159,7 @@
           });
         } else {
           const jsonData = JSON.parse(text);
+          window.currentStudentLessonMeta = jsonData;
           lessonTitle = jsonData.title || lessonTitle;
           jsonData.slides.forEach((s, sIdx) => {
             window.currentStudentSlides.push({
@@ -2348,7 +2358,7 @@
           ${window.CosyLessonSkin ? `
           <div class="ls-slide">
             ${window.CosyLessonSkin.slideHeader(slide, idx, (window.currentStudentSlides || []).length)}
-            <div class="slide-body ls-body">${slide.htmlContent}</div>
+            <div class="slide-body ls-body">${idx === 0 ? window.CosyLessonSkin.lessonOverview(window.currentStudentLessonMeta, { teacher: false }) : ''}${slide.htmlContent}</div>
           </div>` : `
           <div class="slide-title">
             <span>Slide ${idx + 1}: ${slide.title}</span>

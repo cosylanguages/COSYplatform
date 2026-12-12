@@ -75,17 +75,12 @@ test('cosy-vocabulary and cosy-record become blocks; the record keeps its legacy
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
-test('the real discussion-en/4-day-work-week lesson converts with its widgets intact', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'xmlconv-'));
-  try {
-    const src = path.join(__dirname, '..', 'lessons', 'discussion-en', '4-day-work-week.xml');
-    const r = run(['--convert', src, '--out', dir]);
-    assert.equal(r.status, 0, r.stdout + r.stderr);
-    const els = JSON.parse(fs.readFileSync(path.join(dir, '4-day-work-week.json'), 'utf8')).slides.flatMap((s) => s.elements);
-    assert.equal(els.filter((e) => e.type === 'record').length, 1);
-    assert.equal(els.find((e) => e.type === 'record').fieldKey, 'slide_1_cosy-record_1');
-    assert.equal(els.find((e) => e.type === 'vocab-cards').items[0].word, 'Burnout');
-  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+test('the real discussion-en/4-day-work-week deck kept its widgets after the rename', () => {
+  const deck = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'lessons', 'discussion-en', '4-day-work-week.json'), 'utf8'));
+  const els = deck.slides.flatMap((s) => s.elements);
+  assert.equal(els.filter((e) => e.type === 'record').length, 1);
+  assert.equal(els.find((e) => e.type === 'record').fieldKey, 'slide_1_cosy-record_1');
+  assert.equal(els.find((e) => e.type === 'vocab-cards').items[0].word, 'Burnout');
 });
 
 test('--beside stamps the deck with the XML it replaces; --out does not', () => {

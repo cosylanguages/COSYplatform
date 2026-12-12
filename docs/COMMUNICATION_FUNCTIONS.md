@@ -39,9 +39,9 @@ The share of each band's measured can-dos that land in each family. A band that 
 
 | band | measured | social | transactional | informational | opinion | discourse | written | system |
 |---|---|---|---|---|---|---|---|---|
-| A1 | 756 | 8% | 15% | 35% | 6% | 9% | 1% | 3% |
-| A1 | 756 | 8% | 15% | 35% | 6% | 9% | 1% | 3% |
-| A2 | 831 | 2% | 14% | 27% | 15% | 11% | 1% | 0% |
+| A1 | 858 | 7% | 15% | 34% | 7% | 9% | 1% | 2% |
+| A1 | 858 | 7% | 15% | 34% | 7% | 9% | 1% | 2% |
+| A2 | 729 | 2% | 14% | 28% | 14% | 12% | 1% | 0% |
 | B1 | 558 | 4% | 6% | 21% | 25% | 14% | 4% | 1% |
 | B2 | 428 | 3% | 5% | 19% | 34% | 14% | 2% | 0% |
 | C1 | 353 | 1% | 4% | 21% | 25% | 22% | 2% | 0% |
@@ -51,8 +51,11 @@ The share of each band's measured can-dos that land in each family. A band that 
 
 | course | language | band | decks | measured | matched | its band's functions | top families |
 |---|---|---|---|---|---|---|---|
+| cinema-english-b1 | en | ? | 106 | 0 | 0 | 0 of 0 | - |
+| cinema-french-b1 | fr | ? | 4 | 0 | 0 | 0 of 0 | - |
+| cinema-russian-b1 | ru | ? | 3 | 0 | 0 | 0 of 0 | - |
 | discussion-english-a2 | None | ? | 8 | 0 | 0 | 0 of 0 | - |
-| discussion-english-b1 | None | ? | 27 | 0 | 0 | 0 of 0 | - |
+| discussion-english-b1 | en | ? | 28 | 0 | 0 | 0 of 0 | - |
 | discussion-english-b2 | None | ? | 15 | 0 | 0 | 0 of 0 | - |
 | discussion-english-c1 | None | ? | 7 | 0 | 0 | 0 of 0 | - |
 | exam-en-b1 | en | B1 | 25 | 25 | 15 | 4 of 12 | opinion 7, informational 4, written 2 |
@@ -94,6 +97,7 @@ The share of each band's measured can-dos that land in each family. A band that 
 | general-ru-b2 | ru | B2 | 65 | 65 | 43 | 8 of 11 | opinion 23, discourse 8, informational 6 |
 | general-ru-c1 | ru | C1 | 65 | 65 | 44 | 3 of 8 | informational 14, opinion 14, discourse 13 |
 | general-ru-c2 | ru | C2 | 65 | 65 | 32 | 5 of 6 | opinion 10, discourse 8, written 5 |
+| curriculum-introductory-english | en | ? | 1 | 0 | 0 | 0 of 0 | - |
 | professional-en-b1 | en | B1 | 32 | 32 | 26 | 6 of 12 | informational 9, opinion 6, discourse 5 |
 | professional-en-b2 | en | B2 | 32 | 32 | 22 | 5 of 11 | opinion 10, discourse 5, informational 5 |
 | professional-en-c1 | en | C1 | 24 | 24 | 17 | 5 of 8 | opinion 10, discourse 6, informational 1 |
@@ -125,11 +129,11 @@ The share of each band's measured can-dos that land in each family. A band that 
 | relocation-en-b2 | en | B2 | 2 | 2 | 2 | 1 of 11 | transactional 1, opinion 1 |
 | relocation-en-c1 | en | ? | 1 | 1 | 0 | 0 of 0 | - |
 | science-english-b2 | None | ? | 4 | 0 | 0 | 0 of 0 | - |
-| curriculum-spoken-english-a1 | en | A2 | 22 | 22 | 12 | 4 of 11 | informational 6, discourse 3, transactional 3 |
+| curriculum-spoken-english-a1 | en | A2 | 49 | 22 | 12 | 4 of 11 | informational 6, discourse 3, transactional 3 |
 | spoken-en-a2 | en | A2 | 98 | 98 | 69 | 8 of 11 | informational 21, transactional 19, opinion 17 |
-| curriculum-spoken-english-b1 | en | A2 | 80 | 80 | 57 | 6 of 11 | informational 21, opinion 20, transactional 9 |
-| curriculum-spoken-english-b2 | en | A2 | 33 | 33 | 21 | 3 of 11 | opinion 12, informational 7, discourse 2 |
-| curriculum-spoken-english-c1 | en | A2 | 32 | 32 | 26 | 3 of 11 | opinion 20, informational 4, transactional 1 |
+| curriculum-spoken-english-b1 | en | A2 | 306 | 80 | 57 | 6 of 11 | informational 21, opinion 20, transactional 9 |
+| curriculum-spoken-english-b2 | en | A2 | 69 | 33 | 21 | 3 of 11 | opinion 12, informational 7, discourse 2 |
+| curriculum-spoken-english-c1 | en | A2 | 75 | 32 | 26 | 3 of 11 | opinion 20, informational 4, transactional 1 |
 | spoken-en-c2 | en | C2 | 30 | 30 | 25 | 5 of 6 | discourse 15, opinion 9, informational 1 |
 | spoken-fr-a1 | fr | A1 | 30 | 30 | 20 | 7 of 13 | transactional 6, informational 6, social 4 |
 | spoken-fr-a2 | fr | A2 | 30 | 30 | 22 | 8 of 11 | informational 7, transactional 6, discourse 5 |
@@ -137,6 +141,7 @@ The share of each band's measured can-dos that land in each family. A band that 
 | spoken-fr-b2 | fr | B2 | 30 | 30 | 21 | 5 of 11 | discourse 9, informational 9, opinion 3 |
 | spoken-fr-c1 | fr | C1 | 30 | 30 | 24 | 8 of 8 | discourse 15, opinion 5, informational 3 |
 | spoken-fr-c2 | fr | C2 | 30 | 30 | 23 | 5 of 6 | discourse 15, opinion 4, informational 3 |
+| curriculum-spoken-russian-b1 | ru | ? | 1 | 0 | 0 | 0 of 0 | - |
 | travelling-en-a1 | en | A1 | 20 | 20 | 16 | 5 of 13 | transactional 10, informational 4, opinion 1 |
 | travelling-en-a2 | en | A2 | 20 | 20 | 15 | 2 of 11 | transactional 9, informational 3, discourse 2 |
 | travelling-en-b1 | en | B1 | 20 | 20 | 19 | 4 of 12 | transactional 9, opinion 7, discourse 2 |

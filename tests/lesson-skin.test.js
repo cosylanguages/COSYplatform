@@ -146,3 +146,26 @@ test('student page draws JSON record blocks with the legacy widget id', () => {
   assert.match(html, /el\.type === "record"[\s\S]{0,400}getCosyRecordWidgetHtml\(`rec_\$\{recKey\}`/);
   assert.match(fs.readFileSync(path.join(__dirname, '..', 'teacher.html'), 'utf8'), /el\.type === "record"/);
 });
+
+test('lesson overview is built from existing lesson fields, escaped, and teacher tiles are teacher-only', () => {
+  const meta = { canDo: 'I can <b>discuss</b> civic life.', unit: 'B2 Spoken', objectives: ['discuss rights', 'use passives & modals'], materials: 'Cards', assessment: 'Task', homework: 'Record 2 min' };
+  const t = Skin.lessonOverview(meta, { teacher: true });
+  assert.match(t, /Lesson description/);
+  assert.match(t, /Your student will learn to:/);
+  assert.match(t, /<strong>discuss<\/strong> rights/);
+  assert.ok(!t.includes('<b>discuss</b>') && t.includes('&lt;b&gt;'));
+  assert.match(t, /ls-intro__tile/);
+  const s = Skin.lessonOverview(meta, { teacher: false });
+  assert.match(s, /In this lesson, you will:/);
+  assert.doesNotMatch(s, /ls-intro__tile|Record 2 min|Assessment/);
+  assert.equal(Skin.lessonOverview({}, {}), '');
+  assert.equal(Skin.lessonOverview(null), '');
+});
+
+test('card list has a list/grid toggle and the pages render the overview on card 1', () => {
+  assert.match(Skin.cardList([{ title: 'A' }, { title: 'B' }], 0), /data-rail-view="grid"/);
+  for (const [page, meta] of [['classroom.html', 'currentLessonMeta'], ['student.html', 'currentStudentLessonMeta'], ['teacher.html', 'currentTeacherLessonMeta']]) {
+    const html = fs.readFileSync(path.join(__dirname, '..', page), 'utf8');
+    assert.match(html, new RegExp('lessonOverview\\(.*' + meta), page);
+  }
+});

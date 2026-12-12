@@ -74,18 +74,6 @@ test('the row language comes from the course folder, so a deck language field ca
   });
 });
 
-test('the three hand-built JSON lessons that share a name with an XML lesson are not taken over', () => {
-  const before = process.cwd();
-  process.chdir(REPO);
-  try {
-    for (const rel of ['lessons/english-b2/relaxation-and-hygge', 'lessons/english-c1/opposites-attract', 'lessons/introductory/introductory-b1']) {
-      const xmlPath = path.join(REPO, rel + '.xml');
-      assert.ok(fs.existsSync(xmlPath) && fs.existsSync(path.join(REPO, rel + '.json')), rel);
-      assert.equal(findSupersedingDeck(xmlPath, fs.readFileSync(xmlPath, 'utf8')), null, rel);
-    }
-  } finally { process.chdir(before); }
-});
-
 test('a stamped deck for a live XML lesson is not counted as a separate draft lesson', () => {
   const files = { 'lessons/spoken-en/a.xml': XML('a'), 'lessons/spoken-en/a.json': deck({ supersedes: 'lessons/spoken-en/a.xml' }) };
   inScratch(files, (root) => {

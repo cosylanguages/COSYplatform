@@ -15,7 +15,7 @@ test('isXmlContent decides by the body, not the path', () => {
   assert.equal(isXmlContent(undefined), false);
 });
 
-test('every real lesson file is sniffed as the format its extension claims', () => {
+test('every real lesson file is sniffed as JSON now that all lessons are decks', () => {
   const root = path.join(__dirname, '..', 'lessons');
   let xml = 0, json = 0;
   for (const dir of fs.readdirSync(root)) {
@@ -30,7 +30,8 @@ test('every real lesson file is sniffed as the format its extension claims', () 
       if (ext === '.xml') xml++; else json++;
     }
   }
-  assert.ok(xml > 400 && json > 3000, `xml ${xml}, json ${json}`);
+  assert.equal(xml, 0, 'all lessons are JSON decks now');
+  assert.ok(json > 3000, `json ${json}`);
 });
 
 test('student, teacher and classroom pick the parser from the content', () => {
@@ -39,4 +40,9 @@ test('student, teacher and classroom pick the parser from the content', () => {
     assert.match(html, /CosyLessons\.isXmlContent\(/, page);
     assert.doesNotMatch(html, /lessonPath\.endsWith\('\.xml'\)/, page + ' still branches on the extension');
   }
+});
+
+test('answers saved in the browser under an old .xml path are carried to the .json path', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'student.html'), 'utf8');
+  assert.match(html, /cosy_ans_\$\{lessonPath\.replace\(\/\\\.json\$\/, '\.xml'\)\}/);
 });

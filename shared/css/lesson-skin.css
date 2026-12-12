@@ -186,3 +186,25 @@
   .ls-bubble { max-width: 100%; }
 }
 @media print { .ls-rail, .ls-rail-pop { display: none; } .ls-hero__num { display: none; } }
+
+/* Lesson overview card (description, goals, teacher tiles) */
+.ls-intro { margin: 0 0 22px; }
+.ls-intro__h { font-family: var(--cosy-font-serif, Georgia, serif); font-size: 1.25rem; font-weight: 700; margin: 18px 0 10px; color: var(--ls-ink, #2b2b2b); }
+.ls-intro__box { background: color-mix(in srgb, var(--ls-teal, #2a8f8f) 9%, var(--ls-paper, #fffdf7)); border-radius: var(--ls-radius, 14px); padding: 16px 20px; font-size: 1.05rem; line-height: 1.6; }
+.ls-intro__unit { margin-top: 8px; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; color: var(--ls-sage-dark, #4f6b57); }
+.ls-intro__goals { list-style: none; margin: 0; padding: 0; }
+.ls-intro__goals li { position: relative; padding: 6px 0 6px 22px; font-size: 1.02rem; line-height: 1.5; }
+.ls-intro__goals li::before { content: ''; position: absolute; left: 6px; top: 1.05em; width: 6px; height: 6px; border-radius: 50%; background: var(--ls-sage, #7a9a82); }
+.ls-intro__tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 16px; align-items: start; }
+.ls-intro__tile { background: color-mix(in srgb, var(--ls-teal, #2a8f8f) 9%, var(--ls-paper, #fffdf7)); border-radius: var(--ls-radius, 14px); padding: 0; }
+.ls-intro__tile summary { cursor: pointer; padding: 18px 14px; text-align: center; font-weight: 600; color: var(--ls-teal, #2a8f8f); list-style: none; }
+.ls-intro__tile summary::-webkit-details-marker { display: none; }
+.ls-intro__tile p { margin: 0; padding: 0 14px 14px; font-size: .92rem; line-height: 1.5; }
+
+/* Card rail: header with list/grid toggle */
+.ls-rail__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ls-rail__view button { border: 0; background: transparent; cursor: pointer; padding: 4px 7px; border-radius: 6px; color: var(--ls-sage-dark, #4f6b57); }
+.ls-rail__view button[aria-pressed="true"] { background: color-mix(in srgb, var(--ls-teal, #2a8f8f) 14%, transparent); }
+.ls-rail.is-grid ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+.ls-rail.is-grid .ls-rail__item { flex-direction: column; text-align: center; height: 100%; }
+.ls-rail.is-grid .ls-rail__t { font-size: .74rem; }

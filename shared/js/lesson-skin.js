@@ -369,6 +369,39 @@
     return '<article class="ls-slide">' + slideHeader(slide, index, total, opts) + '<div class="ls-body">' + bodyHtml + '</div></article>';
   }
 
+  /**
+   * Opening "lesson overview" card (description, goals, and for teachers materials / assessment / homework),
+   * built only from fields the lesson already has. Returns '' when the lesson carries none of them.
+   */
+  function lessonOverview(meta, opts) {
+    meta = meta || {}; opts = opts || {};
+    var goals = Array.isArray(meta.objectives) ? meta.objectives.filter(function (g) { return String(g || '').trim(); }) : [];
+    var desc = typeof meta.canDo === 'string' ? meta.canDo.trim() : '';
+    if (!desc && !goals.length) return '';
+    var out = '<section class="ls-intro">';
+    if (desc) {
+      out += '<h3 class="ls-intro__h">' + esc(L('description', 'Lesson description')) + '</h3><div class="ls-intro__box">' + esc(desc) +
+        (meta.unit ? '<div class="ls-intro__unit">' + esc(String(meta.unit)) + '</div>' : '') + '</div>';
+    }
+    if (goals.length) {
+      out += '<h3 class="ls-intro__h">' + esc(opts.teacher ? L('goalsTeacher', 'Your student will learn to:') : L('goalsStudent', 'In this lesson, you will:')) + '</h3><ul class="ls-intro__goals">' +
+        goals.map(function (g) {
+          var t = String(g).trim(), m = /^(\S+)(\s.*)?$/.exec(t);
+          return '<li>' + (m ? '<strong>' + esc(m[1]) + '</strong>' + esc(m[2] || '') : esc(t)) + '</li>';
+        }).join('') + '</ul>';
+    }
+    if (opts.teacher) {
+      var tiles = [['materials', 'Materials', meta.materials], ['assessment', 'Assessment', meta.assessment], ['homework', 'Homework', meta.homework]]
+        .filter(function (t) { return typeof t[2] === 'string' && t[2].trim(); });
+      if (tiles.length) {
+        out += '<div class="ls-intro__tiles">' + tiles.map(function (t) {
+          return '<details class="ls-intro__tile"><summary>' + esc(L(t[0], t[1])) + '</summary><p>' + esc(t[2].trim()) + '</p></details>';
+        }).join('') + '</div>';
+      }
+    }
+    return out + '</section>';
+  }
+
   /** Left/right rail listing every card of the lesson, Skyeng style. current is a zero-based index. */
   function cardList(slides, current) {
     var items = (slides || []).map(function (s, i) {
@@ -379,12 +412,14 @@
         '<span class="ls-rail__icon ls-tone-' + info.tone + '" aria-hidden="true">' + info.icon + '</span>' +
         '<span class="ls-rail__t">' + esc(cleanTitle(s.title)) + '</span></button></li>';
     });
-    return '<nav class="ls-rail" aria-label="Lesson cards"><div class="ls-rail__head">Lesson · ' + items.length + ' cards</div><ol>' + items.join('') + '</ol></nav>';
+    return '<nav class="ls-rail" aria-label="Lesson cards"><div class="ls-rail__head"><span>Lesson · ' + items.length + ' cards</span>' +
+      '<span class="ls-rail__view" role="group" aria-label="View"><button type="button" data-rail-view="list" aria-label="List" aria-pressed="true">☰</button><button type="button" data-rail-view="grid" aria-label="Grid" aria-pressed="false">▦</button></span></div>' +
+      '<ol>' + items.join('') + '</ol></nav>';
   }
 
   return {
     stageInfo: stageInfo, cleanTitle: cleanTitle, classify: classify,
     slideHeader: slideHeader, instruction: instruction, blockquote: blockquote,
-    slideShell: slideShell, label: L, block: block, hasBlock: hasBlock, cardList: cardList, teacherNotes: teacherNotes, choiceCards: choiceCards, wheel: wheel, hydrate: hydrate, escapeHtml: esc
+    slideShell: slideShell, label: L, block: block, hasBlock: hasBlock, cardList: cardList, lessonOverview: lessonOverview, teacherNotes: teacherNotes, choiceCards: choiceCards, wheel: wheel, hydrate: hydrate, escapeHtml: esc
   };
 }));

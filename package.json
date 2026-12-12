@@ -9,6 +9,7 @@
     "check:protected": "node scripts/check_protected_keys.js",
     "check:workspace-schema": "node scripts/check-workspace-schema.js",
     "stats:build": "node scripts/build-platform-stats.js",
+    "index:build": "node scripts/build-lesson-index.js",
     "stats:check": "node scripts/build-platform-stats.js --check",
     "audit:families": "node scripts/audit-course-families.js",
     "check:families": "node scripts/audit-course-families.js --check",
