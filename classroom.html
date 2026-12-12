@@ -806,7 +806,8 @@
         </h3>
         <button onclick="toggleLessonCatalogModal()" class="p-1 text-gray-400 hover:text-gray-700 font-bold touch-target">&times;</button>
       </div>
-      <input type="text" id="catalog-search" oninput="filterCatalogModal()" placeholder="Search catalog by title, level, language..." class="w-full px-3 py-2 border border-gray-300 rounded-xl text-xs focus:ring-1 focus:ring-cosy-500">
+      <input type="text" id="catalog-search" oninput="filterCatalogModal()" placeholder="Search every lesson by title, course, level, language..." class="w-full px-3 py-2 border border-gray-300 rounded-xl text-xs focus:ring-1 focus:ring-cosy-500">
+      <div id="catalog-lesson-results" class="hidden space-y-1 border-b border-gray-100 pb-2 max-h-64 overflow-y-auto text-xs" aria-live="polite"></div>
       <div id="catalog-modal-body" class="flex-1 overflow-y-auto space-y-3 pr-1 text-xs"></div>
     </div>
   </div>
@@ -1164,8 +1165,8 @@
 
     function isSafeLessonPath(p) {
       if (typeof p !== 'string') return false;
-      if (p.includes('..') || p.includes('//')) return false;
-      return /^lessons\/[A-Za-z0-9_\-.\/]+\.(json|xml)$/.test(p);
+      if (p.split('/').some(seg => seg === '..' || seg === '.') || p.includes('//')) return false;
+      return /^lessons\/[\p{L}\p{N}_\-.\/]+\.(json|xml)$/u.test(p);
     }
 
     function renderAuthErrorPage() {
@@ -1930,12 +1931,55 @@
       }
     }
 
+    // Every lesson file in the repo (data/lesson-index.json), so any lesson can be opened, not just roadmap ones.
+    let lessonIndexPromise = null;
+    function loadLessonIndex() {
+      if (!lessonIndexPromise) {
+        lessonIndexPromise = fetch('data/lesson-index.json')
+          .then(r => { if (!r.ok) throw new Error('lesson index not found'); return r.json(); })
+          .then(idx => idx.courses.flatMap(c => c.lessons.map(l => ({
+            path: l[0], title: l[1], level: l[2], language: l[3], folder: c.folder,
+            hay: (l[1] + ' ' + c.folder + ' ' + l[2] + ' ' + l[3] + ' ' + l[0].split('/').pop()).toLowerCase()
+          }))))
+          .catch(e => { lessonIndexPromise = null; throw e; });
+      }
+      return lessonIndexPromise;
+    }
+
+    async function renderCatalogLessonResults(q) {
+      const box = document.getElementById('catalog-lesson-results');
+      if (!box) return;
+      if (q.length < 2) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+      box.classList.remove('hidden');
+      let all;
+      try { all = await loadLessonIndex(); } catch (e) {
+        box.innerHTML = '<div class="text-red-500 text-[11px]">Could not load the lesson list.</div>';
+        return;
+      }
+      if ((document.getElementById('catalog-search')?.value || '').toLowerCase().trim() !== q) return; // stale
+      const words = q.split(/\s+/).filter(Boolean);
+      const hits = all.filter(l => words.every(w => l.hay.includes(w)));
+      const shown = hits.slice(0, 60);
+      const head = `<div class="text-[10px] text-gray-500 font-semibold">${hits.length} lesson${hits.length === 1 ? '' : 's'} found${hits.length > shown.length ? ' (showing first ' + shown.length + ', refine the search)' : ''}</div>`;
+      box.innerHTML = head + shown.map(l => `
+        <button type="button" data-lesson-path="${escapeHtml(l.path)}" class="w-full text-left p-2 bg-white border border-gray-200 hover:border-cosy-500 rounded-lg transition flex items-center justify-between gap-2">
+          <span class="font-bold text-gray-800 text-[11px]">${escapeHtml(l.title)}</span>
+          <span class="text-[10px] text-gray-500 whitespace-nowrap">${escapeHtml(l.folder)}${l.level ? ' · ' + escapeHtml(l.level) : ''}</span>
+        </button>`).join('');
+    }
+
+    document.addEventListener('click', (ev) => {
+      const b = ev.target.closest && ev.target.closest('[data-lesson-path]');
+      if (b && b.closest('#catalog-lesson-results')) selectAndBroadcastLesson(b.getAttribute('data-lesson-path'));
+    });
+
     function filterCatalogModal() {
       const q = (document.getElementById('catalog-search')?.value || '').toLowerCase().trim();
       document.querySelectorAll('.catalog-course-item').forEach(item => {
         const title = item.getAttribute('data-title') || '';
         item.style.display = title.includes(q) ? 'block' : 'none';
       });
+      renderCatalogLessonResults(q);
     }
 
     async function quickSwitchLesson(val) {
