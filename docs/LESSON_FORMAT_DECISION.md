@@ -1,5 +1,7 @@
 # Lesson format: why there are two, which one wins, how to cut over
 
+> **Outcome (2026-12-12):** lessons stay in GitHub and are not published to Supabase. All XML lessons were renamed to `.json` decks (PR #228); the `supersedes`/publisher opt-in and the cutover runbook described below were removed as obsolete. See `RENAME_PROGRESS_REKEY.sql` for server-side progress.
+
 Status: decision + plan. Nothing in `lessons/` or the roadmaps has been moved yet.
 
 ## Why two formats exist
@@ -44,8 +46,6 @@ Placing the converted copies beside the XML:
   maps them to `vocab-cards` and `record` blocks. The `record` block keeps the XML page's saved-field key
   (`slide_1_cosy-record_1`), so a recording a student already submitted stays attached. Student pages draw
   the real recorder; classroom and teacher pages show a display-only "Voice task" note.
-
-See `XML_CUTOVER_RUNBOOK.md` for the first-course command list.
 
 ## Why the cutover is not a rename
 
