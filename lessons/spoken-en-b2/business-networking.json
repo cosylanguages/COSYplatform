@@ -93,6 +93,24 @@
         {
           "type": "instruction",
           "content": "Keep going for two minutes. The teacher will only prompt if you stop."
+        },
+        {
+          "type": "choose-card",
+          "content": "Choose a card and answer",
+          "options": [
+            {
+              "label": "Introduce yourself",
+              "prompt": "Give your name, role and one interesting detail in 20 seconds."
+            },
+            {
+              "label": "Ask about them",
+              "prompt": "Ask two open questions to keep the conversation going."
+            },
+            {
+              "label": "Follow up",
+              "prompt": "Suggest a next step: a call, an email or a coffee. Be specific."
+            }
+          ]
         }
       ]
     },
@@ -269,6 +287,18 @@
         {
           "type": "input",
           "placeholder": "I've been ... . What do you ...?"
+        },
+        {
+          "type": "wheel",
+          "content": "Spin the wheel and start a networking conversation",
+          "items": [
+            "You meet a client at a conference.",
+            "You meet your manager's manager.",
+            "You meet a possible mentor.",
+            "You meet a competitor.",
+            "You meet a former colleague.",
+            "You meet someone who is hiring."
+          ]
         }
       ]
     },

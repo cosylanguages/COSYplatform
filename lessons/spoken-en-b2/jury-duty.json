@@ -93,6 +93,24 @@
         {
           "type": "instruction",
           "content": "Keep going for two minutes. The teacher will only prompt if you stop."
+        },
+        {
+          "type": "choose-card",
+          "content": "Choose a card and answer",
+          "options": [
+            {
+              "label": "Fair trial",
+              "prompt": "Say what a fair trial needs: who speaks, what evidence is allowed, who decides."
+            },
+            {
+              "label": "Unanimous verdict",
+              "prompt": "Argue for or against a unanimous verdict. Use 'should' once."
+            },
+            {
+              "label": "Serving as a juror",
+              "prompt": "Describe how you would feel if you received a jury summons."
+            }
+          ]
         }
       ]
     },
@@ -269,6 +287,18 @@
         {
           "type": "input",
           "placeholder": "The jury is ... . The evidence was ... ."
+        },
+        {
+          "type": "wheel",
+          "content": "Spin the wheel and give two arguments for and two against",
+          "items": [
+            "A juror must stay silent during the trial.",
+            "Verdicts should be unanimous.",
+            "Trials should be broadcast live.",
+            "Jurors should be paid more.",
+            "Evidence is stronger than a witness.",
+            "Every adult should serve on a jury once."
+          ]
         }
       ]
     },

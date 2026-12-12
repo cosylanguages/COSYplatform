@@ -17,6 +17,12 @@ Usage:
   python3 scripts/xml-lesson-to-json.py --dry-run            # report only
   python3 scripts/xml-lesson-to-json.py --dry-run --write    # docs/XML_MIGRATION_DRY_RUN.md
   python3 scripts/xml-lesson-to-json.py --convert lessons/spoken-en/4-day-work-week.xml --out /tmp
+  python3 scripts/xml-lesson-to-json.py --beside             # write <name>.json next to every <name>.xml,
+                                                             # stamped "supersedes": "<path of the .xml>"
+
+Writing never overwrites. If <name>.json already exists (three do today: english-b2/relaxation-and-hygge,
+english-c1/opposites-attract, introductory/introductory-b1) or two sources would write the same file, the
+file is skipped, reported, and the exit code is 2. Pass --force only to replace a file on purpose.
 """
 from __future__ import annotations
 
@@ -119,14 +125,45 @@ def strip_markup(text: str) -> str:
     return re.sub(r"\s+", " ", text.replace("**", "").replace("*", "")).strip()
 
 
+def legacy_record_keys(path: str) -> list[list[str]]:
+    """Per slide, the saved-field key the XML pages gave each `cosy-record`, in document order.
+
+    Voice submissions are keyed `slide_<n>_<tag>_<k>`, where k counts every non-text child of the slide
+    (comments included). Carrying that key over keeps already-submitted recordings attached.
+    """
+    parser = ET.XMLParser(target=ET.TreeBuilder(insert_comments=True))
+    root = ET.parse(path, parser=parser).getroot()
+    return [
+        [f"slide_{n}_cosy-record_{k}" for k, child in enumerate(slide) if child.tag == "cosy-record"]
+        for n, slide in enumerate(root.findall("cosy-slide"))
+    ]
+
+
 def convert(path: str, unit: str | None = None) -> dict:
     tree = ET.parse(path)
     root = tree.getroot()
+    record_keys = legacy_record_keys(path)
     slides = []
     for index, slide in enumerate(root.findall("cosy-slide"), start=1):
         elements = []
+        records_seen = 0
         for child in slide:
             tag = child.tag if isinstance(child.tag, str) else ""
+            if tag == "cosy-vocabulary":
+                items = [{"word": i.get("word", ""), "definition": i.get("definition", "")}
+                         for i in child.findall("cosy-vocabulary-item") if i.get("word")]
+                if items:
+                    elements.append({"type": "vocab-cards", "items": items})
+                continue
+            if tag == "cosy-record":
+                elements.append({
+                    "type": "record",
+                    "time": int(child.get("time") or 120),
+                    "counts": int(child.get("counts") or 0) or None,
+                    "fieldKey": record_keys[index - 1][records_seen],
+                })
+                records_seen += 1
+                continue
             content = render(child)
             if not content:
                 continue
@@ -162,6 +199,8 @@ def main() -> int:
     parser.add_argument("--write", nargs="?", const=os.path.join(ROOT, "docs", "XML_MIGRATION_DRY_RUN.md"))
     parser.add_argument("--convert", nargs="+", help="specific XML files to convert")
     parser.add_argument("--out", help="directory to write converted JSON into")
+    parser.add_argument("--beside", action="store_true", help="write each <name>.json next to its <name>.xml")
+    parser.add_argument("--force", action="store_true", help="overwrite existing JSON files (never the default)")
     args = parser.parse_args()
 
     paths = args.convert or sorted(glob.glob(os.path.join(ROOT, "lessons", "**", "*.xml"), recursive=True))
@@ -197,13 +236,32 @@ def main() -> int:
         ok += 1
         converted.append((path, deck))
 
-    if args.out:
-        os.makedirs(args.out, exist_ok=True)
+    skipped: list[tuple[str, str]] = []
+    if args.out or args.beside:
+        written = 0
+        claimed: set[str] = set()
         for path, deck in converted:
-            name = os.path.splitext(os.path.basename(path))[0] + ".json"
-            with open(os.path.join(args.out, name), "w", encoding="utf-8") as handle:
-                json.dump(deck, handle, ensure_ascii=False, indent=2)
-        print(f"wrote {len(converted)} decks to {args.out}")
+            folder = os.path.dirname(path) if args.beside else args.out
+            os.makedirs(folder, exist_ok=True)
+            target = os.path.join(folder, os.path.splitext(os.path.basename(path))[0] + ".json")
+            key = os.path.realpath(target)
+            if key in claimed:
+                skipped.append((os.path.relpath(path, ROOT), "another source in this run already wrote " + os.path.basename(target)))
+                continue
+            if os.path.exists(target) and not args.force:
+                skipped.append((os.path.relpath(path, ROOT), "target exists: " + os.path.relpath(target, ROOT)))
+                continue
+            claimed.add(key)
+            out_deck = deck
+            if args.beside:
+                # The publisher serves this body under the XML lesson's id only when the stamp names that XML file.
+                out_deck = {**deck, "supersedes": os.path.relpath(path, ROOT).replace(os.sep, "/")}
+            with open(target, "w", encoding="utf-8") as handle:
+                json.dump(out_deck, handle, ensure_ascii=False, indent=2)
+            written += 1
+        print(f"wrote {written} decks" + (f" beside their XML" if args.beside else f" to {args.out}"))
+        for name, why in skipped:
+            print(f"SKIPPED {name}: {why}")
 
     lines = [
         "# XML to JSON migration, dry run",
@@ -261,10 +319,12 @@ def main() -> int:
         with open(args.write, "w", encoding="utf-8") as handle:
             handle.write(text)
         print(f"wrote {os.path.relpath(args.write, ROOT)}")
-    elif not args.out:
+    elif not (args.out or args.beside):
         print(text)
-    print(f"attempted {len(paths)} | converted {ok} | failed {failed}")
-    return 0 if failed == 0 else 1
+    print(f"attempted {len(paths)} | converted {ok} | failed {failed} | skipped {len(skipped)}")
+    if failed:
+        return 1
+    return 2 if skipped else 0
 
 
 if __name__ == "__main__":

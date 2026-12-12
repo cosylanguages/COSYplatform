@@ -9,6 +9,7 @@
   <link rel="icon" href="shared/img/favicon.svg" type="image/svg+xml">
   <title>Teacher Workspace · COSYlanguages</title>
   <link rel="stylesheet" href="shared/css/tokens.css?v=20261207-1">
+  <link rel="stylesheet" href="shared/css/lesson-skin.css?v=20261211-1">
   <link rel="stylesheet" href="shared/styles/style.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/dashboard-shell.css?v=20261208-1">
   <link rel="stylesheet" href="shared/css/teacher-attention.css?v=20261207-1">
@@ -1386,7 +1387,8 @@
   <script src="shared/js/cms-editor.js?v=20261207-3"></script>
   <script src="shared/js/lazy-script.js?v=20261207-3"></script>
   <script src="shared/js/grammar-focus.js?v=20261207-3"></script>
-  <script src="shared/js/lesson-resolver.js?v=20261207-3"></script>
+  <script src="shared/js/lesson-skin.js?v=20261211-1"></script>
+  <script src="shared/js/lesson-resolver.js?v=20261211-2"></script>
   <script src="shared/js/studio-media.js?v=20261207-3"></script>
   <script src="shared/js/studio-games.js?v=20261207-3"></script>
   <script src="shared/js/ui-toast.js?v=20261207-3"></script>
@@ -3828,7 +3830,7 @@
         window.currentTeacherSlides = [];
         window.currentTeacherSlideIdx = 0;
 
-        if (lessonPath.endsWith('.xml')) {
+        if (window.CosyLessons.isXmlContent(text)) {
           const parser = new DOMParser();
           const xmlDoc = parser.parseFromString(text, "text/xml");
           const cosyLesson = xmlDoc.querySelector("cosy-lesson");
@@ -4035,13 +4037,18 @@
     function renderTeacherSlideCard(slide, idx) {
       return `
         <div class="slide-card" data-duration="${slide.duration}" data-mode="${slide.mode}">
+          ${window.CosyLessonSkin ? `
+          <div class="ls-slide">
+            ${window.CosyLessonSkin.slideHeader(slide, idx, (window.currentTeacherSlides || []).length)}
+            <div class="slide-body ls-body">${slide.htmlContent}</div>
+          </div>` : `
           <div class="slide-title">
             <span>Slide ${idx + 1}: ${slide.title}</span>
             ${slide.stage ? `<span class="slide-stage-tag">${slide.stage}</span>` : ''}
           </div>
           <div class="slide-body">
             ${slide.htmlContent}
-          </div>
+          </div>`}
         </div>
       `;
     }
@@ -4493,16 +4500,25 @@
                 ${el.takeaway ? `<div class="key-takeaway"><strong>Core Takeaway:</strong> ${escapeHtml(el.takeaway)}</div>` : ''}
               </div>
             `;
+          } else if ((el.type === "choose-card" || el.type === "wheel") && window.CosyLessonSkin) {
+            flushVocabBatch();
+            output += el.type === "wheel" ? window.CosyLessonSkin.wheel(el) : window.CosyLessonSkin.choiceCards(el);
+          } else if (el.type === "record" && window.CosyLessonSkin) {
+            flushVocabBatch();
+            output += window.CosyLessonSkin.block(el);
           } else if (el.type === "instruction") {
             flushVocabBatch();
-            output += `<cosy-instruction>${escapeHtml(el.content)}</cosy-instruction>`;
+            output += window.CosyLessonSkin ? window.CosyLessonSkin.instruction(el.content) : `<cosy-instruction>${escapeHtml(el.content)}</cosy-instruction>`;
           } else if (el.type === "blockquote") {
             const trimmed = (el.content || "").trim();
             if (trimmed.startsWith("•") && (trimmed.includes(":") || trimmed.includes("Example:"))) {
               currentVocabBatch.push(formatStructuredBlockquote(trimmed));
             } else {
               flushVocabBatch();
-              output += formatStructuredBlockquote(trimmed);
+              const skinKind = window.CosyLessonSkin ? window.CosyLessonSkin.classify(trimmed).kind : 'note';
+              output += (skinKind !== 'note' && skinKind !== 'empty')
+                ? window.CosyLessonSkin.blockquote(trimmed)
+                : formatStructuredBlockquote(trimmed);
             }
           } else if (el.type === "essay") {
             flushVocabBatch();

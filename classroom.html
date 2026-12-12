@@ -27,8 +27,9 @@
   <script src="shared/js/auth-sso.js?v=20261207-2"></script>
   <script src="shared/js/cms-editor.js?v=20261207-3"></script>
   <script src="shared/js/ui-toast.js?v=20261207-3"></script>
-  <script src="shared/js/lesson-resolver.js?v=20261207-3"></script>
+  <script src="shared/js/lesson-resolver.js?v=20261211-2"></script>
   <script src="shared/js/grammar-focus.js?v=20261207-3"></script>
+  <script src="shared/js/lesson-skin.js?v=20261211-1"></script>
   <script src="shared/js/studio-media.js?v=20261207-3"></script>
   <script src="shared/js/studio-games.js?v=20261207-3"></script>
   <script src="shared/js/whiteboard-core.js?v=20261207-3"></script>
@@ -42,6 +43,7 @@
   <script src="shared/js/classroom-presence.js?v=20261207-3"></script>
   <!-- Design Tokens -->
   <link rel="stylesheet" href="shared/css/tokens.css?v=20261207-1">
+  <link rel="stylesheet" href="shared/css/lesson-skin.css?v=20261211-1">
   <link rel="stylesheet" href="shared/css/classroom-journey.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/classroom-media-check.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/classroom-session-clock.css?v=20261207-1">
@@ -620,7 +622,9 @@
 
       <!-- Stage Navigation Bar (Bottom Right & Mobile Pill) -->
       <div class="p-2 px-3 bg-gray-50 border-t border-gray-200 flex items-center justify-between text-xs flex-none">
-        <span class="text-gray-500 font-medium text-[11px] hidden sm:inline" data-i18n="classroom.swipeHint">Swipe or click to change page</span>
+        <button id="ls-rail-btn" type="button" aria-expanded="false" aria-controls="ls-rail-pop" onclick="toggleCardRail()" class="px-3 py-1 rounded-full border border-gray-300 bg-white text-gray-700 font-semibold text-[11px] hover:bg-gray-100 touch-target">☰ <span data-i18n="lesson.skin.cards">Cards</span></button>
+        <div id="ls-rail-pop" class="ls-rail-pop" hidden></div>
+        <span class="text-gray-500 font-medium text-[11px] hidden sm:inline ml-2" data-i18n="classroom.swipeHint">Swipe or click to change page</span>
         <div id="stage-nav-pill" class="flex items-center space-x-2 bg-white px-2.5 py-1 rounded-full border border-gray-200 shadow-sm ml-auto">
           <button id="prev-slide-btn" onclick="navigateSlide(-1)" class="px-2 py-1 bg-gray-100 hover:bg-gray-200 rounded-full text-gray-700 font-bold transition touch-target">◀</button>
           <span class="font-mono font-bold text-gray-800 text-xs">
@@ -2019,7 +2023,7 @@
         }
 
         const content = await window.CosyLessons.loadLessonContent(lessonPath, currentRole);
-        if (lessonPath.endsWith('.xml')) {
+        if (window.CosyLessons.isXmlContent(content)) {
           parseXmlLessonToSlides(content);
         } else {
           const jsonData = JSON.parse(content);
@@ -2107,7 +2111,11 @@
         const safeTitle = escapeHtml(slide.title);
         const safeStage = escapeHtml(slide.stage);
 
-        slideDiv.innerHTML = `
+        if (window.CosyLessonSkin) {
+          slideDiv.innerHTML = `<div class="bg-white rounded-3xl p-4 md:p-6 shadow-sm border border-cosy-200">${window.CosyLessonSkin.slideShell(
+            { title: slide.title, stage: slide.stage }, idx, dynamicSlides.length, innerContent)}</div>`;
+        } else {
+          slideDiv.innerHTML = `
           <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-cosy-200">
             <div class="flex flex-wrap items-center justify-between pb-4 mb-4 border-b border-gray-100 gap-2">
               <h2 class="text-2xl font-black text-gray-900 tracking-tight">${idx+1}. ${safeTitle}</h2>
@@ -2116,6 +2124,7 @@
             <div>${innerContent}</div>
           </div>
         `;
+        }
 
         container.appendChild(slideDiv);
       });
@@ -2124,6 +2133,7 @@
       if (window.CosyStudioMedia) window.CosyStudioMedia.hydrate(container, window.CosyAuth && window.CosyAuth.client);
       if (window.CosyStudioGames) window.CosyStudioGames.init(container);
       if (window.CosyGrammarFocus) window.CosyGrammarFocus.hydrate(container);
+      renderCardRail();
 
       // Restore this authenticated student's saved work after every lesson render.
       // This also covers reconnects and teacher/student view re-renders without
@@ -2200,9 +2210,13 @@
         } else if (["p", "ul", "ol", "li", "h1", "h2", "h3"].includes(tag)) {
           output += `<${tag}>${renderXmlNodeToClassroomHtml(child, fKey)}</${tag}>`;
         } else if (tag === "cosy-instruction") {
-          output += `<div class="font-semibold text-cosy-600 my-2">${renderXmlNodeToClassroomHtml(child, fKey)}</div>`;
+          output += window.CosyLessonSkin
+            ? `<h3 class="ls-task">${renderXmlNodeToClassroomHtml(child, fKey)}</h3>`
+            : `<div class="font-semibold text-cosy-600 my-2">${renderXmlNodeToClassroomHtml(child, fKey)}</div>`;
         } else if (tag === "cosy-blockquote") {
-          output += `<blockquote class="bg-gray-50 border-l-4 border-cosy-500 p-3 my-2 rounded-r-lg text-sm">${renderXmlNodeToClassroomHtml(child, fKey)}</blockquote>`;
+          output += window.CosyLessonSkin
+            ? `<div class="ls-note ls-note--rich">${renderXmlNodeToClassroomHtml(child, fKey)}</div>`
+            : `<blockquote class="bg-gray-50 border-l-4 border-cosy-500 p-3 my-2 rounded-r-lg text-sm">${renderXmlNodeToClassroomHtml(child, fKey)}</blockquote>`;
         } else if (tag === "cosy-vocabulary") {
           const items = child.querySelectorAll("cosy-vocabulary-item");
           output += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-4">`;
@@ -2303,6 +2317,14 @@
           const noteClass = tn.type === "speech" ? "teacher-note-speech" : "teacher-note-instruction";
           const icon = tn.type === "speech" ? "" : "";
           const title = tn.title || (tn.type === "speech" ? "Suggested Speech Script & CCQs" : "Stage Aim & Guidance");
+          if (window.CosyLessonSkin && tn.type !== "speech") {
+            output += window.CosyLessonSkin.teacherNotes([tn]);
+            return;
+          }
+          if (window.CosyLessonSkin && tn.type === "speech") {
+            output += window.CosyLessonSkin.instruction(tn.content || '', { say: true });
+            return;
+          }
           output += `
             <div class="teacher-note-box ${noteClass}">
               <div class="font-bold uppercase text-xs mb-1">${icon} ${title}</div>
@@ -2316,9 +2338,17 @@
         slide.elements.forEach((el, idx) => {
           const fKey = `${prefix}_el_${idx}`;
           if (el.type === "instruction") {
-            output += `<div class="font-semibold text-cosy-600 my-2">${escapeHtml(el.content || '')}</div>`;
+            output += window.CosyLessonSkin
+              ? window.CosyLessonSkin.instruction(el.content)
+              : `<div class="font-semibold text-cosy-600 my-2">${escapeHtml(el.content || '')}</div>`;
           } else if (el.type === "blockquote") {
-            output += `<blockquote class="bg-gray-50 border-l-4 border-cosy-500 p-3 my-2 rounded-r-lg text-sm whitespace-pre-wrap">${escapeHtml(el.content || '')}</blockquote>`;
+            output += window.CosyLessonSkin
+              ? window.CosyLessonSkin.blockquote(el.content)
+              : `<blockquote class="bg-gray-50 border-l-4 border-cosy-500 p-3 my-2 rounded-r-lg text-sm whitespace-pre-wrap">${escapeHtml(el.content || '')}</blockquote>`;
+          } else if (window.CosyLessonSkin && window.CosyLessonSkin.hasBlock(el.type)) {
+            // lead-in, vocab-cards, reading-insight, discussion-prompts, error-correction,
+            // headline-builder, grammar-spotlight, choose-card, wheel
+            output += window.CosyLessonSkin.block(el);
           } else if (el.type === "input") {
             if (el.answers && el.answers.length > 0) answersMap[fKey] = el.answers[0];
             if (typeof el.explanation === 'string' && el.explanation.trim()) explanationsMap[fKey] = el.explanation.trim();
@@ -3849,8 +3879,34 @@
       }
     }
 
+    function renderCardRail() {
+      const pop = document.getElementById('ls-rail-pop');
+      const btn = document.getElementById('ls-rail-btn');
+      if (!pop || !btn) return;
+      const usable = window.CosyLessonSkin && Array.isArray(dynamicSlides) && dynamicSlides.length > 1;
+      btn.hidden = !usable;
+      if (!usable) { pop.hidden = true; return; }
+      pop.innerHTML = window.CosyLessonSkin.cardList(dynamicSlides, currentSlide - 1);
+      pop.querySelectorAll('[data-slide-index]').forEach((b) => {
+        b.addEventListener('click', () => {
+          if (!canControlSlides()) return;
+          goToSlide(Number(b.dataset.slideIndex) + 1);
+          pop.hidden = true; btn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    function toggleCardRail() {
+      const pop = document.getElementById('ls-rail-pop');
+      const btn = document.getElementById('ls-rail-btn');
+      if (!pop) return;
+      pop.hidden = !pop.hidden;
+      btn.setAttribute('aria-expanded', String(!pop.hidden));
+    }
+
     function updateSlideToolbar() {
       document.getElementById('current-slide-num').innerText = currentSlide;
+      if (document.getElementById('ls-rail-pop') && !document.getElementById('ls-rail-pop').hidden) renderCardRail();
       document.getElementById('total-slides-num').innerText = totalSlides;
 
       const prevBtn = document.getElementById('prev-slide-btn');

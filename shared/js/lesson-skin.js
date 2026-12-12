@@ -1,0 +1,390 @@
+/**
+ * CosyLessonSkin — shared visual language for lesson slides (classroom, student, teacher).
+ *
+ * Pure string renderers: every function takes plain data and returns escaped HTML, so the
+ * three pages can drop it in without sharing any state, and it can be unit-tested in Node.
+ * Styling lives in shared/css/lesson-skin.css (all selectors are prefixed `ls-`).
+ *
+ * Inspired by Skyeng's lesson cards: a stage-coloured hero banner, "You can say" teacher
+ * prompts, boxed wordlists, dialogue bubbles and numbered question cards.
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.CosyLessonSkin = factory();
+}(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  // stage id -> banner theme. `tone` maps to a CSS modifier class (ls-tone-*).
+  var STAGES = {
+    'warm-up':          { label: 'Warm-up',       icon: '☀️', tone: 'sun' },
+    'recycling':        { label: 'Recycle',       icon: '🔁', tone: 'sky' },
+    'input':            { label: 'New language',  icon: '🎓', tone: 'sky' },
+    'pronunciation':    { label: 'Sounds',        icon: '🔊', tone: 'violet' },
+    'grammar':          { label: 'Grammar',       icon: '🧩', tone: 'mint' },
+    'reading-listening':{ label: 'Dialogue',      icon: '💬', tone: 'sky' },
+    'freer-practice':   { label: 'Speaking',      icon: '🗣️', tone: 'rose' },
+    'adaptation':       { label: 'Level up',      icon: '🎯', tone: 'violet' },
+    'cool-down':        { label: 'Wrap-up',       icon: '✅', tone: 'mint' }
+  };
+  // More stage names used across the catalog (practice decks, science lessons, XML lessons).
+  STAGES['practice']         = { label: 'Practice',        icon: '✏️', tone: 'mint' };
+  STAGES['homework']         = { label: 'Homework',        icon: '🏠', tone: 'sun' };
+  STAGES['presentation']     = { label: 'Presentation',    icon: '🎓', tone: 'sky' };
+  STAGES['assessment']       = { label: 'Check',           icon: '📝', tone: 'violet' };
+  STAGES['error-correction'] = { label: 'Fix it',          icon: '🔍', tone: 'rose' };
+  STAGES['round']            = { label: 'Round',           icon: '🔁', tone: 'sky' };
+  STAGES['speak-together']   = { label: 'Speak together',  icon: '🗣️', tone: 'rose' };
+
+  // Free-text stage names -> canonical stage id.
+  var STAGE_ALIASES = {
+    'lead-in': 'warm-up', 'warm-up & context': 'warm-up', 'vocabulary discovery': 'input',
+    'grammar & patterns': 'grammar', 'reading & discovery': 'reading-listening', 'critical analysis': 'adaptation',
+    'interactive discussion': 'freer-practice', 'speaking & production': 'freer-practice', 'wrap-up & feedback': 'cool-down',
+    'controlled-practice': 'practice', 'round-1': 'round', 'round-2': 'round', 'grammar-practice': 'practice',
+    'listening': 'reading-listening', 'vocabulary presentation': 'input', 'controlled practice': 'practice',
+    'reading & analysis': 'reading-listening', 'language focus': 'grammar', 'fluency practice': 'freer-practice',
+    'deep discussion': 'freer-practice', 'role-play & debate': 'freer-practice', 'teacher feedback': 'cool-down', 'wrap-up': 'cool-down'
+  };
+  var DEFAULT_STAGE = { label: 'Activity', icon: '📘', tone: 'sky' };
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  // Label lookup: the site's i18n dictionaries when loaded, otherwise the English fallback.
+  function L(key, fallback, params) {
+    try {
+      var i18n = typeof window !== 'undefined' && window.CosyI18n;
+      if (i18n && typeof i18n.t === 'function') {
+        var v = i18n.t('lesson.skin.' + key, params);
+        if (v && v !== 'lesson.skin.' + key) return v;
+      }
+    } catch (e) { /* fall through to English */ }
+    return String(fallback).replace(/\{(\w+)\}/g, function (m, k) { return params && params[k] != null ? params[k] : m; });
+  }
+
+  function stageInfo(stage) {
+    var key = String(stage || '').toLowerCase().trim();
+    key = STAGE_ALIASES[key] || (/^intro-/.test(key) ? 'warm-up' : key);
+    var known = STAGES[key];
+    if (known) return { label: L('stage.' + key, known.label), icon: known.icon, tone: known.tone };
+    return { label: key ? key.replace(/-/g, ' ') : DEFAULT_STAGE.label, icon: DEFAULT_STAGE.icon, tone: DEFAULT_STAGE.tone };
+  }
+
+  // "3. Core Chunks" -> "Core Chunks"; the number is shown separately in the banner.
+  function cleanTitle(title) {
+    return String(title || '').replace(/^\s*\d+\s*[.)]\s*/, '').trim();
+  }
+
+  /** Hero banner shown at the top of a slide. */
+  function slideHeader(slide, index, total, opts) {
+    slide = slide || {};
+    opts = opts || {};
+    var info = stageInfo(slide.stage);
+    // Decks store `duration` inconsistently, so a time chip is shown only when the caller passes minutes.
+    var chip = opts.minutes ? '<span class="ls-chip">' + esc(opts.minutes) + ' min</span>' : '';
+    return '<header class="ls-hero ls-tone-' + info.tone + '">' +
+      '<span class="ls-hero__num" aria-hidden="true">' + esc(index + 1) + '</span>' +
+      '<div class="ls-hero__text">' +
+        '<span class="ls-hero__stamp"><span aria-hidden="true">' + info.icon + '</span> ' + esc(info.label) +
+          (total ? ' <i>' + esc(L('of', '{n} of {total}', { n: index + 1, total: total })) + '</i>' : '') + '</span>' +
+        '<h2 class="ls-hero__title">' + esc(cleanTitle(slide.title)) + '</h2>' +
+        chip +
+      '</div>' +
+    '</header>';
+  }
+
+  /**
+   * Instruction line. Teacher-facing phrasing ("Say…", "Teacher…") and the first instruction of a slide
+   * read as a "You can say" prompt; the rest are task headings in the Skyeng blue.
+   */
+  function instruction(text, opts) {
+    opts = opts || {};
+    var t = String(text || '').trim();
+    if (!t) return '';
+    if (opts.say) {
+      return '<aside class="ls-say"><div class="ls-say__label">' + esc(L('say', 'Try saying')) + '</div><p>' + esc(t) + '</p></aside>';
+    }
+    return '<h3 class="ls-task">' + esc(t) + '</h3>';
+  }
+
+  var DIALOGUE_LINE = /^\s*([A-Z])\s*:\s*(.+)$/;
+  var NUMBERED_LINE = /^\s*(\d+)\s*[.)]\s*(.+)$/;
+  var BULLET_LINE = /^\s*[-•*]\s+(.+)$/;
+  var CHUNK_LINE = /(\.\.\.|…)\s*$/;
+
+  function lines(text) {
+    return String(text || '').split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+  }
+
+  /** Classify a blockquote body so it can be drawn as the right component. */
+  function classify(text) {
+    var ls = lines(text);
+    if (!ls.length) return { kind: 'empty', lines: ls };
+    if (ls.length >= 2 && ls.every(function (l) { return DIALOGUE_LINE.test(l); })) return { kind: 'dialogue', lines: ls };
+    if (ls.length >= 2 && ls.every(function (l) { return NUMBERED_LINE.test(l); })) return { kind: 'questions', lines: ls };
+    var withHead = /^[^:\n]{2,40}:\s*$/.test(ls[0]) && ls.slice(1).every(function (l) { return BULLET_LINE.test(l); });
+    if (withHead) return { kind: 'overview', lines: ls };
+    if (ls.length >= 2 && ls.every(function (l) { return BULLET_LINE.test(l); })) return { kind: 'bullets', lines: ls };
+    if (ls.length >= 3 && ls.filter(function (l) { return CHUNK_LINE.test(l); }).length >= Math.ceil(ls.length / 2)) return { kind: 'wordlist', lines: ls };
+    if (ls.length >= 3 && ls.every(function (l) { return l.length <= 60; })) return { kind: 'wordlist', lines: ls };
+    return { kind: 'note', lines: ls };
+  }
+
+  function dialogue(ls) {
+    var speakers = [];
+    var out = ls.map(function (l) {
+      var m = DIALOGUE_LINE.exec(l);
+      var who = m[1];
+      if (speakers.indexOf(who) === -1) speakers.push(who);
+      var side = speakers.indexOf(who) % 2 === 0 ? 'a' : 'b';
+      return '<div class="ls-bubble ls-bubble--' + side + '"><span class="ls-bubble__who">' + esc(who) + '</span>' +
+        '<p>' + esc(m[2]) + '</p></div>';
+    });
+    return '<div class="ls-dialogue" role="list">' + out.join('') + '</div>';
+  }
+
+  function questions(ls) {
+    return '<ol class="ls-questions">' + ls.map(function (l) {
+      return '<li>' + esc(NUMBERED_LINE.exec(l)[2]) + '</li>';
+    }).join('') + '</ol>';
+  }
+
+  function wordlist(ls, title) {
+    var longest = ls.reduce(function (m, l) { return Math.max(m, l.length); }, 0);
+    // Long lines (whole sentences) need the full width; short chunks and single words can sit in columns.
+    var cols = longest > 34 ? 1 : (longest > 22 ? Math.min(2, ls.length > 4 ? 2 : 1) : (ls.length > 8 ? 3 : (ls.length > 4 ? 2 : 1)));
+    return '<section class="ls-wordlist" style="--ls-cols:' + cols + '">' +
+      (title ? '<div class="ls-wordlist__title">' + esc(title) + '</div>' : '') +
+      '<ol>' + ls.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ol></section>';
+  }
+
+  function overview(ls) {
+    var head = ls[0].replace(/:\s*$/, '');
+    var items = ls.slice(1).map(function (l) { return BULLET_LINE.exec(l)[1]; });
+    return '<section class="ls-overview"><div class="ls-overview__title">' + esc(head) + '</div><ul>' +
+      items.map(function (i) {
+        var m = /^([^:]{2,24}):\s*(.+)$/.exec(i);
+        return m ? '<li><span class="ls-overview__k">' + esc(m[1]) + '</span>' + esc(m[2]) + '</li>' : '<li>' + esc(i) + '</li>';
+      }).join('') + '</ul></section>';
+  }
+
+  /** Blockquote element -> the best-fitting component. */
+  function blockquote(text, opts) {
+    opts = opts || {};
+    var c = classify(text);
+    switch (c.kind) {
+      case 'empty': return '';
+      case 'dialogue': return dialogue(c.lines);
+      case 'questions': return questions(c.lines);
+      case 'overview': return overview(c.lines);
+      case 'bullets': return '<ul class="ls-bullets">' + c.lines.map(function (l) { return '<li>' + esc(BULLET_LINE.exec(l)[1]) + '</li>'; }).join('') + '</ul>';
+      case 'wordlist': return wordlist(c.lines, opts.title || (c.lines.some(function (l) { return CHUNK_LINE.test(l); }) ? L('chunks', 'Useful chunks') : ''));
+      default: return '<div class="ls-note">' + c.lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>';
+    }
+  }
+
+  /** Teacher notes, folded by default so the learner-facing card stays clean. */
+  function teacherNotes(notes) {
+    var items = (notes || []).filter(function (n) { return n && String(n.content || '').trim(); });
+    if (!items.length) return '';
+    return '<details class="ls-notes"><summary>' + esc(L('notes', "Teacher's notes")) + '</summary>' + items.map(function (n) {
+      return '<div class="ls-notes__item"><strong>' + esc(n.title || L('guidance', 'Guidance')) + '</strong><p>' + esc(n.content) + '</p></div>';
+    }).join('') + '</details>';
+  }
+
+  /** "Choose a card": tap one to reveal its prompt. el = { content, options: [string | {label, prompt}] }. */
+  function choiceCards(el) {
+    el = el || {};
+    var opts = (el.options || []).map(function (o) { return typeof o === 'string' ? { label: o } : o; })
+      .filter(function (o) { return o && o.label; });
+    if (!opts.length) return '';
+    return '<section class="ls-choose" data-ls="choose">' +
+      (el.content ? '<h3 class="ls-task">' + esc(el.content) + '</h3>' : '') +
+      '<div class="ls-choose__cards">' + opts.map(function (o, i) {
+        return '<button type="button" class="ls-card" data-ls-card="' + i + '" aria-pressed="false">' + esc(o.label) + '</button>';
+      }).join('') + '</div>' +
+      opts.map(function (o, i) {
+        return o.prompt ? '<p class="ls-choose__prompt" data-ls-prompt="' + i + '" hidden>' + esc(o.prompt) + '</p>' : '';
+      }).join('') + '</section>';
+  }
+
+  /** Spin-the-wheel of prompts. el = { content, items: [string] }. Needs hydrate() once in the DOM. */
+  function wheel(el) {
+    el = el || {};
+    var items = (el.items || []).map(String).filter(Boolean).slice(0, 12);
+    if (items.length < 2) return '';
+    var n = items.length, r = 100, tones = ['#e8f0e9', '#fdf0d5', '#d9f0f2', '#f6dfd6'];
+    var slices = items.map(function (t, i) {
+      var a0 = (i / n) * 2 * Math.PI - Math.PI / 2, a1 = ((i + 1) / n) * 2 * Math.PI - Math.PI / 2, am = (a0 + a1) / 2;
+      var large = (a1 - a0) > Math.PI ? 1 : 0;
+      var d = 'M0 0 L' + (r * Math.cos(a0)).toFixed(2) + ' ' + (r * Math.sin(a0)).toFixed(2) +
+        ' A' + r + ' ' + r + ' 0 ' + large + ' 1 ' + (r * Math.cos(a1)).toFixed(2) + ' ' + (r * Math.sin(a1)).toFixed(2) + ' Z';
+      var deg = (am * 180 / Math.PI);
+      var label = t.length > 22 ? t.slice(0, 21) + '…' : t;
+      return '<path d="' + d + '" fill="' + tones[i % tones.length] + '" stroke="#fff" stroke-width="1"/>' +
+        '<text transform="rotate(' + deg.toFixed(1) + ') translate(' + (r * 0.34) + ' 0)" font-size="6.5" dominant-baseline="middle">' + esc(label) + '</text>';
+    }).join('');
+    return '<section class="ls-wheel" data-ls="wheel" data-ls-count="' + n + '">' +
+      (el.content ? '<h3 class="ls-task">' + esc(el.content) + '</h3>' : '') +
+      '<div class="ls-wheel__stage"><span class="ls-wheel__pin" aria-hidden="true"></span>' +
+      '<svg class="ls-wheel__disc" viewBox="-104 -104 208 208" role="img" aria-label="Prompt wheel">' + slices +
+      '<circle r="9" fill="#375742"/></svg></div>' +
+      '<button type="button" class="ls-btn" data-ls-spin>' + esc(L('spin', 'Spin')) + '</button>' +
+      '<p class="ls-wheel__result" data-ls-result aria-live="polite"></p>' +
+      '<script type="application/json" data-ls-items>' + JSON.stringify(items).replace(/</g, '\\u003c') + '</script>' +
+    '</section>';
+  }
+
+  /* ── Catalog block types (science, B2/C1, discussion decks) ───────────────── */
+
+  function arr(v) { return Array.isArray(v) ? v : []; }
+
+  function leadIn(el) {
+    var qs = arr(el.questions).filter(Boolean);
+    return '<section class="ls-leadin"><div class="ls-leadin__title">' + esc(el.title || L('leadIn', 'Lead-in & Warm-up')) + '</div>' +
+      (el.context ? '<p class="ls-leadin__ctx">' + esc(el.context) + '</p>' : '') +
+      (qs.length ? '<ol class="ls-questions">' + qs.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ol>' : '') +
+      '</section>';
+  }
+
+  function readingInsight(el) {
+    var body = el.text || el.content || '';
+    return '<article class="ls-insight"><span class="ls-insight__tag">' + esc(el.source || L('insight', 'Article insight')) + '</span>' +
+      (el.title ? '<h3 class="ls-insight__title">' + esc(el.title) + '</h3>' : '') +
+      '<p class="ls-insight__body">' + esc(body) + '</p>' +
+      (el.takeaway ? '<p class="ls-insight__take"><strong>' + esc(L('takeaway', 'Core takeaway')) + ':</strong> ' + esc(el.takeaway) + '</p>' : '') +
+      '</article>';
+  }
+
+  function vocabCards(el) {
+    var items = arr(el.items).filter(function (v) { return v && v.word; });
+    if (!items.length) return '';
+    return '<div class="ls-vocab">' + items.map(function (v) {
+      return '<div class="ls-vocab__card"><div class="ls-vocab__word">' + esc(v.word) + '</div>' +
+        (v.definition ? '<div class="ls-vocab__def">' + esc(v.definition) + '</div>' : '') +
+        (v.example ? '<div class="ls-vocab__ex">\u201c' + esc(v.example) + '\u201d</div>' : '') + '</div>';
+    }).join('') + '</div>';
+  }
+
+  function discussionPrompts(el) {
+    var ps = arr(el.prompts).filter(Boolean);
+    if (!ps.length) return '';
+    return '<ol class="ls-questions">' + ps.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ol>';
+  }
+
+  function errorCorrection(el) {
+    var pairs = arr(el.pairs).filter(function (p) { return p && (p.incorrect || p.correct); });
+    if (!pairs.length) return '';
+    return '<div class="ls-fix">' + pairs.map(function (p) {
+      return '<div class="ls-fix__row"><span class="ls-fix__wrong"><b>' + esc(L('wrong', 'Wrong')) + '</b> ' + esc(p.incorrect || '') + '</span>' +
+        '<span class="ls-fix__arrow" aria-hidden="true">\u2192</span>' +
+        '<span class="ls-fix__right"><b>' + esc(L('right', 'Right')) + '</b> ' + esc(p.correct || '') + '</span>' +
+        (p.note ? '<span class="ls-fix__note">' + esc(p.note) + '</span>' : '') + '</div>';
+    }).join('') + '</div>';
+  }
+
+  /** Display-only: the classroom shows the prompt, learners answer on their own screens. */
+  function headlineBuilder(el) {
+    var ls = lines(el.headline);
+    return '<section class="ls-note"><p><strong>' + esc(el.prompt || L('headline', 'Complete the headline')) + '</strong></p>' +
+      ls.map(function (l) { return '<p><em>' + esc(l) + '</em></p>'; }).join('') + '</section>';
+  }
+
+  /** Explanation text, then the word bank as chips; tasks stay as plain lines. */
+  function grammarSpotlight(el) {
+    var head = '<div class="ls-wordlist__title">' + esc(el.title || L('languageFocus', 'Language focus')) + '</div>';
+    var ls = lines(el.content), mode = 'text', text = [], bank = [], tasks = [];
+    ls.forEach(function (l) {
+      if (/word bank\s*:/i.test(l)) { mode = 'bank'; return; }
+      if (/^task\s*\d/i.test(l) || /^[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(l)) { mode = 'tasks'; if (!/^task\s*\d/i.test(l)) return; }
+      if (mode === 'bank') { if (l.length <= 30) bank.push(l); else { mode = 'tasks'; tasks.push(l); } }
+      else if (mode === 'tasks') tasks.push(l);
+      else text.push(l);
+    });
+    return '<section class="ls-spot">' + head +
+      text.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') +
+      (bank.length ? '<div class="ls-chips">' + bank.map(function (w) { return '<span class="ls-chips__w">' + esc(w) + '</span>'; }).join('') + '</div>' : '') +
+      tasks.map(function (l) { return '<p class="ls-spot__task">' + esc(l) + '</p>'; }).join('') + '</section>';
+  }
+
+  /** Display-only: recordings are made and submitted on the learner's own screen. */
+  function recordTask(el) {
+    var secs = Number(el && el.time) || 120;
+    return '<aside class="ls-say"><div class="ls-say__label">\uD83C\uDF99 ' + esc(L('voiceTask', 'Voice task \u00b7 {seconds} s', { seconds: secs })) + '</div></aside>';
+  }
+
+  var BLOCKS = {
+    'record': recordTask,
+    'lead-in': leadIn, 'reading-insight': readingInsight, 'vocab-cards': vocabCards, 'discussion-prompts': discussionPrompts,
+    'error-correction': errorCorrection, 'headline-builder': headlineBuilder, 'grammar-spotlight': grammarSpotlight,
+    'choose-card': choiceCards, 'wheel': wheel
+  };
+
+  /** True when the skin can draw this element type. */
+  function hasBlock(type) { return Object.prototype.hasOwnProperty.call(BLOCKS, type); }
+
+  /** Any supported catalog block -> HTML ('' for unsupported types). */
+  function block(el) { return el && hasBlock(el.type) ? BLOCKS[el.type](el) : ''; }
+
+  var wheelState = typeof WeakMap === 'function' ? new WeakMap() : null;
+
+  function onClick(e) {
+    var t = e.target; if (!t || !t.closest) return;
+    var card = t.closest('[data-ls-card]');
+    if (card) {
+      var sec = card.closest('[data-ls="choose"]');
+      sec.querySelectorAll('[data-ls-card]').forEach(function (b) {
+        var on = b === card; b.classList.toggle('is-picked', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      sec.querySelectorAll('[data-ls-prompt]').forEach(function (p) { p.hidden = p.getAttribute('data-ls-prompt') !== card.getAttribute('data-ls-card'); });
+      return;
+    }
+    var spin = t.closest('[data-ls-spin]');
+    if (spin) {
+      var w = spin.closest('[data-ls="wheel"]'), st = wheelState.get(w) || { rot: 0, busy: false };
+      var items = []; try { items = JSON.parse(w.querySelector('[data-ls-items]').textContent); } catch (err) { items = []; }
+      if (st.busy || !items.length) return;
+      st.busy = true; wheelState.set(w, st);
+      var pick = Math.floor(Math.random() * items.length), seg = 360 / items.length;
+      st.rot += 360 * 4 + (360 - (pick * seg + seg / 2)) - (st.rot % 360);
+      w.querySelector('.ls-wheel__disc').style.transform = 'rotate(' + st.rot + 'deg)';
+      var out = w.querySelector('[data-ls-result]'); out.textContent = '';
+      setTimeout(function () { out.textContent = items[pick]; st.busy = false; }, 2300);
+    }
+  }
+
+  /** One document-level listener drives every choice card and wheel, so pages that re-render slides need no re-binding. */
+  function hydrate() {
+    if (typeof document === 'undefined' || hydrate.done) return;
+    hydrate.done = true;
+    document.addEventListener('click', onClick);
+  }
+  if (typeof document !== 'undefined') hydrate();
+
+  /** Wrap a card's body so the stylesheet can scope itself. */
+  function slideShell(slide, index, total, bodyHtml, opts) {
+    return '<article class="ls-slide">' + slideHeader(slide, index, total, opts) + '<div class="ls-body">' + bodyHtml + '</div></article>';
+  }
+
+  /** Left/right rail listing every card of the lesson, Skyeng style. current is a zero-based index. */
+  function cardList(slides, current) {
+    var items = (slides || []).map(function (s, i) {
+      var info = stageInfo(s.stage);
+      return '<li><button type="button" class="ls-rail__item' + (i === current ? ' is-current' : '') + '" data-slide-index="' + i + '"' +
+        (i === current ? ' aria-current="step"' : '') + '>' +
+        '<span class="ls-rail__n">' + (i + 1) + '</span>' +
+        '<span class="ls-rail__icon ls-tone-' + info.tone + '" aria-hidden="true">' + info.icon + '</span>' +
+        '<span class="ls-rail__t">' + esc(cleanTitle(s.title)) + '</span></button></li>';
+    });
+    return '<nav class="ls-rail" aria-label="Lesson cards"><div class="ls-rail__head">Lesson · ' + items.length + ' cards</div><ol>' + items.join('') + '</ol></nav>';
+  }
+
+  return {
+    stageInfo: stageInfo, cleanTitle: cleanTitle, classify: classify,
+    slideHeader: slideHeader, instruction: instruction, blockquote: blockquote,
+    slideShell: slideShell, label: L, block: block, hasBlock: hasBlock, cardList: cardList, teacherNotes: teacherNotes, choiceCards: choiceCards, wheel: wheel, hydrate: hydrate, escapeHtml: esc
+  };
+}));
