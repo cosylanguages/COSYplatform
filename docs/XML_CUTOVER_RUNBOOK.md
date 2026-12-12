@@ -1,5 +1,7 @@
 # XML → JSON deck cutover: first-course runbook (`spoken-fr`, 5 lessons)
 
+> **Superseded (2026-12-12):** lessons are no longer published to Supabase; they live in GitHub only and the `publish-content` workflow was removed. The publish steps below are kept for history and no longer apply.
+
 Background and reasoning: `LESSON_FORMAT_DECISION.md`. The lesson path stays the id; only the stored body becomes a JSON deck, so progress, saved answers, roadmap entries and taught marks keep working.
 
 This was rehearsed on a scratch copy of the repo. Rehearsal results:
