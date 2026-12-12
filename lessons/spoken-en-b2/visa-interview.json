@@ -93,24 +93,6 @@
         {
           "type": "instruction",
           "content": "Keep going for two minutes. The teacher will only prompt if you stop."
-        },
-        {
-          "type": "choose-card",
-          "content": "Choose a card and answer",
-          "options": [
-            {
-              "label": "Purpose of travel",
-              "prompt": "Answer in two sentences: why are you travelling and for how long?"
-            },
-            {
-              "label": "Proof of plans",
-              "prompt": "Name two documents that show your plans and say what each proves."
-            },
-            {
-              "label": "Return plan",
-              "prompt": "Explain what ties you to your home country and why you will come back."
-            }
-          ]
         }
       ]
     },
@@ -287,18 +269,6 @@
         {
           "type": "input",
           "placeholder": "My purpose is ... . I can prove ... ."
-        },
-        {
-          "type": "wheel",
-          "content": "Spin the wheel and start the interview with this purpose",
-          "items": [
-            "I'm applying for a tourist visa.",
-            "I'm applying for a student visa.",
-            "I'm travelling for a conference.",
-            "I'm visiting family.",
-            "I'm going for a work trip.",
-            "I'm attending a wedding."
-          ]
         }
       ]
     },
