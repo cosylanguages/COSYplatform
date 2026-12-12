@@ -93,24 +93,6 @@
         {
           "type": "instruction",
           "content": "Keep going for two minutes. The teacher will only prompt if you stop."
-        },
-        {
-          "type": "choose-card",
-          "content": "Choose a card and answer",
-          "options": [
-            {
-              "label": "Do you vote?",
-              "prompt": "Say whether you vote and why. Use one chunk from the last card."
-            },
-            {
-              "label": "A right I value",
-              "prompt": "Name one right you value and explain what would change without it."
-            },
-            {
-              "label": "A duty I take seriously",
-              "prompt": "Describe one duty citizens have and how you meet it."
-            }
-          ]
         }
       ]
     },
@@ -287,18 +269,6 @@
         {
           "type": "input",
           "placeholder": "Citizens are ... . You have the right to ... ."
-        },
-        {
-          "type": "wheel",
-          "content": "Spin the wheel and give two arguments for and two against",
-          "items": [
-            "Voting should be compulsory.",
-            "Cities should ban cars downtown.",
-            "School uniforms should be abolished.",
-            "Public transport should be free.",
-            "Social media should have an age limit.",
-            "The school week should be four days."
-          ]
         }
       ]
     },
