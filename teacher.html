@@ -3828,6 +3828,7 @@
 
         let lessonTitle = "Interactive Teacher View";
         window.currentTeacherSlides = [];
+        window.currentTeacherLessonMeta = null;
         window.currentTeacherSlideIdx = 0;
 
         if (window.CosyLessons.isXmlContent(text)) {
@@ -3849,6 +3850,7 @@
           });
         } else {
           const jsonData = JSON.parse(text);
+          window.currentTeacherLessonMeta = jsonData;
           await mergeTeacherEditionNotes(jsonData, lessonPath);
           lessonTitle = jsonData.title || lessonTitle;
           jsonData.slides.forEach(s => {
@@ -4040,7 +4042,7 @@
           ${window.CosyLessonSkin ? `
           <div class="ls-slide">
             ${window.CosyLessonSkin.slideHeader(slide, idx, (window.currentTeacherSlides || []).length)}
-            <div class="slide-body ls-body">${slide.htmlContent}</div>
+            <div class="slide-body ls-body">${idx === 0 ? window.CosyLessonSkin.lessonOverview(window.currentTeacherLessonMeta, { teacher: true }) : ''}${slide.htmlContent}</div>
           </div>` : `
           <div class="slide-title">
             <span>Slide ${idx + 1}: ${slide.title}</span>

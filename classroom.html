@@ -1127,6 +1127,7 @@
     let activeVideoLink = '';
     let currentLessonPath = 'default';
     let currentLessonTitle = 'Live lesson';
+    let currentLessonMeta = null;
     let classroomCourseId = '';
     let classroomPresence = null;
     let classroomPresenceWarningShown = false;
@@ -2091,6 +2092,7 @@
       const cosyLesson = xmlDoc.querySelector("cosy-lesson");
       const title = cosyLesson ? (cosyLesson.getAttribute("title") || "Live Lesson") : "Live Lesson";
       currentLessonTitle = title;
+      currentLessonMeta = null;
       const titleEl = document.getElementById("lesson-title");
       if (titleEl) titleEl.innerText = title;
 
@@ -2116,6 +2118,7 @@
       resetLessonAnswerMetadata();
       resetStageHistory();
       currentLessonTitle = jsonData.title || "Live Lesson";
+      currentLessonMeta = jsonData;
       const titleEl = document.getElementById("lesson-title");
       if (titleEl) titleEl.innerText = jsonData.title || "Live Lesson";
       if (!jsonData.slides || jsonData.slides.length === 0) return;
@@ -2157,7 +2160,8 @@
 
         if (window.CosyLessonSkin) {
           slideDiv.innerHTML = `<div class="bg-white rounded-3xl p-4 md:p-6 shadow-sm border border-cosy-200">${window.CosyLessonSkin.slideShell(
-            { title: slide.title, stage: slide.stage }, idx, dynamicSlides.length, innerContent)}</div>`;
+            { title: slide.title, stage: slide.stage }, idx, dynamicSlides.length,
+            (idx === 0 ? window.CosyLessonSkin.lessonOverview(currentLessonMeta, { teacher: currentRole === 'teacher' }) : '') + innerContent)}</div>`;
         } else {
           slideDiv.innerHTML = `
           <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-cosy-200">
@@ -3939,6 +3943,15 @@
         });
       });
     }
+
+    document.addEventListener('click', (ev) => {
+      const v = ev.target.closest && ev.target.closest('[data-rail-view]');
+      if (!v) return;
+      const nav = v.closest('.ls-rail');
+      if (!nav) return;
+      nav.classList.toggle('is-grid', v.dataset.railView === 'grid');
+      nav.querySelectorAll('[data-rail-view]').forEach((b) => b.setAttribute('aria-pressed', String(b === v)));
+    });
 
     function toggleCardRail() {
       const pop = document.getElementById('ls-rail-pop');
