@@ -157,6 +157,37 @@ function parseContentMetadata(filePath, fileContent) {
   };
 }
 
+/**
+ * A converted JSON deck can take over an XML lesson without changing the lesson's id. The deck opts in by
+ * naming the XML file it replaces (`"supersedes": "lessons/<course>/<name>.xml"`, written by
+ * `xml-lesson-to-json.py --beside`). When the XML lesson is published, the deck's body is stored under the
+ * XML lesson's id, so roadmap paths, taught-lesson rows and saved answers keep working.
+ * A deck without that stamp (for example a hand-built JSON that happens to share the name) is left alone.
+ *
+ * @returns {{content: string, relativePath: string} | null}
+ */
+function findSupersedingDeck(xmlFilePath, xmlContent) {
+  if (!xmlFilePath.endsWith('.xml')) return null;
+  const jsonPath = xmlFilePath.replace(/\.xml$/, '.json');
+  if (!fs.existsSync(jsonPath)) return null;
+  const xmlRelative = path.relative(process.cwd(), xmlFilePath).replace(/\\/g, '/');
+  let deck;
+  const content = fs.readFileSync(jsonPath, 'utf8');
+  try { deck = JSON.parse(content); } catch (e) { return null; }
+  if (!deck || deck.supersedes !== xmlRelative) return null;
+
+  // Refuse a deck that would change what the row means (id, level, language).
+  const fromXml = parseContentMetadata(xmlFilePath, xmlContent);
+  const fromDeck = parseContentMetadata(jsonPath, content);
+  for (const field of ['primaryKey', 'level', 'language']) {
+    if (fromXml[field] !== fromDeck[field]) {
+      throw new Error(`${path.relative(process.cwd(), jsonPath)} supersedes ${xmlRelative} but its ${field} ` +
+        `(${fromDeck[field]}) differs from the XML lesson's (${fromXml[field]}).`);
+    }
+  }
+  return { content, relativePath: path.relative(process.cwd(), jsonPath).replace(/\\/g, '/') };
+}
+
 function buildLiveSet(roadmapsDir = path.join(process.cwd(), 'roadmaps')) {
   const LIVE = new Set();
   const teacherLedLessons = new Set();
@@ -323,8 +354,11 @@ async function publishToSupabase() {
       }
     }
 
-    const fileContent = fs.readFileSync(filePath, 'utf8');
-    const meta = parseContentMetadata(filePath, fileContent);
+    const xmlOrFileContent = fs.readFileSync(filePath, 'utf8');
+    const meta = parseContentMetadata(filePath, xmlOrFileContent);
+    const superseding = relativePath.startsWith('lessons/') ? findSupersedingDeck(filePath, xmlOrFileContent) : null;
+    // Same id, level and language either way; only the stored body changes.
+    const fileContent = superseding ? superseding.content : xmlOrFileContent;
 
     if (meta.disagreement) {
       disagreements.push(meta.disagreement);
@@ -363,7 +397,7 @@ async function publishToSupabase() {
           lesson_id: meta.relativePath,
           level: meta.level,
           language: meta.language,
-          content: sanitizeStudentLessonContent(meta.relativePath, fileContent),
+          content: sanitizeStudentLessonContent(superseding ? superseding.relativePath : meta.relativePath, fileContent),
           updated_at: new Date().toISOString()
         });
       }
@@ -502,4 +536,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { parseContentMetadata, getAllFiles, getFolderLanguage, buildLiveSet, publishToSupabase };
+module.exports = { findSupersedingDeck, parseContentMetadata, getAllFiles, getFolderLanguage, buildLiveSet, publishToSupabase };

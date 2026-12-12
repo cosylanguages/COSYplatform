@@ -59,10 +59,14 @@ a JSON deck.
 1. Loaders choose the parser from the content (`<` means XML, otherwise JSON), not from the file
    extension. Today `classroom.html`, `student.html` and `teacher.html` each test
    `lessonPath.endsWith('.xml')`. This is backward compatible and has to ship first.
-2. Convert with `python3 scripts/xml-lesson-to-json.py --beside` (never overwrites; skips the 3 clashes).
+2. Convert with `python3 scripts/xml-lesson-to-json.py --beside`. It never overwrites (the 3 name clashes are
+   skipped and reported) and stamps each deck `"supersedes": "lessons/<course>/<name>.xml"`.
 3. (done in the converter) widgets of `discussion-en/4-day-work-week` map to `vocab-cards` and `record`.
-4. Publish the JSON bodies under the existing `.xml` ids (a database step for an owner with Supabase
-   access; see `scripts/publish_to_supabase.js`). Verify one course end to end before the rest.
+4. Publish. `scripts/publish_to_supabase.js` now stores a stamped deck's body under the XML lesson's own id
+   (`findSupersedingDeck`): same `lesson_id`, same level and language, JSON body, sanitised as JSON for
+   students. A deck without the stamp is ignored, so the 3 hand-built clashes are unaffected, and a deck
+   whose id or level differs from the XML's is refused. Needs the Supabase service key, so an owner runs it.
+   Verify one course end to end (teacher, student, saved answers, taught marks) before the rest.
 5. Regenerate platform stats; author can-do / unit / theme / grammar ids per course (conversion is the
    floor, not the finish line).
 6. Only when step 4 is verified for every course: retire the `cosy-*` renderers and the XML files, and

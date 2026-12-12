@@ -17,7 +17,8 @@ Usage:
   python3 scripts/xml-lesson-to-json.py --dry-run            # report only
   python3 scripts/xml-lesson-to-json.py --dry-run --write    # docs/XML_MIGRATION_DRY_RUN.md
   python3 scripts/xml-lesson-to-json.py --convert lessons/spoken-en/4-day-work-week.xml --out /tmp
-  python3 scripts/xml-lesson-to-json.py --beside             # write <name>.json next to every <name>.xml
+  python3 scripts/xml-lesson-to-json.py --beside             # write <name>.json next to every <name>.xml,
+                                                             # stamped "supersedes": "<path of the .xml>"
 
 Writing never overwrites. If <name>.json already exists (three do today: english-b2/relaxation-and-hygge,
 english-c1/opposites-attract, introductory/introductory-b1) or two sources would write the same file, the
@@ -251,8 +252,12 @@ def main() -> int:
                 skipped.append((os.path.relpath(path, ROOT), "target exists: " + os.path.relpath(target, ROOT)))
                 continue
             claimed.add(key)
+            out_deck = deck
+            if args.beside:
+                # The publisher serves this body under the XML lesson's id only when the stamp names that XML file.
+                out_deck = {**deck, "supersedes": os.path.relpath(path, ROOT).replace(os.sep, "/")}
             with open(target, "w", encoding="utf-8") as handle:
-                json.dump(deck, handle, ensure_ascii=False, indent=2)
+                json.dump(out_deck, handle, ensure_ascii=False, indent=2)
             written += 1
         print(f"wrote {written} decks" + (f" beside their XML" if args.beside else f" to {args.out}"))
         for name, why in skipped:

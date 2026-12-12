@@ -87,3 +87,17 @@ test('the real discussion-en/4-day-work-week lesson converts with its widgets in
     assert.equal(els.find((e) => e.type === 'vocab-cards').items[0].word, 'Burnout');
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
+
+test('--beside stamps the deck with the XML it replaces; --out does not', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'xmlconv-'));
+  try {
+    fs.writeFileSync(path.join(dir, 's.xml'), XML('s'));
+    run(['--convert', path.join(dir, 's.xml'), '--beside']);
+    const stamped = JSON.parse(fs.readFileSync(path.join(dir, 's.json'), 'utf8'));
+    assert.match(stamped.supersedes, /s\.xml$/);
+    assert.ok(!path.isAbsolute(stamped.supersedes) || stamped.supersedes.startsWith('..'), 'relative to the repo root');
+    fs.rmSync(path.join(dir, 's.json'));
+    run(['--convert', path.join(dir, 's.xml'), '--out', dir]);
+    assert.equal(JSON.parse(fs.readFileSync(path.join(dir, 's.json'), 'utf8')).supersedes, undefined);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
