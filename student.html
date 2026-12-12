@@ -2090,6 +2090,14 @@
         const text = await window.CosyLessons.loadLessonContent(lessonPath, 'student');
 
         window.currentStudentLessonPath = lessonPath;
+        try { // answers saved before the .xml -> .json rename live under the old path
+          const oldKey = `cosy_ans_${lessonPath.replace(/\.json$/, '.xml')}`, newKey = `cosy_ans_${lessonPath}`;
+          const old = localStorage.getItem(oldKey);
+          if (old && oldKey !== newKey) {
+            localStorage.setItem(newKey, JSON.stringify({ ...JSON.parse(old), ...JSON.parse(localStorage.getItem(newKey) || '{}') }));
+            localStorage.removeItem(oldKey);
+          }
+        } catch (e) { /* storage unavailable */ }
 
         window.studentSubmissions = {};
         if (window.CosyAuth && window.CosyAuth.client) {

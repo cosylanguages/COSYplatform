@@ -41,3 +41,8 @@ test('student, teacher and classroom pick the parser from the content', () => {
     assert.doesNotMatch(html, /lessonPath\.endsWith\('\.xml'\)/, page + ' still branches on the extension');
   }
 });
+
+test('answers saved in the browser under an old .xml path are carried to the .json path', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'student.html'), 'utf8');
+  assert.match(html, /cosy_ans_\$\{lessonPath\.replace\(\/\\\.json\$\/, '\.xml'\)\}/);
+});
