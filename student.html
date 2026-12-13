@@ -640,7 +640,7 @@
         renderLesson(lessonParam, authData.profile);
       } else if (courseParam) {
         // A direct course URL must honour the same entitlement rules as the catalog.
-        if (!window.CosyAuth.canAccessCourseId(courseParam, authData.profile)) {
+        if (!window.CosyAuth.canAccessCourseId(courseParam, authData.profile) || !courseIsInStudentScope(courseParam)) {
           renderAccessDenied('Course unavailable', 'You do not have access to this course.', courseParam);
           return;
         }
@@ -648,6 +648,18 @@
       } else {
         renderStudentCatalog(authData.profile);
       }
+    }
+
+    // A student sees only their own courses: enrolled, granted, or one they have been taught a lesson in.
+    // Everything else in their language and level is not theirs to browse, even by typing the address.
+    function courseIsInStudentScope(courseId) {
+      if (!window.currentTaughtLessons || !window.CosyTaughtLessons) return true;
+      const course = (window.CosyAuth.FULL_MANIFEST || []).find(c => c.id === courseId);
+      if (!course) return true;
+      return window.CosyTaughtLessons.scopeCourses(window.currentTaughtLessons, [course], {
+        enrollmentIds: window.CosyAuth.enrollmentCourseIds,
+        grantedIds: window.CosyAuth.grantedCourseIds
+      }).length > 0;
     }
 
     function studentTaughtTranslate(key) {
