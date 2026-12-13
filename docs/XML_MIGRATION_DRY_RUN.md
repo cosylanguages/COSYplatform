@@ -26,6 +26,8 @@ not the finish line.
 |---|---|
 | blockquote | 5439 |
 | instruction | 5257 |
+| record | 3 |
+| vocab-cards | 1 |
 
 ## Slides by stage
 
@@ -56,23 +58,23 @@ interactivity unless mapped by hand afterwards.
 
 | tag | occurrences |
 |---|---|
-| cosy-vocabulary | 3 |
 | cosy-vocabulary-item | 3 |
+| cosy-vocabulary | 3 |
+| cosy-select-item-title | 3 |
 | cosy-choice-option-title | 3 |
-| cosy-choice | 3 |
 | cosy-select-item | 3 |
 | cosy-select | 3 |
-| cosy-choice-option-content | 3 |
 | cosy-choice-option | 3 |
-| cosy-select-item-title | 3 |
+| cosy-choice-option-content | 3 |
+| cosy-choice | 3 |
+| cosy-test-item | 2 |
+| cosy-test | 2 |
+| cosy-choice-image | 2 |
+| cosy-test-question-text | 2 |
 | cosy-choice-image-option | 2 |
 | cosy-test-question | 2 |
-| cosy-choice-image | 2 |
-| cosy-test | 2 |
-| cosy-test-item | 2 |
-| cosy-test-question-text | 2 |
-| cosy-dnd-text-drag | 1 |
-| cosy-dnd-text-drop | 1 |
-| cosy-dnd-text-content | 1 |
-| cosy-dnd-text | 1 |
 | cosy-dnd-text-drags | 1 |
+| cosy-dnd-text | 1 |
+| cosy-dnd-text-drop | 1 |
+| cosy-dnd-text-drag | 1 |
+| cosy-dnd-text-content | 1 |

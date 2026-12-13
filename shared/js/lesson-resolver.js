@@ -41,6 +41,15 @@
     return JSON.stringify(body);
   }
 
+  /**
+   * True when a lesson body is XML. The body decides, not the lesson path: a lesson keeps the same id
+   * (often an `.xml` path, which progress and taught-lesson rows are keyed by) while its stored body
+   * moves from XML to a JSON deck.
+   */
+  function isXmlContent(text) {
+    return typeof text === 'string' && text.replace(/^\uFEFF/, '').trimStart().charAt(0) === '<';
+  }
+
   async function loadLessonContent(client, lessonPath, role) {
     const pathParts = typeof lessonPath === 'string' ? lessonPath.split('/') : [];
     if (
@@ -194,8 +203,9 @@
   };
 
   CosyLessons.mergeStudioTeacherView = mergeStudioTeacherView;
+  CosyLessons.isXmlContent = isXmlContent;
   global.CosyLessons = CosyLessons;
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { loadLessonContent, mergeStudioTeacherView };
+    module.exports = { loadLessonContent, mergeStudioTeacherView, isXmlContent };
   }
 })(typeof window !== 'undefined' ? window : global);

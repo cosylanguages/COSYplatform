@@ -1,0 +1,20 @@
+-- OWNER-RUN, REVIEW FIRST. Not a migration: do not place in supabase/migrations.
+-- After the XML -> JSON rename, server-side progress rows keyed by the old lesson path
+-- (lessons/<course>/<name>.xml) no longer match the lesson's new id (.json).
+-- Browser-saved answers are carried over automatically by student.html; these are not.
+--
+-- 1. List the tables that hold a lesson path and what they contain:
+--    select table_name, column_name from information_schema.columns
+--    where table_schema='public' and column_name in ('lesson_id','lesson_path') order by 1;
+-- 2. For each table WITHOUT a foreign key to public.lessons(id) (e.g. taught_lessons, lesson_answers,
+--    lesson_submissions, homework_assignments), run a dry count, then the update:
+--
+--    select count(*) from public.taught_lessons where lesson_id like 'lessons/%.xml';
+--    update public.taught_lessons set lesson_id = regexp_replace(lesson_id, '\.xml$', '.json')
+--      where lesson_id like 'lessons/%.xml'
+--      and not exists (select 1 from public.taught_lessons t2   -- skip rows that would collide on (student_id, lesson_id)
+--        where t2.student_id = taught_lessons.student_id and t2.lesson_id = regexp_replace(taught_lessons.lesson_id, '\.xml$', '.json'));
+--
+-- 3. Tables with a foreign key to public.lessons(id) need the matching public.lessons row first;
+--    since lessons are no longer published to Supabase, decide per table whether to drop that FK.
+-- 4. Run inside a transaction on a copy first, and check the unique constraints of each table.
