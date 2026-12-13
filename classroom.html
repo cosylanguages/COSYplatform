@@ -22,6 +22,7 @@
   <!-- Config & Auth Guard -->
   <script src="shared/js/config.js?v=20261207-3"></script>
   <script src="shared/js/auth-guard.js?v=20261207-3"></script>
+  <script src="shared/js/student-taught-lessons.js?v=20261209-2"></script>
   <script src="shared/js/turn.js?v=20261207-3"></script>
   <script src="shared/js/progress.js?v=20261207-3"></script>
   <script src="shared/js/auth-sso.js?v=20261207-2"></script>
@@ -1091,6 +1092,23 @@
       return allowed.includes(effectiveRole);
     }
 
+    // Students open only the lessons they have been taught. This covers a lesson named in the address
+    // bar. A lesson the teacher is teaching arrives as a 'load-lesson' packet and is not affected.
+    async function mayOpenLessonFromAddress(lessonPath) {
+      const rule = window.CosyTaughtLessons;
+      if (!rule || !rule.appliesTo(userProfile)) return true;
+      const state = await rule.load(window.CosyAuth && window.CosyAuth.client);
+      return rule.isOpen(state, lessonPath);
+    }
+
+    function showLessonNotOpenToast() {
+      const t = key => (window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key) : key);
+      const title = t('student.lessons.locked.title');
+      const body = t('student.lessons.locked.body');
+      const msg = `${title === 'student.lessons.locked.title' ? 'This lesson is not open yet.' : title} ${body === 'student.lessons.locked.body' ? 'It opens after your teacher has taught it in class.' : body}`;
+      if (window.CosyUI && window.CosyUI.toast) CosyUI.toast(msg, 'warning');
+    }
+
     function showTeacherOnlyToast() {
       const msg = (window.CosyI18n && window.CosyI18n.t)
         ? window.CosyI18n.t('classroom.teacherOnlyControl')
@@ -1244,7 +1262,14 @@
       }
 
       if (lessonParam && isSafeLessonPath(lessonParam)) {
-        await loadDynamicLesson(lessonParam);
+        if (await mayOpenLessonFromAddress(lessonParam)) {
+          await loadDynamicLesson(lessonParam);
+        } else {
+          // A student does not pick a lesson from the address bar. In a live class the teacher's lesson
+          // is sent to every student who connects, so nothing is lost by waiting for it.
+          updateSlideToolbar();
+          showLessonNotOpenToast();
+        }
       } else {
         updateSlideToolbar();
       }

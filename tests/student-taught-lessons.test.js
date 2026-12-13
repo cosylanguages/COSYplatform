@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
+const { JSDOM } = require('jsdom');
 
 global.window = {};
 require('../shared/js/student-taught-lessons.js');
@@ -160,4 +161,101 @@ test('the database function only reads, only for the caller, and only signed-in 
   assert.doesNotMatch(body, /\b(INSERT|UPDATE|DELETE)\b/, 'the function only reads');
   assert.match(sql, /REVOKE ALL ON FUNCTION public\.list_my_taught_lessons\(\) FROM PUBLIC, anon/);
   assert.match(sql, /GRANT EXECUTE ON FUNCTION public\.list_my_taught_lessons\(\) TO authenticated/);
+});
+
+
+// ---------- The two other ways to reach a lesson: a course address, and the classroom address bar ----------
+function extractFunction(source, name) {
+  let start = source.indexOf(`function ${name}(`);
+  assert.ok(start >= 0, `${name} not found`);
+  if (source.slice(Math.max(0, start - 6), start) === 'async ') start -= 6;
+  const body = source.slice(start).search(/\)\s*\{/);
+  let depth = 0;
+  for (let i = source.indexOf('{', start + body); i < source.length; i += 1) {
+    if (source[i] === '{') depth += 1;
+    if (source[i] === '}' && --depth === 0) return source.slice(start, i + 1);
+  }
+  throw new Error(`${name} is not balanced`);
+}
+
+test('typing a course address does not open a course that is not the student\'s own', async () => {
+  const html = read('student.html');
+  const route = html.slice(html.indexOf('} else if (courseParam) {'), html.indexOf('renderStudentCatalog(authData.profile);'));
+  assert.match(route, /if \(!window\.CosyAuth\.canAccessCourseId\(courseParam, authData\.profile\) \|\| !courseIsInStudentScope\(courseParam\)\) \{\s*renderAccessDenied\('Course unavailable'/, 'the route refuses a course outside the student\'s scope');
+  assert.ok(route.indexOf('courseIsInStudentScope') < route.indexOf('renderCourseRoadmap('), 'and does so before the roadmap is drawn');
+
+  // The decision itself, run for real.
+  const code = extractFunction(html, 'courseIsInStudentScope');
+  const decide = async ({ rows, enrolled = [], granted = [], error }) => {
+    const w = new JSDOM('<body></body>', { runScripts: 'outside-only' }).window;
+    w.eval(read('shared/js/student-taught-lessons.js'));
+    w.CosyAuth = { FULL_MANIFEST: [{ id: 'mine' }, { id: 'granted-one' }, { id: 'taught-one' }, { id: 'same-language-level' }], enrollmentCourseIds: new Set(enrolled), grantedCourseIds: new Set(granted),
+      client: { rpc: async () => ({ data: rows || [], error: error || null }) } };
+    const warn = console.warn; console.warn = () => {};
+    w.currentTaughtLessons = await w.CosyTaughtLessons.load(w.CosyAuth.client);
+    console.warn = warn;
+    w.eval(`${code}; window.decide = courseIsInStudentScope;`);
+    return w.decide;
+  };
+  const rule = await decide({ rows: [{ lesson_id: 'x', course_id: 'taught-one' }], enrolled: ['mine'], granted: ['granted-one'] });
+  assert.equal(rule('mine'), true);
+  assert.equal(rule('granted-one'), true);
+  assert.equal(rule('taught-one'), true);
+  assert.equal(rule('same-language-level'), false, 'a course that merely matches their language and level is not theirs');
+  assert.equal(rule('not-in-the-manifest'), true, 'unknown ids are left to the existing access check');
+  const off = await decide({ error: { message: 'Could not find the function' }, enrolled: [] });
+  assert.equal(off('same-language-level'), true, 'when the rule is not in force nothing changes');
+});
+
+async function classroomHarness({ profile, rows, error, noRule }) {
+  const html = read('classroom.html');
+  const code = ['mayOpenLessonFromAddress', 'showLessonNotOpenToast'].map(name => extractFunction(html, name)).join('\n');
+  const w = new JSDOM('<body></body>', { runScripts: 'outside-only' }).window;
+  const toasts = [];
+  w.CosyUI = { toast: (message, kind) => toasts.push([message, kind]) };
+  w.CosyAuth = { client: { rpc: async () => ({ data: rows || [], error: error || null }) } };
+  if (!noRule) w.eval(read('shared/js/student-taught-lessons.js'));
+  w.eval(`var userProfile = ${JSON.stringify(profile)}; ${code}; window.may = mayOpenLessonFromAddress; window.notice = showLessonNotOpenToast;`);
+  return { may: w.may, notice: w.notice, toasts };
+}
+
+test('in the classroom, a student cannot load a lesson from the address bar unless it was taught', async () => {
+  const student = { role: 'student' };
+  const taught = [{ lesson_id: 'en/a1/lesson-1.xml', course_id: 'c' }];
+  const h = await classroomHarness({ profile: student, rows: taught });
+  assert.equal(await h.may('en/a1/lesson-1.xml'), true, 'a taught lesson opens');
+  assert.equal(await h.may('en/a1/lesson-2.xml'), false, 'a future lesson does not');
+  assert.equal(await h.may('studio:abc'), true, 'Studio lessons keep their own protection');
+});
+
+test('in the classroom, teachers, founders, a missing rule and a failed read change nothing', async () => {
+  for (const profile of [{ role: 'teacher' }, { role: 'founder' }, null]) {
+    const h = await classroomHarness({ profile, rows: [] });
+    assert.equal(await h.may('any/lesson.xml'), true, JSON.stringify(profile));
+  }
+  assert.equal(await (await classroomHarness({ profile: { role: 'student' }, noRule: true })).may('any/lesson.xml'), true, 'script missing');
+  const warn = console.warn; console.warn = () => {};
+  try { assert.equal(await (await classroomHarness({ profile: { role: 'student' }, error: { message: 'Could not find the function' } })).may('any/lesson.xml'), true, 'function not applied yet'); }
+  finally { console.warn = warn; }
+});
+
+test('the classroom tells a student plainly why nothing loaded', async () => {
+  const h = await classroomHarness({ profile: { role: 'student' } });
+  h.notice();
+  assert.equal(h.toasts.length, 1);
+  assert.match(h.toasts[0][0], /This lesson is not open yet\. It opens after your teacher has taught it in class\./);
+  assert.equal(h.toasts[0][1], 'warning');
+});
+
+test('only the address-bar lesson is held back: the teacher\'s lesson still reaches students', () => {
+  const html = read('classroom.html');
+  assert.match(html, /shared\/js\/student-taught-lessons\.js/);
+  assert.equal(html.split('mayOpenLessonFromAddress(').length - 1, 2, 'defined once and asked once');
+  const url = html.indexOf('if (await mayOpenLessonFromAddress(lessonParam))');
+  assert.ok(url > 0 && html.indexOf('await loadDynamicLesson(lessonParam);', url) - url < 80, 'the address-bar lesson loads only when allowed');
+  // The packets a teacher sends to students are not routed through the rule.
+  const sync = html.indexOf("case 'load-lesson':");
+  assert.ok(sync > 0, 'the teacher sync handler exists');
+  assert.doesNotMatch(html.slice(sync, sync + 400), /mayOpenLessonFromAddress/);
+  assert.match(html, /c\.send\(\{ type: 'load-lesson', lessonPath: currentLessonPath/, 'late joiners still receive the current lesson');
 });
