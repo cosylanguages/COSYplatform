@@ -489,6 +489,24 @@ body.projector-mode .teacher-note-speech {
   }
 }
 
+/* Header action groups are inline-flex. Let them wrap so the language switcher
+   and account buttons never widen the page on narrow screens; they stay on one
+   line whenever there is room. */
+.hub-header-content,
+.header-content,
+.founder-header-content,
+.profile-header-inner {
+  flex-wrap: wrap;
+}
+
+.hub-header-content > div,
+.header-content > div,
+.founder-header-content > div {
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+}
+
 @media (max-width: 480px) {
   body {
     font-size: 0.95rem;
