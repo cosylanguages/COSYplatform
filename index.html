@@ -8,8 +8,8 @@
   <meta name="description" content="Browse available language learning courses and curriculum roadmaps." data-i18n-placeholder="index.metaDescription">
   <link rel="icon" href="shared/img/favicon.svg" type="image/svg+xml">
   <title data-i18n="index.title">Course Catalog · COSYlanguages</title>
-  <link rel="stylesheet" href="shared/css/tokens.css?v=20261125-2">
-  <link rel="stylesheet" href="shared/styles/style.css?v=20261125-2">
+  <link rel="stylesheet" href="shared/css/tokens.css?v=20261207-1">
+  <link rel="stylesheet" href="shared/styles/style.css?v=20261207-1">
   <style>
     :root {
       --hub-primary: var(--cosy-platform-accent);
@@ -232,20 +232,20 @@
   </style>
 
   <script src="vendor/supabase-js-2.49.1/supabase.js"></script>
-  <script src="shared/js/config.js"></script>
-  <script src="shared/js/auth-guard.js"></script>
-  <script src="shared/js/auth-sso.js"></script>
-  <script src="shared/js/access-rules.js"></script>
-  <script src="shared/js/cms-editor.js"></script>
-  <script src="shared/js/i18n.js"></script>
-  <script src="shared/js/lang-switcher.js"></script>
-  <script src="shared/js/lesson-resolver.js"></script>
+  <script src="shared/js/config.js?v=20261207-3"></script>
+  <script src="shared/js/auth-guard.js?v=20261207-3"></script>
+  <script src="shared/js/auth-sso.js?v=20261207-2"></script>
+  <script src="shared/js/access-rules.js?v=20261207-3"></script>
+  <script src="shared/js/cms-editor.js?v=20261207-3"></script>
+  <script src="shared/js/i18n.js?v=20261207-3"></script>
+  <script src="shared/js/lang-switcher.js?v=20261207-3"></script>
+  <script src="shared/js/lesson-resolver.js?v=20261211-2"></script>
 
-  <link rel="stylesheet" href="https://cosylanguages.github.io/COSYlanguages/css/ecosystem-strip.css">
-  <link rel="stylesheet" href="shared/css/editorial.css?v=20261125-3">
+  <link rel="stylesheet" href="https://cosylanguages.github.io/COSYlanguages/css/ecosystem-strip.css?v=20261202-3">
+  <link rel="stylesheet" href="shared/css/editorial.css?v=20261207-6">
 </head>
-<body>
-<div data-ecosystem-strip data-self="platform" data-theme-toggle></div>
+<body data-product="professional">
+<div data-ecosystem-strip data-self="platform"></div>
 
   <div id="app-root">
     <div style="min-height:60vh;display:grid;place-items:center;color:#64748b;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:0.95rem;">
@@ -254,12 +254,12 @@
   </div>
 
   <footer class="cosy-ecosystem-strip-footer">
-    <span data-i18n="footer.partOfEcosystem">🌐 Part of the COSY ecosystem •</span>
-    <a href="https://cosylanguages.github.io/COSYlanguages/" target="_blank" rel="noopener" data-i18n="footer.cosylanguages">COSYlanguages 🏠</a> •
-    <a href="https://cosylanguages.github.io/COSYdata/" target="_blank" rel="noopener" data-i18n="footer.cosydata">COSYdata 📚</a> •
-    <a href="https://cosylanguages.github.io/COSYtools/" target="_blank" rel="noopener" data-i18n="footer.cosytools">COSYtools 🔎</a> •
-    <a href="https://cosylanguages.github.io/COSYgames/" target="_blank" rel="noopener" data-i18n="footer.cosygames">COSYgames 🎮</a> •
-    <a href="https://cosylanguages.github.io/COSYevents/" target="_blank" rel="noopener" data-i18n="footer.cosyevents">COSYevents 🎉</a>
+    <span data-i18n="footer.partOfEcosystem">Part of the COSY ecosystem •</span>
+    <a href="https://cosylanguages.github.io/COSYlanguages/" target="_blank" rel="noopener" data-i18n="footer.cosylanguages">COSYlanguages</a> •
+    <a href="https://cosylanguages.github.io/COSYdata/" target="_blank" rel="noopener" data-i18n="footer.cosydata">COSYdata</a> •
+    <a href="https://cosylanguages.github.io/COSYtools/" target="_blank" rel="noopener" data-i18n="footer.cosytools">COSYtools </a> •
+    <a href="https://cosylanguages.github.io/COSYgames/" target="_blank" rel="noopener" data-i18n="footer.cosygames">COSYgames </a> •
+    <a href="https://cosylanguages.github.io/COSYevents/" target="_blank" rel="noopener" data-i18n="footer.cosyevents">COSYevents </a>
   </footer>
 
   <script>
@@ -304,44 +304,45 @@
       await window.CosyI18n.ready;
 
       const authState = await checkAuthentication();
-      if (!authState.authenticated) {
-        const loginUrl = `login.html?redirect=${encodeURIComponent(window.location.href)}&v=20261125-2`;
-        window.location.href = loginUrl;
-        return;
-      }
-
-      const role = window.CosyAccess
-        ? window.CosyAccess.normalizeRole(authState.role)
-        : authState.role;
-      const isStaff = window.CosyAccess
-        ? window.CosyAccess.isStaff(role)
-        : (role === 'teacher' || role === 'founder');
-
-      // The bare app root is the entry point: signed-in people land on their
-      // profile. The catalog stays available at the explicit index.html URL.
+      // The catalog is the public face of the platform: a visitor may read the
+      // course list and a roadmap, but every lesson link still asks for an
+      // account. `CosyAccess.catalogRoute` owns that decision.
       const currentPath = window.location.pathname;
       const isBareAppRoot = /\/$/.test(currentPath) || /\/COSYplatform$/.test(currentPath);
-      if (isBareAppRoot && !lessonParam && !courseParam && !levelParam) {
-        window.location.replace('profile.html');
+      const route = window.CosyAccess
+        ? window.CosyAccess.catalogRoute({
+          authenticated: authState.authenticated,
+          role: authState.role,
+          bareRoot: isBareAppRoot && !lessonParam && !courseParam && !levelParam,
+          hasLesson: Boolean(lessonParam),
+          hasCourse: Boolean(courseParam),
+          hasLevel: Boolean(levelParam),
+          search: window.location.search
+        })
+        : null;
+
+      if (route && route.action === 'redirect') {
+        if (route.needsLogin) {
+          window.location.href = `login.html?redirect=${encodeURIComponent(window.location.href)}&v=20261125-2`;
+          return;
+        }
+        window.location.replace(route.target);
         return;
       }
 
-      if (lessonParam) {
-        const targetPage = isStaff ? 'teacher.html' : 'student.html';
-        window.location.replace(`${targetPage}${window.location.search}`);
-        return;
-      }
-
-      if (!isStaff) {
-        const destination = window.CosyAccess
-          ? window.CosyAccess.catalogRedirect(role, window.location.search)
-          : `student.html${window.location.search}`;
-        window.location.replace(destination);
-        return;
-      }
+      const role = route ? route.role : (authState.role || 'student');
+      window.catalogAuthState = authState;
+      window.catalogHiddenCourseIds = route && route.isVisitor
+        ? await loadHiddenCourseIds()
+        : new Set();
 
       if (courseParam && levelParam) {
-        const canOpenCourse = role === 'founder' ||
+        if (route && route.isVisitor && window.catalogHiddenCourseIds.has(courseParam)) {
+          window.location.href = `login.html?redirect=${encodeURIComponent(window.location.href)}&v=20261125-2`;
+          return;
+        }
+        const canOpenCourse = (route && route.isVisitor) ||
+          role === 'founder' ||
           !window.CosyAuth ||
           typeof window.CosyAuth.canAccessCourseId !== 'function' ||
           window.CosyAuth.canAccessCourseId(courseParam, authState);
@@ -356,19 +357,19 @@
     }
 
     const CATALOG_LANGUAGE_META = {
-      en: { name: 'English', native: 'English', flag: '🇬🇧', order: 1 },
-      fr: { name: 'French', native: 'Français', flag: '🇫🇷', order: 2 },
-      ru: { name: 'Russian', native: 'Русский', flag: '🇷🇺', order: 3 },
-      es: { name: 'Spanish', native: 'Español', flag: '🇪🇸', order: 4 },
-      el: { name: 'Greek', native: 'Ελληνικά', flag: '🇬🇷', order: 5 },
-      de: { name: 'German', native: 'Deutsch', flag: '🇩🇪', order: 6 },
-      it: { name: 'Italian', native: 'Italiano', flag: '🇮🇹', order: 7 },
-      pt: { name: 'Portuguese', native: 'Português', flag: '🇵🇹', order: 8 },
-      hy: { name: 'Armenian', native: 'Հայերեն', flag: '🇦🇲', order: 9 },
-      ka: { name: 'Georgian', native: 'ქართული', flag: '🇬🇪', order: 10 },
-      ba: { name: 'Bashkir', native: 'Башҡортса', flag: '🌐', order: 11 },
-      br: { name: 'Breton', native: 'Brezhoneg', flag: '🌐', order: 12 },
-      tt: { name: 'Tatar', native: 'Татарча', flag: '🌐', order: 13 }
+      en: { name: 'English', native: 'English', flag: '', order: 1 },
+      fr: { name: 'French', native: 'Français', flag: '', order: 2 },
+      ru: { name: 'Russian', native: 'Русский', flag: '', order: 3 },
+      es: { name: 'Spanish', native: 'Español', flag: '', order: 4 },
+      el: { name: 'Greek', native: 'Ελληνικά', flag: '', order: 5 },
+      de: { name: 'German', native: 'Deutsch', flag: '', order: 6 },
+      it: { name: 'Italian', native: 'Italiano', flag: '', order: 7 },
+      pt: { name: 'Portuguese', native: 'Português', flag: '', order: 8 },
+      hy: { name: 'Armenian', native: 'Հայերեն', flag: '', order: 9 },
+      ka: { name: 'Georgian', native: 'ქართული', flag: '', order: 10 },
+      ba: { name: 'Bashkir', native: 'Башҡортса', flag: '', order: 11 },
+      br: { name: 'Breton', native: 'Brezhoneg', flag: '', order: 12 },
+      tt: { name: 'Tatar', native: 'Татарча', flag: '', order: 13 }
     };
 
     const CATALOG_TRACK_META = {
@@ -391,7 +392,7 @@
       'General', 'Spoken', 'Exam', 'Relocation', 'Professional', 'Pronunciation',
       'Travelling', 'Grammar', 'Vocabulary', 'Phrasal Verbs', 'Cinema', 'Discussion', 'Introductory'
     ];
-    const CATALOG_LEVEL_ORDER = { a0: 0, a1: 1, a2: 2, b1: 3, b2: 4, c1: 5, c2: 6 };
+    const CATALOG_LEVEL_ORDER = { a1: 0, a1: 1, a2: 2, b1: 3, b2: 4, c1: 5, c2: 6 };
 
     function catalogEscape(value) {
       return String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({
@@ -408,7 +409,7 @@
       return CATALOG_LANGUAGE_META[key] || {
         name: key ? key.toUpperCase() : 'Language',
         native: '',
-        flag: '🌐',
+        flag: '',
         order: 99
       };
     }
@@ -429,7 +430,7 @@
       if (Array.isArray(course.levels) && course.levels.length) {
         return course.levels.map(level => String(level).toLowerCase());
       }
-      const matches = String(course.level || '').toLowerCase().match(/a0|a1|a2|b1|b2|c1|c2/g);
+      const matches = String(course.level || '').toLowerCase().match(/a1|a1|a2|b1|b2|c1|c2/g);
       return matches || [];
     }
 
@@ -574,10 +575,31 @@
       `;
     }
 
+    // Courses the founder has taken out of the public preview. Row level security
+    // hides the rows themselves, so the ids come from a small security-definer
+    // function. If the call fails the catalog keeps today's behaviour.
+    async function loadHiddenCourseIds() {
+      const client = window.CosyAuth && window.CosyAuth.client;
+      if (!client || typeof client.rpc !== 'function') return new Set();
+      try {
+        const { data, error } = await client.rpc('hidden_course_ids');
+        if (error || !Array.isArray(data)) return new Set();
+        return new Set(data.map(row => row && row.course_id).filter(Boolean));
+      } catch (error) {
+        console.warn('Could not load the hidden course list:', error);
+        return new Set();
+      }
+    }
+
     function renderPublicCatalog(authState) {
       window.catalogAuthState = authState || window.catalogAuthState || {};
       authState = window.catalogAuthState;
-      const fullManifest = (window.CosyAuth && window.CosyAuth.FULL_MANIFEST) || [];
+      const hiddenIds = window.catalogHiddenCourseIds || new Set();
+      const isVisitor = !(authState && authState.authenticated);
+      const manifest = (window.CosyAuth && window.CosyAuth.FULL_MANIFEST) || [];
+      const fullManifest = window.CosyAccess
+        ? window.CosyAccess.visibleCourses(manifest, hiddenIds, !isVisitor)
+        : manifest;
       const languages = [...new Set(fullManifest.map(course => String(course.lang || '').toLowerCase()))]
         .sort((a, b) => catalogSortLanguages(a, b, fullManifest));
 
@@ -611,7 +633,8 @@
       const accountActions = signedIn
         ? `<a href="profile.html" class="btn catalog-profile-button">My Profile</a>
            <a href="${workspaceHref}" class="btn" style="background: var(--hub-primary) !important; color: var(--editorial-on-accent) !important; border-color: transparent !important;">Open workspace →</a>`
-        : `<a href="${signInUrl}" class="btn" style="background: var(--hub-primary) !important; color: var(--editorial-on-accent) !important; border-color: transparent !important;">${window.CosyI18n.t('common.signIn')}</a>`;
+        : `<a href="signup.html" class="btn catalog-profile-button" data-i18n="signup.submitBtn">${window.CosyI18n.t('signup.submitBtn')}</a>
+           <a href="${signInUrl}" class="btn" style="background: var(--hub-primary) !important; color: var(--editorial-on-accent) !important; border-color: transparent !important;" data-i18n="common.signIn">${window.CosyI18n.t('common.signIn')}</a>`;
 
       const totalPublished = fullManifest.filter(catalogIsPublished).length;
       const selectedLevels = levels.slice().sort((a, b) => (CATALOG_LEVEL_ORDER[a] == null ? 99 : CATALOG_LEVEL_ORDER[a]) - (CATALOG_LEVEL_ORDER[b] == null ? 99 : CATALOG_LEVEL_ORDER[b]));
@@ -648,8 +671,8 @@
           <div class="hub-header-content">
             <div style="display: flex; align-items: center; gap: 12px;">
               <a href="index.html" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: inherit;">
-                <img src="shared/img/logo.svg" alt="COSY platform" style="height: 36px; width: 36px; object-fit: contain; border-radius: 6px;">
-                <span style="font-size: 1.4rem; font-weight: 800;" data-i18n-skip>COSY platform</span>
+                <img src="shared/img/logo.svg" alt="COSYlanguages" style="height: 36px; width: 36px; object-fit: contain; border-radius: 6px;">
+                <span style="font-size: 1.4rem; font-weight: 800;" data-i18n-skip>COSYlanguages</span>
               </a>
               <span class="badge-public" data-i18n="index.badgePublic">${window.CosyI18n.t('index.badgePublic')}</span>
             </div>
@@ -664,7 +687,7 @@
         <main class="hub-container catalog-page">
           <section class="catalog-intro">
             <div>
-              <p class="cosy-kicker">COSY platform · Course catalog</p>
+              <p class="cosy-kicker">COSYlanguages · Course catalog</p>
               <h1 data-i18n="index.heading">${window.CosyI18n.t('index.heading')}</h1>
               <p data-i18n="index.subheading">${window.CosyI18n.t('index.subheading')}</p>
             </div>
@@ -823,6 +846,7 @@
         const roadmap = await roadmapRes.json();
 
         const role = 'student';
+        const isVisitor = !(window.catalogAuthState && window.catalogAuthState.authenticated);
         const totalLessons = roadmap.sequence.length;
         const availableCount = roadmap.sequence.filter(item => window.CosyLessons.getLessonState(item, role) === 'available').length;
         const summaryText = roadmap.teacherLed
@@ -834,13 +858,15 @@
             <div class="hub-header-content">
               <div style="display: flex; align-items: center; gap: 12px;">
                 <a href="index.html" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: inherit;">
-                  <img src="shared/img/logo.svg" alt="COSY platform" style="height: 36px; width: 36px; object-fit: contain; border-radius: 6px;">
-                  <span style="font-size: 1.4rem; font-weight: 800;" data-i18n-skip>COSY platform</span>
+                  <img src="shared/img/logo.svg" alt="COSYlanguages" style="height: 36px; width: 36px; object-fit: contain; border-radius: 6px;">
+                  <span style="font-size: 1.4rem; font-weight: 800;" data-i18n-skip>COSYlanguages</span>
                 </a>
                 <span class="badge-public" data-i18n-skip>${roadmap.title}</span>
               </div>
               <div style="display: flex; align-items: center; gap: 12px;">
                 <div id="header-lang-switcher"></div>
+                ${isVisitor ? `<a href="signup.html" class="btn catalog-profile-button" data-i18n="signup.submitBtn">${window.CosyI18n.t('signup.submitBtn')}</a>
+                <a href="login.html?redirect=${encodeURIComponent(window.location.href)}&v=20261125-2" class="btn" style="background: var(--hub-primary) !important; color: var(--editorial-on-accent) !important; border-color: transparent !important;" data-i18n="common.signIn">${window.CosyI18n.t('common.signIn')}</a>` : ''}
                 <a href="index.html" style="color: var(--cosy-color-ink-muted, #64748b); text-decoration: none; font-size: 0.9rem;" data-i18n="common.backToCatalog">${window.CosyI18n.t('common.backToCatalog')}</a>
               </div>
             </div>
@@ -970,8 +996,8 @@
           <header class="hub-header">
             <div class="hub-header-content">
               <a href="index.html" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: inherit;">
-                <img src="shared/img/logo.svg" alt="COSY platform" style="height: 36px; width: 36px; object-fit: contain; border-radius: 6px;">
-                <span style="font-size: 1.4rem; font-weight: 800;" data-i18n-skip>COSY platform</span>
+                <img src="shared/img/logo.svg" alt="COSYlanguages" style="height: 36px; width: 36px; object-fit: contain; border-radius: 6px;">
+                <span style="font-size: 1.4rem; font-weight: 800;" data-i18n-skip>COSYlanguages</span>
               </a>
               <div style="display: flex; align-items: center; gap: 12px;">
                 <div id="header-lang-switcher"></div>
@@ -1101,6 +1127,6 @@
 
     window.onload = initCatalog;
   </script>
-  <script src="https://cosylanguages.github.io/COSYlanguages/js/ecosystem-strip.js" defer></script>
+  <script src="https://cosylanguages.github.io/COSYlanguages/js/ecosystem-strip.js?v=20261202-3" defer></script>
 </body>
 </html>

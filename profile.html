@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#FAF7F2">
-  <meta name="description" content="Your COSY platform profile: student, teacher and founder views, access and learning summary.">
+  <meta name="description" content="Your COSYlanguages profile: student, teacher and founder views, access and learning summary.">
   <link rel="icon" href="shared/img/favicon.svg" type="image/svg+xml">
-  <title>My Profile · COSY platform</title>
-  <link rel="stylesheet" href="shared/css/tokens.css?v=20261125-2">
-  <link rel="stylesheet" href="shared/styles/style.css?v=20261125-2">
+  <title>My Profile · COSYlanguages platform</title>
+  <link rel="stylesheet" href="shared/css/tokens.css?v=20261207-1">
+  <link rel="stylesheet" href="shared/vendor/css/daily-strip.css?v=20261207-1">
+  <link rel="stylesheet" href="shared/styles/style.css?v=20261207-1">
   <style>
     :root {
       --mode-accent: #0369a1;
@@ -139,7 +140,7 @@
       border-radius: 22px;
       padding: 30px;
       color: #fff;
-      background: linear-gradient(130deg, var(--mode-accent-deep) 0%, var(--mode-accent) 58%, var(--mode-accent-2) 100%);
+      background: var(--mode-accent-deep);
       box-shadow: 0 16px 40px rgba(2, 132, 199, 0.18);
       display: flex;
       align-items: center;
@@ -561,6 +562,7 @@
     .grant-status.active { color: #166534; background: #dcfce7; }
     .grant-status.expired { color: #991b1b; background: #fee2e2; }
     .grant-status.pending { color: #92400e; background: #fef3c7; }
+    .grant-status.revoked { color: #475569; background: #e2e8f0; }
 
     .profile-activity { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
 
@@ -1123,6 +1125,12 @@
       .profile-hero { padding: 20px; }
       .profile-identity { align-items: flex-start; }
       .profile-avatar { width: 60px; height: 60px; font-size: 1.4rem; }
+      .profile-hero-actions { width: 100%; }
+      .profile-hero-actions a { flex: 1 1 140px; }
+      .profile-header-inner { padding-inline: 14px; }
+      .profile-header-actions { width: 100%; }
+      .profile-header-actions a,
+      .profile-header-actions button { flex: 1 1 auto; justify-content: center; text-align: center; }
       .profile-stat-grid { grid-template-columns: 1fr 1fr; }
       .profile-actions-grid { grid-template-columns: 1fr; }
       .profile-detail-row { display: block; }
@@ -1131,29 +1139,64 @@
       .profile-nav-head { display: none; }
       .profile-nav-buttons button { font-size: 0.78rem; padding: 8px 10px; }
     }
+
+    .daily-twister-card .daily-strip-container {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      box-shadow: none;
+    }
+    .daily-twister-card .daily-strip-header {
+      border-bottom: 0;
+      margin-bottom: .25rem;
+      padding-bottom: 0;
+    }
+    .daily-twister-card .daily-strip-title { font-size: 1.02rem; }
+    .daily-twister-card .daily-strip-title-icon { display: none; }
+    .daily-twister-card .daily-strip-all-link { margin-left: auto; }
+    .daily-twister-card .daily-strip-tabs { margin-bottom: .55rem; }
+    .daily-twister-card .daily-strip-panel { padding: .55rem .75rem .7rem; background: var(--profile-cream); }
+    .daily-twister-card .daily-strip-footer { border-top: 0; padding-top: .35rem; }
+    .daily-twister-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: .75rem;
+      flex-wrap: wrap;
+    }
+    .daily-twister-level {
+      font-size: .72rem;
+      font-weight: 900;
+      letter-spacing: .08em;
+      color: var(--mode-accent-deep);
+      background: var(--mode-accent-soft);
+      border: 1px solid var(--profile-border);
+      border-radius: 999px;
+      padding: .25rem .6rem;
+    }
   </style>
-  <link rel="stylesheet" href="https://cosylanguages.github.io/COSYlanguages/css/ecosystem-strip.css">
+  <link rel="stylesheet" href="https://cosylanguages.github.io/COSYlanguages/css/ecosystem-strip.css?v=20261202-3">
   <script src="vendor/supabase-js-2.49.1/supabase.js"></script>
-  <script src="shared/js/config.js"></script>
-  <script src="shared/js/auth-guard.js"></script>
-  <script src="shared/js/auth-sso.js"></script>
-  <script src="shared/js/lazy-script.js"></script>
-  <script src="shared/js/i18n.js"></script>
-  <link rel="stylesheet" href="shared/css/editorial.css?v=20261125-3">
+  <script src="shared/js/config.js?v=20261207-3"></script>
+  <script src="shared/js/auth-guard.js?v=20261207-3"></script>
+  <script src="shared/js/auth-sso.js?v=20261207-2"></script>
+  <script src="shared/js/lazy-script.js?v=20261207-3"></script>
+  <script src="shared/js/i18n.js?v=20261207-3"></script>
+  <link rel="stylesheet" href="shared/css/editorial.css?v=20261207-6">
 </head>
 <body>
-<div data-ecosystem-strip data-self="platform" data-theme-toggle></div>
+<div data-ecosystem-strip data-self="platform"></div>
 
 <header class="profile-header">
   <div class="profile-header-inner">
     <a class="profile-brand" href="profile.html">
-      <img src="shared/img/logo.svg" alt="COSY platform">
-      <span>COSY platform</span>
+      <img src="shared/img/logo.svg" alt="COSYlanguages">
+      <span>COSYlanguages</span>
       <span class="profile-brand-sub">Profile</span>
     </a>
     <div class="profile-header-actions">
       <a id="header-catalog-link" href="index.html">Catalog</a>
-      <a href="classroom.html">Live Classroom 🎥</a>
+      <a href="classroom.html">Live Classroom </a>
       <a id="header-workspace-link" class="primary" href="student.html">My Workspace</a>
       <button type="button" onclick="window.CosyAuth.logout()">Log Out</button>
     </div>
@@ -1171,29 +1214,29 @@
           <h1 id="profile-name">My Profile</h1>
           <p id="profile-email" class="profile-email"></p>
           <div class="profile-hero-meta">
-            <span id="profile-role-pill" class="profile-pill">👤 Member</span>
-            <span id="profile-member-pill" class="profile-pill">📅 Member</span>
-            <span id="profile-viewing-pill" class="profile-pill" hidden>Viewing as Student</span>
+            <span id="profile-role-pill" class="profile-pill">Member</span>
+            <span id="profile-member-pill" class="profile-pill">Member</span>
+            <span id="profile-viewing-pill" class="profile-pill" hidden aria-live="polite">Viewing as Student</span>
           </div>
         </div>
       </div>
       <div class="profile-hero-actions">
         <a id="hero-workspace-link" href="student.html">Open my workspace →</a>
-        <a class="secondary" href="classroom.html">🎥 Live Classroom</a>
+        <a class="secondary" href="classroom.html">Live Classroom</a>
       </div>
     </section>
 
     <div id="mode-switcher" class="mode-switcher" hidden>
       <span class="mode-switcher-label">View as</span>
       <div class="mode-tabs" role="tablist" aria-label="Profile mode">
-        <button type="button" class="mode-tab" data-mode="student" role="tab">🎓 Student</button>
-        <button type="button" class="mode-tab" data-mode="teacher" role="tab">🧑‍🏫 Teacher</button>
-        <button type="button" class="mode-tab" data-mode="founder" role="tab">👑 Founder</button>
+        <button type="button" class="mode-tab" data-mode="student" role="tab">Student</button>
+        <button type="button" class="mode-tab" data-mode="teacher" role="tab">Teacher</button>
+        <button type="button" class="mode-tab" data-mode="founder" role="tab">Founder</button>
       </div>
       <span class="mode-switcher-hint">Founder-only: switch between all modes</span>
     </div>
 
-    <div id="mode-preview-banner" class="mode-preview-banner" hidden>
+    <div id="mode-preview-banner" class="mode-preview-banner" hidden aria-live="polite">
       <span id="mode-preview-text">You are previewing another profile mode.</span>
       <button type="button" id="mode-preview-return">Back to Founder view</button>
     </div>
@@ -1212,37 +1255,26 @@
 
       <div class="profile-section-content">
         <!-- Student profile -->
-        <div class="profile-panel" data-panel="student">
+        <div class="profile-panel" id="profile-panel-student" data-panel="student">
           <section class="profile-section" data-section="overview">
-            <section class="profile-card" aria-labelledby="profile-stats-title">
-              <h2 id="profile-stats-title">📊 Learning Summary</h2>
-              <div class="profile-stat-grid">
-                <div class="profile-stat">
-                  <div class="profile-stat-label">Active courses</div>
-                  <div id="stat-active-courses" class="profile-stat-value">—</div>
-                  <div class="profile-stat-note">Current access grants</div>
-                </div>
-                <div class="profile-stat">
-                  <div class="profile-stat-label">Lessons practised</div>
-                  <div id="stat-lessons-practised" class="profile-stat-value">—</div>
-                  <div class="profile-stat-note">With progress records</div>
-                </div>
-                <div class="profile-stat">
-                  <div class="profile-stat-label">Tasks submitted</div>
-                  <div id="stat-tasks-submitted" class="profile-stat-value">—</div>
-                  <div class="profile-stat-note">Essays, audio and answers</div>
-                </div>
-                <div class="profile-stat">
-                  <div class="profile-stat-label">Study events</div>
-                  <div id="stat-study-events" class="profile-stat-value">—</div>
-                  <div class="profile-stat-note">Checks and game rounds</div>
-                </div>
+            <section class="profile-card" aria-labelledby="student-overview-title">
+              <h2 id="student-overview-title">Your Student Workspace</h2>
+              <p class="profile-card-lead">Continue lessons, practise, review homework and browse your available courses in your learning workspace.</p>
+              <div class="profile-inline-actions">
+                <a class="focus-action" href="student.html">Open student workspace →</a>
               </div>
             </section>
 
-            <section class="profile-card" aria-labelledby="student-continue-title">
-              <h2 id="student-continue-title">▶️ Continue Learning</h2>
-              <div id="student-continue"></div>
+            <section class="profile-card daily-twister-card" aria-labelledby="daily-twister-title">
+              <div class="daily-twister-head">
+                <div>
+                  <p class="vocab-eyebrow">Daily pronunciation</p>
+                  <h2 id="daily-twister-title">Tongue Twister of the Day</h2>
+                </div>
+                <span class="daily-twister-level" id="daily-twister-level"></span>
+              </div>
+              <p class="profile-card-lead">A short warm-up in your course language and level. Read it aloud, listen, then mark it done.</p>
+              <div id="daily-twister" data-daily-strip data-manual-init data-slots="tongue-twister" data-compact="true" data-title="Tongue Twister of the Day"></div>
             </section>
 
             <section class="profile-card" aria-labelledby="student-vocab-shortcut-title">
@@ -1259,17 +1291,17 @@
 
           <section class="profile-section" data-section="homework" hidden>
             <section class="profile-card" aria-labelledby="student-assignments-title">
-              <h2 id="student-assignments-title">📝 Homework &amp; Feedback</h2>
+              <h2 id="student-assignments-title">Homework &amp; Feedback</h2>
               <p class="profile-card-lead">Essays, audio and answers your teacher has assigned.</p>
               <div id="student-assignments"></div>
             </section>
 
             <section class="profile-card">
-              <h2>🚀 Open homework workspace</h2>
-              <p>Continue assigned tasks, record audio and submit answers in your student workspace.</p>
+              <h2>Open homework</h2>
+              <p>Every lesson has a five-section homework page: speaking, writing, listening, grammar and vocabulary.</p>
               <div class="profile-inline-actions">
-                <a class="focus-action" href="student.html">Open student workspace →</a>
-                <a class="profile-text-link" href="classroom.html">Join live classroom 🎥</a>
+                <a class="focus-action" href="homework.html">Open homework inbox →</a>
+                <a class="profile-text-link" href="classroom.html">Join live classroom </a>
               </div>
             </section>
           </section>
@@ -1369,7 +1401,7 @@
 
           <section class="profile-section" data-section="courses" hidden>
             <section class="profile-card" aria-labelledby="profile-courses-title">
-              <h2 id="profile-courses-title">📚 My Courses &amp; Access</h2>
+              <h2 id="profile-courses-title">My Courses &amp; Access</h2>
               <p class="profile-card-lead">Your active access grants and course windows.</p>
               <div id="profile-grants"></div>
             </section>
@@ -1377,7 +1409,7 @@
 
           <section class="profile-section" data-section="sessions" hidden>
             <section class="profile-card" aria-labelledby="student-sessions-title">
-              <h2 id="student-sessions-title">🎟️ My Sessions</h2>
+              <h2 id="student-sessions-title"> My Sessions</h2>
               <p class="profile-card-lead">Booked and completed sessions with your teacher.</p>
               <div id="student-sessions"></div>
             </section>
@@ -1385,63 +1417,39 @@
 
           <section class="profile-section" data-section="activity" hidden>
             <section class="profile-card" aria-labelledby="profile-activity-title">
-              <h2 id="profile-activity-title">🕘 Recent Activity</h2>
+              <h2 id="profile-activity-title">Recent Activity</h2>
               <ul id="profile-activity" class="profile-activity"></ul>
             </section>
           </section>
         </div>
 
         <!-- Teacher profile -->
-        <div class="profile-panel" data-panel="teacher" hidden>
+        <div class="profile-panel" id="profile-panel-teacher" data-panel="teacher" hidden>
           <section class="profile-section" data-section="overview">
-            <section class="profile-card" aria-labelledby="teacher-stats-title">
-              <h2 id="teacher-stats-title">🧑‍🏫 Teaching Summary</h2>
-              <div class="profile-stat-grid">
-                <div class="profile-stat">
-                  <div class="profile-stat-label">Assigned languages</div>
-                  <div id="teacher-stat-languages" class="profile-stat-value">—</div>
-                  <div id="teacher-stat-languages-note" class="profile-stat-note">From your teacher profile</div>
-                </div>
-                <div class="profile-stat">
-                  <div class="profile-stat-label">Students</div>
-                  <div id="teacher-stat-students" class="profile-stat-value">—</div>
-                  <div id="teacher-stat-students-note" class="profile-stat-note">Linked learners</div>
-                </div>
-                <div class="profile-stat">
-                  <div class="profile-stat-label">Hosted sessions</div>
-                  <div id="teacher-stat-sessions" class="profile-stat-value">—</div>
-                  <div class="profile-stat-note">Events you facilitate</div>
-                </div>
-                <div class="profile-stat">
-                  <div class="profile-stat-label">Classroom notes</div>
-                  <div id="teacher-stat-notes" class="profile-stat-value">—</div>
-                  <div class="profile-stat-note">Shared lesson notes</div>
-                </div>
+            <section class="profile-card" aria-labelledby="teacher-overview-title">
+              <h2 id="teacher-overview-title">Your Teacher Workspace</h2>
+              <p class="profile-card-lead">Manage students, prepare lessons, review submissions and open your teaching materials in the teacher workspace.</p>
+              <div class="profile-inline-actions">
+                <a class="focus-action" href="teacher.html">Open teacher workspace →</a>
               </div>
-            </section>
-
-            <section class="profile-card" aria-labelledby="teacher-review-title">
-              <h2 id="teacher-review-title">📝 Review Queue</h2>
-              <p class="profile-card-lead">Student submissions waiting for your feedback.</p>
-              <div id="teacher-review-queue"></div>
             </section>
           </section>
 
           <section class="profile-section" data-section="students" hidden>
             <section class="profile-card" aria-labelledby="teacher-spaces-title">
-              <h2 id="teacher-spaces-title">🗂️ My Teaching Spaces</h2>
+              <h2 id="teacher-spaces-title"> My Teaching Spaces</h2>
               <div id="teacher-spaces" class="profile-actions-grid"></div>
             </section>
 
             <section class="profile-card" aria-labelledby="teacher-students-title">
-              <h2 id="teacher-students-title">👥 My Students</h2>
+              <h2 id="teacher-students-title">My Students</h2>
               <div id="teacher-student-list"></div>
             </section>
           </section>
 
           <section class="profile-section" data-section="sessions" hidden>
             <section class="profile-card" aria-labelledby="teacher-sessions-title">
-              <h2 id="teacher-sessions-title">🎥 Hosted Sessions</h2>
+              <h2 id="teacher-sessions-title">Hosted Sessions</h2>
               <div id="teacher-sessions"></div>
               <p style="margin:12px 0 0;font-size:0.78rem;"><a href="https://cosylanguages.github.io/COSYevents/">Open COSYevents →</a></p>
             </section>
@@ -1449,94 +1457,67 @@
 
           <section class="profile-section" data-section="coverage" hidden>
             <section class="profile-card" aria-labelledby="teacher-coverage-title">
-              <h2 id="teacher-coverage-title">🌍 Content Coverage</h2>
+              <h2 id="teacher-coverage-title">Content Coverage</h2>
               <div id="teacher-coverage"></div>
             </section>
           </section>
 
           <section class="profile-section" data-section="activity" hidden>
             <section class="profile-card" aria-labelledby="teacher-activity-title">
-              <h2 id="teacher-activity-title">🕘 Recent Teaching Activity</h2>
+              <h2 id="teacher-activity-title">Recent Teaching Activity</h2>
               <ul id="teacher-activity" class="profile-activity"></ul>
             </section>
           </section>
         </div>
 
         <!-- Founder profile -->
-        <div class="profile-panel" data-panel="founder" hidden>
+        <div class="profile-panel" id="profile-panel-founder" data-panel="founder" hidden>
           <section class="profile-section" data-section="overview">
-            <section class="profile-card" aria-labelledby="founder-stats-title">
-              <h2 id="founder-stats-title">👑 Executive Overview</h2>
-              <div class="profile-stat-grid">
-                <div class="profile-stat">
-                  <div class="profile-stat-label">Languages with courses</div>
-                  <div id="founder-stat-languages" class="profile-stat-value">—</div>
-                  <div id="founder-stat-languages-note" class="profile-stat-note">Published catalog</div>
-                </div>
-                <div class="profile-stat">
-                  <div class="profile-stat-label">Courses available</div>
-                  <div id="founder-stat-courses" class="profile-stat-value">—</div>
-                  <div id="founder-stat-courses-note" class="profile-stat-note">Out of all planned courses</div>
-                </div>
-                <div class="profile-stat">
-                  <div class="profile-stat-label">Lessons available</div>
-                  <div id="founder-stat-lessons" class="profile-stat-value">—</div>
-                  <div id="founder-stat-lessons-note" class="profile-stat-note">Ready to teach</div>
-                </div>
-                <div class="profile-stat">
-                  <div class="profile-stat-label">Members</div>
-                  <div id="founder-stat-members" class="profile-stat-value">—</div>
-                  <div id="founder-stat-members-note" class="profile-stat-note">Students and teachers</div>
-                </div>
-              </div>
-            </section>
-
-            <section class="profile-card">
-              <h2>🔎 Staff catalog</h2>
-              <p>You have full access to the teacher and founder catalog. Students are routed to homework and vocabulary instead.</p>
+            <section class="profile-card" aria-labelledby="founder-overview-title">
+              <h2 id="founder-overview-title">Founder Portal</h2>
+              <p class="profile-card-lead">Manage access, users, safeguarding and platform operations in the founder portal.</p>
               <div class="profile-inline-actions">
-                <a class="focus-action" href="index.html">Open catalog →</a>
-                <a class="profile-text-link" href="founder.html">Open founder portal →</a>
+                <a class="focus-action" href="founder.html">Open founder portal →</a>
               </div>
             </section>
           </section>
 
           <section class="profile-section" data-section="members" hidden>
             <section class="profile-card" aria-labelledby="founder-members-title">
-              <h2 id="founder-members-title">🆕 Newest Members</h2>
+              <h2 id="founder-members-title">Newest Members</h2>
               <div id="founder-new-members"></div>
             </section>
           </section>
 
           <section class="profile-section" data-section="catalog" hidden>
             <section class="profile-card" aria-labelledby="founder-coverage-title">
-              <h2 id="founder-coverage-title">🌍 Language Coverage</h2>
+              <h2 id="founder-coverage-title">Language Coverage</h2>
               <div id="founder-language-coverage"></div>
             </section>
 
             <section class="profile-card" aria-labelledby="founder-health-title">
-              <h2 id="founder-health-title">🩺 Platform Health</h2>
+              <h2 id="founder-health-title">Platform Health</h2>
               <div id="founder-health"></div>
             </section>
           </section>
 
           <section class="profile-section" data-section="workspaces" hidden>
             <section class="profile-card" aria-labelledby="founder-switch-title">
-              <h2 id="founder-switch-title">🔀 Switch Workspace</h2>
+              <h2 id="founder-switch-title">Switch Workspace</h2>
               <p style="margin:0 0 12px;font-size:0.84rem;">As founder you can open every workspace. Other roles cannot switch modes.</p>
               <div class="shortcut-grid">
                 <a class="shortcut-card" href="student.html">
-                  <span class="shortcut-icon">🎓</span>
+                  <span class="shortcut-icon"></span>
                   <strong>Student workspace</strong>
                   <small>Lessons, homework and progress</small>
                 </a>
                 <a class="shortcut-card" href="teacher.html">
-                  <span class="shortcut-icon">🧑‍🏫</span>
+                  <span class="shortcut-icon"></span>
                   <strong>Teacher workspace</strong>
                   <small>Students, classes and lesson studio</small>
                 </a>
                 <a class="shortcut-card" href="founder.html">
-                  <span class="shortcut-icon">👑</span>
+                  <span class="shortcut-icon"></span>
                   <strong>Founder portal</strong>
                   <small>Users, access and platform oversight</small>
                 </a>
@@ -1544,22 +1525,22 @@
             </section>
 
             <section class="profile-card" aria-labelledby="founder-tools-title">
-              <h2 id="founder-tools-title">🛠️ Admin Tools</h2>
+              <h2 id="founder-tools-title"> Admin Tools</h2>
               <div class="profile-actions-grid">
                 <a class="profile-action" href="founder.html">
-                  <span class="profile-action-icon">👑</span>
+                  <span class="profile-action-icon"></span>
                   <span><strong>Founder Portal</strong><small>Manage users and access</small></span>
                 </a>
                 <a class="profile-action" href="lesson-studio.html">
-                  <span class="profile-action-icon">🛠️</span>
+                  <span class="profile-action-icon"></span>
                   <span><strong>Lesson Studio</strong><small>Author and publish lessons</small></span>
                 </a>
                 <a class="profile-action" href="classroom.html">
-                  <span class="profile-action-icon">🎥</span>
+                  <span class="profile-action-icon"></span>
                   <span><strong>Live Classroom</strong><small>Join or host sessions</small></span>
                 </a>
                 <a class="profile-action" href="index.html">
-                  <span class="profile-action-icon">🧭</span>
+                  <span class="profile-action-icon"></span>
                   <span><strong>Staff Catalog</strong><small>Teacher and founder catalog</small></span>
                 </a>
               </div>
@@ -1572,7 +1553,7 @@
           <div class="account-grid">
             <div class="profile-stack">
               <section class="profile-card" aria-labelledby="profile-details-title">
-                <h2 id="profile-details-title">👤 Account Details</h2>
+                <h2 id="profile-details-title">Account Details</h2>
                 <dl class="profile-detail-list">
                   <div class="profile-detail-row"><dt>Name</dt><dd id="detail-name">—</dd></div>
                   <div class="profile-detail-row"><dt>Email</dt><dd id="detail-email">—</dd></div>
@@ -1589,48 +1570,48 @@
 
             <div class="profile-stack">
               <section class="profile-card" aria-labelledby="profile-actions-title">
-                <h2 id="profile-actions-title">⚡ Quick Actions</h2>
+                <h2 id="profile-actions-title">Quick Actions</h2>
                 <div class="profile-actions-grid">
                   <a id="action-workspace" class="profile-action" href="student.html">
-                    <span class="profile-action-icon">🎓</span>
+                    <span class="profile-action-icon"></span>
                     <span><strong>My Workspace</strong><small>Lessons and homework</small></span>
                   </a>
                   <a id="action-studio" class="profile-action" href="lesson-studio.html" hidden>
-                    <span class="profile-action-icon">🛠️</span>
+                    <span class="profile-action-icon"></span>
                     <span><strong>Lesson Studio</strong><small>Author lesson content</small></span>
                   </a>
                   <a id="action-results" class="profile-action" href="studio-results.html" hidden>
-                    <span class="profile-action-icon">📈</span>
+                    <span class="profile-action-icon"></span>
                     <span><strong>Studio Results</strong><small>See student answer results</small></span>
                   </a>
                   <a class="profile-action" href="classroom.html">
-                    <span class="profile-action-icon">🎥</span>
+                    <span class="profile-action-icon"></span>
                     <span><strong>Live Classroom</strong><small>Join booked sessions</small></span>
                   </a>
                   <a class="profile-action" href="https://cosylanguages.github.io/COSYmanuals/">
-                    <span class="profile-action-icon">📚</span>
+                    <span class="profile-action-icon"></span>
                     <span><strong>COSYmanuals</strong><small>Full lesson materials</small></span>
                   </a>
                   <a class="profile-action" href="https://cosylanguages.github.io/COSYgames/">
-                    <span class="profile-action-icon">🎮</span>
+                    <span class="profile-action-icon"></span>
                     <span><strong>COSYgames</strong><small>Practice with word games</small></span>
                   </a>
                   <a class="profile-action" href="https://cosylanguages.github.io/COSYevents/">
-                    <span class="profile-action-icon">🎉</span>
+                    <span class="profile-action-icon"></span>
                     <span><strong>COSYevents</strong><small>Live events and clubs</small></span>
                   </a>
                 </div>
               </section>
 
               <section class="profile-card" aria-labelledby="profile-security-title">
-                <h2 id="profile-security-title">🔐 Account &amp; Security</h2>
+                <h2 id="profile-security-title">Account &amp; Security</h2>
                 <div class="profile-actions-grid">
                   <button type="button" id="action-download-data" class="profile-action">
-                    <span class="profile-action-icon">💾</span>
+                    <span class="profile-action-icon"></span>
                     <span><strong>Download my data</strong><small>Save a copy of your profile</small></span>
                   </button>
                   <button type="button" id="action-copy-id" class="profile-action">
-                    <span class="profile-action-icon">🆔</span>
+                    <span class="profile-action-icon"></span>
                     <span><strong>Copy user ID</strong><small>Useful for support requests</small></span>
                   </button>
                 </div>
@@ -1640,7 +1621,7 @@
               </section>
 
               <section class="profile-card" aria-labelledby="profile-privacy-title">
-                <h2 id="profile-privacy-title">🔒 Your Data</h2>
+                <h2 id="profile-privacy-title">Your Data</h2>
                 <p style="font-size:0.82rem;line-height:1.55;margin:0;">
                   Your profile and learning records are stored in your COSY account and protected by row-level security.
                   Profile details are managed by platform administration.
@@ -1665,14 +1646,15 @@
 </div>
 
 <footer class="cosy-ecosystem-strip-footer">
-  🌐 Part of the COSY ecosystem •
-  <a href="https://cosylanguages.github.io/COSYlanguages/" target="_blank" rel="noopener">COSYlanguages 🏠</a> •
-  <a href="https://cosylanguages.github.io/COSYdata/" target="_blank" rel="noopener">COSYdata 📚</a> •
-  <a href="https://cosylanguages.github.io/COSYtools/" target="_blank" rel="noopener">COSYtools 🔎</a> •
-  <a href="https://cosylanguages.github.io/COSYgames/" target="_blank" rel="noopener">COSYgames 🎮</a> •
-  <a href="https://cosylanguages.github.io/COSYevents/" target="_blank" rel="noopener">COSYevents 🎉</a>
+  Part of the COSY ecosystem •
+  <a href="https://cosylanguages.github.io/COSYlanguages/" target="_blank" rel="noopener">COSYlanguages</a> •
+  <a href="https://cosylanguages.github.io/COSYdata/" target="_blank" rel="noopener">COSYdata</a> •
+  <a href="https://cosylanguages.github.io/COSYtools/" target="_blank" rel="noopener">COSYtools </a> •
+  <a href="https://cosylanguages.github.io/COSYgames/" target="_blank" rel="noopener">COSYgames </a> •
+  <a href="https://cosylanguages.github.io/COSYevents/" target="_blank" rel="noopener">COSYevents </a>
 </footer>
 
+<script src="shared/vendor/js/daily-strip.js?v=20261206-8" defer></script>
 <script>
 (async function () {
   'use strict';
@@ -1691,34 +1673,34 @@
     try { return window.sessionStorage; } catch (e) { return null; }
   })();
   const ROLE_META = {
-    student: { label: 'Student', icon: '🎓', workspace: 'student.html', workspaceName: 'Student Workspace', workspaceShort: 'My Workspace', blurb: 'Lessons and homework' },
-    teacher: { label: 'Teacher', icon: '🧑‍🏫', workspace: 'teacher.html', workspaceName: 'Teacher Workspace', workspaceShort: 'Teacher Workspace', blurb: 'Students, classes and studio' },
-    founder: { label: 'Founder', icon: '👑', workspace: 'founder.html', workspaceName: 'Founder Portal', workspaceShort: 'Founder Portal', blurb: 'Users, access and oversight' }
+    student: { label: 'Student', icon: '', workspace: 'student.html', workspaceName: 'Student Workspace', workspaceShort: 'My Workspace', heroLabel: 'Open student workspace', blurb: 'Lessons and homework' },
+    teacher: { label: 'Teacher', icon: '', workspace: 'teacher.html', workspaceName: 'Teacher Workspace', workspaceShort: 'Teacher Workspace', heroLabel: 'Open teacher workspace', blurb: 'Students, classes and studio' },
+    founder: { label: 'Founder', icon: '', workspace: 'founder.html', workspaceName: 'Founder Portal', workspaceShort: 'Founder Portal', heroLabel: 'Open founder portal', blurb: 'Users, access and oversight' }
   };
   const SECTION_CONFIG = {
     student: [
-      { id: 'overview', label: 'Overview', icon: '🏠' },
-      { id: 'homework', label: 'Homework', icon: '📝' },
-      { id: 'vocabulary', label: 'Vocabulary', icon: '🧠' },
-      { id: 'courses', label: 'Courses', icon: '📚' },
-      { id: 'sessions', label: 'Sessions', icon: '🎟️' },
-      { id: 'activity', label: 'Activity', icon: '🕘' }
+      { id: 'overview', label: 'Overview', icon: '' },
+      { id: 'homework', label: 'Homework', icon: '' },
+      { id: 'vocabulary', label: 'Vocabulary', icon: '' },
+      { id: 'courses', label: 'Courses', icon: '' },
+      { id: 'sessions', label: 'Sessions', icon: '' },
+      { id: 'activity', label: 'Activity', icon: '' }
     ],
     teacher: [
-      { id: 'overview', label: 'Overview', icon: '🏠' },
-      { id: 'students', label: 'Students', icon: '👥' },
-      { id: 'sessions', label: 'Sessions', icon: '🎥' },
-      { id: 'coverage', label: 'Coverage', icon: '🌍' },
-      { id: 'activity', label: 'Activity', icon: '🕘' }
+      { id: 'overview', label: 'Overview', icon: '' },
+      { id: 'students', label: 'Students', icon: '' },
+      { id: 'sessions', label: 'Sessions', icon: '' },
+      { id: 'coverage', label: 'Coverage', icon: '' },
+      { id: 'activity', label: 'Activity', icon: '' }
     ],
     founder: [
-      { id: 'overview', label: 'Overview', icon: '🏠' },
-      { id: 'members', label: 'Members', icon: '🆕' },
-      { id: 'catalog', label: 'Catalog', icon: '🌍' },
-      { id: 'workspaces', label: 'Workspaces', icon: '🔀' }
+      { id: 'overview', label: 'Overview', icon: '' },
+      { id: 'members', label: 'Members', icon: '' },
+      { id: 'catalog', label: 'Catalog', icon: '' },
+      { id: 'workspaces', label: 'Workspaces', icon: '' }
     ]
   };
-  const ACCOUNT_SECTION = { id: 'account', label: 'Account', icon: '👤' };
+  const ACCOUNT_SECTION = { id: 'account', label: 'Account', icon: '' };
 
   let client = null;
   let user = null;
@@ -1766,6 +1748,7 @@
   }
 
   function grantStatus(grant) {
+    if (grant.revoked_at) return { key: 'revoked', label: 'Revoked' };
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     const dateOnly = (value, endOfDay) => value
@@ -1845,12 +1828,18 @@
     if (!nav) return;
     nav.innerHTML = sectionList(mode).map(item => {
       const isActive = item.id === active;
+      const controlsId = item.id === ACCOUNT_SECTION.id
+        ? 'profile-account-section'
+        : 'profile-panel-' + mode;
       const divider = item.id === ACCOUNT_SECTION.id
         ? '<div class="profile-nav-divider" role="presentation"></div>'
         : '';
       return divider +
         '<button type="button" role="tab" data-section="' + item.id + '"' +
+        ' id="profile-tab-' + item.id + '"' +
+        ' aria-controls="' + controlsId + '"' +
         ' aria-selected="' + (isActive ? 'true' : 'false') + '"' +
+        ' tabindex="' + (isActive ? '0' : '-1') + '"' +
         ' class="' + (isActive ? 'is-active' : '') + '">' +
         '<span class="profile-nav-icon" aria-hidden="true">' + item.icon + '</span>' +
         '<span>' + item.label + '</span></button>';
@@ -1892,6 +1881,7 @@
         const active = btn.getAttribute('data-section') === section;
         btn.classList.toggle('is-active', active);
         btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.tabIndex = active ? 0 : -1;
       });
     }
 
@@ -1906,6 +1896,23 @@
       const button = event.target.closest('button[data-section]');
       if (!button) return;
       showSection(button.getAttribute('data-section'));
+    });
+    nav.addEventListener('keydown', event => {
+      if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) return;
+      const buttons = Array.from(nav.querySelectorAll('button[data-section]'));
+      if (!buttons.length) return;
+      event.preventDefault();
+      const current = buttons.indexOf(document.activeElement);
+      let next = current;
+      if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = buttons.length - 1;
+      else if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (current + 1) % buttons.length;
+      else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (current - 1 + buttons.length) % buttons.length;
+      if (next >= 0) {
+        const button = buttons[next];
+        button.focus();
+        showSection(button.getAttribute('data-section'));
+      }
     });
   }
 
@@ -1943,7 +1950,7 @@
     if (header) { header.href = meta.workspace; header.textContent = meta.workspaceName; }
 
     const hero = $('hero-workspace-link');
-    if (hero) { hero.href = meta.workspace; hero.textContent = 'Open ' + meta.label.toLowerCase() + ' workspace →'; }
+    if (hero) { hero.href = meta.workspace; hero.textContent = meta.heroLabel + ' →'; }
 
     const action = $('action-workspace');
     if (action) {
@@ -2025,16 +2032,11 @@
   async function loadGrants() {
     const query = client
       .from('access_grants')
-      .select('grant_id, course, course_id, valid_from, valid_until, expires_at, created_at')
+      .select('grant_id, course, course_id, valid_from, valid_until, expires_at, created_at, revoked_at')
       .or('user_id.eq.' + user.id + ',student_id.eq.' + user.id)
       .order('created_at', { ascending: false });
 
-    let { data, error } = await query;
-    if (error) {
-      const fallback = await client.from('access_grants').select('*').order('created_at', { ascending: false });
-      data = fallback.data;
-      error = fallback.error;
-    }
+    const { data, error } = await query;
     if (error) throw error;
     return data || [];
   }
@@ -2052,18 +2054,6 @@
     return map;
   }
 
-  async function countRows(table, buildQuery) {
-    try {
-      let query = client.from(table).select('*', { count: 'exact', head: true });
-      if (buildQuery) query = buildQuery(query);
-      const { count, error } = await query;
-      if (error) return null;
-      return typeof count === 'number' ? count : null;
-    } catch (error) {
-      return null;
-    }
-  }
-
   async function loadRecent() {
     const out = [];
     const tasks = [];
@@ -2078,7 +2068,7 @@
       if (error || !data) return;
       data.forEach(row => out.push({
         at: row.created_at,
-        icon: row.kind === 'audio' ? '🎙️' : '📝',
+        icon: row.kind === 'audio' ? '' : '',
         title: row.kind === 'audio' ? 'Audio task submitted' : 'Written task submitted',
         text: (row.lesson_id || 'Lesson') + (row.status ? ' · ' + row.status : '')
       }));
@@ -2093,7 +2083,7 @@
       if (error || !data) return;
       data.forEach(row => out.push({
         at: row.updated_at,
-        icon: '📝',
+        icon: '',
         title: 'Lesson note updated',
         text: row.lesson_id || 'Classroom note'
       }));
@@ -2109,7 +2099,7 @@
       if (error || !data) return;
       data.forEach(row => out.push({
         at: row.created_at,
-        icon: row.kind === 'game' ? '🎮' : '✅',
+        icon: '',
         title: row.kind === 'game' ? 'Game round completed' : 'Answers checked',
         text: (row.lesson_id || 'Studio lesson') + (row.kind === 'game' && row.total ? ' · ' + row.score + '/' + row.total : '')
       }));
@@ -2132,44 +2122,6 @@
       '<strong>' + esc(item.title) + '</strong><span>' + esc(item.text) + ' · ' + esc(formatDateTime(item.at)) + '</span>' +
       '</div></li>'
     ).join('');
-  }
-
-  async function fetchLatestProgress() {
-    try {
-      const { data, error } = await client
-        .from('lesson_progress')
-        .select('lesson_id, answered, correct, incorrect, last_activity')
-        .eq('student_id', user.id)
-        .order('last_activity', { ascending: false })
-        .limit(1)
-        .maybeSingle();
-      if (error) return null;
-      if (Array.isArray(data)) return data[0] || null;
-      return data || null;
-    } catch (error) {
-      return null;
-    }
-  }
-
-  function renderContinueLearning(row) {
-    const el = $('student-continue');
-    if (!el) return;
-    if (!row || !row.lesson_id) {
-      el.innerHTML = '<div class="profile-empty">No lesson progress yet. Open your <a href="student.html">student workspace</a> and start your first lesson.</div>';
-      return;
-    }
-    const answered = Number(row.answered || 0);
-    const correct = Number(row.correct || 0);
-    const incorrect = Number(row.incorrect || 0);
-    const attempts = correct + incorrect;
-    const accuracy = attempts ? Math.round((correct / attempts) * 100) + '% accuracy' : 'No checks yet';
-    const lesson = String(row.lesson_id);
-    el.innerHTML = '<div class="focus-card">' +
-      '<div class="focus-copy"><strong>' + esc(lesson) + '</strong>' +
-      '<span>' + esc(answered) + ' answered · ' + esc(accuracy) + ' · last active ' +
-      esc(row.last_activity ? formatDateTime(row.last_activity) : 'recently') + '</span></div>' +
-      '<a class="focus-action" href="student.html?lesson=' + encodeURIComponent(lesson) + '">Resume lesson →</a>' +
-      '</div>';
   }
 
   async function fetchStudentAssignments() {
@@ -2237,7 +2189,8 @@
         .from('teacher_students')
         .select('teacher_id')
         .eq('student_id', user.id)
-        .maybeSingle();
+        .eq('status', 'active')
+        .limit(1);
       if (error) return null;
       const link = Array.isArray(data) ? data[0] : data;
       const teacherId = link && link.teacher_id;
@@ -2246,7 +2199,7 @@
         .from('profiles')
         .select('display_name')
         .eq('id', teacherId)
-        .maybeSingle();
+        .limit(1);
       if (teacherError) return null;
       const teacher = Array.isArray(teacherData) ? teacherData[0] : teacherData;
       return teacher && teacher.display_name ? teacher.display_name : null;
@@ -2258,34 +2211,15 @@
   async function loadStudentData() {
     if (!client || !user) return;
     try {
-      const [grantsResult, progressCount, submissionsCount, studyCount, recent, latestProgress, assignments, enrolled] = await Promise.allSettled([
+      const [grantsResult, recent, assignments, enrolled] = await Promise.allSettled([
         loadGrants(),
-        countRows('lesson_progress', query => query.eq('student_id', user.id)),
-        countRows('lesson_submissions', query => query.eq('student_id', user.id)),
-        countRows('study_events', query => query.eq('student_id', user.id)),
         loadRecent(),
-        fetchLatestProgress(),
         fetchStudentAssignments(),
         fetchEnrolledSessions()
       ]);
 
       const grants = settledValue(grantsResult, []);
       const courses = await loadCourseTitles(grants);
-      const activeCourseIds = new Set(
-        grants
-          .filter(grant => grantStatus(grant).key === 'active')
-          .map(grant => grant.course_id || grant.course || grant.grant_id)
-      );
-
-      $('stat-active-courses').textContent = String(activeCourseIds.size);
-      const progress = settledValue(progressCount, null);
-      const submissions = settledValue(submissionsCount, null);
-      const study = settledValue(studyCount, null);
-      $('stat-lessons-practised').textContent = progress != null ? String(progress) : '—';
-      $('stat-tasks-submitted').textContent = submissions != null ? String(submissions) : '—';
-      $('stat-study-events').textContent = study != null ? String(study) : '—';
-
-      renderContinueLearning(settledValue(latestProgress, null));
       renderStudentAssignments(settledValue(assignments, []));
 
       const enrolledIds = settledValue(enrolled, []);
@@ -2303,7 +2237,7 @@
 
       const grantsEl = $('profile-grants');
       if (!grants.length) {
-        grantsEl.innerHTML = '<div class="profile-empty">No course access grants are attached to this account yet. Your teacher can add access, then you can continue in your <a href="student.html">student workspace</a>.</div>';
+        grantsEl.innerHTML = '<div class="profile-empty">No course access grants are attached to this account yet. Your teacher or the platform team can add access, then you can continue in your <a href="student.html">student workspace</a>.</div>';
       } else {
         const rows = grants.map(grant => {
           const courseId = grant.course_id || grant.course || '';
@@ -2426,66 +2360,13 @@
       const { data, error } = await client
         .from('teacher_students')
         .select('student_id')
-        .eq('teacher_id', user.id);
+        .eq('teacher_id', user.id)
+        .eq('status', 'active');
       if (error) return [];
       return (Array.isArray(data) ? data : []).map(row => row.student_id).filter(Boolean);
     } catch (error) {
       return [];
     }
-  }
-
-  async function fetchReviewQueue() {
-    try {
-      let query = client
-        .from('lesson_submissions')
-        .select('id, student_id, lesson_id, kind, status, created_at')
-        .or('status.neq.reviewed,status.is.null')
-        .order('created_at', { ascending: false })
-        .limit(5);
-
-      if (role !== 'founder') {
-        const ids = await fetchTeacherStudentIds();
-        if (!ids.length) return [];
-        query = query.in('student_id', ids);
-      }
-
-      const { data, error } = await query;
-      if (error) return [];
-      const rows = Array.isArray(data) ? data : [];
-      const studentIds = [...new Set(rows.map(row => row.student_id).filter(Boolean))];
-      if (!studentIds.length) return rows;
-
-      const { data: profileRows } = await client
-        .from('profiles')
-        .select('id, display_name')
-        .in('id', studentIds);
-      const names = {};
-      (Array.isArray(profileRows) ? profileRows : []).forEach(row => { names[row.id] = row.display_name; });
-      return rows.map(row => Object.assign({}, row, { student_name: names[row.student_id] || 'Student' }));
-    } catch (error) {
-      return [];
-    }
-  }
-
-  function renderReviewQueue(rows) {
-    const el = $('teacher-review-queue');
-    if (!el) return;
-    if (!rows.length) {
-      el.innerHTML = '<div class="profile-empty">Nothing is waiting for review. New student submissions will appear here.</div>';
-      return;
-    }
-    const body = rows.map(row => {
-      const kind = row.kind === 'audio' ? 'Audio' : (row.kind || 'Task');
-      return '<tr>' +
-        '<td><strong>' + esc(row.student_name || 'Student') + '</strong></td>' +
-        '<td>' + esc(row.lesson_id || 'Lesson') + '<br><small>' + esc(kind) + '</small></td>' +
-        '<td>' + esc(formatDateTime(row.created_at)) + '</td>' +
-        '</tr>';
-    }).join('');
-    el.innerHTML = '<div class="profile-table-wrap"><table class="profile-table">' +
-      '<thead><tr><th>Student</th><th>Submission</th><th>Received</th></tr></thead>' +
-      '<tbody>' + body + '</tbody></table></div>' +
-      '<p style="margin:12px 0 0;font-size:0.78rem;"><a href="teacher.html#student-submissions-container">Open the review workspace →</a></p>';
   }
 
   async function fetchTeacherStudentProfiles() {
@@ -2566,25 +2447,6 @@
       '<tbody>' + body + '</tbody></table></div>';
   }
 
-  async function fetchStudentCount() {
-    try {
-      if (role === 'founder') {
-        const { count, error } = await client
-          .from('profiles')
-          .select('*', { count: 'exact', head: true })
-          .neq('role', 'founder');
-        if (!error && typeof count === 'number') return count;
-        return null;
-      }
-      const { count, error } = await client
-        .from('teacher_students')
-        .select('*', { count: 'exact', head: true })
-        .eq('teacher_id', user.id);
-      if (!error && typeof count === 'number') return count;
-    } catch (error) {}
-    return null;
-  }
-
   async function fetchRecentTeachingActivity() {
     const out = [];
     try {
@@ -2596,7 +2458,7 @@
       if (!error && data) {
         data.forEach(row => out.push({
           at: row.updated_at,
-          icon: '📝',
+          icon: '',
           title: 'Lesson note updated',
           text: row.lesson_id || 'Classroom note'
         }));
@@ -2608,7 +2470,8 @@
         const { data: links } = await client
           .from('teacher_students')
           .select('student_id')
-          .eq('teacher_id', user.id);
+          .eq('teacher_id', user.id)
+          .eq('status', 'active');
         const studentIds = (links || []).map(link => link.student_id).filter(Boolean);
         if (studentIds.length) {
           const { data, error } = await client
@@ -2620,7 +2483,7 @@
           if (!error && data) {
             data.forEach(row => out.push({
               at: row.created_at,
-              icon: row.kind === 'audio' ? '🎙️' : '📝',
+              icon: row.kind === 'audio' ? '' : '',
               title: 'Student task submitted',
               text: (row.lesson_id || 'Lesson') + (row.status ? ' · ' + row.status : '')
             }));
@@ -2642,13 +2505,13 @@
     }
     const cards = languages.map(lang =>
       '<a class="profile-action" href="teacher.html?lang=' + encodeURIComponent(lang) + '">' +
-      '<span class="profile-action-icon">🌍</span>' +
+      '<span class="profile-action-icon"></span>' +
       '<span><strong>' + esc(String(lang).toUpperCase()) + ' teaching space</strong><small>Students and lessons</small></span>' +
       '</a>'
     ).join('');
     el.innerHTML = cards +
       '<a class="profile-action" href="teacher.html" style="grid-column:1 / -1;">' +
-      '<span class="profile-action-icon">🧑‍🏫</span>' +
+      '<span class="profile-action-icon"></span>' +
       '<span><strong>Master teaching space</strong><small>All languages</small></span>' +
       '</a>';
   }
@@ -2659,36 +2522,17 @@
       const results = await Promise.allSettled([
         fetchTeacherLanguages(),
         fetchHostedSessions(),
-        fetchStudentCount(),
-        countRows('lesson_notes'),
         fetchRecentTeachingActivity(),
-        fetchReviewQueue(),
         fetchTeacherStudentProfiles()
       ]);
 
       const languages = settledValue(results[0], []);
       const hosted = settledValue(results[1], []);
-      const studentCount = settledValue(results[2], null);
-      const noteCount = settledValue(results[3], null);
-      const activity = settledValue(results[4], []);
-      const review = settledValue(results[5], []);
-      const studentList = settledValue(results[6], []);
+      const activity = settledValue(results[2], []);
+      const studentList = settledValue(results[3], []);
       const sessionContent = await fetchSessionContent(hosted);
 
-      $('teacher-stat-languages').textContent = languages.length ? String(languages.length) : '—';
-      $('teacher-stat-languages-note').textContent = languages.length
-        ? languages.map(lang => String(lang).toUpperCase()).join(', ')
-        : 'No languages assigned yet';
-      $('teacher-stat-students').textContent = studentCount != null ? String(studentCount) : '—';
-      const studentsNote = $('teacher-stat-students-note');
-      if (studentsNote) {
-        studentsNote.textContent = role === 'founder' ? 'All non-founder members' : 'Linked learners';
-      }
-      $('teacher-stat-sessions').textContent = String(hosted.length);
-      $('teacher-stat-notes').textContent = noteCount != null ? String(noteCount) : '—';
-
       renderTeacherSpaces(languages);
-      renderReviewQueue(review);
       renderTeacherSessions(hosted, sessionContent);
       renderTeacherStudents(studentList);
       renderContentCoverage(languages);
@@ -2792,11 +2636,15 @@
     }
     const unlinked = Number(stats.unlinkedLessonFiles || 0);
     const courses = stats.courses || {};
+    const tracks = stats.tracks || {};
     const lessons = stats.lessons || {};
     const rows = [
       ['Catalog snapshot', esc(stats.generatedAt ? formatDate(stats.generatedAt) : '—')],
-      ['Courses available', esc((courses.available != null ? courses.available : '—') + ' / ' + (courses.total != null ? courses.total : '—'))],
+      ['Core courses available', esc((courses.available != null ? courses.available : '—') + ' / ' + (courses.total != null ? courses.total : '—'))],
+      ['Add-on tracks', esc((tracks.available != null ? tracks.available : '—') + ' / ' + (tracks.total != null ? tracks.total : '—'))],
       ['Lessons available', esc((lessons.available != null ? lessons.available : '—') + ' / ' + (lessons.total != null ? lessons.total : '—'))],
+      ['Core lessons available', esc((lessons.coreAvailable != null ? lessons.coreAvailable : '—') + ' / ' + (lessons.coreTotal != null ? lessons.coreTotal : '—'))],
+      ['Add-on lessons', esc((lessons.addOnAvailable != null ? lessons.addOnAvailable : '—') + ' / ' + (lessons.addOnTotal != null ? lessons.addOnTotal : '—'))],
       ['Lesson files on disk', esc(stats.lessonFilesOnDisk != null ? stats.lessonFilesOnDisk : '—')],
       ['Unlinked lesson files', '<span class="grant-status ' + (unlinked ? 'pending' : 'active') + '">' + esc(unlinked) + '</span>']
     ];
@@ -2812,45 +2660,7 @@
       if (response.ok) stats = await response.json();
     } catch (error) {}
 
-    let studentCount = null;
-    let teacherCount = null;
-    let newestMembers = [];
-    try {
-      const [students, teachers, newest] = await Promise.all([
-        client.from('profiles').select('*', { count: 'exact', head: true }).eq('role', 'student'),
-        client.from('profiles').select('*', { count: 'exact', head: true }).eq('role', 'teacher'),
-        fetchNewestMembers()
-      ]);
-      if (!students.error && typeof students.count === 'number') studentCount = students.count;
-      if (!teachers.error && typeof teachers.count === 'number') teacherCount = teachers.count;
-      newestMembers = newest;
-    } catch (error) {}
-
-    const manifest = (window.CosyAuth && window.CosyAuth.FULL_MANIFEST) || [];
-    const fallbackLanguages = new Set(manifest.filter(course => course.status !== 'not_yet_available').map(course => course.lang)).size;
-    const fallbackCourses = manifest.filter(course => course.status !== 'not_yet_available').length;
-
-    const languages = stats ? stats.languages.withAvailableCourse : (fallbackLanguages || null);
-    const courses = stats ? stats.courses.available : (fallbackCourses || null);
-    const lessons = stats ? stats.lessons.available : null;
-
-    $('founder-stat-languages').textContent = languages != null ? String(languages) : '—';
-    if (stats) {
-      $('founder-stat-languages-note').textContent = stats.languages.total + ' languages · ' + (stats.languages.codes || []).map(code => String(code).toUpperCase()).join(', ');
-    }
-    $('founder-stat-courses').textContent = courses != null ? String(courses) : '—';
-    if (stats) $('founder-stat-courses-note').textContent = 'Out of ' + stats.courses.total + ' planned courses';
-    $('founder-stat-lessons').textContent = lessons != null ? String(lessons) : '—';
-    if (stats) $('founder-stat-lessons-note').textContent = 'Out of ' + stats.lessons.total + ' planned lessons';
-
-    const memberTotal = (studentCount != null || teacherCount != null)
-      ? (studentCount || 0) + (teacherCount || 0)
-      : null;
-    $('founder-stat-members').textContent = memberTotal != null ? String(memberTotal) : '—';
-    if (memberTotal != null) {
-      $('founder-stat-members-note').textContent = (studentCount || 0) + ' students · ' + (teacherCount || 0) + ' teachers';
-    }
-
+    const newestMembers = await fetchNewestMembers();
     renderNewestMembers(newestMembers);
     renderLanguageCoverage();
     renderPlatformHealth(stats);
@@ -2863,7 +2673,7 @@
     $('profile-name').textContent = displayName;
     $('profile-email').textContent = email;
     $('profile-role-pill').textContent = ROLE_META[role].icon + ' ' + ROLE_META[role].label;
-    $('profile-member-pill').textContent = '📅 Joined ' + formatDate(profile.created_at || user.created_at);
+    $('profile-member-pill').textContent = 'Joined ' + formatDate(profile.created_at || user.created_at);
 
     const navAvatar = $('nav-avatar');
     if (navAvatar) navAvatar.textContent = initials(profile, user);
@@ -3696,12 +3506,12 @@
     if (window.CosyVocabIndex) return Promise.resolve();
     if (vocabIndexPromise) return vocabIndexPromise;
     if (window.CosyLazy && typeof window.CosyLazy.load === 'function') {
-      vocabIndexPromise = window.CosyLazy.load('shared/js/vocab-index.js');
+      vocabIndexPromise = window.CosyLazy.load('shared/js/vocab-index.js?v=20261207-3');
       return vocabIndexPromise;
     }
     vocabIndexPromise = new Promise((resolve, reject) => {
       const script = document.createElement('script');
-      script.src = 'shared/js/vocab-index.js';
+      script.src = 'shared/js/vocab-index.js?v=20261207-3';
       script.onload = () => resolve();
       script.onerror = () => reject(new Error('Vocabulary index failed to load'));
       (document.head || document.documentElement).appendChild(script);
@@ -3778,6 +3588,36 @@
     searchVocabulary('');
   }
 
+
+  function bandForCourseLevel(level) {
+    const value = String(level || '').toUpperCase();
+    if (value.includes('C1') || value.includes('C2')) return 'c1-c2';
+    if (value.includes('B1') || value.includes('B2')) return 'b1-b2';
+    if (value.includes('A2')) return 'a2';
+    if (value.includes('A1') || value.includes('A1')) return 'a1';
+    return 'a2';
+  }
+
+  function initDailyTwister() {
+    const host = $('daily-twister');
+    if (!host || host.__dailyStripInstance) return;
+    if (!window.COSY_DailyStrip) {
+      window.addEventListener('load', initDailyTwister, { once: true });
+      return;
+    }
+    const access = Array.isArray(profile.language_access) ? profile.language_access : [];
+    const supported = ['en', 'fr', 'it', 'ru', 'el'];
+    const requested = access.find(code => supported.includes(code)) || profile.ui_lang || 'en';
+    const lang = supported.includes(requested) ? requested : 'en';
+    const band = bandForCourseLevel(profile.course_level);
+    host.setAttribute('data-lang', lang);
+    host.setAttribute('data-level', band);
+    host.setAttribute('data-levels', band);
+    const badge = $('daily-twister-level');
+    if (badge) badge.textContent = band.toUpperCase();
+    host.__dailyStripInstance = new window.COSY_DailyStrip(host);
+  }
+
   async function init() {
     if (window.CosyI18n && window.CosyI18n.ready) {
       try { await window.CosyI18n.ready; } catch (error) {}
@@ -3823,6 +3663,7 @@
 
     $('profile-loading').hidden = true;
     $('profile-content').hidden = false;
+    initDailyTwister();
   }
 
   init().catch(error => {
@@ -3831,5 +3672,6 @@
   });
 })();
 </script>
+<script src="https://cosylanguages.github.io/COSYlanguages/js/ecosystem-strip.js?v=20261202-3" defer></script>
 </body>
 </html>

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#FAF7F2">
+  <link rel="icon" href="/COSYplatform/shared/img/favicon.svg" type="image/svg+xml">
   <meta name="description" content="The requested page could not be found or requires different access permissions." data-i18n-placeholder="notfound.metaDescription">
   <title data-i18n="notfound.title">Page Not Found · COSYlanguages</title>
 
@@ -29,7 +30,7 @@
 
       const css2 = document.createElement('link');
       css2.rel = 'stylesheet';
-      css2.href = basePath + 'shared/styles/style.css';
+      css2.href = basePath + 'shared/styles/style.css?v=20261206-1';
       head.appendChild(css2);
 
       const jsSb = document.createElement('script');
@@ -39,27 +40,27 @@
 
       const js1 = document.createElement('script');
       js1.async = false;
-      js1.src = basePath + 'shared/js/config.js';
+      js1.src = basePath + 'shared/js/config.js?v=20261207-3';
       head.appendChild(js1);
 
       const js2 = document.createElement('script');
       js2.async = false;
-      js2.src = basePath + 'shared/js/auth-guard.js';
+      js2.src = basePath + 'shared/js/auth-guard.js?v=20261207-3';
       head.appendChild(js2);
 
       const jsSso = document.createElement('script');
       jsSso.async = false;
-      jsSso.src = basePath + 'shared/js/auth-sso.js';
+      jsSso.src = basePath + 'shared/js/auth-sso.js?v=20261207-2';
       head.appendChild(jsSso);
 
       const jsCms = document.createElement('script');
       jsCms.async = false;
-      jsCms.src = basePath + 'shared/js/cms-editor.js';
+      jsCms.src = basePath + 'shared/js/cms-editor.js?v=20261207-3';
       head.appendChild(jsCms);
 
       const js3 = document.createElement('script');
       js3.async = false;
-      js3.src = basePath + 'shared/js/i18n.js';
+      js3.src = basePath + 'shared/js/i18n.js?v=20261207-3';
       head.appendChild(js3);
 
       window.mountCosyLangSwitcher = function() {
@@ -74,15 +75,15 @@
       const js4 = document.createElement('script');
       js4.async = false;
       js4.onload = () => { if (window.mountCosyLangSwitcher) window.mountCosyLangSwitcher(); };
-      js4.src = basePath + 'shared/js/lang-switcher.js';
+      js4.src = basePath + 'shared/js/lang-switcher.js?v=20261207-3';
       head.appendChild(js4);
     })();
   </script>
-  <link rel="stylesheet" href="https://cosylanguages.github.io/COSYlanguages/css/ecosystem-strip.css">
-  <link rel="stylesheet" href="shared/css/editorial.css?v=20261125-3">
+  <link rel="stylesheet" href="https://cosylanguages.github.io/COSYlanguages/css/ecosystem-strip.css?v=20261202-3">
+  <link rel="stylesheet" href="shared/css/editorial.css?v=20261207-6">
 </head>
 <body class="not-found-page" style="background-color: var(--cosy-color-cream, #fdfcf8); min-height: 100vh; margin: 0; box-sizing: border-box; font-family: var(--cosy-font-sans, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);">
-<div data-ecosystem-strip data-self="platform" data-theme-toggle></div>
+<div data-ecosystem-strip data-self="platform"></div>
 
   <div class="not-found-card" style="background: var(--cosy-paper-card); border: 1px solid var(--cosy-paper-rule); border-radius: 22px; padding: clamp(28px, 5vw, 52px); max-width: 560px; width: 100%; text-align: center; box-shadow: var(--cosy-shadow-lift); position: relative;">
     <div style="display: flex; justify-content: flex-end; margin-bottom: 8px;" id="lang-switcher-container"></div>
@@ -129,6 +130,6 @@
       }
     });
   </script>
-  <script src="https://cosylanguages.github.io/COSYlanguages/js/ecosystem-strip.js" defer></script>
+  <script src="https://cosylanguages.github.io/COSYlanguages/js/ecosystem-strip.js?v=20261202-3" defer></script>
 </body>
 </html>

@@ -31,6 +31,11 @@ INSERT INTO public.profiles (id, role, language_access, course_level) VALUES
 ('aaaaaaaa-0000-0000-0000-0000000000b4', 'student', '{"*"}', '*')
 ON CONFLICT (id) DO UPDATE SET role = EXCLUDED.role, language_access = EXCLUDED.language_access, course_level = EXCLUDED.course_level;
 
+-- Authoring now requires an explicit grant; teachers are no longer implicit authors.
+INSERT INTO public.lesson_authors (user_id)
+VALUES ('aaaaaaaa-0000-0000-0000-0000000000b2')
+ON CONFLICT (user_id) DO NOTHING;
+
 INSERT INTO public.courses (id, language, cefr, course_type, title, description, total_lessons, is_public_preview)
 VALUES ('studio-media-en-a2', 'en', 'a2', 'general', 'Media test course', 'Test', 1, false)
 ON CONFLICT (id) DO NOTHING;

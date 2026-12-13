@@ -8,6 +8,12 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const FOLDER_LANGUAGE = {
   'spoken-en': 'en',
+  'spoken-en-a1': 'en',
+  'spoken-en-a2': 'en',
+  'spoken-en-b1': 'en',
+  'spoken-en-b2': 'en',
+  'spoken-en-c1': 'en',
+  'spoken-en-c2': 'en',
   'discussion-en': 'en',
   'spoken-fr': 'fr',
   'spoken-ru': 'ru',
@@ -16,11 +22,16 @@ const FOLDER_LANGUAGE = {
   'english-pronunciation': 'en',
   'french-pronunciation': 'fr',
   'russian-pronunciation': 'ru',
-  'general-english-a0': 'en',
+  'general-english-a1': 'en',
   'general-english-a1': 'en',
   'general-english-a2': 'en',
-  'general-english-a0-a1-inspired': 'en',
+  'general-english-a1-inspired': 'en',
   'science-en': 'en',
+  'general-italian-a1': 'it',
+  'general-italian-a2': 'it',
+  'general-italian-b1': 'it',
+  'general-greek-a1': 'el',
+  'general-greek-a2': 'el',
   introductory: 'en'
 };
 

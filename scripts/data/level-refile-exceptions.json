@@ -1,0 +1,21 @@
+{
+  "note": "Rows the rule proposes and a reader refuses. Each one is a headword whose higher-level entry is a different sense from the one the lower course teaches, so the level is right and the matcher is what cannot tell them apart. scripts/propose-level-refile.py reads this file and reports these separately instead of re-proposing them on every run.",
+  "entries": [
+    {
+      "id": "en:project:verb",
+      "reason": "the psychology sense (to attribute one's own feelings); the A1 lessons teach the school project, which is a noun"
+    },
+    {
+      "id": "en:key-important:adjective",
+      "reason": "the adjective 'very important', which is B1 in its own right; the A1 lessons teach a door key"
+    },
+    {
+      "id": "en:table-list:noun",
+      "reason": "'a list of facts in rows'; the A1 lessons teach a table to sit at"
+    },
+    {
+      "id": "en:life:noun",
+      "reason": "life expectancy ('the average period a person may expect to live'), which is B2 and not the A1 word"
+    }
+  ]
+}

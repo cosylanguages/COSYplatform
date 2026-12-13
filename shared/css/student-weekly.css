@@ -1,0 +1,120 @@
+.student-weekly {
+  --weekly-ink: var(--cosy-color-ink, #0f172a);
+  --weekly-muted: var(--cosy-color-ink-muted, #64748b);
+  --weekly-rule: var(--cosy-paper-rule, #e2e8f0);
+  --weekly-card: var(--cosy-paper-card, #fffdf8);
+  --weekly-accent: var(--student-primary, #0f766e);
+  background: var(--weekly-card);
+  border: 1px solid var(--weekly-rule);
+  border-radius: 18px;
+  padding: 18px 22px;
+  margin: 0 0 20px;
+  box-shadow: var(--cosy-shadow-paper, 0 10px 30px rgba(15, 23, 42, 0.06));
+}
+
+.student-weekly__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.student-weekly__kicker {
+  color: var(--weekly-accent);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.student-weekly__title {
+  margin: 3px 0 0;
+  color: var(--weekly-ink);
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.student-weekly__chart {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-items: end;
+  gap: 10px;
+  min-height: 116px;
+  padding: 4px 0;
+}
+
+.student-weekly__day {
+  display: grid;
+  grid-template-rows: 18px 1fr 18px;
+  justify-items: center;
+  gap: 5px;
+  min-width: 0;
+  color: var(--weekly-muted);
+}
+
+.student-weekly__count,
+.student-weekly__weekday {
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.student-weekly__count {
+  font-weight: 700;
+}
+
+.student-weekly__track {
+  display: flex;
+  align-items: flex-end;
+  width: min(100%, 34px);
+  height: 72px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--weekly-accent) 9%, white);
+}
+
+.student-weekly__bar {
+  display: block;
+  width: 100%;
+  height: var(--activity-height);
+  min-height: 3px;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--weekly-accent) 52%, white);
+  transition: height 180ms ease;
+}
+
+.student-weekly__day.is-today .student-weekly__bar {
+  background: var(--weekly-accent);
+}
+
+.student-weekly__day.is-today .student-weekly__weekday {
+  color: var(--weekly-accent);
+  font-weight: 800;
+}
+
+.student-weekly__summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--weekly-rule);
+  color: var(--weekly-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.student-weekly__message {
+  margin: 10px 0 0;
+  color: var(--weekly-muted);
+  font-size: 0.86rem;
+}
+
+@media (max-width: 520px) {
+  .student-weekly {
+    padding: 16px;
+  }
+
+  .student-weekly__chart {
+    gap: 5px;
+  }
+}

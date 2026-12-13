@@ -1,0 +1,144 @@
+/* Founder "Needs a founder" queue — shared by founder.html and the visual preview. */
+.founder-attention {
+  margin-top: 1.5rem;
+  padding: 1.5rem 1.75rem;
+}
+
+.founder-attention__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.founder-attention__eyebrow {
+  margin: 0 0 3px;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--founder-accent);
+}
+
+.founder-attention h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  color: var(--cosy-color-ink);
+}
+
+.founder-attention__hint {
+  max-width: 52ch;
+  margin: 6px 0 0;
+  font-size: 0.84rem;
+  color: var(--cosy-color-ink-muted);
+}
+
+.founder-attention__pill {
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.founder-attention__pill--amber {
+  border: 1px solid #fde68a;
+  background: #fffbeb;
+  color: #b45309;
+}
+
+.founder-attention__pill--green {
+  border: 1px solid #a7f3d0;
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.founder-attention__list {
+  display: grid;
+  gap: 10px;
+}
+
+.founder-attention__item {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--subtle-surface, #f8fafc);
+  color: var(--cosy-color-ink);
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.founder-attention__item:hover {
+  border-color: var(--founder-primary);
+  transform: translateY(-1px);
+}
+
+.founder-attention__item--urgent {
+  border-color: #fecaca;
+  background: #fef2f2;
+}
+
+.founder-attention__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--card-bg, #fff);
+  font-size: 1rem;
+}
+
+.founder-attention__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.founder-attention__body strong {
+  font-size: 0.92rem;
+  line-height: 1.3;
+}
+
+.founder-attention__body small {
+  font-size: 0.8rem;
+  color: var(--cosy-color-ink-muted);
+  line-height: 1.35;
+}
+
+.founder-attention__action {
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--founder-primary);
+  white-space: nowrap;
+}
+
+.founder-attention__clear {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--cosy-color-ink-muted);
+}
+
+@media (max-width: 640px) {
+  .founder-attention {
+    padding: 1.25rem;
+  }
+  .founder-attention__head {
+    flex-direction: column;
+  }
+  .founder-attention__item {
+    grid-template-columns: 34px minmax(0, 1fr);
+  }
+  .founder-attention__action {
+    grid-column: 2;
+    justify-self: start;
+  }
+}

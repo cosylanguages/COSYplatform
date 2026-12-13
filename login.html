@@ -8,16 +8,17 @@
   <meta name="description" content="Sign in to your COSYlanguages student, teacher, or founder account." data-i18n-placeholder="login.metaDescription">
   <link rel="icon" href="shared/img/favicon.svg" type="image/svg+xml">
   <title data-i18n="login.title">Sign in · COSYlanguages</title>
-  <link rel="stylesheet" href="shared/css/tokens.css?v=20261125-2">
-  <link rel="stylesheet" href="shared/styles/style.css?v=20261125-2">
+  <link rel="stylesheet" href="shared/css/tokens.css?v=20261207-1">
+  <link rel="stylesheet" href="shared/styles/style.css?v=20261207-1">
   <script src="vendor/supabase-js-2.49.1/supabase.js"></script>
-  <script src="shared/js/config.js"></script>
-  <script src="shared/js/auth-sso.js?v=20261125-4"></script>
-  <script src="shared/js/cms-editor.js"></script>
-  <script src="shared/js/i18n.js"></script>
-  <script src="shared/js/lang-switcher.js"></script>
+  <script src="shared/js/config.js?v=20261207-3"></script>
+  <script src="shared/js/auth-sso.js?v=20261207-2"></script>
+  <script src="shared/js/cms-editor.js?v=20261207-3"></script>
+  <script src="shared/js/i18n.js?v=20261207-3"></script>
+  <script src="shared/js/lang-switcher.js?v=20261207-3"></script>
   <style>
     body {
+      --cosy-topbar-offset: 66px;
       background-color: var(--cosy-color-cream, #fdfcf8);
       font-family: var(--cosy-font-sans, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
       display: flex;
@@ -25,8 +26,40 @@
       justify-content: center;
       min-height: 100vh;
       margin: 0;
-      padding: 20px;
+      padding: 84px 20px 20px;
       box-sizing: border-box;
+    }
+    .cosy-platform-topbar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 58px;
+      padding: 8px max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left));
+      border-bottom: 1px solid var(--cosy-color-border, rgba(74, 107, 80, 0.14));
+      background: rgba(253, 252, 248, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--cosy-color-ink, #1c1917);
+    }
+    .cosy-platform-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: inherit;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .cosy-platform-brand img { border-radius: 7px; }
+
+    @media (max-width: 767px) {
+      .cosy-platform-topbar { min-height: 54px; }
+      body { padding-top: 74px; }
     }
     .login-card {
       background: var(--cosy-color-warm-white, #ffffff);
@@ -119,30 +152,30 @@
       font-size: 0.8rem;
       color: var(--cosy-color-ink-muted, #475569);
     }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        --login-btn-bg: #38bdf8;
-        --login-btn-ink: #082f49;
-        --login-btn-bg-hover: #7dd3fc;
-        --login-btn-disabled: #475569;
-      }
-    }
-    html[data-theme="dark"] {
-      --login-btn-bg: #38bdf8;
-      --login-btn-ink: #082f49;
-      --login-btn-bg-hover: #7dd3fc;
-      --login-btn-disabled: #475569;
-    }
+    .footer-note + .footer-note { margin-top: 10px; }
+    .footer-note a { color: var(--cosy-platform-accent, #0284c7); font-weight: 600; }
+
+
   </style>
-  <link rel="stylesheet" href="https://cosylanguages.github.io/COSYlanguages/css/ecosystem-strip.css">
-  <link rel="stylesheet" href="shared/css/editorial.css?v=20261125-3">
+  <link rel="stylesheet" href="https://cosylanguages.github.io/COSYlanguages/css/ecosystem-strip.css?v=20261202-3">
+  <link rel="stylesheet" href="shared/css/editorial.css?v=20261207-6">
+  <link rel="stylesheet" href="shared/css/print-look.css?v=20261207-1">
 </head>
 <body class="login-page">
-<div data-ecosystem-strip data-self="platform" data-theme-toggle></div>
+<div data-ecosystem-strip data-self="platform"></div>
+
+<div class="cosy-platform-topbar">
+  <a class="cosy-platform-brand" href="index.html" aria-label="COSYplatform home">
+    <img src="shared/img/favicon.svg" alt="" width="26" height="26">
+    <span>COSYplatform</span>
+  </a>
+  <nav class="cosy-global-links" data-ecosystem-links aria-label="COSYlanguages ecosystem"></nav>
+  <div class="cosy-global-tools" data-ecosystem-tools></div>
+</div>
 
   <main class="login-shell">
-    <section class="login-story" aria-label="About COSY platform">
-      <p class="login-kicker">COSY platform · Language school</p>
+    <section class="login-story" aria-label="About COSYlanguages">
+      <p class="login-kicker">COSYlanguages · Language school</p>
       <h1>Your learning,<br><em>with a little more room to breathe.</em></h1>
       <p class="login-lede">One calm place for lessons, progress and the people who teach you. Sign in and pick up exactly where you left off.</p>
 
@@ -172,10 +205,10 @@
 
       <div class="login-header">
         <div class="login-brand-row">
-          <img src="shared/img/logo.svg" alt="COSY platform">
+          <img src="shared/img/logo.svg" alt="COSYlanguages">
           <div>
             <p class="login-eyebrow">Welcome back</p>
-            <h1 id="login-title" data-i18n-skip>COSY platform</h1>
+            <h1 id="login-title" data-i18n-skip>COSYlanguages</h1>
           </div>
         </div>
         <p data-i18n="login.subheading">Log in to access your workspace</p>
@@ -197,8 +230,11 @@
         <button type="submit" id="submit-btn" class="btn-submit" data-i18n="login.submitBtn">Sign In</button>
       </form>
 
+      <div class="footer-note">
+        <a href="signup.html" data-i18n="login.createAccount">New here? Create an account</a>
+      </div>
       <div class="footer-note" data-i18n="login.footerNote">
-        Account creation is managed by platform administration.
+        Teacher and founder accounts are created by the founder.
       </div>
     </section>
   </main>
@@ -378,6 +414,6 @@
       }
     });
   </script>
-  <script src="https://cosylanguages.github.io/COSYlanguages/js/ecosystem-strip.js" defer></script>
+  <script src="https://cosylanguages.github.io/COSYlanguages/js/ecosystem-strip.js?v=20261202-3" defer></script>
 </body>
 </html>

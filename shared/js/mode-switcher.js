@@ -10,9 +10,9 @@
   'use strict';
 
   var MODES = {
-    student: { label: 'Student', icon: '🎓', href: 'student.html' },
-    teacher: { label: 'Teacher', icon: '🧑‍🏫', href: 'teacher.html' },
-    founder: { label: 'Founder', icon: '👑', href: 'founder.html' }
+    student: { label: 'Student', icon: '', href: 'student.html' },
+    teacher: { label: 'Teacher', icon: '', href: 'teacher.html' },
+    founder: { label: 'Founder', icon: '', href: 'founder.html' }
   };
   var STYLE_ID = 'cosy-mode-switcher-styles';
 

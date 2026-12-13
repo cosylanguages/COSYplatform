@@ -52,7 +52,7 @@ The README and `docs/known-limitations.md` now state this accurately; the previo
 
 `exam-fr-b1`, `exam-fr-b2`, `exam-fr-c1` and `exam-fr-c2` had no roadmap file, but `index.html` tried to fetch `roadmaps/exam-fr-*.json` when a visitor opened them. Fixed by marking all four `not_yet_available` in `shared/js/auth-guard.js` and adding integrity check 5, which rejects any active manifest course without a local roadmap.
 
-Four roadmaps remain outside the manifest: `general-en-a0`, `general-en-a0-a1-inspired`, `general-en-a1` and `science-en-b2`. They are planning/reference material, not catalog entries. This is intentional but should be documented before reuse.
+Four roadmaps remain outside the manifest: `general-en-a1-foundations`, `general-en-a1-inspired`, `general-en-a1` and `science-en-b2`. They are planning/reference material, not catalog entries. This is intentional but should be documented before reuse.
 
 ### P1 — stale founder statistics
 
@@ -91,7 +91,7 @@ These are safe to remove only after a product decision. They were not deleted in
 - `README.md`: replaced the false "application pages only / private database" claim.
 - `docs/known-limitations.md`: replaced the retired `?key=` / `data/access-grants.json` model with Supabase Auth + RLS and the public-source limitation.
 - `docs/architecture.md`: replaced the retired grant model; clarified that lesson resolution prefers Supabase.
-- `docs/legacy-table-cleanup.md`, `docs/live-class-audit.md`, `docs/ecosystem-audit.md`, `docs/lesson-spec-a0-a1-general.md`: corrected line numbers, counts and script names that no longer exist.
+- `docs/legacy-table-cleanup.md`, `docs/live-class-audit.md`, `docs/ecosystem-audit.md`, `docs/lesson-spec-a1-general.md`: corrected line numbers, counts and script names that no longer exist.
 - This file replaces the previous read-only audit, which described branches and files that no longer exist.
 
 ## 4. Deletion safety

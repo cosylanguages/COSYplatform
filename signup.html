@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FAF7F2">
+  <meta name="description" content="Create a free COSYlanguages student account and ask a teacher for course access." data-i18n-placeholder="signup.metaDescription">
+  <link rel="icon" href="shared/img/favicon.svg" type="image/svg+xml">
+  <title data-i18n="signup.title">Create your account · COSYlanguages</title>
+  <link rel="stylesheet" href="shared/css/tokens.css?v=20261207-1">
+  <link rel="stylesheet" href="shared/styles/style.css?v=20261207-1">
+  <script src="vendor/supabase-js-2.49.1/supabase.js"></script>
+  <script src="shared/js/config.js?v=20261207-3"></script>
+  <script src="shared/js/auth-sso.js?v=20261207-2"></script>
+  <script src="shared/js/i18n.js?v=20261207-3"></script>
+  <script src="shared/js/lang-switcher.js?v=20261207-3"></script>
+  <style>
+    body {
+      --cosy-topbar-offset: 66px;
+      background-color: var(--cosy-color-cream, #fdfcf8);
+      font-family: var(--cosy-font-sans, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 84px 20px 20px;
+      box-sizing: border-box;
+    }
+    .cosy-platform-topbar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 58px;
+      padding: 8px max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left));
+      border-bottom: 1px solid var(--cosy-color-border, rgba(74, 107, 80, 0.14));
+      background: rgba(253, 252, 248, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--cosy-color-ink, #1c1917);
+    }
+    .cosy-platform-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: inherit;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .cosy-platform-brand img { border-radius: 7px; }
+
+    @media (max-width: 767px) {
+      .cosy-platform-topbar { min-height: 54px; }
+      body { padding-top: 74px; }
+    }
+    .login-card {
+      background: var(--cosy-color-warm-white, #ffffff);
+      border: 1px solid var(--cosy-color-border, rgba(74, 107, 80, 0.12));
+      border-radius: var(--cosy-radius-base, 18px);
+      padding: 40px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: var(--cosy-shadow-base, 0 6px 28px rgba(2, 132, 199, 0.10));
+      position: relative;
+    }
+    .login-card-top-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 16px;
+    }
+    .login-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .login-header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--cosy-color-ink, #0f172a);
+      margin: 0 0 8px 0;
+    }
+    .login-header p {
+      color: var(--cosy-color-ink-muted, #64748b);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--cosy-color-ink-soft, #334155);
+      margin-bottom: 6px;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--cosy-color-border, #cbd5e1);
+      background: var(--cosy-color-warm-white, #ffffff);
+      color: var(--cosy-color-ink, #0f172a);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      box-sizing: border-box;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--cosy-platform-accent, #0284c7);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+    .form-hint {
+      font-size: 0.78rem;
+      color: var(--cosy-color-ink-muted, #64748b);
+      margin-top: 6px;
+    }
+    .btn-submit {
+      width: 100%;
+      padding: 12px;
+      background-color: var(--login-btn-bg, #0369a1);
+      color: var(--login-btn-ink, #ffffff);
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .btn-submit:hover { background-color: var(--login-btn-bg-hover, #075985); }
+    .btn-submit:disabled { background-color: var(--login-btn-disabled, #64748b); cursor: not-allowed; }
+    .error-banner {
+      background-color: var(--accent-tint, #fef2f2);
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 20px;
+      display: none;
+    }
+    .notice-banner {
+      background-color: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 20px;
+      display: none;
+    }
+    .footer-note {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 0.8rem;
+      color: var(--cosy-color-ink-muted, #475569);
+    }
+    .footer-note a { color: var(--cosy-platform-accent, #0284c7); font-weight: 600; }
+  </style>
+  <link rel="stylesheet" href="https://cosylanguages.github.io/COSYlanguages/css/ecosystem-strip.css?v=20261202-3">
+  <link rel="stylesheet" href="shared/css/editorial.css?v=20261207-6">
+  <link rel="stylesheet" href="shared/css/print-look.css?v=20261207-1">
+</head>
+<body class="login-page">
+<div data-ecosystem-strip data-self="platform"></div>
+
+<div class="cosy-platform-topbar">
+  <a class="cosy-platform-brand" href="index.html" aria-label="COSYplatform home">
+    <img src="shared/img/favicon.svg" alt="" width="26" height="26">
+    <span>COSYplatform</span>
+  </a>
+  <nav class="cosy-global-links" data-ecosystem-links aria-label="COSYlanguages ecosystem"></nav>
+  <div class="cosy-global-tools" data-ecosystem-tools></div>
+</div>
+
+  <main class="login-shell">
+    <section class="login-story" aria-label="About COSYlanguages">
+      <p class="login-kicker" data-i18n="signup.kicker">COSYlanguages · Language school</p>
+      <h1 data-i18n-skip>Start free.<br><em>Unlock the classroom when you are ready.</em></h1>
+      <p class="login-lede" data-i18n="signup.lede">An account is free. You get the catalog, the roadmaps and the lesson decks. A teacher or founder then opens the courses you ask for, so the workspace stays small and personal.</p>
+
+      <div class="login-role-grid">
+        <article class="login-role login-role--student">
+          <span>01</span>
+          <h2 data-i18n="signup.stepOneTitle">Create your account</h2>
+          <p data-i18n="signup.stepOneBody">Email and a password. No card, no trial timer.</p>
+        </article>
+        <article class="login-role login-role--teacher">
+          <span>02</span>
+          <h2 data-i18n="signup.stepTwoTitle">Ask for a course</h2>
+          <p data-i18n="signup.stepTwoBody">Pick the course you want and say why. It goes to a real teacher.</p>
+        </article>
+        <article class="login-role login-role--founder">
+          <span>03</span>
+          <h2 data-i18n="signup.stepThreeTitle">Start learning</h2>
+          <p data-i18n="signup.stepThreeBody">When it is approved, the course appears in your workspace.</p>
+        </article>
+      </div>
+
+      <blockquote class="login-quote" data-i18n="signup.quote">“Small classes, or none at all — your pace decides.”</blockquote>
+    </section>
+
+    <section class="login-card" aria-labelledby="signup-title">
+      <div class="login-card-top-bar" id="lang-switcher-container"></div>
+
+      <div class="login-header">
+        <div class="login-brand-row">
+          <img src="shared/img/logo.svg" alt="COSYlanguages">
+          <div>
+            <p class="login-eyebrow" data-i18n="signup.eyebrow">New here</p>
+            <h1 id="signup-title" data-i18n-skip>COSYlanguages</h1>
+          </div>
+        </div>
+        <p data-i18n="signup.subheading">Create a student account</p>
+      </div>
+
+      <div id="error-banner" class="error-banner" role="alert"></div>
+      <div id="notice-banner" class="notice-banner" role="status"></div>
+
+      <form id="signup-form">
+        <div class="form-group">
+          <label for="email" data-i18n="signup.emailLabel">Email Address</label>
+          <input type="email" id="email" required placeholder="name@domain.com" autocomplete="email" data-i18n-placeholder="signup.emailPlaceholder">
+        </div>
+
+        <div class="form-group">
+          <label for="password" data-i18n="signup.passwordLabel">Password</label>
+          <input type="password" id="password" required minlength="8" placeholder="••••••••" autocomplete="new-password" data-i18n-placeholder="signup.passwordPlaceholder">
+          <p class="form-hint" data-i18n="signup.passwordHint">At least 8 characters.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="password-confirm" data-i18n="signup.confirmLabel">Repeat the password</label>
+          <input type="password" id="password-confirm" required minlength="8" placeholder="••••••••" autocomplete="new-password" data-i18n-placeholder="signup.passwordPlaceholder">
+        </div>
+
+        <button type="submit" id="submit-btn" class="btn-submit" data-i18n="signup.submitBtn">Create account</button>
+      </form>
+
+      <div class="footer-note">
+        <a href="login.html" data-i18n="signup.haveAccount">Already have an account? Sign in</a>
+      </div>
+      <div class="footer-note" data-i18n="signup.inviteNote">
+        Teacher and founder accounts are invited by the founder.
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('signup-form');
+    const submitBtn = document.getElementById('submit-btn');
+    const errorBanner = document.getElementById('error-banner');
+    const noticeBanner = document.getElementById('notice-banner');
+
+    if (window.CosyLangSwitcher) {
+      window.CosyLangSwitcher.mount('#lang-switcher-container');
+    }
+
+    // auth-guard.js owns CosyAuth on signed-in pages; this page is public, so it
+    // borrows the same client helper that login.html uses.
+    function getSignupClient() {
+      if (window.CosyAuth && typeof window.CosyAuth.getSupabaseClient === 'function') {
+        return window.CosyAuth.getSupabaseClient();
+      }
+      if (window.CosySSO && typeof window.CosySSO.getSupabaseClient === 'function') {
+        return window.CosySSO.getSupabaseClient();
+      }
+      return null;
+    }
+
+    function t(key, fallback, params) {
+      const translated = (window.CosyI18n && typeof window.CosyI18n.t === 'function')
+        ? window.CosyI18n.t(key, params)
+        : key;
+      return (translated && translated !== key) ? translated : fallback;
+    }
+
+    function showError(key, fallback) {
+      errorBanner.textContent = t(key, fallback);
+      errorBanner.style.display = 'block';
+    }
+
+    function hideBanners() {
+      errorBanner.style.display = 'none';
+      errorBanner.textContent = '';
+      noticeBanner.style.display = 'none';
+      noticeBanner.textContent = '';
+    }
+
+    function showNotice(key, fallback, params) {
+      noticeBanner.textContent = t(key, fallback, params);
+      noticeBanner.style.display = 'block';
+    }
+
+    function signupErrorMessage(message) {
+      const text = String(message || '').toLowerCase();
+      if (text.includes('already registered') || text.includes('already exists')) {
+        return ['signup.errExists', 'That email already has an account. Sign in instead.'];
+      }
+      if (text.includes('signups not allowed') || text.includes('signup is disabled') ||
+          text.includes('email signups are disabled') || text.includes('signups are disabled')) {
+        return ['signup.errClosed', 'Account creation is not open yet. Ask the founder to open it.'];
+      }
+      if (text.includes('rate limit') || text.includes('too many')) {
+        return ['signup.errRateLimit', 'Too many attempts. Wait a few minutes and try again.'];
+      }
+      if (text.includes('password') && (text.includes('weak') || text.includes('least'))) {
+        return ['signup.errShort', 'Use at least 8 characters for the password.'];
+      }
+      return ['signup.errUnexpected', 'The account could not be created. Try again in a moment.'];
+    }
+
+    window.CosyI18n.ready.then(async () => {
+      const client = getSignupClient();
+      if (!client) {
+        showError('login.errNotConfigured', 'Platform not configured. Ask an administrator to set the Supabase details in shared/js/config.js.');
+        return;
+      }
+      try {
+        const { data: { session } } = await client.auth.getSession();
+        if (session && session.user) window.location.replace('profile.html');
+      } catch (e) {}
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      hideBanners();
+
+      const client = getSignupClient();
+      if (!client) {
+        showError('login.errNotConfigured', 'Platform not configured. Ask an administrator to set the Supabase details in shared/js/config.js.');
+        return;
+      }
+
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const confirm = document.getElementById('password-confirm').value;
+
+      if (password.length < 8) {
+        showError('signup.errShort', 'Use at least 8 characters for the password.');
+        return;
+      }
+      if (password !== confirm) {
+        showError('signup.errMismatch', 'The two passwords do not match.');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = t('signup.creating', 'Creating your account…');
+
+      try {
+        const { data, error } = await client.auth.signUp({
+          email,
+          password,
+          options: { emailRedirectTo: new URL('student.html', window.location.href).href }
+        });
+
+        if (error) {
+          const [key, fallback] = signupErrorMessage(error.message);
+          showError(key, fallback);
+          return;
+        }
+
+        if (data && data.session) {
+          window.location.replace('student.html');
+          return;
+        }
+
+        // Email confirmation is on: the account exists but has no session yet.
+        form.style.display = 'none';
+        showNotice('signup.checkEmail', 'We sent a confirmation link to {email}. Open it, then sign in.', { email });
+      } catch (err) {
+        showError('signup.errUnexpected', 'The account could not be created. Try again in a moment.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = t('signup.submitBtn', 'Create account');
+      }
+    });
+  </script>
+  <script src="https://cosylanguages.github.io/COSYlanguages/js/ecosystem-strip.js?v=20261202-3" defer></script>
+</body>
+</html>

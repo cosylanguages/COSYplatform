@@ -15,21 +15,9 @@
   --editorial-on-accent: #FFFDF8;
 }
 
-html[data-theme="dark"] {
-  --editorial-rule: rgba(168, 192, 171, 0.18);
-  --editorial-rule-strong: rgba(168, 192, 171, 0.30);
-  --editorial-sage: #A8C0AB;
-  --editorial-on-accent: #141B16;
-}
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --editorial-rule: rgba(168, 192, 171, 0.18);
-    --editorial-rule-strong: rgba(168, 192, 171, 0.30);
-    --editorial-sage: #A8C0AB;
-    --editorial-on-accent: #141B16;
-  }
-}
+
+
 
 /* ── Page canvas ─────────────────────────────────────────────────────── */
 body {
@@ -891,7 +879,7 @@ html[data-mode="student"] {
   --mode-accent: var(--cosy-platform-student);
   --mode-accent-deep: var(--cosy-platform-student-hover);
   --mode-accent-soft: var(--cosy-platform-student-light);
-  --mode-accent-2: #D66161;
+  --mode-accent-2: #0CA2B0;
 }
 
 html[data-mode="teacher"] {
@@ -1867,86 +1855,17 @@ html[data-mode="founder"] {
   border-color: var(--editorial-rule) !important;
 }
 
-/* ── Dark theme corrections ──────────────────────────────────────────── */
-html[data-theme="dark"] body,
-body.theme-dark {
-  background-color: var(--cosy-paper) !important;
-}
 
-html[data-theme="dark"] header.manual-header,
-html[data-theme="dark"] .hub-header,
-html[data-theme="dark"] .founder-header,
-html[data-theme="dark"] .profile-header,
-html[data-theme="dark"] .studio-topbar,
-body.theme-dark header.manual-header,
-body.theme-dark .hub-header,
-body.theme-dark .founder-header,
-body.theme-dark .profile-header,
-body.theme-dark .studio-topbar {
-  background: color-mix(in srgb, var(--cosy-paper) 94%, transparent) !important;
-  color: var(--cosy-color-ink) !important;
-  border-bottom-color: var(--editorial-rule) !important;
-}
 
-html[data-theme="dark"] .teacher-catalog-box,
-body.theme-dark .teacher-catalog-box {
-  background: var(--cosy-paper-aged) !important;
-  border-color: var(--editorial-rule) !important;
-}
 
-html[data-theme="dark"] .teacher-category-card,
-html[data-theme="dark"] .category-card,
-html[data-theme="dark"] .profile-card,
-html[data-theme="dark"] .teacher-card,
-html[data-theme="dark"] .teacher-catalog-panel,
-html[data-theme="dark"] .studio-metadata,
-html[data-theme="dark"] .studio-editor-panel,
-html[data-theme="dark"] .studio-preview-panel,
-html[data-theme="dark"] .login-card,
-html[data-theme="dark"] .login-role,
-html[data-theme="dark"] .slide-card,
-html[data-theme="dark"] .right-sections-sidebar,
-html[data-theme="dark"] .left-utility-rail,
-html[data-theme="dark"] .profile-section-nav,
-body.theme-dark .teacher-category-card,
-body.theme-dark .category-card,
-body.theme-dark .profile-card,
-body.theme-dark .teacher-card,
-body.theme-dark .teacher-catalog-panel,
-body.theme-dark .studio-metadata,
-body.theme-dark .studio-editor-panel,
-body.theme-dark .studio-preview-panel,
-body.theme-dark .login-card,
-body.theme-dark .login-role,
-body.theme-dark .slide-card,
-body.theme-dark .right-sections-sidebar,
-body.theme-dark .left-utility-rail,
-body.theme-dark .profile-section-nav {
-  background: var(--cosy-paper-card) !important;
-  border-color: var(--editorial-rule) !important;
-}
 
-html[data-theme="dark"] .profile-stat,
-html[data-theme="dark"] .profile-action,
-html[data-theme="dark"] .focus-card,
-html[data-theme="dark"] .shortcut-card,
-html[data-theme="dark"] .teacher-kpi,
-body.theme-dark .profile-stat,
-body.theme-dark .profile-action,
-body.theme-dark .focus-card,
-body.theme-dark .shortcut-card,
-body.theme-dark .teacher-kpi {
-  background: var(--cosy-paper-aged) !important;
-}
 
-html[data-theme="dark"] .teacher-sidebar__user,
-html[data-theme="dark"] .teacher-sidebar__nav a:hover,
-html[data-theme="dark"] .teacher-course-link:hover,
-body.theme-dark .teacher-sidebar__user,
-body.theme-dark .teacher-sidebar__nav a:hover,
-body.theme-dark .teacher-course-link:hover {
-  background: var(--cosy-color-sage-mist) !important;
-}
+
+
+
+
+
+
 
 /* ── Motion & print ──────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
@@ -2030,13 +1949,7 @@ body.theme-dark .teacher-course-link:hover {
   color: var(--editorial-on-accent) !important;
 }
 
-/* ── Dark theme action buttons ───────────────────────────────────────── */
-html[data-theme="dark"] .btn-logout,
-body.theme-dark .btn-logout {
-  background: transparent !important;
-  border-color: var(--editorial-rule) !important;
-  color: var(--cosy-color-ink) !important;
-}
+
 
 /* ── Founder balance and timetable actions ───────────────────────────── */
 #founder-student-id + .btn {
@@ -2052,35 +1965,13 @@ body.theme-dark .btn-logout {
   border-radius: 999px !important;
 }
 
-/* ── Dark theme student workspace ────────────────────────────────────── */
-html[data-theme="dark"] .student-hero,
-body.theme-dark .student-hero {
-  color: #141B16 !important;
-}
 
-html[data-theme="dark"] .student-hero *,
-body.theme-dark .student-hero * {
-  color: #141B16 !important;
-}
 
-html[data-theme="dark"] .student-widget-card .btn,
-body.theme-dark .student-widget-card .btn {
-  color: var(--editorial-on-accent) !important;
-}
 
-/* ── Dark theme accent buttons ───────────────────────────────────────── */
-html[data-theme="dark"] .btn[style*="--teacher-primary"],
-html[data-theme="dark"] .btn[style*="--student-primary"],
-html[data-theme="dark"] .btn[style*="--cosy-platform-teacher"],
-html[data-theme="dark"] .btn[style*="--cosy-platform-student"],
-html[data-theme="dark"] .btn[style*="--cosy-color-sage"],
-body.theme-dark .btn[style*="--teacher-primary"],
-body.theme-dark .btn[style*="--student-primary"],
-body.theme-dark .btn[style*="--cosy-platform-teacher"],
-body.theme-dark .btn[style*="--cosy-platform-student"],
-body.theme-dark .btn[style*="--cosy-color-sage"] {
-  color: #141B16 !important;
-}
+
+
+
+
 
 /* ── Catalog: language-first browsing ───────────────────────────────── */
 .catalog-page {
@@ -2832,10 +2723,7 @@ body.theme-dark .btn[style*="--cosy-color-sage"] {
   box-shadow: none;
 }
 
-html[data-theme="dark"] .cosy-inline-error,
-body.theme-dark .cosy-inline-error {
-  background: color-mix(in srgb, var(--cosy-semantic-error) 20%, var(--cosy-paper-card));
-}
+
 
 @media (max-width: 560px) {
   .cosy-inline-error {
@@ -3050,4 +2938,218 @@ body.classroom-shell .bg-red-600 {
 
 body.classroom-shell .hover\:bg-red-700:hover {
   background-color: #8F3212 !important;
+}
+
+/* ── Lesson slides and classroom states: printed sheets ─────────────────── */
+.slide-card {
+  border-radius: 3px !important;
+  border: 2px solid var(--cosy-color-ink, #1c1917) !important;
+  box-shadow: 6px 6px 0 rgba(28, 25, 23, .14) !important;
+  background: var(--cosy-paper-card, #fffdf8) !important;
+}
+.slide-title {
+  border-bottom: 3px double var(--cosy-color-ink, #1c1917) !important;
+  padding-bottom: 12px !important;
+}
+.slide-stage-tag {
+  border-radius: 2px !important;
+  background: var(--cosy-paper-aged, #f2ece0) !important;
+  color: var(--cosy-color-ink, #1c1917) !important;
+  border: 1px solid var(--cosy-color-ink, #1c1917) !important;
+  letter-spacing: .1em !important;
+}
+#prev-slide-btn, #next-slide-btn {
+  border-radius: 2px !important;
+  background: var(--cosy-paper-card, #fffdf8) !important;
+  border: 2px solid var(--cosy-color-ink, #1c1917) !important;
+  color: var(--cosy-color-ink, #1c1917) !important;
+}
+.cosy-state__card {
+  border-radius: 3px !important;
+  border: 2px solid var(--cosy-color-ink, #1c1917) !important;
+  border-top: 6px solid var(--editorial-sage) !important;
+  box-shadow: 6px 6px 0 rgba(28, 25, 23, .14) !important;
+}
+.cosy-state__card .btn,
+.cosy-state__actions .btn {
+  border-radius: 2px !important;
+  box-shadow: 3px 3px 0 rgba(28, 25, 23, .18) !important;
+}
+.slide-content .rounded-2xl, .slide-content .rounded-xl, .slide-content .rounded-lg, .slide-content .rounded-full,
+.slide-body .rounded-2xl, .slide-body .rounded-xl, .slide-body .rounded-lg, .slide-body .rounded-full {
+  border-radius: 3px !important;
+}
+.slide-content .bg-white, .slide-body .bg-white {
+  background: var(--cosy-paper-card, #fffdf8) !important;
+  border: 2px solid var(--cosy-color-ink, #1c1917) !important;
+  box-shadow: 4px 4px 0 rgba(28, 25, 23, .14) !important;
+}
+.slide-content .bg-cosy-50, .slide-body .bg-cosy-50 {
+  background: var(--cosy-paper-aged, #f2ece0) !important;
+  border: 2px solid var(--cosy-color-ink, #1c1917) !important;
+}
+.slide-content .bg-cosy-600, .slide-body .bg-cosy-600 {
+  background: var(--cosy-color-ink, #1c1917) !important;
+  color: var(--cosy-paper-card, #fffdf8) !important;
+}
+.slide-content .text-cosy-900, .slide-body .text-cosy-900 {
+  color: var(--cosy-color-ink, #1c1917) !important;
+}
+.min-h-screen > .bg-white.rounded-2xl {
+  border-radius: 3px !important;
+  border: 2px solid var(--cosy-color-ink, #1c1917) !important;
+  box-shadow: 6px 6px 0 rgba(28, 25, 23, .14) !important;
+}
+.min-h-screen > .bg-white.rounded-2xl .rounded-full {
+  border-radius: 2px !important;
+  background: var(--cosy-paper-aged, #f2ece0) !important;
+  color: var(--cosy-color-ink, #1c1917) !important;
+}
+.min-h-screen > .bg-white.rounded-2xl a.rounded-xl {
+  border-radius: 2px !important;
+  background: var(--cosy-color-ink, #1c1917) !important;
+  box-shadow: 3px 3px 0 rgba(28, 25, 23, .18) !important;
+}
+body.classroom-shell .slide-content .rounded-2xl, body.classroom-shell .slide-content .rounded-xl,
+body.classroom-shell .slide-content .rounded-lg, body.classroom-shell .slide-content .rounded-full,
+body.classroom-shell .slide-body .rounded-2xl, body.classroom-shell .slide-body .rounded-xl,
+body.classroom-shell .slide-body .rounded-lg, body.classroom-shell .slide-body .rounded-full {
+  border-radius: 3px !important;
+}
+body.classroom-shell .slide-content .bg-white, body.classroom-shell .slide-body .bg-white {
+  background: var(--cosy-paper-card, #fffdf8) !important;
+  border: 2px solid var(--cosy-color-ink, #1c1917) !important;
+  box-shadow: 4px 4px 0 rgba(28, 25, 23, .14) !important;
+}
+body.classroom-shell .slide-content .bg-cosy-50, body.classroom-shell .slide-body .bg-cosy-50 {
+  background: var(--cosy-paper-aged, #f2ece0) !important;
+  border: 2px solid var(--cosy-color-ink, #1c1917) !important;
+}
+body.classroom-shell .slide-content .bg-cosy-600, body.classroom-shell .slide-body .bg-cosy-600 {
+  background: var(--cosy-color-ink, #1c1917) !important;
+  color: var(--cosy-paper-card, #fffdf8) !important;
+}
+body.classroom-shell .slide-content .text-cosy-900, body.classroom-shell .slide-body .text-cosy-900 {
+  color: var(--cosy-color-ink, #1c1917) !important;
+}
+
+/* the shared ecosystem strip ships emoji glyphs; hide them so the bar is type-only */
+.cosy-global-link-icon,
+.cosy-global-login > span[aria-hidden="true"],
+.cosy-global-contact > span[aria-hidden="true"] { display: none !important; }
+
+/* theme toggle: draw the symbol in the page font instead of the strip's emoji */
+
+/* emoji-free templates leave empty icon slots; collapse them */
+.shortcut-icon:empty, .profile-action-icon:empty { display: none !important; }
+
+
+/* hand-drawn key doodle behind the login story */
+:root { --cosy-doodle-key: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20260%20180'%20fill%3D'none'%20stroke%3D'%231c1917'%20stroke-width%3D'3'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Ccircle%20cx%3D'70'%20cy%3D'90'%20r%3D'30'%2F%3E%3Ccircle%20cx%3D'70'%20cy%3D'90'%20r%3D'10'%2F%3E%3Cpath%20d%3D'M100%2090h118M178%2090v28M206%2090v18'%2F%3E%3Cpath%20d%3D'M34%2040l10%2010M106%2040l-10%2010M34%20140l10-10M106%20140l-10-10'%2F%3E%3C%2Fsvg%3E"); }
+.login-story::after {
+  content: "";
+  position: absolute;
+  top: -18px;
+  right: -24px;
+  width: 260px;
+  height: 190px;
+  background: var(--cosy-doodle-key) no-repeat center / contain;
+  opacity: 0.11;
+  pointer-events: none;
+  z-index: 0;
+}
+.login-story > * { position: relative; z-index: 1; }
+@media (max-width: 900px) {
+  .login-story::after { display: none; }
+}
+
+
+/* hand-drawn marks on the three login role cards */
+:root { --cosy-doodle-book: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20120%2080'%20fill%3D'none'%20stroke%3D'%23000'%20stroke-width%3D'4'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M14%2020h40v44H14zM62%2020h40v44H62zM54%2024v40M22%2030h24M22%2040h18M70%2030h24M70%2040h18'%2F%3E%3C%2Fsvg%3E");
+--cosy-doodle-board: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20120%2080'%20fill%3D'none'%20stroke%3D'%23000'%20stroke-width%3D'4'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M12%2016h96v44H12zM22%2028h36M22%2038h48M22%2048h26M44%2060v10M76%2060v10'%2F%3E%3C%2Fsvg%3E");
+--cosy-doodle-building: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20120%2080'%20fill%3D'none'%20stroke%3D'%23000'%20stroke-width%3D'4'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M30%2068V26h28v42M58%2038h30v30M20%2068h80M38%2034h4M38%2044h4M38%2054h4M66%2046h4M66%2056h4M78%2046h4M78%2056h4'%2F%3E%3C%2Fsvg%3E"); }
+.login-role::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 28px;
+  background: var(--cosy-platform-student);
+  opacity: 0.45;
+  pointer-events: none;
+  -webkit-mask: var(--cosy-doodle-book) no-repeat center / contain;
+  mask: var(--cosy-doodle-book) no-repeat center / contain;
+}
+.login-role--teacher::after {
+  background: var(--cosy-platform-teacher);
+  -webkit-mask-image: var(--cosy-doodle-board);
+  mask-image: var(--cosy-doodle-board);
+}
+.login-role--founder::after {
+  background: var(--cosy-platform-accent);
+  -webkit-mask-image: var(--cosy-doodle-building);
+  mask-image: var(--cosy-doodle-building);
+}
+
+
+/* hand-drawn squiggle under workspace headings */
+:root { --cosy-doodle-squiggle: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20120%2024'%20fill%3D'none'%20stroke%3D'%23000'%20stroke-width%3D'4'%20stroke-linecap%3D'round'%3E%3Cpath%20d%3D'M6%2014c10-10%2018%208%2028%200s18%208%2028%200%2018%208%2028%200%2014%202%2020-2'%2F%3E%3C%2Fsvg%3E"); }
+.catalog-header h1::after,
+.teacher-catalog-head h1::after {
+  content: "";
+  display: inline-block;
+  width: 1.8em;
+  height: 0.3em;
+  margin-left: 0.35em;
+  vertical-align: 0.08em;
+  background: currentColor;
+  opacity: 0.5;
+  -webkit-mask: var(--cosy-doodle-squiggle) no-repeat center / contain;
+  mask: var(--cosy-doodle-squiggle) no-repeat center / contain;
+}
+
+/* COSY handmade button language (canonical, mirrors COSYlanguages) */
+.btn {
+  border-radius: 100px;
+  padding: 0 28px;
+  min-height: 46px;
+  font-weight: 700;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(35, 56, 39, 0.20), 0 2px 0 rgba(35, 56, 39, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 1px 2px rgba(35, 56, 39, 0.16), 0 12px 22px -10px rgba(35, 56, 39, 0.45);
+}
+.btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 4px rgba(35, 56, 39, 0.15);
+}
+
+/* COSY card language (canonical, mirrors COSYlanguages .info-card) */
+.notice-card {
+  border-radius: 14px !important;
+  box-shadow: 0 2px 8px rgba(46, 74, 51, 0.08) !important;
+  border: 1px solid rgba(74, 107, 80, 0.12) !important;
+}
+
+/* COSY badge sub-type language (canonical) */
+.badge-teacher, .badge-student, .badge-public {
+  border-radius: 100px;
+  padding: 4px 12px;
+  font-weight: 800;
+  font-size: 0.72rem;
+}
+
+/* COSY badge-hub language (canonical) */
+.badge-hub {
+  border-radius: 100px;
+  padding: 4px 12px;
+  font-weight: 800;
+  font-size: 0.72rem;
 }

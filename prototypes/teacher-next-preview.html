@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Teacher Next-Lesson Hero · Visual Preview</title>
+  <link rel="stylesheet" href="../shared/css/tokens.css?v=20261125-2">
+  <link rel="stylesheet" href="../shared/styles/style.css?v=20261125-2">
+  <link rel="stylesheet" href="../shared/css/teacher-next.css?v=20261202-1">
+  <style>
+    body {
+      margin: 0;
+      padding: 32px 20px 64px;
+      background: var(--cosy-color-cream);
+      color: var(--cosy-color-ink);
+      font-family: var(--cosy-font-sans, system-ui, sans-serif);
+    }
+
+    .preview-shell {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .preview-header {
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--cosy-paper-rule);
+    }
+
+    .preview-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cosy-platform-teacher);
+    }
+
+    .preview-header h1 {
+      margin: 6px 0 8px;
+      font-family: var(--cosy-font-serif, Georgia, serif);
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+    }
+
+    .preview-header p {
+      max-width: 720px;
+      margin: 0;
+      color: var(--cosy-color-ink-muted);
+      line-height: 1.55;
+    }
+
+    .preview-note {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--cosy-platform-teacher-light);
+      color: var(--cosy-color-ink);
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .preview-section {
+      margin-top: 30px;
+    }
+
+    .preview-section h2 {
+      margin: 0 0 4px;
+      font-size: 1.05rem;
+    }
+
+    .preview-section > p {
+      margin: 0 0 14px;
+      color: var(--cosy-color-ink-muted);
+      font-size: 0.9rem;
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .preview-phone {
+      width: 360px;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 16px;
+      border: 1px solid var(--cosy-paper-rule);
+      border-radius: 22px;
+      background: var(--cosy-color-cream);
+    }
+
+    .preview-label {
+      margin-bottom: 10px;
+      color: var(--cosy-color-ink-muted);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .preview-links {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--cosy-paper-rule);
+      color: var(--cosy-color-ink-muted);
+      font-size: 0.9rem;
+    }
+
+    .preview-links a {
+      color: var(--cosy-platform-teacher);
+      font-weight: 700;
+    }
+
+    @media (max-width: 760px) {
+      .preview-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="preview-shell">
+    <header class="preview-header">
+      <div class="preview-kicker">Production component preview</div>
+      <h1>Teacher next-lesson hero</h1>
+      <p>
+        This page renders the real <code>shared/js/teacher-next.js</code> module with the real
+        <code>shared/css/teacher-next.css</code> stylesheet. The names, times and lessons are sample data.
+      </p>
+      <div class="preview-note">
+        It uses only data the teacher dashboard already loads: the week schedule, <code>lesson_progress</code>
+        and <code>lesson_submissions</code>, plus one roadmap for the next course. It adds no query and no
+        permission. The flag keeps it off in production until the copy has a native read.
+      </div>
+    </header>
+
+    <section class="preview-section" aria-labelledby="mixed-title">
+      <h2 id="mixed-title">1. Next lesson in 12 minutes</h2>
+      <p>Mina is on Italian B1. Her last lesson scored 40% correct, so the next lesson recycles the same material.</p>
+      <div id="mixed-preview"></div>
+    </section>
+
+    <section class="preview-section" aria-labelledby="review-title">
+      <h2 id="review-title">2. Review waiting</h2>
+      <p>Marco has no accuracy problem, but two submissions are waiting for review.</p>
+      <div id="review-preview"></div>
+    </section>
+
+    <section class="preview-section" aria-labelledby="empty-title">
+      <h2 id="empty-title">3. No lesson scheduled next</h2>
+      <p>When the week has no upcoming session, the hero points to the schedule and the catalog instead of going blank.</p>
+      <div id="empty-preview"></div>
+    </section>
+
+    <section class="preview-section" aria-labelledby="mobile-title">
+      <h2 id="mobile-title">4. Mobile width</h2>
+      <p>The first state inside a 360 px frame. The clock moves under the actions.</p>
+      <div class="preview-grid">
+        <div class="preview-phone">
+          <div class="preview-label">360 px</div>
+          <div id="mobile-preview"></div>
+        </div>
+        <div>
+          <div class="preview-label">What the hero contains</div>
+          <ul style="margin:0; padding-left:18px; line-height:1.8; color:var(--cosy-color-ink-muted); font-size:0.9rem;">
+            <li>Student, course and level in one line</li>
+            <li>Minutes until the lesson and a one-click classroom link</li>
+            <li>Suggested lesson from the course roadmap</li>
+            <li>A reason drawn from progress and submissions</li>
+            <li>Material readiness and links to the deck and Lesson Studio</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="preview-links">
+      <p>
+        The live page is <a href="../teacher.html?teacherNext=1">teacher.html?teacherNext=1</a>.
+        It needs a signed-in teacher or founder. Without the flag the hero stays off, so the production
+        dashboard is unchanged for everyone else.
+      </p>
+      <p><a href="README.md">← Back to the prototype notes</a></p>
+    </div>
+  </main>
+
+  <script src="../shared/js/teacher-next.js?v=20261202-1"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const strings = {
+        'teacher.next.kicker': 'Next lesson',
+        'teacher.next.inMinutes': 'in {count} min',
+        'teacher.next.startingNow': 'starting now',
+        'teacher.next.minutesShort': 'minutes',
+        'teacher.next.minuteShort': 'minute',
+        'teacher.next.nowShort': 'now',
+        'teacher.next.materialsReady': 'Materials ready',
+        'teacher.next.materialsPending': '{count} materials missing',
+        'teacher.next.startClassroom': 'Start classroom',
+        'teacher.next.openPlan': 'Open plan',
+        'teacher.next.prepKicker': 'Suggested next',
+        'teacher.next.prepTitle': 'Prep for next lesson',
+        'teacher.next.lessonLine': 'Lesson {number} · {title}',
+        'teacher.next.noLesson': 'Lesson to be chosen',
+        'teacher.next.why': 'Why this one:',
+        'teacher.next.whyContinue': 'Continues after lesson {number}.',
+        'teacher.next.whyContinueTitle': 'Continues with {title}.',
+        'teacher.next.whyReviewLast': 'Revisits {title}, the last lesson in the roadmap.',
+        'teacher.next.whyStart': 'First lesson of the course; nothing to catch up on yet.',
+        'teacher.next.whyReview': '{count} submissions from this student are waiting for review.',
+        'teacher.next.whyLowAccuracy': 'Last lesson scored {pct}% correct, so this one recycles the same material.',
+        'teacher.next.whyQuiet': 'No practice for {days} days; this lesson restarts the routine.',
+        'teacher.next.materialDeck': 'Deck built',
+        'teacher.next.materialStudio': 'Lesson Studio ready',
+        'teacher.next.materialClassroom': 'Classroom ready',
+        'teacher.next.previewDeck': 'Preview deck',
+        'teacher.next.editStudio': 'Edit in Studio',
+        'teacher.next.noSessionTitle': 'No lesson scheduled next',
+        'teacher.next.noSessionHint': 'Open the schedule or the catalog to prepare the next class.',
+        'teacher.next.openSchedule': 'Open schedule',
+        'teacher.next.openCatalog': 'Open catalog',
+        'teacher.next.courseFallback': 'Course',
+        'teacher.next.ariaClock': 'Lesson starts in {count} minutes',
+        'teacher.next.ariaClockNow': 'Lesson starts now',
+        'teacher.next.unknownStudent': 'Student'
+      };
+
+      function t(key, params) {
+        let value = strings[key] || key;
+        if (params) {
+          value = value.replace(/\{([a-zA-Z0-9_]+)\}/g, (match, name) => (
+            Object.prototype.hasOwnProperty.call(params, name) ? params[name] : match
+          ));
+        }
+        return value;
+      }
+
+      function label(profile, id) {
+        return (profile && profile.display_name) || `Student ${id}`;
+      }
+
+      const now = new Date('2026-12-02T12:00:00Z').getTime();
+      const profilesMap = {
+        s1: { display_name: 'Mina', language_access: ['it'], course_level: 'b1' },
+        s2: { display_name: 'Marco', language_access: ['en'], course_level: 'a2' }
+      };
+
+      const roadmap = {
+        sequence: [
+          { lessonNumber: 1, title: 'Tempi del passato nel racconto', unit: 'Unità 1: Raccontare e collegare', lessonFile: 'lessons/general-italian-b1/it-b1-tempi-del-passato-nel-racconto.json' },
+          { lessonNumber: 2, title: 'L’anteriorità nel racconto', unit: 'Unità 1: Raccontare e collegare', lessonFile: 'lessons/general-italian-b1/it-b1-l-anteriorita-nel-racconto.json' },
+          { lessonNumber: 3, title: 'I connettivi del racconto', unit: 'Unità 1: Raccontare e collegare', lessonFile: 'lessons/general-italian-b1/it-b1-i-connettivi-del-racconto.json' }
+        ]
+      };
+
+      const mixed = {
+        sessions: [{ studentId: 's1', student: 'Mina', kind: 'Individual lesson', startsAt: new Date(now + 12 * 60 * 1000).toISOString() }],
+        progressRows: [
+          { student_id: 's1', lesson_id: 'lessons/general-italian-b1/it-b1-tempi-del-passato-nel-racconto.json', answered: 10, correct: 4, last_activity: new Date(now - 2 * 24 * 60 * 60 * 1000).toISOString() }
+        ],
+        submissions: [],
+        roadmap
+      };
+
+      const review = {
+        sessions: [{ studentId: 's2', student: 'Marco', kind: 'Individual lesson', startsAt: new Date(now + 45 * 60 * 1000).toISOString() }],
+        progressRows: [
+          { student_id: 's2', lesson_id: 'lessons/general-english-a2/placeholder.json', answered: 12, correct: 10, last_activity: new Date(now - 3 * 24 * 60 * 60 * 1000).toISOString() }
+        ],
+        submissions: [
+          { student_id: 's2', status: 'submitted', lesson_id: 'l1' },
+          { student_id: 's2', status: 'submitted', lesson_id: 'l2' }
+        ],
+        roadmap: null
+      };
+
+      function mount(containerId, data) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        window.CosyTeacherNext.mount({
+          container,
+          sessions: data.sessions,
+          progressRows: data.progressRows,
+          submissions: data.submissions,
+          profilesMap,
+          roadmap: data.roadmap,
+          studentLabel: label,
+          now,
+          translate: t
+        });
+        container.querySelectorAll('a[href]').forEach(link => {
+          if (link.getAttribute('href').charAt(0) === '#') {
+            link.addEventListener('click', event => event.preventDefault());
+          }
+        });
+      }
+
+      mount('mixed-preview', mixed);
+      mount('review-preview', review);
+      mount('empty-preview', { sessions: [], progressRows: [], submissions: [], roadmap: null });
+      mount('mobile-preview', mixed);
+    })();
+  </script>
+</body>
+</html>

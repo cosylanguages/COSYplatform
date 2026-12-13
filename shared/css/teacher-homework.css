@@ -1,0 +1,94 @@
+.teacher-homework-dialog {
+  width: min(520px, calc(100vw - 32px));
+  max-height: min(760px, calc(100vh - 32px));
+  padding: 0;
+  border: 1px solid var(--cosy-platform-teacher-border);
+  border-radius: 20px;
+  background: var(--cosy-paper-card);
+  color: var(--cosy-color-ink);
+  box-shadow: var(--cosy-shadow-lift);
+}
+
+.teacher-homework-dialog::backdrop {
+  background: rgba(24, 31, 25, 0.48);
+  backdrop-filter: blur(2px);
+}
+
+.teacher-homework-dialog__form {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+}
+
+.teacher-homework-dialog__heading h2 {
+  margin: 0;
+  font-family: var(--cosy-font-serif, Georgia, serif);
+  font-size: 1.5rem;
+}
+
+.teacher-homework-dialog__heading p {
+  margin: 6px 0 0;
+  color: var(--cosy-color-ink-muted);
+  font-size: 0.9rem;
+}
+
+.teacher-homework-dialog__form label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.teacher-homework-dialog__form input,
+.teacher-homework-dialog__form textarea,
+.teacher-homework-dialog__form select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--cosy-color-border-hover);
+  border-radius: 10px;
+  background: var(--cosy-paper-aged);
+  color: var(--cosy-color-ink);
+  font: inherit;
+  font-weight: 400;
+}
+
+.teacher-homework-dialog__form textarea {
+  resize: vertical;
+}
+
+.teacher-homework-dialog__form input:focus,
+.teacher-homework-dialog__form textarea:focus,
+.teacher-homework-dialog__form select:focus {
+  outline: 3px solid var(--cosy-platform-teacher-border);
+  outline-offset: 1px;
+}
+
+.teacher-homework-dialog__error {
+  margin: 0;
+  color: var(--cosy-semantic-danger, #a12622);
+  font-size: 0.84rem;
+}
+
+.teacher-homework-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.teacher-homework-dialog__actions button {
+  cursor: pointer;
+}
+
+.teacher-homework-dialog__actions button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+@media (max-width: 520px) {
+  .teacher-homework-dialog__form {
+    padding: 18px;
+  }
+}

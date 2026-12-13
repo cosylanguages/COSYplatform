@@ -45,8 +45,8 @@ function makeClient(profile) {
         }
         if (table === 'profiles') {
           if (state.inColumn === 'id') return { data: [studentProfile], error: null };
+          if (state.eqs.id === 'teacher-1') return { data: [{ display_name: 'Tara Teacher' }], error: null };
           if (state.single) {
-            if (state.eqs.id === 'teacher-1') return { data: { display_name: 'Tara Teacher' }, error: null };
             return { data: profile, error: null };
           }
           if (state.eqs.role === 'student') return { data: [studentProfile], error: null };
@@ -57,8 +57,7 @@ function makeClient(profile) {
           return { data: [{ id: 'n1', lesson_id: 'lesson/one', updated_at: '2026-11-21T10:00:00Z' }], error: null };
         }
         if (table === 'teacher_students') {
-          if (state.single) return { data: { teacher_id: 'teacher-1' }, error: null };
-          return { data: [{ student_id: 's1' }], error: null };
+          return { data: [{ teacher_id: 'teacher-1', student_id: 's1' }], error: null };
         }
         if (table === 'session_content') {
           return {
@@ -121,7 +120,16 @@ function makeDom(role) {
         json: async () => ({
           languages: { total: 13, withAvailableCourse: 2, codes: ['en', 'fr'] },
           courses: { available: 3, total: 4 },
-          lessons: { available: 6, planned: 10, total: 10 },
+          tracks: { available: 1, total: 2 },
+          lessons: {
+            available: 6,
+            coreAvailable: 5,
+            addOnAvailable: 1,
+            planned: 10,
+            total: 10,
+            coreTotal: 9,
+            addOnTotal: 1
+          },
           lessonFilesOnDisk: 6,
           unlinkedLessonFiles: 0,
           generatedAt: '2026-10-02'
@@ -156,6 +164,7 @@ test('founders see the mode switcher and land in the founder profile', async () 
   assert.equal(document.getElementById('header-workspace-link').getAttribute('href'), 'founder.html');
   assert.equal(document.getElementById('profile-viewing-pill').hidden, false);
   assert.equal(document.getElementById('profile-viewing-pill').textContent, 'Viewing as Founder');
+  assert.equal(document.querySelector('[data-panel="founder"] [data-section="overview"] a[href="founder.html"]').textContent.trim(), 'Open founder portal →');
   assert.ok(document.getElementById('founder-new-members').innerHTML.includes('Fiona Founder'));
   assert.ok(document.getElementById('founder-new-members').innerHTML.includes('role-badge founder'));
   assert.ok(document.getElementById('founder-language-coverage').innerHTML.includes('EN'));
@@ -181,14 +190,11 @@ test('founders can switch to the teacher profile', async () => {
   assert.equal(document.getElementById('header-workspace-link').getAttribute('href'), 'teacher.html');
   assert.equal(document.getElementById('profile-viewing-pill').textContent, 'Viewing as Teacher');
   assert.equal(document.getElementById('mode-preview-banner').hidden, false);
-  assert.equal(document.getElementById('teacher-stat-languages').textContent, '2');
-  assert.equal(document.getElementById('teacher-stat-students').textContent, '7');
+  assert.equal(document.querySelector('[data-panel="teacher"] [data-section="overview"] a[href="teacher.html"]').textContent.trim(), 'Open teacher workspace →');
   assert.ok(document.getElementById('teacher-spaces').innerHTML.includes('teacher.html?lang=en'));
   assert.ok(document.getElementById('teacher-sessions').innerHTML.includes('event-1'));
   assert.ok(document.getElementById('teacher-sessions').innerHTML.includes('Notes'));
   assert.ok(document.getElementById('teacher-sessions').innerHTML.includes('Recording'));
-  assert.ok(document.getElementById('teacher-review-queue').innerHTML.includes('Sam Learner'));
-  assert.ok(document.getElementById('teacher-review-queue').innerHTML.includes('studio:one'));
   assert.ok(document.getElementById('teacher-student-list').innerHTML.includes('Sam Learner'));
   assert.ok(document.getElementById('teacher-student-list').innerHTML.includes('A2'));
   assert.ok(document.getElementById('teacher-coverage').innerHTML.includes('EN'));
@@ -207,12 +213,10 @@ test('teachers get their own profile with real hosted session content', async ()
   assert.equal(document.querySelector('[data-panel="student"]').hidden, true);
   assert.equal(document.querySelector('[data-panel="founder"]').hidden, true);
   assert.equal(document.getElementById('header-workspace-link').getAttribute('href'), 'teacher.html');
-  assert.equal(document.getElementById('teacher-stat-sessions').textContent, '1');
+  assert.equal(document.querySelector('[data-panel="teacher"] [data-section="overview"] a[href="teacher.html"]').textContent.trim(), 'Open teacher workspace →');
   assert.ok(document.getElementById('teacher-sessions').innerHTML.includes('event-1'));
   assert.ok(document.getElementById('teacher-sessions').innerHTML.includes('Notes'));
   assert.ok(document.getElementById('teacher-sessions').innerHTML.includes('Recording'));
-  assert.ok(document.getElementById('teacher-review-queue').innerHTML.includes('Sam Learner'));
-  assert.ok(document.getElementById('teacher-review-queue').innerHTML.includes('studio:one'));
   assert.ok(document.getElementById('teacher-student-list').innerHTML.includes('Sam Learner'));
   assert.ok(document.getElementById('teacher-coverage').innerHTML.includes('EN'));
 
@@ -228,8 +232,7 @@ test('students do not get a mode switcher', async () => {
   assert.equal(document.querySelector('[data-panel="student"]').hidden, false);
   assert.equal(document.querySelector('[data-panel="founder"]').hidden, true);
   assert.equal(document.getElementById('header-workspace-link').getAttribute('href'), 'student.html');
-  assert.ok(document.getElementById('student-continue').innerHTML.includes('studio:one'));
-  assert.ok(document.getElementById('student-continue').innerHTML.includes('Resume lesson'));
+  assert.equal(document.querySelector('[data-panel="student"] [data-section="overview"] a[href="student.html"]').textContent.trim(), 'Open student workspace →');
   assert.ok(document.getElementById('student-assignments').innerHTML.includes('Reviewed'));
   assert.ok(document.getElementById('student-assignments').innerHTML.includes('Great pronunciation'));
   assert.ok(document.getElementById('student-assignments').innerHTML.includes('Awaiting review'));
@@ -359,6 +362,8 @@ test('founder profile exposes founder tabs and can switch to student mode', asyn
   assert.ok(studentLabels.some(label => label.includes('Vocabulary')));
   assert.equal(document.querySelector('[data-panel="student"]').hidden, false);
   assert.equal(document.getElementById('header-catalog-link').hidden, false);
+  assert.equal(document.getElementById('hero-workspace-link').getAttribute('href'), 'student.html');
+  assert.equal(document.getElementById('hero-workspace-link').textContent, 'Open student workspace →');
 
   dom.window.close();
 });

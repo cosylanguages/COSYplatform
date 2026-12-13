@@ -114,7 +114,7 @@
     } else {
       node = document.createElement('a');
       node.href = url; node.target = '_blank'; node.rel = 'noopener noreferrer';
-      node.textContent = '📄 Open PDF';
+      node.textContent = 'Open PDF';
       node.style.cssText = 'font-weight:600;';
     }
     slot.replaceChildren(node);

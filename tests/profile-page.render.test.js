@@ -82,7 +82,7 @@ function makeClient() {
   };
 }
 
-test('profile page renders identity, access, stats and recent activity', async () => {
+test('profile page renders identity, access, workspace entry and recent activity', async () => {
   const dom = new JSDOM(html, {
     url: 'https://cosylanguages.github.io/COSYplatform/profile.html',
     runScripts: 'dangerously',
@@ -106,10 +106,10 @@ test('profile page renders identity, access, stats and recent activity', async (
   assert.equal(document.getElementById('profile-email').textContent, 'ada@example.com');
   assert.equal(document.getElementById('detail-languages').textContent, 'EN, FR');
   assert.equal(document.getElementById('detail-level').textContent, 'B1');
-  assert.equal(document.getElementById('stat-active-courses').textContent, '1');
-  assert.equal(document.getElementById('stat-lessons-practised').textContent, '3');
-  assert.equal(document.getElementById('stat-tasks-submitted').textContent, '4');
-  assert.equal(document.getElementById('stat-study-events').textContent, '4');
+  assert.equal(
+    document.querySelector('[data-panel="student"] [data-section="overview"] a[href="student.html"]').textContent.trim(),
+    'Open student workspace →'
+  );
   assert.equal(document.querySelectorAll('#profile-grants tbody tr').length, 2);
   assert.equal(document.querySelectorAll('#profile-activity li').length, 3);
   assert.equal(document.getElementById('header-workspace-link').getAttribute('href'), 'student.html');

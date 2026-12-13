@@ -1,0 +1,4058 @@
+{
+ "course": "general-fr-b2",
+ "lang": "fr",
+ "level": "B2",
+ "source": {
+  "cosydata_entries": 4034,
+  "curriculum": "curriculums/fr/general/B2.json"
+ },
+ "summary": {
+  "items": 520,
+  "exact": 142,
+  "normalized": 2,
+  "form": 0,
+  "related": 12,
+  "missing": 364,
+  "resolved_pct": 28,
+  "different_level": 69
+ },
+ "lessons": {
+  "fr/general/B2/u01-l01": {
+   "code": "FR-B2-001",
+   "items": [
+    {
+     "text": "réserve",
+     "status": "related",
+     "id": null,
+     "level": null,
+     "alternatives": [
+      {
+       "id": "fr:reserver:verb",
+       "word": "réserver",
+       "level": "A1"
+      }
+     ]
+    },
+    {
+     "text": "nuance",
+     "status": "normalized",
+     "id": "fr:nuanc:adjective",
+     "level": "C2",
+     "alternatives": []
+    },
+    {
+     "text": "controversé",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "prétendre",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "incontestable",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "réfutation",
+     "status": "exact",
+     "id": "fr:refutation:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "plausible",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "plaidoyer",
+     "status": "exact",
+     "id": "fr:plaidoyer:noun",
+     "level": "B2",
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u01-l02": {
+   "code": "FR-B2-002",
+   "items": [
+    {
+     "text": "réticence",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "affirmation",
+     "status": "exact",
+     "id": "fr:affirmation:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "stratégie",
+     "status": "exact",
+     "id": "fr:strategie:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "discours",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "éloquence",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "soutenu",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "postulat",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "persuasion",
+     "status": "exact",
+     "id": "fr:persuasion:noun",
+     "level": "B2",
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u01-l03": {
+   "code": "FR-B2-003",
+   "items": [
+    {
+     "text": "regret",
+     "status": "exact",
+     "id": "fr:regret:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "reproche",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "remords",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "occasion manquée",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "erreur",
+     "status": "exact",
+     "id": "fr:erreur:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "rétrospective",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "rattraper",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "aposteriori",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u01-l04": {
+   "code": "FR-B2-004",
+   "items": [
+    {
+     "text": "diplomatie",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "atténuation",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "circonspection",
+     "status": "related",
+     "id": null,
+     "level": null,
+     "alternatives": [
+      {
+       "id": "fr:circonspect:adjective",
+       "word": "circonspect",
+       "level": "C2"
+      }
+     ]
+    },
+    {
+     "text": "tact",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "euphemisme",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "prudence",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "consensus",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "modération",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u01-l05": {
+   "code": "FR-B2-005",
+   "items": [
+    {
+     "text": "accroissement",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "baisse",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "mise en œuvre",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "pérennisation",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "suppression",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "adhésion",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "nominalisation",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "rapport",
+     "status": "related",
+     "id": null,
+     "level": null,
+     "alternatives": [
+      {
+       "id": "fr:rapporter:verb",
+       "word": "rapporter",
+       "level": "A2"
+      }
+     ]
+    }
+   ]
+  },
+  "fr/general/B2/u02-l01": {
+   "code": "FR-B2-006",
+   "items": [
+    {
+     "text": "souveraineté",
+     "status": "exact",
+     "id": "fr:souverainete:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "gouvernance",
+     "status": "exact",
+     "id": "fr:gouvernance:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "ratification",
+     "status": "exact",
+     "id": "fr:ratification:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "multilatéralisme",
+     "status": "exact",
+     "id": "fr:multilateralisme:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "traité",
+     "status": "exact",
+     "id": "fr:traite:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "ambassade",
+     "status": "exact",
+     "id": "fr:ambassade:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "protocole",
+     "status": "exact",
+     "id": "fr:protocole:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "sanction",
+     "status": "exact",
+     "id": "fr:sanction:noun",
+     "level": "B2",
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u02-l02": {
+   "code": "FR-B2-007",
+   "items": [
+    {
+     "text": "flux",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "mondialisation",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "délocalisation",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "souverainisme",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "diaspora",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "exode",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "frontière",
+     "status": "exact",
+     "id": "fr:frontiere:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "compétitivité",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u02-l03": {
+   "code": "FR-B2-008",
+   "items": [
+    {
+     "text": "directive",
+     "status": "exact",
+     "id": "fr:directive:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "commission",
+     "status": "exact",
+     "id": "fr:commission:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "règlementation",
+     "status": "exact",
+     "id": "fr:reglementation:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "harmonisation",
+     "status": "exact",
+     "id": "fr:harmonisation:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "subvention",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "souveraineté partagée",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "citoyenneté européenne",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "traité",
+     "status": "exact",
+     "id": "fr:traite:noun",
+     "level": "B2",
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u02-l04": {
+   "code": "FR-B2-009",
+   "items": [
+    {
+     "text": "médiation",
+     "status": "exact",
+     "id": "fr:mediation:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "armistice",
+     "status": "exact",
+     "id": "fr:armistice:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "cessez-le-feu",
+     "status": "exact",
+     "id": "fr:cessez-le-feu:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "résolution",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "casques bleus",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "belligérant",
+     "status": "exact",
+     "id": "fr:belligerant:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "négociateur",
+     "status": "exact",
+     "id": "fr:negociateur:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "ingérence",
+     "status": "exact",
+     "id": "fr:ingerence:noun",
+     "level": "B2",
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u02-l05": {
+   "code": "FR-B2-010",
+   "items": [
+    {
+     "text": "Cour pénale",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "Jurisprudence",
+     "status": "exact",
+     "id": "fr:jurisprudence:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "Crime contre l'humanité",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "Asile",
+     "status": "exact",
+     "id": "fr:asile:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "Extradition",
+     "status": "exact",
+     "id": "fr:extradition:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "FONDAMENTAL",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "Inaliénable",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "Recours",
+     "status": "exact",
+     "id": "fr:recours:noun",
+     "level": "B2",
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u03-l01": {
+   "code": "FR-B2-011",
+   "items": [
+    {
+     "text": "récession",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "volatilité",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "spéculation",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "liquidité",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "régulation",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "PIB",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "dette publique",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "austérité",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u03-l02": {
+   "code": "FR-B2-012",
+   "items": [
+    {
+     "text": "auto-entrepreneur",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "plateforme",
+     "status": "exact",
+     "id": "fr:plateforme:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "prestation",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "salariat",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "précarisation",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "indépendant",
+     "status": "exact",
+     "id": "fr:independant:adjective",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "flexibilité",
+     "status": "exact",
+     "id": "fr:flexibilite:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "statut",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u03-l03": {
+   "code": "FR-B2-013",
+   "items": [
+    {
+     "text": "coopérative",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "mutuelle",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "équité",
+     "status": "exact",
+     "id": "fr:equite:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "gouvernance démocratique",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "lucrativité limitée",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "utilité sociale",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "inclusion",
+     "status": "exact",
+     "id": "fr:inclusion:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "soutenable",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u03-l04": {
+   "code": "FR-B2-014",
+   "items": [
+    {
+     "text": "inégalité",
+     "status": "exact",
+     "id": "fr:ingalit:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "redistribution",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "fiscalité",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "patrimoine",
+     "status": "exact",
+     "id": "fr:patrimoine:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "pauvreté",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "écart",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "imposition",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "justice sociale",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u03-l05": {
+   "code": "FR-B2-015",
+   "items": [
+    {
+     "text": "Incubateur",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "Levée de fonds",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "Capital-risque",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "Valorisation",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "Modèle économique",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "Scalabilité",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "PITCH",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "Rupture",
+     "status": "exact",
+     "id": "fr:rupture:noun",
+     "level": "B1",
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u04-l01": {
+   "code": "FR-B2-016",
+   "items": [
+    {
+     "text": "stylistique",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "trame",
+     "status": "exact",
+     "id": "fr:trame:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "protagoniste",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "registre",
+     "status": "exact",
+     "id": "fr:registre:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "procédé",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "allégorie",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "verve",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "évoquer",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u04-l02": {
+   "code": "FR-B2-017",
+   "items": [
+    {
+     "text": "cinéaste",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "esthétique",
+     "status": "exact",
+     "id": "fr:esthetique:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "casting",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "bande originale",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "mise en scène",
+     "status": "exact",
+     "id": "fr:mise-en-scene:phrase",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "distribution",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "box-office",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "palmarès",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u04-l03": {
+   "code": "FR-B2-018",
+   "items": [
+    {
+     "text": "exception culturelle",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "patrimoine",
+     "status": "exact",
+     "id": "fr:patrimoine:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "subvention",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "droit d'auteur",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "diversité",
+     "status": "exact",
+     "id": "fr:diversite:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "rayonnement",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "mécénat",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "souveraineté",
+     "status": "exact",
+     "id": "fr:souverainete:noun",
+     "level": "B2",
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u04-l04": {
+   "code": "FR-B2-019",
+   "items": [
+    {
+     "text": "déontologie",
+     "status": "exact",
+     "id": "fr:deontologie:noun",
+     "level": "C1",
+     "alternatives": []
+    },
+    {
+     "text": "censure",
+     "status": "exact",
+     "id": "fr:censure:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "autonomie",
+     "status": "exact",
+     "id": "fr:autonomie:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "diffamation",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "investigation",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "secret des sources",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "transparence",
+     "status": "exact",
+     "id": "fr:transparence:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "ligne",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u04-l05": {
+   "code": "FR-B2-020",
+   "items": [
+    {
+     "text": "streaming",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "algorithme de recommandation",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "boulimie de visionnage",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "format",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "production originale",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "monopole",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "usages",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "pénétration",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u05-l01": {
+   "code": "FR-B2-021",
+   "items": [
+    {
+     "text": "bioéthique",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "génome",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "modification",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "eugénisme",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "comité d'éthique",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "dignité humaine",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "principe de précaution",
+     "status": "exact",
+     "id": "fr:principe-de-prcaution:noun",
+     "level": "C2",
+     "alternatives": []
+    },
+    {
+     "text": "dérive",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u05-l02": {
+   "code": "FR-B2-022",
+   "items": [
+    {
+     "text": "transhumanisme",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "implant",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "longévité",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "augmentation",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "machine",
+     "status": "exact",
+     "id": "fr:machine:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "conscience",
+     "status": "exact",
+     "id": "fr:conscience:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "post-humain",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "utopie",
+     "status": "exact",
+     "id": "fr:utopie:noun",
+     "level": "B1",
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u05-l03": {
+   "code": "FR-B2-023",
+   "items": [
+    {
+     "text": "biais algorithmique",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "opacité",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "autonomie",
+     "status": "exact",
+     "id": "fr:autonomie:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "responsabilité civile",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "neutralité",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "supervision",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "apprentissage profond",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "arbitrage",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u05-l04": {
+   "code": "FR-B2-024",
+   "items": [
+    {
+     "text": "collapsologie",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "résilience",
+     "status": "exact",
+     "id": "fr:resilience:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "rupture systémique",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "ressource critique",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "seuil de basculement",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "planète",
+     "status": "exact",
+     "id": "fr:planete:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "effondrement",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "projections",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u05-l05": {
+   "code": "FR-B2-025",
+   "items": [
+    {
+     "text": "intégrité",
+     "status": "exact",
+     "id": "fr:integrite:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "plagiat",
+     "status": "exact",
+     "id": "fr:plagiat:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "conflit d'intérêts",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "recherche appliquée",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "brevabilité",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "publication",
+     "status": "related",
+     "id": null,
+     "level": null,
+     "alternatives": [
+      {
+       "id": "fr:public:adjective",
+       "word": "public",
+       "level": "A2"
+      }
+     ]
+    },
+    {
+     "text": "évaluation par les pairs",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "indépendance",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u06-l01": {
+   "code": "FR-B2-026",
+   "items": [
+    {
+     "text": "campus",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "équivalence",
+     "status": "exact",
+     "id": "fr:equivalence:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "erasmus",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "recherche",
+     "status": "exact",
+     "id": "fr:recherche:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "mobilité",
+     "status": "exact",
+     "id": "fr:mobilite:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "frais de scolarité",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "attractivité",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "cursus",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u06-l02": {
+   "code": "FR-B2-027",
+   "items": [
+    {
+     "text": "mobilisation",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "grève du climat",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "militantisme",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "désenchantement",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "abstention",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "engagé",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "génération",
+     "status": "exact",
+     "id": "fr:gnration:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "revendication",
+     "status": "exact",
+     "id": "fr:revendication:noun",
+     "level": "B1",
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u06-l03": {
+   "code": "FR-B2-028",
+   "items": [
+    {
+     "text": "esprit critique",
+     "status": "exact",
+     "id": "fr:esprit-critique:phrase",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "décodage",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "stéréotype",
+     "status": "exact",
+     "id": "fr:stereotype:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "représentation",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "biais",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "infox",
+     "status": "exact",
+     "id": "fr:infox:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "pédagogie",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "discernement",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u06-l04": {
+   "code": "FR-B2-029",
+   "items": [
+    {
+     "text": "reconversion",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "bilan de compétences",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "formation continue",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "employabilité",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "adaptabilité",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "compétences douces (soft skills)",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "évolution",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "vecteur",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u06-l05": {
+   "code": "FR-B2-030",
+   "items": [
+    {
+     "text": "santé mentale",
+     "status": "exact",
+     "id": "fr:sant-mentale:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "anxiété",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "pression sociale",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "cyberharcèlement",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "accompagnement",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "décrochage",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "bien-être",
+     "status": "exact",
+     "id": "fr:bien-tre:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "écoute",
+     "status": "related",
+     "id": null,
+     "level": null,
+     "alternatives": [
+      {
+       "id": "fr:ecouter:verb",
+       "word": "écouter",
+       "level": "A1"
+      }
+     ]
+    }
+   ]
+  },
+  "fr/general/B2/u07-l01": {
+   "code": "FR-B2-031",
+   "items": [
+    {
+     "text": "tribunal",
+     "status": "exact",
+     "id": "fr:tribunal:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "magistrat",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "juré",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "procureur",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "verdict",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "présomption d'innocence",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "instruction",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "appel",
+     "status": "related",
+     "id": null,
+     "level": null,
+     "alternatives": [
+      {
+       "id": "fr:appeler:verb",
+       "word": "appeler",
+       "level": "A2"
+      }
+     ]
+    }
+   ]
+  },
+  "fr/general/B2/u07-l02": {
+   "code": "FR-B2-032",
+   "items": [
+    {
+     "text": "récidive",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "incarcération",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "peine alternative",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "travail d'intérêt général",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "bracelet électronique",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "réinsertion",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "surpopulation carcérale",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "dissuasion",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u07-l03": {
+   "code": "FR-B2-033",
+   "items": [
+    {
+     "text": "cyberattaque",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "rançongiciel",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "usurpation d'identité",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "cryptage",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "piratage",
+     "status": "exact",
+     "id": "fr:piratage:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "vulnérabilité",
+     "status": "exact",
+     "id": "fr:vulnerabilite:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "données sensibles",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "impunité",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u07-l04": {
+   "code": "FR-B2-034",
+   "items": [
+    {
+     "text": "laïcité",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "neutralité",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "liberté de conscience",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "espace public",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "sphère privée",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "cultes",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "vivre-ensemble",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "principe",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u07-l05": {
+   "code": "FR-B2-035",
+   "items": [
+    {
+     "text": "lanceur d'alerte",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "désobéissance civile",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "légitimité",
+     "status": "exact",
+     "id": "fr:legitimite:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "légalité",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "intérêt général",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "poursuite",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "immunité",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "militantisme",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u08-l01": {
+   "code": "FR-B2-036",
+   "items": [
+    {
+     "text": "métropole",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "désertification",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "services publics",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "attractivité",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "fracture territoriale",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "aménagement",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "centralité",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "périphérie",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u08-l02": {
+   "code": "FR-B2-037",
+   "items": [
+    {
+     "text": "gentrification",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "mixité sociale",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "spéculation immobilière",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "quartier populaire",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "rénovation urbaine",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "logement social",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "éviction",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "cohésion",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u08-l03": {
+   "code": "FR-B2-038",
+   "items": [
+    {
+     "text": "bioclimatique",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "isolant naturel",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "bâtiment basse consommation",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "empreinte carbone",
+     "status": "exact",
+     "id": "fr:empreinte-carbone:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "matériau biosourcé",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "îlot de fraîcheur",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "écoquartier",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "conception",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u08-l04": {
+   "code": "FR-B2-039",
+   "items": [
+    {
+     "text": "ville du quart d'heure",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "proximité",
+     "status": "exact",
+     "id": "fr:proximite:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "intermodalité",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "mobilité active",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "desynchronisation",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "aménagement",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "flux",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "espace public",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u08-l05": {
+   "code": "FR-B2-040",
+   "items": [
+    {
+     "text": "patrimoine classé",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "audace architecturale",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "contraste",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "restauration",
+     "status": "exact",
+     "id": "fr:restauration:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "périmètre protégé",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "identité visuelle",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "modernité",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "harmonie",
+     "status": "exact",
+     "id": "fr:harmonie:noun",
+     "level": "B1",
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u09-l01": {
+   "code": "FR-B2-041",
+   "items": [
+    {
+     "text": "Académie française",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "norme",
+     "status": "exact",
+     "id": "fr:norme:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "orthographe",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "purisme",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "évolution linguistique",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "usage",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "réforme",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "lexicographie",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u09-l02": {
+   "code": "FR-B2-042",
+   "items": [
+    {
+     "text": "anglicisme",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "emprunt",
+     "status": "related",
+     "id": null,
+     "level": null,
+     "alternatives": [
+      {
+       "id": "fr:emprunter:verb",
+       "word": "emprunter",
+       "level": "A2"
+      }
+     ]
+    },
+    {
+     "text": "neologisme",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "équivalent",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "surcharge",
+     "status": "exact",
+     "id": "fr:surcharge:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "loi Toubon",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "traduction",
+     "status": "exact",
+     "id": "fr:traduction:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "purity",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u09-l03": {
+   "code": "FR-B2-043",
+   "items": [
+    {
+     "text": "écriture inclusive",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "point médian",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "féminisation",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "accord de proximité",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "inclusivité",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "genre neutre",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "usage",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "controverse",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u09-l04": {
+   "code": "FR-B2-044",
+   "items": [
+    {
+     "text": "verlan",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "argot",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "registre familier",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "troncation",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "variété sociolinguistique",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "code",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "identité",
+     "status": "exact",
+     "id": "fr:identite:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "glissement",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u09-l05": {
+   "code": "FR-B2-045",
+   "items": [
+    {
+     "text": "plurilinguisme",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "coexistence",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "diversité",
+     "status": "exact",
+     "id": "fr:diversite:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "bilinguisme",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "atout cognitif",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "rayonnement",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "OIF",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "coopération",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u10-l01": {
+   "code": "FR-B2-046",
+   "items": [
+    {
+     "text": "scrutin",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "mandat",
+     "status": "exact",
+     "id": "fr:mandat:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "assemblée",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "gouvernement",
+     "status": "exact",
+     "id": "fr:gouvernement:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "opposition",
+     "status": "exact",
+     "id": "fr:opposition:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "abstention",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "majorité",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "légitimité",
+     "status": "exact",
+     "id": "fr:legitimite:noun",
+     "level": "B2",
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u10-l02": {
+   "code": "FR-B2-047",
+   "items": [
+    {
+     "text": "campagne",
+     "status": "exact",
+     "id": "fr:campagne:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "slogan",
+     "status": "exact",
+     "id": "fr:slogan:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "sondage",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "électorat",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "débat",
+     "status": "exact",
+     "id": "fr:debat:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "meeting",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "image",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "promesse",
+     "status": "exact",
+     "id": "fr:promesse:noun",
+     "level": "B1",
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u10-l03": {
+   "code": "FR-B2-048",
+   "items": [
+    {
+     "text": "opinion",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "échantillon",
+     "status": "exact",
+     "id": "fr:echantillon:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "marge d'erreur",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "tendance",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "biais",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "enquête",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "crédibilité",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "interprétation",
+     "status": "exact",
+     "id": "fr:interpretation:noun",
+     "level": "B2",
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u10-l04": {
+   "code": "FR-B2-049",
+   "items": [
+    {
+     "text": "participation",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "abstention",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "initiative",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "référendum",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "citoyenneté",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "délibération",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "représentation",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "confiance",
+     "status": "exact",
+     "id": "fr:confiance:noun",
+     "level": "A2",
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u10-l05": {
+   "code": "FR-B2-050",
+   "items": [
+    {
+     "text": "intégrité",
+     "status": "exact",
+     "id": "fr:integrite:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "conflit d'intérêts",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "transparence",
+     "status": "exact",
+     "id": "fr:transparence:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "corruption",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "responsabilité",
+     "status": "exact",
+     "id": "fr:responsabilit:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "sanction",
+     "status": "exact",
+     "id": "fr:sanction:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "morale",
+     "status": "exact",
+     "id": "fr:morale:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "exemplarité",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u11-l01": {
+   "code": "FR-B2-051",
+   "items": [
+    {
+     "text": "plateforme",
+     "status": "exact",
+     "id": "fr:plateforme:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "algorithme",
+     "status": "exact",
+     "id": "fr:algorithme:noun",
+     "level": "C1",
+     "alternatives": []
+    },
+    {
+     "text": "audience",
+     "status": "exact",
+     "id": "fr:audience:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "monétisation",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "donnée",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "dépendance",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "modèle",
+     "status": "exact",
+     "id": "fr:modele:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "régulation",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u11-l02": {
+   "code": "FR-B2-052",
+   "items": [
+    {
+     "text": "influenceur",
+     "status": "exact",
+     "id": "fr:influenceur:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "partenariat",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "placement",
+     "status": "related",
+     "id": null,
+     "level": null,
+     "alternatives": [
+      {
+       "id": "fr:place:noun",
+       "word": "place",
+       "level": "A2"
+      }
+     ]
+    },
+    {
+     "text": "crédibilité",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "transparence",
+     "status": "exact",
+     "id": "fr:transparence:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "public",
+     "status": "exact",
+     "id": "fr:public:adjective",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "cible",
+     "status": "exact",
+     "id": "fr:cible:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "controverse",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u11-l03": {
+   "code": "FR-B2-053",
+   "items": [
+    {
+     "text": "attention",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "notification",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "captation",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "saturation",
+     "status": "exact",
+     "id": "fr:saturation:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "dépendance",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "temps d'écran",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "productivité",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "sobriété",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u11-l04": {
+   "code": "FR-B2-054",
+   "items": [
+    {
+     "text": "consentement",
+     "status": "exact",
+     "id": "fr:consentement:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "traçage",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "profil",
+     "status": "exact",
+     "id": "fr:profil:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "anonymisation",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "fuite",
+     "status": "exact",
+     "id": "fr:fuite:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "droit d'accès",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "surveillance",
+     "status": "exact",
+     "id": "fr:surveillance:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "confidentialité",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u11-l05": {
+   "code": "FR-B2-055",
+   "items": [
+    {
+     "text": "rumeur",
+     "status": "exact",
+     "id": "fr:rumeur:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "source",
+     "status": "exact",
+     "id": "fr:source:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "vérification",
+     "status": "exact",
+     "id": "fr:verification:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "capture d'écran",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "contexte",
+     "status": "exact",
+     "id": "fr:contexte:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "manipulation",
+     "status": "exact",
+     "id": "fr:manipulation:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "preuve",
+     "status": "exact",
+     "id": "fr:preuve:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "rectification",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u12-l01": {
+   "code": "FR-B2-056",
+   "items": [
+    {
+     "text": "mémoire",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "commémoration",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "vestige",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "récit",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "transmission",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "oubli",
+     "status": "related",
+     "id": null,
+     "level": null,
+     "alternatives": [
+      {
+       "id": "fr:oublier:verb",
+       "word": "oublier",
+       "level": "A1"
+      }
+     ]
+    },
+    {
+     "text": "hommage",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "héritage",
+     "status": "exact",
+     "id": "fr:heritage:noun",
+     "level": "B1",
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u12-l02": {
+   "code": "FR-B2-057",
+   "items": [
+    {
+     "text": "commémoration",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "cérémonie",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "monument",
+     "status": "exact",
+     "id": "fr:monument:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "controverse",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "déboulonnage",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "réhabilitation",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "récit national",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "débat",
+     "status": "exact",
+     "id": "fr:debat:noun",
+     "level": "B1",
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u12-l03": {
+   "code": "FR-B2-058",
+   "items": [
+    {
+     "text": "archive",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "témoignage",
+     "status": "exact",
+     "id": "fr:temoignage:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "source primaire",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "historiographie",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "document",
+     "status": "exact",
+     "id": "fr:document:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "authenticité",
+     "status": "exact",
+     "id": "fr:authenticite:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "interprétation",
+     "status": "exact",
+     "id": "fr:interpretation:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "reconstitution",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u12-l04": {
+   "code": "FR-B2-059",
+   "items": [
+    {
+     "text": "roman historique",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "reconstitution",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "vraisemblance",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "anachronisme",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "fiction",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "vérité",
+     "status": "exact",
+     "id": "fr:verite:noun",
+     "level": "A2",
+     "alternatives": []
+    },
+    {
+     "text": "adaptation",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "réception",
+     "status": "exact",
+     "id": "fr:reception:noun",
+     "level": "A1",
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u12-l05": {
+   "code": "FR-B2-060",
+   "items": [
+    {
+     "text": "transmission",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "programme",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "manuel",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "enseignement",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "atelier",
+     "status": "exact",
+     "id": "fr:atelier:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "musée",
+     "status": "exact",
+     "id": "fr:musee:noun",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "pédagogie",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "curiosité",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u13-l01": {
+   "code": "FR-B2-061",
+   "items": [
+    {
+     "text": "essai argumentatif",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "problématique",
+     "status": "exact",
+     "id": "fr:problematique:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "plan dialectique",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "thèse",
+     "status": "exact",
+     "id": "fr:these:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "antithèse",
+     "status": "exact",
+     "id": "fr:antithese:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "synthèse",
+     "status": "exact",
+     "id": "fr:synthese:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "transition",
+     "status": "exact",
+     "id": "fr:transition:noun",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "conclusion",
+     "status": "exact",
+     "id": "fr:conclusion:noun",
+     "level": "B2",
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u13-l02": {
+   "code": "FR-B2-062",
+   "items": [
+    {
+     "text": "implicite",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "ironie",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "inférence",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "déduction",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "nuance",
+     "status": "normalized",
+     "id": "fr:nuanc:adjective",
+     "level": "C2",
+     "alternatives": []
+    },
+    {
+     "text": "prise de position",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "ton",
+     "status": "exact",
+     "id": "fr:ton:determiner",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "synthèse",
+     "status": "exact",
+     "id": "fr:synthese:noun",
+     "level": "B2",
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u13-l03": {
+   "code": "FR-B2-063",
+   "items": [
+    {
+     "text": "déclencheur",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "exposé",
+     "status": "exact",
+     "id": "fr:expose:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "contre-argument",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "rebondir",
+     "status": "exact",
+     "id": "fr:rebondir:verb",
+     "level": "A1",
+     "alternatives": []
+    },
+    {
+     "text": "nuancer",
+     "status": "related",
+     "id": null,
+     "level": null,
+     "alternatives": [
+      {
+       "id": "fr:nuanc:adjective",
+       "word": "nuancé",
+       "level": "C2"
+      }
+     ]
+    },
+    {
+     "text": "convaincre",
+     "status": "exact",
+     "id": "fr:convaincre:verb",
+     "level": "B1",
+     "alternatives": []
+    },
+    {
+     "text": "répartie",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "défense",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u13-l04": {
+   "code": "FR-B2-064",
+   "items": [
+    {
+     "text": "piège grammatical",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "accord du participe passé",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "concordance",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "régime prépositionnel",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "faux amis",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "registre",
+     "status": "exact",
+     "id": "fr:registre:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "précision",
+     "status": "exact",
+     "id": "fr:precision:noun",
+     "level": "B2",
+     "alternatives": []
+    },
+    {
+     "text": "maîtrise",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  },
+  "fr/general/B2/u13-l05": {
+   "code": "FR-B2-065",
+   "items": [
+    {
+     "text": "nuancer",
+     "status": "related",
+     "id": null,
+     "level": null,
+     "alternatives": [
+      {
+       "id": "fr:nuanc:adjective",
+       "word": "nuancé",
+       "level": "C2"
+      }
+     ]
+    },
+    {
+     "text": "concéder",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "problématiser",
+     "status": "exact",
+     "id": "fr:problmatiser:verb",
+     "level": "C2",
+     "alternatives": []
+    },
+    {
+     "text": "étayer",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "synthétiser",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "reformuler",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    },
+    {
+     "text": "argumenter",
+     "status": "related",
+     "id": null,
+     "level": null,
+     "alternatives": [
+      {
+       "id": "fr:argument:noun",
+       "word": "argument",
+       "level": "B1"
+      }
+     ]
+    },
+    {
+     "text": "conclure",
+     "status": "missing",
+     "id": null,
+     "level": null,
+     "alternatives": []
+    }
+   ]
+  }
+ }
+}

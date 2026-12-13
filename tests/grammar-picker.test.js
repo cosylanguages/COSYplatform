@@ -90,7 +90,7 @@ test('createPicker selects a grammar point and shows it above the results', () =
 
 test('createPicker falls back to all languages and levels when the lesson values do not exist', () => {
   withDocument(() => {
-    const root = Picker.createPicker({ points, language: 'Other', level: 'A0' });
+    const root = Picker.createPicker({ points, language: 'Other', level: 'C2' });
     assert.equal(root.querySelector('[data-grammar-language]').value, 'all');
     assert.equal(root.querySelector('[data-grammar-level]').value, 'all');
     assert.equal(root.querySelectorAll('[data-grammar-id]').length, points.length);

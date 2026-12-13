@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Founder “Needs a Founder” Queue · Visual Preview</title>
+  <link rel="stylesheet" href="../shared/css/tokens.css?v=20261125-2">
+  <link rel="stylesheet" href="../shared/styles/style.css?v=20261125-2">
+  <link rel="stylesheet" href="../shared/css/founder-attention.css?v=20261202-1">
+  <style>
+    :root {
+      --founder-primary: #0f172a;
+      --founder-accent: var(--cosy-platform-accent);
+      --card-bg: #ffffff;
+      --border-color: var(--cosy-color-border);
+      --subtle-surface: #f8fafc;
+    }
+
+    body {
+      background: var(--cosy-color-cream);
+      color: var(--cosy-color-ink);
+      font-family: var(--cosy-font-sans, system-ui, sans-serif);
+      margin: 0;
+      padding: 32px 20px 64px;
+    }
+
+    .preview-shell {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .preview-header {
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--cosy-paper-rule);
+    }
+
+    .preview-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--founder-accent);
+    }
+
+    .preview-header h1 {
+      font-family: var(--font-serif, Georgia, serif);
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin: 6px 0 8px;
+    }
+
+    .preview-header p {
+      max-width: 720px;
+      margin: 0;
+      color: var(--cosy-color-ink-muted);
+      line-height: 1.55;
+    }
+
+    .preview-note {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #eef2f7;
+      color: var(--cosy-color-ink);
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .preview-section {
+      margin-top: 30px;
+    }
+
+    .preview-section h2 {
+      font-size: 1.05rem;
+      margin: 0 0 4px;
+    }
+
+    .preview-section > p {
+      margin: 0 0 14px;
+      color: var(--cosy-color-ink-muted);
+      font-size: 0.9rem;
+    }
+
+    .portal-section {
+      background: var(--card-bg, white);
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
+      padding: 2rem;
+      margin-top: 2rem;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .preview-phone {
+      width: 360px;
+      max-width: 100%;
+      padding: 16px;
+      border: 1px solid var(--cosy-paper-rule);
+      border-radius: 22px;
+      background: var(--cosy-color-cream);
+      margin: 0 auto;
+    }
+
+    .preview-phone .portal-section {
+      padding: 16px;
+      margin-top: 0;
+    }
+
+    .preview-phone .founder-attention {
+      padding: 1rem;
+    }
+
+    .preview-phone .founder-attention__item {
+      grid-template-columns: 34px minmax(0, 1fr);
+    }
+
+    .preview-phone .founder-attention__action {
+      grid-column: 2;
+      justify-self: start;
+    }
+
+    .preview-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cosy-color-ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .preview-links {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--cosy-paper-rule);
+      font-size: 0.9rem;
+      color: var(--cosy-color-ink-muted);
+    }
+
+    .preview-links a {
+      color: var(--founder-primary);
+      font-weight: 700;
+    }
+
+    @media (max-width: 760px) {
+      .preview-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="preview-shell">
+    <header class="preview-header">
+      <div class="preview-kicker">Production component preview</div>
+      <h1>Founder “Needs a founder” queue</h1>
+      <p>
+        This page renders the real <code>shared/js/founder-attention.js</code> module with the real
+        <code>shared/css/founder-attention.css</code> stylesheet. The names and numbers are sample data.
+      </p>
+      <div class="preview-note">
+        It uses only the data the founder portal already loads: pending <code>course_access_requests</code>
+        and open or triaged <code>moderation_reports</code>. It adds no query and no permission. The
+        queue names the people behind each decision; the existing panels stay where they are.
+      </div>
+    </header>
+
+    <section class="preview-section" aria-labelledby="mixed-title">
+      <h2 id="mixed-title">1. Mixed queue</h2>
+      <p>Two course access requests, one urgent safeguarding report and one report to triage.</p>
+      <div id="mixed-preview"></div>
+    </section>
+
+    <section class="preview-section" aria-labelledby="clear-title">
+      <h2 id="clear-title">2. All clear</h2>
+      <p>No access request and no open report. The card stays positive and points to the live floor.</p>
+      <div id="clear-preview"></div>
+    </section>
+
+    <section class="preview-section" aria-labelledby="mobile-title">
+      <h2 id="mobile-title">3. Mobile width</h2>
+      <p>The mixed queue inside a 360 px frame. The header stacks and the action moves under the text.</p>
+      <div class="preview-grid">
+        <div class="preview-phone">
+          <div class="preview-label">360 px</div>
+          <div id="mobile-preview"></div>
+        </div>
+        <div class="portal-section" style="margin-top:0;">
+          <div class="preview-label">What the queue contains</div>
+          <ul style="margin:0; padding-left:18px; line-height:1.8; color:var(--cosy-color-ink-muted); font-size:0.9rem;">
+            <li>Pending access requests with student and course names</li>
+            <li>Urgent safeguarding reports, visually elevated</li>
+            <li>Ordinary reports waiting for triage</li>
+            <li>Every row links to the existing panel that explains it</li>
+            <li>All-clear state instead of an empty card</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="preview-links">
+      <p>
+        The live page is <a href="../founder.html?founderAttention=1">founder.html?founderAttention=1</a>.
+        It needs a signed-in founder. Without the flag the queue stays off, so the production portal is
+        unchanged for everyone else.
+      </p>
+      <p><a href="README.md">← Back to the prototype notes</a></p>
+    </div>
+  </main>
+
+  <script src="../shared/js/founder-attention.js?v=20261202-3"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const strings = {
+        'founder.attention.kicker': 'Needs a founder',
+        'founder.attention.title': 'What needs a founder',
+        'founder.attention.hint': 'Decisions and reports that cannot wait.',
+        'founder.attention.items': '{count} items',
+        'founder.attention.itemsOne': '1 item',
+        'founder.attention.accessTitle': '{count} course access requests',
+        'founder.attention.accessTitleOne': '1 course access request',
+        'founder.attention.reviewAccess': 'Review',
+        'founder.attention.urgentTitle': '{count} urgent safeguarding reports',
+        'founder.attention.urgentTitleOne': '1 urgent safeguarding report',
+        'founder.attention.openTitle': '{count} reports to triage',
+        'founder.attention.openTitleOne': '1 report to triage',
+        'founder.attention.openQueue': 'Open queue',
+        'founder.attention.allClear': 'All clear',
+        'founder.attention.allClearHint': 'No access request or moderation report is waiting. Check the live floor next.'
+      };
+
+      function t(key, params) {
+        let value = strings[key] || key;
+        if (params) {
+          value = value.replace(/\{([a-zA-Z0-9_]+)\}/g, (match, name) => (
+            Object.prototype.hasOwnProperty.call(params, name) ? params[name] : match
+          ));
+        }
+        return value;
+      }
+
+      const profiles = new Map([
+        ['s1', { display_name: 'Mina' }],
+        ['s2', { display_name: 'Marco' }],
+        ['t1', { display_name: 'Giulia' }]
+      ]);
+      const courses = new Map([
+        ['c1', { title: 'Italian B1' }],
+        ['c2', { title: 'English A2' }]
+      ]);
+      const reportNames = new Map([
+        ['s1', 'Mina'],
+        ['s2', 'Marco'],
+        ['t1', 'Giulia']
+      ]);
+
+      const mixed = {
+        requests: [
+          { request_id: 'r1', student_id: 's1', course_id: 'c1', status: 'pending', created_at: '2026-12-01T10:00:00Z' },
+          { request_id: 'r2', student_id: 's2', course_id: 'c2', status: 'pending', created_at: '2026-11-30T10:00:00Z' }
+        ],
+        reports: [
+          { report_id: 'r3', status: 'open', priority: 'urgent', reporter_id: 's1', target_user_id: 't1', created_at: '2026-12-02T09:00:00Z' },
+          { report_id: 'r4', status: 'open', priority: 'high', reporter_id: 's2', target_user_id: 't1', created_at: '2026-12-01T09:00:00Z' }
+        ]
+      };
+
+      const clear = {
+        requests: [],
+        reports: []
+      };
+
+      function mount(containerId, data) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        window.CosyFounderAttention.mount({
+          container,
+          requests: data.requests,
+          profiles,
+          courses,
+          reports: data.reports,
+          reportNames,
+          now: new Date('2026-12-02T12:00:00Z').getTime(),
+          translate: t
+        });
+        container.querySelectorAll('a[href^="#"]').forEach(link => {
+          link.addEventListener('click', event => event.preventDefault());
+        });
+      }
+
+      mount('mixed-preview', mixed);
+      mount('clear-preview', clear);
+      mount('mobile-preview', mixed);
+    })();
+  </script>
+</body>
+</html>

@@ -5,7 +5,9 @@
   "units": [
     {
       "unit": 1,
-      "title": "Unité 1 : Nuancer sa pensée et exprimer des opinions",
+      "title": "Éthique et dilemmes : peser, concéder, trancher",
+      "theme": "t21",
+      "macroFunction": "peser un dilemme, concéder un point et justifier une position",
       "lessons": [
         {
           "lesson": 1,
@@ -18,14 +20,22 @@
             "Formation régulières et verbes fréquents"
           ],
           "vocabulary": [
-            "Il est nécessaire",
-            "Souhaiter",
-            "Exiger",
-            "Important",
-            "Essentiel",
-            "Volonté",
-            "Obligation",
-            "Priorité"
+            "il est nécessaire",
+            "souhaiter",
+            "exiger",
+            "important",
+            "essentiel",
+            "volonté",
+            "obligation",
+            "priorité"
+          ],
+          "vocabularyIds": [
+            "fr:souhaiter:verb",
+            "fr:exiger:verb",
+            "fr:important:adjective",
+            "fr:volonte:noun",
+            "fr:obligation:noun",
+            "fr:priorite:noun"
           ],
           "practice_types": [
             "speaking",
@@ -52,14 +62,23 @@
             "Donc / C'est pourquoi / En conséquence"
           ],
           "vocabulary": [
-            "Raison",
-            "Impact",
-            "Résultat",
-            "Facteur",
-            "Origine",
-            "Provoquer",
-            "Découler de",
-            "Effet"
+            "raison",
+            "impact",
+            "résultat",
+            "facteur",
+            "origine",
+            "provoquer",
+            "découler de",
+            "effet"
+          ],
+          "vocabularyIds": [
+            "fr:raison:noun",
+            "fr:impact:noun",
+            "fr:resultat:noun",
+            "fr:facteur:noun",
+            "fr:origine:noun",
+            "fr:provoquer:verb",
+            "fr:effet:noun"
           ],
           "practice_types": [
             "speaking",
@@ -85,14 +104,20 @@
             "Bien que + subjonctif (introduction simple)"
           ],
           "vocabulary": [
-            "Contradiction",
-            "Obstacle",
-            "Même si",
-            "Inconvénient",
-            "Toutefois",
-            "Malgré",
-            "Nuancer",
-            "Réserves"
+            "contradiction",
+            "obstacle",
+            "même si",
+            "inconvénient",
+            "toutefois",
+            "malgré",
+            "nuancer",
+            "réserves"
+          ],
+          "vocabularyIds": [
+            "fr:contradiction:noun",
+            "fr:obstacle:noun",
+            "fr:inconvenient:noun",
+            "fr:toutefois:adverb"
           ],
           "practice_types": [
             "speaking",
@@ -118,14 +143,24 @@
             "C'est dommage que / Avoir peur que (+ ne explétif)"
           ],
           "vocabulary": [
-            "Émotion",
-            "Déception",
-            "Satisfaction",
-            "Soulagement",
-            "Crainte",
-            "S'inquiéter",
-            "Ressentir",
-            "Affection"
+            "émotion",
+            "déception",
+            "satisfaction",
+            "soulagement",
+            "crainte",
+            "s'inquiéter",
+            "ressentir",
+            "affection"
+          ],
+          "vocabularyIds": [
+            "fr:emotion:noun",
+            "fr:deception:noun",
+            "fr:satisfaction:noun",
+            "fr:soulagement:noun",
+            "fr:crainte:noun",
+            "fr:s-inquieter:verb",
+            "fr:ressentir:verb",
+            "fr:affection:noun"
           ],
           "practice_types": [
             "speaking",
@@ -151,14 +186,22 @@
             "Usage pour imaginer un monde différent ou donner un conseil courtois"
           ],
           "vocabulary": [
-            "Hypothèse",
-            "Scénario",
-            "Si j'étais vous",
-            "Imaginez",
-            "Éventualité",
-            "Changer",
-            "Conseiller",
-            "Utopie"
+            "hypothèse",
+            "scénario",
+            "si j'étais vous",
+            "imaginez",
+            "éventualité",
+            "changer",
+            "conseiller",
+            "utopie"
+          ],
+          "vocabularyIds": [
+            "fr:hypothese:noun",
+            "fr:scenario:noun",
+            "fr:si-j-etais-vous:phrase",
+            "fr:eventualite:noun",
+            "fr:changer:verb",
+            "fr:utopie:noun"
           ],
           "practice_types": [
             "speaking",
@@ -178,7 +221,9 @@
     },
     {
       "unit": 2,
-      "title": "Unité 2 : Modulateurs de discours et débat d'idées",
+      "title": "Mon parcours : raconter, nuancer, se situer",
+      "theme": "t01",
+      "macroFunction": "raconter son parcours, rapporter des propos et nuancer son image",
       "lessons": [
         {
           "lesson": 1,
@@ -190,14 +235,22 @@
             "Douter que + subjonctif / Il me semble que + indicatif"
           ],
           "vocabulary": [
-            "À mon avis",
-            "Il me semble que",
-            "Tout à fait",
-            "Pas du tout",
-            "C'est discutable",
-            "Ça dépend",
-            "Je suis convaincu(e) que",
-            "Sceptique"
+            "à mon avis",
+            "il me semble que",
+            "tout à fait",
+            "pas du tout",
+            "c'est discutable",
+            "ça dépend",
+            "je suis convaincu(e) que",
+            "sceptique"
+          ],
+          "vocabularyIds": [
+            "fr:mon-avis:adverb",
+            "fr:il-me-semble-que:phrase",
+            "fr:tout-a-fait:phrase",
+            "fr:pas-du-tout:phrase",
+            "fr:c-est-discutable:phrase",
+            "fr:ca-depend:phrase"
           ],
           "practice_types": [
             "speaking",
@@ -224,14 +277,23 @@
             "En fin de compte / Pour conclure"
           ],
           "vocabulary": [
-            "Soutenir",
-            "Réfuter",
-            "Admettre",
-            "Contester",
-            "Nuancer",
-            "Argument",
-            "Preuve",
-            "Thèse"
+            "soutenir",
+            "réfuter",
+            "admettre",
+            "contester",
+            "nuancer",
+            "argument",
+            "preuve",
+            "thèse"
+          ],
+          "vocabularyIds": [
+            "fr:soutenir:verb",
+            "fr:refuter:verb",
+            "fr:admettre:verb",
+            "fr:contester:verb",
+            "fr:argument:noun",
+            "fr:preuve:noun",
+            "fr:these:noun"
           ],
           "practice_types": [
             "speaking",
@@ -258,14 +320,22 @@
             "Antériorité d'une action passée par rapport à une autre"
           ],
           "vocabulary": [
-            "Préalablement",
-            "Antérieurement",
-            "Déjà",
-            "Rétrospective",
-            "Avant de",
-            "Étape",
-            "Déroulement",
-            "Antécédent"
+            "préalablement",
+            "antérieurement",
+            "déjà",
+            "rétrospective",
+            "avant de",
+            "étape",
+            "déroulement",
+            "antécédent"
+          ],
+          "vocabularyIds": [
+            "fr:prealablement:adverb",
+            "fr:anterieurement:adverb",
+            "fr:deja:adverb",
+            "fr:etape:noun",
+            "fr:deroulement:noun",
+            "fr:antecedent:noun"
           ],
           "practice_types": [
             "speaking",
@@ -291,14 +361,20 @@
             "Contractions avec à (auquel) et de (duquel)"
           ],
           "vocabulary": [
-            "Sujet",
-            "Thématique",
-            "Document",
-            "Raisonnement",
-            "Structure",
-            "Référence",
-            "Au sujet duquel",
-            "Grâce auquel"
+            "sujet",
+            "thématique",
+            "document",
+            "raisonnement",
+            "structure",
+            "référence",
+            "au sujet duquel",
+            "grâce auquel"
+          ],
+          "vocabularyIds": [
+            "fr:document:noun",
+            "fr:raisonnement:noun",
+            "fr:structure:noun",
+            "fr:reference:noun"
           ],
           "practice_types": [
             "speaking",
@@ -307,7 +383,7 @@
             "writing"
           ],
           "speaking_percent": 50,
-          "teacher_notes": "code: \"FR-B1-009\"\ncando: \"Peut rédiger des phrases complexes élégantes en utilisant les pronoms relatifs composés\"",
+          "teacher_notes": "code: \"FR-B1-009\"\ncando: \"Je peux décrire une situation et préciser de quoi je parle, sans répéter les noms.\"",
           "recycled": "Formation du plus-que-parfait, Antériorité d'une action passée, Déjà",
           "grammarIds": [
             "fr-b1-accords-de-lequel-laquelle-lesquels-lesquelles",
@@ -324,14 +400,21 @@
             "Changements des indicateurs temporels (hier -> la veille, demain -> le lendemain)"
           ],
           "vocabulary": [
-            "Témoignage",
-            "Affirmer que",
-            "Déclarer que",
-            "Prendre note",
-            "Rapporter",
-            "Confirmer",
-            "La veille",
-            "Le lendemain"
+            "témoignage",
+            "affirmer que",
+            "déclarer que",
+            "prendre note",
+            "rapporter",
+            "confirmer",
+            "la veille",
+            "le lendemain"
+          ],
+          "vocabularyIds": [
+            "fr:temoignage:noun",
+            "fr:rapporter:verb",
+            "fr:confirmer:verb",
+            "fr:la-veille:phrase",
+            "fr:le-lendemain:phrase"
           ],
           "practice_types": [
             "speaking",
@@ -351,7 +434,9 @@
     },
     {
       "unit": 3,
-      "title": "Unité 3 : Travail, recrutement et monde professionnel",
+      "title": "Travail, recrutement et monde professionnel",
+      "theme": "t13",
+      "macroFunction": "candidater, négocier et travailler en équipe",
       "lessons": [
         {
           "lesson": 1,
@@ -363,14 +448,24 @@
             "Expressions du but et des objectifs professionnels (afin de, dans le but de)"
           ],
           "vocabulary": [
-            "Candidature",
-            "Lettre de motivation",
-            "Parcours",
-            "Compétence",
-            "Profil",
-            "Atout",
-            "Recruteur",
-            "Postuler"
+            "candidature",
+            "lettre de motivation",
+            "parcours",
+            "compétence",
+            "profil",
+            "atout",
+            "recruteur",
+            "postuler"
+          ],
+          "vocabularyIds": [
+            "fr:candidature:noun",
+            "fr:lettre-de-motivation:phrase",
+            "fr:parcours:noun",
+            "fr:comptence:noun",
+            "fr:profil:noun",
+            "fr:atout:noun",
+            "fr:recruteur:noun",
+            "fr:postuler:verb"
           ],
           "practice_types": [
             "speaking",
@@ -396,14 +491,22 @@
             "Réponses nuancées aux questions pièges"
           ],
           "vocabulary": [
-            "Entretien",
-            "Rémunération",
-            "Prétentions",
-            "Points forts",
-            "Axe d'amélioration",
-            "Polyvalent",
-            "Rigueur",
-            "Autonomie"
+            "entretien",
+            "rémunération",
+            "prétentions",
+            "points forts",
+            "axe d'amélioration",
+            "polyvalent",
+            "rigueur",
+            "autonomie"
+          ],
+          "vocabularyIds": [
+            "fr:entretien:noun",
+            "fr:remuneration:noun",
+            "fr:pretentions:noun",
+            "fr:points-forts:phrase",
+            "fr:axe-d-amelioration:phrase",
+            "fr:autonomie:noun"
           ],
           "practice_types": [
             "speaking",
@@ -429,14 +532,24 @@
             "Structures de concession (Je comprends votre point de vue, toutefois...)"
           ],
           "vocabulary": [
-            "Négociation",
-            "Compromis",
-            "Désaccord",
-            "Tension",
-            "Médiation",
-            "Revendication",
-            "Accord",
-            "Concilier"
+            "négociation",
+            "compromis",
+            "désaccord",
+            "tension",
+            "médiation",
+            "revendication",
+            "accord",
+            "concilier"
+          ],
+          "vocabularyIds": [
+            "fr:negociation:noun",
+            "fr:compromis:noun",
+            "fr:desaccord:noun",
+            "fr:tension:noun",
+            "fr:mediation:noun",
+            "fr:revendication:noun",
+            "fr:accord:noun",
+            "fr:concilier:verb"
           ],
           "practice_types": [
             "speaking",
@@ -462,14 +575,23 @@
             "Tournures d'animation de parole"
           ],
           "vocabulary": [
-            "Ordre du jour",
-            "Compte-rendu",
-            "Échéancier",
-            "Intervenant",
-            "Attribuer",
-            "Priorité",
-            "Piloter",
-            "Avancement"
+            "ordre du jour",
+            "compte-rendu",
+            "échéancier",
+            "intervenant",
+            "attribuer",
+            "priorité",
+            "piloter",
+            "avancement"
+          ],
+          "vocabularyIds": [
+            "fr:ordre-du-jour:phrase",
+            "fr:compte-rendu:noun",
+            "fr:echeancier:noun",
+            "fr:intervenant:noun",
+            "fr:attribuer:verb",
+            "fr:priorite:noun",
+            "fr:avancement:noun"
           ],
           "practice_types": [
             "speaking",
@@ -495,14 +617,22 @@
             "Verbes pronominaux à sens passif (cela se fait, ça s'explique)"
           ],
           "vocabulary": [
-            "Télétravail",
-            "Présentiel",
-            "Distanciel",
-            "Flexibilité",
-            "Déconnexion",
-            "Équilibre",
-            "Surcharge",
-            "Organisation"
+            "télétravail",
+            "présentiel",
+            "distanciel",
+            "flexibilité",
+            "déconnexion",
+            "équilibre",
+            "surcharge",
+            "organisation"
+          ],
+          "vocabularyIds": [
+            "fr:tltravail:noun",
+            "fr:presentiel:noun",
+            "fr:distanciel:noun",
+            "fr:flexibilite:noun",
+            "fr:deconnexion:noun",
+            "fr:surcharge:noun"
           ],
           "practice_types": [
             "speaking",
@@ -522,7 +652,12 @@
     },
     {
       "unit": 4,
-      "title": "Unité 4 : Médias, société de l'information et réseaux",
+      "title": "Médias, société de l'information et réseaux",
+      "theme": "t15",
+      "secondaryThemes": [
+        "t16"
+      ],
+      "macroFunction": "analyser les médias et défendre la liberté d'expression",
       "lessons": [
         {
           "lesson": 1,
@@ -534,14 +669,21 @@
             "Vocabulaire de la nuance et de la subjectivité"
           ],
           "vocabulary": [
-            "Source",
-            "Vérification",
-            "Parti pris",
-            "Ligne éditoriale",
-            "Journalisme",
-            "Désinformation",
-            "Article",
-            "Fact-checking"
+            "source",
+            "vérification",
+            "parti pris",
+            "ligne éditoriale",
+            "journalisme",
+            "désinformation",
+            "article",
+            "fact-checking"
+          ],
+          "vocabularyIds": [
+            "fr:source:noun",
+            "fr:verification:noun",
+            "fr:parti-pris:noun",
+            "fr:ligne-editoriale:phrase",
+            "fr:desinformation:noun"
           ],
           "practice_types": [
             "speaking",
@@ -567,14 +709,21 @@
             "Mise en relief (C'est... qui / C'est... que)"
           ],
           "vocabulary": [
-            "Chronique",
-            "Auditeur",
-            "Présentateur",
-            "Débat",
-            "Acroche",
-            "Audience",
-            "Diffuser",
-            "Incontournable"
+            "chronique",
+            "auditeur",
+            "présentateur",
+            "débat",
+            "acroche",
+            "audience",
+            "diffuser",
+            "incontournable"
+          ],
+          "vocabularyIds": [
+            "fr:chronique:adjective",
+            "fr:auditeur:noun",
+            "fr:presentateur:noun",
+            "fr:debat:noun",
+            "fr:audience:noun"
           ],
           "practice_types": [
             "speaking",
@@ -583,7 +732,7 @@
             "writing"
           ],
           "speaking_percent": 50,
-          "teacher_notes": "code: \"FR-B1-017\"\ncando: \"Peut suivre un débat médiatique et synthétiser les principaux arguments échangés\"",
+          "teacher_notes": "code: \"FR-B1-017\"\ncando: \"Je peux résumer une émission de radio et rapporter ce que les invités ont dit.\"",
           "recycled": "Conditionnel d'information incertaine, Source",
           "grammarIds": [
             "fr-b1-pronoms-demonstratifs-neutres-ce-qui-ce-que-ce-dont",
@@ -600,14 +749,23 @@
             "Expressions de restriction (ne... que, seulement)"
           ],
           "vocabulary": [
-            "Rumeur",
-            "Infox",
-            "Manipulation",
-            "Liberté d'expression",
-            "Censure",
-            "Algorithme",
-            "Viralité",
-            "Esprit critique"
+            "rumeur",
+            "infox",
+            "manipulation",
+            "liberté d'expression",
+            "censure",
+            "algorithme",
+            "viralité",
+            "esprit critique"
+          ],
+          "vocabularyIds": [
+            "fr:rumeur:noun",
+            "fr:infox:noun",
+            "fr:manipulation:noun",
+            "fr:censure:noun",
+            "fr:algorithme:noun",
+            "fr:viralite:noun",
+            "fr:esprit-critique:phrase"
           ],
           "practice_types": [
             "speaking",
@@ -633,14 +791,22 @@
             "Structures d'incitation (inciter à, pousser à)"
           ],
           "vocabulary": [
-            "Campagne",
-            "Slogan",
-            "Cible",
-            "Influenceur",
-            "Incitation",
-            "Marque",
-            "Consommateur",
-            "Convaincre"
+            "campagne",
+            "slogan",
+            "cible",
+            "influenceur",
+            "incitation",
+            "marque",
+            "consommateur",
+            "convaincre"
+          ],
+          "vocabularyIds": [
+            "fr:campagne:noun",
+            "fr:slogan:noun",
+            "fr:cible:noun",
+            "fr:influenceur:noun",
+            "fr:consommateur:noun",
+            "fr:convaincre:verb"
           ],
           "practice_types": [
             "speaking",
@@ -666,14 +832,23 @@
             "Adverbes d'opinion et de jugement"
           ],
           "vocabulary": [
-            "Scénario",
-            "Jeu d'acteur",
-            "Mise en scène",
-            "Trame",
-            "Série télévisée",
-            "Bande-annonce",
-            "Récompense",
-            "Succès"
+            "scénario",
+            "jeu d'acteur",
+            "mise en scène",
+            "trame",
+            "série télévisée",
+            "bande-annonce",
+            "récompense",
+            "succès"
+          ],
+          "vocabularyIds": [
+            "fr:scenario:noun",
+            "fr:jeu-d-acteur:noun",
+            "fr:mise-en-scene:phrase",
+            "fr:trame:noun",
+            "fr:serie-televisee:phrase",
+            "fr:bande-annonce:phrase",
+            "fr:recompense:noun"
           ],
           "practice_types": [
             "speaking",
@@ -693,7 +868,12 @@
     },
     {
       "unit": 5,
-      "title": "Unité 5 : Écologie, transition énergétique et planète",
+      "title": "Écologie, transition énergétique et planète",
+      "theme": "t19",
+      "secondaryThemes": [
+        "t11"
+      ],
+      "macroFunction": "argumenter sur le climat et la transition écologique",
       "lessons": [
         {
           "lesson": 1,
@@ -705,14 +885,23 @@
             "Pronom 'en' de quantité et de provenance environnementale"
           ],
           "vocabulary": [
-            "Réchauffement",
-            "Émissions",
-            "Carbone",
-            "Empreinte écologique",
-            "Urgence",
-            "Sécheresse",
-            "Inondation",
-            "Catastrophe"
+            "réchauffement",
+            "émissions",
+            "carbone",
+            "empreinte écologique",
+            "urgence",
+            "sécheresse",
+            "inondation",
+            "catastrophe"
+          ],
+          "vocabularyIds": [
+            "fr:rechauffement:noun",
+            "fr:emissions:noun",
+            "fr:empreinte-ecologique:noun",
+            "fr:urgence:noun",
+            "fr:secheresse:noun",
+            "fr:inondation:noun",
+            "fr:catastrophe:noun"
           ],
           "practice_types": [
             "speaking",
@@ -721,7 +910,7 @@
             "writing"
           ],
           "speaking_percent": 50,
-          "teacher_notes": "code: \"FR-B1-021\"\ncando: \"Peut exposer les causes et conséquences des dérèglements climatiques à l'échelle globale\"",
+          "teacher_notes": "code: \"FR-B1-021\"\ncando: \"Je peux exprimer l'urgence climatique et dire combien de gestes je fais déjà\"",
           "recycled": "Pronoms indéfinis complexes, Adverbes d'opinion, Scénario",
           "grammarIds": [
             "fr-b1-exprimer-lurgence-avec-le-subjonctif-ou-des-tournures-impersonnelles-il-est-urgent-que",
@@ -738,14 +927,20 @@
             "Infinitive de comparaison"
           ],
           "vocabulary": [
-            "Éolien",
-            "Solaire",
-            "Nucléaire",
-            "Fossile",
-            "Transition",
-            "Ressource",
-            "Inépuisable",
-            "Rendement"
+            "éolien",
+            "solaire",
+            "nucléaire",
+            "fossile",
+            "transition",
+            "ressource",
+            "inépuisable",
+            "rendement"
+          ],
+          "vocabularyIds": [
+            "fr:eolien:adjective",
+            "fr:solaire:adjective",
+            "fr:fossile:noun",
+            "fr:transition:noun"
           ],
           "practice_types": [
             "speaking",
@@ -771,14 +966,21 @@
             "Pronoms relatifs où et dont"
           ],
           "vocabulary": [
-            "Espèce",
-            "En voie de disparition",
-            "Habitat",
-            "Écosystème",
-            "Faune",
-            "Flore",
-            "Réserve naturelle",
-            "Préserver"
+            "espèce",
+            "en voie de disparition",
+            "habitat",
+            "écosystème",
+            "faune",
+            "flore",
+            "réserve naturelle",
+            "préserver"
+          ],
+          "vocabularyIds": [
+            "fr:en-voie-de-disparition:phrase",
+            "fr:ecosysteme:noun",
+            "fr:faune:noun",
+            "fr:reserve-naturelle:noun",
+            "fr:preserver:verb"
           ],
           "practice_types": [
             "speaking",
@@ -804,14 +1006,22 @@
             "Impératif de sensibilisation"
           ],
           "vocabulary": [
-            "Zéro déchet",
-            "Vrac",
-            "Compostage",
-            "Recyclage",
-            "Consommation responsable",
-            "Gaspillage alimentaire",
-            "Réutiliser",
-            "Emballage"
+            "zéro déchet",
+            "vrac",
+            "compostage",
+            "recyclage",
+            "consommation responsable",
+            "gaspillage alimentaire",
+            "réutiliser",
+            "emballage"
+          ],
+          "vocabularyIds": [
+            "fr:zero-dechet:phrase",
+            "fr:recyclage:noun",
+            "fr:consommation-responsable:phrase",
+            "fr:gaspillage-alimentaire:noun",
+            "fr:reutiliser:verb",
+            "fr:emballage:noun"
           ],
           "practice_types": [
             "speaking",
@@ -837,14 +1047,22 @@
             "Adjectifs et prépositions de projet urbain"
           ],
           "vocabulary": [
-            "Piste cyclable",
-            "Pétonnisation",
-            "Transport propre",
-            "Urbanisme",
-            "Espace vert",
-            "Qualité de l'air",
-            "Covoiturage",
-            "Proximité"
+            "piste cyclable",
+            "piétonnisation",
+            "transport propre",
+            "urbanisme",
+            "espace vert",
+            "qualité de l'air",
+            "covoiturage",
+            "proximité"
+          ],
+          "vocabularyIds": [
+            "fr:piste-cyclable:phrase",
+            "fr:urbanisme:noun",
+            "fr:espace-vert:phrase",
+            "fr:qualite-de-l-air:phrase",
+            "fr:covoiturage:noun",
+            "fr:proximite:noun"
           ],
           "practice_types": [
             "speaking",
@@ -864,7 +1082,12 @@
     },
     {
       "unit": 6,
-      "title": "Unité 6 : Société, vivre-ensemble et citoyenneté",
+      "title": "Société, vivre-ensemble et citoyenneté",
+      "theme": "t17",
+      "secondaryThemes": [
+        "t12"
+      ],
+      "macroFunction": "comprendre et discuter les enjeux de société",
       "lessons": [
         {
           "lesson": 1,
@@ -876,14 +1099,18 @@
             "Noms de métiers au féminin et écriture inclusive"
           ],
           "vocabulary": [
-            "Égalité",
-            "Parité",
-            "Écart salarial",
-            "Stereotype de genre",
-            "Plafond de verre",
-            "Discrimination",
-            "Droits",
-            "Équité"
+            "égalité",
+            "parité",
+            "écart salarial",
+            "stereotype de genre",
+            "plafond de verre",
+            "discrimination",
+            "droits",
+            "équité"
+          ],
+          "vocabularyIds": [
+            "fr:egalite:noun",
+            "fr:equite:noun"
           ],
           "practice_types": [
             "speaking",
@@ -909,14 +1136,18 @@
             "Constructions impersonnelles (il s'avère que, il est reconnu que)"
           ],
           "vocabulary": [
-            "Enseignement",
-            "Apprentissage",
-            "Pédagogie",
-            "Classe inversée",
-            "Évaluation",
-            "Autonomie",
-            "Décrochage",
-            "Tutorat"
+            "enseignement",
+            "apprentissage",
+            "pédagogie",
+            "classe inversée",
+            "évaluation",
+            "autonomie",
+            "décrochage",
+            "tutorat"
+          ],
+          "vocabularyIds": [
+            "fr:evaluation:noun",
+            "fr:autonomie:noun"
           ],
           "practice_types": [
             "speaking",
@@ -942,14 +1173,17 @@
             "Pronoms personnels toniques de solidarité"
           ],
           "vocabulary": [
-            "Association",
-            "Bénévolat",
-            "Solidarité",
-            "Entraide",
-            "Inclusion",
-            "Collecte",
-            "Don",
-            "Engagement"
+            "association",
+            "bénévolat",
+            "solidarité",
+            "entraide",
+            "inclusion",
+            "collecte",
+            "don",
+            "engagement"
+          ],
+          "vocabularyIds": [
+            "fr:inclusion:noun"
           ],
           "practice_types": [
             "speaking",
@@ -975,14 +1209,17 @@
             "Expressions de droit et de devoir"
           ],
           "vocabulary": [
-            "Vote",
-            "Citoyen",
-            "Référendum",
-            "Pétition",
-            "Débat public",
-            "Consultation",
-            "Élu",
-            "Institution"
+            "vote",
+            "citoyen",
+            "référendum",
+            "pétition",
+            "débat public",
+            "consultation",
+            "élu",
+            "institution"
+          ],
+          "vocabularyIds": [
+            "fr:citoyen:noun"
           ],
           "practice_types": [
             "speaking",
@@ -1008,14 +1245,21 @@
             "Relatifs 'ce dont', 'ce à quoi'"
           ],
           "vocabulary": [
-            "Diversité",
-            "Intégration",
-            "Patrimoine",
-            "Tradition",
-            "Échange culturel",
-            "Tolérance",
-            "Acculturation",
-            "Partage"
+            "diversité",
+            "intégration",
+            "patrimoine",
+            "tradition",
+            "échange culturel",
+            "tolérance",
+            "acculturation",
+            "partage"
+          ],
+          "vocabularyIds": [
+            "fr:diversite:noun",
+            "fr:integration:noun",
+            "fr:patrimoine:noun",
+            "fr:tradition:noun",
+            "fr:tolerance:noun"
           ],
           "practice_types": [
             "speaking",
@@ -1024,7 +1268,7 @@
             "writing"
           ],
           "speaking_percent": 55,
-          "teacher_notes": "code: \"FR-B1-030\"\ncando: \"Peut valoriser l'apport des différentes cultures dans la société et discuter du vivre-ensemble\"",
+          "teacher_notes": "code: \"FR-B1-030\"\ncando: \"Je peux décrire la diversité de mon entourage et expliquer ce à quoi je tiens\"",
           "recycled": "Formes d'interrogation formelle avec inversion, Pétition",
           "grammarIds": [
             "fr-b1-adjectifs-de-nationalite-et-de-culture-a-valeur-denrichissement",
@@ -1035,7 +1279,9 @@
     },
     {
       "unit": 7,
-      "title": "Unité 7 : Art, patrimoine et créativité",
+      "title": "Art, patrimoine et créativité",
+      "theme": "t16",
+      "macroFunction": "décrire une œuvre et parler du patrimoine",
       "lessons": [
         {
           "lesson": 1,
@@ -1047,14 +1293,21 @@
             "Adjectifs de sensation et de forme"
           ],
           "vocabulary": [
-            "Toile",
-            "Sculpture",
-            "Exposition",
-            "Galerie",
-            "Esthétique",
-            "Harmonie",
-            "Contraste",
-            "Sensation"
+            "toile",
+            "sculpture",
+            "exposition",
+            "galerie",
+            "esthétique",
+            "harmonie",
+            "contraste",
+            "sensation"
+          ],
+          "vocabularyIds": [
+            "fr:toile:noun",
+            "fr:exposition:noun",
+            "fr:galerie:noun",
+            "fr:esthetique:noun",
+            "fr:harmonie:noun"
           ],
           "practice_types": [
             "speaking",
@@ -1080,14 +1333,23 @@
             "Pronoms relatifs composés d'emplacement"
           ],
           "vocabulary": [
-            "Monument",
-            "Époque",
-            "Restauration",
-            "Façade",
-            "Style",
-            "Édifice",
-            "Conservation",
-            "Histoire"
+            "monument",
+            "époque",
+            "restauration",
+            "façade",
+            "style",
+            "édifice",
+            "conservation",
+            "histoire"
+          ],
+          "vocabularyIds": [
+            "fr:monument:noun",
+            "fr:epoque:noun",
+            "fr:restauration:noun",
+            "fr:style:noun",
+            "fr:edifice:noun",
+            "fr:conservation:noun",
+            "fr:histoire:noun"
           ],
           "practice_types": [
             "speaking",
@@ -1113,14 +1375,21 @@
             "Nuances d'intensité sonore et d'ambiance"
           ],
           "vocabulary": [
-            "Concert",
-            "Scène",
-            "Mélodie",
-            "Rythme",
-            "Interprétation",
-            "Public",
-            "Festival",
-            "Sonorité"
+            "concert",
+            "scène",
+            "mélodie",
+            "rythme",
+            "interprétation",
+            "public",
+            "festival",
+            "sonorité"
+          ],
+          "vocabularyIds": [
+            "fr:concert:noun",
+            "fr:rythme:noun",
+            "fr:interpretation:noun",
+            "fr:public:adjective",
+            "fr:festival:noun"
           ],
           "practice_types": [
             "speaking",
@@ -1146,14 +1415,24 @@
             "Marqueurs de narration littéraire"
           ],
           "vocabulary": [
-            "Roman",
-            "Auteur",
-            "Chapitre",
-            "Personnage",
-            "Intrigue",
-            "Surnaturel",
-            "Style",
-            "Écriture"
+            "roman",
+            "auteur",
+            "chapitre",
+            "personnage",
+            "intrigue",
+            "surnaturel",
+            "style",
+            "écriture"
+          ],
+          "vocabularyIds": [
+            "fr:roman:noun",
+            "fr:auteur:noun",
+            "fr:chapitre-livre:noun",
+            "fr:personnage:noun",
+            "fr:intrigue:noun",
+            "fr:surnaturel:adjective",
+            "fr:style:noun",
+            "fr:ecriture:noun"
           ],
           "practice_types": [
             "speaking",
@@ -1179,14 +1458,20 @@
             "Subjonctif pour la préservation des traditions"
           ],
           "vocabulary": [
-            "Artisan",
-            "Atelier",
-            "Matière première",
-            "Savoir-faire",
-            "Fabriquer",
-            "Authenticité",
-            "Traditionnel",
-            "Pièce unique"
+            "artisan",
+            "atelier",
+            "matière première",
+            "savoir-faire",
+            "fabriquer",
+            "authenticité",
+            "traditionnel",
+            "pièce unique"
+          ],
+          "vocabularyIds": [
+            "fr:atelier:noun",
+            "fr:savoir-faire:noun",
+            "fr:authenticite:noun",
+            "fr:traditionnel:adjective"
           ],
           "practice_types": [
             "speaking",
@@ -1206,7 +1491,12 @@
     },
     {
       "unit": 8,
-      "title": "Unité 8 : Économie, argent et modes de consommation",
+      "title": "Économie, argent et modes de consommation",
+      "theme": "t18",
+      "secondaryThemes": [
+        "t06"
+      ],
+      "macroFunction": "parler d'argent, de consommation et d'économie",
       "lessons": [
         {
           "lesson": 1,
@@ -1218,14 +1508,19 @@
             "Pourcentages et statistiques simples"
           ],
           "vocabulary": [
-            "Pouvoir d'achat",
-            "Inflation",
-            "Dépense",
-            "Épargne",
-            "Ressources",
-            "Coût de la vie",
-            "Fixe",
-            "Variable"
+            "pouvoir d'achat",
+            "inflation",
+            "dépense",
+            "épargne",
+            "ressources",
+            "coût de la vie",
+            "fixe",
+            "variable"
+          ],
+          "vocabularyIds": [
+            "fr:inflation:noun",
+            "fr:depense:noun",
+            "fr:epargne:noun"
           ],
           "practice_types": [
             "speaking",
@@ -1234,7 +1529,7 @@
             "writing"
           ],
           "speaking_percent": 50,
-          "teacher_notes": "code: \"FR-B1-036\"\ncando: \"Peut analyser l'évolution de ses dépenses et discuter des problèmes de pouvoir d'achat\"",
+          "teacher_notes": "code: \"FR-B1-036\"\ncando: \"Je peux expliquer comment l'inflation change mon budget et comparer les prix dans le temps\"",
           "recycled": "Gérondif de moyen pour décrire la confection artisanale, Savoir-faire",
           "grammarIds": [
             "fr-b1-superlatifs-et-comparatifs-de-proportion-de-plus-en-plus-de-moins-en-moins",
@@ -1251,14 +1546,18 @@
             "Constructions de troc et d'échange"
           ],
           "vocabulary": [
-            "Seconde main",
-            "Occasion",
-            "Plateforme",
-            "Échange",
-            "Troc",
-            "Économie circulaire",
-            "Revente",
-            "Durabilité"
+            "seconde main",
+            "occasion",
+            "plateforme",
+            "échange",
+            "troc",
+            "économie circulaire",
+            "revente",
+            "durabilité"
+          ],
+          "vocabularyIds": [
+            "fr:plateforme:noun",
+            "fr:durabilite:noun"
           ],
           "practice_types": [
             "speaking",
@@ -1267,7 +1566,7 @@
             "writing"
           ],
           "speaking_percent": 50,
-          "teacher_notes": "code: \"FR-B1-037\"\ncando: \"Peut vendre ou acheter un bien de seconde main en ligne et négocier le prix\"",
+          "teacher_notes": "code: \"FR-B1-037\"\ncando: \"Je peux expliquer ce que j'achète d'occasion, à qui, et pourquoi je le fais\"",
           "recycled": "Superlatifs et comparatifs de proportion, Pouvoir d'achat",
           "grammarIds": [
             "fr-b1-pronoms-relatifs-cod-coi-combines",
@@ -1284,14 +1583,18 @@
             "Expressions de sécurité et de prudence"
           ],
           "vocabulary": [
-            "Cryptomonnaie",
-            "Paiement sans contact",
-            "Sécurité bancaire",
-            "Transaction",
-            "Frais",
-            "Virtuel",
-            "Piratage",
-            "Portefeuille numérique"
+            "cryptomonnaie",
+            "paiement sans contact",
+            "sécurité bancaire",
+            "transaction",
+            "frais",
+            "virtuel",
+            "piratage",
+            "portefeuille numérique"
+          ],
+          "vocabularyIds": [
+            "fr:frais:adjective",
+            "fr:piratage:noun"
           ],
           "practice_types": [
             "speaking",
@@ -1300,7 +1603,7 @@
             "writing"
           ],
           "speaking_percent": 50,
-          "teacher_notes": "code: \"FR-B1-038\"\ncando: \"Peut échanger sur la dématérialisation de l'argent et la sécurité des paiements sur Internet\"",
+          "teacher_notes": "code: \"FR-B1-038\"\ncando: \"Je peux expliquer comment je paie en ligne et exprimer mes réserves sur les risques\"",
           "recycled": "Pronoms relatifs COD/COI combinés, Seconde main",
           "grammarIds": [
             "fr-b1-conditionnel-pour-exprimer-des-risques-et-opportunites-financieres",
@@ -1317,14 +1620,19 @@
             "Gérondif pour exprimer le moyen d'entreprendre"
           ],
           "vocabulary": [
-            "Entreprise sociale",
-            "Micro-crédit",
-            "Financement participatif",
-            "Investissement",
-            "Projet",
-            "Bénéfice",
-            "Impact social",
-            "Soutenir"
+            "entreprise sociale",
+            "micro-crédit",
+            "financement participatif",
+            "investissement",
+            "projet",
+            "bénéfice",
+            "impact social",
+            "soutenir"
+          ],
+          "vocabularyIds": [
+            "fr:investissement:noun",
+            "fr:projet:noun",
+            "fr:soutenir:verb"
           ],
           "practice_types": [
             "speaking",
@@ -1350,14 +1658,18 @@
             "Slogan et persuasion"
           ],
           "vocabulary": [
-            "Commerce équitable",
-            "Producteur",
-            "Label",
-            "Transparence",
-            "Justice sociale",
-            "Filière",
-            "Rémunération juste",
-            "Éthique"
+            "commerce équitable",
+            "producteur",
+            "label",
+            "transparence",
+            "justice sociale",
+            "filière",
+            "rémunération juste",
+            "éthique"
+          ],
+          "vocabularyIds": [
+            "fr:transparence:noun",
+            "fr:ethique:noun"
           ],
           "practice_types": [
             "speaking",
@@ -1377,7 +1689,9 @@
     },
     {
       "unit": 9,
-      "title": "Unité 9 : Sciences, innovations et futur",
+      "title": "Sciences, innovations et futur",
+      "theme": "t20",
+      "macroFunction": "expliquer une innovation et débattre de ses usages",
       "lessons": [
         {
           "lesson": 1,
@@ -1389,14 +1703,20 @@
             "Passif pour décrire le fonctionnement des algorithmes"
           ],
           "vocabulary": [
-            "Intelligence artificielle",
-            "Robotique",
-            "Algorithme",
-            "Automatisation",
-            "Données",
-            "Progrès",
-            "Assistant virtuel",
-            "Révolution numérique"
+            "intelligence artificielle",
+            "robotique",
+            "algorithme",
+            "automatisation",
+            "données",
+            "progrès",
+            "assistant virtuel",
+            "révolution numérique"
+          ],
+          "vocabularyIds": [
+            "fr:intelligence-artificielle:noun",
+            "fr:algorithme:noun",
+            "fr:automatisation:noun",
+            "fr:progres:noun"
           ],
           "practice_types": [
             "speaking",
@@ -1422,14 +1742,18 @@
             "Pronom Y de lieu spatial"
           ],
           "vocabulary": [
-            "Espace",
-            "Astronaute",
-            "Sonde",
-            "Découverte",
-            "Galaxie",
-            "Mission",
-            "Laboratoire",
-            "Expérience"
+            "espace",
+            "astronaute",
+            "sonde",
+            "découverte",
+            "galaxie",
+            "mission",
+            "laboratoire",
+            "expérience"
+          ],
+          "vocabularyIds": [
+            "fr:espace:noun",
+            "fr:experience:noun"
           ],
           "practice_types": [
             "speaking",
@@ -1455,14 +1779,19 @@
             "Nécessité de réglementation (Il convient que + subjonctif)"
           ],
           "vocabulary": [
-            "Génétique",
-            "Thérapie",
-            "Chercheur",
-            "Vaccin",
-            "Éthique médicale",
-            "Biologie",
-            "Traitement",
-            "Progrès"
+            "génétique",
+            "thérapie",
+            "chercheur",
+            "vaccin",
+            "éthique médicale",
+            "biologie",
+            "traitement",
+            "progrès"
+          ],
+          "vocabularyIds": [
+            "fr:thrapie:noun",
+            "fr:chercheur:noun",
+            "fr:progres:noun"
           ],
           "practice_types": [
             "speaking",
@@ -1471,7 +1800,7 @@
             "writing"
           ],
           "speaking_percent": 50,
-          "teacher_notes": "code: \"FR-B1-043\"\ncando: \"Peut discuter des questions éthiques soulevées par la recherche génétique et médicale\"",
+          "teacher_notes": "code: \"FR-B1-043\"\ncando: \"Je peux présenter un progrès médical et expliquer pourquoi il faut l'encadrer\"",
           "recycled": "Formes d'expression du doute scientifique, Astronaute",
           "grammarIds": [
             "fr-b1-propositions-subordonnees-relatives-complexes",
@@ -1488,14 +1817,20 @@
             "Comparatifs d'efficience"
           ],
           "vocabulary": [
-            "Hyperloop",
-            "Autonomie",
-            "Vitesse",
-            "Invention",
-            "Lévitation",
-            "Prototype",
-            "Propre",
-            "Mobilité"
+            "hyperloop",
+            "autonomie",
+            "vitesse",
+            "invention",
+            "lévitation",
+            "prototype",
+            "propre",
+            "mobilité"
+          ],
+          "vocabularyIds": [
+            "fr:autonomie:noun",
+            "fr:vitesse:noun",
+            "fr:propre:adjective",
+            "fr:mobilite:noun"
           ],
           "practice_types": [
             "speaking",
@@ -1521,14 +1856,21 @@
             "Subjonctif de restriction et de doute"
           ],
           "vocabulary": [
-            "Vie privée",
-            "Surveillance",
-            "Données personnelles",
-            "Réglementation",
-            "Protection",
-            "Consentement",
-            "Éthique",
-            "Transparence"
+            "vie privée",
+            "surveillance",
+            "données personnelles",
+            "réglementation",
+            "protection",
+            "consentement",
+            "éthique",
+            "transparence"
+          ],
+          "vocabularyIds": [
+            "fr:surveillance:noun",
+            "fr:reglementation:noun",
+            "fr:consentement:noun",
+            "fr:ethique:noun",
+            "fr:transparence:noun"
           ],
           "practice_types": [
             "speaking",
@@ -1548,7 +1890,614 @@
     },
     {
       "unit": 10,
-      "title": "Unité 10 : Francophonie, voyages et synthèse B1",
+      "title": "Santé publique et bien-être",
+      "theme": "t08",
+      "macroFunction": "décrire le système de santé et parler de bien-être",
+      "lessons": [
+        {
+          "lesson": 1,
+          "type": "gv",
+          "title": "Le système de santé",
+          "duration_minutes": 60,
+          "grammar": [
+            "Le subjonctif après il est important que",
+            "La forme passive au présent"
+          ],
+          "vocabulary": [
+            "sécurité sociale",
+            "remboursement",
+            "médecin traitant",
+            "ordonnance",
+            "prévention",
+            "dépistage",
+            "urgences",
+            "mutuelle"
+          ],
+          "vocabularyIds": [
+            "fr:ordonnance:noun",
+            "fr:prvention:noun"
+          ],
+          "practice_types": [
+            "speaking",
+            "listening",
+            "reading",
+            "writing"
+          ],
+          "speaking_percent": 50,
+          "teacher_notes": "code: \"FR-B1-046\"\ncando: \"comprendre le système de santé\"\nhw: \"Explique le parcours de soins.\"",
+          "recycled": "Reprend le vocabulaire et les structures des leçons précédentes.",
+          "grammarIds": [
+            "fr-b1-il-faut-que-subjonctif",
+            "fr-b1-voix-passive-pour-decrire-un-processus-operationnel"
+          ]
+        },
+        {
+          "lesson": 2,
+          "type": "gv",
+          "title": "Santé mentale et gestion du stress",
+          "duration_minutes": 60,
+          "grammar": [
+            "Les verbes d'état et de changement",
+            "Le gérondif"
+          ],
+          "vocabulary": [
+            "anxiété",
+            "épuisement",
+            "sommeil",
+            "équilibre",
+            "soutien",
+            "thérapie",
+            "respiration",
+            "récupérer"
+          ],
+          "vocabularyIds": [
+            "fr:sommeil:noun",
+            "fr:soutien:noun",
+            "fr:thrapie:noun",
+            "fr:rcuprer:verb"
+          ],
+          "practice_types": [
+            "speaking",
+            "listening",
+            "reading",
+            "writing"
+          ],
+          "speaking_percent": 50,
+          "teacher_notes": "code: \"FR-B1-047\"\ncando: \"parler de sa santé mentale\"\nhw: \"Décris trois habitudes de récupération.\"",
+          "recycled": "Reprend le vocabulaire et les structures des leçons précédentes.",
+          "grammarIds": [
+            "fr-b1-verbes-de-variation-augmenter-diminuer-se-stabiliser",
+            "fr-b1-description-precise-de-levolution-des-symptomes"
+          ]
+        },
+        {
+          "lesson": 3,
+          "type": "gv",
+          "title": "Sport et activité physique",
+          "duration_minutes": 60,
+          "grammar": [
+            "La comparaison et le superlatif",
+            "Les adverbes de fréquence"
+          ],
+          "vocabulary": [
+            "endurance",
+            "entraînement",
+            "blessure",
+            "échauffement",
+            "régularité",
+            "sédentarité",
+            "club",
+            "performance"
+          ],
+          "vocabularyIds": [
+            "fr:blessure:noun"
+          ],
+          "practice_types": [
+            "speaking",
+            "listening",
+            "reading",
+            "writing"
+          ],
+          "speaking_percent": 50,
+          "teacher_notes": "code: \"FR-B1-048\"\ncando: \"parler de sa pratique sportive\"\nhw: \"Présente ton programme sportif.\"",
+          "recycled": "Reprend le vocabulaire et les structures des leçons précédentes.",
+          "grammarIds": [
+            "fr-b1-comparatifs-de-valeur-beaucoup-plus-avantageux-legerement-plus-cher",
+            "fr-b1-adverbes-dintensite-extremement-particulierement-plutot"
+          ]
+        },
+        {
+          "lesson": 4,
+          "type": "gv",
+          "title": "Alimentation et santé",
+          "duration_minutes": 60,
+          "grammar": [
+            "L'expression de la quantité",
+            "Les pronoms en et y"
+          ],
+          "vocabulary": [
+            "équilibré",
+            "portion",
+            "nutriment",
+            "sucre",
+            "gras",
+            "habitude",
+            "marché",
+            "cuisiner"
+          ],
+          "vocabularyIds": [
+            "fr:sucre:noun",
+            "fr:habitude:noun",
+            "fr:marche:noun",
+            "fr:cuisiner:verb"
+          ],
+          "practice_types": [
+            "speaking",
+            "listening",
+            "reading",
+            "writing"
+          ],
+          "speaking_percent": 50,
+          "teacher_notes": "code: \"FR-B1-049\"\ncando: \"conseiller une alimentation équilibrée\"\nhw: \"Rédige cinq conseils alimentaires.\"",
+          "recycled": "Reprend le vocabulaire et les structures des leçons précédentes.",
+          "grammarIds": [
+            "fr-b1-expressions-quantitatives-et-budgetaires",
+            "fr-b1-pronom-en-de-quantite-et-de-provenance-environnementale"
+          ]
+        },
+        {
+          "lesson": 5,
+          "type": "gv",
+          "title": "Prévention et dépistage",
+          "duration_minutes": 60,
+          "grammar": [
+            "L'obligation et le conseil (il faudrait, tu devrais)",
+            "Les connecteurs de but"
+          ],
+          "vocabulary": [
+            "vaccination",
+            "dépistage",
+            "consultation",
+            "facteur de risque",
+            "antécédent",
+            "campagne",
+            "bilan",
+            "sensibiliser"
+          ],
+          "vocabularyIds": [
+            "fr:antecedent:noun",
+            "fr:campagne:noun"
+          ],
+          "practice_types": [
+            "speaking",
+            "listening",
+            "reading",
+            "writing"
+          ],
+          "speaking_percent": 50,
+          "teacher_notes": "code: \"FR-B1-050\"\ncando: \"sensibiliser à la prévention\"\nhw: \"Rédige un message de sensibilisation.\"",
+          "recycled": "Reprend le vocabulaire et les structures des leçons précédentes.",
+          "grammarIds": [
+            "fr-b1-formules-adoucies-de-conseil-tu-pourrais-envisager-de-avez-vous-pense-a",
+            "fr-b1-expressions-du-but-et-des-objectifs-professionnels-afin-de-dans-le-but-de"
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 11,
+      "title": "Argent, droits et démarches",
+      "theme": "t06",
+      "secondaryThemes": [
+        "t17"
+      ],
+      "macroFunction": "défendre ses droits, comprendre un contrat et une facture",
+      "lessons": [
+        {
+          "lesson": 1,
+          "type": "gv",
+          "title": "Les droits du consommateur",
+          "duration_minutes": 60,
+          "grammar": [
+            "Le subjonctif après exiger que",
+            "Les pronoms relatifs composés"
+          ],
+          "vocabulary": [
+            "garantie",
+            "rétractation",
+            "litige",
+            "remboursement",
+            "association",
+            "recours",
+            "clause",
+            "preuve"
+          ],
+          "vocabularyIds": [
+            "fr:recours:noun",
+            "fr:clause:noun",
+            "fr:preuve:noun"
+          ],
+          "practice_types": [
+            "speaking",
+            "listening",
+            "reading",
+            "writing"
+          ],
+          "speaking_percent": 50,
+          "teacher_notes": "code: \"FR-B1-051\"\ncando: \"faire valoir ses droits de consommateur\"\nhw: \"Rédige une lettre de réclamation.\"",
+          "recycled": "Reprend le vocabulaire et les structures des leçons précédentes.",
+          "grammarIds": [
+            "fr-b1-jexige-de-mentretenir-avec-la-direction-generale",
+            "fr-b1-pronoms-relatifs-composes-auquel-dans-lequel"
+          ]
+        },
+        {
+          "lesson": 2,
+          "type": "gv",
+          "title": "Logement et contrat de location",
+          "duration_minutes": 60,
+          "grammar": [
+            "Les connecteurs de condition",
+            "La forme passive"
+          ],
+          "vocabulary": [
+            "bail",
+            "locataire",
+            "propriétaire",
+            "caution",
+            "état des lieux",
+            "charges",
+            "préavis",
+            "litige"
+          ],
+          "vocabularyIds": [
+            "fr:bail:noun",
+            "fr:locataire:noun",
+            "fr:proprietaire:noun",
+            "fr:etat-des-lieux:noun",
+            "fr:charges:noun"
+          ],
+          "practice_types": [
+            "speaking",
+            "listening",
+            "reading",
+            "writing"
+          ],
+          "speaking_percent": 50,
+          "teacher_notes": "code: \"FR-B1-052\"\ncando: \"comprendre un contrat de location\"\nhw: \"Explique trois clauses du bail.\"",
+          "recycled": "Reprend le vocabulaire et les structures des leçons précédentes.",
+          "grammarIds": [
+            "fr-b1-verbes-de-modalite-dans-les-reglements-de-location",
+            "fr-b1-voix-passive-pour-exprimer-les-consignes-les-poubelles-sont-ramassees-le"
+          ]
+        },
+        {
+          "lesson": 3,
+          "type": "gv",
+          "title": "Impôts et services publics",
+          "duration_minutes": 60,
+          "grammar": [
+            "L'expression de la quantité et des proportions",
+            "Le subjonctif après bien que"
+          ],
+          "vocabulary": [
+            "déclaration",
+            "impôt",
+            "taxe",
+            "service public",
+            "guichet",
+            "prestation",
+            "échéance",
+            "exonération"
+          ],
+          "vocabularyIds": [
+            "fr:impot:noun",
+            "fr:service-public:noun",
+            "fr:guichet:noun"
+          ],
+          "practice_types": [
+            "speaking",
+            "listening",
+            "reading",
+            "writing"
+          ],
+          "speaking_percent": 50,
+          "teacher_notes": "code: \"FR-B1-053\"\ncando: \"Je peux expliquer à quoi servent les impôts et quels services publics j'utilise\"\nhw: \"Explique une déclaration de revenus.\"",
+          "recycled": "Reprend le vocabulaire et les structures des leçons précédentes.",
+          "grammarIds": [
+            "fr-b1-prepositions-de-comparaison-et-de-quantite-une-hausse-de-5-selever-a",
+            "fr-b1-bien-que-subjonctif-introduction-simple"
+          ]
+        },
+        {
+          "lesson": 4,
+          "type": "gv",
+          "title": "Engagement citoyen",
+          "duration_minutes": 60,
+          "grammar": [
+            "Le but (afin que + subjonctif)",
+            "La mise en relief"
+          ],
+          "vocabulary": [
+            "bénévolat",
+            "association",
+            "pétition",
+            "vote",
+            "conseil municipal",
+            "initiative",
+            "mobiliser",
+            "cause"
+          ],
+          "practice_types": [
+            "speaking",
+            "listening",
+            "reading",
+            "writing"
+          ],
+          "speaking_percent": 50,
+          "teacher_notes": "code: \"FR-B1-054\"\ncando: \"présenter un engagement citoyen\"\nhw: \"Présente une association locale.\"",
+          "recycled": "Reprend le vocabulaire et les structures des leçons précédentes.",
+          "grammarIds": [
+            "fr-b1-expression-du-but-afin-que-subjonctif-vs-afin-de-infinitif",
+            "fr-b1-mise-en-relief-cest-qui-cest-que"
+          ]
+        },
+        {
+          "lesson": 5,
+          "type": "gv",
+          "title": "Environnement et responsabilité",
+          "duration_minutes": 60,
+          "grammar": [
+            "La cause et la conséquence",
+            "Le conditionnel"
+          ],
+          "vocabulary": [
+            "empreinte",
+            "tri",
+            "gaspillage",
+            "sobriété",
+            "recyclage",
+            "label",
+            "impact",
+            "responsabilité"
+          ],
+          "vocabularyIds": [
+            "fr:empreinte:noun",
+            "fr:gaspillage:noun",
+            "fr:recyclage:noun",
+            "fr:impact:noun",
+            "fr:responsabilit:noun"
+          ],
+          "practice_types": [
+            "speaking",
+            "listening",
+            "reading",
+            "writing"
+          ],
+          "speaking_percent": 50,
+          "teacher_notes": "code: \"FR-B1-055\"\ncando: \"argumenter sur la responsabilité écologique\"\nhw: \"Rédige un argumentaire écologique.\"",
+          "recycled": "Reprend le vocabulaire et les structures des leçons précédentes.",
+          "grammarIds": [
+            "fr-b1-exprimer-la-cause-et-la-consequence",
+            "fr-b1-conditionnel-present-pour-nuancer-ses-propos"
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 12,
+      "title": "Mobilité, expatriation et interculturalité",
+      "theme": "t10",
+      "secondaryThemes": [
+        "t13"
+      ],
+      "macroFunction": "s'expatrier et s'adapter à une autre culture",
+      "lessons": [
+        {
+          "lesson": 1,
+          "type": "gv",
+          "title": "Partir à l'étranger",
+          "duration_minutes": 60,
+          "grammar": [
+            "Le futur antérieur",
+            "Les indicateurs de temps"
+          ],
+          "vocabulary": [
+            "expatriation",
+            "démarche",
+            "visa",
+            "équivalence",
+            "installation",
+            "démarrage",
+            "retour",
+            "projet"
+          ],
+          "vocabularyIds": [
+            "fr:visa:noun",
+            "fr:equivalence:noun",
+            "fr:installation:noun",
+            "fr:retour:noun",
+            "fr:projet:noun"
+          ],
+          "practice_types": [
+            "speaking",
+            "listening",
+            "reading",
+            "writing"
+          ],
+          "speaking_percent": 50,
+          "teacher_notes": "code: \"FR-B1-056\"\ncando: \"planifier une expatriation\"\nhw: \"Présente un projet d'expatriation.\"",
+          "recycled": "Reprend le vocabulaire et les structures des leçons précédentes.",
+          "grammarIds": [
+            "fr-b1-dici-10-ans-jaurai-participe-passe",
+            "fr-b1-prepositions-de-temps-et-de-lieu"
+          ]
+        },
+        {
+          "lesson": 2,
+          "type": "gv",
+          "title": "S'adapter à une nouvelle culture",
+          "duration_minutes": 60,
+          "grammar": [
+            "Les verbes de perception et de sentiment",
+            "Le subjonctif après il est normal que"
+          ],
+          "vocabulary": [
+            "choc culturel",
+            "coutume",
+            "malentendu",
+            "intégration",
+            "réseau",
+            "repère",
+            "adaptation",
+            "ouverture"
+          ],
+          "vocabularyIds": [
+            "fr:malentendu:noun",
+            "fr:integration:noun",
+            "fr:reseau:noun"
+          ],
+          "practice_types": [
+            "speaking",
+            "listening",
+            "reading",
+            "writing"
+          ],
+          "speaking_percent": 50,
+          "teacher_notes": "code: \"FR-B1-057\"\ncando: \"raconter une adaptation culturelle\"\nhw: \"Raconte une adaptation culturelle.\"",
+          "recycled": "Reprend le vocabulaire et les structures des leçons précédentes.",
+          "grammarIds": [
+            "fr-b1-exprimer-des-comparaisons-dusages-culturels",
+            "fr-b1-jespere-que-indicatif-je-redoute-que-subjonctif"
+          ]
+        },
+        {
+          "lesson": 3,
+          "type": "gv",
+          "title": "Travailler à l'international",
+          "duration_minutes": 60,
+          "grammar": [
+            "Le discours rapporté au passé",
+            "Les connecteurs de concession"
+          ],
+          "vocabulary": [
+            "contrat",
+            "mobilité",
+            "compétence",
+            "langue de travail",
+            "réunion",
+            "fuseau horaire",
+            "collègue",
+            "expérience"
+          ],
+          "vocabularyIds": [
+            "fr:contrat:noun",
+            "fr:mobilite:noun",
+            "fr:comptence:noun",
+            "fr:reunion:noun",
+            "fr:collegue:noun",
+            "fr:experience:noun"
+          ],
+          "practice_types": [
+            "speaking",
+            "listening",
+            "reading",
+            "writing"
+          ],
+          "speaking_percent": 50,
+          "teacher_notes": "code: \"FR-B1-058\"\ncando: \"parler du travail à l'étranger\"\nhw: \"Décris un contexte de travail international.\"",
+          "recycled": "Reprend le vocabulaire et les structures des leçons précédentes.",
+          "grammarIds": [
+            "fr-b1-discours-indirect-au-passe-il-ma-dit-que-elle-a-explique-que",
+            "fr-b1-formules-modales-de-concession"
+          ]
+        },
+        {
+          "lesson": 4,
+          "type": "gv",
+          "title": "Étudier dans une autre langue",
+          "duration_minutes": 60,
+          "grammar": [
+            "La nominalisation",
+            "Les connecteurs de reformulation"
+          ],
+          "vocabulary": [
+            "cours magistral",
+            "prise de notes",
+            "exposé",
+            "mémoire",
+            "plagiat",
+            "méthode",
+            "bibliographie",
+            "soutenance"
+          ],
+          "vocabularyIds": [
+            "fr:expose:noun",
+            "fr:plagiat:noun"
+          ],
+          "practice_types": [
+            "speaking",
+            "listening",
+            "reading",
+            "writing"
+          ],
+          "speaking_percent": 50,
+          "teacher_notes": "code: \"FR-B1-059\"\ncando: \"suivre des études en langue étrangère\"\nhw: \"Explique ta méthode de prise de notes.\"",
+          "recycled": "Reprend le vocabulaire et les structures des leçons précédentes.",
+          "grammarIds": [
+            "fr-b1-groupes-nominaux-synthetiques-pour-les-competences",
+            "fr-b1-autrement-dit-cest-a-dire"
+          ]
+        },
+        {
+          "lesson": 5,
+          "type": "gv",
+          "title": "Tourisme et découverte culturelle",
+          "duration_minutes": 60,
+          "grammar": [
+            "Le conditionnel passé",
+            "Les connecteurs de but"
+          ],
+          "vocabulary": [
+            "itinéraire",
+            "patrimoine",
+            "guide",
+            "artisanat",
+            "saison",
+            "affluence",
+            "découverte",
+            "respect"
+          ],
+          "vocabularyIds": [
+            "fr:itinraire:noun",
+            "fr:patrimoine:noun",
+            "fr:guide:noun",
+            "fr:respect:noun"
+          ],
+          "practice_types": [
+            "speaking",
+            "listening",
+            "reading",
+            "writing"
+          ],
+          "speaking_percent": 50,
+          "teacher_notes": "code: \"FR-B1-060\"\ncando: \"organiser un séjour culturel\"\nhw: \"Propose un itinéraire culturel.\"",
+          "recycled": "Reprend le vocabulaire et les structures des leçons précédentes.",
+          "grammarIds": [
+            "fr-b1-conditionnel-passe-pour-les-regrets-on-aurait-du-il-aurait-fallu",
+            "fr-b1-conditionnel-pour-des-recommandations-de-voyage-ecoresponsables"
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 13,
+      "title": "Francophonie, voyages et synthèse B1",
+      "theme": "t22",
+      "secondaryThemes": [
+        "t10"
+      ],
+      "macroFunction": "parler de la francophonie et préparer le DELF B1",
       "lessons": [
         {
           "lesson": 1,
@@ -1560,14 +2509,18 @@
             "Expressions de fierté et de diversité linguistique"
           ],
           "vocabulary": [
-            "Francophonie",
-            "Région",
-            "Accent",
-            "Expression imagée",
-            "Diversité culturelle",
-            "Patrimoine linguistique",
-            "Rayonnement",
-            "Partager"
+            "francophonie",
+            "région",
+            "accent",
+            "expression imagée",
+            "diversité culturelle",
+            "patrimoine linguistique",
+            "rayonnement",
+            "partager"
+          ],
+          "vocabularyIds": [
+            "fr:accent:noun",
+            "fr:partager:verb"
           ],
           "practice_types": [
             "speaking",
@@ -1576,7 +2529,7 @@
             "writing"
           ],
           "speaking_percent": 50,
-          "teacher_notes": "code: \"FR-B1-046\"\ncando: \"Peut apprécier la richesse de la langue française à travers ses espaces francophones (Québec, Afrique, Suisse, Belgique...)\"",
+          "teacher_notes": "code: \"FR-B1-061\"\ncando: \"Je peux décrire la variété du français dans le monde et dire quels usages je remarque\"",
           "recycled": "Mise en relief et structuration de plaidoyer, Consentement",
           "grammarIds": [
             "fr-b1-concordance-des-temps-et-variete-regionale-de-vocabulaire",
@@ -1593,14 +2546,20 @@
             "Gerondif pour raconter des rencontres en cours de route"
           ],
           "vocabulary": [
-            "Tourisme vert",
-            "Immersion",
-            "Habitant",
-            "Respect",
-            "Lieu préservé",
-            "Guide local",
-            "Empreinte",
-            "Authenticité"
+            "tourisme vert",
+            "immersion",
+            "habitant",
+            "respect",
+            "lieu préservé",
+            "guide local",
+            "empreinte",
+            "authenticité"
+          ],
+          "vocabularyIds": [
+            "fr:habitant:noun",
+            "fr:respect:noun",
+            "fr:empreinte:noun",
+            "fr:authenticite:noun"
           ],
           "practice_types": [
             "speaking",
@@ -1609,7 +2568,7 @@
             "writing"
           ],
           "speaking_percent": 55,
-          "teacher_notes": "code: \"FR-B1-047\"\ncando: \"Peut concevoir un projet de voyage immersif et responsable en zone francophone\"",
+          "teacher_notes": "code: \"FR-B1-062\"\ncando: \"Peut concevoir un projet de voyage immersif et responsable en zone francophone\"",
           "recycled": "Concordance des temps et variété régionale, Francophonie",
           "grammarIds": [
             "fr-b1-conditionnel-pour-des-recommandations-de-voyage-ecoresponsables",
@@ -1626,14 +2585,21 @@
             "Structuring introduction, development and conclusion"
           ],
           "vocabulary": [
-            "Essai",
-            "Introduction",
-            "Développement",
-            "Conclusion",
-            "Problématique",
-            "Plaidoyer",
-            "Transition",
-            "Argumentation"
+            "essai",
+            "introduction",
+            "développement",
+            "conclusion",
+            "problématique",
+            "plaidoyer",
+            "transition",
+            "argumentation"
+          ],
+          "vocabularyIds": [
+            "fr:developpement:noun",
+            "fr:conclusion:noun",
+            "fr:problematique:noun",
+            "fr:plaidoyer:noun",
+            "fr:transition:noun"
           ],
           "practice_types": [
             "speaking",
@@ -1642,7 +2608,7 @@
             "writing"
           ],
           "speaking_percent": 45,
-          "teacher_notes": "code: \"FR-B1-048\"\ncando: \"Peut rédiger un texte argumentatif clair et structuré en suivant les méthodologies d'examen du DELF B1\"",
+          "teacher_notes": "code: \"FR-B1-063\"\ncando: \"Peut rédiger un texte argumentatif clair et structuré en suivant les méthodologies d'examen du DELF B1\"",
           "recycled": "Conditionnel pour des recommandations de voyage, Tourisme vert",
           "grammarIds": [
             "fr-b1-exprimer-la-cause-et-la-consequence",
@@ -1659,14 +2625,21 @@
             "Emploi spontané du subjonctif et du conditionnel"
           ],
           "vocabulary": [
-            "Exposé",
-            "Entretien",
-            "Interaction",
-            "Argument",
-            "Relancer",
-            "Clarifier",
-            "Convaincre",
-            "Répondre"
+            "exposé",
+            "entretien",
+            "interaction",
+            "argument",
+            "relancer",
+            "clarifier",
+            "convaincre",
+            "répondre"
+          ],
+          "vocabularyIds": [
+            "fr:expose:noun",
+            "fr:entretien:noun",
+            "fr:argument:noun",
+            "fr:convaincre:verb",
+            "fr:repondre:verb"
           ],
           "practice_types": [
             "speaking",
@@ -1675,7 +2648,7 @@
             "writing"
           ],
           "speaking_percent": 65,
-          "teacher_notes": "code: \"FR-B1-049\"\ncando: \"Peut présenter un exposé clair de 3 minutes et défendre sa position face aux questions d'un examinateur\"",
+          "teacher_notes": "code: \"FR-B1-064\"\ncando: \"Peut présenter un exposé clair de 3 minutes et défendre sa position face aux questions d'un examinateur\"",
           "recycled": "Logical connectors mastery, Structuring introduction, Problématique",
           "grammarIds": [
             "fr-b1-gestion-du-monologue-suivi-et-de-lexercice-en-interaction",
@@ -1691,9 +2664,17 @@
             "Évaluation globale de toutes les structures B1 (Subjonctif, Conditionnel, Discours rapporté, Pronoms complexes, Connecteurs)"
           ],
           "vocabulary": [
-            "TOUT le vocabulaire du niveau B1",
-            "Vocabulaire sociétal, professionnel et culturel B1",
-            "Connecteurs argumentatifs B1"
+            "connecteurs logiques",
+            "subjonctif",
+            "conditionnel",
+            "discours rapporté",
+            "pronoms relatifs",
+            "nominalisation",
+            "registre",
+            "cohérence"
+          ],
+          "vocabularyIds": [
+            "fr:registre:noun"
           ],
           "practice_types": [
             "speaking",
@@ -1702,7 +2683,7 @@
             "writing"
           ],
           "speaking_percent": 70,
-          "teacher_notes": "code: \"FR-B1-050\"\ncando: \"Démontre une autonomie linguistique complète du niveau B1 intermédiaire (DELF B1) dans les contextes personnels, sociaux, professionnels et académiques\"",
+          "teacher_notes": "code: \"FR-B1-065\"\ncando: \"Démontre une autonomie linguistique complète du niveau B1 intermédiaire (DELF B1) dans les contextes personnels, sociaux, professionnels et académiques\"",
           "recycled": "Mastery of all B1 grammar structures, DELF B1 oral preparation, Synthèse B1",
           "grammarIds": [
             "fr-b1-evaluation-globale-de-toutes-les-structures-b1-subjonctif-conditionnel-discours-rapporte-pronoms-complexes-connecteurs"

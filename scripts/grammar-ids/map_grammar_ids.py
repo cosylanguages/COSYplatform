@@ -201,7 +201,7 @@ def build_index(points):
     return idf
 
 
-LEVELS = ["a0", "a1", "a2", "b1", "b2", "c1", "c2"]
+LEVELS = ["a1", "a1", "a2", "b1", "b2", "c1", "c2"]
 
 
 def score(query_tokens, p, idf, lvl):

@@ -8,8 +8,11 @@
   <meta name="description" content="Manage platform users, language access permissions, and administrative settings." data-i18n-placeholder="founder.metaDescription">
   <link rel="icon" href="shared/img/favicon.svg" type="image/svg+xml">
   <title data-i18n="founder.title">Founder Portal · COSYlanguages</title>
-  <link rel="stylesheet" href="shared/css/tokens.css?v=20261125-2">
-  <link rel="stylesheet" href="shared/styles/style.css?v=20261125-2">
+  <link rel="stylesheet" href="shared/css/tokens.css?v=20261207-1">
+  <link rel="stylesheet" href="shared/styles/style.css?v=20261207-1">
+  <link rel="stylesheet" href="shared/css/founder-attention.css?v=20261207-1">
+  <link rel="stylesheet" href="shared/css/founder-live-floor.css?v=20261207-1">
+  <link rel="stylesheet" href="shared/css/dashboard-shell.css?v=20261208-1">
   <style>
     :root {
       --founder-primary: #0f172a;
@@ -350,30 +353,34 @@
     }
   </style>
   <script src="vendor/supabase-js-2.49.1/supabase.js"></script>
-  <script src="shared/js/config.js"></script>
-  <script src="shared/js/auth-guard.js"></script>
-  <script src="shared/js/auth-sso.js"></script>
-  <script src="shared/js/cms-editor.js"></script>
-  <script src="shared/js/ui-toast.js"></script>
-  <script src="shared/js/i18n.js"></script>
-  <script src="shared/js/lang-switcher.js"></script>
-  <script src="shared/js/mode-switcher.js"></script>
-  <script src="shared/js/authoring.js"></script>
-  <link rel="stylesheet" href="https://cosylanguages.github.io/COSYlanguages/css/ecosystem-strip.css">
-  <link rel="stylesheet" href="shared/css/editorial.css?v=20261125-3">
+  <script src="shared/js/config.js?v=20261207-3"></script>
+  <script src="shared/js/auth-guard.js?v=20261207-3"></script>
+  <script src="shared/js/auth-sso.js?v=20261207-2"></script>
+  <script src="shared/js/cms-editor.js?v=20261207-3"></script>
+  <script src="shared/js/ui-toast.js?v=20261207-3"></script>
+  <script src="shared/js/dashboard-shell.js?v=20261208-1"></script>
+  <script src="shared/js/i18n.js?v=20261207-3"></script>
+  <script src="shared/js/founder-attention.js?v=20261207-3"></script>
+  <script src="shared/js/founder-live-floor.js?v=20261207-3"></script>
+  <script src="shared/js/lang-switcher.js?v=20261207-3"></script>
+  <script src="shared/js/mode-switcher.js?v=20261207-3"></script>
+  <script src="shared/js/authoring.js?v=20261207-3"></script>
+  <link rel="stylesheet" href="https://cosylanguages.github.io/COSYlanguages/css/ecosystem-strip.css?v=20261202-3">
+  <link rel="stylesheet" href="shared/css/editorial.css?v=20261207-6">
 </head>
 <body>
-<div data-ecosystem-strip data-self="platform" data-theme-toggle></div>
+<div data-ecosystem-strip data-self="platform"></div>
 
   <header class="founder-header">
     <div class="founder-header-content">
       <a class="founder-brand" href="index.html">
         <img src="shared/img/logo.svg" alt="">
-        <span data-i18n-skip>COSY platform</span>
+        <span data-i18n-skip>COSYlanguages</span>
       </a>
       <span class="badge-founder" data-i18n="founder.badge">Founder &amp; Executive Portal</span>
       <div class="founder-account">
         <div id="user-info" class="founder-identity"></div>
+        <a href="homework.html" class="btn" data-i18n="homework.nav">Homework</a>
         <a href="profile.html?mode=founder" class="btn" data-i18n="common.myProfile">My Profile</a>
         <button onclick="window.CosyAuth.logout()" class="btn-logout" data-i18n="common.logout">Log Out</button>
       </div>
@@ -395,15 +402,56 @@
   </main>
 
   <footer class="cosy-ecosystem-strip-footer">
-    <span data-i18n="footer.partOfEcosystem">🌐 Part of the COSY ecosystem •</span>
-    <a href="https://cosylanguages.github.io/COSYlanguages/" target="_blank" rel="noopener" data-i18n="footer.cosylanguages">COSYlanguages 🏠</a> •
-    <a href="https://cosylanguages.github.io/COSYdata/" target="_blank" rel="noopener" data-i18n="footer.cosydata">COSYdata 📚</a> •
-    <a href="https://cosylanguages.github.io/COSYtools/" target="_blank" rel="noopener" data-i18n="footer.cosytools">COSYtools 🔎</a> •
-    <a href="https://cosylanguages.github.io/COSYgames/" target="_blank" rel="noopener" data-i18n="footer.cosygames">COSYgames 🎮</a> •
-    <a href="https://cosylanguages.github.io/COSYevents/" target="_blank" rel="noopener" data-i18n="footer.cosyevents">COSYevents 🎉</a>
+    <span data-i18n="footer.partOfEcosystem">Part of the COSY ecosystem •</span>
+    <a href="https://cosylanguages.github.io/COSYlanguages/" target="_blank" rel="noopener" data-i18n="footer.cosylanguages">COSYlanguages</a> •
+    <a href="https://cosylanguages.github.io/COSYdata/" target="_blank" rel="noopener" data-i18n="footer.cosydata">COSYdata</a> •
+    <a href="https://cosylanguages.github.io/COSYtools/" target="_blank" rel="noopener" data-i18n="footer.cosytools">COSYtools </a> •
+    <a href="https://cosylanguages.github.io/COSYgames/" target="_blank" rel="noopener" data-i18n="footer.cosygames">COSYgames </a> •
+    <a href="https://cosylanguages.github.io/COSYevents/" target="_blank" rel="noopener" data-i18n="footer.cosyevents">COSYevents </a>
   </footer>
 
   <script>
+    // The queue is on by default; `?founderAttention=0` is the explicit off switch.
+    const FOUNDER_ATTENTION_ENABLED = new URLSearchParams(window.location.search).get('founderAttention') !== '0';
+    const FOUNDER_LIVE_FLOOR_ENABLED = new URLSearchParams(window.location.search).get('founderLive') !== '0';
+
+    async function refreshFounderLiveFloor() {
+      if (!FOUNDER_LIVE_FLOOR_ENABLED || !window.CosyFounderLiveFloor) return;
+      const container = document.getElementById('founder-live-floor');
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      if (!container || !client || typeof client.rpc !== 'function') return;
+
+      try {
+        const { data, error } = await client.rpc('list_live_rooms');
+        if (error) throw error;
+        window.CosyFounderLiveFloor.mount({
+          container,
+          rooms: Array.isArray(data) ? data : [],
+          now: Date.now()
+        });
+      } catch (error) {
+        console.warn('[founder] Live room loading failed:', error);
+        container.hidden = false;
+        container.innerHTML = '<div class="portal-section founder-live-floor" role="alert"><p><strong>Live rooms unavailable</strong></p><p class="founder-live-floor__identity">' +
+          escapeText(error.message || 'Could not load the live classroom floor.') +
+          '</p></div>';
+      }
+    }
+
+    function refreshFounderAttention() {
+      if (!FOUNDER_ATTENTION_ENABLED || !window.CosyFounderAttention) return;
+      const state = window.founderCourseAccessState || {};
+      window.CosyFounderAttention.mount({
+        container: document.getElementById('founder-attention'),
+        requests: state.requests || [],
+        profiles: state.profiles || new Map(),
+        courses: state.courses || new Map(),
+        reports: window.founderModerationReports || [],
+        reportNames: window.founderModerationNames || new Map(),
+        now: Date.now()
+      });
+    }
+
     async function initFounderApp() {
       await window.CosyI18n.ready;
       if (window.CosyLangSwitcher) {
@@ -447,7 +495,66 @@
       userInfoEl.innerHTML = `<span data-i18n-skip>${window.CosyI18n.t('common.founderLabel', { email: emailText })}</span>`;
 
       await renderFounderDashboard();
+      await refreshFounderLiveFloor();
+      if (FOUNDER_LIVE_FLOOR_ENABLED) {
+        window.setInterval(refreshFounderLiveFloor, 60000);
+      }
       await loadUserProfiles();
+      await loadCourseAccess();
+      await loadTeacherLinks();
+      await loadAdminAudit();
+      await loadModerationReports();
+      mountFounderShell(emailText);
+    }
+
+    // Regroups the sections rendered by renderFounderDashboard() into one view per sidebar item.
+    // Nodes are moved, never recreated, so every id, listener and loader keeps working.
+    // The stash stays inside the document so getElementById still finds hidden sections.
+    function mountFounderShell(emailText) {
+      const appRoot = document.getElementById('app-root');
+      if (!window.CosyShell || !appRoot) return;
+      const stash = document.createElement('div');
+      stash.id = 'founder-view-stash';
+      stash.hidden = true;
+      document.body.appendChild(stash);
+
+      const byId = (...ids) => ids.map(id => document.getElementById(id)).filter(Boolean);
+      const unnamed = [...appRoot.querySelectorAll(':scope > .portal-section:not([id])')];
+      const groups = {
+        overview: [...appRoot.querySelectorAll(':scope > .dashboard-grid')], 
+        people: byId('user-management-section'),
+        links: byId('teacher-links-section'),
+        access: byId('schedules-access-section'),
+        moderation: byId('moderation-reports-section'),
+        audit: byId('admin-audit-section'),
+        spaces: unnamed
+      };
+      groups.overview.push(...byId('founder-live-floor', 'founder-attention'));
+      Object.values(groups).flat().forEach(n => stash.appendChild(n));
+
+      const view = id => el => {
+        groups[id].forEach(n => el.appendChild(n));
+        return () => groups[id].forEach(n => stash.appendChild(n));
+      };
+      appRoot.classList.remove('container');
+      appRoot.style.maxWidth = '1280px';
+      CosyShell.mount({
+        root: appRoot,
+        role: 'founder',
+        brand: false,
+        user: { name: (emailText || 'Founder').split('@')[0], label: 'Founder', labelKey: 'shell.role.founder' },
+        defaultView: 'overview',
+        nav: [
+          { id: 'overview', label: 'Overview', key: 'shell.nav.overview', icon: 'home' },
+          { id: 'people', label: 'People', key: 'shell.nav.people', icon: 'users' },
+          { id: 'links', label: 'Teacher–student links', key: 'shell.nav.links', icon: 'link' },
+          { id: 'access', label: 'Schedules & course access', key: 'shell.nav.access', icon: 'key' },
+          { id: 'moderation', label: 'Moderation', key: 'shell.nav.moderation', icon: 'shield' },
+          { id: 'audit', label: 'Change log', key: 'shell.nav.audit', icon: 'list' },
+          { id: 'spaces', label: 'Teacher & student spaces', key: 'shell.nav.spaces', icon: 'globe' }
+        ],
+        views: Object.fromEntries(Object.keys(groups).map(id => [id, view(id)]))
+      });
     }
 
     async function renderFounderDashboard() {
@@ -553,26 +660,82 @@
           </div>
         </div>
 
-        <!-- Master Schedules & Student Balances Section (Edvibe / Skyeng Oversight) -->
-        <div class="portal-section" id="schedules-balances-section">
-          <h2>📅 Executive Schedules Oversight & Student Balances</h2>
-          <p style="color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 1rem;">Inspect live weekly teacher schedules and manage student prepaid lesson balances.</p>
+        <div id="founder-live-floor" hidden></div>
+        <div id="founder-attention" hidden></div>
+
+        <!-- Schedules & Course Access Section -->
+        <div class="portal-section" id="schedules-access-section">
+          <h2>Schedules & Course Access</h2>
+          <p style="color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 1rem;">Open the teacher timetable or grant canonical course access to a student.</p>
 
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;">
             <div style="background: var(--subtle-surface, #f8fafc); border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px;">
-              <h4 style="margin: 0 0 10px 0; color: var(--cosy-color-ink, #0f172a); font-size: 1rem;">💳 Student Balances Refill</h4>
-              <p style="font-size: 0.85rem; color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 12px;">Grant or top up individual student lesson credits across teachers.</p>
-              <div style="display: flex; gap: 8px;">
-                <input type="text" id="founder-student-id" placeholder="Student ID / Name..." style="padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.85rem; flex: 1;" />
-                <button onclick="topUpStudentBalance()" class="btn" style="background: #047857; color: white; padding: 6px 14px; font-size: 0.85rem; font-weight: 700; border-radius: 6px; border: none; cursor: pointer;">+ 8 Lessons</button>
+              <h4 style="margin: 0 0 10px 0; color: var(--cosy-color-ink, #0f172a); font-size: 1rem;">Course Access</h4>
+              <p style="font-size: 0.85rem; color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 12px;">Grant a student access to one course. This writes the canonical <code>access_grants</code> row the lesson RLS reads.</p>
+              <div style="display: grid; gap: 10px;">
+                <label style="font-size: 0.78rem; color: var(--cosy-color-ink-muted, #64748b); font-weight: 600;">Student
+                  <select id="grant-student" style="width: 100%; margin-top: 4px; padding: 8px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.85rem; background: white;">
+                    <option value="">Loading students…</option>
+                  </select>
+                </label>
+                <label style="font-size: 0.78rem; color: var(--cosy-color-ink-muted, #64748b); font-weight: 600;">Course
+                  <select id="grant-course" style="width: 100%; margin-top: 4px; padding: 8px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.85rem; background: white;">
+                    <option value="">Loading courses…</option>
+                  </select>
+                </label>
+                <label style="font-size: 0.78rem; color: var(--cosy-color-ink-muted, #64748b); font-weight: 600;">Valid until (optional)
+                  <input type="date" id="grant-valid-until" style="width: 100%; margin-top: 4px; padding: 8px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.85rem; background: white;" />
+                </label>
+                <button onclick="grantCourseAccess()" id="grant-course-btn" class="btn" style="background: #047857; color: white; padding: 8px 14px; font-size: 0.85rem; font-weight: 700; border-radius: 6px; border: none; cursor: pointer;">Grant access</button>
+                <p id="grant-status" role="status" style="min-height: 1.2em; margin: 0; font-size: 0.8rem; color: var(--cosy-color-ink-muted, #64748b);"></p>
               </div>
             </div>
 
             <div style="background: var(--subtle-surface, #f8fafc); border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px;">
-              <h4 style="margin: 0 0 10px 0; color: var(--cosy-color-ink, #0f172a); font-size: 1rem;">📊 Live Timetable Overview</h4>
+              <h4 style="margin: 0 0 10px 0; color: var(--cosy-color-ink, #0f172a); font-size: 1rem;">Live Timetable Overview</h4>
               <p style="font-size: 0.85rem; color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 12px;">View current active teacher timetables and classroom allocations.</p>
-              <a href="teacher.html" class="btn" style="background: #0f172a; color: white; padding: 6px 14px; font-size: 0.85rem; font-weight: 700; border-radius: 6px; text-decoration: none; display: inline-block;">Open Timetable Grid 📅</a>
+              <a href="teacher.html" class="btn" style="background: #0f172a; color: white; padding: 6px 14px; font-size: 0.85rem; font-weight: 700; border-radius: 6px; text-decoration: none; display: inline-block;">Open Timetable Grid </a>
             </div>
+          </div>
+
+          <label style="display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font-size: 0.82rem; color: var(--cosy-color-ink-muted, #64748b);">
+            <input type="checkbox" id="grant-show-revoked" onchange="loadCourseAccess()" />
+            Show revoked grants
+          </label>
+          <div id="grants-table-container" style="margin-top: 20px;">
+            <p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;">Loading course grants…</p>
+          </div>
+
+          <div style="margin-top: 24px; padding-top: 18px; border-top: 1px solid #e2e8f0;">
+            <h3 style="margin: 0 0 6px 0; font-size: 1rem; color: var(--cosy-color-ink, #0f172a);">Course access requests</h3>
+            <p style="font-size: 0.85rem; color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 12px;">Students can ask for a course from their workspace. Approving writes the grant and closes the request in one step.</p>
+            <div id="access-requests-container">
+              <p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;">Loading requests…</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="portal-section" id="admin-audit-section">
+          <h2>Admin change log</h2>
+          <p style="color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 1rem;">Role, language, level, session and teacher-link changes, newest first. This is append-only.</p>
+          <div id="admin-audit-container">
+            <p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;">Loading recent changes…</p>
+          </div>
+        </div>
+
+        <div class="portal-section" id="moderation-reports-section">
+          <h2> Moderation reports</h2>
+          <p style="color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 1rem;">Student reports about teachers and other users. Urgent categories are marked first. This queue is readable only by a founder.</p>
+          <label style="display: inline-flex; align-items: center; gap: 6px; margin-bottom: 12px; font-size: 0.82rem; color: var(--cosy-color-ink-muted, #64748b);">Show
+            <select id="moderation-report-filter" onchange="loadModerationReports()" style="padding: 5px 8px; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; background: white;">
+              <option value="open">Open and triaged</option>
+              <option value="urgent">Urgent only</option>
+              <option value="all">All reports</option>
+            </select>
+          </label>
+          <p id="moderation-report-summary" style="margin: 0 0 10px; font-size: 0.8rem; color: var(--cosy-color-ink-muted, #64748b);"></p>
+          <div id="moderation-reports-container">
+            <p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;">Loading reports…</p>
           </div>
         </div>
 
@@ -589,6 +752,30 @@
 
           <div id="profiles-table-container">
             <p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;" data-i18n="founder.loadingProfiles">${window.CosyI18n.t('founder.loadingProfiles')}</p>
+          </div>
+        </div>
+
+        <div class="portal-section" id="teacher-links-section">
+          <h2>Teacher–Student Links</h2>
+          <p style="color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 1rem;">Link a teacher to a student so the teacher roster, progress and submission review see the student.</p>
+          <div style="background: var(--subtle-surface, #f8fafc); border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; max-width: 720px;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; align-items: end;">
+              <label style="font-size: 0.78rem; color: var(--cosy-color-ink-muted, #64748b); font-weight: 600;">Teacher
+                <select id="link-teacher" style="width: 100%; margin-top: 4px; padding: 8px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.85rem; background: white;">
+                  <option value="">Loading teachers…</option>
+                </select>
+              </label>
+              <label style="font-size: 0.78rem; color: var(--cosy-color-ink-muted, #64748b); font-weight: 600;">Student
+                <select id="link-student" style="width: 100%; margin-top: 4px; padding: 8px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.85rem; background: white;">
+                  <option value="">Loading students…</option>
+                </select>
+              </label>
+              <button onclick="linkTeacherStudent()" id="link-teacher-btn" class="btn" style="background: #0369a1; color: white; padding: 8px 14px; font-size: 0.85rem; font-weight: 700; border-radius: 6px; border: none; cursor: pointer;">Link teacher</button>
+            </div>
+            <p id="link-teacher-status" role="status" style="min-height: 1.2em; margin: 10px 0 0; font-size: 0.8rem; color: var(--cosy-color-ink-muted, #64748b);"></p>
+          </div>
+          <div id="teacher-links-container" style="margin-top: 20px;">
+            <p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;">Loading teacher links…</p>
           </div>
         </div>
 
@@ -821,6 +1008,9 @@
         profiles.forEach(p => {
           const langsStr = Array.isArray(p.language_access) ? p.language_access.join(', ') : (p.language_access || '');
           const sessionsStr = Array.isArray(p.hosted_sessions) ? p.hosted_sessions.join(', ') : (p.hosted_sessions || '');
+          const langsValue = escapeText(langsStr);
+          const levelValue = escapeText(p.course_level || '*');
+          const sessionsValue = escapeText(sessionsStr);
           const dateStr = p.created_at ? window.CosyI18n.formatDate(p.created_at) : 'N/A';
           const isTeacher = p.role === 'teacher';
           const isSelf = Boolean(window.currentUserId && p.id === window.currentUserId);
@@ -851,13 +1041,13 @@
                 </div>
               </td>
               <td style="width: 160px;">
-                <input type="text" id="langs-${p.id}" value="${langsStr.replace(/"/g, '&quot;')}" placeholder="${phLangs}" data-i18n-placeholder="founder.phLangs" />
+                <input type="text" id="langs-${p.id}" value="${langsValue}" placeholder="${phLangs}" data-i18n-placeholder="founder.phLangs" />
               </td>
               <td style="width: 140px;">
-                <input type="text" id="levels-${p.id}" value="${(p.course_level || '*').replace(/"/g, '&quot;')}" placeholder="${phLevels}" data-i18n-placeholder="founder.phLevels" />
+                <input type="text" id="levels-${p.id}" value="${levelValue}" placeholder="${phLevels}" data-i18n-placeholder="founder.phLevels" />
               </td>
               <td style="width: 180px;">
-                <input type="text" id="sessions-${p.id}" value="${sessionsStr.replace(/"/g, '&quot;')}" placeholder="${phSessions}" data-i18n-placeholder="founder.phSessions" ${isTeacher ? '' : 'disabled style="display:none;"'} />
+                <input type="text" id="sessions-${p.id}" value="${sessionsValue}" placeholder="${phSessions}" data-i18n-placeholder="founder.phSessions" ${isTeacher ? '' : 'disabled style="display:none;"'} />
               </td>
               <td style="font-size: 0.8rem; color: var(--cosy-color-ink-muted, #64748b);" data-i18n-skip>
                 ${dateStr}
@@ -886,6 +1076,758 @@
       }
     }
 
+    const courseAccessState = {
+      profiles: new Map(),
+      courses: new Map(),
+      grants: [],
+      requests: []
+    };
+    window.founderCourseAccessState = courseAccessState;
+
+    function formatGrantDate(value) {
+      if (!value) return '—';
+      const raw = String(value).slice(0, 10);
+      const parts = raw.split('-');
+      return parts.length === 3 ? `${parts[2]}.${parts[1]}.${parts[0]}` : raw;
+    }
+
+    function formatAuditTime(value) {
+      if (!value) return '—';
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return String(value);
+      return date.toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
+    }
+
+    function auditActionLabel(action) {
+      return {
+        'profile.access_changed': 'Profile access changed',
+        'teacher_link.created': 'Teacher link created',
+        'teacher_link.status_changed': 'Teacher link status changed',
+        'teacher_link.deleted': 'Teacher link removed',
+        'user_block.created': 'User block created',
+        'user_block.deleted': 'User block removed'
+      }[action] || action;
+    }
+
+    function auditStateSummary(state) {
+      if (!state) return '—';
+      const parts = [];
+      if (state.role) parts.push(`role ${state.role}`);
+      if (Array.isArray(state.language_access)) parts.push(`languages ${state.language_access.length ? state.language_access.join(', ') : 'none'}`);
+      if (state.course_level) parts.push(`level ${state.course_level}`);
+      if (Array.isArray(state.hosted_sessions)) parts.push(`sessions ${state.hosted_sessions.length ? state.hosted_sessions.join(', ') : 'none'}`);
+      if (state.status) parts.push(`status ${state.status}`);
+      if (state.teacher_id) parts.push(`teacher ${String(state.teacher_id).slice(0, 8)}…`);
+      if (state.student_id) parts.push(`student ${String(state.student_id).slice(0, 8)}…`);
+      if (state.blocker_id) parts.push(`blocker ${String(state.blocker_id).slice(0, 8)}…`);
+      if (state.blocked_id) parts.push(`blocked ${String(state.blocked_id).slice(0, 8)}…`);
+      if (state.reason) parts.push(`reason: ${state.reason}`);
+      return parts.length ? parts.join(' · ') : '—';
+    }
+
+    async function loadAdminAudit() {
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      const container = document.getElementById('admin-audit-container');
+      if (!client || !container) return;
+
+      const [logRes, profilesRes] = await Promise.all([
+        client
+          .from('admin_audit_log')
+          .select('id, actor_id, action, target_type, target_id, target_label, before_state, after_state, created_at')
+          .order('created_at', { ascending: false })
+          .limit(50),
+        client.from('profiles').select('id, display_name, role')
+      ]);
+
+      if (logRes.error || profilesRes.error) {
+        const message = (logRes.error || profilesRes.error).message || 'Could not load the admin change log.';
+        container.innerHTML = `<div class="cosy-inline-error" role="alert"><div><strong>Change log unavailable</strong><p>${escapeText(message)}</p></div></div>`;
+        return;
+      }
+
+      const people = new Map((profilesRes.data || []).map(person => [person.id, person]));
+      const entries = logRes.data || [];
+      if (!entries.length) {
+        container.innerHTML = '<p style="color: var(--cosy-color-ink-muted, #64748b); margin: 0;">No admin changes recorded yet.</p>';
+        return;
+      }
+
+      container.innerHTML = `<div style="display: grid; gap: 8px;">${entries.map(entry => {
+        const actor = entry.actor_id ? people.get(entry.actor_id) : null;
+        const actorLabel = actor ? (actor.display_name || 'Unnamed founder') : 'System';
+        const targetLabel = entry.target_label || entry.target_id || 'Unknown target';
+        return `<div style="display: grid; grid-template-columns: minmax(140px, 0.8fr) minmax(180px, 1.2fr) minmax(240px, 1.6fr); gap: 12px; padding: 10px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px; align-items: start;">
+          <div>
+            <div style="font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cosy-color-ink-muted, #64748b);">${escapeText(formatAuditTime(entry.created_at))}</div>
+            <div style="font-size: 0.78rem; color: var(--cosy-color-ink-muted, #64748b); margin-top: 3px;">by ${escapeText(actorLabel)}</div>
+          </div>
+          <div>
+            <div style="font-size: 0.88rem; font-weight: 700; color: var(--cosy-color-ink, #0f172a);">${escapeText(auditActionLabel(entry.action))}</div>
+            <div style="font-size: 0.8rem; color: var(--cosy-color-ink-muted, #64748b); margin-top: 3px;">${escapeText(targetLabel)}</div>
+          </div>
+          <div style="font-size: 0.8rem; color: var(--cosy-color-ink-muted, #64748b); line-height: 1.45;">
+            <div>${escapeText(auditStateSummary(entry.before_state))}</div>
+            <div style="color: var(--cosy-color-ink, #0f172a); font-weight: 600;">→ ${escapeText(auditStateSummary(entry.after_state))}</div>
+          </div>
+        </div>`;
+      }).join('')}</div>`;
+    }
+
+    function grantIsActive(grant) {
+      if (grant.revoked_at) return false;
+      const today = new Date().toISOString().slice(0, 10);
+      const from = grant.valid_from ? String(grant.valid_from).slice(0, 10) : null;
+      const until = grant.valid_until ? String(grant.valid_until).slice(0, 10) : null;
+      if (from && from > today) return false;
+      if (until && until < today) return false;
+      if (grant.expires_at && new Date(grant.expires_at).getTime() <= Date.now()) return false;
+      return true;
+    }
+
+    function courseAccessToast(message, type) {
+      const status = document.getElementById('grant-status');
+      if (status) status.textContent = message;
+      if (window.CosyUI && window.CosyUI.toast) {
+        window.CosyUI.toast(message, type || 'info');
+      }
+    }
+
+    function renderCourseGrants() {
+      const container = document.getElementById('grants-table-container');
+      if (!container) return;
+
+      const grants = courseAccessState.grants || [];
+      if (!grants.length) {
+        container.innerHTML = '<p style="color: var(--cosy-color-ink-muted, #64748b);">No course grants yet.</p>';
+        return;
+      }
+
+      let rows = '';
+      grants.forEach(grant => {
+        const studentId = grant.student_id || grant.user_id;
+        const student = courseAccessState.profiles.get(studentId);
+        const courseId = grant.course_id || grant.course;
+        const course = courseAccessState.courses.get(courseId);
+        const studentLabel = student ? (student.display_name || 'Unnamed student') : (studentId ? studentId.slice(0, 8) + '…' : 'Unknown student');
+        const courseLabel = course ? (course.title || course.id) : (courseId || 'Unknown course');
+        const revoked = Boolean(grant.revoked_at);
+        const active = grantIsActive(grant);
+        const status = revoked
+          ? '<span style="color: #475569; font-weight: 600;">Revoked</span>'
+          : active
+            ? '<span style="color: #047857; font-weight: 600;">Active</span>'
+            : '<span style="color: #b45309; font-weight: 600;">Inactive</span>';
+        const action = revoked
+          ? '<span style="color: var(--cosy-color-ink-muted, #64748b);">—</span>'
+          : `<button type="button" class="btn btn-outline" onclick="revokeCourseAccess('${escapeText(grant.grant_id)}')">Revoke</button>`;
+
+        rows += `
+          <tr>
+            <td>${escapeText(studentLabel)}</td>
+            <td>${escapeText(courseLabel)}</td>
+            <td>${status}</td>
+            <td style="white-space: nowrap;">${escapeText(formatGrantDate(grant.valid_from))} → ${escapeText(formatGrantDate(grant.valid_until))}</td>
+            <td>${action}</td>
+          </tr>
+        `;
+      });
+
+      container.innerHTML = `
+        <div class="admin-table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Course</th>
+                <th>Status</th>
+                <th>Access window</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    async function loadModerationReports() {
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      const container = document.getElementById('moderation-reports-container');
+      if (!client || !container) return;
+
+      try {
+        const filter = document.getElementById('moderation-report-filter')?.value || 'open';
+        let query = client
+          .from('moderation_reports')
+          .select('report_id, reporter_id, category, target_type, target_id, target_user_id, note, priority, status, created_at, acknowledged_at, resolved_at, resolution_note')
+          .order('created_at', { ascending: false })
+          .limit(100);
+        if (filter === 'open' || filter === 'urgent') query = query.in('status', ['open', 'triaged']);
+        if (filter === 'urgent') query = query.eq('priority', 'urgent');
+        const { data: reports, error } = await query;
+        if (error) throw error;
+
+        const rows = (reports || []).sort((a, b) => {
+          const rank = row => (row.priority === 'urgent' ? 0 : 2) + (['open', 'triaged'].includes(row.status) ? 0 : 1);
+          return rank(a) - rank(b) || new Date(b.created_at) - new Date(a.created_at);
+        });
+        const openCount = rows.filter(row => ['open', 'triaged'].includes(row.status)).length;
+        const urgentCount = rows.filter(row => ['open', 'triaged'].includes(row.status) && row.priority === 'urgent').length;
+        const summary = document.getElementById('moderation-report-summary');
+        if (summary) summary.textContent = `${openCount} open · ${urgentCount} urgent · ${rows.length} shown`;
+        const userIds = [...new Set(rows.flatMap(row => [row.reporter_id, row.target_user_id]).filter(Boolean))];
+        let names = new Map();
+        if (userIds.length) {
+          const { data: profiles, error: profileError } = await client
+            .from('profiles')
+            .select('id, display_name')
+            .in('id', userIds);
+          if (profileError) throw profileError;
+          names = new Map((profiles || []).map(profile => [profile.id, profile.display_name || profile.id.slice(0, 8)]));
+        }
+
+        if (filter !== 'urgent') {
+          window.founderModerationReports = rows;
+          window.founderModerationNames = names;
+          refreshFounderAttention();
+        }
+
+        if (!rows.length) {
+          container.innerHTML = '<p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;">No reports match this filter.</p>';
+          return;
+        }
+
+        const categoryLabels = {
+          boundary_violation: 'Boundary violation',
+          harassment: 'Harassment',
+          hate_speech: 'Hate speech',
+          sexual_content: 'Sexual content',
+          threat: 'Threat',
+          self_harm: 'Self-harm concern',
+          doxxing: 'Private information',
+          spam: 'Spam or scam',
+          impersonation: 'Impersonation',
+          other: 'Something else'
+        };
+
+        container.innerHTML = rows.map(report => {
+          const reporter = escapeText(names.get(report.reporter_id) || report.reporter_id.slice(0, 8));
+          const target = escapeText(names.get(report.target_user_id) || report.target_id);
+          const note = report.note ? `<p style="margin: 8px 0 0; font-size: 0.86rem; color: var(--cosy-color-ink, #0f172a); white-space: pre-wrap;">${escapeText(report.note)}</p>` : '';
+          const resolution = report.resolution_note ? `<p style="margin: 8px 0 0; font-size: 0.82rem; color: var(--cosy-color-ink-muted, #64748b);">Resolution: ${escapeText(report.resolution_note)}</p>` : '';
+          const actions = report.status === 'open' || report.status === 'triaged'
+            ? `<div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;">
+                 ${report.status === 'open' ? `<button type="button" onclick="reviewModerationReport('${escapeText(report.report_id)}', 'triaged')" class="btn" style="background: #0f172a; color: white; border: none; border-radius: 6px; padding: 6px 12px; font-size: 0.8rem; font-weight: 700; cursor: pointer;">Mark triaged</button>` : ''}
+                 <button type="button" onclick="reviewModerationReport('${escapeText(report.report_id)}', 'resolved')" class="btn" style="background: #047857; color: white; border: none; border-radius: 6px; padding: 6px 12px; font-size: 0.8rem; font-weight: 700; cursor: pointer;">Resolve</button>
+                 <button type="button" onclick="reviewModerationReport('${escapeText(report.report_id)}', 'dismissed')" class="btn" style="background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px 12px; font-size: 0.8rem; font-weight: 700; cursor: pointer;">Dismiss</button>
+               </div>`
+            : '';
+          const priorityStyle = report.priority === 'urgent'
+            ? 'background: #fef2f2; color: #b91c1c; border-color: #fecaca;'
+            : 'background: #f8fafc; color: #475569; border-color: #e2e8f0;';
+          return `<article style="border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; margin-bottom: 10px; background: white;">
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;">
+              <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
+                <strong style="color: var(--cosy-color-ink, #0f172a);">${escapeText(categoryLabels[report.category] || report.category)}</strong>
+                <span style="font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; border: 1px solid; border-radius: 999px; padding: 2px 8px; ${priorityStyle}">${escapeText(report.priority)}</span>
+                <span style="font-size: 0.75rem; color: var(--cosy-color-ink-muted, #64748b);">${escapeText(report.status)}</span>
+              </div>
+              <span style="font-size: 0.75rem; color: var(--cosy-color-ink-muted, #64748b);">${escapeText(formatAuditTime(report.created_at))}</span>
+            </div>
+            <p style="margin: 8px 0 0; font-size: 0.82rem; color: var(--cosy-color-ink-muted, #64748b);">${reporter} → ${target} (${escapeText(report.target_type)})</p>
+            ${note}
+            ${resolution}
+            ${actions}
+          </article>`;
+        }).join('');
+      } catch (error) {
+        container.innerHTML = `<div class="cosy-inline-error" role="alert"><div><strong>Moderation reports unavailable</strong><p>${escapeText(error.message || 'Could not load reports.')}</p></div></div>`;
+      }
+    }
+
+    async function reviewModerationReport(reportId, status) {
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      if (!client || !reportId) return;
+      let resolutionNote = null;
+      if (status === 'resolved' || status === 'dismissed') {
+        const answer = window.prompt(status === 'resolved' ? 'What was done?' : 'Why dismiss this report?', '');
+        if (answer === null) return;
+        resolutionNote = answer.trim() || null;
+      }
+      const { error } = await client
+        .from('moderation_reports')
+        .update({ status, resolution_note: resolutionNote })
+        .eq('report_id', reportId);
+      if (error) {
+        window.alert(`Could not update the report: ${error.message || 'unknown error'}`);
+        return;
+      }
+      await loadModerationReports();
+      await loadAdminAudit();
+    }
+
+    async function loadCourseAccess() {
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      const studentSelect = document.getElementById('grant-student');
+      const courseSelect = document.getElementById('grant-course');
+      const container = document.getElementById('grants-table-container');
+      if (!client || !studentSelect || !courseSelect || !container) return;
+
+      const selectedStudent = studentSelect.value;
+      const selectedCourse = courseSelect.value;
+
+      try {
+        const [profilesRes, coursesRes, grantsRes, requestsRes] = await Promise.all([
+          client.from('profiles').select('id, display_name, role').eq('role', 'student').order('display_name', { ascending: true }),
+          client.from('courses').select('id, title, language, cefr, course_type').order('language', { ascending: true }).order('cefr', { ascending: true }).order('title', { ascending: true }),
+          (() => {
+            let query = client
+              .from('access_grants')
+              .select('grant_id, user_id, student_id, course, course_id, valid_from, valid_until, expires_at, granted_by, created_at, revoked_at, revoked_by, revoke_reason')
+              .order('created_at', { ascending: false })
+              .limit(200);
+            const showRevoked = document.getElementById('grant-show-revoked');
+            if (showRevoked && !showRevoked.checked) query = query.is('revoked_at', null);
+            return query;
+          })(),
+          client
+            .from('course_access_requests')
+            .select('request_id, student_id, course_id, note, status, created_at, reviewed_at, review_note')
+            .eq('status', 'pending')
+            .order('created_at', { ascending: true })
+            .limit(100)
+        ]);
+
+        if (profilesRes.error || coursesRes.error || grantsRes.error || requestsRes.error) {
+          const message = (profilesRes.error || coursesRes.error || grantsRes.error || requestsRes.error).message || 'Could not load course access data.';
+          container.innerHTML = `<div class="cosy-inline-error" role="alert"><div><strong>Course access unavailable</strong><p>${escapeText(message)}</p></div></div>`;
+          return;
+        }
+
+        courseAccessState.profiles = new Map((profilesRes.data || []).map(profile => [profile.id, profile]));
+        const manifestById = new Map(
+          ((window.CosyAuth && window.CosyAuth.FULL_MANIFEST) || []).map(course => [course.id, course])
+        );
+        const openableCourses = (coursesRes.data || []).filter(course => {
+          const manifestCourse = manifestById.get(course.id);
+          return !manifestCourse || manifestCourse.status !== 'not_yet_available';
+        });
+        courseAccessState.courses = new Map(openableCourses.map(course => [course.id, course]));
+        courseAccessState.grants = grantsRes.data || [];
+        courseAccessState.requests = requestsRes.data || [];
+
+        const studentOptions = ['<option value="">Select a student…</option>'];
+        courseAccessState.profiles.forEach(profile => {
+          const label = `${profile.display_name || 'Unnamed student'} · ${profile.id.slice(0, 8)}`;
+          studentOptions.push(`<option value="${escapeText(profile.id)}">${escapeText(label)}</option>`);
+        });
+        if (studentOptions.length === 1) studentOptions.push('<option value="">No students yet</option>');
+        studentSelect.innerHTML = studentOptions.join('');
+
+        const courseOptions = ['<option value="">Select a course…</option>'];
+        courseAccessState.courses.forEach(course => {
+          const label = `${course.title || course.id} · ${String(course.language || '').toUpperCase()} ${String(course.cefr || '').toUpperCase()}`;
+          courseOptions.push(`<option value="${escapeText(course.id)}">${escapeText(label)}</option>`);
+        });
+        if (courseOptions.length === 1) courseOptions.push('<option value="">No courses yet</option>');
+        courseSelect.innerHTML = courseOptions.join('');
+
+        if (selectedStudent) studentSelect.value = selectedStudent;
+        if (selectedCourse) courseSelect.value = selectedCourse;
+
+        renderCourseGrants();
+        renderCourseAccessRequests();
+        refreshFounderAttention();
+      } catch (error) {
+        console.error('[founder] Course access loading failed:', error);
+        container.innerHTML = `<div class="cosy-inline-error" role="alert"><div><strong>Course access unavailable</strong><p>${escapeText(error.message || 'Unknown error')}</p></div></div>`;
+      }
+    }
+
+    async function grantCourseAccess() {
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      const studentSelect = document.getElementById('grant-student');
+      const courseSelect = document.getElementById('grant-course');
+      const untilInput = document.getElementById('grant-valid-until');
+      const button = document.getElementById('grant-course-btn');
+      if (!client || !studentSelect || !courseSelect) return;
+
+      const studentId = studentSelect.value;
+      const courseId = courseSelect.value;
+      const validUntil = untilInput ? untilInput.value : '';
+      const today = new Date().toISOString().slice(0, 10);
+
+      if (!studentId || !courseId) {
+        courseAccessToast('Choose a student and a course first.', 'warning');
+        return;
+      }
+      if (validUntil && validUntil < today) {
+        courseAccessToast('The access window cannot end in the past.', 'warning');
+        return;
+      }
+
+      if (button) button.disabled = true;
+      try {
+        const { data: existing, error: findError } = await client
+          .from('access_grants')
+          .select('grant_id')
+          .eq('course_id', courseId)
+          .or(`user_id.eq.${studentId},student_id.eq.${studentId}`)
+          .order('created_at', { ascending: false })
+          .limit(1)
+          .maybeSingle();
+        if (findError) throw findError;
+
+        const payload = {
+          user_id: studentId,
+          student_id: studentId,
+          course_id: courseId,
+          course: courseId,
+          valid_from: today,
+          valid_until: validUntil || null,
+          expires_at: null,
+          granted_by: window.currentUserId || null,
+          revoked_at: null,
+          revoked_by: null,
+          revoke_reason: null
+        };
+
+        const { error } = existing && existing.grant_id
+          ? await client.from('access_grants').update(payload).eq('grant_id', existing.grant_id)
+          : await client.from('access_grants').insert(payload);
+        if (error) throw error;
+
+        const student = courseAccessState.profiles.get(studentId);
+        const course = courseAccessState.courses.get(courseId);
+        courseAccessToast(
+          `Access granted: ${student ? student.display_name || 'student' : 'student'} → ${course ? course.title || course.id : 'course'}.`,
+          'success'
+        );
+        await loadCourseAccess();
+      } catch (error) {
+        console.error('[founder] Course grant failed:', error);
+        courseAccessToast(`Grant failed: ${error.message || 'unknown error'}`, 'error');
+      } finally {
+        if (button) button.disabled = false;
+      }
+    }
+
+    function renderCourseAccessRequests() {
+      const container = document.getElementById('access-requests-container');
+      if (!container) return;
+      const requests = courseAccessState.requests || [];
+      if (!requests.length) {
+        container.innerHTML = '<p style="color: var(--cosy-color-ink-muted, #64748b); margin: 0;">No pending requests.</p>';
+        return;
+      }
+      container.innerHTML = `<div style="display: grid; gap: 10px;">${requests.map(request => {
+        const student = courseAccessState.profiles.get(request.student_id);
+        const course = courseAccessState.courses.get(request.course_id);
+        const studentLabel = student ? (student.display_name || 'Unnamed student') : String(request.student_id || '').slice(0, 8) + '…';
+        const courseLabel = course ? (course.title || course.id) : (request.course_id || 'Unknown course');
+        const note = request.note
+          ? `<div style="font-size: 0.82rem; color: var(--cosy-color-ink-muted, #64748b); margin-top: 4px;">“${escapeText(request.note)}”</div>`
+          : '';
+        return `<div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 12px 14px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;">
+          <div>
+            <div style="font-size: 0.9rem; font-weight: 700; color: var(--cosy-color-ink, #0f172a);">${escapeText(studentLabel)} → ${escapeText(courseLabel)}</div>
+            <div style="font-size: 0.78rem; color: var(--cosy-color-ink-muted, #64748b); margin-top: 2px;">Requested ${escapeText(formatGrantDate(request.created_at))}</div>
+            ${note}
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn" onclick="approveCourseAccessRequest('${escapeText(request.request_id)}')" style="background: #047857; color: white; padding: 6px 12px; border: none; border-radius: 7px; font-size: 0.8rem; font-weight: 700; cursor: pointer;">Approve</button>
+            <button type="button" class="btn" onclick="declineCourseAccessRequest('${escapeText(request.request_id)}')" style="background: transparent; color: #991b1b; border: 1px solid #fecaca; border-radius: 7px; padding: 6px 12px; font-size: 0.8rem; font-weight: 700; cursor: pointer;">Decline</button>
+          </div>
+        </div>`;
+      }).join('')}</div>`;
+    }
+
+    async function approveCourseAccessRequest(requestId) {
+      if (!requestId) return;
+      if (!window.confirm('Approve this request and grant course access?')) return;
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      if (!client) return;
+      try {
+        const { error } = await client.rpc('approve_course_access_request', {
+          p_request_id: requestId,
+          p_valid_until: null
+        });
+        if (error) throw error;
+        courseAccessToast('Course access approved.', 'success');
+        await loadCourseAccess();
+      } catch (error) {
+        console.error('[founder] Course request approval failed:', error);
+        courseAccessToast(`Approval failed: ${error.message || 'unknown error'}`, 'error');
+      }
+    }
+
+    async function declineCourseAccessRequest(requestId) {
+      if (!requestId) return;
+      const reviewNote = window.prompt('Reason for declining (optional):', '');
+      if (reviewNote === null) return;
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      if (!client) return;
+      try {
+        const { error } = await client.rpc('decline_course_access_request', {
+          p_request_id: requestId,
+          p_review_note: reviewNote.trim() || null
+        });
+        if (error) throw error;
+        courseAccessToast('Course request declined.', 'success');
+        await loadCourseAccess();
+      } catch (error) {
+        console.error('[founder] Course request decline failed:', error);
+        courseAccessToast(`Decline failed: ${error.message || 'unknown error'}`, 'error');
+      }
+    }
+
+    async function revokeCourseAccess(grantId) {
+      if (!grantId) return;
+      if (!window.confirm('Revoke this course grant? The student keeps their learning history and the grant stays visible for audit.')) return;
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      if (!client) return;
+
+      try {
+        const { error } = await client
+          .from('access_grants')
+          .update({ revoked_at: new Date().toISOString() })
+          .eq('grant_id', grantId);
+        if (error) throw error;
+        courseAccessToast('Course access revoked.', 'success');
+        await loadCourseAccess();
+      } catch (error) {
+        console.error('[founder] Course revocation failed:', error);
+        courseAccessToast(`Revoke failed: ${error.message || 'unknown error'}`, 'error');
+      }
+    }
+
+    const teacherLinkState = {
+      teachers: new Map(),
+      students: new Map(),
+      links: []
+    };
+
+    function teacherLinkToast(message, type) {
+      const status = document.getElementById('link-teacher-status');
+      if (status) status.textContent = message;
+      if (window.CosyUI && window.CosyUI.toast) {
+        window.CosyUI.toast(message, type || 'info');
+      }
+    }
+
+    function renderTeacherLinks() {
+      const container = document.getElementById('teacher-links-container');
+      if (!container) return;
+
+      const links = teacherLinkState.links || [];
+      if (!links.length) {
+        container.innerHTML = '<p style="color: var(--cosy-color-ink-muted, #64748b);">No teacher–student links yet.</p>';
+        return;
+      }
+
+      let rows = '';
+      links.forEach(link => {
+        const teacher = teacherLinkState.teachers.get(link.teacher_id);
+        const student = teacherLinkState.students.get(link.student_id);
+        const teacherLabel = teacher ? (teacher.display_name || 'Unnamed teacher') : link.teacher_id.slice(0, 8) + '…';
+        const studentLabel = student ? (student.display_name || 'Unnamed student') : link.student_id.slice(0, 8) + '…';
+        const status = link.status === 'active'
+          ? '<span style="color: #047857; font-weight: 600;">Active</span>'
+          : `<span style="color: #b45309; font-weight: 600;">${escapeText(link.status || 'unknown')}</span>`;
+
+        rows += `
+          <tr>
+            <td>${escapeText(teacherLabel)}</td>
+            <td>${escapeText(studentLabel)}</td>
+            <td>${status}</td>
+            <td>${escapeText(formatGrantDate(link.created_at))}</td>
+            <td><button type="button" class="btn btn-outline" onclick="unlinkTeacherStudent('${escapeText(link.teacher_id)}','${escapeText(link.student_id)}')">Unlink</button></td>
+          </tr>
+        `;
+      });
+
+      container.innerHTML = `
+        <div class="admin-table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Teacher</th>
+                <th>Student</th>
+                <th>Status</th>
+                <th>Linked</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    async function loadTeacherLinks() {
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      const teacherSelect = document.getElementById('link-teacher');
+      const studentSelect = document.getElementById('link-student');
+      const container = document.getElementById('teacher-links-container');
+      if (!client || !teacherSelect || !studentSelect || !container) return;
+
+      const selectedTeacher = teacherSelect.value;
+      const selectedStudent = studentSelect.value;
+
+      try {
+        const [peopleRes, linksRes] = await Promise.all([
+          client.from('profiles').select('id, display_name, role').in('role', ['teacher', 'student']).order('display_name', { ascending: true }),
+          client.from('teacher_students').select('teacher_id, student_id, status, created_at').order('created_at', { ascending: false }).limit(300)
+        ]);
+
+        if (peopleRes.error || linksRes.error) {
+          const message = (peopleRes.error || linksRes.error).message || 'Could not load teacher links.';
+          container.innerHTML = `<div class="cosy-inline-error" role="alert"><div><strong>Teacher links unavailable</strong><p>${escapeText(message)}</p></div></div>`;
+          return;
+        }
+
+        const teachers = (peopleRes.data || []).filter(person => person.role === 'teacher');
+        const students = (peopleRes.data || []).filter(person => person.role === 'student');
+        teacherLinkState.teachers = new Map(teachers.map(person => [person.id, person]));
+        teacherLinkState.students = new Map(students.map(person => [person.id, person]));
+        teacherLinkState.links = linksRes.data || [];
+
+        const teacherOptions = ['<option value="">Select a teacher…</option>'];
+        teachers.forEach(person => {
+          teacherOptions.push(`<option value="${escapeText(person.id)}">${escapeText(person.display_name || 'Unnamed teacher')} · ${escapeText(person.id.slice(0, 8))}</option>`);
+        });
+        if (teacherOptions.length === 1) teacherOptions.push('<option value="">No teachers yet</option>');
+        teacherSelect.innerHTML = teacherOptions.join('');
+
+        const studentOptions = ['<option value="">Select a student…</option>'];
+        students.forEach(person => {
+          studentOptions.push(`<option value="${escapeText(person.id)}">${escapeText(person.display_name || 'Unnamed student')} · ${escapeText(person.id.slice(0, 8))}</option>`);
+        });
+        if (studentOptions.length === 1) studentOptions.push('<option value="">No students yet</option>');
+        studentSelect.innerHTML = studentOptions.join('');
+
+        if (selectedTeacher) teacherSelect.value = selectedTeacher;
+        if (selectedStudent) studentSelect.value = selectedStudent;
+
+        renderTeacherLinks();
+      } catch (error) {
+        console.error('[founder] Teacher link loading failed:', error);
+        container.innerHTML = `<div class="cosy-inline-error" role="alert"><div><strong>Teacher links unavailable</strong><p>${escapeText(error.message || 'Unknown error')}</p></div></div>`;
+      }
+    }
+
+    async function linkTeacherStudent() {
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      const teacherSelect = document.getElementById('link-teacher');
+      const studentSelect = document.getElementById('link-student');
+      const button = document.getElementById('link-teacher-btn');
+      if (!client || !teacherSelect || !studentSelect) return;
+
+      const teacherId = teacherSelect.value;
+      const studentId = studentSelect.value;
+      if (!teacherId || !studentId) {
+        teacherLinkToast('Choose a teacher and a student first.', 'warning');
+        return;
+      }
+
+      if (button) button.disabled = true;
+      try {
+        const { error } = await client
+          .from('teacher_students')
+          .upsert({ teacher_id: teacherId, student_id: studentId, status: 'active' }, { onConflict: 'teacher_id,student_id' });
+        if (error) throw error;
+
+        const teacher = teacherLinkState.teachers.get(teacherId);
+        const student = teacherLinkState.students.get(studentId);
+        teacherLinkToast(
+          `Linked: ${teacher ? teacher.display_name || 'teacher' : 'teacher'} → ${student ? student.display_name || 'student' : 'student'}.`,
+          'success'
+        );
+        await loadTeacherLinks();
+        await loadAdminAudit().catch(error => console.warn('[founder] Audit refresh failed:', error));
+      } catch (error) {
+        console.error('[founder] Teacher link failed:', error);
+        teacherLinkToast(`Link failed: ${error.message || 'unknown error'}`, 'error');
+      } finally {
+        if (button) button.disabled = false;
+      }
+    }
+
+    async function unlinkTeacherStudent(teacherId, studentId) {
+      if (!teacherId || !studentId) return;
+      if (!window.confirm('Unlink this teacher and student?')) return;
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      if (!client) return;
+
+      try {
+        const { error } = await client
+          .from('teacher_students')
+          .delete()
+          .eq('teacher_id', teacherId)
+          .eq('student_id', studentId);
+        if (error) throw error;
+        teacherLinkToast('Teacher link removed.', 'success');
+        await loadTeacherLinks();
+        await loadAdminAudit().catch(error => console.warn('[founder] Audit refresh failed:', error));
+      } catch (error) {
+        console.error('[founder] Teacher unlink failed:', error);
+        teacherLinkToast(`Unlink failed: ${error.message || 'unknown error'}`, 'error');
+      }
+    }
+
+    async function syncTeacherLanguages(client, userId, role, languageAccess) {
+      if (role !== 'teacher') {
+        const { error } = await client
+          .from('teacher_languages')
+          .delete()
+          .eq('user_id', userId);
+        if (error) throw error;
+        return;
+      }
+
+      const requested = Array.isArray(languageAccess) ? languageAccess : [];
+      const manifestLanguages = ((window.CosyAuth && window.CosyAuth.FULL_MANIFEST) || [])
+        .map(course => String(course.lang || '').toLowerCase())
+        .filter(Boolean);
+      const fallbackLanguages = ['en', 'fr', 'ru', 'it', 'el', 'es', 'de', 'pt'];
+      const expanded = requested.includes('*')
+        ? (manifestLanguages.length ? manifestLanguages : fallbackLanguages)
+        : requested;
+
+      const desired = new Set(
+        expanded.map(lang => String(lang).toLowerCase()).filter(Boolean)
+      );
+      const { data: existing, error } = await client
+        .from('teacher_languages')
+        .select('language')
+        .eq('user_id', userId);
+      if (error) throw error;
+
+      const current = new Set(
+        (existing || []).map(row => String(row.language).toLowerCase()).filter(Boolean)
+      );
+      const toDelete = [...current].filter(lang => !desired.has(lang));
+      const toInsert = [...desired].filter(lang => !current.has(lang));
+
+      if (toDelete.length) {
+        const { error: deleteError } = await client
+          .from('teacher_languages')
+          .delete()
+          .eq('user_id', userId)
+          .in('language', toDelete);
+        if (deleteError) throw deleteError;
+      }
+      if (toInsert.length) {
+        const { error: insertError } = await client
+          .from('teacher_languages')
+          .upsert(
+            toInsert.map(language => ({ user_id: userId, language })),
+            { onConflict: 'user_id,language', ignoreDuplicates: true }
+          );
+        if (insertError) throw insertError;
+      }
+    }
+
     async function saveUserProfile(userId) {
       const client = window.CosyAuth.client;
       const statusEl = document.getElementById(`status-${userId}`);
@@ -906,7 +1848,7 @@
       if (rawLangs === '*') {
         language_access = ['*'];
       } else if (rawLangs) {
-        language_access = rawLangs.split(',').map(s => s.trim()).filter(Boolean);
+        language_access = rawLangs.split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
       }
 
       let hosted_sessions = [];
@@ -936,8 +1878,21 @@
           if (statusEl) statusEl.innerHTML = `<span style="color: #ef4444; font-weight: 600;">${window.CosyI18n.t('founder.notSavedErr')}</span>`;
           if (window.CosyUI && window.CosyUI.toast) CosyUI.toast(window.CosyI18n.t('founder.notSavedErr'), 'error');
         } else {
+          let languageSyncError = null;
+          try {
+            await syncTeacherLanguages(client, userId, role, language_access);
+          } catch (syncError) {
+            languageSyncError = syncError;
+            console.warn('[founder] Teacher language sync failed:', syncError);
+          }
+
+          await loadAdminAudit().catch(error => console.warn('[founder] Audit refresh failed:', error));
           if (statusEl) statusEl.innerHTML = `<span style="color: #047857; font-weight: 600;">${window.CosyI18n.t('founder.savedSuccess')}</span>`;
-          if (window.CosyUI && window.CosyUI.toast) CosyUI.toast(window.CosyI18n.t('founder.savedSuccess'), 'success');
+          if (languageSyncError) {
+            if (window.CosyUI && window.CosyUI.toast) CosyUI.toast('Profile saved, but teacher_languages could not be synced. Try again or assign explicit languages.', 'warning');
+          } else {
+            if (window.CosyUI && window.CosyUI.toast) CosyUI.toast(window.CosyI18n.t('founder.savedSuccess'), 'success');
+          }
           setTimeout(() => { if (statusEl) statusEl.innerHTML = ''; }, 3000);
         }
       } catch (err) {
@@ -948,25 +1903,13 @@
       }
     }
 
-    function topUpStudentBalance() {
-      const studentInput = document.getElementById('founder-student-id');
-      const val = studentInput ? studentInput.value.trim() : '';
-      if (!val) {
-        if (window.CosyUI) window.CosyUI.toast('Please enter a student ID or name to top up balance.', 'warning');
-        return;
-      }
-      if (window.CosyUI) window.CosyUI.toast(`Added 8 lesson credits to ${val}!`, 'success');
-      if (studentInput) studentInput.value = '';
-    }
-
     function openFounderLessonCreatorModal() {
       window.location.href = 'teacher.html';
     }
     window.openFounderLessonCreatorModal = openFounderLessonCreatorModal;
-    window.topUpStudentBalance = topUpStudentBalance;
 
     window.onload = initFounderApp;
   </script>
-  <script src="https://cosylanguages.github.io/COSYlanguages/js/ecosystem-strip.js" defer></script>
+  <script src="https://cosylanguages.github.io/COSYlanguages/js/ecosystem-strip.js?v=20261202-3" defer></script>
 </body>
 </html>

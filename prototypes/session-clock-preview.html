@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Session clock · COSYlanguages</title>
+  <link rel="stylesheet" href="../shared/css/tokens.css">
+  <link rel="stylesheet" href="../shared/css/classroom-session-clock.css?v=20261202-1">
+  <style>
+    :root { --ink: #0f172a; --muted: #64748b; --line: #e2e8f0; --paper: #f8fafc; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.5; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 42px 20px 70px; }
+    .kicker { margin: 0 0 6px; color: #0f766e; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+    h1 { margin: 0 0 8px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.1; }
+    .lead { max-width: 720px; margin: 0 0 18px; color: var(--muted); }
+    .note { max-width: 760px; margin: 0 0 24px; padding: 14px 16px; border: 1px solid #bae6fd; border-radius: 12px; background: #f0f9ff; color: #0c4a6e; font-size: 0.92rem; }
+    .setup { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 0 0 24px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+    .setup label { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+    .setup select, .setup input { border: 1px solid #cbd5e1; border-radius: 9px; padding: 7px 9px; font: inherit; font-size: 0.85rem; }
+    .setup button { border: 1px solid #0f766e; border-radius: 9px; background: #0f766e; color: #fff; padding: 8px 12px; font: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .panel { padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+    .panel h2 { margin: 0 0 10px; font-size: 0.95rem; }
+    .panel p { margin: 0 0 12px; color: var(--muted); font-size: 0.82rem; }
+    pre { margin: 18px 0 0; padding: 12px; border-radius: 12px; background: #0f172a; color: #e2e8f0; font-size: 0.75rem; white-space: pre-wrap; }
+    a { color: #0f766e; }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="kicker">Production component preview</p>
+    <h1>Session clock and break plan</h1>
+    <p class="lead">
+      The real <code>shared/js/classroom-session-clock.js</code> module, using the real
+      <code>shared/js/classroom-session-profile.js</code> break plan. The host card is interactive;
+      the student card mirrors every host action, which is what the classroom data channel will send.
+    </p>
+    <p class="note">
+      Try a 60-minute general lesson with 4 learners: the profile plans a 5-minute break after 30 minutes.
+      Start the clock, then press <strong>Take break</strong>. The student card follows.
+    </p>
+
+    <div class="setup">
+      <label>Session type
+        <select id="type">
+          <option value="general">General course</option>
+          <option value="spoken">Spoken course</option>
+          <option value="speaking-club">Speaking club</option>
+          <option value="exam">Exam course</option>
+          <option value="long-event">Long event</option>
+        </select>
+      </label>
+      <label>Minutes
+        <input id="duration" type="number" min="5" max="480" step="5" value="60">
+      </label>
+      <label>Learners
+        <input id="group-size" type="number" min="1" max="10" step="1" value="4">
+      </label>
+      <button type="button" id="rebuild">Rebuild clocks</button>
+    </div>
+
+    <div class="grid">
+      <section class="panel">
+        <h2>Teacher clock</h2>
+        <p>Start, pause, take the planned break, or add five minutes. Every action broadcasts.</p>
+        <div id="host-clock"></div>
+      </section>
+      <section class="panel">
+        <h2>Student clock</h2>
+        <p>Read-only. It receives the host snapshot and keeps counting locally between updates.</p>
+        <div id="student-clock"></div>
+      </section>
+    </div>
+
+    <pre id="last-packet">No packet yet.</pre>
+    <p style="margin-top: 24px;"><a href="README.md">← Back to the prototype notes</a></p>
+  </main>
+
+  <script src="../shared/js/classroom-session-profile.js?v=20261202-13"></script>
+  <script src="../shared/js/classroom-session-clock.js?v=20261202-1"></script>
+  <script>
+    const hostMount = document.getElementById('host-clock');
+    const studentMount = document.getElementById('student-clock');
+    const packet = document.getElementById('last-packet');
+    let hostClock = null;
+    let studentClock = null;
+
+    function rebuild() {
+      if (hostClock) hostClock.destroy();
+      if (studentClock) studentClock.destroy();
+      const type = document.getElementById('type').value;
+      const durationMinutes = Number(document.getElementById('duration').value) || 60;
+      const groupSize = Number(document.getElementById('group-size').value) || 1;
+
+      studentClock = window.CosySessionClock.create({
+        mount: studentMount,
+        host: false,
+        type,
+        durationMinutes,
+        groupSize
+      });
+      hostClock = window.CosySessionClock.create({
+        mount: hostMount,
+        host: true,
+        type,
+        durationMinutes,
+        groupSize,
+        onBroadcast: (payload) => {
+          packet.textContent = JSON.stringify(payload, null, 2);
+          studentClock.applyRemote(payload);
+        }
+      });
+    }
+
+    document.getElementById('rebuild').addEventListener('click', rebuild);
+    rebuild();
+  </script>
+</body>
+</html>

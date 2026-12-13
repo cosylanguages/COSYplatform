@@ -80,8 +80,8 @@ input[type="text"]:focus, select:focus, textarea:focus {
 /* Language Switcher Dropdown Styling */
 .cosy-lang-switcher-select {
   padding: 6px 28px 6px 12px !important;
-  border-radius: var(--cosy-radius-sm, 8px) !important;
-  border: 1px solid var(--border-color, rgba(74, 107, 80, 0.2)) !important;
+  border-radius: 2px !important;
+  border: 1px solid var(--cosy-color-ink, #1c1917) !important;
   font-size: 0.85rem !important;
   font-weight: 600 !important;
   background-color: var(--card-bg, #ffffff) !important;
@@ -90,22 +90,22 @@ input[type="text"]:focus, select:focus, textarea:focus {
   appearance: none !important;
   -webkit-appearance: none !important;
   -moz-appearance: none !important;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%20369a1' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%231c1917' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
   background-repeat: no-repeat !important;
   background-position: right 10px center !important;
-  box-shadow: var(--shadow, 0 2px 12px rgba(2, 132, 199, 0.07)) !important;
+  box-shadow: 2px 2px 0 rgba(28, 25, 23, .12) !important;
   transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
 }
 
 .cosy-lang-switcher-select:hover {
-  border-color: var(--primary-color, #0369a1) !important;
-  box-shadow: var(--shadow-lg, 0 6px 28px rgba(2, 132, 199, 0.10)) !important;
+  border-color: var(--cosy-color-ink, #1c1917) !important;
+  box-shadow: 3px 3px 0 rgba(28, 25, 23, .16) !important;
 }
 
 .cosy-lang-switcher-select:focus {
   outline: none !important;
-  border-color: var(--primary-color, #0369a1) !important;
-  box-shadow: var(--focus-ring) !important;
+  border-color: var(--cosy-color-ink, #1c1917) !important;
+  box-shadow: 0 0 0 2px rgba(28, 25, 23, .15) !important;
 }
 
 * {
@@ -200,16 +200,19 @@ header.manual-header {
 }
 
 .btn {
-  display: inline-block;
+  display: inline-flex;
   background-color: var(--primary-color);
   color: var(--on-primary, #ffffff);
-  padding: 0.75rem 1.5rem;
+  padding: 0 28px;
   border-radius: var(--cosy-radius-full, 100px);
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 700;
   transition: background-color 0.2s ease, transform 0.15s ease;
   border: none;
   cursor: pointer;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
 }
 
 .btn:hover {
@@ -486,6 +489,34 @@ body.projector-mode .teacher-note-speech {
   }
 }
 
+/* Header action groups are inline-flex. Let them wrap so the language switcher
+   and account buttons never widen the page on narrow screens; they stay on one
+   line whenever there is room. */
+.hub-header-content,
+.header-content,
+.founder-header-content,
+.profile-header-inner {
+  flex-wrap: wrap;
+}
+
+.hub-header-content > div,
+.header-content > div,
+.founder-header-content > div {
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  /* Wide data tables scroll inside their card instead of widening the page. */
+  .container table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
 @media (max-width: 480px) {
   body {
     font-size: 0.95rem;
@@ -588,7 +619,7 @@ body.projector-mode .teacher-note-speech {
 }
 
 .lead-in-hero-box {
-  background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%);
+  background: #f0fdf4;
   border: 1px solid #bae6fd;
   border-radius: 16px;
   padding: 1.5rem;
@@ -795,7 +826,7 @@ body.projector-mode .teacher-note-speech {
 
 /* Grammar / Language Focus Panel */
 .grammar-box {
-  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  background: #f0f9ff;
   border: 1px solid #bae6fd;
   border-radius: 12px;
   padding: 1.35rem 1.5rem;
@@ -932,7 +963,7 @@ body.projector-mode .teacher-note-speech {
 }
 
 .scenario-card {
-  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  background: #ffffff;
   border: 1px solid #e2e8f0;
   border-left: 4px solid var(--accent-color, #0d9488);
   border-radius: 12px;
@@ -1078,36 +1109,4 @@ body.projector-mode .teacher-note-speech {
   font-size: 0.82rem;
   color: #64748b;
   margin-top: 8px;
-}
-
-/* Dark Mode Card Overrides */
-html[data-theme="dark"] .notice-card,
-html[data-theme="dark"] .section-card,
-html[data-theme="dark"] .unit-card,
-body.theme-dark .notice-card,
-body.theme-dark .section-card,
-body.theme-dark .unit-card,
-body.theme-dark .vocab-card,
-body.theme-dark .discussion-item,
-body.theme-dark .modern-essay-box {
-  background: #1e293b !important;
-  border-color: rgba(56, 189, 248, 0.25) !important;
-  color: #f8fafc !important;
-}
-
-body.theme-dark .vocab-word-badge,
-body.theme-dark .discussion-text,
-body.theme-dark .modern-essay-label {
-  color: #f8fafc !important;
-}
-
-body.theme-dark .vocab-def,
-body.theme-dark .vocab-example {
-  color: #cbd5e1 !important;
-}
-
-body.theme-dark .modern-essay-textarea {
-  background: #0f172a !important;
-  color: #f8fafc !important;
-  border-color: #334155 !important;
 }

@@ -16,12 +16,12 @@
 
 /**
  * @typedef {Object} CourseManifestItem
- * @property {string} id - Course identifier (e.g. 'general-en-a0-a1')
+ * @property {string} id - Course identifier (e.g. 'general-en-a1-entry')
  * @property {string} title - Human readable course title
- * @property {string} track - Course track ('General'|'Grammar'|'Spoken'|'Exam'|'Professional'|'Pronunciation'|'Relocation'|'Travelling'|'Cinema'|'Discussion')
+ * @property {string} track - Course track ('General'|'Grammar'|'Spoken'|'Exam'|'Professional'|'Pronunciation'|'Relocation'|'Travelling'|'Discussion')
  * @property {string} lang - ISO 2-letter language code
  * @property {string} level - CEFR level code
- * @property {string[]} [levels] - CEFR levels covered by a combined course (e.g. ['a0','a1'])
+ * @property {string[]} [levels] - CEFR levels covered by a combined course (e.g. ['a1','a2'])
  * @property {string} [status] - Availability status ('not_yet_available'|'available')
  */
 
@@ -36,66 +36,56 @@ const COSY_LOGIN_VERSION = '20261125-2';
 window.CosyAuth = window.CosyAuth || {};
 window.CosyAuth.LOGIN_VERSION = COSY_LOGIN_VERSION;
 window.CosyAuth.FULL_MANIFEST = [
-  {"id":"general-ba-a0","title":"General BA A0","track":"General","lang":"ba","level":"a0","status":"not_yet_available"},
   {"id":"general-ba-a1","title":"General BA A1","track":"General","lang":"ba","level":"a1","status":"not_yet_available"},
   {"id":"general-ba-a2","title":"General BA A2","track":"General","lang":"ba","level":"a2","status":"not_yet_available"},
   {"id":"general-ba-b1","title":"General BA B1","track":"General","lang":"ba","level":"b1","status":"not_yet_available"},
   {"id":"general-ba-b2","title":"General BA B2","track":"General","lang":"ba","level":"b2","status":"not_yet_available"},
-  {"id":"general-ba-c1","title":"General BA C1","track":"General","lang":"ba","level":"c1","status":"not_yet_available"},
-  {"id":"general-ba-c2","title":"General BA C2","track":"General","lang":"ba","level":"c2","status":"not_yet_available"},
-  {"id":"general-br-a0","title":"General BR A0","track":"General","lang":"br","level":"a0","status":"not_yet_available"},
   {"id":"general-br-a1","title":"General BR A1","track":"General","lang":"br","level":"a1","status":"not_yet_available"},
   {"id":"general-br-a2","title":"General BR A2","track":"General","lang":"br","level":"a2","status":"not_yet_available"},
   {"id":"general-br-b1","title":"General BR B1","track":"General","lang":"br","level":"b1","status":"not_yet_available"},
   {"id":"general-br-b2","title":"General BR B2","track":"General","lang":"br","level":"b2","status":"not_yet_available"},
-  {"id":"general-br-c1","title":"General BR C1","track":"General","lang":"br","level":"c1","status":"not_yet_available"},
-  {"id":"general-br-c2","title":"General BR C2","track":"General","lang":"br","level":"c2","status":"not_yet_available"},
-  {"id":"general-de-a0","title":"General DE A0","track":"General","lang":"de","level":"a0","status":"not_yet_available"},
-  {"id":"general-de-a1","title":"General DE A1","track":"General","lang":"de","level":"a1","status":"not_yet_available"},
+  {"id":"general-de-a1","title":"General German A1","track":"General","lang":"de","level":"a1"},
   {"id":"general-de-a2","title":"General DE A2","track":"General","lang":"de","level":"a2","status":"not_yet_available"},
   {"id":"general-de-b1","title":"General DE B1","track":"General","lang":"de","level":"b1","status":"not_yet_available"},
   {"id":"general-de-b2","title":"General DE B2","track":"General","lang":"de","level":"b2","status":"not_yet_available"},
   {"id":"general-de-c1","title":"General DE C1","track":"General","lang":"de","level":"c1","status":"not_yet_available"},
   {"id":"general-de-c2","title":"General DE C2","track":"General","lang":"de","level":"c2","status":"not_yet_available"},
   {"id":"exam-el-c1","title":"Exam EL C1","track":"Exam","lang":"el","level":"c1","status":"not_yet_available"},
-  {"id":"general-el-a0","title":"General EL A0","track":"General","lang":"el","level":"a0","status":"not_yet_available"},
-  {"id":"general-el-a1","title":"General EL A1","track":"General","lang":"el","level":"a1","status":"not_yet_available"},
-  {"id":"general-el-a2","title":"General EL A2","track":"General","lang":"el","level":"a2","status":"not_yet_available"},
-  {"id":"general-el-b1","title":"General EL B1","track":"General","lang":"el","level":"b1","status":"not_yet_available"},
+  {"id":"general-el-a1","title":"General Greek A1","track":"General","lang":"el","level":"a1"},
+  {"id":"general-el-a2","title":"General Greek A2","track":"General","lang":"el","level":"a2"},
+  {"id":"general-el-b1","title":"General Greek B1","track":"General","lang":"el","level":"b1"},
   {"id":"general-el-b2","title":"General EL B2","track":"General","lang":"el","level":"b2","status":"not_yet_available"},
   {"id":"general-el-c1","title":"General EL C1","track":"General","lang":"el","level":"c1","status":"not_yet_available"},
   {"id":"general-el-c2","title":"General EL C2","track":"General","lang":"el","level":"c2","status":"not_yet_available"},
-  {"id":"exam-en-b1","title":"Exam EN B1","track":"Exam","lang":"en","level":"b1","status":"not_yet_available"},
-  {"id":"exam-en-b2","title":"Exam EN B2","track":"Exam","lang":"en","level":"b2","status":"not_yet_available"},
-  {"id":"exam-en-c1","title":"Exam EN C1","track":"Exam","lang":"en","level":"c1","status":"not_yet_available"},
-  {"id":"exam-en-c2","title":"Exam EN C2","track":"Exam","lang":"en","level":"c2","status":"not_yet_available"},
-  {"id":"exam-fr-b1","title":"Exam FR B1","track":"Exam","lang":"fr","level":"b1","status":"not_yet_available"},
-  {"id":"exam-fr-b2","title":"Exam FR B2","track":"Exam","lang":"fr","level":"b2","status":"not_yet_available"},
-  {"id":"exam-fr-c1","title":"Exam FR C1","track":"Exam","lang":"fr","level":"c1","status":"not_yet_available"},
-  {"id":"exam-fr-c2","title":"Exam FR C2","track":"Exam","lang":"fr","level":"c2","status":"not_yet_available"},
-  {"id":"general-en-a0-a1","title":"General English A0–A1","track":"General","lang":"en","level":"a0-a1","levels":["a0","a1"]},
-  {"id":"vocabulary-en-a1","title":"Vocabulary Practice A1 - Elementary","track":"General","lang":"en","level":"a1","status":"not_yet_available"},
-  {"id":"general-en-a2","title":"General English A2","track":"General","lang":"en","level":"a2"},
+  {"id":"exam-en-b1","title":"Exam EN B1","track":"Exam","lang":"en","level":"b1"},
+  {"id":"exam-en-b2","title":"Exam EN B2","track":"Exam","lang":"en","level":"b2"},
+  {"id":"exam-en-c1","title":"Exam EN C1","track":"Exam","lang":"en","level":"c1"},
+  {"id":"exam-en-c2","title":"Exam EN C2","track":"Exam","lang":"en","level":"c2"},
+  {"id":"exam-fr-b1","title":"Exam FR B1","track":"Exam","lang":"fr","level":"b1"},
+  {"id":"exam-fr-b2","title":"Exam FR B2","track":"Exam","lang":"fr","level":"b2"},
+  {"id":"exam-fr-c1","title":"Exam FR C1","track":"Exam","lang":"fr","level":"c1"},
+  {"id":"exam-fr-c2","title":"Exam FR C2","track":"Exam","lang":"fr","level":"c2"},
+  {"id":"general-en-a1-entry","title":"General English A1 Starter","track":"General","lang":"en","level":"a1","levels":["a1"],"status":"not_yet_available"},
+  {"id":"general-en-a1","title":"General English A1","track":"General","lang":"en","level":"a1"},
+  {"id":"general-en-a2","title":"General English A2 (legacy)","track":"General","lang":"en","level":"a2","status":"not_yet_available"},
+  {"id":"general-en-a2-curriculum","title":"General English A2","track":"General","lang":"en","level":"a2"},
   {"id":"phrasal-verbs-en-a2","title":"Phrasal Verbs A2 - Pre-Intermediate","track":"General","lang":"en","level":"a2","status":"not_yet_available"},
-  {"id":"vocabulary-en-a2","title":"Vocabulary Practice A2 - Pre-Intermediate","track":"General","lang":"en","level":"a2","status":"not_yet_available"},
-  {"id":"general-en-b1","title":"General English B1","track":"General","lang":"en","level":"b1","status":"not_yet_available"},
+  {"id":"general-en-b1","title":"General English B1","track":"General","lang":"en","level":"b1"},
   {"id":"phrasal-verbs-en-b1","title":"Phrasal Verbs B1 - Intermediate","track":"General","lang":"en","level":"b1","status":"not_yet_available"},
-  {"id":"vocabulary-en-b1","title":"Vocabulary Practice B1 - Intermediate","track":"General","lang":"en","level":"b1","status":"not_yet_available"},
   {"id":"general-en-b2","title":"General English B2","track":"General","lang":"en","level":"b2"},
   {"id":"phrasal-verbs-en-b2","title":"Phrasal Verbs B2 - Upper-Intermediate","track":"General","lang":"en","level":"b2","status":"not_yet_available"},
   {"id":"general-en-c1","title":"General English C1","track":"General","lang":"en","level":"c1"},
-  {"id":"general-en-c2","title":"General English C2","track":"General","lang":"en","level":"c2","status":"not_yet_available"},
+  {"id":"general-en-c2","title":"General English C2","track":"General","lang":"en","level":"c2"},
   {"id":"introductory-english","title":"CosyLanguages Introductory Diagnostic Lessons","track":"General","lang":"en","level":"introductory-english"},
-  {"id":"grammar-en-a0","title":"Grammar Practice A0","track":"Grammar","lang":"en","level":"a0","status":"not_yet_available"},
   {"id":"grammar-en-a1","title":"Grammar Practice A1","track":"Grammar","lang":"en","level":"a1","status":"not_yet_available"},
   {"id":"grammar-en-a2","title":"Grammar Practice A2","track":"Grammar","lang":"en","level":"a2","status":"not_yet_available"},
   {"id":"grammar-en-b1","title":"Grammar Practice B1","track":"Grammar","lang":"en","level":"b1","status":"not_yet_available"},
   {"id":"grammar-en-b2","title":"Grammar Practice B2","track":"Grammar","lang":"en","level":"b2","status":"not_yet_available"},
   {"id":"grammar-en-c1","title":"Grammar Practice C1","track":"Grammar","lang":"en","level":"c1","status":"not_yet_available"},
-  {"id":"professional-en-b1","title":"Professional EN B1","track":"Professional","lang":"en","level":"b1","status":"not_yet_available"},
-  {"id":"professional-en-b2","title":"Professional EN B2","track":"Professional","lang":"en","level":"b2","status":"not_yet_available"},
-  {"id":"professional-en-c1","title":"Professional EN C1","track":"Professional","lang":"en","level":"c1","status":"not_yet_available"},
-  {"id":"professional-en-c2","title":"Professional EN C2","track":"Professional","lang":"en","level":"c2","status":"not_yet_available"},
+  {"id":"professional-en-b1","title":"Professional EN B1","track":"Professional","lang":"en","level":"b1"},
+  {"id":"professional-en-b2","title":"Professional EN B2","track":"Professional","lang":"en","level":"b2"},
+  {"id":"professional-en-c1","title":"Professional EN C1","track":"Professional","lang":"en","level":"c1"},
+  {"id":"professional-en-c2","title":"Professional EN C2","track":"Professional","lang":"en","level":"c2"},
   {"id":"pronunciation-en-a1","title":"Pronunciation EN A1","track":"Pronunciation","lang":"en","level":"a1"},
   {"id":"pronunciation-en-a2","title":"Pronunciation EN A2","track":"Pronunciation","lang":"en","level":"a2"},
   {"id":"pronunciation-en-b1","title":"Pronunciation EN B1","track":"Pronunciation","lang":"en","level":"b1"},
@@ -111,78 +101,71 @@ window.CosyAuth.FULL_MANIFEST = [
   {"id":"spoken-en-b1","title":"Spoken English B1 - Intermediate","track":"Spoken","lang":"en","level":"b1"},
   {"id":"spoken-en-b2","title":"Spoken English B2 - Upper-Intermediate","track":"Spoken","lang":"en","level":"b2"},
   {"id":"spoken-en-c1","title":"Spoken English C1 - Advanced","track":"Spoken","lang":"en","level":"c1"},
-  {"id":"spoken-en-c2","title":"Spoken EN C2","track":"Spoken","lang":"en","level":"c2","status":"not_yet_available"},
-  {"id":"travelling-en-a1","title":"Travelling EN A1","track":"Travelling","lang":"en","level":"a1","status":"not_yet_available"},
-  {"id":"travelling-en-a2","title":"Travelling EN A2","track":"Travelling","lang":"en","level":"a2","status":"not_yet_available"},
-  {"id":"travelling-en-b1","title":"Travelling EN B1","track":"Travelling","lang":"en","level":"b1","status":"not_yet_available"},
-  {"id":"general-es-a0","title":"General ES A0","track":"General","lang":"es","level":"a0","status":"not_yet_available"},
-  {"id":"general-es-a1","title":"General ES A1","track":"General","lang":"es","level":"a1","status":"not_yet_available"},
+  {"id":"spoken-en-c2","title":"Spoken EN C2","track":"Spoken","lang":"en","level":"c2"},
+  {"id":"travelling-en-a1","title":"Travelling EN A1","track":"Travelling","lang":"en","level":"a1"},
+  {"id":"travelling-en-a2","title":"Travelling EN A2","track":"Travelling","lang":"en","level":"a2"},
+  {"id":"travelling-en-b1","title":"Travelling EN B1","track":"Travelling","lang":"en","level":"b1"},
+  {"id":"general-es-a1","title":"General Spanish A1","track":"General","lang":"es","level":"a1"},
   {"id":"general-es-a2","title":"General ES A2","track":"General","lang":"es","level":"a2","status":"not_yet_available"},
   {"id":"general-es-b1","title":"General ES B1","track":"General","lang":"es","level":"b1","status":"not_yet_available"},
   {"id":"general-es-b2","title":"General ES B2","track":"General","lang":"es","level":"b2","status":"not_yet_available"},
   {"id":"general-es-c1","title":"General ES C1","track":"General","lang":"es","level":"c1","status":"not_yet_available"},
   {"id":"general-es-c2","title":"General ES C2","track":"General","lang":"es","level":"c2","status":"not_yet_available"},
-  {"id":"general-fr-a0","title":"General FR A0","track":"General","lang":"fr","level":"a0","status":"not_yet_available"},
-  {"id":"general-fr-a1","title":"General FR A1","track":"General","lang":"fr","level":"a1","status":"not_yet_available"},
-  {"id":"general-fr-a2","title":"General FR A2","track":"General","lang":"fr","level":"a2","status":"not_yet_available"},
-  {"id":"general-fr-b1","title":"General FR B1","track":"General","lang":"fr","level":"b1","status":"not_yet_available"},
-  {"id":"general-fr-b2","title":"General FR B2","track":"General","lang":"fr","level":"b2","status":"not_yet_available"},
-  {"id":"general-fr-c1","title":"General FR C1","track":"General","lang":"fr","level":"c1","status":"not_yet_available"},
-  {"id":"general-fr-c2","title":"General FR C2","track":"General","lang":"fr","level":"c2","status":"not_yet_available"},
-  {"id":"professional-fr-b1","title":"Professional FR B1","track":"Professional","lang":"fr","level":"b1","status":"not_yet_available"},
-  {"id":"professional-fr-b2","title":"Professional FR B2","track":"Professional","lang":"fr","level":"b2","status":"not_yet_available"},
-  {"id":"professional-fr-c1","title":"Professional FR C1","track":"Professional","lang":"fr","level":"c1","status":"not_yet_available"},
-  {"id":"professional-fr-c2","title":"Professional FR C2","track":"Professional","lang":"fr","level":"c2","status":"not_yet_available"},
+  {"id":"general-fr-a1","title":"General French A1","track":"General","lang":"fr","level":"a1"},
+  {"id":"general-fr-a2","title":"General French A2","track":"General","lang":"fr","level":"a2"},
+  {"id":"general-fr-b1","title":"General French B1","track":"General","lang":"fr","level":"b1"},
+  {"id":"general-fr-b2","title":"General French B2","track":"General","lang":"fr","level":"b2"},
+  {"id":"general-fr-c1","title":"General French C1","track":"General","lang":"fr","level":"c1"},
+  {"id":"general-fr-c2","title":"General French C2","track":"General","lang":"fr","level":"c2"},
+  {"id":"professional-fr-b1","title":"Professional FR B1","track":"Professional","lang":"fr","level":"b1"},
+  {"id":"professional-fr-b2","title":"Professional FR B2","track":"Professional","lang":"fr","level":"b2"},
+  {"id":"professional-fr-c1","title":"Professional FR C1","track":"Professional","lang":"fr","level":"c1"},
+  {"id":"professional-fr-c2","title":"Professional FR C2","track":"Professional","lang":"fr","level":"c2"},
   {"id":"pronunciation-fr-a1","title":"Pronunciation FR A1","track":"Pronunciation","lang":"fr","level":"a1"},
   {"id":"pronunciation-fr-a2","title":"Pronunciation FR A2","track":"Pronunciation","lang":"fr","level":"a2"},
   {"id":"pronunciation-fr-b1","title":"Pronunciation FR B1","track":"Pronunciation","lang":"fr","level":"b1"},
   {"id":"pronunciation-fr-b2","title":"Pronunciation FR B2","track":"Pronunciation","lang":"fr","level":"b2"},
   {"id":"pronunciation-fr-c1","title":"Pronunciation FR C1","track":"Pronunciation","lang":"fr","level":"c1"},
   {"id":"pronunciation-fr-c2","title":"Pronunciation FR C2","track":"Pronunciation","lang":"fr","level":"c2"},
-  {"id":"spoken-fr-a1","title":"Spoken FR A1","track":"Spoken","lang":"fr","level":"a1","status":"not_yet_available"},
-  {"id":"spoken-fr-a2","title":"Spoken FR A2","track":"Spoken","lang":"fr","level":"a2","status":"not_yet_available"},
-  {"id":"spoken-fr-b1","title":"Spoken FR B1","track":"Spoken","lang":"fr","level":"b1","status":"not_yet_available"},
-  {"id":"spoken-fr-b2","title":"Spoken FR B2","track":"Spoken","lang":"fr","level":"b2","status":"not_yet_available"},
-  {"id":"spoken-fr-c1","title":"Spoken FR C1","track":"Spoken","lang":"fr","level":"c1","status":"not_yet_available"},
-  {"id":"spoken-fr-c2","title":"Spoken FR C2","track":"Spoken","lang":"fr","level":"c2","status":"not_yet_available"},
-  {"id":"travelling-fr-a1","title":"Travelling FR A1","track":"Travelling","lang":"fr","level":"a1","status":"not_yet_available"},
-  {"id":"travelling-fr-a2","title":"Travelling FR A2","track":"Travelling","lang":"fr","level":"a2","status":"not_yet_available"},
-  {"id":"travelling-fr-b1","title":"Travelling FR B1","track":"Travelling","lang":"fr","level":"b1","status":"not_yet_available"},
-  {"id":"general-hy-a0","title":"General HY A0","track":"General","lang":"hy","level":"a0","status":"not_yet_available"},
+  {"id":"spoken-fr-a1","title":"Spoken FR A1","track":"Spoken","lang":"fr","level":"a1"},
+  {"id":"spoken-fr-a2","title":"Spoken FR A2","track":"Spoken","lang":"fr","level":"a2"},
+  {"id":"spoken-fr-b1","title":"Spoken FR B1","track":"Spoken","lang":"fr","level":"b1"},
+  {"id":"spoken-fr-b2","title":"Spoken FR B2","track":"Spoken","lang":"fr","level":"b2"},
+  {"id":"spoken-fr-c1","title":"Spoken FR C1","track":"Spoken","lang":"fr","level":"c1"},
+  {"id":"spoken-fr-c2","title":"Spoken FR C2","track":"Spoken","lang":"fr","level":"c2"},
+  {"id":"travelling-fr-a1","title":"Travelling FR A1","track":"Travelling","lang":"fr","level":"a1"},
+  {"id":"travelling-fr-a2","title":"Travelling FR A2","track":"Travelling","lang":"fr","level":"a2"},
+  {"id":"travelling-fr-b1","title":"Travelling FR B1","track":"Travelling","lang":"fr","level":"b1"},
   {"id":"general-hy-a1","title":"General HY A1","track":"General","lang":"hy","level":"a1","status":"not_yet_available"},
   {"id":"general-hy-a2","title":"General HY A2","track":"General","lang":"hy","level":"a2","status":"not_yet_available"},
   {"id":"general-hy-b1","title":"General HY B1","track":"General","lang":"hy","level":"b1","status":"not_yet_available"},
   {"id":"general-hy-b2","title":"General HY B2","track":"General","lang":"hy","level":"b2","status":"not_yet_available"},
   {"id":"general-hy-c1","title":"General HY C1","track":"General","lang":"hy","level":"c1","status":"not_yet_available"},
   {"id":"general-hy-c2","title":"General HY C2","track":"General","lang":"hy","level":"c2","status":"not_yet_available"},
-  {"id":"general-it-a0","title":"General IT A0","track":"General","lang":"it","level":"a0","status":"not_yet_available"},
-  {"id":"general-it-a1","title":"General IT A1","track":"General","lang":"it","level":"a1","status":"not_yet_available"},
-  {"id":"general-it-a2","title":"General IT A2","track":"General","lang":"it","level":"a2","status":"not_yet_available"},
-  {"id":"general-it-b1","title":"General IT B1","track":"General","lang":"it","level":"b1","status":"not_yet_available"},
+  {"id":"general-it-a1","title":"General Italian A1","track":"General","lang":"it","level":"a1"},
+  {"id":"general-it-a2","title":"General Italian A2","track":"General","lang":"it","level":"a2"},
+  {"id":"general-it-b1","title":"General Italian B1","track":"General","lang":"it","level":"b1"},
   {"id":"general-it-b2","title":"General IT B2","track":"General","lang":"it","level":"b2","status":"not_yet_available"},
   {"id":"general-it-c1","title":"General IT C1","track":"General","lang":"it","level":"c1","status":"not_yet_available"},
   {"id":"general-it-c2","title":"General IT C2","track":"General","lang":"it","level":"c2","status":"not_yet_available"},
-  {"id":"general-ka-a0","title":"General KA A0","track":"General","lang":"ka","level":"a0","status":"not_yet_available"},
   {"id":"general-ka-a1","title":"General KA A1","track":"General","lang":"ka","level":"a1","status":"not_yet_available"},
   {"id":"general-ka-a2","title":"General KA A2","track":"General","lang":"ka","level":"a2","status":"not_yet_available"},
   {"id":"general-ka-b1","title":"General KA B1","track":"General","lang":"ka","level":"b1","status":"not_yet_available"},
   {"id":"general-ka-b2","title":"General KA B2","track":"General","lang":"ka","level":"b2","status":"not_yet_available"},
   {"id":"general-ka-c1","title":"General KA C1","track":"General","lang":"ka","level":"c1","status":"not_yet_available"},
   {"id":"general-ka-c2","title":"General KA C2","track":"General","lang":"ka","level":"c2","status":"not_yet_available"},
-  {"id":"general-pt-a0","title":"General PT A0","track":"General","lang":"pt","level":"a0","status":"not_yet_available"},
-  {"id":"general-pt-a1","title":"General PT A1","track":"General","lang":"pt","level":"a1","status":"not_yet_available"},
+  {"id":"general-pt-a1","title":"General Portuguese A1","track":"General","lang":"pt","level":"a1"},
   {"id":"general-pt-a2","title":"General PT A2","track":"General","lang":"pt","level":"a2","status":"not_yet_available"},
   {"id":"general-pt-b1","title":"General PT B1","track":"General","lang":"pt","level":"b1","status":"not_yet_available"},
   {"id":"general-pt-b2","title":"General PT B2","track":"General","lang":"pt","level":"b2","status":"not_yet_available"},
   {"id":"general-pt-c1","title":"General PT C1","track":"General","lang":"pt","level":"c1","status":"not_yet_available"},
   {"id":"general-pt-c2","title":"General PT C2","track":"General","lang":"pt","level":"c2","status":"not_yet_available"},
-  {"id":"general-ru-a0","title":"General RU A0","track":"General","lang":"ru","level":"a0","status":"not_yet_available"},
-  {"id":"general-ru-a1","title":"General RU A1","track":"General","lang":"ru","level":"a1","status":"not_yet_available"},
-  {"id":"general-ru-a2","title":"General RU A2","track":"General","lang":"ru","level":"a2","status":"not_yet_available"},
-  {"id":"general-ru-b1","title":"General RU B1","track":"General","lang":"ru","level":"b1","status":"not_yet_available"},
-  {"id":"general-ru-b2","title":"General RU B2","track":"General","lang":"ru","level":"b2","status":"not_yet_available"},
-  {"id":"general-ru-c1","title":"General RU C1","track":"General","lang":"ru","level":"c1","status":"not_yet_available"},
-  {"id":"general-ru-c2","title":"General RU C2","track":"General","lang":"ru","level":"c2","status":"not_yet_available"},
+  {"id":"general-ru-a1","title":"General RU A1","track":"General","lang":"ru","level":"a1"},
+  {"id":"general-ru-a2","title":"General RU A2","track":"General","lang":"ru","level":"a2"},
+  {"id":"general-ru-b1","title":"General RU B1","track":"General","lang":"ru","level":"b1"},
+  {"id":"general-ru-b2","title":"General RU B2","track":"General","lang":"ru","level":"b2"},
+  {"id":"general-ru-c1","title":"General RU C1","track":"General","lang":"ru","level":"c1"},
+  {"id":"general-ru-c2","title":"General RU C2","track":"General","lang":"ru","level":"c2"},
   {"id":"professional-ru-b1","title":"Professional RU B1","track":"Professional","lang":"ru","level":"b1","status":"not_yet_available"},
   {"id":"professional-ru-b2","title":"Professional RU B2","track":"Professional","lang":"ru","level":"b2","status":"not_yet_available"},
   {"id":"professional-ru-c1","title":"Professional RU C1","track":"Professional","lang":"ru","level":"c1","status":"not_yet_available"},
@@ -202,21 +185,10 @@ window.CosyAuth.FULL_MANIFEST = [
   {"id":"travelling-ru-a1","title":"Travelling RU A1","track":"Travelling","lang":"ru","level":"a1","status":"not_yet_available"},
   {"id":"travelling-ru-a2","title":"Travelling RU A2","track":"Travelling","lang":"ru","level":"a2","status":"not_yet_available"},
   {"id":"travelling-ru-b1","title":"Travelling RU B1","track":"Travelling","lang":"ru","level":"b1","status":"not_yet_available"},
-  {"id":"general-tt-a0","title":"General TT A0","track":"General","lang":"tt","level":"a0","status":"not_yet_available"},
   {"id":"general-tt-a1","title":"General TT A1","track":"General","lang":"tt","level":"a1","status":"not_yet_available"},
   {"id":"general-tt-a2","title":"General TT A2","track":"General","lang":"tt","level":"a2","status":"not_yet_available"},
   {"id":"general-tt-b1","title":"General TT B1","track":"General","lang":"tt","level":"b1","status":"not_yet_available"},
   {"id":"general-tt-b2","title":"General TT B2","track":"General","lang":"tt","level":"b2","status":"not_yet_available"},
-  {"id":"general-tt-c1","title":"General TT C1","track":"General","lang":"tt","level":"c1","status":"not_yet_available"},
-  {"id":"general-tt-c2","title":"General TT C2","track":"General","lang":"tt","level":"c2","status":"not_yet_available"},
-  {"id":"cinema-en-a1","title":"Cinema Club English A1","track":"Cinema","lang":"en","level":"a1","status":"not_yet_available"},
-  {"id":"cinema-en-a2","title":"Cinema Club English A2","track":"Cinema","lang":"en","level":"a2","status":"not_yet_available"},
-  {"id":"cinema-en-b1","title":"Cinema Club English B1","track":"Cinema","lang":"en","level":"b1"},
-  {"id":"cinema-fr-b1","title":"Cinema Club French B1","track":"Cinema","lang":"fr","level":"b1"},
-  {"id":"cinema-ru-b1","title":"Cinema Club Russian B1","track":"Cinema","lang":"ru","level":"b1"},
-  {"id":"cinema-en-b2","title":"Cinema Club English B2","track":"Cinema","lang":"en","level":"b2","status":"not_yet_available"},
-  {"id":"cinema-en-c1","title":"Cinema Club English C1","track":"Cinema","lang":"en","level":"c1","status":"not_yet_available"},
-  {"id":"cinema-en-c2","title":"Cinema Club English C2","track":"Cinema","lang":"en","level":"c2","status":"not_yet_available"},
   {"id":"discussion-en-a1","title":"Special Discussion English A1","track":"Discussion","lang":"en","level":"a1","status":"not_yet_available"},
   {"id":"discussion-en-a2","title":"Special Discussion English A2","track":"Discussion","lang":"en","level":"a2"},
   {"id":"discussion-en-b1","title":"Special Discussion English B1","track":"Discussion","lang":"en","level":"b1"},
@@ -293,7 +265,7 @@ window.CosyAuth.renderState = function(options) {
       <section class="cosy-state__card" role="${alert ? 'alert' : 'status'}">
         <span class="cosy-state__brand">
           <img src="shared/img/logo.svg" alt="">
-          <span>COSY platform</span>
+          <span>COSYlanguages</span>
         </span>
         <p class="cosy-state__kicker">${escapeStateText(opts.kicker || 'Platform')}</p>
         <h1>${escapeStateText(opts.title || '')}</h1>
@@ -348,6 +320,14 @@ window.CosyAuth.getAuthAndProfile = async function() {
         return null;
       }
       profile = { ...data, role: String(data.role).toLowerCase() };
+      if (profile.role === 'student') {
+        await window.CosyAuth.loadAccessGrants();
+        await window.CosyAuth.loadActiveEnrollments();
+      } else {
+        window.CosyAuth.grantedCourseIds = new Set();
+        window.CosyAuth.activeEnrollments = [];
+        window.CosyAuth.enrollmentCourseIds = new Set();
+      }
     } catch (err) {
       console.error('[CosyAuth] Error fetching user profile:', err);
       window.CosyAuth.renderAccessDenied(
@@ -422,11 +402,81 @@ window.CosyAuth.renderAccessDenied = function(title, message) {
  * @param {Object} profile - User profile from profiles table
  * @returns {boolean}
  */
+window.CosyAuth.grantedCourseIds = new Set();
+
+/**
+ * Active learning products for the signed-in student. One row is one course
+ * enrollment, so a learner in French A1 General and Italian A2 General gets
+ * two entries rather than one merged dashboard.
+ * @type {Array<Object>}
+ */
+window.CosyAuth.activeEnrollments = [];
+window.CosyAuth.enrollmentCourseIds = new Set();
+
+/**
+ * Loads the signed-in student's active per-course grants. RLS returns only
+ * the caller's own rows. The result is cached on CosyAuth so the synchronous
+ * catalog filters can use it.
+ * @returns {Promise<Set<string>>}
+ */
+window.CosyAuth.loadAccessGrants = async function() {
+  const client = window.CosyAuth.client;
+  if (!client) return window.CosyAuth.grantedCourseIds;
+  try {
+    const { data, error } = await client.rpc('list_my_active_course_grants');
+    if (error) {
+      console.warn('[CosyAuth] Could not load course grants:', error);
+      return window.CosyAuth.grantedCourseIds;
+    }
+    const ids = new Set(
+      (data || [])
+        .map(row => row.course_id)
+        .filter(Boolean)
+    );
+    window.CosyAuth.grantedCourseIds = ids;
+    return ids;
+  } catch (err) {
+    console.warn('[CosyAuth] Could not load course grants:', err);
+    return window.CosyAuth.grantedCourseIds;
+  }
+};
+
+/**
+ * Loads the enrollment rows behind the student's product cards. The RPC is
+ * additive: older databases may not have it yet, so a failure leaves the
+ * existing grant-based catalog working.
+ * @returns {Promise<Array<Object>>}
+ */
+window.CosyAuth.loadActiveEnrollments = async function() {
+  const client = window.CosyAuth.client;
+  if (!client) return window.CosyAuth.activeEnrollments;
+  try {
+    const { data, error } = await client.rpc('list_my_active_enrollments');
+    if (error) {
+      console.warn('[CosyAuth] Could not load active enrollments:', error);
+      return window.CosyAuth.activeEnrollments;
+    }
+    const rows = Array.isArray(data) ? data.filter(row => row && row.enrollment_id && row.course_id) : [];
+    window.CosyAuth.activeEnrollments = rows;
+    window.CosyAuth.enrollmentCourseIds = new Set(rows.map(row => row.course_id));
+    return rows;
+  } catch (err) {
+    console.warn('[CosyAuth] Could not load active enrollments:', err);
+    return window.CosyAuth.activeEnrollments;
+  }
+};
+
 window.CosyAuth.isCourseAccessible = function(course, profile) {
   if (!profile) return false;
 
   // Founder role has unrestricted access
   if (profile.role === 'founder') return true;
+
+  const grantedCourseIds = window.CosyAuth.grantedCourseIds;
+  const enrollmentCourseIds = window.CosyAuth.enrollmentCourseIds;
+  const courseId = course && (course.id || course.course_id || course.course);
+  if (courseId && grantedCourseIds && grantedCourseIds.has(courseId)) return true;
+  if (courseId && enrollmentCourseIds && enrollmentCourseIds.has(courseId)) return true;
 
   const langAccess = Array.isArray(profile.language_access) ? profile.language_access : [];
   const courseLevel = profile.course_level || '*';
@@ -437,8 +487,8 @@ window.CosyAuth.isCourseAccessible = function(course, profile) {
 
   if (!langAllowed) return false;
 
-  // 2. Level Check. Combined courses can declare `levels` (for example A0 and A1)
-  // while a profile may be entitled to one level, both, or a range such as "a0-a1".
+  // 2. Level Check. Combined courses can declare `levels` (for example A1 and A1)
+  // while a profile may be entitled to one level, both, or a range such as "a1".
   const normalizeLevels = (value) => {
     const values = Array.isArray(value) ? value : [value];
     return values.flatMap((entry) => {
@@ -461,8 +511,11 @@ window.CosyAuth.isCourseAccessible = function(course, profile) {
 };
 
 window.CosyAuth.canAccessCourseId = function(courseId, profile) {
+  if (!profile) return false;
   const course = (window.CosyAuth.FULL_MANIFEST || []).find(item => item.id === courseId);
-  if (!course || !profile) return false;
+  if (!course) {
+    return Boolean(window.CosyAuth.grantedCourseIds && window.CosyAuth.grantedCourseIds.has(courseId));
+  }
   if (course.status === 'not_yet_available' && profile.role !== 'founder') return false;
   return window.CosyAuth.isCourseAccessible(course, profile);
 };
@@ -500,5 +553,8 @@ window.CosyAuth.logout = async function() {
   if (window.CosyAuth.client) {
     await window.CosyAuth.client.auth.signOut();
   }
+  window.CosyAuth.grantedCourseIds = new Set();
+  window.CosyAuth.activeEnrollments = [];
+  window.CosyAuth.enrollmentCourseIds = new Set();
   window.location.href = `login.html?v=${COSY_LOGIN_VERSION}`;
 };

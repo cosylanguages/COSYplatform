@@ -1,0 +1,24 @@
+{
+  "note": "Decks that cite no manual page and do so on purpose. The audit reports them as no-links-by-design instead of no-links, so a real broken link is not lost among known ones. Every entry carries the reason; a deck listed here is not repaired by fix-manual-links.py because there is nothing to infer from.",
+  "courses": {
+    "science-en": "science content decks, reused by the discussion courses; each teaches a science topic and slide 5 carries no grammar focus, so there is no page to link"
+  },
+  "decks": {
+    "general-english-a2-curriculum": {
+      "en-a2c-chat-language": "vocabulary-led deck built by build_vocab_deck: slide 5 is a Register and usage focus because the lesson carries no grammar id",
+      "en-a2c-sms-english": "vocabulary-led deck built by build_vocab_deck: slide 5 is a Register and usage focus because the lesson carries no grammar id",
+      "en-a2c-office-slang": "vocabulary-led deck built by build_vocab_deck: slide 5 is a Register and usage focus because the lesson carries no grammar id",
+      "en-a2c-common-food-idioms": "vocabulary-led deck built by build_vocab_deck: slide 5 is a Register and usage focus because the lesson carries no grammar id",
+      "en-a2c-animal-idioms": "vocabulary-led deck built by build_vocab_deck: slide 5 is a Register and usage focus because the lesson carries no grammar id"
+    },
+    "english-b2": {
+      "english-b2-lesson-01-hygge": "legacy deck in the retired lessons/english-b2 folder, superseded by lessons/general-english-b2; kept for the record, not linked"
+    },
+    "english-c1": {
+      "opposites-attract": "legacy deck in the retired lessons/english-c1 folder, superseded by lessons/general-english-c1; kept for the record, not linked"
+    },
+    "introductory": {
+      "introductory-b1": "diagnostic placement lesson: it samples the four skills to place a learner and teaches no grammar point of its own"
+    }
+  }
+}

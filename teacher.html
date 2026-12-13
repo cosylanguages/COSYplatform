@@ -8,8 +8,14 @@
   <meta name="description" content="Manage course roadmaps, view lesson materials, and guide student sessions.">
   <link rel="icon" href="shared/img/favicon.svg" type="image/svg+xml">
   <title>Teacher Workspace · COSYlanguages</title>
-  <link rel="stylesheet" href="shared/css/tokens.css?v=20261125-2">
-  <link rel="stylesheet" href="shared/styles/style.css?v=20261125-2">
+  <link rel="stylesheet" href="shared/css/tokens.css?v=20261207-1">
+  <link rel="stylesheet" href="shared/css/lesson-skin.css?v=20261211-1">
+  <link rel="stylesheet" href="shared/styles/style.css?v=20261207-1">
+  <link rel="stylesheet" href="shared/css/dashboard-shell.css?v=20261208-1">
+  <link rel="stylesheet" href="shared/css/teacher-attention.css?v=20261207-1">
+  <link rel="stylesheet" href="shared/css/teacher-next.css?v=20261207-1">
+  <link rel="stylesheet" href="shared/css/teacher-session-status.css?v=20261208-1">
+  <link rel="stylesheet" href="shared/css/teacher-taught-lessons.css?v=20261209-1">
   <style>
     /* Teacher Page Specific Styles */
     :root {
@@ -949,10 +955,8 @@
     }
     .teacher-delete-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
     .teacher-delete-actions .btn { padding: 8px 12px; font-size: 0.8rem; }
-    html[data-theme="dark"] .teacher-scope-option,
-    body.theme-dark .teacher-scope-option { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.15); }
-    html[data-theme="dark"] .teacher-delete-note,
-    body.theme-dark .teacher-delete-note { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.35); color: #fcd34d; }
+
+
 
     .teacher-empty {
       margin: 0;
@@ -969,7 +973,7 @@
       gap: 14px;
       align-items: center;
       border-color: var(--teacher-border, #ddd6fe);
-      background: linear-gradient(135deg, var(--teacher-light, #f3e8ff), var(--card-bg, #fff) 72%);
+      background: var(--teacher-light, #f3e8ff);
     }
 
     .teacher-appreciation__metric { display: flex; flex-direction: column; min-width: 0; }
@@ -1316,15 +1320,11 @@
       font-size: 0.72rem;
     }
 
-    html[data-theme="dark"],
-    body.theme-dark { --teacher-light: rgba(56, 189, 248, 0.14); --teacher-border: rgba(56, 189, 248, 0.3); }
 
-    html[data-theme="dark"] .teacher-catalog-box,
-    body.theme-dark .teacher-catalog-box { border-color: rgba(56, 189, 248, 0.2); background: rgba(56, 189, 248, 0.08); }
-    html[data-theme="dark"] .teacher-catalog-language select,
-    body.theme-dark .teacher-catalog-language select { background: var(--subtle-surface, #243244); }
-    html[data-theme="dark"] .teacher-course-badge,
-    body.theme-dark .teacher-course-badge { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
+
+
+
+
 
     @media (max-width: 1400px) { .teacher-catalog-matrix { column-count: 3; } }
     @media (max-width: 1100px) { .teacher-catalog-matrix { column-count: 2; } }
@@ -1337,18 +1337,12 @@
       .teacher-catalog-language select { width: 100%; }
     }
 
-    html[data-theme="dark"] .teacher-event--green,
-    body.theme-dark .teacher-event--green { background: rgba(34, 197, 94, 0.14); }
-    html[data-theme="dark"] .teacher-event--amber,
-    body.theme-dark .teacher-event--amber { background: rgba(245, 158, 11, 0.14); }
-    html[data-theme="dark"] .teacher-appreciation__note,
-    body.theme-dark .teacher-appreciation__note { border-color: rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.12); color: #fcd34d; }
-    html[data-theme="dark"] .teacher-chip--green,
-    body.theme-dark .teacher-chip--green { border-color: rgba(34, 197, 94, 0.3); background: rgba(34, 197, 94, 0.14); color: #86efac; }
-    html[data-theme="dark"] .teacher-status-pill--green,
-    body.theme-dark .teacher-status-pill--green { border-color: rgba(34, 197, 94, 0.3); background: rgba(34, 197, 94, 0.14); color: #86efac; }
-    html[data-theme="dark"] .teacher-status-pill--amber,
-    body.theme-dark .teacher-status-pill--amber { border-color: rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.12); color: #fcd34d; }
+
+
+
+
+
+
 
     @media (max-width: 1180px) {
       .teacher-dashboard-grid { grid-template-columns: minmax(0, 1fr); }
@@ -1387,37 +1381,46 @@
     }
   </style>
   <script src="vendor/supabase-js-2.49.1/supabase.js"></script>
-  <script src="shared/js/config.js"></script>
-  <script src="shared/js/auth-guard.js"></script>
-  <script src="shared/js/auth-sso.js"></script>
-  <script src="shared/js/cms-editor.js"></script>
-  <script src="shared/js/lazy-script.js"></script>
-  <script src="shared/js/grammar-focus.js"></script>
-  <script src="shared/js/lesson-resolver.js"></script>
-  <script src="shared/js/studio-media.js"></script>
-  <script src="shared/js/studio-games.js"></script>
-  <script src="shared/js/ui-toast.js"></script>
-  <script src="shared/js/i18n.js"></script>
-  <script src="shared/js/lang-switcher.js"></script>
-  <script src="shared/js/mode-switcher.js"></script>
-  <script src="shared/js/authoring.js"></script>
-  <link rel="stylesheet" href="https://cosylanguages.github.io/COSYlanguages/css/ecosystem-strip.css">
-  <link rel="stylesheet" href="shared/css/editorial.css?v=20261125-3">
+  <script src="shared/js/config.js?v=20261207-3"></script>
+  <script src="shared/js/auth-guard.js?v=20261207-3"></script>
+  <script src="shared/js/auth-sso.js?v=20261207-2"></script>
+  <script src="shared/js/cms-editor.js?v=20261207-3"></script>
+  <script src="shared/js/lazy-script.js?v=20261207-3"></script>
+  <script src="shared/js/grammar-focus.js?v=20261207-3"></script>
+  <script src="shared/js/lesson-skin.js?v=20261211-1"></script>
+  <script src="shared/js/lesson-resolver.js?v=20261211-2"></script>
+  <script src="shared/js/studio-media.js?v=20261207-3"></script>
+  <script src="shared/js/studio-games.js?v=20261207-3"></script>
+  <script src="shared/js/ui-toast.js?v=20261207-3"></script>
+  <script src="shared/js/dashboard-shell.js?v=20261208-1"></script>
+  <script src="shared/js/i18n.js?v=20261207-3"></script>
+  <script src="shared/js/teacher-attention.js?v=20261207-3"></script>
+  <script src="shared/js/teacher-next.js?v=20261207-3"></script>
+  <script src="shared/js/teacher-session-status.js?v=20261208-1"></script>
+  <script src="shared/js/teacher-taught-lessons.js?v=20261209-1"></script>
+  <script src="shared/js/teacher-homework.js?v=20261207-3"></script>
+  <script src="shared/js/lang-switcher.js?v=20261207-3"></script>
+  <script src="shared/js/mode-switcher.js?v=20261207-3"></script>
+  <script src="shared/js/authoring.js?v=20261207-3"></script>
+  <link rel="stylesheet" href="https://cosylanguages.github.io/COSYlanguages/css/ecosystem-strip.css?v=20261202-3">
+  <link rel="stylesheet" href="shared/css/editorial.css?v=20261207-6">
+  <link rel="stylesheet" href="shared/css/teacher-homework.css?v=20261207-1">
 </head>
 <body>
-<div data-ecosystem-strip data-self="platform" data-theme-toggle></div>
+<div data-ecosystem-strip data-self="platform"></div>
 
   <header class="manual-header">
     <div class="header-content">
       <div class="logo-badge" style="display: flex; align-items: center; gap: 10px;">
         <a href="teacher.html" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: inherit;">
-          <img src="shared/img/logo.svg" alt="COSY platform" style="height: 36px; width: 36px; object-fit: contain;">
-          <span>COSY platform</span>
+          <img src="shared/img/logo.svg" alt="COSYlanguages" style="height: 36px; width: 36px; object-fit: contain;">
+          <span>COSYlanguages</span>
         </a>
         <span class="badge-teacher">Teacher Workspace</span>
       </div>
       <div style="display: flex; align-items: center; gap: 12px;">
         <div id="founder-mode-switcher"></div>
+        <a href="homework.html" class="btn" style="background: #ecfdf5; color: #047857; padding: 4px 12px; text-decoration: none; font-size: 0.8rem; border-radius: 6px; font-weight: 700; white-space: nowrap;"><span data-i18n="homework.nav">Homework</span></a>
         <div id="user-info" style="font-size: 0.85rem; color: var(--cosy-color-ink-muted, #64748b); white-space: nowrap;"></div>
         <button onclick="window.CosyAuth.logout()" class="btn-logout" style="white-space: nowrap;">Log Out</button>
       </div>
@@ -1429,12 +1432,12 @@
   </main>
 
   <footer class="cosy-ecosystem-strip-footer">
-    🌐 Part of the COSY ecosystem •
-    <a href="https://cosylanguages.github.io/COSYlanguages/" target="_blank" rel="noopener">COSYlanguages 🏠</a> •
-    <a href="https://cosylanguages.github.io/COSYdata/" target="_blank" rel="noopener">COSYdata 📚</a> •
-    <a href="https://cosylanguages.github.io/COSYtools/" target="_blank" rel="noopener">COSYtools 🔎</a> •
-    <a href="https://cosylanguages.github.io/COSYgames/" target="_blank" rel="noopener">COSYgames 🎮</a> •
-    <a href="https://cosylanguages.github.io/COSYevents/" target="_blank" rel="noopener">COSYevents 🎉</a>
+    Part of the COSY ecosystem •
+    <a href="https://cosylanguages.github.io/COSYlanguages/" target="_blank" rel="noopener">COSYlanguages</a> •
+    <a href="https://cosylanguages.github.io/COSYdata/" target="_blank" rel="noopener">COSYdata</a> •
+    <a href="https://cosylanguages.github.io/COSYtools/" target="_blank" rel="noopener">COSYtools </a> •
+    <a href="https://cosylanguages.github.io/COSYgames/" target="_blank" rel="noopener">COSYgames </a> •
+    <a href="https://cosylanguages.github.io/COSYevents/" target="_blank" rel="noopener">COSYevents </a>
   </footer>
 
   <script>
@@ -1444,6 +1447,19 @@
     const lessonParam = urlParams.get('lesson');
     const langParam = urlParams.get('lang');
     const viewParam = urlParams.get('view');
+    // Sidebar views of the teacher workspace. `?view=dashboard` is the older name for the first one (home).
+    const TEACHER_SHELL_VIEWS = new Set(['home', 'schedule', 'students', 'review', 'practice', 'stats', 'notes']);
+    // The named "Needs you" queue is on by default now that it reads only data
+    // the dashboard already loads. `?teacherAttention=0` remains the off switch.
+    const TEACHER_ATTENTION_ENABLED = urlParams.get('teacherAttention') !== '0';
+    // The next-lesson hero is on by default, but it refuses to present the demo
+    // schedule as real. `?teacherNext=1` forces it for review; a real schedule
+    // source supplies studentId/courseId and then it renders automatically.
+    const TEACHER_NEXT_ENABLED = urlParams.get('teacherNext') !== '0';
+    const TEACHER_NEXT_FORCE = urlParams.get('teacherNext') === '1';
+    let teacherNextRequestToken = 0;
+    let teacherNextScheduledSessions = null;
+    let teacherNextScheduleLoadedAt = 0;
 
     async function initTeacherApp() {
       if (window.CosyI18n && window.CosyI18n.ready) {
@@ -1474,7 +1490,7 @@
           const { data: langData } = await client
             .from('teacher_languages')
             .select('language')
-            .eq('teacher_id', authData.user.id);
+            .or('user_id.eq.' + authData.user.id + ',teacher_id.eq.' + authData.user.id);
           if (langData && langData.length > 0) {
             serverProfile.language_access = langData.map(l => l.language);
           }
@@ -1504,7 +1520,7 @@
       if (isAuthor && authData.profile && authData.profile.role !== 'founder') {
         const badgeText = (window.CosyI18n && window.CosyI18n.t)
           ? window.CosyI18n.t('teacher.mainTeacherBadge')
-          : 'Main Teacher 🌟';
+          : 'Main Teacher ';
         userInfoText += ` <span style="background: #dbeafe; color: #1e40af; font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 9999px; border: 1px solid #bfdbfe; margin-left: 6px;" data-i18n="teacher.mainTeacherBadge">${badgeText}</span>`;
       }
       document.getElementById('user-info').innerHTML = userInfoText;
@@ -1523,7 +1539,7 @@
           return;
         }
         renderCourseRoadmap(courseParam, levelParam, authData.profile);
-      } else if ((viewParam || '').toLowerCase() === 'dashboard') {
+      } else if ((viewParam || '').toLowerCase() === 'dashboard' || TEACHER_SHELL_VIEWS.has((viewParam || '').toLowerCase())) {
         await renderTeacherOverview(authData.profile, fullManifest);
       } else {
         await renderTeacherCatalog(authData.profile, fullManifest);
@@ -1533,7 +1549,7 @@
     function renderAccessDenied(title, message) {
       document.getElementById('app-root').innerHTML = `
         <div class="access-denied">
-          <h2>🔒 ${title}</h2>
+          <h2>${title}</h2>
           <p>${message}</p>
         </div>
       `;
@@ -1542,14 +1558,14 @@
     function getLangFlag(code) {
       if (!code) return '';
       const flags = {
-        en: '🇬🇧',
-        fr: '🇫🇷',
-        ru: '🇷🇺',
-        es: '🇪🇸',
-        de: '🇩🇪',
-        it: '🇮🇹',
-        pt: '🇵🇹',
-        el: '🇬🇷'
+        en: '',
+        fr: '',
+        ru: '',
+        es: '',
+        de: '',
+        it: '',
+        pt: '',
+        el: ''
       };
       return flags[code.toLowerCase()] || '';
     }
@@ -1602,6 +1618,198 @@
       if (el) el.style.width = Math.max(0, Math.min(100, Number(value) || 0)) + '%';
     }
 
+    let teacherScheduleMissedSessions = null;
+    let teacherQualityUnreviewedPercent = 0;
+    let teacherQualityAttentionPercent = 0;
+    let teacherProgressMetricsState = 'loading';
+    let teacherSubmissionMetricsState = 'loading';
+    let teacherAssignmentMetricsState = 'loading';
+    let teacherScheduleMetricsState = 'loading';
+    window.teacherScheduleRows = [];
+
+    function updateTeacherQualityStatus() {
+      const pill = document.getElementById('quality-status-pill');
+      if (!pill) return;
+      if (!window.CosyTeacherNext || typeof window.CosyTeacherNext.summariseClassHealth !== 'function') {
+        pill.textContent = 'Data unavailable';
+        pill.classList.remove('teacher-status-pill--green', 'teacher-status-pill--amber');
+        return;
+      }
+      const state = window.CosyTeacherNext.summariseClassHealth({
+        progress: teacherProgressMetricsState,
+        submissions: teacherSubmissionMetricsState,
+        schedule: teacherScheduleMetricsState
+      }, {
+        unreviewedPercent: teacherQualityUnreviewedPercent,
+        attentionPercent: teacherQualityAttentionPercent,
+        missedSessions: teacherScheduleMissedSessions
+      });
+      const labels = {
+        checking: 'Checking…',
+        unavailable: 'Data unavailable',
+        needs_attention: 'Needs attention',
+        on_track: 'On track'
+      };
+      pill.textContent = labels[state];
+      pill.classList.toggle('teacher-status-pill--green', state === 'on_track');
+      pill.classList.toggle('teacher-status-pill--amber', state === 'needs_attention');
+    }
+
+    function updateTeacherScheduleHealth(sessions, requestState = 'loading') {
+      if (!Array.isArray(sessions)) {
+        teacherScheduleMetricsState = requestState;
+        teacherScheduleMissedSessions = null;
+        setTeacherText('quality-missed-value', '—');
+        setTeacherBar('quality-missed-bar', 0);
+        updateTeacherQualityStatus();
+        return;
+      }
+
+      if (!window.CosyTeacherNext || typeof window.CosyTeacherNext.summariseSessionAttendance !== 'function') {
+        teacherScheduleMetricsState = 'unavailable';
+        teacherScheduleMissedSessions = null;
+        setTeacherText('quality-missed-value', '—');
+        setTeacherBar('quality-missed-bar', 0);
+        updateTeacherQualityStatus();
+        return;
+      }
+
+      teacherScheduleMetricsState = 'ready';
+      const attendance = window.CosyTeacherNext.summariseSessionAttendance(sessions);
+      teacherScheduleMissedSessions = attendance.missed;
+      setTeacherText('quality-missed-value', attendance.missed);
+      setTeacherBar('quality-missed-bar', attendance.missedPercent);
+      updateTeacherQualityStatus();
+    }
+
+    async function fetchTeacherNextRoadmap(courseId) {
+      if (!courseId) return null;
+      const cache = window.teacherNextRoadmapCache || (window.teacherNextRoadmapCache = Object.create(null));
+      if (Object.prototype.hasOwnProperty.call(cache, courseId)) return cache[courseId];
+
+      const candidates = [
+        `roadmaps/${courseId}.json`,
+        `roadmaps/${courseId.replace('curriculum-', '')}.json`
+      ];
+      for (const path of candidates) {
+        try {
+          const response = await fetch(path, { cache: 'no-store' });
+          if (response.ok) {
+            const roadmap = await response.json();
+            cache[courseId] = roadmap;
+            return roadmap;
+          }
+        } catch (error) {
+          // Try the next candidate; a missing roadmap is not an error state.
+        }
+      }
+      cache[courseId] = null;
+      return null;
+    }
+
+    async function loadTeacherNextScheduledSessions() {
+      const now = Date.now();
+      if (teacherNextScheduledSessions && now - teacherNextScheduleLoadedAt < 30000) {
+        return teacherNextScheduledSessions;
+      }
+
+      const client = window.CosyAuth && window.CosyAuth.client;
+      if (!client || typeof client.rpc !== 'function') return null;
+
+      const { data, error } = await client.rpc('next_teaching_session');
+      if (error) throw error;
+
+      const rows = Array.isArray(data) ? data : [];
+      const sessions = rows
+        .map(row => window.CosyTeacherNext.normaliseScheduledSession(row))
+        .filter(Boolean);
+      teacherNextScheduledSessions = sessions;
+      teacherNextScheduleLoadedAt = now;
+      return sessions;
+    }
+
+    async function refreshTeacherNext() {
+      if (!TEACHER_NEXT_ENABLED || !window.CosyTeacherNext) return;
+      const container = document.getElementById('teacher-next');
+      if (!container) return;
+
+      try {
+        const token = ++teacherNextRequestToken;
+        let sessions = [];
+
+        if (TEACHER_NEXT_FORCE) {
+          sessions = Array.isArray(window.teacherWeekSessions) ? window.teacherWeekSessions : [];
+        } else {
+          sessions = await loadTeacherNextScheduledSessions();
+          if (!sessions || sessions.length === 0) {
+            container.hidden = true;
+            return;
+          }
+        }
+
+        const progressRows = Array.isArray(window.myStudentsProgressData) ? window.myStudentsProgressData : [];
+        const submissions = Array.isArray(window.allTeacherSubmissions) ? window.allTeacherSubmissions : [];
+        const profilesMap = Object.assign({}, window.studentProfilesMap || {});
+        progressRows.forEach(row => {
+          if (row && row.student_id && row.student_profile && !profilesMap[row.student_id]) {
+            profilesMap[row.student_id] = row.student_profile;
+          }
+        });
+
+        const baseState = window.CosyTeacherNext.computeNext({
+          sessions,
+          progressRows,
+          submissions,
+          profilesMap,
+          studentLabel: studentLabelFor,
+          now: Date.now()
+        });
+
+        let roadmap = null;
+        if (baseState.hasSession && baseState.courseId && !baseState.lesson) {
+          roadmap = await fetchTeacherNextRoadmap(baseState.courseId);
+        }
+        if (token !== teacherNextRequestToken) return;
+
+        window.CosyTeacherNext.mount({
+          container,
+          sessions,
+          progressRows,
+          submissions,
+          profilesMap,
+          roadmap,
+          studentLabel: studentLabelFor,
+          now: Date.now()
+        });
+      } catch (error) {
+        console.warn('refreshTeacherNext error:', error);
+      }
+    }
+
+    function refreshTeacherAttentionQueue() {
+      if (!TEACHER_ATTENTION_ENABLED || !window.CosyTeacherAttention) return;
+      const attentionContainer = document.getElementById('teacher-attention');
+      const progressReady = teacherProgressMetricsState === 'ready';
+      const submissionsReady = teacherSubmissionMetricsState === 'ready';
+
+      if (progressReady && submissionsReady && teacherAssignmentMetricsState !== 'loading') {
+        window.CosyTeacherAttention.mount({
+          container: attentionContainer,
+          progressRows: window.myStudentsProgressData,
+          submissions: window.allTeacherSubmissions,
+          assignments: window.overdueTeacherAssignments,
+          assignmentState: teacherAssignmentMetricsState,
+          sessions: window.teacherScheduleRows,
+          scheduleState: teacherScheduleMetricsState,
+          profilesMap: window.studentProfilesMap,
+          studentLabel: studentLabelFor,
+          now: Date.now()
+        });
+      } else if (attentionContainer) {
+        attentionContainer.hidden = true;
+      }
+    }
+
     function refreshTeacherDashboardMetrics() {
       const progressRows = Array.isArray(window.myStudentsProgressData) ? window.myStudentsProgressData : [];
       const submissions = Array.isArray(window.allTeacherSubmissions) ? window.allTeacherSubmissions : [];
@@ -1628,64 +1836,85 @@
       const unreviewed = submissions.filter(item => item.status !== 'reviewed').length;
       const unreviewedPct = submissions.length ? Math.round((unreviewed / submissions.length) * 100) : 0;
       const attentionPct = studentCount ? Math.round((attention / studentCount) * 100) : 0;
+      const progressReady = teacherProgressMetricsState === 'ready';
+      const submissionsReady = teacherSubmissionMetricsState === 'ready';
+      teacherQualityUnreviewedPercent = submissionsReady ? unreviewedPct : 0;
+      teacherQualityAttentionPercent = progressReady ? attentionPct : 0;
 
-      setTeacherText('kpi-students', studentCount);
-      setTeacherText('kpi-reviews', unreviewed);
-      setTeacherText('topbar-review-count', unreviewed);
-      setTeacherText('sidebar-review-count', unreviewed);
-      setTeacherText('quality-unreviewed-value', unreviewedPct + '%');
-      setTeacherText('quality-attention-value', attentionPct + '%');
-      setTeacherBar('quality-unreviewed-bar', unreviewedPct);
-      setTeacherBar('quality-attention-bar', attentionPct);
+      setTeacherText('kpi-students', progressReady ? studentCount : '—');
+      setTeacherText('quality-attention-value', progressReady ? attentionPct + '%' : '—');
+      setTeacherBar('quality-attention-bar', progressReady ? attentionPct : 0);
+      setTeacherText('kpi-reviews', submissionsReady ? unreviewed : '—');
+      setTeacherText('topbar-review-count', submissionsReady ? unreviewed : '—');
+      setTeacherText('sidebar-review-count', submissionsReady ? unreviewed : '—');
+      setTeacherText('quality-unreviewed-value', submissionsReady ? unreviewedPct + '%' : '—');
+      setTeacherBar('quality-unreviewed-bar', submissionsReady ? unreviewedPct : 0);
 
       const topbarCount = document.getElementById('topbar-review-count');
-      if (topbarCount) topbarCount.hidden = unreviewed === 0;
+      if (topbarCount) topbarCount.hidden = !submissionsReady || unreviewed === 0;
       const sidebarCount = document.getElementById('sidebar-review-count');
-      if (sidebarCount) sidebarCount.hidden = unreviewed === 0;
+      if (sidebarCount) sidebarCount.hidden = !submissionsReady || unreviewed === 0;
+      const submissionsBadge = document.getElementById('unreviewed-count-badge');
+      if (submissionsBadge && !submissionsReady) submissionsBadge.style.display = 'none';
+      updateTeacherQualityStatus();
 
-      const pill = document.getElementById('quality-status-pill');
-      if (pill) {
-        const needsAttention = unreviewedPct > 0 || attentionPct > 0;
-        pill.textContent = needsAttention ? 'Needs attention' : 'On track';
-        pill.classList.toggle('teacher-status-pill--green', !needsAttention);
-        pill.classList.toggle('teacher-status-pill--amber', needsAttention);
-      }
+      refreshTeacherAttentionQueue();
+
+      refreshTeacherNext();
     }
 
     window.refreshTeacherDashboardMetrics = refreshTeacherDashboardMetrics;
+    window.refreshTeacherNext = refreshTeacherNext;
+    // Sidebar text: the page's translation when it exists, English otherwise. data-i18n lets applyDom() keep it in sync.
+    function sidebarText(key, fallback) {
+      let text = fallback;
+      try {
+        const translated = window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key) : key;
+        if (translated && translated !== key) text = translated;
+      } catch (error) { /* keep the English fallback */ }
+      return `<span data-i18n="${key}">${escapeHtml(text)}</span>`;
+    }
+    function sidebarRaw(key, fallback) {
+      try {
+        const translated = window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key) : key;
+        return translated && translated !== key ? translated : fallback;
+      } catch (error) { return fallback; }
+    }
     function renderTeacherSidebar({ active = 'catalog', teacherName = 'Teacher', isFounder = false } = {}) {
       const initial = teacherName.trim().charAt(0).toUpperCase() || 'T';
-      const roleLabel = isFounder ? 'Founder view' : 'Teacher';
+      const roleLabel = isFounder ? sidebarRaw('shell.role.founderView', 'Founder view') : sidebarRaw('shell.role.teacher', 'Teacher');
       const dashboardActive = active === 'dashboard';
       const catalogActive = active === 'catalog';
-      const dashboardViewPrefix = dashboardActive ? '' : 'teacher.html?view=dashboard';
 
       return `
-        <aside class="teacher-sidebar" aria-label="Teacher workspace navigation">
+        <aside class="teacher-sidebar" aria-label="${escapeHtml(sidebarRaw('shell.aria.workspace', 'Workspace navigation'))}">
           <a class="teacher-sidebar__brand" href="teacher.html">
             <img src="shared/img/logo.svg" alt="" width="34" height="34">
-            <span><strong>COSY</strong><small>Teacher space</small></span>
+            <span><strong>COSYlanguages</strong><small data-i18n="shell.brand.teacherSpace">${escapeHtml(sidebarRaw('shell.brand.teacherSpace', 'Teacher space'))}</small></span>
           </a>
           <div class="teacher-sidebar__user">
             <span class="teacher-avatar">${escapeHtml(initial)}</span>
             <span><strong>${escapeHtml(teacherName)}</strong><small>${escapeHtml(roleLabel)}</small></span>
           </div>
-          <nav class="teacher-sidebar__nav" aria-label="Teacher sections">
-            <a href="teacher.html?view=dashboard" class="${dashboardActive ? 'is-active' : ''}">🏠 <span>Dashboard</span></a>
-            <a href="teacher.html" class="${catalogActive ? 'is-active' : ''}">📚 <span>Lesson catalog</span></a>
-            <a href="${dashboardViewPrefix}#my-students-section" data-teacher-nav>👥 <span>My students</span></a>
-            <a href="${dashboardViewPrefix}#student-roster-section" data-teacher-nav>📝 <span>Assignments</span><span class="teacher-nav-badge" id="sidebar-review-count" hidden>0</span></a>
-            <a href="${dashboardViewPrefix}#my-notes-section" data-teacher-nav>🗒️ <span>Class notes</span></a>
-            <a href="lesson-studio.html">✨ <span>Lesson Studio</span></a>
-            <a href="classroom.html">🎥 <span>Live Classroom</span></a>
+          <nav class="teacher-sidebar__nav" aria-label="${escapeHtml(sidebarRaw('shell.aria.sections', 'Sections'))}">
+            <a href="teacher.html?view=home" class="${dashboardActive ? 'is-active' : ''}">${sidebarText('shell.nav.home', 'Home')}</a>
+            <a href="teacher.html?view=schedule">${sidebarText('shell.nav.schedule', 'Schedule')}</a>
+            <a href="teacher.html?view=students">${sidebarText('shell.nav.students', 'My students')}</a>
+            <a href="teacher.html" class="${catalogActive ? 'is-active' : ''}">${sidebarText('shell.nav.lessonCatalog', 'Lesson catalog')}</a>
+            <a href="teacher.html?view=review">${sidebarText('shell.nav.review', 'Work to review')}<span class="teacher-nav-badge" id="sidebar-review-count" hidden>0</span></a>
+            <a href="teacher.html?view=practice">${sidebarText('shell.nav.practice', 'Daily practice')}</a>
+            <a href="teacher.html?view=stats">${sidebarText('shell.nav.stats', 'Statistics')}</a>
+            <a href="teacher.html?view=notes">${sidebarText('shell.nav.notesTeacher', 'Class notes')}</a>
+            <a href="lesson-studio.html">${sidebarText('shell.nav.studio', 'Lesson Studio')}</a>
+            <a href="classroom.html">${sidebarText('shell.nav.classroom', 'Live classroom')}</a>
           </nav>
-          <div class="teacher-sidebar__label">Account</div>
-          <nav class="teacher-sidebar__nav teacher-sidebar__nav--secondary" aria-label="Account and help">
-            <a href="profile.html?mode=teacher">👤 <span>My profile</span></a>
-            ${isFounder ? '<a href="founder.html">👑 <span>Founder portal</span></a>' : ''}
-            <a href="https://cosylanguages.github.io/COSYmanuals/" target="_blank" rel="noopener">📖 <span>Help center</span></a>
+          <div class="teacher-sidebar__label" data-i18n="shell.group.account">${escapeHtml(sidebarRaw('shell.group.account', 'Account'))}</div>
+          <nav class="teacher-sidebar__nav teacher-sidebar__nav--secondary" aria-label="${escapeHtml(sidebarRaw('shell.group.account', 'Account'))}">
+            <a href="profile.html?mode=teacher">${sidebarText('shell.nav.profile', 'My profile')}</a>
+            ${isFounder ? `<a href="founder.html">${sidebarText('shell.nav.founderPortal', 'Founder portal')}</a>` : ''}
+            <a href="https://cosylanguages.github.io/COSYmanuals/" target="_blank" rel="noopener">${sidebarText('shell.nav.help', 'Help center')}</a>
           </nav>
-          <div class="teacher-sidebar__foot"><span class="teacher-sidebar__dot"></span><span>Private teacher workspace</span></div>
+          <div class="teacher-sidebar__foot"><span class="teacher-sidebar__dot"></span>${sidebarText('shell.foot.teacherPrivate', 'Private teacher workspace')}</div>
         </aside>
       `;
     }
@@ -1711,7 +1940,7 @@
     }
 
     function teacherLevelOrder(level) {
-      const order = ['a0', 'a1', 'a2', 'b1', 'b2', 'c1', 'c2'];
+      const order = ['a1', 'a1', 'a2', 'b1', 'b2', 'c1', 'c2'];
       const first = String(level || '').toLowerCase().split('-')[0];
       const index = order.indexOf(first);
       return index === -1 ? 99 : index;
@@ -1769,7 +1998,7 @@
                   <p>Choose a course, open the roadmap and prepare your next class.</p>
                 </div>
                 <label class="teacher-catalog-language">
-                  <span class="teacher-catalog-language__globe" aria-hidden="true">🌐</span>
+                  <span class="teacher-catalog-language__globe" aria-hidden="true"></span>
                   <select id="teacher-catalog-language" onchange="changeTeacherCatalogLanguage(this.value)" aria-label="Catalog language">${languageOptions}</select>
                   <span class="teacher-catalog-language__chevron" aria-hidden="true">▾</span>
                 </label>
@@ -1782,7 +2011,7 @@
               <div class="teacher-catalog-toolbar">
                 <button type="button" class="teacher-catalog-hide" id="teacher-catalog-toggle" onclick="toggleTeacherCatalogVisibility()" aria-expanded="true">× Hide catalog</button>
                 <label class="teacher-catalog-search">
-                  <span aria-hidden="true">🔍</span>
+                  <span aria-hidden="true"></span>
                   <input id="teacher-catalog-search" type="search" placeholder="Search material" autocomplete="off" oninput="filterTeacherCatalog(this.value)">
                 </label>
               </div>
@@ -1916,11 +2145,16 @@
                 <p class="teacher-subtitle">Your lessons, students and review queue in one place.</p>
               </div>
               <div class="teacher-topbar__actions">
-                <a class="teacher-chip teacher-chip--green" href="classroom.html">🎥 Open classroom</a>
-                <a class="teacher-chip" href="#student-roster-section" data-teacher-nav>🕘 Review queue <span id="topbar-review-count" hidden>0</span></a>
-                <a class="teacher-chip teacher-chip--ghost" href="profile.html?mode=teacher">👤 My profile</a>
+                <a class="teacher-chip teacher-chip--green" href="classroom.html">Open classroom</a>
+                <a class="teacher-chip" href="#student-roster-section" data-teacher-nav>Review queue <span id="topbar-review-count" hidden>0</span></a>
+                <a class="teacher-chip teacher-chip--ghost" href="profile.html?mode=teacher">My profile</a>
               </div>
             </div>
+
+            <div id="teacher-session-status" hidden></div>
+            <div id="teacher-next" hidden></div>
+
+            <div id="teacher-attention" hidden></div>
 
             <div class="teacher-dashboard-grid">
               <div class="teacher-column teacher-column--main">
@@ -1928,7 +2162,7 @@
                   <div class="teacher-card__head">
                     <div>
                       <p class="teacher-card__eyebrow">This week</p>
-                      <h2>🗓️ Schedule</h2>
+                      <h2> Schedule</h2>
                       <p class="teacher-card__hint">Your local time · 50 minute lessons</p>
                     </div>
                     <div class="teacher-schedule-controls">
@@ -1945,8 +2179,9 @@
                 <section class="teacher-card teacher-appreciation">
                   <div class="teacher-appreciation__metric">
                     <span class="teacher-appreciation__label">Sessions this week</span>
-                    <strong id="teacher-week-sessions">4</strong>
-                    <small>Upcoming live lessons</small>
+                    <strong id="teacher-week-sessions">—</strong>
+                    <small>Cancelled sessions excluded</small>
+                    <small id="teacher-week-progress"></small>
                   </div>
                   <div class="teacher-appreciation__divider"></div>
                   <div class="teacher-appreciation__metric">
@@ -1954,19 +2189,19 @@
                     <strong>${courseList.length}</strong>
                     <small>Across your assigned languages</small>
                   </div>
-                  <p class="teacher-appreciation__note">🌟 Thank you for showing up for your students. Small moments make a big difference.</p>
+                  <p class="teacher-appreciation__note">Thank you for showing up for your students. Small moments make a big difference.</p>
                 </section>
 
                 <section class="teacher-card" id="teacher-catalog-section">
                   <div class="teacher-card__head">
                     <div>
                       <p class="teacher-card__eyebrow">Curriculum</p>
-                      <h2>📚 ${escapeHtml(catalogHeading)}</h2>
+                      <h2>${escapeHtml(catalogHeading)}</h2>
                       <p class="teacher-card__hint">Open a roadmap, review lesson scripts and prepare your next class.</p>
                     </div>
                     <div class="teacher-card__actions">
-                      <button id="create-lesson-btn" onclick="openLessonCreatorModal()" class="teacher-chip teacher-chip--green" style="display:none;">➕ Create lesson</button>
-                      <a href="lesson-studio.html" class="teacher-chip">✨ Lesson Studio</a>
+                      <button id="create-lesson-btn" onclick="openLessonCreatorModal()" class="teacher-chip teacher-chip--green" style="display:none;">+ Create lesson</button>
+                      <a href="lesson-studio.html" class="teacher-chip">Lesson Studio</a>
                     </div>
                   </div>
                   <div class="catalog-grid">
@@ -1975,21 +2210,22 @@
       if (courseList.length === 0) {
         html += `<p class="teacher-empty">No courses match the selected filters.</p>`;
       } else {
-        const groupedByLangTrack = {};
+        const groupedByProduct = {};
         courseList.forEach(c => {
           const trackKey = c.track ? (c.track.charAt(0).toUpperCase() + c.track.slice(1)) : 'General';
           const langCode = (c.lang || 'en').toLowerCase();
-          const groupKey = `${langCode}_${trackKey}`;
-          if (!groupedByLangTrack[groupKey]) {
-            groupedByLangTrack[groupKey] = { lang: langCode, track: trackKey, courses: [] };
+          const levelKey = String(c.level || '').toLowerCase() || 'a1';
+          const groupKey = `${langCode}_${levelKey}_${trackKey}`;
+          if (!groupedByProduct[groupKey]) {
+            groupedByProduct[groupKey] = { lang: langCode, level: levelKey, track: trackKey, courses: [] };
           }
-          groupedByLangTrack[groupKey].courses.push(c);
+          groupedByProduct[groupKey].courses.push(c);
         });
 
         html += `<div class="catalog-category-grid">`;
 
-        Object.keys(groupedByLangTrack).forEach(groupKey => {
-          const group = groupedByLangTrack[groupKey];
+        Object.keys(groupedByProduct).forEach(groupKey => {
+          const group = groupedByProduct[groupKey];
           const trackCourses = group.courses;
           const availableCount = trackCourses.filter(c => c.status !== 'not_yet_available').length;
           const comingSoonCount = trackCourses.filter(c => c.status === 'not_yet_available').length;
@@ -1998,7 +2234,7 @@
           html += `
             <div class="category-card" id="tcat-${groupKey}">
               <div class="category-header" onclick="toggleTeacherCategoryFold('tcat-${groupKey}')">
-                <h3>${groupLangName} • ${group.track} (${availableCount})${comingSoonCount > 0 ? ` <span style="font-size:0.8em;font-weight:normal;color:var(--cosy-color-ink-muted,#64748b);">+ ${comingSoonCount} coming soon</span>` : ''}</h3>
+                <h3>${groupLangName} • ${escapeHtml(group.level.toUpperCase())} • ${group.track} (${availableCount})${comingSoonCount > 0 ? ` <span style="font-size:0.8em;font-weight:normal;color:var(--cosy-color-ink-muted,#64748b);">+ ${comingSoonCount} coming soon</span>` : ''}</h3>
                 <span class="category-toggle-icon">▼</span>
               </div>
               <div class="category-body">
@@ -2015,7 +2251,7 @@
                       <span class="course-item-title">${c.title}</span>
                     </div>
                   </div>
-                  <a href="teacher.html?course=${c.id}&level=${c.level.toLowerCase()}" class="btn" style="background:var(--teacher-primary);padding:6px 12px;font-size:0.8rem;white-space:nowrap;">Roadmap 📚</a>
+                  <a href="teacher.html?course=${c.id}&level=${c.level.toLowerCase()}" class="btn" style="background:var(--teacher-primary);padding:6px 12px;font-size:0.8rem;white-space:nowrap;">Roadmap </a>
                 </div>
               `;
             } else {
@@ -2051,22 +2287,22 @@
                   </div>
                   <div class="teacher-kpi-grid">
                     <div class="teacher-kpi">
-                      <span class="teacher-kpi__icon">👥</span>
+                      <span class="teacher-kpi__icon"></span>
                       <strong id="kpi-students">—</strong>
-                      <small>Active students</small>
+                      <small>Students with progress</small>
                     </div>
                     <div class="teacher-kpi">
-                      <span class="teacher-kpi__icon">📝</span>
+                      <span class="teacher-kpi__icon"></span>
                       <strong id="kpi-reviews">—</strong>
                       <small>Awaiting review</small>
                     </div>
                     <div class="teacher-kpi">
-                      <span class="teacher-kpi__icon">🎥</span>
-                      <strong id="kpi-sessions">4</strong>
+                      <span class="teacher-kpi__icon"></span>
+                      <strong id="kpi-sessions">—</strong>
                       <small>Sessions this week</small>
                     </div>
                     <div class="teacher-kpi">
-                      <span class="teacher-kpi__icon">📚</span>
+                      <span class="teacher-kpi__icon"></span>
                       <strong id="kpi-courses">${courseList.length}</strong>
                       <small>Courses available</small>
                     </div>
@@ -2076,24 +2312,20 @@
                 <section class="teacher-card teacher-quality-card">
                   <div class="teacher-card__head">
                     <div><p class="teacher-card__eyebrow">Quality watch</p><h2>Class health</h2></div>
-                    <span id="quality-status-pill" class="teacher-status-pill teacher-status-pill--green">On track</span>
+                    <span id="quality-status-pill" class="teacher-status-pill">Checking…</span>
                   </div>
                   <div class="teacher-quality-list">
                     <div class="teacher-quality-row">
-                      <div class="teacher-quality-row__top"><span>Unreviewed work</span><strong id="quality-unreviewed-value">0%</strong></div>
+                      <div class="teacher-quality-row__top"><span>Unreviewed work</span><strong id="quality-unreviewed-value">—</strong></div>
                       <div class="teacher-quality-bar"><span id="quality-unreviewed-bar" style="width:0%"></span></div>
                     </div>
                     <div class="teacher-quality-row">
-                      <div class="teacher-quality-row__top"><span>Students needing attention</span><strong id="quality-attention-value">0%</strong></div>
+                      <div class="teacher-quality-row__top"><span>Students needing attention</span><strong id="quality-attention-value">—</strong></div>
                       <div class="teacher-quality-bar"><span id="quality-attention-bar" class="is-amber" style="width:0%"></span></div>
                     </div>
                     <div class="teacher-quality-row">
-                      <div class="teacher-quality-row__top"><span>Missed sessions</span><strong>0</strong></div>
-                      <div class="teacher-quality-bar"><span style="width:0%"></span></div>
-                    </div>
-                    <div class="teacher-quality-row">
-                      <div class="teacher-quality-row__top"><span>Open complaints</span><strong>0</strong></div>
-                      <div class="teacher-quality-bar"><span style="width:0%"></span></div>
+                      <div class="teacher-quality-row__top"><span>Missed sessions</span><strong id="quality-missed-value">—</strong></div>
+                      <div class="teacher-quality-bar"><span id="quality-missed-bar" style="width:0%"></span></div>
                     </div>
                   </div>
                   <p class="teacher-quality-note">Keep the review queue clear and reach out early when a student goes quiet.</p>
@@ -2102,10 +2334,10 @@
                 <section class="teacher-card teacher-quick-card">
                   <div class="teacher-card__head"><div><p class="teacher-card__eyebrow">Shortcuts</p><h2>Quick actions</h2></div></div>
                   <div class="teacher-quick-links">
-                    <a href="classroom.html"><span>🎥</span><strong>Open classroom</strong><small>Join a live session</small></a>
-                    <a href="lesson-studio.html"><span>✨</span><strong>Lesson Studio</strong><small>Build or edit a lesson</small></a>
-                    <a href="#my-students-section" data-teacher-nav><span>👥</span><strong>My students</strong><small>Progress and next steps</small></a>
-                    <a href="https://cosylanguages.github.io/COSYmanuals/" target="_blank" rel="noopener"><span>📖</span><strong>Teacher manuals</strong><small>Guides and scripts</small></a>
+                    <a href="classroom.html"><span></span><strong>Open classroom</strong><small>Join a live session</small></a>
+                    <a href="lesson-studio.html"><strong>Lesson Studio</strong><small>Build or edit a lesson</small></a>
+                    <a href="#my-students-section" data-teacher-nav><span></span><strong>My students</strong><small>Progress and next steps</small></a>
+                    <a href="https://cosylanguages.github.io/COSYmanuals/" target="_blank" rel="noopener"><span></span><strong>Teacher manuals</strong><small>Guides and scripts</small></a>
                   </div>
                 </section>
               </aside>
@@ -2115,13 +2347,58 @@
               <div class="teacher-card__head">
                 <div>
                   <p class="teacher-card__eyebrow">Progress</p>
-                  <h2>👥 My students</h2>
+                  <h2>My students</h2>
                   <p class="teacher-card__hint">Recent practice, accuracy and next sessions.</p>
                 </div>
-                <button onclick="loadMyStudentsProgress()" class="teacher-chip">Refresh 🔄</button>
+                <button onclick="loadMyStudentsProgress()" class="teacher-chip">Refresh </button>
               </div>
               <div id="my-students-table-container">
                 <p class="teacher-empty">Loading student progress…</p>
+              </div>
+              <div id="teacher-report-panel" hidden style="margin-top: 18px; padding: 16px; border: 1px solid var(--border-color, #e2e8f0); border-radius: 12px; background: var(--card-bg, #fff);">
+                <h3 style="margin: 0 0 6px; font-size: 1rem; color: var(--cosy-color-ink, #0f172a);">Report a concern about <span id="teacher-report-name"></span></h3>
+                <p style="margin: 0 0 10px; font-size: 0.84rem; color: var(--cosy-color-ink-muted, #64748b);">This goes to the founder and safeguarding queue. The student is not told who reported.</p>
+                <label for="teacher-report-category" style="display: block; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 4px;">What happened?</label>
+                <select id="teacher-report-category" style="width: 100%; max-width: 420px; padding: 8px 10px; border: 1px solid var(--border-color, #cbd5e1); border-radius: 8px; margin-bottom: 10px; font: inherit; background: #fff;">
+                  <option value="">Choose a category</option>
+                  <option value="boundary_violation">Boundary violation</option>
+                  <option value="harassment">Harassment</option>
+                  <option value="hate_speech">Hate speech</option>
+                  <option value="sexual_content">Sexual content</option>
+                  <option value="threat">Threat</option>
+                  <option value="self_harm">Self-harm concern</option>
+                  <option value="doxxing">Sharing private information</option>
+                  <option value="spam">Spam or scam</option>
+                  <option value="impersonation">Impersonation</option>
+                  <option value="other">Something else</option>
+                </select>
+                <label for="teacher-report-note" style="display: block; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 4px;">What should we know?</label>
+                <textarea id="teacher-report-note" maxlength="2000" rows="3" style="width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--border-color, #cbd5e1); border-radius: 8px; font: inherit; margin-bottom: 10px;" placeholder="Only what you are comfortable sharing."></textarea>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                  <button type="button" onclick="submitTeacherStudentReport()" class="teacher-chip" style="background: #0f172a; color: white;">Send report</button>
+                  <button type="button" onclick="closeTeacherStudentReport()" class="teacher-chip">Cancel</button>
+                </div>
+                <p id="teacher-report-status" role="status" aria-live="polite" style="margin: 8px 0 0; font-size: 0.82rem; color: var(--cosy-color-ink-muted, #64748b);"></p>
+              </div>
+              <div id="teacher-blocks-card" hidden style="margin-top: 18px; padding: 16px; border: 1px solid var(--border-color, #e2e8f0); border-radius: 12px; background: var(--card-bg, #fff);">
+                <h3 style="margin: 0 0 4px; font-size: 1rem; color: var(--cosy-color-ink, #0f172a);">Blocked people</h3>
+                <p style="margin: 0 0 10px; font-size: 0.84rem; color: var(--cosy-color-ink-muted, #64748b);">Blocking is immediate. The other person is not told.</p>
+                <div id="teacher-blocks-list" style="display: grid; gap: 8px;"></div>
+                <p id="teacher-block-status" role="status" aria-live="polite" style="margin: 8px 0 0; font-size: 0.82rem; color: var(--cosy-color-ink-muted, #64748b);"></p>
+              </div>
+            </section>
+
+            <section class="teacher-card teacher-section-card" id="daily-practice-section">
+              <div class="teacher-card__head">
+                <div>
+                  <p class="teacher-card__eyebrow">Daily practice</p>
+                  <h2>Daily challenges</h2>
+                  <p class="teacher-card__hint">Who completed today’s challenges, their seven-day activity and current streak.</p>
+                </div>
+                <button onclick="loadMyStudentsProgress()" class="teacher-chip">Refresh </button>
+              </div>
+              <div id="teacher-daily-table-container">
+                <p class="teacher-empty">Loading daily practice…</p>
               </div>
             </section>
 
@@ -2130,12 +2407,12 @@
                 <div class="teacher-card__head">
                   <div>
                     <p class="teacher-card__eyebrow">Review queue</p>
-                    <h2>📝 Assignments to check</h2>
+                    <h2>Assignments to check</h2>
                     <p class="teacher-card__hint">Student submissions waiting for your feedback.</p>
                   </div>
                   <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
                     <span id="unreviewed-count-badge" style="background:#ef4444;color:#fff;font-size:0.7rem;font-weight:800;padding:3px 8px;border-radius:999px;display:none;"></span>
-                    <button onclick="loadTeacherSubmissions()" class="teacher-chip">Refresh 🔄</button>
+                    <button onclick="loadTeacherSubmissions()" class="teacher-chip">Refresh </button>
                   </div>
                 </div>
                 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
@@ -2157,10 +2434,10 @@
                 <div class="teacher-card__head">
                   <div>
                     <p class="teacher-card__eyebrow">Private</p>
-                    <h2>🗒️ Class notes</h2>
+                    <h2> Class notes</h2>
                     <p class="teacher-card__hint">Only you can see these notes.</p>
                   </div>
-                  <button onclick="loadUserNotes('teacher')" class="teacher-chip">Refresh 🔄</button>
+                  <button onclick="loadUserNotes('teacher')" class="teacher-chip">Refresh </button>
                 </div>
                 <div id="user-notes-container">
                   <p class="teacher-empty">Loading your notes…</p>
@@ -2191,7 +2468,118 @@
 
       renderTeacherSchedule();
       loadMyStudentsProgress();
+      loadTeacherBlocks();
       loadTeacherSubmissions();
+      mountTeacherSessionStatus();
+      mountTeacherShell({ teacherName, isFounder });
+    }
+
+    // Ended lessons still marked 'scheduled' wait here for the teacher to say what happened.
+    function mountTeacherSessionStatus() {
+      const container = document.getElementById('teacher-session-status');
+      const client = window.CosyAuth && window.CosyAuth.client;
+      if (!container || !client || !window.CosyTeacherSessionStatus) return;
+      window.CosyTeacherSessionStatus.mount({
+        container,
+        client,
+        onCount: count => {
+          window.teacherSessionsAwaiting = count || 0;
+          if (window.CosyShell) window.CosyShell.setBadge('home', count || 0);
+        },
+        onChanged: () => {
+          // Reload the week so the counter and Class health reflect the new status.
+          teacherNextScheduleLoadedAt = 0;
+          renderTeacherSchedule();
+        }
+      });
+    }
+
+    // Old in-page anchors now resolve to a view, so existing links and bookmarks keep working.
+    const TEACHER_LEGACY_ANCHORS = {
+      'teacher-overview': 'home', 'teacher-schedule-section': 'schedule', 'my-students-section': 'students',
+      'student-roster-section': 'review', 'daily-practice-section': 'practice',
+      'my-notes-section': 'notes'
+    };
+
+    // Regroups the overview rendered by renderTeacherOverview() into one view per sidebar item.
+    // Nodes are moved, never recreated, so every id, listener and loader keeps working.
+    // The stash stays inside the document so getElementById still finds hidden sections.
+    function mountTeacherShell({ teacherName, isFounder }) {
+      const appRoot = document.getElementById('app-root');
+      if (!window.CosyShell || !appRoot) return;
+      document.getElementById('teacher-view-stash')?.remove();
+      const stash = document.createElement('div');
+      stash.id = 'teacher-view-stash';
+      stash.hidden = true;
+      document.body.appendChild(stash);
+
+      const pick = (...sels) => sels.flatMap(sel => [...appRoot.querySelectorAll(sel)]);
+      const groups = {
+        home: pick('#teacher-overview', '#teacher-session-status', '#teacher-next', '#teacher-attention', '.teacher-quick-card', '.teacher-appreciation'),
+        schedule: pick('#teacher-schedule-section'),
+        students: pick('#my-students-section'),
+        review: pick('#student-roster-section'),
+        practice: pick('#daily-practice-section'),
+        stats: pick('.teacher-kpi-card', '.teacher-quality-card'),
+        notes: pick('#my-notes-section')
+      };
+      // The overview's compact catalog stays parked (hidden, in the document): the full catalog lives on teacher.html.
+      const parked = pick('#teacher-catalog-section');
+      // Safety net: any card not claimed above (and not inside a claimed node) goes to Home, never lost.
+      const claimed = [...Object.values(groups).flat(), ...parked];
+      pick('.teacher-card').forEach(card => {
+        if (!claimed.some(n => n === card || n.contains(card))) groups.home.push(card);
+      });
+      [...Object.values(groups).flat(), ...parked].forEach(n => stash.appendChild(n));
+
+      const view = id => el => {
+        groups[id].forEach(n => el.appendChild(n));
+        return () => groups[id].forEach(n => stash.appendChild(n));
+      };
+
+      // Land on the right view for old links such as teacher.html?view=dashboard#my-students-section.
+      const legacy = TEACHER_LEGACY_ANCHORS[(location.hash || '').slice(1)];
+      if (legacy) history.replaceState(null, '', 'teacher.html?view=' + legacy);
+
+      appRoot.classList.remove('container');
+      appRoot.style.maxWidth = '1280px';
+      CosyShell.mount({
+        root: appRoot,
+        role: 'teacher',
+        brand: false,
+        user: { name: teacherName || 'Teacher', label: isFounder ? 'Founder view' : 'Teacher', labelKey: isFounder ? 'shell.role.founderView' : 'shell.role.teacher' },
+        defaultView: 'home',
+        nav: [
+          { id: 'home', label: 'Home', key: 'shell.nav.home', icon: 'home', badge: 0 },
+          { id: 'schedule', label: 'Schedule', key: 'shell.nav.schedule', icon: 'cal' },
+          { id: 'students', label: 'My students', key: 'shell.nav.students', icon: 'users' },
+          { id: 'catalog', label: 'Lesson catalog', key: 'shell.nav.lessonCatalog', icon: 'grid', href: 'teacher.html' },
+          { id: 'review', label: 'Work to review', key: 'shell.nav.review', icon: 'check', badge: 0, badgeId: 'sidebar-review-count' },
+          { id: 'practice', label: 'Daily practice', key: 'shell.nav.practice', icon: 'flame' },
+          { id: 'stats', label: 'Statistics', key: 'shell.nav.stats', icon: 'chart' },
+          { id: 'notes', label: 'Class notes', key: 'shell.nav.notesTeacher', icon: 'pen' },
+          { group: 'Extras', key: 'shell.group.extras' },
+          { id: 'studio', label: 'Lesson Studio', key: 'shell.nav.studio', icon: 'pen', href: 'lesson-studio.html' },
+          { id: 'classroom', label: 'Live classroom', key: 'shell.nav.classroom', icon: 'live', href: 'classroom.html' },
+          { group: 'Account', key: 'shell.group.account' },
+          { id: 'profile', label: 'My profile', key: 'shell.nav.profile', icon: 'user', href: 'profile.html?mode=teacher' },
+          ...(isFounder ? [{ id: 'founder', label: 'Founder portal', key: 'shell.nav.founderPortal', icon: 'shield', href: 'founder.html' }] : []),
+          { id: 'help', label: 'Help center', key: 'shell.nav.help', icon: 'help', href: 'https://cosylanguages.github.io/COSYmanuals/' }
+        ],
+        views: Object.fromEntries(Object.keys(groups).map(id => [id, view(id)]))
+      });
+
+      // The status count may have arrived before the sidebar existed.
+      window.CosyShell.setBadge('home', window.teacherSessionsAwaiting || 0);
+
+      // In-content shortcuts that used to scroll (e.g. "Review queue") now open their view.
+      appRoot.addEventListener('click', event => {
+        const link = event.target.closest('a[data-teacher-nav]');
+        const target = link && TEACHER_LEGACY_ANCHORS[(link.getAttribute('href') || '').replace(/^.*#/, '')];
+        if (target) CosyShell.go(target);
+      });
+      // Counts computed before the sidebar existed need one more pass.
+      try { window.refreshTeacherDashboardMetrics && window.refreshTeacherDashboardMetrics(); } catch (e) { console.warn('[teacher] metrics refresh', e); }
     }
 
     window.currentScheduleOffsetDays = 0;
@@ -2201,35 +2589,13 @@
       renderTeacherSchedule();
     }
 
-    const TEACHER_REMOVED_SESSIONS_KEY = 'cosy_teacher_removed_sessions_v1';
+    let teacherScheduleRequestToken = 0;
 
-    function readTeacherRemovedSessions() {
-      try {
-        const raw = window.localStorage.getItem(TEACHER_REMOVED_SESSIONS_KEY);
-        const parsed = raw ? JSON.parse(raw) : null;
-        return {
-          sessionIds: parsed && Array.isArray(parsed.sessionIds) ? parsed.sessionIds : [],
-          students: parsed && Array.isArray(parsed.students) ? parsed.students : []
-        };
-      } catch (error) {
-        return { sessionIds: [], students: [] };
-      }
-    }
-
-    function writeTeacherRemovedSessions(value) {
-      try { window.localStorage.setItem(TEACHER_REMOVED_SESSIONS_KEY, JSON.stringify(value)); } catch (error) {}
-    }
-
-    function teacherSessionId(day, event) {
-      const month = String(day.getMonth() + 1).padStart(2, '0');
-      const date = String(day.getDate()).padStart(2, '0');
-      return day.getFullYear() + '-' + month + '-' + date + '|' + event.time + '|' + event.student;
-    }
-
-    function renderTeacherSchedule() {
+    async function renderTeacherSchedule() {
       const container = document.getElementById("schedule-grid-target");
       if (!container) return;
 
+      const requestToken = ++teacherScheduleRequestToken;
       const now = new Date();
       const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       start.setDate(start.getDate() + (window.currentScheduleOffsetDays || 0));
@@ -2238,34 +2604,69 @@
 
       const dayNames = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
       const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-      const eventsByDay = {
-        0: [{ time: "16:00", student: "Valerii", kind: "Individual lesson", tone: "green" }],
-        2: [
-          { time: "17:00", student: "Valerii", kind: "Individual lesson", tone: "amber" },
-          { time: "18:00", student: "Kirill", kind: "Individual lesson", tone: "amber" }
-        ],
-        5: [{ time: "11:00", student: "Kirill", kind: "Individual lesson", tone: "green" }]
-      };
+      const end = new Date(start);
+      end.setDate(end.getDate() + 7);
+      const range = document.getElementById('schedule-week-range');
+      if (range) {
+        const rangeEnd = new Date(end);
+        rangeEnd.setDate(rangeEnd.getDate() - 1);
+        range.textContent = start.getDate() + ' ' + monthNames[start.getMonth()] + ' – ' + rangeEnd.getDate() + ' ' + monthNames[rangeEnd.getMonth()];
+      }
 
-      const removed = readTeacherRemovedSessions();
-      let eventCount = 0;
-      let weekSessions = [];
+      container.innerHTML = '<p class="teacher-empty">Loading schedule…</p>';
+      window.teacherScheduleRows = [];
+      updateTeacherScheduleHealth(null);
+      refreshTeacherAttentionQueue();
+      const client = window.CosyAuth && window.CosyAuth.client;
+      if (!client || typeof client.rpc !== 'function') {
+        container.innerHTML = '<p class="teacher-empty" role="alert">Schedule is unavailable because the secure session is not ready.</p>';
+        setTeacherText('kpi-sessions', '—');
+        setTeacherText('teacher-week-sessions', '—');
+        window.teacherWeekSessions = [];
+        updateTeacherScheduleHealth(null, 'error');
+        refreshTeacherAttentionQueue();
+        return;
+      }
+
+      let weekSessions;
+      try {
+        const { data, error } = await client.rpc('list_my_teaching_sessions', {
+          p_from: start.toISOString(),
+          p_to: end.toISOString()
+        });
+        if (error) throw error;
+        if (requestToken !== teacherScheduleRequestToken) return;
+        if (!Array.isArray(data)) throw new Error('The schedule response was not a list.');
+        weekSessions = data.map(row => window.CosyTeacherNext.normaliseScheduleSession(row, start));
+        if (weekSessions.some(session => !session)) {
+          throw new Error('A scheduled session could not be placed in the displayed week.');
+        }
+      } catch (error) {
+        if (requestToken !== teacherScheduleRequestToken) return;
+        console.error('Unable to load teacher schedule:', error);
+        container.innerHTML = '<p class="teacher-empty" role="alert">Schedule could not be loaded. Please try again.</p>';
+        setTeacherText('kpi-sessions', '—');
+        setTeacherText('teacher-week-sessions', '—');
+        window.teacherWeekSessions = [];
+        updateTeacherScheduleHealth(null, 'error');
+        refreshTeacherAttentionQueue();
+        refreshTeacherNext();
+        return;
+      }
+
+      window.teacherScheduleRows = weekSessions;
+      updateTeacherScheduleHealth(weekSessions);
+      refreshTeacherAttentionQueue();
+      const eventsByDay = Array.from({ length: 7 }, () => []);
+      weekSessions.forEach(event => eventsByDay[event.dayIndex].push(event));
+      const eventCount = window.CosyTeacherNext.countWeekSessions(weekSessions);
       let timeline = '<div class="teacher-timeline">';
       for (let i = 0; i < 7; i++) {
         const day = new Date(start);
         day.setDate(start.getDate() + i);
         const isToday = day.toDateString() === now.toDateString();
         const dateLabel = day.getDate() + ' ' + monthNames[day.getMonth()];
-        const events = (eventsByDay[i] || []).map(event => ({
-          time: event.time,
-          student: event.student,
-          kind: event.kind,
-          tone: event.tone,
-          dateLabel,
-          id: teacherSessionId(day, event)
-        })).filter(event => !removed.sessionIds.includes(event.id) && !removed.students.includes(event.student));
-        eventCount += events.length;
-        weekSessions = weekSessions.concat(events);
+        const events = eventsByDay[i];
         timeline += '<div class="teacher-day' + (isToday ? ' is-today' : '') + '">';
         timeline += '<div class="teacher-day__head"><strong>' + dayNames[i] + (isToday ? ' · Today' : '') + '</strong><span>' + dateLabel + '</span></div>';
         timeline += '<div class="teacher-day__body">';
@@ -2276,12 +2677,20 @@
             timeline += '<button type="button" class="teacher-event teacher-event--' + event.tone + '"' +
               ' data-session-id="' + escapeHtml(event.id) + '"' +
               ' data-student="' + escapeHtml(event.student) + '"' +
+              ' data-student-id="' + escapeHtml(event.studentId) + '"' +
+              ' data-enrollment-id="' + escapeHtml(event.enrollmentId) + '"' +
               ' data-time="' + escapeHtml(event.time) + '"' +
               ' data-date="' + escapeHtml(event.dateLabel) + '"' +
               ' data-kind="' + escapeHtml(event.kind) + '"' +
-              ' title="Open classroom session with ' + escapeHtml(event.student) + '">' +
+              ' data-course="' + escapeHtml(event.course) + '"' +
+              ' data-course-id="' + escapeHtml(event.courseId) + '"' +
+              ' data-lesson-id="' + escapeHtml(event.lessonId) + '"' +
+              ' data-lesson-title="' + escapeHtml(event.lessonTitle) + '"' +
+              ' data-duration="' + escapeHtml(event.durationMinutes) + '"' +
+              ' data-status="' + escapeHtml(event.status) + '"' +
+              ' title="View scheduled session with ' + escapeHtml(event.student) + '">' +
               '<span class="teacher-event__time">' + event.time + '</span>' +
-              '<span class="teacher-event__body"><strong>' + escapeHtml(event.student) + '</strong><small>' + escapeHtml(event.kind) + ' · 50 min</small></span>' +
+              '<span class="teacher-event__body"><strong>' + escapeHtml(event.student) + '</strong><small>' + escapeHtml(event.kind) + ' · ' + escapeHtml(event.durationMinutes) + ' min · ' + escapeHtml(event.status.replace(/_/g, ' ')) + '</small></span>' +
               '<span class="teacher-event__arrow">→</span>' +
               '</button>';
           });
@@ -2296,23 +2705,28 @@
           button.getAttribute('data-student'),
           button.getAttribute('data-time'),
           button.getAttribute('data-date'),
-          button.getAttribute('data-kind')
+          button.getAttribute('data-kind'),
+          button.getAttribute('data-course'),
+          button.getAttribute('data-course-id'),
+          button.getAttribute('data-lesson-id'),
+          button.getAttribute('data-duration'),
+          button.getAttribute('data-status'),
+          button.getAttribute('data-student-id'),
+          button.getAttribute('data-enrollment-id'),
+          button.getAttribute('data-lesson-title')
         ));
       });
-      window.teacherWeekSessions = weekSessions;
-
-      const range = document.getElementById('schedule-week-range');
-      if (range) {
-        const end = new Date(start);
-        end.setDate(start.getDate() + 6);
-        range.textContent = start.getDate() + ' ' + monthNames[start.getMonth()] + ' – ' + end.getDate() + ' ' + monthNames[end.getMonth()];
-      }
+      window.teacherWeekSessions = weekSessions.filter(session => session.status === 'scheduled');
+      refreshTeacherNext();
 
       setTeacherText('kpi-sessions', eventCount);
       setTeacherText('teacher-week-sessions', eventCount);
+      if (window.CosyTeacherSessionStatus) {
+        setTeacherText('teacher-week-progress', window.CosyTeacherSessionStatus.describeWeek(weekSessions, Date.now()));
+      }
     }
 
-    function openClassroomSession(sessionId, studentName, timeLabel, dateLabel, kind) {
+    function openClassroomSession(sessionId, studentName, timeLabel, dateLabel, kind, course, courseId, lessonId, duration, status, studentId, enrollmentId, lessonTitle) {
       let modal = document.getElementById('teacher-event-modal');
       if (!modal) {
         modal = document.createElement('div');
@@ -2335,99 +2749,138 @@
       }
 
       const student = escapeHtml(studentName || 'Student');
-      const when = escapeHtml((dateLabel || 'Scheduled') + ' at ' + (timeLabel || '—') + ' (UTC+2)');
-      const lessonKind = escapeHtml(kind || 'Individual lesson');
+      const when = escapeHtml((dateLabel || 'Scheduled') + ' at ' + (timeLabel || '—'));
+      const lessonKind = escapeHtml(kind || 'Scheduled lesson');
+      const courseTitle = escapeHtml(course || 'Course not specified');
+      const lessonParams = new URLSearchParams();
+      if (courseId) lessonParams.set('course', courseId);
+      if (lessonId) lessonParams.set('lesson', lessonId);
+      if (Number.isFinite(Number(duration)) && Number(duration) > 0) {
+        lessonParams.set('durationMinutes', String(Number(duration)));
+      }
+      const lessonHref = lessonId ? 'classroom.html?' + lessonParams.toString() : '';
+      const homeworkParams = new URLSearchParams();
+      if (courseId) homeworkParams.set('course', courseId);
+      if (lessonId) homeworkParams.set('lesson', lessonId);
+      if (enrollmentId) homeworkParams.set('enrollment', enrollmentId);
+      if (studentId) homeworkParams.set('student', studentId);
+      const homeworkHref = studentId && courseId && lessonId
+        ? 'homework.html?' + homeworkParams.toString()
+        : '';
+      const translateTeacherAction = (key, fallback) => {
+        const translated = window.CosyI18n && typeof window.CosyI18n.t === 'function'
+          ? window.CosyI18n.t(key)
+          : '';
+        return escapeHtml(translated || fallback);
+      };
       modal.innerHTML = `
-        <div role="dialog" aria-modal="true" aria-label="Scheduled lesson" style="background: var(--card-bg, white); border-radius: 14px; width: 100%; max-width: 480px; padding: 24px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3); border: 1px solid #cbd5e1;">
+        <div role="dialog" aria-modal="true" aria-label="Scheduled lesson" data-teaching-session-id="${escapeHtml(sessionId || '')}" style="background: var(--card-bg, white); border-radius: 14px; width: 100%; max-width: 480px; padding: 24px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3); border: 1px solid #cbd5e1;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 2px solid #f1f5f9; padding-bottom: 10px;">
-            <h3 style="margin: 0; font-size: 1.2rem; color: var(--cosy-color-ink, #0f172a);">📅 Scheduled Lesson</h3>
-            <button onclick="closeTeacherEventModal()" style="border: none; background: var(--subtle-surface, #f1f5f9); border-radius: 8px; width: 32px; height: 32px; font-size: 1.1rem; cursor: pointer;">✖</button>
+            <h3 style="margin: 0; font-size: 1.2rem; color: var(--cosy-color-ink, #0f172a);">Scheduled Lesson</h3>
+            <button onclick="closeTeacherEventModal()" style="border: none; background: var(--subtle-surface, #f1f5f9); border-radius: 8px; width: 32px; height: 32px; font-size: 1.1rem; cursor: pointer;">&times;</button>
           </div>
 
           <p style="font-size: 0.9rem; color: var(--cosy-color-ink-soft, #334155); margin-bottom: 16px; line-height: 1.7;">
             Student: <strong>${student}</strong><br>
+            Course: <strong>${courseTitle}</strong><br>
             Lesson: <strong>${lessonKind}</strong><br>
-            Time: <strong>${when}</strong>
+            Time: <strong>${when}</strong><br>
+            Duration: <strong>${escapeHtml(duration || '60')} min</strong><br>
+            Status: <strong>${escapeHtml(String(status || 'scheduled').replace(/_/g, ' '))}</strong>
           </p>
 
-          <div style="display: flex; flex-direction: column; gap: 8px;">
-            <a href="classroom.html?student=${encodeURIComponent(studentName || '')}" class="btn" style="background: #047857; color: white; padding: 10px; font-size: 0.9rem; font-weight: 700; border-radius: 8px; text-decoration: none; text-align: center;">Enter Live Classroom 🎥</a>
-            <button onclick="rescheduleTeacherSession(teacherDeleteContext.studentName)" class="btn btn-outline" style="padding: 8px; font-size: 0.85rem; font-weight: 600;">Reschedule Session 🔄</button>
-            <button onclick="openTeacherDeleteScope()" class="btn" style="background: #fff7ed; color: #9a3412; padding: 8px; font-size: 0.85rem; font-weight: 700; border: 1px solid #fdba74; border-radius: 8px; cursor: pointer;">Delete Session…</button>
+          ${lessonHref ? `<div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <a href="${escapeHtml(lessonHref)}" class="btn" style="background: #047857; color: white; padding: 10px; font-size: 0.9rem; font-weight: 700; border-radius: 8px; text-decoration: none; text-align: center;">Open lesson in classroom</a>
+            ${homeworkHref ? `<a href="${escapeHtml(homeworkHref)}" class="teacher-next__btn teacher-next__btn--quiet">${translateTeacherAction('teacher.homework.openStudent', 'View student homework')}</a>` : ''}
+            ${homeworkHref ? `<button type="button" class="teacher-next__btn teacher-next__btn--ghost" data-teacher-homework-assign
+              data-student-id="${escapeHtml(studentId)}"
+              data-student-name="${student}"
+              data-enrollment-id="${escapeHtml(enrollmentId || '')}"
+              data-course-id="${escapeHtml(courseId)}"
+              data-course-title="${courseTitle}"
+              data-lesson-id="${escapeHtml(lessonId)}"
+              data-lesson-title="${escapeHtml(lessonTitle || lessonKind)}">${translateTeacherAction('teacher.homework.assign', 'Assign homework')}</button>` : ''}
+          </div>` : '<p class="teacher-empty">No lesson is linked to this scheduled session.</p>'}
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+            <button type="button" class="btn" data-teacher-delete-open
+              data-session-id="${escapeHtml(sessionId || '')}"
+              data-student-id="${escapeHtml(studentId || '')}"
+              data-student-name="${student}">Delete Session…</button>
           </div>
-          <p style="margin: 12px 0 0; color: var(--cosy-color-ink-muted, #64748b); font-size: 0.72rem; line-height: 1.45;">Deleting a session never changes the student's lesson credits.</p>
         </div>
       `;
-      window.teacherDeleteContext = {
-        sessionId: sessionId || '',
-        studentName: studentName || 'Student',
-        timeLabel: timeLabel || '',
-        dateLabel: dateLabel || '',
-        kind: kind || 'Individual lesson'
-      };
+      const deleteOpen = modal.querySelector('[data-teacher-delete-open]');
+      if (deleteOpen) {
+        deleteOpen.addEventListener('click', () => openTeacherDeletePanel({
+          sessionId: deleteOpen.getAttribute('data-session-id'),
+          studentId: deleteOpen.getAttribute('data-student-id'),
+          studentName: deleteOpen.getAttribute('data-student-name')
+        }));
+      }
       modal.style.display = 'flex';
     }
 
-    function openTeacherDeleteScope() {
-      const context = window.teacherDeleteContext;
+    function openTeacherDeletePanel({ sessionId, studentId, studentName }) {
       const modal = document.getElementById('teacher-event-modal');
-      if (!context || !modal) return;
-      const sessions = (window.teacherWeekSessions || []).filter(item => item.student === context.studentName);
-      const count = sessions.length;
-      const countLabel = count + ' ' + (count === 1 ? 'session' : 'sessions') + ' this week';
-      const thisSession = escapeHtml((context.dateLabel || 'Scheduled') + ' · ' + (context.timeLabel || ''));
+      if (!modal) return;
+      const name = escapeHtml(studentName || 'this student');
       modal.innerHTML = `
-        <div role="dialog" aria-modal="true" aria-label="Delete from schedule" style="background: var(--card-bg, white); border-radius: 14px; width: 100%; max-width: 480px; padding: 24px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3); border: 1px solid #cbd5e1;">
-          <div class="teacher-delete-panel">
-            <button type="button" onclick="openClassroomSession(teacherDeleteContext.sessionId, teacherDeleteContext.studentName, teacherDeleteContext.timeLabel, teacherDeleteContext.dateLabel, teacherDeleteContext.kind)" class="btn btn-outline" style="justify-self: start; padding: 5px 9px; font-size: 0.74rem;">← Back to lesson</button>
-            <h3>Delete from your schedule</h3>
-            <p>Choose how much to remove. Past sessions, lesson materials and student notes are not affected.</p>
-            <div class="teacher-delete-options">
-              <label class="teacher-scope-option">
-                <input type="radio" name="teacher-delete-scope" value="one" checked onchange="updateTeacherDeleteAction()">
-                <span><strong>This session only</strong><small>${thisSession}</small></span>
-              </label>
-              <label class="teacher-scope-option">
-                <input type="radio" name="teacher-delete-scope" value="all" onchange="updateTeacherDeleteAction()">
-                <span><strong>All sessions with ${escapeHtml(context.studentName)}</strong><small>Remove every scheduled session with this student. ${countLabel}.</small></span>
-              </label>
-            </div>
-            <div class="teacher-delete-note">Student credits are preserved. The lesson record stays in the student's history.</div>
-            <div class="teacher-delete-actions">
-              <button type="button" class="btn btn-outline" onclick="closeTeacherEventModal()">Keep sessions</button>
-              <button type="button" class="btn" id="teacher-delete-confirm" onclick="confirmTeacherSessionDelete()" style="background: #b91c1c; color: #fff; border-color: #b91c1c;">Delete this session</button>
-            </div>
+        <div role="dialog" aria-modal="true" aria-label="Delete session" class="teacher-delete-panel" style="background: var(--card-bg, white); border-radius: 14px; width: 100%; max-width: 480px; padding: 24px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3); border: 1px solid #cbd5e1;">
+          <h3>Delete session</h3>
+          <p>Choose what to remove. This cannot be undone.</p>
+          <div class="teacher-delete-options">
+            <button type="button" class="btn" data-teacher-delete-one>Delete this session</button>
+            <label class="teacher-scope-option">
+              <input type="radio" name="teacher-delete-scope" value="all">
+              <span><strong>All sessions with ${name}</strong><small>Removes every scheduled session with this student.</small></span>
+            </label>
+          </div>
+          <div class="teacher-delete-actions">
+            <button type="button" class="btn" data-teacher-delete-cancel>Cancel</button>
+            <button type="button" class="btn" id="teacher-delete-confirm" disabled>Delete session</button>
           </div>
         </div>
       `;
-      modal.style.display = 'flex';
+      const confirm = modal.querySelector('#teacher-delete-confirm');
+      const allRadio = modal.querySelector('input[name="teacher-delete-scope"]');
+      const selectAll = () => {
+        if (!confirm) return;
+        confirm.disabled = false;
+        confirm.textContent = 'Delete all sessions';
+      };
+      allRadio?.addEventListener('change', selectAll);
+      allRadio?.addEventListener('click', selectAll);
+      modal.querySelector('[data-teacher-delete-one]')?.addEventListener('click', () => deleteTeacherSessions({ sessionId, studentId, all: false }));
+      modal.querySelector('[data-teacher-delete-cancel]')?.addEventListener('click', closeTeacherEventModal);
+      confirm?.addEventListener('click', () => deleteTeacherSessions({ sessionId, studentId, all: true }));
     }
 
-    function updateTeacherDeleteAction() {
-      const action = document.getElementById('teacher-delete-confirm');
-      const selected = document.querySelector('input[name="teacher-delete-scope"]:checked');
-      if (!action || !selected) return;
-      action.textContent = selected.value === 'all' ? 'Delete all sessions' : 'Delete this session';
-    }
-
-    function confirmTeacherSessionDelete() {
-      const context = window.teacherDeleteContext;
-      const selected = document.querySelector('input[name="teacher-delete-scope"]:checked');
-      if (!context || !selected) return;
-      const removed = readTeacherRemovedSessions();
-      if (selected.value === 'all') {
-        if (!removed.students.includes(context.studentName)) removed.students.push(context.studentName);
-      } else if (context.sessionId && !removed.sessionIds.includes(context.sessionId)) {
-        removed.sessionIds.push(context.sessionId);
+    async function deleteTeacherSessions({ sessionId, studentId, all }) {
+      const client = window.CosyAuth && window.CosyAuth.client;
+      try {
+        if (client && typeof client.from === 'function') {
+          let query = client.from('teaching_sessions').delete();
+          query = all && studentId ? query.eq('student_id', studentId) : query.eq('id', sessionId);
+          await query;
+        }
+      } catch (error) {
+        console.error('Unable to delete the teaching session:', error);
       }
-      writeTeacherRemovedSessions(removed);
-      renderTeacherSchedule();
+      const buttons = Array.from(document.querySelectorAll('[data-session-id]')).filter(button =>
+        all && studentId
+          ? button.getAttribute('data-student-id') === studentId
+          : button.getAttribute('data-session-id') === sessionId
+      );
+      buttons.forEach(button => button.remove());
+      const remaining = document.querySelectorAll('[data-session-id]').length;
+      setTeacherText('kpi-sessions', remaining);
+      setTeacherText('teacher-week-sessions', remaining);
+      if (Array.isArray(window.teacherWeekSessions)) {
+        window.teacherWeekSessions = window.teacherWeekSessions.filter(session =>
+          all && studentId ? session.studentId !== studentId : session.id !== sessionId
+        );
+      }
       closeTeacherEventModal();
-      if (window.CosyUI && typeof window.CosyUI.toast === 'function') {
-        window.CosyUI.toast(selected.value === 'all'
-          ? 'All sessions with ' + context.studentName + ' removed. Credits preserved.'
-          : 'Session with ' + context.studentName + ' removed. Credit preserved.');
-      }
     }
 
     function closeTeacherEventModal() {
@@ -2435,31 +2888,168 @@
       if (modal) modal.style.display = 'none';
     }
 
-    function rescheduleTeacherSession(studentName) {
-      if (window.CosyUI) window.CosyUI.toast(`Reschedule request sent to ${studentName}`);
-      closeTeacherEventModal();
-    }
-
     window.closeTeacherEventModal = closeTeacherEventModal;
-    window.rescheduleTeacherSession = rescheduleTeacherSession;
-    window.openTeacherDeleteScope = openTeacherDeleteScope;
-    window.updateTeacherDeleteAction = updateTeacherDeleteAction;
-    window.confirmTeacherSessionDelete = confirmTeacherSessionDelete;
 
     window.renderTeacherSchedule = renderTeacherSchedule;
     window.changeScheduleWeek = changeScheduleWeek;
     window.openClassroomSession = openClassroomSession;
 
     window.myStudentsProgressData = [];
+    window.myStudentsRosterData = [];
     window.myStudentsSortOrder = 'desc'; // 'desc' | 'asc'
+    window.teacherDailyData = { students: [], rows: [], today: '' };
+
+    function teacherDateKey(date) {
+      const value = date || new Date();
+      const month = String(value.getMonth() + 1).padStart(2, '0');
+      const day = String(value.getDate()).padStart(2, '0');
+      return `${value.getFullYear()}-${month}-${day}`;
+    }
+
+    function teacherShiftDateKey(key, days) {
+      const date = new Date(`${key}T12:00:00`);
+      date.setDate(date.getDate() + days);
+      return teacherDateKey(date);
+    }
+
+    function teacherDailyStreak(dates, today) {
+      let cursor = dates.has(today) ? today : teacherShiftDateKey(today, -1);
+      let streak = 0;
+      while (dates.has(cursor) && streak < 365) {
+        streak += 1;
+        cursor = teacherShiftDateKey(cursor, -1);
+      }
+      return streak;
+    }
+
+    async function loadTeacherDailyPractice(targetStudentIds, studentsMap) {
+      const container = document.getElementById('teacher-daily-table-container');
+      if (!container) return;
+      const today = teacherDateKey();
+      if (!targetStudentIds || targetStudentIds.length === 0) {
+        window.teacherDailyData = { students: [], rows: [], today };
+        renderTeacherDailyPractice();
+        return;
+      }
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      if (!client) {
+        container.innerHTML = '<p style="color:#ef4444;font-size:0.85rem;">Daily practice could not be loaded: Offline.</p>';
+        return;
+      }
+      container.innerHTML = '<p style="color:var(--cosy-color-ink-muted,#64748b);font-size:0.85rem;">Loading daily practice…</p>';
+      const since = teacherShiftDateKey(today, -6);
+      try {
+        const { data, error } = await client
+          .from('daily_challenge_completions')
+          .select('student_id, challenge_date, selection_key, slot, card_id, language, course, level, title, completed_at')
+          .in('student_id', targetStudentIds)
+          .gte('challenge_date', since)
+          .order('completed_at', { ascending: false });
+        if (error) throw error;
+        const rows = data || [];
+        const stats = targetStudentIds.map((id) => ({
+          id,
+          profile: studentsMap ? studentsMap[id] : null,
+          today: 0,
+          week: 0,
+          dates: new Set(),
+          last: '',
+          cards: []
+        }));
+        const byId = new Map(stats.map((stat) => [stat.id, stat]));
+        rows.forEach((row) => {
+          const stat = byId.get(row.student_id);
+          if (!stat) return;
+          stat.week += 1;
+          if (row.challenge_date === today) {
+            stat.today += 1;
+            stat.cards.push(row);
+          }
+          if (row.challenge_date) stat.dates.add(String(row.challenge_date).slice(0, 10));
+          if (row.completed_at && (!stat.last || new Date(row.completed_at) > new Date(stat.last))) {
+            stat.last = row.completed_at;
+          }
+        });
+        stats.forEach((stat) => {
+          stat.streak = teacherDailyStreak(stat.dates, today);
+        });
+        stats.sort((a, b) => {
+          const byToday = a.today - b.today;
+          if (byToday !== 0) return byToday;
+          return studentLabelFor(a.profile, a.id).localeCompare(studentLabelFor(b.profile, b.id));
+        });
+        window.teacherDailyData = { students: stats, rows, today };
+        renderTeacherDailyPractice();
+      } catch (err) {
+        console.warn('loadTeacherDailyPractice error:', err);
+        container.innerHTML = '<div class="cosy-inline-error" role="alert"><div><strong>Daily practice could not be loaded.</strong><p>Refresh the page or try again in a moment.</p></div></div>';
+      }
+    }
+
+    function renderTeacherDailyPractice() {
+      const container = document.getElementById('teacher-daily-table-container');
+      if (!container) return;
+      const data = window.teacherDailyData || { students: [], rows: [], today: teacherDateKey() };
+      if (!data.students.length) {
+        container.innerHTML = '<p style="color:var(--cosy-color-ink-muted,#64748b);font-size:0.85rem;">No linked students yet.</p>';
+        return;
+      }
+
+      const rows = data.students.map((stat) => {
+        const label = studentLabelFor(stat.profile, stat.id);
+        const tone = stat.today >= 2
+          ? 'background:#dcfce7;color:#166534;'
+          : stat.today === 1
+            ? 'background:#fef3c7;color:#92400e;'
+            : 'background:#f1f5f9;color:#475569;';
+        const lastText = stat.last
+          ? (window.CosyI18n && window.CosyI18n.formatDate ? window.CosyI18n.formatDate(stat.last) : new Date(stat.last).toLocaleString())
+          : '—';
+        const cards = stat.cards.length
+          ? stat.cards.map((card) => `${String(card.language || '').toUpperCase()} ${card.title || card.card_id}`.trim()).join(' · ')
+          : 'No challenges completed today';
+        const streak = stat.streak ? `${stat.streak} day${stat.streak === 1 ? '' : 's'}` : '—';
+        return `
+          <tr>
+            <td style="font-weight:600;color:var(--accent-ink,#0369a1);">${escapeHtml(label)}</td>
+            <td style="text-align:center;"><span style="${tone}padding:3px 8px;border-radius:12px;font-weight:700;">${stat.today} today</span></td>
+            <td style="text-align:center;">${stat.week}</td>
+            <td style="text-align:center;font-weight:700;">${streak}</td>
+            <td style="font-size:0.85rem;color:var(--cosy-color-ink-muted,#64748b);">${escapeHtml(lastText)}</td>
+            <td style="font-size:0.85rem;color:var(--cosy-color-ink-muted,#64748b);">${escapeHtml(cards)}</td>
+          </tr>`;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="admin-table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th style="text-align:center;">Today</th>
+                <th style="text-align:center;">Last 7 days</th>
+                <th style="text-align:center;">Streak</th>
+                <th>Last completed</th>
+                <th>Today’s challenges</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>`;
+    }
 
     async function loadMyStudentsProgress() {
       const container = document.getElementById("my-students-table-container");
       if (!container) return;
 
+      teacherProgressMetricsState = 'loading';
+      window.myStudentsRosterData = [];
+      refreshTeacherDashboardMetrics();
       const client = window.CosyAuth ? window.CosyAuth.client : null;
       if (!client) {
         container.innerHTML = `<p style="color: #ef4444; font-size: 0.85rem;">${(window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("teacher.errLoadingStudents", { error: "Offline" }) : "Could not load student progress: Offline"}</p>`;
+        teacherProgressMetricsState = 'error';
+        refreshTeacherDashboardMetrics();
         return;
       }
 
@@ -2489,7 +3079,8 @@
           const { data: links, error: lErr } = await client
             .from("teacher_students")
             .select("student_id")
-            .eq("teacher_id", userId);
+            .eq("teacher_id", userId)
+            .eq("status", "active");
 
           if (lErr) throw lErr;
 
@@ -2507,15 +3098,21 @@
           }
         }
 
+        window.myStudentsRosterData = isFounder ? [] : Object.values(studentsMap);
+
         if (targetStudentIds.length === 0) {
           window.myStudentsProgressData = [];
+          await loadTeacherDailyPractice([], {});
+          teacherProgressMetricsState = 'ready';
           renderMyStudentsProgressTable();
           return;
         }
 
+        await loadTeacherDailyPractice(targetStudentIds, studentsMap);
+
         const { data: progressRows, error: pErr } = await client
           .from("lesson_progress")
-          .select("student_id, lesson_id, answered, correct, incorrect, last_activity")
+          .select("student_id, lesson_id, course_id, enrollment_id, answered, correct, incorrect, last_activity")
           .in("student_id", targetStudentIds);
 
         if (pErr) throw pErr;
@@ -2525,11 +3122,14 @@
           student_profile: studentsMap[row.student_id] || null
         }));
 
+        teacherProgressMetricsState = 'ready';
         renderMyStudentsProgressTable();
       } catch (err) {
         console.warn("loadMyStudentsProgress error:", err);
+        teacherProgressMetricsState = 'error';
         const errMsg = (window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t('teacher.errLoadingStudents') : 'Student progress could not be loaded. Refresh the page or try again.';
         container.innerHTML = `<div class="cosy-inline-error" role="alert"><div><strong>${escapeHtml(errMsg)}</strong><p>Refresh the page or try again in a moment.</p></div></div>`;
+        refreshTeacherDashboardMetrics();
       }
     }
 
@@ -2543,6 +3143,15 @@
       if (!container) return;
 
       let rows = [...(window.myStudentsProgressData || [])];
+      const progressStudentIds = new Set(rows.map(row => row.student_id).filter(Boolean));
+      const noProgressRows = (window.myStudentsRosterData || [])
+        .filter(profile => profile && profile.id && !progressStudentIds.has(profile.id))
+        .map(profile => ({
+          student_id: profile.id,
+          student_profile: profile,
+          no_progress: true
+        }));
+      rows = rows.concat(noProgressRows);
 
       if (rows.length === 0) {
         const noDataMsg = (window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("teacher.noStudents") : "No student progress recorded yet.";
@@ -2564,9 +3173,8 @@
       const thLesson = (window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("teacher.thLesson") : "Lesson";
       const thAnswered = (window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("teacher.thAnswered") : "Answered";
       const thCorrect = (window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("teacher.thCorrect") : "% Correct";
-      const thTogether = "Lessons Together 🤝";
-      const thNext = "Next Scheduled 📅";
       const thLastActivity = (window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("teacher.thLastActivity") : "Last Activity";
+      const thActions = "Actions";
 
       let html = `
         <div class="admin-table-wrapper">
@@ -2575,13 +3183,12 @@
               <tr>
                 <th>${escapeHtml(thStudent)}</th>
                 <th>${escapeHtml(thLesson)}</th>
-                <th style="text-align: center;">${thTogether}</th>
-                <th style="text-align: center;">${thNext}</th>
                 <th style="text-align: right;">${escapeHtml(thAnswered)}</th>
                 <th style="text-align: right;">${escapeHtml(thCorrect)}</th>
                 <th style="cursor: pointer; user-select: none;" onclick="toggleMyStudentsSort()">
                   ${escapeHtml(thLastActivity)} ${sortArrow}
                 </th>
+                <th>${thActions}</th>
               </tr>
             </thead>
             <tbody>
@@ -2590,27 +3197,57 @@
       rows.forEach(r => {
         const sProfile = r.student_profile;
         const studentLabel = studentLabelFor(sProfile, r.student_id);
-        const answered = r.answered || 0;
+        const noProgress = r.no_progress === true;
+        const answered = noProgress ? null : Number(r.answered || 0);
         const correct = r.correct || 0;
         const pct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
-        const dateStr = r.last_activity ? (window.CosyI18n && window.CosyI18n.formatDate ? window.CosyI18n.formatDate(r.last_activity) : new Date(r.last_activity).toLocaleString()) : 'N/A';
+        const dateStr = noProgress
+          ? '—'
+          : r.last_activity ? (window.CosyI18n && window.CosyI18n.formatDate ? window.CosyI18n.formatDate(r.last_activity) : new Date(r.last_activity).toLocaleString()) : 'N/A';
+        const noProgressLabel = window.CosyI18n && typeof window.CosyI18n.t === 'function'
+          ? window.CosyI18n.t('teacher.noLessonActivity')
+          : 'No lesson activity yet';
+        const studentHomeworkParams = new URLSearchParams();
+        if (r.course_id) studentHomeworkParams.set('course', r.course_id);
+        if (r.lesson_id) studentHomeworkParams.set('lesson', r.lesson_id);
+        if (r.enrollment_id) studentHomeworkParams.set('enrollment', r.enrollment_id);
+        if (r.student_id) studentHomeworkParams.set('student', r.student_id);
+        const studentHomeworkHref = r.course_id && r.lesson_id && r.enrollment_id && r.student_id
+          ? 'homework.html?' + studentHomeworkParams.toString()
+          : '';
+        const viewWorkLabel = window.CosyI18n && typeof window.CosyI18n.t === 'function'
+          ? window.CosyI18n.t('teacher.homework.openStudent')
+          : 'View student homework';
+        const assignHomeworkLabel = window.CosyI18n && typeof window.CosyI18n.t === 'function'
+          ? window.CosyI18n.t('teacher.homework.assign')
+          : 'Assign homework';
 
-        const lessonsTogether = Math.max(1, Math.floor((answered || 0) / 4) + 2);
-        const nextSessionText = "Wed, 18:00 (UTC+2)";
-
-        const badgeStyle = pct >= 70
+        const badgeStyle = noProgress
+          ? 'background: #f1f5f9; color: #64748b; padding: 2px 6px; border-radius: 4px;'
+          : pct >= 70
           ? 'background: #dcfce7; color: #166534; padding: 2px 6px; border-radius: 4px;'
           : 'background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px;';
 
         html += `
           <tr>
             <td style="font-weight: 600; color: var(--accent-ink, #0369a1);">${escapeHtml(studentLabel)}</td>
-            <td style="font-family: monospace; font-size: 0.85rem;">${escapeHtml(r.lesson_id)}</td>
-            <td style="text-align: center; font-weight: 700; color: #6d28d9;"><span style="background: #f3e8ff; padding: 3px 8px; border-radius: 12px;">${lessonsTogether} lessons</span></td>
-            <td style="text-align: center; font-size: 0.8rem; font-weight: 600; color: var(--accent-ink, #0369a1);"><span style="background: var(--accent-tint, #e0f2fe); padding: 3px 8px; border-radius: 12px;">${nextSessionText}</span></td>
-            <td style="text-align: right;">${answered}</td>
-            <td style="text-align: right; font-weight: 700;"><span style="${badgeStyle}">${answered > 0 ? pct + '%' : '-'}</span></td>
+            <td style="font-size: 0.85rem;${noProgress ? '' : ' font-family: monospace;'}">${escapeHtml(noProgress ? noProgressLabel : r.lesson_id || '—')}</td>
+            <td style="text-align: right;">${noProgress ? '—' : answered}</td>
+            <td style="text-align: right; font-weight: 700;"><span style="${badgeStyle}">${noProgress ? '—' : answered > 0 ? pct + '%' : '-'}</span></td>
             <td style="font-size: 0.85rem; color: var(--cosy-color-ink-muted, #64748b);">${escapeHtml(dateStr)}</td>
+            <td style="display: flex; gap: 6px; flex-wrap: wrap;">
+              ${studentHomeworkHref ? `<a class="teacher-chip" href="${escapeHtml(studentHomeworkHref)}">${escapeHtml(viewWorkLabel)}</a>` : ''}
+              ${studentHomeworkHref ? `<button type="button" class="teacher-chip" data-teacher-homework-assign
+                data-student-id="${escapeHtml(r.student_id)}"
+                data-student-name="${escapeHtml(studentLabel)}"
+                data-enrollment-id="${escapeHtml(r.enrollment_id)}"
+                data-course-id="${escapeHtml(r.course_id)}"
+                data-course-title="${escapeHtml(r.course_id)}"
+                data-lesson-id="${escapeHtml(r.lesson_id)}"
+                data-lesson-title="${escapeHtml(r.lesson_id)}">${escapeHtml(assignHomeworkLabel)}</button>` : ''}
+              <button type="button" class="teacher-chip" data-student-id="${escapeHtml(r.student_id)}" data-student-name="${escapeHtml(studentLabel)}" onclick="openTeacherStudentReport(this.dataset.studentId, this.dataset.studentName)">Report</button>
+              <button type="button" class="teacher-chip" data-student-id="${escapeHtml(r.student_id)}" data-student-name="${escapeHtml(studentLabel)}" onclick="blockTeacherStudent(this.dataset.studentId, this.dataset.studentName)">Block</button>
+            </td>
           </tr>
         `;
       });
@@ -2622,6 +3259,151 @@
 
     window.loadMyStudentsProgress = loadMyStudentsProgress;
     window.toggleMyStudentsSort = toggleMyStudentsSort;
+    window.loadTeacherBlocks = loadTeacherBlocks;
+    window.blockTeacherStudent = blockTeacherStudent;
+    window.unblockTeacherStudent = unblockTeacherStudent;
+
+    async function loadTeacherBlocks() {
+      const card = document.getElementById('teacher-blocks-card');
+      const list = document.getElementById('teacher-blocks-list');
+      if (!card || !list) return;
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      const authData = window.currentTeacherAuthData || (await window.CosyAuth.getAuthAndProfile());
+      const profile = authData && authData.profile;
+      if (!client || !profile) return;
+
+      const { data: blocks, error } = await client
+        .from('user_blocks')
+        .select('block_id, blocked_id, created_at')
+        .eq('blocker_id', profile.id)
+        .order('created_at', { ascending: false });
+      if (error) {
+        console.warn('[teacher] Could not load blocks:', error);
+        card.hidden = true;
+        return;
+      }
+      const rows = blocks || [];
+      if (!rows.length) {
+        card.hidden = true;
+        list.innerHTML = '';
+        return;
+      }
+
+      const ids = [...new Set(rows.map(row => row.blocked_id).filter(Boolean))];
+      const { data: profiles } = ids.length
+        ? await client.from('profiles').select('id, display_name').in('id', ids)
+        : { data: [] };
+      const names = new Map((profiles || []).map(item => [item.id, item.display_name]));
+      card.hidden = false;
+      list.innerHTML = rows.map(row => {
+        const name = names.get(row.blocked_id) || String(row.blocked_id || '').slice(0, 8) + '…';
+        return `<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;">
+          <span style="font-size: 0.86rem; font-weight: 600; color: var(--cosy-color-ink, #0f172a);">${escapeHtml(name)}</span>
+          <button type="button" class="teacher-chip" onclick="unblockTeacherStudent('${escapeHtml(row.block_id)}')">Unblock</button>
+        </div>`;
+      }).join('');
+    }
+
+    async function blockTeacherStudent(studentId, studentName) {
+      if (!studentId) return;
+      if (!window.confirm(`Block ${studentName || 'this student'}? They are not told.`)) return;
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      const authData = window.currentTeacherAuthData || (await window.CosyAuth.getAuthAndProfile());
+      const profile = authData && authData.profile;
+      const status = document.getElementById('teacher-block-status');
+      if (!client || !profile) return;
+
+      const { error } = await client.from('user_blocks').insert({
+        blocker_id: profile.id,
+        blocked_id: studentId,
+        reason: 'Blocked from the teacher student table'
+      });
+      if (error && error.code !== '23505') {
+        if (status) status.textContent = `Could not block: ${error.message || 'unknown error'}`;
+        return;
+      }
+      if (status) status.textContent = 'Blocked. You can unblock them below at any time.';
+      await loadTeacherBlocks();
+    }
+
+    async function unblockTeacherStudent(blockId) {
+      if (!blockId) return;
+      if (!window.confirm('Unblock this person?')) return;
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      if (!client) return;
+      const { error } = await client.from('user_blocks').delete().eq('block_id', blockId);
+      const status = document.getElementById('teacher-block-status');
+      if (error) {
+        if (status) status.textContent = `Could not unblock: ${error.message || 'unknown error'}`;
+        return;
+      }
+      if (status) status.textContent = 'Unblocked.';
+      await loadTeacherBlocks();
+    }
+
+    let teacherReportTarget = null;
+
+    function openTeacherStudentReport(studentId, studentName) {
+      if (!studentId) return;
+      teacherReportTarget = { id: studentId, name: studentName || 'this student' };
+      const panel = document.getElementById('teacher-report-panel');
+      const nameEl = document.getElementById('teacher-report-name');
+      const status = document.getElementById('teacher-report-status');
+      if (nameEl) nameEl.textContent = teacherReportTarget.name;
+      if (status) status.textContent = '';
+      if (panel) panel.hidden = false;
+      const category = document.getElementById('teacher-report-category');
+      if (category) category.focus();
+    }
+
+    function closeTeacherStudentReport() {
+      teacherReportTarget = null;
+      const panel = document.getElementById('teacher-report-panel');
+      if (panel) panel.hidden = true;
+      const status = document.getElementById('teacher-report-status');
+      if (status) status.textContent = '';
+    }
+
+    async function submitTeacherStudentReport() {
+      if (!teacherReportTarget) return;
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      const categoryEl = document.getElementById('teacher-report-category');
+      const noteEl = document.getElementById('teacher-report-note');
+      const status = document.getElementById('teacher-report-status');
+      if (!client || !categoryEl) return;
+      const category = categoryEl.value;
+      if (!category) {
+        if (status) status.textContent = 'Choose a category first.';
+        return;
+      }
+      const authData = window.currentTeacherAuthData || (await window.CosyAuth.getAuthAndProfile());
+      const profile = authData && authData.profile;
+      if (!profile) {
+        if (status) status.textContent = 'Could not confirm your account.';
+        return;
+      }
+      if (status) status.textContent = 'Sending…';
+      const { error } = await client.from('moderation_reports').insert({
+        reporter_id: profile.id,
+        category,
+        target_type: 'profile',
+        target_id: teacherReportTarget.id,
+        target_user_id: teacherReportTarget.id,
+        note: (noteEl && noteEl.value.trim()) || null,
+        evidence: { surface: 'teacher_student_progress' }
+      });
+      if (error) {
+        if (status) status.textContent = `Could not send the report: ${error.message || 'unknown error'}`;
+        return;
+      }
+      if (status) status.textContent = 'Report sent. The founder will see it in the moderation queue.';
+      if (categoryEl) categoryEl.value = '';
+      if (noteEl) noteEl.value = '';
+    }
+
+    function taughtTranslate(key, params) {
+      return window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key, params) : key;
+    }
 
     async function renderCourseRoadmap(courseId, level, profile) {
       const appRoot = document.getElementById('app-root');
@@ -2665,6 +3447,7 @@
               <h2 style="font-size: 1.4rem; color: var(--cosy-color-ink, #0f172a); margin-bottom: 6px;">${roadmap.title}</h2>
               <p style="color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 20px;">${summaryText}</p>
 
+              ${window.CosyTeacherTaughtLessons ? window.CosyTeacherTaughtLessons.hintHtml(taughtTranslate) + window.CosyTeacherTaughtLessons.bulkPlaceholderHtml() : ''}
               <div class="unit-grid">
         `;
 
@@ -2685,6 +3468,7 @@
                 <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 10px;">
                   <a href="teacher.html?lesson=${encodeURIComponent(lessonPath)}&course=${encodeURIComponent(courseId)}" class="btn" style="background: var(--teacher-primary); padding: 6px 12px; font-size: 0.8rem; text-align: center;">Open lesson</a>
                 </div>
+                ${window.CosyTeacherTaughtLessons ? window.CosyTeacherTaughtLessons.placeholderHtml(lessonPath, item.lessonNumber) : ''}
               </div>
             `;
           } else {
@@ -2705,6 +3489,18 @@
 
         html += `</div></div></div>`;
         appRoot.innerHTML = html;
+
+        // "Mark as taught": opens a lesson for a student. Nothing appears until the teacher's students and marks have loaded.
+        if (window.CosyTeacherTaughtLessons && window.CosyAuth && window.CosyAuth.client) {
+          const teacherId = (profile && profile.id) || (window.currentTeacherAuthData && window.currentTeacherAuthData.user && window.currentTeacherAuthData.user.id);
+          window.CosyTeacherTaughtLessons.mount({
+            root: appRoot,
+            client: window.CosyAuth.client,
+            profile: Object.assign({}, profile, { id: teacherId }),
+            courseId,
+            translate: taughtTranslate
+          });
+        }
 
       } catch (err) {
         appRoot.innerHTML = `<div class="access-denied"><h2>Error</h2><p>${window.cosyEscapeHtml(err.message)}</p></div>`;
@@ -2755,19 +3551,19 @@
       const levelRaw = parts[0] ? parts[0].toUpperCase().replace('_', '-') : 'A1';
       const theme = parts[1] ? parts[1].replace('.json', '') : '';
 
-      let emoji = '📖';
-      if (theme.includes('animal')) emoji = '🐱';
-      else if (theme.includes('food') || theme.includes('drink')) emoji = '🍔';
-      else if (theme.includes('job') || theme.includes('work')) emoji = '💼';
-      else if (theme.includes('health') || theme.includes('body')) emoji = '🏥';
-      else if (theme.includes('living') || theme.includes('house')) emoji = '🏠';
-      else if (theme.includes('school') || theme.includes('education')) emoji = '📚';
-      else if (theme.includes('nature') || theme.includes('geography') || theme.includes('environment')) emoji = '🌿';
-      else if (theme.includes('travel') || theme.includes('place') || theme.includes('transport')) emoji = '✈️';
-      else if (theme.includes('sport') || theme.includes('hobby')) emoji = '⚽';
-      else if (theme.includes('feeling') || theme.includes('emotion')) emoji = '😊';
-      else if (theme.includes('time')) emoji = '⏰';
-      else if (theme.includes('cloth') || theme.includes('appearance')) emoji = '👗';
+      let emoji = '';
+      if (theme.includes('animal')) emoji = '';
+      else if (theme.includes('food') || theme.includes('drink')) emoji = '';
+      else if (theme.includes('job') || theme.includes('work')) emoji = '';
+      else if (theme.includes('health') || theme.includes('body')) emoji = '';
+      else if (theme.includes('living') || theme.includes('house')) emoji = '';
+      else if (theme.includes('school') || theme.includes('education')) emoji = '';
+      else if (theme.includes('nature') || theme.includes('geography') || theme.includes('environment')) emoji = '';
+      else if (theme.includes('travel') || theme.includes('place') || theme.includes('transport')) emoji = '';
+      else if (theme.includes('sport') || theme.includes('hobby')) emoji = '';
+      else if (theme.includes('feeling') || theme.includes('emotion')) emoji = '';
+      else if (theme.includes('time')) emoji = '';
+      else if (theme.includes('cloth') || theme.includes('appearance')) emoji = '';
 
       const word = item.word;
       const pos = item.pos || 'noun';
@@ -2807,7 +3603,7 @@
       if (!window.CosyVocabIndex) {
         if (resultsDiv) resultsDiv.innerHTML = `<p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;">Loading dictionary…</p>`;
         try {
-          await window.CosyLazy.load('shared/js/vocab-index.js');
+          await window.CosyLazy.load('shared/js/vocab-index.js?v=20261207-3');
         } catch (err) {
           if (resultsDiv) resultsDiv.innerHTML = `<p style="color: #ef4444;">Could not load the dictionary.</p>`;
           return;
@@ -2876,7 +3672,7 @@
               <div style="display: flex; align-items: center; gap: 6px;">
                 <span style="font-size: 0.7rem; background: #f3e8ff; color: var(--teacher-primary, #6d28d9); padding: 2px 6px; border-radius: 4px; font-weight: 700;">${meta.level}</span>
                 <span style="font-size: 0.7rem; background: var(--subtle-surface, #f1f5f9); color: var(--cosy-color-ink-muted, #475569); padding: 2px 6px; border-radius: 4px; font-weight: 600;">${m.pos}</span>
-                <button onclick="event.stopPropagation(); speakText('${m.word.replace(/'/g, "\\'")}', 'en-US')" style="background: var(--teacher-primary, #6d28d9); color: white; border: none; border-radius: 6px; padding: 3px 8px; font-size: 0.75rem; cursor: pointer;">🔊</button>
+                <button onclick="event.stopPropagation(); speakText('${m.word.replace(/'/g, "\\'")}', 'en-US')" style="background: var(--teacher-primary, #6d28d9); color: white; border: none; border-radius: 6px; padding: 3px 8px; font-size: 0.75rem; cursor: pointer;">▸</button>
               </div>
             </div>
 
@@ -2918,7 +3714,7 @@
       if (!window.CosyIrregularVerbs) {
         if (resultsDiv) resultsDiv.innerHTML = `<p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;">Loading dictionary…</p>`;
         try {
-          await window.CosyLazy.load('shared/js/irregular-verbs.js');
+          await window.CosyLazy.load('shared/js/irregular-verbs.js?v=20261207-3');
         } catch (err) {
           if (resultsDiv) resultsDiv.innerHTML = `<p style="color: #ef4444;">Could not load the dictionary.</p>`;
           return;
@@ -2981,7 +3777,7 @@
         } else {
           clearInterval(window.timerInterval);
           window.timerInterval = null;
-          if (window.CosyUI) window.CosyUI.toast('⏱️ Time is up!');
+          if (window.CosyUI) window.CosyUI.toast('Time is up.');
         }
       }, 1000);
     }
@@ -3032,9 +3828,10 @@
 
         let lessonTitle = "Interactive Teacher View";
         window.currentTeacherSlides = [];
+        window.currentTeacherLessonMeta = null;
         window.currentTeacherSlideIdx = 0;
 
-        if (lessonPath.endsWith('.xml')) {
+        if (window.CosyLessons.isXmlContent(text)) {
           const parser = new DOMParser();
           const xmlDoc = parser.parseFromString(text, "text/xml");
           const cosyLesson = xmlDoc.querySelector("cosy-lesson");
@@ -3053,6 +3850,7 @@
           });
         } else {
           const jsonData = JSON.parse(text);
+          window.currentTeacherLessonMeta = jsonData;
           await mergeTeacherEditionNotes(jsonData, lessonPath);
           lessonTitle = jsonData.title || lessonTitle;
           jsonData.slides.forEach(s => {
@@ -3108,9 +3906,9 @@
             <a href="${backHref}" class="back-btn" style="color: var(--cosy-color-ink-muted, #64748b); font-weight: 500;">← Back to Course</a>
             <span style="font-weight: 700; color: var(--cosy-color-ink, #0f172a); font-size: 1.1rem;">${lessonTitle}</span>
             <div style="display: flex; gap: 8px; align-items: center;">
-              <button class="slide-nav-btn" onclick="toggleTeacherViewMode()">${window.teacherViewModeAll ? '📄 Single Slide' : '📜 Scroll All'}</button>
-              <button class="slide-nav-btn" onclick="toggleProjectorMode()" title="Classroom Projector">🖥️ Projector</button>
-              <button class="slide-nav-btn" onclick="toggleAnswerKeys()" title="Toggle Answer Key Visibility">👁️ Answer Keys</button>
+              <button class="slide-nav-btn" onclick="toggleTeacherViewMode()">${window.teacherViewModeAll ? 'Single Slide' : 'Scroll All'}</button>
+              <button class="slide-nav-btn" onclick="toggleProjectorMode()" title="Classroom Projector"> Projector</button>
+              <button class="slide-nav-btn" onclick="toggleAnswerKeys()" title="Toggle Answer Key Visibility"> Answer Keys</button>
               <button class="slide-nav-btn" onclick="adjustTextZoom(-1)">Aa-</button>
               <button class="slide-nav-btn" onclick="adjustTextZoom(1)">Aa+</button>
             </div>
@@ -3120,17 +3918,17 @@
         <div class="edvibe-workspace">
           <!-- Left Utility Rail -->
           <div class="left-utility-rail">
-            <button class="rail-btn ${window.activeDrawer==='dict'?'active':''}" onclick="toggleUtilityDrawer('dict')" title="COSYdata Dictionary">📖</button>
-            <button class="rail-btn ${window.activeDrawer==='verbs'?'active':''}" onclick="toggleUtilityDrawer('verbs')" title="Irregular Verbs">⚡</button>
-            <button class="rail-btn ${window.activeDrawer==='timer'?'active':''}" onclick="toggleUtilityDrawer('timer')" title="Lesson Timer">⏱️</button>
+            <button class="rail-btn ${window.activeDrawer==='dict'?'active':''}" onclick="toggleUtilityDrawer('dict')" title="COSYdata Dictionary"></button>
+            <button class="rail-btn ${window.activeDrawer==='verbs'?'active':''}" onclick="toggleUtilityDrawer('verbs')" title="Irregular Verbs">V1</button>
+            <button class="rail-btn ${window.activeDrawer==='timer'?'active':''}" onclick="toggleUtilityDrawer('timer')" title="Lesson Timer">Timer</button>
           </div>
 
           <!-- Main Slide Content Area -->
           <div style="position: relative;">
             <div id="dict-drawer" style="display: ${window.activeDrawer==='dict'?'block':'none'}; background: var(--card-bg, white); border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
               <h3 style="font-size: 1rem; color: var(--cosy-color-ink, #0f172a); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;">
-                <span>📖 COSYdata Dictionary Lookup</span>
-                <button onclick="toggleUtilityDrawer(null)" style="border:none; background:none; cursor:pointer; font-size: 1.1rem;">✖</button>
+                <span>COSYdata Dictionary Lookup</span>
+                <button onclick="toggleUtilityDrawer(null)" style="border:none; background:none; cursor:pointer; font-size: 1.1rem;">&times;</button>
               </h3>
               <input type="text" id="dictSearchInput" placeholder="Type a word (e.g. mother, family)..." oninput="searchCosyDict(this.value)" style="width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.9rem; margin-bottom: 12px;" />
               <div id="dictSearchResults" style="max-height: 250px; overflow-y: auto; font-size: 0.88rem;">
@@ -3140,8 +3938,8 @@
 
             <div id="verbs-drawer" style="display: ${window.activeDrawer==='verbs'?'block':'none'}; background: var(--card-bg, white); border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
               <h3 style="font-size: 1rem; color: var(--cosy-color-ink, #0f172a); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;">
-                <span>⚡ Irregular Verbs Reference (V1 - V2 - V3)</span>
-                <button onclick="toggleUtilityDrawer(null)" style="border:none; background:none; cursor:pointer; font-size: 1.1rem;">✖</button>
+                <span>Irregular Verbs Reference (V1 - V2 - V3)</span>
+                <button onclick="toggleUtilityDrawer(null)" style="border:none; background:none; cursor:pointer; font-size: 1.1rem;">&times;</button>
               </h3>
               <input type="text" id="verbSearchInput" placeholder="Search verb (e.g. go, speak, write)..." oninput="searchIrregularVerbs(this.value)" style="width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.9rem; margin-bottom: 12px;" />
               <div id="verbSearchResults" style="max-height: 250px; overflow-y: auto;">
@@ -3150,8 +3948,8 @@
 
             <div id="timer-drawer" style="display: ${window.activeDrawer==='timer'?'block':'none'}; background: var(--card-bg, white); border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
               <h3 style="font-size: 1rem; color: var(--cosy-color-ink, #0f172a); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;">
-                <span>⏱️ Classroom Timer</span>
-                <button onclick="toggleUtilityDrawer(null)" style="border:none; background:none; cursor:pointer; font-size: 1.1rem;">✖</button>
+                <span>Classroom Timer</span>
+                <button onclick="toggleUtilityDrawer(null)" style="border:none; background:none; cursor:pointer; font-size: 1.1rem;">&times;</button>
               </h3>
               <div style="text-align: center; margin: 12px 0;">
                 <div id="timerDisplay" style="font-size: 2.2rem; font-weight: 800; color: var(--teacher-primary); font-family: monospace;">05:00</div>
@@ -3241,13 +4039,18 @@
     function renderTeacherSlideCard(slide, idx) {
       return `
         <div class="slide-card" data-duration="${slide.duration}" data-mode="${slide.mode}">
+          ${window.CosyLessonSkin ? `
+          <div class="ls-slide">
+            ${window.CosyLessonSkin.slideHeader(slide, idx, (window.currentTeacherSlides || []).length)}
+            <div class="slide-body ls-body">${idx === 0 ? window.CosyLessonSkin.lessonOverview(window.currentTeacherLessonMeta, { teacher: true }) : ''}${slide.htmlContent}</div>
+          </div>` : `
           <div class="slide-title">
             <span>Slide ${idx + 1}: ${slide.title}</span>
             ${slide.stage ? `<span class="slide-stage-tag">${slide.stage}</span>` : ''}
           </div>
           <div class="slide-body">
             ${slide.htmlContent}
-          </div>
+          </div>`}
         </div>
       `;
     }
@@ -3313,7 +4116,7 @@
           const type = child.getAttribute("type") || "instruction";
           const title = child.getAttribute("title") || (type === "speech" ? "Suggested Speech Script & CCQs" : "Stage Aim & Guidance");
           const noteClass = type === "speech" ? "teacher-note-speech" : "teacher-note-instruction";
-          const icon = type === "speech" ? "💬" : "💡";
+          const icon = type === "speech" ? "" : "";
 
           output += `
             <div class="teacher-note-box ${noteClass}">
@@ -3324,7 +4127,7 @@
         } else if (tagName === "p" || tagName === "ul" || tagName === "ol" || tagName === "li" || tagName === "h1" || tagName === "h2" || tagName === "h3") {
           output += `<${tagName}>${renderXmlNodeToTeacherHtml(child)}</${tagName}>`;
         } else if (tagName === "cosy-instruction") {
-          output += `<cosy-instruction>📋 ${renderXmlNodeToTeacherHtml(child)}</cosy-instruction>`;
+          output += `<cosy-instruction>${renderXmlNodeToTeacherHtml(child)}</cosy-instruction>`;
         } else if (tagName === "cosy-blockquote") {
           output += `<cosy-blockquote>${renderXmlNodeToTeacherHtml(child)}</cosy-blockquote>`;
         } else if (tagName === "cosy-text") {
@@ -3341,7 +4144,7 @@
             <div style="margin: 12px 0;">
               <input type="text" disabled placeholder="${child.getAttribute("placeholder") || "Student input..."}" style="padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px;" />
               <div class="answer-key-box">
-                <div class="answer-key-title">🔑 Answer Key:</div>
+                <div class="answer-key-title">Answer Key:</div>
                 <div>${ansList.join(" / ") || "Free response"}</div>
               </div>
             </div>
@@ -3355,7 +4158,7 @@
 
           output += `<div style="margin: 10px 0;">${renderXmlNodeToTeacherHtml(child)}`;
           if (correct) {
-            output += `<div class="answer-key-box"><div class="answer-key-title">🔑 Answer Key:</div><div>${correct}</div></div>`;
+            output += `<div class="answer-key-box"><div class="answer-key-title">Answer Key:</div><div>${correct}</div></div>`;
           }
           output += `</div>`;
         } else if (tagName === "cosy-test") {
@@ -3366,7 +4169,7 @@
             const answers = q.querySelectorAll("cosy-test-item");
             answers.forEach(a => {
               const isCorrect = a.getAttribute("correct") === "true";
-              output += `<div style="padding: 4px 8px; margin: 4px 0; ${isCorrect ? 'background: #dcfce7; font-weight: 600; color: #15803d;' : ''}">${a.textContent} ${isCorrect ? '✔️ (Correct Answer)' : ''}</div>`;
+              output += `<div style="padding: 4px 8px; margin: 4px 0; ${isCorrect ? 'background: #dcfce7; font-weight: 600; color: #15803d;' : ''}">${a.textContent} ${isCorrect ? '(Correct Answer)' : ''}</div>`;
             });
             output += `</div>`;
           });
@@ -3409,7 +4212,7 @@
         slideNotes.forEach(tn => {
           output += `
             <div class="teacher-note-box ${tn.type === 'speech' ? 'teacher-note-speech' : 'teacher-note-instruction'}">
-              <div class="teacher-note-header">${tn.type === 'speech' ? '💬 Suggested Speech Script' : '💡 Stage Aim & Guidance'}</div>
+              <div class="teacher-note-header">${tn.type === 'speech' ? 'Suggested Speech Script' : 'Stage Aim & Guidance'}</div>
               <div>${escapeHtml(tn.content)}</div>
             </div>
           `;
@@ -3427,12 +4230,12 @@
             if (line.includes("❌") && line.includes("➔")) {
               const parts = line.split("➔");
               const wrongPart = parts[0].replace(/❌/g, "").trim();
-              const rightPart = parts.slice(1).join("➔").replace(/✔️/g, "").trim();
+              const rightPart = parts.slice(1).join("➔").replace(/✔/g, "").trim();
               cardsHtml += `
                 <div class="correction-card">
-                  <span class="correction-wrong">❌ ${escapeHtml(wrongPart)}</span>
-                  <span class="correction-arrow">➔</span>
-                  <span class="correction-right">✔️ ${escapeHtml(rightPart)}</span>
+                  <span class="correction-wrong">Wrong: ${escapeHtml(wrongPart)}</span>
+                  <span class="correction-arrow">&rarr;</span>
+                  <span class="correction-right">Right: ${escapeHtml(rightPart)}</span>
                 </div>
               `;
             } else {
@@ -3454,7 +4257,7 @@
 
           return `
             <div class="vocab-card">
-              <div class="vocab-word-badge"><span class="vocab-icon">📖</span> ${escapeHtml(word)}</div>
+              <div class="vocab-word-badge"><span class="vocab-icon"></span> ${escapeHtml(word)}</div>
               ${def ? `<div class="vocab-def">${escapeHtml(def)}</div>` : ''}
               ${exampleText ? `<div class="vocab-example">“${escapeHtml(exampleText)}”</div>` : ''}
             </div>
@@ -3479,7 +4282,7 @@
         if (trimmed.startsWith("⚡") || trimmed.toLowerCase().includes("grammar explanation")) {
           return `
             <div class="grammar-box">
-              <div class="grammar-box-header">⚡ Language Focus</div>
+              <div class="grammar-box-header">Language Focus</div>
               <div class="grammar-box-body" style="white-space: pre-wrap;">${escapeHtml(trimmed.replace(/^⚡\s*/, ""))}</div>
             </div>
           `;
@@ -3488,7 +4291,7 @@
         if (trimmed.includes("Specimen / Topic") || trimmed.includes("Session Overview:")) {
           return `
             <div class="journal-panel">
-              <div class="journal-header">🔬 Research Log &amp; Context</div>
+              <div class="journal-header">Research Log &amp; Context</div>
               <div style="white-space: pre-wrap;">${escapeHtml(trimmed)}</div>
             </div>
           `;
@@ -3497,7 +4300,7 @@
         if (trimmed.includes("Your Task:") || trimmed.includes("Imagine you are") || trimmed.includes("Which computing unit") || trimmed.includes("Visual comparison:") || trimmed.includes("What evidence would convince you?")) {
           return `
             <div class="scenario-card">
-              <div class="scenario-card-header">🎯 Interactive Scenario &amp; Focus</div>
+              <div class="scenario-card-header">Interactive Scenario &amp; Focus</div>
               <div class="scenario-card-body">${escapeHtml(trimmed)}</div>
             </div>
           `;
@@ -3508,7 +4311,7 @@
 
       function renderGrammarSpotlight(title, content) {
         if (!content || typeof content !== "string") {
-          return `<div class="grammar-box"><div class="grammar-box-header">⚡ ${escapeHtml(title || 'Language Focus')}</div></div>`;
+          return `<div class="grammar-box"><div class="grammar-box-header">${escapeHtml(title || 'Language Focus')}</div></div>`;
         }
         const lines = content.split("\n").map(l => l.trim()).filter(Boolean);
         const explanationLines = [];
@@ -3523,14 +4326,14 @@
             mode = "word_bank";
             return;
           }
-          if (line.includes("Task 1") || line.includes("Task 2") || line.startsWith("📝") || line.startsWith("🗣️")) {
-            if (line.includes("Speaking") || line.startsWith("🗣️")) {
+          if (line.includes("Task 1") || line.includes("Task 2") || line.startsWith("") || line.startsWith("")) {
+            if (line.includes("Speaking") || line.startsWith("")) {
               mode = "speaking";
               currentTask = null;
               return;
             } else {
               mode = "tasks";
-              currentTask = { title: line.replace(/^📝\s*/, ""), sentences: [] };
+              currentTask = { title: line.replace(/^\s*/, ""), sentences: [] };
               tasks.push(currentTask);
               return;
             }
@@ -3554,7 +4357,7 @@
         });
 
         let html = '<div class="grammar-box">';
-        html += `<div class="grammar-box-header">⚡ ${escapeHtml(title || 'Language Focus & Structural Patterns')}</div>`;
+        html += `<div class="grammar-box-header">${escapeHtml(title || 'Language Focus & Structural Patterns')}</div>`;
 
         if (explanationLines.length > 0) {
           html += `<div class="grammar-rule-text">${escapeHtml(explanationLines.join(" "))}</div>`;
@@ -3563,7 +4366,7 @@
         if (wordBank.length > 0) {
           html += `
             <div class="grammar-word-bank">
-              <div class="word-bank-title">🧩 Word Bank (Tap / Copy into gaps):</div>
+              <div class="word-bank-title">Word Bank (Tap / Copy into gaps):</div>
               <div class="word-bank-chips">
                 ${wordBank.map(w => `<span class="word-bank-chip">${escapeHtml(w)}</span>`).join("")}
               </div>
@@ -3575,7 +4378,7 @@
           tasks.forEach(t => {
             html += `
               <div class="grammar-task-block">
-                <div class="grammar-task-title">📝 ${escapeHtml(t.title)}</div>
+                <div class="grammar-task-title">${escapeHtml(t.title)}</div>
                 <div class="grammar-task-sentences">
                   ${t.sentences.map((s, sIdx) => {
                     const formatted = escapeHtml(s).replace(/_{3,}/g, '<span class="grammar-gap">[ _____ ]</span>');
@@ -3595,7 +4398,7 @@
         if (speakingPrompt) {
           html += `
             <div class="grammar-speaking-box">
-              <strong>🗣️ Active Speaking Prompt:</strong> ${escapeHtml(speakingPrompt)}
+              <strong> Active Speaking Prompt:</strong> ${escapeHtml(speakingPrompt)}
             </div>
           `;
         }
@@ -3621,7 +4424,7 @@
             (el.items || []).forEach(v => {
               output += `
                 <div class="vocab-card">
-                  <div class="vocab-word-badge"><span class="vocab-icon">📖</span> ${escapeHtml(v.word || '')}</div>
+                  <div class="vocab-word-badge"><span class="vocab-icon"></span> ${escapeHtml(v.word || '')}</div>
                   ${v.definition ? `<div class="vocab-def">${escapeHtml(v.definition)}</div>` : ''}
                   ${v.example ? `<div class="vocab-example">“${escapeHtml(v.example)}”</div>` : ''}
                 </div>
@@ -3650,7 +4453,7 @@
             flushVocabBatch();
             output += `
               <div style="background: var(--subtle-surface, #f8fafc); border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; margin: 12px 0;">
-                <div style="font-weight: 700; color: var(--cosy-color-ink, #1e293b); margin-bottom: 6px;">📰 ${escapeHtml(el.prompt || 'Complete the Headline:')}</div>
+                <div style="font-weight: 700; color: var(--cosy-color-ink, #1e293b); margin-bottom: 6px;">${escapeHtml(el.prompt || 'Complete the Headline:')}</div>
                 <div style="font-size: 0.95rem; color: var(--cosy-color-ink-muted, #475569); margin-bottom: 8px;">${escapeHtml(el.headline || '')}</div>
                 <div style="font-size: 0.85rem; color: var(--cosy-color-ink-muted, #64748b);">(Student response field active in student view)</div>
               </div>
@@ -3661,10 +4464,10 @@
             (el.pairs || []).forEach(pair => {
               output += `
                 <div class="correction-card">
-                  <span class="correction-wrong">❌ ${escapeHtml(pair.incorrect || '')}</span>
-                  <span class="correction-arrow">➔</span>
-                  <span class="correction-right">✔️ ${escapeHtml(pair.correct || '')}</span>
-                  ${pair.note ? `<div style="flex-basis: 100%; font-size: 0.84rem; color: var(--cosy-color-ink-muted, #64748b); margin-top: 4px;">💡 ${escapeHtml(pair.note)}</div>` : ''}
+                  <span class="correction-wrong">Wrong: ${escapeHtml(pair.incorrect || '')}</span>
+                  <span class="correction-arrow">&rarr;</span>
+                  <span class="correction-right">Right: ${escapeHtml(pair.correct || '')}</span>
+                  ${pair.note ? `<div style="flex-basis: 100%; font-size: 0.84rem; color: var(--cosy-color-ink-muted, #64748b); margin-top: 4px;">${escapeHtml(pair.note)}</div>` : ''}
                 </div>
               `;
             });
@@ -3674,7 +4477,7 @@
             output += `
               <div class="lead-in-hero-box">
                 <div class="lead-in-header">
-                  <span>☕ ${escapeHtml(el.title || 'Lead-in & Warm-up')}</span>
+                  <span>${escapeHtml(el.title || 'Lead-in & Warm-up')}</span>
                 </div>
                 ${el.context ? `<div class="lead-in-context-text">${escapeHtml(el.context)}</div>` : ''}
                 ${el.questions && el.questions.length ? `
@@ -3693,28 +4496,37 @@
             flushVocabBatch();
             output += `
               <div class="reading-insight-card">
-                <div class="article-badge">📖 ${escapeHtml(el.source || 'Article Insight')}</div>
+                <div class="article-badge">${escapeHtml(el.source || 'Article Insight')}</div>
                 ${el.title ? `<h3 style="margin-top:0; color: var(--cosy-color-ink, #0f172a); font-size:1.15rem;">${escapeHtml(el.title)}</h3>` : ''}
                 <div class="article-body">${escapeHtml(el.text || el.content || '')}</div>
-                ${el.takeaway ? `<div class="key-takeaway">💡 <strong>Core Takeaway:</strong> ${escapeHtml(el.takeaway)}</div>` : ''}
+                ${el.takeaway ? `<div class="key-takeaway"><strong>Core Takeaway:</strong> ${escapeHtml(el.takeaway)}</div>` : ''}
               </div>
             `;
+          } else if ((el.type === "choose-card" || el.type === "wheel") && window.CosyLessonSkin) {
+            flushVocabBatch();
+            output += el.type === "wheel" ? window.CosyLessonSkin.wheel(el) : window.CosyLessonSkin.choiceCards(el);
+          } else if (el.type === "record" && window.CosyLessonSkin) {
+            flushVocabBatch();
+            output += window.CosyLessonSkin.block(el);
           } else if (el.type === "instruction") {
             flushVocabBatch();
-            output += `<cosy-instruction>📋 ${escapeHtml(el.content)}</cosy-instruction>`;
+            output += window.CosyLessonSkin ? window.CosyLessonSkin.instruction(el.content) : `<cosy-instruction>${escapeHtml(el.content)}</cosy-instruction>`;
           } else if (el.type === "blockquote") {
             const trimmed = (el.content || "").trim();
             if (trimmed.startsWith("•") && (trimmed.includes(":") || trimmed.includes("Example:"))) {
               currentVocabBatch.push(formatStructuredBlockquote(trimmed));
             } else {
               flushVocabBatch();
-              output += formatStructuredBlockquote(trimmed);
+              const skinKind = window.CosyLessonSkin ? window.CosyLessonSkin.classify(trimmed).kind : 'note';
+              output += (skinKind !== 'note' && skinKind !== 'empty')
+                ? window.CosyLessonSkin.blockquote(trimmed)
+                : formatStructuredBlockquote(trimmed);
             }
           } else if (el.type === "essay") {
             flushVocabBatch();
             output += `
               <div class="modern-essay-box">
-                <div class="modern-essay-label">✍️ Student Response &amp; Presentation Practice</div>
+                <div class="modern-essay-label">Student Response &amp; Presentation Practice</div>
                 <textarea class="modern-essay-textarea" placeholder="Student notes or oral presentation draft..." readonly></textarea>
                 <div class="modern-essay-hint">
                   <span>Teacher View: live monitoring</span>
@@ -3729,14 +4541,14 @@
             if (el.options) {
               el.options.forEach(opt => {
                 const isCorrect = (el.answers && el.answers.includes(opt)) || el.answer === opt || (Array.isArray(el.teacherKey) && el.teacherKey.includes(opt));
-                output += `<div style="padding: 4px 8px; margin: 4px 0; ${isCorrect ? 'background: #dcfce7; font-weight: 600; color: #15803d;' : ''}">${escapeHtml(opt)} ${isCorrect ? '✔️ (Correct Answer)' : ''}</div>`;
+                output += `<div style="padding: 4px 8px; margin: 4px 0; ${isCorrect ? 'background: #dcfce7; font-weight: 600; color: #15803d;' : ''}">${escapeHtml(opt)} ${isCorrect ? '(Correct Answer)' : ''}</div>`;
               });
             }
             output += `</div>`;
           } else if (el.type === "input") {
             flushVocabBatch();
             if (el.answers && el.answers.length > 0) {
-              output += `<div class="answer-key-box"><div class="answer-key-title">🔑 Answer Key:</div><div>${escapeHtml(el.answers.join(" / "))}</div></div>`;
+              output += `<div class="answer-key-box"><div class="answer-key-title">Answer Key:</div><div>${escapeHtml(el.answers.join(" / "))}</div></div>`;
             } else {
               output += `<div class="cosy-input-box" style="margin: 12px 0;"><input type="text" placeholder="${escapeHtml(el.placeholder || 'Student input...')}" readonly style="width: 100%; max-width: 480px; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px;" /></div>`;
             }
@@ -3749,7 +4561,7 @@
           } else if (el.type === "studio-input") {
             flushVocabBatch();
             const key = Array.isArray(el.teacherKey) && el.teacherKey.length
-              ? `<div class="answer-key-box"><div class="answer-key-title">🔑 Answer Key:</div><div>${el.teacherKey.map(escapeHtml).join(" / ")}</div></div>` : '';
+              ? `<div class="answer-key-box"><div class="answer-key-title">Answer Key:</div><div>${el.teacherKey.map(escapeHtml).join(" / ")}</div></div>` : '';
             output += `<div style="margin:12px 0;"><input type="text" readonly placeholder="${escapeHtml(el.placeholder || el.label || 'Student input...')}" style="width:100%; max-width:480px; padding:8px 12px; border:1px solid #cbd5e1; border-radius:6px;" />${key}</div>`;
           } else if ((el.type === "media" || el.type === "video-embed") && window.CosyStudioMedia) {
             flushVocabBatch();
@@ -3872,7 +4684,7 @@
           if (statusEl) statusEl.innerText = 'Conflict merged';
           textarea.value = data.content || content;
         } else {
-          if (statusEl) statusEl.innerText = 'Saved ✓';
+          if (statusEl) statusEl.innerText = 'Saved';
         }
       } catch (err) {
         console.warn('Portal note save error:', err);
@@ -3904,44 +4716,71 @@
     }
 
     window.allTeacherSubmissions = [];
+    window.overdueTeacherAssignments = [];
     window.studentProfilesMap = {};
 
     async function fetchTeacherStudents() {
       const client = window.CosyAuth ? window.CosyAuth.client : null;
-      if (!client) return [];
+      if (!client) throw new Error('The secure session is not ready.');
 
       const authData = window.currentTeacherAuthData || (await window.CosyAuth.getAuthAndProfile());
       const isFounder = authData?.profile?.role === "founder";
       const userId = authData?.user?.id;
 
+      if (isFounder) {
+        const { data, error } = await client
+          .from("profiles")
+          .select("id, display_name, role, language_access, course_level, created_at")
+          .eq("role", "student")
+          .order("created_at", { ascending: false });
+
+        if (error) throw error;
+        return data || [];
+      }
+
+      const { data: links, error: linkErr } = await client
+        .from("teacher_students")
+        .select("student_id")
+        .eq("teacher_id", userId)
+        .eq("status", "active");
+
+      if (linkErr) throw linkErr;
+      if (!links || links.length === 0) return [];
+
+      const studentIds = links.map(l => l.student_id);
+      const { data: students, error: studErr } = await client
+        .from("profiles")
+        .select("id, display_name, role, language_access, course_level, created_at")
+        .in("id", studentIds);
+
+      if (studErr) throw studErr;
+      return students || [];
+    }
+
+    async function loadTeacherOverdueAssignments(client, studentIds) {
+      if (studentIds.length === 0) {
+        window.overdueTeacherAssignments = [];
+        teacherAssignmentMetricsState = 'ready';
+        return;
+      }
+
       try {
-        if (isFounder) {
-          const { data, error } = await client
-            .from("profiles")
-            .select("id, display_name, role, language_access, course_level, created_at")
-            .eq("role", "student")
-            .order("created_at", { ascending: false });
+        const { data, error } = await client
+          .from("homework_assignments")
+          .select("homework_id, student_id, enrollment_id, course_id, lesson_id, title, due_at, status")
+          .in("student_id", studentIds)
+          .eq("status", "assigned")
+          .lt("due_at", new Date().toISOString())
+          .order("due_at", { ascending: true });
 
-          return (!error && data) ? data : [];
-        } else {
-          const { data: links, error: linkErr } = await client
-            .from("teacher_students")
-            .select("student_id")
-            .eq("teacher_id", userId);
-
-          if (linkErr || !links || links.length === 0) return [];
-
-          const studentIds = links.map(l => l.student_id);
-          const { data: students, error: studErr } = await client
-            .from("profiles")
-            .select("id, display_name, role, language_access, course_level, created_at")
-            .in("id", studentIds);
-
-          return (!studErr && students) ? students : [];
-        }
-      } catch (err) {
-        console.warn("fetchTeacherStudents error:", err);
-        return [];
+        if (error) throw error;
+        if (!Array.isArray(data)) throw new Error('Overdue homework response was not a list.');
+        window.overdueTeacherAssignments = data;
+        teacherAssignmentMetricsState = 'ready';
+      } catch (error) {
+        console.warn("loadTeacherOverdueAssignments error:", error);
+        window.overdueTeacherAssignments = [];
+        teacherAssignmentMetricsState = 'error';
       }
     }
 
@@ -3949,9 +4788,15 @@
       const container = document.getElementById("student-submissions-container");
       if (!container) return;
 
+      teacherSubmissionMetricsState = 'loading';
+      teacherAssignmentMetricsState = 'loading';
+      window.overdueTeacherAssignments = [];
+      refreshTeacherDashboardMetrics();
       const client = window.CosyAuth ? window.CosyAuth.client : null;
       if (!client) {
         container.innerHTML = `<p style="color: #ef4444; font-size: 0.85rem;">${(window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("teacher.offlineCannotLoadSubmissions") : "Offline - cannot load submissions."}</p>`;
+        teacherSubmissionMetricsState = 'error';
+        refreshTeacherDashboardMetrics();
         return;
       }
 
@@ -3969,6 +4814,9 @@
 
         if (studentIds.length === 0) {
           window.allTeacherSubmissions = [];
+          window.overdueTeacherAssignments = [];
+          teacherAssignmentMetricsState = 'ready';
+          teacherSubmissionMetricsState = 'ready';
           updateSubmissionsUI();
           return;
         }
@@ -3979,7 +4827,11 @@
           .in("student_id", studentIds)
           .order("created_at", { ascending: false });
 
-        const { data: subs, error } = await query;
+        const [submissionResult] = await Promise.all([
+          query,
+          loadTeacherOverdueAssignments(client, studentIds)
+        ]);
+        const { data: subs, error } = submissionResult;
         if (error) throw error;
 
         // If there are students in submissions that weren't in studentProfilesMap, fetch their profiles
@@ -3997,14 +4849,48 @@
           }
         }
 
-        window.allTeacherSubmissions = subs || [];
+        window.allTeacherSubmissions = (subs || []).filter(sub => sub.field_key !== 'homework:progress');
+        teacherSubmissionMetricsState = 'ready';
         updateSubmissionsUI();
 
       } catch (err) {
         console.warn("loadTeacherSubmissions error:", err);
+        teacherSubmissionMetricsState = 'error';
         const errMsg = (window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t('teacher.couldNotLoadSubmissions') : 'Submissions could not be loaded. Refresh the page or try again.';
         container.innerHTML = `<div class="cosy-inline-error" role="alert"><div><strong>${escapeHtml(errMsg)}</strong><p>Refresh the page or try again in a moment.</p></div></div>`;
+        refreshTeacherDashboardMetrics();
       }
+    }
+
+    function formatHomeworkSubmission(sub) {
+      const raw = sub && sub.text_content ? sub.text_content : '';
+      if (!sub || !sub.field_key || !sub.field_key.startsWith('homework:')) return raw;
+      if (sub.field_key === 'homework:speaking') return raw;
+      let data;
+      try {
+        data = JSON.parse(raw);
+      } catch (e) {
+        return raw;
+      }
+      const lines = (value) => Object.entries(value || {}).map(([key, answer]) => `${key}: ${answer}`).join('\n');
+      if (sub.field_key === 'homework:writing') {
+        return [data.main, data.summary].filter(Boolean).join('\n\n');
+      }
+      if (sub.field_key === 'homework:listening') return lines(data);
+      if (sub.field_key === 'homework:grammar') {
+        return [
+          lines(data.answers) ? `Answers:\n${lines(data.answers)}` : '',
+          lines(data.corrections) ? `Corrections:\n${lines(data.corrections)}` : '',
+          data.production ? `Production:\n${data.production}` : ''
+        ].filter(Boolean).join('\n\n');
+      }
+      if (sub.field_key === 'homework:vocabulary') {
+        return [
+          lines(data.answers) ? `Answers:\n${lines(data.answers)}` : '',
+          data.writing ? `Writing:\n${data.writing}` : ''
+        ].filter(Boolean).join('\n\n');
+      }
+      return raw;
     }
 
     function updateSubmissionsUI() {
@@ -4089,7 +4975,7 @@
         html += `
           <div style="border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; background: var(--subtle-surface, #fafafa);">
             <div style="font-weight: 700; color: var(--accent-ink, #0369a1); font-size: 0.95rem; margin-bottom: 12px; border-bottom: 1px solid #cbd5e1; padding-bottom: 6px;">
-              <span>👤 ${escapeHtml(studentLabel)}</span>
+              <span>${escapeHtml(studentLabel)}</span>
             </div>
             <div style="display: flex; flex-direction: column; gap: 14px;">
         `;
@@ -4100,7 +4986,7 @@
           html += `
             <div style="background: var(--card-bg, white); border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px;">
               <div style="font-weight: 700; font-size: 0.88rem; color: var(--cosy-color-ink, #0f172a); margin-bottom: 10px;">
-                <span>📚 ${escapeHtml(lid)}</span>
+                <span>${escapeHtml(lid)}</span>
               </div>
               <div style="display: flex; flex-direction: column; gap: 10px;">
           `;
@@ -4125,7 +5011,17 @@
             }
 
             const badgeColor = sub.status === "reviewed" ? "background: #dcfce7; color: #166534;" : "background: #fee2e2; color: #991b1b;";
-            const taskLabel = isAudio ? ((window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("submission.audioTask") : "🎙️ Audio Task") : ((window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("submission.essayAssignment") : "📝 Essay Assignment");
+            const homeworkLabelKeys = {
+              'homework:speaking': 'homework.speaking',
+              'homework:writing': 'homework.writing',
+              'homework:listening': 'homework.listening',
+              'homework:grammar': 'homework.grammar',
+              'homework:vocabulary': 'homework.vocabulary'
+            };
+            const homeworkLabelKey = homeworkLabelKeys[sub.field_key];
+            const taskLabel = homeworkLabelKey
+              ? ((window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t(homeworkLabelKey) : homeworkLabelKey)
+              : (isAudio ? ((window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("submission.audioTask") : " Audio Task") : ((window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("submission.essayAssignment") : "Essay Assignment"));
 
             html += `
               <div style="background: var(--subtle-surface, #f8fafc); border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px;">
@@ -4136,7 +5032,7 @@
 
                 ${sub.text_content ? `
                   <div style="background: var(--card-bg, white); border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px; font-size: 0.85rem; color: var(--cosy-color-ink-soft, #334155); white-space: pre-wrap; margin-bottom: 6px;">
-                    ${escapeHtml(sub.text_content)}
+                    ${escapeHtml(formatHomeworkSubmission(sub))}
                   </div>
                 ` : ""}
 
@@ -4146,14 +5042,14 @@
                   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
                     <label style="font-size: 0.8rem; font-weight: 600; color: var(--cosy-color-ink-muted, #475569);">${(window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("submission.teacherFeedback") : "Teacher Feedback:"}</label>
                     <div style="display: flex; gap: 4px; flex-wrap: wrap;">
-                      <button onclick="insertQuickFeedback('${textareaId}', 'Great pronunciation & clear intonation! 🌟')" style="font-size: 0.7rem; background: var(--accent-tint, #e0f2fe); color: var(--accent-ink, #0369a1); border: none; border-radius: 4px; padding: 2px 6px; cursor: pointer;">+ Pronunciation</button>
-                      <button onclick="insertQuickFeedback('${textareaId}', 'Excellent use of target vocabulary! 👏')" style="font-size: 0.7rem; background: #f3e8ff; color: #6d28d9; border: none; border-radius: 4px; padding: 2px 6px; cursor: pointer;">+ Vocabulary</button>
-                      <button onclick="insertQuickFeedback('${textareaId}', 'Well structured response, good grammar! 👍')" style="font-size: 0.7rem; background: #dcfce7; color: #166534; border: none; border-radius: 4px; padding: 2px 6px; cursor: pointer;">+ Grammar</button>
+                      <button onclick="insertQuickFeedback('${textareaId}', 'Great pronunciation & clear intonation! ')" style="font-size: 0.7rem; background: var(--accent-tint, #e0f2fe); color: var(--accent-ink, #0369a1); border: none; border-radius: 4px; padding: 2px 6px; cursor: pointer;">+ Pronunciation</button>
+                      <button onclick="insertQuickFeedback('${textareaId}', 'Excellent use of target vocabulary! ')" style="font-size: 0.7rem; background: #f3e8ff; color: #6d28d9; border: none; border-radius: 4px; padding: 2px 6px; cursor: pointer;">+ Vocabulary</button>
+                      <button onclick="insertQuickFeedback('${textareaId}', 'Well structured response, good grammar! ')" style="font-size: 0.7rem; background: #dcfce7; color: #166534; border: none; border-radius: 4px; padding: 2px 6px; cursor: pointer;">+ Grammar</button>
                     </div>
                   </div>
                   <textarea id="${textareaId}" style="width: 100%; height: 55px; padding: 6px; font-size: 0.85rem; border: 1px solid #cbd5e1; border-radius: 6px; resize: vertical; font-family: inherit;">${escapeHtml(sub.feedback || "")}</textarea>
                   <div style="display: flex; justify-content: flex-end; margin-top: 6px;">
-                    <button onclick="saveSubmissionReview('${sub.id}', '${textareaId}')" style="background: #0369a1; color: white; border: none; border-radius: 6px; padding: 4px 12px; font-size: 0.8rem; font-weight: 600; cursor: pointer;">${(window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("teacher.markReviewed") : "Mark reviewed ✔️"}</button>
+                    <button onclick="saveSubmissionReview('${sub.id}', '${textareaId}')" style="background: #0369a1; color: white; border: none; border-radius: 6px; padding: 4px 12px; font-size: 0.8rem; font-weight: 600; cursor: pointer;">${(window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("teacher.markReviewed") : "Mark reviewed"}</button>
                   </div>
                 </div>
               </div>
@@ -4254,9 +5150,9 @@
         <div style="background: var(--card-bg, white); border-radius: 14px; width: 100%; max-width: 760px; max-height: 90vh; overflow-y: auto; padding: 28px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3); border: 1px solid #cbd5e1;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid #f1f5f9; padding-bottom: 12px;">
             <h2 style="margin: 0; font-size: 1.35rem; color: var(--cosy-color-ink, #0f172a); display: flex; align-items: center; gap: 8px;">
-              <span>✨ Create New Web Lesson</span>
+              <span>Create New Web Lesson</span>
             </h2>
-            <button onclick="closeLessonCreatorModal()" style="border: none; background: var(--subtle-surface, #f1f5f9); border-radius: 8px; width: 32px; height: 32px; font-size: 1.1rem; cursor: pointer;">✖</button>
+            <button onclick="closeLessonCreatorModal()" style="border: none; background: var(--subtle-surface, #f1f5f9); border-radius: 8px; width: 32px; height: 32px; font-size: 1.1rem; cursor: pointer;">&times;</button>
           </div>
 
           <form id="lesson-creator-form" onsubmit="handleLessonSubmit(event)">
@@ -4264,8 +5160,8 @@
               <div>
                 <label style="font-weight: 700; font-size: 0.85rem; color: var(--cosy-color-ink-soft, #334155);">Template Type</label>
                 <select id="creator-template-type" onchange="switchCreatorTemplatePreset()" style="width: 100%; padding: 8px 12px; border-radius: 6px; border: 1px solid #cbd5e1; margin-top: 4px; font-weight: 600;">
-                  <option value="general">📘 General Lesson (Warm-up, Vocab, Grammar, Reading/Listening)</option>
-                  <option value="speaking_club">🗣️ Speaking Club Session (Icebreakers, Phrasebank, Discussion Cards)</option>
+                  <option value="general">General Lesson (Warm-up, Vocab, Grammar, Reading/Listening)</option>
+                  <option value="speaking_club"> Speaking Club Session (Icebreakers, Phrasebank, Discussion Cards)</option>
                 </select>
               </div>
 
@@ -4277,9 +5173,9 @@
               <div>
                 <label style="font-weight: 700; font-size: 0.85rem; color: var(--cosy-color-ink-soft, #334155);">Language</label>
                 <select id="creator-lang" style="width: 100%; padding: 8px 12px; border-radius: 6px; border: 1px solid #cbd5e1; margin-top: 4px;">
-                  <option value="en">🇬🇧 English</option>
-                  <option value="fr">🇫🇷 French</option>
-                  <option value="ru">🇷🇺 Russian</option>
+                  <option value="en">English</option>
+                  <option value="fr">French</option>
+                  <option value="ru">Russian</option>
                 </select>
               </div>
 
@@ -4302,7 +5198,7 @@
 
             <div style="display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid #e2e8f0; padding-top: 16px;">
               <button type="button" onclick="closeLessonCreatorModal()" style="padding: 8px 16px; border-radius: 6px; border: 1px solid #cbd5e1; background: var(--subtle-surface, #f8fafc); font-weight: 600; cursor: pointer;">Cancel</button>
-              <button type="submit" style="padding: 8px 20px; border-radius: 6px; border: none; background: #059669; color: white; font-weight: 700; cursor: pointer;">💾 Save & Publish to Supabase</button>
+              <button type="submit" style="padding: 8px 20px; border-radius: 6px; border: none; background: #059669; color: white; font-weight: 700; cursor: pointer;">Save & Publish to Supabase</button>
             </div>
           </form>
         </div>
@@ -4430,7 +5326,7 @@
 
         if (window.CosyLessons && typeof window.CosyLessons.saveLessonToSupabase === 'function') {
           await window.CosyLessons.saveLessonToSupabase(lessonPayload);
-          if (window.CosyUI) window.CosyUI.toast('✅ Lesson created & published to Supabase!', 'success');
+          if (window.CosyUI) window.CosyUI.toast('Lesson created and published to Supabase.', 'success');
           closeLessonCreatorModal();
         } else {
           alert('Lesson published successfully to local storage/state.');
@@ -4475,6 +5371,6 @@
 
     window.onload = initTeacherApp;
   </script>
-  <script src="https://cosylanguages.github.io/COSYlanguages/js/ecosystem-strip.js" defer></script>
+  <script src="https://cosylanguages.github.io/COSYlanguages/js/ecosystem-strip.js?v=20261202-3" defer></script>
 </body>
 </html>

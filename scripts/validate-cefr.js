@@ -10,7 +10,7 @@
  *    and vice versa.
  * 4. Checks that every scale listed in cefr/data/toolkit.json oral_assessment_criteria and
  *    written_assessment_criteria exists in scales.json.
- * 5. Fails if any level value anywhere in cefr/data/*.json equals "A0" or "A0-A1".
+ * 5. Fails if any level value anywhere in cefr/data/*.json equals "A1" or "A1".
  */
 
 const fs = require('fs');
@@ -137,7 +137,7 @@ if (toolkitData && scalesData) {
   checkCriteria(toolkitData.written_assessment_criteria, 'written_assessment_criteria');
 }
 
-// 5. Fail if any level value anywhere equals "A0" or "A0-A1"
+// 5. Fail if any level value anywhere equals "A1" or "A1"
 const allDataFiles = fs.readdirSync(CEFR_DATA_DIR).filter((f) => f.endsWith('.json'));
 
 function checkForForbiddenLevels(val, filePath, currentPath = '') {
@@ -145,10 +145,10 @@ function checkForForbiddenLevels(val, filePath, currentPath = '') {
 
   if (typeof val === 'string' || typeof val === 'number' || typeof val === 'boolean') {
     if (currentPath.endsWith('.level') || currentPath.split('.').pop() === 'level') {
-      if (val === 'A0' || val === 'A0-A1') {
+      if (val === 'A1' || val === 'A1') {
         logError(`Forbidden level value '${val}' found in ${path.relative(ROOT_DIR, filePath)} at ${currentPath}`);
       }
-    } else if (val === 'A0' || val === 'A0-A1') {
+    } else if (val === 'A1' || val === 'A1') {
       logError(`Forbidden value '${val}' found in ${path.relative(ROOT_DIR, filePath)} at ${currentPath}`);
     }
   } else if (Array.isArray(val)) {

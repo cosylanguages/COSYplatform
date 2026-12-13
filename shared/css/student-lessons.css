@@ -1,0 +1,79 @@
+/* Student "My lessons" history. Same card language as the upcoming-lessons card. */
+.student-lessons {
+  background: var(--cosy-paper-card);
+  border: 1px solid var(--cosy-paper-rule);
+  border-left: 4px solid var(--student-primary);
+  border-radius: 18px;
+  padding: 18px 22px;
+  margin-bottom: 20px;
+  box-shadow: var(--cosy-shadow-paper);
+}
+.student-lessons__kicker {
+  color: var(--student-primary);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.student-lessons__title {
+  margin: 3px 0 10px;
+  color: var(--cosy-color-ink);
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+.student-lessons__message { margin: 0; color: var(--cosy-color-ink-muted); font-size: 0.88rem; }
+.student-lessons__summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0 0 8px;
+  color: var(--cosy-color-ink-muted);
+  font-size: 0.85rem;
+}
+.student-lessons__summary span:first-child { font-weight: 700; color: var(--cosy-color-ink); }
+.student-lessons__list { list-style: none; margin: 0; padding: 0; }
+.student-lessons__item {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid var(--cosy-paper-rule);
+}
+.student-lessons__when strong,
+.student-lessons__when small,
+.student-lessons__what strong,
+.student-lessons__what small { display: block; overflow-wrap: anywhere; }
+.student-lessons__when small,
+.student-lessons__what small { color: var(--cosy-color-ink-muted); }
+/* Status is always a word as well as a colour. */
+.student-lessons__status {
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--cosy-paper-rule);
+  color: var(--cosy-color-ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.student-lessons__status--completed { background: #dff3e6; color: #1f6b3b; }
+.student-lessons__status--no_show { background: #fdebd0; color: #8a4b06; }
+.student-lessons__status--cancelled { background: #ececec; color: #4a4a4a; }
+.student-lessons__more {
+  margin-top: 10px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--cosy-paper-rule);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--student-primary);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.student-lessons__more:focus-visible { outline: 3px solid var(--student-primary); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .student-lessons__item { grid-template-columns: 1fr auto; }
+  .student-lessons__when { grid-column: 1 / -1; display: flex; gap: 8px; }
+}

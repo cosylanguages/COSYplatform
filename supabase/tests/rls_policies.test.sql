@@ -3,7 +3,7 @@
 
 BEGIN;
 
-SELECT plan(29);
+SELECT plan(37);
 
 -- Setup test helper schema for auth mocking
 CREATE SCHEMA IF NOT EXISTS tests;
@@ -78,23 +78,32 @@ INSERT INTO public.courses (id, language, cefr, course_type, title, description,
     ('general-fr-a1', 'fr', 'a1', 'general', 'General French A1', 'French elementary', 1, true)
 ON CONFLICT (id) DO NOTHING;
 
--- Seed Access Grant (Student granted ONLY general-en-a1)
+-- A course the founder has taken out of the public preview. It proves the flag
+-- gates anonymous metadata, and that a granted student still reads it.
+INSERT INTO public.courses (id, language, cefr, course_type, title, description, total_lessons, is_public_preview) VALUES
+    ('test-hidden-de-a1', 'de', 'a1', 'general', 'Hidden German A1', 'Not a public preview', 1, false)
+ON CONFLICT (id) DO NOTHING;
+
+-- Seed Access Grant (Student granted general-en-a1, and the hidden course)
 INSERT INTO public.access_grants (user_id, course_id) VALUES
-    ('33333333-3333-3333-3333-333333333333', 'general-en-a1')
+    ('33333333-3333-3333-3333-333333333333', 'general-en-a1'),
+    ('33333333-3333-3333-3333-333333333333', 'test-hidden-de-a1')
 ON CONFLICT DO NOTHING;
 
 -- Seed Lessons
 INSERT INTO public.lessons (id, language, cefr, kind, slug, title, summary) VALUES
     ('en:a1:nice-to-meet-you', 'en', 'a1', 'lesson', 'nice-to-meet-you', 'Nice to meet you!', 'Introductory greetings'),
     ('en:b1:b1-topic', 'en', 'b1', 'lesson', 'b1-topic', 'B1 Topic', 'Intermediate topic'),
-    ('fr:a1:bonjour', 'fr', 'a1', 'lesson', 'bonjour', 'Bonjour!', 'French greetings')
+    ('fr:a1:bonjour', 'fr', 'a1', 'lesson', 'bonjour', 'Bonjour!', 'French greetings'),
+    ('de:a1:hidden-lesson', 'de', 'a1', 'lesson', 'hidden-lesson', 'Hidden lesson', 'Not a public preview')
 ON CONFLICT (id) DO NOTHING;
 
 -- Seed Course Lessons
 INSERT INTO public.course_lessons (course_id, lesson_id, placement_id, unit, section_number, lesson_number, status) VALUES
     ('general-en-a1', 'en:a1:nice-to-meet-you', 'en:a1:general-en-a1:unit-1:nice-to-meet-you', 'Unit 1', 1, 1, 'published'),
     ('general-en-b1', 'en:b1:b1-topic', 'en:b1:general-en-b1:unit-1:b1-topic', 'Unit 1', 1, 1, 'published'),
-    ('general-fr-a1', 'fr:a1:bonjour', 'fr:a1:general-fr-a1:unit-1:bonjour', 'Unit 1', 1, 1, 'published')
+    ('general-fr-a1', 'fr:a1:bonjour', 'fr:a1:general-fr-a1:unit-1:bonjour', 'Unit 1', 1, 1, 'published'),
+    ('test-hidden-de-a1', 'de:a1:hidden-lesson', 'de:a1:test-hidden-de-a1:unit-1:hidden-lesson', 'Unit 1', 1, 1, 'published')
 ON CONFLICT DO NOTHING;
 
 -- Seed Student Content
@@ -139,10 +148,42 @@ SELECT results_eq(
     'TC-03 [PASS]: Anonymous CANNOT SELECT lesson_protected (0 rows returned)'
 );
 
+SELECT throws_ok(
+    'SELECT COUNT(*) FROM public.lesson_answers',
+    '42501',
+    NULL,
+    'TC-16 [PASS]: Anonymous cannot read student answers (no SELECT privilege)'
+);
+
+-- The public preview flag is the switch that decides what a visitor may read.
 SELECT results_eq(
-    'SELECT COUNT(*)::INTEGER FROM public.lesson_answers',
+    'SELECT COUNT(*)::INTEGER FROM public.courses WHERE id = ''test-hidden-de-a1''',
     ARRAY[0],
-    'TC-16 [PASS]: Anonymous cannot read student answers'
+    'TC-31 [PASS]: Anonymous cannot read a course the founder hid from the preview'
+);
+
+SELECT results_eq(
+    'SELECT COUNT(*)::INTEGER FROM public.course_lessons WHERE course_id = ''test-hidden-de-a1''',
+    ARRAY[0],
+    'TC-32 [PASS]: Anonymous cannot read the lesson list of a hidden course'
+);
+
+SELECT results_eq(
+    'SELECT COUNT(*)::INTEGER FROM public.lessons WHERE id = ''de:a1:hidden-lesson''',
+    ARRAY[0],
+    'TC-33 [PASS]: Anonymous cannot read lesson metadata of a hidden course'
+);
+
+SELECT results_eq(
+    'SELECT COUNT(*)::INTEGER FROM public.course_preview WHERE course_id = ''test-hidden-de-a1''',
+    ARRAY[0],
+    'TC-34 [PASS]: course_preview omits a hidden course'
+);
+
+SELECT results_eq(
+    'SELECT course_id FROM public.hidden_course_ids()',
+    ARRAY['test-hidden-de-a1'],
+    'TC-35 [PASS]: hidden_course_ids lists the hidden course for anonymous visitors'
 );
 
 
@@ -162,6 +203,12 @@ SELECT results_eq(
     'SELECT COUNT(*)::INTEGER FROM public.lesson_protected WHERE lesson_id = ''en:a1:nice-to-meet-you''',
     ARRAY[0],
     'TC-05 [PASS]: Granted Student CANNOT SELECT lesson_protected (0 rows returned - answer key / teacher notes hidden)'
+);
+
+SELECT results_eq(
+    'SELECT COUNT(*)::INTEGER FROM public.lessons WHERE id = ''de:a1:hidden-lesson''',
+    ARRAY[1],
+    'TC-36 [PASS]: A granted student still reads the metadata of a course hidden from the public preview'
 );
 
 SELECT results_eq(
@@ -250,8 +297,8 @@ SELECT results_eq(
 
 SELECT results_eq(
     'SELECT COUNT(*)::INTEGER FROM public.courses',
-    ARRAY[54],
-    'TC-15 [PASS]: Founder has unrestricted access to the seeded course catalog'
+    ARRAY[46],
+    'TC-15 [PASS]: Founder has unrestricted access to the seeded course catalog (cinema and vocabulary retired)'
 );
 
 SELECT results_eq(
@@ -319,6 +366,25 @@ SELECT is(
 SELECT ok(
     NOT has_function_privilege('anon', 'public.check_lesson_answer(text,text,text)', 'EXECUTE'),
     'TC-29 [PASS]: Anonymous users are not granted execute permission on answer checking'
+);
+
+-- The course request panel lists public.courses rows, so a student with no
+-- grants must be able to read them, and only them.
+SELECT tests.authenticate_as('44444444-4444-4444-4444-444444444444'::UUID);
+
+SELECT results_eq(
+    $$SELECT id FROM public.courses
+      WHERE is_public_preview
+        AND id IN ('general-en-a1', 'general-en-b1', 'general-fr-a1', 'test-hidden-de-a1')
+      ORDER BY id$$,
+    ARRAY['general-en-a1', 'general-en-b1', 'general-fr-a1'],
+    'TC-36 [PASS]: A student without grants reads exactly the public preview courses'
+);
+
+SELECT is(
+    (SELECT COUNT(*)::INTEGER FROM public.courses WHERE id = 'test-hidden-de-a1'),
+    0,
+    'TC-37 [PASS]: A student without grants cannot read a course hidden from the preview'
 );
 
 SELECT * FROM finish();
