@@ -12,13 +12,20 @@
   <link rel="stylesheet" href="shared/css/lesson-skin.css?v=20261211-1">
   <link rel="stylesheet" href="shared/styles/style.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/dashboard-shell.css?v=20261208-1">
-  <link rel="stylesheet" href="shared/css/teacher-attention.css?v=20261207-1">
+  <link rel="stylesheet" href="shared/css/teacher-attention.css?v=20261214-2">
   <link rel="stylesheet" href="shared/css/wallet.css?v=20261214-1">
   <link rel="stylesheet" href="shared/css/teacher-next.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/teacher-session-status.css?v=20261214-2">
   <link rel="stylesheet" href="shared/css/teacher-taught-lessons.css?v=20261209-1">
   <link rel="stylesheet" href="shared/css/teacher-recap.css?v=20261214-1">
   <style>
+    /* A queue row can land on one student: mark their row long enough to be found. */
+    .teacher-student-row--focus {
+      outline: 2px solid var(--accent-ink, #0369a1);
+      outline-offset: -2px;
+      background: #e0f2fe !important;
+      transition: background 200ms ease;
+    }
     /* Teacher Page Specific Styles */
     :root {
       --teacher-primary: var(--cosy-platform-teacher);
@@ -1248,7 +1255,7 @@
   <script src="shared/js/ui-icons.js?v=20261214-1"></script>
   <script src="shared/js/bell-items.js?v=20261214-1"></script>
   <script src="shared/js/help-queue.js?v=20261214-1"></script>
-  <script src="shared/js/teacher-attention.js?v=20261214-2"></script>
+  <script src="shared/js/teacher-attention.js?v=20261214-3"></script>
   <script src="shared/js/wallet.js?v=20261214-1"></script>
   <script src="shared/js/teacher-next.js?v=20261207-3"></script>
   <script src="shared/js/teacher-session-status.js?v=20261214-2"></script>
@@ -1608,6 +1615,44 @@
         translate: (key, params) => (window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key, params) : key)
       });
     }
+
+    // A queue row that names one student lands on that student's row instead of scrolling to
+    // the top of a section. Delegated from the document because the dashboard rebuilds its
+    // markup, which would orphan a listener on the card itself; the href still works alone.
+    let pendingStudentFocus = new URLSearchParams(window.location.search).get('student') || '';
+
+    function focusTeacherStudentRow(studentId) {
+      if (!studentId) return false;
+      const safe = window.CSS && typeof window.CSS.escape === 'function'
+        ? window.CSS.escape(studentId)
+        : String(studentId).replace(/["\\]/g, '\\$&');
+      const row = [...document.querySelectorAll(`[data-student-row="${safe}"]`)]
+        .find(el => !el.closest('#teacher-view-stash'));
+      if (!row) return false;
+      row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      row.classList.add('teacher-student-row--focus');
+      window.setTimeout(() => row.classList.remove('teacher-student-row--focus'), 2600);
+      return true;
+    }
+
+    function setStudentInUrl(studentId) {
+      const url = new URL(window.location.href);
+      if (studentId) url.searchParams.set('student', studentId);
+      else url.searchParams.delete('student');
+      window.history.replaceState(window.history.state, '', url);
+    }
+
+    document.addEventListener('click', event => {
+      const row = event.target.closest('#teacher-attention [data-teacher-student]');
+      if (!row) return;
+      event.preventDefault();
+      const studentId = row.dataset.teacherStudent;
+      const view = TEACHER_LEGACY_ANCHORS[(row.getAttribute('href') || '').replace(/^.*#/, '')];
+      if (view && window.CosyShell && typeof window.CosyShell.go === 'function') window.CosyShell.go(view);
+      setStudentInUrl(studentId);
+      // The table may still be loading; the renderers pick the pending student up.
+      pendingStudentFocus = focusTeacherStudentRow(studentId) ? '' : studentId;
+    });
 
     function refreshTeacherAttentionQueue() {
       if (!TEACHER_ATTENTION_ENABLED || !window.CosyTeacherAttention) return;
@@ -3221,7 +3266,7 @@
           : 'background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px;';
 
         html += `
-          <tr>
+          <tr data-student-row="${escapeHtml(r.student_id)}">
             <td style="font-weight: 600; color: var(--accent-ink, #0369a1);">${escapeHtml(studentLabel)}</td>
             <td style="font-size: 0.85rem;${noProgress ? '' : ' font-family: monospace;'}">${escapeHtml(noProgress ? noProgressLabel : r.lesson_id || '—')}</td>
             <td style="text-align: right;">${noProgress ? '—' : answered}</td>
@@ -3246,6 +3291,7 @@
 
       html += `</tbody></table></div>`;
       container.innerHTML = html;
+      if (pendingStudentFocus && focusTeacherStudentRow(pendingStudentFocus)) pendingStudentFocus = '';
       refreshTeacherDashboardMetrics();
     }
 
@@ -4968,7 +5014,7 @@
         const studentLabel = studentLabelFor(profile, sid);
 
         html += `
-          <div style="border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; background: var(--subtle-surface, #fafafa);">
+          <div data-student-row="${escapeHtml(sid)}" style="border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; background: var(--subtle-surface, #fafafa);">
             <div style="font-weight: 700; color: var(--accent-ink, #0369a1); font-size: 0.95rem; margin-bottom: 12px; border-bottom: 1px solid #cbd5e1; padding-bottom: 6px;">
               <span>${escapeHtml(studentLabel)}</span>
             </div>

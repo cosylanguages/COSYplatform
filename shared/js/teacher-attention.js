@@ -193,8 +193,37 @@
 
   // In-page anchors point at sections the teacher workspace regroups into views, so the
   // dashboard marks them for its click handler; real pages are left alone.
-  function navAttr(href) {
+  function navAttr(href, personRow) {
+    if (personRow) return '';
     return String(href || '').charAt(0) === '#' ? ' data-teacher-nav' : '';
+  }
+
+  // A row about exactly one student acts on that student; a row about several acts on the list.
+  function oneOf(list) {
+    return Array.isArray(list) && list.length === 1 ? list[0] : null;
+  }
+
+  // A verb may only name someone we can actually name: "See Student 4f2a's progress" is worse
+  // than the plural, so an unknown name falls back to it.
+  function knownName(item, labelFn) {
+    if (!item) return '';
+    if (typeof labelFn === 'function') {
+      const label = labelFn(item.profile, item.student_id);
+      if (label && !/^Student\b/.test(label)) return String(label).trim();
+    }
+    const profile = item.profile;
+    if (profile && typeof profile.display_name === 'string' && profile.display_name.trim()) {
+      return profile.display_name.trim();
+    }
+    if (profile && profile.email) return profile.email;
+    return '';
+  }
+
+  function studentAttr(item, labelFn) {
+    if (!item || !item.student_id) return '';
+    const name = knownName(item, labelFn);
+    const nameAttr = name ? ` data-teacher-student-name="${escapeHtml(name)}"` : '';
+    return ` data-teacher-student="${escapeHtml(item.student_id)}"${nameAttr}`;
   }
 
   function glyph(name) {
@@ -225,6 +254,13 @@
           <p class="teacher-attention__clear">${escapeHtml(t('teacher.attention.allClearHint'))}</p>
         </section>`;
     }
+
+    const progressVerb = item => {
+      const named = knownName(item, studentLabel);
+      return named
+        ? t('teacher.attention.actionProgressOne', { name: named })
+        : t('teacher.attention.actionProgress');
+    };
 
     const rows = [];
 
@@ -257,16 +293,18 @@
     state.overdueAssignments.slice(0, 3).forEach(item => {
       const name = studentName(item.student_profile || null, item.student_id, studentLabel);
       const assignmentHref = overdueAssignmentHref(item);
+      // Without the assignment's own page this row is about one student, so it opens them.
+      const personRow = !assignmentHref;
       const href = assignmentHref || '#my-students-section';
       const action = assignmentHref
         ? t('teacher.attention.openHomework')
-        : t('teacher.attention.openStudents');
+        : t('teacher.attention.actionStudent');
       const dueDate = window.CosyI18n && typeof window.CosyI18n.formatDate === 'function'
         ? window.CosyI18n.formatDate(item.due_at)
         : new Date(item.due_at).toLocaleDateString();
       const detail = `${name} · ${item.title || ''} · ${t('teacher.attention.dueDate', { date: dueDate })}`;
       rows.push(`
-        <a class="teacher-attention__item" href="${escapeHtml(href)}"${navAttr(href)}>
+        <a class="teacher-attention__item" href="${escapeHtml(href)}"${navAttr(href, personRow)}${personRow ? studentAttr({ student_id: item.student_id, profile: item.student_profile }, studentLabel) : ''}>
           <span class="teacher-attention__icon" aria-hidden="true">${glyph('clock')}</span>
           <span class="teacher-attention__body">
             <strong>${escapeHtml(t('teacher.attention.overdueLabel'))}</strong>
@@ -292,14 +330,19 @@
         ? t('teacher.attention.reviewTitleOne')
         : t('teacher.attention.reviewTitle', { count: state.reviewCount });
       const names = namesFor(state.review, 3, studentLabel, (item, name) => `${name} (${item.count})`);
+      const only = oneOf(state.review);
+      const named = only ? knownName(only, studentLabel) : '';
+      const action = named
+        ? t('teacher.attention.actionGradeOne', { name: named })
+        : t('teacher.attention.actionGrade');
       rows.push(`
-        <a class="teacher-attention__item" href="#student-roster-section"${navAttr('#student-roster-section')}>
+        <a class="teacher-attention__item" href="#student-roster-section"${navAttr('#student-roster-section', !!only)}${studentAttr(only, studentLabel)}>
           <span class="teacher-attention__icon" aria-hidden="true">${glyph('clipboard')}</span>
           <span class="teacher-attention__body">
             <strong>${escapeHtml(title)}</strong>
             <small>${escapeHtml(names)}</small>
           </span>
-          <span class="teacher-attention__action">${escapeHtml(t('teacher.attention.review'))}</span>
+          <span class="teacher-attention__action">${escapeHtml(action)}</span>
         </a>`);
     }
 
@@ -315,7 +358,7 @@
             <strong>${escapeHtml(title)}</strong>
             <small>${escapeHtml(names)}</small>
           </span>
-          <span class="teacher-attention__action">${escapeHtml(t('teacher.attention.writeRecaps'))}</span>
+          <span class="teacher-attention__action">${escapeHtml(state.recapSessions.length === 1 ? t('teacher.attention.actionRecap') : t('teacher.attention.writeRecaps'))}</span>
         </a>`);
     }
 
@@ -324,14 +367,15 @@
         ? t('teacher.attention.quietTitleOne')
         : t('teacher.attention.quietTitle', { count: state.quiet.length });
       const names = namesFor(state.quiet, 3, studentLabel, (item, name) => name);
+      const only = oneOf(state.quiet);
       rows.push(`
-        <a class="teacher-attention__item" href="#my-students-section"${navAttr('#my-students-section')}>
+        <a class="teacher-attention__item" href="#my-students-section"${navAttr('#my-students-section', !!only)}${studentAttr(only, studentLabel)}>
           <span class="teacher-attention__icon" aria-hidden="true">${glyph('moon')}</span>
           <span class="teacher-attention__body">
             <strong>${escapeHtml(title)}</strong>
             <small>${escapeHtml(names)}</small>
           </span>
-          <span class="teacher-attention__action">${escapeHtml(t('teacher.attention.openStudents'))}</span>
+          <span class="teacher-attention__action">${escapeHtml(progressVerb(only))}</span>
         </a>`);
     }
 
@@ -345,7 +389,7 @@
               <strong>${escapeHtml(t('teacher.attention.missedSession'))}</strong>
               <small>${escapeHtml(detail)}</small>
             </span>
-            <span class="teacher-attention__action">${escapeHtml(t('teacher.attention.reviewSchedule'))}</span>
+            <span class="teacher-attention__action">${escapeHtml(t('teacher.attention.actionSchedule'))}</span>
           </a>`);
     });
 
@@ -356,7 +400,7 @@
             <span class="teacher-attention__body">
               <strong>${escapeHtml(t('teacher.attention.moreMissedSessions', { count: state.missedSessions.length - 3 }))}</strong>
             </span>
-            <span class="teacher-attention__action">${escapeHtml(t('teacher.attention.reviewSchedule'))}</span>
+            <span class="teacher-attention__action">${escapeHtml(t('teacher.attention.actionSchedule'))}</span>
           </a>`);
     }
 
@@ -365,14 +409,15 @@
         ? t('teacher.attention.accuracyTitleOne')
         : t('teacher.attention.accuracyTitle', { count: state.lowAccuracy.length });
       const names = namesFor(state.lowAccuracy, 3, studentLabel, (item, name) => `${name} ${item.pct}%`);
+      const only = oneOf(state.lowAccuracy);
       rows.push(`
-        <a class="teacher-attention__item" href="#my-students-section"${navAttr('#my-students-section')}>
+        <a class="teacher-attention__item" href="#my-students-section"${navAttr('#my-students-section', !!only)}${studentAttr(only, studentLabel)}>
           <span class="teacher-attention__icon" aria-hidden="true">${glyph('chart')}</span>
           <span class="teacher-attention__body">
             <strong>${escapeHtml(title)}</strong>
             <small>${escapeHtml(names)}</small>
           </span>
-          <span class="teacher-attention__action">${escapeHtml(t('teacher.attention.openStudents'))}</span>
+          <span class="teacher-attention__action">${escapeHtml(progressVerb(only))}</span>
         </a>`);
     }
 

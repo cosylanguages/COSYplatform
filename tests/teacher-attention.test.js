@@ -34,6 +34,13 @@ function translate(key, params = {}) {
     'teacher.attention.accuracyTitle': `${params.count} students below 60% accuracy`,
     'teacher.attention.accuracyTitleOne': '1 student below 60% accuracy',
     'teacher.attention.openStudents': 'Open students',
+    'teacher.attention.actionGrade': 'Grade the work',
+    'teacher.attention.actionGradeOne': `Grade ${params.name}’s work`,
+    'teacher.attention.actionProgress': 'See their progress',
+    'teacher.attention.actionProgressOne': `See ${params.name}’s progress`,
+    'teacher.attention.actionRecap': 'Write the recap',
+    'teacher.attention.actionSchedule': 'Open the schedule',
+    'teacher.attention.actionStudent': 'Open the student',
     'teacher.attention.overdueLabel': 'Overdue homework',
     'teacher.attention.openHomework': 'Open assignment',
     'teacher.attention.dueDate': `Due ${params.date}`,
@@ -190,7 +197,7 @@ test('missed-session follow-up links to the schedule without changing attendance
   assert.match(html, /href="#teacher-schedule-section"/);
   assert.match(html, /Missed session/);
   assert.match(html, /Mina · 1 Dec · 10:00 · Speaking practice/);
-  assert.match(html, /Review schedule/);
+  assert.match(html, /Open the schedule/);
   assert.doesNotMatch(html, /Reschedule/);
 });
 
@@ -213,19 +220,29 @@ test('section links carry the marker the dashboard turns into a view switch', ()
       answered: 20,
       correct: 5,
       last_activity: new Date(NOW - 20 * DAY).toISOString()
+    }, {
+      student_id: 's2',
+      student_profile: { display_name: 'Nils' },
+      answered: 20,
+      correct: 5,
+      last_activity: new Date(NOW - 25 * DAY).toISOString()
     }],
-    submissions: [{ student_id: 's1', status: 'submitted', lesson_id: 'l1' }],
+    submissions: [
+      { student_id: 's1', status: 'submitted', lesson_id: 'l1' },
+      { student_id: 's2', status: 'submitted', lesson_id: 'l1' }
+    ],
     assignments: [{
       homework_id: 'h1', student_id: 's1', course_id: 'c1', lesson_id: 'l1',
       title: 'Essay', status: 'assigned', due_at: new Date(NOW - DAY).toISOString()
     }],
-    profilesMap: { s1: { display_name: 'Sara' } }
+    profilesMap: { s1: { display_name: 'Sara' }, s2: { display_name: 'Nils' } }
   }), translate, label);
 
+  // A row about several students is a shortcut to a section, so it keeps the marker.
   assert.match(html, /href="#student-roster-section" data-teacher-nav/);
   assert.match(html, /href="#my-students-section" data-teacher-nav/);
   // The overdue row opens a real page, so it must not be intercepted.
-  assert.match(html, /href="homework\.html\?[^"]*">/);
+  assert.match(html, /href="homework\.html\?[^"]*"[^>]*>/);
   assert.doesNotMatch(html, /homework\.html\?[^"]*" data-teacher-nav/);
 });
 
@@ -262,7 +279,9 @@ test('overdue rows without course context link to the roster, and query errors n
     }]
   }), translate, label);
   assert.match(missingContext, /href="#my-students-section"/);
-  assert.match(missingContext, /Open students/);
+  // Without a homework link the row still acts on the one student it names.
+  assert.match(missingContext, /Open the student/);
+  assert.match(missingContext, /data-teacher-student="s1"/);
 
   const unavailable = render(attention({ assignmentState: 'error' }), translate, label);
   assert.match(unavailable, /Data unavailable/);
@@ -402,7 +421,7 @@ test('a finished lesson with no recap joins the queue, with the student named', 
 
   const html = render(state, translate, label);
   assert.match(html, /1 lesson to recap/);
-  assert.match(html, /Write recaps/);
+  assert.match(html, /Write the recap/);
   assert.match(html, /href="#teacher-recaps-section" data-teacher-nav/);
   assert.match(html, /Ada/);
 });
@@ -469,4 +488,132 @@ test('no hands up leaves the queue to the rest', () => {
   const state = attention({ helpRequests: [] });
   assert.deepEqual(state.helpWaiting, []);
   assert.equal(state.total, 0);
+});
+
+// --- Each row says what it does, and rows about one student act on that student ----------------
+
+function rowsOf(html) {
+  return html.split('<a class="teacher-attention__item').slice(1);
+}
+
+test('each destination has one verb, and no row falls back to a catch-all', () => {
+  const html = render(attention({
+    progressRows: [
+      { student_id: 's1', answered: 12, correct: 5, last_activity: new Date(NOW - DAY).toISOString() },
+      { student_id: 's2', answered: 12, correct: 11, last_activity: new Date(NOW - 30 * DAY).toISOString() }
+    ],
+    submissions: [{ student_id: 's2', status: 'submitted' }],
+    assignments: [{
+      homework_id: 'h1', student_id: 's1', course_id: 'c1', lesson_id: 'l1',
+      student_profile: { display_name: 'Mina' }, title: 'Review', status: 'assigned',
+      due_at: new Date(NOW - DAY).toISOString()
+    }],
+    sessions: [{ student_id: 's1', status: 'no_show', dateLabel: 'Mon', lessonTitle: 'Budget' }],
+    helpRequests: [{ studentId: 's1', studentName: 'Mina', lesson: 'Budget', requestedAt: NOW - 60000 }],
+    recapsToWrite: [{ student_id: 's1', studentProfile: { display_name: 'Mina' }, lessonTitle: 'Budget' }]
+  }), translate, label);
+
+  const rows = rowsOf(html).map(row => ({
+    href: (row.match(/href="([^"]*)"/) || [])[1],
+    verb: (row.match(/teacher-attention__action">([^<]*)</) || [])[1]
+  })).filter(row => row.verb);
+
+  assert.ok(rows.length >= 6, `expected several rows, got ${rows.length}`);
+  // The verb describes where the click lands, so one destination cannot wear two names.
+  const verbsByHref = new Map();
+  rows.forEach(row => {
+    const seen = verbsByHref.get(row.href);
+    assert.ok(!seen || seen === row.verb, `${row.href} is called both "${seen}" and "${row.verb}"`);
+    verbsByHref.set(row.href, row.verb);
+  });
+  assert.equal(new Set(verbsByHref.values()).size, verbsByHref.size,
+    `two destinations share a verb: ${[...verbsByHref.entries()].map(([href, verb]) => `${verb} → ${href}`).join(', ')}`);
+  assert.doesNotMatch(html, /Open students/);
+});
+
+test('a row about one student names them and carries the id the page needs', () => {
+  const single = render(attention({
+    progressRows: [
+      { student_id: 's2', answered: 12, correct: 11, last_activity: new Date(NOW - 30 * DAY).toISOString() }
+    ],
+    profilesMap: { s2: { display_name: 'Mina' } }
+  }), translate, label);
+  assert.match(single, /1 student has gone quiet/);
+  assert.match(single, /See Mina’s progress/);
+  assert.match(single, /data-teacher-student="s2"/);
+  assert.match(single, /data-teacher-student-name="Mina"/);
+});
+
+test('a row about several students keeps the plural verb and no single-student hook', () => {
+  const many = render(attention({
+    progressRows: [
+      { student_id: 's2', answered: 1, correct: 1, last_activity: new Date(NOW - 30 * DAY).toISOString() },
+      { student_id: 's3', answered: 1, correct: 1, last_activity: new Date(NOW - 40 * DAY).toISOString() }
+    ]
+  }), translate, label);
+  assert.match(many, /See their progress/);
+  assert.doesNotMatch(many, /data-teacher-student=/);
+});
+
+test('a row that opens a real page is never treated as a person row', () => {
+  const html = render(attention({
+    assignments: [{
+      homework_id: 'h1', student_id: 's1', course_id: 'c1', lesson_id: 'l1',
+      student_profile: { display_name: 'Mina' }, title: 'Essay', status: 'assigned',
+      due_at: new Date(NOW - DAY).toISOString()
+    }],
+    profilesMap: { s1: { display_name: 'Mina' } }
+  }), translate, label);
+
+  const overdue = rowsOf(html).find(row => /homework\.html/.test(row));
+  assert.ok(overdue, 'expected the overdue row');
+  // The page handles [data-teacher-student] clicks, so the assignment link must not carry it.
+  assert.doesNotMatch(overdue, /data-teacher-student/);
+});
+
+test('a single submission to grade is named, a pile of them is not', () => {
+  const one = render(attention({
+    submissions: [{ student_id: 's2', status: 'submitted' }],
+    profilesMap: { s2: { display_name: 'Mina' } }
+  }), translate, label);
+  assert.match(one, /Grade Mina’s work/);
+  assert.match(one, /data-teacher-student="s2"/);
+
+  const two = render(attention({
+    submissions: [{ student_id: 's2', status: 'submitted' }, { student_id: 's3', status: 'submitted' }]
+  }), translate, label);
+  assert.match(two, /Grade the work/);
+  assert.doesNotMatch(two, /data-teacher-student=/);
+});
+
+test('low accuracy acts on the student when there is only one', () => {
+  const html = render(attention({
+    progressRows: [
+      { student_id: 's2', answered: 20, correct: 5, last_activity: new Date(NOW - DAY).toISOString() }
+    ],
+    profilesMap: { s2: { display_name: 'Mina' } }
+  }), translate, label);
+  assert.match(html, /1 student below 60% accuracy/);
+  assert.match(html, /See Mina’s progress/);
+  assert.match(html, /data-teacher-student="s2"/);
+});
+
+test('every single-student hook names a student the queue actually lists', () => {
+  const html = render(attention({
+    progressRows: [
+      { student_id: 's2', answered: 12, correct: 11, last_activity: new Date(NOW - 30 * DAY).toISOString() },
+      { student_id: 's3', answered: 20, correct: 4, last_activity: new Date(NOW - DAY).toISOString() }
+    ],
+    submissions: [{ student_id: 's4', status: 'submitted' }],
+    profilesMap: { s2: { display_name: 'Mina' }, s4: { display_name: 'Tomas' } }
+  }), translate, label);
+
+  const hooks = [...html.matchAll(/data-teacher-student="([^"]+)" data-teacher-student-name="([^"]*)"/g)]
+    .map(match => ({ id: match[1], name: match[2] }));
+  assert.ok(hooks.length >= 2);
+  for (const hook of hooks) {
+    assert.ok(hook.id, 'a hook without an id is a dead click');
+    assert.ok(hook.name && !/^Student /.test(hook.name), `hook names nobody: ${hook.name}`);
+    assert.ok(html.includes(hook.name), `${hook.name} is not on the card`);
+  }
 });

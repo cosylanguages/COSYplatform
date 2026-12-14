@@ -56,12 +56,23 @@
   line-height: 1.35;
 }
 
+/* The verb is the only thing in the row that promises an outcome, so it looks pressable. */
 .teacher-attention__action {
+  padding: 6px 11px;
+  border: 1px solid var(--teacher-border);
+  border-radius: 999px;
+  background: var(--cosy-paper-card);
   font-size: 0.76rem;
   font-weight: 800;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   color: var(--teacher-primary);
   white-space: nowrap;
+}
+
+.teacher-attention__item:hover .teacher-attention__action {
+  border-color: var(--teacher-primary);
+  background: var(--teacher-primary);
+  color: #fff;
 }
 
 .teacher-attention__clear {
