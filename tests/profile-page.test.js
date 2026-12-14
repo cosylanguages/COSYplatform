@@ -66,12 +66,10 @@ test('profile page loads signed-in data and links role overviews to their worksp
 });
 
 test('workspace pages link back to the profile', () => {
-  for (const file of ['hub.html', 'student.html', 'teacher.html', 'founder.html']) {
-    assert.match(read(file), /href="profile\.html(?:\?mode=(?:student|teacher|founder))?"/, `${file} links to profile.html`);
+  for (const [file, mode] of [['student.html', 'student'], ['teacher.html', 'teacher'], ['founder.html', 'founder']]) {
+    assert.ok(read(file).includes(`profile.html?mode=${mode}`), `${file} links to profile.html`);
   }
-  assert.match(read('student.html'), /href="profile\.html\?mode=student"/);
-  assert.match(read('teacher.html'), /href="profile\.html\?mode=teacher"/);
-  assert.match(read('founder.html'), /href="profile\.html\?mode=founder"/);
+  assert.match(read('hub.html'), /href="profile\.html(?:\?mode=student)?"/);
 });
 
 test('profile page has role panels and a founder-only mode switcher', () => {

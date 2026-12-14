@@ -26,96 +26,17 @@
       color: var(--cosy-color-ink, #0f172a);
     }
 
-    .founder-header {
-      background: var(--cosy-paper) !important;
-      color: var(--cosy-color-ink) !important;
-      padding: 0.85rem 0;
-      border-bottom: 1px solid var(--cosy-color-border);
-    }
-
-    .founder-header-content {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-      display: flex;
-      align-items: center;
-      gap: 14px 20px;
-      flex-wrap: wrap;
-    }
-
-    .founder-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: inherit;
-      font-family: var(--font-serif);
-      font-size: 1.35rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-    }
-
-    .founder-brand img {
-      width: 34px;
-      height: 34px;
-      object-fit: contain;
-      border-radius: 9px;
-    }
-
-    .founder-account {
-      margin-left: auto;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .founder-identity {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      max-width: 220px;
-      color: var(--cosy-color-ink-muted);
-      font-size: 0.78rem;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .founder-identity::before {
-      content: 'F';
-      display: inline-grid;
-      place-items: center;
-      width: 24px;
-      height: 24px;
-      flex: 0 0 auto;
-      border-radius: 50%;
-      background: var(--cosy-platform-founder-light);
-      color: var(--cosy-platform-founder);
-      font-family: var(--font-serif);
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
-
-    .founder-account .btn,
-    .founder-account .btn-logout {
-      white-space: nowrap;
-    }
-
     .founder-toolbar {
-      background: color-mix(in srgb, var(--cosy-paper-aged) 72%, transparent);
-      border-bottom: 1px solid var(--cosy-color-border);
+      background: none;
     }
 
     .founder-toolbar__inner {
-      max-width: 1100px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 10px 1.5rem;
+      padding: 14px 20px 0;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       gap: 12px 20px;
       flex-wrap: wrap;
     }
@@ -143,58 +64,16 @@
       border-color: var(--cosy-platform-founder-hover) !important;
     }
 
-    .founder-toolbar .cosy-mode-switcher__label {
-      color: var(--cosy-color-ink-muted);
-    }
-
-    .founder-toolbar .cosy-mode-switcher__chip {
-      background: var(--cosy-paper-card);
-      border-color: var(--cosy-color-border);
-      color: var(--cosy-color-ink-soft);
-    }
-
-    .founder-toolbar .cosy-mode-switcher__chip:hover {
-      border-color: var(--cosy-platform-founder);
-      color: var(--cosy-platform-founder);
-    }
-
-    .founder-toolbar .cosy-mode-switcher__chip.is-active {
-      background: var(--cosy-platform-founder);
-      border-color: var(--cosy-platform-founder);
-      color: var(--editorial-on-accent);
-    }
-
     @media (max-width: 760px) {
-      .founder-header-content,
       .founder-toolbar__inner {
         padding-left: 1rem;
         padding-right: 1rem;
-      }
-
-      .founder-account {
-        width: 100%;
-        justify-content: flex-end;
-      }
-
-      .founder-identity {
-        max-width: none;
       }
 
       .founder-toolbar__actions {
         width: 100%;
         justify-content: space-between;
       }
-    }
-
-    .badge-founder {
-      background: #0c4a6e;
-      color: #bae6fd;
-      padding: 4px 12px;
-      border-radius: var(--cosy-radius-full, 100px);
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
     }
 
     .dashboard-grid {
@@ -262,17 +141,6 @@
       font-size: 1.1rem;
       margin-bottom: 0.5rem;
       color: var(--cosy-color-ink, #0f172a);
-    }
-
-    .btn-logout {
-      background-color: #334155;
-      color: white;
-      border: none;
-      padding: 6px 14px;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
     }
 
     /* Admin Table Styling */
@@ -365,31 +233,11 @@
   <script src="shared/js/lang-switcher.js?v=20261207-3"></script>
   <script src="shared/js/mode-switcher.js?v=20261207-3"></script>
   <script src="shared/js/authoring.js?v=20261207-3"></script>
-  <link rel="stylesheet" href="https://cosylanguages.github.io/COSYlanguages/css/ecosystem-strip.css?v=20261202-3">
   <link rel="stylesheet" href="shared/css/editorial.css?v=20261207-6">
 </head>
 <body>
-<div data-ecosystem-strip data-self="platform"></div>
-
-  <header class="founder-header">
-    <div class="founder-header-content">
-      <a class="founder-brand" href="index.html">
-        <img src="shared/img/logo.svg" alt="">
-        <span data-i18n-skip>COSYlanguages</span>
-      </a>
-      <span class="badge-founder" data-i18n="founder.badge">Founder &amp; Executive Portal</span>
-      <div class="founder-account">
-        <div id="user-info" class="founder-identity"></div>
-        <a href="homework.html" class="btn" data-i18n="homework.nav">Homework</a>
-        <a href="profile.html?mode=founder" class="btn" data-i18n="common.myProfile">My Profile</a>
-        <button onclick="window.CosyAuth.logout()" class="btn-logout" data-i18n="common.logout">Log Out</button>
-      </div>
-    </div>
-  </header>
-
   <div class="founder-toolbar">
     <div class="founder-toolbar__inner">
-      <div id="founder-mode-switcher"></div>
       <div class="founder-toolbar__actions">
         <button type="button" onclick="openFounderLessonCreatorModal()" class="btn founder-create" data-i18n="founder.createLesson">+ New lesson</button>
         <div id="header-lang-switcher"></div>
@@ -397,18 +245,9 @@
     </div>
   </div>
 
-  <main id="app-root" class="container" style="max-width: 1100px;">
+  <main id="app-root" class="container">
     <!-- Rendered via JS -->
   </main>
-
-  <footer class="cosy-ecosystem-strip-footer">
-    <span data-i18n="footer.partOfEcosystem">Part of the COSY ecosystem •</span>
-    <a href="https://cosylanguages.github.io/COSYlanguages/" target="_blank" rel="noopener" data-i18n="footer.cosylanguages">COSYlanguages</a> •
-    <a href="https://cosylanguages.github.io/COSYdata/" target="_blank" rel="noopener" data-i18n="footer.cosydata">COSYdata</a> •
-    <a href="https://cosylanguages.github.io/COSYtools/" target="_blank" rel="noopener" data-i18n="footer.cosytools">COSYtools </a> •
-    <a href="https://cosylanguages.github.io/COSYgames/" target="_blank" rel="noopener" data-i18n="footer.cosygames">COSYgames </a> •
-    <a href="https://cosylanguages.github.io/COSYevents/" target="_blank" rel="noopener" data-i18n="footer.cosyevents">COSYevents </a>
-  </footer>
 
   <script>
     // The queue is on by default; `?founderAttention=0` is the explicit off switch.
@@ -480,9 +319,7 @@
         authData.profile = serverProfile;
       }
 
-      if (window.CosyModeSwitcher) {
-        window.CosyModeSwitcher.mount('#founder-mode-switcher', { role: authData.profile.role, active: 'founder' });
-      }
+      window.currentFounderRole = authData.profile ? authData.profile.role : null;
 
       if (authData.profile && window.CosyI18n && typeof window.CosyI18n.recompute === 'function') {
         await window.CosyI18n.recompute(authData.profile);
@@ -491,8 +328,6 @@
       window.currentUserId = authData.user ? authData.user.id : null;
       const userEmail = authData.user ? authData.user.email : '';
       const emailText = userEmail || window.CosyI18n.t('common.executive');
-      const userInfoEl = document.getElementById('user-info');
-      userInfoEl.innerHTML = `<span data-i18n-skip>${window.CosyI18n.t('common.founderLabel', { email: emailText })}</span>`;
 
       await renderFounderDashboard();
       await refreshFounderLiveFloor();
@@ -541,8 +376,19 @@
       CosyShell.mount({
         root: appRoot,
         role: 'founder',
-        brand: false,
-        user: { name: (emailText || 'Founder').split('@')[0], label: 'Founder', labelKey: 'shell.role.founder' },
+        user: {
+          name: (emailText || 'Founder').split('@')[0],
+          label: 'Founder',
+          labelKey: 'shell.role.founder',
+          meta: emailText || ''
+        },
+        switcher: '<div id="founder-mode-switcher"></div>',
+        footer: [
+          { label: 'Homework', key: 'shell.nav.homework', icon: 'list', href: 'homework.html' },
+          { label: 'My profile', key: 'common.myProfile', icon: 'user', href: 'profile.html?mode=founder' },
+          { label: 'Help center', key: 'shell.nav.help', icon: 'help', href: 'https://cosylanguages.github.io/COSYmanuals/' },
+          { label: 'Log out', key: 'common.logout', icon: 'logout', action: 'logout' }
+        ],
         defaultView: 'overview',
         nav: [
           { id: 'overview', label: 'Overview', key: 'shell.nav.overview', icon: 'home' },
@@ -555,6 +401,9 @@
         ],
         views: Object.fromEntries(Object.keys(groups).map(id => [id, view(id)]))
       });
+      if (window.CosyModeSwitcher) {
+        window.CosyModeSwitcher.mount('#founder-mode-switcher', { role: window.currentFounderRole, active: 'founder' });
+      }
     }
 
     async function renderFounderDashboard() {
@@ -1910,6 +1759,5 @@
 
     window.onload = initFounderApp;
   </script>
-  <script src="https://cosylanguages.github.io/COSYlanguages/js/ecosystem-strip.js?v=20261202-3" defer></script>
 </body>
 </html>

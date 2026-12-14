@@ -4,7 +4,14 @@
  * CosyShell.mount({
  *   root: document.getElementById('app-root'),
  *   role: 'teacher',                       // teacher | student | founder (sets the accent colour)
- *   user: { name: 'Damir', label: 'Teacher', labelKey: 'shell.role.teacher' },
+ *   user: { name: 'Damir', label: 'Teacher', labelKey: 'shell.role.teacher',
+ *           meta: 'damir@example.com',      // optional muted line under the role
+ *           badge: 'Main teacher', badgeKey: 'teacher.mainTeacherBadge' },
+ *   switcher: '<div id="founder-mode-switcher"></div>',   // optional; mount after CosyShell.mount
+ *   footer: [
+ *     { label: 'My profile', key: 'shell.nav.profile', icon: 'user', href: 'profile.html?mode=teacher' },
+ *     { label: 'Log out', key: 'common.logout', icon: 'logout', action: 'logout' }
+ *   ],
  *   defaultView: 'home',
  *   viewTitles: true,                       // add an <h1> with the nav label to every view
  *   brand: false,                           // hide the logo when the page already has a header
@@ -39,7 +46,8 @@
     help: 'M12 17h.01M9.5 9a2.5 2.5 0 115 0c0 2-2.5 2-2.5 4M12 22a10 10 0 100-20 10 10 0 000 20z',
     globe: 'M12 22a10 10 0 100-20 10 10 0 000 20zM2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20',
     flame: 'M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z',
-    user: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6'
+    user: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6',
+    logout: 'M9 4H5v16h4M15 8l4 4-4 4M19 12H9'
   };
   var state = null, cleanup = null, listening = false;
 
@@ -87,6 +95,18 @@
         icon(n.icon) + '<span' + i18nAttr(n.key) + '>' + esc(say(cfg, n.key, n.label)) + '</span>' + badge + '</a>';
     }).join('');
   }
+  function footHtml(cfg) {
+    return (cfg.footer || []).map(function (n) {
+      var label = '<span' + i18nAttr(n.key) + '>' + esc(say(cfg, n.key, n.label)) + '</span>';
+      if (n.action === 'logout') {
+        return '<button type="button" class="cosy-shell__foot-item" data-shell-action="logout">' +
+          icon(n.icon || 'logout') + label + '</button>';
+      }
+      var href = n.href || '#';
+      var blank = /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : '';
+      return '<a class="cosy-shell__foot-item" href="' + esc(href) + '"' + blank + '>' + icon(n.icon) + label + '</a>';
+    }).join('');
+  }
   function frame(cfg) {
     var u = cfg.user || {}, initial = esc((u.name || '?').trim().charAt(0).toUpperCase());
     cfg.root.classList.add('cosy-shell');
@@ -94,15 +114,26 @@
     cfg.root.innerHTML =
       '<aside class="cosy-shell__side" aria-label="' + esc(say(cfg, 'shell.aria.workspace', 'Workspace navigation')) + '">' +
       (cfg.brand === false ? '' : '<a class="cosy-shell__brand" href="index.html"><strong>COSYlanguages</strong></a>') +
-      '<div class="cosy-shell__user"><span class="cosy-shell__avatar">' + initial + '</span><span><strong>' + esc(u.name) + '</strong><small' + i18nAttr(u.labelKey) + '>' + esc(say(cfg, u.labelKey, u.label)) + '</small></span></div>' +
+      '<div class="cosy-shell__user"><span class="cosy-shell__avatar">' + initial + '</span><span class="cosy-shell__who">' +
+      '<strong>' + esc(u.name) + '</strong><small' + i18nAttr(u.labelKey) + '>' + esc(say(cfg, u.labelKey, u.label)) + '</small>' +
+      (u.meta ? '<small class="cosy-shell__meta" data-i18n-skip>' + esc(u.meta) + '</small>' : '') +
+      (u.badge ? '<span class="cosy-shell__pill"' + i18nAttr(u.badgeKey) + '>' + esc(say(cfg, u.badgeKey, u.badge)) + '</span>' : '') +
+      '</span></div>' +
       (cfg.switcher ? '<div class="cosy-shell__switch" id="cosy-shell-switch">' + cfg.switcher + '</div>' : '') +
-      '<nav class="cosy-shell__nav" id="cosy-shell-nav" aria-label="' + esc(say(cfg, 'shell.aria.sections', 'Sections')) + '"></nav></aside>' +
+      '<nav class="cosy-shell__nav" id="cosy-shell-nav" aria-label="' + esc(say(cfg, 'shell.aria.sections', 'Sections')) + '"></nav>' +
+      '<div class="cosy-shell__foot" id="cosy-shell-foot">' + footHtml(cfg) + '</div></aside>' +
       '<main class="cosy-shell__main" id="cosy-shell-view" tabindex="-1"></main>';
     cfg.root.querySelector('#cosy-shell-nav').addEventListener('click', function (e) {
       var a = e.target.closest('a[data-view]');
       if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
       e.preventDefault();
       show(a.dataset.view, true);
+    });
+    var foot = cfg.root.querySelector('#cosy-shell-foot');
+    if (foot) foot.addEventListener('click', function (e) {
+      if (!e.target.closest('[data-shell-action="logout"]')) return;
+      e.preventDefault();
+      if (window.CosyAuth && typeof window.CosyAuth.logout === 'function') window.CosyAuth.logout();
     });
   }
   async function show(id, push) {

@@ -1923,3 +1923,29 @@ roadmap link to sign-in. The catalog cannot read those rows (RLS hides them), so
 filtering, and the call fails open so an unreachable database never blanks the catalog. The
 flag only covers courses that exist in `courses`, so run the roadmap ingest before treating it
 as a per-course paywall.
+
+## Signed-in workspace shell
+After sign-in there is one chrome for all three roles. `shared/js/dashboard-shell.js`
+(`CosyShell.mount`) replaces `#app-root` with a sidebar (brand, user, optional role
+switcher, menu groups, account footer with profile and logout) plus a `<main>` that hosts
+the current view. `shared/css/dashboard-shell.css` styles it, with a role accent for
+`student`, `teacher` and `founder` and a single-column layout below 860 px.
+
+`student.html`, `teacher.html` and `founder.html` each call `CosyShell.mount` once and pass
+`role`, `user` (`name`, `label`, `labelKey`, `meta`, optional `badge`), `switcher`, `footer`,
+`defaultView`, `nav` and `views`. Menu labels carry `key`, so the shell translates them with
+`CosyI18n` and tags them for `applyDom`; `shell.*` keys must exist in all five locales.
+Views are functions that fill the `<main>` element and may return a cleanup callback.
+
+`teacher.html` keeps its menu in `teacherShellNav(isFounder)` and its user/footer block in
+`teacherShellChrome`, so the catalog page (one view, `defaultView: 'catalog'`) and the
+overview (`?view=home`, one view per menu id) share one definition. On the catalog page the
+non-catalog menu items are plain links because the page has no other views. The founder
+toolbar (new lesson, language) sits above the shell at the same 1280 px width.
+
+Tests: `tests/dashboard-shell-i18n.test.js` (keys, labels, footer, one chrome per page),
+`tests/teacher-catalog.render.test.js` (the catalog renders inside the shell),
+`tests/teacher-dashboard.test.js` and `tests/profile-page.test.js`. `e2e/role-landing.spec.js`
+signs in as each role and asserts one sidebar with the account actions. Two unit files,
+`tests/course-daily.test.js` and `tests/student-daily.render.test.js`, fail without the
+external course data directory; they are unrelated to the workspace pages.

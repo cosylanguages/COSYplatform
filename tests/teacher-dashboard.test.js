@@ -38,8 +38,8 @@ test('teacher dashboard view keeps live metrics', () => {
   const html = read('teacher.html');
 
   for (const marker of [
-    'teacher-dashboard-shell',
-    'teacher-sidebar',
+    'CosyShell.mount(',
+    'teacherShellNav',
     'teacher-dashboard-grid',
     'teacher-kpi-grid',
     'teacher-timeline',

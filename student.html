@@ -44,17 +44,6 @@
       font-weight: 700;
     }
 
-    .btn-logout {
-      background-color: #334155;
-      color: white;
-      border: none;
-      padding: 6px 14px;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
     /* Access Denied Card */
     .access-denied {
       max-width: 500px;
@@ -530,45 +519,13 @@
   <script src="shared/js/mode-switcher.js?v=20261207-3"></script>
   <script src="shared/js/studio-media.js?v=20261207-3"></script>
   <script src="shared/js/studio-games.js?v=20261207-3"></script>
-  <link rel="stylesheet" href="https://cosylanguages.github.io/COSYlanguages/css/ecosystem-strip.css?v=20261202-3">
   <link rel="stylesheet" href="shared/css/editorial.css?v=20261207-6">
   <link rel="stylesheet" href="shared/css/student-daily.css?v=20261207-1">
 </head>
 <body>
-<div data-ecosystem-strip data-self="platform"></div>
-
-  <header class="manual-header">
-    <div class="header-content">
-      <div class="logo-badge" style="display: flex; align-items: center; gap: 10px;">
-        <a href="student.html" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: inherit;">
-          <img src="shared/img/logo.svg" alt="COSYlanguages" style="height: 36px; width: 36px; object-fit: contain;">
-          <span>COSYlanguages</span>
-        </a>
-        <span class="badge-student">Student Workspace</span>
-      </div>
-      <div style="display: flex; align-items: center; gap: 12px;">
-        <div id="founder-mode-switcher"></div>
-        <a href="homework.html" class="btn" style="background: #ecfdf5; color: #047857; padding: 4px 12px; text-decoration: none; font-size: 0.8rem; border-radius: 6px; font-weight: 700;"><span data-i18n="homework.nav">Homework</span></a>
-        <a href="profile.html?mode=student" class="btn" style="background: #e0f2fe; color: #0369a1; padding: 4px 12px; text-decoration: none; font-size: 0.8rem; border-radius: 6px; font-weight: 700;">My Profile</a>
-        <a href="classroom.html" class="btn" style="background: #047857; color: white; padding: 4px 12px; text-decoration: none; font-size: 0.8rem; border-radius: 6px; font-weight: 600;">Live Classroom </a>
-        <div id="user-info" style="font-size: 0.85rem; color: var(--cosy-color-ink-muted, #64748b);"></div>
-        <button onclick="window.CosyAuth.logout()" class="btn-logout">Log Out</button>
-      </div>
-    </div>
-  </header>
-
   <main id="app-root" class="container">
     <!-- Dynamic JS Content rendered here -->
   </main>
-
-  <footer class="cosy-ecosystem-strip-footer">
-    Part of the COSY ecosystem •
-    <a href="https://cosylanguages.github.io/COSYlanguages/" target="_blank" rel="noopener">COSYlanguages</a> •
-    <a href="https://cosylanguages.github.io/COSYdata/" target="_blank" rel="noopener">COSYdata</a> •
-    <a href="https://cosylanguages.github.io/COSYtools/" target="_blank" rel="noopener">COSYtools </a> •
-    <a href="https://cosylanguages.github.io/COSYgames/" target="_blank" rel="noopener">COSYgames </a> •
-    <a href="https://cosylanguages.github.io/COSYevents/" target="_blank" rel="noopener">COSYevents </a>
-  </footer>
 
   <script>
     const urlParams = new URLSearchParams(window.location.search);
@@ -614,12 +571,8 @@
       window.currentStudentProfile = authData.profile;
       window.CosyAuth.activeEnrollmentId = enrollmentParam || null;
 
-      if (window.CosyModeSwitcher) {
-        window.CosyModeSwitcher.mount('#founder-mode-switcher', { role: authData.profile.role, active: 'student' });
-      }
-
       const userEmail = authData.user ? authData.user.email : '';
-      document.getElementById('user-info').innerText = `Learner: ${userEmail || 'Student'}`;
+      window.currentStudentEmail = userEmail;
 
       // Students open only the lessons they have been taught. null means the rule is not in force
       // (teachers, founders, or the server function is unavailable), and nothing changes.
@@ -1418,9 +1371,19 @@
       CosyShell.mount({
         root: appRoot,
         role: 'student',
-        brand: false,
         viewTitles: true,
-        user: { name: profile.full_name || profile.display_name || 'Student', label: 'Student', labelKey: 'shell.role.student' },
+        user: {
+          name: profile.full_name || profile.display_name || 'Student',
+          label: 'Student',
+          labelKey: 'shell.role.student',
+          meta: window.currentStudentEmail || ''
+        },
+        switcher: '<div id="founder-mode-switcher"></div>',
+        footer: [
+          { label: 'My profile', key: 'shell.nav.profile', icon: 'user', href: 'profile.html?mode=student' },
+          { label: 'Help center', key: 'shell.nav.help', icon: 'help', href: 'https://cosylanguages.github.io/COSYmanuals/' },
+          { label: 'Log out', key: 'common.logout', icon: 'logout', action: 'logout' }
+        ],
         defaultView: 'home',
         nav: [
           { id: 'home', label: 'Home', key: 'shell.nav.home', icon: 'home' },
@@ -1439,6 +1402,9 @@
         ],
         views: Object.fromEntries(Object.keys(groups).map(id => [id, view(id)]))
       });
+      if (window.CosyModeSwitcher) {
+        window.CosyModeSwitcher.mount('#founder-mode-switcher', { role: profile.role, active: 'student' });
+      }
       // "Today's two" buttons live in My courses; the daily widget lives on Home.
       document.querySelectorAll('[data-today-product]').forEach(b => b.addEventListener('click', () => CosyShell.go('home')));
     }
@@ -3762,6 +3728,5 @@
 
     window.onload = initStudentApp;
   </script>
-  <script src="https://cosylanguages.github.io/COSYlanguages/js/ecosystem-strip.js?v=20261202-3" defer></script>
 </body>
 </html>

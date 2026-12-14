@@ -13,11 +13,15 @@ const dictionaries = Object.fromEntries(LANGS.map(lang => [lang, JSON.parse(read
 const PAGES = ['teacher.html', 'student.html', 'founder.html'];
 const SHELL = read('shared/js/dashboard-shell.js');
 
-// The CosyShell.mount({ ... }) block of a page, up to its views.
-function mountBlock(page) {
+// The menu entries of a page: teacher.html keeps them in teacherShellNav, the others inline in the mount.
+function menuBlock(page) {
   const html = read(page);
+  if (html.includes('function teacherShellNav(')) {
+    const start = html.indexOf('function teacherShellNav(');
+    return html.slice(start, html.indexOf('\n    }', start));
+  }
   const start = html.indexOf('CosyShell.mount({');
-  return html.slice(start, html.indexOf('views: Object.fromEntries', start));
+  return html.slice(start, html.indexOf('views:', start));
 }
 
 function usedShellKeys() {
@@ -31,7 +35,7 @@ function usedShellKeys() {
 
 test('every translation key the sidebars use exists in all five languages', () => {
   const keys = usedShellKeys();
-  assert.ok(keys.size >= 40, `expected the full menu vocabulary, found ${keys.size}`);
+  assert.ok(keys.size >= 35, `expected the full menu vocabulary, found ${keys.size}`);
   for (const lang of LANGS) {
     const missing = [...keys].filter(key => typeof dictionaries[lang][key] !== 'string' || !dictionaries[lang][key].trim());
     assert.deepEqual(missing, [], `${lang}.json is missing ${missing.join(', ')}`);
@@ -40,7 +44,7 @@ test('every translation key the sidebars use exists in all five languages', () =
 
 test('every menu item on every page has a translation key, and its English fallback matches en.json', () => {
   for (const page of PAGES) {
-    const block = mountBlock(page);
+    const block = menuBlock(page);
     const items = [...block.matchAll(/\{ (id|group): '([^']+)'[^}]*\}/g)];
     assert.ok(items.length >= 7, `${page}: found ${items.length} menu entries`);
     for (const [entry] of items) {
@@ -141,6 +145,50 @@ test('labels are escaped even when a translation contains markup', async () => {
   assert.match(root.querySelector('.cosy-shell__nav a[data-view="home"] span').textContent, /<img/);
 });
 
+test('the sidebar footer holds the account actions and logs out', async () => {
+  const dom = new JSDOM('<body><main id="root"></main></body>', { url: 'https://x.test/page.html', runScripts: 'outside-only' });
+  const w = dom.window;
+  w.scrollTo = () => {};
+  let loggedOut = 0;
+  w.CosyAuth = { logout: () => { loggedOut += 1; } };
+  w.eval(SHELL);
+  const root = w.document.getElementById('root');
+  w.CosyShell.mount({
+    root, role: 'student',
+    user: { name: 'Ana', label: 'Student', labelKey: 'shell.role.student', meta: 'ana@example.com' },
+    defaultView: 'home',
+    footer: [
+      { label: 'My profile', key: 'shell.nav.profile', icon: 'user', href: 'profile.html?mode=student' },
+      { label: 'Help center', key: 'shell.nav.help', icon: 'help', href: 'https://example.org/help' },
+      { label: 'Log out', key: 'common.logout', icon: 'logout', action: 'logout' }
+    ],
+    nav: [{ id: 'home', label: 'Home', key: 'shell.nav.home', icon: 'home' }],
+    views: { home: () => {} }
+  });
+  await tick();
+
+  assert.equal(root.querySelector('.cosy-shell__user .cosy-shell__meta').textContent, 'ana@example.com');
+  const links = [...root.querySelectorAll('.cosy-shell__foot a')];
+  assert.deepEqual(links.map(a => a.getAttribute('href')), ['profile.html?mode=student', 'https://example.org/help']);
+  assert.equal(links[1].getAttribute('target'), '_blank');
+  const button = root.querySelector('.cosy-shell__foot button[data-shell-action="logout"]');
+  assert.equal(button.textContent.trim(), 'Log out');
+  button.click();
+  assert.equal(loggedOut, 1);
+});
+
+test('every workspace page keeps one chrome: the shell sidebar carries the account actions', () => {
+  for (const page of PAGES) {
+    const html = read(page);
+    assert.match(html, /footer: \[/, `${page} has a sidebar footer`);
+    assert.match(html, /action: 'logout'/, `${page} logs out from the sidebar`);
+    assert.match(html, /id="founder-mode-switcher"/, `${page} hosts the founder switcher in the sidebar`);
+    assert.ok(!html.includes('data-ecosystem-strip'), `${page} keeps no ecosystem strip`);
+    assert.ok(!/class="(manual|founder)-header"/.test(html), `${page} keeps no page header`);
+    assert.ok(!html.includes('id="user-info"'), `${page} shows the user in the sidebar only`);
+  }
+});
+
 // Pull a top-level function out of teacher.html so the real code runs.
 function extractFunction(source, name) {
   const start = source.indexOf(`function ${name}(`);
@@ -155,24 +203,26 @@ function extractFunction(source, name) {
   throw new Error(`${name} is not balanced`);
 }
 
-test('the teacher catalog page sidebar is translated through the same keys', () => {
-  const html = read('teacher.html');
-  const code = ['escapeHtml', 'sidebarText', 'sidebarRaw', 'renderTeacherSidebar'].map(name => extractFunction(html, name)).join('\n');
-  const render = (CosyI18n, args) => {
-    const w = new JSDOM('<body></body>', { runScripts: 'outside-only' }).window;
-    if (CosyI18n) w.CosyI18n = CosyI18n;
-    w.eval(`${code}; window.out = renderTeacherSidebar(${JSON.stringify(args)});`);
-    return w.out;
+test('the teacher menu is translated through the same keys', () => {
+  const code = extractFunction(read('teacher.html'), 'teacherShellNav');
+  const italian = { 'shell.nav.home': 'Home', 'shell.nav.students': 'I miei studenti', 'shell.nav.lessonCatalog': 'Catalogo delle lezioni', 'shell.nav.founderPortal': 'Portale Fondatore', 'shell.group.account': 'Account' };
+  const render = (isFounder, translate) => {
+    const dom = new JSDOM('<body><main id="app-root"></main></body>', { runScripts: 'outside-only', url: 'https://cosy.test/teacher.html' });
+    const w = dom.window;
+    w.eval(SHELL);
+    w.eval(`${code}; window.nav = teacherShellNav(${isFounder});`);
+    w.CosyShell.mount({ root: w.document.getElementById('app-root'), role: 'teacher', translate, nav: w.nav, defaultView: 'home', views: { home: () => {} } });
+    return w.document.querySelector('.cosy-shell__side').innerHTML;
   };
-  const italian = { 'shell.nav.home': 'Home', 'shell.nav.students': 'I miei studenti', 'shell.nav.lessonCatalog': 'Catalogo delle lezioni', 'shell.nav.founderPortal': 'Portale Fondatore', 'shell.group.account': 'Account', 'shell.role.founderView': 'Vista fondatore', 'shell.brand.teacherSpace': 'Spazio insegnante', 'shell.foot.teacherPrivate': 'Spazio insegnante privato' };
-  const translated = render({ t: key => italian[key] || key }, { active: 'catalog', teacherName: 'Damir', isFounder: true });
-  for (const text of ['I miei studenti', 'Catalogo delle lezioni', 'Portale Fondatore', 'Vista fondatore', 'Spazio insegnante', 'Spazio insegnante privato']) {
+
+  const translated = render(true, key => italian[key] || key);
+  for (const text of ['I miei studenti', 'Catalogo delle lezioni', 'Portale Fondatore']) {
     assert.ok(translated.includes(text), `missing "${text}"`);
   }
   assert.match(translated, /data-i18n="shell\.nav\.students"/);
 
-  const english = render(null, { active: 'catalog', teacherName: 'Damir', isFounder: false });
-  for (const text of ['My students', 'Lesson catalog', 'Help center', 'Teacher space', 'Private teacher workspace']) {
+  const english = render(false, undefined);
+  for (const text of ['My students', 'Lesson catalog', 'Help center']) {
     assert.ok(english.includes(text), `missing English "${text}"`);
   }
   assert.ok(!english.includes('Founder portal'), 'founder link only for founders');
