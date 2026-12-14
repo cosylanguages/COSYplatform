@@ -1297,7 +1297,8 @@
       if (window.CosyStudentSchedule) {
         window.CosyStudentSchedule.mount({
           container: document.getElementById('student-upcoming'),
-          client: window.CosyAuth ? window.CosyAuth.client : null
+          client: window.CosyAuth ? window.CosyAuth.client : null,
+          onData: sessions => { studentBellState.sessions = sessions; refreshStudentNotifications(); }
         });
       }
       if (window.CosyStudentLessons) {
@@ -1311,7 +1312,8 @@
       if (window.CosyStudentHomework) {
         window.CosyStudentHomework.mount({
           container: document.getElementById('student-homework'),
-          client: window.CosyAuth ? window.CosyAuth.client : null
+          client: window.CosyAuth ? window.CosyAuth.client : null,
+          onData: rows => { studentBellState.homework = rows; refreshStudentNotifications(); }
         });
       }
       document.querySelectorAll('[data-today-product]')?.forEach(button => {
@@ -1324,6 +1326,41 @@
         });
       });
       mountStudentShell(profile);
+    }
+
+    // The bell lists what is waiting on the student, from the widgets the page already loads.
+    const studentBellState = { homework: null, sessions: null };
+    function refreshStudentNotifications() {
+      if (!window.CosyShell || typeof window.CosyShell.setNotifications !== 'function') return;
+      const items = [];
+      const homework = Array.isArray(studentBellState.homework) ? studentBellState.homework : [];
+      const due = homework.filter(row => row && row.status === 'assigned');
+      if (due.length) {
+        const overdue = due.some(row => row.dueAt && new Date(row.dueAt).getTime() < Date.now());
+        items.push({
+          id: 'homework', view: 'homework', tone: overdue ? 'amber' : '',
+          title: due.length === 1 ? '1 homework to do' : `${due.length} homework to do`,
+          meta: overdue ? 'Homework · one is overdue' : 'Homework'
+        });
+      }
+      const sessions = Array.isArray(studentBellState.sessions) ? studentBellState.sessions : [];
+      const next = sessions.filter(row => row && new Date(row.startsAt).getTime() >= Date.now())[0];
+      if (next) {
+        items.push({
+          id: 'next-lesson', view: 'schedule',
+          title: `Next lesson ${studentBellWhen(next.startsAt)}`,
+          meta: next.course || 'Schedule'
+        });
+      }
+      window.CosyShell.setNotifications(items);
+    }
+    function studentBellWhen(value) {
+      try {
+        if (window.CosyI18n && typeof window.CosyI18n.formatDate === 'function') {
+          return window.CosyI18n.formatDate(value, { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+        }
+      } catch (error) { /* fall through to the plain date */ }
+      return new Date(value).toLocaleString();
     }
 
     // Regroups the dashboard rendered by renderStudentCatalog() into one view per sidebar item.
@@ -1385,6 +1422,7 @@
           { label: 'Log out', key: 'common.logout', icon: 'logout', action: 'logout' }
         ],
         defaultView: 'home',
+        notifications: { items: [] },
         nav: [
           { id: 'home', label: 'Home', key: 'shell.nav.home', icon: 'home' },
           { id: 'schedule', label: 'Schedule', key: 'shell.nav.schedule', icon: 'cal' },
@@ -1407,6 +1445,7 @@
       }
       // "Today's two" buttons live in My courses; the daily widget lives on Home.
       document.querySelectorAll('[data-today-product]').forEach(b => b.addEventListener('click', () => CosyShell.go('home')));
+      refreshStudentNotifications();
     }
 
     async function fetchStudentRoadmap(courseId) {

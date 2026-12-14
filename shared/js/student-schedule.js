@@ -126,6 +126,7 @@
         formatDate: opts.formatDate,
         formatTime: opts.formatTime
       });
+      if (typeof opts.onData === 'function') opts.onData(sessions);
     } catch (error) {
       console.error('[StudentSchedule] Could not load upcoming sessions:', error);
       container.innerHTML = render([], { error: true, translate: t });

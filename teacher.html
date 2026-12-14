@@ -1666,6 +1666,43 @@
       refreshTeacherAttentionQueue();
 
       refreshTeacherNext();
+      refreshTeacherNotifications();
+    }
+
+    // The bell repeats the attention queue as counts, each one a link into its view.
+    function refreshTeacherNotifications() {
+      if (!window.CosyShell || typeof window.CosyShell.setNotifications !== 'function') return;
+      const attention = window.CosyTeacherAttention && typeof window.CosyTeacherAttention.computeAttention === 'function'
+        ? window.CosyTeacherAttention.computeAttention({
+            progressRows: window.myStudentsProgressData || [],
+            submissions: window.allTeacherSubmissions || [],
+            sessions: window.teacherWeekSessions || [],
+            profilesMap: window.studentProfilesMap || {}
+          })
+        : null;
+      const items = [];
+      if (attention && attention.reviewCount) {
+        items.push({
+          id: 'review', view: 'review', tone: 'amber',
+          title: attention.reviewCount === 1 ? '1 submission to review' : `${attention.reviewCount} submissions to review`,
+          meta: 'Work to review'
+        });
+      }
+      if (attention && attention.quiet.length) {
+        items.push({
+          id: 'quiet', view: 'students',
+          title: attention.quiet.length === 1 ? '1 student has gone quiet' : `${attention.quiet.length} students have gone quiet`,
+          meta: 'No practice for 14 days'
+        });
+      }
+      if (attention && attention.missedSessions.length) {
+        items.push({
+          id: 'missed', view: 'schedule', tone: 'amber',
+          title: attention.missedSessions.length === 1 ? '1 missed session' : `${attention.missedSessions.length} missed sessions`,
+          meta: 'Schedule'
+        });
+      }
+      window.CosyShell.setNotifications(items);
     }
 
     window.refreshTeacherDashboardMetrics = refreshTeacherDashboardMetrics;
@@ -1843,6 +1880,7 @@
         viewTitles: false,
         ...teacherShellChrome({ teacherName, isFounder }),
         defaultView: 'catalog',
+        notifications: { items: [] },
         // The catalog is one page, so its menu links navigate instead of swapping views.
         nav: teacherShellNav(isFounder).map(n => (n.group || n.href || n.id === 'catalog' ? n : { ...n, href: 'teacher.html?view=' + n.id })),
         views: { catalog: el => { el.appendChild(panel); } }
@@ -2369,6 +2407,7 @@
         role: 'teacher',
         ...teacherShellChrome({ teacherName, isFounder }),
         defaultView: 'home',
+        notifications: { items: [] },
         nav: teacherShellNav(isFounder),
         views: Object.fromEntries(Object.keys(groups).map(id => [id, view(id)]))
       });

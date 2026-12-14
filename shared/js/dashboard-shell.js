@@ -15,6 +15,7 @@
  *   defaultView: 'home',
  *   viewTitles: true,                       // add an <h1> with the nav label to every view
  *   brand: false,                           // hide the logo when the page already has a header
+ *   notifications: { items: [] },           // optional bell; pages update it with CosyShell.setNotifications()
  *   translate: (key) => text,              // optional; defaults to CosyI18n.t when the page loads it
  *   nav: [
  *     { id: 'home', label: 'Home', key: 'shell.nav.home', icon: 'home' },   // key is optional; label is the English fallback
@@ -47,7 +48,8 @@
     globe: 'M12 22a10 10 0 100-20 10 10 0 000 20zM2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20',
     flame: 'M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z',
     user: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6',
-    logout: 'M9 4H5v16h4M15 8l4 4-4 4M19 12H9'
+    logout: 'M9 4H5v16h4M15 8l4 4-4 4M19 12H9',
+    bell: 'M12 3a5 5 0 00-5 5v4l-2 4h14l-2-4V8a5 5 0 00-5-5zM9.5 19a2.5 2.5 0 005 0'
   };
   var state = null, cleanup = null, listening = false;
 
@@ -107,13 +109,82 @@
       return '<a class="cosy-shell__foot-item" href="' + esc(href) + '"' + blank + '>' + icon(n.icon) + label + '</a>';
     }).join('');
   }
+  function bellHtml(cfg) {
+    if (!cfg.notifications) return '';
+    var label = say(cfg, 'shell.bell.label', 'Notifications');
+    return '<div class="cosy-shell__top">' +
+      (cfg.brand === false ? '' : '<a class="cosy-shell__brand" href="index.html"><strong>COSYlanguages</strong></a>') +
+      '<button type="button" class="cosy-shell__bell" id="cosy-shell-bell" aria-expanded="false" aria-controls="cosy-shell-bell-panel"' +
+      ' aria-label="' + esc(label) + '" data-i18n-aria="shell.bell.label">' + icon('bell') +
+      '<span class="cosy-shell__bell-count" id="cosy-shell-bell-count" hidden>0</span></button>' +
+      '</div>' +
+      '<div class="cosy-shell__bell-panel" id="cosy-shell-bell-panel" role="dialog" aria-label="' + esc(say(cfg, 'shell.bell.title', 'Waiting for you')) + '" hidden>' +
+      '<p class="cosy-shell__bell-head"' + i18nAttr('shell.bell.title') + '>' + esc(say(cfg, 'shell.bell.title', 'Waiting for you')) + '</p>' +
+      '<div class="cosy-shell__bell-list" id="cosy-shell-bell-list"></div></div>';
+  }
+  function bellListHtml(cfg) {
+    var items = (cfg.notifications && cfg.notifications.items) || [];
+    if (!items.length) {
+      return '<p class="cosy-shell__bell-empty"' + i18nAttr('shell.bell.empty') + '>' + esc(say(cfg, 'shell.bell.empty', 'Nothing needs you right now.')) + '</p>';
+    }
+    return items.map(function (n) {
+      var hasView = !!(n.view && cfg.views && cfg.views[n.view]);
+      var href = n.href || (hasView ? '?view=' + encodeURIComponent(n.view) : '#');
+      var attrs = (hasView ? ' data-bell-view="' + esc(n.view) + '"' : '') +
+        (/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : '');
+      return '<a class="cosy-shell__bell-item' + (n.tone ? ' is-' + esc(n.tone) : '') + '" href="' + esc(href) + '"' + attrs + '>' +
+        '<strong>' + esc(n.title) + '</strong>' + (n.meta ? '<small>' + esc(n.meta) + '</small>' : '') + '</a>';
+    }).join('');
+  }
+  function renderBell() {
+    if (!state || !state.notifications) return;
+    var items = state.notifications.items || [];
+    var count = state.root.querySelector('#cosy-shell-bell-count');
+    if (count) { count.textContent = String(items.length); count.hidden = !items.length; }
+    var list = state.root.querySelector('#cosy-shell-bell-list');
+    if (list) list.innerHTML = bellListHtml(state);
+  }
+  function closeBell() {
+    if (!state) return;
+    var panel = state.root.querySelector('#cosy-shell-bell-panel');
+    var button = state.root.querySelector('#cosy-shell-bell');
+    if (panel) panel.hidden = true;
+    if (button) button.setAttribute('aria-expanded', 'false');
+  }
+  function bindBell(cfg) {
+    var button = cfg.root.querySelector('#cosy-shell-bell');
+    var panel = cfg.root.querySelector('#cosy-shell-bell-panel');
+    if (!button || !panel) return;
+    button.addEventListener('click', function () {
+      var open = panel.hidden;
+      panel.hidden = !open;
+      button.setAttribute('aria-expanded', String(open));
+    });
+    panel.addEventListener('click', function (e) {
+      var link = e.target.closest('[data-bell-view]');
+      if (!link) return;
+      e.preventDefault();
+      closeBell();
+      show(link.dataset.bellView, true);
+    });
+    document.addEventListener('click', function (e) {
+      if (panel.hidden) return;
+      if (panel.contains(e.target) || button.contains(e.target)) return;
+      closeBell();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || panel.hidden) return;
+      closeBell();
+      button.focus();
+    });
+  }
   function frame(cfg) {
     var u = cfg.user || {}, initial = esc((u.name || '?').trim().charAt(0).toUpperCase());
     cfg.root.classList.add('cosy-shell');
     cfg.root.dataset.role = cfg.role || 'teacher';
     cfg.root.innerHTML =
       '<aside class="cosy-shell__side" aria-label="' + esc(say(cfg, 'shell.aria.workspace', 'Workspace navigation')) + '">' +
-      (cfg.brand === false ? '' : '<a class="cosy-shell__brand" href="index.html"><strong>COSYlanguages</strong></a>') +
+      (cfg.notifications ? bellHtml(cfg) : (cfg.brand === false ? '' : '<a class="cosy-shell__brand" href="index.html"><strong>COSYlanguages</strong></a>')) +
       '<div class="cosy-shell__user"><span class="cosy-shell__avatar">' + initial + '</span><span class="cosy-shell__who">' +
       '<strong>' + esc(u.name) + '</strong><small' + i18nAttr(u.labelKey) + '>' + esc(say(cfg, u.labelKey, u.label)) + '</small>' +
       (u.meta ? '<small class="cosy-shell__meta" data-i18n-skip>' + esc(u.meta) + '</small>' : '') +
@@ -135,10 +206,13 @@
       e.preventDefault();
       if (window.CosyAuth && typeof window.CosyAuth.logout === 'function') window.CosyAuth.logout();
     });
+    bindBell(cfg);
+    renderBell();
   }
   async function show(id, push) {
     var cfg = state;
     if (!cfg.views[id]) id = cfg.defaultView;
+    closeBell();
     if (push) history.pushState({ view: id }, '', '?view=' + encodeURIComponent(id));
     if (typeof cleanup === 'function') { try { cleanup(); } catch (e) { console.warn('[shell] cleanup', e); } }
     cleanup = null;
@@ -184,5 +258,10 @@
     }
     return show(viewFromUrl(cfg), false);
   }
-  window.CosyShell = { mount: mount, go: function (v) { show(v, true); }, setBadge: setBadge };
+  function setNotifications(items) {
+    if (!state || !state.notifications) return;
+    state.notifications.items = Array.isArray(items) ? items : [];
+    renderBell();
+  }
+  window.CosyShell = { mount: mount, go: function (v) { show(v, true); }, setBadge: setBadge, setNotifications: setNotifications };
 })();

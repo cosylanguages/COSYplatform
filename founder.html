@@ -390,6 +390,7 @@
           { label: 'Log out', key: 'common.logout', icon: 'logout', action: 'logout' }
         ],
         defaultView: 'overview',
+        notifications: { items: [] },
         nav: [
           { id: 'overview', label: 'Overview', key: 'shell.nav.overview', icon: 'home' },
           { id: 'people', label: 'People', key: 'shell.nav.people', icon: 'users' },
@@ -404,6 +405,36 @@
       if (window.CosyModeSwitcher) {
         window.CosyModeSwitcher.mount('#founder-mode-switcher', { role: window.currentFounderRole, active: 'founder' });
       }
+      refreshFounderNotifications();
+    }
+
+    // The bell lists the two founder queues that need a decision, each linking to its view.
+    function refreshFounderNotifications() {
+      if (!window.CosyShell || typeof window.CosyShell.setNotifications !== 'function') return;
+      const items = [];
+      const reports = window.founderModerationState || {};
+      if (reports.urgent) {
+        items.push({
+          id: 'urgent-reports', view: 'moderation', tone: 'amber',
+          title: reports.urgent === 1 ? '1 urgent report' : `${reports.urgent} urgent reports`,
+          meta: 'Moderation'
+        });
+      } else if (reports.open) {
+        items.push({
+          id: 'open-reports', view: 'moderation',
+          title: reports.open === 1 ? '1 open report' : `${reports.open} open reports`,
+          meta: 'Moderation'
+        });
+      }
+      const requests = courseAccessState && Array.isArray(courseAccessState.requests) ? courseAccessState.requests : [];
+      if (requests.length) {
+        items.push({
+          id: 'access-requests', view: 'access',
+          title: requests.length === 1 ? '1 course request' : `${requests.length} course requests`,
+          meta: 'Schedules & course access'
+        });
+      }
+      window.CosyShell.setNotifications(items);
     }
 
     async function renderFounderDashboard() {
@@ -1122,6 +1153,8 @@
         });
         const openCount = rows.filter(row => ['open', 'triaged'].includes(row.status)).length;
         const urgentCount = rows.filter(row => ['open', 'triaged'].includes(row.status) && row.priority === 'urgent').length;
+        window.founderModerationState = { open: openCount, urgent: urgentCount };
+        refreshFounderNotifications();
         const summary = document.getElementById('moderation-report-summary');
         if (summary) summary.textContent = `${openCount} open · ${urgentCount} urgent · ${rows.length} shown`;
         const userIds = [...new Set(rows.flatMap(row => [row.reporter_id, row.target_user_id]).filter(Boolean))];
@@ -1264,6 +1297,7 @@
         courseAccessState.courses = new Map(openableCourses.map(course => [course.id, course]));
         courseAccessState.grants = grantsRes.data || [];
         courseAccessState.requests = requestsRes.data || [];
+        refreshFounderNotifications();
 
         const studentOptions = ['<option value="">Select a student…</option>'];
         courseAccessState.profiles.forEach(profile => {

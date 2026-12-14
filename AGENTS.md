@@ -1944,8 +1944,22 @@ non-catalog menu items are plain links because the page has no other views. The 
 toolbar (new lesson, language) sits above the shell at the same 1280 px width.
 
 Tests: `tests/dashboard-shell-i18n.test.js` (keys, labels, footer, one chrome per page),
+`tests/notification-bell.test.js` (bell counting, open/close, view links, escaping),
 `tests/teacher-catalog.render.test.js` (the catalog renders inside the shell),
 `tests/teacher-dashboard.test.js` and `tests/profile-page.test.js`. `e2e/role-landing.spec.js`
-signs in as each role and asserts one sidebar with the account actions. Two unit files,
-`tests/course-daily.test.js` and `tests/student-daily.render.test.js`, fail without the
-external course data directory; they are unrelated to the workspace pages.
+signs in as each role and asserts one sidebar with the account actions;
+`e2e/notification-bell.spec.js` covers a founder request in the bell and the empty state.
+Two unit files, `tests/course-daily.test.js` and `tests/student-daily.render.test.js`, fail
+without the external course data directory; they are unrelated to the workspace pages.
+
+### The "waiting for you" bell
+
+Pages opt in with `notifications: { items: [] }` and then push items with
+`CosyShell.setNotifications(items)`. An item is `{ title, meta, tone, view }` or
+`{ title, meta, href }`: `view` swaps the shell view, `href` is used when the page has no such
+view, and `tone: 'amber'` marks something overdue or urgent. The bell repeats the counts the
+workspace already computes, never a second query: the teacher bell maps
+`CosyTeacherAttention.computeAttention` (reviews, quiet students, missed sessions), the student
+bell reads the homework and schedule widgets through their `onData` callback, and the founder
+bell reads `window.founderModerationState` plus `courseAccessState.requests`. Labels come from
+`shell.bell.label`, `shell.bell.title` and `shell.bell.empty` in all five locales.

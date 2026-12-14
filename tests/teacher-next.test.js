@@ -505,7 +505,8 @@ test('teacher.html mounts the hero from canonical sessions with a demo guard', (
   assert.equal((html.match(/CosyTeacherNext\.mount/g) || []).length, 1);
   assert.match(html, /window\.CosyTeacherNext\.computeNext/);
   assert.match(html, /window\.teacherWeekSessions = weekSessions\.filter\(session => session\.status === 'scheduled'\);\s*refreshTeacherNext\(\);/);
-  assert.match(html, /refreshTeacherNext\(\);\s*\}\s*window\.refreshTeacherDashboardMetrics/);
+  assert.match(html, /refreshTeacherNext\(\);\s*refreshTeacherNotifications\(\);\s*\}/);
+  assert.match(html, /window\.refreshTeacherDashboardMetrics = refreshTeacherDashboardMetrics/);
 });
 
 test('every teacher.next key used by the module exists in all five locales', () => {
