@@ -2198,9 +2198,14 @@ counts both because both spend a credit. The rule applies forward: absences reco
 existed stay uncharged, because charging months of history would move money nobody agreed to, and
 `charge_unbilled_lessons()` still repairs taught lessons only.
 
-The menu opens on a disabled "Choose what happened" placeholder, so a stray Confirm cannot spend a
-lesson. Each row shows the consequence of the current choice in words ("Uses one of Dana's
-lessons") before the button is pressed, and the choice is never preselected for the teacher.
+The menu opens on a disabled "Choose what happened" placeholder, and every save is two steps:
+Review asks "Record 'Student did not come' for Dana?", restates what that costs, and only Approve
+writes. That is because two of the five answers spend a lesson, and a mis-click on a select is one
+flick of the wrist. Go back and Escape close the question and keep the choice, so a wrong pick
+costs one click, not one lesson. The question is tied to the answer it named: changing the select
+withdraws it, so a stale "Record X?" can never approve Y. Focus goes to the question, not to
+Approve, so a held Enter does not commit anything. Each row also shows the consequence of the
+current choice in words ("Uses one of Dana's lessons"), and the choice is never preselected.
 
 A lesson marked `rescheduled` does not sit in the table waiting to be noticed. It moves into a
 second card, "Lessons to rebook", where the teacher picks a date and time. Booking updates the same

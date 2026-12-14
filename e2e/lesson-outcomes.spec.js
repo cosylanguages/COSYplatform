@@ -8,6 +8,12 @@ const { SupabaseMock } = require('./support/supabase-mock');
 
 const AWAITING_ID = 'session-awaiting-1';
 
+// Every save goes through Review (asks) and Approve (answers).
+async function approve(row) {
+  await row.locator('[data-review]').click();
+  await row.locator('[data-approve]').click();
+}
+
 async function signIn(browser, mock, email, path) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
   const page = await context.newPage();
@@ -54,12 +60,13 @@ test('the menu offers four outcomes and says what each one does', async ({ brows
   await context.close();
 });
 
-test('pressing Confirm without choosing saves nothing', async ({ browser }) => {
+test('pressing Review without choosing saves nothing', async ({ browser }) => {
   const mock = new SupabaseMock({ teachingHistory: true, awaitingStatus: true, credits: true });
   const { context, page } = await signIn(browser, mock, 'teacher@cosy.test', '/teacher.html');
 
   const row = page.locator(`.tss-row[data-session-id="${AWAITING_ID}"]`);
-  await row.locator('[data-confirm]').click();
+  await row.locator('[data-review]').click();
+  await expect(row.locator('.tss-approve')).toHaveCount(0);
 
   // The card carries the message, not the row, so the teacher sees why nothing happened.
   await expect(page.locator('.teacher-session-status [role="alert"]')).toContainText('Choose what happened');
@@ -78,7 +85,7 @@ test('a student who did not come loses the lesson, tagged as an absence', async 
   await row.locator('.tss-select').selectOption('no_show');
   // The teacher is told before pressing that the lesson is spent.
   await expect(row.locator('[data-consequence]')).toContainText('Uses one of Test Student’s lessons');
-  await row.locator('[data-confirm]').click();
+  await approve(row);
 
   await expect
     .poll(() => mock.teachingSessions.find(s => s.teaching_session_id === AWAITING_ID).status)
@@ -98,7 +105,7 @@ test('a lesson we could not teach is recorded, and costs nothing', async ({ brow
 
   const row = page.locator(`.tss-row[data-session-id="${AWAITING_ID}"]`);
   await row.locator('.tss-select').selectOption('teacher_absent');
-  await row.locator('[data-confirm]').click();
+  await approve(row);
 
   await expect
     .poll(() => mock.teachingSessions.find(s => s.teaching_session_id === AWAITING_ID).status)
@@ -113,7 +120,7 @@ test('a rescheduled lesson keeps the credit until the new date is taught', async
 
   const row = page.locator(`.tss-row[data-session-id="${AWAITING_ID}"]`);
   await row.locator('.tss-select').selectOption('rescheduled');
-  await row.locator('[data-confirm]').click();
+  await approve(row);
 
   await expect
     .poll(() => mock.teachingSessions.find(s => s.teaching_session_id === AWAITING_ID).status)
@@ -208,11 +215,50 @@ test('a lesson marked rescheduled moves straight into the rebook card', async ({
 
   const row = page.locator(`.tss-row[data-session-id="${AWAITING_ID}"]`);
   await row.locator('.tss-select').selectOption('rescheduled');
-  await row.locator('[data-confirm]').click();
+  await approve(row);
 
   const moved = page.locator(`.tss-row[data-session-id="${AWAITING_ID}"]`);
   await expect(moved.locator('[data-book]')).toBeVisible();
   expect(mock.teachingSessions.find(s => s.teaching_session_id === AWAITING_ID).status).toBe('rescheduled');
+  expect(chargesFor(mock, AWAITING_ID)).toHaveLength(0);
+  await context.close();
+});
+
+test('a mis-click costs nothing: Review asks, and Go back leaves the lesson alone', async ({ browser }) => {
+  const mock = new SupabaseMock({ teachingHistory: true, awaitingStatus: true, credits: true });
+  const { context, page } = await signIn(browser, mock, 'teacher@cosy.test', '/teacher.html');
+
+  const row = page.locator(`.tss-row[data-session-id="${AWAITING_ID}"]`);
+  await row.locator('.tss-select').selectOption('no_show');
+  await row.locator('[data-review]').click();
+
+  // The question names the answer and what it costs, before anything is written.
+  const question = row.locator('.tss-approve');
+  await expect(question).toBeVisible();
+  await expect(question).toContainText('Record “Student did not come” for Test Student?');
+  await expect(question).toContainText('Uses one of Test Student’s lessons');
+  expect(chargesFor(mock, AWAITING_ID)).toHaveLength(0);
+  expect(mock.teachingSessions.find(s => s.teaching_session_id === AWAITING_ID).status).toBe('scheduled');
+
+  await row.locator('[data-back]').click();
+  await expect(row.locator('.tss-approve')).toHaveCount(0);
+  // The choice survives, so the teacher can fix it rather than start over.
+  await expect(row.locator('.tss-select')).toHaveValue('no_show');
+  expect(chargesFor(mock, AWAITING_ID)).toHaveLength(0);
+  await context.close();
+});
+
+test('Escape closes the question and nothing is written', async ({ browser }) => {
+  const mock = new SupabaseMock({ teachingHistory: true, awaitingStatus: true, credits: true });
+  const { context, page } = await signIn(browser, mock, 'teacher@cosy.test', '/teacher.html');
+
+  const row = page.locator(`.tss-row[data-session-id="${AWAITING_ID}"]`);
+  await row.locator('.tss-select').selectOption('completed');
+  await row.locator('[data-review]').click();
+  await expect(row.locator('.tss-approve')).toBeVisible();
+
+  await page.keyboard.press('Escape');
+  await expect(row.locator('.tss-approve')).toHaveCount(0);
   expect(chargesFor(mock, AWAITING_ID)).toHaveLength(0);
   await context.close();
 });

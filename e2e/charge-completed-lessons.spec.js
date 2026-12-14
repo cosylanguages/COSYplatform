@@ -6,6 +6,12 @@ const { SupabaseMock } = require('./support/supabase-mock');
 const STUDENT_ID = '11111111-1111-4111-8111-111111111111';
 const AWAITING_ID = 'session-awaiting-1';
 
+// Every save goes through Review (asks) and Approve (answers).
+async function approve(row) {
+  await row.locator('[data-review]').click();
+  await row.locator('[data-approve]').click();
+}
+
 async function signIn(browser, mock, email, path) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
   const page = await context.newPage();
@@ -28,7 +34,7 @@ test('a lesson is charged when the teacher says it took place', async ({ browser
   const row = page.locator(`.tss-row[data-session-id="${AWAITING_ID}"]`);
   await expect(row).toBeVisible();
   await row.locator('.tss-select').selectOption('completed');
-  await row.locator('[data-confirm]').click();
+  await approve(row);
 
   await expect
     .poll(() => mock.credits.filter(credit => credit.teaching_session_id === AWAITING_ID).length)
@@ -49,7 +55,7 @@ test('the same lesson is never charged twice', async ({ browser }) => {
 
   const row = page.locator(`.tss-row[data-session-id="${AWAITING_ID}"]`);
   await row.locator('.tss-select').selectOption('completed');
-  await row.locator('[data-confirm]').click();
+  await approve(row);
   await expect
     .poll(() => mock.credits.filter(credit => credit.teaching_session_id === AWAITING_ID).length)
     .toBe(1);
@@ -66,7 +72,7 @@ test('a cancelled lesson costs the student nothing', async ({ browser }) => {
 
   const row = page.locator(`.tss-row[data-session-id="${AWAITING_ID}"]`);
   await row.locator('.tss-select').selectOption('cancelled');
-  await row.locator('[data-confirm]').click();
+  await approve(row);
 
   await expect
     .poll(() => mock.teachingSessions.find(s => s.teaching_session_id === AWAITING_ID).status)
@@ -82,7 +88,7 @@ test('a no-show costs the lesson, and is never counted as teaching', async ({ br
 
   const row = page.locator(`.tss-row[data-session-id="${AWAITING_ID}"]`);
   await row.locator('.tss-select').selectOption('no_show');
-  await row.locator('[data-confirm]').click();
+  await approve(row);
 
   await expect
     .poll(() => mock.teachingSessions.find(s => s.teaching_session_id === AWAITING_ID).status)

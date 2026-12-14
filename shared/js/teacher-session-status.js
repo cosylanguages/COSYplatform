@@ -234,13 +234,23 @@
             <select class="tss-select" aria-label="What happened in the lesson with ${escapeHtml(s.student)}">
               <option value=""${chosen === '' ? ' selected' : ''} disabled>Choose what happened</option>${options}
             </select>
-            <button type="button" class="tss-confirm" data-confirm>Confirm</button>
+            <button type="button" class="tss-confirm" data-review>Review</button>
           </div>
           <p class="tss-consequence" data-consequence>${escapeHtml(consequenceFor(chosen, s.student))}</p>
           <div class="tss-extra">
             <label class="tss-toggle"><input type="checkbox" class="tss-toggle-input"${open ? ' checked' : ''}> Add a comment</label>
             <textarea class="tss-comment" rows="2" maxlength="${MAX_COMMENT}"${open ? '' : ' hidden'} aria-label="Comment about the lesson with ${escapeHtml(s.student)}" placeholder="Saved to this lesson's notes. Keep it factual: the student's account can read lesson notes.">${escapeHtml(draft.comment || '')}</textarea>
           </div>
+          ${draft.asking ? `
+          <div class="tss-approve" tabindex="-1" role="group"
+            aria-label="Confirm what happened in the lesson with ${escapeHtml(s.student)}">
+            <p class="tss-approve__ask">Record “${escapeHtml(choiceFor(chosen).label)}” for ${escapeHtml(s.student)}?</p>
+            <p class="tss-approve__what">${escapeHtml(consequenceFor(chosen, s.student))}</p>
+            <div class="tss-approve__buttons">
+              <button type="button" class="tss-confirm" data-approve>Approve</button>
+              <button type="button" class="tss-back" data-back>Go back</button>
+            </div>
+          </div>` : ''}
         </div>`;
     }).join('');
     const done = !rows.length
@@ -316,10 +326,12 @@
       container.querySelectorAll('[data-session-id]').forEach(row => {
         const select = row.querySelector('.tss-select');
         const area = row.querySelector('.tss-comment');
-        drafts[row.getAttribute('data-session-id')] = {
+        const id = row.getAttribute('data-session-id');
+        drafts[id] = {
           status: select ? select.value : '',
           comment: area ? area.value : '',
-          open: !!(area && !area.hidden)
+          open: !!(area && !area.hidden),
+          asking: !!(drafts[id] && drafts[id].asking)
         };
       });
     }
@@ -342,6 +354,12 @@
         const line = row && row.querySelector('[data-consequence]');
         const student = row && row.querySelector('.tss-who strong');
         if (line) line.textContent = consequenceFor(select.value, student ? student.textContent : '');
+        // The question named the old answer, so it cannot stand for the new one.
+        const id = row && row.getAttribute('data-session-id');
+        if (id && drafts[id] && drafts[id].asking) {
+          drafts[id].asking = false;
+          paint();
+        }
         return;
       }
       const toggle = event.target.closest('.tss-toggle-input');
@@ -368,8 +386,61 @@
       }
     }
 
+    // Session ids come from the database, so they are matched, not interpolated into a selector.
+    function rowFor(sessionId) {
+      return Array.from(container.querySelectorAll('[data-session-id]'))
+        .find(el => el.getAttribute('data-session-id') === sessionId) || null;
+    }
+
+    function closeQuestion(sessionId, focusSelect) {
+      if (!drafts[sessionId]) return;
+      drafts[sessionId].asking = false;
+      paint();
+      if (!focusSelect) return;
+      const row = rowFor(sessionId);
+      const select = row && row.querySelector('.tss-select');
+      if (select) select.focus();
+    }
+
+    container.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      const panel = event.target.closest('.tss-approve');
+      const row = panel && panel.closest('[data-session-id]');
+      if (!row) return;
+      event.preventDefault();
+      closeQuestion(row.getAttribute('data-session-id'), true);
+    });
+
+    container.addEventListener('click', event => {
+      const back = event.target.closest('[data-back]');
+      if (back) {
+        const row = back.closest('[data-session-id]');
+        if (row) closeQuestion(row.getAttribute('data-session-id'), true);
+        return;
+      }
+      // Review asks the question; nothing is written until Approve. A mis-click on a menu that
+      // costs the student a lesson has to be recoverable in one click.
+      const review = event.target.closest('[data-review]');
+      if (review) {
+        const row = review.closest('[data-session-id]');
+        const select = row && row.querySelector('.tss-select');
+        if (!row || !select) return;
+        const sessionId = row.getAttribute('data-session-id');
+        if (!select.value) {
+          paint({ error: 'Choose what happened first, then review it.' });
+          return;
+        }
+        drafts[sessionId] = Object.assign({ status: select.value, comment: '', open: false }, drafts[sessionId], { asking: true });
+        paint();
+        // Focus the question, not Approve: a held Enter must not spend a lesson.
+        const settled = rowFor(sessionId);
+        const panel = settled && settled.querySelector('.tss-approve');
+        if (panel) panel.focus();
+      }
+    });
+
     container.addEventListener('click', async event => {
-      const button = event.target.closest('[data-confirm]');
+      const button = event.target.closest('[data-approve]');
       if (!button || busy) return;
       const row = button.closest('[data-session-id]');
       const select = row && row.querySelector('.tss-select');

@@ -176,6 +176,17 @@ function setupDom() {
 }
 const tick = () => new Promise(resolve => setTimeout(resolve, 10));
 
+// Review asks the question, Approve answers it. Every save goes through both.
+async function approve(container, sessionId) {
+  const row = () => (sessionId
+    ? container.querySelector(`[data-session-id="${sessionId}"]`)
+    : container.querySelector('[data-session-id]'));
+  row().querySelector('[data-review]').click();
+  await tick();
+  row().querySelector('[data-approve]').click();
+  await tick();
+}
+
 test('the card lists ended lessons and hides itself when there is nothing to confirm', async () => {
   const { container } = setupDom();
   const counts = [];
@@ -211,10 +222,8 @@ test('confirming a lesson saves the chosen status, removes the row and tells the
   const counts = []; let changed = 0;
   S.mount({ container, client, now: () => NOW, onCount: n => counts.push(n), onChanged: () => { changed += 1; } });
   await tick();
-  const first = container.querySelector('[data-session-id="s1"]');
-  first.querySelector('.tss-select').value = 'no_show';
-  first.querySelector('[data-confirm]').click();
-  await tick();
+  container.querySelector('[data-session-id="s1"] .tss-select').value = 'no_show';
+  await approve(container, 's1');
   assert.deepEqual(client.calls.find(c => c[0] === 'update'), ['update', 'teaching_sessions', { status: 'no_show' }]);
   assert.equal(container.querySelector('[data-session-id="s1"]'), null);
   assert.ok(container.querySelector('[data-session-id="s2"]'));
@@ -222,8 +231,7 @@ test('confirming a lesson saves the chosen status, removes the row and tells the
   assert.equal(changed, 1);
 
   container.querySelector('[data-session-id="s2"] .tss-select').value = 'completed';
-  container.querySelector('[data-session-id="s2"] [data-confirm]').click();
-  await tick();
+  await approve(container, 's2');
   assert.match(container.textContent, /All lessons have a status/);
   assert.deepEqual(counts, [2, 1, 0]);
   void dom;
@@ -236,8 +244,7 @@ test('a failed save shows the message, leaves the lesson in place and does not r
   S.mount({ container, client, now: () => NOW, onChanged: () => { changed += 1; } });
   await tick();
   container.querySelector('.tss-select').value = 'completed';
-  container.querySelector('[data-confirm]').click();
-  await tick();
+  await approve(container);
   assert.match(container.querySelector('[role="alert"]').textContent, /already have a status/);
   assert.ok(container.querySelector('[data-session-id="s1"]'));
   assert.equal(changed, 0);
@@ -249,10 +256,10 @@ test('nothing is saved until the teacher says what happened', async () => {
   let changed = 0;
   S.mount({ container, client, now: () => NOW, onChanged: () => { changed += 1; } });
   await tick();
-  // The menu opens on a disabled placeholder, so a stray Confirm cannot charge a lesson.
+  // The menu opens on a disabled placeholder, so a stray Review cannot charge a lesson.
   assert.equal(container.querySelector('.tss-select').value, '');
   assert.match(container.querySelector('.tss-select').textContent, /Choose what happened/);
-  container.querySelector('[data-confirm]').click();
+  container.querySelector('[data-review]').click();
   await tick();
   assert.equal(client.calls.some(c => c[0] === 'update'), false);
   assert.match(container.querySelector('[role="alert"]').textContent, /Choose what happened/);
@@ -326,8 +333,7 @@ test('the comment box opens on request, and a collapsed comment is not sent', as
   container.querySelector('.tss-toggle-input').click();
   assert.equal(area.hidden, true);
   container.querySelector('.tss-select').value = 'completed';
-  container.querySelector('[data-confirm]').click();
-  await tick();
+  await approve(container);
   assert.equal(client.calls.some(c => c[0] === 'update' && 'notes' in c[2]), false, 'collapsed means not sent');
 
   const open = setupDom().container;
@@ -337,8 +343,7 @@ test('the comment box opens on request, and a collapsed comment is not sent', as
   open.querySelector('.tss-toggle-input').click();
   open.querySelector('.tss-comment').value = 'Great lesson.';
   open.querySelector('.tss-select').value = 'completed';
-  open.querySelector('[data-confirm]').click();
-  await tick();
+  await approve(open);
   assert.equal(client2.calls.find(c => c[0] === 'update')[2].notes, 'Great lesson.');
 });
 
@@ -351,8 +356,8 @@ test('confirming one lesson does not reset what the teacher chose or typed for a
   second().querySelector('.tss-select').value = 'no_show';
   second().querySelector('.tss-toggle-input').click();
   second().querySelector('.tss-comment').value = 'Did not answer messages.';
-  container.querySelector('[data-session-id="s1"] [data-confirm]').click();
-  await tick();
+  container.querySelector('[data-session-id="s1"] .tss-select').value = 'completed';
+  await approve(container, 's1');
   assert.equal(second().querySelector('.tss-select').value, 'no_show');
   assert.equal(second().querySelector('.tss-comment').value, 'Did not answer messages.');
   assert.equal(second().querySelector('.tss-comment').hidden, false);
@@ -366,8 +371,7 @@ test('a failed save keeps the teacher\'s choice and comment on screen', async ()
   container.querySelector('.tss-select').value = 'cancelled';
   container.querySelector('.tss-toggle-input').click();
   container.querySelector('.tss-comment').value = 'Student asked to cancel.';
-  container.querySelector('[data-confirm]').click();
-  await tick();
+  await approve(container);
   assert.ok(container.querySelector('[role="alert"]'));
   assert.equal(container.querySelector('.tss-select').value, 'cancelled');
   assert.equal(container.querySelector('.tss-comment').value, 'Student asked to cancel.');
@@ -439,4 +443,116 @@ test('booking refuses a missing or past time before touching the database', asyn
 test('a lesson that was already rebooked is not booked twice', async () => {
   const client = fakeClient({ updateRows: [] });
   await assert.rejects(() => S.bookNewTime(client, 's1', S.toLocalInput(Date.now() + DAY)), /could not be moved/);
+});
+
+// --- Review asks, Approve answers -------------------------------------------------------------
+
+test('choosing an outcome and pressing Review saves nothing until Approve', async () => {
+  const { container } = setupDom();
+  const client = fakeClient({ rows: [row()] });
+  let changed = 0;
+  S.mount({ container, client, now: () => NOW, onChanged: () => { changed += 1; } });
+  await tick();
+  container.querySelector('.tss-select').value = 'no_show';
+  container.querySelector('[data-review]').click();
+  await tick();
+
+  assert.equal(client.calls.some(c => c[0] === 'update'), false, 'Review must not write');
+  assert.equal(changed, 0);
+  const panel = container.querySelector('.tss-approve');
+  assert.ok(panel, 'the question is on screen');
+  // It names the answer and what that answer costs, so the teacher reads the consequence twice.
+  assert.match(panel.textContent, /Record “Student did not come” for Alex\?/);
+  assert.match(panel.textContent, /Uses one of Alex’s lessons/);
+  assert.ok(container.querySelector('[data-session-id="s1"]'), 'the lesson is still there');
+
+  container.querySelector('[data-approve]').click();
+  await tick();
+  assert.deepEqual(client.calls.find(c => c[0] === 'update'), ['update', 'teaching_sessions', { status: 'no_show' }]);
+  assert.equal(changed, 1);
+});
+
+test('Go back closes the question, keeps the choice and writes nothing', async () => {
+  const { container } = setupDom();
+  const client = fakeClient({ rows: [row()] });
+  S.mount({ container, client, now: () => NOW });
+  await tick();
+  container.querySelector('.tss-select').value = 'no_show';
+  container.querySelector('[data-review]').click();
+  await tick();
+  container.querySelector('[data-back]').click();
+  await tick();
+
+  assert.equal(container.querySelector('.tss-approve'), null);
+  assert.equal(container.querySelector('.tss-select').value, 'no_show', 'the choice is kept, so a mis-click costs nothing');
+  assert.equal(client.calls.some(c => c[0] === 'update'), false);
+});
+
+test('Escape closes the question without saving', async () => {
+  const { dom, container } = setupDom();
+  const client = fakeClient({ rows: [row()] });
+  S.mount({ container, client, now: () => NOW });
+  await tick();
+  container.querySelector('.tss-select').value = 'completed';
+  container.querySelector('[data-review]').click();
+  await tick();
+  const panel = container.querySelector('.tss-approve');
+  panel.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  await tick();
+
+  assert.equal(container.querySelector('.tss-approve'), null);
+  assert.equal(client.calls.some(c => c[0] === 'update'), false);
+});
+
+test('the question belongs to the answer it named: changing the answer withdraws it', async () => {
+  const { dom, container } = setupDom();
+  const client = fakeClient({ rows: [row()] });
+  S.mount({ container, client, now: () => NOW });
+  await tick();
+  container.querySelector('.tss-select').value = 'no_show';
+  container.querySelector('[data-review]').click();
+  await tick();
+  assert.ok(container.querySelector('.tss-approve'));
+
+  // The repaint replaced the row, so the live select is the one to change.
+  const select = container.querySelector('.tss-select');
+  select.value = 'completed';
+  select.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+  await tick();
+  assert.equal(container.querySelector('.tss-approve'), null, 'a stale question cannot be approved');
+  assert.equal(client.calls.some(c => c[0] === 'update'), false);
+});
+
+test('Review with nothing chosen asks for a choice instead of opening the question', async () => {
+  const { container } = setupDom();
+  const client = fakeClient({ rows: [row()] });
+  S.mount({ container, client, now: () => NOW });
+  await tick();
+  container.querySelector('[data-review]').click();
+  await tick();
+
+  assert.equal(container.querySelector('.tss-approve'), null);
+  assert.match(container.querySelector('[role="alert"]').textContent, /Choose what happened/);
+  assert.equal(client.calls.some(c => c[0] === 'update'), false);
+});
+
+test('the question survives a repaint and still saves the same answer', async () => {
+  const { container } = setupDom();
+  const client = fakeClient({ rows: [row(), row({ teaching_session_id: 's2', student_name: 'Dana' })] });
+  S.mount({ container, client, now: () => NOW });
+  await tick();
+  container.querySelector('[data-session-id="s1"] .tss-select').value = 'teacher_absent';
+  container.querySelector('[data-session-id="s1"] [data-review]').click();
+  await tick();
+  // Repainting for another row must not silently drop the open question.
+  container.querySelector('[data-session-id="s2"] .tss-select').value = 'completed';
+  container.querySelector('[data-session-id="s2"] [data-review]').click();
+  await tick();
+
+  const panels = container.querySelectorAll('.tss-approve');
+  assert.equal(panels.length, 2);
+  assert.match(panels[0].textContent, /I could not teach/);
+  container.querySelector('[data-session-id="s1"] [data-approve]').click();
+  await tick();
+  assert.deepEqual(client.calls.find(c => c[0] === 'update'), ['update', 'teaching_sessions', { status: 'teacher_absent' }]);
 });
