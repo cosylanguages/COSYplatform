@@ -236,6 +236,7 @@
         const timer = setInterval(() => {
           if (!container.isConnected) { clearInterval(timer); return; }
           paint(sessions, undefined);
+          if (typeof opts.onTick === 'function') opts.onTick(sessions);
         }, 30000);
         if (timer && typeof timer.unref === 'function') timer.unref();
       }

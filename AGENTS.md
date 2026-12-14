@@ -2004,3 +2004,14 @@ bell reads the homework and schedule widgets through their `onData` callback, an
 bell reads `window.founderModerationState` plus `courseAccessState.requests`. Labels come from
 `shell.bell.label`, `shell.bell.title`, `shell.bell.empty` and `shell.bell.hint` in all five
 locales.
+
+The student bell is `shared/js/student-bell.js` (`CosyStudentBell.computeBell`), a pure function
+that takes the homework and session lists, `now`, the join window and a translator, and returns
+the items. It is pure so it can be tested without a page. Outside the join window the lesson item
+reads "Next lesson Wed 16:48" and points at the Schedule view; inside it the item turns amber,
+counts down ("Starts in 8 min", "Starting now" once the start has passed) and links straight into
+`classroom.html` with the same `joinHref` the hero uses. A lesson that started less than five
+minutes ago still counts as next. The bell repaints on the schedule module's 30-second `onTick`,
+so it opens with the hero instead of on a reload. Copy: seven `student.bell.*` keys in five
+locales; `tests/student-bell.test.js` covers counting, overdue, graded rows, window boundaries,
+ordering, fallbacks and the page wiring.
