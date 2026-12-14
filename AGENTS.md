@@ -1708,6 +1708,9 @@ cannot drift again. Applying
 next-lesson hero and the student upcoming strip (teacher, student, enrollment, course, lesson, room,
 `starts_at`, `duration_minutes`, `status`). `next_teaching_session()` is the teacher hero source;
 `list_my_teaching_sessions()` is the week; `list_my_scheduled_sessions()` is the student strip.
+A student row becomes a classroom link in the last fifteen minutes before the start
+(`joinHref`/`joinIsOpen` in `shared/js/student-schedule.js`); a row without a lesson keeps its text
+and offers no link, so the strip never dead-ends.
 `teacher_id` is stamped from `auth.uid()`, a teacher may schedule only for a student they teach or an
 enrollment they can view, and a student cannot write. The live `classroom_sessions` row is the room
 that was actually opened; `teaching_sessions` is the plan.

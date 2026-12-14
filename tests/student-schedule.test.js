@@ -7,7 +7,15 @@ const test = require('node:test');
 
 global.window = {};
 require('../shared/js/student-schedule.js');
-const { normaliseSession, loadSessions, render, mount } = global.window.CosyStudentSchedule;
+const {
+  JOIN_WINDOW_MS,
+  normaliseSession,
+  joinHref,
+  joinIsOpen,
+  loadSessions,
+  render,
+  mount
+} = global.window.CosyStudentSchedule;
 
 const ROOT = path.join(__dirname, '..');
 
@@ -82,6 +90,38 @@ test('student schedule distinguishes empty and unavailable states', () => {
   assert.match(render([], { loading: true, translate: key => key }), /student\.schedule\.loading/);
 });
 
+test('a lesson opens its classroom in the last fifteen minutes before the start', () => {
+  const row = normaliseSession(session());
+  assert.equal(row.courseId, 'general-it-b1');
+  assert.equal(row.lessonId, 'lesson-1');
+  assert.equal(row.durationMinutes, 50);
+  assert.equal(joinHref(row), 'classroom.html?course=general-it-b1&lesson=lesson-1&durationMinutes=50');
+
+  const startsAt = new Date(row.startsAt).getTime();
+  const translate = key => key;
+
+  const open = render([row], { translate, now: startsAt - 10 * 60 * 1000 });
+  assert.match(open, /class="student-upcoming__join"/);
+  assert.match(open, /href="classroom\.html\?course=general-it-b1&amp;lesson=lesson-1&amp;durationMinutes=50"/);
+  assert.match(open, /student\.schedule\.joinNow/);
+
+  const closed = render([row], { translate, now: startsAt - 60 * 60 * 1000 });
+  assert.doesNotMatch(closed, /student-upcoming__join/);
+
+  assert.equal(joinIsOpen(row, startsAt - 10 * 60 * 1000), true);
+  assert.equal(joinIsOpen(row, startsAt - 16 * 60 * 1000), false);
+  assert.equal(JOIN_WINDOW_MS, 15 * 60 * 1000);
+});
+
+test('a session without a lesson keeps its row but offers no classroom', () => {
+  const row = normaliseSession(session({ lesson_id: '', duration_minutes: null }));
+  assert.equal(joinHref(row), '');
+  assert.equal(joinIsOpen(row, Date.parse(row.startsAt)), false);
+  const html = render([row], { translate: key => key, now: Date.parse(row.startsAt) });
+  assert.match(html, /data-session-id="session-1"/);
+  assert.doesNotMatch(html, /classroom\.html/);
+});
+
 test('mount renders loading, then the fetched upcoming session', async () => {
   const container = { innerHTML: '' };
   const pending = mount({
@@ -111,7 +151,8 @@ test('student workspace mounts the schedule module and all shipped locales have 
     'student.schedule.empty',
     'student.schedule.error',
     'student.schedule.withTeacher',
-    'student.schedule.course'
+    'student.schedule.course',
+    'student.schedule.joinNow'
   ];
   for (const locale of ['en', 'fr', 'it', 'ru', 'el']) {
     const dictionary = JSON.parse(fs.readFileSync(path.join(ROOT, 'shared', 'i18n', `${locale}.json`), 'utf8'));

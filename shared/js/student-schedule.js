@@ -36,13 +36,37 @@
     const startsAt = new Date(row.starts_at);
     if (Number.isNaN(startsAt.getTime())) return null;
 
+    const duration = Number(row.duration_minutes);
     return {
       id: String(row.teaching_session_id || ''),
       startsAt: startsAt.toISOString(),
       teacher: String(row.teacher_name || '').trim(),
       course: String(row.course_title || row.course_id || '').trim(),
-      lesson: String(row.lesson_title || '').trim()
+      lesson: String(row.lesson_title || '').trim(),
+      courseId: String(row.course_id || ''),
+      lessonId: String(row.lesson_id || ''),
+      roomId: String(row.room_id || ''),
+      durationMinutes: Number.isFinite(duration) && duration > 0 ? duration : null
     };
+  }
+
+  // A lesson can be entered from 15 minutes before its start.
+  const JOIN_WINDOW_MS = 15 * 60 * 1000;
+
+  function joinHref(session) {
+    if (!session || !session.lessonId) return '';
+    const params = new URLSearchParams();
+    if (session.courseId) params.set('course', session.courseId);
+    params.set('lesson', session.lessonId);
+    if (session.durationMinutes) params.set('durationMinutes', String(session.durationMinutes));
+    return `classroom.html?${params.toString()}`;
+  }
+
+  function joinIsOpen(session, now) {
+    if (!session || !session.lessonId) return false;
+    const startsAt = new Date(session.startsAt).getTime();
+    if (!Number.isFinite(startsAt)) return false;
+    return startsAt - (Number(now) || Date.now()) <= JOIN_WINDOW_MS;
   }
 
   async function loadSessions(client) {
@@ -95,6 +119,9 @@
       const teacher = session.teacher
         ? `<span class="student-upcoming__teacher">${escapeHtml(t('student.schedule.withTeacher', { teacher: session.teacher }))}</span>`
         : '';
+      const join = joinIsOpen(session, opts.now)
+        ? `<a class="student-upcoming__join" href="${escapeHtml(joinHref(session))}">${escapeHtml(t('student.schedule.joinNow'))}</a>`
+        : '';
       return `
         <li class="student-upcoming__item" data-session-id="${escapeHtml(session.id)}">
           <time class="student-upcoming__time" datetime="${when}">
@@ -106,6 +133,7 @@
             ${lesson}
             ${teacher}
           </div>
+          ${join}
         </li>`;
     }).join('');
 
@@ -124,7 +152,8 @@
       container.innerHTML = render(sessions, {
         translate: t,
         formatDate: opts.formatDate,
-        formatTime: opts.formatTime
+        formatTime: opts.formatTime,
+        now: opts.now
       });
       if (typeof opts.onData === 'function') opts.onData(sessions);
     } catch (error) {
@@ -134,7 +163,10 @@
   }
 
   window.CosyStudentSchedule = {
+    JOIN_WINDOW_MS,
     normaliseSession,
+    joinHref,
+    joinIsOpen,
     loadSessions,
     render,
     mount
