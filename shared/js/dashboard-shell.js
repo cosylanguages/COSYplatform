@@ -16,6 +16,7 @@
  *   viewTitles: true,                       // add an <h1> with the nav label to every view
  *   brand: false,                           // hide the logo when the page already has a header
  *   notifications: { items: [] },           // optional bell; pages update it with CosyShell.setNotifications()
+ *                                           // an item may be { title, meta, view|href, tone, hint }
  *   translate: (key) => text,              // optional; defaults to CosyI18n.t when the page loads it
  *   nav: [
  *     { id: 'home', label: 'Home', key: 'shell.nav.home', icon: 'home' },   // key is optional; label is the English fallback
@@ -139,8 +140,10 @@
   function renderBell() {
     if (!state || !state.notifications) return;
     var items = state.notifications.items || [];
+    // A hint points at the view that can count, so it is listed but never counted.
+    var pending = items.filter(function (n) { return !n.hint; }).length;
     var count = state.root.querySelector('#cosy-shell-bell-count');
-    if (count) { count.textContent = String(items.length); count.hidden = !items.length; }
+    if (count) { count.textContent = String(pending); count.hidden = !pending; }
     var list = state.root.querySelector('#cosy-shell-bell-list');
     if (list) list.innerHTML = bellListHtml(state);
   }

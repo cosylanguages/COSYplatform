@@ -133,6 +133,15 @@ test('the bell labels come from the translator', () => {
   assert.equal(w.document.querySelector('.cosy-shell__bell-head').getAttribute('data-i18n'), 'shell.bell.title');
 });
 
+test('a hint item is listed but never counted', () => {
+  const w = mount({
+    notifications: { items: [{ title: 'See what needs you', href: 'teacher.html?view=home', hint: true }] }
+  });
+  assert.equal(w.document.getElementById('cosy-shell-bell-count').hidden, true);
+  assert.equal(w.document.querySelectorAll('.cosy-shell__bell-item').length, 1);
+  assert.equal(w.document.querySelector('.cosy-shell__bell-empty'), null);
+});
+
 test('a page that only has one view keeps bell items as plain links', () => {
   const w = mount({
     notifications: { items: [{ title: '3 submissions to review', view: 'review', href: 'teacher.html?view=review' }] },

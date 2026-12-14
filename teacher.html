@@ -1880,7 +1880,8 @@
         viewTitles: false,
         ...teacherShellChrome({ teacherName, isFounder }),
         defaultView: 'catalog',
-        notifications: { items: [] },
+        // This page loads no queues, so the bell points at the dashboard instead of counting.
+        notifications: { items: [{ title: sidebarRaw('shell.bell.hint', 'See what needs you'), href: 'teacher.html?view=home', hint: true }] },
         // The catalog is one page, so its menu links navigate instead of swapping views.
         nav: teacherShellNav(isFounder).map(n => (n.group || n.href || n.id === 'catalog' ? n : { ...n, href: 'teacher.html?view=' + n.id })),
         views: { catalog: el => { el.appendChild(panel); } }

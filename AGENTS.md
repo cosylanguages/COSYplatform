@@ -1957,9 +1957,12 @@ without the external course data directory; they are unrelated to the workspace 
 Pages opt in with `notifications: { items: [] }` and then push items with
 `CosyShell.setNotifications(items)`. An item is `{ title, meta, tone, view }` or
 `{ title, meta, href }`: `view` swaps the shell view, `href` is used when the page has no such
-view, and `tone: 'amber'` marks something overdue or urgent. The bell repeats the counts the
+view, and `tone: 'amber'` marks something overdue or urgent. An item with `hint: true` is
+listed but not counted, which is how the teacher catalog page — it loads no queues — points
+at the dashboard instead of claiming nothing is waiting. The bell repeats the counts the
 workspace already computes, never a second query: the teacher bell maps
 `CosyTeacherAttention.computeAttention` (reviews, quiet students, missed sessions), the student
 bell reads the homework and schedule widgets through their `onData` callback, and the founder
 bell reads `window.founderModerationState` plus `courseAccessState.requests`. Labels come from
-`shell.bell.label`, `shell.bell.title` and `shell.bell.empty` in all five locales.
+`shell.bell.label`, `shell.bell.title`, `shell.bell.empty` and `shell.bell.hint` in all five
+locales.

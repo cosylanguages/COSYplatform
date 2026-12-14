@@ -44,15 +44,26 @@ test('the founder bell counts a pending request and opens it', async ({ browser 
   await context.close();
 });
 
-test('the teacher bell opens with the empty state when nothing is waiting', async ({ browser }) => {
+test('the teacher bell points at the dashboard, where it counts for real', async ({ browser }) => {
   const mock = new SupabaseMock();
   const { context, page } = await signIn(browser, mock, 'teacher@cosy.test');
   await page.waitForURL(/\/teacher\.html/);
   await page.waitForSelector('#cosy-shell-bell');
 
+  // The catalog page loads no queues: no count, one pointer to the dashboard.
   await expect(page.locator('#cosy-shell-bell-count')).toBeHidden();
   await page.click('#cosy-shell-bell');
-  await expect(page.locator('#cosy-shell-bell-panel')).toBeVisible();
+  const hint = page.locator('.cosy-shell__bell-item');
+  await expect(hint).toHaveCount(1);
+  await expect(hint).toContainText('See what needs you');
+
+  await hint.click();
+  await expect(page).toHaveURL(/view=home/);
+  await page.waitForSelector('#cosy-shell-bell');
+
+  // The dashboard can count, and with no submissions the queue is empty.
+  await expect(page.locator('#cosy-shell-bell-count')).toBeHidden();
+  await page.click('#cosy-shell-bell');
   await expect(page.locator('.cosy-shell__bell-empty')).toContainText('Nothing needs you right now.');
 
   await page.keyboard.press('Escape');
