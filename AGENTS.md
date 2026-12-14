@@ -1943,6 +1943,11 @@ overview (`?view=home`, one view per menu id) share one definition. On the catal
 non-catalog menu items are plain links because the page has no other views. The founder
 toolbar (new lesson, language) sits above the shell at the same 1280 px width.
 
+`teacher.html` with no query is the dashboard, like the other two workspaces. The catalog
+keeps its own page at `?view=catalog`, and `?lang=xx` still opens it filtered, because the
+founder language spaces and the profile shortcuts link straight to a language. Unknown view
+ids fall back to the dashboard rather than the catalog.
+
 Tests: `tests/dashboard-shell-i18n.test.js` (keys, labels, footer, one chrome per page),
 `tests/notification-bell.test.js` (bell counting, open/close, view links, escaping),
 `tests/teacher-catalog.render.test.js` (the catalog renders inside the shell),

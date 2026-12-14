@@ -8,7 +8,7 @@ const path = require('node:path');
 const root = path.join(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 
-test('teacher workspace defaults to a catalog-first layout', () => {
+test('the catalog page stays reachable behind ?view=catalog', () => {
   const html = read('teacher.html');
 
   for (const marker of [
@@ -30,8 +30,9 @@ test('teacher workspace defaults to a catalog-first layout', () => {
   assert.ok(html.includes('changeTeacherCatalogLanguage'));
   assert.ok(html.includes('filterTeacherCatalog'));
   assert.ok(html.includes('toggleTeacherCatalogVisibility'));
-  assert.ok(html.includes("(viewParam || '').toLowerCase() === 'dashboard'"));
+  assert.ok(html.includes("(viewParam || '').toLowerCase() === 'catalog' || langParam"));
   assert.ok(html.includes('renderTeacherCatalog(authData.profile, fullManifest)'));
+  assert.ok(html.includes('renderTeacherOverview(authData.profile, fullManifest)'));
 });
 
 test('teacher dashboard view keeps live metrics', () => {

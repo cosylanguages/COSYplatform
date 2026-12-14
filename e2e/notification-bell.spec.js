@@ -44,13 +44,24 @@ test('the founder bell counts a pending request and opens it', async ({ browser 
   await context.close();
 });
 
-test('the teacher bell points at the dashboard, where it counts for real', async ({ browser }) => {
+test('the teacher bell counts on the dashboard and points there from the catalog', async ({ browser }) => {
   const mock = new SupabaseMock();
   const { context, page } = await signIn(browser, mock, 'teacher@cosy.test');
   await page.waitForURL(/\/teacher\.html/);
   await page.waitForSelector('#cosy-shell-bell');
 
-  // The catalog page loads no queues: no count, one pointer to the dashboard.
+  // The dashboard loads the queues, so its bell speaks for itself.
+  await expect(page.locator('#cosy-shell-bell-count')).toBeHidden();
+  await page.click('#cosy-shell-bell');
+  await expect(page.locator('.cosy-shell__bell-empty')).toContainText('Nothing needs you right now.');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#cosy-shell-bell-panel')).toBeHidden();
+  await expect(page.locator('#cosy-shell-bell')).toHaveAttribute('aria-expanded', 'false');
+
+  // The catalog page loads no queues: no count, one pointer back to the dashboard.
+  await page.click('.cosy-shell__side nav a[href="teacher.html?view=catalog"]');
+  await page.waitForURL(/view=catalog/);
+  await page.waitForSelector('#cosy-shell-bell');
   await expect(page.locator('#cosy-shell-bell-count')).toBeHidden();
   await page.click('#cosy-shell-bell');
   const hint = page.locator('.cosy-shell__bell-item');
@@ -59,16 +70,6 @@ test('the teacher bell points at the dashboard, where it counts for real', async
 
   await hint.click();
   await expect(page).toHaveURL(/view=home/);
-  await page.waitForSelector('#cosy-shell-bell');
-
-  // The dashboard can count, and with no submissions the queue is empty.
-  await expect(page.locator('#cosy-shell-bell-count')).toBeHidden();
-  await page.click('#cosy-shell-bell');
-  await expect(page.locator('.cosy-shell__bell-empty')).toContainText('Nothing needs you right now.');
-
-  await page.keyboard.press('Escape');
-  await expect(page.locator('#cosy-shell-bell-panel')).toBeHidden();
-  await expect(page.locator('#cosy-shell-bell')).toHaveAttribute('aria-expanded', 'false');
 
   await context.close();
 });

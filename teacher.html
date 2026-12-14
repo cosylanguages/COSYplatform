@@ -1266,8 +1266,6 @@
     const lessonParam = urlParams.get('lesson');
     const langParam = urlParams.get('lang');
     const viewParam = urlParams.get('view');
-    // Sidebar views of the teacher workspace. `?view=dashboard` is the older name for the first one (home).
-    const TEACHER_SHELL_VIEWS = new Set(['home', 'schedule', 'students', 'review', 'practice', 'stats', 'notes']);
     // The named "Needs you" queue is on by default now that it reads only data
     // the dashboard already loads. `?teacherAttention=0` remains the off switch.
     const TEACHER_ATTENTION_ENABLED = urlParams.get('teacherAttention') !== '0';
@@ -1347,10 +1345,12 @@
           return;
         }
         renderCourseRoadmap(courseParam, levelParam, authData.profile);
-      } else if ((viewParam || '').toLowerCase() === 'dashboard' || TEACHER_SHELL_VIEWS.has((viewParam || '').toLowerCase())) {
-        await renderTeacherOverview(authData.profile, fullManifest);
-      } else {
+      } else if ((viewParam || '').toLowerCase() === 'catalog' || langParam) {
+        // The catalog keeps its own page, reached by its menu link or a language link.
         await renderTeacherCatalog(authData.profile, fullManifest);
+      } else {
+        // The dashboard is the landing page; unknown view ids fall back to it too.
+        await renderTeacherOverview(authData.profile, fullManifest);
       }
     }
 
@@ -1771,7 +1771,7 @@
         { id: 'home', label: 'Home', key: 'shell.nav.home', icon: 'home', badge: 0 },
         { id: 'schedule', label: 'Schedule', key: 'shell.nav.schedule', icon: 'cal' },
         { id: 'students', label: 'My students', key: 'shell.nav.students', icon: 'users' },
-        { id: 'catalog', label: 'Lesson catalog', key: 'shell.nav.lessonCatalog', icon: 'grid', href: 'teacher.html' },
+        { id: 'catalog', label: 'Lesson catalog', key: 'shell.nav.lessonCatalog', icon: 'grid', href: 'teacher.html?view=catalog' },
         { id: 'review', label: 'Work to review', key: 'shell.nav.review', icon: 'check', badge: 0, badgeId: 'sidebar-review-count' },
         { id: 'practice', label: 'Daily practice', key: 'shell.nav.practice', icon: 'flame' },
         { id: 'stats', label: 'Statistics', key: 'shell.nav.stats', icon: 'chart' },

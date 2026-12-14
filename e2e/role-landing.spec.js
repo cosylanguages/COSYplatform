@@ -55,9 +55,29 @@ test('each workspace has one chrome: the sidebar carries the account actions', a
     await expect(side.locator(`a[href="profile.html?mode=${mode}"]`)).toHaveCount(1);
     await expect(side.locator('.cosy-shell__foot button[data-shell-action="logout"]')).toHaveText(/log out/i);
     if (workspace === 'teacher') {
-      await expect(page.locator('.teacher-catalog-panel')).toBeVisible();
-      await expect(page.locator('#teacher-catalog-matrix .teacher-category-card').first()).toBeVisible();
+      await expect(page.locator('#teacher-overview')).toBeVisible();
+      await expect(side.locator('a[data-view="home"]')).toHaveAttribute('aria-current', 'page');
     }
     await context.close();
   }
+});
+
+test('the teacher catalog is one click from the dashboard', async ({ browser }) => {
+  const mock = new SupabaseMock();
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  await signIn(page, mock, 'teacher@cosy.test');
+  await page.waitForURL(/\/teacher\.html$/);
+
+  await page.click('.cosy-shell__side nav a[href="teacher.html?view=catalog"]');
+  await page.waitForURL(/view=catalog/);
+  await expect(page.locator('.teacher-catalog-panel')).toBeVisible();
+  await expect(page.locator('#teacher-catalog-matrix .teacher-category-card').first()).toBeVisible();
+
+  // The catalog's Home link goes back to the dashboard.
+  await page.click('.cosy-shell__side nav a[href="teacher.html?view=home"]');
+  await page.waitForURL(/view=home/);
+  await expect(page.locator('#teacher-overview')).toBeVisible();
+
+  await context.close();
 });
