@@ -60,5 +60,28 @@
     return done;
   }
 
-  window.CosyClassroomHelpLog = { record, acknowledge };
+  // A teacher who reloads should still see the students who were already waiting.
+  async function listPending(options) {
+    const opts = options || {};
+    const client = clientOf(opts);
+    const sessionId = typeof opts.sessionId === 'string' ? opts.sessionId.trim() : '';
+    if (!client || !sessionId) return [];
+    try {
+      const { data, error } = await client.rpc('list_session_help_requests', { p_session_id: sessionId });
+      if (error) throw error;
+      return (Array.isArray(data) ? data : [])
+        .filter(row => row && row.status === 'pending')
+        .map(row => ({
+          helpId: row.help_id || '',
+          roomName: (row.context && row.context.roomName) || 'Main Room',
+          requestedAt: row.requested_at || '',
+          message: row.message || ''
+        }));
+    } catch (error) {
+      warn('could not read the waiting requests', error);
+      return [];
+    }
+  }
+
+  window.CosyClassroomHelpLog = { record, acknowledge, listPending };
 })();

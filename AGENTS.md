@@ -1752,8 +1752,11 @@ request lands in `classroom_help_requests` with the breakout room in `context.ro
 client exposes `currentSessionId()` for that. When the write returns an id the classroom sends a second
 `call-teacher` packet carrying it, the teacher keeps it on the pending request, and
 `acknowledgeHelpRequests()` calls `acknowledge_classroom_help` for every id it holds. Both calls are
-best effort: a failed write logs a warning and never blocks the student. `tests/classroom-help-log.test.js`
-covers the record, the acknowledgement, the failure paths and the page wiring.
+best effort: a failed write logs a warning and never blocks the student. When the host registers its
+presence, `loadPendingHelpRequests()` reads `list_session_help_requests` and fills the badge with the
+requests that were already pending, so a teacher who reloads mid-lesson still sees who is waiting.
+`tests/classroom-help-log.test.js` covers the record, the acknowledgement, the pending read, the failure
+paths and the page wiring.
 
 Still not wired: the recap packets and the read side (`list_session_help_requests`, the student's recap
 and homework lists are only partly used). That is the next slice.

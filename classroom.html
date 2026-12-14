@@ -2956,7 +2956,9 @@
       peer.on('open', (id) => {
         updateStatus('Hosting Room (Connected)', 'green');
         addChatMessage('System', `Room created with ID: ${id}`);
-        registerClassroomHostPresence().catch(error => reportClassroomPresenceError('start', error));
+        registerClassroomHostPresence()
+          .then(() => loadPendingHelpRequests())
+          .catch(error => reportClassroomPresenceError('start', error));
       });
 
       peer.on('connection', (c) => {
@@ -4475,6 +4477,25 @@
       addChatMessage('System', 'Teacher notified that you need help in your room.');
       if (window.CosyUI && window.CosyUI.toast) CosyUI.toast('Teacher notified of your help request.', 'info');
       recordHelpRequest(helpRequestedRoom);
+    }
+
+    // A teacher who reloads mid-lesson still sees the students who were waiting.
+    async function loadPendingHelpRequests() {
+      if (!window.CosyClassroomHelpLog || typeof window.CosyClassroomHelpLog.listPending !== 'function') return;
+      const sessionId = classroomPresence && typeof classroomPresence.currentSessionId === 'function'
+        ? classroomPresence.currentSessionId()
+        : '';
+      const waiting = await window.CosyClassroomHelpLog.listPending({ sessionId });
+      if (!waiting.length) return;
+      waiting.forEach(row => {
+        if (pendingHelpRequests.some(request => request.roomName === row.roomName)) return;
+        pendingHelpRequests.push({
+          roomName: row.roomName,
+          at: Date.parse(row.requestedAt) || Date.now(),
+          helpId: row.helpId
+        });
+      });
+      updateClassroomJourney();
     }
 
     // The badge above rides the realtime packet; the record below survives the room,

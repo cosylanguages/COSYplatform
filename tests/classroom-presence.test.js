@@ -163,7 +163,7 @@ test('classroom lifecycle calls presence RPCs and warns on tracking failures', (
   assert.match(html, /shared\/js\/classroom-presence\.js/);
   assert.match(module, /start_classroom_session/);
   assert.match(module, /join_classroom_session/);
-  assert.match(html, /registerClassroomHostPresence\(\)\.catch/);
+  assert.match(html, /registerClassroomHostPresence\(\)\s*\.then\(\(\) => loadPendingHelpRequests\(\)\)\s*\.catch/);
   assert.match(html, /registerClassroomParticipantPresence\(\)\.catch/);
   assert.match(html, /pagehide/);
   assert.match(html, /classroom\.presenceWarning/);

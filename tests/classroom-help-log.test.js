@@ -7,6 +7,7 @@ const test = require('node:test');
 const { JSDOM } = require('jsdom');
 
 const ROOT = path.join(__dirname, '..');
+const plain = value => JSON.parse(JSON.stringify(value));
 const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
 
 function load() {
@@ -84,6 +85,36 @@ test('nothing to acknowledge is not a call', async () => {
   assert.equal(client.calls.length, 0);
 });
 
+test('a reloading teacher gets the requests that are still pending', async () => {
+  const client = clientDouble(() => ({
+    data: [
+      { help_id: 'h1', status: 'pending', context: { roomName: 'Breakout 2' }, requested_at: '2026-12-14T10:00:00Z' },
+      { help_id: 'h2', status: 'acknowledged', context: { roomName: 'Main Room' }, requested_at: '2026-12-14T09:00:00Z' },
+      { help_id: 'h3', status: 'pending', context: null, message: 'stuck on slide 3', requested_at: '2026-12-14T10:05:00Z' }
+    ],
+    error: null
+  }));
+  const waiting = await load().CosyClassroomHelpLog.listPending({ client, sessionId: 'session-1' });
+
+  assert.equal(client.calls[0].name, 'list_session_help_requests');
+  assert.deepEqual(plain(waiting.map(row => [row.helpId, row.roomName])), [
+    ['h1', 'Breakout 2'],
+    ['h3', 'Main Room']
+  ]);
+  assert.equal(waiting[1].message, 'stuck on slide 3');
+  assert.equal(waiting[0].requestedAt, '2026-12-14T10:00:00Z');
+});
+
+test('a failed or impossible read leaves the badge empty instead of throwing', async () => {
+  const window = load();
+  const original = window.console.warn;
+  window.console.warn = () => {};
+  const failing = clientDouble(() => ({ data: null, error: new Error('denied') }));
+  assert.deepEqual(plain(await window.CosyClassroomHelpLog.listPending({ client: failing, sessionId: 's' })), []);
+  assert.deepEqual(plain(await window.CosyClassroomHelpLog.listPending({ client: failing, sessionId: '' })), []);
+  window.console.warn = original;
+});
+
 test('the classroom records a help request and acknowledges the same id', () => {
   const html = read('classroom.html');
   assert.match(html, /shared\/js\/classroom-help-log\.js/);
@@ -91,6 +122,8 @@ test('the classroom records a help request and acknowledges the same id', () => 
   assert.match(html, /classroomPresence\.currentSessionId\(\)/);
   assert.match(html, /helpId/);
   assert.match(html, /CosyClassroomHelpLog\.acknowledge\(\{ ids: helpIds \}\)/);
+  assert.match(html, /then\(\(\) => loadPendingHelpRequests\(\)\)/);
+  assert.match(html, /CosyClassroomHelpLog\.listPending\(\{ sessionId \}\)/);
 });
 
 test('presence hands out the session id it is tracking', () => {
