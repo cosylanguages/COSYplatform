@@ -2148,6 +2148,31 @@ ledger, the hidden strip and the migration's guarantees; `e2e/wallet.spec.js` re
 fixture as all three roles and checks that seven lessons left for the student are the seven the
 founder still owes.
 
+### Who writes to the ledger
+
+Only the founder writes, and only two movements are everyday: a pack a student paid for, and a
+lesson that was taught. `shared/js/founder-credits.js` (`CosyFounderCredits`) holds both the rules
+and the rendering. `movement({ studentId, kind, count })` returns either a row to insert or an
+error key: a pack must be a whole number from 1 to 100, a charge is always exactly `-1` no matter
+what the page passed, and an unknown kind is refused. `record()` inserts one row and throws on
+refusal; the page shows the error next to the button, never a silent failure. Refund, expiry and
+adjustment exist in the schema but stay in SQL for now, because a correction deserves a second
+pair of eyes.
+
+The People view (`#credits-panel-container` above `#profiles-table-container`) is deliberately
+**one panel, not a button per row**: choose the student, type the pack size, then "Add pack" or
+"Charge lesson". A stray click in a table of eight columns should not move money. The table itself
+carries a read-only `Credits` badge per student, and `founder.creditsStudentsOnly` for anyone who
+is not a student, because credits belong to students. After a successful write the page re-reads
+the profiles and the ledger, so the badge and the founder's liability strip are the ledger's
+answer rather than an optimistic guess. If the ledger is not installed yet, the badges read zero
+and the panel is still safe to press: the insert fails loudly and the founder sees why.
+
+`tests/founder-credits.test.js` covers balances, the pack bounds, the fixed `-1` charge, a charge
+with no session, note trimming, the badge, the panel, the empty roster and the markup escaping;
+`e2e/founder-credits.spec.js` adds a pack and watches the balance and the liability line move, and
+checks that a pack size of zero writes nothing.
+
 The footer carries only what has no place in the menu. Homework left the teacher and founder
 footers because the page has no meaning without a student attached: teachers open it from a
 student's row, and the founder goes through `profile.html?mode=founder`.

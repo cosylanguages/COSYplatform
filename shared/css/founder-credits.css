@@ -1,0 +1,105 @@
+/* Founder credit controls — a balance per row, one panel to write. */
+
+/* The credits column makes the People table wider, so let it scroll rather than
+   squeezing the role select down to "stude". */
+#profiles-table-container .admin-table-wrapper {
+  overflow-x: auto;
+}
+
+#profiles-table-container .admin-table select {
+  min-width: 110px;
+}
+
+.credits-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(3, 105, 161, 0.1);
+  color: #075985;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.credits-badge--empty {
+  background: transparent;
+  color: var(--cosy-color-ink-muted, #64748b);
+  font-weight: 600;
+}
+
+.credits-panel {
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--editorial-rule, #e2e8f0);
+  border-radius: 12px;
+  background: var(--subtle-surface, #f8fafc);
+}
+
+.credits-panel__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+}
+
+.credits-panel__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cosy-color-ink-muted, #64748b);
+}
+
+.credits-panel__field select,
+.credits-panel__field input {
+  min-width: 180px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--cosy-color-ink, #0f172a);
+}
+
+.credits-panel__field--pack input {
+  min-width: 80px;
+  width: 80px;
+}
+
+.credits-panel__button {
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: 1px solid #0369a1;
+  background: #0369a1;
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.credits-panel__button--ghost {
+  background: transparent;
+  color: #0369a1;
+}
+
+.credits-panel__button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.credits-panel__status {
+  min-height: 1.1em;
+  margin: 8px 0 0;
+  font-size: 0.76rem;
+  color: var(--cosy-color-ink-muted, #64748b);
+}
+
+.credits-panel__status--error {
+  color: #b91c1c;
+}

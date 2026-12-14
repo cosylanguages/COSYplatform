@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="shared/css/founder-attention.css?v=20261214-1">
   <link rel="stylesheet" href="shared/css/founder-live-floor.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/wallet.css?v=20261214-1">
+  <link rel="stylesheet" href="shared/css/founder-credits.css?v=20261214-1">
   <link rel="stylesheet" href="shared/css/dashboard-shell.css?v=20261208-1">
   <style>
     :root {
@@ -234,6 +235,7 @@
   <script src="shared/js/bell-items.js?v=20261214-1"></script>
   <script src="shared/js/founder-live-floor.js?v=20261214-1"></script>
   <script src="shared/js/wallet.js?v=20261214-1"></script>
+  <script src="shared/js/founder-credits.js?v=20261214-1"></script>
   <script src="shared/js/lang-switcher.js?v=20261207-3"></script>
   <script src="shared/js/mode-switcher.js?v=20261207-3"></script>
   <script src="shared/js/authoring.js?v=20261207-3"></script>
@@ -357,6 +359,7 @@
       if (FOUNDER_LIVE_FLOOR_ENABLED) {
         window.setInterval(refreshFounderLiveFloor, 60000);
       }
+      wireFounderCredits();
       await loadUserProfiles();
       await loadCourseAccess();
       await loadTeacherLinks();
@@ -667,6 +670,8 @@
             </ol>
           </div>
 
+          <div id="credits-panel-container"></div>
+
           <div id="profiles-table-container">
             <p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;" data-i18n="founder.loadingProfiles">${window.CosyI18n.t('founder.loadingProfiles')}</p>
           </div>
@@ -863,6 +868,95 @@
       }
     }
 
+    function founderTranslate(key, params) {
+      return (window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t(key, params) : key;
+    }
+
+    function renderCreditsPanel(profiles) {
+      const container = document.getElementById('credits-panel-container');
+      if (!container || !window.CosyFounderCredits) return;
+      const students = (profiles || [])
+        .filter(p => p.role === 'student')
+        .map(p => ({ id: p.id, name: p.display_name || p.id.slice(0, 8) }));
+      if (!students.length) {
+        container.innerHTML = '';
+        return;
+      }
+      const previous = container.querySelector('[data-credits-student]');
+      const keep = previous ? previous.value : '';
+      container.innerHTML = window.CosyFounderCredits.panelHtml({
+        students,
+        translate: founderTranslate
+      });
+      const select = container.querySelector('[data-credits-student]');
+      if (select && keep && students.some(s => s.id === keep)) select.value = keep;
+    }
+
+    // The ledger is append-only, so the founder only records what happened: a pack was paid
+    // for, or a lesson was taught. Corrections stay in SQL.
+    async function recordCredit(kind, button) {
+      if (!window.CosyFounderCredits) return;
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      const panel = document.querySelector('.credits-panel');
+      if (!panel || !client) return;
+      const select = panel.querySelector('[data-credits-student]');
+      const packInput = panel.querySelector('[data-credits-pack]');
+      const status = panel.querySelector('[data-credits-status]');
+      const studentId = select ? select.value : '';
+      const name = select && select.selectedOptions[0] ? select.selectedOptions[0].textContent : '';
+      const count = packInput ? packInput.value : '';
+
+      const payload = window.CosyFounderCredits.movement({
+        studentId,
+        kind,
+        count,
+        createdBy: window.currentUserId || null
+      });
+      if (payload.error) {
+        status.textContent = founderTranslate(payload.error);
+        status.classList.add('credits-panel__status--error');
+        return;
+      }
+      const ask = founderTranslate(
+        kind === 'purchase' ? 'credits.confirm.purchase' : 'credits.confirm.lesson',
+        { count: payload.count, name }
+      );
+      if (typeof confirm === 'function' && !confirm(ask)) return;
+
+      button.disabled = true;
+      status.classList.remove('credits-panel__status--error');
+      status.textContent = '';
+      try {
+        await window.CosyFounderCredits.record(client, payload);
+        const done = founderTranslate(
+          kind === 'purchase' ? 'credits.done.purchase' : 'credits.done.lesson',
+          { count: payload.count }
+        );
+        if (window.CosyUI && typeof window.CosyUI.toast === 'function') window.CosyUI.toast(done, 'success');
+        // Re-read the table so the balance is the ledger's answer, never a guess.
+        await loadUserProfiles();
+        mountFounderCredits();
+      } catch (error) {
+        console.error('[founder] Could not record a credit movement:', error);
+        status.textContent = founderTranslate('credits.error.write');
+        status.classList.add('credits-panel__status--error');
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    function wireFounderCredits() {
+      const container = document.getElementById('credits-panel-container');
+      if (!container || container.dataset.creditsWired === 'true') return;
+      container.dataset.creditsWired = 'true';
+      container.addEventListener('click', event => {
+        const add = event.target.closest('[data-credits-add]');
+        if (add) return recordCredit('purchase', add);
+        const charge = event.target.closest('[data-credits-charge]');
+        if (charge) return recordCredit('lesson', charge);
+      });
+    }
+
     function escapeText(str) {
       return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     }
@@ -885,6 +979,13 @@
           client.from('profiles').select('id, display_name, role, language_access, course_level, hosted_sessions, created_at').order('created_at', { ascending: false }),
           client.from('lesson_authors').select('user_id')
         ]);
+        // A ledger that is not installed yet costs the column, never the table.
+        const creditBalances = window.CosyFounderCredits
+          ? await window.CosyFounderCredits.loadBalances(client).catch(error => {
+              console.warn('[founder] Credits unavailable:', error && error.message ? error.message : error);
+              return new Map();
+            })
+          : new Map();
 
         if (pError) {
           console.error('[founder] Could not load member profiles:', pError);
@@ -916,6 +1017,7 @@
                   <th data-i18n="founder.thCourseLevels">${window.CosyI18n.t('founder.thCourseLevels')}</th>
                   <th data-i18n="founder.thHostedSessions">${window.CosyI18n.t('founder.thHostedSessions')}</th>
                   <th data-i18n="founder.thCreatedAt">${window.CosyI18n.t('founder.thCreatedAt')}</th>
+                  <th data-i18n="founder.thCredits">${window.CosyI18n.t('founder.thCredits')}</th>
                   <th data-i18n="founder.thAction">${window.CosyI18n.t('founder.thAction')}</th>
                 </tr>
               </thead>
@@ -969,6 +1071,15 @@
               <td style="font-size: 0.8rem; color: var(--cosy-color-ink-muted, #64748b);" data-i18n-skip>
                 ${dateStr}
               </td>
+              <td data-i18n-skip>
+                ${p.role === 'student' && window.CosyFounderCredits
+                  ? window.CosyFounderCredits.badgeHtml({
+                      studentId: p.id,
+                      balance: creditBalances.get(p.id) || 0,
+                      translate: founderTranslate
+                    })
+                  : `<span style="font-size: 0.75rem; color: var(--cosy-color-ink-muted, #64748b);">${escapeText(window.CosyI18n.t('founder.creditsStudentsOnly'))}</span>`}
+              </td>
               <td>
                 <button onclick="saveUserProfile('${p.id}')" id="btn-save-${p.id}" class="btn-save-row" data-i18n="founder.saveBtn">${window.CosyI18n.t('founder.saveBtn')}</button>
                 <span id="status-${p.id}" style="font-size: 0.8rem; margin-left: 8px;"></span>
@@ -980,6 +1091,7 @@
         html += `</tbody></table></div>`;
         container.innerHTML = html;
         window.CosyI18n.applyDom(container);
+        renderCreditsPanel(profiles);
 
       } catch (err) {
         console.error('[founder] Member profile loading failed:', err);

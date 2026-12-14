@@ -379,6 +379,19 @@ class SupabaseMock {
       this.grants.push(row);
       return row;
     }
+    if (table === 'lesson_credits') {
+      const row = {
+        credit_id: randomUUID(),
+        created_at: now,
+        teacher_id: null,
+        teaching_session_id: null,
+        note: null,
+        created_by: null,
+        ...body
+      };
+      this.credits.unshift(row);
+      return row;
+    }
     if (table === 'lesson_recaps') {
       const row = {
         recap_id: randomUUID(),
