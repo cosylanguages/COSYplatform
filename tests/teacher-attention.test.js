@@ -199,6 +199,30 @@ test('schedule loading and errors never show a false all-clear', () => {
   assert.doesNotMatch(unavailable, /All clear/);
 });
 
+test('section links carry the marker the dashboard turns into a view switch', () => {
+  const html = render(attention({
+    progressRows: [{
+      student_id: 's1',
+      student_profile: { display_name: 'Sara' },
+      answered: 20,
+      correct: 5,
+      last_activity: new Date(NOW - 20 * DAY).toISOString()
+    }],
+    submissions: [{ student_id: 's1', status: 'submitted', lesson_id: 'l1' }],
+    assignments: [{
+      homework_id: 'h1', student_id: 's1', course_id: 'c1', lesson_id: 'l1',
+      title: 'Essay', status: 'assigned', due_at: new Date(NOW - DAY).toISOString()
+    }],
+    profilesMap: { s1: { display_name: 'Sara' } }
+  }), translate, label);
+
+  assert.match(html, /href="#student-roster-section" data-teacher-nav/);
+  assert.match(html, /href="#my-students-section" data-teacher-nav/);
+  // The overdue row opens a real page, so it must not be intercepted.
+  assert.match(html, /href="homework\.html\?[^"]*">/);
+  assert.doesNotMatch(html, /homework\.html\?[^"]*" data-teacher-nav/);
+});
+
 test('overdue homework opens the exact student assignment in its enrollment context', () => {
   const html = render(attention({
     assignments: [{

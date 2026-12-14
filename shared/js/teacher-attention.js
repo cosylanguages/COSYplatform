@@ -166,6 +166,12 @@
     return items.slice(0, limit).map(item => formatter(item, studentName(item.profile, item.student_id, labelFn))).join(' · ');
   }
 
+  // In-page anchors point at sections the teacher workspace regroups into views, so the
+  // dashboard marks them for its click handler; real pages are left alone.
+  function navAttr(href) {
+    return String(href || '').charAt(0) === '#' ? ' data-teacher-nav' : '';
+  }
+
   function render(state, translate, studentLabel) {
     const t = typeof translate === 'function' ? translate : defaultTranslate;
     const total = state && state.total ? state.total : 0;
@@ -213,7 +219,7 @@
         : new Date(item.due_at).toLocaleDateString();
       const detail = `${name} · ${item.title || ''} · ${t('teacher.attention.dueDate', { date: dueDate })}`;
       rows.push(`
-        <a class="teacher-attention__item" href="${escapeHtml(href)}">
+        <a class="teacher-attention__item" href="${escapeHtml(href)}"${navAttr(href)}>
           <span class="teacher-attention__icon" aria-hidden="true">Timer</span>
           <span class="teacher-attention__body">
             <strong>${escapeHtml(t('teacher.attention.overdueLabel'))}</strong>
@@ -225,7 +231,7 @@
 
     if (state.overdueAssignments.length > 3) {
       rows.push(`
-        <a class="teacher-attention__item" href="#my-students-section">
+        <a class="teacher-attention__item" href="#my-students-section"${navAttr('#my-students-section')}>
           <span class="teacher-attention__icon" aria-hidden="true">…</span>
           <span class="teacher-attention__body">
             <strong>${escapeHtml(t('teacher.attention.moreOverdue', { count: state.overdueAssignments.length - 3 }))}</strong>
@@ -240,7 +246,7 @@
         : t('teacher.attention.reviewTitle', { count: state.reviewCount });
       const names = namesFor(state.review, 3, studentLabel, (item, name) => `${name} (${item.count})`);
       rows.push(`
-        <a class="teacher-attention__item" href="#student-roster-section">
+        <a class="teacher-attention__item" href="#student-roster-section"${navAttr('#student-roster-section')}>
           <span class="teacher-attention__icon" aria-hidden="true"></span>
           <span class="teacher-attention__body">
             <strong>${escapeHtml(title)}</strong>
@@ -256,7 +262,7 @@
         : t('teacher.attention.quietTitle', { count: state.quiet.length });
       const names = namesFor(state.quiet, 3, studentLabel, (item, name) => name);
       rows.push(`
-        <a class="teacher-attention__item" href="#my-students-section">
+        <a class="teacher-attention__item" href="#my-students-section"${navAttr('#my-students-section')}>
           <span class="teacher-attention__icon" aria-hidden="true">Timer</span>
           <span class="teacher-attention__body">
             <strong>${escapeHtml(title)}</strong>
@@ -270,7 +276,7 @@
         const sessionTime = [item.dateLabel, item.time].filter(Boolean).join(' · ');
         const detail = [item.student_name, sessionTime, item.lesson].filter(Boolean).join(' · ');
         rows.push(`
-          <a class="teacher-attention__item" href="#teacher-schedule-section">
+          <a class="teacher-attention__item" href="#teacher-schedule-section"${navAttr('#teacher-schedule-section')}>
             <span class="teacher-attention__icon" aria-hidden="true"></span>
             <span class="teacher-attention__body">
               <strong>${escapeHtml(t('teacher.attention.missedSession'))}</strong>
@@ -282,7 +288,7 @@
 
     if (state.missedSessions.length > 3) {
         rows.push(`
-          <a class="teacher-attention__item" href="#teacher-schedule-section">
+          <a class="teacher-attention__item" href="#teacher-schedule-section"${navAttr('#teacher-schedule-section')}>
             <span class="teacher-attention__icon" aria-hidden="true">…</span>
             <span class="teacher-attention__body">
               <strong>${escapeHtml(t('teacher.attention.moreMissedSessions', { count: state.missedSessions.length - 3 }))}</strong>
@@ -297,7 +303,7 @@
         : t('teacher.attention.accuracyTitle', { count: state.lowAccuracy.length });
       const names = namesFor(state.lowAccuracy, 3, studentLabel, (item, name) => `${name} ${item.pct}%`);
       rows.push(`
-        <a class="teacher-attention__item" href="#my-students-section">
+        <a class="teacher-attention__item" href="#my-students-section"${navAttr('#my-students-section')}>
           <span class="teacher-attention__icon" aria-hidden="true"></span>
           <span class="teacher-attention__body">
             <strong>${escapeHtml(title)}</strong>

@@ -62,6 +62,22 @@ test('each workspace has one chrome: the sidebar carries the account actions', a
   }
 });
 
+test('an in-content shortcut switches the dashboard view instead of scrolling nowhere', async ({ browser }) => {
+  const mock = new SupabaseMock();
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  await signIn(page, mock, 'teacher@cosy.test');
+  await page.waitForURL(/\/teacher\.html$/);
+  await expect(page.locator('#teacher-overview')).toBeVisible();
+
+  await page.click('.teacher-topbar__actions a[href="#student-roster-section"]');
+  await page.waitForURL(/view=review/);
+  await expect(page.locator('#student-roster-section')).toBeVisible();
+  await expect(page.locator('.cosy-shell__side nav a[data-view="review"]')).toHaveAttribute('aria-current', 'page');
+
+  await context.close();
+});
+
 test('the teacher catalog is one click from the dashboard', async ({ browser }) => {
   const mock = new SupabaseMock();
   const context = await browser.newContext();
