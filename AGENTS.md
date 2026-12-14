@@ -1744,9 +1744,19 @@ teacher cancelling it.
 
 Tests: `classroom_live_presence.test.sql`, `lesson_recaps_homework.test.sql`,
 `classroom_help_history.test.sql` and `teaching_sessions.test.sql`; the full `supabase test db` suite
-passes. `npm run check:workspace-schema` now includes the six tables and the RPCs. The UI is not wired
-yet: the classroom still sends the live help and recap packets, and the student and founder pages do not
-read these tables. That is the next slice.
+passes. `npm run check:workspace-schema` now includes the six tables and the RPCs.
+
+The classroom writes help requests now. `callTeacherHelp()` still sends the `call-teacher` packet, which
+is what the teacher's badge and toast read, and then calls `CosyClassroomHelpLog.record` so the same
+request lands in `classroom_help_requests` with the breakout room in `context.roomName`. The presence
+client exposes `currentSessionId()` for that. When the write returns an id the classroom sends a second
+`call-teacher` packet carrying it, the teacher keeps it on the pending request, and
+`acknowledgeHelpRequests()` calls `acknowledge_classroom_help` for every id it holds. Both calls are
+best effort: a failed write logs a warning and never blocks the student. `tests/classroom-help-log.test.js`
+covers the record, the acknowledgement, the failure paths and the page wiring.
+
+Still not wired: the recap packets and the read side (`list_session_help_requests`, the student's recap
+and homework lists are only partly used). That is the next slice.
 
 ## Student next-lesson hero
 Home leads with `#student-next`, the next scheduled lesson and its way in. `CosyStudentSchedule.renderNext`
@@ -1835,9 +1845,10 @@ of `loadCourseAccess()` and `loadModerationReports()`, so the queue re-renders w
 arrives. Visual preview: `prototypes/founder-attention-preview.html` (real module and stylesheet,
 mixed, all-clear and 360 px). `tests/founder-attention.test.js` covers filtering, urgent/ordinary
 separation, all-clear, mixed render, mount, preview and the static flag guard. Plan:
-`docs/FOUNDER_ATTENTION_QUEUE_PLAN.md`. The live floor now has a data source in
-`classroom_sessions` and `classroom_presence`; the founder page still needs the panel that calls
-`list_live_rooms()`.
+`docs/FOUNDER_ATTENTION_QUEUE_PLAN.md`. The live floor reads `classroom_sessions` through
+`list_live_rooms()` in `shared/js/founder-live-floor.js`, which `refreshFounderLiveFloor()` mounts and
+re-reads every 60 seconds; `?founderLive=0` is the off switch and a failed read shows an alert card
+instead of an empty section.
 
 ## Classroom lesson path
 `classroom.html` now carries a slim lesson path by default; `?classroomJourney=0` is the off switch.
