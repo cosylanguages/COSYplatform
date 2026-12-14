@@ -11,6 +11,9 @@
   --ls-sage-dark: var(--cosy-color-sage-dark, #375742);
   --ls-sage-pale: var(--cosy-color-sage-pale, #e8f0e9);
   --ls-accent: var(--cosy-color-accent, #0ca2b0);
+  /* Brand teal is 3:1 on the page, fine for borders but too light for small text. Text uses this darker
+     teal (5.0:1 on --ls-paper, 4.75:1 on --ls-cream) so it stays readable. */
+  --ls-accent-text: #087a85;
   --ls-rule: var(--cosy-paper-rule, rgba(65, 107, 73, .14));
   --ls-radius: 14px;
   font-family: var(--cosy-font-sans, system-ui, sans-serif);
@@ -110,7 +113,7 @@
 .ls-leadin__title { font-family: var(--cosy-font-serif, Georgia, serif); font-weight: 600; font-size: 1.1rem; color: var(--ls-sage-dark); }
 .ls-leadin__ctx { margin: 0; line-height: 1.6; }
 .ls-insight { background: var(--ls-paper); border: 1px solid var(--ls-rule); border-left: 6px solid var(--ls-accent); border-radius: var(--ls-radius); padding: 16px 20px; }
-.ls-insight__tag { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ls-accent); }
+.ls-insight__tag { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ls-accent-text); }
 .ls-insight__title { margin: 6px 0 4px; font-family: var(--cosy-font-serif, Georgia, serif); font-size: 1.15rem; }
 .ls-insight__body { margin: 6px 0 0; line-height: 1.65; white-space: pre-line; }
 .ls-insight__take { margin: 12px 0 0; padding: 10px 14px; background: var(--ls-sage-pale); border-radius: 10px; }
@@ -134,7 +137,7 @@
 
 /* ── Teacher notes (folded) ───────────────────────────── */
 .ls-notes { border: 1px solid var(--ls-accent); border-radius: var(--ls-radius); padding: 0 16px; background: var(--ls-paper); }
-.ls-notes summary { cursor: pointer; padding: 11px 0; font-weight: 700; color: var(--ls-accent); list-style: none; }
+.ls-notes summary { cursor: pointer; padding: 11px 0; font-weight: 700; color: var(--ls-accent-text); list-style: none; }
 .ls-notes summary::-webkit-details-marker { display: none; }
 .ls-notes summary::after { content: '▾'; float: right; transition: transform .2s; }
 .ls-notes[open] summary::after { transform: rotate(180deg); }
