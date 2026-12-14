@@ -30,6 +30,10 @@ node scripts/ingest_roadmaps.js --visible-only  # sync live manifest roadmaps in
 node scripts/verify-course-catalog.js           # check live catalog coverage; needs service role
 ```
 
+`tests/course-daily.test.js` and `tests/student-daily.render.test.js` read the sibling checkout
+`/workspace/COSYpractice` and fail with ENOENT when it is not on the machine. That is an environment
+gap, not a regression.
+
 ## Database baseline
 `supabase/migrations/` is the canonical chain; `supabase/legacy-source/` is historical and is not
 applied to a fresh project. `20261201000000_workspace_tables.sql` defines the tables the teacher,

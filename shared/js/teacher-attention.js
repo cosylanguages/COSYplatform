@@ -172,6 +172,12 @@
     return String(href || '').charAt(0) === '#' ? ' data-teacher-nav' : '';
   }
 
+  function glyph(name) {
+    return window.CosyIcons && typeof window.CosyIcons.svg === 'function'
+      ? window.CosyIcons.svg(name, 'cosy-icon teacher-attention__glyph')
+      : '';
+  }
+
   function render(state, translate, studentLabel) {
     const t = typeof translate === 'function' ? translate : defaultTranslate;
     const total = state && state.total ? state.total : 0;
@@ -220,7 +226,7 @@
       const detail = `${name} · ${item.title || ''} · ${t('teacher.attention.dueDate', { date: dueDate })}`;
       rows.push(`
         <a class="teacher-attention__item" href="${escapeHtml(href)}"${navAttr(href)}>
-          <span class="teacher-attention__icon" aria-hidden="true">Timer</span>
+          <span class="teacher-attention__icon" aria-hidden="true">${glyph('clock')}</span>
           <span class="teacher-attention__body">
             <strong>${escapeHtml(t('teacher.attention.overdueLabel'))}</strong>
             <small>${escapeHtml(detail)}</small>
@@ -232,7 +238,7 @@
     if (state.overdueAssignments.length > 3) {
       rows.push(`
         <a class="teacher-attention__item" href="#my-students-section"${navAttr('#my-students-section')}>
-          <span class="teacher-attention__icon" aria-hidden="true">…</span>
+          <span class="teacher-attention__icon" aria-hidden="true">${glyph('ellipsis')}</span>
           <span class="teacher-attention__body">
             <strong>${escapeHtml(t('teacher.attention.moreOverdue', { count: state.overdueAssignments.length - 3 }))}</strong>
           </span>
@@ -247,7 +253,7 @@
       const names = namesFor(state.review, 3, studentLabel, (item, name) => `${name} (${item.count})`);
       rows.push(`
         <a class="teacher-attention__item" href="#student-roster-section"${navAttr('#student-roster-section')}>
-          <span class="teacher-attention__icon" aria-hidden="true"></span>
+          <span class="teacher-attention__icon" aria-hidden="true">${glyph('clipboard')}</span>
           <span class="teacher-attention__body">
             <strong>${escapeHtml(title)}</strong>
             <small>${escapeHtml(names)}</small>
@@ -263,7 +269,7 @@
       const names = namesFor(state.quiet, 3, studentLabel, (item, name) => name);
       rows.push(`
         <a class="teacher-attention__item" href="#my-students-section"${navAttr('#my-students-section')}>
-          <span class="teacher-attention__icon" aria-hidden="true">Timer</span>
+          <span class="teacher-attention__icon" aria-hidden="true">${glyph('moon')}</span>
           <span class="teacher-attention__body">
             <strong>${escapeHtml(title)}</strong>
             <small>${escapeHtml(names)}</small>
@@ -277,7 +283,7 @@
         const detail = [item.student_name, sessionTime, item.lesson].filter(Boolean).join(' · ');
         rows.push(`
           <a class="teacher-attention__item" href="#teacher-schedule-section"${navAttr('#teacher-schedule-section')}>
-            <span class="teacher-attention__icon" aria-hidden="true"></span>
+            <span class="teacher-attention__icon" aria-hidden="true">${glyph('calendar-x')}</span>
             <span class="teacher-attention__body">
               <strong>${escapeHtml(t('teacher.attention.missedSession'))}</strong>
               <small>${escapeHtml(detail)}</small>
@@ -289,7 +295,7 @@
     if (state.missedSessions.length > 3) {
         rows.push(`
           <a class="teacher-attention__item" href="#teacher-schedule-section"${navAttr('#teacher-schedule-section')}>
-            <span class="teacher-attention__icon" aria-hidden="true">…</span>
+            <span class="teacher-attention__icon" aria-hidden="true">${glyph('ellipsis')}</span>
             <span class="teacher-attention__body">
               <strong>${escapeHtml(t('teacher.attention.moreMissedSessions', { count: state.missedSessions.length - 3 }))}</strong>
             </span>
@@ -304,7 +310,7 @@
       const names = namesFor(state.lowAccuracy, 3, studentLabel, (item, name) => `${name} ${item.pct}%`);
       rows.push(`
         <a class="teacher-attention__item" href="#my-students-section"${navAttr('#my-students-section')}>
-          <span class="teacher-attention__icon" aria-hidden="true"></span>
+          <span class="teacher-attention__icon" aria-hidden="true">${glyph('chart')}</span>
           <span class="teacher-attention__body">
             <strong>${escapeHtml(title)}</strong>
             <small>${escapeHtml(names)}</small>

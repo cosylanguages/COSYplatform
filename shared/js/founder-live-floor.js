@@ -73,7 +73,7 @@
         </div>`;
     }).join('') : `
       <div class="founder-live-floor__empty">
-        <span aria-hidden="true">Done</span>
+        <span aria-hidden="true">${window.CosyIcons && window.CosyIcons.svg ? window.CosyIcons.svg('check', 'cosy-icon founder-live-floor__glyph') : ''}</span>
         <div><strong>No live rooms</strong><small>When a classroom starts, it will appear here.</small></div>
       </div>`;
 
