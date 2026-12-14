@@ -142,3 +142,55 @@
     justify-self: start;
   }
 }
+
+/* A request that can be decided on the spot. */
+.founder-attention__item--decision {
+  cursor: default;
+}
+
+.founder-attention__item--decision:hover {
+  border-color: var(--border-color);
+  transform: none;
+}
+
+.founder-attention__actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.founder-attention__button {
+  padding: 6px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: #fff;
+  color: #991b1b;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.founder-attention__button:hover,
+.founder-attention__button:focus-visible {
+  border-color: #fca5a5;
+}
+
+.founder-attention__button--approve {
+  border-color: transparent;
+  background: #047857;
+  color: #fff;
+}
+
+.founder-attention__button--approve:hover,
+.founder-attention__button--approve:focus-visible {
+  background: #036147;
+}
+
+@media (max-width: 640px) {
+  .founder-attention__actions {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+}

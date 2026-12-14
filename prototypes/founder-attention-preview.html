@@ -177,14 +177,22 @@
       <div id="mixed-preview"></div>
     </section>
 
+    <section class="preview-section" aria-labelledby="decisions-title">
+      <h2 id="decisions-title">2. Deciding in place</h2>
+      <p>With handlers the queue decides each request itself, so a founder never leaves the overview.
+        The buttons below only record the click.</p>
+      <div id="decisions-preview"></div>
+      <p id="decisions-log" role="status" style="font-size:0.84rem;color:var(--cosy-color-ink-muted);"></p>
+    </section>
+
     <section class="preview-section" aria-labelledby="clear-title">
-      <h2 id="clear-title">2. All clear</h2>
+      <h2 id="clear-title">3. All clear</h2>
       <p>No access request and no open report. The card stays positive and points to the live floor.</p>
       <div id="clear-preview"></div>
     </section>
 
     <section class="preview-section" aria-labelledby="mobile-title">
-      <h2 id="mobile-title">3. Mobile width</h2>
+      <h2 id="mobile-title">4. Mobile width</h2>
       <p>The mixed queue inside a 360 px frame. The header stacks and the action moves under the text.</p>
       <div class="preview-grid">
         <div class="preview-phone">
@@ -197,7 +205,7 @@
             <li>Pending access requests with student and course names</li>
             <li>Urgent safeguarding reports, visually elevated</li>
             <li>Ordinary reports waiting for triage</li>
-            <li>Every row links to the existing panel that explains it</li>
+            <li>Access requests are decided in place; report rows link to the panel that explains them</li>
             <li>All-clear state instead of an empty card</li>
           </ul>
         </div>
@@ -214,7 +222,8 @@
     </div>
   </main>
 
-  <script src="../shared/js/founder-attention.js?v=20261202-3"></script>
+  <script src="../shared/js/ui-icons.js?v=20261214-1"></script>
+  <script src="../shared/js/founder-attention.js?v=20261214-1"></script>
   <script>
     (function () {
       'use strict';
@@ -228,6 +237,10 @@
         'founder.attention.accessTitle': '{count} course access requests',
         'founder.attention.accessTitleOne': '1 course access request',
         'founder.attention.reviewAccess': 'Review',
+        'founder.attention.approve': 'Approve',
+        'founder.attention.decline': 'Decline',
+        'founder.attention.requested': 'Requested {date}',
+        'founder.attention.moreRequests': '+ {count} more requests',
         'founder.attention.urgentTitle': '{count} urgent safeguarding reports',
         'founder.attention.urgentTitleOne': '1 urgent safeguarding report',
         'founder.attention.openTitle': '{count} reports to triage',
@@ -278,7 +291,14 @@
         reports: []
       };
 
-      function mount(containerId, data) {
+      const log = document.getElementById('decisions-log');
+      function record(action) {
+        return id => {
+          if (log) log.textContent = `${action} ${id} — the real page calls its own approve or decline handler here.`;
+        };
+      }
+
+      function mount(containerId, data, actions) {
         const container = document.getElementById(containerId);
         if (!container) return;
         window.CosyFounderAttention.mount({
@@ -289,7 +309,8 @@
           reports: data.reports,
           reportNames,
           now: new Date('2026-12-02T12:00:00Z').getTime(),
-          translate: t
+          translate: t,
+          actions
         });
         container.querySelectorAll('a[href^="#"]').forEach(link => {
           link.addEventListener('click', event => event.preventDefault());
@@ -297,6 +318,10 @@
       }
 
       mount('mixed-preview', mixed);
+      mount('decisions-preview', { requests: mixed.requests, reports: mixed.reports }, {
+        approve: record('Approve'),
+        decline: record('Decline')
+      });
       mount('clear-preview', clear);
       mount('mobile-preview', mixed);
     })();

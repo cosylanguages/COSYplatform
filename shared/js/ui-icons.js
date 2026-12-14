@@ -12,6 +12,8 @@
     'calendar-x': 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M10 14l4 4M14 14l-4 4',
     ellipsis: 'M6 12h.01M12 12h.01M18 12h.01',
     chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+    key: 'M14 10a4 4 0 11-3 6.5L4 17v3H2v-3l7-7M16 8h.01',
+    shield: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',
     check: 'M5 12l5 5 9-10'
   };
 

@@ -1817,7 +1817,12 @@ selection, every reason, materials, links, render, empty state, mount, the previ
 only data the portal already loads: pending `course_access_requests` from
 `window.founderCourseAccessState` and `moderation_reports` from `window.founderModerationReports`.
 Three rows: pending access requests (student + course), urgent open/triaged reports, and ordinary
-open/triaged reports. Resolved and dismissed reports are ignored. The moderation loader skips the
+open/triaged reports. When `founder.html` passes `actions`, the access row becomes one row per request
+(oldest first, three at a time, the rest behind a "+ n more" link) with Approve and Decline buttons that
+call the page's own `approveCourseAccessRequest` and `declineCourseAccessRequest`, so the confirm
+dialogs, RPCs and reload are the same as in the full list. Without `actions` the summary row and its
+link are unchanged, which keeps the preview and the tests honest. Report rows stay links: a founder has
+to read the report before deciding. Icons come from `shared/js/ui-icons.js` (`key`, `shield`). Resolved and dismissed reports are ignored. The moderation loader skips the
 queue refresh when its filter is `urgent`, because that result is partial; the `open` and `all`
 filters are complete for the queue. The queue adds no query and no permission. The module is
 `shared/js/founder-attention.js`, the styles are `shared/css/founder-attention.css`, and fifteen
