@@ -45,7 +45,8 @@
     const title = opts.title || plural(t, opts.key, count, params, opts.fallback);
     if (!title) return null;
 
-    const out = { id: opts.id || opts.key || title, title };
+    // The count travels with the item so the badge can total what is waiting.
+    const out = { id: opts.id || opts.key || title, title, count };
     if (opts.view) out.view = opts.view;
     if (opts.href) out.href = opts.href;
     if (opts.tone) out.tone = opts.tone;

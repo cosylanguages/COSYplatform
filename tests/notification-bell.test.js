@@ -97,8 +97,8 @@ test('setNotifications replaces the list, and an empty list shows the empty stat
   assert.equal(count.hidden, true);
   assert.match(w.document.getElementById('cosy-shell-bell-list').textContent, /Nothing needs you right now/);
 
-  w.CosyShell.setNotifications([{ title: '2 students have gone quiet', view: 'review' }]);
-  assert.equal(count.textContent, '1');
+  w.CosyShell.setNotifications([{ title: '2 students have gone quiet', count: 2, view: 'review' }]);
+  assert.equal(count.textContent, '2', 'an item standing for two things counts twice');
   assert.equal(count.hidden, false);
 
   w.CosyShell.setNotifications([]);

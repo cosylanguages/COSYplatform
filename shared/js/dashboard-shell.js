@@ -143,7 +143,12 @@
     if (!state || !state.notifications) return;
     var items = state.notifications.items || [];
     // A hint points at the view that can count, so it is listed but never counted.
-    var pending = items.filter(function (n) { return !n.hint; }).length;
+    // Items that stand for several things ("3 homework due") count as all of them.
+    var pending = items.reduce(function (sum, n) {
+      if (n.hint) return sum;
+      var many = Number(n.count);
+      return sum + (many > 0 ? many : 1);
+    }, 0);
     var count = state.root.querySelector('#cosy-shell-bell-count');
     if (count) { count.textContent = String(pending); count.hidden = !pending; }
     var list = state.root.querySelector('#cosy-shell-bell-list');

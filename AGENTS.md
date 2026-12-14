@@ -2036,7 +2036,8 @@ Pages opt in with `notifications: { items: [] }` and then push items with
 `{ title, meta, href }`: `view` swaps the shell view, `href` is used when the page has no such
 view, and `tone: 'amber'` marks something overdue or urgent. An item with `hint: true` is
 listed but not counted, which is how the teacher catalog page — it loads no queues — points
-at the dashboard instead of claiming nothing is waiting. The bell repeats counts the workspace
+at the dashboard instead of claiming nothing is waiting. The badge shows the sum of the item
+counts, so one line that stands for two students reads as 2. The bell repeats counts the workspace
 already computed rather than querying again: the teacher bell maps
 `CosyTeacherAttention.computeAttention` (reviews, quiet students, missed sessions), the student
 bell reads the homework and schedule widgets through their `onData` callback, and the founder
@@ -2060,6 +2061,14 @@ only bell item that costs its own reads, which is why the count is cached on the
 only re-reads it when the dashboard reloads. The same `lessonsToRecap` list is handed to the
 attention queue as `recapsToWrite`, so the teacher's panel and bell never disagree: one lesson to
 recap is one item in both, and the panel entry opens the Recaps view.
+
+Hands up in a live room are the one signal that cannot wait for a reload, so
+`shared/js/help-queue.js` (`CosyHelpQueue`) owns the rule once: a request is pending until it is
+acknowledged or resolved, and it turns amber after two minutes. `load(client)` reads
+`list_live_rooms()` — every room for a founder, only their own for a teacher — then each room's
+`list_session_help_requests()`, and a room that fails to answer is skipped rather than hiding the
+rest. The teacher page polls it every minute while the tab is visible and feeds both the bell and
+the attention queue, where the hand-up row comes first and opens `classroom.html`.
 
 The student bell is `shared/js/student-bell.js` (`CosyStudentBell.computeBell`), a pure function
 that takes the homework and session lists, `now`, the join window and a translator, and returns

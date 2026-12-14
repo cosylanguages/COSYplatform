@@ -60,6 +60,7 @@
     submissions,
     assignments,
     sessions,
+    helpRequests,
     recapsToWrite,
     assignmentState = 'ready',
     scheduleState = 'ready',
@@ -139,6 +140,14 @@
         return (Number.isFinite(aTime) ? aTime : 0) - (Number.isFinite(bTime) ? bTime : 0);
       });
 
+    // Rows come from CosyHelpQueue: a student with a hand up is waiting right now.
+    const helpWaiting = (Array.isArray(helpRequests) ? helpRequests : []).map(item => ({
+      student_id: item.studentId || item.student_id || '',
+      student_name: item.studentName || item.student_name || '',
+      lesson: item.lesson || item.lessonTitle || '',
+      requestedAt: item.requestedAt || 0
+    })).sort((a, b) => a.requestedAt - b.requestedAt);
+
     // Rows come from CosyTeacherRecap.lessonsToRecap: the same list the bell counts.
     const recapSessions = (Array.isArray(recapsToWrite) ? recapsToWrite : []).map(item => {
       const studentId = item.studentId || item.student_id || '';
@@ -154,6 +163,7 @@
     return {
       review,
       reviewCount: unreviewed.length,
+      helpWaiting,
       recapSessions,
       quiet,
       lowAccuracy,
@@ -162,7 +172,7 @@
       assignmentState,
       scheduleState,
       total: unreviewed.length + quiet.length + lowAccuracy.length + overdueAssignments.length +
-        missedSessions.length + recapSessions.length
+        missedSessions.length + recapSessions.length + helpWaiting.length
     };
   }
 
@@ -226,6 +236,22 @@
       rows.push(`<p class="teacher-attention__error" role="alert">${escapeHtml(t('teacher.attention.scheduleError'))}</p>`);
     } else if (scheduleLoading) {
       rows.push(`<p class="teacher-attention__status">${escapeHtml(t('teacher.attention.scheduleChecking'))}</p>`);
+    }
+
+    if (state.helpWaiting && state.helpWaiting.length > 0) {
+      const title = state.helpWaiting.length === 1
+        ? t('teacher.attention.helpTitleOne')
+        : t('teacher.attention.helpTitle', { count: state.helpWaiting.length });
+      const names = state.helpWaiting.slice(0, 3).map(item => item.student_name).join(' · ');
+      rows.push(`
+        <a class="teacher-attention__item teacher-attention__item--urgent" href="classroom.html">
+          <span class="teacher-attention__icon" aria-hidden="true">${glyph('live')}</span>
+          <span class="teacher-attention__body">
+            <strong>${escapeHtml(title)}</strong>
+            <small>${escapeHtml(names)}</small>
+          </span>
+          <span class="teacher-attention__action">${escapeHtml(t('teacher.attention.openClassroom'))}</span>
+        </a>`);
     }
 
     state.overdueAssignments.slice(0, 3).forEach(item => {
@@ -364,13 +390,14 @@
       </section>`;
   }
 
-  function mount({ container, progressRows, submissions, assignments, sessions, recapsToWrite, assignmentState, scheduleState, profilesMap, studentLabel, now, translate }) {
+  function mount({ container, progressRows, submissions, assignments, sessions, helpRequests, recapsToWrite, assignmentState, scheduleState, profilesMap, studentLabel, now, translate }) {
     if (!container) return;
     const state = computeAttention({
       progressRows,
       submissions,
       assignments,
       sessions,
+      helpRequests,
       recapsToWrite,
       assignmentState,
       scheduleState,

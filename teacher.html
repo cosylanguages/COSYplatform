@@ -1246,6 +1246,7 @@
   <script src="shared/js/i18n.js?v=20261207-3"></script>
   <script src="shared/js/ui-icons.js?v=20261214-1"></script>
   <script src="shared/js/bell-items.js?v=20261214-1"></script>
+  <script src="shared/js/help-queue.js?v=20261214-1"></script>
   <script src="shared/js/teacher-attention.js?v=20261214-2"></script>
   <script src="shared/js/teacher-next.js?v=20261207-3"></script>
   <script src="shared/js/teacher-session-status.js?v=20261208-1"></script>
@@ -1610,6 +1611,7 @@
           assignmentState: teacherAssignmentMetricsState,
           sessions: window.teacherScheduleRows,
           scheduleState: teacherScheduleMetricsState,
+          helpRequests: window.teacherHelpWaiting ? window.teacherHelpWaiting.requests : [],
           recapsToWrite: window.CosyTeacherRecap && Array.isArray(window.teacherRecapBacklog)
             ? window.CosyTeacherRecap.lessonsToRecap(
                 window.teacherRecapBacklog,
@@ -1716,6 +1718,14 @@
           metaKey: 'teacher.bell.recapsMeta'
         }),
         window.CosyBell.item({
+          id: 'help', href: 'classroom.html', translate: t,
+          tone: window.teacherHelpWaiting && window.teacherHelpWaiting.overdue ? 'amber' : '',
+          count: window.teacherHelpWaiting ? window.teacherHelpWaiting.count : 0,
+          key: 'teacher.bell.help',
+          fallback: { one: '1 student waiting for help', many: '{count} students waiting for help' },
+          metaKey: 'teacher.bell.helpMeta'
+        }),
+        window.CosyBell.item({
           id: 'quiet', view: 'students', translate: t,
           count: attention ? attention.quiet.length : 0,
           key: 'teacher.bell.quiet',
@@ -1730,6 +1740,31 @@
           metaKey: 'teacher.bell.missedMeta'
         })
       ]);
+    }
+
+    // A student raising a hand in a live room is the one thing that cannot wait
+    // for a reload, so the dashboard asks again every minute while it is visible.
+    async function refreshTeacherHelpWaiting() {
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      if (!client || !window.CosyHelpQueue) return;
+      try {
+        window.teacherHelpWaiting = await window.CosyHelpQueue.load(client);
+      } catch (error) {
+        console.warn('[teacher] Could not load help requests:', error);
+        window.teacherHelpWaiting = { count: 0, overdue: false, requests: [] };
+      }
+      refreshTeacherNotifications();
+      refreshTeacherAttentionQueue();
+    }
+
+    function startTeacherHelpPolling() {
+      refreshTeacherHelpWaiting();
+      window.setInterval(() => {
+        if (!document.hidden) refreshTeacherHelpWaiting();
+      }, 60000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) refreshTeacherHelpWaiting();
+      });
     }
 
     // The recap count needs its own reads: the week view drops last week's
@@ -2396,6 +2431,7 @@
       mountTeacherShell({ teacherName, isFounder });
       mountTeacherRecaps();
       loadTeacherRecapSignals();
+      startTeacherHelpPolling();
     }
 
     async function mountTeacherRecaps() {
@@ -4657,6 +4693,7 @@
     window.overdueTeacherAssignments = [];
     window.teacherRecentRecaps = [];
     window.teacherRecapBacklog = [];
+    window.teacherHelpWaiting = { count: 0, overdue: false, requests: [] };
     window.studentProfilesMap = {};
 
     async function fetchTeacherStudents() {

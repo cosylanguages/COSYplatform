@@ -23,6 +23,9 @@ function translate(key, params = {}) {
     'teacher.attention.review': 'Review',
     'teacher.attention.reviewTitle': `${params.count} submissions to review`,
     'teacher.attention.reviewTitleOne': '1 submission to review',
+    'teacher.attention.helpTitle': `${params.count} students waiting for help`,
+    'teacher.attention.helpTitleOne': '1 student waiting for help',
+    'teacher.attention.openClassroom': 'Open classroom',
     'teacher.attention.recapTitle': `${params.count} lessons to recap`,
     'teacher.attention.recapTitleOne': '1 lesson to recap',
     'teacher.attention.writeRecaps': 'Write recaps',
@@ -436,4 +439,34 @@ test('mount forwards the recap rows it is given', () => {
   assert.equal(container.hidden, false);
   assert.match(container.innerHTML, /1 lesson to recap/);
   assert.match(container.innerHTML, /Nadia/);
+});
+
+test('a student with a hand up is the first thing the queue shows', () => {
+  const state = attention({
+    helpRequests: [
+      { studentId: 's1', studentName: 'Ada', lesson: 'Greetings', requestedAt: NOW - 2000 },
+      { studentId: 's2', studentName: 'Bo', lesson: 'Greetings', requestedAt: NOW - 60000 }
+    ],
+    recapsToWrite: [recapRow()]
+  });
+  assert.equal(state.helpWaiting.length, 2);
+  assert.equal(state.total, 3, 'help, recap, nothing else');
+
+  const html = render(state, translate, label);
+  assert.match(html, /2 students waiting for help/);
+  assert.match(html, /Open classroom/);
+  assert.match(html, /href="classroom.html"/);
+  assert.ok(html.indexOf('waiting for help') < html.indexOf('to recap'), 'help comes before recaps');
+  assert.ok(html.indexOf('Bo · Ada') < html.indexOf('to recap'), 'the longest wait is named first');
+});
+
+test('a single hand up is written in the singular', () => {
+  const state = attention({ helpRequests: [{ studentId: 's1', studentName: 'Ada', requestedAt: NOW }] });
+  assert.match(render(state, translate, label), /1 student waiting for help/);
+});
+
+test('no hands up leaves the queue to the rest', () => {
+  const state = attention({ helpRequests: [] });
+  assert.deepEqual(state.helpWaiting, []);
+  assert.equal(state.total, 0);
 });

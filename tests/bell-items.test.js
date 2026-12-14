@@ -58,6 +58,7 @@ test('an item carries the view it opens, its tone and its meta line', () => {
   assert.deepEqual(plain(entry), {
     id: 'recaps',
     title: '2 lessons to recap',
+    count: 2,
     view: 'recaps',
     tone: 'amber',
     meta: 'Recaps'

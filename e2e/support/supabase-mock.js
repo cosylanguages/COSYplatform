@@ -416,8 +416,7 @@ class SupabaseMock {
           course_title: 'General English A1',
           lesson_title: 'Greetings',
           started_at: new Date(Date.now() - 20 * 60 * 1000).toISOString(),
-          participant_count: 2,
-          pending_help_count: 2
+          participant_count: 2
         }
       ]);
     }
@@ -425,15 +424,28 @@ class SupabaseMock {
       return jsonResponse(route, 200, []);
     }
     if (name === 'list_session_help_requests') {
+      const minutesAgo = minutes => new Date(Date.now() - minutes * 60 * 1000).toISOString();
       return jsonResponse(route, 200, [
         {
-          request_id: 'help-1',
+          help_id: 'help-1',
           session_id: 'session-live-1',
           student_id: '11111111-1111-4111-8111-111111111111',
           student_name: 'Test Student',
-          stage_title: 'Practice',
-          note: 'I am stuck on exercise 3.',
-          created_at: new Date(Date.now() - 4 * 60 * 1000).toISOString(),
+          status: 'pending',
+          message: 'I am stuck on exercise 3.',
+          context: { stage_title: 'Practice' },
+          requested_at: minutesAgo(4),
+          acknowledged_at: null
+        },
+        {
+          help_id: 'help-2',
+          session_id: 'session-live-1',
+          student_id: '22222222-2222-4222-8222-222222222222',
+          student_name: 'Second Student',
+          status: 'pending',
+          message: 'Could you repeat the last part?',
+          context: { stage_title: 'Listening' },
+          requested_at: minutesAgo(1),
           acknowledged_at: null
         }
       ]);

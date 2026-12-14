@@ -80,7 +80,8 @@ test('the founder bell also reports students waiting for help on the floor', asy
   await page.waitForURL(/\/founder\.html/);
   await page.waitForSelector('#cosy-shell-bell');
 
-  await expect(page.locator('#cosy-shell-bell-count')).toHaveText('1');
+  // Two people are waiting, so the badge says two even though it is one line.
+  await expect(page.locator('#cosy-shell-bell-count')).toHaveText('2');
   await page.click('#cosy-shell-bell');
   const item = page.locator('.cosy-shell__bell-item');
   await expect(item).toHaveCount(1);
@@ -109,5 +110,41 @@ test('the teacher bell counts finished lessons that still need a recap', async (
   await item.click();
   await expect(page).toHaveURL(/view=recaps/);
   await expect(page.locator('#teacher-recaps-section')).toBeVisible();
+  await context.close();
+});
+
+test('the teacher bell hears a hand up in their own live room', async ({ browser }) => {
+  const mock = new SupabaseMock({ liveRoom: true });
+  const { context, page } = await signIn(browser, mock, 'teacher@cosy.test');
+  await page.waitForURL(/\/teacher\.html/);
+  await page.waitForSelector('#cosy-shell-bell');
+
+  // Two students are waiting, the oldest for four minutes: that is amber, not a hint.
+  await expect(page.locator('#cosy-shell-bell-count')).toHaveText('2');
+  await page.click('#cosy-shell-bell');
+  const item = page.locator('.cosy-shell__bell-item').first();
+  await expect(item).toContainText('2 students waiting for help');
+  await expect(item).toContainText('Live classroom');
+  await expect(item).toHaveClass(/is-amber/);
+
+  // The attention queue says the same thing, in the same order.
+  const queue = page.locator('#teacher-attention');
+  await expect(queue).toContainText('2 students waiting for help');
+  await expect(queue).toContainText('Test Student');
+  await expect(queue).toContainText('Open classroom');
+  await context.close();
+});
+
+test('a teacher with no live room is not told about help', async ({ browser }) => {
+  const mock = new SupabaseMock();
+  const { context, page } = await signIn(browser, mock, 'teacher@cosy.test');
+  await page.waitForURL(/\/teacher\.html/);
+  await page.waitForSelector('#cosy-shell-bell');
+  await page.waitForTimeout(800);
+
+  await page.click('#cosy-shell-bell');
+  const panel = page.locator('#cosy-shell-bell-panel');
+  await expect(panel).toBeVisible();
+  await expect(panel).not.toContainText('waiting for help');
   await context.close();
 });
