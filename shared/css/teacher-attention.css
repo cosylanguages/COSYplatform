@@ -141,3 +141,41 @@
 .teacher-attention > .teacher-attention__status {
   margin: 0 0 10px;
 }
+
+/* The step after grading: one line and one button, sitting where the list reloads. */
+.teacher-review-next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--teacher-border, #cfe3d6);
+  border-left: 4px solid var(--teacher-primary, #1f6f4a);
+  border-radius: 10px;
+  background: var(--teacher-surface, #f4faf6);
+}
+
+.teacher-review-next__text {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--cosy-color-ink-soft, #334155);
+}
+
+.teacher-review-next__action {
+  border: 0;
+  border-radius: 999px;
+  padding: 7px 14px;
+  background: var(--teacher-primary, #1f6f4a);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.teacher-review-next__action:hover {
+  filter: brightness(1.05);
+}

@@ -1847,6 +1847,13 @@ teacher answers it — and `shared/js/student-bell.js` counts the same rows, so 
 while the queue still shows the row. `homework.submitted` is the confirmation toast; the *status label* is
 `homework.withTeacher`, because a state and a confirmation are different sentences.
 
+Grading is the middle of a handoff, not the end of a task. When a teacher saves a review,
+`teacher.html` leaves a banner above the (reloaded) list: "Review saved. Next: the recap is what carries
+this feedback to <name>." with one button that opens the recap view. The banner *is* the confirmation, so
+no toast fires on top of it — one action gets one acknowledgement. And an empty list under the
+"unreviewed" filter says "Nothing waiting for review.", because a clear desk and a failed load must not
+read the same.
+
 Deadline wording lives in `shared/js/due-words.js` (`window.CosyDueWords.words(dueAt, now, prefix)`), so a
 teacher and a student describing the same deadline say the same thing: the caller supplies the key prefix
 (`student.attention`, `teacher.attention`) and each locale supplies the words. Count days in local

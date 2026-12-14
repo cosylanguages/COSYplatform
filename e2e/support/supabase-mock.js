@@ -219,6 +219,22 @@ class SupabaseMock {
       });
     }
 
+    // One piece of writing waiting to be graded, so the review flow has something to act on.
+    this.submissions = options.submissions === true ? [
+      {
+        id: 'ffffffff-ffff-4fff-8fff-ffffffffffff',
+        student_id: '11111111-1111-4111-8111-111111111111',
+        lesson_id: 'lessons/it-b1/3.json',
+        field_key: 'homework:writing',
+        kind: 'text',
+        text_content: 'Ieri sono andata al mercato e ho comprato delle mele.',
+        status: 'submitted',
+        feedback: null,
+        audio_path: null,
+        created_at: new Date(Date.now() - 60 * 60 * 1000).toISOString()
+      }
+    ] : [];
+
     // Handed in and not yet marked: the student is waiting on the teacher.
     this.homework = options.submittedHomework === true ? [
       {
@@ -453,6 +469,7 @@ class SupabaseMock {
       case 'teaching_sessions': return this.teachingSessions;
       case 'lesson_credits': return this.credits;
       case 'homework_assignments': return this.assignments;
+      case 'lesson_submissions': return this.submissions;
       default: return null;
     }
   }

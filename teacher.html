@@ -2478,6 +2478,7 @@
                     <option value="">${(window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("teacher.selectStudent") : "All students"}</option>
                   </select>
                 </div>
+                <div id="teacher-review-next-step"></div>
                 <div id="student-submissions-container">
                   <p class="teacher-empty">Loading submissions…</p>
                 </div>
@@ -5026,7 +5027,11 @@
       }
 
       if (subs.length === 0) {
-        const noSubsText = (window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("teacher.noSubmissions") : "No submissions found.";
+        const t = (window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t.bind(window.CosyI18n) : (key) => key;
+        // Under "unreviewed", an empty list means the desk is clear — not that loading failed.
+        const noSubsText = statusFilter === "unreviewed"
+          ? t("teacher.noSubmissionsUnreviewed")
+          : t("teacher.noSubmissions");
         container.innerHTML = `<p style="color: var(--cosy-color-ink-muted, #64748b); font-size: 0.85rem;">${noSubsText}</p>`;
         return;
       }
@@ -5125,7 +5130,7 @@
                   </div>
                   <textarea id="${textareaId}" style="width: 100%; height: 55px; padding: 6px; font-size: 0.85rem; border: 1px solid #cbd5e1; border-radius: 6px; resize: vertical; font-family: inherit;">${escapeHtml(sub.feedback || "")}</textarea>
                   <div style="display: flex; justify-content: flex-end; margin-top: 6px;">
-                    <button onclick="saveSubmissionReview('${sub.id}', '${textareaId}')" style="background: #0369a1; color: white; border: none; border-radius: 6px; padding: 4px 12px; font-size: 0.8rem; font-weight: 600; cursor: pointer;">${(window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("teacher.markReviewed") : "Mark reviewed"}</button>
+                    <button onclick="saveSubmissionReview('${sub.id}', '${textareaId}', '${escapeHtml(sub.student_id || '')}')" style="background: #0369a1; color: white; border: none; border-radius: 6px; padding: 4px 12px; font-size: 0.8rem; font-weight: 600; cursor: pointer;">${(window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("teacher.markReviewed") : "Mark reviewed"}</button>
                   </div>
                 </div>
               </div>
@@ -5142,7 +5147,37 @@
       container.innerHTML = html;
     }
 
-    async function saveSubmissionReview(submissionId, textareaId) {
+    // Grading is the middle of a handoff, not the end: the student is waiting on
+    // feedback, and the recap is what carries it to them. Say so while the lesson
+    // is still fresh, rather than leaving the recap to be found as a separate job.
+    function showReviewNextStep(studentId) {
+      const host = document.getElementById('teacher-review-next-step');
+      if (!host) return false;
+      const t = (window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t.bind(window.CosyI18n) : (key, params) => key;
+      const name = ((window.studentProfilesMap || {})[studentId] || {}).display_name || '';
+      const message = name
+        ? t('teacher.review.nextRecapNamed', { name })
+        : t('teacher.review.nextRecap');
+      host.innerHTML = `
+        <div class="teacher-review-next" role="status">
+          <p class="teacher-review-next__text"><strong>${escapeHtml(t('teacher.review.saved'))}</strong> ${escapeHtml(message)}</p>
+          <button type="button" class="teacher-review-next__action" onclick="goToRecapsFromReview()">${escapeHtml(t('teacher.review.writeRecap'))}</button>
+        </div>`;
+      return true;
+    }
+
+    function goToRecapsFromReview() {
+      const host = document.getElementById('teacher-review-next-step');
+      if (host) host.innerHTML = '';
+      if (window.CosyShell && typeof window.CosyShell.go === 'function') {
+        window.CosyShell.go('recaps');
+        return;
+      }
+      const link = document.querySelector('.cosy-shell__nav a[data-view="recaps"]');
+      if (link) link.click();
+    }
+
+    async function saveSubmissionReview(submissionId, textareaId, studentId) {
       const textarea = document.getElementById(textareaId);
       if (!textarea) return;
 
@@ -5170,7 +5205,10 @@
 
         if (error) throw error;
 
-        if (window.CosyUI) window.CosyUI.toast((window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("teacher.reviewSaved") : "Review saved and status updated!");
+        // The banner already says the review is saved; a toast on top would say it twice.
+        if (!showReviewNextStep(studentId) && window.CosyUI) {
+          window.CosyUI.toast((window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t("teacher.reviewSaved") : "Review saved and status updated!");
+        }
         loadTeacherSubmissions();
       } catch (err) {
         console.error("saveSubmissionReview error:", err);
@@ -5193,6 +5231,8 @@
     window.loadTeacherSubmissions = loadTeacherSubmissions;
     window.renderGroupedSubmissions = renderGroupedSubmissions;
     window.saveSubmissionReview = saveSubmissionReview;
+    window.showReviewNextStep = showReviewNextStep;
+    window.goToRecapsFromReview = goToRecapsFromReview;
     window.escapeHtml = escapeHtml;
 
     /* Web-Based Lesson Creator Modal Implementation */
