@@ -55,6 +55,8 @@ test('homework past its due date reaches both the teacher queue and the bell', a
   await expect(queue.locator('.teacher-attention__item')).toHaveCount(1);
   await expect(queue).toContainText('Overdue homework');
   await expect(queue).toContainText('Rewrite the introduction');
+  // Days, not a date: the same words the student sees on their own row.
+  await expect(queue).toContainText('overdue by 2 days');
 
   await expect(page.locator('#cosy-shell-bell-count')).toHaveText('1');
   await page.click('#cosy-shell-bell');

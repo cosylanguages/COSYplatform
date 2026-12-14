@@ -1840,6 +1840,11 @@ student has not read. One item names that item in the verb (`Open “Riscrivi la
 the list (`Open homework`). The next lesson is deliberately not a row: it keeps its own card directly
 below, so the queue never repeats it. Nothing waiting and nothing booked is one row that books a
 lesson; a booked lesson with nothing to do is the all-clear card.
+Deadline wording lives in `shared/js/due-words.js` (`window.CosyDueWords.words(dueAt, now, prefix)`), so a
+teacher and a student describing the same deadline say the same thing: the caller supplies the key prefix
+(`student.attention`, `teacher.attention`) and each locale supplies the words. Count days in local
+calendar days, never 24-hour blocks, and treat a falsy `due_at` as "no deadline" — `new Date(null)` is the
+epoch, not unknown.
 Homework rows are sorted by deadline and carry the deadline in words ("Due today", "Due tomorrow",
 "Due in 4 days", "Overdue by 3 days"), computed by `dueWords()` from local calendar days so a 23:00
 deadline still reads as today; an overdue row turns amber. Rows with no `due_at` get no deadline line

@@ -171,6 +171,8 @@
       missedSessions,
       assignmentState,
       scheduleState,
+      // render() needs the same clock the rows were computed with.
+      now,
       total: unreviewed.length + quiet.length + lowAccuracy.length + overdueAssignments.length +
         missedSessions.length + recapSessions.length + helpWaiting.length
     };
@@ -275,6 +277,7 @@
     }
 
     const rows = [];
+    const now = state && state.now ? state.now : Date.now();
 
     if (state.helpWaiting && state.helpWaiting.length > 0) {
       const title = state.helpWaiting.length === 1
@@ -301,10 +304,16 @@
       const action = assignmentHref
         ? t('teacher.attention.openHomework')
         : t('teacher.attention.actionStudent');
-      const dueDate = window.CosyI18n && typeof window.CosyI18n.formatDate === 'function'
-        ? window.CosyI18n.formatDate(item.due_at)
-        : new Date(item.due_at).toLocaleDateString();
-      const detail = `${name} · ${item.title || ''} · ${t('teacher.attention.dueDate', { date: dueDate })}`;
+      // "Overdue by 3 days" beats "Due 11/30/2026": one is a fact, the other is homework.
+      const due = window.CosyDueWords ? window.CosyDueWords.words(item.due_at, now, 'teacher.attention') : null;
+      const dueText = due
+        ? t(due.key, due.params)
+        : t('teacher.attention.dueDate', {
+            date: window.CosyI18n && typeof window.CosyI18n.formatDate === 'function'
+              ? window.CosyI18n.formatDate(item.due_at)
+              : new Date(item.due_at).toLocaleDateString()
+          });
+      const detail = `${name} · ${item.title || ''} · ${dueText}`;
       rows.push(`
         <a class="teacher-attention__item" href="${escapeHtml(href)}"${navAttr(href, personRow)}${personRow ? studentAttr({ student_id: item.student_id, profile: item.student_profile }, studentLabel) : ''}>
           <span class="teacher-attention__icon" aria-hidden="true">${glyph('clock')}</span>

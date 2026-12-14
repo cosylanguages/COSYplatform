@@ -6,6 +6,7 @@ const path = require('node:path');
 const test = require('node:test');
 
 global.window = {};
+require('../shared/js/due-words.js');
 require('../shared/js/teacher-attention.js');
 const { computeAttention, render, mount } = global.window.CosyTeacherAttention;
 
@@ -46,6 +47,11 @@ function translate(key, params = {}) {
     'teacher.attention.overdueLabel': 'Overdue homework',
     'teacher.attention.openHomework': 'Open assignment',
     'teacher.attention.dueDate': `Due ${params.date}`,
+    'teacher.attention.dueToday': 'due today',
+    'teacher.attention.dueTomorrow': 'due tomorrow',
+    'teacher.attention.dueIn': `due in ${params.count} days`,
+    'teacher.attention.dueOverdueOne': 'overdue since yesterday',
+    'teacher.attention.dueOverdue': `overdue by ${params.count} days`,
     'teacher.attention.moreOverdue': `+ ${params.count} more overdue`,
     'teacher.attention.assignmentError': 'Overdue homework could not be loaded.',
     'teacher.attention.missedSession': 'Missed session',
@@ -265,7 +271,7 @@ test('overdue homework opens the exact student assignment in its enrollment cont
 
   assert.match(html, /href="homework\.html\?course=general-en-b2&amp;lesson=en-b2-budget&amp;homework=h1&amp;enrollment=e1&amp;student=s1"/);
   assert.match(html, /Overdue homework/);
-  assert.match(html, /Mina · Review the budget · Due/);
+  assert.match(html, /Mina · Review the budget · overdue since yesterday/);
   assert.match(html, /Open assignment/);
 });
 
@@ -387,6 +393,11 @@ test('attention queue messages exist in all shipped locales', () => {
     'teacher.attention.overdueLabel',
     'teacher.attention.openHomework',
     'teacher.attention.dueDate',
+    'teacher.attention.dueToday',
+    'teacher.attention.dueTomorrow',
+    'teacher.attention.dueIn',
+    'teacher.attention.dueOverdueOne',
+    'teacher.attention.dueOverdue',
     'teacher.attention.moreOverdue',
     'teacher.attention.assignmentError',
     'teacher.attention.missedSession',
@@ -678,6 +689,7 @@ test('pressing the toggle reveals the rest and flips its own label', () => {
 
   const previous = global.window;
   global.window = dom.window;
+  delete require.cache[require.resolve('../shared/js/due-words.js')];
   delete require.cache[require.resolve('../shared/js/teacher-attention.js')];
   require('../shared/js/teacher-attention.js');
   const queue = global.window.CosyTeacherAttention;
@@ -720,4 +732,59 @@ test('pressing the toggle reveals the rest and flips its own label', () => {
   assert.match(toggle.textContent, /Show all/);
 
   global.window = previous;
+});
+
+// The teacher and the student describe the same deadline with the same words.
+test('an overdue row counts the days instead of printing a date', () => {
+  const html = render(computeAttention({
+    progressRows: [], submissions: [], sessions: [], helpRequests: [],
+    assignments: [{
+      homework_id: 'h1',
+      student_id: 's1',
+      student_profile: { display_name: 'Mina' },
+      title: 'Review the budget',
+      status: 'assigned',
+      due_at: new Date(NOW - 3 * DAY).toISOString()
+    }],
+    now: NOW
+  }), translate, label);
+
+  assert.match(html, /overdue by 3 days/);
+  assert.doesNotMatch(html, /\d{1,2}\/\d{1,2}\/\d{4}/);
+});
+
+test('homework with no deadline is not called overdue', () => {
+  const html = render(computeAttention({
+    progressRows: [], submissions: [], sessions: [], helpRequests: [],
+    assignments: [{
+      homework_id: 'h1',
+      student_id: 's1',
+      student_profile: { display_name: 'Mina' },
+      title: 'Review the budget',
+      status: 'assigned',
+      due_at: null
+    }],
+    now: NOW
+  }), translate, label);
+
+  assert.match(html, /All clear/);
+  assert.doesNotMatch(html, /Overdue homework/);
+});
+
+test('the shared clock decides the wording, not the wall clock', () => {
+  const state = computeAttention({
+    progressRows: [], submissions: [], sessions: [], helpRequests: [],
+    assignments: [{
+      homework_id: 'h1',
+      student_id: 's1',
+      student_profile: { display_name: 'Mina' },
+      title: 'Review the budget',
+      status: 'assigned',
+      due_at: new Date(NOW - 5 * DAY).toISOString()
+    }],
+    now: NOW
+  });
+
+  assert.equal(state.now, NOW);
+  assert.match(render(state, translate, label), /overdue by 5 days/);
 });

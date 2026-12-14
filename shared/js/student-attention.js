@@ -81,23 +81,9 @@
     });
   }
 
-  function startOfDay(ms) {
-    const date = new Date(ms);
-    date.setHours(0, 0, 0, 0);
-    return date.getTime();
-  }
-
-  // A deadline said in days, because "12/03" makes the reader do arithmetic.
+  // The wording lives in shared/js/due-words.js, so both roles say the same thing.
   function dueWords(dueAt, now) {
-    if (!dueAt) return null;
-    const at = new Date(dueAt).getTime();
-    if (Number.isNaN(at)) return null;
-    const days = Math.round((startOfDay(at) - startOfDay(now)) / 86400000);
-    if (days < -1) return { key: 'student.attention.dueOverdue', params: { count: Math.abs(days) } };
-    if (days === -1) return { key: 'student.attention.dueOverdueOne' };
-    if (days === 0) return { key: 'student.attention.dueToday' };
-    if (days === 1) return { key: 'student.attention.dueTomorrow' };
-    return { key: 'student.attention.dueIn', params: { count: days } };
+    return window.CosyDueWords ? window.CosyDueWords.words(dueAt, now, 'student.attention') : null;
   }
 
   function dueAt(row) {

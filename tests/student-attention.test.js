@@ -12,6 +12,7 @@ const LANGS = ['en', 'fr', 'it', 'el', 'ru'];
 const dictionaries = Object.fromEntries(LANGS.map(lang => [lang, JSON.parse(read(`shared/i18n/${lang}.json`))]));
 
 const dom = new JSDOM('<body></body>', { url: 'https://cosy.test/student.html', runScripts: 'outside-only' });
+dom.window.eval(read('shared/js/due-words.js'));
 dom.window.eval(read('shared/js/student-attention.js'));
 const { computeNextSteps, render } = dom.window.CosyStudentAttention;
 
