@@ -144,3 +144,59 @@ test('every language answers with its own words', () => {
     assert.doesNotMatch(html, /student\.attention\./, `${lang} has an untranslated key`);
   });
 });
+
+// A deadline said in days, because "14/12" makes the reader do arithmetic.
+test('the homework row says when it is due', () => {
+  const words = (offsetDays) => {
+    const state = computeNextSteps({ homework: [homework({ dueAt: new Date(NOW + offsetDays * DAY).toISOString() })], now: NOW });
+    const meta = state.steps[0].metaKey;
+    return meta ? en(meta.key, meta.params) : '';
+  };
+
+  assert.equal(words(0), 'Due today');
+  assert.equal(words(1), 'Due tomorrow');
+  assert.equal(words(4), 'Due in 4 days');
+  assert.equal(words(-1), 'Overdue since yesterday');
+  assert.equal(words(-3), 'Overdue by 3 days');
+});
+
+test('an overdue deadline is amber and a future one is not', () => {
+  const late = computeNextSteps({ homework: [homework({ dueAt: new Date(NOW - 2 * DAY).toISOString() })], now: NOW });
+  const ahead = computeNextSteps({ homework: [homework({ dueAt: new Date(NOW + 2 * DAY).toISOString() })], now: NOW });
+  assert.equal(late.steps[0].tone, 'urgent');
+  assert.equal(ahead.steps[0].tone, '');
+});
+
+test('several homework rows are read soonest deadline first', () => {
+  const state = computeNextSteps({
+    homework: [
+      homework({ id: 'far', dueAt: new Date(NOW + 9 * DAY).toISOString() }),
+      homework({ id: 'late', dueAt: new Date(NOW - 2 * DAY).toISOString() }),
+      homework({ id: 'soon', dueAt: new Date(NOW + 1 * DAY).toISOString() })
+    ],
+    now: NOW
+  });
+
+  // The row names the deadline that arrives first, not the one the page happened to list first.
+  const meta = state.steps[0].metaKey;
+  assert.equal(en(meta.key, meta.params), 'Overdue by 2 days');
+});
+
+test('homework without a due date is not given words it cannot support', () => {
+  const state = computeNextSteps({ homework: [homework({ dueAt: null })], now: NOW });
+  assert.equal(state.steps[0].metaKey, null);
+});
+
+test('the deadline is drawn as its own quiet line', () => {
+  const html = render(computeNextSteps({ homework: [homework({ dueAt: new Date(NOW).toISOString() })], now: NOW }), en);
+  assert.match(html, /student-attention__due">Due today</);
+});
+
+test('every language can say a deadline', () => {
+  for (const lang of LANGS) {
+    for (const key of ['student.attention.dueToday', 'student.attention.dueTomorrow', 'student.attention.dueIn', 'student.attention.dueOverdueOne', 'student.attention.dueOverdue']) {
+      assert.equal(typeof dictionaries[lang][key], 'string', `${lang} is missing ${key}`);
+      assert.ok(dictionaries[lang][key].length > 0, `${lang} has an empty ${key}`);
+    }
+  }
+});

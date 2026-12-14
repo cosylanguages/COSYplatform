@@ -23,6 +23,11 @@
     'student.attention.openHomeworkOne': 'Open “{title}”',
     'student.attention.openHomework': 'Open homework',
     'student.attention.homeworkDetail': 'From your teacher',
+    'student.attention.dueToday': 'Due today',
+    'student.attention.dueTomorrow': 'Due tomorrow',
+    'student.attention.dueIn': 'Due in {count} days',
+    'student.attention.dueOverdueOne': 'Overdue since yesterday',
+    'student.attention.dueOverdue': 'Overdue by {count} days',
     'student.attention.overdueDetail': '{count} are overdue',
     'student.attention.readRecapOne': 'Read “{title}”',
     'student.attention.readRecaps': 'Read the recaps',
@@ -76,6 +81,31 @@
     });
   }
 
+  function startOfDay(ms) {
+    const date = new Date(ms);
+    date.setHours(0, 0, 0, 0);
+    return date.getTime();
+  }
+
+  // A deadline said in days, because "12/03" makes the reader do arithmetic.
+  function dueWords(dueAt, now) {
+    if (!dueAt) return null;
+    const at = new Date(dueAt).getTime();
+    if (Number.isNaN(at)) return null;
+    const days = Math.round((startOfDay(at) - startOfDay(now)) / 86400000);
+    if (days < -1) return { key: 'student.attention.dueOverdue', params: { count: Math.abs(days) } };
+    if (days === -1) return { key: 'student.attention.dueOverdueOne' };
+    if (days === 0) return { key: 'student.attention.dueToday' };
+    if (days === 1) return { key: 'student.attention.dueTomorrow' };
+    return { key: 'student.attention.dueIn', params: { count: days } };
+  }
+
+  function dueAt(row) {
+    if (!row || !row.dueAt) return Infinity;
+    const ms = new Date(row.dueAt).getTime();
+    return Number.isNaN(ms) ? Infinity : ms;
+  }
+
   function homeworkHref(homework) {
     const params = new URLSearchParams();
     if (homework.courseId) params.set('course', homework.courseId);
@@ -91,7 +121,10 @@
   }
 
   function computeNextSteps({ homework, sessions, recaps, now = Date.now() }) {
-    const due = (Array.isArray(homework) ? homework : []).filter(row => row && row.status === 'assigned');
+    // Soonest deadline first: the order of the list is the order of the work.
+    const due = (Array.isArray(homework) ? homework : [])
+      .filter(row => row && row.status === 'assigned')
+      .sort((a, b) => dueAt(a) - dueAt(b));
     const overdue = due.filter(row => row.dueAt && new Date(row.dueAt).getTime() < now);
     const next = nextSession(sessions, now);
     const fresh = freshRecaps(recaps, now);
@@ -108,6 +141,8 @@
         detail: only ? [only.title, only.courseTitle].filter(Boolean).join(' · ') : '',
         detailKey: only ? '' : (overdue.length ? 'student.attention.overdueDetail' : 'student.attention.homeworkDetail'),
         detailParams: { count: overdue.length },
+        // The deadline rides along, so the row answers "when" as well as "what".
+        metaKey: dueWords(due[0] && due[0].dueAt, now),
         verbKey: only ? 'student.attention.openHomeworkOne' : 'student.attention.openHomework',
         verbParams: only ? { title: only.title } : undefined,
         href: only ? homeworkHref(only) : 'homework.html'
@@ -178,6 +213,7 @@
 
     const rows = steps.map(step => {
       const detail = step.detail || (step.detailKey ? t(step.detailKey, step.detailParams) : '');
+      const meta = step.metaKey ? t(step.metaKey.key, step.metaKey.params) : '';
       const viewAttr = step.view ? ` data-student-nav="${escapeHtml(step.view)}"` : '';
       const toneClass = step.tone === 'urgent' ? ' student-attention__item--urgent' : '';
       return `
@@ -186,6 +222,7 @@
           <span class="student-attention__body">
             <strong>${escapeHtml(t(step.titleKey, step.titleParams))}</strong>
             ${detail ? `<small>${escapeHtml(detail)}</small>` : ''}
+            ${meta ? `<small class="student-attention__due">${escapeHtml(meta)}</small>` : ''}
           </span>
           <span class="student-attention__action">${escapeHtml(t(step.verbKey, step.verbParams))}</span>
         </a>`;

@@ -1840,8 +1840,12 @@ student has not read. One item names that item in the verb (`Open “Riscrivi la
 the list (`Open homework`). The next lesson is deliberately not a row: it keeps its own card directly
 below, so the queue never repeats it. Nothing waiting and nothing booked is one row that books a
 lesson; a booked lesson with nothing to do is the all-clear card.
+Homework rows are sorted by deadline and carry the deadline in words ("Due today", "Due tomorrow",
+"Due in 4 days", "Overdue by 3 days"), computed by `dueWords()` from local calendar days so a 23:00
+deadline still reads as today; an overdue row turns amber. Rows with no `due_at` get no deadline line
+and sort last — `new Date(null)` is the epoch, not "unknown", so both helpers guard for it.
 The module is `shared/js/student-attention.js` (pure `computeNextSteps`, reads the lists
-`studentBellState` already holds), styles are `shared/css/student-attention.css`, and 15
+`studentBellState` already holds), styles are `shared/css/student-attention.css`, and 20
 `student.attention.*` keys live in all five locales; the non-English copy still needs a native read.
 `refreshStudentNextSteps()` is called first inside `refreshStudentNotifications()`, so the card and the
 bell never disagree. Rows that point at another view carry `data-student-nav` and are handled by one

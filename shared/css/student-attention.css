@@ -151,3 +151,13 @@
     justify-self: start;
   }
 }
+
+/* The deadline is a second line of quiet text, not a second title. */
+.student-attention__due {
+  color: var(--cosy-color-ink-soft, #6b7280);
+}
+
+.student-attention__item--urgent .student-attention__due {
+  color: var(--student-primary, #b45309);
+  font-weight: 700;
+}
