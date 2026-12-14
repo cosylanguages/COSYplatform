@@ -1848,7 +1848,10 @@ separation, all-clear, mixed render, mount, preview and the static flag guard. P
 `docs/FOUNDER_ATTENTION_QUEUE_PLAN.md`. The live floor reads `classroom_sessions` through
 `list_live_rooms()` in `shared/js/founder-live-floor.js`, which `refreshFounderLiveFloor()` mounts and
 re-reads every 60 seconds; `?founderLive=0` is the off switch and a failed read shows an alert card
-instead of an empty section.
+instead of an empty section. Each row also says how many students are waiting for help:
+`attachHelpCounts(client, rooms)` asks `list_session_help_requests` once per live room (founders may read
+any room, so `list_live_rooms()` did not need widening) and keeps a `pendingHelpCount`; a room that
+fails to answer simply shows no chip, and the summary adds the total.
 
 ## Classroom lesson path
 `classroom.html` now carries a slim lesson path by default; `?classroomJourney=0` is the off switch.

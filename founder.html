@@ -264,11 +264,11 @@
       try {
         const { data, error } = await client.rpc('list_live_rooms');
         if (error) throw error;
-        window.CosyFounderLiveFloor.mount({
-          container,
-          rooms: Array.isArray(data) ? data : [],
-          now: Date.now()
-        });
+        const rooms = Array.isArray(data) ? data : [];
+        const withHelp = typeof window.CosyFounderLiveFloor.attachHelpCounts === 'function'
+          ? await window.CosyFounderLiveFloor.attachHelpCounts(client, rooms)
+          : rooms;
+        window.CosyFounderLiveFloor.mount({ container, rooms: withHelp, now: Date.now() });
       } catch (error) {
         console.warn('[founder] Live room loading failed:', error);
         container.hidden = false;

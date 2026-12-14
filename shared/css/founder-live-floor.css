@@ -105,6 +105,25 @@
   text-align: right;
 }
 
+.founder-live-floor__help,
+.founder-live-floor__summary-help {
+  color: #b45309;
+  font-size: 0.76rem;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.founder-live-floor__help::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: #f59e0b;
+  vertical-align: 1px;
+}
+
 .founder-live-floor__empty {
   display: flex;
   align-items: center;

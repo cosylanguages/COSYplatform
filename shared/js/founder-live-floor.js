@@ -35,7 +35,8 @@
       teacherCount: Number(row.teacher_count || 0),
       studentCount: Number(row.student_count || 0),
       observerCount: Number(row.observer_count || 0),
-      maxParticipants: Number(row.max_participants || 10)
+      maxParticipants: Number(row.max_participants || 10),
+      pendingHelpCount: Number(row.pending_help_count || row.pendingHelpCount || 0)
     };
   }
 
@@ -43,10 +44,12 @@
     const live = Array.isArray(rooms) ? rooms : [];
     const hosts = new Set(live.map(room => room.hostName)).size;
     const participants = live.reduce((sum, room) => sum + room.participantCount, 0);
+    const waitingHelp = live.reduce((sum, room) => sum + (room.pendingHelpCount || room.pending_help_count || 0), 0);
     return {
       rooms: live.length,
       hosts,
-      participants
+      participants,
+      waitingHelp
     };
   }
 
@@ -68,6 +71,7 @@
           <span class="founder-live-floor__counts">
             <strong>${room.participantCount}/${room.maxParticipants}</strong>
             <small>${room.studentCount} students · ${room.teacherCount} teachers${room.observerCount ? ' · ' + room.observerCount + ' observers' : ''}</small>
+            ${room.pendingHelpCount ? `<em class="founder-live-floor__help">${room.pendingHelpCount} waiting for help</em>` : ''}
           </span>
           <span class="founder-live-floor__elapsed">${escapeHtml(elapsedLabel(room.startedAt, now))}</span>
         </div>`;
@@ -88,10 +92,30 @@
             <span><strong>${summary.rooms}</strong> rooms</span>
             <span><strong>${summary.hosts}</strong> hosts</span>
             <span><strong>${summary.participants}</strong> people</span>
+            ${summary.waitingHelp ? `<span class="founder-live-floor__summary-help"><strong>${summary.waitingHelp}</strong> waiting for help</span>` : ''}
           </div>
         </div>
         <div class="founder-live-floor__list">${items}</div>
       </section>`;
+  }
+
+  // Founders may read any room's help history, so the floor asks per room rather
+  // than widening list_live_rooms(). A failed read leaves the count at zero.
+  async function attachHelpCounts(client, rooms) {
+    const live = Array.isArray(rooms) ? rooms : [];
+    if (!client || typeof client.rpc !== 'function' || !live.length) return live;
+    return Promise.all(live.map(async room => {
+      const sessionId = room && (room.sessionId || room.session_id);
+      if (!sessionId) return room;
+      try {
+        const { data, error } = await client.rpc('list_session_help_requests', { p_session_id: sessionId });
+        if (error) throw error;
+        const pending = (Array.isArray(data) ? data : []).filter(row => row && row.status === 'pending').length;
+        return Object.assign({}, room, { pendingHelpCount: pending });
+      } catch (error) {
+        return room;
+      }
+    }));
   }
 
   function mount(options) {
@@ -102,6 +126,7 @@
   }
 
   window.CosyFounderLiveFloor = {
+    attachHelpCounts,
     elapsedLabel,
     normaliseRoom,
     renderSummary,
