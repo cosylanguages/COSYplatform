@@ -2096,6 +2096,25 @@ above the fold; the library and the archives sit under a group label. Every entr
 `shell.group.teaching` and `shell.group.records` join `shell.group.extras` and
 `shell.group.account`. `e2e/role-nav-order.spec.js` pins the first five entries per role.
 
+### What the student just did
+
+The teacher's home answers "what needs me now"; the student's home answers two questions, and the
+second one is "what did I just do". `shared/js/student-last-lesson.js` (`CosyStudentLastLesson`)
+paints the card under the next-lesson hero from reads the page already performs: the history from
+`CosyStudentLessons` (which now hands it over through `onData`) and the recap rows the Recaps view
+loads. `pick()` takes the newest lesson that actually happened — `completed` or `pending`, never
+`no_show` or `cancelled`, because a missed lesson is not something the student did — and gives up
+after `MAX_AGE_DAYS` (30) so the card never claims a lesson from last term just finished. A recap
+is matched by `lesson_id`, then by lesson title when the id is missing, so a teacher who titled the
+recap slightly differently still gets credit for it. With a recap the card says "Your recap is
+ready" and opens the Recaps view through `CosyShell.go`; without one it says the teacher is
+writing it, or that the lesson is not confirmed yet when the session is still `pending`. The
+section stays `hidden` when there is nothing to report, so a student with no lessons sees no empty
+box. Copy: seven `student.lastLesson.*` keys in five locales; `tests/student-last-lesson.test.js`
+covers the pick, the skipped statuses, the age cap, both recap matches, escaping, the hidden
+state and the shell hand-off, and `e2e/student-last-lesson.spec.js` walks the card into the
+Recaps view.
+
 The footer carries only what has no place in the menu. Homework left the teacher and founder
 footers because the page has no meaning without a student attached: teachers open it from a
 student's row, and the founder goes through `profile.html?mode=founder`.

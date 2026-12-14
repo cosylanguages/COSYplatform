@@ -218,6 +218,7 @@
       state.error = true;
     }
     paint();
+    if (typeof options.onData === 'function') options.onData(state.history);
   }
 
   window.CosyStudentLessons = {

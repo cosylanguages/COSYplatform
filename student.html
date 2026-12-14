@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="shared/css/dashboard-shell.css?v=20261208-1">
   <link rel="stylesheet" href="shared/css/student-continue.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/student-next.css?v=20261214-1">
+  <link rel="stylesheet" href="shared/css/student-last-lesson.css?v=20261214-1">
   <link rel="stylesheet" href="shared/css/student-schedule.css?v=20261214-1">
   <link rel="stylesheet" href="shared/css/student-homework.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/student-weekly.css?v=20261207-1">
@@ -504,6 +505,7 @@
   <script src="shared/js/student-continue.js?v=20261207-3" defer></script>
   <script src="shared/js/bell-items.js?v=20261214-1" defer></script>
   <script src="shared/js/student-bell.js?v=20261214-1" defer></script>
+  <script src="shared/js/student-last-lesson.js?v=20261214-1" defer></script>
   <script src="shared/js/student-schedule.js?v=20261214-2" defer></script>
   <script src="shared/js/student-homework.js?v=20261207-3" defer></script>
   <script src="shared/js/student-lessons.js?v=20261209-1" defer></script>
@@ -797,6 +799,8 @@
           </div>
 
           <section id="student-next" aria-labelledby="student-next-title" hidden></section>
+
+          <section id="student-last-lesson" aria-labelledby="student-last-lesson-title" hidden></section>
 
           <section id="student-continue" aria-labelledby="student-continue-title" ${STUDENT_CONTINUE_ENABLED ? '' : 'hidden'}></section>
 
@@ -1319,6 +1323,7 @@
           container: document.getElementById('student-lessons'),
           client: window.CosyAuth ? window.CosyAuth.client : null,
           studentId: profile && profile.id,
+          onData: history => { studentLastLessonState.history = history; refreshStudentLastLesson(); },
           translate: (key, params) => (window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key, params) : key)
         });
       }
@@ -1329,7 +1334,12 @@
           window.CosyStudentRecaps.mount({
             container: recapsSection,
             client: recapsClient,
-            onData: rows => { studentBellState.recaps = rows; refreshStudentNotifications(); }
+            onData: rows => {
+              studentBellState.recaps = rows;
+              studentLastLessonState.recaps = rows;
+              refreshStudentNotifications();
+              refreshStudentLastLesson();
+            }
           });
         }
       }
@@ -1350,6 +1360,21 @@
         });
       });
       mountStudentShell(profile);
+    }
+
+    // "Your last lesson" reads the same history and recap rows the page already loads.
+    const studentLastLessonState = { history: null, recaps: null };
+    function refreshStudentLastLesson() {
+      const container = document.getElementById('student-last-lesson');
+      if (!container || !window.CosyStudentLastLesson) return;
+      if (!studentLastLessonState.history) return;
+      window.CosyStudentLastLesson.mount({
+        container,
+        history: studentLastLessonState.history,
+        recaps: studentLastLessonState.recaps,
+        locale: window.CosyI18n ? window.CosyI18n.lang : undefined,
+        translate: (key, params) => (window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key, params) : key)
+      });
     }
 
     // The bell lists what is waiting on the student, from the widgets the page already loads.
@@ -1401,7 +1426,7 @@
       const regs = document.getElementById('cosy-regulations-card');
       const widgets = regs && regs.nextElementSibling && !regs.nextElementSibling.id ? regs.nextElementSibling : null;
       const groups = {
-        home: [...byId('student-next', 'student-continue', 'student-today'), ...kids.filter(n => n.matches('.student-session-card'))],
+        home: [...byId('student-next', 'student-last-lesson', 'student-continue', 'student-today'), ...kids.filter(n => n.matches('.student-session-card'))],
         // "Schedule" is where the timetable lives: the next lessons, then the practice week.
         schedule: byId('student-upcoming', 'student-weekly'),
         lessons: byId('student-lessons'),

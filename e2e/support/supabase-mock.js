@@ -118,6 +118,32 @@ class SupabaseMock {
       }
     ];
     this.answers = [];
+    // The student reads their own history straight from teaching_sessions; the lesson
+    // matches a recap below, so the "Your last lesson" card can say the recap is ready.
+    this.teachingSessions = options.teachingHistory === true ? [
+      {
+        teaching_session_id: 'session-student-done-1',
+        student_id: '11111111-1111-4111-8111-111111111111',
+        teacher_id: '22222222-2222-4222-8222-222222222222',
+        course_id: 'general-it-b1',
+        lesson_id: 'lessons/it-b1/3.json',
+        lesson_title: 'Raccontare un episodio',
+        starts_at: new Date(Date.now() - 26 * 60 * 60 * 1000).toISOString(),
+        duration_minutes: 50,
+        status: 'completed'
+      },
+      {
+        teaching_session_id: 'session-student-next-1',
+        student_id: '11111111-1111-4111-8111-111111111111',
+        teacher_id: '22222222-2222-4222-8222-222222222222',
+        course_id: 'general-it-b1',
+        lesson_id: 'lessons/it-b1/4.json',
+        lesson_title: 'Descrivere una foto',
+        starts_at: new Date(Date.now() + 20 * 60 * 60 * 1000).toISOString(),
+        duration_minutes: 50,
+        status: 'scheduled'
+      }
+    ] : [];
     this.recaps = [
       {
         recap_id: 'cccccccc-cccc-4ccc-8ccc-cccccccccccc',
@@ -282,6 +308,7 @@ class SupabaseMock {
       case 'admin_audit_log': return this.audit;
       case 'lesson_progress': return this.progress;
       case 'lesson_answers': return this.answers;
+      case 'teaching_sessions': return this.teachingSessions;
       default: return null;
     }
   }
