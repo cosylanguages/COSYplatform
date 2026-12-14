@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="shared/css/student-continue.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/student-next.css?v=20261214-1">
   <link rel="stylesheet" href="shared/css/student-last-lesson.css?v=20261214-1">
+  <link rel="stylesheet" href="shared/css/wallet.css?v=20261214-1">
   <link rel="stylesheet" href="shared/css/student-schedule.css?v=20261214-1">
   <link rel="stylesheet" href="shared/css/student-homework.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/student-weekly.css?v=20261207-1">
@@ -506,6 +507,7 @@
   <script src="shared/js/bell-items.js?v=20261214-1" defer></script>
   <script src="shared/js/student-bell.js?v=20261214-1" defer></script>
   <script src="shared/js/student-last-lesson.js?v=20261214-1" defer></script>
+  <script src="shared/js/wallet.js?v=20261214-1" defer></script>
   <script src="shared/js/student-schedule.js?v=20261214-2" defer></script>
   <script src="shared/js/student-homework.js?v=20261207-3" defer></script>
   <script src="shared/js/student-lessons.js?v=20261209-1" defer></script>
@@ -801,6 +803,8 @@
           <section id="student-next" aria-labelledby="student-next-title" hidden></section>
 
           <section id="student-last-lesson" aria-labelledby="student-last-lesson-title" hidden></section>
+
+          <div id="student-credits" hidden></div>
 
           <section id="student-continue" aria-labelledby="student-continue-title" ${STUDENT_CONTINUE_ENABLED ? '' : 'hidden'}></section>
 
@@ -1359,6 +1363,14 @@
           }
         });
       });
+      if (window.CosyWallet) {
+        window.CosyWallet.mount({
+          container: document.getElementById('student-credits'),
+          role: 'student',
+          client: window.CosyAuth ? window.CosyAuth.client : null,
+          translate: (key, params) => (window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key, params) : key)
+        });
+      }
       mountStudentShell(profile);
     }
 
@@ -1426,7 +1438,7 @@
       const regs = document.getElementById('cosy-regulations-card');
       const widgets = regs && regs.nextElementSibling && !regs.nextElementSibling.id ? regs.nextElementSibling : null;
       const groups = {
-        home: [...byId('student-next', 'student-last-lesson', 'student-continue', 'student-today'), ...kids.filter(n => n.matches('.student-session-card'))],
+        home: [...byId('student-next', 'student-last-lesson', 'student-credits', 'student-continue', 'student-today'), ...kids.filter(n => n.matches('.student-session-card'))],
         // "Schedule" is where the timetable lives: the next lessons, then the practice week.
         schedule: byId('student-upcoming', 'student-weekly'),
         lessons: byId('student-lessons'),

@@ -2115,6 +2115,39 @@ covers the pick, the skipped statuses, the age cap, both recap matches, escaping
 state and the shell hand-off, and `e2e/student-last-lesson.spec.js` walks the card into the
 Recaps view.
 
+### One ledger, three questions
+
+Lesson credits are the only money concept in the product, and each role asks a different question
+of the same rows: the student "how many lessons do I have left", the teacher "how many did I
+teach this month", the founder "how many have I sold but not yet taught".
+`supabase/migrations/20261214000000_lesson_credits.sql` holds the ledger:
+`public.lesson_credits` is append-only, `delta` is never zero, `reason` is one of `purchase`,
+`lesson`, `refund`, `expiry`, `adjustment`, and a partial unique index on `teaching_session_id`
+stops one lesson being charged twice. Nothing is ever updated or deleted — the table is granted
+`SELECT, INSERT` only — because a correction is another row. A student reads their own rows, a
+teacher reads the rows of students they teach, and only a founder writes, and only as themselves.
+Two functions do the aggregating so no role pulls a whole school's ledger into the browser:
+`teacher_credit_summary()` (delivered in 30 days, in total, distinct students) and
+`founder_credit_summary()` (outstanding, used 30 days, purchased 30 days, students with credits).
+Outstanding counts only positive balances, so a student mid-correction never reduces the
+school's liability below zero.
+
+`shared/js/wallet.js` (`CosyWallet`) is the one place the sentence changes. `summarise()` sums the
+ledger for the balance and uses a 30-day window only for the words around it; `studentVoice`,
+`teacherVoice` and `founderVoice` turn the same numbers into the role's line, and `renderStrip`
+paints them all with one shape so the three workspaces cannot drift apart. The rule worth
+knowing: **a student with no ledger rows at all sees nothing**, because an empty ledger means the
+school has not recorded a credit yet, not that this student has spent everything; a student whose
+rows sum to zero does see the strip, and its note becomes "Ask us for a new pack" rather than a
+count of lessons used. The teacher's number is lessons taught, never money held, and the founder's
+is the liability. The strips live at `#student-credits` (Home, under the last lesson),
+`#teacher-credits` (Home, under the attention queue) and `#founder-credits` (Overview, under
+"what needs a founder"). Copy: thirteen `wallet.*` keys in five locales.
+`tests/wallet.test.js` covers the arithmetic, the window, broken rows, the three voices, the empty
+ledger, the hidden strip and the migration's guarantees; `e2e/wallet.spec.js` reads the same
+fixture as all three roles and checks that seven lessons left for the student are the seven the
+founder still owes.
+
 The footer carries only what has no place in the menu. Homework left the teacher and founder
 footers because the page has no meaning without a student attached: teachers open it from a
 student's row, and the founder goes through `profile.html?mode=founder`.

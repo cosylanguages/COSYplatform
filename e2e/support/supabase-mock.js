@@ -118,6 +118,13 @@ class SupabaseMock {
       }
     ];
     this.answers = [];
+    // A ledger with one purchase of ten lessons and three taught, so the balance is seven.
+    this.credits = options.credits === true ? [
+      { credit_id: 'credit-purchase-1', student_id: '11111111-1111-4111-8111-111111111111', teacher_id: null, delta: 10, reason: 'purchase', note: 'Pack of ten', created_at: new Date(Date.now() - 20 * 86400000).toISOString() },
+      { credit_id: 'credit-lesson-1', student_id: '11111111-1111-4111-8111-111111111111', teacher_id: '22222222-2222-4222-8222-222222222222', delta: -1, reason: 'lesson', note: null, created_at: new Date(Date.now() - 9 * 86400000).toISOString() },
+      { credit_id: 'credit-lesson-2', student_id: '11111111-1111-4111-8111-111111111111', teacher_id: '22222222-2222-4222-8222-222222222222', delta: -1, reason: 'lesson', note: null, created_at: new Date(Date.now() - 5 * 86400000).toISOString() },
+      { credit_id: 'credit-lesson-3', student_id: '11111111-1111-4111-8111-111111111111', teacher_id: '22222222-2222-4222-8222-222222222222', delta: -1, reason: 'lesson', note: null, created_at: new Date(Date.now() - 2 * 86400000).toISOString() }
+    ] : [];
     // The student reads their own history straight from teaching_sessions; the lesson
     // matches a recap below, so the "Your last lesson" card can say the recap is ready.
     this.teachingSessions = options.teachingHistory === true ? [
@@ -309,6 +316,7 @@ class SupabaseMock {
       case 'lesson_progress': return this.progress;
       case 'lesson_answers': return this.answers;
       case 'teaching_sessions': return this.teachingSessions;
+      case 'lesson_credits': return this.credits;
       default: return null;
     }
   }
@@ -476,6 +484,39 @@ class SupabaseMock {
           acknowledged_at: null
         }
       ]);
+    }
+    if (name === 'list_my_lesson_credits') {
+      const rows = this.credits
+        .filter(row => row.student_id === '11111111-1111-4111-8111-111111111111')
+        .map(row => ({
+          credit_id: row.credit_id,
+          delta: row.delta,
+          reason: row.reason,
+          note: row.note,
+          created_at: row.created_at
+        }));
+      return jsonResponse(route, 200, rows);
+    }
+    if (name === 'teacher_credit_summary') {
+      const taught = this.credits.filter(row => row.reason === 'lesson');
+      const recent = taught.filter(row => Date.now() - new Date(row.created_at).getTime() <= 30 * 86400000);
+      return jsonResponse(route, 200, [{
+        delivered_30d: recent.length,
+        delivered_total: taught.length,
+        students: new Set(taught.map(row => row.student_id)).size
+      }]);
+    }
+    if (name === 'founder_credit_summary') {
+      const balances = new Map();
+      this.credits.forEach(row => balances.set(row.student_id, (balances.get(row.student_id) || 0) + row.delta));
+      const recent = rows => rows.filter(row => Date.now() - new Date(row.created_at).getTime() <= 30 * 86400000);
+      return jsonResponse(route, 200, [{
+        outstanding: [...balances.values()].reduce((total, value) => total + Math.max(value, 0), 0),
+        used_30d: recent(this.credits.filter(row => row.reason === 'lesson')).length,
+        purchased_30d: recent(this.credits.filter(row => row.reason === 'purchase'))
+          .reduce((total, row) => total + row.delta, 0),
+        students_with_credits: [...balances.values()].filter(value => value > 0).length
+      }]);
     }
     if (name === 'list_my_lesson_recaps') {
       const limit = Number(body.p_limit);

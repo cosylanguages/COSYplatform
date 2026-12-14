@@ -1,0 +1,57 @@
+/* Lesson credits strip — the same shape in all three workspaces. */
+.wallet-strip {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--cosy-paper-rule);
+  background: var(--cosy-paper-card);
+  margin-bottom: 20px;
+}
+
+.wallet-strip__value {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1.5rem;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--cosy-color-ink);
+}
+
+.wallet-strip__body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.wallet-strip__label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--cosy-color-ink);
+}
+
+.wallet-strip__note {
+  font-size: 0.78rem;
+  color: var(--cosy-color-ink-muted);
+}
+
+.wallet-strip--attention {
+  border-left: 4px solid var(--cosy-color-warning, #b45309);
+}
+
+.wallet-strip--attention .wallet-strip__value {
+  color: var(--cosy-color-warning, #b45309);
+}
+
+.wallet-strip--quiet {
+  opacity: 0.85;
+}
+
+@media (max-width: 640px) {
+  .wallet-strip {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+}

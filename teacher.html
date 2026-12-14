@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="shared/styles/style.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/dashboard-shell.css?v=20261208-1">
   <link rel="stylesheet" href="shared/css/teacher-attention.css?v=20261207-1">
+  <link rel="stylesheet" href="shared/css/wallet.css?v=20261214-1">
   <link rel="stylesheet" href="shared/css/teacher-next.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/teacher-session-status.css?v=20261208-1">
   <link rel="stylesheet" href="shared/css/teacher-taught-lessons.css?v=20261209-1">
@@ -1248,6 +1249,7 @@
   <script src="shared/js/bell-items.js?v=20261214-1"></script>
   <script src="shared/js/help-queue.js?v=20261214-1"></script>
   <script src="shared/js/teacher-attention.js?v=20261214-2"></script>
+  <script src="shared/js/wallet.js?v=20261214-1"></script>
   <script src="shared/js/teacher-next.js?v=20261207-3"></script>
   <script src="shared/js/teacher-session-status.js?v=20261208-1"></script>
   <script src="shared/js/teacher-taught-lessons.js?v=20261209-1"></script>
@@ -1594,6 +1596,17 @@
       } catch (error) {
         console.warn('refreshTeacherNext error:', error);
       }
+    }
+
+    // The teacher's money question is about work already done: lessons taught, not money held.
+    function mountTeacherCredits() {
+      if (!window.CosyWallet) return;
+      window.CosyWallet.mount({
+        container: document.getElementById('teacher-credits'),
+        role: 'teacher',
+        client: window.CosyAuth ? window.CosyAuth.client : null,
+        translate: (key, params) => (window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key, params) : key)
+      });
     }
 
     function refreshTeacherAttentionQueue() {
@@ -2116,6 +2129,8 @@
 
             <div id="teacher-attention" hidden></div>
 
+            <div id="teacher-credits" hidden></div>
+
             <div class="teacher-dashboard-grid">
               <div class="teacher-column teacher-column--main">
                 <section class="teacher-card" id="teacher-schedule-section">
@@ -2431,6 +2446,7 @@
       loadTeacherSubmissions();
       mountTeacherSessionStatus();
       mountTeacherShell({ teacherName, isFounder });
+      mountTeacherCredits();
       mountTeacherRecaps();
       loadTeacherRecapSignals();
       startTeacherHelpPolling();
@@ -2503,7 +2519,7 @@
 
       const pick = (...sels) => sels.flatMap(sel => [...appRoot.querySelectorAll(sel)]);
       const groups = {
-        home: pick('#teacher-overview', '#teacher-session-status', '#teacher-next', '#teacher-attention', '.teacher-quick-card', '.teacher-appreciation'),
+        home: pick('#teacher-overview', '#teacher-session-status', '#teacher-next', '#teacher-attention', '#teacher-credits', '.teacher-quick-card', '.teacher-appreciation'),
         schedule: pick('#teacher-schedule-section'),
         students: pick('#my-students-section'),
         review: pick('#student-roster-section'),
