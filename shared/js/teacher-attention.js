@@ -60,6 +60,7 @@
     submissions,
     assignments,
     sessions,
+    recapsToWrite,
     assignmentState = 'ready',
     scheduleState = 'ready',
     profilesMap,
@@ -138,16 +139,30 @@
         return (Number.isFinite(aTime) ? aTime : 0) - (Number.isFinite(bTime) ? bTime : 0);
       });
 
+    // Rows come from CosyTeacherRecap.lessonsToRecap: the same list the bell counts.
+    const recapSessions = (Array.isArray(recapsToWrite) ? recapsToWrite : []).map(item => {
+      const studentId = item.studentId || item.student_id || '';
+      const profile = item.studentProfile || item.student_profile || profiles[studentId] || null;
+      return {
+        student_id: studentId,
+        student_name: studentName(profile, studentId, studentLabel),
+        lesson: item.lessonTitle || item.lesson_title || item.kind || '',
+        dateLabel: item.dateLabel || item.date_label || ''
+      };
+    });
+
     return {
       review,
       reviewCount: unreviewed.length,
+      recapSessions,
       quiet,
       lowAccuracy,
       overdueAssignments,
       missedSessions,
       assignmentState,
       scheduleState,
-      total: unreviewed.length + quiet.length + lowAccuracy.length + overdueAssignments.length + missedSessions.length
+      total: unreviewed.length + quiet.length + lowAccuracy.length + overdueAssignments.length +
+        missedSessions.length + recapSessions.length
     };
   }
 
@@ -262,6 +277,22 @@
         </a>`);
     }
 
+    if (state.recapSessions && state.recapSessions.length > 0) {
+      const title = state.recapSessions.length === 1
+        ? t('teacher.attention.recapTitleOne')
+        : t('teacher.attention.recapTitle', { count: state.recapSessions.length });
+      const names = state.recapSessions.slice(0, 3).map(item => item.student_name).join(' · ');
+      rows.push(`
+        <a class="teacher-attention__item" href="#teacher-recaps-section"${navAttr('#teacher-recaps-section')}>
+          <span class="teacher-attention__icon" aria-hidden="true">${glyph('send')}</span>
+          <span class="teacher-attention__body">
+            <strong>${escapeHtml(title)}</strong>
+            <small>${escapeHtml(names)}</small>
+          </span>
+          <span class="teacher-attention__action">${escapeHtml(t('teacher.attention.writeRecaps'))}</span>
+        </a>`);
+    }
+
     if (state.quiet.length > 0) {
       const title = state.quiet.length === 1
         ? t('teacher.attention.quietTitleOne')
@@ -333,13 +364,14 @@
       </section>`;
   }
 
-  function mount({ container, progressRows, submissions, assignments, sessions, assignmentState, scheduleState, profilesMap, studentLabel, now, translate }) {
+  function mount({ container, progressRows, submissions, assignments, sessions, recapsToWrite, assignmentState, scheduleState, profilesMap, studentLabel, now, translate }) {
     if (!container) return;
     const state = computeAttention({
       progressRows,
       submissions,
       assignments,
       sessions,
+      recapsToWrite,
       assignmentState,
       scheduleState,
       profilesMap,

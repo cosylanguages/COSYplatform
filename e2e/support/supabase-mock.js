@@ -369,6 +369,13 @@ class SupabaseMock {
     if (name === 'list_my_teaching_sessions') {
       const yesterday = new Date(Date.now() - 26 * 60 * 60 * 1000);
       const tomorrow = new Date(Date.now() + 20 * 60 * 60 * 1000);
+      // Like the real function, only the rows inside the asked window come back.
+      const from = body.p_from ? new Date(body.p_from) : null;
+      const to = body.p_to ? new Date(body.p_to) : null;
+      const inWindow = startsAt => {
+        const at = new Date(startsAt);
+        return (!from || at >= from) && (!to || at <= to);
+      };
       return jsonResponse(route, 200, [
         {
           teaching_session_id: 'session-done-1',
@@ -394,7 +401,7 @@ class SupabaseMock {
           duration_minutes: 50,
           status: 'scheduled'
         }
-      ]);
+      ].filter(row => inWindow(row.starts_at)));
     }
     if (name === 'list_live_rooms' && !this.liveRoom) {
       return jsonResponse(route, 200, []);

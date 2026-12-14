@@ -2057,7 +2057,9 @@ the last seven days plus `lesson_recaps` written since) instead of the displayed
 Monday dashboard must still see Sunday's lessons; `CosyTeacherRecap.countLessonsToRecap` is pure
 and counts completed lessons whose student has no recap written since the lesson ended. It is the
 only bell item that costs its own reads, which is why the count is cached on the page and the bell
-only re-reads it when the dashboard reloads.
+only re-reads it when the dashboard reloads. The same `lessonsToRecap` list is handed to the
+attention queue as `recapsToWrite`, so the teacher's panel and bell never disagree: one lesson to
+recap is one item in both, and the panel entry opens the Recaps view.
 
 The student bell is `shared/js/student-bell.js` (`CosyStudentBell.computeBell`), a pure function
 that takes the homework and session lists, `now`, the join window and a translator, and returns

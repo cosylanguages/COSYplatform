@@ -23,6 +23,9 @@ function translate(key, params = {}) {
     'teacher.attention.review': 'Review',
     'teacher.attention.reviewTitle': `${params.count} submissions to review`,
     'teacher.attention.reviewTitleOne': '1 submission to review',
+    'teacher.attention.recapTitle': `${params.count} lessons to recap`,
+    'teacher.attention.recapTitleOne': '1 lesson to recap',
+    'teacher.attention.writeRecaps': 'Write recaps',
     'teacher.attention.quietTitle': `${params.count} students have gone quiet`,
     'teacher.attention.quietTitleOne': '1 student has gone quiet',
     'teacher.attention.accuracyTitle': `${params.count} students below 60% accuracy`,
@@ -376,4 +379,61 @@ test('attention queue messages exist in all shipped locales', () => {
     ));
     for (const key of keys) assert.ok(messages[key], `${locale} is missing ${key}`);
   }
+});
+
+const recapRow = (overrides = {}) => Object.assign({
+  studentId: 's1',
+  lessonTitle: 'Greetings',
+  dateLabel: '13 Dec'
+}, overrides);
+
+test('a finished lesson with no recap joins the queue, with the student named', () => {
+  const state = attention({
+    recapsToWrite: [recapRow()],
+    profilesMap: { s1: { display_name: 'Ada' } }
+  });
+  assert.equal(state.recapSessions.length, 1);
+  assert.equal(state.recapSessions[0].student_name, 'Ada');
+  assert.equal(state.recapSessions[0].lesson, 'Greetings');
+  assert.equal(state.total, 1, 'the recap counts towards the queue total');
+
+  const html = render(state, translate, label);
+  assert.match(html, /1 lesson to recap/);
+  assert.match(html, /Write recaps/);
+  assert.match(html, /href="#teacher-recaps-section" data-teacher-nav/);
+  assert.match(html, /Ada/);
+});
+
+test('recaps are listed between review and quiet students', () => {
+  const state = attention({
+    recapsToWrite: [recapRow(), recapRow({ studentId: 's2' })],
+    progressRows: [{ student_id: 's3', last_activity: new Date(NOW - 30 * DAY).toISOString() }]
+  });
+  const html = render(state, translate, label);
+  assert.match(html, /2 lessons to recap/);
+  assert.ok(html.indexOf('lessons to recap') < html.indexOf('gone quiet'), 'recaps come before quiet students');
+});
+
+test('no recap rows leaves the all clear alone', () => {
+  const state = attention({ recapsToWrite: [] });
+  assert.deepEqual(state.recapSessions, []);
+  assert.equal(state.total, 0);
+  assert.match(render(state, translate, label), /Nothing needs you right now\./);
+});
+
+test('mount forwards the recap rows it is given', () => {
+  const container = { innerHTML: '', hidden: true };
+  mount({
+    container,
+    progressRows: [],
+    submissions: [],
+    recapsToWrite: [recapRow({ studentId: 's9' })],
+    profilesMap: { s9: { display_name: 'Nadia' } },
+    studentLabel: label,
+    now: NOW,
+    translate
+  });
+  assert.equal(container.hidden, false);
+  assert.match(container.innerHTML, /1 lesson to recap/);
+  assert.match(container.innerHTML, /Nadia/);
 });

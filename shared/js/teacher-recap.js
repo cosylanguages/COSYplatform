@@ -96,7 +96,7 @@
   // A lesson that has finished and been given no recap since is work left on
   // the teacher's desk. Only completed sessions count: a no-show is a different
   // problem, and one already counted by the attention queue.
-  function countLessonsToRecap(sessions, recaps, now, days) {
+  function lessonsToRecap(sessions, recaps, now, days) {
     const at = Number.isFinite(now) ? now : Date.now();
     const since = at - (Number(days) || 7) * 24 * 60 * 60 * 1000;
     const written = (Array.isArray(recaps) ? recaps : [])
@@ -113,7 +113,11 @@
       const end = start + (Number(session.durationMinutes) || 60) * 60000;
       if (end > at || end < since) return false;
       return !written.some(recap => recap.studentId === session.studentId && recap.at >= end);
-    }).length;
+    });
+  }
+
+  function countLessonsToRecap(sessions, recaps, now, days) {
+    return lessonsToRecap(sessions, recaps, now, days).length;
   }
 
   async function saveRecap(client, row) {
@@ -245,6 +249,7 @@
     lessonKey,
     buildRecapRow,
     listRecentRecaps,
+    lessonsToRecap,
     countLessonsToRecap,
     saveRecap,
     render,
