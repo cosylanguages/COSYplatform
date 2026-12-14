@@ -31,6 +31,8 @@
     'student.lessons.window': 'Last 30 days',
     'student.lessons.status.completed': 'Took place',
     'student.lessons.status.no_show': 'Missed',
+    'student.lessons.status.teacher_absent': 'Teacher absent',
+    'student.lessons.status.rescheduled': 'Rescheduled',
     'student.lessons.status.cancelled': 'Cancelled',
     'student.lessons.status.pending': 'Awaiting confirmation',
     'student.lessons.showMore': 'Show more',
@@ -73,9 +75,12 @@
     };
   }
 
-  // completed / no_show / cancelled / pending, or null when the lesson is not history yet.
+  // completed / no_show / teacher_absent / rescheduled / cancelled / pending, or null when the
+  // lesson is not history yet. A lesson we failed to teach is history too: the student is owed it.
+  const SETTLED = ['completed', 'no_show', 'teacher_absent', 'rescheduled', 'cancelled'];
+
   function statusKey(session, now) {
-    if (session.status === 'completed' || session.status === 'no_show' || session.status === 'cancelled') {
+    if (SETTLED.indexOf(session.status) !== -1) {
       return session.status;
     }
     if (session.status === 'scheduled') {
@@ -99,6 +104,7 @@
     return {
       completed: recent.filter(session => session.key === 'completed').length,
       no_show: recent.filter(session => session.key === 'no_show').length,
+      teacher_absent: recent.filter(session => session.key === 'teacher_absent').length,
       cancelled: recent.filter(session => session.key === 'cancelled').length
     };
   }
@@ -173,6 +179,7 @@
     const summary = `<p class="student-lessons__summary"><span>${escapeHtml(t('student.lessons.window'))}</span>
       <span>${escapeHtml(t('student.lessons.status.completed'))}: <strong>${counts.completed}</strong></span>
       <span>${escapeHtml(t('student.lessons.status.no_show'))}: <strong>${counts.no_show}</strong></span>
+      ${counts.teacher_absent ? `<span>${escapeHtml(t('student.lessons.status.teacher_absent'))}: <strong>${counts.teacher_absent}</strong></span>` : ''}
       <span>${escapeHtml(t('student.lessons.status.cancelled'))}: <strong>${counts.cancelled}</strong></span></p>`;
 
     const shown = state.history.slice(0, state.visible);
@@ -218,6 +225,7 @@
       state.error = true;
     }
     paint();
+    if (typeof options.onData === 'function') options.onData(state.history);
   }
 
   window.CosyStudentLessons = {

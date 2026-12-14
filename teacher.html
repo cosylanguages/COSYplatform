@@ -13,9 +13,11 @@
   <link rel="stylesheet" href="shared/styles/style.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/dashboard-shell.css?v=20261208-1">
   <link rel="stylesheet" href="shared/css/teacher-attention.css?v=20261207-1">
+  <link rel="stylesheet" href="shared/css/wallet.css?v=20261214-1">
   <link rel="stylesheet" href="shared/css/teacher-next.css?v=20261207-1">
-  <link rel="stylesheet" href="shared/css/teacher-session-status.css?v=20261208-1">
+  <link rel="stylesheet" href="shared/css/teacher-session-status.css?v=20261214-2">
   <link rel="stylesheet" href="shared/css/teacher-taught-lessons.css?v=20261209-1">
+  <link rel="stylesheet" href="shared/css/teacher-recap.css?v=20261214-1">
   <style>
     /* Teacher Page Specific Styles */
     :root {
@@ -41,20 +43,6 @@
       font-size: 0.8rem;
       font-weight: 700;
       white-space: nowrap;
-    }
-
-    .manual-header .logo-badge a span { white-space: nowrap; }
-    .manual-header .header-content { gap: 12px; max-width: 1500px; }
-
-    .btn-logout {
-      background-color: #334155;
-      color: white;
-      border: none;
-      padding: 6px 14px;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
     }
 
     /* Access Denied */
@@ -627,132 +615,6 @@
       text-align: left;
     }
 
-    .teacher-sidebar {
-      position: sticky;
-      top: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      max-height: calc(100vh - 32px);
-      overflow: auto;
-      padding: 18px 14px;
-      border: 1px solid var(--border-color, #e2e8f0);
-      border-radius: 22px;
-      background: var(--card-bg, #fff);
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
-    }
-
-    .teacher-sidebar__brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 2px 8px 12px;
-      border-bottom: 1px solid var(--border-color, #e2e8f0);
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .teacher-sidebar__brand img { border-radius: 10px; }
-    .teacher-sidebar__brand span { display: flex; flex-direction: column; line-height: 1.1; }
-    .teacher-sidebar__brand strong { font-size: 1.05rem; letter-spacing: -0.02em; color: var(--cosy-color-ink, #0f172a); }
-    .teacher-sidebar__brand small { margin-top: 3px; font-size: 0.7rem; font-weight: 700; color: var(--cosy-color-ink-muted, #64748b); }
-
-    .teacher-sidebar__user {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 9px;
-      border-radius: 14px;
-      background: var(--teacher-light, #f3e8ff);
-    }
-
-    .teacher-avatar {
-      display: grid;
-      place-items: center;
-      flex: 0 0 auto;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: var(--teacher-primary, #6d28d9);
-      color: var(--on-primary, #fff);
-      font-size: 0.95rem;
-      font-weight: 800;
-    }
-
-    .teacher-sidebar__user strong { display: block; font-size: 0.82rem; color: var(--cosy-color-ink, #0f172a); }
-    .teacher-sidebar__user small { display: block; margin-top: 2px; font-size: 0.7rem; font-weight: 700; color: var(--cosy-color-ink-muted, #64748b); }
-
-    .teacher-sidebar__nav { display: flex; flex-direction: column; gap: 3px; }
-    .teacher-sidebar__nav a {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding: 9px 10px;
-      border-radius: 10px;
-      color: var(--cosy-color-ink-muted, #475569);
-      font-size: 0.82rem;
-      font-weight: 700;
-      line-height: 1.2;
-      text-decoration: none;
-      transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
-    }
-
-    .teacher-sidebar__nav a:hover {
-      background: var(--subtle-surface, #f8fafc);
-      color: var(--cosy-color-ink, #0f172a);
-      transform: translateX(1px);
-    }
-
-    .teacher-sidebar__nav a.is-active {
-      background: var(--teacher-primary, #6d28d9);
-      color: var(--on-primary, #fff);
-      box-shadow: 0 6px 14px rgba(109, 40, 217, 0.22);
-    }
-
-    .teacher-nav-badge {
-      display: grid;
-      place-items: center;
-      min-width: 18px;
-      height: 18px;
-      margin-left: auto;
-      padding: 0 5px;
-      border-radius: 999px;
-      background: #f97316;
-      color: #fff;
-      font-size: 0.64rem;
-      font-weight: 800;
-    }
-
-    .teacher-nav-badge[hidden] { display: none; }
-
-    .teacher-sidebar__label {
-      padding: 4px 10px 0;
-      font-size: 0.64rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--cosy-color-ink-muted, #94a3b8);
-    }
-
-    .teacher-sidebar__foot {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      margin-top: auto;
-      padding: 10px 8px 2px;
-      border-top: 1px solid var(--border-color, #e2e8f0);
-      font-size: 0.68rem;
-      color: var(--cosy-color-ink-muted, #94a3b8);
-    }
-
-    .teacher-sidebar__dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.15);
-    }
-
     .teacher-main { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 
     .teacher-topbar {
@@ -1020,7 +882,7 @@
     .teacher-quality-bar span.is-amber { background: #f59e0b; }
     .teacher-quality-note { margin: 14px 0 0; font-size: 0.72rem; line-height: 1.45; color: var(--cosy-color-ink-muted, #94a3b8); }
 
-    .teacher-quick-links { display: grid; gap: 6px; }
+    .teacher-quick-links { display: grid; gap: 6px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
     .teacher-quick-links a {
       display: grid;
       grid-template-columns: 30px 1fr;
@@ -1353,21 +1215,10 @@
     @media (max-width: 980px) {
       main.teacher-dashboard-mode { width: min(100% - 24px, 1500px); }
       .teacher-dashboard-shell { grid-template-columns: 1fr; }
-      .teacher-sidebar { position: static; max-height: none; }
-      .teacher-sidebar__nav { flex-direction: row; flex-wrap: wrap; }
-      .teacher-sidebar__nav a { flex: 1 1 auto; }
-      .teacher-sidebar__label, .teacher-sidebar__foot { display: none; }
       .teacher-lower-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 720px) {
-      .manual-header { padding: 10px 0; margin-bottom: 16px; }
-      .manual-header .header-content { padding: 0 12px; align-items: flex-start; }
-      .manual-header .logo-badge { flex-wrap: wrap; row-gap: 4px; }
-      .manual-header .badge-teacher { display: none; }
-      .manual-header .header-content > div:last-child { flex-wrap: wrap; gap: 8px; width: 100%; justify-content: space-between; }
-      #user-info { flex: 1 1 auto; white-space: normal !important; }
-      #user-info span { display: none; }
       main.teacher-dashboard-mode { width: min(100% - 16px, 1500px); padding-top: 14px; }
       .teacher-column--side { grid-template-columns: 1fr; }
       .teacher-quick-card { grid-column: auto; }
@@ -1394,51 +1245,26 @@
   <script src="shared/js/ui-toast.js?v=20261207-3"></script>
   <script src="shared/js/dashboard-shell.js?v=20261208-1"></script>
   <script src="shared/js/i18n.js?v=20261207-3"></script>
-  <script src="shared/js/teacher-attention.js?v=20261207-3"></script>
+  <script src="shared/js/ui-icons.js?v=20261214-1"></script>
+  <script src="shared/js/bell-items.js?v=20261214-1"></script>
+  <script src="shared/js/help-queue.js?v=20261214-1"></script>
+  <script src="shared/js/teacher-attention.js?v=20261214-2"></script>
+  <script src="shared/js/wallet.js?v=20261214-1"></script>
   <script src="shared/js/teacher-next.js?v=20261207-3"></script>
-  <script src="shared/js/teacher-session-status.js?v=20261208-1"></script>
+  <script src="shared/js/teacher-session-status.js?v=20261214-2"></script>
   <script src="shared/js/teacher-taught-lessons.js?v=20261209-1"></script>
+  <script src="shared/js/teacher-recap.js?v=20261214-1"></script>
   <script src="shared/js/teacher-homework.js?v=20261207-3"></script>
   <script src="shared/js/lang-switcher.js?v=20261207-3"></script>
   <script src="shared/js/mode-switcher.js?v=20261207-3"></script>
   <script src="shared/js/authoring.js?v=20261207-3"></script>
-  <link rel="stylesheet" href="https://cosylanguages.github.io/COSYlanguages/css/ecosystem-strip.css?v=20261202-3">
   <link rel="stylesheet" href="shared/css/editorial.css?v=20261207-6">
   <link rel="stylesheet" href="shared/css/teacher-homework.css?v=20261207-1">
 </head>
 <body>
-<div data-ecosystem-strip data-self="platform"></div>
-
-  <header class="manual-header">
-    <div class="header-content">
-      <div class="logo-badge" style="display: flex; align-items: center; gap: 10px;">
-        <a href="teacher.html" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: inherit;">
-          <img src="shared/img/logo.svg" alt="COSYlanguages" style="height: 36px; width: 36px; object-fit: contain;">
-          <span>COSYlanguages</span>
-        </a>
-        <span class="badge-teacher">Teacher Workspace</span>
-      </div>
-      <div style="display: flex; align-items: center; gap: 12px;">
-        <div id="founder-mode-switcher"></div>
-        <a href="homework.html" class="btn" style="background: #ecfdf5; color: #047857; padding: 4px 12px; text-decoration: none; font-size: 0.8rem; border-radius: 6px; font-weight: 700; white-space: nowrap;"><span data-i18n="homework.nav">Homework</span></a>
-        <div id="user-info" style="font-size: 0.85rem; color: var(--cosy-color-ink-muted, #64748b); white-space: nowrap;"></div>
-        <button onclick="window.CosyAuth.logout()" class="btn-logout" style="white-space: nowrap;">Log Out</button>
-      </div>
-    </div>
-  </header>
-
   <main id="app-root" class="container">
     <!-- Dynamic JS Content rendered here -->
   </main>
-
-  <footer class="cosy-ecosystem-strip-footer">
-    Part of the COSY ecosystem •
-    <a href="https://cosylanguages.github.io/COSYlanguages/" target="_blank" rel="noopener">COSYlanguages</a> •
-    <a href="https://cosylanguages.github.io/COSYdata/" target="_blank" rel="noopener">COSYdata</a> •
-    <a href="https://cosylanguages.github.io/COSYtools/" target="_blank" rel="noopener">COSYtools </a> •
-    <a href="https://cosylanguages.github.io/COSYgames/" target="_blank" rel="noopener">COSYgames </a> •
-    <a href="https://cosylanguages.github.io/COSYevents/" target="_blank" rel="noopener">COSYevents </a>
-  </footer>
 
   <script>
     const urlParams = new URLSearchParams(window.location.search);
@@ -1447,8 +1273,6 @@
     const lessonParam = urlParams.get('lesson');
     const langParam = urlParams.get('lang');
     const viewParam = urlParams.get('view');
-    // Sidebar views of the teacher workspace. `?view=dashboard` is the older name for the first one (home).
-    const TEACHER_SHELL_VIEWS = new Set(['home', 'schedule', 'students', 'review', 'practice', 'stats', 'notes']);
     // The named "Needs you" queue is on by default now that it reads only data
     // the dashboard already loads. `?teacherAttention=0` remains the off switch.
     const TEACHER_ATTENTION_ENABLED = urlParams.get('teacherAttention') !== '0';
@@ -1500,10 +1324,6 @@
 
       window.currentTeacherAuthData = authData;
 
-      if (window.CosyModeSwitcher) {
-        window.CosyModeSwitcher.mount('#founder-mode-switcher', { role: authData.profile.role, active: 'teacher' });
-      }
-
       const userEmail = authData.user ? authData.user.email : '';
       const userMeta = authData.user && authData.user.user_metadata ? authData.user.user_metadata : {};
       const displayName = (authData.profile && authData.profile.display_name)
@@ -1511,19 +1331,12 @@
         || userMeta.name
         || (userEmail ? userEmail.split('@')[0] : 'Teacher');
       window.currentTeacherName = displayName;
-      let userInfoText = `Teacher: ${escapeHtml(displayName)}`;
+      window.currentTeacherEmail = userEmail;
 
       const isAuthor = window.CosyAuthoring && typeof window.CosyAuthoring.canAuthor === 'function'
         ? await window.CosyAuthoring.canAuthor('teacher')
         : false;
-
-      if (isAuthor && authData.profile && authData.profile.role !== 'founder') {
-        const badgeText = (window.CosyI18n && window.CosyI18n.t)
-          ? window.CosyI18n.t('teacher.mainTeacherBadge')
-          : 'Main Teacher ';
-        userInfoText += ` <span style="background: #dbeafe; color: #1e40af; font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 9999px; border: 1px solid #bfdbfe; margin-left: 6px;" data-i18n="teacher.mainTeacherBadge">${badgeText}</span>`;
-      }
-      document.getElementById('user-info').innerHTML = userInfoText;
+      window.currentTeacherIsAuthor = !!(isAuthor && authData.profile && authData.profile.role !== 'founder');
 
       const fullManifest = window.CosyAuth ? window.CosyAuth.FULL_MANIFEST : [];
 
@@ -1539,10 +1352,12 @@
           return;
         }
         renderCourseRoadmap(courseParam, levelParam, authData.profile);
-      } else if ((viewParam || '').toLowerCase() === 'dashboard' || TEACHER_SHELL_VIEWS.has((viewParam || '').toLowerCase())) {
-        await renderTeacherOverview(authData.profile, fullManifest);
-      } else {
+      } else if ((viewParam || '').toLowerCase() === 'catalog' || langParam) {
+        // The catalog keeps its own page, reached by its menu link or a language link.
         await renderTeacherCatalog(authData.profile, fullManifest);
+      } else {
+        // The dashboard is the landing page; unknown view ids fall back to it too.
+        await renderTeacherOverview(authData.profile, fullManifest);
       }
     }
 
@@ -1601,9 +1416,6 @@
           if (!target) return;
           event.preventDefault();
           target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          document.querySelectorAll('.teacher-sidebar__nav a').forEach(item => {
-            item.classList.toggle('is-active', item.getAttribute('href') === href);
-          });
         });
       });
     }
@@ -1786,6 +1598,17 @@
       }
     }
 
+    // The teacher's money question is about work already done: lessons taught, not money held.
+    function mountTeacherCredits() {
+      if (!window.CosyWallet) return;
+      window.CosyWallet.mount({
+        container: document.getElementById('teacher-credits'),
+        role: 'teacher',
+        client: window.CosyAuth ? window.CosyAuth.client : null,
+        translate: (key, params) => (window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key, params) : key)
+      });
+    }
+
     function refreshTeacherAttentionQueue() {
       if (!TEACHER_ATTENTION_ENABLED || !window.CosyTeacherAttention) return;
       const attentionContainer = document.getElementById('teacher-attention');
@@ -1801,6 +1624,14 @@
           assignmentState: teacherAssignmentMetricsState,
           sessions: window.teacherScheduleRows,
           scheduleState: teacherScheduleMetricsState,
+          helpRequests: window.teacherHelpWaiting ? window.teacherHelpWaiting.requests : [],
+          recapsToWrite: window.CosyTeacherRecap && Array.isArray(window.teacherRecapBacklog)
+            ? window.CosyTeacherRecap.lessonsToRecap(
+                window.teacherRecapBacklog,
+                window.teacherRecentRecaps || [],
+                Date.now()
+              )
+            : [],
           profilesMap: window.studentProfilesMap,
           studentLabel: studentLabelFor,
           now: Date.now()
@@ -1861,6 +1692,126 @@
       refreshTeacherAttentionQueue();
 
       refreshTeacherNext();
+      refreshTeacherNotifications();
+    }
+
+    // The bell repeats the attention queue as counts, each one a link into its view.
+    function refreshTeacherNotifications() {
+      if (!window.CosyBell) return;
+      const t = (key, params) => (window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key, params) : key);
+      const attention = window.CosyTeacherAttention && typeof window.CosyTeacherAttention.computeAttention === 'function'
+        ? window.CosyTeacherAttention.computeAttention({
+            progressRows: window.myStudentsProgressData || [],
+            submissions: window.allTeacherSubmissions || [],
+            sessions: window.teacherWeekSessions || [],
+            profilesMap: window.studentProfilesMap || {}
+          })
+        : null;
+      const toRecap = window.CosyTeacherRecap && Array.isArray(window.teacherRecapBacklog)
+        ? window.CosyTeacherRecap.countLessonsToRecap(
+            window.teacherRecapBacklog,
+            window.teacherRecentRecaps || [],
+            Date.now()
+          )
+        : 0;
+
+      window.CosyBell.set([
+        window.CosyBell.item({
+          id: 'review', view: 'review', tone: 'amber', translate: t,
+          count: attention ? attention.reviewCount : 0,
+          key: 'teacher.bell.review',
+          fallback: { one: '1 submission to review', many: '{count} submissions to review' },
+          metaKey: 'teacher.bell.reviewMeta'
+        }),
+        window.CosyBell.item({
+          id: 'recaps', view: 'recaps', translate: t,
+          count: toRecap,
+          key: 'teacher.bell.recaps',
+          fallback: { one: '1 lesson to recap', many: '{count} lessons to recap' },
+          metaKey: 'teacher.bell.recapsMeta'
+        }),
+        window.CosyBell.item({
+          id: 'help', href: 'classroom.html', translate: t,
+          tone: window.teacherHelpWaiting && window.teacherHelpWaiting.overdue ? 'amber' : '',
+          count: window.teacherHelpWaiting ? window.teacherHelpWaiting.count : 0,
+          key: 'teacher.bell.help',
+          fallback: { one: '1 student waiting for help', many: '{count} students waiting for help' },
+          metaKey: 'teacher.bell.helpMeta'
+        }),
+        window.CosyBell.item({
+          id: 'quiet', view: 'students', translate: t,
+          count: attention ? attention.quiet.length : 0,
+          key: 'teacher.bell.quiet',
+          fallback: { one: '1 student has gone quiet', many: '{count} students have gone quiet' },
+          metaKey: 'teacher.bell.quietMeta'
+        }),
+        window.CosyBell.item({
+          id: 'missed', view: 'schedule', tone: 'amber', translate: t,
+          count: attention ? attention.missedSessions.length : 0,
+          key: 'teacher.bell.missed',
+          fallback: { one: '1 missed session', many: '{count} missed sessions' },
+          metaKey: 'teacher.bell.missedMeta'
+        })
+      ]);
+    }
+
+    // A student raising a hand in a live room is the one thing that cannot wait
+    // for a reload, so the dashboard asks again every minute while it is visible.
+    async function refreshTeacherHelpWaiting() {
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      if (!client || !window.CosyHelpQueue) return;
+      try {
+        window.teacherHelpWaiting = await window.CosyHelpQueue.load(client);
+      } catch (error) {
+        console.warn('[teacher] Could not load help requests:', error);
+        window.teacherHelpWaiting = { count: 0, overdue: false, requests: [] };
+      }
+      refreshTeacherNotifications();
+      refreshTeacherAttentionQueue();
+    }
+
+    function startTeacherHelpPolling() {
+      refreshTeacherHelpWaiting();
+      window.setInterval(() => {
+        if (!document.hidden) refreshTeacherHelpWaiting();
+      }, 60000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) refreshTeacherHelpWaiting();
+      });
+    }
+
+    // The recap count needs its own reads: the week view drops last week's
+    // lessons, and a finished lesson still needs a recap on a Monday morning.
+    async function loadTeacherRecapSignals() {
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      if (!client || !window.CosyTeacherRecap) return;
+      const from = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+      const [recaps, sessions] = await Promise.all([
+        window.CosyTeacherRecap
+          .listRecentRecaps(client, from.getTime())
+          .catch(error => {
+            console.warn('[teacher] Could not load recent recaps for the bell:', error);
+            return [];
+          }),
+        client.rpc('list_my_teaching_sessions', { p_from: from.toISOString(), p_to: new Date().toISOString() })
+          .then(({ data, error }) => {
+            if (error) throw error;
+            return Array.isArray(data) ? data : [];
+          })
+          .catch(error => {
+            console.warn('[teacher] Could not load the week for the recap count:', error);
+            return [];
+          })
+      ]);
+      window.teacherRecentRecaps = recaps;
+      window.teacherRecapBacklog = sessions.map(row => ({
+        studentId: row.student_id,
+        startsAt: row.starts_at,
+        durationMinutes: row.duration_minutes,
+        status: String(row.status || '').toLowerCase()
+      }));
+      refreshTeacherNotifications();
+      refreshTeacherAttentionQueue();
     }
 
     window.refreshTeacherDashboardMetrics = refreshTeacherDashboardMetrics;
@@ -1879,44 +1830,6 @@
         const translated = window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key) : key;
         return translated && translated !== key ? translated : fallback;
       } catch (error) { return fallback; }
-    }
-    function renderTeacherSidebar({ active = 'catalog', teacherName = 'Teacher', isFounder = false } = {}) {
-      const initial = teacherName.trim().charAt(0).toUpperCase() || 'T';
-      const roleLabel = isFounder ? sidebarRaw('shell.role.founderView', 'Founder view') : sidebarRaw('shell.role.teacher', 'Teacher');
-      const dashboardActive = active === 'dashboard';
-      const catalogActive = active === 'catalog';
-
-      return `
-        <aside class="teacher-sidebar" aria-label="${escapeHtml(sidebarRaw('shell.aria.workspace', 'Workspace navigation'))}">
-          <a class="teacher-sidebar__brand" href="teacher.html">
-            <img src="shared/img/logo.svg" alt="" width="34" height="34">
-            <span><strong>COSYlanguages</strong><small data-i18n="shell.brand.teacherSpace">${escapeHtml(sidebarRaw('shell.brand.teacherSpace', 'Teacher space'))}</small></span>
-          </a>
-          <div class="teacher-sidebar__user">
-            <span class="teacher-avatar">${escapeHtml(initial)}</span>
-            <span><strong>${escapeHtml(teacherName)}</strong><small>${escapeHtml(roleLabel)}</small></span>
-          </div>
-          <nav class="teacher-sidebar__nav" aria-label="${escapeHtml(sidebarRaw('shell.aria.sections', 'Sections'))}">
-            <a href="teacher.html?view=home" class="${dashboardActive ? 'is-active' : ''}">${sidebarText('shell.nav.home', 'Home')}</a>
-            <a href="teacher.html?view=schedule">${sidebarText('shell.nav.schedule', 'Schedule')}</a>
-            <a href="teacher.html?view=students">${sidebarText('shell.nav.students', 'My students')}</a>
-            <a href="teacher.html" class="${catalogActive ? 'is-active' : ''}">${sidebarText('shell.nav.lessonCatalog', 'Lesson catalog')}</a>
-            <a href="teacher.html?view=review">${sidebarText('shell.nav.review', 'Work to review')}<span class="teacher-nav-badge" id="sidebar-review-count" hidden>0</span></a>
-            <a href="teacher.html?view=practice">${sidebarText('shell.nav.practice', 'Daily practice')}</a>
-            <a href="teacher.html?view=stats">${sidebarText('shell.nav.stats', 'Statistics')}</a>
-            <a href="teacher.html?view=notes">${sidebarText('shell.nav.notesTeacher', 'Class notes')}</a>
-            <a href="lesson-studio.html">${sidebarText('shell.nav.studio', 'Lesson Studio')}</a>
-            <a href="classroom.html">${sidebarText('shell.nav.classroom', 'Live classroom')}</a>
-          </nav>
-          <div class="teacher-sidebar__label" data-i18n="shell.group.account">${escapeHtml(sidebarRaw('shell.group.account', 'Account'))}</div>
-          <nav class="teacher-sidebar__nav teacher-sidebar__nav--secondary" aria-label="${escapeHtml(sidebarRaw('shell.group.account', 'Account'))}">
-            <a href="profile.html?mode=teacher">${sidebarText('shell.nav.profile', 'My profile')}</a>
-            ${isFounder ? `<a href="founder.html">${sidebarText('shell.nav.founderPortal', 'Founder portal')}</a>` : ''}
-            <a href="https://cosylanguages.github.io/COSYmanuals/" target="_blank" rel="noopener">${sidebarText('shell.nav.help', 'Help center')}</a>
-          </nav>
-          <div class="teacher-sidebar__foot"><span class="teacher-sidebar__dot"></span>${sidebarText('shell.foot.teacherPrivate', 'Private teacher workspace')}</div>
-        </aside>
-      `;
     }
 
 
@@ -1962,6 +1875,57 @@
       return `<a class="teacher-course-link" href="${href}" data-course-id="${escapeHtml(course.id)}">${dot}${copy}<span class="teacher-course-arrow" aria-hidden="true">→</span></a>`;
     }
 
+    function teacherShellNav(isFounder) {
+      return [
+        { id: 'home', label: 'Home', key: 'shell.nav.home', icon: 'home', badge: 0 },
+        { id: 'schedule', label: 'Schedule', key: 'shell.nav.schedule', icon: 'cal' },
+        { id: 'students', label: 'My students', key: 'shell.nav.students', icon: 'users' },
+        { id: 'review', label: 'Work to review', key: 'shell.nav.review', icon: 'check', badge: 0, badgeId: 'sidebar-review-count' },
+        { id: 'recaps', label: 'Recaps', key: 'shell.nav.recaps', icon: 'send' },
+        { group: 'Teaching', key: 'shell.group.teaching' },
+        { id: 'catalog', label: 'Lesson catalog', key: 'shell.nav.lessonCatalog', icon: 'grid', href: 'teacher.html?view=catalog' },
+        { id: 'practice', label: 'Daily practice', key: 'shell.nav.practice', icon: 'flame' },
+        { id: 'stats', label: 'Statistics', key: 'shell.nav.stats', icon: 'chart' },
+        { id: 'notes', label: 'Class notes', key: 'shell.nav.notesTeacher', icon: 'pen' },
+        { group: 'Extras', key: 'shell.group.extras' },
+        { id: 'studio', label: 'Lesson Studio', key: 'shell.nav.studio', icon: 'pen', href: 'lesson-studio.html' },
+        { id: 'classroom', label: 'Live classroom', key: 'shell.nav.classroom', icon: 'live', href: 'classroom.html' },
+        { group: 'Account', key: 'shell.group.account' },
+        { id: 'profile', label: 'My profile', key: 'shell.nav.profile', icon: 'user', href: 'profile.html?mode=teacher' },
+        ...(isFounder ? [{ id: 'founder', label: 'Founder portal', key: 'shell.nav.founderPortal', icon: 'shield', href: 'founder.html' }] : []),
+        { id: 'help', label: 'Help center', key: 'shell.nav.help', icon: 'help', href: 'https://cosylanguages.github.io/COSYmanuals/' }
+      ];
+    }
+
+    function teacherShellChrome({ teacherName, isFounder }) {
+      return {
+        // Home opens with the greeting as its h1; every other view gets the shell's title.
+        viewTitles: { home: false },
+        user: {
+          name: teacherName || 'Teacher',
+          label: isFounder ? 'Founder view' : 'Teacher',
+          labelKey: isFounder ? 'shell.role.founderView' : 'shell.role.teacher',
+          meta: window.currentTeacherEmail || '',
+          badge: window.currentTeacherIsAuthor ? 'Main teacher' : '',
+          badgeKey: 'teacher.mainTeacherBadge'
+        },
+        switcher: '<div id="founder-mode-switcher"></div>',
+        // Homework has no meaning without a student attached; teachers open it from a
+        // student's row, so the footer carries only the way out.
+        footer: [
+          { label: 'Log out', key: 'common.logout', icon: 'logout', action: 'logout' }
+        ]
+      };
+    }
+
+    function mountTeacherModeSwitcher() {
+      if (!window.CosyModeSwitcher || !window.currentTeacherAuthData) return;
+      window.CosyModeSwitcher.mount('#founder-mode-switcher', {
+        role: window.currentTeacherAuthData.profile.role,
+        active: 'teacher'
+      });
+    }
+
     async function renderTeacherCatalog(profile, fullManifest) {
       const appRoot = document.getElementById('app-root');
       appRoot.classList.add('teacher-dashboard-mode');
@@ -1986,15 +1950,14 @@
         ? languages.map(code => `<option value="${escapeHtml(code)}"${code === preferredLanguage ? ' selected' : ''}>${escapeHtml(getLangName(code))}</option>`).join('')
         : '<option value="en">English</option>';
 
-      appRoot.innerHTML = `
-        <div class="teacher-dashboard-shell">
-          ${renderTeacherSidebar({ active: 'catalog', teacherName, isFounder })}
-          <div class="teacher-main teacher-catalog-main">
+      const panel = document.createElement('div');
+      panel.className = 'teacher-main teacher-catalog-main';
+      panel.innerHTML = `
             <section class="teacher-catalog-panel" aria-labelledby="teacher-catalog-title">
               <header class="teacher-catalog-head">
                 <div>
                   <p class="teacher-eyebrow">Teacher workspace</p>
-                  <h1 id="teacher-catalog-title">Lesson catalog</h1>
+                  <h2 id="teacher-catalog-title">Lesson catalog</h2>
                   <p>Choose a course, open the roadmap and prepare your next class.</p>
                 </div>
                 <label class="teacher-catalog-language">
@@ -2022,9 +1985,21 @@
               </div>
               <p class="teacher-catalog-footer" id="teacher-catalog-count"></p>
             </section>
-          </div>
-        </div>
       `;
+
+      appRoot.innerHTML = '';
+      CosyShell.mount({
+        root: appRoot,
+        role: 'teacher',
+        ...teacherShellChrome({ teacherName, isFounder }),
+        defaultView: 'catalog',
+        // This page loads no queues, so the bell points at the dashboard instead of counting.
+        notifications: { items: [{ title: sidebarRaw('shell.bell.hint', 'See what needs you'), href: 'teacher.html?view=home', hint: true }] },
+        // The catalog is one page, so its menu links navigate instead of swapping views.
+        nav: teacherShellNav(isFounder).map(n => (n.group || n.href || n.id === 'catalog' ? n : { ...n, href: 'teacher.html?view=' + n.id })),
+        views: { catalog: el => { el.appendChild(panel); } }
+      });
+      mountTeacherModeSwitcher();
 
       renderTeacherCatalogMatrix();
     }
@@ -2135,13 +2110,11 @@
 
       let html = `
         <div class="teacher-dashboard-shell">
-          ${renderTeacherSidebar({ active: 'dashboard', teacherName, isFounder })}
-
           <div class="teacher-main">
             <div class="teacher-topbar" id="teacher-overview">
               <div>
                 <p class="teacher-eyebrow">${escapeHtml(clock)}</p>
-                <h1>${escapeHtml(greeting)}, ${escapeHtml(firstName)}</h1>
+                <h1 class="teacher-topbar__greeting">${escapeHtml(greeting)}, ${escapeHtml(firstName)}</h1>
                 <p class="teacher-subtitle">Your lessons, students and review queue in one place.</p>
               </div>
               <div class="teacher-topbar__actions">
@@ -2156,13 +2129,14 @@
 
             <div id="teacher-attention" hidden></div>
 
+            <div id="teacher-credits" hidden></div>
+
             <div class="teacher-dashboard-grid">
               <div class="teacher-column teacher-column--main">
                 <section class="teacher-card" id="teacher-schedule-section">
                   <div class="teacher-card__head">
                     <div>
                       <p class="teacher-card__eyebrow">This week</p>
-                      <h2> Schedule</h2>
                       <p class="teacher-card__hint">Your local time · 50 minute lessons</p>
                     </div>
                     <div class="teacher-schedule-controls">
@@ -2335,7 +2309,7 @@
                   <div class="teacher-card__head"><div><p class="teacher-card__eyebrow">Shortcuts</p><h2>Quick actions</h2></div></div>
                   <div class="teacher-quick-links">
                     <a href="classroom.html"><span></span><strong>Open classroom</strong><small>Join a live session</small></a>
-                    <a href="lesson-studio.html"><strong>Lesson Studio</strong><small>Build or edit a lesson</small></a>
+                    <a href="lesson-studio.html"><span></span><strong>Lesson Studio</strong><small>Build or edit a lesson</small></a>
                     <a href="#my-students-section" data-teacher-nav><span></span><strong>My students</strong><small>Progress and next steps</small></a>
                     <a href="https://cosylanguages.github.io/COSYmanuals/" target="_blank" rel="noopener"><span></span><strong>Teacher manuals</strong><small>Guides and scripts</small></a>
                   </div>
@@ -2347,7 +2321,6 @@
               <div class="teacher-card__head">
                 <div>
                   <p class="teacher-card__eyebrow">Progress</p>
-                  <h2>My students</h2>
                   <p class="teacher-card__hint">Recent practice, accuracy and next sessions.</p>
                 </div>
                 <button onclick="loadMyStudentsProgress()" class="teacher-chip">Refresh </button>
@@ -2434,7 +2407,6 @@
                 <div class="teacher-card__head">
                   <div>
                     <p class="teacher-card__eyebrow">Private</p>
-                    <h2> Class notes</h2>
                     <p class="teacher-card__hint">Only you can see these notes.</p>
                   </div>
                   <button onclick="loadUserNotes('teacher')" class="teacher-chip">Refresh </button>
@@ -2443,6 +2415,8 @@
                   <p class="teacher-empty">Loading your notes…</p>
                 </div>
               </section>
+
+              <section class="teacher-card teacher-section-card" id="teacher-recaps-section"></section>
             </div>
           </div>
         </div>
@@ -2472,6 +2446,36 @@
       loadTeacherSubmissions();
       mountTeacherSessionStatus();
       mountTeacherShell({ teacherName, isFounder });
+      mountTeacherCredits();
+      mountTeacherRecaps();
+      loadTeacherRecapSignals();
+      startTeacherHelpPolling();
+    }
+
+    async function mountTeacherRecaps() {
+      const container = document.getElementById('teacher-recaps-section');
+      const client = window.CosyAuth && window.CosyAuth.client;
+      if (!container || !client || !window.CosyTeacherRecap) return;
+      try {
+        const students = await fetchTeacherStudents();
+        const authData = window.currentTeacherAuthData || (await window.CosyAuth.getAuthAndProfile());
+        window.CosyTeacherRecap.mount({
+          container,
+          client,
+          students,
+          teacherId: authData && authData.user ? authData.user.id : '',
+          onSaved: row => {
+            const name = (window.studentProfilesMap[row.student_id] || {}).display_name || 'the student';
+            if (window.CosyUI && window.CosyUI.toast) {
+              const t = window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t.bind(window.CosyI18n) : key => key;
+              window.CosyUI.toast(t('teacher.recap.sharedWith', { name }), 'success');
+            }
+          }
+        });
+      } catch (error) {
+        console.warn('[teacher] could not mount the recap form', error);
+        container.innerHTML = `<p class="teacher-empty">${(window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t('teacher.recap.noStudents') : 'Your students will appear here once they are linked to you.'}</p>`;
+      }
     }
 
     // Ended lessons still marked 'scheduled' wait here for the teacher to say what happened.
@@ -2498,7 +2502,7 @@
     const TEACHER_LEGACY_ANCHORS = {
       'teacher-overview': 'home', 'teacher-schedule-section': 'schedule', 'my-students-section': 'students',
       'student-roster-section': 'review', 'daily-practice-section': 'practice',
-      'my-notes-section': 'notes'
+      'my-notes-section': 'notes', 'teacher-recaps-section': 'recaps'
     };
 
     // Regroups the overview rendered by renderTeacherOverview() into one view per sidebar item.
@@ -2515,13 +2519,14 @@
 
       const pick = (...sels) => sels.flatMap(sel => [...appRoot.querySelectorAll(sel)]);
       const groups = {
-        home: pick('#teacher-overview', '#teacher-session-status', '#teacher-next', '#teacher-attention', '.teacher-quick-card', '.teacher-appreciation'),
+        home: pick('#teacher-overview', '#teacher-session-status', '#teacher-next', '#teacher-attention', '#teacher-credits', '.teacher-quick-card', '.teacher-appreciation'),
         schedule: pick('#teacher-schedule-section'),
         students: pick('#my-students-section'),
         review: pick('#student-roster-section'),
         practice: pick('#daily-practice-section'),
         stats: pick('.teacher-kpi-card', '.teacher-quality-card'),
-        notes: pick('#my-notes-section')
+        notes: pick('#my-notes-section'),
+        recaps: pick('#teacher-recaps-section')
       };
       // The overview's compact catalog stays parked (hidden, in the document): the full catalog lives on teacher.html.
       const parked = pick('#teacher-catalog-section');
@@ -2546,28 +2551,13 @@
       CosyShell.mount({
         root: appRoot,
         role: 'teacher',
-        brand: false,
-        user: { name: teacherName || 'Teacher', label: isFounder ? 'Founder view' : 'Teacher', labelKey: isFounder ? 'shell.role.founderView' : 'shell.role.teacher' },
+        ...teacherShellChrome({ teacherName, isFounder }),
         defaultView: 'home',
-        nav: [
-          { id: 'home', label: 'Home', key: 'shell.nav.home', icon: 'home', badge: 0 },
-          { id: 'schedule', label: 'Schedule', key: 'shell.nav.schedule', icon: 'cal' },
-          { id: 'students', label: 'My students', key: 'shell.nav.students', icon: 'users' },
-          { id: 'catalog', label: 'Lesson catalog', key: 'shell.nav.lessonCatalog', icon: 'grid', href: 'teacher.html' },
-          { id: 'review', label: 'Work to review', key: 'shell.nav.review', icon: 'check', badge: 0, badgeId: 'sidebar-review-count' },
-          { id: 'practice', label: 'Daily practice', key: 'shell.nav.practice', icon: 'flame' },
-          { id: 'stats', label: 'Statistics', key: 'shell.nav.stats', icon: 'chart' },
-          { id: 'notes', label: 'Class notes', key: 'shell.nav.notesTeacher', icon: 'pen' },
-          { group: 'Extras', key: 'shell.group.extras' },
-          { id: 'studio', label: 'Lesson Studio', key: 'shell.nav.studio', icon: 'pen', href: 'lesson-studio.html' },
-          { id: 'classroom', label: 'Live classroom', key: 'shell.nav.classroom', icon: 'live', href: 'classroom.html' },
-          { group: 'Account', key: 'shell.group.account' },
-          { id: 'profile', label: 'My profile', key: 'shell.nav.profile', icon: 'user', href: 'profile.html?mode=teacher' },
-          ...(isFounder ? [{ id: 'founder', label: 'Founder portal', key: 'shell.nav.founderPortal', icon: 'shield', href: 'founder.html' }] : []),
-          { id: 'help', label: 'Help center', key: 'shell.nav.help', icon: 'help', href: 'https://cosylanguages.github.io/COSYmanuals/' }
-        ],
+        notifications: { items: [] },
+        nav: teacherShellNav(isFounder),
         views: Object.fromEntries(Object.keys(groups).map(id => [id, view(id)]))
       });
+      mountTeacherModeSwitcher();
 
       // The status count may have arrived before the sidebar existed.
       window.CosyShell.setBadge('home', window.teacherSessionsAwaiting || 0);
@@ -2576,7 +2566,9 @@
       appRoot.addEventListener('click', event => {
         const link = event.target.closest('a[data-teacher-nav]');
         const target = link && TEACHER_LEGACY_ANCHORS[(link.getAttribute('href') || '').replace(/^.*#/, '')];
-        if (target) CosyShell.go(target);
+        if (!target) return;
+        event.preventDefault();
+        CosyShell.go(target);
       });
       // Counts computed before the sidebar existed need one more pass.
       try { window.refreshTeacherDashboardMetrics && window.refreshTeacherDashboardMetrics(); } catch (e) { console.warn('[teacher] metrics refresh', e); }
@@ -4717,6 +4709,9 @@
 
     window.allTeacherSubmissions = [];
     window.overdueTeacherAssignments = [];
+    window.teacherRecentRecaps = [];
+    window.teacherRecapBacklog = [];
+    window.teacherHelpWaiting = { count: 0, overdue: false, requests: [] };
     window.studentProfilesMap = {};
 
     async function fetchTeacherStudents() {
@@ -5371,6 +5366,5 @@
 
     window.onload = initTeacherApp;
   </script>
-  <script src="https://cosylanguages.github.io/COSYlanguages/js/ecosystem-strip.js?v=20261202-3" defer></script>
 </body>
 </html>

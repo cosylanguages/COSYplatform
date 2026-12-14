@@ -46,6 +46,78 @@
 .teacher-session-status .tss-done { margin: 10px 0 0; color: var(--cosy-color-ink-muted, #6F6862); }
 /* Optional comment sits under the row, aligned with the student's name. */
 .teacher-session-status .tss-extra { grid-column: 2 / -1; display: grid; gap: 8px; }
+
+/* What this answer will do, read before the button is pressed. Empty until a choice is made. */
+.teacher-session-status .tss-consequence {
+  grid-column: 2 / -1;
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--cosy-color-ink-muted, #6F6862);
+}
+
+.teacher-session-status .tss-consequence:empty { display: none; }
+
+/* The question between choosing and saving: a menu that costs a lesson deserves a second look. */
+.teacher-session-status .tss-approve {
+  grid-column: 1 / -1;
+  margin-top: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--cosy-color-line, #d8d2c9);
+  border-left: 3px solid var(--cosy-platform-teacher);
+  border-radius: 8px;
+  background: var(--cosy-color-surface, #faf8f4);
+}
+
+.teacher-session-status .tss-approve:focus {
+  outline: 3px solid var(--cosy-platform-teacher);
+  outline-offset: 2px;
+}
+
+.teacher-session-status .tss-approve__ask {
+  margin: 0 0 4px;
+  font-weight: 700;
+}
+
+.teacher-session-status .tss-approve__what {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  color: var(--cosy-color-ink-muted, #64748b);
+}
+
+.teacher-session-status .tss-approve__buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.teacher-session-status .tss-back {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 8px 14px;
+  border: 1px solid var(--cosy-color-line, #d8d2c9);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Rebooking: a date and time, next to the button that commits it. */
+.teacher-session-status .tss-when-input {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 7px 10px;
+  border: 1px solid var(--cosy-color-line, #d8d2c9);
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  min-width: 190px;
+}
+
+.teacher-session-status .tss-row--move .tss-error {
+  grid-column: 2 / -1;
+  margin: 0;
+}
 .teacher-session-status .tss-toggle { display: inline-flex; align-items: center; gap: 8px; width: fit-content; color: var(--cosy-color-ink-muted, #6F6862); cursor: pointer; }
 .teacher-session-status .tss-comment {
   width: 100%;
@@ -62,6 +134,7 @@
 .teacher-session-status .tss-toggle-input:focus-visible { outline: 3px solid var(--cosy-platform-teacher); outline-offset: 2px; }
 @media (max-width: 640px) {
   .teacher-session-status .tss-extra { grid-column: 1; }
+  .teacher-session-status .tss-consequence { grid-column: 1; }
   .teacher-session-status .tss-row { grid-template-columns: 1fr; gap: 8px; }
   .teacher-session-status .tss-actions { justify-content: flex-start; }
 }

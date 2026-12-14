@@ -13,10 +13,14 @@
   <link rel="stylesheet" href="shared/styles/style.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/dashboard-shell.css?v=20261208-1">
   <link rel="stylesheet" href="shared/css/student-continue.css?v=20261207-1">
-  <link rel="stylesheet" href="shared/css/student-schedule.css?v=20261207-1">
+  <link rel="stylesheet" href="shared/css/student-next.css?v=20261214-1">
+  <link rel="stylesheet" href="shared/css/student-last-lesson.css?v=20261214-1">
+  <link rel="stylesheet" href="shared/css/wallet.css?v=20261214-1">
+  <link rel="stylesheet" href="shared/css/student-schedule.css?v=20261214-1">
   <link rel="stylesheet" href="shared/css/student-homework.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/student-weekly.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/student-lessons.css?v=20261209-1">
+  <link rel="stylesheet" href="shared/css/student-recaps.css?v=20261214-1">
   <style>
     /* Student Workspace Specific Styles */
     :root {
@@ -42,17 +46,6 @@
       border-radius: var(--cosy-radius-full, 100px);
       font-size: 0.8rem;
       font-weight: 700;
-    }
-
-    .btn-logout {
-      background-color: #334155;
-      color: white;
-      border: none;
-      padding: 6px 14px;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
     }
 
     /* Access Denied Card */
@@ -511,9 +504,14 @@
   <script src="shared/js/student-daily.js?v=20261207-3" defer></script>
   <script src="shared/js/student-weekly.js?v=20261207-3" defer></script>
   <script src="shared/js/student-continue.js?v=20261207-3" defer></script>
-  <script src="shared/js/student-schedule.js?v=20261207-3" defer></script>
+  <script src="shared/js/bell-items.js?v=20261214-1" defer></script>
+  <script src="shared/js/student-bell.js?v=20261214-1" defer></script>
+  <script src="shared/js/student-last-lesson.js?v=20261214-1" defer></script>
+  <script src="shared/js/wallet.js?v=20261214-1" defer></script>
+  <script src="shared/js/student-schedule.js?v=20261214-2" defer></script>
   <script src="shared/js/student-homework.js?v=20261207-3" defer></script>
   <script src="shared/js/student-lessons.js?v=20261209-1" defer></script>
+  <script src="shared/js/student-recaps.js?v=20261214-1" defer></script>
   <script src="shared/js/student-taught-lessons.js?v=20261209-2" defer></script>
   <script src="shared/js/progress.js?v=20261207-3"></script>
   <script src="shared/js/audio-upload.js?v=20261207-3"></script>
@@ -530,45 +528,13 @@
   <script src="shared/js/mode-switcher.js?v=20261207-3"></script>
   <script src="shared/js/studio-media.js?v=20261207-3"></script>
   <script src="shared/js/studio-games.js?v=20261207-3"></script>
-  <link rel="stylesheet" href="https://cosylanguages.github.io/COSYlanguages/css/ecosystem-strip.css?v=20261202-3">
   <link rel="stylesheet" href="shared/css/editorial.css?v=20261207-6">
   <link rel="stylesheet" href="shared/css/student-daily.css?v=20261207-1">
 </head>
 <body>
-<div data-ecosystem-strip data-self="platform"></div>
-
-  <header class="manual-header">
-    <div class="header-content">
-      <div class="logo-badge" style="display: flex; align-items: center; gap: 10px;">
-        <a href="student.html" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: inherit;">
-          <img src="shared/img/logo.svg" alt="COSYlanguages" style="height: 36px; width: 36px; object-fit: contain;">
-          <span>COSYlanguages</span>
-        </a>
-        <span class="badge-student">Student Workspace</span>
-      </div>
-      <div style="display: flex; align-items: center; gap: 12px;">
-        <div id="founder-mode-switcher"></div>
-        <a href="homework.html" class="btn" style="background: #ecfdf5; color: #047857; padding: 4px 12px; text-decoration: none; font-size: 0.8rem; border-radius: 6px; font-weight: 700;"><span data-i18n="homework.nav">Homework</span></a>
-        <a href="profile.html?mode=student" class="btn" style="background: #e0f2fe; color: #0369a1; padding: 4px 12px; text-decoration: none; font-size: 0.8rem; border-radius: 6px; font-weight: 700;">My Profile</a>
-        <a href="classroom.html" class="btn" style="background: #047857; color: white; padding: 4px 12px; text-decoration: none; font-size: 0.8rem; border-radius: 6px; font-weight: 600;">Live Classroom </a>
-        <div id="user-info" style="font-size: 0.85rem; color: var(--cosy-color-ink-muted, #64748b);"></div>
-        <button onclick="window.CosyAuth.logout()" class="btn-logout">Log Out</button>
-      </div>
-    </div>
-  </header>
-
   <main id="app-root" class="container">
     <!-- Dynamic JS Content rendered here -->
   </main>
-
-  <footer class="cosy-ecosystem-strip-footer">
-    Part of the COSY ecosystem •
-    <a href="https://cosylanguages.github.io/COSYlanguages/" target="_blank" rel="noopener">COSYlanguages</a> •
-    <a href="https://cosylanguages.github.io/COSYdata/" target="_blank" rel="noopener">COSYdata</a> •
-    <a href="https://cosylanguages.github.io/COSYtools/" target="_blank" rel="noopener">COSYtools </a> •
-    <a href="https://cosylanguages.github.io/COSYgames/" target="_blank" rel="noopener">COSYgames </a> •
-    <a href="https://cosylanguages.github.io/COSYevents/" target="_blank" rel="noopener">COSYevents </a>
-  </footer>
 
   <script>
     const urlParams = new URLSearchParams(window.location.search);
@@ -614,12 +580,8 @@
       window.currentStudentProfile = authData.profile;
       window.CosyAuth.activeEnrollmentId = enrollmentParam || null;
 
-      if (window.CosyModeSwitcher) {
-        window.CosyModeSwitcher.mount('#founder-mode-switcher', { role: authData.profile.role, active: 'student' });
-      }
-
       const userEmail = authData.user ? authData.user.email : '';
-      document.getElementById('user-info').innerText = `Learner: ${userEmail || 'Student'}`;
+      window.currentStudentEmail = userEmail;
 
       // Students open only the lessons they have been taught. null means the rule is not in force
       // (teachers, founders, or the server function is unavailable), and nothing changes.
@@ -838,6 +800,12 @@
             <h1 style="font-size: 1.6rem; color: var(--cosy-color-ink, #0f172a); margin-bottom: 8px;">Your Student Workspace </h1>
           </div>
 
+          <section id="student-next" aria-labelledby="student-next-title" hidden></section>
+
+          <section id="student-last-lesson" aria-labelledby="student-last-lesson-title" hidden></section>
+
+          <div id="student-credits" hidden></div>
+
           <section id="student-continue" aria-labelledby="student-continue-title" ${STUDENT_CONTINUE_ENABLED ? '' : 'hidden'}></section>
 
           <section id="student-upcoming" aria-labelledby="student-upcoming-title"></section>
@@ -846,6 +814,8 @@
 
           <section id="student-weekly" aria-labelledby="student-weekly-title"></section>
           <section id="student-lessons" aria-labelledby="student-lessons-title"></section>
+
+          <section id="student-recaps"></section>
 
           <section id="student-homework" aria-labelledby="student-homework-title"></section>
 
@@ -1344,7 +1314,12 @@
       if (window.CosyStudentSchedule) {
         window.CosyStudentSchedule.mount({
           container: document.getElementById('student-upcoming'),
-          client: window.CosyAuth ? window.CosyAuth.client : null
+          hero: document.getElementById('student-next'),
+          locale: window.CosyI18n ? window.CosyI18n.lang : undefined,
+          limit: 10,
+          client: window.CosyAuth ? window.CosyAuth.client : null,
+          onData: sessions => { studentBellState.sessions = sessions; refreshStudentNotifications(); },
+          onTick: () => refreshStudentNotifications()
         });
       }
       if (window.CosyStudentLessons) {
@@ -1352,13 +1327,31 @@
           container: document.getElementById('student-lessons'),
           client: window.CosyAuth ? window.CosyAuth.client : null,
           studentId: profile && profile.id,
+          onData: history => { studentLastLessonState.history = history; refreshStudentLastLesson(); },
           translate: (key, params) => (window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key, params) : key)
         });
+      }
+      if (window.CosyStudentRecaps) {
+        const recapsSection = document.getElementById('student-recaps');
+        const recapsClient = window.CosyAuth ? window.CosyAuth.client : null;
+        if (recapsSection && recapsClient) {
+          window.CosyStudentRecaps.mount({
+            container: recapsSection,
+            client: recapsClient,
+            onData: rows => {
+              studentBellState.recaps = rows;
+              studentLastLessonState.recaps = rows;
+              refreshStudentNotifications();
+              refreshStudentLastLesson();
+            }
+          });
+        }
       }
       if (window.CosyStudentHomework) {
         window.CosyStudentHomework.mount({
           container: document.getElementById('student-homework'),
-          client: window.CosyAuth ? window.CosyAuth.client : null
+          client: window.CosyAuth ? window.CosyAuth.client : null,
+          onData: rows => { studentBellState.homework = rows; refreshStudentNotifications(); }
         });
       }
       document.querySelectorAll('[data-today-product]')?.forEach(button => {
@@ -1370,7 +1363,59 @@
           }
         });
       });
+      if (window.CosyWallet) {
+        window.CosyWallet.mount({
+          container: document.getElementById('student-credits'),
+          role: 'student',
+          client: window.CosyAuth ? window.CosyAuth.client : null,
+          translate: (key, params) => (window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key, params) : key)
+        });
+      }
       mountStudentShell(profile);
+    }
+
+    // "Your last lesson" reads the same history and recap rows the page already loads.
+    const studentLastLessonState = { history: null, recaps: null };
+    function refreshStudentLastLesson() {
+      const container = document.getElementById('student-last-lesson');
+      if (!container || !window.CosyStudentLastLesson) return;
+      if (!studentLastLessonState.history) return;
+      window.CosyStudentLastLesson.mount({
+        container,
+        history: studentLastLessonState.history,
+        recaps: studentLastLessonState.recaps,
+        locale: window.CosyI18n ? window.CosyI18n.lang : undefined,
+        translate: (key, params) => (window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key, params) : key)
+      });
+    }
+
+    // The bell lists what is waiting on the student, from the widgets the page already loads.
+    const studentBellState = { homework: null, sessions: null, recaps: null };
+    function refreshStudentNotifications() {
+      if (!window.CosyShell || typeof window.CosyShell.setNotifications !== 'function') return;
+      if (!window.CosyStudentBell) return;
+      const items = window.CosyStudentBell.computeBell({
+        homework: studentBellState.homework,
+        sessions: studentBellState.sessions,
+        recaps: studentBellState.recaps,
+        windowMs: window.CosyStudentSchedule ? window.CosyStudentSchedule.JOIN_WINDOW_MS : undefined,
+        translate: (key, params) => (window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key, params) : key),
+        formatWhen: studentBellWhen,
+        joinHref: session => (window.CosyStudentSchedule
+          ? window.CosyStudentSchedule.joinHref(session)
+          : 'classroom.html')
+      });
+      // CosyBell puts the amber items first, the same order every role's bell uses.
+      if (window.CosyBell) window.CosyBell.set(items);
+      else window.CosyShell.setNotifications(items);
+    }
+    function studentBellWhen(value) {
+      try {
+        if (window.CosyI18n && typeof window.CosyI18n.formatDate === 'function') {
+          return window.CosyI18n.formatDate(value, { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+        }
+      } catch (error) { /* fall through to the plain date */ }
+      return new Date(value).toLocaleString();
     }
 
     // Regroups the dashboard rendered by renderStudentCatalog() into one view per sidebar item.
@@ -1393,9 +1438,11 @@
       const regs = document.getElementById('cosy-regulations-card');
       const widgets = regs && regs.nextElementSibling && !regs.nextElementSibling.id ? regs.nextElementSibling : null;
       const groups = {
-        home: [...byId('student-continue', 'student-upcoming', 'student-today'), ...kids.filter(n => n.matches('.student-session-card'))],
-        schedule: byId('student-weekly'),
+        home: [...byId('student-next', 'student-last-lesson', 'student-credits', 'student-continue', 'student-today'), ...kids.filter(n => n.matches('.student-session-card'))],
+        // "Schedule" is where the timetable lives: the next lessons, then the practice week.
+        schedule: byId('student-upcoming', 'student-weekly'),
         lessons: byId('student-lessons'),
+        recaps: byId('student-recaps'),
         homework: byId('student-homework'),
         courses: [...kids.filter(n => n.matches('section[aria-labelledby="student-products-title"]')), ...(widgets ? [widgets] : [])],
         catalog: [...byId('course-request-card'), ...(tailStart >= 0 ? kids.slice(tailStart) : [])],
@@ -1418,29 +1465,46 @@
       CosyShell.mount({
         root: appRoot,
         role: 'student',
-        brand: false,
         viewTitles: true,
-        user: { name: profile.full_name || profile.display_name || 'Student', label: 'Student', labelKey: 'shell.role.student' },
+        user: {
+          name: profile.full_name || profile.display_name || 'Student',
+          label: 'Student',
+          labelKey: 'shell.role.student',
+          meta: window.currentStudentEmail || ''
+        },
+        switcher: '<div id="founder-mode-switcher"></div>',
+        footer: [
+          { label: 'My profile', key: 'shell.nav.profile', icon: 'user', href: 'profile.html?mode=student' },
+          { label: 'Help center', key: 'shell.nav.help', icon: 'help', href: 'https://cosylanguages.github.io/COSYmanuals/' },
+          { label: 'Log out', key: 'common.logout', icon: 'logout', action: 'logout' }
+        ],
         defaultView: 'home',
+        notifications: { items: [] },
         nav: [
           { id: 'home', label: 'Home', key: 'shell.nav.home', icon: 'home' },
           { id: 'schedule', label: 'Schedule', key: 'shell.nav.schedule', icon: 'cal' },
-          { id: 'lessons', label: 'My lessons', key: 'shell.nav.lessons', icon: 'list' },
           { id: 'homework', label: 'Homework', key: 'shell.nav.homework', icon: 'check' },
+          { id: 'recaps', label: 'Recaps', key: 'shell.nav.recaps', icon: 'send' },
+          { group: 'My learning', key: 'shell.group.learning' },
+          { id: 'lessons', label: 'My lessons', key: 'shell.nav.lessons', icon: 'list' },
           { id: 'courses', label: 'My courses', key: 'shell.nav.courses', icon: 'book' },
           { id: 'catalog', label: 'Course catalog', key: 'shell.nav.courseCatalog', icon: 'grid' },
           { id: 'progress', label: 'Progress', key: 'shell.nav.progress', icon: 'chart' },
-          { id: 'notes', label: 'My notes', key: 'shell.nav.notesStudent', icon: 'pen' },
           { id: 'teacher', label: 'My teacher', key: 'shell.nav.myTeacher', icon: 'user' },
+          { id: 'notes', label: 'My notes', key: 'shell.nav.notesStudent', icon: 'pen' },
           { group: 'Extras', key: 'shell.group.extras' },
-          { id: 'rules', label: 'Lesson rules', key: 'shell.nav.rules', icon: 'help' },
           { id: 'classroom', label: 'Live classroom', key: 'shell.nav.classroom', icon: 'live', href: 'classroom.html' },
-          { id: 'vocab', label: 'Vocabulary', key: 'shell.nav.vocabulary', icon: 'list', href: 'profile.html#vocabulary' }
+          { id: 'vocab', label: 'Vocabulary', key: 'shell.nav.vocabulary', icon: 'list', href: 'profile.html#vocabulary' },
+          { id: 'rules', label: 'Lesson rules', key: 'shell.nav.rules', icon: 'help' }
         ],
         views: Object.fromEntries(Object.keys(groups).map(id => [id, view(id)]))
       });
+      if (window.CosyModeSwitcher) {
+        window.CosyModeSwitcher.mount('#founder-mode-switcher', { role: profile.role, active: 'student' });
+      }
       // "Today's two" buttons live in My courses; the daily widget lives on Home.
       document.querySelectorAll('[data-today-product]').forEach(b => b.addEventListener('click', () => CosyShell.go('home')));
+      refreshStudentNotifications();
     }
 
     async function fetchStudentRoadmap(courseId) {
@@ -3762,6 +3826,5 @@
 
     window.onload = initStudentApp;
   </script>
-  <script src="https://cosylanguages.github.io/COSYlanguages/js/ecosystem-strip.js?v=20261202-3" defer></script>
 </body>
 </html>

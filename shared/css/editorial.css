@@ -1338,9 +1338,18 @@ html[data-mode="founder"] {
 }
 
 .teacher-card h2,
-.teacher-topbar h1 {
+.teacher-topbar h1,
+.teacher-topbar__greeting {
   font-family: var(--font-serif) !important;
   font-weight: 600 !important;
+}
+
+/* The shell owns the h1; the greeting is the view's own headline. */
+.teacher-topbar__greeting {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.15;
+  color: var(--cosy-color-ink);
 }
 
 .teacher-card h2 {

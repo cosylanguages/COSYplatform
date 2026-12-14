@@ -47,11 +47,29 @@
 
 .student-upcoming__item {
   display: grid;
-  grid-template-columns: minmax(100px, 0.32fr) minmax(0, 1fr);
+  grid-template-columns: minmax(100px, 0.32fr) minmax(0, 1fr) auto;
   gap: 14px;
   align-items: center;
   padding: 12px 0;
   border-top: 1px solid var(--cosy-paper-rule);
+}
+
+.student-upcoming__join {
+  align-self: center;
+  background: var(--student-primary);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 7px 14px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.student-upcoming__join:hover,
+.student-upcoming__join:focus-visible {
+  background: var(--student-primary-strong, var(--student-primary));
+  text-decoration: none;
 }
 
 .student-upcoming__time {
@@ -93,5 +111,9 @@
   .student-upcoming__item {
     grid-template-columns: 1fr;
     gap: 6px;
+  }
+
+  .student-upcoming__join {
+    justify-self: start;
   }
 }

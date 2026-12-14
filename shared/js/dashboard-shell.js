@@ -4,10 +4,20 @@
  * CosyShell.mount({
  *   root: document.getElementById('app-root'),
  *   role: 'teacher',                       // teacher | student | founder (sets the accent colour)
- *   user: { name: 'Damir', label: 'Teacher', labelKey: 'shell.role.teacher' },
+ *   user: { name: 'Damir', label: 'Teacher', labelKey: 'shell.role.teacher',
+ *           meta: 'damir@example.com',      // optional muted line under the role
+ *           badge: 'Main teacher', badgeKey: 'teacher.mainTeacherBadge' },
+ *   switcher: '<div id="founder-mode-switcher"></div>',   // optional; mount after CosyShell.mount
+ *   footer: [
+ *     { label: 'My profile', key: 'shell.nav.profile', icon: 'user', href: 'profile.html?mode=teacher' },
+ *     { label: 'Log out', key: 'common.logout', icon: 'logout', action: 'logout' }
+ *   ],
  *   defaultView: 'home',
  *   viewTitles: true,                       // add an <h1> with the nav label to every view
+ *                                           // an object like { home: false } skips the named views
  *   brand: false,                           // hide the logo when the page already has a header
+ *   notifications: { items: [] },           // optional bell; pages update it with CosyShell.setNotifications()
+ *                                           // an item may be { title, meta, view|href, tone, hint }
  *   translate: (key) => text,              // optional; defaults to CosyI18n.t when the page loads it
  *   nav: [
  *     { id: 'home', label: 'Home', key: 'shell.nav.home', icon: 'home' },   // key is optional; label is the English fallback
@@ -39,7 +49,10 @@
     help: 'M12 17h.01M9.5 9a2.5 2.5 0 115 0c0 2-2.5 2-2.5 4M12 22a10 10 0 100-20 10 10 0 000 20z',
     globe: 'M12 22a10 10 0 100-20 10 10 0 000 20zM2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20',
     flame: 'M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z',
-    user: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6'
+    user: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6',
+    logout: 'M9 4H5v16h4M15 8l4 4-4 4M19 12H9',
+    bell: 'M12 3a5 5 0 00-5 5v4l-2 4h14l-2-4V8a5 5 0 00-5-5zM9.5 19a2.5 2.5 0 005 0',
+    send: 'M3 11l18-8-8 18-2-7-8-3z'
   };
   var state = null, cleanup = null, listening = false;
 
@@ -87,16 +100,109 @@
         icon(n.icon) + '<span' + i18nAttr(n.key) + '>' + esc(say(cfg, n.key, n.label)) + '</span>' + badge + '</a>';
     }).join('');
   }
+  function footHtml(cfg) {
+    return (cfg.footer || []).map(function (n) {
+      var label = '<span' + i18nAttr(n.key) + '>' + esc(say(cfg, n.key, n.label)) + '</span>';
+      if (n.action === 'logout') {
+        return '<button type="button" class="cosy-shell__foot-item" data-shell-action="logout">' +
+          icon(n.icon || 'logout') + label + '</button>';
+      }
+      var href = n.href || '#';
+      var blank = /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : '';
+      return '<a class="cosy-shell__foot-item" href="' + esc(href) + '"' + blank + '>' + icon(n.icon) + label + '</a>';
+    }).join('');
+  }
+  function bellHtml(cfg) {
+    if (!cfg.notifications) return '';
+    var label = say(cfg, 'shell.bell.label', 'Notifications');
+    return '<div class="cosy-shell__top">' +
+      (cfg.brand === false ? '' : '<a class="cosy-shell__brand" href="index.html"><strong>COSYlanguages</strong></a>') +
+      '<button type="button" class="cosy-shell__bell" id="cosy-shell-bell" aria-expanded="false" aria-controls="cosy-shell-bell-panel"' +
+      ' aria-label="' + esc(label) + '" data-i18n-aria="shell.bell.label">' + icon('bell') +
+      '<span class="cosy-shell__bell-count" id="cosy-shell-bell-count" hidden>0</span></button>' +
+      '</div>' +
+      '<div class="cosy-shell__bell-panel" id="cosy-shell-bell-panel" role="dialog" aria-label="' + esc(say(cfg, 'shell.bell.title', 'Waiting for you')) + '" hidden>' +
+      '<p class="cosy-shell__bell-head"' + i18nAttr('shell.bell.title') + '>' + esc(say(cfg, 'shell.bell.title', 'Waiting for you')) + '</p>' +
+      '<div class="cosy-shell__bell-list" id="cosy-shell-bell-list"></div></div>';
+  }
+  function bellListHtml(cfg) {
+    var items = (cfg.notifications && cfg.notifications.items) || [];
+    if (!items.length) {
+      return '<p class="cosy-shell__bell-empty"' + i18nAttr('shell.bell.empty') + '>' + esc(say(cfg, 'shell.bell.empty', 'Nothing needs you right now.')) + '</p>';
+    }
+    return items.map(function (n) {
+      var hasView = !!(n.view && cfg.views && cfg.views[n.view]);
+      var href = n.href || (hasView ? '?view=' + encodeURIComponent(n.view) : '#');
+      var attrs = (hasView ? ' data-bell-view="' + esc(n.view) + '"' : '') +
+        (/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : '');
+      return '<a class="cosy-shell__bell-item' + (n.tone ? ' is-' + esc(n.tone) : '') + '" href="' + esc(href) + '"' + attrs + '>' +
+        '<strong>' + esc(n.title) + '</strong>' + (n.meta ? '<small>' + esc(n.meta) + '</small>' : '') + '</a>';
+    }).join('');
+  }
+  function renderBell() {
+    if (!state || !state.notifications) return;
+    var items = state.notifications.items || [];
+    // A hint points at the view that can count, so it is listed but never counted.
+    // Items that stand for several things ("3 homework due") count as all of them.
+    var pending = items.reduce(function (sum, n) {
+      if (n.hint) return sum;
+      var many = Number(n.count);
+      return sum + (many > 0 ? many : 1);
+    }, 0);
+    var count = state.root.querySelector('#cosy-shell-bell-count');
+    if (count) { count.textContent = String(pending); count.hidden = !pending; }
+    var list = state.root.querySelector('#cosy-shell-bell-list');
+    if (list) list.innerHTML = bellListHtml(state);
+  }
+  function closeBell() {
+    if (!state) return;
+    var panel = state.root.querySelector('#cosy-shell-bell-panel');
+    var button = state.root.querySelector('#cosy-shell-bell');
+    if (panel) panel.hidden = true;
+    if (button) button.setAttribute('aria-expanded', 'false');
+  }
+  function bindBell(cfg) {
+    var button = cfg.root.querySelector('#cosy-shell-bell');
+    var panel = cfg.root.querySelector('#cosy-shell-bell-panel');
+    if (!button || !panel) return;
+    button.addEventListener('click', function () {
+      var open = panel.hidden;
+      panel.hidden = !open;
+      button.setAttribute('aria-expanded', String(open));
+    });
+    panel.addEventListener('click', function (e) {
+      var link = e.target.closest('[data-bell-view]');
+      if (!link) return;
+      e.preventDefault();
+      closeBell();
+      show(link.dataset.bellView, true);
+    });
+    document.addEventListener('click', function (e) {
+      if (panel.hidden) return;
+      if (panel.contains(e.target) || button.contains(e.target)) return;
+      closeBell();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || panel.hidden) return;
+      closeBell();
+      button.focus();
+    });
+  }
   function frame(cfg) {
     var u = cfg.user || {}, initial = esc((u.name || '?').trim().charAt(0).toUpperCase());
     cfg.root.classList.add('cosy-shell');
     cfg.root.dataset.role = cfg.role || 'teacher';
     cfg.root.innerHTML =
       '<aside class="cosy-shell__side" aria-label="' + esc(say(cfg, 'shell.aria.workspace', 'Workspace navigation')) + '">' +
-      (cfg.brand === false ? '' : '<a class="cosy-shell__brand" href="index.html"><strong>COSYlanguages</strong></a>') +
-      '<div class="cosy-shell__user"><span class="cosy-shell__avatar">' + initial + '</span><span><strong>' + esc(u.name) + '</strong><small' + i18nAttr(u.labelKey) + '>' + esc(say(cfg, u.labelKey, u.label)) + '</small></span></div>' +
+      (cfg.notifications ? bellHtml(cfg) : (cfg.brand === false ? '' : '<a class="cosy-shell__brand" href="index.html"><strong>COSYlanguages</strong></a>')) +
+      '<div class="cosy-shell__user"><span class="cosy-shell__avatar">' + initial + '</span><span class="cosy-shell__who">' +
+      '<strong>' + esc(u.name) + '</strong><small' + i18nAttr(u.labelKey) + '>' + esc(say(cfg, u.labelKey, u.label)) + '</small>' +
+      (u.meta ? '<small class="cosy-shell__meta" data-i18n-skip>' + esc(u.meta) + '</small>' : '') +
+      (u.badge ? '<span class="cosy-shell__pill"' + i18nAttr(u.badgeKey) + '>' + esc(say(cfg, u.badgeKey, u.badge)) + '</span>' : '') +
+      '</span></div>' +
       (cfg.switcher ? '<div class="cosy-shell__switch" id="cosy-shell-switch">' + cfg.switcher + '</div>' : '') +
-      '<nav class="cosy-shell__nav" id="cosy-shell-nav" aria-label="' + esc(say(cfg, 'shell.aria.sections', 'Sections')) + '"></nav></aside>' +
+      '<nav class="cosy-shell__nav" id="cosy-shell-nav" aria-label="' + esc(say(cfg, 'shell.aria.sections', 'Sections')) + '"></nav>' +
+      '<div class="cosy-shell__foot" id="cosy-shell-foot">' + footHtml(cfg) + '</div></aside>' +
       '<main class="cosy-shell__main" id="cosy-shell-view" tabindex="-1"></main>';
     cfg.root.querySelector('#cosy-shell-nav').addEventListener('click', function (e) {
       var a = e.target.closest('a[data-view]');
@@ -104,10 +210,19 @@
       e.preventDefault();
       show(a.dataset.view, true);
     });
+    var foot = cfg.root.querySelector('#cosy-shell-foot');
+    if (foot) foot.addEventListener('click', function (e) {
+      if (!e.target.closest('[data-shell-action="logout"]')) return;
+      e.preventDefault();
+      if (window.CosyAuth && typeof window.CosyAuth.logout === 'function') window.CosyAuth.logout();
+    });
+    bindBell(cfg);
+    renderBell();
   }
   async function show(id, push) {
     var cfg = state;
     if (!cfg.views[id]) id = cfg.defaultView;
+    closeBell();
     if (push) history.pushState({ view: id }, '', '?view=' + encodeURIComponent(id));
     if (typeof cleanup === 'function') { try { cleanup(); } catch (e) { console.warn('[shell] cleanup', e); } }
     cleanup = null;
@@ -124,7 +239,9 @@
     var item = cfg.nav.filter(function (n) { return n.id === id; })[0];
     var itemLabel = item ? say(cfg, item.key, item.label) : '';
     document.title = (item ? itemLabel + ' | ' : '') + 'COSY';
-    if (cfg.viewTitles && item) {
+    var wantsTitle = cfg.viewTitles === true ||
+      (cfg.viewTitles && typeof cfg.viewTitles === 'object' && cfg.viewTitles[id] !== false);
+    if (wantsTitle && item) {
       var h = document.createElement('h1');
       h.className = 'cosy-shell__title';
       h.textContent = itemLabel;
@@ -153,5 +270,10 @@
     }
     return show(viewFromUrl(cfg), false);
   }
-  window.CosyShell = { mount: mount, go: function (v) { show(v, true); }, setBadge: setBadge };
+  function setNotifications(items) {
+    if (!state || !state.notifications) return;
+    state.notifications.items = Array.isArray(items) ? items : [];
+    renderBell();
+  }
+  window.CosyShell = { mount: mount, go: function (v) { show(v, true); }, setBadge: setBadge, setNotifications: setNotifications };
 })();

@@ -10,8 +10,10 @@
   <title data-i18n="founder.title">Founder Portal · COSYlanguages</title>
   <link rel="stylesheet" href="shared/css/tokens.css?v=20261207-1">
   <link rel="stylesheet" href="shared/styles/style.css?v=20261207-1">
-  <link rel="stylesheet" href="shared/css/founder-attention.css?v=20261207-1">
+  <link rel="stylesheet" href="shared/css/founder-attention.css?v=20261214-1">
   <link rel="stylesheet" href="shared/css/founder-live-floor.css?v=20261207-1">
+  <link rel="stylesheet" href="shared/css/wallet.css?v=20261214-1">
+  <link rel="stylesheet" href="shared/css/founder-credits.css?v=20261214-1">
   <link rel="stylesheet" href="shared/css/dashboard-shell.css?v=20261208-1">
   <style>
     :root {
@@ -26,96 +28,17 @@
       color: var(--cosy-color-ink, #0f172a);
     }
 
-    .founder-header {
-      background: var(--cosy-paper) !important;
-      color: var(--cosy-color-ink) !important;
-      padding: 0.85rem 0;
-      border-bottom: 1px solid var(--cosy-color-border);
-    }
-
-    .founder-header-content {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-      display: flex;
-      align-items: center;
-      gap: 14px 20px;
-      flex-wrap: wrap;
-    }
-
-    .founder-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: inherit;
-      font-family: var(--font-serif);
-      font-size: 1.35rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-    }
-
-    .founder-brand img {
-      width: 34px;
-      height: 34px;
-      object-fit: contain;
-      border-radius: 9px;
-    }
-
-    .founder-account {
-      margin-left: auto;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .founder-identity {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      max-width: 220px;
-      color: var(--cosy-color-ink-muted);
-      font-size: 0.78rem;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .founder-identity::before {
-      content: 'F';
-      display: inline-grid;
-      place-items: center;
-      width: 24px;
-      height: 24px;
-      flex: 0 0 auto;
-      border-radius: 50%;
-      background: var(--cosy-platform-founder-light);
-      color: var(--cosy-platform-founder);
-      font-family: var(--font-serif);
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
-
-    .founder-account .btn,
-    .founder-account .btn-logout {
-      white-space: nowrap;
-    }
-
     .founder-toolbar {
-      background: color-mix(in srgb, var(--cosy-paper-aged) 72%, transparent);
-      border-bottom: 1px solid var(--cosy-color-border);
+      background: none;
     }
 
     .founder-toolbar__inner {
-      max-width: 1100px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 10px 1.5rem;
+      padding: 14px 20px 0;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       gap: 12px 20px;
       flex-wrap: wrap;
     }
@@ -143,58 +66,16 @@
       border-color: var(--cosy-platform-founder-hover) !important;
     }
 
-    .founder-toolbar .cosy-mode-switcher__label {
-      color: var(--cosy-color-ink-muted);
-    }
-
-    .founder-toolbar .cosy-mode-switcher__chip {
-      background: var(--cosy-paper-card);
-      border-color: var(--cosy-color-border);
-      color: var(--cosy-color-ink-soft);
-    }
-
-    .founder-toolbar .cosy-mode-switcher__chip:hover {
-      border-color: var(--cosy-platform-founder);
-      color: var(--cosy-platform-founder);
-    }
-
-    .founder-toolbar .cosy-mode-switcher__chip.is-active {
-      background: var(--cosy-platform-founder);
-      border-color: var(--cosy-platform-founder);
-      color: var(--editorial-on-accent);
-    }
-
     @media (max-width: 760px) {
-      .founder-header-content,
       .founder-toolbar__inner {
         padding-left: 1rem;
         padding-right: 1rem;
-      }
-
-      .founder-account {
-        width: 100%;
-        justify-content: flex-end;
-      }
-
-      .founder-identity {
-        max-width: none;
       }
 
       .founder-toolbar__actions {
         width: 100%;
         justify-content: space-between;
       }
-    }
-
-    .badge-founder {
-      background: #0c4a6e;
-      color: #bae6fd;
-      padding: 4px 12px;
-      border-radius: var(--cosy-radius-full, 100px);
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
     }
 
     .dashboard-grid {
@@ -262,17 +143,6 @@
       font-size: 1.1rem;
       margin-bottom: 0.5rem;
       color: var(--cosy-color-ink, #0f172a);
-    }
-
-    .btn-logout {
-      background-color: #334155;
-      color: white;
-      border: none;
-      padding: 6px 14px;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
     }
 
     /* Admin Table Styling */
@@ -360,36 +230,20 @@
   <script src="shared/js/ui-toast.js?v=20261207-3"></script>
   <script src="shared/js/dashboard-shell.js?v=20261208-1"></script>
   <script src="shared/js/i18n.js?v=20261207-3"></script>
-  <script src="shared/js/founder-attention.js?v=20261207-3"></script>
-  <script src="shared/js/founder-live-floor.js?v=20261207-3"></script>
+  <script src="shared/js/founder-attention.js?v=20261214-1"></script>
+  <script src="shared/js/ui-icons.js?v=20261214-1"></script>
+  <script src="shared/js/bell-items.js?v=20261214-1"></script>
+  <script src="shared/js/founder-live-floor.js?v=20261214-1"></script>
+  <script src="shared/js/wallet.js?v=20261214-1"></script>
+  <script src="shared/js/founder-credits.js?v=20261214-1"></script>
   <script src="shared/js/lang-switcher.js?v=20261207-3"></script>
   <script src="shared/js/mode-switcher.js?v=20261207-3"></script>
   <script src="shared/js/authoring.js?v=20261207-3"></script>
-  <link rel="stylesheet" href="https://cosylanguages.github.io/COSYlanguages/css/ecosystem-strip.css?v=20261202-3">
   <link rel="stylesheet" href="shared/css/editorial.css?v=20261207-6">
 </head>
 <body>
-<div data-ecosystem-strip data-self="platform"></div>
-
-  <header class="founder-header">
-    <div class="founder-header-content">
-      <a class="founder-brand" href="index.html">
-        <img src="shared/img/logo.svg" alt="">
-        <span data-i18n-skip>COSYlanguages</span>
-      </a>
-      <span class="badge-founder" data-i18n="founder.badge">Founder &amp; Executive Portal</span>
-      <div class="founder-account">
-        <div id="user-info" class="founder-identity"></div>
-        <a href="homework.html" class="btn" data-i18n="homework.nav">Homework</a>
-        <a href="profile.html?mode=founder" class="btn" data-i18n="common.myProfile">My Profile</a>
-        <button onclick="window.CosyAuth.logout()" class="btn-logout" data-i18n="common.logout">Log Out</button>
-      </div>
-    </div>
-  </header>
-
   <div class="founder-toolbar">
     <div class="founder-toolbar__inner">
-      <div id="founder-mode-switcher"></div>
       <div class="founder-toolbar__actions">
         <button type="button" onclick="openFounderLessonCreatorModal()" class="btn founder-create" data-i18n="founder.createLesson">+ New lesson</button>
         <div id="header-lang-switcher"></div>
@@ -397,18 +251,9 @@
     </div>
   </div>
 
-  <main id="app-root" class="container" style="max-width: 1100px;">
+  <main id="app-root" class="container">
     <!-- Rendered via JS -->
   </main>
-
-  <footer class="cosy-ecosystem-strip-footer">
-    <span data-i18n="footer.partOfEcosystem">Part of the COSY ecosystem •</span>
-    <a href="https://cosylanguages.github.io/COSYlanguages/" target="_blank" rel="noopener" data-i18n="footer.cosylanguages">COSYlanguages</a> •
-    <a href="https://cosylanguages.github.io/COSYdata/" target="_blank" rel="noopener" data-i18n="footer.cosydata">COSYdata</a> •
-    <a href="https://cosylanguages.github.io/COSYtools/" target="_blank" rel="noopener" data-i18n="footer.cosytools">COSYtools </a> •
-    <a href="https://cosylanguages.github.io/COSYgames/" target="_blank" rel="noopener" data-i18n="footer.cosygames">COSYgames </a> •
-    <a href="https://cosylanguages.github.io/COSYevents/" target="_blank" rel="noopener" data-i18n="footer.cosyevents">COSYevents </a>
-  </footer>
 
   <script>
     // The queue is on by default; `?founderAttention=0` is the explicit off switch.
@@ -424,17 +269,90 @@
       try {
         const { data, error } = await client.rpc('list_live_rooms');
         if (error) throw error;
-        window.CosyFounderLiveFloor.mount({
-          container,
-          rooms: Array.isArray(data) ? data : [],
-          now: Date.now()
-        });
+        const rooms = Array.isArray(data) ? data : [];
+        const withHelp = typeof window.CosyFounderLiveFloor.attachHelpCounts === 'function'
+          ? await window.CosyFounderLiveFloor.attachHelpCounts(client, rooms)
+          : rooms;
+        window.founderLiveFloorSummary = window.CosyFounderLiveFloor.renderSummary(withHelp);
+        window.CosyFounderLiveFloor.mount({ container, rooms: withHelp, now: Date.now() });
+        refreshFounderNotifications();
       } catch (error) {
         console.warn('[founder] Live room loading failed:', error);
         container.hidden = false;
         container.innerHTML = '<div class="portal-section founder-live-floor" role="alert"><p><strong>Live rooms unavailable</strong></p><p class="founder-live-floor__identity">' +
           escapeText(error.message || 'Could not load the live classroom floor.') +
           '</p></div>';
+      }
+    }
+
+    // The founder's money question is the liability: credits sold and not yet taught.
+    function mountFounderCredits() {
+      if (!window.CosyWallet) return;
+      window.CosyWallet.mount({
+        container: document.getElementById('founder-credits'),
+        role: 'founder',
+        client: window.CosyAuth ? window.CosyAuth.client : null,
+        translate: (key, params) => (window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key, params) : key),
+        onData: summary => renderCreditsNotices(summary)
+      });
+    }
+
+    // Three things a founder should not have to go looking for: lessons that were taught but never
+    // charged, lessons a student missed, and lessons we failed to teach. The first has a button
+    // because it is bookkeeping; the other two are for the founder to decide about.
+    function renderCreditsNotices(summary) {
+      const container = document.getElementById('credits-notices');
+      if (!container) return;
+      const count = value => (summary && Number(value) > 0 ? Number(value) : 0);
+      const unbilled = count(summary && summary.unbilled);
+      const missedByStudent = count(summary && summary.student_absences_30d);
+      const notTaught = count(summary && summary.teacher_absences_30d);
+      const parts = [];
+
+      if (unbilled > 0) {
+        parts.push(`
+          <p class="credits-panel__unbilled-text" data-i18n-skip>${escapeText(
+            founderPlural('credits.unbilled.count', unbilled)
+          )}</p>
+          <button type="button" class="credits-panel__button credits-panel__button--ghost" data-credits-charge-unbilled data-i18n-skip>
+            ${escapeText(founderTranslate('credits.unbilled.action'))}
+          </button>`);
+      }
+      if (missedByStudent > 0) {
+        parts.push(`<p class="credits-panel__note" data-i18n-skip>${escapeText(
+          founderPlural('credits.absences.students', missedByStudent)
+        )}</p>`);
+      }
+      if (notTaught > 0) {
+        parts.push(`<p class="credits-panel__note" data-i18n-skip>${escapeText(
+          founderPlural('credits.absences.teacher', notTaught)
+        )}</p>`);
+      }
+
+      container.hidden = parts.length === 0;
+      container.innerHTML = parts.join('');
+    }
+
+    async function chargeUnbilledLessons(button) {
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      if (!client) return;
+      button.disabled = true;
+      try {
+        const { data, error } = await client.rpc('charge_unbilled_lessons', { p_limit: 100 });
+        if (error) throw error;
+        const count = Number(data) || 0;
+        if (window.CosyUI && typeof window.CosyUI.toast === 'function') {
+          window.CosyUI.toast(founderPlural('credits.unbilled.done', count), 'success');
+        }
+        await loadUserProfiles();
+        mountFounderCredits();
+      } catch (error) {
+        console.error('[founder] Could not charge unbilled lessons:', error);
+        if (window.CosyUI && typeof window.CosyUI.toast === 'function') {
+          window.CosyUI.toast(founderTranslate('credits.error.write'), 'error');
+        }
+      } finally {
+        button.disabled = false;
       }
     }
 
@@ -448,7 +366,13 @@
         courses: state.courses || new Map(),
         reports: window.founderModerationReports || [],
         reportNames: window.founderModerationNames || new Map(),
-        now: Date.now()
+        now: Date.now(),
+        translate: (key, params) => (window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key, params) : key),
+        // The queue decides access requests with the same handlers as the full list.
+        actions: {
+          approve: id => approveCourseAccessRequest(id),
+          decline: id => declineCourseAccessRequest(id)
+        }
       });
     }
 
@@ -480,9 +404,7 @@
         authData.profile = serverProfile;
       }
 
-      if (window.CosyModeSwitcher) {
-        window.CosyModeSwitcher.mount('#founder-mode-switcher', { role: authData.profile.role, active: 'founder' });
-      }
+      window.currentFounderRole = authData.profile ? authData.profile.role : null;
 
       if (authData.profile && window.CosyI18n && typeof window.CosyI18n.recompute === 'function') {
         await window.CosyI18n.recompute(authData.profile);
@@ -491,14 +413,13 @@
       window.currentUserId = authData.user ? authData.user.id : null;
       const userEmail = authData.user ? authData.user.email : '';
       const emailText = userEmail || window.CosyI18n.t('common.executive');
-      const userInfoEl = document.getElementById('user-info');
-      userInfoEl.innerHTML = `<span data-i18n-skip>${window.CosyI18n.t('common.founderLabel', { email: emailText })}</span>`;
 
       await renderFounderDashboard();
       await refreshFounderLiveFloor();
       if (FOUNDER_LIVE_FLOOR_ENABLED) {
         window.setInterval(refreshFounderLiveFloor, 60000);
       }
+      wireFounderCredits();
       await loadUserProfiles();
       await loadCourseAccess();
       await loadTeacherLinks();
@@ -529,7 +450,7 @@
         audit: byId('admin-audit-section'),
         spaces: unnamed
       };
-      groups.overview.push(...byId('founder-live-floor', 'founder-attention'));
+      groups.overview.push(...byId('founder-live-floor', 'founder-attention', 'founder-credits'));
       Object.values(groups).flat().forEach(n => stash.appendChild(n));
 
       const view = id => el => {
@@ -541,20 +462,78 @@
       CosyShell.mount({
         root: appRoot,
         role: 'founder',
-        brand: false,
-        user: { name: (emailText || 'Founder').split('@')[0], label: 'Founder', labelKey: 'shell.role.founder' },
+        user: {
+          name: (emailText || 'Founder').split('@')[0],
+          label: 'Founder',
+          labelKey: 'shell.role.founder',
+          meta: emailText || ''
+        },
+        switcher: '<div id="founder-mode-switcher"></div>',
+        footer: [
+          { label: 'My profile', key: 'common.myProfile', icon: 'user', href: 'profile.html?mode=founder' },
+          { label: 'Help center', key: 'shell.nav.help', icon: 'help', href: 'https://cosylanguages.github.io/COSYmanuals/' },
+          { label: 'Log out', key: 'common.logout', icon: 'logout', action: 'logout' }
+        ],
         defaultView: 'overview',
+        viewTitles: true,
+        notifications: { items: [] },
         nav: [
           { id: 'overview', label: 'Overview', key: 'shell.nav.overview', icon: 'home' },
+          { id: 'moderation', label: 'Moderation', key: 'shell.nav.moderation', icon: 'shield' },
+          { id: 'access', label: 'Schedules & course access', key: 'shell.nav.access', icon: 'key' },
           { id: 'people', label: 'People', key: 'shell.nav.people', icon: 'users' },
           { id: 'links', label: 'Teacher–student links', key: 'shell.nav.links', icon: 'link' },
-          { id: 'access', label: 'Schedules & course access', key: 'shell.nav.access', icon: 'key' },
-          { id: 'moderation', label: 'Moderation', key: 'shell.nav.moderation', icon: 'shield' },
+          { group: 'Records', key: 'shell.group.records' },
           { id: 'audit', label: 'Change log', key: 'shell.nav.audit', icon: 'list' },
           { id: 'spaces', label: 'Teacher & student spaces', key: 'shell.nav.spaces', icon: 'globe' }
         ],
         views: Object.fromEntries(Object.keys(groups).map(id => [id, view(id)]))
       });
+      if (window.CosyModeSwitcher) {
+        window.CosyModeSwitcher.mount('#founder-mode-switcher', { role: window.currentFounderRole, active: 'founder' });
+      }
+      refreshFounderNotifications();
+    }
+
+    // The bell lists what needs a decision on the floor: reports, access requests
+    // and students still waiting for a teacher to answer them.
+    function refreshFounderNotifications() {
+      if (!window.CosyBell) return;
+      const t = (key, params) => (window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key, params) : key);
+      const reports = window.founderModerationState || {};
+      const requests = courseAccessState && Array.isArray(courseAccessState.requests) ? courseAccessState.requests : [];
+      const waitingHelp = (window.founderLiveFloorSummary || {}).waitingHelp || 0;
+
+      window.CosyBell.set([
+        window.CosyBell.item({
+          id: 'urgent-reports', view: 'moderation', tone: 'amber', translate: t,
+          count: reports.urgent || 0,
+          key: 'founder.bell.urgent',
+          fallback: { one: '1 urgent report', many: '{count} urgent reports' },
+          metaKey: 'founder.bell.moderationMeta'
+        }),
+        window.CosyBell.item({
+          id: 'help', view: 'home', tone: 'amber', translate: t,
+          count: waitingHelp,
+          key: 'founder.bell.help',
+          fallback: { one: '1 student waiting for help', many: '{count} students waiting for help' },
+          metaKey: 'founder.bell.liveMeta'
+        }),
+        window.CosyBell.item({
+          id: 'open-reports', view: 'moderation', translate: t,
+          count: reports.urgent ? 0 : (reports.open || 0),
+          key: 'founder.bell.open',
+          fallback: { one: '1 open report', many: '{count} open reports' },
+          metaKey: 'founder.bell.moderationMeta'
+        }),
+        window.CosyBell.item({
+          id: 'access-requests', view: 'access', translate: t,
+          count: requests.length,
+          key: 'founder.bell.requests',
+          fallback: { one: '1 course request', many: '{count} course requests' },
+          metaKey: 'founder.bell.accessMeta'
+        })
+      ]);
     }
 
     async function renderFounderDashboard() {
@@ -662,6 +641,7 @@
 
         <div id="founder-live-floor" hidden></div>
         <div id="founder-attention" hidden></div>
+        <div id="founder-credits" hidden></div>
 
         <!-- Schedules & Course Access Section -->
         <div class="portal-section" id="schedules-access-section">
@@ -694,7 +674,7 @@
             <div style="background: var(--subtle-surface, #f8fafc); border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px;">
               <h4 style="margin: 0 0 10px 0; color: var(--cosy-color-ink, #0f172a); font-size: 1rem;">Live Timetable Overview</h4>
               <p style="font-size: 0.85rem; color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 12px;">View current active teacher timetables and classroom allocations.</p>
-              <a href="teacher.html" class="btn" style="background: #0f172a; color: white; padding: 6px 14px; font-size: 0.85rem; font-weight: 700; border-radius: 6px; text-decoration: none; display: inline-block;">Open Timetable Grid </a>
+              <a href="teacher.html?view=schedule" class="btn" style="background: #0f172a; color: white; padding: 6px 14px; font-size: 0.85rem; font-weight: 700; border-radius: 6px; text-decoration: none; display: inline-block;">Open Timetable Grid </a>
             </div>
           </div>
 
@@ -749,6 +729,9 @@
               <li data-i18n="founder.newUserStep2">${window.CosyI18n.t('founder.newUserStep2')}</li>
             </ol>
           </div>
+
+          <div id="credits-panel-container"></div>
+          <div id="credits-notices" hidden></div>
 
           <div id="profiles-table-container">
             <p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;" data-i18n="founder.loadingProfiles">${window.CosyI18n.t('founder.loadingProfiles')}</p>
@@ -946,6 +929,106 @@
       }
     }
 
+    function founderTranslate(key, params) {
+      return (window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t(key, params) : key;
+    }
+
+    // Counts read as sentences, so "1 completed lesson" and "3 completed lessons" both work,
+    // including the plural categories Russian and Greek need.
+    function founderPlural(key, count, params) {
+      if (window.CosyI18n && window.CosyI18n.tp) return window.CosyI18n.tp(key, count, params);
+      return founderTranslate(`${key}.other`, Object.assign({ count }, params));
+    }
+
+    function renderCreditsPanel(profiles) {
+      const container = document.getElementById('credits-panel-container');
+      if (!container || !window.CosyFounderCredits) return;
+      const students = (profiles || [])
+        .filter(p => p.role === 'student')
+        .map(p => ({ id: p.id, name: p.display_name || p.id.slice(0, 8) }));
+      if (!students.length) {
+        container.innerHTML = '';
+        return;
+      }
+      const previous = container.querySelector('[data-credits-student]');
+      const keep = previous ? previous.value : '';
+      container.innerHTML = window.CosyFounderCredits.panelHtml({
+        students,
+        translate: founderTranslate
+      });
+      const select = container.querySelector('[data-credits-student]');
+      if (select && keep && students.some(s => s.id === keep)) select.value = keep;
+    }
+
+    // The ledger is append-only, so the founder only records what happened: a pack was paid
+    // for, or a lesson was taught. Corrections stay in SQL.
+    async function recordCredit(kind, button) {
+      if (!window.CosyFounderCredits) return;
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      const panel = document.querySelector('.credits-panel');
+      if (!panel || !client) return;
+      const select = panel.querySelector('[data-credits-student]');
+      const packInput = panel.querySelector('[data-credits-pack]');
+      const status = panel.querySelector('[data-credits-status]');
+      const studentId = select ? select.value : '';
+      const name = select && select.selectedOptions[0] ? select.selectedOptions[0].textContent : '';
+      const count = packInput ? packInput.value : '';
+
+      const payload = window.CosyFounderCredits.movement({
+        studentId,
+        kind,
+        count,
+        createdBy: window.currentUserId || null
+      });
+      if (payload.error) {
+        status.textContent = founderTranslate(payload.error);
+        status.classList.add('credits-panel__status--error');
+        return;
+      }
+      const ask = founderTranslate(
+        kind === 'purchase' ? 'credits.confirm.purchase' : 'credits.confirm.lesson',
+        { count: payload.count, name }
+      );
+      if (typeof confirm === 'function' && !confirm(ask)) return;
+
+      button.disabled = true;
+      status.classList.remove('credits-panel__status--error');
+      status.textContent = '';
+      try {
+        await window.CosyFounderCredits.record(client, payload);
+        const done = founderTranslate(
+          kind === 'purchase' ? 'credits.done.purchase' : 'credits.done.lesson',
+          { count: payload.count }
+        );
+        if (window.CosyUI && typeof window.CosyUI.toast === 'function') window.CosyUI.toast(done, 'success');
+        // Re-read the table so the balance is the ledger's answer, never a guess.
+        await loadUserProfiles();
+        mountFounderCredits();
+      } catch (error) {
+        console.error('[founder] Could not record a credit movement:', error);
+        status.textContent = founderTranslate('credits.error.write');
+        status.classList.add('credits-panel__status--error');
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    function wireFounderCredits() {
+      // The panel and the unbilled notice are siblings, so one listener on their section covers
+      // both. The shell moves sections around; it never recreates them, so this survives a nav.
+      const container = document.getElementById('user-management-section');
+      if (!container || container.dataset.creditsWired === 'true') return;
+      container.dataset.creditsWired = 'true';
+      container.addEventListener('click', event => {
+        const add = event.target.closest('[data-credits-add]');
+        if (add) return recordCredit('purchase', add);
+        const charge = event.target.closest('[data-credits-charge]');
+        if (charge) return recordCredit('lesson', charge);
+        const unbilled = event.target.closest('[data-credits-charge-unbilled]');
+        if (unbilled) return chargeUnbilledLessons(unbilled);
+      });
+    }
+
     function escapeText(str) {
       return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     }
@@ -968,6 +1051,13 @@
           client.from('profiles').select('id, display_name, role, language_access, course_level, hosted_sessions, created_at').order('created_at', { ascending: false }),
           client.from('lesson_authors').select('user_id')
         ]);
+        // A ledger that is not installed yet costs the column, never the table.
+        const creditBalances = window.CosyFounderCredits
+          ? await window.CosyFounderCredits.loadBalances(client).catch(error => {
+              console.warn('[founder] Credits unavailable:', error && error.message ? error.message : error);
+              return new Map();
+            })
+          : new Map();
 
         if (pError) {
           console.error('[founder] Could not load member profiles:', pError);
@@ -999,6 +1089,7 @@
                   <th data-i18n="founder.thCourseLevels">${window.CosyI18n.t('founder.thCourseLevels')}</th>
                   <th data-i18n="founder.thHostedSessions">${window.CosyI18n.t('founder.thHostedSessions')}</th>
                   <th data-i18n="founder.thCreatedAt">${window.CosyI18n.t('founder.thCreatedAt')}</th>
+                  <th data-i18n="founder.thCredits">${window.CosyI18n.t('founder.thCredits')}</th>
                   <th data-i18n="founder.thAction">${window.CosyI18n.t('founder.thAction')}</th>
                 </tr>
               </thead>
@@ -1052,6 +1143,15 @@
               <td style="font-size: 0.8rem; color: var(--cosy-color-ink-muted, #64748b);" data-i18n-skip>
                 ${dateStr}
               </td>
+              <td data-i18n-skip>
+                ${p.role === 'student' && window.CosyFounderCredits
+                  ? window.CosyFounderCredits.badgeHtml({
+                      studentId: p.id,
+                      balance: creditBalances.get(p.id) || 0,
+                      translate: founderTranslate
+                    })
+                  : `<span style="font-size: 0.75rem; color: var(--cosy-color-ink-muted, #64748b);">${escapeText(window.CosyI18n.t('founder.creditsStudentsOnly'))}</span>`}
+              </td>
               <td>
                 <button onclick="saveUserProfile('${p.id}')" id="btn-save-${p.id}" class="btn-save-row" data-i18n="founder.saveBtn">${window.CosyI18n.t('founder.saveBtn')}</button>
                 <span id="status-${p.id}" style="font-size: 0.8rem; margin-left: 8px;"></span>
@@ -1063,6 +1163,7 @@
         html += `</tbody></table></div>`;
         container.innerHTML = html;
         window.CosyI18n.applyDom(container);
+        renderCreditsPanel(profiles);
 
       } catch (err) {
         console.error('[founder] Member profile loading failed:', err);
@@ -1273,6 +1374,8 @@
         });
         const openCount = rows.filter(row => ['open', 'triaged'].includes(row.status)).length;
         const urgentCount = rows.filter(row => ['open', 'triaged'].includes(row.status) && row.priority === 'urgent').length;
+        window.founderModerationState = { open: openCount, urgent: urgentCount };
+        refreshFounderNotifications();
         const summary = document.getElementById('moderation-report-summary');
         if (summary) summary.textContent = `${openCount} open · ${urgentCount} urgent · ${rows.length} shown`;
         const userIds = [...new Set(rows.flatMap(row => [row.reporter_id, row.target_user_id]).filter(Boolean))];
@@ -1290,6 +1393,7 @@
           window.founderModerationReports = rows;
           window.founderModerationNames = names;
           refreshFounderAttention();
+          mountFounderCredits();
         }
 
         if (!rows.length) {
@@ -1415,6 +1519,7 @@
         courseAccessState.courses = new Map(openableCourses.map(course => [course.id, course]));
         courseAccessState.grants = grantsRes.data || [];
         courseAccessState.requests = requestsRes.data || [];
+        refreshFounderNotifications();
 
         const studentOptions = ['<option value="">Select a student…</option>'];
         courseAccessState.profiles.forEach(profile => {
@@ -1910,6 +2015,5 @@
 
     window.onload = initFounderApp;
   </script>
-  <script src="https://cosylanguages.github.io/COSYlanguages/js/ecosystem-strip.js?v=20261202-3" defer></script>
 </body>
 </html>

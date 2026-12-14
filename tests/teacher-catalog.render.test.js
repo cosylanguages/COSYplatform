@@ -26,6 +26,7 @@ async function renderCatalog() {
     pretendToBeVisual: true
   });
   const { window } = dom;
+  window.eval(fs.readFileSync(path.join(root, 'shared/js/dashboard-shell.js'), 'utf8'));
   window.eval(inline + `
     window.renderTeacherCatalog = renderTeacherCatalog;
     window.renderTeacherCatalogMatrix = renderTeacherCatalogMatrix;
@@ -44,7 +45,8 @@ test('teacher catalog renders categories, search, language switch and hide contr
   const { window, document } = await renderCatalog();
 
   assert.ok(document.querySelector('.teacher-catalog-panel'));
-  assert.ok(document.querySelector('.teacher-sidebar__nav a.is-active').textContent.includes('Lesson catalog'));
+  assert.ok(document.querySelector('.cosy-shell__side'));
+  assert.ok(document.querySelector('.cosy-shell__nav').textContent.includes('Lesson catalog'));
   assert.equal(document.querySelector('#teacher-catalog-language').value, 'en');
   assert.ok(document.querySelector('#teacher-catalog-matrix').textContent.includes('General English A1'));
   assert.ok(document.querySelector('#teacher-catalog-matrix').textContent.includes('General English B1'));

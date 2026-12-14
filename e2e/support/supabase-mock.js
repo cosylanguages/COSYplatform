@@ -55,7 +55,13 @@ function rowMatches(row, searchParams) {
 }
 
 class SupabaseMock {
-  constructor() {
+  constructor(options = {}) {
+    // Opt-in fixtures: the default mock keeps an empty floor and no past lessons,
+    // so specs that assert "nothing needs you" stay true.
+    this.liveRoom = options.liveRoom === true;
+    this.teachingHistory = options.teachingHistory === true;
+    this.awaitingStatus = options.awaitingStatus === true;
+    this.rescheduled = options.rescheduled === true;
     this.profiles = [
       {
         id: '11111111-1111-4111-8111-111111111111',
@@ -114,6 +120,111 @@ class SupabaseMock {
       }
     ];
     this.answers = [];
+    // A ledger with one purchase of ten lessons and three taught, so the balance is seven.
+    this.credits = options.credits === true ? [
+      { credit_id: 'credit-purchase-1', student_id: '11111111-1111-4111-8111-111111111111', teacher_id: null, delta: 10, reason: 'purchase', note: 'Pack of ten', created_at: new Date(Date.now() - 20 * 86400000).toISOString() },
+      { credit_id: 'credit-lesson-1', student_id: '11111111-1111-4111-8111-111111111111', teacher_id: '22222222-2222-4222-8222-222222222222', delta: -1, reason: 'lesson', note: null, created_at: new Date(Date.now() - 9 * 86400000).toISOString() },
+      { credit_id: 'credit-lesson-2', student_id: '11111111-1111-4111-8111-111111111111', teacher_id: '22222222-2222-4222-8222-222222222222', delta: -1, reason: 'lesson', note: null, created_at: new Date(Date.now() - 5 * 86400000).toISOString() },
+      { credit_id: 'credit-lesson-3', student_id: '11111111-1111-4111-8111-111111111111', teacher_id: '22222222-2222-4222-8222-222222222222', delta: -1, reason: 'lesson', note: null, created_at: new Date(Date.now() - 2 * 86400000).toISOString() }
+    ] : [];
+    // The student reads their own history straight from teaching_sessions; the lesson
+    // matches a recap below, so the "Your last lesson" card can say the recap is ready.
+    this.teachingSessions = options.teachingHistory === true ? [
+      {
+        teaching_session_id: 'session-student-done-1',
+        student_id: '11111111-1111-4111-8111-111111111111',
+        teacher_id: '22222222-2222-4222-8222-222222222222',
+        course_id: 'general-it-b1',
+        lesson_id: 'lessons/it-b1/3.json',
+        lesson_title: 'Raccontare un episodio',
+        starts_at: new Date(Date.now() - 26 * 60 * 60 * 1000).toISOString(),
+        duration_minutes: 50,
+        status: 'completed'
+      },
+      {
+        teaching_session_id: 'session-student-next-1',
+        student_id: '11111111-1111-4111-8111-111111111111',
+        teacher_id: '22222222-2222-4222-8222-222222222222',
+        course_id: 'general-it-b1',
+        lesson_id: 'lessons/it-b1/4.json',
+        lesson_title: 'Descrivere una foto',
+        starts_at: new Date(Date.now() + 20 * 60 * 60 * 1000).toISOString(),
+        duration_minutes: 50,
+        status: 'scheduled'
+      }
+    ] : [];
+    // A lesson that ended but has no status yet, so the teacher can be asked what happened.
+    // Marking it completed is what the charge trigger reacts to.
+    if (options.awaitingStatus === true) {
+      this.teachingSessions.push({
+        teaching_session_id: 'session-awaiting-1',
+        student_id: '11111111-1111-4111-8111-111111111111',
+        teacher_id: '22222222-2222-4222-8222-222222222222',
+        course_id: 'general-it-b1',
+        lesson_id: 'lessons/it-b1/2.json',
+        lesson_title: 'Chiedere indicazioni',
+        starts_at: new Date(Date.now() - 3 * 60 * 60 * 1000).toISOString(),
+        duration_minutes: 50,
+        status: 'scheduled'
+      });
+    }
+    // A lesson the teacher moved, waiting for a new time. Booking it must move this row, not copy it.
+    if (options.rescheduled === true) {
+      this.teachingSessions.push({
+        teaching_session_id: 'session-moved-1',
+        student_id: '11111111-1111-4111-8111-111111111111',
+        teacher_id: '22222222-2222-4222-8222-222222222222',
+        course_id: 'general-en-a1',
+        lesson_id: 'EN-A1-001',
+        lesson_title: 'Greetings',
+        starts_at: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+        duration_minutes: 50,
+        status: 'rescheduled'
+      });
+    }
+
+    this.recaps = [
+      {
+        recap_id: 'cccccccc-cccc-4ccc-8ccc-cccccccccccc',
+        student_id: '11111111-1111-4111-8111-111111111111',
+        lesson_id: 'lessons/it-b1/3.json',
+        lesson_title: 'Raccontare un episodio',
+        course_id: 'general-it-b1',
+        course_title: 'Italian B1',
+        teacher_id: '22222222-2222-4222-8222-222222222222',
+        teacher_name: 'Giulia Rossi',
+        covered: ['passato prossimo', 'connettivi di tempo'],
+        new_words: ['allora', 'poi', 'mentre'],
+        corrections: ['ho andato → sono andato'],
+        skills: { speaking: 4, listening: 3 },
+        homework_note: 'Riscrivi la storia al passato, 5 frasi.',
+        next_lesson_id: 'lessons/it-b1/4.json',
+        next_lesson_title: 'Descrivere una foto',
+        teacher_note: 'Buon progresso sul passato prossimo.',
+        created_at: new Date(Date.now() - 2 * 86400000).toISOString(),
+        shared_at: new Date(Date.now() - 2 * 86400000).toISOString()
+      },
+      {
+        recap_id: 'dddddddd-dddd-4ddd-8ddd-dddddddddddd',
+        student_id: '11111111-1111-4111-8111-111111111111',
+        lesson_id: 'lessons/it-b1/2.json',
+        lesson_title: 'Parlare della famiglia',
+        course_id: 'general-it-b1',
+        course_title: 'Italian B1',
+        teacher_id: '22222222-2222-4222-8222-222222222222',
+        teacher_name: 'Giulia Rossi',
+        covered: ['possessivi', 'descrizione delle persone'],
+        new_words: ['mamma', 'fratello'],
+        corrections: [],
+        skills: { speaking: 3 },
+        homework_note: null,
+        next_lesson_id: null,
+        next_lesson_title: null,
+        teacher_note: null,
+        created_at: new Date(Date.now() - 9 * 86400000).toISOString(),
+        shared_at: new Date(Date.now() - 9 * 86400000).toISOString()
+      }
+    ];
   }
 
   profileFor(email) {
@@ -208,8 +319,23 @@ class SupabaseMock {
     if (method === 'PATCH') {
       const body = request.postDataJSON() || {};
       const filtered = rows.filter(row => rowMatches(row, url.searchParams));
-      filtered.forEach(row => Object.assign(row, body));
-      return emptyResponse(route, 204);
+      filtered.forEach(row => {
+        const before = row.status;
+        Object.assign(row, body);
+        // The real database has a trigger on this transition; the mock mirrors it so the
+        // student's balance moves the same way in a test as it does in production.
+        if (table === 'teaching_sessions' && before !== body.status) {
+          if (body.status === 'completed') this.chargeCompletedSession(row);
+          if (body.status === 'no_show') this.chargeCompletedSession(row, 'no_show');
+        }
+      });
+      // PostgREST returns the affected rows when the client asks for representation, which is what
+      // `.select()` does after an update. Returning 204 always would make every save look like a
+      // refusal, and the page would report a failure that never happened.
+      const prefer = String(route.request().headers()['prefer'] || '');
+      return prefer.includes('return=representation')
+        ? jsonResponse(route, 200, filtered)
+        : emptyResponse(route, 204);
     }
 
     if (method === 'DELETE') {
@@ -224,6 +350,34 @@ class SupabaseMock {
     return jsonResponse(route, 405, { message: 'Method not mocked' });
   }
 
+  // Lessons with this outcome in the last 30 days, as founder_credit_summary() counts them.
+  recentOutcome(status) {
+    const since = Date.now() - 30 * 24 * 60 * 60 * 1000;
+    return this.teachingSessions.filter(session =>
+      session.status === status && new Date(session.starts_at).getTime() >= since
+    ).length;
+  }
+
+  // Mirrors public.charge_completed_lesson(): one -1 row per completed session, never twice.
+  chargeCompletedSession(session, reason = 'lesson') {
+    if (!session || !session.student_id) return null;
+    const already = this.credits.some(row => row.teaching_session_id === session.teaching_session_id);
+    if (already) return null;
+    const row = {
+      credit_id: randomUUID(),
+      student_id: session.student_id,
+      teacher_id: session.teacher_id || null,
+      delta: -1,
+      reason,
+      teaching_session_id: session.teaching_session_id,
+      note: null,
+      created_by: null,
+      created_at: new Date().toISOString()
+    };
+    this.credits.unshift(row);
+    return row;
+  }
+
   rowsFor(table) {
     switch (table) {
       case 'profiles': return this.profiles;
@@ -236,6 +390,8 @@ class SupabaseMock {
       case 'admin_audit_log': return this.audit;
       case 'lesson_progress': return this.progress;
       case 'lesson_answers': return this.answers;
+      case 'teaching_sessions': return this.teachingSessions;
+      case 'lesson_credits': return this.credits;
       default: return null;
     }
   }
@@ -298,11 +454,199 @@ class SupabaseMock {
       this.grants.push(row);
       return row;
     }
+    if (table === 'lesson_credits') {
+      const row = {
+        credit_id: randomUUID(),
+        created_at: now,
+        teacher_id: null,
+        teaching_session_id: null,
+        note: null,
+        created_by: null,
+        ...body
+      };
+      this.credits.unshift(row);
+      return row;
+    }
+    if (table === 'lesson_recaps') {
+      const row = {
+        recap_id: randomUUID(),
+        created_at: now,
+        updated_at: now,
+        covered: [],
+        new_words: [],
+        corrections: [],
+        skills: {},
+        ...body
+      };
+      this.recaps.unshift(row);
+      return row;
+    }
     return { ...body };
   }
 
   handleRpc(route, name, request) {
     const body = request.postDataJSON() || {};
+    if (name === 'list_my_teaching_sessions' && !this.teachingHistory) {
+      return jsonResponse(route, 200, []);
+    }
+    if (name === 'list_my_teaching_sessions') {
+      const yesterday = new Date(Date.now() - 26 * 60 * 60 * 1000);
+      const tomorrow = new Date(Date.now() + 20 * 60 * 60 * 1000);
+      // Like the real function, only the rows inside the asked window come back.
+      const from = body.p_from ? new Date(body.p_from) : null;
+      const to = body.p_to ? new Date(body.p_to) : null;
+      const inWindow = startsAt => {
+        const at = new Date(startsAt);
+        return (!from || at >= from) && (!to || at <= to);
+      };
+      return jsonResponse(route, 200, [
+        {
+          teaching_session_id: 'session-done-1',
+          student_id: '11111111-1111-4111-8111-111111111111',
+          student_name: 'Test Student',
+          course_id: 'general-en-a1',
+          course_title: 'General English A1',
+          lesson_id: 'EN-A1-001',
+          lesson_title: 'Greetings',
+          starts_at: yesterday.toISOString(),
+          duration_minutes: 50,
+          status: 'completed'
+        },
+        {
+          teaching_session_id: 'session-next-1',
+          student_id: '11111111-1111-4111-8111-111111111111',
+          student_name: 'Test Student',
+          course_id: 'general-en-a1',
+          course_title: 'General English A1',
+          lesson_id: 'EN-A1-002',
+          lesson_title: 'Introductions',
+          starts_at: tomorrow.toISOString(),
+          duration_minutes: 50,
+          status: 'scheduled'
+        }
+      ].concat(this.awaitingStatus ? [{
+        teaching_session_id: 'session-awaiting-1',
+        student_id: '11111111-1111-4111-8111-111111111111',
+        student_name: 'Test Student',
+        course_id: 'general-it-b1',
+        course_title: 'General Italian B1',
+        lesson_id: 'lessons/it-b1/2.json',
+        lesson_title: 'Chiedere indicazioni',
+        starts_at: new Date(Date.now() - 3 * 60 * 60 * 1000).toISOString(),
+        duration_minutes: 50,
+        status: 'scheduled'
+      }] : []).concat(this.rescheduled ? [{
+        teaching_session_id: 'session-moved-1',
+        student_id: '11111111-1111-4111-8111-111111111111',
+        student_name: 'Test Student',
+        course_id: 'general-en-a1',
+        course_title: 'General English A1',
+        lesson_id: 'EN-A1-001',
+        lesson_title: 'Greetings',
+        starts_at: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+        duration_minutes: 50,
+        status: 'rescheduled'
+      }] : []).filter(row => inWindow(row.starts_at)));
+    }
+    if (name === 'list_live_rooms' && !this.liveRoom) {
+      return jsonResponse(route, 200, []);
+    }
+    if (name === 'list_live_rooms') {
+      return jsonResponse(route, 200, [
+        {
+          room_id: 'room-live-1',
+          session_id: 'session-live-1',
+          host_name: 'Test Teacher',
+          student_name: 'Test Student',
+          course_title: 'General English A1',
+          lesson_title: 'Greetings',
+          started_at: new Date(Date.now() - 20 * 60 * 1000).toISOString(),
+          participant_count: 2
+        }
+      ]);
+    }
+    if (name === 'list_session_help_requests' && !this.liveRoom) {
+      return jsonResponse(route, 200, []);
+    }
+    if (name === 'list_session_help_requests') {
+      const minutesAgo = minutes => new Date(Date.now() - minutes * 60 * 1000).toISOString();
+      return jsonResponse(route, 200, [
+        {
+          help_id: 'help-1',
+          session_id: 'session-live-1',
+          student_id: '11111111-1111-4111-8111-111111111111',
+          student_name: 'Test Student',
+          status: 'pending',
+          message: 'I am stuck on exercise 3.',
+          context: { stage_title: 'Practice' },
+          requested_at: minutesAgo(4),
+          acknowledged_at: null
+        },
+        {
+          help_id: 'help-2',
+          session_id: 'session-live-1',
+          student_id: '22222222-2222-4222-8222-222222222222',
+          student_name: 'Second Student',
+          status: 'pending',
+          message: 'Could you repeat the last part?',
+          context: { stage_title: 'Listening' },
+          requested_at: minutesAgo(1),
+          acknowledged_at: null
+        }
+      ]);
+    }
+    if (name === 'list_my_lesson_credits') {
+      const rows = this.credits
+        .filter(row => row.student_id === '11111111-1111-4111-8111-111111111111')
+        .map(row => ({
+          credit_id: row.credit_id,
+          delta: row.delta,
+          reason: row.reason,
+          note: row.note,
+          created_at: row.created_at
+        }));
+      return jsonResponse(route, 200, rows);
+    }
+    if (name === 'teacher_credit_summary') {
+      const taught = this.credits.filter(row => row.reason === 'lesson');
+      const recent = taught.filter(row => Date.now() - new Date(row.created_at).getTime() <= 30 * 86400000);
+      return jsonResponse(route, 200, [{
+        delivered_30d: recent.length,
+        delivered_total: taught.length,
+        students: new Set(taught.map(row => row.student_id)).size
+      }]);
+    }
+    if (name === 'charge_unbilled_lessons') {
+      const charged = new Set(this.credits.map(row => row.teaching_session_id).filter(Boolean));
+      const pending = this.teachingSessions.filter(session =>
+        session.status === 'completed' && session.student_id && !charged.has(session.teaching_session_id)
+      );
+      pending.forEach(session => this.chargeCompletedSession(session));
+      return jsonResponse(route, 200, pending.length);
+    }
+    if (name === 'founder_credit_summary') {
+      const balances = new Map();
+      this.credits.forEach(row => balances.set(row.student_id, (balances.get(row.student_id) || 0) + row.delta));
+      const recent = rows => rows.filter(row => Date.now() - new Date(row.created_at).getTime() <= 30 * 86400000);
+      const charged = new Set(this.credits.map(row => row.teaching_session_id).filter(Boolean));
+      return jsonResponse(route, 200, [{
+        outstanding: [...balances.values()].reduce((total, value) => total + Math.max(value, 0), 0),
+        used_30d: recent(this.credits.filter(row => row.reason === 'lesson')).length,
+        purchased_30d: recent(this.credits.filter(row => row.reason === 'purchase'))
+          .reduce((total, row) => total + row.delta, 0),
+        students_with_credits: [...balances.values()].filter(value => value > 0).length,
+        unbilled: this.teachingSessions.filter(session =>
+          session.status === 'completed' && session.student_id && !charged.has(session.teaching_session_id)
+        ).length,
+        student_absences_30d: this.recentOutcome('no_show'),
+        teacher_absences_30d: this.recentOutcome('teacher_absent')
+      }]);
+    }
+    if (name === 'list_my_lesson_recaps') {
+      const limit = Number(body.p_limit);
+      const rows = Number.isFinite(limit) && limit > 0 ? this.recaps.slice(0, limit) : this.recaps;
+      return jsonResponse(route, 200, rows);
+    }
     if (name === 'list_my_active_course_grants') {
       return jsonResponse(route, 200, this.grants.map(grant => ({ course_id: grant.course_id })));
     }

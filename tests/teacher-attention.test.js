@@ -23,6 +23,12 @@ function translate(key, params = {}) {
     'teacher.attention.review': 'Review',
     'teacher.attention.reviewTitle': `${params.count} submissions to review`,
     'teacher.attention.reviewTitleOne': '1 submission to review',
+    'teacher.attention.helpTitle': `${params.count} students waiting for help`,
+    'teacher.attention.helpTitleOne': '1 student waiting for help',
+    'teacher.attention.openClassroom': 'Open classroom',
+    'teacher.attention.recapTitle': `${params.count} lessons to recap`,
+    'teacher.attention.recapTitleOne': '1 lesson to recap',
+    'teacher.attention.writeRecaps': 'Write recaps',
     'teacher.attention.quietTitle': `${params.count} students have gone quiet`,
     'teacher.attention.quietTitleOne': '1 student has gone quiet',
     'teacher.attention.accuracyTitle': `${params.count} students below 60% accuracy`,
@@ -199,6 +205,30 @@ test('schedule loading and errors never show a false all-clear', () => {
   assert.doesNotMatch(unavailable, /All clear/);
 });
 
+test('section links carry the marker the dashboard turns into a view switch', () => {
+  const html = render(attention({
+    progressRows: [{
+      student_id: 's1',
+      student_profile: { display_name: 'Sara' },
+      answered: 20,
+      correct: 5,
+      last_activity: new Date(NOW - 20 * DAY).toISOString()
+    }],
+    submissions: [{ student_id: 's1', status: 'submitted', lesson_id: 'l1' }],
+    assignments: [{
+      homework_id: 'h1', student_id: 's1', course_id: 'c1', lesson_id: 'l1',
+      title: 'Essay', status: 'assigned', due_at: new Date(NOW - DAY).toISOString()
+    }],
+    profilesMap: { s1: { display_name: 'Sara' } }
+  }), translate, label);
+
+  assert.match(html, /href="#student-roster-section" data-teacher-nav/);
+  assert.match(html, /href="#my-students-section" data-teacher-nav/);
+  // The overdue row opens a real page, so it must not be intercepted.
+  assert.match(html, /href="homework\.html\?[^"]*">/);
+  assert.doesNotMatch(html, /homework\.html\?[^"]*" data-teacher-nav/);
+});
+
 test('overdue homework opens the exact student assignment in its enrollment context', () => {
   const html = render(attention({
     assignments: [{
@@ -352,4 +382,91 @@ test('attention queue messages exist in all shipped locales', () => {
     ));
     for (const key of keys) assert.ok(messages[key], `${locale} is missing ${key}`);
   }
+});
+
+const recapRow = (overrides = {}) => Object.assign({
+  studentId: 's1',
+  lessonTitle: 'Greetings',
+  dateLabel: '13 Dec'
+}, overrides);
+
+test('a finished lesson with no recap joins the queue, with the student named', () => {
+  const state = attention({
+    recapsToWrite: [recapRow()],
+    profilesMap: { s1: { display_name: 'Ada' } }
+  });
+  assert.equal(state.recapSessions.length, 1);
+  assert.equal(state.recapSessions[0].student_name, 'Ada');
+  assert.equal(state.recapSessions[0].lesson, 'Greetings');
+  assert.equal(state.total, 1, 'the recap counts towards the queue total');
+
+  const html = render(state, translate, label);
+  assert.match(html, /1 lesson to recap/);
+  assert.match(html, /Write recaps/);
+  assert.match(html, /href="#teacher-recaps-section" data-teacher-nav/);
+  assert.match(html, /Ada/);
+});
+
+test('recaps are listed between review and quiet students', () => {
+  const state = attention({
+    recapsToWrite: [recapRow(), recapRow({ studentId: 's2' })],
+    progressRows: [{ student_id: 's3', last_activity: new Date(NOW - 30 * DAY).toISOString() }]
+  });
+  const html = render(state, translate, label);
+  assert.match(html, /2 lessons to recap/);
+  assert.ok(html.indexOf('lessons to recap') < html.indexOf('gone quiet'), 'recaps come before quiet students');
+});
+
+test('no recap rows leaves the all clear alone', () => {
+  const state = attention({ recapsToWrite: [] });
+  assert.deepEqual(state.recapSessions, []);
+  assert.equal(state.total, 0);
+  assert.match(render(state, translate, label), /Nothing needs you right now\./);
+});
+
+test('mount forwards the recap rows it is given', () => {
+  const container = { innerHTML: '', hidden: true };
+  mount({
+    container,
+    progressRows: [],
+    submissions: [],
+    recapsToWrite: [recapRow({ studentId: 's9' })],
+    profilesMap: { s9: { display_name: 'Nadia' } },
+    studentLabel: label,
+    now: NOW,
+    translate
+  });
+  assert.equal(container.hidden, false);
+  assert.match(container.innerHTML, /1 lesson to recap/);
+  assert.match(container.innerHTML, /Nadia/);
+});
+
+test('a student with a hand up is the first thing the queue shows', () => {
+  const state = attention({
+    helpRequests: [
+      { studentId: 's1', studentName: 'Ada', lesson: 'Greetings', requestedAt: NOW - 2000 },
+      { studentId: 's2', studentName: 'Bo', lesson: 'Greetings', requestedAt: NOW - 60000 }
+    ],
+    recapsToWrite: [recapRow()]
+  });
+  assert.equal(state.helpWaiting.length, 2);
+  assert.equal(state.total, 3, 'help, recap, nothing else');
+
+  const html = render(state, translate, label);
+  assert.match(html, /2 students waiting for help/);
+  assert.match(html, /Open classroom/);
+  assert.match(html, /href="classroom.html"/);
+  assert.ok(html.indexOf('waiting for help') < html.indexOf('to recap'), 'help comes before recaps');
+  assert.ok(html.indexOf('Bo · Ada') < html.indexOf('to recap'), 'the longest wait is named first');
+});
+
+test('a single hand up is written in the singular', () => {
+  const state = attention({ helpRequests: [{ studentId: 's1', studentName: 'Ada', requestedAt: NOW }] });
+  assert.match(render(state, translate, label), /1 student waiting for help/);
+});
+
+test('no hands up leaves the queue to the rest', () => {
+  const state = attention({ helpRequests: [] });
+  assert.deepEqual(state.helpWaiting, []);
+  assert.equal(state.total, 0);
 });

@@ -151,8 +151,9 @@ window.CosySSO = window.CosySSO || {};
     }
   }
 
-  // The public catalog root is index.html. A plain sign-in must land on the
-  // personal profile, while deep links (lesson/course/level) keep their page.
+  // The public catalog root is index.html. A plain sign-in lands on the
+  // workspace for the person's role, while deep links (lesson/course/level)
+  // keep their page.
   function isCatalogRoot(target) {
     if (!target) return true;
     try {
@@ -169,12 +170,37 @@ window.CosySSO = window.CosySSO || {};
     }
   }
 
+  // Mirrors CosyAccess.landingForRole. The local copy keeps sign-in working
+  // when a page loads this file without access-rules.js.
+  function landingForRole(role) {
+    const key = String(role || '').trim().toLowerCase();
+    if (window.CosyAccess && typeof window.CosyAccess.landingForRole === 'function') {
+      const target = window.CosyAccess.landingForRole(key);
+      if (target) return target;
+    }
+    return ({ student: 'student.html', teacher: 'teacher.html', founder: 'founder.html' })[key] || 'profile.html';
+  }
+
+  async function roleForUser(supabase, user) {
+    if (!supabase || !user) return null;
+    try {
+      const { data } = await supabase
+        .from('profiles')
+        .select('role')
+        .eq('id', user.id)
+        .maybeSingle();
+      return data && data.role;
+    } catch (e) {
+      return null;
+    }
+  }
+
   async function autoRedirectFromLogin(supabase, user) {
     if (!user) return;
     const urlParams = new URLSearchParams(window.location.search);
     const redirectTarget = urlParams.get('redirect');
     // Return to any same-origin COSY page after sign-in, but never back to a
-    // login page. The default landing page is the personal profile.
+    // login page. The default landing page is the workspace for the role.
     let safeTarget = null;
     if (redirectTarget) {
       try {
@@ -198,7 +224,12 @@ window.CosySSO = window.CosySSO || {};
         }
       } catch (e) {}
     }
-    window.location.href = isCatalogRoot(safeTarget) ? 'profile.html' : safeTarget;
+    if (!isCatalogRoot(safeTarget)) {
+      window.location.href = safeTarget;
+      return;
+    }
+    const role = await roleForUser(supabase, user);
+    window.location.href = landingForRole(role);
   }
 
 

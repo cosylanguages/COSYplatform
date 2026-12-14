@@ -142,6 +142,7 @@
         formatDate: opts.formatDate,
         now: opts.now
       });
+      if (typeof opts.onData === 'function') opts.onData(assignments);
     } catch (error) {
       console.error('[StudentHomework] Could not load assignments:', error);
       container.innerHTML = render([], { error: true, translate: t });

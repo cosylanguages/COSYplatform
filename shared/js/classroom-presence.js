@@ -116,7 +116,12 @@
       return leaveCurrent();
     }
 
-    return { startHost, join, heartbeat, leave };
+    // The classroom needs the id for its own records, such as a help request.
+    function currentSessionId() {
+      return sessionId;
+    }
+
+    return { startHost, join, heartbeat, leave, currentSessionId };
   }
 
   window.CosyClassroomPresence = { create };

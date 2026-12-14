@@ -30,6 +30,10 @@ node scripts/ingest_roadmaps.js --visible-only  # sync live manifest roadmaps in
 node scripts/verify-course-catalog.js           # check live catalog coverage; needs service role
 ```
 
+`tests/course-daily.test.js` and `tests/student-daily.render.test.js` read the sibling checkout
+`/workspace/COSYpractice` and fail with ENOENT when it is not on the machine. That is an environment
+gap, not a regression.
+
 ## Database baseline
 `supabase/migrations/` is the canonical chain; `supabase/legacy-source/` is historical and is not
 applied to a fresh project. `20261201000000_workspace_tables.sql` defines the tables the teacher,
@@ -1708,6 +1712,9 @@ cannot drift again. Applying
 next-lesson hero and the student upcoming strip (teacher, student, enrollment, course, lesson, room,
 `starts_at`, `duration_minutes`, `status`). `next_teaching_session()` is the teacher hero source;
 `list_my_teaching_sessions()` is the week; `list_my_scheduled_sessions()` is the student strip.
+A student row becomes a classroom link in the last fifteen minutes before the start
+(`joinHref`/`joinIsOpen` in `shared/js/student-schedule.js`); a row without a lesson keeps its text
+and offers no link, so the strip never dead-ends.
 `teacher_id` is stamped from `auth.uid()`, a teacher may schedule only for a student they teach or an
 enrollment they can view, and a student cannot write. The live `classroom_sessions` row is the room
 that was actually opened; `teaching_sessions` is the plan.
@@ -1737,9 +1744,56 @@ teacher cancelling it.
 
 Tests: `classroom_live_presence.test.sql`, `lesson_recaps_homework.test.sql`,
 `classroom_help_history.test.sql` and `teaching_sessions.test.sql`; the full `supabase test db` suite
-passes. `npm run check:workspace-schema` now includes the six tables and the RPCs. The UI is not wired
-yet: the classroom still sends the live help and recap packets, and the student and founder pages do not
-read these tables. That is the next slice.
+passes. `npm run check:workspace-schema` now includes the six tables and the RPCs.
+
+The classroom writes help requests now. `callTeacherHelp()` still sends the `call-teacher` packet, which
+is what the teacher's badge and toast read, and then calls `CosyClassroomHelpLog.record` so the same
+request lands in `classroom_help_requests` with the breakout room in `context.roomName`. The presence
+client exposes `currentSessionId()` for that. When the write returns an id the classroom sends a second
+`call-teacher` packet carrying it, the teacher keeps it on the pending request, and
+`acknowledgeHelpRequests()` calls `acknowledge_classroom_help` for every id it holds. Both calls are
+best effort: a failed write logs a warning and never blocks the student. When the host registers its
+presence, `loadPendingHelpRequests()` reads `list_session_help_requests` and fills the badge with the
+requests that were already pending, so a teacher who reloads mid-lesson still sees who is waiting.
+`tests/classroom-help-log.test.js` covers the record, the acknowledgement, the pending read, the failure
+paths and the page wiring.
+
+### Lesson recaps
+
+`lesson_recaps` now has both ends. A teacher writes one from the teacher dashboard's **Recaps** view
+(`shared/js/teacher-recap.js`): pick a student, give the lesson a title, and list what was covered, the
+new words, the corrections, a homework note, the next lesson and an optional note. The form inserts
+directly into `lesson_recaps` (the teacher insert policy already allowed it) and `buildRecapRow` derives
+`lesson_id` as `manual-YYYY-MM-DD-<slug of the title>`, so the standalone unique index still stops the
+same lesson being recapped twice; a duplicate surfaces as `teacher.recap.failed`. A row needs a student, a
+title and at least one content field.
+
+The student reads them in the **Recaps** view (`shared/js/student-recaps.js`) through
+`list_my_lesson_recaps`, newest first, with the date, teacher, covered list, word chips, corrections,
+homework note, next lesson and note. Empty sections are dropped rather than shown as bare headings.
+
+Both modules take `translate` and format dates through `formatDate`, and both have their strings in all
+five locales (`student.recaps.*`, `teacher.recap.*`, plus `shell.nav.recaps`). `tests/student-recaps.test.js`
+and `tests/teacher-recap.test.js` cover the row building, the escaping, the empty and error states, a real
+form submission through jsdom, and the page wiring. The e2e mock keeps inserted recaps in `this.recaps`,
+so the teacher-to-student loop can be exercised end to end.
+
+Still not wired: the classroom's live recap packet is not persisted, so a recap written in the room is
+still a one-shot; `homework_assignments` rows are not created alongside a recap yet.
+
+## Student next-lesson hero
+Home leads with `#student-next`, the next scheduled lesson and its way in. `CosyStudentSchedule.renderNext`
+draws it from the same `list_my_scheduled_sessions()` rows as the strip: lesson title, course, teacher,
+date and time, a countdown from `Intl.RelativeTimeFormat` in the page language, and the "Enter classroom"
+link once the fifteen-minute window opens. Before the window it says when entry opens; after the start
+it says the lesson is starting. `mount` repaints both every thirty seconds so the window opens without a
+reload. No session means no hero at all.
+
+The timetable itself lives on the Schedule view (`#student-upcoming` in the `schedule` group, above the
+practice week), because a student who clicks "Schedule" wants to see lessons. It asks
+`list_my_scheduled_sessions` for ten rows and draws all of them, so a fortnight is visible; the hero is
+just the first of that list. Styles: `shared/css/student-next.css`; copy: `student.next.*` in five
+locales.
 
 ## Student continue band
 `student.html` carries a `#student-continue` band that offers one honest next action: the last lesson
@@ -1800,7 +1854,12 @@ selection, every reason, materials, links, render, empty state, mount, the previ
 only data the portal already loads: pending `course_access_requests` from
 `window.founderCourseAccessState` and `moderation_reports` from `window.founderModerationReports`.
 Three rows: pending access requests (student + course), urgent open/triaged reports, and ordinary
-open/triaged reports. Resolved and dismissed reports are ignored. The moderation loader skips the
+open/triaged reports. When `founder.html` passes `actions`, the access row becomes one row per request
+(oldest first, three at a time, the rest behind a "+ n more" link) with Approve and Decline buttons that
+call the page's own `approveCourseAccessRequest` and `declineCourseAccessRequest`, so the confirm
+dialogs, RPCs and reload are the same as in the full list. Without `actions` the summary row and its
+link are unchanged, which keeps the preview and the tests honest. Report rows stay links: a founder has
+to read the report before deciding. Icons come from `shared/js/ui-icons.js` (`key`, `shield`). Resolved and dismissed reports are ignored. The moderation loader skips the
 queue refresh when its filter is `urgent`, because that result is partial; the `open` and `all`
 filters are complete for the queue. The queue adds no query and no permission. The module is
 `shared/js/founder-attention.js`, the styles are `shared/css/founder-attention.css`, and fifteen
@@ -1809,9 +1868,13 @@ of `loadCourseAccess()` and `loadModerationReports()`, so the queue re-renders w
 arrives. Visual preview: `prototypes/founder-attention-preview.html` (real module and stylesheet,
 mixed, all-clear and 360 px). `tests/founder-attention.test.js` covers filtering, urgent/ordinary
 separation, all-clear, mixed render, mount, preview and the static flag guard. Plan:
-`docs/FOUNDER_ATTENTION_QUEUE_PLAN.md`. The live floor now has a data source in
-`classroom_sessions` and `classroom_presence`; the founder page still needs the panel that calls
-`list_live_rooms()`.
+`docs/FOUNDER_ATTENTION_QUEUE_PLAN.md`. The live floor reads `classroom_sessions` through
+`list_live_rooms()` in `shared/js/founder-live-floor.js`, which `refreshFounderLiveFloor()` mounts and
+re-reads every 60 seconds; `?founderLive=0` is the off switch and a failed read shows an alert card
+instead of an empty section. Each row also says how many students are waiting for help:
+`attachHelpCounts(client, rooms)` asks `list_session_help_requests` once per live room (founders may read
+any room, so `list_live_rooms()` did not need widening) and keeps a `pendingHelpCount`; a room that
+fails to answer simply shows no chip, and the summary adds the total.
 
 ## Classroom lesson path
 `classroom.html` now carries a slim lesson path by default; `?classroomJourney=0` is the off switch.
@@ -1923,3 +1986,272 @@ roadmap link to sign-in. The catalog cannot read those rows (RLS hides them), so
 filtering, and the call fails open so an unreachable database never blanks the catalog. The
 flag only covers courses that exist in `courses`, so run the roadmap ingest before treating it
 as a per-course paywall.
+
+## Signed-in workspace shell
+After sign-in there is one chrome for all three roles. `shared/js/dashboard-shell.js`
+(`CosyShell.mount`) replaces `#app-root` with a sidebar (brand, user, optional role
+switcher, menu groups, account footer with profile and logout) plus a `<main>` that hosts
+the current view. `shared/css/dashboard-shell.css` styles it, with a role accent for
+`student`, `teacher` and `founder` and a single-column layout below 860 px.
+
+`student.html`, `teacher.html` and `founder.html` each call `CosyShell.mount` once and pass
+`role`, `user` (`name`, `label`, `labelKey`, `meta`, optional `badge`), `switcher`, `footer`,
+`defaultView`, `nav` and `views`. Menu labels carry `key`, so the shell translates them with
+`CosyI18n` and tags them for `applyDom`; `shell.*` keys must exist in all five locales.
+Views are functions that fill the `<main>` element and may return a cleanup callback.
+
+Each view starts with one `<h1>`: the shell writes it from the menu label when `viewTitles` is on,
+and `document.title` follows the same label. `viewTitles` also takes an object, so a page can keep a
+view's own headline: `teacher.html` passes `{ home: false }` because Home opens with "Good afternoon,
+<name>", which is already an `h1`. Where a card heading repeated the view name ("Schedule" above
+"Schedule"), the card heading is gone and its eyebrow and hint introduce it; the founder page turned
+`viewTitles` on and had no `h1` at all before.
+
+`teacher.html` keeps its menu in `teacherShellNav(isFounder)` and its user/footer block in
+`teacherShellChrome`, so the catalog page (one view, `defaultView: 'catalog'`) and the
+overview (`?view=home`, one view per menu id) share one definition. On the catalog page the
+non-catalog menu items are plain links because the page has no other views. The founder
+toolbar (new lesson, language) sits above the shell at the same 1280 px width.
+
+`teacher.html` with no query is the dashboard, like the other two workspaces. The catalog
+keeps its own page at `?view=catalog`, and `?lang=xx` still opens it filtered, because the
+founder language spaces and the profile shortcuts link straight to a language. Unknown view
+ids fall back to the dashboard rather than the catalog.
+
+Tests: `tests/dashboard-shell-i18n.test.js` (keys, labels, footer, one chrome per page),
+`tests/notification-bell.test.js` (bell counting, open/close, view links, escaping),
+`tests/bell-items.test.js` (the shared vocabulary: plurals, empty counts, ordering, locale keys),
+`tests/teacher-catalog.render.test.js` (the catalog renders inside the shell),
+`tests/teacher-dashboard.test.js` and `tests/profile-page.test.js`. `e2e/role-landing.spec.js`
+signs in as each role and asserts one sidebar with the account actions;
+`e2e/notification-bell.spec.js` covers a founder request in the bell, the empty state, the
+floor help count and the teacher's recap backlog.
+Two unit files, `tests/course-daily.test.js` and `tests/student-daily.render.test.js`, fail
+without the external course data directory; they are unrelated to the workspace pages.
+
+### The "waiting for you" bell
+
+Pages opt in with `notifications: { items: [] }` and then push items with
+`CosyShell.setNotifications(items)`. An item is `{ title, meta, tone, view }` or
+`{ title, meta, href }`: `view` swaps the shell view, `href` is used when the page has no such
+view, and `tone: 'amber'` marks something overdue or urgent. An item with `hint: true` is
+listed but not counted, which is how the teacher catalog page — it loads no queues — points
+at the dashboard instead of claiming nothing is waiting. The badge shows the sum of the item
+counts, so one line that stands for two students reads as 2. The bell repeats counts the workspace
+already computed rather than querying again: the teacher bell maps
+`CosyTeacherAttention.computeAttention` (reviews, quiet students, missed sessions), the student
+bell reads the homework and schedule widgets through their `onData` callback, and the founder
+bell reads `window.founderModerationState` plus `courseAccessState.requests`. Labels come from
+`shell.bell.label`, `shell.bell.title`, `shell.bell.empty` and `shell.bell.hint` in all five
+locales.
+
+Each role speaks its own vocabulary through one module. `shared/js/bell-items.js`
+(`CosyBell`) turns a count into an item: `CosyBell.item({ count, key, fallback, metaKey, view,
+tone })` returns nothing when the count is zero, picks the `.one` or `.many` key, and falls back
+to the English wording so a locale that has not caught up still reads. `CosyBell.set(items)`
+hands the list to the shell after dropping duplicates and moving the amber items to the top, so
+every role's bell reads in the same order: what needs you now, then what can wait. Student:
+homework, new recaps, next lesson. Teacher: submissions to review, lessons to recap, quiet
+students, missed sessions. Founder: urgent reports, students waiting for help, open reports,
+course requests. The teacher's recap count reads its own week (`list_my_teaching_sessions` over
+the last seven days plus `lesson_recaps` written since) instead of the displayed week, because a
+Monday dashboard must still see Sunday's lessons; `CosyTeacherRecap.countLessonsToRecap` is pure
+and counts completed lessons whose student has no recap written since the lesson ended. It is the
+only bell item that costs its own reads, which is why the count is cached on the page and the bell
+only re-reads it when the dashboard reloads. The same `lessonsToRecap` list is handed to the
+attention queue as `recapsToWrite`, so the teacher's panel and bell never disagree: one lesson to
+recap is one item in both, and the panel entry opens the Recaps view.
+
+Hands up in a live room are the one signal that cannot wait for a reload, so
+`shared/js/help-queue.js` (`CosyHelpQueue`) owns the rule once: a request is pending until it is
+acknowledged or resolved, and it turns amber after two minutes. `load(client)` reads
+`list_live_rooms()` — every room for a founder, only their own for a teacher — then each room's
+`list_session_help_requests()`, and a room that fails to answer is skipped rather than hiding the
+rest. The teacher page polls it every minute while the tab is visible and feeds both the bell and
+the attention queue, where the hand-up row comes first and opens `classroom.html`.
+
+The student bell is `shared/js/student-bell.js` (`CosyStudentBell.computeBell`), a pure function
+that takes the homework and session lists, `now`, the join window and a translator, and returns
+the items. It is pure so it can be tested without a page. Outside the join window the lesson item
+reads "Next lesson Wed 16:48" and points at the Schedule view; inside it the item turns amber,
+counts down ("Starts in 8 min", "Starting now" once the start has passed) and links straight into
+`classroom.html` with the same `joinHref` the hero uses. A lesson that started less than five
+minutes ago still counts as next. The bell repaints on the schedule module's 30-second `onTick`,
+so it opens with the hero instead of on a reload. A recap shared in the last three days is
+announced too ("1 new lesson recap", naming the lesson when there is only one), and the item
+goes quiet on its own: no read receipt, just recency. Copy: ten `student.bell.*` keys in five
+locales; `tests/student-bell.test.js` covers counting, overdue, graded rows, window boundaries,
+recaps, ordering, fallbacks and the page wiring.
+
+### Menu order says who you are
+
+All three workspaces mount the same sidebar; what changes is the order, so each role reads its own
+day before it reads its tools. Student: Home, Schedule, Homework, Recaps, then `My learning`
+(lessons, courses, catalog, progress, teacher, notes), then `Extras`. Teacher: Home, Schedule,
+My students, Work to review, Recaps, then `Teaching` (catalog, daily practice, statistics, class
+notes), then `Extras` and `Account`. Founder: Overview, Moderation, Schedules & course access,
+People, Teacher–student links, then `Records` (change log, spaces). Decisions and what is next sit
+above the fold; the library and the archives sit under a group label. Every entry keeps a
+`shell.*` key whose English fallback matches `en.json`, and `shell.group.learning`,
+`shell.group.teaching` and `shell.group.records` join `shell.group.extras` and
+`shell.group.account`. `e2e/role-nav-order.spec.js` pins the first five entries per role.
+
+### What the student just did
+
+The teacher's home answers "what needs me now"; the student's home answers two questions, and the
+second one is "what did I just do". `shared/js/student-last-lesson.js` (`CosyStudentLastLesson`)
+paints the card under the next-lesson hero from reads the page already performs: the history from
+`CosyStudentLessons` (which now hands it over through `onData`) and the recap rows the Recaps view
+loads. `pick()` takes the newest lesson that actually happened — `completed` or `pending`, never
+`no_show` or `cancelled`, because a missed lesson is not something the student did — and gives up
+after `MAX_AGE_DAYS` (30) so the card never claims a lesson from last term just finished. A recap
+is matched by `lesson_id`, then by lesson title when the id is missing, so a teacher who titled the
+recap slightly differently still gets credit for it. With a recap the card says "Your recap is
+ready" and opens the Recaps view through `CosyShell.go`; without one it says the teacher is
+writing it, or that the lesson is not confirmed yet when the session is still `pending`. The
+section stays `hidden` when there is nothing to report, so a student with no lessons sees no empty
+box. Copy: seven `student.lastLesson.*` keys in five locales; `tests/student-last-lesson.test.js`
+covers the pick, the skipped statuses, the age cap, both recap matches, escaping, the hidden
+state and the shell hand-off, and `e2e/student-last-lesson.spec.js` walks the card into the
+Recaps view.
+
+### One ledger, three questions
+
+Lesson credits are the only money concept in the product, and each role asks a different question
+of the same rows: the student "how many lessons do I have left", the teacher "how many did I
+teach this month", the founder "how many have I sold but not yet taught".
+`supabase/migrations/20261214000000_lesson_credits.sql` holds the ledger:
+`public.lesson_credits` is append-only, `delta` is never zero, `reason` is one of `purchase`,
+`lesson`, `refund`, `expiry`, `adjustment`, and a partial unique index on `teaching_session_id`
+stops one lesson being charged twice. Nothing is ever updated or deleted — the table is granted
+`SELECT, INSERT` only — because a correction is another row. A student reads their own rows, a
+teacher reads the rows of students they teach, and only a founder writes, and only as themselves.
+Two functions do the aggregating so no role pulls a whole school's ledger into the browser:
+`teacher_credit_summary()` (delivered in 30 days, in total, distinct students) and
+`founder_credit_summary()` (outstanding, used 30 days, purchased 30 days, students with credits).
+Outstanding counts only positive balances, so a student mid-correction never reduces the
+school's liability below zero.
+
+`shared/js/wallet.js` (`CosyWallet`) is the one place the sentence changes. `summarise()` sums the
+ledger for the balance and uses a 30-day window only for the words around it; `studentVoice`,
+`teacherVoice` and `founderVoice` turn the same numbers into the role's line, and `renderStrip`
+paints them all with one shape so the three workspaces cannot drift apart. The rule worth
+knowing: **a student with no ledger rows at all sees nothing**, because an empty ledger means the
+school has not recorded a credit yet, not that this student has spent everything; a student whose
+rows sum to zero does see the strip, and its note becomes "Ask us for a new pack" rather than a
+count of lessons used. The teacher's number is lessons taught, never money held, and the founder's
+is the liability. The strips live at `#student-credits` (Home, under the last lesson),
+`#teacher-credits` (Home, under the attention queue) and `#founder-credits` (Overview, under
+"what needs a founder"). Copy: thirteen `wallet.*` keys in five locales.
+`tests/wallet.test.js` covers the arithmetic, the window, broken rows, the three voices, the empty
+ledger, the hidden strip and the migration's guarantees; `e2e/wallet.spec.js` reads the same
+fixture as all three roles and checks that seven lessons left for the student are the seven the
+founder still owes.
+
+### Who writes to the ledger
+
+Only the founder writes, and only two movements are everyday: a pack a student paid for, and a
+lesson that was taught. `shared/js/founder-credits.js` (`CosyFounderCredits`) holds both the rules
+and the rendering. `movement({ studentId, kind, count })` returns either a row to insert or an
+error key: a pack must be a whole number from 1 to 100, a charge is always exactly `-1` no matter
+what the page passed, and an unknown kind is refused. `record()` inserts one row and throws on
+refusal; the page shows the error next to the button, never a silent failure. Refund, expiry and
+adjustment exist in the schema but stay in SQL for now, because a correction deserves a second
+pair of eyes.
+
+The People view (`#credits-panel-container` above `#profiles-table-container`) is deliberately
+**one panel, not a button per row**: choose the student, type the pack size, then "Add pack" or
+"Charge lesson". A stray click in a table of eight columns should not move money. The table itself
+carries a read-only `Credits` badge per student, and `founder.creditsStudentsOnly` for anyone who
+is not a student, because credits belong to students. After a successful write the page re-reads
+the profiles and the ledger, so the badge and the founder's liability strip are the ledger's
+answer rather than an optimistic guess. If the ledger is not installed yet, the badges read zero
+and the panel is still safe to press: the insert fails loudly and the founder sees why.
+
+`tests/founder-credits.test.js` covers balances, the pack bounds, the fixed `-1` charge, a charge
+with no session, note trimming, the badge, the panel, the empty roster and the markup escaping;
+`e2e/founder-credits.spec.js` adds a pack and watches the balance and the liability line move, and
+checks that a pack size of zero writes nothing.
+
+### The lesson charges itself
+
+A lesson that was taught is a lesson that was spent, and asking a founder to remember that is how
+a ledger drifts from reality. So `public.charge_completed_lesson()` fires on `teaching_sessions`
+when a row *becomes* `completed`, and writes the `-1` row itself. The teacher's existing card
+("Lessons without a status") is therefore the only place a lesson needs to be confirmed, and it
+says so: "Lesson took place" uses one of the student's credits.
+
+The card offers five answers and charges for exactly one of them:
+
+| The teacher says | status | the student's lessons |
+| --- | --- | --- |
+| Lesson took place | `completed` | one is used, `reason = 'lesson'` |
+| Student did not come | `no_show` | one is used, `reason = 'no_show'` |
+| I could not teach | `teacher_absent` | none, and we owe a new time |
+| Lesson was rescheduled | `rescheduled` | none yet; it is used when the new date is taught |
+| Lesson was cancelled | `cancelled` | none |
+
+An absence costs the lesson: the time was held and the teacher was there. It is tagged `no_show`
+rather than `lesson` on purpose - `teacher_credit_summary()` counts `reason = 'lesson'`, so a
+lesson nobody taught never appears as work the teacher delivered, while the founder's `used_30d`
+counts both because both spend a credit. The rule applies forward: absences recorded before it
+existed stay uncharged, because charging months of history would move money nobody agreed to, and
+`charge_unbilled_lessons()` still repairs taught lessons only.
+
+The menu opens on a disabled "Choose what happened" placeholder, and every save is two steps:
+Review asks "Record 'Student did not come' for Dana?", restates what that costs, and only Approve
+writes. That is because two of the five answers spend a lesson, and a mis-click on a select is one
+flick of the wrist. Go back and Escape close the question and keep the choice, so a wrong pick
+costs one click, not one lesson. The question is tied to the answer it named: changing the select
+withdraws it, so a stale "Record X?" can never approve Y. Focus goes to the question, not to
+Approve, so a held Enter does not commit anything. Each row also shows the consequence of the
+current choice in words ("Uses one of Dana's lessons"), and the choice is never preselected.
+
+A lesson marked `rescheduled` does not sit in the table waiting to be noticed. It moves into a
+second card, "Lessons to rebook", where the teacher picks a date and time. Booking updates the same
+row back to `scheduled` - it does not copy it - so the lesson keeps its identity, its notes and its
+credit, and only the time changes. The write is guarded with `.eq('status', 'rescheduled')`, so a
+stale tab cannot book the same lesson twice, and a time in the past is refused before the round
+trip. The card reads 90 days back rather than 14, because a lesson postponed a month ago is exactly
+the one nobody has rebooked yet.
+
+Neither an absence nor a lesson we failed to teach disappears into the table. `founder_credit_summary()`
+counts both over 30 days and the People view says them out loud, because a founder's question is
+"what is not working", not only "what is not paid".
+
+A session with no student is never charged, and neither is a second completion of the same session. The last one is enforced twice: the trigger ignores an
+update where `OLD.status` was already `completed`, and the insert carries
+`ON CONFLICT (teaching_session_id) DO NOTHING` against the partial unique index. A teacher can flip
+a status back and forth all evening and the student is charged once.
+
+The trigger is `SECURITY DEFINER` on purpose. A teacher may update their own session but may not
+write credits, so the function runs as its owner and inserts only values taken from the session
+row. Nothing in it is taken from the request. Permissive policies are OR'ed, which is why the
+`FOR ALL` founder policy carries the same `created_by = auth.uid()` rule as the insert policy:
+without it, a founder could attribute a payment to somebody else. `shared/js/founder-credits.js`
+refuses to build a row at all when the page does not know who is signed in (`credits.error.session`),
+so the refusal happens before the round trip.
+
+Nothing is backfilled. Lessons completed before the trigger existed show up as `unbilled` in
+`founder_credit_summary()`, and the People view offers `charge_unbilled_lessons(p_limit)` when that
+number is above zero. A balance below zero is a real thing (a lesson had, not paid for), so the
+founder's badge reads "2 to settle" rather than hiding it behind "none left".
+
+Because a trigger is invisible in a unit test, `scripts/verify-credit-sql.sh`
+(`npm run check:credit-sql`) runs both credit migrations against a throwaway Postgres in Docker and
+checks what they actually do: the charge, the second completion, the cancellation, the absence and
+its `no_show` reason, the lesson we could not teach, the rescheduled lesson, the absence counts, the
+student-less session, the unbilled count, the idempotent repair, the founder-only guard, and the
+read and write policies for all four roles. The four credit migrations are re-runnable, so a
+half-applied chain can be run again instead of repaired by hand.
+
+The e2e mock answers a `PATCH` with the updated rows only when the client asks for representation
+(`Prefer: return=representation`), as PostgREST does. Returning 204 unconditionally made every save
+look like a refusal, and specs that checked only the mock's own state passed while the screen was
+showing an error - so assert what the page shows (row gone, no alert), not only what the store
+holds. It skips politely when Docker is missing. Running it is
+how the policy hole above was found.
+
+The footer carries only what has no place in the menu. Homework left the teacher and founder
+footers because the page has no meaning without a student attached: teachers open it from a
+student's row, and the founder goes through `profile.html?mode=founder`.

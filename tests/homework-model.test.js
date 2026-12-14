@@ -193,7 +193,7 @@ test('the inbox renders courses and grouped lessons', () => {
 });
 
 
-test('homework.html wires the real page, and the student and teacher pages link to it', () => {
+test('homework.html wires the real page, and every role can reach it', () => {
   const root = path.join(__dirname, '..');
   const homework = fs.readFileSync(path.join(root, 'homework.html'), 'utf8');
   assert.match(homework, /shared\/js\/homework-model\.js/);
@@ -203,7 +203,8 @@ test('homework.html wires the real page, and the student and teacher pages link 
   assert.match(homework, /id="hw-root"/);
   assert.match(fs.readFileSync(path.join(root, 'student.html'), 'utf8'), /homework\.html/);
   assert.match(fs.readFileSync(path.join(root, 'teacher.html'), 'utf8'), /homework\.html/);
-  assert.match(fs.readFileSync(path.join(root, 'founder.html'), 'utf8'), /homework\.html/);
+  // The founder has no homework of their own, so they go through a person's profile.
+  assert.match(fs.readFileSync(path.join(root, 'founder.html'), 'utf8'), /profile\.html\?mode=founder/);
   assert.match(fs.readFileSync(path.join(root, 'profile.html'), 'utf8'), /homework\.html/);
 });
 

@@ -89,3 +89,10 @@
     justify-self: start;
   }
 }
+
+/* A hand up in a live room outranks everything else in the queue. */
+.teacher-attention__item--urgent {
+  border-color: #e0b072;
+  background: #fdf5e8;
+}
+.teacher-attention__item--urgent strong { color: #b45309; }

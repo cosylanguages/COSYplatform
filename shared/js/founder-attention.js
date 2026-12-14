@@ -86,7 +86,58 @@
     return items.slice(0, limit).map(formatter).join(' · ');
   }
 
-  function render(state, translate, { profiles, courses, reportNames } = {}) {
+  function glyph(name) {
+    return window.CosyIcons && typeof window.CosyIcons.svg === 'function'
+      ? window.CosyIcons.svg(name, 'cosy-icon founder-attention__glyph')
+      : '';
+  }
+
+  function formatDay(value) {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return '';
+    if (window.CosyI18n && typeof window.CosyI18n.formatDate === 'function') {
+      return window.CosyI18n.formatDate(date, { day: 'numeric', month: 'short' });
+    }
+    return date.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+  }
+
+  // Requests are decided on the spot when the page hands over its handlers; the queue
+  // otherwise keeps the summary row that links to the full list.
+  function decisionRows(state, t, { profiles, courses, actions }) {
+    const limit = 3;
+    const rows = state.requests.slice(0, limit).map(request => {
+      const id = escapeHtml(request.request_id);
+      const who = `${escapeHtml(studentName(profiles, request.student_id))} · ${escapeHtml(courseName(courses, request.course_id))}`;
+      const when = formatDay(request.created_at);
+      return `
+        <div class="founder-attention__item founder-attention__item--decision" data-request-id="${id}">
+          <span class="founder-attention__icon" aria-hidden="true">${glyph('key')}</span>
+          <span class="founder-attention__body">
+            <strong>${who}</strong>
+            <small>${escapeHtml(t('founder.attention.requested', { date: when }))}</small>
+          </span>
+          <span class="founder-attention__actions">
+            <button type="button" class="founder-attention__button founder-attention__button--approve" data-request-approve="${id}">${escapeHtml(t('founder.attention.approve'))}</button>
+            <button type="button" class="founder-attention__button" data-request-decline="${id}">${escapeHtml(t('founder.attention.decline'))}</button>
+          </span>
+        </div>`;
+    });
+
+    const hidden = state.requests.length - limit;
+    if (hidden > 0) {
+      rows.push(`
+        <a class="founder-attention__item" href="#access-requests-container">
+          <span class="founder-attention__icon" aria-hidden="true">${glyph('ellipsis')}</span>
+          <span class="founder-attention__body">
+            <strong>${escapeHtml(t('founder.attention.moreRequests', { count: hidden }))}</strong>
+          </span>
+          <span class="founder-attention__action">${escapeHtml(t('founder.attention.reviewAccess'))}</span>
+        </a>`);
+    }
+    return rows;
+  }
+
+  function render(state, translate, { profiles, courses, reportNames, actions } = {}) {
     const t = typeof translate === 'function' ? translate : defaultTranslate;
     const total = state && state.total ? state.total : 0;
     const countLabel = total === 1 ? t('founder.attention.itemsOne') : t('founder.attention.items', { count: total });
@@ -109,23 +160,27 @@
     const rows = [];
 
     if (state.requests.length > 0) {
-      const title = state.requests.length === 1
-        ? t('founder.attention.accessTitleOne')
-        : t('founder.attention.accessTitle', { count: state.requests.length });
-      const names = namesFor(
-        state.requests,
-        3,
-        request => `${studentName(profiles, request.student_id)} · ${courseName(courses, request.course_id)}`
-      );
-      rows.push(`
-        <a class="founder-attention__item" href="#access-requests-container">
-          <span class="founder-attention__icon" aria-hidden="true"></span>
-          <span class="founder-attention__body">
-            <strong>${escapeHtml(title)}</strong>
-            <small>${escapeHtml(names)}</small>
-          </span>
-          <span class="founder-attention__action">${escapeHtml(t('founder.attention.reviewAccess'))}</span>
-        </a>`);
+      if (actions && (typeof actions.approve === 'function' || typeof actions.decline === 'function')) {
+        rows.push(...decisionRows(state, t, { profiles, courses, actions }));
+      } else {
+        const title = state.requests.length === 1
+          ? t('founder.attention.accessTitleOne')
+          : t('founder.attention.accessTitle', { count: state.requests.length });
+        const names = namesFor(
+          state.requests,
+          3,
+          request => `${studentName(profiles, request.student_id)} · ${courseName(courses, request.course_id)}`
+        );
+        rows.push(`
+          <a class="founder-attention__item" href="#access-requests-container">
+            <span class="founder-attention__icon" aria-hidden="true">${glyph('key')}</span>
+            <span class="founder-attention__body">
+              <strong>${escapeHtml(title)}</strong>
+              <small>${escapeHtml(names)}</small>
+            </span>
+            <span class="founder-attention__action">${escapeHtml(t('founder.attention.reviewAccess'))}</span>
+          </a>`);
+      }
     }
 
     if (state.urgent.length > 0) {
@@ -135,7 +190,7 @@
       const names = namesFor(state.urgent, 3, report => reportPair(report, reportNames));
       rows.push(`
         <a class="founder-attention__item founder-attention__item--urgent" href="#moderation-reports-section">
-          <span class="founder-attention__icon" aria-hidden="true"></span>
+          <span class="founder-attention__icon" aria-hidden="true">${glyph('shield')}</span>
           <span class="founder-attention__body">
             <strong>${escapeHtml(title)}</strong>
             <small>${escapeHtml(names)}</small>
@@ -151,7 +206,7 @@
       const names = namesFor(state.other, 3, report => reportPair(report, reportNames));
       rows.push(`
         <a class="founder-attention__item" href="#moderation-reports-section">
-          <span class="founder-attention__icon" aria-hidden="true"></span>
+          <span class="founder-attention__icon" aria-hidden="true">${glyph('shield')}</span>
           <span class="founder-attention__body">
             <strong>${escapeHtml(title)}</strong>
             <small>${escapeHtml(names)}</small>
@@ -174,11 +229,23 @@
       </section>`;
   }
 
-  function mount({ container, requests, profiles, courses, reports, reportNames, now, translate }) {
+  function mount({ container, requests, profiles, courses, reports, reportNames, now, translate, actions }) {
     if (!container) return;
     const state = computeFounderAttention({ requests, reports, now });
-    container.innerHTML = render(state, translate || defaultTranslate, { profiles, courses, reportNames });
+    container.innerHTML = render(state, translate || defaultTranslate, { profiles, courses, reportNames, actions });
     container.hidden = false;
+
+    if (!actions || container.dataset.attentionWired === 'true') return;
+    container.dataset.attentionWired = 'true';
+    container.addEventListener('click', event => {
+      const button = event.target.closest('[data-request-approve], [data-request-decline]');
+      if (!button) return;
+      event.preventDefault();
+      const approve = button.hasAttribute('data-request-approve');
+      const id = button.getAttribute(approve ? 'data-request-approve' : 'data-request-decline');
+      const handler = approve ? actions.approve : actions.decline;
+      if (id && typeof handler === 'function') handler(id);
+    });
   }
 
   window.CosyFounderAttention = { computeFounderAttention, render, mount };

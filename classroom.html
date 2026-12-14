@@ -41,7 +41,8 @@
   <script src="shared/js/classroom-breakout-panel.js?v=20261207-3"></script>
   <script src="shared/js/classroom-breakout-timer.js?v=20261207-3"></script>
   <script src="shared/js/classroom-live-answers.js?v=20261207-3"></script>
-  <script src="shared/js/classroom-presence.js?v=20261207-3"></script>
+  <script src="shared/js/classroom-presence.js?v=20261214-2"></script>
+  <script src="shared/js/classroom-help-log.js?v=20261214-1"></script>
   <!-- Design Tokens -->
   <link rel="stylesheet" href="shared/css/tokens.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/lesson-skin.css?v=20261211-1">
@@ -2955,7 +2956,9 @@
       peer.on('open', (id) => {
         updateStatus('Hosting Room (Connected)', 'green');
         addChatMessage('System', `Room created with ID: ${id}`);
-        registerClassroomHostPresence().catch(error => reportClassroomPresenceError('start', error));
+        registerClassroomHostPresence()
+          .then(() => loadPendingHelpRequests())
+          .catch(error => reportClassroomPresenceError('start', error));
       });
 
       peer.on('connection', (c) => {
@@ -3253,8 +3256,12 @@
           if (isHost || currentRole === 'teacher' || (userProfile && userProfile.role === 'founder')) {
             const helpRoom = data.roomName || 'Main Room';
             const existingRequest = pendingHelpRequests.find(request => request.roomName === helpRoom);
-            if (existingRequest) existingRequest.at = Date.now();
-            else pendingHelpRequests.push({ roomName: helpRoom, at: Date.now() });
+            if (existingRequest) {
+              existingRequest.at = Date.now();
+              if (data.helpId) existingRequest.helpId = data.helpId;
+            } else {
+              pendingHelpRequests.push({ roomName: helpRoom, at: Date.now(), helpId: data.helpId || '' });
+            }
             updateClassroomJourney();
             addChatMessage('System', `Student in ${helpRoom} requested help.`);
             if (window.CosyUI && window.CosyUI.toast) CosyUI.toast(`Student in ${helpRoom} requested help.`, 'warning');
@@ -3567,9 +3574,13 @@
         return;
       }
       const rooms = pendingHelpRequests.map(request => request.roomName);
+      const helpIds = pendingHelpRequests.map(request => request.helpId).filter(Boolean);
       pendingHelpRequests = [];
       updateClassroomJourney();
       sendData({ type: 'help-ack', rooms });
+      if (helpIds.length && window.CosyClassroomHelpLog) {
+        window.CosyClassroomHelpLog.acknowledge({ ids: helpIds });
+      }
       const message = (window.CosyI18n && window.CosyI18n.t)
         ? window.CosyI18n.t('classroom.helpAcknowledged')
         : 'Help request acknowledged.';
@@ -4465,6 +4476,42 @@
       sendData({ type: 'call-teacher', roomName: helpRequestedRoom });
       addChatMessage('System', 'Teacher notified that you need help in your room.');
       if (window.CosyUI && window.CosyUI.toast) CosyUI.toast('Teacher notified of your help request.', 'info');
+      recordHelpRequest(helpRequestedRoom);
+    }
+
+    // A teacher who reloads mid-lesson still sees the students who were waiting.
+    async function loadPendingHelpRequests() {
+      if (!window.CosyClassroomHelpLog || typeof window.CosyClassroomHelpLog.listPending !== 'function') return;
+      const sessionId = classroomPresence && typeof classroomPresence.currentSessionId === 'function'
+        ? classroomPresence.currentSessionId()
+        : '';
+      const waiting = await window.CosyClassroomHelpLog.listPending({ sessionId });
+      if (!waiting.length) return;
+      waiting.forEach(row => {
+        if (pendingHelpRequests.some(request => request.roomName === row.roomName)) return;
+        pendingHelpRequests.push({
+          roomName: row.roomName,
+          at: Date.parse(row.requestedAt) || Date.now(),
+          helpId: row.helpId
+        });
+      });
+      updateClassroomJourney();
+    }
+
+    // The badge above rides the realtime packet; the record below survives the room,
+    // so a teacher or founder can still see the request after a reload.
+    async function recordHelpRequest(roomName) {
+      if (!window.CosyClassroomHelpLog) return;
+      const sessionId = classroomPresence && typeof classroomPresence.currentSessionId === 'function'
+        ? classroomPresence.currentSessionId()
+        : '';
+      const helpId = await window.CosyClassroomHelpLog.record({
+        sessionId,
+        context: { roomName: roomName || 'Main Room' }
+      });
+      if (!helpId) return;
+      // A second packet carries the id, so the teacher can acknowledge the record too.
+      sendData({ type: 'call-teacher', roomName: roomName || 'Main Room', helpId });
     }
 
 

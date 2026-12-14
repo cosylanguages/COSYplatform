@@ -33,7 +33,7 @@ test('a lesson awaits a status only once it has ended and is still scheduled', (
   assert.equal(S.isAwaitingStatus(row(), NOW), true);
   assert.equal(S.isAwaitingStatus(row({ starts_at: iso(NOW - 30 * MIN) }), NOW), false, 'still in progress');
   assert.equal(S.isAwaitingStatus(row({ starts_at: iso(NOW - 60 * MIN) }), NOW), true, 'ends exactly now');
-  for (const status of ['completed', 'no_show', 'cancelled']) {
+  for (const status of ['completed', 'no_show', 'teacher_absent', 'rescheduled', 'cancelled']) {
     assert.equal(S.isAwaitingStatus(row({ status }), NOW), false, status);
   }
   assert.equal(S.isAwaitingStatus(row({ teaching_session_id: '' }), NOW), false, 'no id, cannot be updated');
@@ -61,9 +61,23 @@ test('week summary counts cancelled lessons out and describes progress in words'
     row({ teaching_session_id: 'e' }),
     row({ teaching_session_id: 'f', starts_at: iso(NOW + DAY) })
   ];
-  assert.deepEqual(S.summariseWeek(week, NOW), { planned: 5, completed: 2, missed: 1, awaiting: 1 });
+  assert.deepEqual(S.summariseWeek(week, NOW), {
+    planned: 5, completed: 2, missed: 1, teacherAbsent: 0, rescheduled: 0, awaiting: 1
+  });
   assert.equal(S.describeWeek(week, NOW), '2 taught · 1 awaiting status · 1 missed');
   assert.equal(S.describeWeek([], NOW), '0 taught');
+});
+
+test('a lesson we failed to teach, and one that moved, are counted too', () => {
+  const week = [
+    row({ teaching_session_id: 'a', status: 'completed' }),
+    row({ teaching_session_id: 'b', status: 'teacher_absent' }),
+    row({ teaching_session_id: 'c', status: 'rescheduled' })
+  ];
+  const summary = S.summariseWeek(week, NOW);
+  assert.equal(summary.teacherAbsent, 1);
+  assert.equal(summary.rescheduled, 1);
+  assert.equal(S.describeWeek(week, NOW), '1 taught · 1 I could not teach · 1 rescheduled');
 });
 
 test('it also reads the camelCase sessions the schedule already builds', () => {
@@ -162,6 +176,17 @@ function setupDom() {
 }
 const tick = () => new Promise(resolve => setTimeout(resolve, 10));
 
+// Review asks the question, Approve answers it. Every save goes through both.
+async function approve(container, sessionId) {
+  const row = () => (sessionId
+    ? container.querySelector(`[data-session-id="${sessionId}"]`)
+    : container.querySelector('[data-session-id]'));
+  row().querySelector('[data-review]').click();
+  await tick();
+  row().querySelector('[data-approve]').click();
+  await tick();
+}
+
 test('the card lists ended lessons and hides itself when there is nothing to confirm', async () => {
   const { container } = setupDom();
   const counts = [];
@@ -197,18 +222,16 @@ test('confirming a lesson saves the chosen status, removes the row and tells the
   const counts = []; let changed = 0;
   S.mount({ container, client, now: () => NOW, onCount: n => counts.push(n), onChanged: () => { changed += 1; } });
   await tick();
-  const first = container.querySelector('[data-session-id="s1"]');
-  first.querySelector('.tss-select').value = 'no_show';
-  first.querySelector('[data-confirm]').click();
-  await tick();
+  container.querySelector('[data-session-id="s1"] .tss-select').value = 'no_show';
+  await approve(container, 's1');
   assert.deepEqual(client.calls.find(c => c[0] === 'update'), ['update', 'teaching_sessions', { status: 'no_show' }]);
   assert.equal(container.querySelector('[data-session-id="s1"]'), null);
   assert.ok(container.querySelector('[data-session-id="s2"]'));
   assert.deepEqual(counts, [2, 1]);
   assert.equal(changed, 1);
 
-  container.querySelector('[data-session-id="s2"] [data-confirm]').click();
-  await tick();
+  container.querySelector('[data-session-id="s2"] .tss-select').value = 'completed';
+  await approve(container, 's2');
   assert.match(container.textContent, /All lessons have a status/);
   assert.deepEqual(counts, [2, 1, 0]);
   void dom;
@@ -220,11 +243,52 @@ test('a failed save shows the message, leaves the lesson in place and does not r
   let changed = 0;
   S.mount({ container, client, now: () => NOW, onChanged: () => { changed += 1; } });
   await tick();
-  container.querySelector('[data-confirm]').click();
-  await tick();
+  container.querySelector('.tss-select').value = 'completed';
+  await approve(container);
   assert.match(container.querySelector('[role="alert"]').textContent, /already have a status/);
   assert.ok(container.querySelector('[data-session-id="s1"]'));
   assert.equal(changed, 0);
+});
+
+test('nothing is saved until the teacher says what happened', async () => {
+  const { container } = setupDom();
+  const client = fakeClient({ rows: [row()] });
+  let changed = 0;
+  S.mount({ container, client, now: () => NOW, onChanged: () => { changed += 1; } });
+  await tick();
+  // The menu opens on a disabled placeholder, so a stray Review cannot charge a lesson.
+  assert.equal(container.querySelector('.tss-select').value, '');
+  assert.match(container.querySelector('.tss-select').textContent, /Choose what happened/);
+  container.querySelector('[data-review]').click();
+  await tick();
+  assert.equal(client.calls.some(c => c[0] === 'update'), false);
+  assert.match(container.querySelector('[role="alert"]').textContent, /Choose what happened/);
+  assert.equal(changed, 0);
+  assert.ok(container.querySelector('[data-session-id="s1"]'));
+});
+
+test('the four outcomes are offered, and each says what it does to the student\'s lessons', () => {
+  const values = S.CHOICES.map(choice => choice.value);
+  assert.deepEqual(values, ['completed', 'no_show', 'teacher_absent', 'rescheduled', 'cancelled']);
+  assert.equal(S.consequenceFor('completed', 'Dana'), 'Uses one of Dana’s lessons.');
+  assert.match(S.consequenceFor('no_show', 'Dana'), /Uses one of Dana’s lessons/);
+  assert.match(S.consequenceFor('teacher_absent', 'Dana'), /We owe Dana a new time/);
+  assert.match(S.consequenceFor('rescheduled', 'Dana'), /used when the new date is taught/);
+  assert.match(S.consequenceFor('cancelled', 'Dana'), /No lesson is used/);
+  assert.equal(S.consequenceFor('', 'Dana'), '');
+  assert.equal(S.consequenceFor('nonsense', 'Dana'), '');
+});
+
+test('choosing an outcome shows its consequence before the button is pressed', async () => {
+  const { dom, container } = setupDom();
+  S.mount({ container, client: fakeClient({ rows: [row({ student_name: 'Dana' })] }), now: () => NOW });
+  await tick();
+  const select = container.querySelector('.tss-select');
+  const line = container.querySelector('[data-consequence]');
+  assert.equal(line.textContent, '', 'nothing is promised before a choice is made');
+  select.value = 'teacher_absent';
+  select.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+  assert.match(line.textContent, /We owe Dana a new time/);
 });
 
 test('student and course names are escaped before they reach the page', async () => {
@@ -268,8 +332,8 @@ test('the comment box opens on request, and a collapsed comment is not sent', as
   area.value = 'Needs more speaking practice.';
   container.querySelector('.tss-toggle-input').click();
   assert.equal(area.hidden, true);
-  container.querySelector('[data-confirm]').click();
-  await tick();
+  container.querySelector('.tss-select').value = 'completed';
+  await approve(container);
   assert.equal(client.calls.some(c => c[0] === 'update' && 'notes' in c[2]), false, 'collapsed means not sent');
 
   const open = setupDom().container;
@@ -278,8 +342,8 @@ test('the comment box opens on request, and a collapsed comment is not sent', as
   await tick();
   open.querySelector('.tss-toggle-input').click();
   open.querySelector('.tss-comment').value = 'Great lesson.';
-  open.querySelector('[data-confirm]').click();
-  await tick();
+  open.querySelector('.tss-select').value = 'completed';
+  await approve(open);
   assert.equal(client2.calls.find(c => c[0] === 'update')[2].notes, 'Great lesson.');
 });
 
@@ -292,8 +356,8 @@ test('confirming one lesson does not reset what the teacher chose or typed for a
   second().querySelector('.tss-select').value = 'no_show';
   second().querySelector('.tss-toggle-input').click();
   second().querySelector('.tss-comment').value = 'Did not answer messages.';
-  container.querySelector('[data-session-id="s1"] [data-confirm]').click();
-  await tick();
+  container.querySelector('[data-session-id="s1"] .tss-select').value = 'completed';
+  await approve(container, 's1');
   assert.equal(second().querySelector('.tss-select').value, 'no_show');
   assert.equal(second().querySelector('.tss-comment').value, 'Did not answer messages.');
   assert.equal(second().querySelector('.tss-comment').hidden, false);
@@ -307,8 +371,7 @@ test('a failed save keeps the teacher\'s choice and comment on screen', async ()
   container.querySelector('.tss-select').value = 'cancelled';
   container.querySelector('.tss-toggle-input').click();
   container.querySelector('.tss-comment').value = 'Student asked to cancel.';
-  container.querySelector('[data-confirm]').click();
-  await tick();
+  await approve(container);
   assert.ok(container.querySelector('[role="alert"]'));
   assert.equal(container.querySelector('.tss-select').value, 'cancelled');
   assert.equal(container.querySelector('.tss-comment').value, 'Student asked to cancel.');
@@ -321,4 +384,175 @@ test('the comment box never promises privacy: the student account can read lesso
   const hint = container.querySelector('.tss-comment').getAttribute('placeholder');
   assert.doesNotMatch(hint, /only to you|private|only you/i);
   assert.match(hint, /student.*can read/i);
+});
+
+// --- Rebooking a lesson the teacher had to move ---------------------------------------------
+
+test('only rescheduled lessons wait for a new time, oldest first', () => {
+  const rows = [
+    row({ teaching_session_id: 'newer', status: 'rescheduled', starts_at: iso(NOW - 2 * DAY) }),
+    row({ teaching_session_id: 'older', status: 'rescheduled', starts_at: iso(NOW - 9 * DAY) }),
+    row({ teaching_session_id: 'done', status: 'completed' }),
+    row({ teaching_session_id: 'awaiting', status: 'scheduled', starts_at: iso(NOW - 3 * 60 * MIN) })
+  ];
+  assert.deepEqual(S.findRescheduled(rows, NOW).map(s => s.id), ['older', 'newer']);
+  assert.deepEqual(S.findRescheduled('nope', NOW), []);
+});
+
+test('the rebook card offers a date and a button, and nothing else', () => {
+  const list = S.findRescheduled([row({ status: 'rescheduled', starts_at: iso(NOW - 4 * DAY) })], NOW);
+  const html = S.renderReschedule(list, {}, NOW);
+  assert.match(html, /Lessons to rebook/);
+  assert.match(html, /data-new-time/);
+  assert.match(html, /data-book>Book</);
+  assert.match(html, /type="datetime-local"/);
+  // The lesson is not spent by moving it, and the card says so.
+  assert.match(html, /No lesson is used until the new time is taught/);
+  assert.equal(S.renderReschedule([], {}, NOW), '');
+});
+
+test('the date input starts no earlier than now', () => {
+  const list = S.findRescheduled([row({ status: 'rescheduled' })], NOW);
+  const html = S.renderReschedule(list, {}, NOW);
+  assert.match(html, new RegExp(`min="${S.toLocalInput(NOW).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`));
+  assert.equal(S.toLocalInput(new Date(2026, 0, 5, 9, 7).getTime()), '2026-01-05T09:07');
+});
+
+test('booking moves the same lesson and leaves the credit alone', async () => {
+  const client = fakeClient();
+  // The input has minute precision, so the stored time is what the field said.
+  const when = S.toLocalInput(Date.now() + 3 * DAY);
+  await S.bookNewTime(client, 's1', when);
+  const update = client.calls.find(call => call[0] === 'update');
+  assert.equal(update[2].status, 'scheduled');
+  assert.equal(new Date(update[2].starts_at).getTime(), new Date(when).getTime());
+  assert.ok(new Date(update[2].starts_at).getTime() > Date.now());
+  // Guarded, so a stale tab cannot rebook a lesson that is no longer waiting.
+  assert.deepEqual(client.calls.filter(call => call[0] === 'eq'), [['eq', 'teaching_session_id', 's1'], ['eq', 'status', 'rescheduled']]);
+});
+
+test('booking refuses a missing or past time before touching the database', async () => {
+  for (const bad of ['', 'not a date', S.toLocalInput(Date.now() - DAY)]) {
+    const client = fakeClient();
+    await assert.rejects(() => S.bookNewTime(client, 's1', bad));
+    assert.deepEqual(client.calls, []);
+  }
+  await assert.rejects(() => S.bookNewTime(fakeClient(), '', S.toLocalInput(Date.now() + DAY)), /could not be identified/);
+});
+
+test('a lesson that was already rebooked is not booked twice', async () => {
+  const client = fakeClient({ updateRows: [] });
+  await assert.rejects(() => S.bookNewTime(client, 's1', S.toLocalInput(Date.now() + DAY)), /could not be moved/);
+});
+
+// --- Review asks, Approve answers -------------------------------------------------------------
+
+test('choosing an outcome and pressing Review saves nothing until Approve', async () => {
+  const { container } = setupDom();
+  const client = fakeClient({ rows: [row()] });
+  let changed = 0;
+  S.mount({ container, client, now: () => NOW, onChanged: () => { changed += 1; } });
+  await tick();
+  container.querySelector('.tss-select').value = 'no_show';
+  container.querySelector('[data-review]').click();
+  await tick();
+
+  assert.equal(client.calls.some(c => c[0] === 'update'), false, 'Review must not write');
+  assert.equal(changed, 0);
+  const panel = container.querySelector('.tss-approve');
+  assert.ok(panel, 'the question is on screen');
+  // It names the answer and what that answer costs, so the teacher reads the consequence twice.
+  assert.match(panel.textContent, /Record “Student did not come” for Alex\?/);
+  assert.match(panel.textContent, /Uses one of Alex’s lessons/);
+  assert.ok(container.querySelector('[data-session-id="s1"]'), 'the lesson is still there');
+
+  container.querySelector('[data-approve]').click();
+  await tick();
+  assert.deepEqual(client.calls.find(c => c[0] === 'update'), ['update', 'teaching_sessions', { status: 'no_show' }]);
+  assert.equal(changed, 1);
+});
+
+test('Go back closes the question, keeps the choice and writes nothing', async () => {
+  const { container } = setupDom();
+  const client = fakeClient({ rows: [row()] });
+  S.mount({ container, client, now: () => NOW });
+  await tick();
+  container.querySelector('.tss-select').value = 'no_show';
+  container.querySelector('[data-review]').click();
+  await tick();
+  container.querySelector('[data-back]').click();
+  await tick();
+
+  assert.equal(container.querySelector('.tss-approve'), null);
+  assert.equal(container.querySelector('.tss-select').value, 'no_show', 'the choice is kept, so a mis-click costs nothing');
+  assert.equal(client.calls.some(c => c[0] === 'update'), false);
+});
+
+test('Escape closes the question without saving', async () => {
+  const { dom, container } = setupDom();
+  const client = fakeClient({ rows: [row()] });
+  S.mount({ container, client, now: () => NOW });
+  await tick();
+  container.querySelector('.tss-select').value = 'completed';
+  container.querySelector('[data-review]').click();
+  await tick();
+  const panel = container.querySelector('.tss-approve');
+  panel.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  await tick();
+
+  assert.equal(container.querySelector('.tss-approve'), null);
+  assert.equal(client.calls.some(c => c[0] === 'update'), false);
+});
+
+test('the question belongs to the answer it named: changing the answer withdraws it', async () => {
+  const { dom, container } = setupDom();
+  const client = fakeClient({ rows: [row()] });
+  S.mount({ container, client, now: () => NOW });
+  await tick();
+  container.querySelector('.tss-select').value = 'no_show';
+  container.querySelector('[data-review]').click();
+  await tick();
+  assert.ok(container.querySelector('.tss-approve'));
+
+  // The repaint replaced the row, so the live select is the one to change.
+  const select = container.querySelector('.tss-select');
+  select.value = 'completed';
+  select.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+  await tick();
+  assert.equal(container.querySelector('.tss-approve'), null, 'a stale question cannot be approved');
+  assert.equal(client.calls.some(c => c[0] === 'update'), false);
+});
+
+test('Review with nothing chosen asks for a choice instead of opening the question', async () => {
+  const { container } = setupDom();
+  const client = fakeClient({ rows: [row()] });
+  S.mount({ container, client, now: () => NOW });
+  await tick();
+  container.querySelector('[data-review]').click();
+  await tick();
+
+  assert.equal(container.querySelector('.tss-approve'), null);
+  assert.match(container.querySelector('[role="alert"]').textContent, /Choose what happened/);
+  assert.equal(client.calls.some(c => c[0] === 'update'), false);
+});
+
+test('the question survives a repaint and still saves the same answer', async () => {
+  const { container } = setupDom();
+  const client = fakeClient({ rows: [row(), row({ teaching_session_id: 's2', student_name: 'Dana' })] });
+  S.mount({ container, client, now: () => NOW });
+  await tick();
+  container.querySelector('[data-session-id="s1"] .tss-select').value = 'teacher_absent';
+  container.querySelector('[data-session-id="s1"] [data-review]').click();
+  await tick();
+  // Repainting for another row must not silently drop the open question.
+  container.querySelector('[data-session-id="s2"] .tss-select').value = 'completed';
+  container.querySelector('[data-session-id="s2"] [data-review]').click();
+  await tick();
+
+  const panels = container.querySelectorAll('.tss-approve');
+  assert.equal(panels.length, 2);
+  assert.match(panels[0].textContent, /I could not teach/);
+  container.querySelector('[data-session-id="s1"] [data-approve]').click();
+  await tick();
+  assert.deepEqual(client.calls.find(c => c[0] === 'update'), ['update', 'teaching_sessions', { status: 'teacher_absent' }]);
 });
