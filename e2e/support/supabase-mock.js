@@ -153,6 +153,23 @@ class SupabaseMock {
         status: 'scheduled'
       }
     ] : [];
+    // A lesson about to start, so the join row can be exercised.
+    this.scheduledSessions = options.lessonSoon === true ? [
+      {
+        teaching_session_id: 'session-soon-1',
+        student_id: '11111111-1111-4111-8111-111111111111',
+        teacher_id: '22222222-2222-4222-8222-222222222222',
+        course_id: 'general-it-b1',
+        course_title: 'Italian B1',
+        lesson_id: 'lessons/it-b1/4.json',
+        lesson_title: 'Descrivere una foto',
+        teacher_name: 'Giulia Rossi',
+        room_id: '',
+        starts_at: new Date(Date.now() + 10 * 60 * 1000).toISOString(),
+        duration_minutes: 50,
+        status: 'scheduled'
+      }
+    ] : [];
     // A lesson that ended but has no status yet, so the teacher can be asked what happened.
     // Marking it completed is what the charge trigger reacts to.
     if (options.awaitingStatus === true) {
@@ -183,6 +200,18 @@ class SupabaseMock {
       });
     }
 
+    this.homework = options.homework === true ? [
+      {
+        homework_id: 'dddddddd-dddd-4ddd-8ddd-dddddddddddd',
+        student_id: '11111111-1111-4111-8111-111111111111',
+        course_id: 'general-it-b1',
+        course_title: 'Italian B1',
+        lesson_id: 'lessons/it-b1/3.json',
+        title: 'Riscrivi la storia',
+        status: 'assigned',
+        due_at: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString()
+      }
+    ] : [];
     this.recaps = [
       {
         recap_id: 'cccccccc-cccc-4ccc-8ccc-cccccccccccc',
@@ -641,6 +670,12 @@ class SupabaseMock {
         student_absences_30d: this.recentOutcome('no_show'),
         teacher_absences_30d: this.recentOutcome('teacher_absent')
       }]);
+    }
+    if (name === 'list_my_scheduled_sessions') {
+      return jsonResponse(route, 200, this.scheduledSessions);
+    }
+    if (name === 'list_my_homework') {
+      return jsonResponse(route, 200, this.homework);
     }
     if (name === 'list_my_lesson_recaps') {
       const limit = Number(body.p_limit);

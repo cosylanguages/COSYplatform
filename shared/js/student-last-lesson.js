@@ -122,14 +122,6 @@
     const model = pick(opts);
     container.innerHTML = render(model, opts);
     container.hidden = !model;
-    const link = container.querySelector('[data-student-nav]');
-    if (link) {
-      link.addEventListener('click', event => {
-        if (!window.CosyShell || typeof window.CosyShell.go !== 'function') return;
-        event.preventDefault();
-        window.CosyShell.go(link.getAttribute('data-student-nav'));
-      });
-    }
   }
 
   window.CosyStudentLastLesson = { MAX_AGE_DAYS, pick, render, mount, whenLabel };

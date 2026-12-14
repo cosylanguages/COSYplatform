@@ -1,0 +1,153 @@
+/* Student "What's next" queue — the student side of the teacher attention queue. */
+.student-attention {
+  margin-bottom: 24px;
+  padding: 20px;
+  border: 1px solid var(--cosy-paper-rule, #e7e2d8);
+  border-radius: 18px;
+  background: var(--cosy-paper-card, #fff);
+  box-shadow: var(--cosy-shadow-paper, 0 2px 6px rgba(0, 0, 0, 0.04));
+}
+
+.student-attention__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.student-attention__kicker {
+  margin: 0 0 2px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cosy-color-ink-muted, #64748b);
+}
+
+.student-attention__head h2 {
+  margin: 0 0 4px;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1.25rem;
+  color: var(--cosy-color-ink, #0f172a);
+}
+
+.student-attention__hint {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--cosy-color-ink-muted, #64748b);
+}
+
+.student-attention__pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--cosy-platform-student-light, #FAEEE8);
+  color: var(--cosy-platform-student, #B84318);
+  font-size: 0.74rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.student-attention__pill.is-clear {
+  background: #e7f6ec;
+  color: #166534;
+}
+
+.student-attention__list {
+  display: grid;
+  gap: 10px;
+}
+
+.student-attention__item {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 14px;
+  border: 1px solid var(--cosy-paper-rule, #e7e2d8);
+  border-radius: 14px;
+  background: var(--cosy-paper, #fdfbf7);
+  color: var(--cosy-color-ink, #0f172a);
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.student-attention__item:hover {
+  border-color: var(--cosy-platform-student, #B84318);
+  transform: translateY(-1px);
+}
+
+.student-attention__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--cosy-paper-card, #fff);
+  font-size: 1rem;
+}
+
+.student-attention__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.student-attention__body strong {
+  font-size: 0.92rem;
+  line-height: 1.3;
+}
+
+.student-attention__body small {
+  font-size: 0.8rem;
+  color: var(--cosy-color-ink-muted, #64748b);
+  line-height: 1.35;
+}
+
+/* The verb is the only thing in the row that promises an outcome, so it looks pressable. */
+.student-attention__action {
+  padding: 6px 11px;
+  border: 1px solid var(--cosy-platform-student-border, #e8cbbd);
+  border-radius: 999px;
+  background: var(--cosy-paper-card, #fff);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--cosy-platform-student, #B84318);
+  white-space: nowrap;
+}
+
+.student-attention__item:hover .student-attention__action {
+  border-color: var(--cosy-platform-student, #B84318);
+  background: var(--cosy-platform-student, #B84318);
+  color: #fff;
+}
+
+.student-attention__clear {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--cosy-color-ink-muted, #64748b);
+}
+
+/* A lesson inside its join window outranks everything else. */
+.student-attention__item--urgent {
+  border-color: #e0b072;
+  background: #fdf5e8;
+}
+
+.student-attention__item--urgent strong {
+  color: #b45309;
+}
+
+@media (max-width: 640px) {
+  .student-attention__item {
+    grid-template-columns: 34px minmax(0, 1fr);
+  }
+  .student-attention__action {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
