@@ -14,6 +14,7 @@ const {
   joinIsOpen,
   loadSessions,
   render,
+  renderNext,
   mount
 } = global.window.CosyStudentSchedule;
 
@@ -142,6 +143,8 @@ test('student workspace mounts the schedule module and all shipped locales have 
   const html = fs.readFileSync(path.join(ROOT, 'student.html'), 'utf8');
   assert.match(html, /shared\/js\/student-schedule\.js/);
   assert.match(html, /id="student-upcoming"/);
+  assert.match(html, /id="student-next"/);
+  assert.match(html, /hero: document\.getElementById\('student-next'\)/);
   assert.match(html, /CosyStudentSchedule\.mount/);
 
   const keys = [
@@ -152,10 +155,119 @@ test('student workspace mounts the schedule module and all shipped locales have 
     'student.schedule.error',
     'student.schedule.withTeacher',
     'student.schedule.course',
-    'student.schedule.joinNow'
+    'student.schedule.joinNow',
+    'student.next.kicker',
+    'student.next.starting',
+    'student.next.opens'
   ];
   for (const locale of ['en', 'fr', 'it', 'ru', 'el']) {
     const dictionary = JSON.parse(fs.readFileSync(path.join(ROOT, 'shared', 'i18n', `${locale}.json`), 'utf8'));
     for (const key of keys) assert.ok(dictionary[key], `${locale}.json includes ${key}`);
   }
+});
+
+test('the hero names the next lesson and counts down to it', () => {
+  const row = normaliseSession(session());
+  const startsAt = Date.parse(row.startsAt);
+  const t = (key, params = {}) => (params.teacher ? `${key}:${params.teacher}` : key);
+  const html = renderNext([row], {
+    translate: t,
+    locale: 'en',
+    now: startsAt - 3 * 60 * 60 * 1000,
+    formatDate: () => 'Saturday',
+    formatTime: () => '18:00'
+  });
+
+  assert.match(html, /id="student-next-title"/);
+  assert.match(html, /student\.next\.kicker/);
+  assert.match(html, /Raccontare un episodio/);
+  assert.match(html, /Italian B1/);
+  assert.match(html, /student\.schedule\.withTeacher:Giulia/);
+  assert.match(html, /Saturday · 18:00/);
+  assert.match(html, /in 3 hours/);
+  assert.match(html, /student\.next\.opens/);
+  assert.doesNotMatch(html, /classroom\.html/);
+});
+
+test('the hero turns into the way in once the window opens, and says so when it has started', () => {
+  const row = normaliseSession(session());
+  const startsAt = Date.parse(row.startsAt);
+  const t = key => key;
+
+  const open = renderNext([row], { translate: t, locale: 'en', now: startsAt - 5 * 60 * 1000 });
+  assert.match(open, /class="student-next__join"/);
+  assert.match(open, /classroom\.html\?course=general-it-b1/);
+  assert.match(open, /in 5 minutes/);
+  assert.doesNotMatch(open, /student\.next\.opens/);
+
+  const started = renderNext([row], { translate: t, now: startsAt + 60 * 1000 });
+  assert.match(started, /student\.next\.starting/);
+  assert.match(started, /student-next__join/);
+});
+
+test('no session means no hero at all', () => {
+  assert.equal(renderNext([], { translate: key => key }), '');
+  assert.equal(renderNext(null, { translate: key => key }), '');
+});
+
+test('mount paints the hero beside the strip and hides it when the list is empty', async () => {
+  const container = { innerHTML: '', isConnected: true };
+  const hero = { innerHTML: '', hidden: false };
+
+  await mount({ container, hero, client: clientWith([]), translate: key => key });
+  assert.equal(hero.hidden, true);
+  assert.equal(hero.innerHTML, '');
+
+  const hero2 = { innerHTML: '', hidden: false };
+  await mount({
+    container,
+    hero: hero2,
+    client: clientWith([session()]),
+    translate: key => key,
+    now: Date.parse('2026-12-12T15:00:00Z'),
+    formatDate: () => 'Saturday',
+    formatTime: () => '18:00'
+  });
+  assert.equal(hero2.hidden, false);
+  assert.match(hero2.innerHTML, /Raccontare un episodio/);
+  // One lesson only: the hero carries it, so the strip steps aside instead of repeating it.
+  assert.equal(container.hidden, true);
+  assert.doesNotMatch(container.innerHTML, /student-upcoming__item/);
+});
+
+test('the strip lists the lessons after the one the hero shows', async () => {
+  const container = { innerHTML: '', hidden: true };
+  const hero = { innerHTML: '', hidden: false };
+  const later = session({
+    teaching_session_id: 'session-2',
+    starts_at: '2026-12-08T18:00:00Z',
+    lesson_title: 'Il congiuntivo'
+  });
+
+  await mount({
+    container,
+    hero,
+    client: clientWith([session(), later]),
+    translate: key => key,
+    now: Date.parse('2026-12-05T12:00:00Z'),
+    formatDate: () => 'Saturday',
+    formatTime: () => '18:00'
+  });
+
+  assert.equal(container.hidden, false);
+  assert.doesNotMatch(container.innerHTML, /Raccontare un episodio/);
+  assert.match(container.innerHTML, /Il congiuntivo/);
+  assert.match(hero.innerHTML, /Raccontare un episodio/);
+});
+
+test('without a hero the strip keeps every session and its empty message', async () => {
+  const container = { innerHTML: '', hidden: true };
+  await mount({ container, client: clientWith([session()]), translate: key => key });
+  assert.equal(container.hidden, false);
+  assert.match(container.innerHTML, /student-upcoming__item/);
+
+  const empty = { innerHTML: '', hidden: true };
+  await mount({ container: empty, client: clientWith([]), translate: key => key });
+  assert.equal(empty.hidden, false);
+  assert.match(empty.innerHTML, /student\.schedule\.empty/);
 });

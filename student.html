@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="shared/styles/style.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/dashboard-shell.css?v=20261208-1">
   <link rel="stylesheet" href="shared/css/student-continue.css?v=20261207-1">
+  <link rel="stylesheet" href="shared/css/student-next.css?v=20261214-1">
   <link rel="stylesheet" href="shared/css/student-schedule.css?v=20261214-1">
   <link rel="stylesheet" href="shared/css/student-homework.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/student-weekly.css?v=20261207-1">
@@ -791,6 +792,8 @@
             <h1 style="font-size: 1.6rem; color: var(--cosy-color-ink, #0f172a); margin-bottom: 8px;">Your Student Workspace </h1>
           </div>
 
+          <section id="student-next" aria-labelledby="student-next-title" hidden></section>
+
           <section id="student-continue" aria-labelledby="student-continue-title" ${STUDENT_CONTINUE_ENABLED ? '' : 'hidden'}></section>
 
           <section id="student-upcoming" aria-labelledby="student-upcoming-title"></section>
@@ -1297,6 +1300,8 @@
       if (window.CosyStudentSchedule) {
         window.CosyStudentSchedule.mount({
           container: document.getElementById('student-upcoming'),
+          hero: document.getElementById('student-next'),
+          locale: window.CosyI18n ? window.CosyI18n.lang : undefined,
           client: window.CosyAuth ? window.CosyAuth.client : null,
           onData: sessions => { studentBellState.sessions = sessions; refreshStudentNotifications(); }
         });
@@ -1383,7 +1388,7 @@
       const regs = document.getElementById('cosy-regulations-card');
       const widgets = regs && regs.nextElementSibling && !regs.nextElementSibling.id ? regs.nextElementSibling : null;
       const groups = {
-        home: [...byId('student-continue', 'student-upcoming', 'student-today'), ...kids.filter(n => n.matches('.student-session-card'))],
+        home: [...byId('student-next', 'student-continue', 'student-upcoming', 'student-today'), ...kids.filter(n => n.matches('.student-session-card'))],
         schedule: byId('student-weekly'),
         lessons: byId('student-lessons'),
         homework: byId('student-homework'),

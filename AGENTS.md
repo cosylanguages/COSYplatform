@@ -1748,6 +1748,16 @@ passes. `npm run check:workspace-schema` now includes the six tables and the RPC
 yet: the classroom still sends the live help and recap packets, and the student and founder pages do not
 read these tables. That is the next slice.
 
+## Student next-lesson hero
+Home leads with `#student-next`, the next scheduled lesson and its way in. `CosyStudentSchedule.renderNext`
+draws it from the same `list_my_scheduled_sessions()` rows as the strip: lesson title, course, teacher,
+date and time, a countdown from `Intl.RelativeTimeFormat` in the page language, and the "Enter classroom"
+link once the fifteen-minute window opens. Before the window it says when entry opens; after the start
+it says the lesson is starting. The strip below lists only the lessons after the hero's, and steps aside
+when the hero has the only one, so the same lesson never appears twice. `mount` repaints both every thirty
+seconds so the window opens without a reload. No session means no hero at all and the strip keeps its
+empty message. Styles: `shared/css/student-next.css`; copy: `student.next.*` in five locales.
+
 ## Student continue band
 `student.html` carries a `#student-continue` band that offers one honest next action: the last lesson
 with answered work, its accuracy and last activity, then the next available lesson. It reads
