@@ -78,6 +78,44 @@
     return row;
   }
 
+  async function listRecentRecaps(client, since) {
+    if (!client || typeof client.from !== 'function') {
+      throw new Error('The teacher recap client is unavailable.');
+    }
+    const { data, error } = await client
+      .from('lesson_recaps')
+      .select('student_id, created_at')
+      .gte('created_at', new Date(Number(since) || 0).toISOString())
+      .order('created_at', { ascending: false })
+      .limit(200);
+    if (error) throw error;
+    if (!Array.isArray(data)) throw new Error('The recap response was not a list.');
+    return data;
+  }
+
+  // A lesson that has finished and been given no recap since is work left on
+  // the teacher's desk. Only completed sessions count: a no-show is a different
+  // problem, and one already counted by the attention queue.
+  function countLessonsToRecap(sessions, recaps, now, days) {
+    const at = Number.isFinite(now) ? now : Date.now();
+    const since = at - (Number(days) || 7) * 24 * 60 * 60 * 1000;
+    const written = (Array.isArray(recaps) ? recaps : [])
+      .map(recap => ({
+        studentId: recap && recap.student_id,
+        at: new Date(recap && recap.created_at).getTime()
+      }))
+      .filter(recap => recap.studentId && !Number.isNaN(recap.at));
+
+    return (Array.isArray(sessions) ? sessions : []).filter(session => {
+      if (!session || session.status !== 'completed' || !session.studentId) return false;
+      const start = new Date(session.startsAt || session.starts_at).getTime();
+      if (Number.isNaN(start)) return false;
+      const end = start + (Number(session.durationMinutes) || 60) * 60000;
+      if (end > at || end < since) return false;
+      return !written.some(recap => recap.studentId === session.studentId && recap.at >= end);
+    }).length;
+  }
+
   async function saveRecap(client, row) {
     if (!client || typeof client.from !== 'function') {
       throw new Error('The teacher recap client is unavailable.');
@@ -206,6 +244,8 @@
     splitWords,
     lessonKey,
     buildRecapRow,
+    listRecentRecaps,
+    countLessonsToRecap,
     saveRecap,
     render,
     mount

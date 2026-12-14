@@ -502,6 +502,7 @@
   <script src="shared/js/student-daily.js?v=20261207-3" defer></script>
   <script src="shared/js/student-weekly.js?v=20261207-3" defer></script>
   <script src="shared/js/student-continue.js?v=20261207-3" defer></script>
+  <script src="shared/js/bell-items.js?v=20261214-1" defer></script>
   <script src="shared/js/student-bell.js?v=20261214-1" defer></script>
   <script src="shared/js/student-schedule.js?v=20261214-2" defer></script>
   <script src="shared/js/student-homework.js?v=20261207-3" defer></script>
@@ -1325,7 +1326,11 @@
         const recapsSection = document.getElementById('student-recaps');
         const recapsClient = window.CosyAuth ? window.CosyAuth.client : null;
         if (recapsSection && recapsClient) {
-          window.CosyStudentRecaps.mount({ container: recapsSection, client: recapsClient });
+          window.CosyStudentRecaps.mount({
+            container: recapsSection,
+            client: recapsClient,
+            onData: rows => { studentBellState.recaps = rows; refreshStudentNotifications(); }
+          });
         }
       }
       if (window.CosyStudentHomework) {
@@ -1348,20 +1353,24 @@
     }
 
     // The bell lists what is waiting on the student, from the widgets the page already loads.
-    const studentBellState = { homework: null, sessions: null };
+    const studentBellState = { homework: null, sessions: null, recaps: null };
     function refreshStudentNotifications() {
       if (!window.CosyShell || typeof window.CosyShell.setNotifications !== 'function') return;
       if (!window.CosyStudentBell) return;
-      window.CosyShell.setNotifications(window.CosyStudentBell.computeBell({
+      const items = window.CosyStudentBell.computeBell({
         homework: studentBellState.homework,
         sessions: studentBellState.sessions,
+        recaps: studentBellState.recaps,
         windowMs: window.CosyStudentSchedule ? window.CosyStudentSchedule.JOIN_WINDOW_MS : undefined,
         translate: (key, params) => (window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key, params) : key),
         formatWhen: studentBellWhen,
         joinHref: session => (window.CosyStudentSchedule
           ? window.CosyStudentSchedule.joinHref(session)
           : 'classroom.html')
-      }));
+      });
+      // CosyBell puts the amber items first, the same order every role's bell uses.
+      if (window.CosyBell) window.CosyBell.set(items);
+      else window.CosyShell.setNotifications(items);
     }
     function studentBellWhen(value) {
       try {

@@ -55,7 +55,11 @@ function rowMatches(row, searchParams) {
 }
 
 class SupabaseMock {
-  constructor() {
+  constructor(options = {}) {
+    // Opt-in fixtures: the default mock keeps an empty floor and no past lessons,
+    // so specs that assert "nothing needs you" stay true.
+    this.liveRoom = options.liveRoom === true;
+    this.teachingHistory = options.teachingHistory === true;
     this.profiles = [
       {
         id: '11111111-1111-4111-8111-111111111111',
@@ -117,6 +121,7 @@ class SupabaseMock {
     this.recaps = [
       {
         recap_id: 'cccccccc-cccc-4ccc-8ccc-cccccccccccc',
+        student_id: '11111111-1111-4111-8111-111111111111',
         lesson_id: 'lessons/it-b1/3.json',
         lesson_title: 'Raccontare un episodio',
         course_id: 'general-it-b1',
@@ -136,6 +141,7 @@ class SupabaseMock {
       },
       {
         recap_id: 'dddddddd-dddd-4ddd-8ddd-dddddddddddd',
+        student_id: '11111111-1111-4111-8111-111111111111',
         lesson_id: 'lessons/it-b1/2.json',
         lesson_title: 'Parlare della famiglia',
         course_id: 'general-it-b1',
@@ -357,6 +363,74 @@ class SupabaseMock {
 
   handleRpc(route, name, request) {
     const body = request.postDataJSON() || {};
+    if (name === 'list_my_teaching_sessions' && !this.teachingHistory) {
+      return jsonResponse(route, 200, []);
+    }
+    if (name === 'list_my_teaching_sessions') {
+      const yesterday = new Date(Date.now() - 26 * 60 * 60 * 1000);
+      const tomorrow = new Date(Date.now() + 20 * 60 * 60 * 1000);
+      return jsonResponse(route, 200, [
+        {
+          teaching_session_id: 'session-done-1',
+          student_id: '11111111-1111-4111-8111-111111111111',
+          student_name: 'Test Student',
+          course_id: 'general-en-a1',
+          course_title: 'General English A1',
+          lesson_id: 'EN-A1-001',
+          lesson_title: 'Greetings',
+          starts_at: yesterday.toISOString(),
+          duration_minutes: 50,
+          status: 'completed'
+        },
+        {
+          teaching_session_id: 'session-next-1',
+          student_id: '11111111-1111-4111-8111-111111111111',
+          student_name: 'Test Student',
+          course_id: 'general-en-a1',
+          course_title: 'General English A1',
+          lesson_id: 'EN-A1-002',
+          lesson_title: 'Introductions',
+          starts_at: tomorrow.toISOString(),
+          duration_minutes: 50,
+          status: 'scheduled'
+        }
+      ]);
+    }
+    if (name === 'list_live_rooms' && !this.liveRoom) {
+      return jsonResponse(route, 200, []);
+    }
+    if (name === 'list_live_rooms') {
+      return jsonResponse(route, 200, [
+        {
+          room_id: 'room-live-1',
+          session_id: 'session-live-1',
+          host_name: 'Test Teacher',
+          student_name: 'Test Student',
+          course_title: 'General English A1',
+          lesson_title: 'Greetings',
+          started_at: new Date(Date.now() - 20 * 60 * 1000).toISOString(),
+          participant_count: 2,
+          pending_help_count: 2
+        }
+      ]);
+    }
+    if (name === 'list_session_help_requests' && !this.liveRoom) {
+      return jsonResponse(route, 200, []);
+    }
+    if (name === 'list_session_help_requests') {
+      return jsonResponse(route, 200, [
+        {
+          request_id: 'help-1',
+          session_id: 'session-live-1',
+          student_id: '11111111-1111-4111-8111-111111111111',
+          student_name: 'Test Student',
+          stage_title: 'Practice',
+          note: 'I am stuck on exercise 3.',
+          created_at: new Date(Date.now() - 4 * 60 * 1000).toISOString(),
+          acknowledged_at: null
+        }
+      ]);
+    }
     if (name === 'list_my_lesson_recaps') {
       const limit = Number(body.p_limit);
       const rows = Number.isFinite(limit) && limit > 0 ? this.recaps.slice(0, limit) : this.recaps;

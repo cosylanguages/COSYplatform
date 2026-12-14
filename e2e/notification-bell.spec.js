@@ -73,3 +73,41 @@ test('the teacher bell counts on the dashboard and points there from the catalog
 
   await context.close();
 });
+
+test('the founder bell also reports students waiting for help on the floor', async ({ browser }) => {
+  const mock = new SupabaseMock({ liveRoom: true });
+  const { context, page } = await signIn(browser, mock, 'founder@cosy.test');
+  await page.waitForURL(/\/founder\.html/);
+  await page.waitForSelector('#cosy-shell-bell');
+
+  await expect(page.locator('#cosy-shell-bell-count')).toHaveText('1');
+  await page.click('#cosy-shell-bell');
+  const item = page.locator('.cosy-shell__bell-item');
+  await expect(item).toHaveCount(1);
+  await expect(item).toContainText('2 students waiting for help');
+  await expect(item).toContainText('Live classroom');
+
+  // Home already shows the floor, so the click lands there and closes the panel.
+  await item.click();
+  await expect(page.locator('#cosy-shell-bell-panel')).toBeHidden();
+  await expect(page.locator('#founder-live-floor')).toBeVisible();
+  await context.close();
+});
+
+test('the teacher bell counts finished lessons that still need a recap', async ({ browser }) => {
+  const mock = new SupabaseMock({ teachingHistory: true });
+  const { context, page } = await signIn(browser, mock, 'teacher@cosy.test');
+  await page.waitForURL(/\/teacher\.html/);
+  await page.waitForSelector('#cosy-shell-bell');
+
+  await expect(page.locator('#cosy-shell-bell-count')).toHaveText('1');
+  await page.click('#cosy-shell-bell');
+  const item = page.locator('.cosy-shell__bell-item');
+  await expect(item).toHaveCount(1);
+  await expect(item).toContainText('1 lesson to recap');
+
+  await item.click();
+  await expect(page).toHaveURL(/view=recaps/);
+  await expect(page.locator('#teacher-recaps-section')).toBeVisible();
+  await context.close();
+});

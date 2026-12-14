@@ -189,5 +189,6 @@ test('student.html ships the recaps view and mounts it', () => {
   assert.match(html, /<section id="student-recaps"><\/section>/);
   assert.match(html, /recaps: byId\('student-recaps'\)/);
   assert.match(html, /id: 'recaps', label: 'Recaps', key: 'shell\.nav\.recaps', icon: 'send'/);
-  assert.match(html, /window\.CosyStudentRecaps\.mount\(\{ container: recapsSection, client: recapsClient \}\)/);
+  assert.match(html, /window\.CosyStudentRecaps\.mount\(\{/);
+  assert.match(html, /onData: rows => \{ studentBellState\.recaps = rows; refreshStudentNotifications\(\); \}/);
 });

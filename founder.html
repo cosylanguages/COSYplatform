@@ -230,6 +230,7 @@
   <script src="shared/js/i18n.js?v=20261207-3"></script>
   <script src="shared/js/founder-attention.js?v=20261214-1"></script>
   <script src="shared/js/ui-icons.js?v=20261214-1"></script>
+  <script src="shared/js/bell-items.js?v=20261214-1"></script>
   <script src="shared/js/founder-live-floor.js?v=20261214-1"></script>
   <script src="shared/js/lang-switcher.js?v=20261207-3"></script>
   <script src="shared/js/mode-switcher.js?v=20261207-3"></script>
@@ -268,7 +269,9 @@
         const withHelp = typeof window.CosyFounderLiveFloor.attachHelpCounts === 'function'
           ? await window.CosyFounderLiveFloor.attachHelpCounts(client, rooms)
           : rooms;
+        window.founderLiveFloorSummary = window.CosyFounderLiveFloor.renderSummary(withHelp);
         window.CosyFounderLiveFloor.mount({ container, rooms: withHelp, now: Date.now() });
+        refreshFounderNotifications();
       } catch (error) {
         console.warn('[founder] Live room loading failed:', error);
         container.hidden = false;
@@ -416,33 +419,45 @@
       refreshFounderNotifications();
     }
 
-    // The bell lists the two founder queues that need a decision, each linking to its view.
+    // The bell lists what needs a decision on the floor: reports, access requests
+    // and students still waiting for a teacher to answer them.
     function refreshFounderNotifications() {
-      if (!window.CosyShell || typeof window.CosyShell.setNotifications !== 'function') return;
-      const items = [];
+      if (!window.CosyBell) return;
+      const t = (key, params) => (window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key, params) : key);
       const reports = window.founderModerationState || {};
-      if (reports.urgent) {
-        items.push({
-          id: 'urgent-reports', view: 'moderation', tone: 'amber',
-          title: reports.urgent === 1 ? '1 urgent report' : `${reports.urgent} urgent reports`,
-          meta: 'Moderation'
-        });
-      } else if (reports.open) {
-        items.push({
-          id: 'open-reports', view: 'moderation',
-          title: reports.open === 1 ? '1 open report' : `${reports.open} open reports`,
-          meta: 'Moderation'
-        });
-      }
       const requests = courseAccessState && Array.isArray(courseAccessState.requests) ? courseAccessState.requests : [];
-      if (requests.length) {
-        items.push({
-          id: 'access-requests', view: 'access',
-          title: requests.length === 1 ? '1 course request' : `${requests.length} course requests`,
-          meta: 'Schedules & course access'
-        });
-      }
-      window.CosyShell.setNotifications(items);
+      const waitingHelp = (window.founderLiveFloorSummary || {}).waitingHelp || 0;
+
+      window.CosyBell.set([
+        window.CosyBell.item({
+          id: 'urgent-reports', view: 'moderation', tone: 'amber', translate: t,
+          count: reports.urgent || 0,
+          key: 'founder.bell.urgent',
+          fallback: { one: '1 urgent report', many: '{count} urgent reports' },
+          metaKey: 'founder.bell.moderationMeta'
+        }),
+        window.CosyBell.item({
+          id: 'help', view: 'home', tone: 'amber', translate: t,
+          count: waitingHelp,
+          key: 'founder.bell.help',
+          fallback: { one: '1 student waiting for help', many: '{count} students waiting for help' },
+          metaKey: 'founder.bell.liveMeta'
+        }),
+        window.CosyBell.item({
+          id: 'open-reports', view: 'moderation', translate: t,
+          count: reports.urgent ? 0 : (reports.open || 0),
+          key: 'founder.bell.open',
+          fallback: { one: '1 open report', many: '{count} open reports' },
+          metaKey: 'founder.bell.moderationMeta'
+        }),
+        window.CosyBell.item({
+          id: 'access-requests', view: 'access', translate: t,
+          count: requests.length,
+          key: 'founder.bell.requests',
+          fallback: { one: '1 course request', many: '{count} course requests' },
+          metaKey: 'founder.bell.accessMeta'
+        })
+      ]);
     }
 
     async function renderFounderDashboard() {

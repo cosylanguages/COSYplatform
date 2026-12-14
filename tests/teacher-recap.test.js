@@ -18,6 +18,8 @@ const {
   splitWords,
   lessonKey,
   buildRecapRow,
+  listRecentRecaps,
+  countLessonsToRecap,
   saveRecap,
   render,
   mount
@@ -251,4 +253,79 @@ test('teacher.html ships the recap view and mounts it with the students', () => 
   assert.match(html, /id: 'recaps', label: 'Recaps', key: 'shell\.nav\.recaps'/);
   assert.match(html, /window\.CosyTeacherRecap\.mount\(\{/);
   assert.match(html, /const students = await fetchTeacherStudents\(\)/);
+});
+
+const session = (overrides = {}) => Object.assign({
+  studentId: 'student-1',
+  startsAt: '2026-12-13T17:00:00Z',
+  durationMinutes: 60,
+  status: 'completed'
+}, overrides);
+
+test('a finished lesson with no recap since counts as work left', () => {
+  const now = Date.parse('2026-12-14T18:00:00Z');
+  const ended = Date.parse('2026-12-13T18:00:00Z');
+
+  assert.equal(countLessonsToRecap([session()], [], now), 1);
+  assert.equal(countLessonsToRecap([session()], [{ student_id: 'student-1', created_at: new Date(ended + 60000).toISOString() }], now), 0);
+  assert.equal(
+    countLessonsToRecap([session()], [{ student_id: 'student-1', created_at: new Date(ended - 60000).toISOString() }], now),
+    1,
+    'a recap written before the lesson ended does not count'
+  );
+  assert.equal(
+    countLessonsToRecap([session()], [{ student_id: 'student-2', created_at: new Date(ended + 60000).toISOString() }], now),
+    1,
+    'another student\'s recap does not count'
+  );
+});
+
+test('only completed lessons in the last week are waiting', () => {
+  const now = Date.parse('2026-12-14T18:00:00Z');
+  assert.equal(countLessonsToRecap([session({ status: 'scheduled' })], [], now), 0);
+  assert.equal(countLessonsToRecap([session({ status: 'no_show' })], [], now), 0);
+  assert.equal(countLessonsToRecap([session({ startsAt: '2026-12-20T17:00:00Z' })], [], now), 0, 'not started yet');
+  assert.equal(countLessonsToRecap([session({ startsAt: '2026-11-01T17:00:00Z' })], [], now), 0, 'too old');
+  assert.equal(countLessonsToRecap([session({ studentId: '' })], [], now), 0);
+  assert.equal(countLessonsToRecap([session(), session({ studentId: 'student-2' })], [], now), 2);
+  assert.equal(countLessonsToRecap(null, null, now), 0);
+});
+
+test('recent recaps are read for the last eight days', async () => {
+  const calls = [];
+  const client = {
+    from(table) {
+      const call = { table };
+      calls.push(call);
+      return {
+        select(columns) {
+          call.columns = columns;
+          return {
+            gte(column, value) {
+              call.gte = { column, value };
+              return {
+                order() { return { limit: async () => ({ data: [{ student_id: 'student-1', created_at: '2026-12-13T18:05:00Z' }], error: null }) }; }
+              };
+            }
+          };
+        }
+      };
+    }
+  };
+  const since = Date.parse('2026-12-06T18:00:00Z');
+  const rows = await listRecentRecaps(client, since);
+  assert.equal(rows.length, 1);
+  assert.equal(calls[0].table, 'lesson_recaps');
+  assert.equal(calls[0].gte.column, 'created_at');
+  assert.equal(calls[0].gte.value, '2026-12-06T18:00:00.000Z');
+
+  await assert.rejects(listRecentRecaps(null, since), /client is unavailable/);
+});
+
+test('the teacher page counts lessons to recap for the bell', () => {
+  const html = read('teacher.html');
+  assert.match(html, /countLessonsToRecap\(/);
+  assert.match(html, /window\.CosyTeacherRecap\s*\n?\s*\.listRecentRecaps\(client, from\.getTime\(\)\)/);
+  assert.match(html, /client\.rpc\('list_my_teaching_sessions', \{ p_from: from\.toISOString\(\)/);
+  assert.match(html, /window\.teacherRecentRecaps = \[\];/);
 });

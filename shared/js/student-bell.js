@@ -1,5 +1,6 @@
 /**
- * What the student's bell says: homework to do and the next lesson.
+ * What the student's bell says: homework to do, a recap that landed, and the
+ * next lesson.
  *
  * Pure: it reads the lists the page already loaded and returns bell items,
  * so the page only has to call CosyShell.setNotifications(). The lesson turns
@@ -10,6 +11,9 @@
   'use strict';
 
   const DEFAULT_WINDOW_MS = 15 * 60 * 1000;
+  // A recap is "new" for a few days: long enough to survive a weekend, short
+  // enough that the bell goes quiet once the student has seen it.
+  const RECAP_FRESH_MS = 3 * 24 * 60 * 60 * 1000;
 
   function defaultTranslate(key, params) {
     if (window.CosyI18n && typeof window.CosyI18n.t === 'function') {
@@ -45,6 +49,20 @@
     return Math.max(0, Math.round((start - now) / 60000));
   }
 
+  function freshRecaps(recaps, now) {
+    return (Array.isArray(recaps) ? recaps : []).filter(recap => {
+      const ms = new Date(recap && recap.createdAt).getTime();
+      return !Number.isNaN(ms) && now - ms <= RECAP_FRESH_MS && ms <= now;
+    });
+  }
+
+  function recapTitle(t, count) {
+    const key = count === 1 ? 'student.bell.recaps.one' : 'student.bell.recaps.many';
+    const fallback = count === 1 ? '1 new lesson recap' : '{count} new lesson recaps';
+    const out = say(t, key, { count }, fallback);
+    return out;
+  }
+
   function computeBell(options) {
     const opts = options || {};
     const now = Number(opts.now) || Date.now();
@@ -66,6 +84,18 @@
         meta: overdue
           ? say(t, 'student.bell.homeworkOverdue', null, 'Homework · one is overdue')
           : say(t, 'student.bell.homeworkMeta', null, 'Homework')
+      });
+    }
+
+    const recaps = freshRecaps(opts.recaps, now);
+    if (recaps.length) {
+      items.push({
+        id: 'recaps',
+        view: 'recaps',
+        title: recapTitle(t, recaps.length),
+        meta: recaps.length === 1 && recaps[0].lessonTitle
+          ? recaps[0].lessonTitle
+          : say(t, 'student.bell.recapsMeta', null, 'Recaps')
       });
     }
 
@@ -106,5 +136,5 @@
     return new Date(session.startsAt || session.starts_at).toLocaleString();
   }
 
-  window.CosyStudentBell = { computeBell };
+  window.CosyStudentBell = { computeBell, freshRecaps };
 })();

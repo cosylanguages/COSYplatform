@@ -1245,6 +1245,7 @@
   <script src="shared/js/dashboard-shell.js?v=20261208-1"></script>
   <script src="shared/js/i18n.js?v=20261207-3"></script>
   <script src="shared/js/ui-icons.js?v=20261214-1"></script>
+  <script src="shared/js/bell-items.js?v=20261214-1"></script>
   <script src="shared/js/teacher-attention.js?v=20261214-2"></script>
   <script src="shared/js/teacher-next.js?v=20261207-3"></script>
   <script src="shared/js/teacher-session-status.js?v=20261208-1"></script>
@@ -1674,7 +1675,8 @@
 
     // The bell repeats the attention queue as counts, each one a link into its view.
     function refreshTeacherNotifications() {
-      if (!window.CosyShell || typeof window.CosyShell.setNotifications !== 'function') return;
+      if (!window.CosyBell) return;
+      const t = (key, params) => (window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key, params) : key);
       const attention = window.CosyTeacherAttention && typeof window.CosyTeacherAttention.computeAttention === 'function'
         ? window.CosyTeacherAttention.computeAttention({
             progressRows: window.myStudentsProgressData || [],
@@ -1683,29 +1685,77 @@
             profilesMap: window.studentProfilesMap || {}
           })
         : null;
-      const items = [];
-      if (attention && attention.reviewCount) {
-        items.push({
-          id: 'review', view: 'review', tone: 'amber',
-          title: attention.reviewCount === 1 ? '1 submission to review' : `${attention.reviewCount} submissions to review`,
-          meta: 'Work to review'
-        });
-      }
-      if (attention && attention.quiet.length) {
-        items.push({
-          id: 'quiet', view: 'students',
-          title: attention.quiet.length === 1 ? '1 student has gone quiet' : `${attention.quiet.length} students have gone quiet`,
-          meta: 'No practice for 14 days'
-        });
-      }
-      if (attention && attention.missedSessions.length) {
-        items.push({
-          id: 'missed', view: 'schedule', tone: 'amber',
-          title: attention.missedSessions.length === 1 ? '1 missed session' : `${attention.missedSessions.length} missed sessions`,
-          meta: 'Schedule'
-        });
-      }
-      window.CosyShell.setNotifications(items);
+      const toRecap = window.CosyTeacherRecap && Array.isArray(window.teacherRecapBacklog)
+        ? window.CosyTeacherRecap.countLessonsToRecap(
+            window.teacherRecapBacklog,
+            window.teacherRecentRecaps || [],
+            Date.now()
+          )
+        : 0;
+
+      window.CosyBell.set([
+        window.CosyBell.item({
+          id: 'review', view: 'review', tone: 'amber', translate: t,
+          count: attention ? attention.reviewCount : 0,
+          key: 'teacher.bell.review',
+          fallback: { one: '1 submission to review', many: '{count} submissions to review' },
+          metaKey: 'teacher.bell.reviewMeta'
+        }),
+        window.CosyBell.item({
+          id: 'recaps', view: 'recaps', translate: t,
+          count: toRecap,
+          key: 'teacher.bell.recaps',
+          fallback: { one: '1 lesson to recap', many: '{count} lessons to recap' },
+          metaKey: 'teacher.bell.recapsMeta'
+        }),
+        window.CosyBell.item({
+          id: 'quiet', view: 'students', translate: t,
+          count: attention ? attention.quiet.length : 0,
+          key: 'teacher.bell.quiet',
+          fallback: { one: '1 student has gone quiet', many: '{count} students have gone quiet' },
+          metaKey: 'teacher.bell.quietMeta'
+        }),
+        window.CosyBell.item({
+          id: 'missed', view: 'schedule', tone: 'amber', translate: t,
+          count: attention ? attention.missedSessions.length : 0,
+          key: 'teacher.bell.missed',
+          fallback: { one: '1 missed session', many: '{count} missed sessions' },
+          metaKey: 'teacher.bell.missedMeta'
+        })
+      ]);
+    }
+
+    // The recap count needs its own reads: the week view drops last week's
+    // lessons, and a finished lesson still needs a recap on a Monday morning.
+    async function loadTeacherRecapSignals() {
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      if (!client || !window.CosyTeacherRecap) return;
+      const from = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+      const [recaps, sessions] = await Promise.all([
+        window.CosyTeacherRecap
+          .listRecentRecaps(client, from.getTime())
+          .catch(error => {
+            console.warn('[teacher] Could not load recent recaps for the bell:', error);
+            return [];
+          }),
+        client.rpc('list_my_teaching_sessions', { p_from: from.toISOString(), p_to: new Date().toISOString() })
+          .then(({ data, error }) => {
+            if (error) throw error;
+            return Array.isArray(data) ? data : [];
+          })
+          .catch(error => {
+            console.warn('[teacher] Could not load the week for the recap count:', error);
+            return [];
+          })
+      ]);
+      window.teacherRecentRecaps = recaps;
+      window.teacherRecapBacklog = sessions.map(row => ({
+        studentId: row.student_id,
+        startsAt: row.starts_at,
+        durationMinutes: row.duration_minutes,
+        status: String(row.status || '').toLowerCase()
+      }));
+      refreshTeacherNotifications();
     }
 
     window.refreshTeacherDashboardMetrics = refreshTeacherDashboardMetrics;
@@ -2337,6 +2387,7 @@
       mountTeacherSessionStatus();
       mountTeacherShell({ teacherName, isFounder });
       mountTeacherRecaps();
+      loadTeacherRecapSignals();
     }
 
     async function mountTeacherRecaps() {
@@ -4596,6 +4647,8 @@
 
     window.allTeacherSubmissions = [];
     window.overdueTeacherAssignments = [];
+    window.teacherRecentRecaps = [];
+    window.teacherRecapBacklog = [];
     window.studentProfilesMap = {};
 
     async function fetchTeacherStudents() {

@@ -2020,10 +2020,12 @@ ids fall back to the dashboard rather than the catalog.
 
 Tests: `tests/dashboard-shell-i18n.test.js` (keys, labels, footer, one chrome per page),
 `tests/notification-bell.test.js` (bell counting, open/close, view links, escaping),
+`tests/bell-items.test.js` (the shared vocabulary: plurals, empty counts, ordering, locale keys),
 `tests/teacher-catalog.render.test.js` (the catalog renders inside the shell),
 `tests/teacher-dashboard.test.js` and `tests/profile-page.test.js`. `e2e/role-landing.spec.js`
 signs in as each role and asserts one sidebar with the account actions;
-`e2e/notification-bell.spec.js` covers a founder request in the bell and the empty state.
+`e2e/notification-bell.spec.js` covers a founder request in the bell, the empty state, the
+floor help count and the teacher's recap backlog.
 Two unit files, `tests/course-daily.test.js` and `tests/student-daily.render.test.js`, fail
 without the external course data directory; they are unrelated to the workspace pages.
 
@@ -2034,13 +2036,28 @@ Pages opt in with `notifications: { items: [] }` and then push items with
 `{ title, meta, href }`: `view` swaps the shell view, `href` is used when the page has no such
 view, and `tone: 'amber'` marks something overdue or urgent. An item with `hint: true` is
 listed but not counted, which is how the teacher catalog page — it loads no queues — points
-at the dashboard instead of claiming nothing is waiting. The bell repeats the counts the
-workspace already computes, never a second query: the teacher bell maps
+at the dashboard instead of claiming nothing is waiting. The bell repeats counts the workspace
+already computed rather than querying again: the teacher bell maps
 `CosyTeacherAttention.computeAttention` (reviews, quiet students, missed sessions), the student
 bell reads the homework and schedule widgets through their `onData` callback, and the founder
 bell reads `window.founderModerationState` plus `courseAccessState.requests`. Labels come from
 `shell.bell.label`, `shell.bell.title`, `shell.bell.empty` and `shell.bell.hint` in all five
 locales.
+
+Each role speaks its own vocabulary through one module. `shared/js/bell-items.js`
+(`CosyBell`) turns a count into an item: `CosyBell.item({ count, key, fallback, metaKey, view,
+tone })` returns nothing when the count is zero, picks the `.one` or `.many` key, and falls back
+to the English wording so a locale that has not caught up still reads. `CosyBell.set(items)`
+hands the list to the shell after dropping duplicates and moving the amber items to the top, so
+every role's bell reads in the same order: what needs you now, then what can wait. Student:
+homework, new recaps, next lesson. Teacher: submissions to review, lessons to recap, quiet
+students, missed sessions. Founder: urgent reports, students waiting for help, open reports,
+course requests. The teacher's recap count reads its own week (`list_my_teaching_sessions` over
+the last seven days plus `lesson_recaps` written since) instead of the displayed week, because a
+Monday dashboard must still see Sunday's lessons; `CosyTeacherRecap.countLessonsToRecap` is pure
+and counts completed lessons whose student has no recap written since the lesson ended. It is the
+only bell item that costs its own reads, which is why the count is cached on the page and the bell
+only re-reads it when the dashboard reloads.
 
 The student bell is `shared/js/student-bell.js` (`CosyStudentBell.computeBell`), a pure function
 that takes the homework and session lists, `now`, the join window and a translator, and returns
@@ -2049,6 +2066,8 @@ reads "Next lesson Wed 16:48" and points at the Schedule view; inside it the ite
 counts down ("Starts in 8 min", "Starting now" once the start has passed) and links straight into
 `classroom.html` with the same `joinHref` the hero uses. A lesson that started less than five
 minutes ago still counts as next. The bell repaints on the schedule module's 30-second `onTick`,
-so it opens with the hero instead of on a reload. Copy: seven `student.bell.*` keys in five
+so it opens with the hero instead of on a reload. A recap shared in the last three days is
+announced too ("1 new lesson recap", naming the lesson when there is only one), and the item
+goes quiet on its own: no read receipt, just recency. Copy: ten `student.bell.*` keys in five
 locales; `tests/student-bell.test.js` covers counting, overdue, graded rows, window boundaries,
-ordering, fallbacks and the page wiring.
+recaps, ordering, fallbacks and the page wiring.

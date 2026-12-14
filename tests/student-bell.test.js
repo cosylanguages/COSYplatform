@@ -145,7 +145,7 @@ test('homework and the next lesson are both listed, homework first', () => {
 
 test('every bell string exists in all five languages', () => {
   const keys = Object.keys(dictionaries.en).filter(key => key.startsWith('student.bell.'));
-  assert.equal(keys.length, 7);
+  assert.ok(keys.length >= 7, `expected the bell keys, found ${keys.length}`);
   for (const lang of LANGS) {
     for (const key of keys) {
       assert.ok(dictionaries[lang][key] && dictionaries[lang][key].trim(), `${lang}.json is missing ${key}`);
@@ -174,4 +174,61 @@ test('the student page hands the bell to the module and repaints it with the her
   assert.match(html, /window\.CosyStudentBell\.computeBell\(/);
   assert.match(html, /onTick: \(\) => refreshStudentNotifications\(\)/);
   assert.ok(!/Next lesson \$\{/.test(html), 'the old inline English copy is gone');
+});
+
+const recap = (overrides = {}) => Object.assign({
+  id: 'r1',
+  lessonTitle: 'Raccontare un episodio',
+  createdAt: new Date(NOW - 60 * 60 * 1000).toISOString()
+}, overrides);
+
+test('a recap shared in the last few days is announced, then goes quiet', () => {
+  const items = computeBell({ recaps: [recap()], now: NOW, translate: en });
+  const entry = items.find(item => item.id === 'recaps');
+  assert.equal(entry.title, '1 new lesson recap');
+  assert.equal(entry.view, 'recaps');
+  assert.equal(entry.meta, 'Raccontare un episodio', 'a single recap names the lesson');
+
+  const many = computeBell({ recaps: [recap(), recap({ id: 'r2' })], now: NOW, translate: en });
+  assert.equal(many.find(item => item.id === 'recaps').title, '2 new lesson recaps');
+
+  const old = computeBell({
+    recaps: [recap({ createdAt: new Date(NOW - 5 * 24 * 60 * 60 * 1000).toISOString() })],
+    now: NOW,
+    translate: en
+  });
+  assert.equal(old.find(item => item.id === 'recaps'), undefined, 'a week-old recap is not news');
+});
+
+test('a recap dated in the future is not announced', () => {
+  const items = computeBell({
+    recaps: [recap({ createdAt: new Date(NOW + 60 * 60 * 1000).toISOString() })],
+    now: NOW,
+    translate: en
+  });
+  assert.equal(items.find(item => item.id === 'recaps'), undefined);
+});
+
+test('recaps sit between homework and the next lesson', () => {
+  const items = computeBell({
+    homework: [{ status: 'assigned' }],
+    recaps: [recap()],
+    sessions: [session()],
+    now: NOW,
+    translate: en,
+    joinHref: () => 'classroom.html'
+  });
+  assert.deepEqual(plain(ids(items)), ['homework', 'recaps', 'next-lesson']);
+});
+
+test('the recap bell strings exist in all five locales', () => {
+  for (const lang of LANGS) {
+    for (const key of ['student.bell.recaps.one', 'student.bell.recaps.many', 'student.bell.recapsMeta']) {
+      assert.ok(dictionaries[lang][key], `${lang}.json is missing ${key}`);
+    }
+    const items = computeBell({ recaps: [recap()], now: NOW, translate: translate(dictionaries[lang]) });
+    const entry = items.find(item => item.id === 'recaps');
+    assert.doesNotMatch(entry.title, /\{\w+\}/, `${lang} left a placeholder`);
+    assert.notEqual(entry.title, 'student.bell.recaps.one', `${lang} has no wording`);
+  }
 });
