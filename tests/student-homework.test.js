@@ -49,6 +49,7 @@ function translate(key, params = {}) {
     'homework.overdue': 'Overdue',
     'homework.notStarted': 'Not started',
     'homework.submitted': 'Submitted',
+    'homework.withTeacher': 'With your teacher',
     'homework.reviewed': 'Reviewed',
     'homework.done': 'Done',
     'student.schedule.course': 'Course not specified'
@@ -106,7 +107,7 @@ test('student homework displays assignment status and limits the dashboard previ
   ];
   const html = render(rows, { translate, now: NOW, formatDate: () => '6 Dec' });
 
-  assert.match(html, /Submitted/);
+  assert.match(html, /With your teacher/);
   assert.match(html, /Reviewed/);
   assert.match(html, /Due 6 Dec/);
   assert.equal((html.match(/class="student-homework__row"/g) || []).length, 3);
@@ -174,6 +175,7 @@ test('student workspace mounts the real inbox and all locales include its copy',
       'homework.overdue',
       'homework.notStarted',
       'homework.submitted',
+      'homework.withTeacher',
       'homework.reviewed',
       'homework.done'
     ]) {

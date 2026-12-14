@@ -76,7 +76,8 @@
       return { label: t('homework.notStarted'), className: 'is-assigned' };
     }
     if (homework.status === 'submitted') {
-      return { label: t('homework.submitted'), className: 'is-submitted' };
+      // A state, not a confirmation: the toast says "submitted", the row says who has it.
+      return { label: t('homework.withTeacher'), className: 'is-submitted' };
     }
     if (homework.status === 'reviewed') {
       return { label: t('homework.reviewed'), className: 'is-done' };

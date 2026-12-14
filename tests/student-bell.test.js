@@ -232,3 +232,44 @@ test('the recap bell strings exist in all five locales', () => {
     assert.notEqual(entry.title, 'student.bell.recaps.one', `${lang} has no wording`);
   }
 });
+
+// The queue says "with your teacher"; the bell must not go quiet behind its back.
+test('handed-in homework shows in the bell until it is marked', () => {
+  const items = computeBell({
+    homework: [{ id: 'h1', title: 'Riscrivi la storia', status: 'submitted', dueAt: '' }],
+    now: NOW,
+    translate: en
+  });
+
+  assert.equal(ids(items).join(','), 'waiting');
+  assert.equal(items[0].title, '1 homework with your teacher');
+  assert.equal(items[0].meta, 'Waiting for feedback');
+  assert.equal(items[0].tone, undefined, 'waiting is not a fire');
+  assert.equal(items[0].view, 'homework');
+});
+
+test('the bell counts every piece still with the teacher', () => {
+  const items = computeBell({
+    homework: [
+      { id: 'h1', title: 'One', status: 'submitted' },
+      { id: 'h2', title: 'Two', status: 'submitted' }
+    ],
+    now: NOW,
+    translate: en
+  });
+
+  assert.equal(items[0].title, '2 homework with your teacher');
+});
+
+test('marked homework is not waiting', () => {
+  const items = computeBell({
+    homework: [
+      { id: 'h1', title: 'Marked', status: 'reviewed' },
+      { id: 'h2', title: 'Done', status: 'done' }
+    ],
+    now: NOW,
+    translate: en
+  });
+
+  assert.equal(items.length, 0);
+});

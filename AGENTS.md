@@ -1840,6 +1840,13 @@ student has not read. One item names that item in the verb (`Open “Riscrivi la
 the list (`Open homework`). The next lesson is deliberately not a row: it keeps its own card directly
 below, so the queue never repeats it. Nothing waiting and nothing booked is one row that books a
 lesson; a booked lesson with nothing to do is the all-clear card.
+The student queue keeps one row per state of a homework assignment: `assigned` is work to do (with its
+deadline), `submitted` is work with the teacher ("Waiting for feedback"), and `reviewed`/`cancelled` leave
+the queue alone. Silence after handing work in reads as "lost", so the submitted row stays until the
+teacher answers it — and `shared/js/student-bell.js` counts the same rows, so the bell cannot go quiet
+while the queue still shows the row. `homework.submitted` is the confirmation toast; the *status label* is
+`homework.withTeacher`, because a state and a confirmation are different sentences.
+
 Deadline wording lives in `shared/js/due-words.js` (`window.CosyDueWords.words(dueAt, now, prefix)`), so a
 teacher and a student describing the same deadline say the same thing: the caller supplies the key prefix
 (`student.attention`, `teacher.attention`) and each locale supplies the words. Count days in local

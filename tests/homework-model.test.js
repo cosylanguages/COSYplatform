@@ -189,7 +189,8 @@ test('the inbox renders courses and grouped lessons', () => {
   });
   assert.match(lessonHtml, /Unit 15/);
   assert.match(lessonHtml, /A Budget You Can Defend/);
-  assert.match(lessonHtml, /Homework submitted/);
+  // A label, not the confirmation toast: the row says who is holding the work.
+  assert.match(lessonHtml, /With your teacher/);
 });
 
 

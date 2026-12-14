@@ -87,6 +87,19 @@
       });
     }
 
+    // The queue shows work that is with the teacher; the bell must say the same.
+    const waiting = homework.filter(row => row && row.status === 'submitted');
+    if (waiting.length) {
+      items.push({
+        id: 'waiting',
+        view: 'homework',
+        title: waiting.length === 1
+          ? say(t, 'student.bell.waitingOne', null, '1 homework with your teacher')
+          : say(t, 'student.bell.waiting', { count: waiting.length }, '{count} homework with your teacher'),
+        meta: say(t, 'student.bell.waitingMeta', null, 'Waiting for feedback')
+      });
+    }
+
     const recaps = freshRecaps(opts.recaps, now);
     if (recaps.length) {
       items.push({

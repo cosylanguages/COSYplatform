@@ -219,7 +219,19 @@ class SupabaseMock {
       });
     }
 
-    this.homework = options.homework === true ? [
+    // Handed in and not yet marked: the student is waiting on the teacher.
+    this.homework = options.submittedHomework === true ? [
+      {
+        homework_id: 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee',
+        student_id: '11111111-1111-4111-8111-111111111111',
+        course_id: 'general-it-b1',
+        course_title: 'Italian B1',
+        lesson_id: 'lessons/it-b1/3.json',
+        title: 'Riscrivi la storia',
+        status: 'submitted',
+        due_at: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString()
+      }
+    ] : options.homework === true ? [
       {
         homework_id: 'dddddddd-dddd-4ddd-8ddd-dddddddddddd',
         student_id: '11111111-1111-4111-8111-111111111111',

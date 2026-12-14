@@ -29,6 +29,9 @@
     'student.attention.dueOverdueOne': 'Overdue since yesterday',
     'student.attention.dueOverdue': 'Overdue by {count} days',
     'student.attention.overdueDetail': '{count} are overdue',
+    'student.attention.waitingOne': '1 homework with your teacher',
+    'student.attention.waiting': '{count} homework with your teacher',
+    'student.attention.waitingDetail': 'Waiting for feedback',
     'student.attention.readRecapOne': 'Read “{title}”',
     'student.attention.readRecaps': 'Read the recaps',
     'student.attention.noLessonTitle': 'No lesson booked yet',
@@ -36,6 +39,9 @@
     'student.attention.book': 'Book a lesson',
     'student.bell.homeworkOne': '1 homework to do',
     'student.bell.homework': '{count} homework to do',
+    'student.bell.waitingOne': '1 homework with your teacher',
+    'student.bell.waiting': '{count} homework with your teacher',
+    'student.bell.waitingMeta': 'Waiting for feedback',
     'student.bell.recaps.one': '1 new lesson recap',
     'student.bell.recaps.many': '{count} new lesson recaps',
     'student.bell.recapsMeta': 'Recaps'
@@ -112,6 +118,9 @@
       .filter(row => row && row.status === 'assigned')
       .sort((a, b) => dueAt(a) - dueAt(b));
     const overdue = due.filter(row => row.dueAt && new Date(row.dueAt).getTime() < now);
+    // Handed in and not yet marked: the student owes nothing, but silence reads as
+    // "lost", so the row stays until the teacher answers it.
+    const waiting = (Array.isArray(homework) ? homework : []).filter(row => row && row.status === 'submitted');
     const next = nextSession(sessions, now);
     const fresh = freshRecaps(recaps, now);
     const steps = [];
@@ -132,6 +141,22 @@
         verbKey: only ? 'student.attention.openHomeworkOne' : 'student.attention.openHomework',
         verbParams: only ? { title: only.title } : undefined,
         href: only ? homeworkHref(only) : 'homework.html'
+      });
+    }
+
+    if (waiting.length) {
+      const only = oneOf(waiting);
+      steps.push({
+        id: 'waiting',
+        icon: 'clock',
+        titleKey: waiting.length === 1 ? 'student.attention.waitingOne' : 'student.attention.waiting',
+        titleParams: waiting.length === 1 ? undefined : { count: waiting.length },
+        detail: only ? [only.title, only.courseTitle].filter(Boolean).join(' · ') : '',
+        detailKey: only ? '' : 'student.attention.waitingDetail',
+        verbKey: only ? 'student.attention.openHomeworkOne' : 'student.attention.openHomework',
+        verbParams: only ? { title: only.title } : undefined,
+        href: only ? homeworkHref(only) : 'homework.html',
+        view: 'homework'
       });
     }
 

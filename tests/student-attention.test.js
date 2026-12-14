@@ -195,9 +195,78 @@ test('the deadline is drawn as its own quiet line', () => {
 
 test('every language can say a deadline', () => {
   for (const lang of LANGS) {
-    for (const key of ['student.attention.dueToday', 'student.attention.dueTomorrow', 'student.attention.dueIn', 'student.attention.dueOverdueOne', 'student.attention.dueOverdue']) {
+    for (const key of ['student.attention.dueToday', 'student.attention.dueTomorrow', 'student.attention.dueIn', 'student.attention.dueOverdueOne', 'student.attention.dueOverdue', 'student.attention.waitingOne', 'student.attention.waiting', 'student.attention.waitingDetail', 'student.bell.waitingOne', 'student.bell.waiting', 'student.bell.waitingMeta']) {
       assert.equal(typeof dictionaries[lang][key], 'string', `${lang} is missing ${key}`);
       assert.ok(dictionaries[lang][key].length > 0, `${lang} has an empty ${key}`);
     }
   }
+});
+
+// Handing work in must not look like the work vanishing.
+test('homework with the teacher keeps a row, and it asks for nothing', () => {
+  const state = computeNextSteps({
+    homework: [{ id: 'h1', title: 'Riscrivi la storia', courseTitle: 'Italian B1', status: 'submitted', dueAt: '' }],
+    now: NOW
+  });
+
+  assert.equal(state.steps.length, 1);
+  const [row] = state.steps;
+  assert.equal(row.id, 'waiting');
+  assert.ok(!row.tone, 'nothing is overdue, so nothing should shout');
+  assert.equal(row.titleKey, 'student.attention.waitingOne');
+  assert.equal(row.detail, 'Riscrivi la storia · Italian B1');
+  assert.equal(row.verbKey, 'student.attention.openHomeworkOne');
+  assert.equal(row.verbParams.title, 'Riscrivi la storia');
+  assert.equal(row.href, 'homework.html');
+});
+
+test('the waiting row says it in words the student can read', () => {
+  const html = render(computeNextSteps({
+    homework: [{ id: 'h1', title: 'Riscrivi la storia', status: 'submitted' }],
+    now: NOW
+  }), en);
+
+  assert.match(html, /1 homework with your teacher/);
+  assert.match(html, /Riscrivi la storia/);
+  assert.doesNotMatch(html, /Overdue/, 'submitted work is never late');
+});
+
+test('several handed-in pieces share one row and point at the list', () => {
+  const state = computeNextSteps({
+    homework: [
+      { id: 'h1', title: 'One', status: 'submitted' },
+      { id: 'h2', title: 'Two', status: 'submitted' }
+    ],
+    now: NOW
+  });
+
+  assert.equal(state.steps.length, 1);
+  assert.equal(state.steps[0].titleKey, 'student.attention.waiting');
+  assert.equal(state.steps[0].titleParams.count, 2);
+  assert.equal(state.steps[0].href, 'homework.html');
+});
+
+test('work still to do comes before work already handed in', () => {
+  const state = computeNextSteps({
+    homework: [
+      { id: 'h1', title: 'Handed in', status: 'submitted' },
+      { id: 'h2', title: 'Still to write', status: 'assigned', dueAt: new Date(NOW + 86400000).toISOString() }
+    ],
+    now: NOW
+  });
+
+  assert.equal(state.steps.map(step => step.id).join(','), 'homework,waiting');
+});
+
+test('reviewed and cancelled homework leaves the queue alone', () => {
+  const state = computeNextSteps({
+    homework: [
+      { id: 'h1', title: 'Marked', status: 'reviewed' },
+      { id: 'h2', title: 'Dropped', status: 'cancelled' }
+    ],
+    sessions: [{ startsAt: new Date(NOW + 86400000).toISOString() }],
+    now: NOW
+  });
+
+  assert.equal(state.total, 0);
 });

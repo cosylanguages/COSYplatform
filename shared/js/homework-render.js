@@ -63,6 +63,7 @@
     'homework.submitHomework': 'Submit homework',
     'homework.saved': 'Draft saved on this device.',
     'homework.submitted': 'Homework submitted.',
+    'homework.withTeacher': 'With your teacher',
     'homework.reviewed': 'Reviewed',
     'homework.notStarted': 'Not started',
     'homework.draft': 'Draft',
@@ -172,7 +173,7 @@
   }
 
   function statusKey(status) {
-    if (status === 'submitted') return 'homework.submitted';
+    if (status === 'submitted') return 'homework.withTeacher';
     if (status === 'reviewed') return 'homework.reviewed';
     if (status === 'draft') return 'homework.draft';
     if (status === 'done') return 'homework.done';

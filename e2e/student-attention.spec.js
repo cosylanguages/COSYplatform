@@ -98,3 +98,23 @@ test('a student with a lesson booked and nothing else is told all clear', async 
   await expect(card.locator('.student-attention__item')).toHaveCount(0);
   await context.close();
 });
+
+// The loop the student is in: hand work in, hear nothing, assume it is lost.
+test('handed-in homework waits in the queue and in the bell at the same time', async ({ browser }) => {
+  const { context, page } = await signIn(browser, new SupabaseMock({ submittedHomework: true }));
+  const card = page.locator('#student-attention');
+
+  const row = card.locator('.student-attention__item').filter({ hasText: 'with your teacher' });
+  await expect(row).toHaveCount(1);
+  await expect(row).toContainText('Riscrivi la storia');
+  await expect(row).toContainText('Open “Riscrivi la storia”');
+
+  // Submitted work is never late, even though its deadline has passed.
+  await expect(card).not.toContainText('Overdue');
+
+  // The bell must agree with the queue, or the student trusts neither.
+  await page.click('#cosy-shell-bell');
+  await expect(page.locator('.cosy-shell__bell-item').filter({ hasText: 'with your teacher' })).toHaveCount(1);
+
+  await context.close();
+});
