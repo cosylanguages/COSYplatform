@@ -1830,6 +1830,23 @@ stylesheet, mixed, all-clear and 360 px). `tests/teacher-attention.test.js` cove
 quiet/low-accuracy separation, all-clear, mixed render, mount and the static flag guard. Plan:
 `docs/TEACHER_ATTENTION_QUEUE_PLAN.md`.
 
+## Student “What's next” queue
+`student.html` opens Home with the student's own queue, the counterpart of the teacher and founder
+queues: homework still `assigned` (overdue rows go amber) and recaps from the last three days the
+student has not read. One item names that item in the verb (`Open “Riscrivi la storia”`), several act on
+the list (`Open homework`). The next lesson is deliberately not a row: it keeps its own card directly
+below, so the queue never repeats it. Nothing waiting and nothing booked is one row that books a
+lesson; a booked lesson with nothing to do is the all-clear card.
+The module is `shared/js/student-attention.js` (pure `computeNextSteps`, reads the lists
+`studentBellState` already holds), styles are `shared/css/student-attention.css`, and 15
+`student.attention.*` keys live in all five locales; the non-English copy still needs a native read.
+`refreshStudentNextSteps()` is called first inside `refreshStudentNotifications()`, so the card and the
+bell never disagree. Rows that point at another view carry `data-student-nav` and are handled by one
+delegated click listener on the page (the last-lesson card uses the same marker). `groups.home` in
+`student.html` must list `student-attention` first or the card is stashed with the unclaimed sections.
+Tests: `tests/student-attention.test.js`, `e2e/student-attention.spec.js` (the Supabase mock gained
+`homework`, `lessonSoon`, `scheduledSessions` and `list_my_homework` / `list_my_scheduled_sessions`).
+
 ## Teacher next-lesson hero
 `teacher.html` now has a hero and prep card, on by default: the next session, the student and
 course, minutes until it starts, one-click classroom entry, the suggested lesson from the course
