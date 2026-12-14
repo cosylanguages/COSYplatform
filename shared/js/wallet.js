@@ -192,6 +192,14 @@
       const spoken = speak(opts.role, data, { now: opts.now, translate: opts.translate });
       container.innerHTML = renderStrip(spoken);
       container.hidden = !spoken;
+      // The page sometimes needs the numbers behind the sentence, not just the sentence.
+      if (typeof opts.onData === 'function') {
+        try {
+          opts.onData(spoken ? data : null, spoken);
+        } catch (error) {
+          console.warn('[Wallet] onData failed:', error && error.message ? error.message : error);
+        }
+      }
     } catch (error) {
       // A school that has not recorded any credit yet should not shout at anyone.
       console.warn('[Wallet] Credits are unavailable:', error && error.message ? error.message : error);

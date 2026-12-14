@@ -292,8 +292,48 @@
         container: document.getElementById('founder-credits'),
         role: 'founder',
         client: window.CosyAuth ? window.CosyAuth.client : null,
-        translate: (key, params) => (window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key, params) : key)
+        translate: (key, params) => (window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key, params) : key),
+        onData: summary => renderUnbilledNotice(summary)
       });
+    }
+
+    // Lessons completed before the trigger existed are not charged. Say how many, and let the
+    // founder close the gap deliberately instead of quietly rewriting balances.
+    function renderUnbilledNotice(summary) {
+      const container = document.getElementById('credits-unbilled');
+      if (!container) return;
+      const unbilled = summary && Number(summary.unbilled) > 0 ? Number(summary.unbilled) : 0;
+      container.hidden = unbilled === 0;
+      container.innerHTML = unbilled === 0 ? '' : `
+        <p class="credits-panel__unbilled-text" data-i18n-skip>${escapeText(
+          founderPlural('credits.unbilled.count', unbilled)
+        )}</p>
+        <button type="button" class="credits-panel__button credits-panel__button--ghost" data-credits-charge-unbilled data-i18n-skip>
+          ${escapeText(founderTranslate('credits.unbilled.action'))}
+        </button>`;
+    }
+
+    async function chargeUnbilledLessons(button) {
+      const client = window.CosyAuth ? window.CosyAuth.client : null;
+      if (!client) return;
+      button.disabled = true;
+      try {
+        const { data, error } = await client.rpc('charge_unbilled_lessons', { p_limit: 100 });
+        if (error) throw error;
+        const count = Number(data) || 0;
+        if (window.CosyUI && typeof window.CosyUI.toast === 'function') {
+          window.CosyUI.toast(founderPlural('credits.unbilled.done', count), 'success');
+        }
+        await loadUserProfiles();
+        mountFounderCredits();
+      } catch (error) {
+        console.error('[founder] Could not charge unbilled lessons:', error);
+        if (window.CosyUI && typeof window.CosyUI.toast === 'function') {
+          window.CosyUI.toast(founderTranslate('credits.error.write'), 'error');
+        }
+      } finally {
+        button.disabled = false;
+      }
     }
 
     function refreshFounderAttention() {
@@ -671,6 +711,7 @@
           </div>
 
           <div id="credits-panel-container"></div>
+          <div id="credits-unbilled" hidden></div>
 
           <div id="profiles-table-container">
             <p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;" data-i18n="founder.loadingProfiles">${window.CosyI18n.t('founder.loadingProfiles')}</p>
@@ -872,6 +913,13 @@
       return (window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t(key, params) : key;
     }
 
+    // Counts read as sentences, so "1 completed lesson" and "3 completed lessons" both work,
+    // including the plural categories Russian and Greek need.
+    function founderPlural(key, count, params) {
+      if (window.CosyI18n && window.CosyI18n.tp) return window.CosyI18n.tp(key, count, params);
+      return founderTranslate(`${key}.other`, Object.assign({ count }, params));
+    }
+
     function renderCreditsPanel(profiles) {
       const container = document.getElementById('credits-panel-container');
       if (!container || !window.CosyFounderCredits) return;
@@ -946,7 +994,9 @@
     }
 
     function wireFounderCredits() {
-      const container = document.getElementById('credits-panel-container');
+      // The panel and the unbilled notice are siblings, so one listener on their section covers
+      // both. The shell moves sections around; it never recreates them, so this survives a nav.
+      const container = document.getElementById('user-management-section');
       if (!container || container.dataset.creditsWired === 'true') return;
       container.dataset.creditsWired = 'true';
       container.addEventListener('click', event => {
@@ -954,6 +1004,8 @@
         if (add) return recordCredit('purchase', add);
         const charge = event.target.closest('[data-credits-charge]');
         if (charge) return recordCredit('lesson', charge);
+        const unbilled = event.target.closest('[data-credits-charge-unbilled]');
+        if (unbilled) return chargeUnbilledLessons(unbilled);
       });
     }
 

@@ -60,6 +60,7 @@ class SupabaseMock {
     // so specs that assert "nothing needs you" stay true.
     this.liveRoom = options.liveRoom === true;
     this.teachingHistory = options.teachingHistory === true;
+    this.awaitingStatus = options.awaitingStatus === true;
     this.profiles = [
       {
         id: '11111111-1111-4111-8111-111111111111',
@@ -151,6 +152,21 @@ class SupabaseMock {
         status: 'scheduled'
       }
     ] : [];
+    // A lesson that ended but has no status yet, so the teacher can be asked what happened.
+    // Marking it completed is what the charge trigger reacts to.
+    if (options.awaitingStatus === true) {
+      this.teachingSessions.push({
+        teaching_session_id: 'session-awaiting-1',
+        student_id: '11111111-1111-4111-8111-111111111111',
+        teacher_id: '22222222-2222-4222-8222-222222222222',
+        course_id: 'general-it-b1',
+        lesson_id: 'lessons/it-b1/2.json',
+        lesson_title: 'Chiedere indicazioni',
+        starts_at: new Date(Date.now() - 3 * 60 * 60 * 1000).toISOString(),
+        duration_minutes: 50,
+        status: 'scheduled'
+      });
+    }
     this.recaps = [
       {
         recap_id: 'cccccccc-cccc-4ccc-8ccc-cccccccccccc',
@@ -287,7 +303,15 @@ class SupabaseMock {
     if (method === 'PATCH') {
       const body = request.postDataJSON() || {};
       const filtered = rows.filter(row => rowMatches(row, url.searchParams));
-      filtered.forEach(row => Object.assign(row, body));
+      filtered.forEach(row => {
+        const before = row.status;
+        Object.assign(row, body);
+        // The real database has a trigger on this transition; the mock mirrors it so the
+        // student's balance moves the same way in a test as it does in production.
+        if (table === 'teaching_sessions' && body.status === 'completed' && before !== 'completed') {
+          this.chargeCompletedSession(row);
+        }
+      });
       return emptyResponse(route, 204);
     }
 
@@ -301,6 +325,26 @@ class SupabaseMock {
     }
 
     return jsonResponse(route, 405, { message: 'Method not mocked' });
+  }
+
+  // Mirrors public.charge_completed_lesson(): one -1 row per completed session, never twice.
+  chargeCompletedSession(session) {
+    if (!session || !session.student_id) return null;
+    const already = this.credits.some(row => row.teaching_session_id === session.teaching_session_id);
+    if (already) return null;
+    const row = {
+      credit_id: randomUUID(),
+      student_id: session.student_id,
+      teacher_id: session.teacher_id || null,
+      delta: -1,
+      reason: 'lesson',
+      teaching_session_id: session.teaching_session_id,
+      note: null,
+      created_by: null,
+      created_at: new Date().toISOString()
+    };
+    this.credits.unshift(row);
+    return row;
   }
 
   rowsFor(table) {
@@ -449,7 +493,18 @@ class SupabaseMock {
           duration_minutes: 50,
           status: 'scheduled'
         }
-      ].filter(row => inWindow(row.starts_at)));
+      ].concat(this.awaitingStatus ? [{
+        teaching_session_id: 'session-awaiting-1',
+        student_id: '11111111-1111-4111-8111-111111111111',
+        student_name: 'Test Student',
+        course_id: 'general-it-b1',
+        course_title: 'General Italian B1',
+        lesson_id: 'lessons/it-b1/2.json',
+        lesson_title: 'Chiedere indicazioni',
+        starts_at: new Date(Date.now() - 3 * 60 * 60 * 1000).toISOString(),
+        duration_minutes: 50,
+        status: 'scheduled'
+      }] : []).filter(row => inWindow(row.starts_at)));
     }
     if (name === 'list_live_rooms' && !this.liveRoom) {
       return jsonResponse(route, 200, []);
@@ -519,16 +574,28 @@ class SupabaseMock {
         students: new Set(taught.map(row => row.student_id)).size
       }]);
     }
+    if (name === 'charge_unbilled_lessons') {
+      const charged = new Set(this.credits.map(row => row.teaching_session_id).filter(Boolean));
+      const pending = this.teachingSessions.filter(session =>
+        session.status === 'completed' && session.student_id && !charged.has(session.teaching_session_id)
+      );
+      pending.forEach(session => this.chargeCompletedSession(session));
+      return jsonResponse(route, 200, pending.length);
+    }
     if (name === 'founder_credit_summary') {
       const balances = new Map();
       this.credits.forEach(row => balances.set(row.student_id, (balances.get(row.student_id) || 0) + row.delta));
       const recent = rows => rows.filter(row => Date.now() - new Date(row.created_at).getTime() <= 30 * 86400000);
+      const charged = new Set(this.credits.map(row => row.teaching_session_id).filter(Boolean));
       return jsonResponse(route, 200, [{
         outstanding: [...balances.values()].reduce((total, value) => total + Math.max(value, 0), 0),
         used_30d: recent(this.credits.filter(row => row.reason === 'lesson')).length,
         purchased_30d: recent(this.credits.filter(row => row.reason === 'purchase'))
           .reduce((total, row) => total + row.delta, 0),
-        students_with_credits: [...balances.values()].filter(value => value > 0).length
+        students_with_credits: [...balances.values()].filter(value => value > 0).length,
+        unbilled: this.teachingSessions.filter(session =>
+          session.status === 'completed' && session.student_id && !charged.has(session.teaching_session_id)
+        ).length
       }]);
     }
     if (name === 'list_my_lesson_recaps') {

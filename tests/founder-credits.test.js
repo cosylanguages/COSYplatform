@@ -56,15 +56,15 @@ test('a pack becomes one purchase row', () => {
 
 test('a pack must be a whole number within range', () => {
   for (const count of ['0', '-3', '2.5', '', 'abc', '101', null, undefined]) {
-    const result = credits.movement({ studentId: 'stu-1', kind: 'purchase', count });
+    const result = credits.movement({ studentId: 'stu-1', kind: 'purchase', count, createdBy: 'founder-1' });
     assert.equal(result.error, 'credits.error.pack', `refused ${String(count)}`);
   }
-  assert.equal(credits.movement({ studentId: 'stu-1', kind: 'purchase', count: 1 }).row.delta, 1);
-  assert.equal(credits.movement({ studentId: 'stu-1', kind: 'purchase', count: 100 }).row.delta, 100);
+  assert.equal(credits.movement({ studentId: 'stu-1', kind: 'purchase', count: 1, createdBy: 'founder-1' }).row.delta, 1);
+  assert.equal(credits.movement({ studentId: 'stu-1', kind: 'purchase', count: 100, createdBy: 'founder-1' }).row.delta, 100);
 });
 
 test('charging a lesson is always one lesson off, never a number the page chose', () => {
-  const result = credits.movement({ studentId: 'stu-1', kind: 'lesson', count: '99', sessionId: 'sess-1' });
+  const result = credits.movement({ studentId: 'stu-1', kind: 'lesson', count: '99', sessionId: 'sess-1', createdBy: 'founder-1' });
   assert.equal(result.row.delta, -1);
   assert.equal(result.row.reason, 'lesson');
   assert.equal(result.row.teaching_session_id, 'sess-1');
@@ -72,19 +72,25 @@ test('charging a lesson is always one lesson off, never a number the page chose'
 });
 
 test('a charge without a session is allowed, so an offline lesson can still be billed', () => {
-  const result = credits.movement({ studentId: 'stu-1', kind: 'lesson' });
+  const result = credits.movement({ studentId: 'stu-1', kind: 'lesson', createdBy: 'founder-1' });
   assert.equal(result.row.teaching_session_id, null);
 });
 
 test('a movement needs a student, and an unknown kind is refused', () => {
-  assert.equal(credits.movement({ kind: 'purchase', count: 5 }).error, 'credits.error.write');
-  assert.equal(credits.movement({ studentId: 'stu-1', kind: 'refund' }).error, 'credits.error.write');
+  assert.equal(credits.movement({ kind: 'purchase', count: 5, createdBy: 'founder-1' }).error, 'credits.error.write');
+  assert.equal(credits.movement({ studentId: 'stu-1', kind: 'refund', createdBy: 'founder-1' }).error, 'credits.error.write');
+});
+
+test('a page that has lost track of who is signed in does not write at all', () => {
+  // The database refuses an unattributed row, so the page refuses first and says why.
+  assert.equal(credits.movement({ studentId: 'stu-1', kind: 'purchase', count: 5 }).error, 'credits.error.session');
+  assert.equal(credits.movement({ studentId: 'stu-1', kind: 'lesson', createdBy: '' }).error, 'credits.error.session');
 });
 
 test('a note is trimmed, emptied and cut to size', () => {
-  assert.equal(credits.movement({ studentId: 's', kind: 'lesson', note: '   ' }).row.note, null);
-  assert.equal(credits.movement({ studentId: 's', kind: 'lesson', note: ' paid by card ' }).row.note, 'paid by card');
-  assert.equal(credits.movement({ studentId: 's', kind: 'lesson', note: 'x'.repeat(600) }).row.note.length, 500);
+  assert.equal(credits.movement({ studentId: 's', kind: 'lesson', note: '   ', createdBy: 'founder-1' }).row.note, null);
+  assert.equal(credits.movement({ studentId: 's', kind: 'lesson', note: ' paid by card ', createdBy: 'founder-1' }).row.note, 'paid by card');
+  assert.equal(credits.movement({ studentId: 's', kind: 'lesson', note: 'x'.repeat(600), createdBy: 'founder-1' }).row.note.length, 500);
   assert.equal(credits.noteTooLong('x'.repeat(501)), true);
   assert.equal(credits.noteTooLong('x'.repeat(500)), false);
 });
@@ -98,10 +104,8 @@ test('a row shows a balance badge, and nothing to click', () => {
 
 test('a student with nothing left says so, without a negative number', () => {
   assert.equal(credits.balanceLabel(0, translate), 'none left');
-  assert.equal(credits.balanceLabel(-2, translate), 'none left');
-  const html = credits.badgeHtml({ studentId: 'stu-1', balance: -2, translate });
+  const html = credits.badgeHtml({ studentId: 'stu-1', balance: 0, translate });
   assert.match(html, /credits-badge--empty/);
-  assert.doesNotMatch(html, /-2 left/);
 });
 
 test('one panel offers the students, a pack size and the two movements', () => {
@@ -136,7 +140,7 @@ test('recording writes one row and nothing else', async () => {
       insert: async row => { written.push({ table, row }); return { error: null }; }
     })
   };
-  const payload = credits.movement({ studentId: 'stu-1', kind: 'purchase', count: 5 });
+  const payload = credits.movement({ studentId: 'stu-1', kind: 'purchase', count: 5, createdBy: 'founder-1' });
   await credits.record(client, payload);
   assert.equal(written.length, 1);
   assert.equal(written[0].table, 'lesson_credits');

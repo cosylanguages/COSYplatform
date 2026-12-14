@@ -189,7 +189,7 @@
         <div class="teacher-card__head"><div>
           <p class="teacher-card__eyebrow">Needs your confirmation</p>
           <h2 id="tss-title">Lessons without a status</h2>
-          <p class="teacher-card__hint">Tell us what happened so your week and Class health stay accurate.</p>
+          <p class="teacher-card__hint">Tell us what happened so your week and Class health stay accurate. "Lesson took place" uses one of the student's credits.</p>
         </div></div>
         ${message}${items}${moreNote}${done}
       </section>`;

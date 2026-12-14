@@ -19,6 +19,7 @@
     'credits.panel.student': 'Student',
     'credits.panel.noStudents': 'No student yet',
     'credits.cell.none': 'none left',
+    'credits.cell.owed': '{count} to settle',
     'credits.cell.pack': 'Pack',
     'credits.cell.add': 'Add pack',
     'credits.cell.charge': 'Charge lesson',
@@ -66,6 +67,9 @@
   function movement(input) {
     const values = input || {};
     if (!values.studentId) return { error: 'credits.error.write' };
+    // The database only accepts a row the founder attributes to themselves, so a page that has
+    // lost track of who is signed in must not try: an unattributed payment is worse than none.
+    if (!values.createdBy) return { error: 'credits.error.session' };
     if (values.kind === 'purchase') {
       const count = Number(values.count);
       if (!Number.isInteger(count) || count < 1 || count > MAX_PACK) return { error: 'credits.error.pack' };
@@ -109,10 +113,14 @@
     return note != null && String(note).trim().length > MAX_NOTE;
   }
 
+  // A negative balance is not a zero: it is a lesson the student already had and has not paid
+  // for, so the founder needs to see the debt rather than a flat "none left".
   function balanceLabel(balance, translate) {
     const t = makeTranslator(translate);
     const value = Number(balance) || 0;
-    return value > 0 ? t('credits.cell.balance', { count: value }) : t('credits.cell.none');
+    if (value > 0) return t('credits.cell.balance', { count: value });
+    if (value < 0) return t('credits.cell.owed', { count: Math.abs(value) });
+    return t('credits.cell.none');
   }
 
   // A balance, in a table cell. Narrow on purpose: the writing happens in one panel,

@@ -2173,6 +2173,41 @@ with no session, note trimming, the badge, the panel, the empty roster and the m
 `e2e/founder-credits.spec.js` adds a pack and watches the balance and the liability line move, and
 checks that a pack size of zero writes nothing.
 
+### The lesson charges itself
+
+A lesson that was taught is a lesson that was spent, and asking a founder to remember that is how
+a ledger drifts from reality. So `public.charge_completed_lesson()` fires on `teaching_sessions`
+when a row *becomes* `completed`, and writes the `-1` row itself. The teacher's existing card
+("Lessons without a status") is therefore the only place a lesson needs to be confirmed, and it
+says so: "Lesson took place" uses one of the student's credits.
+
+Four things are deliberately not charged: a `cancelled` lesson, a `no_show` (whether a no-show
+costs a lesson is a business decision the founder makes by hand), a session with no student, and a
+second completion of the same session. The last one is enforced twice: the trigger ignores an
+update where `OLD.status` was already `completed`, and the insert carries
+`ON CONFLICT (teaching_session_id) DO NOTHING` against the partial unique index. A teacher can flip
+a status back and forth all evening and the student is charged once.
+
+The trigger is `SECURITY DEFINER` on purpose. A teacher may update their own session but may not
+write credits, so the function runs as its owner and inserts only values taken from the session
+row. Nothing in it is taken from the request. Permissive policies are OR'ed, which is why the
+`FOR ALL` founder policy carries the same `created_by = auth.uid()` rule as the insert policy:
+without it, a founder could attribute a payment to somebody else. `shared/js/founder-credits.js`
+refuses to build a row at all when the page does not know who is signed in (`credits.error.session`),
+so the refusal happens before the round trip.
+
+Nothing is backfilled. Lessons completed before the trigger existed show up as `unbilled` in
+`founder_credit_summary()`, and the People view offers `charge_unbilled_lessons(p_limit)` when that
+number is above zero. A balance below zero is a real thing (a lesson had, not paid for), so the
+founder's badge reads "2 to settle" rather than hiding it behind "none left".
+
+Because a trigger is invisible in a unit test, `scripts/verify-credit-sql.sh`
+(`npm run check:credit-sql`) runs both credit migrations against a throwaway Postgres in Docker and
+checks what they actually do: the charge, the second completion, the cancellation, the no-show, the
+student-less session, the unbilled count, the idempotent repair, the founder-only guard, and the
+read and write policies for all four roles. It skips politely when Docker is missing. Running it is
+how the policy hole above was found.
+
 The footer carries only what has no place in the menu. Homework left the teacher and founder
 footers because the page has no meaning without a student attached: teachers open it from a
 student's row, and the founder goes through `profile.html?mode=founder`.
