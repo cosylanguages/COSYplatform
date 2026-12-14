@@ -49,6 +49,7 @@ for file in \
   supabase/migrations/20261214000000_lesson_credits.sql \
   supabase/migrations/20261214010000_charge_completed_lessons.sql \
   supabase/migrations/20261214020000_lesson_outcomes.sql \
+  supabase/migrations/20261214030000_charge_absences.sql \
   tests/sql/30_scenarios.sql \
   tests/sql/40_rls.sql
 do
@@ -62,6 +63,7 @@ echo "applying the migrations..."
 run 20261214000000_lesson_credits.sql >/dev/null
 run 20261214010000_charge_completed_lessons.sql >/dev/null
 run 20261214020000_lesson_outcomes.sql >/dev/null
+run 20261214030000_charge_absences.sql >/dev/null
 
 echo "checking what the outcomes, the trigger and the repair actually do..."
 run 30_scenarios.sql | grep -q "all scenarios passed" || { echo "scenario checks failed"; exit 1; }

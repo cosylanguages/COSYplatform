@@ -6,10 +6,18 @@
  * (took place / student did not come / cancelled) and the row is updated, which is
  * what makes "Missed sessions" in Class health and the weekly count meaningful.
  *
+ * Only two answers cost the student a lesson: the lesson took place, and the student did not come.
+ * The second is the founder's policy - the time was held and the teacher was there - and it is
+ * recorded as a 'no_show' charge so it never counts as a lesson the teacher delivered.
+ *
  * It uses what already exists: the list_my_teaching_sessions function to read, and the
  * "Teachers update own teaching sessions" policy to write. It adds no table, column
  * or permission. The write only applies while the row is still 'scheduled', so a stale
  * tab can never overwrite a status that was set somewhere else.
+ *
+ * A lesson the teacher could not teach at the planned time is marked 'rescheduled', and waits in a
+ * second card until a new time is booked. Booking moves the same row back to 'scheduled' rather than
+ * copying it, so the lesson keeps its identity, its notes and its credit, and only the time changes.
  *
  * An optional comment is appended to the row's existing `notes`, never written over them.
  * Note: the student read policy on teaching_sessions returns whole rows, so lesson notes are
@@ -22,6 +30,8 @@
   'use strict';
 
   const LOOKBACK_DAYS = 14;
+  // A lesson waiting for a new time may have been postponed weeks ago, so it is read from further back.
+  const REBOOK_LOOKBACK_DAYS = 90;
   const MAX_ROWS_SHOWN = 5;
   const MAX_COMMENT = 500;
   const MINUTE = 60 * 1000;
@@ -31,7 +41,7 @@
   // consequence is visible before the button is pressed rather than after.
   const CHOICES = [
     { value: 'completed', label: 'Lesson took place', credit: 'Uses one of {student}’s lessons.' },
-    { value: 'no_show', label: 'Student did not come', credit: 'No lesson is used here. It stays with {student} until the founder decides.' },
+    { value: 'no_show', label: 'Student did not come', credit: 'Uses one of {student}’s lessons: the time was held for them.' },
     { value: 'teacher_absent', label: 'I could not teach', credit: 'No lesson is used. We owe {student} a new time.' },
     { value: 'rescheduled', label: 'Lesson was rescheduled', credit: 'No lesson is used yet. It is used when the new date is taught.' },
     { value: 'cancelled', label: 'Lesson was cancelled', credit: 'No lesson is used.' }
@@ -112,6 +122,22 @@
     return parts.join(' · ');
   }
 
+  // Lessons the teacher moved and nobody has rebooked yet. Oldest first: the longest wait is the
+  // one most likely to be forgotten.
+  function findRescheduled(rows, now) {
+    return (Array.isArray(rows) ? rows : [])
+      .map(normaliseSession)
+      .filter(session => session && session.id && session.status === 'rescheduled')
+      .sort((a, b) => a.startsAt - b.startsAt);
+  }
+
+  // The value a datetime-local input expects, in the viewer's own time zone.
+  function toLocalInput(ms) {
+    const date = new Date(ms);
+    const pad = n => String(n).padStart(2, '0');
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  }
+
   function formatWhen(startsAt) {
     const date = new Date(startsAt);
     const day = date.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
@@ -119,14 +145,14 @@
     return { day, time };
   }
 
-  async function loadAwaiting(client, now) {
+  async function loadSessions(client, now) {
     if (!client || typeof client.rpc !== 'function') return null;
     const { data, error } = await client.rpc('list_my_teaching_sessions', {
-      p_from: new Date(now - LOOKBACK_DAYS * DAY).toISOString(),
+      p_from: new Date(now - REBOOK_LOOKBACK_DAYS * DAY).toISOString(),
       p_to: new Date(now).toISOString()
     });
     if (error) throw error;
-    return findAwaiting(data, now);
+    return Array.isArray(data) ? data : [];
   }
 
   function cleanComment(comment) {
@@ -167,6 +193,25 @@
     const { data, error } = await query.select('teaching_session_id');
     if (error) throw error;
     if (!Array.isArray(data) || data.length === 0) throw new Error(notUpdated);
+    return data[0];
+  }
+
+  // Moves the same lesson to a new time. The 'rescheduled' guard means a stale tab cannot rebook a
+  // lesson twice, and the credit is untouched: it is only used when the lesson is taught.
+  async function bookNewTime(client, sessionId, startsAt) {
+    if (!sessionId) throw new Error('This lesson could not be identified.');
+    const when = new Date(startsAt || '').getTime();
+    if (!Number.isFinite(when)) throw new Error('Choose the new date and time.');
+    if (when <= Date.now()) throw new Error('The new time has to be in the future.');
+    const notMoved = 'This lesson could not be moved. It may have been booked already, or it was edited in the meantime.';
+    const { data, error } = await client
+      .from('teaching_sessions')
+      .update({ starts_at: new Date(when).toISOString(), status: 'scheduled' })
+      .eq('teaching_session_id', sessionId)
+      .eq('status', 'rescheduled')
+      .select('teaching_session_id');
+    if (error) throw error;
+    if (!Array.isArray(data) || data.length === 0) throw new Error(notMoved);
     return data[0];
   }
 
@@ -218,6 +263,41 @@
       </section>`;
   }
 
+  // A second card, because these lessons need a different action: a new time, not a status.
+  function renderReschedule(list, state, now) {
+    if (!Array.isArray(list) || list.length === 0) return '';
+    const clock = now || Date.now();
+    const items = list.map(s => {
+      const when = formatWhen(s.startsAt);
+      const detail = [s.lesson || s.course, `was ${when.day}`].filter(Boolean).join(' · ');
+      const failure = state && state.bookError && state.bookError.id === s.id
+        ? `<p class="tss-error" role="alert">${escapeHtml(state.bookError.message)}</p>`
+        : '';
+      return `
+        <div class="tss-row tss-row--move" data-session-id="${escapeHtml(s.id)}">
+          <div class="tss-when"><strong>${escapeHtml(when.time)}</strong></div>
+          <div class="tss-who"><strong>${escapeHtml(s.student)}</strong><small>${escapeHtml(detail)}</small></div>
+          <div class="tss-actions">
+            <input type="datetime-local" class="tss-when-input" data-new-time
+              min="${escapeHtml(toLocalInput(clock))}"
+              aria-label="New date and time for the lesson with ${escapeHtml(s.student)}">
+            <button type="button" class="tss-confirm" data-book>Book</button>
+          </div>
+          <p class="tss-consequence" data-consequence>No lesson is used until the new time is taught.</p>
+          ${failure}
+        </div>`;
+    }).join('');
+    return `
+      <section class="teacher-card teacher-session-status" aria-labelledby="tss-move-title">
+        <div class="teacher-card__head"><div>
+          <p class="teacher-card__eyebrow">Waiting for a new time</p>
+          <h2 id="tss-move-title">Lessons to rebook</h2>
+          <p class="teacher-card__hint">The credit is kept. Pick a time and the lesson goes back on the schedule.</p>
+        </div></div>
+        ${items}
+      </section>`;
+  }
+
   function mount(options) {
     const container = options && options.container;
     const client = options && options.client;
@@ -227,6 +307,7 @@
     if (!container) return { refresh: async function () {} };
 
     let rows = [];
+    let rescheduled = [];
     let busy = false;
     let drafts = {};
 
@@ -245,8 +326,13 @@
 
     function paint(state) {
       capture();
-      container.innerHTML = render(rows, Object.assign({ drafts }, state));
-      container.hidden = false;
+      container.innerHTML = render(rows, Object.assign({ drafts }, state))
+        + renderReschedule(rescheduled, state, clock());
+      container.hidden = rows.length === 0 && rescheduled.length === 0;
+    }
+
+    function reportCount() {
+      onCount(rows.length + rescheduled.length);
     }
 
     container.addEventListener('change', event => {
@@ -267,11 +353,13 @@
 
     async function refresh() {
       try {
-        const found = await loadAwaiting(client, clock());
-        if (found === null) { container.hidden = true; onCount(null); return; }
-        rows = found;
-        onCount(rows.length);
-        if (rows.length) paint(); else container.hidden = true;
+        const sessions = await loadSessions(client, clock());
+        if (sessions === null) { container.hidden = true; onCount(null); return; }
+        const now = clock();
+        rows = findAwaiting(sessions, now);
+        rescheduled = findRescheduled(sessions, now);
+        reportCount();
+        if (rows.length || rescheduled.length) paint(); else container.hidden = true;
       } catch (error) {
         // The dashboard works without this card, so a failed read stays quiet.
         console.warn('[teacher-session-status] Could not load lessons without a status:', error);
@@ -291,10 +379,14 @@
       busy = true;
       button.disabled = true;
       try {
-        await setStatus(client, row.getAttribute('data-session-id'), select.value, comment);
-        delete drafts[row.getAttribute('data-session-id')];
-        rows = rows.filter(s => s.id !== row.getAttribute('data-session-id'));
-        onCount(rows.length);
+        const sessionId = row.getAttribute('data-session-id');
+        const moved = select.value === 'rescheduled';
+        await setStatus(client, sessionId, select.value, comment);
+        delete drafts[sessionId];
+        const settled = rows.find(s => s.id === sessionId);
+        rows = rows.filter(s => s.id !== sessionId);
+        if (moved && settled) rescheduled = rescheduled.concat([Object.assign({}, settled, { status: 'rescheduled' })]);
+        reportCount();
         paint();
         onChanged();
       } catch (error) {
@@ -302,15 +394,39 @@
         paint(state);
         // Re-sync in case the lesson was already updated elsewhere, keeping the message on screen.
         try {
-          const fresh = await loadAwaiting(client, clock());
-          if (fresh) {
-            rows = fresh;
-            onCount(rows.length);
-            if (rows.length) paint(state); else container.hidden = true;
+          const sessions = await loadSessions(client, clock());
+          if (sessions) {
+            const now = clock();
+            rows = findAwaiting(sessions, now);
+            rescheduled = findRescheduled(sessions, now);
+            reportCount();
+            if (rows.length || rescheduled.length) paint(state); else container.hidden = true;
           }
         } catch (syncError) {
           console.warn('[teacher-session-status] Could not re-sync after a failed save:', syncError);
         }
+      } finally {
+        busy = false;
+      }
+    });
+
+    container.addEventListener('click', async event => {
+      const button = event.target.closest('[data-book]');
+      if (!button || busy) return;
+      const row = button.closest('[data-session-id]');
+      const input = row && row.querySelector('[data-new-time]');
+      if (!row || !input) return;
+      const sessionId = row.getAttribute('data-session-id');
+      busy = true;
+      button.disabled = true;
+      try {
+        await bookNewTime(client, sessionId, input.value);
+        rescheduled = rescheduled.filter(s => s.id !== sessionId);
+        reportCount();
+        paint();
+        onChanged();
+      } catch (error) {
+        paint({ bookError: { id: sessionId, message: error && error.message ? error.message : 'Could not book that time. Please try again.' } });
       } finally {
         busy = false;
       }
@@ -332,7 +448,11 @@
     summariseWeek,
     describeWeek,
     setStatus,
+    bookNewTime,
+    findRescheduled,
+    toLocalInput,
     render,
+    renderReschedule,
     mount
   };
 })();

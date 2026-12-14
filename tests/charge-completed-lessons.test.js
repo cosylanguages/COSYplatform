@@ -9,6 +9,7 @@ const { JSDOM } = require('jsdom');
 const ROOT = path.join(__dirname, '..');
 const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
 const sql = read('supabase/migrations/20261214010000_charge_completed_lessons.sql');
+const absences = read('supabase/migrations/20261214030000_charge_absences.sql');
 
 const dom = new JSDOM('<body></body>', { url: 'https://cosy.test/founder.html', runScripts: 'outside-only' });
 const w = dom.window;
@@ -46,9 +47,24 @@ test('one session is charged once, even if the status is flipped back and forth'
   assert.ok(inserts.length >= 2, 'both the trigger and the repair write through ON CONFLICT');
 });
 
-test('only a completed lesson is charged: a cancellation and a no-show are not', () => {
-  assert.doesNotMatch(sql, /reason = 'no_show'|status = 'no_show'|status = 'cancelled'/);
-  assert.match(sql, /-1, 'lesson', NEW\.teaching_session_id/);
+test('a taught lesson and a student absence are charged, and nothing else is', () => {
+  // The rule lives in the later migration, which replaces the trigger function.
+  assert.match(absences, /WHEN 'completed' THEN 'lesson'/);
+  assert.match(absences, /WHEN 'no_show' THEN 'no_show'/);
+  assert.doesNotMatch(absences, /WHEN 'cancelled'|WHEN 'teacher_absent'|WHEN 'rescheduled'/);
+  // An absence must not count as teaching, so it carries its own reason.
+  assert.match(absences, /CHECK \(reason IN \('purchase', 'lesson', 'no_show'/);
+});
+
+test('an absence charge keeps the same one-row-per-session guarantee', () => {
+  assert.match(absences, /ON CONFLICT \(teaching_session_id\) WHERE teaching_session_id IS NOT NULL DO NOTHING/);
+  assert.match(absences, /IF NEW\.status = OLD\.status THEN/);
+});
+
+test('the absence rule is applied forward, not to history', () => {
+  // The repair stays on taught lessons: charging old absences would move money nobody agreed to.
+  assert.match(sql, /WHERE s\.status = 'completed'/);
+  assert.doesNotMatch(absences, /CREATE OR REPLACE FUNCTION public\.charge_unbilled_lessons/);
 });
 
 test('every policy that can insert carries the attribution rule', () => {

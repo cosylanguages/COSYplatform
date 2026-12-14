@@ -37,6 +37,9 @@ test('a lesson is charged when the teacher says it took place', async ({ browser
   expect(charge.student_id).toBe(STUDENT_ID);
   expect(charge.delta).toBe(-1);
   expect(charge.reason).toBe('lesson');
+  // The screen agrees with the database: the row is gone and nothing failed.
+  await expect(page.locator('.teacher-session-status [role="alert"]')).toHaveCount(0);
+  await expect(page.locator(`.tss-row[data-session-id="${AWAITING_ID}"]`)).toHaveCount(0);
   await context.close();
 });
 
@@ -69,10 +72,11 @@ test('a cancelled lesson costs the student nothing', async ({ browser }) => {
     .poll(() => mock.teachingSessions.find(s => s.teaching_session_id === AWAITING_ID).status)
     .toBe('cancelled');
   expect(mock.credits.filter(credit => credit.teaching_session_id === AWAITING_ID)).toHaveLength(0);
+  await expect(page.locator(`.tss-row[data-session-id="${AWAITING_ID}"]`)).toHaveCount(0);
   await context.close();
 });
 
-test('a no-show does not charge on its own: the founder decides', async ({ browser }) => {
+test('a no-show costs the lesson, and is never counted as teaching', async ({ browser }) => {
   const mock = new SupabaseMock({ teachingHistory: true, awaitingStatus: true, credits: true });
   const { context, page } = await signIn(browser, mock, 'teacher@cosy.test', '/teacher.html');
 
@@ -83,7 +87,11 @@ test('a no-show does not charge on its own: the founder decides', async ({ brows
   await expect
     .poll(() => mock.teachingSessions.find(s => s.teaching_session_id === AWAITING_ID).status)
     .toBe('no_show');
-  expect(mock.credits.filter(credit => credit.teaching_session_id === AWAITING_ID)).toHaveLength(0);
+  const charges = mock.credits.filter(credit => credit.teaching_session_id === AWAITING_ID);
+  expect(charges).toHaveLength(1);
+  expect(charges[0].delta).toBe(-1);
+  // The reason keeps it out of "lessons taught", which counts reason = 'lesson'.
+  expect(charges[0].reason).toBe('no_show');
   await context.close();
 });
 

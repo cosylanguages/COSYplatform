@@ -264,7 +264,7 @@ test('the four outcomes are offered, and each says what it does to the student\'
   const values = S.CHOICES.map(choice => choice.value);
   assert.deepEqual(values, ['completed', 'no_show', 'teacher_absent', 'rescheduled', 'cancelled']);
   assert.equal(S.consequenceFor('completed', 'Dana'), 'Uses one of Dana’s lessons.');
-  assert.match(S.consequenceFor('no_show', 'Dana'), /No lesson is used here/);
+  assert.match(S.consequenceFor('no_show', 'Dana'), /Uses one of Dana’s lessons/);
   assert.match(S.consequenceFor('teacher_absent', 'Dana'), /We owe Dana a new time/);
   assert.match(S.consequenceFor('rescheduled', 'Dana'), /used when the new date is taught/);
   assert.match(S.consequenceFor('cancelled', 'Dana'), /No lesson is used/);
@@ -380,4 +380,63 @@ test('the comment box never promises privacy: the student account can read lesso
   const hint = container.querySelector('.tss-comment').getAttribute('placeholder');
   assert.doesNotMatch(hint, /only to you|private|only you/i);
   assert.match(hint, /student.*can read/i);
+});
+
+// --- Rebooking a lesson the teacher had to move ---------------------------------------------
+
+test('only rescheduled lessons wait for a new time, oldest first', () => {
+  const rows = [
+    row({ teaching_session_id: 'newer', status: 'rescheduled', starts_at: iso(NOW - 2 * DAY) }),
+    row({ teaching_session_id: 'older', status: 'rescheduled', starts_at: iso(NOW - 9 * DAY) }),
+    row({ teaching_session_id: 'done', status: 'completed' }),
+    row({ teaching_session_id: 'awaiting', status: 'scheduled', starts_at: iso(NOW - 3 * 60 * MIN) })
+  ];
+  assert.deepEqual(S.findRescheduled(rows, NOW).map(s => s.id), ['older', 'newer']);
+  assert.deepEqual(S.findRescheduled('nope', NOW), []);
+});
+
+test('the rebook card offers a date and a button, and nothing else', () => {
+  const list = S.findRescheduled([row({ status: 'rescheduled', starts_at: iso(NOW - 4 * DAY) })], NOW);
+  const html = S.renderReschedule(list, {}, NOW);
+  assert.match(html, /Lessons to rebook/);
+  assert.match(html, /data-new-time/);
+  assert.match(html, /data-book>Book</);
+  assert.match(html, /type="datetime-local"/);
+  // The lesson is not spent by moving it, and the card says so.
+  assert.match(html, /No lesson is used until the new time is taught/);
+  assert.equal(S.renderReschedule([], {}, NOW), '');
+});
+
+test('the date input starts no earlier than now', () => {
+  const list = S.findRescheduled([row({ status: 'rescheduled' })], NOW);
+  const html = S.renderReschedule(list, {}, NOW);
+  assert.match(html, new RegExp(`min="${S.toLocalInput(NOW).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`));
+  assert.equal(S.toLocalInput(new Date(2026, 0, 5, 9, 7).getTime()), '2026-01-05T09:07');
+});
+
+test('booking moves the same lesson and leaves the credit alone', async () => {
+  const client = fakeClient();
+  // The input has minute precision, so the stored time is what the field said.
+  const when = S.toLocalInput(Date.now() + 3 * DAY);
+  await S.bookNewTime(client, 's1', when);
+  const update = client.calls.find(call => call[0] === 'update');
+  assert.equal(update[2].status, 'scheduled');
+  assert.equal(new Date(update[2].starts_at).getTime(), new Date(when).getTime());
+  assert.ok(new Date(update[2].starts_at).getTime() > Date.now());
+  // Guarded, so a stale tab cannot rebook a lesson that is no longer waiting.
+  assert.deepEqual(client.calls.filter(call => call[0] === 'eq'), [['eq', 'teaching_session_id', 's1'], ['eq', 'status', 'rescheduled']]);
+});
+
+test('booking refuses a missing or past time before touching the database', async () => {
+  for (const bad of ['', 'not a date', S.toLocalInput(Date.now() - DAY)]) {
+    const client = fakeClient();
+    await assert.rejects(() => S.bookNewTime(client, 's1', bad));
+    assert.deepEqual(client.calls, []);
+  }
+  await assert.rejects(() => S.bookNewTime(fakeClient(), '', S.toLocalInput(Date.now() + DAY)), /could not be identified/);
+});
+
+test('a lesson that was already rebooked is not booked twice', async () => {
+  const client = fakeClient({ updateRows: [] });
+  await assert.rejects(() => S.bookNewTime(client, 's1', S.toLocalInput(Date.now() + DAY)), /could not be moved/);
 });

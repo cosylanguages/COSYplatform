@@ -65,6 +65,17 @@ VALUES ('aaaaaaaa-0000-4000-8000-000000000003', '22222222-2222-4222-8222-2222222
 UPDATE public.teaching_sessions SET status = 'no_show'
 WHERE teaching_session_id = 'aaaaaaaa-0000-4000-8000-000000000003';
 
+-- 6a. An absence costs the lesson, but it is tagged so it never counts as teaching.
+DO $$
+DECLARE rows int; kind text;
+BEGIN
+  SELECT COUNT(*), MIN(reason) INTO rows, kind
+  FROM public.lesson_credits
+  WHERE teaching_session_id = 'aaaaaaaa-0000-4000-8000-000000000003';
+  IF rows <> 1 THEN RAISE EXCEPTION 'an absence must charge once, got % rows', rows; END IF;
+  IF kind <> 'no_show' THEN RAISE EXCEPTION 'an absence must be tagged no_show, got %', kind; END IF;
+END $$;
+
 -- 6b. Neither a lesson we failed to teach nor one that moved is charged.
 INSERT INTO public.teaching_sessions (teaching_session_id, teacher_id, student_id, starts_at)
 VALUES ('aaaaaaaa-0000-4000-8000-000000000006', '22222222-2222-4222-8222-222222222222',
@@ -85,8 +96,9 @@ VALUES ('aaaaaaaa-0000-4000-8000-000000000004', '22222222-2222-4222-8222-2222222
 
 DO $$
 BEGIN
-  IF (SELECT COUNT(*) FROM public.lesson_credits) <> 1 THEN
-    RAISE EXCEPTION 'cancel, no-show, teacher-absent, rescheduled and student-less lessons must not charge';
+  -- The completed lesson and the absence, and nothing else.
+  IF (SELECT COUNT(*) FROM public.lesson_credits) <> 2 THEN
+    RAISE EXCEPTION 'cancel, teacher-absent, rescheduled and student-less lessons must not charge';
   END IF;
 END $$;
 
@@ -126,8 +138,8 @@ BEGIN
   IF charged <> 1 THEN RAISE EXCEPTION 'expected 1 charge, got %', charged; END IF;
   charged := public.charge_unbilled_lessons(100);
   IF charged <> 0 THEN RAISE EXCEPTION 'the repair must be idempotent, got %', charged; END IF;
-  IF (SELECT COUNT(*) FROM public.lesson_credits) <> 2 THEN
-    RAISE EXCEPTION 'expected 2 charges in total';
+  IF (SELECT COUNT(*) FROM public.lesson_credits) <> 3 THEN
+    RAISE EXCEPTION 'expected 3 charges in total: a lesson, an absence and the repair';
   END IF;
   IF (SELECT unbilled FROM public.founder_credit_summary()) <> 0 THEN
     RAISE EXCEPTION 'nothing should be unbilled after the repair';
@@ -147,7 +159,7 @@ BEGIN
   IF NOT refused THEN RAISE EXCEPTION 'a non-founder must not charge lessons in bulk'; END IF;
 END $$;
 
--- 11. The balance is what the ledger says: one purchase, two lessons.
+-- 11. The balance is what the ledger says: one purchase, a lesson, an absence and a repair.
 INSERT INTO public.lesson_credits (student_id, delta, reason)
 VALUES ('11111111-1111-4111-8111-111111111111', 10, 'purchase');
 
@@ -156,7 +168,30 @@ DECLARE balance int;
 BEGIN
   SELECT SUM(delta) INTO balance FROM public.lesson_credits
   WHERE student_id = '11111111-1111-4111-8111-111111111111';
-  IF balance <> 8 THEN RAISE EXCEPTION 'expected 8 left, got %', balance; END IF;
+  IF balance <> 7 THEN RAISE EXCEPTION 'expected 7 left, got %', balance; END IF;
+END $$;
+
+-- 12. An absence spends a credit, and the founder's "used" number says so.
+UPDATE public.profiles SET role = 'founder' WHERE id = '33333333-3333-4333-8333-333333333333';
+TRUNCATE auth._current;
+INSERT INTO auth._current (uid) VALUES ('33333333-3333-4333-8333-333333333333');
+DO $$
+DECLARE used int;
+BEGIN
+  SELECT used_30d INTO used FROM public.founder_credit_summary();
+  IF used <> 3 THEN RAISE EXCEPTION 'expected 3 credits used (lesson, absence, repair), got %', used; END IF;
+END $$;
+
+-- 13. A lesson nobody taught is not teaching: the teacher's own count ignores the absence.
+UPDATE public.profiles SET role = 'teacher' WHERE id = '33333333-3333-4333-8333-333333333333';
+TRUNCATE auth._current;
+INSERT INTO auth._current (uid) VALUES ('33333333-3333-4333-8333-333333333333');
+DO $$
+DECLARE taught int;
+BEGIN
+  SELECT COUNT(*) INTO taught FROM public.lesson_credits
+  WHERE reason = 'lesson';
+  IF taught <> 2 THEN RAISE EXCEPTION 'expected 2 taught lessons, got %', taught; END IF;
 END $$;
 
 ROLLBACK;

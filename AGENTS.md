@@ -2185,19 +2185,30 @@ The card offers five answers and charges for exactly one of them:
 
 | The teacher says | status | the student's lessons |
 | --- | --- | --- |
-| Lesson took place | `completed` | one is used |
-| Student did not come | `no_show` | none, until the founder decides |
+| Lesson took place | `completed` | one is used, `reason = 'lesson'` |
+| Student did not come | `no_show` | one is used, `reason = 'no_show'` |
 | I could not teach | `teacher_absent` | none, and we owe a new time |
 | Lesson was rescheduled | `rescheduled` | none yet; it is used when the new date is taught |
 | Lesson was cancelled | `cancelled` | none |
 
-An absence is the one case where a database could charge and deliberately does not. Charging the
-student automatically is the move nobody can undo from the app; not charging is recoverable,
-because the founder can charge the lesson from People and refund it if they change their mind. The
-menu opens on a disabled "Choose what happened" placeholder for the same reason: a stray Confirm
-must not spend a lesson. Each row shows the consequence of the current choice in words ("Uses one
-of Dana's lessons") before the button is pressed, and the choice is never preselected for the
-teacher.
+An absence costs the lesson: the time was held and the teacher was there. It is tagged `no_show`
+rather than `lesson` on purpose - `teacher_credit_summary()` counts `reason = 'lesson'`, so a
+lesson nobody taught never appears as work the teacher delivered, while the founder's `used_30d`
+counts both because both spend a credit. The rule applies forward: absences recorded before it
+existed stay uncharged, because charging months of history would move money nobody agreed to, and
+`charge_unbilled_lessons()` still repairs taught lessons only.
+
+The menu opens on a disabled "Choose what happened" placeholder, so a stray Confirm cannot spend a
+lesson. Each row shows the consequence of the current choice in words ("Uses one of Dana's
+lessons") before the button is pressed, and the choice is never preselected for the teacher.
+
+A lesson marked `rescheduled` does not sit in the table waiting to be noticed. It moves into a
+second card, "Lessons to rebook", where the teacher picks a date and time. Booking updates the same
+row back to `scheduled` - it does not copy it - so the lesson keeps its identity, its notes and its
+credit, and only the time changes. The write is guarded with `.eq('status', 'rescheduled')`, so a
+stale tab cannot book the same lesson twice, and a time in the past is refused before the round
+trip. The card reads 90 days back rather than 14, because a lesson postponed a month ago is exactly
+the one nobody has rebooked yet.
 
 Neither an absence nor a lesson we failed to teach disappears into the table. `founder_credit_summary()`
 counts both over 30 days and the People view says them out loud, because a founder's question is
@@ -2223,11 +2234,17 @@ founder's badge reads "2 to settle" rather than hiding it behind "none left".
 
 Because a trigger is invisible in a unit test, `scripts/verify-credit-sql.sh`
 (`npm run check:credit-sql`) runs both credit migrations against a throwaway Postgres in Docker and
-checks what they actually do: the charge, the second completion, the cancellation, the no-show, the
-lesson we could not teach, the rescheduled lesson, the absence counts, the student-less session, the
-unbilled count, the idempotent repair, the founder-only guard, and the read and write policies for
-all four roles. The three credit migrations are re-runnable, so a half-applied chain can be run
-again instead of repaired by hand. It skips politely when Docker is missing. Running it is
+checks what they actually do: the charge, the second completion, the cancellation, the absence and
+its `no_show` reason, the lesson we could not teach, the rescheduled lesson, the absence counts, the
+student-less session, the unbilled count, the idempotent repair, the founder-only guard, and the
+read and write policies for all four roles. The four credit migrations are re-runnable, so a
+half-applied chain can be run again instead of repaired by hand.
+
+The e2e mock answers a `PATCH` with the updated rows only when the client asks for representation
+(`Prefer: return=representation`), as PostgREST does. Returning 204 unconditionally made every save
+look like a refusal, and specs that checked only the mock's own state passed while the screen was
+showing an error - so assert what the page shows (row gone, no alert), not only what the store
+holds. It skips politely when Docker is missing. Running it is
 how the policy hole above was found.
 
 The footer carries only what has no place in the menu. Homework left the teacher and founder

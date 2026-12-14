@@ -57,6 +57,23 @@
 }
 
 .teacher-session-status .tss-consequence:empty { display: none; }
+
+/* Rebooking: a date and time, next to the button that commits it. */
+.teacher-session-status .tss-when-input {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 7px 10px;
+  border: 1px solid var(--cosy-color-line, #d8d2c9);
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  min-width: 190px;
+}
+
+.teacher-session-status .tss-row--move .tss-error {
+  grid-column: 2 / -1;
+  margin: 0;
+}
 .teacher-session-status .tss-toggle { display: inline-flex; align-items: center; gap: 8px; width: fit-content; color: var(--cosy-color-ink-muted, #6F6862); cursor: pointer; }
 .teacher-session-status .tss-comment {
   width: 100%;

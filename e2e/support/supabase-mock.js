@@ -61,6 +61,7 @@ class SupabaseMock {
     this.liveRoom = options.liveRoom === true;
     this.teachingHistory = options.teachingHistory === true;
     this.awaitingStatus = options.awaitingStatus === true;
+    this.rescheduled = options.rescheduled === true;
     this.profiles = [
       {
         id: '11111111-1111-4111-8111-111111111111',
@@ -167,6 +168,21 @@ class SupabaseMock {
         status: 'scheduled'
       });
     }
+    // A lesson the teacher moved, waiting for a new time. Booking it must move this row, not copy it.
+    if (options.rescheduled === true) {
+      this.teachingSessions.push({
+        teaching_session_id: 'session-moved-1',
+        student_id: '11111111-1111-4111-8111-111111111111',
+        teacher_id: '22222222-2222-4222-8222-222222222222',
+        course_id: 'general-en-a1',
+        lesson_id: 'EN-A1-001',
+        lesson_title: 'Greetings',
+        starts_at: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+        duration_minutes: 50,
+        status: 'rescheduled'
+      });
+    }
+
     this.recaps = [
       {
         recap_id: 'cccccccc-cccc-4ccc-8ccc-cccccccccccc',
@@ -308,11 +324,18 @@ class SupabaseMock {
         Object.assign(row, body);
         // The real database has a trigger on this transition; the mock mirrors it so the
         // student's balance moves the same way in a test as it does in production.
-        if (table === 'teaching_sessions' && body.status === 'completed' && before !== 'completed') {
-          this.chargeCompletedSession(row);
+        if (table === 'teaching_sessions' && before !== body.status) {
+          if (body.status === 'completed') this.chargeCompletedSession(row);
+          if (body.status === 'no_show') this.chargeCompletedSession(row, 'no_show');
         }
       });
-      return emptyResponse(route, 204);
+      // PostgREST returns the affected rows when the client asks for representation, which is what
+      // `.select()` does after an update. Returning 204 always would make every save look like a
+      // refusal, and the page would report a failure that never happened.
+      const prefer = String(route.request().headers()['prefer'] || '');
+      return prefer.includes('return=representation')
+        ? jsonResponse(route, 200, filtered)
+        : emptyResponse(route, 204);
     }
 
     if (method === 'DELETE') {
@@ -336,7 +359,7 @@ class SupabaseMock {
   }
 
   // Mirrors public.charge_completed_lesson(): one -1 row per completed session, never twice.
-  chargeCompletedSession(session) {
+  chargeCompletedSession(session, reason = 'lesson') {
     if (!session || !session.student_id) return null;
     const already = this.credits.some(row => row.teaching_session_id === session.teaching_session_id);
     if (already) return null;
@@ -345,7 +368,7 @@ class SupabaseMock {
       student_id: session.student_id,
       teacher_id: session.teacher_id || null,
       delta: -1,
-      reason: 'lesson',
+      reason,
       teaching_session_id: session.teaching_session_id,
       note: null,
       created_by: null,
@@ -512,6 +535,17 @@ class SupabaseMock {
         starts_at: new Date(Date.now() - 3 * 60 * 60 * 1000).toISOString(),
         duration_minutes: 50,
         status: 'scheduled'
+      }] : []).concat(this.rescheduled ? [{
+        teaching_session_id: 'session-moved-1',
+        student_id: '11111111-1111-4111-8111-111111111111',
+        student_name: 'Test Student',
+        course_id: 'general-en-a1',
+        course_title: 'General English A1',
+        lesson_id: 'EN-A1-001',
+        lesson_title: 'Greetings',
+        starts_at: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+        duration_minutes: 50,
+        status: 'rescheduled'
       }] : []).filter(row => inWindow(row.starts_at)));
     }
     if (name === 'list_live_rooms' && !this.liveRoom) {
