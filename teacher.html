@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="shared/css/teacher-next.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/teacher-session-status.css?v=20261208-1">
   <link rel="stylesheet" href="shared/css/teacher-taught-lessons.css?v=20261209-1">
+  <link rel="stylesheet" href="shared/css/teacher-recap.css?v=20261214-1">
   <style>
     /* Teacher Page Specific Styles */
     :root {
@@ -1248,6 +1249,7 @@
   <script src="shared/js/teacher-next.js?v=20261207-3"></script>
   <script src="shared/js/teacher-session-status.js?v=20261208-1"></script>
   <script src="shared/js/teacher-taught-lessons.js?v=20261209-1"></script>
+  <script src="shared/js/teacher-recap.js?v=20261214-1"></script>
   <script src="shared/js/teacher-homework.js?v=20261207-3"></script>
   <script src="shared/js/lang-switcher.js?v=20261207-3"></script>
   <script src="shared/js/mode-switcher.js?v=20261207-3"></script>
@@ -1777,6 +1779,7 @@
         { id: 'practice', label: 'Daily practice', key: 'shell.nav.practice', icon: 'flame' },
         { id: 'stats', label: 'Statistics', key: 'shell.nav.stats', icon: 'chart' },
         { id: 'notes', label: 'Class notes', key: 'shell.nav.notesTeacher', icon: 'pen' },
+        { id: 'recaps', label: 'Recaps', key: 'shell.nav.recaps', icon: 'send' },
         { group: 'Extras', key: 'shell.group.extras' },
         { id: 'studio', label: 'Lesson Studio', key: 'shell.nav.studio', icon: 'pen', href: 'lesson-studio.html' },
         { id: 'classroom', label: 'Live classroom', key: 'shell.nav.classroom', icon: 'live', href: 'classroom.html' },
@@ -2302,6 +2305,8 @@
                   <p class="teacher-empty">Loading your notes…</p>
                 </div>
               </section>
+
+              <section class="teacher-card teacher-section-card" id="teacher-recaps-section"></section>
             </div>
           </div>
         </div>
@@ -2331,6 +2336,33 @@
       loadTeacherSubmissions();
       mountTeacherSessionStatus();
       mountTeacherShell({ teacherName, isFounder });
+      mountTeacherRecaps();
+    }
+
+    async function mountTeacherRecaps() {
+      const container = document.getElementById('teacher-recaps-section');
+      const client = window.CosyAuth && window.CosyAuth.client;
+      if (!container || !client || !window.CosyTeacherRecap) return;
+      try {
+        const students = await fetchTeacherStudents();
+        const authData = window.currentTeacherAuthData || (await window.CosyAuth.getAuthAndProfile());
+        window.CosyTeacherRecap.mount({
+          container,
+          client,
+          students,
+          teacherId: authData && authData.user ? authData.user.id : '',
+          onSaved: row => {
+            const name = (window.studentProfilesMap[row.student_id] || {}).display_name || 'the student';
+            if (window.CosyUI && window.CosyUI.toast) {
+              const t = window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t.bind(window.CosyI18n) : key => key;
+              window.CosyUI.toast(t('teacher.recap.sharedWith', { name }), 'success');
+            }
+          }
+        });
+      } catch (error) {
+        console.warn('[teacher] could not mount the recap form', error);
+        container.innerHTML = `<p class="teacher-empty">${(window.CosyI18n && window.CosyI18n.t) ? window.CosyI18n.t('teacher.recap.noStudents') : 'Your students will appear here once they are linked to you.'}</p>`;
+      }
     }
 
     // Ended lessons still marked 'scheduled' wait here for the teacher to say what happened.
@@ -2380,7 +2412,8 @@
         review: pick('#student-roster-section'),
         practice: pick('#daily-practice-section'),
         stats: pick('.teacher-kpi-card', '.teacher-quality-card'),
-        notes: pick('#my-notes-section')
+        notes: pick('#my-notes-section'),
+        recaps: pick('#teacher-recaps-section')
       };
       // The overview's compact catalog stays parked (hidden, in the document): the full catalog lives on teacher.html.
       const parked = pick('#teacher-catalog-section');

@@ -114,6 +114,46 @@ class SupabaseMock {
       }
     ];
     this.answers = [];
+    this.recaps = [
+      {
+        recap_id: 'cccccccc-cccc-4ccc-8ccc-cccccccccccc',
+        lesson_id: 'lessons/it-b1/3.json',
+        lesson_title: 'Raccontare un episodio',
+        course_id: 'general-it-b1',
+        course_title: 'Italian B1',
+        teacher_id: '22222222-2222-4222-8222-222222222222',
+        teacher_name: 'Giulia Rossi',
+        covered: ['passato prossimo', 'connettivi di tempo'],
+        new_words: ['allora', 'poi', 'mentre'],
+        corrections: ['ho andato → sono andato'],
+        skills: { speaking: 4, listening: 3 },
+        homework_note: 'Riscrivi la storia al passato, 5 frasi.',
+        next_lesson_id: 'lessons/it-b1/4.json',
+        next_lesson_title: 'Descrivere una foto',
+        teacher_note: 'Buon progresso sul passato prossimo.',
+        created_at: new Date(Date.now() - 2 * 86400000).toISOString(),
+        shared_at: new Date(Date.now() - 2 * 86400000).toISOString()
+      },
+      {
+        recap_id: 'dddddddd-dddd-4ddd-8ddd-dddddddddddd',
+        lesson_id: 'lessons/it-b1/2.json',
+        lesson_title: 'Parlare della famiglia',
+        course_id: 'general-it-b1',
+        course_title: 'Italian B1',
+        teacher_id: '22222222-2222-4222-8222-222222222222',
+        teacher_name: 'Giulia Rossi',
+        covered: ['possessivi', 'descrizione delle persone'],
+        new_words: ['mamma', 'fratello'],
+        corrections: [],
+        skills: { speaking: 3 },
+        homework_note: null,
+        next_lesson_id: null,
+        next_lesson_title: null,
+        teacher_note: null,
+        created_at: new Date(Date.now() - 9 * 86400000).toISOString(),
+        shared_at: new Date(Date.now() - 9 * 86400000).toISOString()
+      }
+    ];
   }
 
   profileFor(email) {
@@ -298,11 +338,30 @@ class SupabaseMock {
       this.grants.push(row);
       return row;
     }
+    if (table === 'lesson_recaps') {
+      const row = {
+        recap_id: randomUUID(),
+        created_at: now,
+        updated_at: now,
+        covered: [],
+        new_words: [],
+        corrections: [],
+        skills: {},
+        ...body
+      };
+      this.recaps.unshift(row);
+      return row;
+    }
     return { ...body };
   }
 
   handleRpc(route, name, request) {
     const body = request.postDataJSON() || {};
+    if (name === 'list_my_lesson_recaps') {
+      const limit = Number(body.p_limit);
+      const rows = Number.isFinite(limit) && limit > 0 ? this.recaps.slice(0, limit) : this.recaps;
+      return jsonResponse(route, 200, rows);
+    }
     if (name === 'list_my_active_course_grants') {
       return jsonResponse(route, 200, this.grants.map(grant => ({ course_id: grant.course_id })));
     }

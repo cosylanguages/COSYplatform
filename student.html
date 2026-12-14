@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="shared/css/student-homework.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/student-weekly.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/student-lessons.css?v=20261209-1">
+  <link rel="stylesheet" href="shared/css/student-recaps.css?v=20261214-1">
   <style>
     /* Student Workspace Specific Styles */
     :root {
@@ -505,6 +506,7 @@
   <script src="shared/js/student-schedule.js?v=20261214-2" defer></script>
   <script src="shared/js/student-homework.js?v=20261207-3" defer></script>
   <script src="shared/js/student-lessons.js?v=20261209-1" defer></script>
+  <script src="shared/js/student-recaps.js?v=20261214-1" defer></script>
   <script src="shared/js/student-taught-lessons.js?v=20261209-2" defer></script>
   <script src="shared/js/progress.js?v=20261207-3"></script>
   <script src="shared/js/audio-upload.js?v=20261207-3"></script>
@@ -803,6 +805,8 @@
 
           <section id="student-weekly" aria-labelledby="student-weekly-title"></section>
           <section id="student-lessons" aria-labelledby="student-lessons-title"></section>
+
+          <section id="student-recaps"></section>
 
           <section id="student-homework" aria-labelledby="student-homework-title"></section>
 
@@ -1317,6 +1321,13 @@
           translate: (key, params) => (window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key, params) : key)
         });
       }
+      if (window.CosyStudentRecaps) {
+        const recapsSection = document.getElementById('student-recaps');
+        const recapsClient = window.CosyAuth ? window.CosyAuth.client : null;
+        if (recapsSection && recapsClient) {
+          window.CosyStudentRecaps.mount({ container: recapsSection, client: recapsClient });
+        }
+      }
       if (window.CosyStudentHomework) {
         window.CosyStudentHomework.mount({
           container: document.getElementById('student-homework'),
@@ -1385,6 +1396,7 @@
         // "Schedule" is where the timetable lives: the next lessons, then the practice week.
         schedule: byId('student-upcoming', 'student-weekly'),
         lessons: byId('student-lessons'),
+        recaps: byId('student-recaps'),
         homework: byId('student-homework'),
         courses: [...kids.filter(n => n.matches('section[aria-labelledby="student-products-title"]')), ...(widgets ? [widgets] : [])],
         catalog: [...byId('course-request-card'), ...(tailStart >= 0 ? kids.slice(tailStart) : [])],
@@ -1426,6 +1438,7 @@
           { id: 'home', label: 'Home', key: 'shell.nav.home', icon: 'home' },
           { id: 'schedule', label: 'Schedule', key: 'shell.nav.schedule', icon: 'cal' },
           { id: 'lessons', label: 'My lessons', key: 'shell.nav.lessons', icon: 'list' },
+          { id: 'recaps', label: 'Recaps', key: 'shell.nav.recaps', icon: 'send' },
           { id: 'homework', label: 'Homework', key: 'shell.nav.homework', icon: 'check' },
           { id: 'courses', label: 'My courses', key: 'shell.nav.courses', icon: 'book' },
           { id: 'catalog', label: 'Course catalog', key: 'shell.nav.courseCatalog', icon: 'grid' },

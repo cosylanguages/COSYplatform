@@ -1758,8 +1758,28 @@ requests that were already pending, so a teacher who reloads mid-lesson still se
 `tests/classroom-help-log.test.js` covers the record, the acknowledgement, the pending read, the failure
 paths and the page wiring.
 
-Still not wired: the recap packets and the read side (`list_session_help_requests`, the student's recap
-and homework lists are only partly used). That is the next slice.
+### Lesson recaps
+
+`lesson_recaps` now has both ends. A teacher writes one from the teacher dashboard's **Recaps** view
+(`shared/js/teacher-recap.js`): pick a student, give the lesson a title, and list what was covered, the
+new words, the corrections, a homework note, the next lesson and an optional note. The form inserts
+directly into `lesson_recaps` (the teacher insert policy already allowed it) and `buildRecapRow` derives
+`lesson_id` as `manual-YYYY-MM-DD-<slug of the title>`, so the standalone unique index still stops the
+same lesson being recapped twice; a duplicate surfaces as `teacher.recap.failed`. A row needs a student, a
+title and at least one content field.
+
+The student reads them in the **Recaps** view (`shared/js/student-recaps.js`) through
+`list_my_lesson_recaps`, newest first, with the date, teacher, covered list, word chips, corrections,
+homework note, next lesson and note. Empty sections are dropped rather than shown as bare headings.
+
+Both modules take `translate` and format dates through `formatDate`, and both have their strings in all
+five locales (`student.recaps.*`, `teacher.recap.*`, plus `shell.nav.recaps`). `tests/student-recaps.test.js`
+and `tests/teacher-recap.test.js` cover the row building, the escaping, the empty and error states, a real
+form submission through jsdom, and the page wiring. The e2e mock keeps inserted recaps in `this.recaps`,
+so the teacher-to-student loop can be exercised end to end.
+
+Still not wired: the classroom's live recap packet is not persisted, so a recap written in the room is
+still a one-shot; `homework_assignments` rows are not created alongside a recap yet.
 
 ## Student next-lesson hero
 Home leads with `#student-next`, the next scheduled lesson and its way in. `CosyStudentSchedule.renderNext`
