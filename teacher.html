@@ -1654,6 +1654,32 @@
       pendingStudentFocus = focusTeacherStudentRow(studentId) ? '' : studentId;
     });
 
+    // The queue and the bell read one computation, so they can never disagree.
+    function teacherAttentionState() {
+      if (!window.CosyTeacherAttention || typeof window.CosyTeacherAttention.computeAttention !== 'function') {
+        return null;
+      }
+      return window.CosyTeacherAttention.computeAttention({
+        progressRows: window.myStudentsProgressData || [],
+        submissions: window.allTeacherSubmissions || [],
+        assignments: window.overdueTeacherAssignments || [],
+        assignmentState: teacherAssignmentMetricsState,
+        sessions: window.teacherScheduleRows || [],
+        scheduleState: teacherScheduleMetricsState,
+        helpRequests: window.teacherHelpWaiting ? window.teacherHelpWaiting.requests : [],
+        recapsToWrite: window.CosyTeacherRecap && Array.isArray(window.teacherRecapBacklog)
+          ? window.CosyTeacherRecap.lessonsToRecap(
+              window.teacherRecapBacklog,
+              window.teacherRecentRecaps || [],
+              Date.now()
+            )
+          : [],
+        profilesMap: window.studentProfilesMap || {},
+        studentLabel: studentLabelFor,
+        now: Date.now()
+      });
+    }
+
     function refreshTeacherAttentionQueue() {
       if (!TEACHER_ATTENTION_ENABLED || !window.CosyTeacherAttention) return;
       const attentionContainer = document.getElementById('teacher-attention');
@@ -1744,14 +1770,8 @@
     function refreshTeacherNotifications() {
       if (!window.CosyBell) return;
       const t = (key, params) => (window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key, params) : key);
-      const attention = window.CosyTeacherAttention && typeof window.CosyTeacherAttention.computeAttention === 'function'
-        ? window.CosyTeacherAttention.computeAttention({
-            progressRows: window.myStudentsProgressData || [],
-            submissions: window.allTeacherSubmissions || [],
-            sessions: window.teacherWeekSessions || [],
-            profilesMap: window.studentProfilesMap || {}
-          })
-        : null;
+      // Same computation the queue mounts from: one source, two renderings.
+      const attention = teacherAttentionState();
       const toRecap = window.CosyTeacherRecap && Array.isArray(window.teacherRecapBacklog)
         ? window.CosyTeacherRecap.countLessonsToRecap(
             window.teacherRecapBacklog,
@@ -1784,11 +1804,25 @@
           metaKey: 'teacher.bell.helpMeta'
         }),
         window.CosyBell.item({
+          id: 'overdue', view: 'students', tone: 'amber', translate: t,
+          count: attention ? attention.overdueAssignments.length : 0,
+          key: 'teacher.bell.overdue',
+          fallback: { one: '1 homework past its due date', many: '{count} homework past their due date' },
+          metaKey: 'teacher.bell.overdueMeta'
+        }),
+        window.CosyBell.item({
           id: 'quiet', view: 'students', translate: t,
           count: attention ? attention.quiet.length : 0,
           key: 'teacher.bell.quiet',
           fallback: { one: '1 student has gone quiet', many: '{count} students have gone quiet' },
           metaKey: 'teacher.bell.quietMeta'
+        }),
+        window.CosyBell.item({
+          id: 'accuracy', view: 'students', translate: t,
+          count: attention ? attention.lowAccuracy.length : 0,
+          key: 'teacher.bell.accuracy',
+          fallback: { one: '1 student below 60% accuracy', many: '{count} students below 60% accuracy' },
+          metaKey: 'teacher.bell.accuracyMeta'
         }),
         window.CosyBell.item({
           id: 'missed', view: 'schedule', tone: 'amber', translate: t,

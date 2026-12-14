@@ -44,6 +44,28 @@ test('the founder bell counts a pending request and opens it', async ({ browser 
   await context.close();
 });
 
+test('homework past its due date reaches both the teacher queue and the bell', async ({ browser }) => {
+  const mock = new SupabaseMock({ overdueHomework: true });
+  const { context, page } = await signIn(browser, mock, 'teacher@cosy.test');
+  await page.waitForURL(/\/teacher\.html/);
+  await page.waitForSelector('#cosy-shell-bell');
+
+  // The queue and the bell are two renderings of one computation, so both must show it.
+  const queue = page.locator('#teacher-attention');
+  await expect(queue.locator('.teacher-attention__item')).toHaveCount(1);
+  await expect(queue).toContainText('Overdue homework');
+  await expect(queue).toContainText('Rewrite the introduction');
+
+  await expect(page.locator('#cosy-shell-bell-count')).toHaveText('1');
+  await page.click('#cosy-shell-bell');
+  const item = page.locator('.cosy-shell__bell-item');
+  await expect(item).toHaveCount(1);
+  await expect(item).toContainText('1 homework past its due date');
+  await expect(item).toContainText('Overdue homework');
+
+  await context.close();
+});
+
 test('the teacher bell counts on the dashboard and points there from the catalog', async ({ browser }) => {
   const mock = new SupabaseMock();
   const { context, page } = await signIn(browser, mock, 'teacher@cosy.test');

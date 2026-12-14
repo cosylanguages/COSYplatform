@@ -45,6 +45,10 @@ function rowMatches(row, searchParams) {
       if (String(row[key]) === value.slice(4)) return false;
     } else if (value.startsWith('in.(')) {
       if (!inList(value).includes(String(row[key]))) return false;
+    } else if (value.startsWith('lt.')) {
+      if (!(String(row[key]) < value.slice(3))) return false;
+    } else if (value.startsWith('gt.')) {
+      if (!(String(row[key]) > value.slice(3))) return false;
     } else if (value.startsWith('is.')) {
       const expected = value.slice(3);
       if (expected === 'null' && row[key] != null) return false;
@@ -61,6 +65,7 @@ class SupabaseMock {
     this.liveRoom = options.liveRoom === true;
     this.teachingHistory = options.teachingHistory === true;
     this.awaitingStatus = options.awaitingStatus === true;
+    this.overdueHomework = options.overdueHomework === true;
     this.rescheduled = options.rescheduled === true;
     this.profiles = [
       {
@@ -120,6 +125,20 @@ class SupabaseMock {
       }
     ];
     this.answers = [];
+    // Homework the student has not handed in and the due date has passed: the teacher
+    // queue has a row for it, so the bell has to count it too.
+    this.assignments = options.overdueHomework === true ? [
+      {
+        homework_id: 'hw-overdue-1',
+        student_id: '11111111-1111-4111-8111-111111111111',
+        enrollment_id: 'enrol-student-en-a1',
+        course_id: 'general-en-a1',
+        lesson_id: 'EN-A1-001',
+        title: 'Rewrite the introduction',
+        due_at: new Date(Date.now() - 2 * 86400000).toISOString(),
+        status: 'assigned'
+      }
+    ] : [];
     // A ledger with one purchase of ten lessons and three taught, so the balance is seven.
     this.credits = options.credits === true ? [
       { credit_id: 'credit-purchase-1', student_id: '11111111-1111-4111-8111-111111111111', teacher_id: null, delta: 10, reason: 'purchase', note: 'Pack of ten', created_at: new Date(Date.now() - 20 * 86400000).toISOString() },
@@ -421,6 +440,7 @@ class SupabaseMock {
       case 'lesson_answers': return this.answers;
       case 'teaching_sessions': return this.teachingSessions;
       case 'lesson_credits': return this.credits;
+      case 'homework_assignments': return this.assignments;
       default: return null;
     }
   }

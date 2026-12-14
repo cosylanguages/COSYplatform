@@ -1850,6 +1850,16 @@ delegated click listener on the page (the last-lesson card uses the same marker)
 Tests: `tests/student-attention.test.js`, `e2e/student-attention.spec.js` (the Supabase mock gained
 `homework`, `lessonSoon`, `scheduledSessions` and `list_my_homework` / `list_my_scheduled_sessions`).
 
+## One computation behind the teacher queue and the bell
+`teacher.html` builds its attention state in `teacherAttentionState()` and both the queue
+(`refreshTeacherAttentionQueue`) and the bell (`refreshTeacherNotifications`) read that one call, so the
+two cannot drift. The bell lists every queue row as a count: review, recaps, help, overdue homework,
+quiet students, low accuracy, missed sessions. Two of those (overdue homework and low accuracy) were
+queue-only before, which meant a teacher whose only pending work was overdue homework saw an empty bell
+next to a queue with a row in it. `tests/bell-items.test.js` and `e2e/notification-bell.spec.js` pin the
+pairing; the Supabase mock gained a `homework_assignments` table, `lt.`/`gt.` filters and an
+`overdueHomework` option to make that case reachable.
+
 ## Teacher next-lesson hero
 `teacher.html` now has a hero and prep card, on by default: the next session, the student and
 course, minutes until it starts, one-click classroom entry, the suggested lesson from the course
