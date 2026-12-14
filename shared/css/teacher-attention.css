@@ -107,3 +107,37 @@
   background: #fdf5e8;
 }
 .teacher-attention__item--urgent strong { color: #b45309; }
+
+/* Five rows answer "what needs me now"; the rest stay one press away. */
+.teacher-attention__more {
+  display: grid;
+  gap: 10px;
+}
+
+.teacher-attention__more[hidden] {
+  display: none;
+}
+
+.teacher-attention__more-toggle {
+  justify-self: start;
+  margin-top: 10px;
+  padding: 6px 2px;
+  border: 0;
+  background: none;
+  color: var(--teacher-primary);
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.teacher-attention__more-toggle:hover {
+  color: var(--cosy-color-ink);
+}
+
+/* Alerts sit above the list, never inside it, so a cap cannot hide one. */
+.teacher-attention > .teacher-attention__error,
+.teacher-attention > .teacher-attention__status {
+  margin: 0 0 10px;
+}

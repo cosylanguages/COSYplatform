@@ -230,8 +230,14 @@
       <div id="clear-preview"></div>
     </section>
 
+    <section class="preview-section" aria-labelledby="crowded-title">
+      <h2 id="crowded-title">3. Crowded queue</h2>
+      <p>Nine things need you. Five rows answer "what needs me now"; the rest sit behind one press, so the card cannot grow into a wall.</p>
+      <div id="crowded-preview"></div>
+    </section>
+
     <section class="preview-section" aria-labelledby="mobile-title">
-      <h2 id="mobile-title">3. Mobile width</h2>
+      <h2 id="mobile-title">4. Mobile width</h2>
       <p>The mixed queue inside a 360 px frame. The row stacks and the action moves under the text.</p>
       <div class="preview-grid">
         <div class="preview-phone">
@@ -289,6 +295,15 @@
         'teacher.attention.actionRecap': 'Write the recap',
         'teacher.attention.actionSchedule': 'Open the schedule',
         'teacher.attention.actionStudent': 'Open the student',
+        'teacher.attention.showAll': 'Show all {count}',
+        'teacher.attention.helpTitleOne': '1 student waiting for help',
+        'teacher.attention.helpTitle': '{count} students waiting for help',
+        'teacher.attention.recapTitleOne': '1 lesson to recap',
+        'teacher.attention.recapTitle': '{count} lessons to recap',
+        'teacher.attention.openClassroom': 'Open classroom',
+        'teacher.attention.writeRecaps': 'Write the recaps',
+        'teacher.attention.actionRecap': 'Write the recap',
+        'teacher.attention.showLess': 'Show less',
         'teacher.attention.overdueLabel': 'Overdue homework',
         'teacher.attention.openHomework': 'Open assignment',
         'teacher.attention.dueDate': 'Due {date}',
@@ -362,6 +377,31 @@
         }]
       };
 
+      const crowded = {
+        progressRows: [
+          { student_id: 's1', student_profile: profilesMap.s1, answered: 40, correct: 20, last_activity: new Date(now - 20 * day).toISOString() },
+          { student_id: 's2', student_profile: profilesMap.s2, answered: 20, correct: 8, last_activity: new Date(now - day).toISOString() },
+          { student_id: 's3', student_profile: profilesMap.s3, answered: 30, correct: 15, last_activity: new Date(now - day).toISOString() },
+          { student_id: 's4', student_profile: profilesMap.s4, answered: 20, correct: 10, last_activity: new Date(now - day).toISOString() }
+        ],
+        submissions: [
+          { student_id: 's1', status: 'submitted', lesson_id: 'l1' },
+          { student_id: 's2', status: 'submitted', lesson_id: 'l2' }
+        ],
+        assignments: [
+          { homework_id: 'hw-1', student_id: 's3', status: 'assigned', title: 'Review the budget argument', due_at: new Date(now - 2 * day).toISOString() },
+          { homework_id: 'hw-2', student_id: 's4', status: 'assigned', title: 'Rewrite the summary', due_at: new Date(now - day).toISOString() }
+        ],
+        sessions: [
+          { id: 'ts-1', studentId: 's1', student: 'Mina', status: 'no_show', dateLabel: '30 Nov', time: '14:00', lessonTitle: 'Budget talk', startsAt: new Date(now - 2 * day).toISOString() },
+          { id: 'ts-2', studentId: 's2', student: 'Marco', status: 'no_show', dateLabel: '1 Dec', time: '10:00', lessonTitle: 'Reading', startsAt: new Date(now - day).toISOString() },
+          { id: 'ts-3', studentId: 's3', student: 'Sara', status: 'no_show', dateLabel: '1 Dec', time: '12:00', lessonTitle: 'Writing', startsAt: new Date(now - day).toISOString() },
+          { id: 'ts-4', studentId: 's4', student: 'Luca', status: 'no_show', dateLabel: '1 Dec', time: '16:00', lessonTitle: 'Listening', startsAt: new Date(now - day).toISOString() }
+        ],
+        recapsToWrite: [{ student_id: 's1', student_name: 'Mina' }],
+        helpRequests: [{ student_id: 's2', student_name: 'Marco' }]
+      };
+
       const clear = {
         progressRows: [
           { student_id: 's1', student_profile: profilesMap.s1, answered: 40, correct: 31, last_activity: new Date(now - day).toISOString() },
@@ -381,6 +421,8 @@
           submissions: data.submissions,
           assignments: data.assignments,
           sessions: data.sessions,
+          recapsToWrite: data.recapsToWrite,
+          helpRequests: data.helpRequests,
           assignmentState: 'ready',
           scheduleState: 'ready',
           profilesMap,
@@ -393,6 +435,7 @@
         });
       }
 
+      mount('crowded-preview', crowded);
       mount('mixed-preview', mixed);
       mount('clear-preview', clear);
       mount('mobile-preview', mixed);

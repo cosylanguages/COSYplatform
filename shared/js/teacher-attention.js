@@ -262,17 +262,19 @@
         : t('teacher.attention.actionProgress');
     };
 
-    const rows = [];
+    const alerts = [];
 
     if (assignmentError) {
-      rows.push(`<p class="teacher-attention__error" role="alert">${escapeHtml(t('teacher.attention.assignmentError'))}</p>`);
+      alerts.push(`<p class="teacher-attention__error" role="alert">${escapeHtml(t('teacher.attention.assignmentError'))}</p>`);
     }
 
     if (scheduleError) {
-      rows.push(`<p class="teacher-attention__error" role="alert">${escapeHtml(t('teacher.attention.scheduleError'))}</p>`);
+      alerts.push(`<p class="teacher-attention__error" role="alert">${escapeHtml(t('teacher.attention.scheduleError'))}</p>`);
     } else if (scheduleLoading) {
-      rows.push(`<p class="teacher-attention__status">${escapeHtml(t('teacher.attention.scheduleChecking'))}</p>`);
+      alerts.push(`<p class="teacher-attention__status">${escapeHtml(t('teacher.attention.scheduleChecking'))}</p>`);
     }
+
+    const rows = [];
 
     if (state.helpWaiting && state.helpWaiting.length > 0) {
       const title = state.helpWaiting.length === 1
@@ -431,8 +433,35 @@
           </div>
           <span class="teacher-status-pill teacher-status-pill--amber">${escapeHtml(total > 0 ? countLabel : scheduleLoading ? t('teacher.attention.scheduleChecking') : t('teacher.attention.unavailable'))}</span>
         </div>
-        <div class="teacher-attention__list">${rows.join('')}</div>
+        ${alerts.join('')}
+        <div class="teacher-attention__list">${listHtml(rows, t)}</div>
       </section>`;
+  }
+
+  // Five rows answer "what needs me now"; the rest are one press away, not deleted.
+  const VISIBLE_ROWS = 5;
+
+  function listHtml(rows, t) {
+    if (rows.length <= VISIBLE_ROWS) return rows.join('');
+    const moreLabel = t('teacher.attention.showAll', { count: rows.length });
+    const lessLabel = t('teacher.attention.showLess');
+    return `${rows.slice(0, VISIBLE_ROWS).join('')}
+      <div class="teacher-attention__more" data-attention-more-list hidden>${rows.slice(VISIBLE_ROWS).join('')}</div>
+      <button type="button" class="teacher-attention__more-toggle" data-attention-more aria-expanded="false"
+        data-more-label="${escapeHtml(moreLabel)}" data-less-label="${escapeHtml(lessLabel)}">${escapeHtml(moreLabel)}</button>`;
+  }
+
+  function bindMore(container) {
+    if (!container || typeof container.querySelector !== 'function') return;
+    const button = container.querySelector('[data-attention-more]');
+    const rest = container.querySelector('[data-attention-more-list]');
+    if (!button || !rest) return;
+    button.addEventListener('click', () => {
+      const open = rest.hidden;
+      rest.hidden = !open;
+      button.setAttribute('aria-expanded', String(open));
+      button.textContent = open ? button.getAttribute('data-less-label') : button.getAttribute('data-more-label');
+    });
   }
 
   function mount({ container, progressRows, submissions, assignments, sessions, helpRequests, recapsToWrite, assignmentState, scheduleState, profilesMap, studentLabel, now, translate }) {
@@ -452,6 +481,7 @@
     });
     container.innerHTML = render(state, translate || defaultTranslate, studentLabel);
     container.hidden = false;
+    bindMore(container);
   }
 
   window.CosyTeacherAttention = { computeAttention, render, mount };

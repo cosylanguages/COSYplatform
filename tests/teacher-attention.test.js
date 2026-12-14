@@ -38,6 +38,8 @@ function translate(key, params = {}) {
     'teacher.attention.actionGradeOne': `Grade ${params.name}’s work`,
     'teacher.attention.actionProgress': 'See their progress',
     'teacher.attention.actionProgressOne': `See ${params.name}’s progress`,
+    'teacher.attention.showAll': `Show all ${params.count}`,
+    'teacher.attention.showLess': 'Show less',
     'teacher.attention.actionRecap': 'Write the recap',
     'teacher.attention.actionSchedule': 'Open the schedule',
     'teacher.attention.actionStudent': 'Open the student',
@@ -616,4 +618,106 @@ test('every single-student hook names a student the queue actually lists', () =>
     assert.ok(hook.name && !/^Student /.test(hook.name), `hook names nobody: ${hook.name}`);
     assert.ok(html.includes(hook.name), `${hook.name} is not on the card`);
   }
+});
+
+
+// A queue that can grow without limit stops being read as a queue.
+function crowded() {
+  const old = new Date(NOW - 20 * DAY).toISOString();
+  return attention({
+    progressRows: [
+      { student_id: 's1', student_profile: { display_name: 'Sara' }, answered: 20, correct: 5, last_activity: old },
+      { student_id: 's2', student_profile: { display_name: 'Marco' }, answered: 20, correct: 8, last_activity: new Date(NOW - DAY).toISOString() },
+      { student_id: 's3', student_profile: { display_name: 'Tao' }, answered: 30, correct: 9, last_activity: new Date(NOW - DAY).toISOString() }
+    ],
+    submissions: [
+      { student_id: 's1', status: 'submitted', lesson_id: 'l1' },
+      { student_id: 's1', status: 'submitted', lesson_id: 'l2' }
+    ],
+    assignments: [
+      { homework_id: 'h1', student_id: 's1', status: 'assigned', due_at: new Date(NOW - DAY).toISOString() },
+      { homework_id: 'h2', student_id: 's2', status: 'assigned', due_at: new Date(NOW - 2 * DAY).toISOString() }
+    ],
+    sessions: [
+      { id: 'm1', studentId: 's1', student: 'Sara', status: 'no_show', dateLabel: '1 Dec', time: '10:00', lessonTitle: 'Speaking', startsAt: new Date(NOW - DAY).toISOString() },
+      { id: 'm2', studentId: 's2', student: 'Marco', status: 'no_show', dateLabel: '1 Dec', time: '11:00', lessonTitle: 'Reading', startsAt: new Date(NOW - DAY).toISOString() },
+      { id: 'm3', studentId: 's3', student: 'Tao', status: 'no_show', dateLabel: '2 Dec', time: '09:00', lessonTitle: 'Writing', startsAt: new Date(NOW - DAY).toISOString() },
+      { id: 'm4', studentId: 's1', student: 'Sara', status: 'no_show', dateLabel: '2 Dec', time: '12:00', lessonTitle: 'Listening', startsAt: new Date(NOW - DAY).toISOString() }
+    ],
+    recapsToWrite: [{ student_id: 's1', student_name: 'Sara' }],
+    helpRequests: [{ student_id: 's2', student_name: 'Marco' }]
+  });
+}
+
+test('the queue shows five rows and keeps the rest one press away', () => {
+  const state = crowded();
+  assert.ok(state.total > 5, `only ${state.total} rows to cap`);
+  const html = render(state, translate, label);
+  const [visible, rest = ''] = html.split('<div class="teacher-attention__more"');
+
+  const rowCount = html => (html.match(/class="teacher-attention__item[ "]/g) || []).length;
+  assert.equal(rowCount(visible), 5);
+  assert.ok(rowCount(rest) >= 1);
+  assert.match(rest, /data-attention-more-list hidden/);
+  assert.match(html, /data-attention-more aria-expanded="false"/);
+  // "All" counts rows of the queue, not the individual items behind them.
+  assert.match(html, new RegExp(`Show all ${rowCount(visible) + rowCount(rest)}`));
+});
+
+test('a short queue has no toggle at all', () => {
+  const html = render(attention({ submissions: [{ student_id: 's1', status: 'submitted' }] }), translate, label);
+  assert.doesNotMatch(html, /data-attention-more/);
+  assert.doesNotMatch(html, /Show all/);
+});
+
+test('pressing the toggle reveals the rest and flips its own label', () => {
+  const { JSDOM } = require('jsdom');
+  const dom = new JSDOM('<section id="queue"></section>');
+  const document = dom.window.document;
+  const container = document.getElementById('queue');
+
+  const previous = global.window;
+  global.window = dom.window;
+  delete require.cache[require.resolve('../shared/js/teacher-attention.js')];
+  require('../shared/js/teacher-attention.js');
+  const queue = global.window.CosyTeacherAttention;
+
+  queue.mount({
+    container,
+    progressRows: [
+      { student_id: 's1', student_profile: { display_name: 'Sara' }, answered: 20, correct: 5, last_activity: new Date(NOW - 20 * DAY).toISOString() },
+      { student_id: 's2', student_profile: { display_name: 'Marco' }, answered: 20, correct: 8, last_activity: new Date(NOW - DAY).toISOString() }
+    ],
+    submissions: [{ student_id: 's1', status: 'submitted', lesson_id: 'l1' }],
+    assignments: [{ homework_id: 'h1', student_id: 's2', status: 'assigned', due_at: new Date(NOW - DAY).toISOString() }],
+    sessions: [
+      { id: 'm1', studentId: 's1', student: 'Sara', status: 'no_show', dateLabel: '1 Dec', time: '10:00', lessonTitle: 'Speaking', startsAt: new Date(NOW - DAY).toISOString() },
+      { id: 'm2', studentId: 's2', student: 'Marco', status: 'no_show', dateLabel: '1 Dec', time: '11:00', lessonTitle: 'Reading', startsAt: new Date(NOW - DAY).toISOString() }
+    ],
+    recapsToWrite: [{ student_id: 's1', student_name: 'Sara' }],
+    helpRequests: [{ student_id: 's2', student_name: 'Marco' }],
+    profilesMap: { s1: { display_name: 'Sara' }, s2: { display_name: 'Marco' } },
+    studentLabel: label,
+    now: NOW,
+    translate
+  });
+
+  const toggle = container.querySelector('[data-attention-more]');
+  const rest = container.querySelector('[data-attention-more-list]');
+  assert.ok(toggle && rest, 'a crowded queue renders a toggle');
+  assert.equal(rest.hidden, true);
+  assert.equal(toggle.getAttribute('aria-expanded'), 'false');
+
+  toggle.click();
+
+  assert.equal(rest.hidden, false);
+  assert.equal(toggle.getAttribute('aria-expanded'), 'true');
+  assert.match(toggle.textContent, /Show less/);
+
+  toggle.click();
+
+  assert.equal(rest.hidden, true);
+  assert.match(toggle.textContent, /Show all/);
+
+  global.window = previous;
 });

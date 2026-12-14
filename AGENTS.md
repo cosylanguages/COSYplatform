@@ -1821,8 +1821,11 @@ and no permission. Three rows: submissions to review (`status !== 'reviewed'`), 
 more than 14 days, and recent students below 60% accuracy with at least 10 answers. A quiet student is
 not also counted as low accuracy. Every row links to the existing `#student-roster-section` or
 `#my-students-section`. The all-clear state is a positive card, not an empty one.
+The queue shows five rows and puts the rest behind a "Show all N" toggle (N counts rows, not the work
+items behind them); the toggle expands in place and resets on the next data refresh. Errors and
+loading notes render above the list, never inside it, so a cap cannot hide one.
 The module is `shared/js/teacher-attention.js`, the styles are `shared/css/teacher-attention.css`, and
-fifteen `teacher.attention.*` keys live in all five locales. It is mounted by default;
+seventeen `teacher.attention.*` keys live in all five locales. It is mounted by default;
 `?teacherAttention=0` is the off switch. The non-English copy still needs a native read.
 `refreshTeacherDashboardMetrics()` is the single hook, so the queue re-renders when either
 data source arrives. Visual preview: `prototypes/teacher-attention-preview.html` (real module and
