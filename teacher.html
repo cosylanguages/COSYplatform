@@ -1867,12 +1867,13 @@
         { id: 'home', label: 'Home', key: 'shell.nav.home', icon: 'home', badge: 0 },
         { id: 'schedule', label: 'Schedule', key: 'shell.nav.schedule', icon: 'cal' },
         { id: 'students', label: 'My students', key: 'shell.nav.students', icon: 'users' },
-        { id: 'catalog', label: 'Lesson catalog', key: 'shell.nav.lessonCatalog', icon: 'grid', href: 'teacher.html?view=catalog' },
         { id: 'review', label: 'Work to review', key: 'shell.nav.review', icon: 'check', badge: 0, badgeId: 'sidebar-review-count' },
+        { id: 'recaps', label: 'Recaps', key: 'shell.nav.recaps', icon: 'send' },
+        { group: 'Teaching', key: 'shell.group.teaching' },
+        { id: 'catalog', label: 'Lesson catalog', key: 'shell.nav.lessonCatalog', icon: 'grid', href: 'teacher.html?view=catalog' },
         { id: 'practice', label: 'Daily practice', key: 'shell.nav.practice', icon: 'flame' },
         { id: 'stats', label: 'Statistics', key: 'shell.nav.stats', icon: 'chart' },
         { id: 'notes', label: 'Class notes', key: 'shell.nav.notesTeacher', icon: 'pen' },
-        { id: 'recaps', label: 'Recaps', key: 'shell.nav.recaps', icon: 'send' },
         { group: 'Extras', key: 'shell.group.extras' },
         { id: 'studio', label: 'Lesson Studio', key: 'shell.nav.studio', icon: 'pen', href: 'lesson-studio.html' },
         { id: 'classroom', label: 'Live classroom', key: 'shell.nav.classroom', icon: 'live', href: 'classroom.html' },
@@ -1896,8 +1897,9 @@
           badgeKey: 'teacher.mainTeacherBadge'
         },
         switcher: '<div id="founder-mode-switcher"></div>',
+        // Homework has no meaning without a student attached; teachers open it from a
+        // student's row, so the footer carries only the way out.
         footer: [
-          { label: 'Homework', key: 'shell.nav.homework', icon: 'list', href: 'homework.html' },
           { label: 'Log out', key: 'common.logout', icon: 'logout', action: 'logout' }
         ]
       };

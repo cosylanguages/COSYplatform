@@ -2082,3 +2082,20 @@ announced too ("1 new lesson recap", naming the lesson when there is only one), 
 goes quiet on its own: no read receipt, just recency. Copy: ten `student.bell.*` keys in five
 locales; `tests/student-bell.test.js` covers counting, overdue, graded rows, window boundaries,
 recaps, ordering, fallbacks and the page wiring.
+
+### Menu order says who you are
+
+All three workspaces mount the same sidebar; what changes is the order, so each role reads its own
+day before it reads its tools. Student: Home, Schedule, Homework, Recaps, then `My learning`
+(lessons, courses, catalog, progress, teacher, notes), then `Extras`. Teacher: Home, Schedule,
+My students, Work to review, Recaps, then `Teaching` (catalog, daily practice, statistics, class
+notes), then `Extras` and `Account`. Founder: Overview, Moderation, Schedules & course access,
+People, Teacher–student links, then `Records` (change log, spaces). Decisions and what is next sit
+above the fold; the library and the archives sit under a group label. Every entry keeps a
+`shell.*` key whose English fallback matches `en.json`, and `shell.group.learning`,
+`shell.group.teaching` and `shell.group.records` join `shell.group.extras` and
+`shell.group.account`. `e2e/role-nav-order.spec.js` pins the first five entries per role.
+
+The footer carries only what has no place in the menu. Homework left the teacher and founder
+footers because the page has no meaning without a student attached: teachers open it from a
+student's row, and the founder goes through `profile.html?mode=founder`.

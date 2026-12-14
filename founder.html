@@ -394,7 +394,6 @@
         },
         switcher: '<div id="founder-mode-switcher"></div>',
         footer: [
-          { label: 'Homework', key: 'shell.nav.homework', icon: 'list', href: 'homework.html' },
           { label: 'My profile', key: 'common.myProfile', icon: 'user', href: 'profile.html?mode=founder' },
           { label: 'Help center', key: 'shell.nav.help', icon: 'help', href: 'https://cosylanguages.github.io/COSYmanuals/' },
           { label: 'Log out', key: 'common.logout', icon: 'logout', action: 'logout' }
@@ -404,10 +403,11 @@
         notifications: { items: [] },
         nav: [
           { id: 'overview', label: 'Overview', key: 'shell.nav.overview', icon: 'home' },
+          { id: 'moderation', label: 'Moderation', key: 'shell.nav.moderation', icon: 'shield' },
+          { id: 'access', label: 'Schedules & course access', key: 'shell.nav.access', icon: 'key' },
           { id: 'people', label: 'People', key: 'shell.nav.people', icon: 'users' },
           { id: 'links', label: 'Teacher–student links', key: 'shell.nav.links', icon: 'link' },
-          { id: 'access', label: 'Schedules & course access', key: 'shell.nav.access', icon: 'key' },
-          { id: 'moderation', label: 'Moderation', key: 'shell.nav.moderation', icon: 'shield' },
+          { group: 'Records', key: 'shell.group.records' },
           { id: 'audit', label: 'Change log', key: 'shell.nav.audit', icon: 'list' },
           { id: 'spaces', label: 'Teacher & student spaces', key: 'shell.nav.spaces', icon: 'globe' }
         ],

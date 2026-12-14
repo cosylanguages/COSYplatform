@@ -1446,18 +1446,19 @@
         nav: [
           { id: 'home', label: 'Home', key: 'shell.nav.home', icon: 'home' },
           { id: 'schedule', label: 'Schedule', key: 'shell.nav.schedule', icon: 'cal' },
-          { id: 'lessons', label: 'My lessons', key: 'shell.nav.lessons', icon: 'list' },
-          { id: 'recaps', label: 'Recaps', key: 'shell.nav.recaps', icon: 'send' },
           { id: 'homework', label: 'Homework', key: 'shell.nav.homework', icon: 'check' },
+          { id: 'recaps', label: 'Recaps', key: 'shell.nav.recaps', icon: 'send' },
+          { group: 'My learning', key: 'shell.group.learning' },
+          { id: 'lessons', label: 'My lessons', key: 'shell.nav.lessons', icon: 'list' },
           { id: 'courses', label: 'My courses', key: 'shell.nav.courses', icon: 'book' },
           { id: 'catalog', label: 'Course catalog', key: 'shell.nav.courseCatalog', icon: 'grid' },
           { id: 'progress', label: 'Progress', key: 'shell.nav.progress', icon: 'chart' },
-          { id: 'notes', label: 'My notes', key: 'shell.nav.notesStudent', icon: 'pen' },
           { id: 'teacher', label: 'My teacher', key: 'shell.nav.myTeacher', icon: 'user' },
+          { id: 'notes', label: 'My notes', key: 'shell.nav.notesStudent', icon: 'pen' },
           { group: 'Extras', key: 'shell.group.extras' },
-          { id: 'rules', label: 'Lesson rules', key: 'shell.nav.rules', icon: 'help' },
           { id: 'classroom', label: 'Live classroom', key: 'shell.nav.classroom', icon: 'live', href: 'classroom.html' },
-          { id: 'vocab', label: 'Vocabulary', key: 'shell.nav.vocabulary', icon: 'list', href: 'profile.html#vocabulary' }
+          { id: 'vocab', label: 'Vocabulary', key: 'shell.nav.vocabulary', icon: 'list', href: 'profile.html#vocabulary' },
+          { id: 'rules', label: 'Lesson rules', key: 'shell.nav.rules', icon: 'help' }
         ],
         views: Object.fromEntries(Object.keys(groups).map(id => [id, view(id)]))
       });
