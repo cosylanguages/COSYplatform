@@ -122,12 +122,13 @@
     return startsAt - (Number(now) || Date.now()) <= JOIN_WINDOW_MS;
   }
 
-  async function loadSessions(client) {
+  async function loadSessions(client, limit) {
     if (!client || typeof client.rpc !== 'function') {
       throw new Error('The student schedule client is unavailable.');
     }
 
-    const { data, error } = await client.rpc('list_my_scheduled_sessions', { p_limit: 3 });
+    const wanted = Math.max(1, Number(limit) || 3);
+    const { data, error } = await client.rpc('list_my_scheduled_sessions', { p_limit: wanted });
     if (error) throw error;
     if (!Array.isArray(data)) throw new Error('The scheduled-session response was not a list.');
 
@@ -161,7 +162,8 @@
 
     const dateFormatter = opts.formatDate || (value => formatDate(value, { weekday: 'short', day: 'numeric', month: 'short' }));
     const timeFormatter = opts.formatTime || formatTime;
-    const rows = sessions.slice(0, 3).map(session => {
+    const limit = Math.max(1, Number(opts.limit) || 3);
+    const rows = sessions.slice(0, limit).map(session => {
       const when = escapeHtml(session.startsAt);
       const date = escapeHtml(dateFormatter(session.startsAt));
       const time = escapeHtml(timeFormatter(session.startsAt));
@@ -207,14 +209,14 @@
         formatDate: opts.formatDate,
         formatTime: opts.formatTime,
         locale: opts.locale,
+        limit: opts.limit,
         now: stamp
       };
-      const heroHtml = hero ? renderNext(sessions, shared) : '';
-      // The hero is the next lesson, so the strip lists what comes after it.
-      const rest = heroHtml ? sessions.slice(1) : sessions;
-      container.innerHTML = render(rest, shared);
-      container.hidden = Boolean(heroHtml) && rest.length === 0;
+      container.innerHTML = render(sessions, shared);
+      container.hidden = false;
       if (hero) {
+        // Home shows the next lesson; the strip below lists the timetable on Schedule.
+        const heroHtml = renderNext(sessions, shared);
         hero.innerHTML = heroHtml;
         hero.hidden = !heroHtml;
       }
@@ -226,7 +228,7 @@
     }
     container.innerHTML = render([], { loading: true, translate: t });
     try {
-      const sessions = await loadSessions(opts.client);
+      const sessions = await loadSessions(opts.client, opts.limit);
       paint(sessions, opts.now);
       if (typeof opts.onData === 'function') opts.onData(sessions);
       // The join window opens on the clock, so repaint while the page is open.

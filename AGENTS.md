@@ -1753,10 +1753,14 @@ Home leads with `#student-next`, the next scheduled lesson and its way in. `Cosy
 draws it from the same `list_my_scheduled_sessions()` rows as the strip: lesson title, course, teacher,
 date and time, a countdown from `Intl.RelativeTimeFormat` in the page language, and the "Enter classroom"
 link once the fifteen-minute window opens. Before the window it says when entry opens; after the start
-it says the lesson is starting. The strip below lists only the lessons after the hero's, and steps aside
-when the hero has the only one, so the same lesson never appears twice. `mount` repaints both every thirty
-seconds so the window opens without a reload. No session means no hero at all and the strip keeps its
-empty message. Styles: `shared/css/student-next.css`; copy: `student.next.*` in five locales.
+it says the lesson is starting. `mount` repaints both every thirty seconds so the window opens without a
+reload. No session means no hero at all.
+
+The timetable itself lives on the Schedule view (`#student-upcoming` in the `schedule` group, above the
+practice week), because a student who clicks "Schedule" wants to see lessons. It asks
+`list_my_scheduled_sessions` for ten rows and draws all of them, so a fortnight is visible; the hero is
+just the first of that list. Styles: `shared/css/student-next.css`; copy: `student.next.*` in five
+locales.
 
 ## Student continue band
 `student.html` carries a `#student-continue` band that offers one honest next action: the last lesson

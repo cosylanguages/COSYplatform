@@ -210,13 +210,16 @@ test('no session means no hero at all', () => {
   assert.equal(renderNext(null, { translate: key => key }), '');
 });
 
-test('mount paints the hero beside the strip and hides it when the list is empty', async () => {
+test('mount paints the hero and keeps it hidden when there is no session', async () => {
   const container = { innerHTML: '', isConnected: true };
   const hero = { innerHTML: '', hidden: false };
 
   await mount({ container, hero, client: clientWith([]), translate: key => key });
   assert.equal(hero.hidden, true);
   assert.equal(hero.innerHTML, '');
+  // The timetable still explains itself on Schedule.
+  assert.equal(container.hidden, false);
+  assert.match(container.innerHTML, /student\.schedule\.empty/);
 
   const hero2 = { innerHTML: '', hidden: false };
   await mount({
@@ -230,12 +233,11 @@ test('mount paints the hero beside the strip and hides it when the list is empty
   });
   assert.equal(hero2.hidden, false);
   assert.match(hero2.innerHTML, /Raccontare un episodio/);
-  // One lesson only: the hero carries it, so the strip steps aside instead of repeating it.
-  assert.equal(container.hidden, true);
-  assert.doesNotMatch(container.innerHTML, /student-upcoming__item/);
+  assert.equal(container.hidden, false);
+  assert.match(container.innerHTML, /student-upcoming__item/);
 });
 
-test('the strip lists the lessons after the one the hero shows', async () => {
+test('the timetable lists every session, because it lives on its own view', async () => {
   const container = { innerHTML: '', hidden: true };
   const hero = { innerHTML: '', hidden: false };
   const later = session({
@@ -255,19 +257,30 @@ test('the strip lists the lessons after the one the hero shows', async () => {
   });
 
   assert.equal(container.hidden, false);
-  assert.doesNotMatch(container.innerHTML, /Raccontare un episodio/);
+  assert.match(container.innerHTML, /Raccontare un episodio/);
   assert.match(container.innerHTML, /Il congiuntivo/);
   assert.match(hero.innerHTML, /Raccontare un episodio/);
 });
 
-test('without a hero the strip keeps every session and its empty message', async () => {
-  const container = { innerHTML: '', hidden: true };
-  await mount({ container, client: clientWith([session()]), translate: key => key });
-  assert.equal(container.hidden, false);
-  assert.match(container.innerHTML, /student-upcoming__item/);
+test('the student page puts the timetable on Schedule, not under the hero', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'student.html'), 'utf8');
+  assert.match(html, /home: \[\.\.\.byId\('student-next', 'student-continue', 'student-today'\)/);
+  assert.match(html, /schedule: byId\('student-upcoming', 'student-weekly'\)/);
+});
 
-  const empty = { innerHTML: '', hidden: true };
-  await mount({ container: empty, client: clientWith([]), translate: key => key });
-  assert.equal(empty.hidden, false);
-  assert.match(empty.innerHTML, /student\.schedule\.empty/);
+test('the timetable asks for and draws more than three sessions', async () => {
+  let asked = null;
+  const client = { rpc: async (name, params) => { asked = params; return { data: [], error: null }; } };
+  await loadSessions(client, 10);
+  assert.equal(asked.p_limit, 10);
+  await loadSessions(client);
+  assert.equal(asked.p_limit, 3);
+
+  const rows = Array.from({ length: 6 }, (_, i) => session({
+    teaching_session_id: `s${i}`,
+    starts_at: `2026-12-${String(6 + i).padStart(2, '0')}T18:00:00Z`
+  })).map(normaliseSession);
+
+  assert.equal((render(rows, { translate: key => key, limit: 10 }).match(/student-upcoming__item/g) || []).length, 6);
+  assert.equal((render(rows, { translate: key => key }).match(/student-upcoming__item/g) || []).length, 3);
 });

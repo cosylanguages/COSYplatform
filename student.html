@@ -1302,6 +1302,7 @@
           container: document.getElementById('student-upcoming'),
           hero: document.getElementById('student-next'),
           locale: window.CosyI18n ? window.CosyI18n.lang : undefined,
+          limit: 10,
           client: window.CosyAuth ? window.CosyAuth.client : null,
           onData: sessions => { studentBellState.sessions = sessions; refreshStudentNotifications(); }
         });
@@ -1388,8 +1389,9 @@
       const regs = document.getElementById('cosy-regulations-card');
       const widgets = regs && regs.nextElementSibling && !regs.nextElementSibling.id ? regs.nextElementSibling : null;
       const groups = {
-        home: [...byId('student-next', 'student-continue', 'student-upcoming', 'student-today'), ...kids.filter(n => n.matches('.student-session-card'))],
-        schedule: byId('student-weekly'),
+        home: [...byId('student-next', 'student-continue', 'student-today'), ...kids.filter(n => n.matches('.student-session-card'))],
+        // "Schedule" is where the timetable lives: the next lessons, then the practice week.
+        schedule: byId('student-upcoming', 'student-weekly'),
         lessons: byId('student-lessons'),
         homework: byId('student-homework'),
         courses: [...kids.filter(n => n.matches('section[aria-labelledby="student-products-title"]')), ...(widgets ? [widgets] : [])],
