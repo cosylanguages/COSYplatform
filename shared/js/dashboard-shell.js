@@ -14,6 +14,7 @@
  *   ],
  *   defaultView: 'home',
  *   viewTitles: true,                       // add an <h1> with the nav label to every view
+ *                                           // an object like { home: false } skips the named views
  *   brand: false,                           // hide the logo when the page already has a header
  *   notifications: { items: [] },           // optional bell; pages update it with CosyShell.setNotifications()
  *                                           // an item may be { title, meta, view|href, tone, hint }
@@ -232,7 +233,9 @@
     var item = cfg.nav.filter(function (n) { return n.id === id; })[0];
     var itemLabel = item ? say(cfg, item.key, item.label) : '';
     document.title = (item ? itemLabel + ' | ' : '') + 'COSY';
-    if (cfg.viewTitles && item) {
+    var wantsTitle = cfg.viewTitles === true ||
+      (cfg.viewTitles && typeof cfg.viewTitles === 'object' && cfg.viewTitles[id] !== false);
+    if (wantsTitle && item) {
       var h = document.createElement('h1');
       h.className = 'cosy-shell__title';
       h.textContent = itemLabel;

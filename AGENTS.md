@@ -1963,6 +1963,13 @@ the current view. `shared/css/dashboard-shell.css` styles it, with a role accent
 `CosyI18n` and tags them for `applyDom`; `shell.*` keys must exist in all five locales.
 Views are functions that fill the `<main>` element and may return a cleanup callback.
 
+Each view starts with one `<h1>`: the shell writes it from the menu label when `viewTitles` is on,
+and `document.title` follows the same label. `viewTitles` also takes an object, so a page can keep a
+view's own headline: `teacher.html` passes `{ home: false }` because Home opens with "Good afternoon,
+<name>", which is already an `h1`. Where a card heading repeated the view name ("Schedule" above
+"Schedule"), the card heading is gone and its eyebrow and hint introduce it; the founder page turned
+`viewTitles` on and had no `h1` at all before.
+
 `teacher.html` keeps its menu in `teacherShellNav(isFounder)` and its user/footer block in
 `teacherShellChrome`, so the catalog page (one view, `defaultView: 'catalog'`) and the
 overview (`?view=home`, one view per menu id) share one definition. On the catalog page the

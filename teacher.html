@@ -1789,6 +1789,8 @@
 
     function teacherShellChrome({ teacherName, isFounder }) {
       return {
+        // Home opens with the greeting as its h1; every other view gets the shell's title.
+        viewTitles: { home: false },
         user: {
           name: teacherName || 'Teacher',
           label: isFounder ? 'Founder view' : 'Teacher',
@@ -1844,7 +1846,7 @@
               <header class="teacher-catalog-head">
                 <div>
                   <p class="teacher-eyebrow">Teacher workspace</p>
-                  <h1 id="teacher-catalog-title">Lesson catalog</h1>
+                  <h2 id="teacher-catalog-title">Lesson catalog</h2>
                   <p>Choose a course, open the roadmap and prepare your next class.</p>
                 </div>
                 <label class="teacher-catalog-language">
@@ -1878,7 +1880,6 @@
       CosyShell.mount({
         root: appRoot,
         role: 'teacher',
-        viewTitles: false,
         ...teacherShellChrome({ teacherName, isFounder }),
         defaultView: 'catalog',
         // This page loads no queues, so the bell points at the dashboard instead of counting.
@@ -2002,7 +2003,7 @@
             <div class="teacher-topbar" id="teacher-overview">
               <div>
                 <p class="teacher-eyebrow">${escapeHtml(clock)}</p>
-                <h1>${escapeHtml(greeting)}, ${escapeHtml(firstName)}</h1>
+                <h1 class="teacher-topbar__greeting">${escapeHtml(greeting)}, ${escapeHtml(firstName)}</h1>
                 <p class="teacher-subtitle">Your lessons, students and review queue in one place.</p>
               </div>
               <div class="teacher-topbar__actions">
@@ -2023,7 +2024,6 @@
                   <div class="teacher-card__head">
                     <div>
                       <p class="teacher-card__eyebrow">This week</p>
-                      <h2> Schedule</h2>
                       <p class="teacher-card__hint">Your local time · 50 minute lessons</p>
                     </div>
                     <div class="teacher-schedule-controls">
@@ -2208,7 +2208,6 @@
               <div class="teacher-card__head">
                 <div>
                   <p class="teacher-card__eyebrow">Progress</p>
-                  <h2>My students</h2>
                   <p class="teacher-card__hint">Recent practice, accuracy and next sessions.</p>
                 </div>
                 <button onclick="loadMyStudentsProgress()" class="teacher-chip">Refresh </button>
@@ -2295,7 +2294,6 @@
                 <div class="teacher-card__head">
                   <div>
                     <p class="teacher-card__eyebrow">Private</p>
-                    <h2> Class notes</h2>
                     <p class="teacher-card__hint">Only you can see these notes.</p>
                   </div>
                   <button onclick="loadUserNotes('teacher')" class="teacher-chip">Refresh </button>

@@ -228,3 +228,36 @@ test('the teacher menu is translated through the same keys', () => {
   assert.ok(!english.includes('Founder portal'), 'founder link only for founders');
   assert.match(english, /id="sidebar-review-count"/, 'the review badge id is kept');
 });
+
+test('viewTitles can skip named views, and the page title still follows the view', async () => {
+  const dom = new JSDOM('<body><main id="root"></main></body>', { url: 'https://x.test/page.html?view=home', runScripts: 'outside-only' });
+  const w = dom.window;
+  w.scrollTo = () => {};
+  w.eval(SHELL);
+  const root = w.document.getElementById('root');
+  w.CosyShell.mount({
+    root, role: 'teacher', brand: false, viewTitles: { home: false },
+    user: { name: 'Damir', label: 'Teacher', labelKey: 'shell.role.teacher' },
+    defaultView: 'home',
+    nav: [
+      { id: 'home', label: 'Home', key: 'shell.nav.home', icon: 'home' },
+      { id: 'students', label: 'My students', key: 'shell.nav.students', icon: 'users' }
+    ],
+    views: {
+      home: el => { el.insertAdjacentHTML('beforeend', '<h1>Good afternoon, Damir</h1>'); },
+      students: () => {}
+    }
+  });
+  await tick();
+
+  // Home keeps its own headline, so the shell adds none.
+  assert.equal(root.querySelectorAll('#cosy-shell-view h1').length, 1);
+  assert.equal(root.querySelector('#cosy-shell-view h1').textContent, 'Good afternoon, Damir');
+  assert.equal(w.document.title, 'Home | COSY');
+
+  w.CosyShell.go('students');
+  await tick();
+  const headings = [...root.querySelectorAll('#cosy-shell-view h1')].map(h => h.textContent);
+  assert.deepEqual(headings, ['My students']);
+  assert.equal(w.document.title, 'My students | COSY');
+});
