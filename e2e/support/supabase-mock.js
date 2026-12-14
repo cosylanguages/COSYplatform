@@ -327,6 +327,14 @@ class SupabaseMock {
     return jsonResponse(route, 405, { message: 'Method not mocked' });
   }
 
+  // Lessons with this outcome in the last 30 days, as founder_credit_summary() counts them.
+  recentOutcome(status) {
+    const since = Date.now() - 30 * 24 * 60 * 60 * 1000;
+    return this.teachingSessions.filter(session =>
+      session.status === status && new Date(session.starts_at).getTime() >= since
+    ).length;
+  }
+
   // Mirrors public.charge_completed_lesson(): one -1 row per completed session, never twice.
   chargeCompletedSession(session) {
     if (!session || !session.student_id) return null;
@@ -595,7 +603,9 @@ class SupabaseMock {
         students_with_credits: [...balances.values()].filter(value => value > 0).length,
         unbilled: this.teachingSessions.filter(session =>
           session.status === 'completed' && session.student_id && !charged.has(session.teaching_session_id)
-        ).length
+        ).length,
+        student_absences_30d: this.recentOutcome('no_show'),
+        teacher_absences_30d: this.recentOutcome('teacher_absent')
       }]);
     }
     if (name === 'list_my_lesson_recaps') {

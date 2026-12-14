@@ -48,6 +48,7 @@ for file in \
   tests/sql/00_prereqs.sql \
   supabase/migrations/20261214000000_lesson_credits.sql \
   supabase/migrations/20261214010000_charge_completed_lessons.sql \
+  supabase/migrations/20261214020000_lesson_outcomes.sql \
   tests/sql/30_scenarios.sql \
   tests/sql/40_rls.sql
 do
@@ -60,8 +61,9 @@ run 00_prereqs.sql >/dev/null
 echo "applying the migrations..."
 run 20261214000000_lesson_credits.sql >/dev/null
 run 20261214010000_charge_completed_lessons.sql >/dev/null
+run 20261214020000_lesson_outcomes.sql >/dev/null
 
-echo "checking what the trigger and the repair actually do..."
+echo "checking what the outcomes, the trigger and the repair actually do..."
 run 30_scenarios.sql | grep -q "all scenarios passed" || { echo "scenario checks failed"; exit 1; }
 echo "  ok"
 

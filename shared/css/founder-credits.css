@@ -100,6 +100,21 @@
   color: var(--cosy-color-ink-muted, #64748b);
 }
 
+/* A gap the founder should know about, but which needs no button of its own. */
+.credits-panel__note {
+  margin: 6px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--cosy-color-ink-muted, #64748b);
+}
+
+.credits-panel__unbilled-text {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--cosy-color-ink, #0f172a);
+}
+
 .credits-panel__status--error {
   color: #b91c1c;
 }

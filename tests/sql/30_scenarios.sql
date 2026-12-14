@@ -65,6 +65,19 @@ VALUES ('aaaaaaaa-0000-4000-8000-000000000003', '22222222-2222-4222-8222-2222222
 UPDATE public.teaching_sessions SET status = 'no_show'
 WHERE teaching_session_id = 'aaaaaaaa-0000-4000-8000-000000000003';
 
+-- 6b. Neither a lesson we failed to teach nor one that moved is charged.
+INSERT INTO public.teaching_sessions (teaching_session_id, teacher_id, student_id, starts_at)
+VALUES ('aaaaaaaa-0000-4000-8000-000000000006', '22222222-2222-4222-8222-222222222222',
+        '11111111-1111-4111-8111-111111111111', NOW() - INTERVAL '3 days');
+UPDATE public.teaching_sessions SET status = 'teacher_absent'
+WHERE teaching_session_id = 'aaaaaaaa-0000-4000-8000-000000000006';
+
+INSERT INTO public.teaching_sessions (teaching_session_id, teacher_id, student_id, starts_at)
+VALUES ('aaaaaaaa-0000-4000-8000-000000000007', '22222222-2222-4222-8222-222222222222',
+        '11111111-1111-4111-8111-111111111111', NOW() - INTERVAL '6 days');
+UPDATE public.teaching_sessions SET status = 'rescheduled'
+WHERE teaching_session_id = 'aaaaaaaa-0000-4000-8000-000000000007';
+
 -- 7. A session with no student is not charged to anyone.
 INSERT INTO public.teaching_sessions (teaching_session_id, teacher_id, student_id, starts_at, status)
 VALUES ('aaaaaaaa-0000-4000-8000-000000000004', '22222222-2222-4222-8222-222222222222',
@@ -73,8 +86,18 @@ VALUES ('aaaaaaaa-0000-4000-8000-000000000004', '22222222-2222-4222-8222-2222222
 DO $$
 BEGIN
   IF (SELECT COUNT(*) FROM public.lesson_credits) <> 1 THEN
-    RAISE EXCEPTION 'cancel, no-show and student-less lessons must not charge';
+    RAISE EXCEPTION 'cancel, no-show, teacher-absent, rescheduled and student-less lessons must not charge';
   END IF;
+END $$;
+
+-- 7b. The founder can see the two gaps that are not about money.
+DO $$
+DECLARE missed int; not_taught int;
+BEGIN
+  SELECT student_absences_30d, teacher_absences_30d INTO missed, not_taught
+  FROM public.founder_credit_summary();
+  IF missed <> 1 THEN RAISE EXCEPTION 'expected 1 student absence, got %', missed; END IF;
+  IF not_taught <> 1 THEN RAISE EXCEPTION 'expected 1 lesson we could not teach, got %', not_taught; END IF;
 END $$;
 
 -- 8. A lesson completed while the trigger was missing is visible as unbilled.

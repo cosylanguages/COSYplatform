@@ -2181,9 +2181,29 @@ when a row *becomes* `completed`, and writes the `-1` row itself. The teacher's 
 ("Lessons without a status") is therefore the only place a lesson needs to be confirmed, and it
 says so: "Lesson took place" uses one of the student's credits.
 
-Four things are deliberately not charged: a `cancelled` lesson, a `no_show` (whether a no-show
-costs a lesson is a business decision the founder makes by hand), a session with no student, and a
-second completion of the same session. The last one is enforced twice: the trigger ignores an
+The card offers five answers and charges for exactly one of them:
+
+| The teacher says | status | the student's lessons |
+| --- | --- | --- |
+| Lesson took place | `completed` | one is used |
+| Student did not come | `no_show` | none, until the founder decides |
+| I could not teach | `teacher_absent` | none, and we owe a new time |
+| Lesson was rescheduled | `rescheduled` | none yet; it is used when the new date is taught |
+| Lesson was cancelled | `cancelled` | none |
+
+An absence is the one case where a database could charge and deliberately does not. Charging the
+student automatically is the move nobody can undo from the app; not charging is recoverable,
+because the founder can charge the lesson from People and refund it if they change their mind. The
+menu opens on a disabled "Choose what happened" placeholder for the same reason: a stray Confirm
+must not spend a lesson. Each row shows the consequence of the current choice in words ("Uses one
+of Dana's lessons") before the button is pressed, and the choice is never preselected for the
+teacher.
+
+Neither an absence nor a lesson we failed to teach disappears into the table. `founder_credit_summary()`
+counts both over 30 days and the People view says them out loud, because a founder's question is
+"what is not working", not only "what is not paid".
+
+A session with no student is never charged, and neither is a second completion of the same session. The last one is enforced twice: the trigger ignores an
 update where `OLD.status` was already `completed`, and the insert carries
 `ON CONFLICT (teaching_session_id) DO NOTHING` against the partial unique index. A teacher can flip
 a status back and forth all evening and the student is charged once.
@@ -2204,8 +2224,10 @@ founder's badge reads "2 to settle" rather than hiding it behind "none left".
 Because a trigger is invisible in a unit test, `scripts/verify-credit-sql.sh`
 (`npm run check:credit-sql`) runs both credit migrations against a throwaway Postgres in Docker and
 checks what they actually do: the charge, the second completion, the cancellation, the no-show, the
-student-less session, the unbilled count, the idempotent repair, the founder-only guard, and the
-read and write policies for all four roles. It skips politely when Docker is missing. Running it is
+lesson we could not teach, the rescheduled lesson, the absence counts, the student-less session, the
+unbilled count, the idempotent repair, the founder-only guard, and the read and write policies for
+all four roles. The three credit migrations are re-runnable, so a half-applied chain can be run
+again instead of repaired by hand. It skips politely when Docker is missing. Running it is
 how the policy hole above was found.
 
 The footer carries only what has no place in the menu. Homework left the teacher and founder

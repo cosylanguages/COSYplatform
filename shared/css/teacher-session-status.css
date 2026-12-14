@@ -46,6 +46,17 @@
 .teacher-session-status .tss-done { margin: 10px 0 0; color: var(--cosy-color-ink-muted, #6F6862); }
 /* Optional comment sits under the row, aligned with the student's name. */
 .teacher-session-status .tss-extra { grid-column: 2 / -1; display: grid; gap: 8px; }
+
+/* What this answer will do, read before the button is pressed. Empty until a choice is made. */
+.teacher-session-status .tss-consequence {
+  grid-column: 2 / -1;
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--cosy-color-ink-muted, #6F6862);
+}
+
+.teacher-session-status .tss-consequence:empty { display: none; }
 .teacher-session-status .tss-toggle { display: inline-flex; align-items: center; gap: 8px; width: fit-content; color: var(--cosy-color-ink-muted, #6F6862); cursor: pointer; }
 .teacher-session-status .tss-comment {
   width: 100%;
@@ -62,6 +73,7 @@
 .teacher-session-status .tss-toggle-input:focus-visible { outline: 3px solid var(--cosy-platform-teacher); outline-offset: 2px; }
 @media (max-width: 640px) {
   .teacher-session-status .tss-extra { grid-column: 1; }
+  .teacher-session-status .tss-consequence { grid-column: 1; }
   .teacher-session-status .tss-row { grid-template-columns: 1fr; gap: 8px; }
   .teacher-session-status .tss-actions { justify-content: flex-start; }
 }

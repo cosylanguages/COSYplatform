@@ -43,6 +43,18 @@ test('history keeps finished lessons, calls an ended lesson without a status "pe
   assert.deepEqual(L.selectHistory('nope', NOW), []);
 });
 
+test('a lesson we failed to teach, and one that moved, are part of the student history', () => {
+  const history = L.selectHistory([
+    row({ teaching_session_id: 'absent', status: 'teacher_absent', starts_at: iso(NOW - 1 * DAY) }),
+    row({ teaching_session_id: 'moved', status: 'rescheduled', starts_at: iso(NOW - 2 * DAY) })
+  ], NOW);
+  assert.deepEqual(history.map(s => `${s.id}:${s.key}`), ['absent:teacher_absent', 'moved:rescheduled']);
+  assert.equal(L.summarise(history, NOW).teacher_absent, 1);
+  const html = L.render({ history, now: NOW, visible: 10 });
+  assert.match(html, /Teacher absent/);
+  assert.match(html, /Rescheduled/);
+});
+
 test('the 30-day summary ignores older lessons', () => {
   const history = L.selectHistory([
     row({ teaching_session_id: 'a' }),
@@ -50,7 +62,7 @@ test('the 30-day summary ignores older lessons', () => {
     row({ teaching_session_id: 'c', status: 'cancelled', starts_at: iso(NOW - 20 * DAY) }),
     row({ teaching_session_id: 'old', starts_at: iso(NOW - 60 * DAY) })
   ], NOW);
-  assert.deepEqual(L.summarise(history, NOW), { completed: 1, no_show: 1, cancelled: 1 });
+  assert.deepEqual(L.summarise(history, NOW), { completed: 1, no_show: 1, teacher_absent: 0, cancelled: 1 });
 });
 
 function fakeClient({ sessions = [row()], sessionsError = null, profiles = [{ id: 't1', display_name: 'Damir' }], profilesError = null, courses = [{ id: 'general-en-b1', title: 'General English B1' }], coursesThrow = false } = {}) {
@@ -198,7 +210,8 @@ test('every translation key the card uses exists in all five locales', () => {
   const source = fs.readFileSync(path.join(ROOT, 'shared/js/student-lessons.js'), 'utf8');
   // Keys ending in a dot are prefixes that the code completes at run time, so list those completions explicitly.
   const used = new Set([...source.matchAll(/'(student\.(?:lessons|schedule)\.[\w.]*\w)'/g)].map(m => m[1]));
-  ['completed', 'no_show', 'cancelled', 'pending'].forEach(status => used.add(`student.lessons.status.${status}`));
+  ['completed', 'no_show', 'teacher_absent', 'rescheduled', 'cancelled', 'pending']
+    .forEach(status => used.add(`student.lessons.status.${status}`));
   assert.ok(used.size >= 12);
   for (const lang of ['en', 'fr', 'it', 'el', 'ru']) {
     const dictionary = JSON.parse(fs.readFileSync(path.join(ROOT, 'shared/i18n', `${lang}.json`), 'utf8'));

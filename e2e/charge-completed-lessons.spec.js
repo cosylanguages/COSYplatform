@@ -94,7 +94,7 @@ test('the founder sees completed lessons that were never charged, and can close 
 
   // The notice belongs to the People view, where the repair happens.
   await page.click('.cosy-shell__nav a[data-view="people"]');
-  const notice = page.locator('#credits-unbilled');
+  const notice = page.locator('#credits-notices');
   await expect(notice).toBeVisible();
   await expect(notice).toContainText('1 completed lesson is not charged yet');
 
@@ -110,6 +110,6 @@ test('the founder sees completed lessons that were never charged, and can close 
 test('a school with nothing unbilled says nothing', async ({ browser }) => {
   const mock = new SupabaseMock({ credits: true });
   const { context, page } = await signIn(browser, mock, 'founder@cosy.test', '/founder.html');
-  await expect(page.locator('#credits-unbilled')).toBeHidden();
+  await expect(page.locator('#credits-notices')).toBeHidden();
   await context.close();
 });

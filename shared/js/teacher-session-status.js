@@ -27,10 +27,14 @@
   const MINUTE = 60 * 1000;
   const DAY = 24 * 60 * MINUTE;
 
+  // What the teacher saw. `credit` says what each answer does to the student's lessons, so the
+  // consequence is visible before the button is pressed rather than after.
   const CHOICES = [
-    { value: 'completed', label: 'Lesson took place' },
-    { value: 'no_show', label: 'Student did not come' },
-    { value: 'cancelled', label: 'Lesson cancelled' }
+    { value: 'completed', label: 'Lesson took place', credit: 'Uses one of {student}’s lessons.' },
+    { value: 'no_show', label: 'Student did not come', credit: 'No lesson is used here. It stays with {student} until the founder decides.' },
+    { value: 'teacher_absent', label: 'I could not teach', credit: 'No lesson is used. We owe {student} a new time.' },
+    { value: 'rescheduled', label: 'Lesson was rescheduled', credit: 'No lesson is used yet. It is used when the new date is taught.' },
+    { value: 'cancelled', label: 'Lesson was cancelled', credit: 'No lesson is used.' }
   ];
   const VALID = new Set(CHOICES.map(choice => choice.value));
 
@@ -75,12 +79,25 @@
       .sort((a, b) => a.startsAt - b.startsAt);
   }
 
+  function choiceFor(status) {
+    return CHOICES.find(choice => choice.value === status) || null;
+  }
+
+  // The line under a row: what this answer will do, in words the teacher can read before pressing.
+  function consequenceFor(status, student) {
+    const choice = choiceFor(status);
+    if (!choice) return '';
+    return choice.credit.replace(/\{student\}/g, student || 'the student');
+  }
+
   function summariseWeek(sessions, now) {
     const list = (Array.isArray(sessions) ? sessions : []).map(normaliseSession).filter(Boolean);
     return {
       planned: list.filter(s => s.status !== 'cancelled').length,
       completed: list.filter(s => s.status === 'completed').length,
       missed: list.filter(s => s.status === 'no_show').length,
+      teacherAbsent: list.filter(s => s.status === 'teacher_absent').length,
+      rescheduled: list.filter(s => s.status === 'rescheduled').length,
       awaiting: list.filter(s => isAwaitingStatus(s, now)).length
     };
   }
@@ -90,6 +107,8 @@
     const parts = [`${week.completed} taught`];
     if (week.awaiting) parts.push(`${week.awaiting} awaiting status`);
     if (week.missed) parts.push(`${week.missed} missed`);
+    if (week.teacherAbsent) parts.push(`${week.teacherAbsent} I could not teach`);
+    if (week.rescheduled) parts.push(`${week.rescheduled} rescheduled`);
     return parts.join(' · ');
   }
 
@@ -158,17 +177,21 @@
       const when = formatWhen(s.startsAt);
       const detail = [s.lesson || s.course, when.day].filter(Boolean).join(' · ');
       const draft = (state && state.drafts && state.drafts[s.id]) || {};
+      const chosen = draft.status || '';
       const options = CHOICES.map(c =>
-        `<option value="${c.value}"${draft.status === c.value ? ' selected' : ''}>${escapeHtml(c.label)}</option>`).join('');
+        `<option value="${c.value}"${chosen === c.value ? ' selected' : ''}>${escapeHtml(c.label)}</option>`).join('');
       const open = !!draft.open;
       return `
         <div class="tss-row" data-session-id="${escapeHtml(s.id)}">
           <div class="tss-when"><strong>${escapeHtml(when.time)}</strong></div>
           <div class="tss-who"><strong>${escapeHtml(s.student)}</strong><small>${escapeHtml(detail)}</small></div>
           <div class="tss-actions">
-            <select class="tss-select" aria-label="What happened in the lesson with ${escapeHtml(s.student)}">${options}</select>
+            <select class="tss-select" aria-label="What happened in the lesson with ${escapeHtml(s.student)}">
+              <option value=""${chosen === '' ? ' selected' : ''} disabled>Choose what happened</option>${options}
+            </select>
             <button type="button" class="tss-confirm" data-confirm>Confirm</button>
           </div>
+          <p class="tss-consequence" data-consequence>${escapeHtml(consequenceFor(chosen, s.student))}</p>
           <div class="tss-extra">
             <label class="tss-toggle"><input type="checkbox" class="tss-toggle-input"${open ? ' checked' : ''}> Add a comment</label>
             <textarea class="tss-comment" rows="2" maxlength="${MAX_COMMENT}"${open ? '' : ' hidden'} aria-label="Comment about the lesson with ${escapeHtml(s.student)}" placeholder="Saved to this lesson's notes. Keep it factual: the student's account can read lesson notes.">${escapeHtml(draft.comment || '')}</textarea>
@@ -189,7 +212,7 @@
         <div class="teacher-card__head"><div>
           <p class="teacher-card__eyebrow">Needs your confirmation</p>
           <h2 id="tss-title">Lessons without a status</h2>
-          <p class="teacher-card__hint">Tell us what happened so your week and Class health stay accurate. "Lesson took place" uses one of the student's credits.</p>
+          <p class="teacher-card__hint">Tell us what happened so your week, Class health and the student's lessons stay accurate.</p>
         </div></div>
         ${message}${items}${moreNote}${done}
       </section>`;
@@ -227,6 +250,14 @@
     }
 
     container.addEventListener('change', event => {
+      const select = event.target.closest('.tss-select');
+      if (select) {
+        const row = select.closest('[data-session-id]');
+        const line = row && row.querySelector('[data-consequence]');
+        const student = row && row.querySelector('.tss-who strong');
+        if (line) line.textContent = consequenceFor(select.value, student ? student.textContent : '');
+        return;
+      }
       const toggle = event.target.closest('.tss-toggle-input');
       if (!toggle) return;
       const area = toggle.closest('[data-session-id]').querySelector('.tss-comment');
@@ -291,6 +322,8 @@
 
   window.CosyTeacherSessionStatus = {
     CHOICES,
+    choiceFor,
+    consequenceFor,
     MAX_COMMENT,
     LOOKBACK_DAYS,
     normaliseSession,

@@ -154,10 +154,22 @@ test('a failing onData cannot break the strip', async () => {
 
 test('the founder page offers the repair only when something is unbilled', () => {
   const html = read('founder.html');
-  assert.match(html, /id="credits-unbilled" hidden/);
+  assert.match(html, /id="credits-notices" hidden/);
   assert.match(html, /data-credits-charge-unbilled/);
   assert.match(html, /rpc\('charge_unbilled_lessons', \{ p_limit: 100 \}\)/);
-  assert.match(html, /renderUnbilledNotice/);
+  assert.match(html, /renderCreditsNotices/);
+});
+
+test('the founder page also names the lessons nobody was taught', () => {
+  const html = read('founder.html');
+  assert.match(html, /summary\.student_absences_30d/);
+  assert.match(html, /summary\.teacher_absences_30d/);
+  assert.match(html, /credits\.absences\.students/);
+  assert.match(html, /credits\.absences\.teacher/);
+  // Both are statements, not jobs for the page: no button, no second repair path.
+  const start = html.indexOf('function renderCreditsNotices');
+  const notice = html.slice(start, html.indexOf('container.hidden = parts.length', start));
+  assert.equal((notice.match(/<button/g) || []).length, 1, 'only the repair gets a button');
 });
 
 test('the unbilled sentence agrees with its number', () => {

@@ -293,24 +293,44 @@
         role: 'founder',
         client: window.CosyAuth ? window.CosyAuth.client : null,
         translate: (key, params) => (window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key, params) : key),
-        onData: summary => renderUnbilledNotice(summary)
+        onData: summary => renderCreditsNotices(summary)
       });
     }
 
-    // Lessons completed before the trigger existed are not charged. Say how many, and let the
-    // founder close the gap deliberately instead of quietly rewriting balances.
-    function renderUnbilledNotice(summary) {
-      const container = document.getElementById('credits-unbilled');
+    // Three things a founder should not have to go looking for: lessons that were taught but never
+    // charged, lessons a student missed, and lessons we failed to teach. The first has a button
+    // because it is bookkeeping; the other two are for the founder to decide about.
+    function renderCreditsNotices(summary) {
+      const container = document.getElementById('credits-notices');
       if (!container) return;
-      const unbilled = summary && Number(summary.unbilled) > 0 ? Number(summary.unbilled) : 0;
-      container.hidden = unbilled === 0;
-      container.innerHTML = unbilled === 0 ? '' : `
-        <p class="credits-panel__unbilled-text" data-i18n-skip>${escapeText(
-          founderPlural('credits.unbilled.count', unbilled)
-        )}</p>
-        <button type="button" class="credits-panel__button credits-panel__button--ghost" data-credits-charge-unbilled data-i18n-skip>
-          ${escapeText(founderTranslate('credits.unbilled.action'))}
-        </button>`;
+      const count = value => (summary && Number(value) > 0 ? Number(value) : 0);
+      const unbilled = count(summary && summary.unbilled);
+      const missedByStudent = count(summary && summary.student_absences_30d);
+      const notTaught = count(summary && summary.teacher_absences_30d);
+      const parts = [];
+
+      if (unbilled > 0) {
+        parts.push(`
+          <p class="credits-panel__unbilled-text" data-i18n-skip>${escapeText(
+            founderPlural('credits.unbilled.count', unbilled)
+          )}</p>
+          <button type="button" class="credits-panel__button credits-panel__button--ghost" data-credits-charge-unbilled data-i18n-skip>
+            ${escapeText(founderTranslate('credits.unbilled.action'))}
+          </button>`);
+      }
+      if (missedByStudent > 0) {
+        parts.push(`<p class="credits-panel__note" data-i18n-skip>${escapeText(
+          founderPlural('credits.absences.students', missedByStudent)
+        )}</p>`);
+      }
+      if (notTaught > 0) {
+        parts.push(`<p class="credits-panel__note" data-i18n-skip>${escapeText(
+          founderPlural('credits.absences.teacher', notTaught)
+        )}</p>`);
+      }
+
+      container.hidden = parts.length === 0;
+      container.innerHTML = parts.join('');
     }
 
     async function chargeUnbilledLessons(button) {
@@ -711,7 +731,7 @@
           </div>
 
           <div id="credits-panel-container"></div>
-          <div id="credits-unbilled" hidden></div>
+          <div id="credits-notices" hidden></div>
 
           <div id="profiles-table-container">
             <p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;" data-i18n="founder.loadingProfiles">${window.CosyI18n.t('founder.loadingProfiles')}</p>

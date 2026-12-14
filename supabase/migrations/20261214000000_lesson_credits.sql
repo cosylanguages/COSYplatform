@@ -118,6 +118,10 @@ $$;
 
 -- The founder's question is about money not yet earned: credits a student paid for and has not
 -- spent. A student whose ledger is negative (an over-charge being corrected) counts as zero.
+-- Later migrations widen this function's return type, and CREATE OR REPLACE cannot change a
+-- row type, so the drop makes the whole chain re-runnable after a partial failure.
+DROP FUNCTION IF EXISTS public.founder_credit_summary();
+
 CREATE OR REPLACE FUNCTION public.founder_credit_summary()
 RETURNS TABLE (
   outstanding INTEGER,
