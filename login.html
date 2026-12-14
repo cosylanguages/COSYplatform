@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="shared/styles/style.css?v=20261207-1">
   <script src="vendor/supabase-js-2.49.1/supabase.js"></script>
   <script src="shared/js/config.js?v=20261207-3"></script>
+  <script src="shared/js/access-rules.js?v=20261214-1"></script>
   <script src="shared/js/auth-sso.js?v=20261207-2"></script>
   <script src="shared/js/cms-editor.js?v=20261207-3"></script>
   <script src="shared/js/i18n.js?v=20261207-3"></script>
@@ -304,9 +305,9 @@
       }
     }
 
-    // The public catalog is index.html. A plain sign-in from there must land on
-    // the personal profile, not bounce the user back to the catalog. Deep links
-    // (lesson/course/level) still return to the exact page they left.
+    // The public catalog is index.html. A plain sign-in from there lands on the
+    // workspace that owns the person's dashboard, not back on the catalog. Deep
+    // links (lesson/course/level) still return to the exact page they left.
     function isCatalogRoot(target) {
       if (!target) return true;
       try {
@@ -323,9 +324,27 @@
       }
     }
 
-    function postLoginDestination() {
+    function postLoginDestination(role) {
       const safeTarget = safeRedirect(redirectTarget);
-      return isCatalogRoot(safeTarget) ? 'profile.html' : safeTarget;
+      if (!isCatalogRoot(safeTarget)) return safeTarget;
+      return (window.CosyAccess && window.CosyAccess.landingForRole(role)) || 'profile.html';
+    }
+
+    // The profiles row is the only source of the role. If it cannot be read,
+    // return null so the caller falls back to the account page instead of
+    // guessing a workspace the role guard would reject.
+    async function roleForUser(user) {
+      if (!supabaseClient || !user) return null;
+      try {
+        const { data } = await supabaseClient
+          .from('profiles')
+          .select('role')
+          .eq('id', user.id)
+          .maybeSingle();
+        return data && data.role;
+      } catch (e) {
+        return null;
+      }
     }
 
     function showError(msgKey, fallbackMsg) {
@@ -355,7 +374,7 @@
           if (window.CosySSO && window.CosySSO.autoRedirectFromLogin) {
             await window.CosySSO.autoRedirectFromLogin(supabaseClient, session.user);
           } else {
-            window.location.href = postLoginDestination();
+            window.location.href = postLoginDestination(await roleForUser(session.user));
           }
         }
       } catch (e) {}
@@ -405,7 +424,7 @@
             await window.CosyI18n.recompute(profile);
           }
 
-          window.location.href = postLoginDestination();
+          window.location.href = postLoginDestination(profile && profile.role);
         }
       } catch (err) {
         showError('login.errUnexpected', 'An unexpected error occurred during sign in.');

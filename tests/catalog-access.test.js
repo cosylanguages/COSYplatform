@@ -76,12 +76,23 @@ test('a visitor reads the catalog and a roadmap but not a lesson', () => {
   );
 });
 
-test('the bare app root sends a visitor to the catalog and a member to the profile', () => {
+test('the bare app root sends a visitor to the catalog and a member to their workspace', () => {
   const access = loadAccessRules();
   assert.equal(access.catalogRoute({ authenticated: false, bareRoot: true }).target, 'index.html');
   assert.equal(access.catalogRoute({ authenticated: false, bareRoot: true, search: '?lang=fr' }).target, 'index.html?lang=fr');
-  assert.equal(access.catalogRoute({ authenticated: true, role: 'student', bareRoot: true }).target, 'profile.html');
-  assert.equal(access.catalogRoute({ authenticated: true, role: 'teacher', bareRoot: true }).target, 'profile.html');
+  assert.equal(access.catalogRoute({ authenticated: true, role: 'student', bareRoot: true }).target, 'student.html');
+  assert.equal(access.catalogRoute({ authenticated: true, role: 'teacher', bareRoot: true }).target, 'teacher.html');
+  assert.equal(access.catalogRoute({ authenticated: true, role: 'founder', bareRoot: true }).target, 'founder.html');
+});
+
+test('landingForRole maps only known roles', () => {
+  const access = loadAccessRules();
+  assert.equal(access.landingForRole('student'), 'student.html');
+  assert.equal(access.landingForRole('TEACHER'), 'teacher.html');
+  assert.equal(access.landingForRole(' founder '), 'founder.html');
+  assert.equal(access.landingForRole('visitor'), null);
+  assert.equal(access.landingForRole(''), null);
+  assert.equal(access.landingForRole(undefined), null);
 });
 
 test('signed-in members keep today’s routing', () => {

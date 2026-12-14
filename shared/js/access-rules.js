@@ -33,6 +33,16 @@
   }
 
   /**
+   * The workspace that owns a role's dashboard, or null for an unknown role.
+   * Callers use the null to fall back instead of sending someone to a page
+   * their role guard will reject.
+   */
+  function landingForRole(value) {
+    const role = String(value || '').trim().toLowerCase();
+    return WORKSPACES[role] || null;
+  }
+
+  /**
    * Returns the student workspace URL for a catalog visit, or null when the
    * visitor is allowed to stay in the catalog.
    */
@@ -45,7 +55,9 @@
    * Decides what the catalog entry point does for the current session.
    *
    * A visitor reads the catalog and a roadmap; a lesson link still asks for an
-   * account. A signed-in student is sent to their workspace, staff stay.
+   * account. A signed-in student is sent to their workspace, staff stay. The
+   * bare app root is the front door, so everyone signed in lands on the
+   * workspace for their role.
    *
    * @param {{authenticated?: boolean, role?: string, bareRoot?: boolean, hasLesson?: boolean,
    *   hasCourse?: boolean, hasLevel?: boolean, search?: string}} options
@@ -61,7 +73,7 @@
 
     if (opts.bareRoot) {
       return authenticated
-        ? { action: 'redirect', target: 'profile.html' }
+        ? { action: 'redirect', target: landingForRole(role) || 'profile.html' }
         : { action: 'redirect', target: 'index.html' + search };
     }
 
@@ -108,6 +120,7 @@
     isStaff,
     isStudent,
     workspaceForRole,
+    landingForRole,
     catalogRedirect,
     catalogRoute,
     visibleCourses

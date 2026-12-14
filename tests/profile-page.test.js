@@ -6,12 +6,13 @@ const path = require('node:path');
 const root = path.join(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 
-test('profile page is the post-login landing page', () => {
+test('profile page is the account page, not the post-login landing page', () => {
   const login = read('login.html');
   const sso = read('shared/js/auth-sso.js');
 
-  assert.ok(login.includes("isCatalogRoot(safeTarget) ? 'profile.html' : safeTarget"));
-  assert.ok(sso.includes("isCatalogRoot(safeTarget) ? 'profile.html' : safeTarget"));
+  assert.ok(login.includes('function postLoginDestination(role)'));
+  assert.ok(login.includes('window.CosyAccess.landingForRole(role)'));
+  assert.ok(sso.includes('landingForRole(role)'));
   assert.ok(login.includes('profile.html'));
 });
 
