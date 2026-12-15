@@ -1862,6 +1862,12 @@ and a bell item for seven days — feedback stays news longer than a recap does 
 as the row's detail. Don't let a queue row promise a page that doesn't show it: `homework.html` prints
 `homework_assignments.feedback`, so anything that answers work has to land there.
 
+Both of those live in triggers, so neither can be checked by reading the JavaScript. Run
+`npm run check:homework-sql` (Docker, Postgres 16) before touching either migration: it applies them
+against the real column definitions, seeds work that was graded and recaps written beforehand, and
+asserts what the triggers, the backfills and `list_my_homework` actually do. The unit tests read SQL as
+text; only this runs it.
+
 The other half of that loop is the recap. A recap written for a lesson answers that lesson's homework, and a
 trigger (`20261214091000`) records it on `homework_assignments.recap_id` — the column existed and was never
 filled. That single link is what lets the queue say "Answers your homework “X”" instead of only the lesson
