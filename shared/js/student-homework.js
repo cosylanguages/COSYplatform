@@ -35,7 +35,8 @@
       lessonId: String(row.lesson_id || ''),
       // What the teacher wrote, and when: the queue reads both to say "feedback is here".
       feedback: String(row.feedback || '').trim(),
-      reviewedAt: row.reviewed_at ? String(row.reviewed_at) : ''
+      reviewedAt: row.reviewed_at ? String(row.reviewed_at) : '',
+      recapId: row.recap_id ? String(row.recap_id) : ''
     };
   }
 

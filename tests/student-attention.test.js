@@ -346,3 +346,43 @@ test('several comments share one row', () => {
   assert.equal(row.titleParams.count, 2);
   assert.equal(row.href, 'homework.html');
 });
+
+test('a recap that answers homework names that homework', () => {
+  const state = computeNextSteps({
+    homework: [{
+      id: 'h1',
+      title: 'Riscrivi la storia',
+      status: 'reviewed',
+      reviewedAt: new Date(NOW - 5 * 86400000).toISOString(),
+      recapId: 'r1'
+    }],
+    recaps: [{
+      id: 'r1',
+      lessonId: 'lessons/it-b1/3.json',
+      lessonTitle: 'Raccontare un episodio',
+      createdAt: new Date(NOW - 86400000).toISOString()
+    }],
+    now: NOW
+  });
+
+  const row = state.steps.find(step => step.id === 'recaps');
+  assert.equal(row.detailKey, 'student.attention.recapAnswers');
+  assert.equal(row.detailParams.title, 'Riscrivi la storia');
+  assert.ok(!row.detail, 'the homework title replaces the lesson title');
+});
+
+test('a recap with no homework behind it keeps the lesson title', () => {
+  const state = computeNextSteps({
+    recaps: [{
+      id: 'r1',
+      lessonId: 'lessons/it-b1/9.json',
+      lessonTitle: 'Descrivere una foto',
+      createdAt: new Date(NOW - 86400000).toISOString()
+    }],
+    now: NOW
+  });
+
+  const row = state.steps.find(step => step.id === 'recaps');
+  assert.equal(row.detail, 'Descrivere una foto');
+  assert.ok(!row.detailKey);
+});

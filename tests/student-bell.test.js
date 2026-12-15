@@ -309,3 +309,19 @@ test('the bell forgets a comment after a week', () => {
 
   assert.equal(items.length, 0);
 });
+
+test('the bell says which homework the recap answers', () => {
+  const items = computeBell({
+    homework: [{ id: 'h1', title: 'Riscrivi la storia', status: 'done', recapId: 'r1' }],
+    recaps: [{
+      id: 'r1',
+      lessonTitle: 'Raccontare un episodio',
+      createdAt: new Date(NOW - 86400000).toISOString()
+    }],
+    now: NOW,
+    translate: en
+  });
+
+  const recap = items.find(item => item.id === 'recaps');
+  assert.equal(recap.meta, 'Answers “Riscrivi la storia”');
+});

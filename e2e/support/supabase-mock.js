@@ -335,6 +335,17 @@ class SupabaseMock {
         shared_at: new Date(Date.now() - 9 * 86400000).toISOString()
       }
     ];
+    this.linkRecapsToHomework();
+  }
+
+  // Same shape as public.sync_homework_recap_link(): a recap answers its lesson's homework.
+  linkRecapsToHomework() {
+    const recaps = Array.isArray(this.recaps) ? this.recaps : [];
+    this.assignments.forEach(row => {
+      if (!row || !row.student_id || !row.lesson_id) return;
+      const recap = recaps.find(item => item && item.student_id === row.student_id && item.lesson_id === row.lesson_id);
+      if (recap) row.recap_id = recap.recap_id;
+    });
   }
 
   profileFor(email) {
@@ -614,6 +625,7 @@ class SupabaseMock {
         ...body
       };
       this.recaps.unshift(row);
+      this.linkRecapsToHomework();
       return row;
     }
     return { ...body };

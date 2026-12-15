@@ -40,6 +40,7 @@
     'student.attention.waitingOne': '1 homework with your teacher',
     'student.attention.waiting': '{count} homework with your teacher',
     'student.attention.waitingDetail': 'Waiting for feedback',
+    'student.attention.recapAnswers': 'Answers your homework “{title}”',
     'student.attention.readRecapOne': 'Read “{title}”',
     'student.attention.readRecaps': 'Read the recaps',
     'student.attention.noLessonTitle': 'No lesson booked yet',
@@ -130,6 +131,12 @@
     return `${value.slice(0, limit - 1).trimEnd()}…`;
   }
 
+  // The recap records which homework it answers; that is the only link worth trusting.
+  function answeredHomework(homework, recap) {
+    const rows = Array.isArray(homework) ? homework : [];
+    return rows.find(row => row && row.recapId && recap && row.recapId === recap.id) || null;
+  }
+
   function freshFeedback(homework, now) {
     return (Array.isArray(homework) ? homework : [])
       .filter(row => {
@@ -210,13 +217,16 @@
     if (fresh.length) {
       const only = oneOf(fresh);
       const lessonTitle = only ? (only.lessonTitle || '') : '';
+      // A recap that closes homework says so, so the student can tell which work it answers.
+      const answered = only ? answeredHomework(homework, only) : null;
       steps.push({
         id: 'recaps',
         icon: 'send',
         titleKey: fresh.length === 1 ? 'student.bell.recaps.one' : 'student.bell.recaps.many',
         titleParams: fresh.length === 1 ? undefined : { count: fresh.length },
-        detail: lessonTitle,
-        detailKey: lessonTitle ? '' : 'student.bell.recapsMeta',
+        detail: answered ? '' : lessonTitle,
+        detailKey: answered ? 'student.attention.recapAnswers' : (lessonTitle ? '' : 'student.bell.recapsMeta'),
+        detailParams: answered ? { title: answered.title } : undefined,
         verbKey: lessonTitle ? 'student.attention.readRecapOne' : 'student.attention.readRecaps',
         verbParams: lessonTitle ? { title: lessonTitle } : undefined,
         href: '#student-recaps',

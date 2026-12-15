@@ -49,6 +49,11 @@
     return Math.max(0, Math.round((start - now) / 60000));
   }
 
+  function answeredHomework(homework, recap) {
+    const rows = Array.isArray(homework) ? homework : [];
+    return rows.find(row => row && row.recapId && recap && row.recapId === recap.id) || null;
+  }
+
   function freshRecaps(recaps, now) {
     return (Array.isArray(recaps) ? recaps : []).filter(recap => {
       const ms = new Date(recap && recap.createdAt).getTime();
@@ -120,13 +125,16 @@
 
     const recaps = freshRecaps(opts.recaps, now);
     if (recaps.length) {
+      const answered = recaps.length === 1 ? answeredHomework(homework, recaps[0]) : null;
       items.push({
         id: 'recaps',
         view: 'recaps',
         title: recapTitle(t, recaps.length),
-        meta: recaps.length === 1 && recaps[0].lessonTitle
-          ? recaps[0].lessonTitle
-          : say(t, 'student.bell.recapsMeta', null, 'Recaps')
+        meta: answered
+          ? say(t, 'student.bell.recapsAnswers', { title: answered.title }, 'Answers “{title}”')
+          : recaps.length === 1 && recaps[0].lessonTitle
+            ? recaps[0].lessonTitle
+            : say(t, 'student.bell.recapsMeta', null, 'Recaps')
       });
     }
 

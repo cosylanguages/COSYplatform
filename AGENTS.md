@@ -1862,6 +1862,12 @@ and a bell item for seven days — feedback stays news longer than a recap does 
 as the row's detail. Don't let a queue row promise a page that doesn't show it: `homework.html` prints
 `homework_assignments.feedback`, so anything that answers work has to land there.
 
+The other half of that loop is the recap. A recap written for a lesson answers that lesson's homework, and a
+trigger (`20261214091000`) records it on `homework_assignments.recap_id` — the column existed and was never
+filled. That single link is what lets the queue say "Answers your homework “X”" instead of only the lesson
+title, and what lets the graded homework offer "Your teacher covered this in the recap". When a recap has no
+homework behind it, it falls back to naming the lesson; never invent a link the data doesn't hold.
+
 Deadline wording lives in `shared/js/due-words.js` (`window.CosyDueWords.words(dueAt, now, prefix)`), so a
 teacher and a student describing the same deadline say the same thing: the caller supplies the key prefix
 (`student.attention`, `teacher.attention`) and each locale supplies the words. Count days in local

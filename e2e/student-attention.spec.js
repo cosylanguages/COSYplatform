@@ -129,5 +129,21 @@ test('the feedback row opens the page where the comment is printed', async ({ br
   await expect(page).toHaveURL(/homework\.html\?/);
   await expect(page.locator('body')).toContainText('Ottimo uso del passato prossimo.');
 
+  // The comment and the recap are two halves of the same answer, so the page offers both.
+  const recapLink = page.locator('.hw-recap-note a');
+  await expect(recapLink).toHaveAttribute('href', /student\.html\?view=recaps/);
+  await recapLink.click();
+  await expect(page).toHaveURL(/student\.html\?view=recaps/);
+
+  await context.close();
+});
+
+test('the recap says which homework it answers', async ({ browser }) => {
+  const { context, page } = await signIn(browser, new SupabaseMock({ homework: true }));
+
+  const row = page.locator('#student-attention .student-attention__item').filter({ hasText: 'Answers your homework' });
+  await expect(row).toHaveCount(1);
+  await expect(row).toContainText('Riscrivi la storia');
+
   await context.close();
 });
