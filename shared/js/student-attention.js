@@ -9,13 +9,16 @@
   'use strict';
 
   const RECAP_FRESH_MS = 3 * 24 * 60 * 60 * 1000;
+  // Feedback stays news longer than a recap does: it answers work the student did,
+  // and they may not open the app for a few days after the lesson.
+  const FEEDBACK_FRESH_MS = 7 * 24 * 60 * 60 * 1000;
   // A lesson that started a moment ago still counts as booked.
   const GRACE_MS = 5 * 60 * 1000;
 
   const DEFAULTS = {
     'student.attention.kicker': 'What’s next',
     'student.attention.title': 'Waiting on you',
-    'student.attention.hint': 'Homework and recaps you owe nobody but yourself.',
+    'student.attention.hint': 'Homework, recaps, and anything your teacher sent back.',
     'student.attention.itemsOne': '1 thing to do',
     'student.attention.items': '{count} things to do',
     'student.attention.allClear': 'All clear',
@@ -29,6 +32,11 @@
     'student.attention.dueOverdueOne': 'Overdue since yesterday',
     'student.attention.dueOverdue': 'Overdue by {count} days',
     'student.attention.overdueDetail': '{count} are overdue',
+    'student.attention.feedbackOne': 'Feedback on “{title}”',
+    'student.attention.feedback': '{count} pieces of feedback',
+    'student.attention.feedbackDetail': 'From your teacher',
+    'student.attention.readFeedbackOne': 'Read the feedback',
+    'student.attention.readFeedback': 'Read the feedback',
     'student.attention.waitingOne': '1 homework with your teacher',
     'student.attention.waiting': '{count} homework with your teacher',
     'student.attention.waitingDetail': 'Waiting for feedback',
@@ -39,6 +47,9 @@
     'student.attention.book': 'Book a lesson',
     'student.bell.homeworkOne': '1 homework to do',
     'student.bell.homework': '{count} homework to do',
+    'student.bell.feedbackOne': 'Feedback on “{title}”',
+    'student.bell.feedback': '{count} pieces of feedback',
+    'student.bell.feedbackMeta': 'From your teacher',
     'student.bell.waitingOne': '1 homework with your teacher',
     'student.bell.waiting': '{count} homework with your teacher',
     'student.bell.waitingMeta': 'Waiting for feedback',
@@ -112,6 +123,23 @@
     return Array.isArray(list) && list.length === 1 ? list[0] : null;
   }
 
+  // The teacher's own words, cut to the length a queue row can hold.
+  function snippet(text, limit = 90) {
+    const value = String(text || '').replace(/\s+/g, ' ').trim();
+    if (value.length <= limit) return value;
+    return `${value.slice(0, limit - 1).trimEnd()}…`;
+  }
+
+  function freshFeedback(homework, now) {
+    return (Array.isArray(homework) ? homework : [])
+      .filter(row => {
+        if (!row || row.status !== 'reviewed' || !row.reviewedAt) return false;
+        const ms = new Date(row.reviewedAt).getTime();
+        return !Number.isNaN(ms) && now - ms <= FEEDBACK_FRESH_MS && ms <= now;
+      })
+      .sort((a, b) => new Date(b.reviewedAt).getTime() - new Date(a.reviewedAt).getTime());
+  }
+
   function computeNextSteps({ homework, sessions, recaps, now = Date.now() }) {
     // Soonest deadline first: the order of the list is the order of the work.
     const due = (Array.isArray(homework) ? homework : [])
@@ -144,6 +172,25 @@
       });
     }
 
+    // Work that came back: the answer the student was waiting for, while it is still news.
+    const graded = freshFeedback(homework, now);
+    if (graded.length) {
+      const only = oneOf(graded);
+      steps.push({
+        id: 'feedback',
+        icon: 'check',
+        titleKey: graded.length === 1 ? 'student.attention.feedbackOne' : 'student.attention.feedback',
+        titleParams: graded.length === 1 ? { title: only.title } : { count: graded.length },
+        detail: only ? (snippet(only.feedback) || [only.courseTitle].filter(Boolean).join(' · ')) : '',
+        detailKey: only ? '' : 'student.attention.feedbackDetail',
+        verbKey: only ? 'student.attention.readFeedbackOne' : 'student.attention.readFeedback',
+        // One piece of work opens its own page, where the comment is printed; several
+        // are a list, and a list is a view swap.
+        href: only ? homeworkHref(only) : 'homework.html',
+        view: only ? '' : 'homework'
+      });
+    }
+
     if (waiting.length) {
       const only = oneOf(waiting);
       steps.push({
@@ -156,7 +203,7 @@
         verbKey: only ? 'student.attention.openHomeworkOne' : 'student.attention.openHomework',
         verbParams: only ? { title: only.title } : undefined,
         href: only ? homeworkHref(only) : 'homework.html',
-        view: 'homework'
+        view: only ? '' : 'homework'
       });
     }
 

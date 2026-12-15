@@ -87,6 +87,24 @@
       });
     }
 
+    // Graded work is news the student has not read yet; the queue counts the same window.
+    const FEEDBACK_FRESH_MS = 7 * 24 * 60 * 60 * 1000;
+    const graded = homework.filter(row => {
+      if (!row || row.status !== 'reviewed' || !row.reviewedAt) return false;
+      const ms = new Date(row.reviewedAt).getTime();
+      return !Number.isNaN(ms) && now - ms <= FEEDBACK_FRESH_MS && ms <= now;
+    });
+    if (graded.length) {
+      items.push({
+        id: 'feedback',
+        view: 'homework',
+        title: graded.length === 1
+          ? say(t, 'student.bell.feedbackOne', { title: graded[0].title }, 'Feedback on “{title}”')
+          : say(t, 'student.bell.feedback', { count: graded.length }, '{count} pieces of feedback'),
+        meta: say(t, 'student.bell.feedbackMeta', null, 'From your teacher')
+      });
+    }
+
     // The queue shows work that is with the teacher; the bell must say the same.
     const waiting = homework.filter(row => row && row.status === 'submitted');
     if (waiting.length) {

@@ -51,3 +51,48 @@ test('grading a piece of work ends by naming the next step, not by dumping the t
 
   await context.close();
 });
+
+// The loop, end to end: the teacher's grading has to reach the student's own screens.
+test('the student hears about the feedback the teacher just wrote', async ({ browser }) => {
+  const mock = new SupabaseMock({ submissions: true, submittedHomework: true });
+  const teacherContext = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+  const teacher = await teacherContext.newPage();
+  await mock.install(teacher);
+  await teacher.goto('/login.html');
+  await teacher.fill('#email', 'teacher@cosy.test');
+  await teacher.fill('#password', 'cosy-test');
+  await teacher.click('#submit-btn');
+  await teacher.waitForURL(/\/teacher\.html/);
+  await teacher.goto('/teacher.html?view=review');
+  await teacher.waitForSelector('#student-submissions-container textarea');
+  await teacher.locator('#student-submissions-container textarea').first().fill('Ottimo uso del passato prossimo.');
+  await teacher.locator('#student-submissions-container button:has-text("Mark reviewed")').first().click();
+  await teacher.waitForSelector('.teacher-review-next');
+
+  // Same browser, same mock: the student now opens their dashboard.
+  const studentContext = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+  const student = await studentContext.newPage();
+  await mock.install(student);
+  await student.goto('/login.html');
+  await student.fill('#email', 'student@cosy.test');
+  await student.fill('#password', 'cosy-test');
+  await student.click('#submit-btn');
+  await student.waitForSelector('.cosy-shell__nav a[data-view]');
+
+  const card = student.locator('#student-attention');
+  const row = card.locator('.student-attention__item').filter({ hasText: 'Feedback on' });
+  await expect(row).toHaveCount(1);
+  await expect(row).toContainText('Riscrivi la storia');
+  await expect(row).toContainText('Ottimo uso del passato prossimo.');
+  await expect(row).toContainText('Read the feedback');
+
+  // The work is no longer "with your teacher": it came back.
+  await expect(card).not.toContainText('with your teacher');
+
+  // And the bell agrees, or the student trusts neither surface.
+  await student.click('#cosy-shell-bell');
+  await expect(student.locator('.cosy-shell__bell-item').filter({ hasText: 'Feedback on' })).toHaveCount(1);
+
+  await teacherContext.close();
+  await studentContext.close();
+});

@@ -1854,6 +1854,14 @@ no toast fires on top of it — one action gets one acknowledgement. And an empt
 "unreviewed" filter says "Nothing waiting for review.", because a clear desk and a failed load must not
 read the same.
 
+The student's loop closes on feedback. A teacher grades in "Work to review", which writes
+`lesson_submissions`; the student's homework row lives in `homework_assignments`. A trigger
+(`20261214090000`) copies the grading onto that row, so the feedback the teacher wrote is the feedback the
+student's page prints, and the row stops saying "with your teacher". The student then sees it as a queue row
+and a bell item for seven days — feedback stays news longer than a recap does — with the teacher's own words
+as the row's detail. Don't let a queue row promise a page that doesn't show it: `homework.html` prints
+`homework_assignments.feedback`, so anything that answers work has to land there.
+
 Deadline wording lives in `shared/js/due-words.js` (`window.CosyDueWords.words(dueAt, now, prefix)`), so a
 teacher and a student describing the same deadline say the same thing: the caller supplies the key prefix
 (`student.attention`, `teacher.attention`) and each locale supplies the words. Count days in local

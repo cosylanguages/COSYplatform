@@ -32,7 +32,10 @@
       dueAt: dueAt ? dueAt.toISOString() : '',
       courseId: String(row.course_id || ''),
       courseTitle: String(row.course_title || row.course_id || ''),
-      lessonId: String(row.lesson_id || '')
+      lessonId: String(row.lesson_id || ''),
+      // What the teacher wrote, and when: the queue reads both to say "feedback is here".
+      feedback: String(row.feedback || '').trim(),
+      reviewedAt: row.reviewed_at ? String(row.reviewed_at) : ''
     };
   }
 

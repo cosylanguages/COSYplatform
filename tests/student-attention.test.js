@@ -270,3 +270,79 @@ test('reviewed and cancelled homework leaves the queue alone', () => {
 
   assert.equal(state.total, 0);
 });
+
+// The last joint: the teacher answered, and the student should hear it.
+test('graded work shows the teacher’s own words', () => {
+  const state = computeNextSteps({
+    homework: [{
+      id: 'h1',
+      title: 'Riscrivi la storia',
+      courseTitle: 'Italian B1',
+      status: 'reviewed',
+      feedback: 'Ottimo uso del passato prossimo. Attenta agli accenti.',
+      reviewedAt: new Date(NOW - 2 * 86400000).toISOString()
+    }],
+    now: NOW
+  });
+
+  const row = state.steps.find(step => step.id === 'feedback');
+  assert.ok(row, 'graded work needs a row while it is news');
+  assert.equal(row.titleKey, 'student.attention.feedbackOne');
+  assert.equal(row.titleParams.title, 'Riscrivi la storia');
+  assert.equal(row.detail, 'Ottimo uso del passato prossimo. Attenta agli accenti.');
+  assert.equal(row.verbKey, 'student.attention.readFeedbackOne');
+  assert.ok(!row.tone, 'feedback is good news, not an alarm');
+});
+
+test('a long comment is cut where the row can hold it', () => {
+  const long = 'Ottimo lavoro. '.repeat(20);
+  const state = computeNextSteps({
+    homework: [{ id: 'h1', title: 'Essay', status: 'reviewed', feedback: long, reviewedAt: new Date(NOW - 86400000).toISOString() }],
+    now: NOW
+  });
+
+  const row = state.steps.find(step => step.id === 'feedback');
+  assert.ok(row.detail.length <= 90, `snippet was ${row.detail.length} characters`);
+  assert.ok(row.detail.endsWith('…'));
+});
+
+test('feedback older than a week stops being news', () => {
+  const state = computeNextSteps({
+    homework: [{
+      id: 'h1',
+      title: 'Essay',
+      status: 'reviewed',
+      feedback: 'Good work.',
+      reviewedAt: new Date(NOW - 8 * 86400000).toISOString()
+    }],
+    sessions: [{ startsAt: new Date(NOW + 86400000).toISOString() }],
+    now: NOW
+  });
+
+  assert.equal(state.total, 0, 'an old comment is not a thing to do today');
+});
+
+test('graded work with no comment still says who answered it', () => {
+  const state = computeNextSteps({
+    homework: [{ id: 'h1', title: 'Essay', courseTitle: 'Italian B1', status: 'reviewed', reviewedAt: new Date(NOW - 3600000).toISOString() }],
+    now: NOW
+  });
+
+  const row = state.steps.find(step => step.id === 'feedback');
+  assert.equal(row.detail, 'Italian B1');
+});
+
+test('several comments share one row', () => {
+  const state = computeNextSteps({
+    homework: [
+      { id: 'h1', title: 'One', status: 'reviewed', reviewedAt: new Date(NOW - 3600000).toISOString() },
+      { id: 'h2', title: 'Two', status: 'reviewed', reviewedAt: new Date(NOW - 7200000).toISOString() }
+    ],
+    now: NOW
+  });
+
+  const row = state.steps.find(step => step.id === 'feedback');
+  assert.equal(row.titleKey, 'student.attention.feedback');
+  assert.equal(row.titleParams.count, 2);
+  assert.equal(row.href, 'homework.html');
+});

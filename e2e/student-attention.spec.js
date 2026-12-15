@@ -118,3 +118,16 @@ test('handed-in homework waits in the queue and in the bell at the same time', a
 
   await context.close();
 });
+
+test('the feedback row opens the page where the comment is printed', async ({ browser }) => {
+  const { context, page } = await signIn(browser, new SupabaseMock({ gradedHomework: true, courseAccess: 'general-it-b1' }));
+
+  const row = page.locator('#student-attention .student-attention__item').filter({ hasText: 'Read the feedback' });
+  await expect(row).toHaveCount(1);
+  await row.click();
+
+  await expect(page).toHaveURL(/homework\.html\?/);
+  await expect(page.locator('body')).toContainText('Ottimo uso del passato prossimo.');
+
+  await context.close();
+});

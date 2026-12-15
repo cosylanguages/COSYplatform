@@ -111,6 +111,18 @@ class SupabaseMock {
     ];
     this.requests = [];
     this.grants = [];
+    // A course the student can open, for tests that follow a link into homework.html.
+    if (options.courseAccess) {
+      const ids = Array.isArray(options.courseAccess) ? options.courseAccess : [options.courseAccess];
+      ids.forEach((courseId, index) => {
+        this.grants.push({
+          grant_id: `aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa${String(index).padStart(2, '0')}`,
+          student_id: '11111111-1111-4111-8111-111111111111',
+          course_id: courseId,
+          status: 'active'
+        });
+      });
+    }
     this.reports = [];
     this.blocks = [];
     this.audit = [];
@@ -235,8 +247,24 @@ class SupabaseMock {
       }
     ] : [];
 
+    // Work that came back: the teacher has answered, and the student has not read it yet.
+    this.gradedHomework = options.gradedHomework === true ? [
+      {
+        homework_id: '99999999-9999-4999-8999-999999999999',
+        student_id: '11111111-1111-4111-8111-111111111111',
+        course_id: 'general-it-b1',
+        course_title: 'Italian B1',
+        lesson_id: 'lessons/it-b1/3.json',
+        title: 'Riscrivi la storia',
+        status: 'reviewed',
+        feedback: 'Ottimo uso del passato prossimo. Attenta agli accenti.',
+        due_at: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000).toISOString(),
+        reviewed_at: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString()
+      }
+    ] : [];
+
     // Handed in and not yet marked: the student is waiting on the teacher.
-    this.homework = options.submittedHomework === true ? [
+    this.homework = options.gradedHomework === true ? this.gradedHomework : options.submittedHomework === true ? [
       {
         homework_id: 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee',
         student_id: '11111111-1111-4111-8111-111111111111',
@@ -259,6 +287,12 @@ class SupabaseMock {
         due_at: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString()
       }
     ] : [];
+
+    // homework.html selects the table directly, so the fixture lives in both places.
+    const knownHomework = new Set(this.assignments.map(row => row.homework_id));
+    this.homework.forEach(row => {
+      if (!knownHomework.has(row.homework_id)) this.assignments.push(row);
+    });
     this.recaps = [
       {
         recap_id: 'cccccccc-cccc-4ccc-8ccc-cccccccccccc',
@@ -400,6 +434,11 @@ class SupabaseMock {
         Object.assign(row, body);
         // The real database has a trigger on this transition; the mock mirrors it so the
         // student's balance moves the same way in a test as it does in production.
+        // Mirrors the trigger from 20261214090000: grading a submission answers the
+        // homework row for that lesson, and the student's queue reads that row.
+        if (table === 'lesson_submissions' && body.status === 'reviewed' && before !== 'reviewed') {
+          this.reviewHomeworkFor(row);
+        }
         if (table === 'teaching_sessions' && before !== body.status) {
           if (body.status === 'completed') this.chargeCompletedSession(row);
           if (body.status === 'no_show') this.chargeCompletedSession(row, 'no_show');
@@ -424,6 +463,24 @@ class SupabaseMock {
     }
 
     return jsonResponse(route, 405, { message: 'Method not mocked' });
+  }
+
+  // Same shape as public.sync_homework_review_from_submission().
+  reviewHomeworkFor(submission) {
+    if (!submission || !submission.student_id || !submission.lesson_id) return [];
+    const answered = this.assignments.filter(row =>
+      row.student_id === submission.student_id &&
+      row.lesson_id === submission.lesson_id &&
+      row.status === 'submitted'
+    );
+    const stamp = submission.reviewed_at || new Date().toISOString();
+    answered.forEach(row => {
+      row.status = 'reviewed';
+      row.feedback = submission.feedback || row.feedback || null;
+      row.reviewed_at = stamp;
+      row.updated_at = new Date().toISOString();
+    });
+    return answered;
   }
 
   // Lessons with this outcome in the last 30 days, as founder_credit_summary() counts them.

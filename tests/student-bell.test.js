@@ -273,3 +273,39 @@ test('marked homework is not waiting', () => {
 
   assert.equal(items.length, 0);
 });
+
+// The queue shows the comment; the bell must not stay silent about it.
+test('graded work rings the bell while the comment is still news', () => {
+  const items = computeBell({
+    homework: [{
+      id: 'h1',
+      title: 'Riscrivi la storia',
+      status: 'reviewed',
+      feedback: 'Ottimo lavoro.',
+      reviewedAt: new Date(NOW - 2 * 86400000).toISOString()
+    }],
+    now: NOW,
+    translate: en
+  });
+
+  assert.equal(ids(items).join(','), 'feedback');
+  assert.equal(items[0].title, 'Feedback on “Riscrivi la storia”');
+  assert.equal(items[0].meta, 'From your teacher');
+  assert.equal(items[0].view, 'homework');
+});
+
+test('the bell forgets a comment after a week', () => {
+  const items = computeBell({
+    homework: [{
+      id: 'h1',
+      title: 'Riscrivi la storia',
+      status: 'reviewed',
+      feedback: 'Ottimo lavoro.',
+      reviewedAt: new Date(NOW - 9 * 86400000).toISOString()
+    }],
+    now: NOW,
+    translate: en
+  });
+
+  assert.equal(items.length, 0);
+});
