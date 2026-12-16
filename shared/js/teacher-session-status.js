@@ -11,12 +11,12 @@
  * or permission. The write only applies while the row is still 'scheduled', so a stale
  * tab can never overwrite a status that was set somewhere else.
  *
- * An optional comment is appended to the row's existing `notes`, never written over them.
- * Note: the student read policy on teaching_sessions returns whole rows, so lesson notes are
- * readable by the student's own account. The page never shows them, but they are not private,
- * and the wording shown to the teacher says so.
- * The list function does not return `notes`, so the current notes and `updated_at` are read
- * just before saving, and the write only applies if `updated_at` has not moved since.
+ * An optional comment is a private note. It is saved in public.teaching_session_notes, which only the
+ * teacher of the session and the founder can read; a student has no access to it. It is never written
+ * to public.teaching_sessions, because a student can read every column of their own session rows.
+ * The status is saved first (and only while the lesson is still 'scheduled'), then the comment is
+ * appended to any earlier note, tied to the note's updated_at so a stale tab cannot overwrite it.
+ * If the status saves but the comment cannot, the teacher is told, and the status stays saved.
  */
 (function () {
   'use strict';
@@ -114,41 +114,61 @@
     return String(comment == null ? '' : comment).trim().slice(0, MAX_COMMENT);
   }
 
+  // Appends to the teacher's private note on this session, or creates it. The write is tied to the version
+  // that was read, so a note edited in another tab is never overwritten.
+  async function saveNote(client, sessionId, note) {
+    const read = await client
+      .from('teaching_session_notes')
+      .select('notes, updated_at')
+      .eq('teaching_session_id', sessionId);
+    if (read.error) throw read.error;
+    const existing = Array.isArray(read.data) && read.data.length ? read.data[0] : null;
+    if (existing) {
+      const text = existing.notes && String(existing.notes).trim()
+        ? `${String(existing.notes).trimEnd()}\n\n${note}`
+        : note;
+      let query = client.from('teaching_session_notes').update({ notes: text }).eq('teaching_session_id', sessionId);
+      if (existing.updated_at) query = query.eq('updated_at', existing.updated_at);
+      const { data, error } = await query.select('teaching_session_id');
+      if (error) throw error;
+      if (!Array.isArray(data) || data.length === 0) throw new Error('The note was edited in the meantime.');
+      return;
+    }
+    const { data, error } = await client
+      .from('teaching_session_notes')
+      .insert({ teaching_session_id: sessionId, notes: note })
+      .select('teaching_session_id');
+    if (error) throw error;
+    if (!Array.isArray(data) || data.length === 0) throw new Error('The note was not saved.');
+  }
+
   // Only changes a row that is still 'scheduled'. Row-level security hides rows the
   // teacher does not own by returning nothing, so "no row updated" covers both cases.
+  // Resolves to { session, commentSaved }.
   async function setStatus(client, sessionId, status, comment) {
     if (!VALID.has(status)) throw new Error('Choose what happened first.');
     if (!sessionId) throw new Error('This lesson could not be identified.');
     const note = cleanComment(comment);
-    const notUpdated = 'This lesson could not be updated. It may already have a status, or it was edited in the meantime.';
-    const values = { status };
-    let version = null;
-
-    if (note) {
-      const read = await client
-        .from('teaching_sessions')
-        .select('notes, updated_at')
-        .eq('teaching_session_id', sessionId)
-        .eq('status', 'scheduled');
-      if (read.error) throw read.error;
-      if (!Array.isArray(read.data) || read.data.length === 0) throw new Error(notUpdated);
-      const existing = read.data[0].notes;
-      version = read.data[0].updated_at || null;
-      values.notes = existing && String(existing).trim()
-        ? `${String(existing).trimEnd()}\n\n${note}`
-        : note;
-    }
-
-    let query = client
+    const { data, error } = await client
       .from('teaching_sessions')
-      .update(values)
+      .update({ status })
       .eq('teaching_session_id', sessionId)
-      .eq('status', 'scheduled');
-    if (version) query = query.eq('updated_at', version);
-    const { data, error } = await query.select('teaching_session_id');
+      .eq('status', 'scheduled')
+      .select('teaching_session_id');
     if (error) throw error;
-    if (!Array.isArray(data) || data.length === 0) throw new Error(notUpdated);
-    return data[0];
+    if (!Array.isArray(data) || data.length === 0) {
+      throw new Error('This lesson could not be updated. It may already have a status.');
+    }
+    let commentSaved = true;
+    if (note) {
+      try {
+        await saveNote(client, sessionId, note);
+      } catch (noteError) {
+        console.warn('[teacher-session-status] The status was saved but the comment was not:', noteError);
+        commentSaved = false;
+      }
+    }
+    return { session: data[0], commentSaved };
   }
 
   function render(rows, state) {
@@ -171,7 +191,7 @@
           </div>
           <div class="tss-extra">
             <label class="tss-toggle"><input type="checkbox" class="tss-toggle-input"${open ? ' checked' : ''}> Add a comment</label>
-            <textarea class="tss-comment" rows="2" maxlength="${MAX_COMMENT}"${open ? '' : ' hidden'} aria-label="Comment about the lesson with ${escapeHtml(s.student)}" placeholder="Saved to this lesson's notes. Keep it factual: the student's account can read lesson notes.">${escapeHtml(draft.comment || '')}</textarea>
+            <textarea class="tss-comment" rows="2" maxlength="${MAX_COMMENT}"${open ? '' : ' hidden'} aria-label="Comment about the lesson with ${escapeHtml(s.student)}" placeholder="Private note: only you and the founder can see this.">${escapeHtml(draft.comment || '')}</textarea>
           </div>
         </div>`;
     }).join('');
@@ -183,7 +203,9 @@
       : '';
     const message = state && state.error
       ? `<p class="tss-error" role="alert">${escapeHtml(state.error)}</p>`
-      : '';
+      : state && state.warning
+        ? `<p class="tss-error" role="alert">${escapeHtml(state.warning)}</p>`
+        : '';
     return `
       <section class="teacher-card teacher-session-status" aria-labelledby="tss-title">
         <div class="teacher-card__head"><div>
@@ -260,11 +282,13 @@
       busy = true;
       button.disabled = true;
       try {
-        await setStatus(client, row.getAttribute('data-session-id'), select.value, comment);
+        const result = await setStatus(client, row.getAttribute('data-session-id'), select.value, comment);
         delete drafts[row.getAttribute('data-session-id')];
         rows = rows.filter(s => s.id !== row.getAttribute('data-session-id'));
         onCount(rows.length);
-        paint();
+        paint(result.commentSaved === false
+          ? { warning: 'The status was saved, but your comment could not be saved. You can add it again later.' }
+          : undefined);
         onChanged();
       } catch (error) {
         const state = { error: error && error.message ? error.message : 'Could not save. Please try again.' };

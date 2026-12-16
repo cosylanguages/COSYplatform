@@ -73,8 +73,10 @@ test('it also reads the camelCase sessions the schedule already builds', () => {
 
 const VERSION = '2026-12-07T20:00:00.123456+00:00';
 
-// Chainable and awaitable like the Supabase query builder. A select() before any update() reads the row.
-function fakeClient({ rows = [], updateRows = [{ teaching_session_id: 's1' }], updateError = null, rpcError = null, readRows } = {}) {
+// Chainable and awaitable like the Supabase query builder. It knows two tables: teaching_sessions (the
+// status) and teaching_session_notes (the private comment). A select() before any write reads.
+function fakeClient({ rows = [], updateRows = [{ teaching_session_id: 's1' }], updateError = null, rpcError = null,
+  noteRows = [], noteReadError = null, noteWriteRows, noteWriteError = null } = {}) {
   const calls = [];
   return {
     calls,
@@ -83,12 +85,18 @@ function fakeClient({ rows = [], updateRows = [{ teaching_session_id: 's1' }], u
       let mode = null;
       const query = {
         update(values) { mode = 'update'; calls.push(['update', table, values]); return query; },
+        insert(values) { mode = 'insert'; calls.push(['insert', table, values]); return query; },
         eq(column, value) { calls.push(['eq', column, value]); return query; },
         select(columns) { calls.push(['select', columns]); if (!mode) mode = 'read'; return query; },
         then(resolve, reject) {
-          const result = mode === 'read'
-            ? { data: readRows !== undefined ? readRows : [{ notes: null, updated_at: VERSION }], error: null }
-            : { data: updateRows, error: updateError };
+          let result;
+          if (table === 'teaching_session_notes') {
+            result = mode === 'read'
+              ? { data: noteRows, error: noteReadError }
+              : { data: noteWriteRows !== undefined ? noteWriteRows : [{ teaching_session_id: 's1' }], error: noteWriteError };
+          } else {
+            result = { data: updateRows, error: updateError };
+          }
           return Promise.resolve(result).then(resolve, reject);
         }
       };
@@ -118,42 +126,69 @@ test('setStatus refuses unknown statuses and reports a lesson that could not be 
   await assert.rejects(() => S.setStatus(fakeClient({ updateError: new Error('permission denied') }), 's1', 'completed'), /permission denied/);
 });
 
-test('a comment is appended to existing notes and the write is tied to the version that was read', async () => {
-  const client = fakeClient({ readRows: [{ notes: 'Plan: unit 4 review.  ', updated_at: VERSION }] });
-  await S.setStatus(client, 's1', 'completed', '  Ready for B1 speaking.  ');
+test('a comment goes to the private notes table, after the status, and never to the lesson row', async () => {
+  const client = fakeClient();
+  const result = await S.setStatus(client, 's1', 'completed', '  Ready for B1 speaking.  ');
   assert.deepEqual(client.calls, [
+    ['update', 'teaching_sessions', { status: 'completed' }],
+    ['eq', 'teaching_session_id', 's1'],
+    ['eq', 'status', 'scheduled'],
+    ['select', 'teaching_session_id'],
     ['select', 'notes, updated_at'],
     ['eq', 'teaching_session_id', 's1'],
-    ['eq', 'status', 'scheduled'],
-    ['update', 'teaching_sessions', { status: 'completed', notes: 'Plan: unit 4 review.\n\nReady for B1 speaking.' }],
-    ['eq', 'teaching_session_id', 's1'],
-    ['eq', 'status', 'scheduled'],
-    ['eq', 'updated_at', VERSION],
+    ['insert', 'teaching_session_notes', { teaching_session_id: 's1', notes: 'Ready for B1 speaking.' }],
     ['select', 'teaching_session_id']
   ]);
+  assert.equal(result.commentSaved, true);
+  assert.equal(client.calls.some(c => c[0] === 'update' && c[1] === 'teaching_sessions' && 'notes' in c[2]), false, 'the lesson row never gets a notes value');
 });
 
-test('a comment on a lesson with no notes becomes the notes, and is capped at 500 characters', async () => {
+test('a comment is appended to an existing private note, tied to the version that was read', async () => {
+  const client = fakeClient({ noteRows: [{ notes: 'Earlier note.  ', updated_at: VERSION }] });
+  await S.setStatus(client, 's1', 'no_show', 'Did not answer messages.');
+  const writes = client.calls.filter(c => c[0] === 'update' && c[1] === 'teaching_session_notes');
+  assert.deepEqual(writes, [['update', 'teaching_session_notes', { notes: 'Earlier note.\n\nDid not answer messages.' }]]);
+  assert.ok(client.calls.some(c => c[0] === 'eq' && c[1] === 'updated_at' && c[2] === VERSION), 'the write is tied to the version that was read');
+  assert.equal(client.calls.some(c => c[0] === 'insert'), false, 'an existing note is added to, not replaced by a new row');
+});
+
+test('a comment is capped at 500 characters', async () => {
   const client = fakeClient();
   await S.setStatus(client, 's1', 'no_show', 'x'.repeat(900));
-  const update = client.calls.find(c => c[0] === 'update');
-  assert.equal(update[2].notes.length, S.MAX_COMMENT);
-  assert.equal(update[2].status, 'no_show');
+  assert.equal(client.calls.find(c => c[0] === 'insert')[2].notes.length, S.MAX_COMMENT);
 });
 
-test('a blank comment never reads or touches notes', async () => {
+test('a blank comment never touches the notes table', async () => {
   const client = fakeClient();
   await S.setStatus(client, 's1', 'completed', '   ');
-  assert.equal(client.calls[0][0], 'update');
-  assert.equal(client.calls.some(c => c[0] === 'update' && 'notes' in c[2]), false);
+  assert.equal(client.calls.some(c => c[1] === 'teaching_session_notes'), false);
+  assert.equal(client.calls.length, 4, 'only the status update');
 });
 
-test('a comment is refused when the lesson changed after it was read or already left scheduled', async () => {
-  const gone = fakeClient({ readRows: [] });
-  await assert.rejects(() => S.setStatus(gone, 's1', 'completed', 'hi'), /edited in the meantime/);
-  assert.equal(gone.calls.some(c => c[0] === 'update'), false, 'nothing is written when the row is gone');
-  const moved = fakeClient({ updateRows: [] });
-  await assert.rejects(() => S.setStatus(moved, 's1', 'completed', 'hi'), /edited in the meantime/);
+test('a lesson that already has a status gets no comment written either', async () => {
+  const client = fakeClient({ updateRows: [] });
+  await assert.rejects(() => S.setStatus(client, 's1', 'completed', 'hi'), /already have a status/);
+  assert.equal(client.calls.some(c => c[1] === 'teaching_session_notes'), false, 'nothing is written to the notes table');
+});
+
+test('if the status saves but the comment cannot, the status stays saved and the result says so', async () => {
+  const warn = console.warn; console.warn = () => {};
+  try {
+    for (const options of [{ noteReadError: { message: 'boom' } }, { noteWriteError: { code: '42501', message: 'row-level security' } }, { noteWriteRows: [] }, { noteRows: [{ notes: 'x', updated_at: VERSION }], noteWriteRows: [] }]) {
+      const result = await S.setStatus(fakeClient(options), 's1', 'completed', 'hi');
+      assert.equal(result.commentSaved, false, JSON.stringify(options));
+      assert.equal(result.session.teaching_session_id, 's1', 'the status was saved');
+    }
+  } finally { console.warn = warn; }
+});
+
+test('the status card never reads or writes a notes column on teaching_sessions', () => {
+  const source = fs.readFileSync(path.join(ROOT, 'shared/js/teacher-session-status.js'), 'utf8');
+  assert.doesNotMatch(source, /from\('teaching_sessions'\)[\s\S]{0,160}['"`]notes/, 'no notes on the lesson row');
+  for (const match of source.matchAll(/select\('notes, updated_at'\)/g)) {
+    assert.match(source.slice(Math.max(0, match.index - 90), match.index), /teaching_session_notes/, 'a notes read is always on the private table');
+  }
+  assert.match(source, /from\('teaching_session_notes'\)/, 'comments go to the private table');
 });
 
 function setupDom() {
@@ -270,7 +305,7 @@ test('the comment box opens on request, and a collapsed comment is not sent', as
   assert.equal(area.hidden, true);
   container.querySelector('[data-confirm]').click();
   await tick();
-  assert.equal(client.calls.some(c => c[0] === 'update' && 'notes' in c[2]), false, 'collapsed means not sent');
+  assert.equal(client.calls.some(c => c[1] === 'teaching_session_notes'), false, 'collapsed means not sent');
 
   const open = setupDom().container;
   const client2 = fakeClient({ rows: [row()] });
@@ -280,7 +315,7 @@ test('the comment box opens on request, and a collapsed comment is not sent', as
   open.querySelector('.tss-comment').value = 'Great lesson.';
   open.querySelector('[data-confirm]').click();
   await tick();
-  assert.equal(client2.calls.find(c => c[0] === 'update')[2].notes, 'Great lesson.');
+  assert.equal(client2.calls.find(c => c[0] === 'insert')[2].notes, 'Great lesson.');
 });
 
 test('confirming one lesson does not reset what the teacher chose or typed for another', async () => {
@@ -314,11 +349,27 @@ test('a failed save keeps the teacher\'s choice and comment on screen', async ()
   assert.equal(container.querySelector('.tss-comment').value, 'Student asked to cancel.');
 });
 
-test('the comment box never promises privacy: the student account can read lesson notes', async () => {
+test('the comment box says the note is private, because it now really is', async () => {
   const { container } = setupDom();
   S.mount({ container, client: fakeClient({ rows: [row()] }), now: () => NOW });
   await tick();
   const hint = container.querySelector('.tss-comment').getAttribute('placeholder');
-  assert.doesNotMatch(hint, /only to you|private|only you/i);
-  assert.match(hint, /student.*can read/i);
+  assert.match(hint, /private/i);
+  assert.match(hint, /only you/i);
+  assert.doesNotMatch(hint, /student.*can read/i);
+});
+
+test('if only the comment fails, the lesson leaves the list and a warning explains it', async () => {
+  const { container } = setupDom();
+  const client = fakeClient({ rows: [row()], noteWriteError: { code: '42501', message: 'denied' } });
+  const warn = console.warn; console.warn = () => {};
+  S.mount({ container, client, now: () => NOW });
+  await tick();
+  container.querySelector('.tss-toggle-input').click();
+  container.querySelector('.tss-comment').value = 'Needs more speaking practice.';
+  container.querySelector('[data-confirm]').click();
+  await tick();
+  console.warn = warn;
+  assert.equal(container.querySelector('[data-session-id="s1"]'), null, 'the status was saved, so the lesson is done');
+  assert.match(container.querySelector('[role="alert"]').textContent, /status was saved, but your comment could not be saved/);
 });

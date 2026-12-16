@@ -26,7 +26,9 @@ const REQUIRED_TABLES = [
   'lesson_recaps',
   'homework_assignments',
   'classroom_help_requests',
-  'teaching_sessions'
+  'teaching_sessions',
+  'teaching_session_notes',
+  'taught_lessons'
 ];
 
 const REQUIRED_FUNCTIONS = [
@@ -56,7 +58,8 @@ const REQUIRED_FUNCTIONS = [
   'student_owns_enrollment',
   'list_my_teaching_sessions',
   'next_teaching_session',
-  'list_my_scheduled_sessions'
+  'list_my_scheduled_sessions',
+  'list_my_taught_lessons'
 ];
 
 const sql = fs.readdirSync(MIGRATIONS)
