@@ -593,7 +593,23 @@ practice, `What is it? It is …` with `but`/`or`, gender, sounds, the menu + fr
 - **The eight greeting questions were removed from the `cosy-test` on slide 2** when `cosy-match`
   landed; the slide keeps only the opposites test (3 items) because the matching task now covers the
   pictures. Slide 3 keeps its two production questions (paying, drinking).
-- **The twelve concept pictures are OpenMoji (CC BY-SA 4.0), not original art.** They replaced the
+- **The owner is replacing the OpenMoji pictures with commissioned illustrations, one word at a
+  time (from 2026-12-18).** `hello` is the first: `lessons/_media/week1/greeting-1-hello.png`, a
+  880 px palette PNG with a transparent background, drawn in black line art plus brand teal. The
+  file keeps the semantic name, so a deck only changes `.svg` → `.png`; `greeting-1-hello.svg` is
+  deleted. Until a word's drawing arrives, that word keeps its OpenMoji icon, so a deck mixes the
+  two styles — expected, not a bug. Draw the next ones to be recognisable at **40 px** (the
+  wordlist icon and the dictionary plate), one object or one clear action per picture, not a wide
+  scene: a two-person greeting already reads as a smudge in the 40 px dictionary plate.
+  `shared/css/lesson-skin.css` centres a `cosy-image` (`margin-inline: auto`); the classroom's
+  global `img { display: block }` used to leave the picture left-aligned under a centred caption.
+- **The same words carry the same artwork in COSYdata.** A vocabulary entry may hold
+  `"image": "images/words/greeting-1-hello.png"`; `shared/dictionary-ui.js` renders it in the entry
+  card's framed plate (`40 px`, `object-fit: contain`) and falls back to the emoji. The field is in
+  the schema already and `build-search-index.js` now copies it into the lightweight entries, so
+  `npm run build` after adding one. Keep the two copies byte-identical and the file name equal to
+  the lesson's.
+- **The other concept pictures are OpenMoji (CC BY-SA 4.0), not original art.** They replaced the
   hand-drawn SVGs on 2026-12-18 after a five-set comparison (Twemoji, OpenMoji, Fluent Color,
   Fluent 3D, JoyPixels); the owner chose OpenMoji for its hand-drawn outline style. The mapping,
   CDN version and licence are in `lessons/_media/CREDITS.md`; each deck carries one credit line on
