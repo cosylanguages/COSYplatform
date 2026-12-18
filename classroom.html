@@ -587,7 +587,8 @@
 
       <!-- Slide & Stage Container -->
       <div id="board-stage" class="hidden flex-1 p-3 min-h-0 overflow-hidden"></div>
-      <div id="slide-container" class="flex-1 p-3 md:p-6 overflow-y-auto relative flex flex-col items-center justify-start" style="padding-bottom: 5.5rem;">
+      <div id="slide-scroll-shell" class="relative flex-1 min-h-0 flex">
+      <div id="slide-container" class="flex-1 p-3 md:p-6 overflow-y-auto relative flex flex-col items-center justify-start" style="padding-bottom: 1.25rem;">
 
         <!-- Slide 1: General English Sample -->
         <div id="slide-1" class="slide-content w-full max-w-3xl space-y-4 relative z-0">
@@ -638,6 +639,9 @@
             <p class="text-xs text-gray-600 mt-1">Open the Whiteboard view above to draw, write and add notes together.</p>
           </div>
         </div>
+      </div>
+        <div id="slide-more-fade" class="slide-more-fade" aria-hidden="true"></div>
+        <div id="slide-more-hint" class="slide-more-hint" aria-hidden="true"><span>Scroll for more</span><span class="slide-more-hint__arrow">↓</span></div>
       </div>
 
       <!-- Stage Navigation Bar (Bottom Right & Mobile Pill) -->
@@ -1249,6 +1253,7 @@
       });
 
       initWhiteboard();
+      wireSlideScrollHint();
       populateMediaDevices();
 
       // Enforce Role Switcher Permissions
@@ -4060,10 +4065,29 @@
 
       updateSlideToolbar();
       updateClassroomJourney();
+      updateSlideScrollHint();
 
       if (broadcast && canControlSlides()) {
         sendData({ type: 'slide', slide: currentSlide });
       }
+    }
+
+    function updateSlideScrollHint() {
+      const shell = document.getElementById('slide-scroll-shell');
+      const container = document.getElementById('slide-container');
+      if (!shell || !container) return;
+      const overflow = container.scrollHeight - container.clientHeight;
+      const atEnd = container.scrollTop + container.clientHeight >= container.scrollHeight - 24;
+      shell.classList.toggle('has-more', overflow > 24 && !atEnd);
+    }
+
+    function wireSlideScrollHint() {
+      const container = document.getElementById('slide-container');
+      if (!container) return;
+      container.addEventListener('scroll', updateSlideScrollHint, { passive: true });
+      window.addEventListener('resize', updateSlideScrollHint);
+      if (window.ResizeObserver) new ResizeObserver(updateSlideScrollHint).observe(container);
+      updateSlideScrollHint();
     }
 
     function renderCardRail() {
