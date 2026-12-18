@@ -16,15 +16,20 @@
 
   var LABELS = {
     en: { check: 'Check', clear: 'Clear', score: '{correct} of {total} correct', picture: 'Picture', bank: 'Words',
-          hint: '👆 Tap a word, then the picture.', pairHint: '👆 Tap a word on the left, then its pair on the right.' },
+          hint: '👆 Tap a word, then the picture.', pairHint: '👆 Tap a word on the left, then its pair on the right.',
+          sortHint: '👆 Tap a word, then its box.' },
     fr: { check: 'Vérifier', clear: 'Effacer', score: '{correct} sur {total}', picture: 'Image', bank: 'Mots',
-          hint: '👆 Touchez un mot, puis l’image.', pairHint: '👆 Touchez un mot à gauche, puis son pair à droite.' },
+          hint: '👆 Touchez un mot, puis l’image.', pairHint: '👆 Touchez un mot à gauche, puis son pair à droite.',
+          sortHint: '👆 Touchez un mot, puis la boîte.' },
     it: { check: 'Controlla', clear: 'Cancella', score: '{correct} su {total}', picture: 'Immagine', bank: 'Parole',
-          hint: '👆 Tocca una parola, poi l’immagine.', pairHint: '👆 Tocca una parola a sinistra, poi la coppia a destra.' },
+          hint: '👆 Tocca una parola, poi l’immagine.', pairHint: '👆 Tocca una parola a sinistra, poi la coppia a destra.',
+          sortHint: '👆 Tocca una parola, poi la casella.' },
     ru: { check: 'Проверить', clear: 'Очистить', score: '{correct} из {total}', picture: 'Картинка', bank: 'Слова',
-          hint: '👆 Нажмите слово, затем картинку.', pairHint: '👆 Нажмите слово слева, затем пару справа.' },
+          hint: '👆 Нажмите слово, затем картинку.', pairHint: '👆 Нажмите слово слева, затем пару справа.',
+          sortHint: '👆 Нажмите слово, затем блок.' },
     el: { check: 'Έλεγχος', clear: 'Καθαρισμός', score: '{correct} από {total}', picture: 'Εικόνα', bank: 'Λέξεις',
-          hint: '👆 Πάτησε λέξη, μετά εικόνα.', pairHint: '👆 Πάτησε λέξη αριστερά, μετά το ζευγάρι δεξιά.' },
+          hint: '👆 Πάτησε λέξη, μετά εικόνα.', pairHint: '👆 Πάτησε λέξη αριστερά, μετά το ζευγάρι δεξιά.',
+          sortHint: '👆 Πάτησε λέξη, μετά το κουτί.' },
   };
 
   function esc(value) {
@@ -248,6 +253,8 @@
 
   function onClick(event) {
     var target = event.target;
+    var sortWidget = target.closest && target.closest('[data-sort]');
+    if (sortWidget && handleSortClick(sortWidget, target)) return;
     var pairsWidget = pairsWidgetOf(target);
     if (pairsWidget && handlePairsClick(pairsWidget, target)) return;
     var chip = target.closest && target.closest('[data-match-chip]');
@@ -505,6 +512,121 @@
     document.querySelectorAll('[data-pairs]').forEach(drawPairs);
   }
 
+  /* ------------------------------------------------------------------ *
+   * Sort: drop each word into the box it belongs to. Tap a chip, tap a
+   * box — the same gesture as the match task, because drag is unreliable
+   * on a tablet. Each chip is graded as it lands.
+   * ------------------------------------------------------------------ */
+
+  function renderSort(boxes, items, opts) {
+    opts = opts || {};
+    var lang = String(opts.language || 'en').toLowerCase();
+    var labels = LABELS[lang] || LABELS.en;
+    var id = opts.id || 'sort';
+    var order = seededShuffle(items.map(function (item, i) { return i; }), id);
+
+    var chipHtml = order.map(function (i) {
+      var item = items[i];
+      return '<button type="button" class="cosy-sort__chip" data-sort-item data-key="S' + i + '"' +
+        ' data-box="' + Number(item.box) + '" aria-pressed="false">' + esc(item.text) + '</button>';
+    }).join('');
+
+    var boxHtml = boxes.map(function (box, i) {
+      return '<div class="cosy-sort__box" data-sort-box data-index="' + i + '">' +
+        '<p class="cosy-sort__label">' + (box.emoji ? '<span class="cosy-sort__emoji">' + esc(box.emoji) + '</span>' : '') +
+        esc(box.label) + '</p>' +
+        '<div class="cosy-sort__drop" data-sort-drop></div>' +
+      '</div>';
+    }).join('');
+
+    var key = opts.showAnswers
+      ? '<p class="cosy-sort__key">' + items.map(function (item) {
+          return esc(item.text) + ' → ' + esc((boxes[item.box] || {}).label || '');
+        }).join(' · ') + '</p>'
+      : '';
+
+    return '<div class="cosy-sort" data-sort data-sort-id="' + esc(id) + '" data-language="' + esc(lang) + '">' +
+      (opts.hint === false ? '' : '<p class="cosy-match__hint">' + esc(labels.sortHint) + '</p>') +
+      '<div class="cosy-sort__bank" data-sort-bank>' + chipHtml + '</div>' +
+      '<div class="cosy-sort__boxes">' + boxHtml + '</div>' +
+      '<div class="cosy-sort__actions">' +
+        '<button type="button" class="cosy-match__btn is-ghost" data-sort-clear>' + esc(labels.clear) + '</button>' +
+        '<span class="cosy-sort__score" data-sort-score role="status" aria-live="polite"></span>' +
+      '</div>' + key +
+    '</div>';
+  }
+
+  function sortScore(widget) {
+    var chips = Array.prototype.slice.call(widget.querySelectorAll('[data-sort-item]'));
+    var placed = chips.filter(function (c) { return c.hasAttribute('data-placed'); });
+    var correct = placed.filter(function (c) { return c.classList.contains('is-ok'); }).length;
+    return { placed: placed.length, correct: correct, total: chips.length };
+  }
+
+  function refreshSortScore(widget) {
+    var result = sortScore(widget);
+    var out = widget.querySelector('[data-sort-score]');
+    if (!out) return result;
+    if (!result.placed) { out.textContent = ''; out.classList.remove('is-full'); return result; }
+    out.textContent = result.correct + ' / ' + result.total;
+    out.classList.toggle('is-full', result.correct === result.total);
+    return result;
+  }
+
+  function moveSortChip(widget, chip, box) {
+    var drop = box.querySelector('[data-sort-drop]');
+    if (!drop) return;
+    drop.appendChild(chip);
+    chip.setAttribute('data-placed', box.getAttribute('data-index'));
+    chip.classList.add('is-placed');
+    var ok = chip.getAttribute('data-box') === box.getAttribute('data-index');
+    chip.classList.toggle('is-ok', ok);
+    chip.classList.toggle('is-bad', !ok);
+    chip.setAttribute('aria-pressed', 'false');
+    chip.classList.remove('is-picked');
+    var result = refreshSortScore(widget);
+    if (result.placed === result.total) sound(result.correct === result.total ? 'complete' : 'wrong');
+    else sound(ok ? 'correct' : 'wrong');
+  }
+
+  function unplaceSortChip(widget, chip) {
+    var bank = widget.querySelector('[data-sort-bank]');
+    if (!bank) return;
+    bank.appendChild(chip);
+    chip.removeAttribute('data-placed');
+    chip.classList.remove('is-placed', 'is-ok', 'is-bad', 'is-picked');
+    chip.setAttribute('aria-pressed', 'false');
+    refreshSortScore(widget);
+  }
+
+  function handleSortClick(widget, target) {
+    var chip = target.closest && target.closest('[data-sort-item]');
+    if (chip) {
+      if (chip.hasAttribute('data-placed')) unplaceSortChip(widget, chip);
+      else {
+        var picked = chip.classList.contains('is-picked');
+        widget.querySelectorAll('[data-sort-item].is-picked').forEach(function (c) {
+          c.classList.remove('is-picked');
+          c.setAttribute('aria-pressed', 'false');
+        });
+        if (!picked) { chip.classList.add('is-picked'); chip.setAttribute('aria-pressed', 'true'); }
+      }
+      return true;
+    }
+    var box = target.closest && target.closest('[data-sort-box]');
+    if (box) {
+      var pickedChip = widget.querySelector('[data-sort-item].is-picked');
+      if (pickedChip) moveSortChip(widget, pickedChip, box);
+      return true;
+    }
+    if (target.closest('[data-sort-clear]')) {
+      widget.querySelectorAll('[data-sort-item]').forEach(function (c) { unplaceSortChip(widget, c); });
+      refreshSortScore(widget);
+      return true;
+    }
+    return false;
+  }
+
   function bind(doc) {
     doc = doc || (typeof document !== 'undefined' ? document : null);
     if (!doc || doc.__cosyMatchBound) return;
@@ -528,6 +650,8 @@
   return {
     render: render,
     renderPairs: renderPairs,
+    renderSort: renderSort,
+    sortScore: sortScore,
     scorePairs: scorePairs,
     drawPairs: drawPairs,
     normalize: normalize,

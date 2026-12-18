@@ -50,7 +50,7 @@ semantic file name so the decks do not change.
 
 ## Week 1 · Lesson 2 pictures
 
-The twelve people pictures in `week2/` are **OpenMoji** (colour set), fetched unmodified from
+The twenty pictures in `week2/` — twelve people, four question words, four phrases — are **OpenMoji** (colour set), fetched unmodified from
 `https://cdn.jsdelivr.net/npm/openmoji@15.0.0/color/svg/<CODEPOINT>.svg`. Same project, authors
 and licence as above (CC BY-SA 4.0, <https://openmoji.org>).
 
@@ -68,6 +68,14 @@ and licence as above (CC BY-SA 4.0, <https://openmoji.org>).
 | `week2/people-10-student.svg` | 🧑‍🎓 | 1F9D1-200D-1F393 | student (no gender) — English deck |
 | `week2/people-11-friend.svg` | 🧑‍🤝‍🧑 | 1F9D1-200D-1F91D-200D-1F9D1 | spare: friend |
 | `week2/people-12-child.svg` | 🧒 | 1F9D2 | spare: child |
+| `week2/word-who.svg` | 👤 | 1F464 | who · ποιος · qui · chi · кто |
+| `week2/word-what.svg` | ❓ | 2753 | what · τι · quoi · che cosa · что |
+| `week2/word-thing.svg` | 📦 | 1F4E6 | thing · πράγμα · chose · cosa · предмет |
+| `week2/word-person.svg` | 🧑 | 1F9D1 | person · πρόσωπο · personne · persona · человек |
+| `week2/word-drink.svg` | 🥤 | 1F964 | drink · ποτό · boisson · bevanda · напиток |
+| `week2/talk-meet.svg` | 🤝 | 1F91D | nice to meet you · χαίρω πολύ · enchanté · piacere · очень приятно |
+| `week2/talk-noproblem.svg` | 👌 | 1F44C | no problem · κανένα πρόβλημα · pas de problème · nessun problema · без проблем |
+| `week2/talk-forme.svg` | 🙋 | 1F64B | for me · για μένα · pour moi · per me · для меня |
 
 English uses the neutral teacher and student pictures because English nouns carry no gender;
 the other four languages pair the male and female versions.

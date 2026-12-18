@@ -642,11 +642,26 @@ colour, and so are 👩 and 👧, which made boy/man and girl/woman a coin toss 
 🧔 (`1F9D4`) and 👩‍🦰 (`1F469-200D-1F9B0`) instead. Check any new picture set as a contact sheet before
 writing the task.
 
-Week 1 Lesson 2 is `lessons/general-{english,french,italian,russian,greek}-a1/*-a1-w1-l2-*.xml`, eight
-slides: `Who is it?`, the eight people, gender + articles, practice, `he is / she is`, sounds, free
-practice, close. The pictures are in `lessons/_media/week2/` and credited in `lessons/_media/CREDITS.md`.
-English teaches `boy, girl, man, woman, teacher, student, he, she` because its nouns carry no gender;
-the other four languages pair the male and female forms.
+Week 1 Lesson 2 is `lessons/general-{english,french,italian,russian,greek}-a1/*-a1-w1-l2-*.xml`,
+eleven slides: `Who is it?`, the eight people, gender + articles, practice, `he is / she is`, sounds,
+who or what (with the sort task), the verb to be, the drinks dialogue, free practice, close. The
+pictures are in `lessons/_media/week2/` and credited in `lessons/_media/CREDITS.md`. English teaches
+`boy, girl, man, woman, teacher, student, he, she` because its nouns carry no gender; the other four
+languages pair the male and female forms.
+
+## The sort task (`cosy-sort`)
+
+`<cosy-sort id="…">` holds `cosy-sort-box` (label + emoji) and `cosy-sort-item box="<index>"` children.
+`CosyLessonMatch.renderSort` (same file as match/pairs) draws a chip bank over a grid of boxes; the
+learner taps a chip, then a box. Tap is the gesture because HTML5 drag does not work on a tablet.
+Each chip is graded as it lands (`.is-ok` / `.is-bad`), the score line counts placed chips only, and
+`showAnswers` appends a `word → box` key for the teacher. The classroom, `student.html` and
+`teacher.html` each render it, so a new tag needs all three branches.
+
+**Gender is not who/what.** Greek sorts people into Ποιος / Ποια / Ποιο by gender and everything else
+into Τι, which is the lesson's point: `ο καφές` is masculine but answers `Τι;`. The other four
+languages have no gendered "who", so they use two boxes (who/quoi/che cosa/что vs what). Do not give
+them four boxes to match the Greek layout.
 
 ## Lesson sound cues
 

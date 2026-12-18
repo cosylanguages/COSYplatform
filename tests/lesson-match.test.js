@@ -219,3 +219,63 @@ test('each graded answer is announced for the live classroom', () => {
   assert.equal(seen[0].id, 'announce-1', 'the id names the task and the picture');
   assert.equal(seen[1].value, 'αντίο');
 });
+
+// ---- sort task -------------------------------------------------------------
+
+const BOXES = [
+  { label: 'Ποιος', emoji: '👨' },
+  { label: 'Τι', emoji: '📦' },
+];
+const SORT_ITEMS = [
+  { text: 'ο άντρας', box: 0 },
+  { text: 'ο καφές', box: 1 },
+  { text: 'η γυναίκα', box: 0 },
+];
+
+test('renderSort draws one chip per word, one box per label and no Check button', () => {
+  const html = Match.renderSort(BOXES, SORT_ITEMS, { id: 'el-w1l2-s7-sort', language: 'el' });
+  assert.equal((html.match(/data-sort-item/g) || []).length, 3);
+  assert.equal((html.match(/data-sort-box/g) || []).length, 2);
+  assert.equal((html.match(/data-sort-drop/g) || []).length, 2);
+  assert.ok(!html.includes('data-sort-check'), 'each chip is graded as it lands');
+  assert.match(html, /data-sort-clear/);
+  assert.match(html, /👆 Πάτησε λέξη, μετά το κουτί\./);
+});
+
+test('renderSort carries the expected box on every chip', () => {
+  const html = Match.renderSort(BOXES, SORT_ITEMS, { id: 's', language: 'en' });
+  const chips = html.match(/<button[^>]*data-sort-item[^>]*>[^<]*<\/button>/g) || [];
+  assert.equal(chips.length, 3);
+  for (const chip of chips) {
+    assert.match(chip, /data-box="[01]"/);
+  }
+  assert.match(html, /ο άντρας/);
+});
+
+test('renderSort shows the key only for the teacher', () => {
+  const student = Match.renderSort(BOXES, SORT_ITEMS, { id: 's', language: 'el' });
+  const teacher = Match.renderSort(BOXES, SORT_ITEMS, { id: 's', language: 'el', showAnswers: true });
+  assert.ok(!student.includes('cosy-sort__key'));
+  assert.match(teacher, /cosy-sort__key/);
+  assert.match(teacher, /ο καφές → Τι/);
+});
+
+test('renderSort escapes the words it prints', () => {
+  const html = Match.renderSort(BOXES, [{ text: '<b>x</b>', box: 0 }], { id: 's', language: 'en' });
+  assert.ok(!html.includes('<b>x</b>'));
+  assert.match(html, /&lt;b&gt;x&lt;\/b&gt;/);
+});
+
+test('renderSort keeps chip order stable per widget id', () => {
+  const many = SORT_ITEMS.concat([
+    { text: 'το τσάι', box: 1 },
+    { text: 'η κάρτα', box: 1 },
+    { text: 'ο δάσκαλος', box: 0 },
+  ]);
+  const a = Match.renderSort(BOXES, many, { id: 'one', language: 'en' });
+  const b = Match.renderSort(BOXES, many, { id: 'one', language: 'en' });
+  const c = Match.renderSort(BOXES, many, { id: 'two', language: 'en' });
+  const order = html => (html.match(/data-key="S\d"[^>]*>[^<]*/g) || []).join('|');
+  assert.equal(order(a), order(b));
+  assert.notEqual(order(a), order(c));
+});
