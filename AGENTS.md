@@ -607,11 +607,14 @@ practice, `What is it? It is …` with `but`/`or`, gender, sounds, the menu + fr
   lands at 17–50 KB. The file keeps the semantic name, so a deck only changes `.svg` → `.png`; the
   `.svg` is deleted. Until a word's drawing arrives, that word keeps its OpenMoji icon, so a deck
   mixes the two styles — expected, not a bug.
-  **Every drawing is a full figure and reads as "a person in a teal shirt" at 40 px** (checked on all
-  eleven real icons): fine on the 260 px match card, useless as the wordlist icon or the dictionary
-  plate. A gesture needs a close-up to survive 40 px — settle that with the owner before treating
-  one file as both sizes. Two pairs also look alike even at card size: hello/goodbye (both a raised
-  hand) and thank you/please (both hands at the chest).
+  **Every drawing ships twice: the full figure and a `-icon.png` crop.** A full figure reads as "a
+  person in a teal shirt" at 40 px, which is the wordlist icon and the dictionary plate, so each one
+  is cropped to the gesture (head and hands; hands only for thank you, please, yes, no), squared to
+  200 px and quantised to 6–9 KB. `cosy-vocabulary-item` points `icon` at the crop; `cosy-image` and
+  `cosy-match-item` keep the full figure. COSYdata carries the same pair as `image` + `icon`, and
+  `shared/dictionary-ui.js` draws `icon || image`. hello and goodbye are cropped to one person each
+  (the man facing you, the woman turned away with her backpack) because the two full scenes are
+  nearly the same picture; thank you and please still look alike even cropped.
   `shared/css/lesson-skin.css` centres a `cosy-image` (`margin-inline: auto`); the classroom's
   global `img { display: block }` used to leave the picture left-aligned under a centred caption.
 - **The same words carry the same artwork in COSYdata.** A vocabulary entry may hold

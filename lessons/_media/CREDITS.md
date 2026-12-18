@@ -28,6 +28,15 @@ transparent, cropped to the ink) so a lesson picture costs 17–50 KB instead of
 `python3 scripts/prepare-word-image.py <raw.png> <week1/word.png>` on a new drawing: it does the
 flood fill, the crop, the resize and the quantise in one step.
 
+**Each drawing ships twice: the full figure, and a `-icon.png` crop.** The full figure is a whole
+person and only reads at the 260 px match card. At the 40 px wordlist icon and the dictionary plate
+it collapses into "a person in a teal shirt", so the same file is cropped to the gesture — the head
+and hands, or just the hands for thank you, please, yes and no — squared to 200 px and quantised to
+6–9 KB. `cosy-vocabulary-item` carries the crop in `icon`; `cosy-image` and `cosy-match-item` keep the
+full figure. A new drawing needs both files before it replaces an OpenMoji icon in the list rows.
+`hello` and `goodbye` are cropped to one person each (the man facing you, the woman turned away with
+her backpack) because the two full scenes are nearly the same picture.
+
 The two remaining concept pictures in `week1/` are **OpenMoji** (colour set), downloaded from
 `https://cdn.jsdelivr.net/npm/openmoji@15.0.0/color/svg/<CODEPOINT>.svg`.
 

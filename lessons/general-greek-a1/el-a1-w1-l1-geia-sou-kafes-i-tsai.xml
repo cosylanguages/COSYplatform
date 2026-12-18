@@ -30,19 +30,19 @@ B: Χάρηκα!</cosy-blockquote>
     </cosy-match>
     <cosy-instruction>📚 9 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
     <cosy-vocabulary title="Λέξεις της ημέρας" language="el">
-      <cosy-vocabulary-item word="γεια σου" icon="lessons/_media/week1/greeting-1-hello.png" pos="φράση"
+      <cosy-vocabulary-item word="γεια σου" icon="lessons/_media/week1/greeting-1-hello-icon.png" pos="φράση"
         definition="χαιρετισμός σε ένα πρόσωπο" example="Γεια σου, Άννα!" synonyms="γεια σας"/>
-      <cosy-vocabulary-item word="γεια σας" icon="lessons/_media/week1/greeting-1-hello.png" pos="φράση"
+      <cosy-vocabulary-item word="γεια σας" icon="lessons/_media/week1/greeting-1-hello-icon.png" pos="φράση"
         definition="χαιρετισμός σε πολλά πρόσωπα ή ευγενικά" example="Γεια σας, κύριε." synonyms="γεια σου"/>
-      <cosy-vocabulary-item word="αντίο" icon="lessons/_media/week1/greeting-2-goodbye.png" pos="φράση"
+      <cosy-vocabulary-item word="αντίο" icon="lessons/_media/week1/greeting-2-goodbye-icon.png" pos="φράση"
         definition="λέξη όταν φεύγεις" example="Αντίο, Νίκο!" synonyms="γεια σας"/>
-      <cosy-vocabulary-item word="ευχαριστώ" icon="lessons/_media/week1/greeting-3-thank-you.png" pos="φράση"
+      <cosy-vocabulary-item word="ευχαριστώ" icon="lessons/_media/week1/greeting-3-thank-you-icon.png" pos="φράση"
         definition="λέξη όταν κάποιος σε βοηθάει" example="Ευχαριστώ, Άννα."/>
-      <cosy-vocabulary-item word="παρακαλώ" icon="lessons/_media/week1/greeting-7-please.png" pos="φράση"
+      <cosy-vocabulary-item word="παρακαλώ" icon="lessons/_media/week1/greeting-7-please-icon.png" pos="φράση"
         definition="ευγενική απάντηση στο «ευχαριστώ» και ευγενική λέξη στην παράκληση" example="Παρακαλώ! Έναν καφέ, παρακαλώ."/>
-      <cosy-vocabulary-item word="ναι" icon="lessons/_media/week1/greeting-5-yes.png" pos="μόριο"
+      <cosy-vocabulary-item word="ναι" icon="lessons/_media/week1/greeting-5-yes-icon.png" pos="μόριο"
         definition="λέξη συμφωνίας" example="Ναι, παρακαλώ."/>
-      <cosy-vocabulary-item word="όχι" icon="lessons/_media/week1/greeting-6-no.png" pos="μόριο"
+      <cosy-vocabulary-item word="όχι" icon="lessons/_media/week1/greeting-6-no-icon.png" pos="μόριο"
         definition="λέξη άρνησης" example="Όχι, ευχαριστώ."/>
       <cosy-vocabulary-item word="εντάξει" icon="lessons/_media/week1/greeting-9-ok.svg" pos="επίρρημα"
         definition="λέξη για «ok, καλά»" example="Εντάξει! Έναν καφέ." synonyms="καλά"/>
@@ -66,13 +66,13 @@ B: Χάρηκα!</cosy-blockquote>
       <cosy-match-item src="lessons/_media/week1/cafe-4-tea.png" alt="4" answer="ένα τσάι"/>
     </cosy-match>
     <cosy-vocabulary title="Στο καφέ" language="el">
-      <cosy-vocabulary-item word="μετρητά" icon="lessons/_media/week1/cafe-1-cash.png" pos="ουσιαστικό (πληθ.)"
+      <cosy-vocabulary-item word="μετρητά" icon="lessons/_media/week1/cafe-1-cash-icon.png" pos="ουσιαστικό (πληθ.)"
         definition="χρήματα σε κέρματα και χαρτονομίσματα" example="Μετρητά ή κάρτα;"/>
-      <cosy-vocabulary-item word="μια κάρτα" icon="lessons/_media/week1/cafe-2-card.png" pos="ουσιαστικό"
+      <cosy-vocabulary-item word="μια κάρτα" icon="lessons/_media/week1/cafe-2-card-icon.png" pos="ουσιαστικό"
         definition="μικρή πλαστική κάρτα για πληρωμή" example="Κάρτα, παρακαλώ."/>
-      <cosy-vocabulary-item word="έναν καφέ" icon="lessons/_media/week1/cafe-3-coffee.png" pos="ουσιαστικό"
+      <cosy-vocabulary-item word="έναν καφέ" icon="lessons/_media/week1/cafe-3-coffee-icon.png" pos="ουσιαστικό"
         definition="ζεστό σκούρο ρόφημα από κόκκους" example="Έναν καφέ, παρακαλώ."/>
-      <cosy-vocabulary-item word="ένα τσάι" icon="lessons/_media/week1/cafe-4-tea.png" pos="ουσιαστικό"
+      <cosy-vocabulary-item word="ένα τσάι" icon="lessons/_media/week1/cafe-4-tea-icon.png" pos="ουσιαστικό"
         definition="ζεστό ρόφημα από φύλλα" example="Τσάι ή καφές;"/>
     </cosy-vocabulary>
     <cosy-test>
@@ -242,11 +242,11 @@ A: Αντίο!</cosy-blockquote>
     <cosy-instruction>📋 Μενού. Διάβασε τα ροφήματα.</cosy-instruction>
     <cosy-image src="lessons/_media/week1/menu-el.svg" alt="Μενού καφέ με μαύρο τσάι, πράσινο τσάι, εσπρέσο, καπουτσίνο και λάτε" caption="Το μενού"/>
     <cosy-vocabulary title="Στο μενού" language="el">
-      <cosy-vocabulary-item word="ένα μαύρο τσάι" icon="lessons/_media/week1/cafe-4-tea.png" pos="ουσιαστικό" definition="τσάι χωρίς γάλα" example="Ένα μαύρο τσάι, παρακαλώ."/>
-      <cosy-vocabulary-item word="ένα πράσινο τσάι" icon="lessons/_media/week1/cafe-4-tea.png" pos="ουσιαστικό" definition="τσάι από πράσινα φύλλα" example="Ένα πράσινο τσάι, παρακαλώ."/>
-      <cosy-vocabulary-item word="έναν εσπρέσο" icon="lessons/_media/week1/cafe-3-coffee.png" pos="ουσιαστικό" definition="μικρός, δυνατός καφές" example="Έναν εσπρέσο, παρακαλώ."/>
-      <cosy-vocabulary-item word="έναν καπουτσίνο" icon="lessons/_media/week1/cafe-3-coffee.png" pos="ουσιαστικό" definition="καφές με ζεστό γάλα και αφρό" example="Έναν καπουτσίνο, παρακαλώ."/>
-      <cosy-vocabulary-item word="ένα λάτε" icon="lessons/_media/week1/cafe-3-coffee.png" pos="ουσιαστικό" definition="καφές με πολύ ζεστό γάλα" example="Ένα λάτε, παρακαλώ."/>
+      <cosy-vocabulary-item word="ένα μαύρο τσάι" icon="lessons/_media/week1/cafe-4-tea-icon.png" pos="ουσιαστικό" definition="τσάι χωρίς γάλα" example="Ένα μαύρο τσάι, παρακαλώ."/>
+      <cosy-vocabulary-item word="ένα πράσινο τσάι" icon="lessons/_media/week1/cafe-4-tea-icon.png" pos="ουσιαστικό" definition="τσάι από πράσινα φύλλα" example="Ένα πράσινο τσάι, παρακαλώ."/>
+      <cosy-vocabulary-item word="έναν εσπρέσο" icon="lessons/_media/week1/cafe-3-coffee-icon.png" pos="ουσιαστικό" definition="μικρός, δυνατός καφές" example="Έναν εσπρέσο, παρακαλώ."/>
+      <cosy-vocabulary-item word="έναν καπουτσίνο" icon="lessons/_media/week1/cafe-3-coffee-icon.png" pos="ουσιαστικό" definition="καφές με ζεστό γάλα και αφρό" example="Έναν καπουτσίνο, παρακαλώ."/>
+      <cosy-vocabulary-item word="ένα λάτε" icon="lessons/_media/week1/cafe-3-coffee-icon.png" pos="ουσιαστικό" definition="καφές με πολύ ζεστό γάλα" example="Ένα λάτε, παρακαλώ."/>
     </cosy-vocabulary>
     <cosy-instruction>🗣️ Εσύ = πελάτης. Παραγγείλε.</cosy-instruction>
     <cosy-blockquote>A: Γεια σου!

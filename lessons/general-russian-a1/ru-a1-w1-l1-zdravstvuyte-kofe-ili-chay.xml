@@ -30,19 +30,19 @@ B: Очень приятно.</cosy-blockquote>
     </cosy-match>
     <cosy-instruction>📚 9 слов. Прочитай значение.</cosy-instruction>
     <cosy-vocabulary title="Слова урока" language="ru">
-      <cosy-vocabulary-item word="здравствуйте" icon="lessons/_media/week1/greeting-1-hello.png" pos="фраза"
+      <cosy-vocabulary-item word="здравствуйте" icon="lessons/_media/week1/greeting-1-hello-icon.png" pos="фраза"
         definition="вежливое слово при встрече" example="Здравствуйте, Анна!" synonyms="привет"/>
-      <cosy-vocabulary-item word="привет" icon="lessons/_media/week1/greeting-1-hello.png" pos="фраза"
+      <cosy-vocabulary-item word="привет" icon="lessons/_media/week1/greeting-1-hello-icon.png" pos="фраза"
         definition="слово при встрече с другом" example="Привет, Нико!" synonyms="здравствуйте"/>
-      <cosy-vocabulary-item word="до свидания" icon="lessons/_media/week1/greeting-2-goodbye.png" pos="фраза"
+      <cosy-vocabulary-item word="до свидания" icon="lessons/_media/week1/greeting-2-goodbye-icon.png" pos="фраза"
         definition="слово, когда вы уходите" example="До свидания, Анна!" synonyms="пока"/>
-      <cosy-vocabulary-item word="спасибо" icon="lessons/_media/week1/greeting-3-thank-you.png" pos="фраза"
+      <cosy-vocabulary-item word="спасибо" icon="lessons/_media/week1/greeting-3-thank-you-icon.png" pos="фраза"
         definition="слово, когда вам помогают" example="Спасибо, Анна."/>
-      <cosy-vocabulary-item word="пожалуйста" icon="lessons/_media/week1/greeting-4-welcome.png" pos="фраза"
+      <cosy-vocabulary-item word="пожалуйста" icon="lessons/_media/week1/greeting-4-welcome-icon.png" pos="фраза"
         definition="вежливый ответ на «спасибо» и вежливое слово в просьбе" example="Пожалуйста! Кофе, пожалуйста."/>
-      <cosy-vocabulary-item word="да" icon="lessons/_media/week1/greeting-5-yes.png" pos="частица"
+      <cosy-vocabulary-item word="да" icon="lessons/_media/week1/greeting-5-yes-icon.png" pos="частица"
         definition="слово согласия" example="Да, пожалуйста."/>
-      <cosy-vocabulary-item word="нет" icon="lessons/_media/week1/greeting-6-no.png" pos="частица"
+      <cosy-vocabulary-item word="нет" icon="lessons/_media/week1/greeting-6-no-icon.png" pos="частица"
         definition="слово отказа" example="Нет, спасибо."/>
       <cosy-vocabulary-item word="хорошо" icon="lessons/_media/week1/greeting-9-ok.svg" pos="наречие"
         definition="слово «ладно, нормально»" example="Хорошо! Один кофе." synonyms="ладно"/>
@@ -66,13 +66,13 @@ B: Очень приятно.</cosy-blockquote>
       <cosy-match-item src="lessons/_media/week1/cafe-4-tea.png" alt="4" answer="чай"/>
     </cosy-match>
     <cosy-vocabulary title="В кафе" language="ru">
-      <cosy-vocabulary-item word="наличные" icon="lessons/_media/week1/cafe-1-cash.png" pos="существительное (мн. ч.)"
+      <cosy-vocabulary-item word="наличные" icon="lessons/_media/week1/cafe-1-cash-icon.png" pos="существительное (мн. ч.)"
         definition="деньги монетами и купюрами" example="Наличные или карта?"/>
-      <cosy-vocabulary-item word="карта" icon="lessons/_media/week1/cafe-2-card.png" pos="существительное (ж. р.)"
+      <cosy-vocabulary-item word="карта" icon="lessons/_media/week1/cafe-2-card-icon.png" pos="существительное (ж. р.)"
         definition="маленькая пластиковая карточка для оплаты" example="Картой, пожалуйста."/>
-      <cosy-vocabulary-item word="кофе" icon="lessons/_media/week1/cafe-3-coffee.png" pos="существительное (м. р.)"
+      <cosy-vocabulary-item word="кофе" icon="lessons/_media/week1/cafe-3-coffee-icon.png" pos="существительное (м. р.)"
         definition="горячий тёмный напиток из зёрен" example="Кофе, пожалуйста."/>
-      <cosy-vocabulary-item word="чай" icon="lessons/_media/week1/cafe-4-tea.png" pos="существительное (м. р.)"
+      <cosy-vocabulary-item word="чай" icon="lessons/_media/week1/cafe-4-tea-icon.png" pos="существительное (м. р.)"
         definition="горячий напиток из листьев" example="Чай или кофе?"/>
     </cosy-vocabulary>
     <cosy-test>
@@ -237,11 +237,11 @@ A: До свидания!</cosy-blockquote>
     <cosy-instruction>📋 Меню.</cosy-instruction>
     <cosy-image src="lessons/_media/week1/menu-ru.svg" alt="Меню кафе: чёрный чай, зелёный чай, эспрессо, капучино, латте" caption="Меню"/>
     <cosy-vocabulary title="В меню" language="ru">
-      <cosy-vocabulary-item word="чёрный чай" icon="lessons/_media/week1/cafe-4-tea.png" pos="существительное (м. р.)" definition="чай без молока" example="Чёрный чай, пожалуйста."/>
-      <cosy-vocabulary-item word="зелёный чай" icon="lessons/_media/week1/cafe-4-tea.png" pos="существительное (м. р.)" definition="чай из зелёных листьев" example="Зелёный чай, пожалуйста."/>
-      <cosy-vocabulary-item word="эспрессо" icon="lessons/_media/week1/cafe-3-coffee.png" pos="существительное (м. р.)" definition="маленький крепкий кофе" example="Эспрессо, пожалуйста."/>
-      <cosy-vocabulary-item word="капучино" icon="lessons/_media/week1/cafe-3-coffee.png" pos="существительное (ср. р.)" definition="кофе с горячим молоком и пеной" example="Капучино, пожалуйста."/>
-      <cosy-vocabulary-item word="латте" icon="lessons/_media/week1/cafe-3-coffee.png" pos="существительное (ср. р.)" definition="кофе с большим количеством молока" example="Латте, пожалуйста."/>
+      <cosy-vocabulary-item word="чёрный чай" icon="lessons/_media/week1/cafe-4-tea-icon.png" pos="существительное (м. р.)" definition="чай без молока" example="Чёрный чай, пожалуйста."/>
+      <cosy-vocabulary-item word="зелёный чай" icon="lessons/_media/week1/cafe-4-tea-icon.png" pos="существительное (м. р.)" definition="чай из зелёных листьев" example="Зелёный чай, пожалуйста."/>
+      <cosy-vocabulary-item word="эспрессо" icon="lessons/_media/week1/cafe-3-coffee-icon.png" pos="существительное (м. р.)" definition="маленький крепкий кофе" example="Эспрессо, пожалуйста."/>
+      <cosy-vocabulary-item word="капучино" icon="lessons/_media/week1/cafe-3-coffee-icon.png" pos="существительное (ср. р.)" definition="кофе с горячим молоком и пеной" example="Капучино, пожалуйста."/>
+      <cosy-vocabulary-item word="латте" icon="lessons/_media/week1/cafe-3-coffee-icon.png" pos="существительное (ср. р.)" definition="кофе с большим количеством молока" example="Латте, пожалуйста."/>
     </cosy-vocabulary>
     <cosy-instruction>🗣️ Ты = клиент. Закажи.</cosy-instruction>
     <cosy-blockquote>A: Здравствуйте!
