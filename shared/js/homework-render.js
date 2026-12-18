@@ -63,12 +63,15 @@
     'homework.submitHomework': 'Submit homework',
     'homework.saved': 'Draft saved on this device.',
     'homework.submitted': 'Homework submitted.',
+    'homework.withTeacher': 'With your teacher',
     'homework.reviewed': 'Reviewed',
     'homework.notStarted': 'Not started',
     'homework.draft': 'Draft',
     'homework.due': 'Due {date}',
     'homework.overdue': 'Overdue',
     'homework.done': 'Done',
+    'homework.recapNote': 'Your teacher covered this in the recap.',
+    'homework.readRecap': 'Read the recap',
     'homework.teacherFeedback': 'Teacher feedback',
     'homework.assignment': 'Assigned homework',
     'homework.previewMode': 'Preview mode — answers are not saved.',
@@ -172,7 +175,7 @@
   }
 
   function statusKey(status) {
-    if (status === 'submitted') return 'homework.submitted';
+    if (status === 'submitted') return 'homework.withTeacher';
     if (status === 'reviewed') return 'homework.reviewed';
     if (status === 'draft') return 'homework.draft';
     if (status === 'done') return 'homework.done';
@@ -502,6 +505,7 @@
           </section>` : ''}
           ${state.error ? `<div class="hw-banner hw-banner--error" role="alert">${escapeHtml(state.error)}</div>` : ''}
           ${assignment && assignment.feedback ? `<div class="hw-banner hw-banner--feedback"><strong>${escapeHtml(t('homework.teacherFeedback'))}</strong><p>${escapeHtml(assignment.feedback)}</p></div>` : ''}
+          ${assignment && assignment.recap_id && !state.preview ? `<p class="hw-recap-note">${escapeHtml(t('homework.recapNote'))} <a href="${basePath()}student.html?view=recaps">${escapeHtml(t('homework.readRecap'))}</a></p>` : ''}
 
           <nav class="hw-skill-strip" aria-label="${escapeHtml(t('homework.progress'))}">
             ${model.sections.map((section) => {

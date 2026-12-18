@@ -2076,14 +2076,87 @@ and no permission. Three rows: submissions to review (`status !== 'reviewed'`), 
 more than 14 days, and recent students below 60% accuracy with at least 10 answers. A quiet student is
 not also counted as low accuracy. Every row links to the existing `#student-roster-section` or
 `#my-students-section`. The all-clear state is a positive card, not an empty one.
+The queue shows five rows and puts the rest behind a "Show all N" toggle (N counts rows, not the work
+items behind them); the toggle expands in place and resets on the next data refresh. Errors and
+loading notes render above the list, never inside it, so a cap cannot hide one.
 The module is `shared/js/teacher-attention.js`, the styles are `shared/css/teacher-attention.css`, and
-fifteen `teacher.attention.*` keys live in all five locales. It is mounted by default;
+seventeen `teacher.attention.*` keys live in all five locales. It is mounted by default;
 `?teacherAttention=0` is the off switch. The non-English copy still needs a native read.
 `refreshTeacherDashboardMetrics()` is the single hook, so the queue re-renders when either
 data source arrives. Visual preview: `prototypes/teacher-attention-preview.html` (real module and
 stylesheet, mixed, all-clear and 360 px). `tests/teacher-attention.test.js` covers grouping, thresholds,
 quiet/low-accuracy separation, all-clear, mixed render, mount and the static flag guard. Plan:
 `docs/TEACHER_ATTENTION_QUEUE_PLAN.md`.
+
+## Student “What's next” queue
+`student.html` opens Home with the student's own queue, the counterpart of the teacher and founder
+queues: homework still `assigned` (overdue rows go amber) and recaps from the last three days the
+student has not read. One item names that item in the verb (`Open “Riscrivi la storia”`), several act on
+the list (`Open homework`). The next lesson is deliberately not a row: it keeps its own card directly
+below, so the queue never repeats it. Nothing waiting and nothing booked is one row that books a
+lesson; a booked lesson with nothing to do is the all-clear card.
+The student queue keeps one row per state of a homework assignment: `assigned` is work to do (with its
+deadline), `submitted` is work with the teacher ("Waiting for feedback"), and `reviewed`/`cancelled` leave
+the queue alone. Silence after handing work in reads as "lost", so the submitted row stays until the
+teacher answers it — and `shared/js/student-bell.js` counts the same rows, so the bell cannot go quiet
+while the queue still shows the row. `homework.submitted` is the confirmation toast; the *status label* is
+`homework.withTeacher`, because a state and a confirmation are different sentences.
+
+Grading is the middle of a handoff, not the end of a task. When a teacher saves a review,
+`teacher.html` leaves a banner above the (reloaded) list: "Review saved. Next: the recap is what carries
+this feedback to <name>." with one button that opens the recap view. The banner *is* the confirmation, so
+no toast fires on top of it — one action gets one acknowledgement. And an empty list under the
+"unreviewed" filter says "Nothing waiting for review.", because a clear desk and a failed load must not
+read the same.
+
+The student's loop closes on feedback. A teacher grades in "Work to review", which writes
+`lesson_submissions`; the student's homework row lives in `homework_assignments`. A trigger
+(`20261214090000`) copies the grading onto that row, so the feedback the teacher wrote is the feedback the
+student's page prints, and the row stops saying "with your teacher". The student then sees it as a queue row
+and a bell item for seven days — feedback stays news longer than a recap does — with the teacher's own words
+as the row's detail. Don't let a queue row promise a page that doesn't show it: `homework.html` prints
+`homework_assignments.feedback`, so anything that answers work has to land there.
+
+Both of those live in triggers, so neither can be checked by reading the JavaScript. Run
+`npm run check:homework-sql` (Docker, Postgres 16) before touching either migration: it applies them
+against the real column definitions, seeds work that was graded and recaps written beforehand, and
+asserts what the triggers, the backfills and `list_my_homework` actually do. The unit tests read SQL as
+text; only this runs it.
+
+The other half of that loop is the recap. A recap written for a lesson answers that lesson's homework, and a
+trigger (`20261214091000`) records it on `homework_assignments.recap_id` — the column existed and was never
+filled. That single link is what lets the queue say "Answers your homework “X”" instead of only the lesson
+title, and what lets the graded homework offer "Your teacher covered this in the recap". When a recap has no
+homework behind it, it falls back to naming the lesson; never invent a link the data doesn't hold.
+
+Deadline wording lives in `shared/js/due-words.js` (`window.CosyDueWords.words(dueAt, now, prefix)`), so a
+teacher and a student describing the same deadline say the same thing: the caller supplies the key prefix
+(`student.attention`, `teacher.attention`) and each locale supplies the words. Count days in local
+calendar days, never 24-hour blocks, and treat a falsy `due_at` as "no deadline" — `new Date(null)` is the
+epoch, not unknown.
+Homework rows are sorted by deadline and carry the deadline in words ("Due today", "Due tomorrow",
+"Due in 4 days", "Overdue by 3 days"), computed by `dueWords()` from local calendar days so a 23:00
+deadline still reads as today; an overdue row turns amber. Rows with no `due_at` get no deadline line
+and sort last — `new Date(null)` is the epoch, not "unknown", so both helpers guard for it.
+The module is `shared/js/student-attention.js` (pure `computeNextSteps`, reads the lists
+`studentBellState` already holds), styles are `shared/css/student-attention.css`, and 20
+`student.attention.*` keys live in all five locales; the non-English copy still needs a native read.
+`refreshStudentNextSteps()` is called first inside `refreshStudentNotifications()`, so the card and the
+bell never disagree. Rows that point at another view carry `data-student-nav` and are handled by one
+delegated click listener on the page (the last-lesson card uses the same marker). `groups.home` in
+`student.html` must list `student-attention` first or the card is stashed with the unclaimed sections.
+Tests: `tests/student-attention.test.js`, `e2e/student-attention.spec.js` (the Supabase mock gained
+`homework`, `lessonSoon`, `scheduledSessions` and `list_my_homework` / `list_my_scheduled_sessions`).
+
+## One computation behind the teacher queue and the bell
+`teacher.html` builds its attention state in `teacherAttentionState()` and both the queue
+(`refreshTeacherAttentionQueue`) and the bell (`refreshTeacherNotifications`) read that one call, so the
+two cannot drift. The bell lists every queue row as a count: review, recaps, help, overdue homework,
+quiet students, low accuracy, missed sessions. Two of those (overdue homework and low accuracy) were
+queue-only before, which meant a teacher whose only pending work was overdue homework saw an empty bell
+next to a queue with a row in it. `tests/bell-items.test.js` and `e2e/notification-bell.spec.js` pin the
+pairing; the Supabase mock gained a `homework_assignments` table, `lt.`/`gt.` filters and an
+`overdueHomework` option to make that case reachable.
 
 ## Teacher next-lesson hero
 `teacher.html` now has a hero and prep card, on by default: the next session, the student and

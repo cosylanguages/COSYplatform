@@ -232,3 +232,96 @@ test('the recap bell strings exist in all five locales', () => {
     assert.notEqual(entry.title, 'student.bell.recaps.one', `${lang} has no wording`);
   }
 });
+
+// The queue says "with your teacher"; the bell must not go quiet behind its back.
+test('handed-in homework shows in the bell until it is marked', () => {
+  const items = computeBell({
+    homework: [{ id: 'h1', title: 'Riscrivi la storia', status: 'submitted', dueAt: '' }],
+    now: NOW,
+    translate: en
+  });
+
+  assert.equal(ids(items).join(','), 'waiting');
+  assert.equal(items[0].title, '1 homework with your teacher');
+  assert.equal(items[0].meta, 'Waiting for feedback');
+  assert.equal(items[0].tone, undefined, 'waiting is not a fire');
+  assert.equal(items[0].view, 'homework');
+});
+
+test('the bell counts every piece still with the teacher', () => {
+  const items = computeBell({
+    homework: [
+      { id: 'h1', title: 'One', status: 'submitted' },
+      { id: 'h2', title: 'Two', status: 'submitted' }
+    ],
+    now: NOW,
+    translate: en
+  });
+
+  assert.equal(items[0].title, '2 homework with your teacher');
+});
+
+test('marked homework is not waiting', () => {
+  const items = computeBell({
+    homework: [
+      { id: 'h1', title: 'Marked', status: 'reviewed' },
+      { id: 'h2', title: 'Done', status: 'done' }
+    ],
+    now: NOW,
+    translate: en
+  });
+
+  assert.equal(items.length, 0);
+});
+
+// The queue shows the comment; the bell must not stay silent about it.
+test('graded work rings the bell while the comment is still news', () => {
+  const items = computeBell({
+    homework: [{
+      id: 'h1',
+      title: 'Riscrivi la storia',
+      status: 'reviewed',
+      feedback: 'Ottimo lavoro.',
+      reviewedAt: new Date(NOW - 2 * 86400000).toISOString()
+    }],
+    now: NOW,
+    translate: en
+  });
+
+  assert.equal(ids(items).join(','), 'feedback');
+  assert.equal(items[0].title, 'Feedback on “Riscrivi la storia”');
+  assert.equal(items[0].meta, 'From your teacher');
+  assert.equal(items[0].view, 'homework');
+});
+
+test('the bell forgets a comment after a week', () => {
+  const items = computeBell({
+    homework: [{
+      id: 'h1',
+      title: 'Riscrivi la storia',
+      status: 'reviewed',
+      feedback: 'Ottimo lavoro.',
+      reviewedAt: new Date(NOW - 9 * 86400000).toISOString()
+    }],
+    now: NOW,
+    translate: en
+  });
+
+  assert.equal(items.length, 0);
+});
+
+test('the bell says which homework the recap answers', () => {
+  const items = computeBell({
+    homework: [{ id: 'h1', title: 'Riscrivi la storia', status: 'done', recapId: 'r1' }],
+    recaps: [{
+      id: 'r1',
+      lessonTitle: 'Raccontare un episodio',
+      createdAt: new Date(NOW - 86400000).toISOString()
+    }],
+    now: NOW,
+    translate: en
+  });
+
+  const recap = items.find(item => item.id === 'recaps');
+  assert.equal(recap.meta, 'Answers “Riscrivi la storia”');
+});

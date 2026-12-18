@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="shared/css/student-last-lesson.css?v=20261214-1">
   <link rel="stylesheet" href="shared/css/wallet.css?v=20261214-1">
   <link rel="stylesheet" href="shared/css/student-schedule.css?v=20261214-1">
+  <link rel="stylesheet" href="shared/css/student-attention.css?v=20261214-1">
   <link rel="stylesheet" href="shared/css/student-homework.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/student-weekly.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/student-lessons.css?v=20261209-1">
@@ -506,6 +507,9 @@
   <script src="shared/js/student-continue.js?v=20261207-3" defer></script>
   <script src="shared/js/bell-items.js?v=20261214-1" defer></script>
   <script src="shared/js/student-bell.js?v=20261214-1" defer></script>
+  <script src="shared/js/ui-icons.js?v=20261214-1" defer></script>
+  <script src="shared/js/due-words.js?v=20261214-1" defer></script>
+  <script src="shared/js/student-attention.js?v=20261214-1" defer></script>
   <script src="shared/js/student-last-lesson.js?v=20261214-1" defer></script>
   <script src="shared/js/wallet.js?v=20261214-1" defer></script>
   <script src="shared/js/student-schedule.js?v=20261214-2" defer></script>
@@ -804,6 +808,8 @@
           <div class="catalog-header">
             <h1 style="font-size: 1.6rem; color: var(--cosy-color-ink, #0f172a); margin-bottom: 8px;">Your Student Workspace </h1>
           </div>
+
+          <section id="student-attention" aria-labelledby="student-attention-title" hidden></section>
 
           <section id="student-next" aria-labelledby="student-next-title" hidden></section>
 
@@ -1396,7 +1402,31 @@
 
     // The bell lists what is waiting on the student, from the widgets the page already loads.
     const studentBellState = { homework: null, sessions: null, recaps: null };
+    // The card at the top of Home and the bell read the same three lists, so they always agree.
+    function refreshStudentNextSteps() {
+      const container = document.getElementById('student-attention');
+      if (!container || !window.CosyStudentAttention) return;
+      window.CosyStudentAttention.mount({
+        container,
+        homework: studentBellState.homework,
+        sessions: studentBellState.sessions,
+        recaps: studentBellState.recaps,
+        translate: (key, params) => (window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key, params) : key)
+      });
+    }
+
+    // Any in-page link that points at another view swaps in place instead of reloading.
+    document.addEventListener('click', event => {
+      const row = event.target.closest('a[data-student-nav]');
+      if (!row) return;
+      const view = row.getAttribute('data-student-nav');
+      if (!view || !window.CosyShell || typeof window.CosyShell.go !== 'function') return;
+      event.preventDefault();
+      window.CosyShell.go(view);
+    });
+
     function refreshStudentNotifications() {
+      refreshStudentNextSteps();
       if (!window.CosyShell || typeof window.CosyShell.setNotifications !== 'function') return;
       if (!window.CosyStudentBell) return;
       const items = window.CosyStudentBell.computeBell({
@@ -1443,7 +1473,7 @@
       const regs = document.getElementById('cosy-regulations-card');
       const widgets = regs && regs.nextElementSibling && !regs.nextElementSibling.id ? regs.nextElementSibling : null;
       const groups = {
-        home: [...byId('student-next', 'student-last-lesson', 'student-credits', 'student-continue', 'student-today'), ...kids.filter(n => n.matches('.student-session-card'))],
+        home: [...byId('student-attention', 'student-next', 'student-last-lesson', 'student-credits', 'student-continue', 'student-today'), ...kids.filter(n => n.matches('.student-session-card'))],
         // "Schedule" is where the timetable lives: the next lessons, then the practice week.
         schedule: byId('student-upcoming', 'student-weekly'),
         lessons: byId('student-lessons'),

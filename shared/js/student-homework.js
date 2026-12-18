@@ -32,7 +32,11 @@
       dueAt: dueAt ? dueAt.toISOString() : '',
       courseId: String(row.course_id || ''),
       courseTitle: String(row.course_title || row.course_id || ''),
-      lessonId: String(row.lesson_id || '')
+      lessonId: String(row.lesson_id || ''),
+      // What the teacher wrote, and when: the queue reads both to say "feedback is here".
+      feedback: String(row.feedback || '').trim(),
+      reviewedAt: row.reviewed_at ? String(row.reviewed_at) : '',
+      recapId: row.recap_id ? String(row.recap_id) : ''
     };
   }
 
@@ -76,7 +80,8 @@
       return { label: t('homework.notStarted'), className: 'is-assigned' };
     }
     if (homework.status === 'submitted') {
-      return { label: t('homework.submitted'), className: 'is-submitted' };
+      // A state, not a confirmation: the toast says "submitted", the row says who has it.
+      return { label: t('homework.withTeacher'), className: 'is-submitted' };
     }
     if (homework.status === 'reviewed') {
       return { label: t('homework.reviewed'), className: 'is-done' };

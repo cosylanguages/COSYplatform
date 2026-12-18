@@ -45,6 +45,10 @@ function rowMatches(row, searchParams) {
       if (String(row[key]) === value.slice(4)) return false;
     } else if (value.startsWith('in.(')) {
       if (!inList(value).includes(String(row[key]))) return false;
+    } else if (value.startsWith('lt.')) {
+      if (!(String(row[key]) < value.slice(3))) return false;
+    } else if (value.startsWith('gt.')) {
+      if (!(String(row[key]) > value.slice(3))) return false;
     } else if (value.startsWith('is.')) {
       const expected = value.slice(3);
       if (expected === 'null' && row[key] != null) return false;
@@ -61,6 +65,7 @@ class SupabaseMock {
     this.liveRoom = options.liveRoom === true;
     this.teachingHistory = options.teachingHistory === true;
     this.awaitingStatus = options.awaitingStatus === true;
+    this.overdueHomework = options.overdueHomework === true;
     this.rescheduled = options.rescheduled === true;
     this.profiles = [
       {
@@ -106,6 +111,18 @@ class SupabaseMock {
     ];
     this.requests = [];
     this.grants = [];
+    // A course the student can open, for tests that follow a link into homework.html.
+    if (options.courseAccess) {
+      const ids = Array.isArray(options.courseAccess) ? options.courseAccess : [options.courseAccess];
+      ids.forEach((courseId, index) => {
+        this.grants.push({
+          grant_id: `aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa${String(index).padStart(2, '0')}`,
+          student_id: '11111111-1111-4111-8111-111111111111',
+          course_id: courseId,
+          status: 'active'
+        });
+      });
+    }
     this.reports = [];
     this.blocks = [];
     this.audit = [];
@@ -120,6 +137,20 @@ class SupabaseMock {
       }
     ];
     this.answers = [];
+    // Homework the student has not handed in and the due date has passed: the teacher
+    // queue has a row for it, so the bell has to count it too.
+    this.assignments = options.overdueHomework === true ? [
+      {
+        homework_id: 'hw-overdue-1',
+        student_id: '11111111-1111-4111-8111-111111111111',
+        enrollment_id: 'enrol-student-en-a1',
+        course_id: 'general-en-a1',
+        lesson_id: 'EN-A1-001',
+        title: 'Rewrite the introduction',
+        due_at: new Date(Date.now() - 2 * 86400000).toISOString(),
+        status: 'assigned'
+      }
+    ] : [];
     // A ledger with one purchase of ten lessons and three taught, so the balance is seven.
     this.credits = options.credits === true ? [
       { credit_id: 'credit-purchase-1', student_id: '11111111-1111-4111-8111-111111111111', teacher_id: null, delta: 10, reason: 'purchase', note: 'Pack of ten', created_at: new Date(Date.now() - 20 * 86400000).toISOString() },
@@ -149,6 +180,23 @@ class SupabaseMock {
         lesson_id: 'lessons/it-b1/4.json',
         lesson_title: 'Descrivere una foto',
         starts_at: new Date(Date.now() + 20 * 60 * 60 * 1000).toISOString(),
+        duration_minutes: 50,
+        status: 'scheduled'
+      }
+    ] : [];
+    // A lesson about to start, so the join row can be exercised.
+    this.scheduledSessions = options.lessonSoon === true ? [
+      {
+        teaching_session_id: 'session-soon-1',
+        student_id: '11111111-1111-4111-8111-111111111111',
+        teacher_id: '22222222-2222-4222-8222-222222222222',
+        course_id: 'general-it-b1',
+        course_title: 'Italian B1',
+        lesson_id: 'lessons/it-b1/4.json',
+        lesson_title: 'Descrivere una foto',
+        teacher_name: 'Giulia Rossi',
+        room_id: '',
+        starts_at: new Date(Date.now() + 10 * 60 * 1000).toISOString(),
         duration_minutes: 50,
         status: 'scheduled'
       }
@@ -183,6 +231,68 @@ class SupabaseMock {
       });
     }
 
+    // One piece of writing waiting to be graded, so the review flow has something to act on.
+    this.submissions = options.submissions === true ? [
+      {
+        id: 'ffffffff-ffff-4fff-8fff-ffffffffffff',
+        student_id: '11111111-1111-4111-8111-111111111111',
+        lesson_id: 'lessons/it-b1/3.json',
+        field_key: 'homework:writing',
+        kind: 'text',
+        text_content: 'Ieri sono andata al mercato e ho comprato delle mele.',
+        status: 'submitted',
+        feedback: null,
+        audio_path: null,
+        created_at: new Date(Date.now() - 60 * 60 * 1000).toISOString()
+      }
+    ] : [];
+
+    // Work that came back: the teacher has answered, and the student has not read it yet.
+    this.gradedHomework = options.gradedHomework === true ? [
+      {
+        homework_id: '99999999-9999-4999-8999-999999999999',
+        student_id: '11111111-1111-4111-8111-111111111111',
+        course_id: 'general-it-b1',
+        course_title: 'Italian B1',
+        lesson_id: 'lessons/it-b1/3.json',
+        title: 'Riscrivi la storia',
+        status: 'reviewed',
+        feedback: 'Ottimo uso del passato prossimo. Attenta agli accenti.',
+        due_at: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000).toISOString(),
+        reviewed_at: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString()
+      }
+    ] : [];
+
+    // Handed in and not yet marked: the student is waiting on the teacher.
+    this.homework = options.gradedHomework === true ? this.gradedHomework : options.submittedHomework === true ? [
+      {
+        homework_id: 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee',
+        student_id: '11111111-1111-4111-8111-111111111111',
+        course_id: 'general-it-b1',
+        course_title: 'Italian B1',
+        lesson_id: 'lessons/it-b1/3.json',
+        title: 'Riscrivi la storia',
+        status: 'submitted',
+        due_at: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString()
+      }
+    ] : options.homework === true ? [
+      {
+        homework_id: 'dddddddd-dddd-4ddd-8ddd-dddddddddddd',
+        student_id: '11111111-1111-4111-8111-111111111111',
+        course_id: 'general-it-b1',
+        course_title: 'Italian B1',
+        lesson_id: 'lessons/it-b1/3.json',
+        title: 'Riscrivi la storia',
+        status: 'assigned',
+        due_at: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString()
+      }
+    ] : [];
+
+    // homework.html selects the table directly, so the fixture lives in both places.
+    const knownHomework = new Set(this.assignments.map(row => row.homework_id));
+    this.homework.forEach(row => {
+      if (!knownHomework.has(row.homework_id)) this.assignments.push(row);
+    });
     this.recaps = [
       {
         recap_id: 'cccccccc-cccc-4ccc-8ccc-cccccccccccc',
@@ -225,6 +335,17 @@ class SupabaseMock {
         shared_at: new Date(Date.now() - 9 * 86400000).toISOString()
       }
     ];
+    this.linkRecapsToHomework();
+  }
+
+  // Same shape as public.sync_homework_recap_link(): a recap answers its lesson's homework.
+  linkRecapsToHomework() {
+    const recaps = Array.isArray(this.recaps) ? this.recaps : [];
+    this.assignments.forEach(row => {
+      if (!row || !row.student_id || !row.lesson_id) return;
+      const recap = recaps.find(item => item && item.student_id === row.student_id && item.lesson_id === row.lesson_id);
+      if (recap) row.recap_id = recap.recap_id;
+    });
   }
 
   profileFor(email) {
@@ -324,6 +445,11 @@ class SupabaseMock {
         Object.assign(row, body);
         // The real database has a trigger on this transition; the mock mirrors it so the
         // student's balance moves the same way in a test as it does in production.
+        // Mirrors the trigger from 20261214090000: grading a submission answers the
+        // homework row for that lesson, and the student's queue reads that row.
+        if (table === 'lesson_submissions' && body.status === 'reviewed' && before !== 'reviewed') {
+          this.reviewHomeworkFor(row);
+        }
         if (table === 'teaching_sessions' && before !== body.status) {
           if (body.status === 'completed') this.chargeCompletedSession(row);
           if (body.status === 'no_show') this.chargeCompletedSession(row, 'no_show');
@@ -348,6 +474,24 @@ class SupabaseMock {
     }
 
     return jsonResponse(route, 405, { message: 'Method not mocked' });
+  }
+
+  // Same shape as public.sync_homework_review_from_submission().
+  reviewHomeworkFor(submission) {
+    if (!submission || !submission.student_id || !submission.lesson_id) return [];
+    const answered = this.assignments.filter(row =>
+      row.student_id === submission.student_id &&
+      row.lesson_id === submission.lesson_id &&
+      row.status === 'submitted'
+    );
+    const stamp = submission.reviewed_at || new Date().toISOString();
+    answered.forEach(row => {
+      row.status = 'reviewed';
+      row.feedback = submission.feedback || row.feedback || null;
+      row.reviewed_at = stamp;
+      row.updated_at = new Date().toISOString();
+    });
+    return answered;
   }
 
   // Lessons with this outcome in the last 30 days, as founder_credit_summary() counts them.
@@ -392,6 +536,8 @@ class SupabaseMock {
       case 'lesson_answers': return this.answers;
       case 'teaching_sessions': return this.teachingSessions;
       case 'lesson_credits': return this.credits;
+      case 'homework_assignments': return this.assignments;
+      case 'lesson_submissions': return this.submissions;
       default: return null;
     }
   }
@@ -479,6 +625,7 @@ class SupabaseMock {
         ...body
       };
       this.recaps.unshift(row);
+      this.linkRecapsToHomework();
       return row;
     }
     return { ...body };
@@ -641,6 +788,12 @@ class SupabaseMock {
         student_absences_30d: this.recentOutcome('no_show'),
         teacher_absences_30d: this.recentOutcome('teacher_absent')
       }]);
+    }
+    if (name === 'list_my_scheduled_sessions') {
+      return jsonResponse(route, 200, this.scheduledSessions);
+    }
+    if (name === 'list_my_homework') {
+      return jsonResponse(route, 200, this.homework);
     }
     if (name === 'list_my_lesson_recaps') {
       const limit = Number(body.p_limit);

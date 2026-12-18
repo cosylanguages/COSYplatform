@@ -56,12 +56,23 @@
   line-height: 1.35;
 }
 
+/* The verb is the only thing in the row that promises an outcome, so it looks pressable. */
 .teacher-attention__action {
+  padding: 6px 11px;
+  border: 1px solid var(--teacher-border);
+  border-radius: 999px;
+  background: var(--cosy-paper-card);
   font-size: 0.76rem;
   font-weight: 800;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   color: var(--teacher-primary);
   white-space: nowrap;
+}
+
+.teacher-attention__item:hover .teacher-attention__action {
+  border-color: var(--teacher-primary);
+  background: var(--teacher-primary);
+  color: #fff;
 }
 
 .teacher-attention__clear {
@@ -96,3 +107,75 @@
   background: #fdf5e8;
 }
 .teacher-attention__item--urgent strong { color: #b45309; }
+
+/* Five rows answer "what needs me now"; the rest stay one press away. */
+.teacher-attention__more {
+  display: grid;
+  gap: 10px;
+}
+
+.teacher-attention__more[hidden] {
+  display: none;
+}
+
+.teacher-attention__more-toggle {
+  justify-self: start;
+  margin-top: 10px;
+  padding: 6px 2px;
+  border: 0;
+  background: none;
+  color: var(--teacher-primary);
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.teacher-attention__more-toggle:hover {
+  color: var(--cosy-color-ink);
+}
+
+/* Alerts sit above the list, never inside it, so a cap cannot hide one. */
+.teacher-attention > .teacher-attention__error,
+.teacher-attention > .teacher-attention__status {
+  margin: 0 0 10px;
+}
+
+/* The step after grading: one line and one button, sitting where the list reloads. */
+.teacher-review-next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--teacher-border, #cfe3d6);
+  border-left: 4px solid var(--teacher-primary, #1f6f4a);
+  border-radius: 10px;
+  background: var(--teacher-surface, #f4faf6);
+}
+
+.teacher-review-next__text {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--cosy-color-ink-soft, #334155);
+}
+
+.teacher-review-next__action {
+  border: 0;
+  border-radius: 999px;
+  padding: 7px 14px;
+  background: var(--teacher-primary, #1f6f4a);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.teacher-review-next__action:hover {
+  filter: brightness(1.05);
+}

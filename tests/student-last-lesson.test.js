@@ -158,15 +158,17 @@ test('mount paints the card, and hides the section when there is nothing to say'
   assert.equal(section.innerHTML, '');
 });
 
-test('the recap link asks the shell to open the Recaps view', () => {
+// One delegated handler on the page swaps every in-page view link, so a card that
+// re-renders cannot lose its click. The e2e spec drives the real click.
+test('the recap link is marked for the page handler that swaps views', () => {
   const section = w.document.createElement('section');
   w.document.body.appendChild(section);
-  const seen = [];
-  w.CosyShell = { go: view => seen.push(view) };
 
   mount({ container: section, now: NOW, history: [lesson()], recaps: [recap()], translate });
-  section.querySelector('[data-student-nav]').dispatchEvent(new w.Event('click', { bubbles: true, cancelable: true }));
-  assert.deepEqual(seen, ['recaps']);
+  const link = section.querySelector('[data-student-nav]');
+  assert.equal(link.getAttribute('data-student-nav'), 'recaps');
+  assert.equal(link.getAttribute('href'), '#student-recaps');
+  assert.match(read('student.html'), /closest\('a\[data-student-nav\]'\)/);
 });
 
 test('every wording exists in all five languages', () => {
@@ -183,6 +185,6 @@ test('the student page loads the module and the card sits on Home', () => {
   assert.match(html, /shared\/js\/student-last-lesson\.js/);
   assert.match(html, /shared\/css\/student-last-lesson\.css/);
   assert.match(html, /id="student-last-lesson"/);
-  assert.match(html, /home: \[\.\.\.byId\('student-next', 'student-last-lesson'/);
+  assert.match(html, /home: \[\.\.\.byId\('student-attention', 'student-next', 'student-last-lesson'/);
   assert.match(html, /refreshStudentLastLesson\(\)/);
 });

@@ -49,6 +49,11 @@
     return Math.max(0, Math.round((start - now) / 60000));
   }
 
+  function answeredHomework(homework, recap) {
+    const rows = Array.isArray(homework) ? homework : [];
+    return rows.find(row => row && row.recapId && recap && row.recapId === recap.id) || null;
+  }
+
   function freshRecaps(recaps, now) {
     return (Array.isArray(recaps) ? recaps : []).filter(recap => {
       const ms = new Date(recap && recap.createdAt).getTime();
@@ -87,15 +92,49 @@
       });
     }
 
+    // Graded work is news the student has not read yet; the queue counts the same window.
+    const FEEDBACK_FRESH_MS = 7 * 24 * 60 * 60 * 1000;
+    const graded = homework.filter(row => {
+      if (!row || row.status !== 'reviewed' || !row.reviewedAt) return false;
+      const ms = new Date(row.reviewedAt).getTime();
+      return !Number.isNaN(ms) && now - ms <= FEEDBACK_FRESH_MS && ms <= now;
+    });
+    if (graded.length) {
+      items.push({
+        id: 'feedback',
+        view: 'homework',
+        title: graded.length === 1
+          ? say(t, 'student.bell.feedbackOne', { title: graded[0].title }, 'Feedback on “{title}”')
+          : say(t, 'student.bell.feedback', { count: graded.length }, '{count} pieces of feedback'),
+        meta: say(t, 'student.bell.feedbackMeta', null, 'From your teacher')
+      });
+    }
+
+    // The queue shows work that is with the teacher; the bell must say the same.
+    const waiting = homework.filter(row => row && row.status === 'submitted');
+    if (waiting.length) {
+      items.push({
+        id: 'waiting',
+        view: 'homework',
+        title: waiting.length === 1
+          ? say(t, 'student.bell.waitingOne', null, '1 homework with your teacher')
+          : say(t, 'student.bell.waiting', { count: waiting.length }, '{count} homework with your teacher'),
+        meta: say(t, 'student.bell.waitingMeta', null, 'Waiting for feedback')
+      });
+    }
+
     const recaps = freshRecaps(opts.recaps, now);
     if (recaps.length) {
+      const answered = recaps.length === 1 ? answeredHomework(homework, recaps[0]) : null;
       items.push({
         id: 'recaps',
         view: 'recaps',
         title: recapTitle(t, recaps.length),
-        meta: recaps.length === 1 && recaps[0].lessonTitle
-          ? recaps[0].lessonTitle
-          : say(t, 'student.bell.recapsMeta', null, 'Recaps')
+        meta: answered
+          ? say(t, 'student.bell.recapsAnswers', { title: answered.title }, 'Answers “{title}”')
+          : recaps.length === 1 && recaps[0].lessonTitle
+            ? recaps[0].lessonTitle
+            : say(t, 'student.bell.recapsMeta', null, 'Recaps')
       });
     }
 

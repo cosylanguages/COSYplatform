@@ -4,6 +4,7 @@
   "scripts": {
     "test": "node --test",
     "check:credit-sql": "bash scripts/verify-credit-sql.sh",
+    "check:homework-sql": "bash scripts/verify-homework-sql.sh",
     "check:legacy-tables": "node scripts/check-legacy-table-references.js",
     "check:content": "node scripts/check-content-integrity.js",
     "check:languages": "node scripts/check-lesson-languages.js",
