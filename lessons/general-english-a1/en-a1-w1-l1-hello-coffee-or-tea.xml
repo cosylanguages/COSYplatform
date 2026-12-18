@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="en-a1-w1-l1-hello-coffee-or-tea" level="A1" language="en"
+             title="Week 1 · Lesson 1 — Hello! Coffee or tea?" unit="Week 1 — Hello! Coffee or tea?">
+  <cosy-slide id="w1l1-s1" title="1. Hello! I am …" stage="warm-up">
+    <cosy-instruction>👀 Look. 🎧 Listen.</cosy-instruction>
+    <cosy-image src="lessons/_media/week1/greeting-1-hello.svg" alt="A person waves hello" caption="Hello!"/>
+    <cosy-blockquote>A: Hello!
+B: Hello!
+A: I am Anna. And you?
+B: I am Nico.
+A: Nice to meet you.
+B: Nice to meet you too.</cosy-blockquote>
+    <cosy-instruction>🙋 Say hello. Say your name.</cosy-instruction>
+    <cosy-input placeholder="Hello, I am …"/>
+    <cosy-instruction>🔁 Once more. Slowly.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="w1l1-s2" title="2. First words" stage="input">
+    <cosy-instruction>🔗 Word → picture.</cosy-instruction>
+    <cosy-match id="w1l1-s2-match">
+      <cosy-match-item src="lessons/_media/week1/greeting-1-hello.svg" alt="1" answer="hello"/>
+      <cosy-match-item src="lessons/_media/week1/greeting-2-goodbye.svg" alt="2" answer="goodbye"/>
+      <cosy-match-item src="lessons/_media/week1/greeting-3-thank-you.svg" alt="3" answer="thank you"/>
+      <cosy-match-item src="lessons/_media/week1/greeting-4-welcome.svg" alt="4" answer="you're welcome"/>
+      <cosy-match-item src="lessons/_media/week1/greeting-5-yes.svg" alt="5" answer="yes"/>
+      <cosy-match-item src="lessons/_media/week1/greeting-6-no.svg" alt="6" answer="no"/>
+      <cosy-match-item src="lessons/_media/week1/greeting-7-please.svg" alt="7" answer="please"/>
+      <cosy-match-item src="lessons/_media/week1/greeting-8-sorry.svg" alt="8" answer="sorry"/>
+    </cosy-match>
+    <cosy-instruction>📚 9 words. Read what they mean.</cosy-instruction>
+    <cosy-vocabulary title="Words for today" language="en">
+      <cosy-vocabulary-item word="hello" icon="lessons/_media/week1/greeting-1-hello.svg" pos="phrase" cosydata="en:hello:phrase"
+        definition="a word you say when you meet someone" example="Hello, Anna!"/>
+      <cosy-vocabulary-item word="goodbye" icon="lessons/_media/week1/greeting-2-goodbye.svg" pos="phrase" cosydata="en:goodbye:phrase"
+        definition="a word you say when you leave" example="Goodbye, Nico!"/>
+      <cosy-vocabulary-item word="thank you" icon="lessons/_media/week1/greeting-3-thank-you.svg" pos="phrase" cosydata="en:thank-you:phrase"
+        definition="a word you say when someone helps you" example="Thank you, Anna."/>
+      <cosy-vocabulary-item word="you're welcome" icon="lessons/_media/week1/greeting-4-welcome.svg" pos="phrase" cosydata="en:you-re-welcome:phrase"
+        definition="a polite answer to “thank you”" example="You're welcome!"/>
+      <cosy-vocabulary-item word="yes" icon="lessons/_media/week1/greeting-5-yes.svg" pos="phrase" cosydata="en:yes:phrase"
+        definition="a word to agree" example="Yes, please."/>
+      <cosy-vocabulary-item word="no" icon="lessons/_media/week1/greeting-6-no.svg" pos="adverb" cosydata="en:no:adverb"
+        definition="a word to disagree" example="No, thank you."/>
+      <cosy-vocabulary-item word="please" icon="lessons/_media/week1/greeting-7-please.svg" pos="phrase" cosydata="en:please:phrase"
+        definition="a polite word you use when you ask for something" example="A coffee, please."/>
+      <cosy-vocabulary-item word="alright" icon="lessons/_media/week1/greeting-9-ok.svg" pos="adverb"
+        definition="a word for “okay”, “fine”" example="Alright! One coffee."/>
+      <cosy-vocabulary-item word="sorry" icon="lessons/_media/week1/greeting-8-sorry.svg" pos="phrase" cosydata="en:sorry:phrase"
+        definition="a word for “excuse me” or “I feel bad about it”" example="Sorry, a coffee?"/>
+    </cosy-vocabulary>
+    <cosy-instruction>↔️ Opposites. Join the pairs.</cosy-instruction>
+    <cosy-pairs id="en-a1-w1-l1-s2-pairs">
+      <cosy-pair left="hello" right="goodbye"/>
+      <cosy-pair left="thank you" right="you're welcome"/>
+      <cosy-pair left="yes" right="no"/>
+    </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="w1l1-s3" title="3. At the café: four new words" stage="input">
+    <cosy-instruction>☕ Café. 🔗 Picture → word.</cosy-instruction>
+    <cosy-match id="w1l1-s3-match">
+      <cosy-match-item src="lessons/_media/week1/cafe-1-cash.svg" alt="1" answer="cash"/>
+      <cosy-match-item src="lessons/_media/week1/cafe-2-card.svg" alt="2" answer="card"/>
+      <cosy-match-item src="lessons/_media/week1/cafe-3-coffee.svg" alt="3" answer="coffee"/>
+      <cosy-match-item src="lessons/_media/week1/cafe-4-tea.svg" alt="4" answer="tea"/>
+    </cosy-match>
+    <cosy-vocabulary title="At the café" language="en">
+      <cosy-vocabulary-item word="cash" icon="lessons/_media/week1/cafe-1-cash.svg" pos="noun" cosydata="en:cash:noun"
+        definition="money in coins and notes" example="Cash or card?"/>
+      <cosy-vocabulary-item word="card" icon="lessons/_media/week1/cafe-2-card.svg" pos="noun" cosydata="en:card:noun"
+        definition="a small plastic card you pay with" example="Card, please."/>
+      <cosy-vocabulary-item word="coffee" icon="lessons/_media/week1/cafe-3-coffee.svg" pos="noun" cosydata="en:coffee:noun"
+        definition="a hot brown drink made from beans" example="One coffee, please."/>
+      <cosy-vocabulary-item word="tea" icon="lessons/_media/week1/cafe-4-tea.svg" pos="noun" cosydata="en:tea:noun"
+        definition="a hot drink made from leaves" example="Tea or coffee?"/>
+    </cosy-vocabulary>
+    <cosy-test>
+      <cosy-test-question>
+        <cosy-test-question-text>You pay with a …</cosy-test-question-text>
+        <cosy-test-item correct="true">card</cosy-test-item>
+        <cosy-test-item>coffee</cosy-test-item>
+        <cosy-test-item>tea</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>You drink …</cosy-test-question-text>
+        <cosy-test-item correct="true">coffee</cosy-test-item>
+        <cosy-test-item>cash</cosy-test-item>
+        <cosy-test-item>card</cosy-test-item>
+      </cosy-test-question>
+    </cosy-test>
+  </cosy-slide>
+
+  <cosy-slide id="w1l1-s4" title="4. The dialogue" stage="reading-listening">
+    <cosy-instruction>💬 Read. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>A: Hello!
+B: Hello! Coffee or tea?
+A: A coffee, please.
+B: A tea?
+A: No, a coffee, please.
+B: Sorry, a coffee?
+A: Yes, please.
+B: Alright!
+A: Thank you.
+B: You're welcome. Cash or card?
+A: Card, please.
+B: Sorry, card?
+A: Yes, please.
+B: Alright.
+A: Thank you!
+B: You're welcome. Goodbye!
+A: Goodbye!</cosy-blockquote>
+    <cosy-instruction>❓ Who says “thank you”? Who says “you’re welcome”?</cosy-instruction>
+  </cosy-slide>
+
+  <cosy-slide id="w1l1-s5" title="5. Practice: the dialogue" stage="practice">
+    <cosy-instruction>✅ Do you understand?</cosy-instruction>
+    <cosy-test>
+      <cosy-test-question>
+        <cosy-test-question-text>What does the customer order?</cosy-test-question-text>
+        <cosy-test-item correct="true">a coffee</cosy-test-item>
+        <cosy-test-item>a tea</cosy-test-item>
+        <cosy-test-item>a card</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>Cash or card?</cosy-test-question-text>
+        <cosy-test-item correct="true">card</cosy-test-item>
+        <cosy-test-item>cash</cosy-test-item>
+        <cosy-test-item>coffee</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>Who says “You're welcome”?</cosy-test-question-text>
+        <cosy-test-item correct="true">the waiter</cosy-test-item>
+        <cosy-test-item>the customer</cosy-test-item>
+        <cosy-test-item>both people</cosy-test-item>
+      </cosy-test-question>
+    </cosy-test>
+    <cosy-instruction>👉 Choose.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">A coffee, please.</cosy-select-item-title>
+      <cosy-select-item-title>Yes, please.</cosy-select-item-title>
+      <cosy-select-item-title>Thank you.</cosy-select-item-title>
+    </cosy-select>
+    <cosy-instruction>👥 Read in pairs: A + B. Then swap.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="w1l1-s6" title="6. What is it? — It is …" stage="grammar">
+    <cosy-instruction>🔑 What is it? — It is …</cosy-instruction>
+    <p><cosy-text type="strong">What is it?</cosy-text> — <cosy-text type="em">It is a coffee.</cosy-text></p>
+    <p><cosy-text type="strong">What is it?</cosy-text> — <cosy-text type="em">It is tea.</cosy-text></p>
+    <p><cosy-text type="strong">It is not tea.</cosy-text> <cosy-text type="strong">It is not tea, but it is coffee.</cosy-text></p>
+    <p><cosy-text type="strong">Coffee or tea?</cosy-text> — <cosy-text type="em">Is it coffee or tea?</cosy-text></p>
+    <p>We use <cosy-text type="strong">a</cosy-text> with one cup: a coffee, a tea, a card. We do not use <cosy-text type="strong">a</cosy-text> with tea or coffee in general.</p>
+    <cosy-instruction>✍️ Complete.</cosy-instruction>
+    <cosy-test>
+      <cosy-test-question>
+        <cosy-test-question-text>… is it? — It is a coffee.</cosy-test-question-text>
+        <cosy-test-item correct="true">What</cosy-test-item>
+        <cosy-test-item>Who</cosy-test-item>
+        <cosy-test-item>Where</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>It is not tea, … it is coffee.</cosy-test-question-text>
+        <cosy-test-item correct="true">but</cosy-test-item>
+        <cosy-test-item>or</cosy-test-item>
+        <cosy-test-item>and</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>Is it coffee … tea?</cosy-test-question-text>
+        <cosy-test-item correct="true">or</cosy-test-item>
+        <cosy-test-item>but</cosy-test-item>
+        <cosy-test-item>no</cosy-test-item>
+      </cosy-test-question>
+    </cosy-test>
+    <cosy-input placeholder="Ask about the picture: … is it?"><cosy-input-item>What is it?</cosy-input-item></cosy-input>
+  </cosy-slide>
+
+  <cosy-slide id="w1l1-s7" title="7. Articles: a / an / the" stage="grammar">
+    <cosy-instruction>🔑 consonant sound → a · vowel sound → an · known thing → the</cosy-instruction>
+    <ul>
+      <li><cosy-text type="strong">a</cosy-text> card, <cosy-text type="strong">a</cosy-text> coffee — a consonant sound.</li>
+      <li><cosy-text type="strong">an</cosy-text> espresso — a vowel sound.</li>
+      <li><cosy-text type="strong">the</cosy-text> coffee — the coffee on our table, a known thing.</li>
+    </ul>
+    <p>English has no gender for things: a cup is <cosy-text type="em">it</cosy-text>. The only choice is the article: <cosy-text type="em">a</cosy-text> or <cosy-text type="em">an</cosy-text> the first time, <cosy-text type="em">the</cosy-text> once it is known.</p>
+    <cosy-instruction>✍️ a, an or the?</cosy-instruction>
+    <cosy-test>
+      <cosy-test-question>
+        <cosy-test-question-text>… coffee, please.</cosy-test-question-text>
+        <cosy-test-item correct="true">A</cosy-test-item>
+        <cosy-test-item>An</cosy-test-item>
+        <cosy-test-item>The</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>… espresso, please.</cosy-test-question-text>
+        <cosy-test-item correct="true">An</cosy-test-item>
+        <cosy-test-item>A</cosy-test-item>
+        <cosy-test-item>The</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>… coffee on our table is cold.</cosy-test-question-text>
+        <cosy-test-item correct="true">The</cosy-test-item>
+        <cosy-test-item>A</cosy-test-item>
+        <cosy-test-item>An</cosy-test-item>
+      </cosy-test-question>
+    </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/en/grammar/a1/topics/articles.html" label="Full rule: Articles — a / an / the"/>
+  </cosy-slide>
+
+  <cosy-slide id="w1l1-s8" title="8. Sounds: /h/, /θ/, /ð/" stage="pronunciation">
+    <cosy-instruction>🔊 26 letters. Read aloud.</cosy-instruction>
+    <cosy-blockquote>hello — the /h/ is a soft breath
+thank you — /θ/: tongue between the teeth
+this — /ð/: the same, with your voice
+a cup of tea — the small words are /ə/</cosy-blockquote>
+    <cosy-instruction>🎧 Listen. 🔁 Repeat.</cosy-instruction>
+    <cosy-blockquote>A cup of tea, please.</cosy-blockquote>
+    <cosy-test>
+      <cosy-test-question>
+        <cosy-test-question-text>Which word starts with /θ/?</cosy-test-question-text>
+        <cosy-test-item correct="true">thank you</cosy-test-item>
+        <cosy-test-item>hello</cosy-test-item>
+        <cosy-test-item>yes</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>Which word starts with /h/?</cosy-test-question-text>
+        <cosy-test-item correct="true">hello</cosy-test-item>
+        <cosy-test-item>this</cosy-test-item>
+        <cosy-test-item>sorry</cosy-test-item>
+      </cosy-test-question>
+    </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="w1l1-s9" title="9. At the café: the menu" stage="freer-practice">
+    <cosy-instruction>📋 The menu.</cosy-instruction>
+    <cosy-image src="lessons/_media/week1/menu-en.svg" alt="A café menu with black tea, green tea, espresso, cappuccino and latte" caption="The menu"/>
+    <cosy-vocabulary title="On the menu" language="en">
+      <cosy-vocabulary-item word="black tea" icon="lessons/_media/week1/cafe-4-tea.svg" pos="noun" definition="tea without milk" example="One black tea, please."/>
+      <cosy-vocabulary-item word="green tea" icon="lessons/_media/week1/cafe-4-tea.svg" pos="noun" definition="tea from green leaves" example="Green tea, please."/>
+      <cosy-vocabulary-item word="espresso" icon="lessons/_media/week1/cafe-3-coffee.svg" pos="noun" definition="a small, strong coffee" example="An espresso, please."/>
+      <cosy-vocabulary-item word="cappuccino" icon="lessons/_media/week1/cafe-3-coffee.svg" pos="noun" definition="coffee with hot milk on top" example="A cappuccino, please."/>
+      <cosy-vocabulary-item word="latte" icon="lessons/_media/week1/cafe-3-coffee.svg" pos="noun" definition="coffee with a lot of hot milk" example="A latte, please."/>
+    </cosy-vocabulary>
+    <cosy-instruction>🗣️ You = customer. Order.</cosy-instruction>
+    <cosy-blockquote>A: Hello!
+B: Hello! Coffee or tea?
+A: A cappuccino, please.
+B: Cash or card?
+A: Card, please.
+B: Thank you. Alright!
+A: Goodbye!
+B: Goodbye!</cosy-blockquote>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="w1l1-s10" title="10. The end" stage="cool-down">
+    <cosy-instruction>✅ Today you know:</cosy-instruction>
+    <ul>
+      <li>say hello and goodbye;</li>
+      <li>say thank you and you're welcome;</li>
+      <li>say yes, no, please, sorry;</li>
+      <li>ask “What is it?” and answer “It is …”;</li>
+      <li>order a coffee or a tea, with cash or card.</li>
+    </ul>
+    <cosy-instruction>✍️ 3 lines about you.</cosy-instruction>
+    <cosy-essay>
+      <cosy-essay-topic>Hello, I am … . It is … . … or … ?</cosy-essay-topic>
+    </cosy-essay>
+    <cosy-instruction>🏠 Home: the dialogue. 2 times.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: OpenMoji, CC BY-SA 4.0 (openmoji.org). Menu illustration: COSYplatform.</small></p>
+  </cosy-slide>
+</cosy-lesson>

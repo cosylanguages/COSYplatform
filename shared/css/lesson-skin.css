@@ -22,39 +22,36 @@
 
 /* ── Hero: paper card with a tinted edge, oversized serif numeral ─────── */
 .ls-hero {
-  position: relative; overflow: hidden; display: flex; align-items: flex-end;
-  min-height: 120px; padding: 22px 28px 20px 32px; border-radius: var(--ls-radius);
-  background: var(--ls-hero-bg, var(--ls-sage-pale));
-  border: 1px solid var(--ls-rule); border-left: 8px solid var(--ls-hero-edge, var(--ls-sage));
+  display: flex; align-items: center; gap: 16px; padding: 18px 20px;
+  border-radius: 16px; background: #fff; border: 1px solid #e7eaf3;
 }
 .ls-hero__num {
-  position: absolute; right: 18px; top: -18px; font-family: var(--cosy-font-serif, Georgia, serif);
-  font-size: clamp(6rem, 16vw, 9rem); line-height: 1; font-weight: 700; color: var(--ls-hero-edge, var(--ls-sage)); opacity: .14;
-  pointer-events: none; user-select: none;
+  flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px;
+  font-size: 1.25rem; font-weight: 750; letter-spacing: -.02em;
+  color: var(--ls-hero-edge, var(--ls-sage)); background: var(--ls-hero-bg, var(--ls-sage-pale));
 }
-.ls-hero__text { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
-.ls-hero__stamp {
-  font-size: .72rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
-  padding: 3px 10px; border-radius: 999px; background: var(--ls-paper); border: 1px solid var(--ls-rule); color: var(--ls-sage-dark);
-}
-.ls-hero__stamp i { font-style: normal; opacity: .55; margin-left: 4px; }
+.ls-hero__text { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-width: 0; }
 .ls-hero__title {
-  margin: 0; font-family: var(--cosy-font-serif, Georgia, serif); font-size: clamp(1.6rem, 3.6vw, 2.4rem);
-  line-height: 1.1; font-weight: 600; letter-spacing: -.01em; overflow-wrap: anywhere;
+  flex-basis: 100%; margin: 0; font-size: clamp(1.3rem, 2.4vw, 1.6rem); line-height: 1.2; font-weight: 700;
+  letter-spacing: -.01em; color: #1d2433; overflow-wrap: anywhere;
 }
-.ls-chip { font-size: .72rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--ls-paper); }
+.ls-hero__icon { margin-right: .4em; }
+.ls-hero__stamp {
+  font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #8b93a7;
+}
+.ls-hero__stamp i { font-style: normal; opacity: .6; margin-left: 6px; }
+.ls-chip { font-size: .72rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: #f2f4f9; color: #5b6478; }
 
-.ls-tone-sky    { --ls-hero-bg: #e4f3f4; --ls-hero-edge: var(--ls-accent); --ls-rail-bg: #d9f0f2; }
-.ls-tone-sun    { --ls-hero-bg: #fdf3dc; --ls-hero-edge: #d79b1d;           --ls-rail-bg: #fdf0d5; }
-.ls-tone-mint   { --ls-hero-bg: var(--ls-sage-pale); --ls-hero-edge: var(--ls-sage); --ls-rail-bg: var(--ls-sage-pale); }
-.ls-tone-violet { --ls-hero-bg: #efe8f6; --ls-hero-edge: #7b5ea7;           --ls-rail-bg: #efe8f6; }
-.ls-tone-rose   { --ls-hero-bg: #f9e6df; --ls-hero-edge: #c4623f;           --ls-rail-bg: #f6dfd6; }
+.ls-tone-sky    { --ls-hero-bg: #e4f3f4; --ls-hero-edge: #12808c; --ls-rail-bg: #d9f0f2; }
+.ls-tone-sun    { --ls-hero-bg: #fdf3dc; --ls-hero-edge: #a9740d; --ls-rail-bg: #fdf0d5; }
+.ls-tone-mint   { --ls-hero-bg: var(--ls-sage-pale); --ls-hero-edge: #46704f; --ls-rail-bg: var(--ls-sage-pale); }
+.ls-tone-violet { --ls-hero-bg: #efe8f6; --ls-hero-edge: #6b4f95; --ls-rail-bg: #efe8f6; }
+.ls-tone-rose   { --ls-hero-bg: #f9e6df; --ls-hero-edge: #ab5232; --ls-rail-bg: #f6dfd6; }
 
 .ls-body { padding-top: 18px; display: flex; flex-direction: column; gap: 14px; }
 
 /* ── Task heading ─────────────────────────────────────── */
-.ls-task { margin: 12px 0 0; font-size: 1.05rem; font-weight: 700; color: var(--ls-sage-dark); line-height: 1.35;
-  padding-bottom: 4px; border-bottom: 2px solid var(--ls-sage-pale); }
+.ls-task { margin: 14px 0 0; font-size: 1.04rem; font-weight: 650; color: #2b3242; line-height: 1.4; }
 
 /* ── "Try saying" prompt: handwritten label, dashed edge ── */
 .ls-say { border: 2px dashed var(--ls-sage-soft, #6b9474); border-radius: var(--ls-radius); padding: 12px 18px 14px; background: var(--ls-paper); }
@@ -102,10 +99,9 @@
 .ls-note--rich { font-size: .98rem; }
 .ls-note--rich p, .ls-slide cosy-blockquote p { margin: 0 0 6px; line-height: 1.55; }
 .ls-note--rich em, .ls-slide cosy-blockquote em { color: var(--ls-soft); }
-.ls-slide cosy-instruction { display: block; margin: 12px 0 0; font-size: 1.05rem; font-weight: 700; color: var(--ls-sage-dark);
-  line-height: 1.35; padding-bottom: 4px; border-bottom: 2px solid var(--ls-sage-pale); }
-.ls-slide cosy-group-instruction { display: block; margin: 12px 0 0; padding: 8px 14px; font-weight: 700; color: var(--ls-sage-dark);
-  background: var(--ls-sage-pale); border-radius: 10px; line-height: 1.35; }
+.ls-slide cosy-instruction { display: block; margin: 18px 0 0; font-size: 1.02rem; font-weight: 600; color: #39414f; line-height: 1.45; }
+.ls-slide cosy-group-instruction { display: block; margin: 14px 0 0; padding: 9px 14px; font-weight: 650; color: #1f5a52;
+  background: #eef7f6; border-radius: 10px; line-height: 1.35; }
 .ls-slide cosy-blockquote { display: block; margin: 0; padding: 14px 18px; background: var(--ls-cream); border: 0; border-radius: var(--ls-radius); }
 
 /* ── Catalog blocks ───────────────────────────────────── */
@@ -184,11 +180,12 @@
 .ls-rail-pop[hidden] { display: none; }
 
 @media (max-width: 640px) {
-  .ls-hero { padding: 16px 18px 16px 22px; min-height: 96px; }
+  .ls-hero { padding: 14px 16px; gap: 12px; }
+  .ls-hero__num { width: 40px; height: 40px; border-radius: 12px; font-size: 1.05rem; }
   .ls-wordlist ol { grid-template-columns: repeat(min(var(--ls-cols, 1), 2), minmax(0, 1fr)); }
   .ls-bubble { max-width: 100%; }
 }
-@media print { .ls-rail, .ls-rail-pop { display: none; } .ls-hero__num { display: none; } }
+@media print { .ls-rail, .ls-rail-pop { display: none; } }
 
 /* Lesson overview card (description, goals, teacher tiles) */
 .ls-intro { margin: 0 0 22px; }
@@ -211,3 +208,200 @@
 .ls-rail.is-grid ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
 .ls-rail.is-grid .ls-rail__item { flex-direction: column; text-align: center; height: 100%; }
 .ls-rail.is-grid .ls-rail__t { font-size: .74rem; }
+
+/* Lesson pictures (cosy-image / cosy-image-grid) */
+.cosy-img { margin: 14px 0; text-align: center; }
+.cosy-img img { width: auto; max-width: min(100%, 460px); max-height: 460px; height: auto; border-radius: 14px; background: var(--ls-paper, #fffdf7); }
+.cosy-img figcaption { margin-top: 6px; font-size: .86rem; color: var(--ls-soft, #6b6b6b); }
+.cosy-img-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin: 16px 0; }
+.cosy-img-grid .cosy-img { margin: 0; }
+.cosy-img-grid .cosy-img img { width: 100%; }
+.lesson-credit { margin: 22px 0 0; color: var(--ls-soft, #6b6b6b); }
+.lesson-credit small { font-size: .76rem; }
+
+/* Match the pictures (cosy-match) */
+.cosy-match { margin: 18px 0 6px; }
+.cosy-match__bank { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+.cosy-match__hint { margin: 0 0 16px; font-size: .88rem; color: var(--ls-soft, #6b6b6b); }
+.cosy-match__chip {
+  padding: 7px 16px; border-radius: 10px; border: 1px solid #e2dfd4; background: #fff;
+  color: var(--ls-ink, #16323a); font: inherit; font-size: .95rem; cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.cosy-match__chip:hover { border-color: #b7e3e8; }
+.cosy-match__chip.is-picked { background: #0CA2B0; border-color: #0CA2B0; color: #fff; }
+.cosy-match__grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
+}
+.cosy-match__item { display: flex; flex-direction: column; gap: 8px; }
+.cosy-match__pic {
+  position: relative; margin: 0; padding: 10px; border-radius: 16px;
+  background: var(--ls-paper, #fffdf7); border: 1px solid #f0ece0;
+}
+.cosy-match__pic img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: contain; }
+.cosy-match__num {
+  position: absolute; top: 6px; left: 8px; font-size: .72rem; font-weight: 700;
+  color: var(--ls-soft, #8a8a8a);
+}
+.cosy-match__answer { margin: 0; font-size: .8rem; color: #0CA2B0; font-weight: 600; }
+.cosy-match__slot {
+  width: 100%; padding: 9px 10px; border: 1.5px solid #dedbd0; border-radius: 10px;
+  background: #fff; font: inherit; font-size: .9rem; text-align: center; color: var(--ls-ink, #16323a);
+}
+.cosy-match__slot.is-filled { font-weight: 650; }
+.cosy-match__slot.is-right { border-color: #2f9e57; background: #f1faf4; }
+.cosy-match__slot.is-wrong { border-color: #d9534f; background: #fdf2f2; }
+.cosy-match__slot:focus-visible { outline: 2px solid #0CA2B0; outline-offset: 1px; }
+.cosy-match__actions { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+.cosy-match__btn {
+  border: 0; border-radius: 999px; padding: 9px 20px; background: #0CA2B0; color: #fff;
+  font: inherit; font-weight: 650; font-size: .88rem; cursor: pointer;
+}
+.cosy-match__btn.is-ghost { background: #fff; color: #0CA2B0; border: 1px solid #b7e3e8; }
+.cosy-match__score { font-size: .86rem; color: var(--ls-soft, #6b6b6b); }
+.cosy-match__score.is-full { color: #2f9e57; font-weight: 650; }
+
+/* Pair the words (cosy-pairs) */
+.cosy-pairs { margin: 18px 0 6px; }
+.cosy-pairs__board {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 52px;
+}
+.cosy-pairs__lines { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.cosy-pairs__line { fill: none; stroke: #0CA2B0; stroke-width: 2.5; stroke-linecap: round; }
+.cosy-pairs__line.is-right { stroke: #2f9e57; stroke-width: 3; }
+.cosy-pairs__line.is-wrong { stroke: #d9534f; stroke-width: 3; }
+.cosy-pairs__col { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 10px; }
+.cosy-pairs__item {
+  width: 100%; padding: 15px 18px; border: 1.5px solid #dedbd0; border-radius: 12px; background: #fff;
+  font: inherit; font-size: 1rem; color: var(--ls-ink, #16323a); text-align: center; cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.cosy-pairs__item:hover { border-color: #b7e3e8; }
+.cosy-pairs__item:focus-visible { outline: 2px solid #0CA2B0; outline-offset: 2px; }
+.cosy-pairs__item.is-selected { border-color: #0CA2B0; background: #f2fbfb; }
+.cosy-pairs__item.is-paired { border-color: #0CA2B0; }
+.cosy-pairs__item.is-right { border-color: #2f9e57; background: #f1faf4; }
+.cosy-pairs__item.is-wrong { border-color: #d9534f; background: #fdf2f2; }
+.cosy-pairs__actions { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+.cosy-pairs__score { font-size: .86rem; color: var(--ls-soft, #6b6b6b); }
+.cosy-pairs__score.is-full { color: #2f9e57; font-weight: 650; }
+.cosy-pairs__key { margin: 10px 0 0; font-size: .8rem; color: #0CA2B0; }
+@media (max-width: 640px) {
+  .cosy-img-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cosy-match__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .cosy-match__chip { padding: 7px 12px; font-size: .9rem; }
+  .cosy-pairs__board { column-gap: 26px; }
+  .cosy-pairs__item { padding: 12px 10px; font-size: .92rem; }
+}
+
+/* Wordlist with COSYdata definitions and the learner's "add" action */
+.cosy-vocab { background: color-mix(in srgb, var(--ls-teal, #2a8f8f) 7%, var(--ls-paper, #fffdf7)); border-radius: var(--ls-radius, 14px); padding: 10px 14px; margin: 14px 0; }
+.cosy-vocab__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 4px 0 8px; }
+.cosy-vocab__title { font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ls-sage-dark, #4f6b57); font-weight: 700; }
+.cosy-vocab-item { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; padding: 9px 0; border-top: 1px solid color-mix(in srgb, var(--ls-teal, #2a8f8f) 16%, transparent); }
+.cosy-vocab-item__icon { flex: 0 0 auto; width: 40px; height: 40px; object-fit: contain; padding: 4px; border-radius: 12px; background: var(--ls-paper, #fffdf7); }
+
+/* Multiple-choice questions (cosy-test) — shared by every renderer */
+.cosy-test-question { background: #f7f9fc; border: 1px solid #e7eaf3; border-radius: 14px; padding: 16px 18px; margin: 12px 0; }
+.cosy-test-question > strong { display: block; margin-bottom: 6px; font-size: 1.02rem; }
+.cosy-test-option {
+  display: flex; align-items: center; gap: 10px; padding: 10px 14px; margin: 8px 0; background: #fff;
+  border: 1.5px solid #dbe0ec; border-radius: 12px; cursor: pointer; font-size: .98rem;
+}
+.cosy-test-option:hover { border-color: #0CA2B0; background: #f4fbfb; }
+.cosy-test-option input { accent-color: #0CA2B0; width: 16px; height: 16px; }
+/* Every task grades itself: the chosen option is marked at once, and a wrong pick shows the right one. */
+.cosy-test-option.is-right { border-color: #2f9e57; background: #f1faf4; }
+.cosy-test-option.is-wrong { border-color: #d9534f; background: #fdf2f2; }
+.cosy-test-option.is-wrong input { accent-color: #d9534f; }
+/* The classroom builds its own radio rows; its paper-card skin outranks a plain label rule. */
+body.classroom-shell .slide-content label.is-right { border-color: #2f9e57 !important; background: #f1faf4 !important; }
+body.classroom-shell .slide-content label.is-wrong { border-color: #d9534f !important; background: #fdf2f2 !important; }
+.cosy-teacher .cosy-test-option.is-wrong::after,
+.cosy-teacher .cosy-test-option.is-right::after { content: none; }
+.cosy-vocab-item__body { flex: 1 1 auto; min-width: 0; }
+.cosy-vocab-item:first-of-type { border-top: 0; }
+.cosy-vocab-item__term { font-weight: 700; font-size: 1.02rem; }
+.cosy-vocab-item__pos { margin-left: 6px; font-size: .72rem; font-weight: 600; color: var(--ls-sage-dark, #4f6b57); }
+.cosy-vocab-item__def { font-size: .95rem; line-height: 1.45; }
+.cosy-vocab-item__ex { font-size: .88rem; font-style: italic; color: var(--ls-soft, #6b6b6b); }
+.cosy-vocab-item__src { font-size: .7rem; color: var(--ls-soft, #6b6b6b); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.add-vocab-btn { flex: 0 0 auto; border: 1px solid color-mix(in srgb, var(--ls-teal, #2a8f8f) 45%, transparent); background: transparent; color: var(--ls-teal, #2a8f8f); border-radius: 999px; padding: 4px 10px; font-size: .78rem; font-weight: 700; cursor: pointer; }
+.add-vocab-btn:hover { background: color-mix(in srgb, var(--ls-teal, #2a8f8f) 12%, transparent); }
+.add-vocab-btn[data-saved="1"] { border-color: #7a9a82; color: #4f6b57; }
+.cosy-vocab__status { font-size: .8rem; color: var(--ls-sage-dark, #4f6b57); min-height: 1.2em; }
+
+
+/* ── Teacher / student mode ─────────────────────────────── */
+.cosy-teach {
+  position: fixed; right: 16px; bottom: 16px; z-index: 60; display: flex; align-items: center; gap: 8px;
+  padding: 7px 8px 7px 7px; background: #fff; border: 1px solid #e2e7f0; border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(16, 24, 40, .1); font: 500 .82rem/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.cosy-teach__mode {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border: 0; border-radius: 999px;
+  background: #eef2f7; color: #33405a; font: inherit; font-weight: 650; cursor: pointer;
+}
+.cosy-teach[data-mode="teacher"] .cosy-teach__mode { background: #0CA2B0; color: #fff; }
+.cosy-teach__all {
+  padding: 7px 12px; border: 1px solid #dfe5ef; border-radius: 999px; background: #fff; color: #33405a;
+  font: inherit; cursor: pointer; display: none;
+}
+.cosy-teach[data-mode="teacher"] .cosy-teach__all { display: inline-block; }
+.cosy-teach__all[aria-pressed="true"] { border-color: #0CA2B0; color: #0a7c87; background: #effafa; }
+.cosy-teach__mode[hidden], .cosy-teach__all[hidden] { display: none !important; }
+/* The ecosystem dock owns the bottom-right corner (z-index above everything); the lesson bar sits over it. */
+body:has([data-ecosystem-strip]) .cosy-teach { bottom: 84px; }
+.cosy-teach__sound {
+  padding: 4px 8px; border: 1px solid #dfe5ef; border-radius: 999px; background: #fff;
+  font-size: 1rem; line-height: 1.1; cursor: pointer;
+}
+.cosy-teach__sound[aria-pressed="false"] { opacity: .55; }
+.cosy-teach__hint { color: #7b859c; font-size: .76rem; display: none; padding-right: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .cosy-teach[data-mode="teacher"] .cosy-teach__hint { display: inline; }
+}
+@media (max-width: 560px) {
+  .cosy-teach { right: 10px; bottom: 10px; left: 10px; justify-content: center; }
+}
+@media print {
+  .cosy-teach, .cosy-peek { display: none !important; }
+  .cosy-peek-badge { border: 1px solid #cbd5e1; background: #fff; color: #111; }
+}
+
+/* Hover reveal: the eye marks every answerable task, the chip carries the text. */
+.cosy-teacher [data-answer], .cosy-teacher .cosy-test-option[data-correct="1"] { position: relative; }
+.cosy-teacher :is(.cosy-match__item, .cosy-input-box):has(input[data-answer])::after,
+.cosy-teacher [data-answer]::after,
+.cosy-teacher .cosy-test-option[data-correct="1"]::after {
+  content: '👁'; position: absolute; top: -7px; right: -6px; font-size: .72rem; line-height: 1;
+  padding: 2px 3px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px #d8e7ea; pointer-events: none;
+}
+.cosy-teacher :is(.cosy-match__item, .cosy-input-box) { position: relative; }
+/* "Show all" already prints every answer; the eye markers would only add noise. */
+.cosy-show-all [data-answer]::after,
+.cosy-show-all .cosy-test-option[data-correct="1"]::after,
+.cosy-show-all :is(.cosy-match__item, .cosy-input-box):has(input[data-answer])::after { content: none; }
+.cosy-peek {
+  position: fixed; z-index: 70; max-width: 320px; padding: 7px 12px; border-radius: 10px;
+  background: #102a31; color: #fff; font: 600 .84rem/1.35 system-ui, -apple-system, "Segoe UI", sans-serif;
+  box-shadow: 0 8px 22px rgba(16, 24, 40, .22); pointer-events: none;
+}
+.cosy-peek[hidden] { display: none; }
+.cosy-peek-badge {
+  display: inline-block; align-self: flex-start; margin: 4px 0 2px 4px; padding: 2px 10px; border-radius: 999px;
+  background: #eaf7f8; color: #0a6f79; font-size: .78rem; font-weight: 700; width: auto; flex: 0 0 auto;
+}
+.cosy-teacher .cosy-test-option[data-correct="1"] .cosy-peek-badge { background: #e6f6ec; color: #1f7a45; }
+
+/* Link out to the grammar manual: the deck carries a short extract, the manual carries the rule. */
+.cosy-link-row { margin: 2px 0 0; }
+.cosy-link {
+  display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px;
+  border: 1px solid #cfe7e9; border-radius: 999px; background: #f2fafb;
+  color: #0a6f79; font-size: .84rem; font-weight: 650; text-decoration: none;
+}
+.cosy-link:hover, .cosy-link:focus-visible { background: #e4f5f6; border-color: #0CA2B0; }
+@media print { .cosy-link-row { display: none; } }

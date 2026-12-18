@@ -32,6 +32,10 @@ const FOLDER_LANGUAGE = {
   'general-italian-b1': 'it',
   'general-greek-a1': 'el',
   'general-greek-a2': 'el',
+  'general-french-a1': 'fr',
+  'general-french-a2': 'fr',
+  'general-russian-a1': 'ru',
+  'general-russian-a2': 'ru',
   introductory: 'en'
 };
 

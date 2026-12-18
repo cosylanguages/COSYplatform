@@ -488,6 +488,216 @@ is created by copying a boilerplate page first. It also rewrites the `<main>` id
 Every lesson needs two grammar links, or slide 5 loses its `grammar-focus` element. Units 10 to 12
 of the French B1 curriculum shipped with `grammarIds: null`; they were filled in by hand.
 
+## XML A1 decks (Week 1)
+
+Week 1 Lesson 1 is authored as **XML**, not JSON, in the Skyeng/Edvibe slide shape: one
+`<cosy-slide>` per page, ten pages, `lessons/general-{english,french,italian,russian,greek}-a1/*-a1-w1-l1-*.xml`.
+The ten pages are: welcome + name, nine greeting words, four café words, the dialogue, controlled
+practice, `What is it? It is …` with `but`/`or`, gender, sounds, the menu + free practice, and the close.
+
+- `student.html`, `teacher.html` and `classroom.html` each render the tags themselves
+  (`renderXmlNodeTo*Html`). Unknown tags such as `<cosy-instruction>` are deliberate: CSS in
+  `student.html` styles them, so they need no wrapper.
+- `cosy-vocabulary` / `cosy-vocabulary-item` (`word`, `pos`, `definition`, `example`) renders the
+  wordlist with a per-word "+ Add" and "+ Add all words" button. `shared/js/lesson-vocab.js`
+  (`addLessonWords`) writes the row into the student's `vocabulary_lists`; the definition, not a
+  translation, is what gets stored, so the entry stays the same in every course.
+- `cosy-image` / `cosy-image-grid` accept only `https:` URLs or paths inside `lessons/`;
+  `lesson-skin.js` rejects `..`, absolute paths and other schemes. Media for this lesson lives in
+  `lessons/_media/week1/`.
+- **The lesson chrome follows the Edvibe/ProgressMe card, not a book spread.** `slideHeader()` emits a
+  48 px number chip, the stage emoji inside the title, a bold sans title and a small-caps stamp with
+  the localised `n of N` counter; `.ls-hero` is a white card with a hairline border, not a tinted
+  band. The stage tones now colour the chip only. `tests/lesson-skin.test.js` still expects the
+  stamp (`/ Round/`, `3 of 10`), so keep the label in a span with a leading space and the counter in
+  `<i>`.
+- **A1 copy is written as picture-first, not prose.** Each instruction is a short imperative plus an
+  emoji (`👀 Look. 🎧 Listen.`, `🔗 Word → picture.`, `✍️ Complete.`), 2–6 words. The "how" lives in
+  the widget (`cosy-match__hint`, `👆 Tap a word, then the picture.`) because an A1 learner cannot
+  read a long target-language sentence at the start of a lesson. Do not reintroduce multi-clause
+  instructions; put the explanation on a teacher-facing line instead.
+- **Wordlist rows carry a picture.** `cosy-vocabulary-item` accepts `icon="lessons/_media/week1/…"`;
+  the student renderer prints a 40 px icon before the term. The icons are the same OpenMoji files
+  used in the matching task, so `γεια σου` and the picture on slide 2 are the same object. Two
+  labels may share an icon (`γεια σου` / `γεια σας`, the three teas) — the icon marks the concept.
+- `.cosy-test-question` / `.cosy-test-option` moved into `lesson-skin.css`; `student.html` used to be
+  the only page with those rules, so the same quiz looked like raw radio buttons everywhere else
+  (the local harness showed exactly that).
+- **Every lesson has a teacher mode and a student mode.** `shared/js/lesson-teach.js`
+  (`CosyLessonTeach.mount`) adds the pill in the bottom-right: in teacher mode every answerable task
+  carries an eye, hovering (or focusing, or tapping on touch) shows the expected answer in a chip,
+  and "Show all answers" pins the answers inline as badges for printing. The mode is stored in
+  `localStorage` (`cosy-teach-mode`) and `teacher.html` / `classroom.html` mount in teacher mode
+  directly. Answers are read from the renderer attributes — `[data-answer]` on match slots, pair
+  boxes and gap inputs, `.cosy-test-option[data-correct="1"]` on quizzes — so **a new exercise type
+  must render one of those attributes** or the teacher mode cannot reveal it. The student renderer
+  used to drop the `correct` flag and the gap `answer`; it now keeps both. Nothing in this module
+  writes through `saveStudentInput`.
+- **Grammar slides are extracts of COSYmanuals pages, and they link to them.** The deck does not
+  own a rule: the slide carries the manual's core statement, its examples and three checks, and ends
+  with `<cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/<lang>/grammar/a1/topics/<slug>.html" label="…"/>`,
+  rendered as a pill by `student.html`, `teacher.html` and `classroom.html`. Week 1 lesson 1 uses
+  `en/articles`, `fr/articles`, `it/articoli-indeterminativi`, `el/arthra-oristiko-kai-aoristo`
+  and `ru/grammaticheskiy-rod`; `tests/lesson-manual-links.test.js` pins the language prefix and the
+  single link per deck. A `cosy-link` whose href is not `https://` is dropped, so a relative path
+  silently disappears — check the pill after adding one.
+- **Gender is taught through the article, never through he/she/it.** French, Italian and Greek
+  wordlists carry the indefinite article (`un café`, `una carta`, `μια κάρτα`) because that is the
+  unit the learner stores and the unit the matching task uses. Mass and plural nouns keep the form
+  the language allows (`des espèces`, `dei contanti`, Greek `μετρητά`) and the slide says why.
+  Russian has no articles: the slide teaches gender from the ending (`карта` ж. р., `чай` м. р.) and
+  the wordlist marks gender in `pos` (`существительное (ж. р.)`). English keeps bare nouns
+  (`cash`, `card`, `coffee`) — no gender, so no article in the wordlist; the `a / an / the` slide
+  comes from the manual and is the only place articles appear. `lesson-match.js` scores after
+  stripping a leading article (`un`, `une`, `des`, `uno`, `una`, `dei`, `μια`, `έναν`, `a`, `an`,
+  `the`), so a learner who types the bare noun, or types the article the answer already carries, is
+  not marked wrong.
+- **French reading rules are two blocks, not a phoneme list.** "Lettres qu'on ne prononce pas"
+  (final -e, -s/-x, -t, mute h) then "Combinaisons spéciales" (ou [u], oi [wa], eau [o], ai [ɛ],
+  on/an nasal, ch [ʃ]), each with a word from the lesson, then a read-aloud list and three checks.
+- **Picture/word matching is `cosy-match`, not a grid plus a multiple-choice test.**
+  `<cosy-match id="…"><cosy-match-item src="…" alt="1" answer="…"/>…</cosy-match>` renders a word
+  bank, a picture grid and one answer box under each picture, with per-language Check/Clear labels
+  (`shared/js/lesson-match.js`, styles in `lesson-skin.css`). The bank is built from the `answer`
+  attributes and de-duplicated, so two pictures may share a word — Greek `παρακαλώ` and Russian
+  `пожалуйста` are both "please" and "you're welcome", and the chips stay reusable.
+  Interaction is chip-then-picture **and** picture-then-word; HTML5 drag is a desktop extra because
+  it does not fire on touch. Scoring folds case, accents, Greek final sigma and Russian `ё`, since
+  A1 learners type without accents. Chip order is shuffled deterministically from the widget `id`,
+  so a re-render (language switch) does not reshuffle under the learner's fingers. Answers persist
+  per slot through `saveStudentInput`. `teacher.html` and `classroom.html` render the same widget
+  with `showAnswers`, which adds the target word under each picture — that is why the student
+  renderer must not pass it.
+- **No task ships a Check button (2026-12-18).** Every answer is graded the moment it is given, the
+  way Edvibe does it: an inserted word turns the slot green or red, a connected pair colours both
+  boxes and its SVG line, and a chosen quiz option is marked at once (a wrong pick also shows the
+  right option in green). `lesson-match.js` renders only **Effacer / Clear**; `bind()` hides any
+  legacy `[data-match-check]` / `[data-pairs-check]` still present in older markup. A typed answer
+  cannot be graded mid-word, so it is verified on `change` (blur or Enter), not on `input`.
+  The score line is a running `3 / 8`, and the panel chime (`complete`) replaces the per-answer cue
+  on the last right answer. Quiz marking lives in `shared/js/lesson-quiz.js`; sound stays in
+  `lesson-sound.js`, which hears the same `change` event.
+- **Word pairing is `cosy-pairs`, drawn with real connectors.**
+  `<cosy-pairs id="…"><cosy-pair left="…" right="…"/>…</cosy-pairs>` renders two columns — left in
+  the given order, right shuffled deterministically from the `id` — and the learner clicks a box in
+  each column to join them. The join is an SVG path drawn from the right edge of the left box to the
+  left edge of the right box, so crossing pairs (row 1 → row 3) read correctly; it turns green or red
+  on Check. Clicking a joined box breaks the pair, unless a box is already selected, in which case
+  the click re-assigns it. Delete `data-pair` from both ends when unpairing or the stale partner
+  keeps a colour. Redraw on `resize` (debounced), after every interaction and after Check — the
+  paths use pixel coordinates from `getBoundingClientRect`, so a reflow without a redraw leaves them
+  in the wrong place.
+- **The opposites task on slide 2 is `cosy-pairs`, not a `cosy-test`.** It replaced the three
+  multiple-choice questions, so slide 2 now carries no quiz panel at all: match (8 pictures) →
+  wordlist → pairs (3). Slide 3 still ends with its two `cosy-test` questions.
+- **The eight greeting questions were removed from the `cosy-test` on slide 2** when `cosy-match`
+  landed; the slide keeps only the opposites test (3 items) because the matching task now covers the
+  pictures. Slide 3 keeps its two production questions (paying, drinking).
+- **The twelve concept pictures are OpenMoji (CC BY-SA 4.0), not original art.** They replaced the
+  hand-drawn SVGs on 2026-12-18 after a five-set comparison (Twemoji, OpenMoji, Fluent Color,
+  Fluent 3D, JoyPixels); the owner chose OpenMoji for its hand-drawn outline style. The mapping,
+  CDN version and licence are in `lessons/_media/CREDITS.md`; each deck carries one credit line on
+  its last slide (`<p class="lesson-credit">`). Swap a picture by downloading the same codepoint
+  from the versioned CDN URL, never a `latest` tag, and keep the semantic file name so the decks do
+  not change. The `menu-*.svg` files are ours.
+- **CC BY-SA is share-alike on the pictures only.** Unmodified icons in a deck are a collection, so
+  the lesson text stays ours. Recolouring or cropping one creates an adaptation that must ship under
+  CC BY-SA 4.0 with the change marked — do not tint them to brand teal.
+- `<p>`/`<ul>` keep their `class` attribute now; the renderers used to drop it, so a styled
+  paragraph in a deck rendered unstyled. Only `[A-Za-z0-9 _-]` survives the sanitising.
+- **`cosy-teacher-notes` cannot ship in a deck.** `npm run check:protected` fails on the tag; teacher
+  scripts belong in `lesson_protected`. The stage aims and CCQs for these five lessons therefore sit in
+  the curriculum lesson's `teacher_notes` (`curriculums/<lang>/general/A1.json`, unit 0).
+- `data/lesson-index.json` now indexes `.xml` too (`build-lesson-index.js` reads the `cosy-lesson`
+  root attributes). `tests/lesson-index.test.js` sniffs by extension, so a new tag in a deck is only
+  covered by the page renderers, not by that test.
+- Each A1 curriculum gained a **unit 0 "Week 1"** in front of the legacy units, and roadmap entry 1.
+  French and Russian already used unit 0, so every existing unit number *and* roadmap `section` there
+  was shifted by one; `scripts/data/unit-metadata.json` was shifted with them, and
+  `tests/curriculum-metadata.test.js` now expects 24 French A1 units.
+- Only English carries `vocabularyIds` on the lesson; the id map for the other four needs COSYdata,
+  which is not checked out here.
+
+## Lesson sound cues
+
+- `shared/js/lesson-sound.js` (`window.CosyLessonSound`) is the only place that decides what a
+  lesson plays. `play('correct' | 'wrong')` never plays the same cue twice in a row and never plays
+  the same cue for the same kind twice running; `pickReaction()` rotates the recorded voices,
+  `pickTone()` rotates the synthesised fallbacks. The voice recordings come from COSYpractice
+  (`sounds/reactions/`), copied into `shared/audio/reactions/` and credited in
+  `shared/audio/CREDITS.md`.
+- **The audio folder is derived from the script tag, not from `document.currentScript`.**
+  `init()` runs after `DOMContentLoaded`, where `currentScript` is null; the module falls back to
+  `querySelector('script[src*="lesson-sound"]')` and strips only a trailing `js/`, so
+  `shared/js/lesson-sound.js` → `shared/audio/reactions/` and a flat `_media/lesson-sound.js` →
+  `_media/audio/reactions/`. Getting this wrong silently requests `bien-sur.ogg` beside the page.
+- **A factory has no `root`.** The UMD wrapper passes `root` to the assignment only; `lesson-match.js`
+  and `lesson-teach.js` need their own `host = typeof window !== 'undefined' ? window : globalThis`.
+  Calling `root.CosyLessonSound` inside the factory throws `ReferenceError` on every answer.
+- Cues fire on: a correct insertion into a match slot (immediate), a wrong slot (silent until Check),
+  the Check result of a match or pairs widget, and each `cosy-test` radio once the whole panel is
+  answered. The last right answer of a panel plays the completion flourish (a tone), not a voice.
+- **Teacher mode is silent.** `documentElement.cosy-teacher` mutes the module; `play(kind, {force:true})`
+  bypasses it for deliberate teacher previews. The 🔊/🔇 button in the teach bar is the learner mute and
+  persists in `localStorage` as `cosy-lesson-sound`.
+- Italian, Russian and Greek have no recordings yet and use the tone fallbacks. Do not point them at
+  the English files: a Russian lesson saying "of course" is worse than a chime. The owner chose this
+  on 2026-12-18 — leave them on tones until a native speaker records a set.
+
+## Teacher mode in a lesson
+
+- The lesson bar button reads **Réponses / Answers / Risposte / Ответы / Απαντήσεις**, not "Teacher":
+  a button labelled "Teacher" reads as a state, and teachers hovered the deck in student mode and saw
+  nothing. In teacher mode the same button flips to **Élève / Student**, and the hint "hover a task to
+  see the answer" appears.
+- Teacher mode marks every answerable task with a 👁 badge (`.cosy-teacher [data-answer]::after`) and
+  reveals the answer in a floating chip on hover, focus or tap.
+- **The classroom is a second renderer, and it was spoiling the tasks (2026-12-18).** `classroom.html`
+  builds its own HTML from the same `cosy-slide` XML: match and pairs are rendered with
+  `showAnswers` hard-coded to `true`, so a student joining the room saw the word under every picture
+  and the answer key beside every pair. It is now `showAnswers: currentRole === 'teacher'`. The lesson
+  bar also mounted in `mode: 'teacher'` for everyone, which put the 👁 badges and "Show all answers"
+  in front of learners; `switchRole()` now sets the bar to the role and calls `lock(true)` for
+  students, and `student.html` mounts with `locked: true`. A locked bar hides the mode button and
+  show-all, and `showAll(true)` is refused.
+- **The classroom mounts the bar and the widgets before it knows the lesson**, so it now calls
+  `applyLessonLanguage()` from both lesson parsers: that sets `window.currentStudentLessonLanguage`,
+  `CosyLessonSound.setLanguage()` and `cosyTeachBar.setLanguage()`. Without it every widget fell back
+  to English ("Tap a word, then the picture" in the Russian and French decks) and the RU/IT/EL
+  rotating cues were never used.
+- **Match and pairs never reached the teacher's live answers**, because only `cosy-test` and
+  `cosy-input` called `sendLiveAnswer`. `lesson-match.js` now dispatches `cosy-answer`
+  (`{id, value, correct}`) on every graded slot and pair, and the classroom forwards it. The event is
+  built with the widget's own realm `CustomEvent` — a Node-realm event on a jsdom document throws.
+- **Classroom quiz rows are its own markup, not `.cosy-test-option`.** They are graded by
+  `checkAnswerForField`, which now marks the chosen `<label>` `.is-right` / `.is-wrong` and plays the
+  answer cue. The classroom skins every `.bg-white` inside a slide as a paper card with
+  `!important`, so the state rules must be written as
+  `body.classroom-shell .slide-content label.is-right` to win.
+- **The ecosystem dock owns the bottom-right corner** at `z-index: 2147483000`, so the lesson bar
+  collided with it. `lesson-skin.css` lifts the bar to `bottom: 84px` when
+  `body:has([data-ecosystem-strip])` — the dock's div is in the HTML from first paint, so the rule
+  applies before its script runs. `#slide-container` also carries `padding-bottom: 5.5rem` so the
+  floating bar never covers the last line of a slide.
+- **`scripts/rehearse-classroom.mjs` is how you look at the classroom without an account.** It serves
+  the repo (`python3 -m http.server 12001`) and stubs only `auth-guard.js`, `classroom-presence.js`
+  and `studio-media.js` so the real renderer runs against the real lesson XML; the stubbed Supabase
+  client is null, so it reads nothing. Pass `<lesson-path> <student|teacher> <tag>`; screenshots land
+  in `.agent_tmp/classroom-<tag>-<role>-s<n>.png`. Slides are driven with `window.navigateSlide(1)`
+  — clicking `#next-slide-btn` does not advance a deck.
+- **The preview opens as the teacher.** `lessons/<lang>.html` mounts with `mode: 'teacher'`;
+  `?student=1` gives the learner view. `teacher.html` and `classroom.html` already mount in teacher
+  mode. A student-mode deck reveals nothing on hover by design, so "hovering shows nothing" usually
+  means the page is in student mode.
+- **Hovering the picture counts.** A teacher hovers the image, not the thin box under it, so `target()`
+  climbs from the hovered node to the nearest ancestor that wraps exactly one `[data-answer]`, bounded
+  by `.cosy-match` / `.cosy-pairs`. The chip is placed *above* the task so it cannot be mistaken for the
+  answer of the row below.
+- **Scroll must not swallow the chip.** `scrollIntoViewIfNeeded` (and any scroll) used to fire
+  `hideChip` right after `pointerover` had shown it, which looked like "hovering shows nothing". The
+  scroll handler now repositions onto `state.chipTarget` and hides only when the task leaves the view.
+- The word bank is deliberately excluded: those chips are the answer supply, not a task.
+
 ## English A2 curriculum edition
 
 The 141-lesson English A2 curriculum was written but never built: the published A2 course is a 93-lesson

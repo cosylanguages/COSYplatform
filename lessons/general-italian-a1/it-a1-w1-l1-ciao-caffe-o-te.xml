@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="it-a1-w1-l1-ciao-caffe-o-te" level="A1" language="it"
+             title="Settimana 1 · Lezione 1 — Ciao! Un caffè o un tè?" unit="Settimana 1 — Ciao! Un caffè o un tè?">
+  <cosy-slide id="it-w1l1-s1" title="1. Ciao! Mi chiamo …" stage="warm-up">
+    <cosy-instruction>👀 Guarda. 🎧 Ascolta.</cosy-instruction>
+    <cosy-image src="lessons/_media/week1/greeting-1-hello.svg" alt="Una persona saluta con la mano" caption="Ciao!"/>
+    <cosy-blockquote>A: Ciao!
+B: Ciao!
+A: Mi chiamo Anna. E tu?
+B: Mi chiamo Nico.
+A: Piacere!
+B: Piacere!</cosy-blockquote>
+    <cosy-instruction>🙋 Saluta. Di’ il tuo nome.</cosy-instruction>
+    <cosy-input placeholder="Ciao, mi chiamo …"/>
+    <cosy-instruction>🔁 Ancora una volta. Piano.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-w1l1-s2" title="2. Le prime parole" stage="input">
+    <cosy-instruction>🔗 Parola → immagine.</cosy-instruction>
+    <cosy-match id="it-w1l1-s2-match">
+      <cosy-match-item src="lessons/_media/week1/greeting-1-hello.svg" alt="1" answer="ciao"/>
+      <cosy-match-item src="lessons/_media/week1/greeting-2-goodbye.svg" alt="2" answer="arrivederci"/>
+      <cosy-match-item src="lessons/_media/week1/greeting-3-thank-you.svg" alt="3" answer="grazie"/>
+      <cosy-match-item src="lessons/_media/week1/greeting-4-welcome.svg" alt="4" answer="prego"/>
+      <cosy-match-item src="lessons/_media/week1/greeting-5-yes.svg" alt="5" answer="sì"/>
+      <cosy-match-item src="lessons/_media/week1/greeting-6-no.svg" alt="6" answer="no"/>
+      <cosy-match-item src="lessons/_media/week1/greeting-7-please.svg" alt="7" answer="per favore"/>
+      <cosy-match-item src="lessons/_media/week1/greeting-8-sorry.svg" alt="8" answer="scusi"/>
+    </cosy-match>
+    <cosy-instruction>📚 10 parole. Leggi cosa significano.</cosy-instruction>
+    <cosy-vocabulary title="Parole di oggi" language="it">
+      <cosy-vocabulary-item word="ciao" icon="lessons/_media/week1/greeting-1-hello.svg" pos="espressione"
+        definition="un saluto tra amici, quando arrivi o quando parti" example="Ciao, Anna!"/>
+      <cosy-vocabulary-item word="buongiorno" icon="lessons/_media/week1/greeting-1-hello.svg" pos="espressione"
+        definition="un saluto educato, di mattina" example="Buongiorno, signora."/>
+      <cosy-vocabulary-item word="arrivederci" icon="lessons/_media/week1/greeting-2-goodbye.svg" pos="espressione"
+        definition="un saluto quando si parte" example="Arrivederci, Nico!"/>
+      <cosy-vocabulary-item word="grazie" icon="lessons/_media/week1/greeting-3-thank-you.svg" pos="espressione"
+        definition="una parola quando qualcuno ti aiuta" example="Grazie, Anna."/>
+      <cosy-vocabulary-item word="prego" icon="lessons/_media/week1/greeting-4-welcome.svg" pos="espressione"
+        definition="la risposta educata a «grazie»" example="Prego!"/>
+      <cosy-vocabulary-item word="sì" icon="lessons/_media/week1/greeting-5-yes.svg" pos="avverbio"
+        definition="una parola per dire sì" example="Sì, per favore."/>
+      <cosy-vocabulary-item word="no" icon="lessons/_media/week1/greeting-6-no.svg" pos="avverbio"
+        definition="una parola per rifiutare" example="No, grazie."/>
+      <cosy-vocabulary-item word="per favore" icon="lessons/_media/week1/greeting-7-please.svg" pos="espressione"
+        definition="una parola educata quando chiedi qualcosa" example="Un caffè, per favore."/>
+      <cosy-vocabulary-item word="va bene" icon="lessons/_media/week1/greeting-9-ok.svg" pos="espressione"
+        definition="una parola per dire «ok»" example="Va bene! Un caffè."/>
+      <cosy-vocabulary-item word="scusi" icon="lessons/_media/week1/greeting-8-sorry.svg" pos="espressione"
+        definition="una parola per scusarsi o per chiedere di ripetere" example="Scusi, un caffè?"/>
+    </cosy-vocabulary>
+    <cosy-instruction>↔️ Contrari. Unisci le coppie.</cosy-instruction>
+    <cosy-pairs id="it-a1-w1-l1-s2-pairs">
+      <cosy-pair left="ciao" right="arrivederci"/>
+      <cosy-pair left="grazie" right="prego"/>
+      <cosy-pair left="sì" right="no"/>
+    </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="it-w1l1-s3" title="3. Al bar: quattro parole nuove" stage="input">
+    <cosy-instruction>☕ Il bar. 🔗 Immagine → parola.</cosy-instruction>
+    <cosy-match id="it-w1l1-s3-match">
+      <cosy-match-item src="lessons/_media/week1/cafe-1-cash.svg" alt="1" answer="dei contanti"/>
+      <cosy-match-item src="lessons/_media/week1/cafe-2-card.svg" alt="2" answer="una carta"/>
+      <cosy-match-item src="lessons/_media/week1/cafe-3-coffee.svg" alt="3" answer="un caffè"/>
+      <cosy-match-item src="lessons/_media/week1/cafe-4-tea.svg" alt="4" answer="un tè"/>
+    </cosy-match>
+    <cosy-vocabulary title="Al bar" language="it">
+      <cosy-vocabulary-item word="dei contanti" icon="lessons/_media/week1/cafe-1-cash.svg" pos="sostantivo (pl.)"
+        definition="i soldi in monete e banconote" example="Contanti o carta?"/>
+      <cosy-vocabulary-item word="una carta" icon="lessons/_media/week1/cafe-2-card.svg" pos="sostantivo"
+        definition="un piccolo rettangolo di plastica per pagare" example="Con la carta, per favore."/>
+      <cosy-vocabulary-item word="un caffè" icon="lessons/_media/week1/cafe-3-coffee.svg" pos="sostantivo"
+        definition="una bevanda calda scura, fatta con i chicchi" example="Un caffè, per favore."/>
+      <cosy-vocabulary-item word="un tè" icon="lessons/_media/week1/cafe-4-tea.svg" pos="sostantivo"
+        definition="una bevanda calda fatta con le foglie" example="Un tè o un caffè?"/>
+    </cosy-vocabulary>
+    <cosy-test>
+      <cosy-test-question>
+        <cosy-test-question-text>Paghi con la …</cosy-test-question-text>
+        <cosy-test-item correct="true">carta</cosy-test-item>
+        <cosy-test-item>caffè</cosy-test-item>
+        <cosy-test-item>tè</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>Bevi il …</cosy-test-question-text>
+        <cosy-test-item correct="true">caffè</cosy-test-item>
+        <cosy-test-item>contanti</cosy-test-item>
+        <cosy-test-item>carta</cosy-test-item>
+      </cosy-test-question>
+    </cosy-test>
+  </cosy-slide>
+
+  <cosy-slide id="it-w1l1-s4" title="4. Il dialogo" stage="reading-listening">
+    <cosy-instruction>💬 Leggi. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>A: Ciao!
+B: Buongiorno! Un caffè o un tè?
+A: Un caffè, per favore.
+B: Un tè?
+A: No, un caffè, per favore.
+B: Scusi, un caffè?
+A: Sì, per favore.
+B: Va bene!
+A: Grazie.
+B: Prego. In contanti o con la carta?
+A: Con la carta, per favore.
+B: Scusi, con la carta?
+A: Sì, per favore.
+B: Va bene.
+A: Grazie!
+B: Prego. Arrivederci!
+A: Arrivederci!</cosy-blockquote>
+    <cosy-instruction>❓ Chi dice «grazie»? Chi dice «prego»?</cosy-instruction>
+  </cosy-slide>
+
+  <cosy-slide id="it-w1l1-s5" title="5. Pratica: il dialogo" stage="practice">
+    <cosy-instruction>✅ Capisci?</cosy-instruction>
+    <cosy-test>
+      <cosy-test-question>
+        <cosy-test-question-text>Che cosa ordina il cliente?</cosy-test-question-text>
+        <cosy-test-item correct="true">un caffè</cosy-test-item>
+        <cosy-test-item>un tè</cosy-test-item>
+        <cosy-test-item>una carta</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>Contanti o carta?</cosy-test-question-text>
+        <cosy-test-item correct="true">carta</cosy-test-item>
+        <cosy-test-item>contanti</cosy-test-item>
+        <cosy-test-item>caffè</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>Chi dice «prego»?</cosy-test-question-text>
+        <cosy-test-item correct="true">il cameriere</cosy-test-item>
+        <cosy-test-item>il cliente</cosy-test-item>
+        <cosy-test-item>tutte e due le persone</cosy-test-item>
+      </cosy-test-question>
+    </cosy-test>
+    <cosy-instruction>👉 Scegli.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Un caffè, per favore.</cosy-select-item-title>
+      <cosy-select-item-title>Sì, per favore.</cosy-select-item-title>
+      <cosy-select-item-title>Grazie.</cosy-select-item-title>
+    </cosy-select>
+    <cosy-instruction>👥 Leggete: A + B. Poi cambiate.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-w1l1-s6" title="6. Che cos'è? — È …" stage="grammar">
+    <cosy-instruction>🔑 Che cos’è? — È …</cosy-instruction>
+    <p><cosy-text type="strong">Che cos'è?</cosy-text> — <cosy-text type="em">È un caffè.</cosy-text></p>
+    <p><cosy-text type="strong">Che cos'è?</cosy-text> — <cosy-text type="em">È del tè.</cosy-text></p>
+    <p><cosy-text type="strong">Non è tè.</cosy-text> <cosy-text type="strong">Non è tè, ma è caffè.</cosy-text></p>
+    <p><cosy-text type="strong">Caffè o tè?</cosy-text> — <cosy-text type="em">È caffè o tè?</cosy-text></p>
+    <p>Diciamo <cosy-text type="strong">un caffè</cosy-text> (una tazzina) e <cosy-text type="strong">del tè</cosy-text> (la bevanda in generale).</p>
+    <cosy-instruction>✍️ Completa.</cosy-instruction>
+    <cosy-test>
+      <cosy-test-question>
+        <cosy-test-question-text>… è? — È un caffè.</cosy-test-question-text>
+        <cosy-test-item correct="true">Che cos'</cosy-test-item>
+        <cosy-test-item>Chi</cosy-test-item>
+        <cosy-test-item>Dove</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>Non è tè, … è caffè.</cosy-test-question-text>
+        <cosy-test-item correct="true">ma</cosy-test-item>
+        <cosy-test-item>o</cosy-test-item>
+        <cosy-test-item>e</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>È caffè … tè?</cosy-test-question-text>
+        <cosy-test-item correct="true">o</cosy-test-item>
+        <cosy-test-item>ma</cosy-test-item>
+        <cosy-test-item>no</cosy-test-item>
+      </cosy-test-question>
+    </cosy-test>
+    <cosy-input placeholder="Fai la domanda: … è?"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-w1l1-s7" title="7. Gli articoli indeterminativi" stage="grammar">
+    <cosy-instruction>🔵 maschile · 🟠 femminile · ⚪ plurale</cosy-instruction>
+    <ul>
+      <li><cosy-text type="strong">un</cosy-text> caffè, <cosy-text type="strong">un</cosy-text> amico — vocale o consonante semplice.</li>
+      <li><cosy-text type="strong">uno</cosy-text> studente, <cosy-text type="strong">uno</cosy-text> zaino — s + consonante, z, gn, ps.</li>
+      <li><cosy-text type="strong">una</cosy-text> carta, <cosy-text type="strong">un'</cosy-text>amica — femminile, con apostrofo davanti a vocale.</li>
+      <li>Al plurale: <cosy-text type="strong">dei</cosy-text> contanti, <cosy-text type="strong">degli</cosy-text> studenti, <cosy-text type="strong">delle</cosy-text> carte.</li>
+    </ul>
+    <p>L'articolo indeterminativo presenta un nome nuovo, non ancora noto: <cosy-text type="em">un caffè</cosy-text>, <cosy-text type="em">una carta</cosy-text>. Non ha plurale: al plurale si usa <cosy-text type="em">dei / degli / delle</cosy-text>.</p>
+    <cosy-instruction>✍️ Scegli l’articolo.</cosy-instruction>
+    <cosy-test>
+      <cosy-test-question>
+        <cosy-test-question-text>… carta, per favore.</cosy-test-question-text>
+        <cosy-test-item correct="true">Una</cosy-test-item>
+        <cosy-test-item>Un</cosy-test-item>
+        <cosy-test-item>Uno</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>… studente, per favore.</cosy-test-question-text>
+        <cosy-test-item correct="true">Uno</cosy-test-item>
+        <cosy-test-item>Un</cosy-test-item>
+        <cosy-test-item>Una</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>… caffè, per favore.</cosy-test-question-text>
+        <cosy-test-item correct="true">Un</cosy-test-item>
+        <cosy-test-item>Uno</cosy-test-item>
+        <cosy-test-item>Una</cosy-test-item>
+      </cosy-test-question>
+    </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/it/grammar/a1/topics/articoli-indeterminativi.html" label="Regola completa: gli articoli indeterminativi"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-w1l1-s8" title="8. I suoni: doppie, /tʃ/, /k/" stage="pronunciation">
+    <cosy-instruction>🔊 21 lettere. Leggi ad alta voce.</cosy-instruction>
+    <cosy-blockquote>caffè — la doppia si sente: caf-fe
+cappuccino — doppia /p/ e doppia /tʃ/
+ciao — «c» + i = /tʃ/
+carta — «c» + a = /k/</cosy-blockquote>
+    <cosy-instruction>🎧 Ascolta. 🔁 Ripeti.</cosy-instruction>
+    <cosy-blockquote>Un caffè, per favore.</cosy-blockquote>
+    <cosy-test>
+      <cosy-test-question>
+        <cosy-test-question-text>Quale parola ha una consonante doppia?</cosy-test-question-text>
+        <cosy-test-item correct="true">caffè</cosy-test-item>
+        <cosy-test-item>ciao</cosy-test-item>
+        <cosy-test-item>tè</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>Quale parola comincia con /tʃ/?</cosy-test-question-text>
+        <cosy-test-item correct="true">ciao</cosy-test-item>
+        <cosy-test-item>carta</cosy-test-item>
+        <cosy-test-item>contanti</cosy-test-item>
+      </cosy-test-question>
+    </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-w1l1-s9" title="9. Al bar: il menu" stage="freer-practice">
+    <cosy-instruction>📋 Il menù.</cosy-instruction>
+    <cosy-image src="lessons/_media/week1/menu-it.svg" alt="Un menu del bar con tè nero, tè verde, espresso, cappuccino e latte" caption="Il menu"/>
+    <cosy-vocabulary title="Nel menu" language="it">
+      <cosy-vocabulary-item word="un tè nero" icon="lessons/_media/week1/cafe-4-tea.svg" pos="sostantivo" definition="tè senza latte" example="Un tè nero, per favore."/>
+      <cosy-vocabulary-item word="un tè verde" icon="lessons/_media/week1/cafe-4-tea.svg" pos="sostantivo" definition="tè fatto con foglie verdi" example="Un tè verde, per favore."/>
+      <cosy-vocabulary-item word="un espresso" icon="lessons/_media/week1/cafe-3-coffee.svg" pos="sostantivo" definition="un caffè piccolo e forte" example="Un espresso, per favore."/>
+      <cosy-vocabulary-item word="un cappuccino" icon="lessons/_media/week1/cafe-3-coffee.svg" pos="sostantivo" definition="caffè con latte caldo e schiuma" example="Un cappuccino, per favore."/>
+      <cosy-vocabulary-item word="un latte" icon="lessons/_media/week1/cafe-3-coffee.svg" pos="sostantivo" definition="caffè con molto latte caldo" example="Un latte, per favore."/>
+    </cosy-vocabulary>
+    <cosy-instruction>🗣️ Tu = cliente. Ordina.</cosy-instruction>
+    <cosy-blockquote>A: Ciao!
+B: Buongiorno! Un caffè o un tè?
+A: Un cappuccino, per favore.
+B: In contanti o con la carta?
+A: Con la carta, per favore.
+B: Grazie. Va bene!
+A: Arrivederci!
+B: Arrivederci!</cosy-blockquote>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-w1l1-s10" title="10. La fine" stage="cool-down">
+    <cosy-instruction>✅ Oggi sai:</cosy-instruction>
+    <ul>
+      <li>salutare e dire arrivederci;</li>
+      <li>dire grazie e prego;</li>
+      <li>dire sì, no, per favore, scusi;</li>
+      <li>chiedere «Che cos'è?» e rispondere «È …»;</li>
+      <li>ordinare un caffè o un tè, in contanti o con la carta.</li>
+    </ul>
+    <cosy-instruction>✍️ 3 righe su di te.</cosy-instruction>
+    <cosy-essay>
+      <cosy-essay-topic>Ciao, mi chiamo … . È … . … o … ?</cosy-essay-topic>
+    </cosy-essay>
+    <cosy-instruction>🏠 A casa: il dialogo. 2 volte.</cosy-instruction>
+    <p class="lesson-credit"><small>Immagini: OpenMoji, CC BY-SA 4.0 (openmoji.org). Illustrazione del menù: COSYplatform.</small></p>
+  </cosy-slide>
+</cosy-lesson>
