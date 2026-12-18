@@ -43,3 +43,17 @@ test('addWords without a session keeps the words on the device copy', async () =
   assert.equal(DeviceVocab.localWords('el').length, 1);
   delete global.localStorage;
 });
+
+test('synonymLine prints a muted "= ..." line and nothing when the list is empty', () => {
+  assert.equal(Vocab.synonymLine(''), '');
+  assert.equal(Vocab.synonymLine(null), '');
+  assert.equal(Vocab.synonymLine(' , '), '');
+  assert.equal(Vocab.synonymLine('hi'), '<div class="cosy-vocab-item__syn">= hi</div>');
+  assert.equal(Vocab.synonymLine('hi, hey'), '<div class="cosy-vocab-item__syn">= hi, hey</div>');
+});
+
+test('synonymLine drops repeats, caps the line at three words and escapes the text', () => {
+  assert.equal(Vocab.synonymLine('hi, Hi , hey, hi'), '<div class="cosy-vocab-item__syn">= hi, hey</div>');
+  assert.equal(Vocab.synonymLine('a, b, c, d'), '<div class="cosy-vocab-item__syn">= a, b, c</div>');
+  assert.equal(Vocab.synonymLine('a & b'), '<div class="cosy-vocab-item__syn">= a &amp; b</div>');
+});

@@ -18,6 +18,31 @@
     return String(value == null ? '' : value).trim().slice(0, max || 400);
   }
 
+  function escapeHtml(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  /**
+   * The muted "= hi, hey" line under a headword. Register variants are listed too
+   * (привет = здравствуйте), so the card shows the pair a beginner will hear.
+   */
+  function synonymLine(value) {
+    var seen = {};
+    var words = String(value == null ? '' : value).split(',')
+      .map(function (word) { return clean(word, 40); })
+      .filter(function (word) {
+        var key = word.toLowerCase();
+        if (!word || seen[key]) return false;
+        seen[key] = 1;
+        return true;
+      })
+      .slice(0, 3);
+    if (!words.length) return '';
+    return '<div class="cosy-vocab-item__syn">= ' + words.map(escapeHtml).join(', ') + '</div>';
+  }
+
   function normalise(word) {
     if (!word) return null;
     var term = clean(word.term || word.word, 120);
@@ -203,6 +228,7 @@
     addFromButton: addFromButton,
     localWords: localWords,
     mergeWords: mergeWords,
-    normalise: normalise
+    normalise: normalise,
+    synonymLine: synonymLine
   };
 }));
