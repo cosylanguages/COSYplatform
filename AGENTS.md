@@ -598,17 +598,18 @@ practice, `What is it? It is …` with `but`/`or`, gender, sounds, the menu + fr
   landed; the slide keeps only the opposites test (3 items) because the matching task now covers the
   pictures. Slide 3 keeps its two production questions (paying, drinking).
 - **The owner is replacing the OpenMoji pictures with commissioned illustrations, one word at a
-  time (from 2026-12-18).** `hello` and `goodbye` are done: `lessons/_media/week1/greeting-1-hello.png`
-  and `greeting-2-goodbye.png`, palette PNGs (≤880 px, 128 colours) with a transparent background,
-  drawn in black line art plus brand teal. Prepare a new drawing with
-  `python3 scripts/prepare-word-image.py <raw.png> <week1/word.png>`: it flood-fills the white border
-  to transparent, crops to the ink, caps the long side and quantises, so a picture lands at 40–50 KB.
-  The file keeps the semantic name, so a deck only changes `.svg` → `.png`; the `.svg` is deleted.
-  **The two drawings so far are both two-person scenes and look nearly identical in the match grid.**
-  If the next ones follow, prefer one clear action per picture. Until a word's drawing arrives, that word keeps its OpenMoji icon, so a deck mixes the
-  two styles — expected, not a bug. Draw the next ones to be recognisable at **40 px** (the
-  wordlist icon and the dictionary plate), one object or one clear action per picture, not a wide
-  scene: a two-person greeting already reads as a smudge in the 40 px dictionary plate.
+  time (from 2026-12-18).** `hello`, `goodbye`, `yes` and `no` are done — `greeting-1-hello.png`,
+  `greeting-2-goodbye.png`, `greeting-5-yes.png`, `greeting-6-no.png`: palette PNGs (≤880 px on the
+  long side, 128 colours), transparent background, black line art plus brand teal. Prepare a new
+  drawing with `python3 scripts/prepare-word-image.py <raw.png> <week1/word.png>` — it flood-fills
+  the white border to transparent, crops to the ink, caps the long side and quantises, so a picture
+  lands at 17–50 KB. The file keeps the semantic name, so a deck only changes `.svg` → `.png`; the
+  `.svg` is deleted. Until a word's drawing arrives, that word keeps its OpenMoji icon, so a deck
+  mixes the two styles — expected, not a bug.
+  **The four drawings are full figures and read as "a person in a teal shirt" at 40 px** (checked on
+  the real icons): fine on the 260 px match card, useless as the wordlist icon or the dictionary
+  plate. A gesture needs a close-up to survive 40 px — settle that with the owner before treating
+  one file as both sizes.
   `shared/css/lesson-skin.css` centres a `cosy-image` (`margin-inline: auto`); the classroom's
   global `img { display: block }` used to leave the picture left-aligned under a centred caption.
 - **The same words carry the same artwork in COSYdata.** A vocabulary entry may hold

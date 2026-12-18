@@ -12,14 +12,16 @@ so a deck does not change when its picture arrives; only the extension moves fro
 | --- | --- | --- |
 | `week1/greeting-1-hello.png` | hello / hello, I am … | new illustration (2026-12-18) |
 | `week1/greeting-2-goodbye.png` | goodbye | new illustration (2026-12-18) |
-| `week1/greeting-3-thank-you.svg` … `week1/cafe-4-tea.svg` | the other eleven | still OpenMoji, waiting for their drawings |
+| `week1/greeting-5-yes.png` | yes | new illustration (2026-12-18) |
+| `week1/greeting-6-no.png` | no | new illustration (2026-12-18) |
+| `week1/greeting-3-thank-you.svg` … `week1/cafe-4-tea.svg` | the other nine | still OpenMoji, waiting for their drawings |
 
 The illustrations are palette PNGs up to 880 px on the long side (128 colours, white flood-filled to
-transparent, cropped to the ink) so a lesson picture costs 40–50 KB instead of 260 KB. Run
+transparent, cropped to the ink) so a lesson picture costs 17–50 KB instead of 260 KB. Run
 `python3 scripts/prepare-word-image.py <raw.png> <week1/word.png>` on a new drawing: it does the
 flood fill, the crop, the resize and the quantise in one step.
 
-The other eleven concept pictures in `week1/` are **OpenMoji** (colour set), downloaded from
+The other nine concept pictures in `week1/` are **OpenMoji** (colour set), downloaded from
 `https://cdn.jsdelivr.net/npm/openmoji@15.0.0/color/svg/<CODEPOINT>.svg`.
 
 - Project: OpenMoji — the open-source emoji and icon project, <https://openmoji.org>
@@ -42,8 +44,6 @@ replacement artwork.
 | --- | --- | --- | --- |
 | `week1/greeting-3-thank-you.svg` | 🙏 | 1F64F | thank you |
 | `week1/greeting-4-welcome.svg` | 🤝 | 1F91D | you're welcome |
-| `week1/greeting-5-yes.svg` | ✅ | 2705 | yes |
-| `week1/greeting-6-no.svg` | ❌ | 274C | no |
 | `week1/greeting-7-please.svg` | 🥺 | 1F97A | please |
 | `week1/greeting-8-sorry.svg` | 🙇 | 1F647 | sorry |
 | `week1/greeting-9-ok.svg` | 👌 | 1F44C | alright / OK, and the wordlist icon for it |
