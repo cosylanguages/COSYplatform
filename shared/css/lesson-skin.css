@@ -368,6 +368,7 @@ body.classroom-shell .slide-content label.is-wrong { border-color: #d9534f !impo
 .cosy-vocab-item__term { font-weight: 700; font-size: 1.02rem; }
 .cosy-vocab-item__pos { margin-left: 6px; font-size: .72rem; font-weight: 600; color: var(--ls-sage-dark, #4f6b57); }
 .cosy-vocab-item__def { font-size: .95rem; line-height: 1.45; }
+.cosy-vocab-item__syn { font-size: .84rem; color: var(--ls-soft, #6b6b6b); }
 .cosy-vocab-item__ex { font-size: .88rem; font-style: italic; color: var(--ls-soft, #6b6b6b); }
 .cosy-vocab-item__src { font-size: .7rem; color: var(--ls-soft, #6b6b6b); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 .add-vocab-btn { flex: 0 0 auto; border: 1px solid color-mix(in srgb, var(--ls-teal, #2a8f8f) 45%, transparent); background: transparent; color: var(--ls-teal, #2a8f8f); border-radius: 999px; padding: 4px 10px; font-size: .78rem; font-weight: 700; cursor: pointer; }

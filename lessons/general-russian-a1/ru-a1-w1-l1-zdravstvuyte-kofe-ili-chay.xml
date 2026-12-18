@@ -20,7 +20,7 @@ B: Очень приятно.</cosy-blockquote>
     <cosy-instruction>🔗 Слово → картинка.</cosy-instruction>
     <cosy-match id="ru-w1l1-s2-match">
       <cosy-match-item src="lessons/_media/week1/greeting-1-hello.png" alt="1" answer="здравствуйте"/>
-      <cosy-match-item src="lessons/_media/week1/greeting-2-goodbye.svg" alt="2" answer="до свидания"/>
+      <cosy-match-item src="lessons/_media/week1/greeting-2-goodbye.png" alt="2" answer="до свидания"/>
       <cosy-match-item src="lessons/_media/week1/greeting-3-thank-you.svg" alt="3" answer="спасибо"/>
       <cosy-match-item src="lessons/_media/week1/greeting-4-welcome.svg" alt="4" answer="пожалуйста"/>
       <cosy-match-item src="lessons/_media/week1/greeting-5-yes.svg" alt="5" answer="да"/>
@@ -31,11 +31,11 @@ B: Очень приятно.</cosy-blockquote>
     <cosy-instruction>📚 9 слов. Прочитай значение.</cosy-instruction>
     <cosy-vocabulary title="Слова урока" language="ru">
       <cosy-vocabulary-item word="здравствуйте" icon="lessons/_media/week1/greeting-1-hello.png" pos="фраза"
-        definition="вежливое слово при встрече" example="Здравствуйте, Анна!"/>
+        definition="вежливое слово при встрече" example="Здравствуйте, Анна!" synonyms="привет"/>
       <cosy-vocabulary-item word="привет" icon="lessons/_media/week1/greeting-1-hello.png" pos="фраза"
-        definition="слово при встрече с другом" example="Привет, Нико!"/>
-      <cosy-vocabulary-item word="до свидания" icon="lessons/_media/week1/greeting-2-goodbye.svg" pos="фраза"
-        definition="слово, когда вы уходите" example="До свидания, Анна!"/>
+        definition="слово при встрече с другом" example="Привет, Нико!" synonyms="здравствуйте"/>
+      <cosy-vocabulary-item word="до свидания" icon="lessons/_media/week1/greeting-2-goodbye.png" pos="фраза"
+        definition="слово, когда вы уходите" example="До свидания, Анна!" synonyms="пока"/>
       <cosy-vocabulary-item word="спасибо" icon="lessons/_media/week1/greeting-3-thank-you.svg" pos="фраза"
         definition="слово, когда вам помогают" example="Спасибо, Анна."/>
       <cosy-vocabulary-item word="пожалуйста" icon="lessons/_media/week1/greeting-4-welcome.svg" pos="фраза"
@@ -45,9 +45,9 @@ B: Очень приятно.</cosy-blockquote>
       <cosy-vocabulary-item word="нет" icon="lessons/_media/week1/greeting-6-no.svg" pos="частица"
         definition="слово отказа" example="Нет, спасибо."/>
       <cosy-vocabulary-item word="хорошо" icon="lessons/_media/week1/greeting-9-ok.svg" pos="наречие"
-        definition="слово «ладно, нормально»" example="Хорошо! Один кофе."/>
+        definition="слово «ладно, нормально»" example="Хорошо! Один кофе." synonyms="ладно"/>
       <cosy-vocabulary-item word="извините" icon="lessons/_media/week1/greeting-8-sorry.svg" pos="фраза"
-        definition="слово, чтобы извиниться или переспросить" example="Извините, кофе?"/>
+        definition="слово, чтобы извиниться или переспросить" example="Извините, кофе?" synonyms="простите"/>
     </cosy-vocabulary>
     <cosy-instruction>↔️ Антонимы. Соедини пары.</cosy-instruction>
     <cosy-pairs id="ru-a1-w1-l1-s2-pairs">

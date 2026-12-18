@@ -20,7 +20,7 @@ B: Nice to meet you too.</cosy-blockquote>
     <cosy-instruction>🔗 Word → picture.</cosy-instruction>
     <cosy-match id="w1l1-s2-match">
       <cosy-match-item src="lessons/_media/week1/greeting-1-hello.png" alt="1" answer="hello"/>
-      <cosy-match-item src="lessons/_media/week1/greeting-2-goodbye.svg" alt="2" answer="goodbye"/>
+      <cosy-match-item src="lessons/_media/week1/greeting-2-goodbye.png" alt="2" answer="goodbye"/>
       <cosy-match-item src="lessons/_media/week1/greeting-3-thank-you.svg" alt="3" answer="thank you"/>
       <cosy-match-item src="lessons/_media/week1/greeting-4-welcome.svg" alt="4" answer="you're welcome"/>
       <cosy-match-item src="lessons/_media/week1/greeting-5-yes.svg" alt="5" answer="yes"/>
@@ -31,11 +31,11 @@ B: Nice to meet you too.</cosy-blockquote>
     <cosy-instruction>📚 9 words. Read what they mean.</cosy-instruction>
     <cosy-vocabulary title="Words for today" language="en">
       <cosy-vocabulary-item word="hello" icon="lessons/_media/week1/greeting-1-hello.png" pos="phrase" cosydata="en:hello:phrase"
-        definition="a word you say when you meet someone" example="Hello, Anna!"/>
-      <cosy-vocabulary-item word="goodbye" icon="lessons/_media/week1/greeting-2-goodbye.svg" pos="phrase" cosydata="en:goodbye:phrase"
-        definition="a word you say when you leave" example="Goodbye, Nico!"/>
+        definition="a word you say when you meet someone" example="Hello, Anna!" synonyms="hi, hey"/>
+      <cosy-vocabulary-item word="goodbye" icon="lessons/_media/week1/greeting-2-goodbye.png" pos="phrase" cosydata="en:goodbye:phrase"
+        definition="a word you say when you leave" example="Goodbye, Nico!" synonyms="bye"/>
       <cosy-vocabulary-item word="thank you" icon="lessons/_media/week1/greeting-3-thank-you.svg" pos="phrase" cosydata="en:thank-you:phrase"
-        definition="a word you say when someone helps you" example="Thank you, Anna."/>
+        definition="a word you say when someone helps you" example="Thank you, Anna." synonyms="thanks"/>
       <cosy-vocabulary-item word="you're welcome" icon="lessons/_media/week1/greeting-4-welcome.svg" pos="phrase" cosydata="en:you-re-welcome:phrase"
         definition="a polite answer to “thank you”" example="You're welcome!"/>
       <cosy-vocabulary-item word="yes" icon="lessons/_media/week1/greeting-5-yes.svg" pos="phrase" cosydata="en:yes:phrase"
@@ -45,7 +45,7 @@ B: Nice to meet you too.</cosy-blockquote>
       <cosy-vocabulary-item word="please" icon="lessons/_media/week1/greeting-7-please.svg" pos="phrase" cosydata="en:please:phrase"
         definition="a polite word you use when you ask for something" example="A coffee, please."/>
       <cosy-vocabulary-item word="alright" icon="lessons/_media/week1/greeting-9-ok.svg" pos="adverb"
-        definition="a word for “okay”, “fine”" example="Alright! One coffee."/>
+        definition="a word for “okay”, “fine”" example="Alright! One coffee." synonyms="OK"/>
       <cosy-vocabulary-item word="sorry" icon="lessons/_media/week1/greeting-8-sorry.svg" pos="phrase" cosydata="en:sorry:phrase"
         definition="a word for “excuse me” or “I feel bad about it”" example="Sorry, a coffee?"/>
     </cosy-vocabulary>

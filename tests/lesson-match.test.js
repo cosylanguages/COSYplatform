@@ -4,7 +4,7 @@ const Match = require('../shared/js/lesson-match.js');
 
 const ITEMS = [
   { src: 'lessons/_media/week1/greeting-1-hello.png', answer: 'γεια σου' },
-  { src: 'lessons/_media/week1/greeting-2-goodbye.svg', answer: 'αντίο' },
+  { src: 'lessons/_media/week1/greeting-2-goodbye.png', answer: 'αντίο' },
   { src: 'lessons/_media/week1/greeting-4-welcome.svg', answer: 'παρακαλώ' },
   { src: 'lessons/_media/week1/greeting-7-please.svg', answer: 'παρακαλώ' },
 ];

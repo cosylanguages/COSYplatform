@@ -9,7 +9,7 @@
   <link rel="icon" href="shared/img/favicon.svg" type="image/svg+xml">
   <title>Student Workspace · COSYlanguages</title>
   <link rel="stylesheet" href="shared/css/tokens.css?v=20261207-1">
-  <link rel="stylesheet" href="shared/css/lesson-skin.css?v=20261211-1">
+  <link rel="stylesheet" href="shared/css/lesson-skin.css?v=20261218-1">
   <link rel="stylesheet" href="shared/styles/style.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/dashboard-shell.css?v=20261208-1">
   <link rel="stylesheet" href="shared/css/student-continue.css?v=20261207-1">
@@ -521,7 +521,7 @@
   <script src="shared/js/grammar-focus.js?v=20261207-3"></script>
   <script src="shared/js/lesson-skin.js?v=20261211-1"></script>
   <script src="shared/js/lesson-resolver.js?v=20261211-2"></script>
-  <script src="shared/js/lesson-vocab.js?v=20261218-2"></script>
+  <script src="shared/js/lesson-vocab.js?v=20261218-3"></script>
   <script src="shared/js/lesson-sound.js?v=20261218-1"></script>
   <script src="shared/js/lesson-match.js?v=20261218-2"></script>
   <script src="shared/js/lesson-quiz.js?v=20261218-1"></script>
@@ -2700,6 +2700,7 @@
               ${icon ? `<img class="cosy-vocab-item__icon" src="${escapeHtml(icon)}" alt="" loading="lazy">` : ""}
               <div class="cosy-vocab-item__body">
                 <div class="cosy-vocab-item__term">${escapeHtml(word)}${pos ? `<span class="cosy-vocab-item__pos">${escapeHtml(pos)}</span>` : ""}</div>
+                ${window.CosyLessonVocab ? window.CosyLessonVocab.synonymLine(v.getAttribute("synonyms")) : ""}
                 <div class="cosy-vocab-item__def">${escapeHtml(definition)}</div>
                 ${example ? `<div class="cosy-vocab-item__ex">${escapeHtml(example)}</div>` : ""}
                 ${cosyId ? `<div class="cosy-vocab-item__src">${escapeHtml(cosyId)}</div>` : ""}

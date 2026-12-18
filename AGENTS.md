@@ -498,8 +498,12 @@ practice, `What is it? It is …` with `but`/`or`, gender, sounds, the menu + fr
 - `student.html`, `teacher.html` and `classroom.html` each render the tags themselves
   (`renderXmlNodeTo*Html`). Unknown tags such as `<cosy-instruction>` are deliberate: CSS in
   `student.html` styles them, so they need no wrapper.
-- `cosy-vocabulary` / `cosy-vocabulary-item` (`word`, `pos`, `definition`, `example`) renders the
-  wordlist with a per-word "+ Add" and "+ Add all words" button. `shared/js/lesson-vocab.js`
+- `cosy-vocabulary` / `cosy-vocabulary-item` (`word`, `pos`, `definition`, `example`, `synonyms`)
+  renders the wordlist with a per-word "+ Add" and "+ Add all words" button. `synonyms` is a
+  comma-separated list printed as a muted `= hi, hey` line under the headword by
+  `CosyLessonVocab.synonymLine` (both `classroom.html` and `student.html`); it carries the register
+  pair (`привет = здравствуйте`, `γεια σου = γεια σας`) so a beginner meets both forms on one card.
+  The line drops repeats, caps at three words and escapes the text. `shared/js/lesson-vocab.js`
   (`addLessonWords`) writes the row into the student's `vocabulary_lists`; the definition, not a
   translation, is what gets stored, so the entry stays the same in every course.
 - `cosy-image` / `cosy-image-grid` accept only `https:` URLs or paths inside `lessons/`;
@@ -594,10 +598,14 @@ practice, `What is it? It is …` with `but`/`or`, gender, sounds, the menu + fr
   landed; the slide keeps only the opposites test (3 items) because the matching task now covers the
   pictures. Slide 3 keeps its two production questions (paying, drinking).
 - **The owner is replacing the OpenMoji pictures with commissioned illustrations, one word at a
-  time (from 2026-12-18).** `hello` is the first: `lessons/_media/week1/greeting-1-hello.png`, a
-  880 px palette PNG with a transparent background, drawn in black line art plus brand teal. The
-  file keeps the semantic name, so a deck only changes `.svg` → `.png`; `greeting-1-hello.svg` is
-  deleted. Until a word's drawing arrives, that word keeps its OpenMoji icon, so a deck mixes the
+  time (from 2026-12-18).** `hello` and `goodbye` are done: `lessons/_media/week1/greeting-1-hello.png`
+  and `greeting-2-goodbye.png`, palette PNGs (≤880 px, 128 colours) with a transparent background,
+  drawn in black line art plus brand teal. Prepare a new drawing with
+  `python3 scripts/prepare-word-image.py <raw.png> <week1/word.png>`: it flood-fills the white border
+  to transparent, crops to the ink, caps the long side and quantises, so a picture lands at 40–50 KB.
+  The file keeps the semantic name, so a deck only changes `.svg` → `.png`; the `.svg` is deleted.
+  **The two drawings so far are both two-person scenes and look nearly identical in the match grid.**
+  If the next ones follow, prefer one clear action per picture. Until a word's drawing arrives, that word keeps its OpenMoji icon, so a deck mixes the
   two styles — expected, not a bug. Draw the next ones to be recognisable at **40 px** (the
   wordlist icon and the dictionary plate), one object or one clear action per picture, not a wide
   scene: a two-person greeting already reads as a smudge in the 40 px dictionary plate.

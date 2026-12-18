@@ -20,7 +20,7 @@ B: Χάρηκα!</cosy-blockquote>
     <cosy-instruction>🔗 Λέξη → εικόνα.</cosy-instruction>
     <cosy-match id="el-w1l1-s2-match">
       <cosy-match-item src="lessons/_media/week1/greeting-1-hello.png" alt="1" answer="γεια σου"/>
-      <cosy-match-item src="lessons/_media/week1/greeting-2-goodbye.svg" alt="2" answer="αντίο"/>
+      <cosy-match-item src="lessons/_media/week1/greeting-2-goodbye.png" alt="2" answer="αντίο"/>
       <cosy-match-item src="lessons/_media/week1/greeting-3-thank-you.svg" alt="3" answer="ευχαριστώ"/>
       <cosy-match-item src="lessons/_media/week1/greeting-4-welcome.svg" alt="4" answer="παρακαλώ"/>
       <cosy-match-item src="lessons/_media/week1/greeting-5-yes.svg" alt="5" answer="ναι"/>
@@ -31,11 +31,11 @@ B: Χάρηκα!</cosy-blockquote>
     <cosy-instruction>📚 9 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
     <cosy-vocabulary title="Λέξεις της ημέρας" language="el">
       <cosy-vocabulary-item word="γεια σου" icon="lessons/_media/week1/greeting-1-hello.png" pos="φράση"
-        definition="χαιρετισμός σε ένα πρόσωπο" example="Γεια σου, Άννα!"/>
+        definition="χαιρετισμός σε ένα πρόσωπο" example="Γεια σου, Άννα!" synonyms="γεια σας"/>
       <cosy-vocabulary-item word="γεια σας" icon="lessons/_media/week1/greeting-1-hello.png" pos="φράση"
-        definition="χαιρετισμός σε πολλά πρόσωπα ή ευγενικά" example="Γεια σας, κύριε."/>
-      <cosy-vocabulary-item word="αντίο" icon="lessons/_media/week1/greeting-2-goodbye.svg" pos="φράση"
-        definition="λέξη όταν φεύγεις" example="Αντίο, Νίκο!"/>
+        definition="χαιρετισμός σε πολλά πρόσωπα ή ευγενικά" example="Γεια σας, κύριε." synonyms="γεια σου"/>
+      <cosy-vocabulary-item word="αντίο" icon="lessons/_media/week1/greeting-2-goodbye.png" pos="φράση"
+        definition="λέξη όταν φεύγεις" example="Αντίο, Νίκο!" synonyms="γεια σας"/>
       <cosy-vocabulary-item word="ευχαριστώ" icon="lessons/_media/week1/greeting-3-thank-you.svg" pos="φράση"
         definition="λέξη όταν κάποιος σε βοηθάει" example="Ευχαριστώ, Άννα."/>
       <cosy-vocabulary-item word="παρακαλώ" icon="lessons/_media/week1/greeting-7-please.svg" pos="φράση"
@@ -45,7 +45,7 @@ B: Χάρηκα!</cosy-blockquote>
       <cosy-vocabulary-item word="όχι" icon="lessons/_media/week1/greeting-6-no.svg" pos="μόριο"
         definition="λέξη άρνησης" example="Όχι, ευχαριστώ."/>
       <cosy-vocabulary-item word="εντάξει" icon="lessons/_media/week1/greeting-9-ok.svg" pos="επίρρημα"
-        definition="λέξη για «ok, καλά»" example="Εντάξει! Έναν καφέ."/>
+        definition="λέξη για «ok, καλά»" example="Εντάξει! Έναν καφέ." synonyms="καλά"/>
       <cosy-vocabulary-item word="συγνώμη" icon="lessons/_media/week1/greeting-8-sorry.svg" pos="φράση"
         definition="λέξη για συγγνώμη ή για να ρωτήσεις ξανά" example="Συγνώμη, έναν καφέ;"/>
     </cosy-vocabulary>
