@@ -598,18 +598,20 @@ practice, `What is it? It is …` with `but`/`or`, gender, sounds, the menu + fr
   landed; the slide keeps only the opposites test (3 items) because the matching task now covers the
   pictures. Slide 3 keeps its two production questions (paying, drinking).
 - **The owner is replacing the OpenMoji pictures with commissioned illustrations, one word at a
-  time (from 2026-12-18).** `hello`, `goodbye`, `yes` and `no` are done — `greeting-1-hello.png`,
-  `greeting-2-goodbye.png`, `greeting-5-yes.png`, `greeting-6-no.png`: palette PNGs (≤880 px on the
-  long side, 128 colours), transparent background, black line art plus brand teal. Prepare a new
+  time (from 2026-12-18).** Eleven of the thirteen are done — hello, goodbye, thank you, you're
+  welcome, yes, no, please, cash, card, coffee, tea, as `greeting-1…7-*.png` and `cafe-1…4-*.png`;
+  only `greeting-8-sorry.svg` and `greeting-9-ok.svg` are still OpenMoji. Palette PNGs (≤880 px on
+  the long side, 128 colours), transparent background, black line art plus brand teal. Prepare a new
   drawing with `python3 scripts/prepare-word-image.py <raw.png> <week1/word.png>` — it flood-fills
   the white border to transparent, crops to the ink, caps the long side and quantises, so a picture
   lands at 17–50 KB. The file keeps the semantic name, so a deck only changes `.svg` → `.png`; the
   `.svg` is deleted. Until a word's drawing arrives, that word keeps its OpenMoji icon, so a deck
   mixes the two styles — expected, not a bug.
-  **The four drawings are full figures and read as "a person in a teal shirt" at 40 px** (checked on
-  the real icons): fine on the 260 px match card, useless as the wordlist icon or the dictionary
+  **Every drawing is a full figure and reads as "a person in a teal shirt" at 40 px** (checked on all
+  eleven real icons): fine on the 260 px match card, useless as the wordlist icon or the dictionary
   plate. A gesture needs a close-up to survive 40 px — settle that with the owner before treating
-  one file as both sizes.
+  one file as both sizes. Two pairs also look alike even at card size: hello/goodbye (both a raised
+  hand) and thank you/please (both hands at the chest).
   `shared/css/lesson-skin.css` centres a `cosy-image` (`margin-inline: auto`); the classroom's
   global `img { display: block }` used to leave the picture left-aligned under a centred caption.
 - **The same words carry the same artwork in COSYdata.** A vocabulary entry may hold
