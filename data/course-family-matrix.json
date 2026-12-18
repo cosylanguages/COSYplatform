@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10",
+  "generatedAt": "2026-12-18",
   "levelOrder": [
     "introductory",
     "a1",
@@ -752,11 +752,11 @@
         "announcedCourses": 0,
         "noRoadmapCourses": 0,
         "emptyCourses": 0,
-        "availableLessons": 2279,
+        "availableLessons": 2284,
         "plannedLessons": 0,
         "hiddenLessons": 141,
         "speaking": {
-          "count": 25,
+          "count": 27,
           "min": 50,
           "median": 50,
           "max": 65
@@ -852,7 +852,7 @@
           "el": {
             "activeCourses": 3,
             "hiddenCourses": 3,
-            "availableLessons": 195,
+            "availableLessons": 196,
             "plannedLessons": 0,
             "availableLevels": [
               "a1",
@@ -887,7 +887,7 @@
           "en": {
             "activeCourses": 6,
             "hiddenCourses": 2,
-            "availableLessons": 760,
+            "availableLessons": 761,
             "plannedLessons": 0,
             "availableLevels": [
               "a1",
@@ -958,7 +958,7 @@
           "fr": {
             "activeCourses": 6,
             "hiddenCourses": 0,
-            "availableLessons": 467,
+            "availableLessons": 468,
             "plannedLessons": 0,
             "availableLevels": [
               "a1",
@@ -1021,7 +1021,7 @@
           "it": {
             "activeCourses": 3,
             "hiddenCourses": 3,
-            "availableLessons": 195,
+            "availableLessons": 196,
             "plannedLessons": 0,
             "availableLevels": [
               "a1",
@@ -1121,7 +1121,7 @@
           "ru": {
             "activeCourses": 6,
             "hiddenCourses": 0,
-            "availableLessons": 467,
+            "availableLessons": 468,
             "plannedLessons": 0,
             "availableLevels": [
               "a1",
@@ -1633,19 +1633,19 @@
           "status": "active",
           "state": "complete",
           "lessons": {
-            "available": 65,
+            "available": 66,
             "planned": 0,
-            "total": 65
+            "total": 66
           },
           "roadmap": "roadmaps/general-el-a1.json",
           "curriculum": {
             "file": "curriculums/el/general/A1.json",
-            "lessons": 65,
+            "lessons": 66,
             "speaking": {
-              "count": 65,
+              "count": 66,
               "min": 50,
               "median": 50,
-              "max": 50
+              "max": 60
             },
             "durations": [
               60
@@ -1789,23 +1789,24 @@
           "status": "active",
           "state": "complete",
           "lessons": {
-            "available": 180,
+            "available": 181,
             "planned": 0,
-            "total": 180
+            "total": 181
           },
           "roadmap": "roadmaps/general-en-a1.json",
           "curriculum": {
             "file": "curriculums/en/general/A1.json",
-            "lessons": 180,
+            "lessons": 181,
             "speaking": {
-              "count": 52,
+              "count": 53,
               "min": 60,
               "median": 60,
               "max": 60
             },
             "durations": [
               45,
-              50
+              50,
+              60
             ],
             "practiceTypes": [
               "grammar",
@@ -1834,16 +1835,17 @@
           "roadmap": "roadmaps/general-en-a1-entry.json",
           "curriculum": {
             "file": "curriculums/en/general/A1.json",
-            "lessons": 180,
+            "lessons": 181,
             "speaking": {
-              "count": 52,
+              "count": 53,
               "min": 60,
               "median": 60,
               "max": 60
             },
             "durations": [
               45,
-              50
+              50,
+              60
             ],
             "practiceTypes": [
               "grammar",
@@ -2297,17 +2299,29 @@
           "status": "active",
           "state": "complete",
           "lessons": {
-            "available": 142,
+            "available": 143,
             "planned": 0,
-            "total": 142
+            "total": 143
           },
           "roadmap": "roadmaps/general-fr-a1.json",
           "curriculum": {
             "file": "curriculums/fr/general/A1.json",
-            "lessons": 142,
-            "speaking": null,
-            "durations": [],
-            "practiceTypes": []
+            "lessons": 143,
+            "speaking": {
+              "count": 1,
+              "min": 60,
+              "median": 60,
+              "max": 60
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "listening",
+              "reading",
+              "speaking",
+              "writing"
+            ]
           }
         },
         {
@@ -2628,22 +2642,23 @@
           "status": "active",
           "state": "complete",
           "lessons": {
-            "available": 65,
+            "available": 66,
             "planned": 0,
-            "total": 65
+            "total": 66
           },
           "roadmap": "roadmaps/general-it-a1.json",
           "curriculum": {
             "file": "curriculums/it/general/A1.json",
-            "lessons": 65,
+            "lessons": 66,
             "speaking": {
-              "count": 65,
+              "count": 66,
               "min": 60,
               "median": 60,
               "max": 60
             },
             "durations": [
-              50
+              50,
+              60
             ],
             "practiceTypes": [
               "listening",
@@ -3113,17 +3128,29 @@
           "status": "active",
           "state": "complete",
           "lessons": {
-            "available": 142,
+            "available": 143,
             "planned": 0,
-            "total": 142
+            "total": 143
           },
           "roadmap": "roadmaps/general-ru-a1.json",
           "curriculum": {
             "file": "curriculums/ru/general/A1.json",
-            "lessons": 142,
-            "speaking": null,
-            "durations": [],
-            "practiceTypes": []
+            "lessons": 143,
+            "speaking": {
+              "count": 1,
+              "min": 60,
+              "median": 60,
+              "max": 60
+            },
+            "durations": [
+              60
+            ],
+            "practiceTypes": [
+              "listening",
+              "reading",
+              "speaking",
+              "writing"
+            ]
           }
         },
         {

@@ -85,13 +85,15 @@
     var info = stageInfo(slide.stage);
     // Decks store `duration` inconsistently, so a time chip is shown only when the caller passes minutes.
     var chip = opts.minutes ? '<span class="ls-chip">' + esc(opts.minutes) + ' min</span>' : '';
+    var counter = '<span class="ls-hero__stamp"> ' + esc(info.label) +
+      (total ? ' <i>' + esc(L('of', '{n} of {total}', { n: index + 1, total: total })) + '</i>' : '') +
+      '</span>';
     return '<header class="ls-hero ls-tone-' + info.tone + '">' +
       '<span class="ls-hero__num" aria-hidden="true">' + esc(index + 1) + '</span>' +
       '<div class="ls-hero__text">' +
-        '<span class="ls-hero__stamp"><span aria-hidden="true">' + info.icon + '</span> ' + esc(info.label) +
-          (total ? ' <i>' + esc(L('of', '{n} of {total}', { n: index + 1, total: total })) + '</i>' : '') + '</span>' +
-        '<h2 class="ls-hero__title">' + esc(cleanTitle(slide.title)) + '</h2>' +
-        chip +
+        '<h2 class="ls-hero__title"><span class="ls-hero__icon" aria-hidden="true">' + info.icon + '</span>' +
+          esc(cleanTitle(slide.title)) + '</h2>' +
+        counter + chip +
       '</div>' +
     '</header>';
   }
@@ -323,6 +325,27 @@
     'choose-card': choiceCards, 'wheel': wheel
   };
 
+  /**
+   * Media source allowed inside a lesson: an https URL or a path inside `lessons/`.
+   * Anything else (other schemes, `..`, absolute paths) is dropped so a deck cannot pull in
+   * arbitrary local files or third-party trackers.
+   */
+  function safeMediaSrc(src) {
+    var s = String(src == null ? '' : src).trim();
+    if (/^https:\/\/[^\s"'<>]+$/i.test(s)) return s;
+    if (s.indexOf('..') !== -1) return '';
+    if (/^lessons\/[A-Za-z0-9._\-\/]+\.(svg|png|jpe?g|webp|gif)$/i.test(s)) return s;
+    return '';
+  }
+
+  /** One picture with an optional caption. Returns '' when the source is not allowed. */
+  function imageFigure(src, alt, caption) {
+    var safe = safeMediaSrc(src);
+    if (!safe) return '';
+    return '<figure class="cosy-img"><img src="' + esc(safe) + '" loading="lazy" alt="' + esc(alt || '') + '">' +
+      (caption ? '<figcaption>' + esc(caption) + '</figcaption>' : '') + '</figure>';
+  }
+
   /** True when the skin can draw this element type. */
   function hasBlock(type) { return Object.prototype.hasOwnProperty.call(BLOCKS, type); }
 
@@ -420,6 +443,7 @@
   return {
     stageInfo: stageInfo, cleanTitle: cleanTitle, classify: classify,
     slideHeader: slideHeader, instruction: instruction, blockquote: blockquote,
-    slideShell: slideShell, label: L, block: block, hasBlock: hasBlock, cardList: cardList, lessonOverview: lessonOverview, teacherNotes: teacherNotes, choiceCards: choiceCards, wheel: wheel, hydrate: hydrate, escapeHtml: esc
+    slideShell: slideShell, label: L, block: block, hasBlock: hasBlock, cardList: cardList, lessonOverview: lessonOverview, teacherNotes: teacherNotes, choiceCards: choiceCards, wheel: wheel, hydrate: hydrate, escapeHtml: esc,
+    safeMediaSrc: safeMediaSrc, imageFigure: imageFigure
   };
 }));

@@ -34,7 +34,8 @@ function makeElement(id, value = '') {
     children: [],
     attributes: {},
     appendChild(child) { this.children.push(child); },
-    setAttribute(name, val) { this.attributes[name] = val; }
+    setAttribute(name, val) { this.attributes[name] = val; },
+    closest(selector) { return selector === 'label' ? (this.label || null) : null; }
   };
   let text = '';
   Object.defineProperty(el, 'textContent', {
@@ -118,6 +119,9 @@ assert.equal(h.input.classList.contains('border-cosy-200'), true);
   selected.type = 'radio';
   selected.name = 'question1';
   selected.checked = true;
+  const selectedLabel = makeElement('question1-correct-label');
+  selected.label = selectedLabel;
+  first.label = makeElement('question1-wrong-label');
   const feedback = makeElement('feedback-question1');
   const context = {
     answersMap: { question1: 'hello' },
@@ -137,6 +141,8 @@ assert.equal(h.input.classList.contains('border-cosy-200'), true);
   context.checkAnswerForField('question1', false);
   assert.match(feedback.children[0].textContent, /Correct/);
   assert.equal(first.classList.contains('border-red-500'), false);
+  assert.equal(selectedLabel.classList.contains('is-right'), true, 'the chosen row is marked green');
+  assert.equal(first.label.classList.contains('is-right'), false, 'an unchosen row stays plain');
 }
 
 // Saved answers restore after lesson rendering, and reconnect replays current answers.

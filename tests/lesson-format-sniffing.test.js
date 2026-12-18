@@ -15,7 +15,7 @@ test('isXmlContent decides by the body, not the path', () => {
   assert.equal(isXmlContent(undefined), false);
 });
 
-test('every real lesson file is sniffed as JSON now that all lessons are decks', () => {
+test('every lesson file is sniffed by its body, not its extension', () => {
   const root = path.join(__dirname, '..', 'lessons');
   let xml = 0, json = 0;
   for (const dir of fs.readdirSync(root)) {
@@ -30,8 +30,30 @@ test('every real lesson file is sniffed as JSON now that all lessons are decks',
       if (ext === '.xml') xml++; else json++;
     }
   }
-  assert.equal(xml, 0, 'all lessons are JSON decks now');
   assert.ok(json > 3000, `json ${json}`);
+  // XML decks came back for the Week 1 A1 lessons (owner request, 2026-12-18), so the sniffing
+  // test now only checks that each file is read as what it is, not that every deck is JSON.
+  assert.ok(xml >= 5, `xml ${xml}`);
+});
+
+test('an XML deck declares its language on the cosy-lesson root', () => {
+  const root = path.join(__dirname, '..', 'lessons');
+  const decks = [];
+  for (const dir of fs.readdirSync(root)) {
+    const dp = path.join(root, dir);
+    if (!fs.statSync(dp).isDirectory()) continue;
+    for (const f of fs.readdirSync(dp)) {
+      if (path.extname(f) !== '.xml') continue;
+      decks.push(path.join(dp, f));
+    }
+  }
+  for (const file of decks) {
+    const text = fs.readFileSync(file, 'utf8');
+    const rootTag = text.match(/<cosy-lesson\b([^>]*)>/);
+    assert.ok(rootTag, path.basename(file) + ' has no cosy-lesson root');
+    assert.match(rootTag[1], /\blanguage=["'][a-z]{2}["']/i, path.basename(file) + ' has no language');
+    assert.match(rootTag[1], /\blevel=["'][ABC][12]["']/i, path.basename(file) + ' has no level');
+  }
 });
 
 test('student, teacher and classroom pick the parser from the content', () => {

@@ -521,6 +521,11 @@
   <script src="shared/js/grammar-focus.js?v=20261207-3"></script>
   <script src="shared/js/lesson-skin.js?v=20261211-1"></script>
   <script src="shared/js/lesson-resolver.js?v=20261211-2"></script>
+  <script src="shared/js/lesson-vocab.js?v=20261218-1"></script>
+  <script src="shared/js/lesson-sound.js?v=20261218-1"></script>
+  <script src="shared/js/lesson-match.js?v=20261218-2"></script>
+  <script src="shared/js/lesson-quiz.js?v=20261218-1"></script>
+  <script src="shared/js/lesson-teach.js?v=20261218-1"></script>
   <script src="shared/js/ui-toast.js?v=20261207-3"></script>
   <script src="shared/js/dashboard-shell.js?v=20261208-1"></script>
   <script src="shared/js/i18n.js?v=20261207-3"></script>
@@ -2223,6 +2228,7 @@
           const xmlDoc = parser.parseFromString(text, "text/xml");
           const cosyLesson = xmlDoc.querySelector("cosy-lesson");
           if (cosyLesson) lessonTitle = cosyLesson.getAttribute("title") || lessonTitle;
+          window.currentStudentLessonLanguage = (cosyLesson && cosyLesson.getAttribute("language") || "").toLowerCase();
 
           const slideElements = xmlDoc.querySelectorAll("cosy-slide");
           slideElements.forEach((s, sIdx) => {
@@ -2398,6 +2404,11 @@
       `;
 
       appRoot.innerHTML = html;
+      if (window.CosyLessonSound) window.CosyLessonSound.init({ language: window.currentStudentLessonLanguage });
+      if (window.CosyLessonTeach) {
+        window.CosyLessonTeachInstance = window.CosyLessonTeach.mount(appRoot, { language: window.currentStudentLessonLanguage, locked: true });
+        window.CosyLessonTeachInstance.refresh();
+      }
       // Studio pictures/audio/video/PDFs load through short-lived signed links.
       if (window.CosyStudioMedia) window.CosyStudioMedia.hydrate(appRoot, window.CosyAuth && window.CosyAuth.client);
       if (window.CosyStudioGames) window.CosyStudioGames.init(appRoot);
@@ -2581,11 +2592,17 @@
         if (tagName === "cosy-teacher-notes") continue;
 
         if (tagName === "p" || tagName === "ul" || tagName === "ol" || tagName === "li" || tagName === "h1" || tagName === "h2" || tagName === "h3") {
-          output += `<${tagName}>${renderXmlNodeToStudentHtml(child, fieldKey)}</${tagName}>`;
+          const plainClass = (child.getAttribute("class") || "").replace(/[^A-Za-z0-9 _-]/g, "").trim();
+          output += `<${tagName}${plainClass ? ` class="${escapeHtml(plainClass)}"` : ""}>${renderXmlNodeToStudentHtml(child, fieldKey)}</${tagName}>`;
         } else if (tagName === "cosy-instruction") {
           output += `<cosy-instruction>${renderXmlNodeToStudentHtml(child, fieldKey)}</cosy-instruction>`;
         } else if (tagName === "cosy-blockquote") {
-          output += `<cosy-blockquote>${renderXmlNodeToStudentHtml(child, fieldKey)}</cosy-blockquote>`;
+          // Plain text: let the skin draw bubbles, wordlists and overviews. Markup keeps the raw box.
+          if (window.CosyLessonSkin && child.children.length === 0) {
+            output += `<div class="cosy-quote">${window.CosyLessonSkin.blockquote(child.textContent || '')}</div>`;
+          } else {
+            output += `<cosy-blockquote>${renderXmlNodeToStudentHtml(child, fieldKey)}</cosy-blockquote>`;
+          }
         } else if (tagName === "cosy-text") {
           const type = child.getAttribute("type");
           if (type === "strong") output += `<strong>${renderXmlNodeToStudentHtml(child, fieldKey)}</strong>`;
@@ -2594,9 +2611,10 @@
         } else if (tagName === "cosy-input") {
           const placeholder = child.getAttribute("placeholder") || "Type here...";
           const saved = getSavedStudentInput(fieldKey);
+          const gapAnswer = child.getAttribute("answer");
           output += `
             <div class="cosy-input-box" style="display: inline-block;">
-              <input type="text" placeholder="${placeholder}" value="${saved.replace(/"/g, '&quot;')}" oninput="saveStudentInput('${fieldKey}', this.value)" />
+              <input type="text" placeholder="${placeholder}" value="${saved.replace(/"/g, '&quot;')}"${gapAnswer ? ` data-answer="${escapeHtml(gapAnswer)}"` : ''} oninput="saveStudentInput('${fieldKey}', this.value)" />
             </div>
           `;
         } else if (tagName === "cosy-select") {
@@ -2620,7 +2638,8 @@
               answers.forEach((a, aIdx) => {
                 const optVal = a.textContent.trim();
                 const isChecked = savedAns === optVal ? 'checked' : '';
-                output += `<label class="cosy-test-option"><input type="radio" name="${qKey}" value="${optVal.replace(/"/g, '&quot;')}" ${isChecked} onchange="saveStudentInput('${qKey}', this.value)" /> ${optVal}</label>`;
+                const isCorrect = a.getAttribute("correct") === "true" ? ' data-correct="1"' : '';
+                output += `<label class="cosy-test-option"${isCorrect}><input type="radio" name="${qKey}" value="${optVal.replace(/"/g, '&quot;')}" ${isChecked} onchange="saveStudentInput('${qKey}', this.value)" /> ${optVal}</label>`;
               });
               output += `</div>`;
             });
@@ -2657,16 +2676,38 @@
           output += `</div>`;
         } else if (tagName === "cosy-vocabulary") {
           const items = child.querySelectorAll("cosy-vocabulary-item");
-          output += `<div style="background: var(--subtle-surface, #f8fafc); border-radius: 8px; padding: 12px; margin: 12px 0;">`;
+          const listLanguage = (child.getAttribute("language") || window.currentStudentLessonLanguage || "en").toLowerCase();
+          const listTitle = child.getAttribute("title") || "Words for today";
+          output += `<div class="cosy-vocab" data-language="${escapeHtml(listLanguage)}">`;
+          output += `<div class="cosy-vocab__head"><span class="cosy-vocab__title">${escapeHtml(listTitle)}</span>` +
+            `<button type="button" class="add-vocab-btn" data-scope="all" onclick="addLessonWords(this)">+ Add all words</button></div>`;
           items.forEach(v => {
-            const word = v.getAttribute("word");
-            output += `
-              <div class="cosy-vocab-item">
-                <div><strong>${word}</strong> — <span style="color: var(--cosy-color-ink-muted, #64748b);">${v.getAttribute("definition")}</span></div>
+            const word = v.getAttribute("word") || "";
+            const definition = v.getAttribute("definition") || "";
+            const example = v.getAttribute("example") || "";
+            const pos = v.getAttribute("pos") || "";
+            const cosyId = v.getAttribute("cosydata") || v.getAttribute("id") || "";
+            const payload = escapeHtml(JSON.stringify({
+              id: cosyId,
+              term: word,
+              meaning: definition,
+              example: example,
+              pos: pos,
+              source: cosyId ? "COSYdata · " + cosyId : "Lesson wordlist"
+            }));
+            const icon = v.getAttribute("icon") || "";
+            output += `<div class="cosy-vocab-item" data-word="${payload}">
+              ${icon ? `<img class="cosy-vocab-item__icon" src="${escapeHtml(icon)}" alt="" loading="lazy">` : ""}
+              <div class="cosy-vocab-item__body">
+                <div class="cosy-vocab-item__term">${escapeHtml(word)}${pos ? `<span class="cosy-vocab-item__pos">${escapeHtml(pos)}</span>` : ""}</div>
+                <div class="cosy-vocab-item__def">${escapeHtml(definition)}</div>
+                ${example ? `<div class="cosy-vocab-item__ex">${escapeHtml(example)}</div>` : ""}
+                ${cosyId ? `<div class="cosy-vocab-item__src">${escapeHtml(cosyId)}</div>` : ""}
               </div>
-            `;
+              <button type="button" class="add-vocab-btn" data-scope="one" onclick="addLessonWords(this)">+ Add</button>
+            </div>`;
           });
-          output += `</div>`;
+          output += `<div class="cosy-vocab__status" role="status" aria-live="polite"></div></div>`;
         } else if (tagName === "cosy-record") {
           const maxTime = child.getAttribute("time") || "120";
           const widgetId = `rec_${fieldKey}`;
@@ -2716,11 +2757,51 @@
           const savedOpt = getSavedStudentInput(fieldKey);
           const isSelected = savedOpt === "selected" ? "selected" : "";
           output += `<div class="choice-card ${isSelected}" onclick="this.classList.toggle('selected'); saveStudentInput('${fieldKey}', this.classList.contains('selected') ? 'selected' : '')">${renderXmlNodeToStudentHtml(child, fieldKey)}</div>`;
-        } else if (tagName === "cosy-image") {
-          const src = child.getAttribute("src") || child.getAttribute("resource-id") || "";
-          if (src.startsWith("https://")) {
-            output += `<img src="${src}" loading="lazy" alt="" style="max-width: 100%; border-radius: 8px; margin: 12px 0; display: block;" />`;
+        } else if (tagName === "cosy-pairs") {
+          const pairs = Array.from(child.querySelectorAll("cosy-pair")).map(node => ({
+            left: node.getAttribute("left") || "",
+            right: node.getAttribute("right") || ""
+          })).filter(pair => pair.left && pair.right);
+          if (window.CosyLessonMatch && pairs.length) {
+            output += window.CosyLessonMatch.renderPairs(pairs, {
+              id: child.getAttribute("id") || `${fieldKey}_pairs`,
+              language: window.currentStudentLessonLanguage,
+              showAnswers: false
+            });
           }
+        } else if (tagName === "cosy-match") {
+          const items = Array.from(child.querySelectorAll("cosy-match-item")).map(item => ({
+            src: item.getAttribute("src") || "",
+            alt: item.getAttribute("alt") || "",
+            answer: item.getAttribute("answer") || item.getAttribute("word") || ""
+          })).filter(item => item.src && item.answer);
+          const matchId = child.getAttribute("id") || `${fieldKey}_match`;
+          if (window.CosyLessonMatch && items.length) {
+            const saved = items.map((_, i) => getSavedStudentInput(`${matchId}_slot_${i}`) || "");
+            output += window.CosyLessonMatch.render(items, {
+              id: matchId,
+              language: window.currentStudentLessonLanguage,
+              saved
+            });
+          }
+        } else if (tagName === "cosy-image") {
+          const src = window.CosyLessonSkin
+            ? window.CosyLessonSkin.safeMediaSrc(child.getAttribute("src") || child.getAttribute("resource-id") || "")
+            : (child.getAttribute("src") || "");
+          if (src) {
+            const alt = child.getAttribute("alt") || "";
+            const caption = child.getAttribute("caption") || "";
+            output += `<figure class="cosy-img"><img src="${escapeHtml(src)}" loading="lazy" alt="${escapeHtml(alt)}" />` +
+              (caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "") + `</figure>`;
+          }
+        } else if (tagName === "cosy-link") {
+          const href = child.getAttribute("href") || "";
+          const label = child.getAttribute("label") || child.textContent || href;
+          if (/^https:\/\//.test(href)) {
+            output += `<p class="cosy-link-row"><a class="cosy-link" href="${escapeHtml(href)}" target="_blank" rel="noopener">${escapeHtml(label)}<span aria-hidden="true"> ↗</span></a></p>`;
+          }
+        } else if (tagName === "cosy-image-grid") {
+          output += `<div class="cosy-img-grid">${renderXmlNodeToStudentHtml(child, fieldKey)}</div>`;
         } else if (tagName === "cosy-iframe") {
           const src = child.getAttribute("src") || "";
           if (src.startsWith("https://")) {
@@ -3384,6 +3465,41 @@
     window.stopCosyRecord = stopCosyRecord;
     window.resetCosyRecord = resetCosyRecord;
     window.renderCosyRecordWidget = renderCosyRecordWidget;
+
+    /**
+     * "+ Add" on a lesson wordlist: copies the selected words (or the whole list) into the
+     * learner's own vocabulary, using the COSYdata definition carried by the item.
+     */
+    async function addLessonWords(button) {
+      const box = button.closest('.cosy-vocab');
+      if (!box) return;
+      const status = box.querySelector('.cosy-vocab__status');
+      const scope = button.getAttribute('data-scope');
+      const items = Array.from(box.querySelectorAll('.cosy-vocab-item'))
+        .filter(item => scope === 'all' || item.contains(button));
+      const words = [];
+      items.forEach(item => {
+        try { words.push(JSON.parse(item.getAttribute('data-word') || '{}')); } catch (err) { /* skip broken item */ }
+      });
+      if (!words.length) return;
+      if (!window.CosyLessonVocab) {
+        if (status) status.textContent = 'Your vocabulary is not available in this browser.';
+        return;
+      }
+      button.disabled = true;
+      if (status) status.textContent = 'Saving…';
+      const result = await window.CosyLessonVocab.addWords(words, { language: box.getAttribute('data-language') || 'en' });
+      button.disabled = false;
+      button.setAttribute('data-saved', '1');
+      if (status) {
+        const where = result.where === 'cloud' ? 'your vocabulary list' : 'this device';
+        status.textContent = result.added > 0
+          ? `${result.added} word${result.added === 1 ? '' : 's'} added to ${where}.`
+          : 'These words are already in your vocabulary.';
+      }
+    }
+    window.addLessonWords = addLessonWords;
+
         function escapeHtml(str) {
       if (!str) return "";
       return String(str)

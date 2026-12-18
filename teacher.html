@@ -1240,6 +1240,11 @@
   <script src="shared/js/grammar-focus.js?v=20261207-3"></script>
   <script src="shared/js/lesson-skin.js?v=20261211-1"></script>
   <script src="shared/js/lesson-resolver.js?v=20261211-2"></script>
+  <script src="shared/js/lesson-vocab.js?v=20261218-1"></script>
+  <script src="shared/js/lesson-sound.js?v=20261218-1"></script>
+  <script src="shared/js/lesson-match.js?v=20261218-2"></script>
+  <script src="shared/js/lesson-quiz.js?v=20261218-1"></script>
+  <script src="shared/js/lesson-teach.js?v=20261218-1"></script>
   <script src="shared/js/studio-media.js?v=20261207-3"></script>
   <script src="shared/js/studio-games.js?v=20261207-3"></script>
   <script src="shared/js/ui-toast.js?v=20261207-3"></script>
@@ -2423,6 +2428,13 @@
       `;
 
       appRoot.innerHTML = html;
+      if (window.CosyLessonSound) window.CosyLessonSound.init({ language: window.currentStudentLessonLanguage });
+      if (window.CosyLessonTeach) {
+        window.CosyLessonTeach.mount(appRoot, {
+          language: window.currentStudentLessonLanguage || document.documentElement.lang || 'en',
+          mode: 'teacher'
+        });
+      }
       setupTeacherSidebar();
 
       if (window.location.hash) {
@@ -4117,11 +4129,16 @@
             </div>
           `;
         } else if (tagName === "p" || tagName === "ul" || tagName === "ol" || tagName === "li" || tagName === "h1" || tagName === "h2" || tagName === "h3") {
-          output += `<${tagName}>${renderXmlNodeToTeacherHtml(child)}</${tagName}>`;
+          const plainClass = (child.getAttribute("class") || "").replace(/[^A-Za-z0-9 _-]/g, "").trim();
+          output += `<${tagName}${plainClass ? ` class="${escapeHtml(plainClass)}"` : ""}>${renderXmlNodeToTeacherHtml(child)}</${tagName}>`;
         } else if (tagName === "cosy-instruction") {
           output += `<cosy-instruction>${renderXmlNodeToTeacherHtml(child)}</cosy-instruction>`;
         } else if (tagName === "cosy-blockquote") {
-          output += `<cosy-blockquote>${renderXmlNodeToTeacherHtml(child)}</cosy-blockquote>`;
+          if (window.CosyLessonSkin && child.children.length === 0) {
+            output += `<div class="cosy-quote">${window.CosyLessonSkin.blockquote(child.textContent || '')}</div>`;
+          } else {
+            output += `<cosy-blockquote>${renderXmlNodeToTeacherHtml(child)}</cosy-blockquote>`;
+          }
         } else if (tagName === "cosy-text") {
           const type = child.getAttribute("type");
           if (type === "strong") output += `<strong>${renderXmlNodeToTeacherHtml(child)}</strong>`;
@@ -4169,18 +4186,59 @@
           const items = child.querySelectorAll("cosy-vocabulary-item");
           output += `<div style="background: var(--subtle-surface, #f8fafc); border-radius: 8px; padding: 12px; margin: 12px 0;">`;
           items.forEach(v => {
-            output += `<div style="padding: 6px 0; border-bottom: 1px solid #e2e8f0;"><strong>${v.getAttribute("word")}</strong>: ${v.getAttribute("definition")}</div>`;
+            const example = v.getAttribute("example") || "";
+            const pos = v.getAttribute("pos") || "";
+            output += `<div style="padding: 6px 0; border-bottom: 1px solid #e2e8f0;"><strong>${v.getAttribute("word")}</strong>${pos ? ` <span style="font-size:.7rem;text-transform:uppercase;color:#64748b;">${pos}</span>` : ""}: ${v.getAttribute("definition")}${example ? `<div style="font-style:italic;color:#64748b;font-size:.85rem;">“${example}”</div>` : ""}</div>`;
           });
           output += `</div>`;
         } else if (tagName === "cosy-choice" || tagName === "cosy-choice-image") {
           output += `<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 16px 0;">${renderXmlNodeToTeacherHtml(child)}</div>`;
         } else if (tagName === "cosy-choice-option" || tagName === "cosy-choice-image-option") {
           output += `<div style="border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; background: var(--card-bg, white);">${renderXmlNodeToTeacherHtml(child)}</div>`;
-        } else if (tagName === "cosy-image") {
-          const src = child.getAttribute("src") || child.getAttribute("resource-id") || "";
-          if (src.startsWith("https://")) {
-            output += `<img src="${src}" loading="lazy" alt="" style="max-width: 100%; border-radius: 8px; margin: 12px 0; display: block;" />`;
+        } else if (tagName === "cosy-pairs") {
+          const pairs = Array.from(child.querySelectorAll("cosy-pair")).map(node => ({
+            left: node.getAttribute("left") || "",
+            right: node.getAttribute("right") || ""
+          })).filter(pair => pair.left && pair.right);
+          if (window.CosyLessonMatch && pairs.length) {
+            output += window.CosyLessonMatch.renderPairs(pairs, {
+              id: child.getAttribute("id") || `${fieldKey}_pairs`,
+              language: window.currentStudentLessonLanguage,
+              showAnswers: true
+            });
           }
+        } else if (tagName === "cosy-match") {
+          const items = Array.from(child.querySelectorAll("cosy-match-item")).map(item => ({
+            src: item.getAttribute("src") || "",
+            alt: item.getAttribute("alt") || "",
+            answer: item.getAttribute("answer") || item.getAttribute("word") || ""
+          })).filter(item => item.src && item.answer);
+          const matchId = child.getAttribute("id") || `${fieldKey}_match`;
+          if (window.CosyLessonMatch && items.length) {
+            output += window.CosyLessonMatch.render(items, {
+              id: matchId,
+              language: window.currentStudentLessonLanguage,
+              showAnswers: true
+            });
+          }
+        } else if (tagName === "cosy-image") {
+          const src = window.CosyLessonSkin
+            ? window.CosyLessonSkin.safeMediaSrc(child.getAttribute("src") || child.getAttribute("resource-id") || "")
+            : "";
+          if (src) {
+            const alt = child.getAttribute("alt") || "";
+            const caption = child.getAttribute("caption") || "";
+            output += `<figure class="cosy-img"><img src="${src}" loading="lazy" alt="${alt}" />` +
+              (caption ? `<figcaption>${caption}</figcaption>` : "") + `</figure>`;
+          }
+        } else if (tagName === "cosy-link") {
+          const href = child.getAttribute("href") || "";
+          const label = child.getAttribute("label") || child.textContent || href;
+          if (/^https:\/\//.test(href)) {
+            output += `<p class="cosy-link-row"><a class="cosy-link" href="${escapeHtml(href)}" target="_blank" rel="noopener">${escapeHtml(label)}<span aria-hidden="true"> ↗</span></a></p>`;
+          }
+        } else if (tagName === "cosy-image-grid") {
+          output += `<div class="cosy-img-grid">${renderXmlNodeToTeacherHtml(child)}</div>`;
         } else if (tagName === "cosy-iframe") {
           const src = child.getAttribute("src") || "";
           if (src.startsWith("https://")) {

@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="ru-a1-w1-l1-zdravstvuyte-kofe-ili-chay" level="A1" language="ru"
+             title="Неделя 1 · Урок 1 — Здравствуйте! Кофе или чай?" unit="Неделя 1 — Здравствуйте! Кофе или чай?">
+  <cosy-slide id="ru-w1l1-s1" title="1. Здравствуйте! Меня зовут …" stage="warm-up">
+    <cosy-instruction>👀 Смотри. 🎧 Слушай.</cosy-instruction>
+    <cosy-image src="lessons/_media/week1/greeting-1-hello.svg" alt="Человек машет рукой" caption="Здравствуйте!"/>
+    <cosy-blockquote>A: Здравствуйте!
+B: Здравствуйте!
+A: Меня зовут Анна. А вас?
+B: Меня зовут Нико.
+A: Очень приятно.
+B: Очень приятно.</cosy-blockquote>
+    <cosy-instruction>🙋 Поздоровайся. Скажи имя.</cosy-instruction>
+    <cosy-input placeholder="Здравствуйте, меня зовут …"/>
+    <cosy-instruction>🔁 Ещё раз. Медленно.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-w1l1-s2" title="2. Первые слова" stage="input">
+    <cosy-instruction>🔗 Слово → картинка.</cosy-instruction>
+    <cosy-match id="ru-w1l1-s2-match">
+      <cosy-match-item src="lessons/_media/week1/greeting-1-hello.svg" alt="1" answer="здравствуйте"/>
+      <cosy-match-item src="lessons/_media/week1/greeting-2-goodbye.svg" alt="2" answer="до свидания"/>
+      <cosy-match-item src="lessons/_media/week1/greeting-3-thank-you.svg" alt="3" answer="спасибо"/>
+      <cosy-match-item src="lessons/_media/week1/greeting-4-welcome.svg" alt="4" answer="пожалуйста"/>
+      <cosy-match-item src="lessons/_media/week1/greeting-5-yes.svg" alt="5" answer="да"/>
+      <cosy-match-item src="lessons/_media/week1/greeting-6-no.svg" alt="6" answer="нет"/>
+      <cosy-match-item src="lessons/_media/week1/greeting-7-please.svg" alt="7" answer="пожалуйста"/>
+      <cosy-match-item src="lessons/_media/week1/greeting-8-sorry.svg" alt="8" answer="извините"/>
+    </cosy-match>
+    <cosy-instruction>📚 9 слов. Прочитай значение.</cosy-instruction>
+    <cosy-vocabulary title="Слова урока" language="ru">
+      <cosy-vocabulary-item word="здравствуйте" icon="lessons/_media/week1/greeting-1-hello.svg" pos="фраза"
+        definition="вежливое слово при встрече" example="Здравствуйте, Анна!"/>
+      <cosy-vocabulary-item word="привет" icon="lessons/_media/week1/greeting-1-hello.svg" pos="фраза"
+        definition="слово при встрече с другом" example="Привет, Нико!"/>
+      <cosy-vocabulary-item word="до свидания" icon="lessons/_media/week1/greeting-2-goodbye.svg" pos="фраза"
+        definition="слово, когда вы уходите" example="До свидания, Анна!"/>
+      <cosy-vocabulary-item word="спасибо" icon="lessons/_media/week1/greeting-3-thank-you.svg" pos="фраза"
+        definition="слово, когда вам помогают" example="Спасибо, Анна."/>
+      <cosy-vocabulary-item word="пожалуйста" icon="lessons/_media/week1/greeting-4-welcome.svg" pos="фраза"
+        definition="вежливый ответ на «спасибо» и вежливое слово в просьбе" example="Пожалуйста! Кофе, пожалуйста."/>
+      <cosy-vocabulary-item word="да" icon="lessons/_media/week1/greeting-5-yes.svg" pos="частица"
+        definition="слово согласия" example="Да, пожалуйста."/>
+      <cosy-vocabulary-item word="нет" icon="lessons/_media/week1/greeting-6-no.svg" pos="частица"
+        definition="слово отказа" example="Нет, спасибо."/>
+      <cosy-vocabulary-item word="хорошо" icon="lessons/_media/week1/greeting-9-ok.svg" pos="наречие"
+        definition="слово «ладно, нормально»" example="Хорошо! Один кофе."/>
+      <cosy-vocabulary-item word="извините" icon="lessons/_media/week1/greeting-8-sorry.svg" pos="фраза"
+        definition="слово, чтобы извиниться или переспросить" example="Извините, кофе?"/>
+    </cosy-vocabulary>
+    <cosy-instruction>↔️ Антонимы. Соедини пары.</cosy-instruction>
+    <cosy-pairs id="ru-a1-w1-l1-s2-pairs">
+      <cosy-pair left="здравствуйте" right="до свидания"/>
+      <cosy-pair left="спасибо" right="пожалуйста"/>
+      <cosy-pair left="да" right="нет"/>
+    </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="ru-w1l1-s3" title="3. В кафе: четыре новых слова" stage="input">
+    <cosy-instruction>☕ Кафе. 🔗 Картинка → слово.</cosy-instruction>
+    <cosy-match id="ru-w1l1-s3-match">
+      <cosy-match-item src="lessons/_media/week1/cafe-1-cash.svg" alt="1" answer="наличные"/>
+      <cosy-match-item src="lessons/_media/week1/cafe-2-card.svg" alt="2" answer="карта"/>
+      <cosy-match-item src="lessons/_media/week1/cafe-3-coffee.svg" alt="3" answer="кофе"/>
+      <cosy-match-item src="lessons/_media/week1/cafe-4-tea.svg" alt="4" answer="чай"/>
+    </cosy-match>
+    <cosy-vocabulary title="В кафе" language="ru">
+      <cosy-vocabulary-item word="наличные" icon="lessons/_media/week1/cafe-1-cash.svg" pos="существительное (мн. ч.)"
+        definition="деньги монетами и купюрами" example="Наличные или карта?"/>
+      <cosy-vocabulary-item word="карта" icon="lessons/_media/week1/cafe-2-card.svg" pos="существительное (ж. р.)"
+        definition="маленькая пластиковая карточка для оплаты" example="Картой, пожалуйста."/>
+      <cosy-vocabulary-item word="кофе" icon="lessons/_media/week1/cafe-3-coffee.svg" pos="существительное (м. р.)"
+        definition="горячий тёмный напиток из зёрен" example="Кофе, пожалуйста."/>
+      <cosy-vocabulary-item word="чай" icon="lessons/_media/week1/cafe-4-tea.svg" pos="существительное (м. р.)"
+        definition="горячий напиток из листьев" example="Чай или кофе?"/>
+    </cosy-vocabulary>
+    <cosy-test>
+      <cosy-test-question>
+        <cosy-test-question-text>Вы платите …</cosy-test-question-text>
+        <cosy-test-item correct="true">картой</cosy-test-item>
+        <cosy-test-item>кофе</cosy-test-item>
+        <cosy-test-item>чаем</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>Вы пьёте …</cosy-test-question-text>
+        <cosy-test-item correct="true">кофе</cosy-test-item>
+        <cosy-test-item>наличные</cosy-test-item>
+        <cosy-test-item>карту</cosy-test-item>
+      </cosy-test-question>
+    </cosy-test>
+  </cosy-slide>
+
+  <cosy-slide id="ru-w1l1-s4" title="4. Диалог" stage="reading-listening">
+    <cosy-instruction>💬 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Здравствуйте!
+B: Здравствуйте! Кофе или чай?
+A: Кофе, пожалуйста.
+B: Чай?
+A: Нет, кофе, пожалуйста.
+B: Извините, кофе?
+A: Да, пожалуйста.
+B: Хорошо!
+A: Спасибо.
+B: Пожалуйста. Наличные или карта?
+A: Карта, пожалуйста.
+B: Извините, карта?
+A: Да, пожалуйста.
+B: Хорошо.
+A: Спасибо!
+B: Пожалуйста. До свидания!
+A: До свидания!</cosy-blockquote>
+    <cosy-instruction>❓ Кто говорит «спасибо»? Кто «пожалуйста»?</cosy-instruction>
+  </cosy-slide>
+
+  <cosy-slide id="ru-w1l1-s5" title="5. Практика: диалог" stage="practice">
+    <cosy-instruction>✅ Ты понимаешь?</cosy-instruction>
+    <cosy-test>
+      <cosy-test-question>
+        <cosy-test-question-text>Что заказывает клиент?</cosy-test-question-text>
+        <cosy-test-item correct="true">кофе</cosy-test-item>
+        <cosy-test-item>чай</cosy-test-item>
+        <cosy-test-item>карту</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>Наличные или карта?</cosy-test-question-text>
+        <cosy-test-item correct="true">карта</cosy-test-item>
+        <cosy-test-item>наличные</cosy-test-item>
+        <cosy-test-item>кофе</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>Кто говорит «пожалуйста»?</cosy-test-question-text>
+        <cosy-test-item correct="true">официант</cosy-test-item>
+        <cosy-test-item>клиент</cosy-test-item>
+        <cosy-test-item>оба человека</cosy-test-item>
+      </cosy-test-question>
+    </cosy-test>
+    <cosy-instruction>👉 Выбери.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Кофе, пожалуйста.</cosy-select-item-title>
+      <cosy-select-item-title>Да, пожалуйста.</cosy-select-item-title>
+      <cosy-select-item-title>Спасибо.</cosy-select-item-title>
+    </cosy-select>
+    <cosy-instruction>👥 Читайте: А + Б. Потом поменяйтесь.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-w1l1-s6" title="6. Что это? — Это …" stage="grammar">
+    <cosy-instruction>🔑 Что это? — Это …</cosy-instruction>
+    <p><cosy-text type="strong">Что это?</cosy-text> — <cosy-text type="em">Это кофе.</cosy-text></p>
+    <p><cosy-text type="strong">Что это?</cosy-text> — <cosy-text type="em">Это чай.</cosy-text></p>
+    <p><cosy-text type="strong">Это не чай.</cosy-text> <cosy-text type="strong">Это не чай, а кофе.</cosy-text></p>
+    <p><cosy-text type="strong">Кофе или чай?</cosy-text> — <cosy-text type="em">Это кофе или чай?</cosy-text></p>
+    <p>В русском нет слова «is»: <cosy-text type="strong">Это кофе.</cosy-text> — два слова. После «не» ставим <cosy-text type="strong">а</cosy-text>, а не «но».</p>
+    <cosy-instruction>✍️ Заполни.</cosy-instruction>
+    <cosy-test>
+      <cosy-test-question>
+        <cosy-test-question-text>… это? — Это кофе.</cosy-test-question-text>
+        <cosy-test-item correct="true">Что</cosy-test-item>
+        <cosy-test-item>Кто</cosy-test-item>
+        <cosy-test-item>Где</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>Это не чай, … кофе.</cosy-test-question-text>
+        <cosy-test-item correct="true">а</cosy-test-item>
+        <cosy-test-item>или</cosy-test-item>
+        <cosy-test-item>и</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>Это кофе … чай?</cosy-test-question-text>
+        <cosy-test-item correct="true">или</cosy-test-item>
+        <cosy-test-item>а</cosy-test-item>
+        <cosy-test-item>нет</cosy-test-item>
+      </cosy-test-question>
+    </cosy-test>
+    <cosy-input placeholder="Задайте вопрос: … это?"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-w1l1-s7" title="7. Грамматический род" stage="grammar">
+    <cosy-instruction>🔵 мужской · 🟠 женский · ⚪ средний</cosy-instruction>
+    <ul>
+      <li>Мужской (М.) — согласная на конце: стол, студент, чай.</li>
+      <li>Женский (Ж.) — <cosy-text type="em">-а/-я</cosy-text> на конце: книга, Россия, карта.</li>
+      <li>Средний (Ср.) — <cosy-text type="em">-о/-е</cosy-text> на конце: окно, море, меню.</li>
+    </ul>
+    <p>Род виден по последней букве слова, поэтому учим слово целиком: <cosy-text type="em">карта</cosy-text> (ж. р.), <cosy-text type="em">чай</cosy-text> (м. р.). Артиклей в русском нет — разницу «какая-то книга / та самая книга» передаёт контекст. «Кофе» — исключение: мужской род.</p>
+    <cosy-instruction>✍️ Выбери слово.</cosy-instruction>
+    <cosy-test>
+      <cosy-test-question>
+        <cosy-test-question-text>Какое слово женского рода?</cosy-test-question-text>
+        <cosy-test-item correct="true">карта</cosy-test-item>
+        <cosy-test-item>чай</cosy-test-item>
+        <cosy-test-item>молоко</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>Какое слово среднего рода?</cosy-test-question-text>
+        <cosy-test-item correct="true">меню</cosy-test-item>
+        <cosy-test-item>карта</cosy-test-item>
+        <cosy-test-item>кофе</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>«Кофе» — какой род?</cosy-test-question-text>
+        <cosy-test-item correct="true">мужской</cosy-test-item>
+        <cosy-test-item>женский</cosy-test-item>
+        <cosy-test-item>средний</cosy-test-item>
+      </cosy-test-question>
+    </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/grammaticheskiy-rod.html" label="Полное правило: грамматический род"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-w1l1-s8" title="8. Звуки: ударение и редукция" stage="pronunciation">
+    <cosy-instruction>🔊 33 буквы. Читай вслух.</cosy-instruction>
+    <cosy-blockquote>здравствуйте — [здраствуйтэ], «в» не слышно
+хорошо — без ударения «о» звучит как [а]
+молоко — три слога, ударение на последнем
+чай — один слог, ясно и коротко</cosy-blockquote>
+    <cosy-instruction>🎧 Слушай. 🔁 Повторяй.</cosy-instruction>
+    <cosy-blockquote>Кофе, пожалуйста.</cosy-blockquote>
+    <cosy-test>
+      <cosy-test-question>
+        <cosy-test-question-text>В слове «хорошо» первая «о» звучит как …</cosy-test-question-text>
+        <cosy-test-item correct="true">[а]</cosy-test-item>
+        <cosy-test-item>[о]</cosy-test-item>
+        <cosy-test-item>[у]</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>В слове «здравствуйте» мы не слышим …</cosy-test-question-text>
+        <cosy-test-item correct="true">первую «в»</cosy-test-item>
+        <cosy-test-item>«з»</cosy-test-item>
+        <cosy-test-item>«т»</cosy-test-item>
+      </cosy-test-question>
+    </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-w1l1-s9" title="9. В кафе: меню" stage="freer-practice">
+    <cosy-instruction>📋 Меню.</cosy-instruction>
+    <cosy-image src="lessons/_media/week1/menu-ru.svg" alt="Меню кафе: чёрный чай, зелёный чай, эспрессо, капучино, латте" caption="Меню"/>
+    <cosy-vocabulary title="В меню" language="ru">
+      <cosy-vocabulary-item word="чёрный чай" icon="lessons/_media/week1/cafe-4-tea.svg" pos="существительное (м. р.)" definition="чай без молока" example="Чёрный чай, пожалуйста."/>
+      <cosy-vocabulary-item word="зелёный чай" icon="lessons/_media/week1/cafe-4-tea.svg" pos="существительное (м. р.)" definition="чай из зелёных листьев" example="Зелёный чай, пожалуйста."/>
+      <cosy-vocabulary-item word="эспрессо" icon="lessons/_media/week1/cafe-3-coffee.svg" pos="существительное (м. р.)" definition="маленький крепкий кофе" example="Эспрессо, пожалуйста."/>
+      <cosy-vocabulary-item word="капучино" icon="lessons/_media/week1/cafe-3-coffee.svg" pos="существительное (ср. р.)" definition="кофе с горячим молоком и пеной" example="Капучино, пожалуйста."/>
+      <cosy-vocabulary-item word="латте" icon="lessons/_media/week1/cafe-3-coffee.svg" pos="существительное (ср. р.)" definition="кофе с большим количеством молока" example="Латте, пожалуйста."/>
+    </cosy-vocabulary>
+    <cosy-instruction>🗣️ Ты = клиент. Закажи.</cosy-instruction>
+    <cosy-blockquote>A: Здравствуйте!
+B: Здравствуйте! Кофе или чай?
+A: Капучино, пожалуйста.
+B: Наличные или карта?
+A: Карта, пожалуйста.
+B: Спасибо. Хорошо!
+A: До свидания!
+B: До свидания!</cosy-blockquote>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-w1l1-s10" title="10. Конец урока" stage="cool-down">
+    <cosy-instruction>✅ Сегодня ты знаешь:</cosy-instruction>
+    <ul>
+      <li>здороваться и прощаться;</li>
+      <li>говорить «спасибо» и «пожалуйста»;</li>
+      <li>говорить «да», «нет», «извините»;</li>
+      <li>спрашивать «Что это?» и отвечать «Это …»;</li>
+      <li>заказать кофе или чай, платить наличными или картой.</li>
+    </ul>
+    <cosy-instruction>✍️ 3 строки о себе.</cosy-instruction>
+    <cosy-essay>
+      <cosy-essay-topic>Здравствуйте, меня зовут … . Это … . … или … ?</cosy-essay-topic>
+    </cosy-essay>
+    <cosy-instruction>🏠 Дома: диалог. 2 раза.</cosy-instruction>
+    <p class="lesson-credit"><small>Иллюстрации: OpenMoji, CC BY-SA 4.0 (openmoji.org). Меню: COSYplatform.</small></p>
+  </cosy-slide>
+</cosy-lesson>

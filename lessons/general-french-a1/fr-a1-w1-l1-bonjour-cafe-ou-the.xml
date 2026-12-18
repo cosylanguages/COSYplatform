@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="fr-a1-w1-l1-bonjour-cafe-ou-the" level="A1" language="fr"
+             title="Semaine 1 · Leçon 1 — Bonjour ! Un café ou un thé ?" unit="Semaine 1 — Bonjour ! Un café ou un thé ?">
+  <cosy-slide id="fr-w1l1-s1" title="1. Bonjour ! Je m'appelle …" stage="warm-up">
+    <cosy-instruction>👀 Regarde. 🎧 Écoute.</cosy-instruction>
+    <cosy-image src="lessons/_media/week1/greeting-1-hello.svg" alt="Une personne fait bonjour de la main" caption="Bonjour !"/>
+    <cosy-blockquote>A: Bonjour !
+B: Bonjour !
+A: Je m'appelle Anna. Et vous ?
+B: Je m'appelle Nico.
+A: Enchantée.
+B: Enchanté.</cosy-blockquote>
+    <cosy-instruction>🙋 Salue. Dis ton nom.</cosy-instruction>
+    <cosy-input placeholder="Bonjour, je m'appelle …"/>
+    <cosy-instruction>🔁 Encore une fois. Doucement.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-w1l1-s2" title="2. Les premiers mots" stage="input">
+    <cosy-instruction>🔗 Mot → image.</cosy-instruction>
+    <cosy-match id="fr-w1l1-s2-match">
+      <cosy-match-item src="lessons/_media/week1/greeting-1-hello.svg" alt="1" answer="bonjour"/>
+      <cosy-match-item src="lessons/_media/week1/greeting-2-goodbye.svg" alt="2" answer="au revoir"/>
+      <cosy-match-item src="lessons/_media/week1/greeting-3-thank-you.svg" alt="3" answer="merci"/>
+      <cosy-match-item src="lessons/_media/week1/greeting-4-welcome.svg" alt="4" answer="de rien"/>
+      <cosy-match-item src="lessons/_media/week1/greeting-5-yes.svg" alt="5" answer="oui"/>
+      <cosy-match-item src="lessons/_media/week1/greeting-6-no.svg" alt="6" answer="non"/>
+      <cosy-match-item src="lessons/_media/week1/greeting-7-please.svg" alt="7" answer="s'il vous plaît"/>
+      <cosy-match-item src="lessons/_media/week1/greeting-8-sorry.svg" alt="8" answer="pardon"/>
+    </cosy-match>
+    <cosy-instruction>📚 9 mots. Lis leur sens.</cosy-instruction>
+    <cosy-vocabulary title="Mots du jour" language="fr">
+      <cosy-vocabulary-item word="bonjour" icon="lessons/_media/week1/greeting-1-hello.svg" pos="phrase"
+        definition="un mot pour saluer quelqu'un" example="Bonjour, Anna !"/>
+      <cosy-vocabulary-item word="au revoir" icon="lessons/_media/week1/greeting-2-goodbye.svg" pos="phrase"
+        definition="un mot quand on part" example="Au revoir, Nico !"/>
+      <cosy-vocabulary-item word="merci" icon="lessons/_media/week1/greeting-3-thank-you.svg" pos="phrase"
+        definition="un mot quand quelqu'un vous aide" example="Merci, Anna."/>
+      <cosy-vocabulary-item word="de rien" icon="lessons/_media/week1/greeting-4-welcome.svg" pos="phrase"
+        definition="une réponse polie à « merci »" example="De rien !"/>
+      <cosy-vocabulary-item word="oui" icon="lessons/_media/week1/greeting-5-yes.svg" pos="adverbe"
+        definition="un mot pour dire oui" example="Oui, s'il vous plaît."/>
+      <cosy-vocabulary-item word="non" icon="lessons/_media/week1/greeting-6-no.svg" pos="adverbe"
+        definition="un mot pour refuser" example="Non, merci."/>
+      <cosy-vocabulary-item word="s'il vous plaît" icon="lessons/_media/week1/greeting-7-please.svg" pos="phrase"
+        definition="un mot poli quand on demande quelque chose" example="Un café, s'il vous plaît."/>
+      <cosy-vocabulary-item word="d'accord" icon="lessons/_media/week1/greeting-9-ok.svg" pos="phrase"
+        definition="un mot pour dire « oui, c'est bien »" example="D'accord ! Un café."/>
+      <cosy-vocabulary-item word="pardon" icon="lessons/_media/week1/greeting-8-sorry.svg" pos="phrase"
+        definition="un mot pour s'excuser ou pour demander de répéter" example="Pardon, un café ?"/>
+    </cosy-vocabulary>
+    <cosy-instruction>↔️ Contraires. Relie les paires.</cosy-instruction>
+    <cosy-pairs id="fr-a1-w1-l1-s2-pairs">
+      <cosy-pair left="bonjour" right="au revoir"/>
+      <cosy-pair left="merci" right="de rien"/>
+      <cosy-pair left="oui" right="non"/>
+    </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="fr-w1l1-s3" title="3. Au café : quatre nouveaux mots" stage="input">
+    <cosy-instruction>☕ Le café. 🔗 Image → mot.</cosy-instruction>
+    <cosy-match id="fr-w1l1-s3-match">
+      <cosy-match-item src="lessons/_media/week1/cafe-1-cash.svg" alt="1" answer="des espèces"/>
+      <cosy-match-item src="lessons/_media/week1/cafe-2-card.svg" alt="2" answer="une carte"/>
+      <cosy-match-item src="lessons/_media/week1/cafe-3-coffee.svg" alt="3" answer="un café"/>
+      <cosy-match-item src="lessons/_media/week1/cafe-4-tea.svg" alt="4" answer="un thé"/>
+    </cosy-match>
+    <cosy-vocabulary title="Au café" language="fr">
+      <cosy-vocabulary-item word="des espèces" icon="lessons/_media/week1/cafe-1-cash.svg" pos="nom (pl.)"
+        definition="l'argent en pièces et en billets" example="Espèces ou carte ?"/>
+      <cosy-vocabulary-item word="une carte" icon="lessons/_media/week1/cafe-2-card.svg" pos="nom"
+        definition="un petit rectangle en plastique pour payer" example="Par carte, s'il vous plaît."/>
+      <cosy-vocabulary-item word="un café" icon="lessons/_media/week1/cafe-3-coffee.svg" pos="nom"
+        definition="une boisson chaude brune, faite avec des grains" example="Un café, s'il vous plaît."/>
+      <cosy-vocabulary-item word="un thé" icon="lessons/_media/week1/cafe-4-tea.svg" pos="nom"
+        definition="une boisson chaude faite avec des feuilles" example="Un thé ou un café ?"/>
+    </cosy-vocabulary>
+    <cosy-test>
+      <cosy-test-question>
+        <cosy-test-question-text>On paie avec la …</cosy-test-question-text>
+        <cosy-test-item correct="true">carte</cosy-test-item>
+        <cosy-test-item>café</cosy-test-item>
+        <cosy-test-item>thé</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>On boit le …</cosy-test-question-text>
+        <cosy-test-item correct="true">café</cosy-test-item>
+        <cosy-test-item>espèces</cosy-test-item>
+        <cosy-test-item>carte</cosy-test-item>
+      </cosy-test-question>
+    </cosy-test>
+  </cosy-slide>
+
+  <cosy-slide id="fr-w1l1-s4" title="4. Le dialogue" stage="reading-listening">
+    <cosy-instruction>💬 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A: Bonjour !
+B: Bonjour ! Un café ou un thé ?
+A: Un café, s'il vous plaît.
+B: Un thé ?
+A: Non, un café, s'il vous plaît.
+B: Pardon, un café ?
+A: Oui, s'il vous plaît.
+B: D'accord !
+A: Merci.
+B: De rien. En espèces ou par carte ?
+A: Par carte, s'il vous plaît.
+B: Pardon, par carte ?
+A: Oui, s'il vous plaît.
+B: D'accord.
+A: Merci !
+B: De rien. Au revoir !
+A: Au revoir !</cosy-blockquote>
+    <cosy-instruction>❓ Qui dit « merci » ? Qui dit « de rien » ?</cosy-instruction>
+  </cosy-slide>
+
+  <cosy-slide id="fr-w1l1-s5" title="5. Pratique : le dialogue" stage="practice">
+    <cosy-instruction>✅ Tu comprends ?</cosy-instruction>
+    <cosy-test>
+      <cosy-test-question>
+        <cosy-test-question-text>Qu'est-ce que le client commande ?</cosy-test-question-text>
+        <cosy-test-item correct="true">un café</cosy-test-item>
+        <cosy-test-item>un thé</cosy-test-item>
+        <cosy-test-item>une carte</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>Espèces ou carte ?</cosy-test-question-text>
+        <cosy-test-item correct="true">carte</cosy-test-item>
+        <cosy-test-item>espèces</cosy-test-item>
+        <cosy-test-item>café</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>Qui dit « de rien » ?</cosy-test-question-text>
+        <cosy-test-item correct="true">le serveur</cosy-test-item>
+        <cosy-test-item>le client</cosy-test-item>
+        <cosy-test-item>les deux personnes</cosy-test-item>
+      </cosy-test-question>
+    </cosy-test>
+    <cosy-instruction>👉 Choisis.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Un café, s'il vous plaît.</cosy-select-item-title>
+      <cosy-select-item-title>Oui, s'il vous plaît.</cosy-select-item-title>
+      <cosy-select-item-title>Merci.</cosy-select-item-title>
+    </cosy-select>
+    <cosy-instruction>👥 Lisez : A + B. Puis changez.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-w1l1-s6" title="6. Qu'est-ce que c'est ? — C'est …" stage="grammar">
+    <cosy-instruction>🔑 Qu’est-ce que c’est ? — C’est …</cosy-instruction>
+    <p><cosy-text type="strong">Qu'est-ce que c'est ?</cosy-text> — <cosy-text type="em">C'est un café.</cosy-text></p>
+    <p><cosy-text type="strong">Qu'est-ce que c'est ?</cosy-text> — <cosy-text type="em">C'est du thé.</cosy-text></p>
+    <p><cosy-text type="strong">Ce n'est pas du thé.</cosy-text> <cosy-text type="strong">Ce n'est pas du thé, mais c'est du café.</cosy-text></p>
+    <p><cosy-text type="strong">Un café ou un thé ?</cosy-text> — <cosy-text type="em">C'est un café ou un thé ?</cosy-text></p>
+    <p>On dit <cosy-text type="strong">un café</cosy-text> (une tasse) et <cosy-text type="strong">du thé</cosy-text> (la boisson en général).</p>
+    <cosy-instruction>✍️ Complète.</cosy-instruction>
+    <cosy-test>
+      <cosy-test-question>
+        <cosy-test-question-text>… que c'est ? — C'est un café.</cosy-test-question-text>
+        <cosy-test-item correct="true">Qu'est-ce</cosy-test-item>
+        <cosy-test-item>Qui est-ce</cosy-test-item>
+        <cosy-test-item>Où est-ce</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>Ce n'est pas du thé, … c'est du café.</cosy-test-question-text>
+        <cosy-test-item correct="true">mais</cosy-test-item>
+        <cosy-test-item>ou</cosy-test-item>
+        <cosy-test-item>et</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>C'est du café … du thé ?</cosy-test-question-text>
+        <cosy-test-item correct="true">ou</cosy-test-item>
+        <cosy-test-item>mais</cosy-test-item>
+        <cosy-test-item>non</cosy-test-item>
+      </cosy-test-question>
+    </cosy-test>
+    <cosy-input placeholder="Posez la question : … que c'est ?"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-w1l1-s7" title="7. Les articles : défini et indéfini" stage="grammar">
+    <cosy-instruction>🔵 masculin · 🟠 féminin · ⚪ pluriel</cosy-instruction>
+    <ul>
+      <li>Nouveau, non précisé → <cosy-text type="strong">un</cosy-text> café, <cosy-text type="strong">une</cosy-text> carte, <cosy-text type="strong">des</cosy-text> espèces.</li>
+      <li>Connu, précis → <cosy-text type="strong">le</cosy-text> café, <cosy-text type="strong">la</cosy-text> carte, <cosy-text type="strong">les</cosy-text> espèces.</li>
+      <li>Devant une voyelle → <cosy-text type="strong">l'</cosy-text>addition, <cosy-text type="strong">l'</cosy-text>eau.</li>
+    </ul>
+    <p>En français, un nom seul sonne incomplet : on apprend le nom avec son article — <cosy-text type="em">un café</cosy-text>, <cosy-text type="em">une carte</cosy-text>.</p>
+    <cosy-instruction>✍️ Choisis l’article.</cosy-instruction>
+    <cosy-test>
+      <cosy-test-question>
+        <cosy-test-question-text>… carte, s'il vous plaît.</cosy-test-question-text>
+        <cosy-test-item correct="true">Une</cosy-test-item>
+        <cosy-test-item>Un</cosy-test-item>
+        <cosy-test-item>La</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>… café, s'il vous plaît.</cosy-test-question-text>
+        <cosy-test-item correct="true">Un</cosy-test-item>
+        <cosy-test-item>Une</cosy-test-item>
+        <cosy-test-item>La</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>… thé est chaud.</cosy-test-question-text>
+        <cosy-test-item correct="true">Le</cosy-test-item>
+        <cosy-test-item>La</cosy-test-item>
+        <cosy-test-item>Une</cosy-test-item>
+      </cosy-test-question>
+    </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/articles.html" label="Règle complète : les articles définis et indéfinis"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-w1l1-s8" title="8. Lire le français : lettres muettes et combinaisons" stage="pronunciation">
+    <cosy-instruction>🔇 Lettres qu’on ne prononce pas</cosy-instruction>
+    <ul>
+      <li><cosy-text type="strong">-e</cosy-text> final : une carte → « cart », une tasse → « tass ».</li>
+      <li><cosy-text type="strong">-s</cosy-text> final : vous, des espèces ; le <cosy-text type="strong">-x</cosy-text> aussi : deux.</li>
+      <li><cosy-text type="strong">-t</cosy-text> final : s’il vous plaît, et.</li>
+      <li><cosy-text type="strong">h</cosy-text> muet : une heure, l’hôtel.</li>
+    </ul>
+    <cosy-instruction>🔗 Combinaisons spéciales</cosy-instruction>
+    <ul>
+      <li><cosy-text type="strong">ou</cosy-text> → [u] : bonjour, vous.</li>
+      <li><cosy-text type="strong">oi</cosy-text> → [wa] : un thé noir, trois.</li>
+      <li><cosy-text type="strong">eau</cosy-text> → [o] : de l’eau, beau.</li>
+      <li><cosy-text type="strong">ai</cosy-text> → [ɛ] : s’il vous plaît, lait.</li>
+      <li><cosy-text type="strong">on / an</cosy-text> → nasal : bonjour, enfant.</li>
+      <li><cosy-text type="strong">ch</cosy-text> → [ʃ] : chaud, chocolat.</li>
+    </ul>
+    <cosy-instruction>🎧 Lis à voix haute.</cosy-instruction>
+    <cosy-blockquote>bonjour — « on » nasal, « our » = [ur]
+une carte — le « e » final ne s’entend pas
+un thé noir — « oi » = [wa]
+s’il vous plaît — « ai » = [ɛ], le « t » final est muet
+deux cafés — le « x » final ne s’entend pas</cosy-blockquote>
+    <cosy-test>
+      <cosy-test-question>
+        <cosy-test-question-text>Quelle lettre ne se prononce pas dans « une carte » ?</cosy-test-question-text>
+        <cosy-test-item correct="true">le e final</cosy-test-item>
+        <cosy-test-item>le c</cosy-test-item>
+        <cosy-test-item>le a</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>Comment se lit « oi » dans « un thé noir » ?</cosy-test-question-text>
+        <cosy-test-item correct="true">[wa]</cosy-test-item>
+        <cosy-test-item">[oj]</cosy-test-item>
+        <cosy-test-item">[u]</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>Comment se lit « ou » dans « bonjour » ?</cosy-test-question-text>
+        <cosy-test-item correct="true">[u]</cosy-test-item>
+        <cosy-test-item">[wa]</cosy-test-item>
+        <cosy-test-item">[o]</cosy-test-item>
+      </cosy-test-question>
+    </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-w1l1-s9" title="9. Au café : la carte" stage="freer-practice">
+    <cosy-instruction>📋 Le menu.</cosy-instruction>
+    <cosy-image src="lessons/_media/week1/menu-fr.svg" alt="Une carte de café avec thé noir, thé vert, expresso, cappuccino et latte" caption="La carte"/>
+    <cosy-vocabulary title="Sur la carte" language="fr">
+      <cosy-vocabulary-item word="un thé noir" icon="lessons/_media/week1/cafe-4-tea.svg" pos="nom" definition="du thé sans lait" example="Un thé noir, s'il vous plaît."/>
+      <cosy-vocabulary-item word="un thé vert" icon="lessons/_media/week1/cafe-4-tea.svg" pos="nom" definition="du thé fait avec des feuilles vertes" example="Un thé vert, s'il vous plaît."/>
+      <cosy-vocabulary-item word="un expresso" icon="lessons/_media/week1/cafe-3-coffee.svg" pos="nom" definition="un café petit et fort" example="Un expresso, s'il vous plaît."/>
+      <cosy-vocabulary-item word="un cappuccino" icon="lessons/_media/week1/cafe-3-coffee.svg" pos="nom" definition="un café avec de la mousse de lait" example="Un cappuccino, s'il vous plaît."/>
+      <cosy-vocabulary-item word="un latte" icon="lessons/_media/week1/cafe-3-coffee.svg" pos="nom" definition="un café avec beaucoup de lait" example="Un latte, s'il vous plaît."/>
+    </cosy-vocabulary>
+    <cosy-instruction>🗣️ Toi = client. Commande.</cosy-instruction>
+    <cosy-blockquote>A: Bonjour !
+B: Bonjour ! Un café ou un thé ?
+A: Un cappuccino, s'il vous plaît.
+B: En espèces ou par carte ?
+A: Par carte, s'il vous plaît.
+B: Merci. D'accord !
+A: Au revoir !
+B: Au revoir !</cosy-blockquote>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-w1l1-s10" title="10. La fin" stage="cool-down">
+    <cosy-instruction>✅ Aujourd’hui tu sais :</cosy-instruction>
+    <ul>
+      <li>dire bonjour et au revoir ;</li>
+      <li>dire merci et de rien ;</li>
+      <li>dire oui, non, s'il vous plaît, pardon ;</li>
+      <li>demander « Qu'est-ce que c'est ? » et répondre « C'est … » ;</li>
+      <li>commander un café ou un thé, en espèces ou par carte.</li>
+    </ul>
+    <cosy-instruction>✍️ 3 lignes sur toi.</cosy-instruction>
+    <cosy-essay>
+      <cosy-essay-topic>Bonjour, je m'appelle … . C'est … . … ou … ?</cosy-essay-topic>
+    </cosy-essay>
+    <cosy-instruction>🏠 À la maison : le dialogue. 2 fois.</cosy-instruction>
+    <p class="lesson-credit"><small>Images : OpenMoji, CC BY-SA 4.0 (openmoji.org). Illustration du menu : COSYplatform.</small></p>
+  </cosy-slide>
+</cosy-lesson>

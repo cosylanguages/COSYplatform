@@ -43,10 +43,21 @@ test('the classroom catalog searches every lesson and opens the chosen one', () 
   assert.match(html, /selectAndBroadcastLesson\(b\.getAttribute\('data-lesson-path'\)\)/);
 });
 
+/** Slide count and blockquote texts of an XML deck (the pages parse the same markup with DOMParser). */
+function readXmlDeck(file) {
+  const text = fs.readFileSync(file, 'utf8');
+  const slides = [...text.matchAll(/<cosy-slide\b[\s\S]*?<\/cosy-slide>/g)].map((m) => m[0]);
+  return slides.map((slide) => ({
+    elements: [...slide.matchAll(/<cosy-blockquote>([\s\S]*?)<\/cosy-blockquote>/g)]
+      .map((m) => ({ type: 'blockquote', content: m[1] })),
+  }));
+}
+
 test('every lesson in the catalog renders in the lesson skin without throwing', () => {
-  let slides = 0, empty = [];
+  let slides = 0;
   for (const [p] of all) {
-    const deck = JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
+    const isXml = p.endsWith('.xml');
+    const deck = isXml ? { slides: readXmlDeck(path.join(ROOT, p)) } : JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
     assert.ok(Array.isArray(deck.slides) && deck.slides.length, p + ' has no slides');
     deck.slides.forEach((s, i) => {
       assert.ok(Skin.slideHeader(s, i, deck.slides.length).includes('ls-'), p);

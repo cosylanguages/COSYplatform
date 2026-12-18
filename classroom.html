@@ -29,6 +29,24 @@
   <script src="shared/js/cms-editor.js?v=20261207-3"></script>
   <script src="shared/js/ui-toast.js?v=20261207-3"></script>
   <script src="shared/js/lesson-resolver.js?v=20261211-2"></script>
+  <script src="shared/js/lesson-vocab.js?v=20261218-1"></script>
+  <script src="shared/js/lesson-sound.js?v=20261218-1"></script>
+  <script src="shared/js/lesson-match.js?v=20261218-2"></script>
+  <script src="shared/js/lesson-quiz.js?v=20261218-1"></script>
+  <script src="shared/js/lesson-teach.js?v=20261218-1"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.CosyLessonSound) {
+        window.CosyLessonSound.init({ language: window.currentStudentLessonLanguage || document.documentElement.lang || 'en' });
+      }
+      if (window.CosyLessonTeach) {
+        window.cosyTeachBar = window.CosyLessonTeach.mount(document.body, {
+          language: window.currentStudentLessonLanguage || document.documentElement.lang || 'en',
+          mode: 'teacher'
+        });
+      }
+    });
+  </script>
   <script src="shared/js/grammar-focus.js?v=20261207-3"></script>
   <script src="shared/js/lesson-skin.js?v=20261211-1"></script>
   <script src="shared/js/studio-media.js?v=20261207-3"></script>
@@ -569,7 +587,7 @@
 
       <!-- Slide & Stage Container -->
       <div id="board-stage" class="hidden flex-1 p-3 min-h-0 overflow-hidden"></div>
-      <div id="slide-container" class="flex-1 p-3 md:p-6 overflow-y-auto relative flex flex-col items-center justify-start">
+      <div id="slide-container" class="flex-1 p-3 md:p-6 overflow-y-auto relative flex flex-col items-center justify-start" style="padding-bottom: 5.5rem;">
 
         <!-- Slide 1: General English Sample -->
         <div id="slide-1" class="slide-content w-full max-w-3xl space-y-4 relative z-0">
@@ -1147,6 +1165,7 @@
     let currentLessonPath = 'default';
     let currentLessonTitle = 'Live lesson';
     let currentLessonMeta = null;
+    let currentLessonLanguage = '';
     let classroomCourseId = '';
     let classroomPresence = null;
     let classroomPresenceWarningShown = false;
@@ -1250,6 +1269,16 @@
 
       initSessionClock(params);
       initLiveAnswers();
+
+      // Match and pairs grade themselves; forward each verdict to the teacher's live answers.
+      document.addEventListener('cosy-answer', (ev) => {
+        const detail = ev.detail || {};
+        if (!detail.id) return;
+        sendLiveAnswer(detail.id, detail.value, detail.correct === true);
+        if (currentRole === 'student' && window.CosyProgress) {
+          window.CosyProgress.saveAnswer(currentLessonPath, detail.id, detail.value, detail.correct === true);
+        }
+      });
       initLiveSyncBadge();
 
       // Determine initial video provider: URL param > localStorage > default 'jitsi'
@@ -2119,6 +2148,8 @@
       const title = cosyLesson ? (cosyLesson.getAttribute("title") || "Live Lesson") : "Live Lesson";
       currentLessonTitle = title;
       currentLessonMeta = null;
+      currentLessonLanguage = cosyLesson ? (cosyLesson.getAttribute("language") || "").toLowerCase() : "";
+      applyLessonLanguage(currentLessonLanguage);
       const titleEl = document.getElementById("lesson-title");
       if (titleEl) titleEl.innerText = title;
 
@@ -2145,6 +2176,10 @@
       resetStageHistory();
       currentLessonTitle = jsonData.title || "Live Lesson";
       currentLessonMeta = jsonData;
+      if (jsonData.language) {
+        currentLessonLanguage = String(jsonData.language).toLowerCase();
+        applyLessonLanguage(currentLessonLanguage);
+      }
       const titleEl = document.getElementById("lesson-title");
       if (titleEl) titleEl.innerText = jsonData.title || "Live Lesson";
       if (!jsonData.slides || jsonData.slides.length === 0) return;
@@ -2283,35 +2318,89 @@
           }
         } else if (["p", "ul", "ol", "li", "h1", "h2", "h3"].includes(tag)) {
           output += `<${tag}>${renderXmlNodeToClassroomHtml(child, fKey)}</${tag}>`;
+        } else if (tag === "cosy-link") {
+          const href = child.getAttribute("href") || "";
+          const label = child.getAttribute("label") || child.textContent || href;
+          if (/^https:\/\//.test(href)) {
+            output += `<p class="cosy-link-row"><a class="cosy-link" href="${href.replace(/"/g, "&quot;")}" target="_blank" rel="noopener">${label.replace(/</g, "&lt;")}<span aria-hidden="true"> ↗</span></a></p>`;
+          }
         } else if (tag === "cosy-instruction") {
           output += window.CosyLessonSkin
             ? `<h3 class="ls-task">${renderXmlNodeToClassroomHtml(child, fKey)}</h3>`
             : `<div class="font-semibold text-cosy-600 my-2">${renderXmlNodeToClassroomHtml(child, fKey)}</div>`;
         } else if (tag === "cosy-blockquote") {
-          output += window.CosyLessonSkin
-            ? `<div class="ls-note ls-note--rich">${renderXmlNodeToClassroomHtml(child, fKey)}</div>`
-            : `<blockquote class="bg-gray-50 border-l-4 border-cosy-500 p-3 my-2 rounded-r-lg text-sm">${renderXmlNodeToClassroomHtml(child, fKey)}</blockquote>`;
+          // Plain-text blockquotes go through the skin so dialogues become bubbles and short
+          // lines become wordlists; markup inside the quote keeps the rich rendering.
+          const plain = child.children.length === 0;
+          if (window.CosyLessonSkin && plain) {
+            output += window.CosyLessonSkin.blockquote(child.textContent || '');
+          } else if (window.CosyLessonSkin) {
+            output += `<div class="ls-note ls-note--rich">${renderXmlNodeToClassroomHtml(child, fKey)}</div>`;
+          } else {
+            output += `<blockquote class="bg-gray-50 border-l-4 border-cosy-500 p-3 my-2 rounded-r-lg text-sm">${renderXmlNodeToClassroomHtml(child, fKey)}</blockquote>`;
+          }
         } else if (tag === "cosy-vocabulary") {
           const items = child.querySelectorAll("cosy-vocabulary-item");
+          const voice = lessonSpeechLocale(child.getAttribute("language") || currentLessonLanguage);
           output += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-4">`;
           items.forEach(v => {
             const word = v.getAttribute("word") || "Word";
             const def = v.getAttribute("definition") || "";
+            const ex = v.getAttribute("example") || "";
+            const pos = v.getAttribute("pos") || "";
             const safeWord = escapeHtml(word);
             const safeDef = escapeHtml(def);
             output += `
               <div class="p-3 rounded-xl border border-cosy-100 bg-cosy-50/30 flex justify-between items-center hover:border-cosy-500 transition">
                 <div>
-                  <div class="text-base font-bold text-cosy-800">${safeWord}</div>
+                  <div class="text-base font-bold text-cosy-800">${safeWord}${pos ? `<span class="ml-2 text-[0.65rem] uppercase tracking-wide text-gray-500">${escapeHtml(pos)}</span>` : ""}</div>
                   <div class="text-xs text-gray-500">${safeDef}</div>
+                  ${ex ? `<div class="text-xs italic text-gray-400 mt-1">${escapeHtml(ex)}</div>` : ""}
                 </div>
-                <button onclick="speakText('${safeWord.replace(/'/g, "\\'")}', 'en-US')" class="w-8 h-8 rounded-lg bg-cosy-600 text-white flex items-center justify-center shadow-sm hover:scale-105 transition">
+                <button type="button" data-speak="${safeWord}" data-speak-lang="${voice}" onclick="speakText(this.dataset.speak, this.dataset.speakLang)" aria-label="Listen to ${safeWord}" class="w-8 h-8 rounded-lg bg-cosy-600 text-white flex items-center justify-center shadow-sm hover:scale-105 transition">
                   <i class="fa-solid fa-volume-high text-xs"></i>
                 </button>
               </div>
             `;
           });
           output += `</div>`;
+        } else if (tag === "cosy-image") {
+          const src = window.CosyLessonSkin
+            ? window.CosyLessonSkin.safeMediaSrc(child.getAttribute("src") || child.getAttribute("resource-id") || "")
+            : "";
+          if (src) {
+            output += `<figure class="cosy-img"><img src="${escapeHtml(src)}" loading="lazy" alt="${escapeHtml(child.getAttribute("alt") || "")}">` +
+              (child.getAttribute("caption") ? `<figcaption>${escapeHtml(child.getAttribute("caption"))}</figcaption>` : "") + `</figure>`;
+          }
+        } else if (tag === "cosy-pairs") {
+          const pairList = Array.from(child.querySelectorAll("cosy-pair")).map(node => ({
+            left: node.getAttribute("left") || "",
+            right: node.getAttribute("right") || ""
+          })).filter(pair => pair.left && pair.right);
+          if (window.CosyLessonMatch && pairList.length) {
+            output += window.CosyLessonMatch.renderPairs(pairList, {
+              id: child.getAttribute("id") || `${fKey}_pairs`,
+              language: window.currentStudentLessonLanguage,
+              showAnswers: currentRole === 'teacher'
+            });
+          }
+        } else if (tag === "cosy-match") {
+          const matchItems = Array.from(child.querySelectorAll("cosy-match-item")).map(item => ({
+            src: window.CosyLessonSkin
+              ? window.CosyLessonSkin.safeMediaSrc(item.getAttribute("src") || "")
+              : "",
+            alt: item.getAttribute("alt") || "",
+            answer: item.getAttribute("answer") || item.getAttribute("word") || ""
+          })).filter(item => item.src && item.answer);
+          if (window.CosyLessonMatch && matchItems.length) {
+            output += window.CosyLessonMatch.render(matchItems, {
+              id: child.getAttribute("id") || `${fKey}_match`,
+              language: window.currentStudentLessonLanguage,
+              showAnswers: currentRole === 'teacher'
+            });
+          }
+        } else if (tag === "cosy-image-grid") {
+          output += `<div class="cosy-img-grid">${renderXmlNodeToClassroomHtml(child, fKey)}</div>`;
         } else if (tag === "cosy-input") {
           const answers = child.querySelectorAll("cosy-input-item");
           let ansList = [];
@@ -2379,6 +2468,14 @@
         }
       }
       return output;
+    }
+
+    // Widgets and the lesson bar read the lesson language, not the page language.
+    function applyLessonLanguage(code) {
+      if (!code) return;
+      window.currentStudentLessonLanguage = code;
+      if (window.CosyLessonSound) window.CosyLessonSound.setLanguage(code);
+      if (window.cosyTeachBar) window.cosyTeachBar.setLanguage(code);
     }
 
     function renderJsonSlideToClassroomHtml(slide, prefix = "n") {
@@ -2556,6 +2653,12 @@
         loadDynamicLesson(currentLessonPath);
       } else if (dynamicSlides && dynamicSlides.length > 0) {
         renderDynamicSlideContainers();
+      }
+
+      // The bar follows the role: a student in the classroom must not be able to reveal answers.
+      if (window.cosyTeachBar) {
+        window.cosyTeachBar.setMode(role === 'teacher' ? 'teacher' : 'student');
+        window.cosyTeachBar.lock(role !== 'teacher');
       }
 
       sendData({ type: 'role', role: role });
@@ -4011,6 +4114,14 @@
     }
 
     // Web Speech API Text-To-Speech
+    const SPEECH_LOCALES = { en: 'en-GB', fr: 'fr-FR', it: 'it-IT', ru: 'ru-RU', el: 'el-GR', de: 'de-DE', es: 'es-ES', pt: 'pt-PT' };
+
+    /** BCP-47 locale for a two-letter lesson language; the wordlist speaker should not read French in English. */
+    function lessonSpeechLocale(language) {
+      const code = String(language || '').toLowerCase().slice(0, 2);
+      return SPEECH_LOCALES[code] || 'en-GB';
+    }
+
     function speakText(text, lang = 'es-ES') {
       if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel(); // Stop ongoing speech
@@ -4114,6 +4225,20 @@
 
       const isCorrect = validList.includes(normUser);
       if (persist && typeof sendLiveAnswer === 'function') sendLiveAnswer(id, userVal, isCorrect);
+
+      // A chosen option is marked at once, the same way the lesson decks do it.
+      if (radios.length) {
+        const rowOf = (radio) => (radio && typeof radio.closest === 'function' ? radio.closest('label') : null);
+        radios.forEach(radio => {
+          const label = rowOf(radio);
+          if (label) label.classList.remove('is-right', 'is-wrong');
+        });
+        const chosen = rowOf(radioChecked);
+        if (chosen) chosen.classList.add(isCorrect ? 'is-right' : 'is-wrong');
+      }
+      if (persist && !revealAnswer && window.CosyLessonSound) {
+        window.CosyLessonSound.play(isCorrect ? 'correct' : 'wrong');
+      }
       if (input && !radios.length) {
         input.classList.remove('border-cosy-200', 'border-gray-300', 'border-red-500', 'border-green-500', 'bg-green-50', 'bg-red-50');
         input.classList.add(isCorrect ? 'border-green-500' : 'border-red-500', isCorrect ? 'bg-green-50' : 'bg-red-50');

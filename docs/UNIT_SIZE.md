@@ -9,15 +9,15 @@ for a general course and **23 x 6** for the two-block A1. Satellite tracks use s
 merged units, and a theme cannot be assigned to them.
 
 - courses measured: **124**
-- uniform: **84**
-- mixed: **25**
+- uniform: **82**
+- mixed: **27**
 - one single unit: **15**
 
 ## House shapes (uniform courses)
 
 | units x lessons | courses |
 |---|---|
-| 13 x 5 | 36 |
+| 13 x 5 | 34 |
 | 6 x 5 | 13 |
 | 6 x 4 | 10 |
 | 5 x 4 | 9 |
@@ -31,21 +31,23 @@ merged units, and a theme cannot be assigned to them.
 | course | units | lessons | unit sizes | legacy lessons | units if split to 5 |
 |---|---|---|---|---|---|
 | `spoken-en-b1` | 24 | 306 | 1x41, 1x40, 1x33, 1x30, 1x25, 1x19, 1x17, 1x15, 1x12, 1x10, 1x9, 1x8, 3x6, 2x5, 2x4, 2x3, 2x2, 1x1 | 0 | 62 |
-| `general-en-a1` | 23 | 180 | 1x20, 1x16, 1x12, 1x10, 2x9, 4x7, 12x6, 1x4 | 16 | 36 |
+| `general-en-a1` | 24 | 181 | 1x20, 1x16, 1x12, 1x10, 2x9, 4x7, 12x6, 1x4, 1x1 | 16 | 37 |
 | `general-en-b2` | 22 | 160 | 1x29, 1x23, 1x13, 3x6, 15x5, 1x2 | 23 | 32 |
-| `general-fr-a1` | 23 | 142 | 1x10, 1x7, 20x6, 1x5 | 0 | 29 |
-| `general-ru-a1` | 23 | 142 | 1x10, 1x7, 20x6, 1x5 | 0 | 29 |
+| `general-fr-a1` | 24 | 143 | 1x10, 1x7, 20x6, 1x5, 1x1 | 0 | 29 |
+| `general-ru-a1` | 24 | 143 | 1x10, 1x7, 20x6, 1x5, 1x1 | 0 | 29 |
 | `general-en-a2` | 11 | 141 | 1x46, 1x24, 1x13, 1x12, 1x10, 2x9, 1x7, 1x5, 2x3 | 46 | 29 |
 | `general-en-b1` | 11 | 120 | 1x40, 1x23, 1x22, 1x11, 3x5, 1x3, 3x2 | 40 | 24 |
 | `spoken-en-a2` | 7 | 98 | 1x30, 1x22, 2x13, 1x8, 1x7, 1x5 | 22 | 20 |
 | `general-en-c1` | 8 | 94 | 1x40, 1x14, 2x10, 1x7, 1x6, 1x4, 1x3 | 40 | 19 |
 | `spoken-en-c1` | 23 | 75 | 1x16, 1x12, 1x7, 1x4, 1x3, 15x2, 3x1 | 0 | 15 |
 | `spoken-en-b2` | 9 | 69 | 1x33, 1x18, 1x8, 1x4, 1x2, 4x1 | 0 | 14 |
-| `general-ba-a1` | 6 | 55 | 5x10, 1x5 | 0 | 11 |
-| `general-hy-a1` | 6 | 55 | 5x10, 1x5 | 0 | 11 |
-| `general-ka-a1` | 6 | 55 | 5x10, 1x5 | 0 | 11 |
-| `general-tt-a1` | 6 | 55 | 5x10, 1x5 | 0 | 11 |
+| `general-el-a1` | 14 | 66 | 13x5, 1x1 | 0 | 14 |
+| `general-it-a1` | 14 | 66 | 13x5, 1x1 | 0 | 14 |
 | `spoken-en-a1` | 8 | 49 | 1x9, 1x8, 1x7, 3x6, 1x4, 1x3 | 0 | 10 |
+| `general-ba-a1` | 6 | 40 | 1x10, 1x7, 3x6, 1x5 | 0 | 8 |
+| `general-hy-a1` | 6 | 40 | 1x10, 1x7, 3x6, 1x5 | 0 | 8 |
+| `general-ka-a1` | 6 | 40 | 1x10, 1x7, 3x6, 1x5 | 0 | 8 |
+| `general-tt-a1` | 6 | 40 | 1x10, 1x7, 3x6, 1x5 | 0 | 8 |
 | `pronunciation-fr-a1` | 4 | 18 | 3x5, 1x3 | 0 | 4 |
 | `pronunciation-fr-a2` | 3 | 10 | 1x4, 2x3 | 0 | 2 |
 | `pronunciation-fr-b1` | 3 | 10 | 1x4, 2x3 | 0 | 2 |

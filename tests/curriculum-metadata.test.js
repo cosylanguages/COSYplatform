@@ -83,7 +83,8 @@ test('every French general level carries a theme and a macro-function on every u
     assert.deepEqual(missing, [], level);
     totals[level] = data.units.length;
   }
-  assert.deepEqual(totals, { A1: 23, A2: 13, B1: 13, B2: 13, C1: 13, C2: 13 });
+  // A1 carries the Week 1 unit (unit 0) in front of the 23 legacy units.
+  assert.deepEqual(totals, { A1: 24, A2: 13, B1: 13, B2: 13, C1: 13, C2: 13 });
 });
 
 test('declared unit metadata and the curriculum do not drift', () => {
