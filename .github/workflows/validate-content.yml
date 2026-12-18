@@ -28,6 +28,9 @@ jobs:
       - name: Check content integrity
         run: node scripts/check-content-integrity.js
 
+      - name: Check lesson XML is well-formed
+        run: node scripts/check-lesson-xml.js
+
       - name: Check lesson languages
         run: node scripts/check-lesson-languages.js
 
