@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="it-a1-w1-l2-chi-e" level="A1" language="it"
+             title="Settimana 1 · Lezione 2 — Chi è? È …" unit="Settimana 1 — Chi è?">
+  <cosy-slide id="it-w1l2-s1" title="1. Chi è? È …" stage="warm-up">
+    <cosy-instruction>👀 Guarda. 🎧 Ascolta.</cosy-instruction>
+    <cosy-image src="lessons/_media/week2/people-4-woman.svg" alt="Una donna che saluta" caption="È Anna."/>
+    <cosy-blockquote>A: Chi è?
+B: È Anna. È professoressa.
+A: E lui, chi è?
+B: È Nico. È studente.
+A: Piacere!
+B: Piacere!</cosy-blockquote>
+    <cosy-instruction>🙋 Chiedi e rispondi.</cosy-instruction>
+    <cosy-input placeholder="Chi è? È …"/>
+    <cosy-instruction>🔁 Ancora una volta. Piano.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-w1l2-s2" title="2. Le persone: otto parole nuove" stage="input">
+    <cosy-instruction>🔗 Parola → immagine.</cosy-instruction>
+    <cosy-match id="it-w1l2-s2-match">
+      <cosy-match-item src="lessons/_media/week2/people-1-boy.svg" alt="1" answer="il ragazzo"/>
+      <cosy-match-item src="lessons/_media/week2/people-2-girl.svg" alt="2" answer="la ragazza"/>
+      <cosy-match-item src="lessons/_media/week2/people-3-man.svg" alt="3" answer="l'uomo"/>
+      <cosy-match-item src="lessons/_media/week2/people-4-woman.svg" alt="4" answer="la donna"/>
+      <cosy-match-item src="lessons/_media/week2/people-5-teacher-m.svg" alt="5" answer="il professore"/>
+      <cosy-match-item src="lessons/_media/week2/people-6-teacher-f.svg" alt="6" answer="la professoressa"/>
+      <cosy-match-item src="lessons/_media/week2/people-7-student-m.svg" alt="7" answer="lo studente"/>
+      <cosy-match-item src="lessons/_media/week2/people-8-student-f.svg" alt="8" answer="la studentessa"/>
+    </cosy-match>
+    <cosy-instruction>📚 8 parole. Leggi che cosa significano.</cosy-instruction>
+    <cosy-vocabulary title="Le persone intorno a noi" language="it">
+      <cosy-vocabulary-item word="il ragazzo" icon="lessons/_media/week2/people-1-boy.svg" pos="nome maschile"
+        definition="un giovane maschio" example="Il ragazzo è studente."/>
+      <cosy-vocabulary-item word="la ragazza" icon="lessons/_media/week2/people-2-girl.svg" pos="nome femminile"
+        definition="una giovane femmina" example="La ragazza è studentessa."/>
+      <cosy-vocabulary-item word="l'uomo" icon="lessons/_media/week2/people-3-man.svg" pos="nome maschile"
+        definition="un adulto maschio" example="L'uomo è professore."/>
+      <cosy-vocabulary-item word="la donna" icon="lessons/_media/week2/people-4-woman.svg" pos="nome femminile"
+        definition="un'adulta femmina" example="La donna è professoressa."/>
+      <cosy-vocabulary-item word="il professore" icon="lessons/_media/week2/people-5-teacher-m.svg" pos="nome maschile"
+        definition="un uomo che insegna" example="Il professore parla."/>
+      <cosy-vocabulary-item word="la professoressa" icon="lessons/_media/week2/people-6-teacher-f.svg" pos="nome femminile"
+        definition="una donna che insegna" example="La professoressa parla."/>
+      <cosy-vocabulary-item word="lo studente" icon="lessons/_media/week2/people-7-student-m.svg" pos="nome maschile"
+        definition="un uomo che impara a scuola" example="Lo studente legge."/>
+      <cosy-vocabulary-item word="la studentessa" icon="lessons/_media/week2/people-8-student-f.svg" pos="nome femminile"
+        definition="una donna che impara a scuola" example="La studentessa scrive."/>
+    </cosy-vocabulary>
+    <cosy-instruction>↔️ Unisci le coppie: maschile ↔ femminile.</cosy-instruction>
+    <cosy-pairs id="it-w1l2-s2-pairs">
+      <cosy-pair left="il professore" right="la professoressa"/>
+      <cosy-pair left="lo studente" right="la studentessa"/>
+      <cosy-pair left="l'uomo" right="la donna"/>
+      <cosy-pair left="il ragazzo" right="la ragazza"/>
+    </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="it-w1l2-s3" title="3. Il genere: il, lo, la, l' · un, uno, una" stage="grammar">
+    <cosy-instruction>🔵 maschile · 🟠 femminile</cosy-instruction>
+    <ul>
+      <li>Maschile: <cosy-text type="strong">il</cosy-text> ragazzo, <cosy-text type="strong">il</cosy-text> professore.</li>
+      <li>Maschile davanti a s + consonante: <cosy-text type="strong">lo</cosy-text> studente.</li>
+      <li>Femminile: <cosy-text type="strong">la</cosy-text> ragazza, <cosy-text type="strong">la</cosy-text> professoressa.</li>
+      <li>Davanti a vocale: <cosy-text type="strong">l'</cosy-text>uomo, <cosy-text type="strong">l'</cosy-text>amica.</li>
+      <li>Indeterminativo: <cosy-text type="strong">un</cosy-text> ragazzo, <cosy-text type="strong">uno</cosy-text> studente, <cosy-text type="strong">una</cosy-text> ragazza.</li>
+    </ul>
+    <p>Il femminile spesso aggiunge <cosy-text type="strong">-a</cosy-text> o <cosy-text type="strong">-essa</cosy-text>: professore → professoressa, studente → studentessa. Il genere si impara con l'articolo.</p>
+    <cosy-instruction>✍️ Scegli l'articolo.</cosy-instruction>
+    <cosy-test>
+      <cosy-test-question>
+        <cosy-test-question-text>… studentessa scrive.</cosy-test-question-text>
+        <cosy-test-item correct="true">La</cosy-test-item>
+        <cosy-test-item>Lo</cosy-test-item>
+        <cosy-test-item>L'</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>… studente legge.</cosy-test-question-text>
+        <cosy-test-item correct="true">Lo</cosy-test-item>
+        <cosy-test-item>Il</cosy-test-item>
+        <cosy-test-item>La</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>… uomo è professore.</cosy-test-question-text>
+        <cosy-test-item correct="true">L'</cosy-test-item>
+        <cosy-test-item>Il</cosy-test-item>
+        <cosy-test-item>Lo</cosy-test-item>
+      </cosy-test-question>
+    </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/it/grammar/a1/topics/articoli-determinativi.html" label="Tutta la regola: gli articoli determinativi"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-w1l2-s4" title="4. Pratica: chi, è, lui, lei" stage="practice">
+    <cosy-instruction>✅ Hai capito?</cosy-instruction>
+    <cosy-test>
+      <cosy-test-question>
+        <cosy-test-question-text>Chiedi di una persona: … è?</cosy-test-question-text>
+        <cosy-test-item correct="true">Chi</cosy-test-item>
+        <cosy-test-item>Che</cosy-test-item>
+        <cosy-test-item>Dove</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>— Chi è? — … Anna.</cosy-test-question-text>
+        <cosy-test-item correct="true">È</cosy-test-item>
+        <cosy-test-item>Sono</cosy-test-item>
+        <cosy-test-item>Sei</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>Anna è professoressa. … è professoressa.</cosy-test-question-text>
+        <cosy-test-item correct="true">Lei</cosy-test-item>
+        <cosy-test-item>Lui</cosy-test-item>
+        <cosy-test-item>Loro</cosy-test-item>
+      </cosy-test-question>
+    </cosy-test>
+    <cosy-instruction>👉 Scegli la risposta giusta.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">È la professoressa.</cosy-select-item-title>
+      <cosy-select-item-title>È il professoressa.</cosy-select-item-title>
+      <cosy-select-item-title>È lo professoressa.</cosy-select-item-title>
+    </cosy-select>
+    <cosy-instruction>👥 Leggete: A + B. Poi cambiate.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-w1l2-s5" title="5. È … · Lui è … · Lei è …" stage="grammar">
+    <cosy-instruction>🔑 È … · Lui è … · Lei è …</cosy-instruction>
+    <p><cosy-text type="strong">È</cosy-text> Nico. <cosy-text type="strong">Lui è</cosy-text> studente.</p>
+    <p><cosy-text type="strong">È</cosy-text> Anna. <cosy-text type="strong">Lei è</cosy-text> professoressa.</p>
+    <p><cosy-text type="strong">Non è</cosy-text> uno studente, <cosy-text type="strong">ma è</cosy-text> un professore.</p>
+    <p>Il verbo <cosy-text type="strong">è</cosy-text> va bene per tutti: è Nico, è Anna. <cosy-text type="strong">Lui</cosy-text> e <cosy-text type="strong">lei</cosy-text> servono per chiarire: lui è …, lei è ….</p>
+    <cosy-instruction>✍️ Completa.</cosy-instruction>
+    <cosy-test>
+      <cosy-test-question>
+        <cosy-test-question-text>Anna è professoressa. … è professoressa.</cosy-test-question-text>
+        <cosy-test-item correct="true">Lei</cosy-test-item>
+        <cosy-test-item>Lui</cosy-test-item>
+        <cosy-test-item>Io</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>Nico è studente. … è studente.</cosy-test-question-text>
+        <cosy-test-item correct="true">Lui</cosy-test-item>
+        <cosy-test-item>Lei</cosy-test-item>
+        <cosy-test-item>Noi</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>… è una studentessa, ma è una professoressa.</cosy-test-question-text>
+        <cosy-test-item correct="true">Non</cosy-test-item>
+        <cosy-test-item>Ma</cosy-test-item>
+        <cosy-test-item>Sì</cosy-test-item>
+      </cosy-test-question>
+    </cosy-test>
+    <cosy-input placeholder="Scrivi: È … . Lui è …"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-w1l2-s6" title="6. Le doppie e gli articoli" stage="pronunciation">
+    <cosy-instruction>🔊 Le doppie si sentono. Leggi a voce alta.</cosy-instruction>
+    <cosy-blockquote>ragazzo — doppia z: ragaz-zo
+professoressa — doppia s: profes-so-res-sa
+studentessa — doppia s: stu-den-tes-sa
+uomo — «uo» in una sillaba: uo-mo</cosy-blockquote>
+    <ul>
+      <li>La doppia consonante allunga il suono: <cosy-text type="strong">ragazzo</cosy-text>, <cosy-text type="strong">professoressa</cosy-text>.</li>
+      <li><cosy-text type="strong">lo</cosy-text> davanti a s + consonante: lo studente.</li>
+      <li><cosy-text type="strong">l'</cosy-text> davanti a vocale: l'uomo.</li>
+    </ul>
+    <cosy-test>
+      <cosy-test-question>
+        <cosy-test-question-text>Quale parola ha una doppia?</cosy-test-question-text>
+        <cosy-test-item correct="true">studentessa</cosy-test-item>
+        <cosy-test-item>studente</cosy-test-item>
+        <cosy-test-item>donna</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>Come si dice: … uomo?</cosy-test-question-text>
+        <cosy-test-item correct="true">l'</cosy-test-item>
+        <cosy-test-item>lo</cosy-test-item>
+        <cosy-test-item>il</cosy-test-item>
+      </cosy-test-question>
+    </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-w1l2-s7" title="7. Presento due persone" stage="freer-practice">
+    <cosy-instruction>🗣️ Presenta due persone.</cosy-instruction>
+    <cosy-blockquote>A: Ciao!
+B: Ciao! Chi è?
+A: È Nico. È studente.
+B: E lei, chi è?
+A: È Anna. È professoressa.
+B: Piacere!
+A: Piacere!</cosy-blockquote>
+    <cosy-instruction>✍️ Scrivi due righe su due persone.</cosy-instruction>
+    <cosy-input placeholder="È … . Lui è … . È … . Lei è … ."/>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-w1l2-s8" title="8. La fine" stage="cool-down">
+    <cosy-instruction>✅ Oggi sai:</cosy-instruction>
+    <ul>
+      <li>otto parole per le persone: ragazzo, ragazza, uomo, donna, professore, professoressa, studente, studentessa;</li>
+      <li>il genere: il, lo, la, l' · un, uno, una;</li>
+      <li>chiedere « Chi è? » e rispondere « È … »;</li>
+      <li>dire « Lui è … » e « Lei è … ».</li>
+    </ul>
+    <cosy-instruction>✍️ 3 righe per te.</cosy-instruction>
+    <cosy-essay>
+      <cosy-essay-topic>È … . Lui è … . È … . Lei è … .</cosy-essay-topic>
+    </cosy-essay>
+    <cosy-instruction>🏠 A casa: le otto parole con l'articolo. 2 volte.</cosy-instruction>
+    <p class="lesson-credit"><small>Immagini: OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

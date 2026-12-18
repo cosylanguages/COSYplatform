@@ -332,6 +332,12 @@ body.classroom-shell .slide-content label.is-wrong { border-color: #d9534f !impo
 .add-vocab-btn:hover { background: color-mix(in srgb, var(--ls-teal, #2a8f8f) 12%, transparent); }
 .add-vocab-btn[data-saved="1"] { border-color: #7a9a82; color: #4f6b57; }
 .cosy-vocab__status { font-size: .8rem; color: var(--ls-sage-dark, #4f6b57); min-height: 1.2em; }
+/* Eight entries in one column ran past two screens; two columns halve the list on a laptop. */
+@media (min-width: 900px) {
+  .cosy-vocab { display: grid; grid-template-columns: 1fr 1fr; column-gap: 22px; align-items: start; }
+  .cosy-vocab__head, .cosy-vocab__status { grid-column: 1 / -1; }
+  .cosy-vocab-item:nth-of-type(2), .cosy-vocab-item:nth-of-type(3) { border-top: 0; }
+}
 
 
 /* ── Teacher / student mode ─────────────────────────────── */

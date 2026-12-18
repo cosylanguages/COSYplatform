@@ -47,3 +47,31 @@ third-party artwork.
 
 To refresh a picture, download the same codepoint from the versioned CDN URL above and keep the
 semantic file name so the decks do not change.
+
+## Week 1 · Lesson 2 pictures
+
+The twelve people pictures in `week2/` are **OpenMoji** (colour set), fetched unmodified from
+`https://cdn.jsdelivr.net/npm/openmoji@15.0.0/color/svg/<CODEPOINT>.svg`. Same project, authors
+and licence as above (CC BY-SA 4.0, <https://openmoji.org>).
+
+| File | Emoji | Codepoint | Used for |
+| --- | --- | --- | --- |
+| `week2/people-1-boy.svg` | 👦 | 1F466 | boy · αγόρι · garçon · ragazzo · мальчик |
+| `week2/people-2-girl.svg` | 👧 | 1F467 | girl · κορίτσι · fille · ragazza · девочка |
+| `week2/people-3-man.svg` | 🧔 | 1F9D4 | man · άντρας · homme · uomo · мужчина |
+| `week2/people-4-woman.svg` | 👩‍🦰 | 1F469-200D-1F9B0 | woman · γυναίκα · femme · donna · женщина |
+| `week2/people-5-teacher-m.svg` | 👨‍🏫 | 1F468-200D-1F3EB | male teacher · δάσκαλος · professeur · professore · учитель |
+| `week2/people-6-teacher-f.svg` | 👩‍🏫 | 1F469-200D-1F3EB | female teacher · δασκάλα · professeure · professoressa · учительница |
+| `week2/people-7-student-m.svg` | 👨‍🎓 | 1F468-200D-1F393 | male student · μαθητής · étudiant · studente · студент |
+| `week2/people-8-student-f.svg` | 👩‍🎓 | 1F469-200D-1F393 | female student · μαθήτρια · étudiante · studentessa · студентка |
+| `week2/people-9-teacher.svg` | 🧑‍🏫 | 1F9D1-200D-1F3EB | teacher (no gender) — English deck |
+| `week2/people-10-student.svg` | 🧑‍🎓 | 1F9D1-200D-1F393 | student (no gender) — English deck |
+| `week2/people-11-friend.svg` | 🧑‍🤝‍🧑 | 1F9D1-200D-1F91D-200D-1F9D1 | spare: friend |
+| `week2/people-12-child.svg` | 🧒 | 1F9D2 | spare: child |
+
+English uses the neutral teacher and student pictures because English nouns carry no gender;
+the other four languages pair the male and female versions.
+
+The plain 👨 and 👩 faces are nearly identical to 👦 and 👧 at lesson size, which made boy/man and
+girl/woman a coin toss in the match task. The adult pictures therefore use the bearded person and
+the red-haired woman, which stay distinguishable beside the blonde children.

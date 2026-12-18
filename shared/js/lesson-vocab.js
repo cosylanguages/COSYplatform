@@ -149,8 +149,58 @@
   /** Words kept on this device for a language (used by the profile page before sign-in). */
   function localWords(language) { return readLocal(language); }
 
+  function payloadOf(item) {
+    try { return JSON.parse(item.getAttribute('data-word') || '{}'); } catch (err) { return null; }
+  }
+
+  /**
+   * Save the words behind one wordlist button. `data-scope="all"` takes the whole list,
+   * anything else takes the single item that holds the button.
+   */
+  async function addFromButton(button) {
+    var box = button && button.closest ? button.closest('.cosy-vocab') : null;
+    if (!box) return null;
+    var status = box.querySelector('.cosy-vocab__status');
+    var scope = button.getAttribute('data-scope');
+    var words = Array.prototype.slice.call(box.querySelectorAll('.cosy-vocab-item'))
+      .filter(function (item) { return scope === 'all' || item.contains(button); })
+      .map(payloadOf)
+      .filter(Boolean);
+    if (!words.length) return null;
+    button.disabled = true;
+    if (status) status.textContent = 'Saving…';
+    var result = await addWords(words, { language: box.getAttribute('data-language') || 'en' });
+    button.disabled = false;
+    button.setAttribute('data-saved', '1');
+    if (status) {
+      var where = result.where === 'cloud' ? 'your vocabulary list' : 'this device';
+      status.textContent = result.added > 0
+        ? result.added + (result.added === 1 ? ' word added to ' : ' words added to ') + where + '.'
+        : 'These words are already in your vocabulary.';
+    }
+    return result;
+  }
+
+  // Wordlists rendered without an inline handler (the classroom) are served by one delegated listener.
+  var delegated = false;
+  function delegate() {
+    if (delegated || typeof document === 'undefined' || !document.addEventListener) return;
+    delegated = true;
+    document.addEventListener('click', function (event) {
+      var button = event.target && event.target.closest ? event.target.closest('.add-vocab-btn') : null;
+      if (!button || button.hasAttribute('onclick')) return;
+      event.preventDefault();
+      addFromButton(button);
+    }, false);
+  }
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', delegate);
+    else delegate();
+  }
+
   return {
     addWords: addWords,
+    addFromButton: addFromButton,
     localWords: localWords,
     mergeWords: mergeWords,
     normalise: normalise
