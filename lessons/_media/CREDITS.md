@@ -2,7 +2,22 @@
 
 ## Week 1 · Lesson 1 pictures
 
-The thirteen concept pictures in `week1/` are **OpenMoji** (colour set), downloaded from
+**The greeting pictures are being replaced by commissioned illustrations** (from 2026-12-18). Each
+word gets its own drawing in one style: black line art with the brand teal (`#0CA2B0`), white
+background, drawn for COSY and owned by the project — not OpenMoji, so no CC BY-SA obligation and no
+share-alike note applies to them. They keep the same semantic file names (`greeting-1-hello.png`),
+so a deck does not change when its picture arrives; only the extension moves from `.svg` to `.png`.
+
+| File | Word | Status |
+| --- | --- | --- |
+| `week1/greeting-1-hello.png` | hello / hello, I am … | new illustration (2026-12-18) |
+| `week1/greeting-2-goodbye.svg` … `week1/cafe-4-tea.svg` | the other twelve | still OpenMoji, waiting for their drawings |
+
+The illustrations are 880 px wide palette PNGs (32 colours) so a lesson picture costs about 70 KB
+instead of 260 KB. Keep the white background: the lesson cards are white, and a cut-out would need
+its anti-aliased edges cleaned to avoid a grey fringe.
+
+The other twelve concept pictures in `week1/` are **OpenMoji** (colour set), downloaded from
 `https://cdn.jsdelivr.net/npm/openmoji@15.0.0/color/svg/<CODEPOINT>.svg`.
 
 - Project: OpenMoji — the open-source emoji and icon project, <https://openmoji.org>
@@ -23,7 +38,6 @@ replacement artwork.
 
 | File | Emoji | Codepoint | Used for |
 | --- | --- | --- | --- |
-| `week1/greeting-1-hello.svg` | 🙋 | 1F64B | hello / hello, I am … |
 | `week1/greeting-2-goodbye.svg` | 👋 | 1F44B | goodbye |
 | `week1/greeting-3-thank-you.svg` | 🙏 | 1F64F | thank you |
 | `week1/greeting-4-welcome.svg` | 🤝 | 1F91D | you're welcome |
@@ -37,7 +51,7 @@ replacement artwork.
 | `week1/cafe-3-coffee.svg` | ☕ | 2615 | coffee |
 | `week1/cafe-4-tea.svg` | 🍵 | 1F375 | tea |
 
-The same files double as the **wordlist icons**: each `cosy-vocabulary-item` takes an `icon`
+The remaining files double as the **wordlist icons**: each `cosy-vocabulary-item` takes an `icon`
 attribute pointing at one of them, so a beginner meets the same picture next to the word it stands
 for. Two words may share a picture (`γεια σου` / `γεια σας`, the three teas), which is deliberate —
 the picture marks the concept, not the exact label.

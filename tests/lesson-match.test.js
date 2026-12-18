@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const Match = require('../shared/js/lesson-match.js');
 
 const ITEMS = [
-  { src: 'lessons/_media/week1/greeting-1-hello.svg', answer: 'γεια σου' },
+  { src: 'lessons/_media/week1/greeting-1-hello.png', answer: 'γεια σου' },
   { src: 'lessons/_media/week1/greeting-2-goodbye.svg', answer: 'αντίο' },
   { src: 'lessons/_media/week1/greeting-4-welcome.svg', answer: 'παρακαλώ' },
   { src: 'lessons/_media/week1/greeting-7-please.svg', answer: 'παρακαλώ' },
@@ -37,7 +37,7 @@ test('render builds a chip bank, one input per picture and no Check button', () 
   assert.equal((html.match(/data-answer=/g) || []).length, 4);
   assert.ok(!html.includes('data-match-check'), 'each insert is graded on the spot');
   assert.match(html, /data-match-clear/);
-  assert.match(html, /<img src="lessons\/_media\/week1\/greeting-1-hello\.svg"/);
+  assert.match(html, /<img src="lessons\/_media\/week1\/greeting-1-hello\.png"/);
   assert.match(html, /aria-label="Εικόνα 1"/);
 });
 

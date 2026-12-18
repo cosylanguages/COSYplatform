@@ -211,7 +211,7 @@
 
 /* Lesson pictures (cosy-image / cosy-image-grid) */
 .cosy-img { margin: 14px 0; text-align: center; }
-.cosy-img img { width: auto; max-width: min(100%, 460px); max-height: 460px; height: auto; border-radius: 14px; background: var(--ls-paper, #fffdf7); }
+.cosy-img img { display: block; margin-inline: auto; width: auto; max-width: min(100%, 460px); max-height: 460px; height: auto; border-radius: 14px; background: var(--ls-paper, #fffdf7); }
 .cosy-img figcaption { margin-top: 6px; font-size: .86rem; color: var(--ls-soft, #6b6b6b); }
 .cosy-img-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin: 16px 0; }
 .cosy-img-grid .cosy-img { margin: 0; }
