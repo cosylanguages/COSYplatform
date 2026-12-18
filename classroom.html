@@ -4228,14 +4228,13 @@
 
       // A chosen option is marked at once, the same way the lesson decks do it.
       if (radios.length) {
+        const rowOf = (radio) => (radio && typeof radio.closest === 'function' ? radio.closest('label') : null);
         radios.forEach(radio => {
-          const label = radio.closest('label');
+          const label = rowOf(radio);
           if (label) label.classList.remove('is-right', 'is-wrong');
         });
-        if (radioChecked) {
-          const label = radioChecked.closest('label');
-          if (label) label.classList.add(isCorrect ? 'is-right' : 'is-wrong');
-        }
+        const chosen = rowOf(radioChecked);
+        if (chosen) chosen.classList.add(isCorrect ? 'is-right' : 'is-wrong');
       }
       if (persist && !revealAnswer && window.CosyLessonSound) {
         window.CosyLessonSound.play(isCorrect ? 'correct' : 'wrong');
