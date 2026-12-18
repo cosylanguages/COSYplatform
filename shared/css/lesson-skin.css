@@ -430,3 +430,6 @@ body:has([data-ecosystem-strip]) .cosy-teach { bottom: 84px; }
 .slide-more-hint__arrow { animation: slide-more-bounce 1.4s ease-in-out infinite; }
 @keyframes slide-more-bounce { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(2px); } }
 @media (prefers-reduced-motion: reduce) { .slide-more-hint__arrow { animation: none; } }
+
+/* In the room the column is 697px tall, so a 460px picture fills the first screen on its own. */
+#slide-container .cosy-img img { max-height: min(34vh, 300px); }
