@@ -179,7 +179,124 @@ l'étudiante — « l' » devant une voyelle
     <cosy-record time="60"/>
   </cosy-slide>
 
-  <cosy-slide id="fr-w1l2-s7" title="7. Je présente deux personnes" stage="freer-practice">
+  <cosy-slide id="fr-w1l2-s7" title="7. Qui ou quoi ? Personne ou chose" stage="grammar">
+    <cosy-instruction>🔑 Deux questions, deux emplois.</cosy-instruction>
+    <ul>
+      <li><cosy-text type="strong">Qui ?</cosy-text> → pour les personnes. « Qui est-ce ? » — « C'est Nicolas. »</li>
+      <li><cosy-text type="strong">Quoi ?</cosy-text> → pour les choses. « C'est quoi ? » — « C'est un café. »</li>
+    </ul>
+    <p>Le genre dit masculin ou féminin. La question dit personne ou chose. Ce n'est pas la même chose : <cosy-text type="em">le café</cosy-text> est masculin, mais ce n'est pas une personne — on demande « C'est quoi ? ».</p>
+    <cosy-instruction>📚 4 mots.</cosy-instruction>
+    <cosy-vocabulary title="Questions et mots" language="fr">
+      <cosy-vocabulary-item word="qui" icon="lessons/_media/week2/word-who.svg" pos="pronom interrogatif"
+        definition="question sur une personne" example="Qui est-ce ? C'est le professeur."/>
+      <cosy-vocabulary-item word="quoi" icon="lessons/_media/week2/word-what.svg" pos="pronom interrogatif"
+        definition="question sur une chose" example="C'est quoi ? C'est un thé."/>
+      <cosy-vocabulary-item word="la chose" icon="lessons/_media/week2/word-thing.svg" pos="nom (féminin)"
+        definition="ce qui n'est pas une personne" example="Le thé est une chose."/>
+      <cosy-vocabulary-item word="la personne" icon="lessons/_media/week2/word-person.svg" pos="nom (féminin)"
+        definition="un être humain" example="Le professeur est une personne."/>
+    </cosy-vocabulary>
+    <cosy-instruction>📦 Mets chaque mot dans sa boîte. Personne → Qui ? Chose → Quoi ?</cosy-instruction>
+    <cosy-sort id="fr-w1l2-s7-sort">
+      <cosy-sort-box label="Qui ?" emoji="🧑"/>
+      <cosy-sort-box label="Quoi ?" emoji="📦"/>
+      <cosy-sort-item box="0">le garçon</cosy-sort-item>
+      <cosy-sort-item box="0">la fille</cosy-sort-item>
+      <cosy-sort-item box="0">l'homme</cosy-sort-item>
+      <cosy-sort-item box="0">la femme</cosy-sort-item>
+      <cosy-sort-item box="0">le professeur</cosy-sort-item>
+      <cosy-sort-item box="0">la professeure</cosy-sort-item>
+      <cosy-sort-item box="0">l'étudiant</cosy-sort-item>
+      <cosy-sort-item box="0">l'étudiante</cosy-sort-item>
+      <cosy-sort-item box="1">le café</cosy-sort-item>
+      <cosy-sort-item box="1">le thé</cosy-sort-item>
+      <cosy-sort-item box="1">la carte</cosy-sort-item>
+      <cosy-sort-item box="1">les espèces</cosy-sort-item>
+    </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="fr-w1l2-s8" title="8. Le verbe être : je, tu, il, elle" stage="grammar">
+    <cosy-instruction>🔑 Le verbe « être » a trois formes ici.</cosy-instruction>
+    <ul>
+      <li><cosy-text type="strong">je suis</cosy-text> — Je suis Anna.</li>
+      <li><cosy-text type="strong">tu es</cosy-text> — Tu es Nicolas ?</li>
+      <li><cosy-text type="strong">il est · elle est</cosy-text> — Elle est professeure.</li>
+    </ul>
+    <p>Le français n'a pas de mot pour <cosy-text type="em">it</cosy-text> : une chose est <cosy-text type="strong">il</cosy-text> ou <cosy-text type="strong">elle</cosy-text>, comme son nom. « Le café » → il. « La carte » → elle. En français, on dit toujours le pronom : « Je suis Anna », pas « Suis Anna ».</p>
+    <cosy-instruction>✍️ Complète.</cosy-instruction>
+    <cosy-test>
+      <cosy-test-question>
+        <cosy-test-question-text>Je … Anna.</cosy-test-question-text>
+        <cosy-test-item correct="true">suis</cosy-test-item>
+        <cosy-test-item>es</cosy-test-item>
+        <cosy-test-item>est</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>Tu … Nicolas ?</cosy-test-question-text>
+        <cosy-test-item correct="true">es</cosy-test-item>
+        <cosy-test-item>suis</cosy-test-item>
+        <cosy-test-item>est</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>Elle … professeure.</cosy-test-question-text>
+        <cosy-test-item correct="true">est</cosy-test-item>
+        <cosy-test-item>es</cosy-test-item>
+        <cosy-test-item>suis</cosy-test-item>
+      </cosy-test-question>
+    </cosy-test>
+    <cosy-input placeholder="Écris : Je suis … . Tu es … ."/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-w1l2-s9" title="9. Le dialogue : deux boissons" stage="input">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A: Bonjour !
+B: Bonjour ! Je suis Anna. Tu es Nicolas ?
+A: Oui, je suis Nicolas. Enchanté !
+B: Enchantée ! Un café ou un thé ?
+A: Un thé, s'il vous plaît. Pour moi.
+B: Pas de problème. En espèces ou par carte ?
+A: Par carte, s'il vous plaît.
+B: D'accord. Voilà votre boisson.
+A: Merci ! Au revoir !
+B: Au revoir ! À bientôt !</cosy-blockquote>
+    <cosy-instruction>📚 4 nouvelles expressions.</cosy-instruction>
+    <cosy-vocabulary title="Nouvelles expressions" language="fr">
+      <cosy-vocabulary-item word="Enchanté / Enchantée" icon="lessons/_media/week2/talk-meet.svg" pos="expression"
+        definition="on le dit quand on rencontre quelqu'un" example="Enchanté ! Je suis Nicolas."/>
+      <cosy-vocabulary-item word="Pas de problème" icon="lessons/_media/week2/talk-noproblem.svg" pos="expression"
+        definition="il n'y a pas de problème" example="— Par carte ? — Pas de problème."/>
+      <cosy-vocabulary-item word="la boisson" icon="lessons/_media/week2/word-drink.svg" pos="nom (féminin)"
+        definition="ce qu'on boit" example="Le thé est une boisson."/>
+      <cosy-vocabulary-item word="pour moi" icon="lessons/_media/week2/talk-forme.svg" pos="expression"
+        definition="pour ma personne" example="Un thé pour moi, s'il vous plaît."/>
+    </cosy-vocabulary>
+    <cosy-instruction>✅ Compris ?</cosy-instruction>
+    <cosy-test>
+      <cosy-test-question>
+        <cosy-test-question-text>— Un café ou un thé ? — Un thé, s'il vous plaît. … moi.</cosy-test-question-text>
+        <cosy-test-item correct="true">Pour</cosy-test-item>
+        <cosy-test-item>Par</cosy-test-item>
+        <cosy-test-item>Avec</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>— En espèces ou par carte ? — Par carte. — Pas de … .</cosy-test-question-text>
+        <cosy-test-item correct="true">problème</cosy-test-item>
+        <cosy-test-item>merci</cosy-test-item>
+        <cosy-test-item>carte</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>Le café est une … .</cosy-test-question-text>
+        <cosy-test-item correct="true">boisson</cosy-test-item>
+        <cosy-test-item>personne</cosy-test-item>
+        <cosy-test-item>carte</cosy-test-item>
+      </cosy-test-question>
+    </cosy-test>
+    <cosy-instruction>🔁 Lis le dialogue avec le professeur.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-w1l2-s10" title="10. Je présente deux personnes" stage="freer-practice">
     <cosy-instruction>🗣️ Présente deux personnes.</cosy-instruction>
     <cosy-blockquote>A: Bonjour !
 B: Bonjour ! Qui est-ce ?
@@ -193,13 +310,16 @@ A: Enchanté !</cosy-blockquote>
     <cosy-record time="120"/>
   </cosy-slide>
 
-  <cosy-slide id="fr-w1l2-s8" title="8. La fin" stage="cool-down">
+  <cosy-slide id="fr-w1l2-s11" title="11. La fin" stage="cool-down">
     <cosy-instruction>✅ Aujourd'hui tu sais :</cosy-instruction>
     <ul>
       <li>huit mots pour les personnes : garçon, fille, homme, femme, professeur, professeure, étudiant, étudiante ;</li>
       <li>le genre : le, la, l' · un, une ;</li>
       <li>demander « Qui est-ce ? » et répondre « C'est … » ;</li>
       <li>dire « Il est … » et « Elle est … ».</li>
+      <li>« Qui ? » pour une personne, « Quoi ? » pour une chose ;</li>
+      <li>le verbe être : je suis, tu es, il est, elle est ;</li>
+      <li>« Enchanté », « Pas de problème », « la boisson », « pour moi ».</li>
     </ul>
     <cosy-instruction>✍️ 3 lignes pour toi.</cosy-instruction>
     <cosy-essay>

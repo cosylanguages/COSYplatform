@@ -181,7 +181,126 @@ B: Χάρηκα!</cosy-blockquote>
     <cosy-record time="60"/>
   </cosy-slide>
 
-  <cosy-slide id="el-w1l2-s7" title="7. Γνωρίζω δύο πρόσωπα" stage="freer-practice">
+  <cosy-slide id="el-w1l2-s7" title="7. Ποιος ή τι; Πρόσωπο ή πράγμα" stage="grammar">
+    <cosy-instruction>🔑 Δύο ερωτήσεις, δύο δουλειές.</cosy-instruction>
+    <ul>
+      <li><cosy-text type="strong">Ποιος; Ποια; Ποιο;</cosy-text> → για πρόσωπα. «Ποιος είναι;» — «Είναι ο Νίκος.»</li>
+      <li><cosy-text type="strong">Τι;</cosy-text> → για πράγματα. «Τι είναι;» — «Είναι καφές.»</li>
+    </ul>
+    <p>Το γένος λέει αρσενικό, θηλυκό ή ουδέτερο. Η ερώτηση λέει πρόσωπο ή πράγμα. Δεν είναι το ίδιο: ο <cosy-text type="em">καφές</cosy-text> είναι αρσενικό, αλλά δεν είναι πρόσωπο — ρωτάμε «Τι είναι;».</p>
+    <cosy-instruction>📚 4 λέξεις.</cosy-instruction>
+    <cosy-vocabulary title="Ερωτήσεις και λέξεις" language="el">
+      <cosy-vocabulary-item word="ποιος / ποια / ποιο" icon="lessons/_media/week2/word-who.svg" pos="ερωτηματική αντωνυμία"
+        definition="ερώτηση για πρόσωπο" example="Ποιος είναι; Είναι ο δάσκαλος."/>
+      <cosy-vocabulary-item word="τι" icon="lessons/_media/week2/word-what.svg" pos="ερωτηματική αντωνυμία"
+        definition="ερώτηση για πράγμα" example="Τι είναι; Είναι τσάι."/>
+      <cosy-vocabulary-item word="το πράγμα" icon="lessons/_media/week2/word-thing.svg" pos="ουσιαστικό (ουδέτερο)"
+        definition="κάτι που δεν είναι πρόσωπο" example="Το τσάι είναι πράγμα."/>
+      <cosy-vocabulary-item word="το πρόσωπο" icon="lessons/_media/week2/word-person.svg" pos="ουσιαστικό (ουδέτερο)"
+        definition="άνθρωπος" example="Ο δάσκαλος είναι πρόσωπο."/>
+    </cosy-vocabulary>
+    <cosy-instruction>📦 Βάλε κάθε λέξη στο κουτί της. Πρόσωπο → ποιος, ποια, ποιο. Πράγμα → τι.</cosy-instruction>
+    <cosy-sort id="el-w1l2-s7-sort">
+      <cosy-sort-box label="Ποιος" emoji="👨"/>
+      <cosy-sort-box label="Ποια" emoji="👩"/>
+      <cosy-sort-box label="Ποιο" emoji="🧒"/>
+      <cosy-sort-box label="Τι" emoji="📦"/>
+      <cosy-sort-item box="0">ο άντρας</cosy-sort-item>
+      <cosy-sort-item box="0">ο δάσκαλος</cosy-sort-item>
+      <cosy-sort-item box="0">ο μαθητής</cosy-sort-item>
+      <cosy-sort-item box="1">η γυναίκα</cosy-sort-item>
+      <cosy-sort-item box="1">η δασκάλα</cosy-sort-item>
+      <cosy-sort-item box="1">η μαθήτρια</cosy-sort-item>
+      <cosy-sort-item box="2">το αγόρι</cosy-sort-item>
+      <cosy-sort-item box="2">το κορίτσι</cosy-sort-item>
+      <cosy-sort-item box="3">ο καφές</cosy-sort-item>
+      <cosy-sort-item box="3">το τσάι</cosy-sort-item>
+      <cosy-sort-item box="3">η κάρτα</cosy-sort-item>
+      <cosy-sort-item box="3">τα μετρητά</cosy-sort-item>
+    </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="el-w1l2-s8" title="8. Είμαι, είσαι, είναι" stage="grammar">
+    <cosy-instruction>🔑 Το ρήμα «είμαι» έχει τρία πρόσωπα.</cosy-instruction>
+    <ul>
+      <li><cosy-text type="strong">εγώ είμαι</cosy-text> — Είμαι η Άννα.</li>
+      <li><cosy-text type="strong">εσύ είσαι</cosy-text> — Είσαι ο Νίκος;</li>
+      <li><cosy-text type="strong">αυτός είναι · αυτή είναι · αυτό είναι</cosy-text> — Είναι δασκάλα.</li>
+    </ul>
+    <p>Στα ελληνικά δεν λέμε πάντα την αντωνυμία: λέμε «Είμαι η Άννα», όχι «Εγώ είμαι η Άννα». Η κατάληξη δείχνει το πρόσωπο. Την αντωνυμία τη λέμε όταν θέλουμε έμφαση: «<cosy-text type="em">Εγώ</cosy-text> είμαι η Άννα, <cosy-text type="em">εσύ</cosy-text> είσαι ο Νίκος;»</p>
+    <cosy-instruction>✍️ Συμπλήρωσε.</cosy-instruction>
+    <cosy-test>
+      <cosy-test-question>
+        <cosy-test-question-text>Εγώ … η Άννα.</cosy-test-question-text>
+        <cosy-test-item correct="true">είμαι</cosy-test-item>
+        <cosy-test-item>είσαι</cosy-test-item>
+        <cosy-test-item>είναι</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>Εσύ … ο Νίκος;</cosy-test-question-text>
+        <cosy-test-item correct="true">είσαι</cosy-test-item>
+        <cosy-test-item>είμαι</cosy-test-item>
+        <cosy-test-item>είναι</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>Αυτή … δασκάλα.</cosy-test-question-text>
+        <cosy-test-item correct="true">είναι</cosy-test-item>
+        <cosy-test-item>είμαι</cosy-test-item>
+        <cosy-test-item>είσαι</cosy-test-item>
+      </cosy-test-question>
+    </cosy-test>
+    <cosy-input placeholder="Γράψε: Είμαι … . Είσαι … ."/>
+  </cosy-slide>
+
+  <cosy-slide id="el-w1l2-s9" title="9. Ο διάλογος: δύο ποτά" stage="input">
+    <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>A: Γεια σου!
+B: Γεια σας! Είμαι η Άννα. Είσαι ο Νίκος;
+A: Ναι, είμαι ο Νίκος. Χαίρω πολύ!
+B: Χαίρω πολύ! Καφές ή τσάι;
+A: Ένα τσάι, παρακαλώ. Για μένα.
+B: Κανένα πρόβλημα. Μετρητά ή κάρτα;
+A: Κάρτα, παρακαλώ.
+B: Εντάξει. Ορίστε το ποτό σας.
+A: Ευχαριστώ! Αντίο!
+B: Αντίο! Τα λέμε!</cosy-blockquote>
+    <cosy-instruction>📚 4 νέες φράσεις.</cosy-instruction>
+    <cosy-vocabulary title="Νέες φράσεις" language="el">
+      <cosy-vocabulary-item word="Χαίρω πολύ" icon="lessons/_media/week2/talk-meet.svg" pos="φράση"
+        definition="το λέμε όταν γνωρίζουμε κάποιον" example="Χαίρω πολύ! Είμαι ο Νίκος."/>
+      <cosy-vocabulary-item word="Κανένα πρόβλημα" icon="lessons/_media/week2/talk-noproblem.svg" pos="φράση"
+        definition="δεν υπάρχει πρόβλημα, εντάξει" example="— Κάρτα; — Κανένα πρόβλημα."/>
+      <cosy-vocabulary-item word="το ποτό" icon="lessons/_media/week2/word-drink.svg" pos="ουσιαστικό (ουδέτερο)"
+        definition="κάτι που πίνουμε" example="Το τσάι είναι ποτό."/>
+      <cosy-vocabulary-item word="για μένα" icon="lessons/_media/week2/talk-forme.svg" pos="φράση"
+        definition="για το πρόσωπό μου" example="Ένα τσάι για μένα, παρακαλώ."/>
+    </cosy-vocabulary>
+    <cosy-instruction>✅ Κατάλαβες;</cosy-instruction>
+    <cosy-test>
+      <cosy-test-question>
+        <cosy-test-question-text>— Καφές ή τσάι; — Ένα τσάι, παρακαλώ. … μένα.</cosy-test-question-text>
+        <cosy-test-item correct="true">Για</cosy-test-item>
+        <cosy-test-item>Με</cosy-test-item>
+        <cosy-test-item>Σε</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>— Κάρτα, παρακαλώ. — … πρόβλημα.</cosy-test-question-text>
+        <cosy-test-item correct="true">Κανένα</cosy-test-item>
+        <cosy-test-item>Κάθε</cosy-test-item>
+        <cosy-test-item>Μια</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>Το τσάι είναι … .</cosy-test-question-text>
+        <cosy-test-item correct="true">ποτό</cosy-test-item>
+        <cosy-test-item>πρόσωπο</cosy-test-item>
+        <cosy-test-item>κάρτα</cosy-test-item>
+      </cosy-test-question>
+    </cosy-test>
+    <cosy-instruction>🔁 Διάβασε τον διάλογο με τον δάσκαλο.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-w1l2-s10" title="10. Γνωρίζω δύο πρόσωπα" stage="freer-practice">
     <cosy-instruction>🗣️ Παρουσίασε δύο πρόσωπα.</cosy-instruction>
     <cosy-blockquote>A: Γεια σου!
 B: Γεια σου! Ποιος είναι;
@@ -195,13 +314,16 @@ A: Χάρηκα!</cosy-blockquote>
     <cosy-record time="120"/>
   </cosy-slide>
 
-  <cosy-slide id="el-w1l2-s8" title="8. Το τέλος" stage="cool-down">
+  <cosy-slide id="el-w1l2-s11" title="11. Το τέλος" stage="cool-down">
     <cosy-instruction>✅ Σήμερα ξέρεις:</cosy-instruction>
     <ul>
       <li>οκτώ λέξεις για πρόσωπα: αγόρι, κορίτσι, άντρας, γυναίκα, δάσκαλος, δασκάλα, μαθητής, μαθήτρια·</li>
       <li>το γένος: ο, η, το · ένας, μια, ένα·</li>
       <li>να ρωτάς «Ποιος είναι;» και «Ποια είναι;»·</li>
       <li>να λες «Αυτός είναι …» και «Αυτή είναι …».</li>
+      <li>«Ποιος; Ποια; Ποιο;» για πρόσωπα, «Τι;» για πράγματα·</li>
+      <li>«Είμαι, είσαι, είναι»·</li>
+      <li>«Χαίρω πολύ», «Κανένα πρόβλημα», «το ποτό», «για μένα».</li>
     </ul>
     <cosy-instruction>✍️ 3 γραμμές για σένα.</cosy-instruction>
     <cosy-essay>

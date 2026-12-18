@@ -180,7 +180,124 @@ uomo — «uo» in una sillaba: uo-mo</cosy-blockquote>
     <cosy-record time="60"/>
   </cosy-slide>
 
-  <cosy-slide id="it-w1l2-s7" title="7. Presento due persone" stage="freer-practice">
+  <cosy-slide id="it-w1l2-s7" title="7. Chi o che cosa? Persona o cosa" stage="grammar">
+    <cosy-instruction>🔑 Due domande, due usi.</cosy-instruction>
+    <ul>
+      <li><cosy-text type="strong">Chi?</cosy-text> → per le persone. « Chi è? » — « È Nicola. »</li>
+      <li><cosy-text type="strong">Che cosa?</cosy-text> → per le cose. « Che cosa è? » — « È un caffè. »</li>
+    </ul>
+    <p>Il genere dice maschile o femminile. La domanda dice persona o cosa. Non è la stessa cosa: <cosy-text type="em">il caffè</cosy-text> è maschile, ma non è una persona — chiediamo « Che cosa è? ».</p>
+    <cosy-instruction>📚 4 parole.</cosy-instruction>
+    <cosy-vocabulary title="Domande e parole" language="it">
+      <cosy-vocabulary-item word="chi" icon="lessons/_media/week2/word-who.svg" pos="pronome interrogativo"
+        definition="domanda su una persona" example="Chi è? È il professore."/>
+      <cosy-vocabulary-item word="che cosa" icon="lessons/_media/week2/word-what.svg" pos="pronome interrogativo"
+        definition="domanda su una cosa" example="Che cosa è? È un tè."/>
+      <cosy-vocabulary-item word="la cosa" icon="lessons/_media/week2/word-thing.svg" pos="nome (femminile)"
+        definition="ciò che non è una persona" example="Il tè è una cosa."/>
+      <cosy-vocabulary-item word="la persona" icon="lessons/_media/week2/word-person.svg" pos="nome (femminile)"
+        definition="un essere umano" example="Il professore è una persona."/>
+    </cosy-vocabulary>
+    <cosy-instruction>📦 Metti ogni parola nella sua casella. Persona → Chi? Cosa → Che cosa?</cosy-instruction>
+    <cosy-sort id="it-w1l2-s7-sort">
+      <cosy-sort-box label="Chi?" emoji="🧑"/>
+      <cosy-sort-box label="Che cosa?" emoji="📦"/>
+      <cosy-sort-item box="0">il ragazzo</cosy-sort-item>
+      <cosy-sort-item box="0">la ragazza</cosy-sort-item>
+      <cosy-sort-item box="0">l'uomo</cosy-sort-item>
+      <cosy-sort-item box="0">la donna</cosy-sort-item>
+      <cosy-sort-item box="0">il professore</cosy-sort-item>
+      <cosy-sort-item box="0">la professoressa</cosy-sort-item>
+      <cosy-sort-item box="0">lo studente</cosy-sort-item>
+      <cosy-sort-item box="0">la studentessa</cosy-sort-item>
+      <cosy-sort-item box="1">il caffè</cosy-sort-item>
+      <cosy-sort-item box="1">il tè</cosy-sort-item>
+      <cosy-sort-item box="1">la carta</cosy-sort-item>
+      <cosy-sort-item box="1">i contanti</cosy-sort-item>
+    </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="it-w1l2-s8" title="8. Il verbo essere: io, tu, lui, lei" stage="grammar">
+    <cosy-instruction>🔑 Il verbo « essere » ha tre forme qui.</cosy-instruction>
+    <ul>
+      <li><cosy-text type="strong">io sono</cosy-text> — Sono Anna.</li>
+      <li><cosy-text type="strong">tu sei</cosy-text> — Sei Nicola?</li>
+      <li><cosy-text type="strong">lui è · lei è</cosy-text> — Lei è professoressa.</li>
+    </ul>
+    <p>L'italiano non ha una parola per <cosy-text type="em">it</cosy-text> : una cosa è <cosy-text type="strong">lui</cosy-text> o <cosy-text type="strong">lei</cosy-text>, come il suo nome. « Il caffè » → lui. « La carta » → lei. In italiano il pronome si può omettere: « Sono Anna » va bene.</p>
+    <cosy-instruction>✍️ Completa.</cosy-instruction>
+    <cosy-test>
+      <cosy-test-question>
+        <cosy-test-question-text>Io … Anna.</cosy-test-question-text>
+        <cosy-test-item correct="true">sono</cosy-test-item>
+        <cosy-test-item>sei</cosy-test-item>
+        <cosy-test-item>è</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>Tu … Nicola?</cosy-test-question-text>
+        <cosy-test-item correct="true">sei</cosy-test-item>
+        <cosy-test-item>sono</cosy-test-item>
+        <cosy-test-item>è</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>Lei … professoressa.</cosy-test-question-text>
+        <cosy-test-item correct="true">è</cosy-test-item>
+        <cosy-test-item>sei</cosy-test-item>
+        <cosy-test-item>sono</cosy-test-item>
+      </cosy-test-question>
+    </cosy-test>
+    <cosy-input placeholder="Scrivi: Sono … . Sei … ."/>
+  </cosy-slide>
+
+  <cosy-slide id="it-w1l2-s9" title="9. Il dialogo: due bevande" stage="input">
+    <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>A: Ciao!
+B: Buongiorno! Sono Anna. Tu sei Nicola?
+A: Sì, sono Nicola. Piacere!
+B: Piacere! Un caffè o un tè?
+A: Un tè, per favore. Per me.
+B: Nessun problema. In contanti o con la carta?
+A: Con la carta, per favore.
+B: Va bene. Ecco la sua bevanda.
+A: Grazie! Arrivederci!
+B: Arrivederci! A presto!</cosy-blockquote>
+    <cosy-instruction>📚 4 nuove espressioni.</cosy-instruction>
+    <cosy-vocabulary title="Nuove espressioni" language="it">
+      <cosy-vocabulary-item word="Piacere" icon="lessons/_media/week2/talk-meet.svg" pos="espressione"
+        definition="si dice quando si conosce qualcuno" example="Piacere! Sono Nicola."/>
+      <cosy-vocabulary-item word="Nessun problema" icon="lessons/_media/week2/talk-noproblem.svg" pos="espressione"
+        definition="non c'è problema" example="— Con la carta? — Nessun problema."/>
+      <cosy-vocabulary-item word="la bevanda" icon="lessons/_media/week2/word-drink.svg" pos="nome (femminile)"
+        definition="ciò che si beve" example="Il tè è una bevanda."/>
+      <cosy-vocabulary-item word="per me" icon="lessons/_media/week2/talk-forme.svg" pos="espressione"
+        definition="per la mia persona" example="Un tè per me, per favore."/>
+    </cosy-vocabulary>
+    <cosy-instruction>✅ Capito?</cosy-instruction>
+    <cosy-test>
+      <cosy-test-question>
+        <cosy-test-question-text>— Un caffè o un tè? — Un tè, per favore. … me.</cosy-test-question-text>
+        <cosy-test-item correct="true">Per</cosy-test-item>
+        <cosy-test-item>Con</cosy-test-item>
+        <cosy-test-item>In</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>— In contanti o con la carta? — Con la carta. — Nessun … .</cosy-test-question-text>
+        <cosy-test-item correct="true">problema</cosy-test-item>
+        <cosy-test-item>grazie</cosy-test-item>
+        <cosy-test-item>carta</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>Il caffè è una … .</cosy-test-question-text>
+        <cosy-test-item correct="true">bevanda</cosy-test-item>
+        <cosy-test-item>persona</cosy-test-item>
+        <cosy-test-item>carta</cosy-test-item>
+      </cosy-test-question>
+    </cosy-test>
+    <cosy-instruction>🔁 Leggi il dialogo con il professore.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-w1l2-s10" title="10. Presento due persone" stage="freer-practice">
     <cosy-instruction>🗣️ Presenta due persone.</cosy-instruction>
     <cosy-blockquote>A: Ciao!
 B: Ciao! Chi è?
@@ -194,13 +311,16 @@ A: Piacere!</cosy-blockquote>
     <cosy-record time="120"/>
   </cosy-slide>
 
-  <cosy-slide id="it-w1l2-s8" title="8. La fine" stage="cool-down">
+  <cosy-slide id="it-w1l2-s11" title="11. La fine" stage="cool-down">
     <cosy-instruction>✅ Oggi sai:</cosy-instruction>
     <ul>
       <li>otto parole per le persone: ragazzo, ragazza, uomo, donna, professore, professoressa, studente, studentessa;</li>
       <li>il genere: il, lo, la, l' · un, uno, una;</li>
       <li>chiedere « Chi è? » e rispondere « È … »;</li>
       <li>dire « Lui è … » e « Lei è … ».</li>
+      <li>« Chi? » per una persona, « Che cosa? » per una cosa;</li>
+      <li>il verbo essere: io sono, tu sei, lui è, lei è;</li>
+      <li>« Piacere », « Nessun problema », « la bevanda », « per me ».</li>
     </ul>
     <cosy-instruction>✍️ 3 righe per te.</cosy-instruction>
     <cosy-essay>

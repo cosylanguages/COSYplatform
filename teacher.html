@@ -4221,6 +4221,22 @@
               showAnswers: true
             });
           }
+        } else if (tagName === "cosy-sort") {
+          const sortBoxes = Array.from(child.querySelectorAll("cosy-sort-box")).map(node => ({
+            label: node.getAttribute("label") || "",
+            emoji: node.getAttribute("emoji") || ""
+          }));
+          const sortItems = Array.from(child.querySelectorAll("cosy-sort-item")).map(node => ({
+            text: (node.textContent || "").trim(),
+            box: Number(node.getAttribute("box"))
+          })).filter(item => item.text && Number.isInteger(item.box));
+          if (window.CosyLessonMatch && sortBoxes.length && sortItems.length) {
+            output += window.CosyLessonMatch.renderSort(sortBoxes, sortItems, {
+              id: child.getAttribute("id") || `${fieldKey}_sort`,
+              language: window.currentStudentLessonLanguage,
+              showAnswers: true
+            });
+          }
         } else if (tagName === "cosy-image") {
           const src = window.CosyLessonSkin
             ? window.CosyLessonSkin.safeMediaSrc(child.getAttribute("src") || child.getAttribute("resource-id") || "")
