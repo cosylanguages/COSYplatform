@@ -29,7 +29,7 @@
   <script src="shared/js/cms-editor.js?v=20261207-3"></script>
   <script src="shared/js/ui-toast.js?v=20261207-3"></script>
   <script src="shared/js/lesson-resolver.js?v=20261211-2"></script>
-  <script src="shared/js/lesson-vocab.js?v=20261218-1"></script>
+  <script src="shared/js/lesson-vocab.js?v=20261218-2"></script>
   <script src="shared/js/lesson-sound.js?v=20261218-1"></script>
   <script src="shared/js/lesson-match.js?v=20261218-2"></script>
   <script src="shared/js/lesson-quiz.js?v=20261218-1"></script>
@@ -2347,28 +2347,41 @@
         } else if (tag === "cosy-vocabulary") {
           const items = child.querySelectorAll("cosy-vocabulary-item");
           const voice = lessonSpeechLocale(child.getAttribute("language") || currentLessonLanguage);
-          output += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-4">`;
+          const listLanguage = (child.getAttribute("language") || currentLessonLanguage || "en").toLowerCase();
+          const listTitle = child.getAttribute("title") || "Words for today";
+          output += `<div class="cosy-vocab" data-language="${escapeHtml(listLanguage)}">`;
+          output += `<div class="cosy-vocab__head"><span class="cosy-vocab__title">${escapeHtml(listTitle)}</span>` +
+            `<button type="button" class="add-vocab-btn" data-scope="all">+ Add all words</button></div>`;
           items.forEach(v => {
-            const word = v.getAttribute("word") || "Word";
-            const def = v.getAttribute("definition") || "";
-            const ex = v.getAttribute("example") || "";
+            const word = v.getAttribute("word") || "";
+            const definition = v.getAttribute("definition") || "";
+            const example = v.getAttribute("example") || "";
             const pos = v.getAttribute("pos") || "";
-            const safeWord = escapeHtml(word);
-            const safeDef = escapeHtml(def);
-            output += `
-              <div class="p-3 rounded-xl border border-cosy-100 bg-cosy-50/30 flex justify-between items-center hover:border-cosy-500 transition">
-                <div>
-                  <div class="text-base font-bold text-cosy-800">${safeWord}${pos ? `<span class="ml-2 text-[0.65rem] uppercase tracking-wide text-gray-500">${escapeHtml(pos)}</span>` : ""}</div>
-                  <div class="text-xs text-gray-500">${safeDef}</div>
-                  ${ex ? `<div class="text-xs italic text-gray-400 mt-1">${escapeHtml(ex)}</div>` : ""}
-                </div>
-                <button type="button" data-speak="${safeWord}" data-speak-lang="${voice}" onclick="speakText(this.dataset.speak, this.dataset.speakLang)" aria-label="Listen to ${safeWord}" class="w-8 h-8 rounded-lg bg-cosy-600 text-white flex items-center justify-center shadow-sm hover:scale-105 transition">
-                  <i class="fa-solid fa-volume-high text-xs"></i>
-                </button>
+            const cosyId = v.getAttribute("cosydata") || v.getAttribute("id") || "";
+            const icon = v.getAttribute("icon") || "";
+            const payload = escapeHtml(JSON.stringify({
+              id: cosyId,
+              term: word,
+              meaning: definition,
+              example: example,
+              pos: pos,
+              source: cosyId ? "COSYdata · " + cosyId : "Lesson wordlist"
+            }));
+            output += `<div class="cosy-vocab-item" data-word="${payload}">
+              ${icon ? `<img class="cosy-vocab-item__icon" src="${escapeHtml(icon)}" alt="" loading="lazy">` : ""}
+              <div class="cosy-vocab-item__body">
+                <div class="cosy-vocab-item__term">${escapeHtml(word)}${pos ? `<span class="cosy-vocab-item__pos">${escapeHtml(pos)}</span>` : ""}</div>
+                <div class="cosy-vocab-item__def">${escapeHtml(definition)}</div>
+                ${example ? `<div class="cosy-vocab-item__ex">${escapeHtml(example)}</div>` : ""}
+                ${cosyId ? `<div class="cosy-vocab-item__src">${escapeHtml(cosyId)}</div>` : ""}
               </div>
-            `;
+              <button type="button" class="w-8 h-8 rounded-lg bg-cosy-600 text-white flex items-center justify-center shadow-sm hover:scale-105 transition flex-none" data-speak="${escapeHtml(word)}" data-speak-lang="${voice}" onclick="speakText(this.dataset.speak, this.dataset.speakLang)" aria-label="Listen to ${escapeHtml(word)}">
+                <i class="fa-solid fa-volume-high text-xs"></i>
+              </button>
+              <button type="button" class="add-vocab-btn" data-scope="one">+ Add</button>
+            </div>`;
           });
-          output += `</div>`;
+          output += `<div class="cosy-vocab__status" role="status" aria-live="polite"></div></div>`;
         } else if (tag === "cosy-image") {
           const src = window.CosyLessonSkin
             ? window.CosyLessonSkin.safeMediaSrc(child.getAttribute("src") || child.getAttribute("resource-id") || "")

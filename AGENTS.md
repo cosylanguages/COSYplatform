@@ -618,6 +618,36 @@ practice, `What is it? It is …` with `but`/`or`, gender, sounds, the menu + fr
 - Only English carries `vocabularyIds` on the lesson; the id map for the other four needs COSYdata,
   which is not checked out here.
 
+## The new-words page (the standard shape from Lesson 2 on)
+
+Every page that introduces new words carries the same three tasks, in this order, on one slide:
+
+1. `cosy-match` — eight pictures with the eight words above them; the learner taps a word, then a picture.
+2. `cosy-vocabulary` — the whole list, one row per word, with the picture, the word, its part of speech,
+   a **definition** (never a translation) and an example, plus a speaker button and `+ Add` per row and
+   `+ Add all words` in the head. The buttons write into the learner's own `vocabulary_lists`
+   (`shared/js/lesson-vocab.js`), so the word lands in the dictionary the student already has.
+3. `cosy-pairs` — a matching task over the same eight words (opposites in Lesson 1, masculine ↔ feminine
+   in Lesson 2).
+
+`classroom.html` used to print `cosy-vocabulary` as a plain card with no icon and no add button, while
+`student.html` printed the full row. Both now emit the same `.cosy-vocab` markup, and the classroom's
+buttons are served by one delegated listener in `lesson-vocab.js` (`CosyLessonVocab.addFromButton`);
+the listener skips a button that carries an inline `onclick`, so `student.html` keeps its own handler
+and a click never fires twice. The list goes two columns at ≥900 px — eight rows in one column ran
+past two screens.
+
+**Pictures must be distinguishable at lesson size.** 👨 and 👦 are the same drawing with different hair
+colour, and so are 👩 and 👧, which made boy/man and girl/woman a coin toss in the match task. Adults use
+🧔 (`1F9D4`) and 👩‍🦰 (`1F469-200D-1F9B0`) instead. Check any new picture set as a contact sheet before
+writing the task.
+
+Week 1 Lesson 2 is `lessons/general-{english,french,italian,russian,greek}-a1/*-a1-w1-l2-*.xml`, eight
+slides: `Who is it?`, the eight people, gender + articles, practice, `he is / she is`, sounds, free
+practice, close. The pictures are in `lessons/_media/week2/` and credited in `lessons/_media/CREDITS.md`.
+English teaches `boy, girl, man, woman, teacher, student, he, she` because its nouns carry no gender;
+the other four languages pair the male and female forms.
+
 ## Lesson sound cues
 
 - `shared/js/lesson-sound.js` (`window.CosyLessonSound`) is the only place that decides what a

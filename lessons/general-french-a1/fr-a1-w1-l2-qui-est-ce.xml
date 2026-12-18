@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="fr-a1-w1-l2-qui-est-ce" level="A1" language="fr"
+             title="Semaine 1 · Leçon 2 — Qui est-ce ? C'est …" unit="Semaine 1 — Qui est-ce ?">
+  <cosy-slide id="fr-w1l2-s1" title="1. Qui est-ce ? C'est …" stage="warm-up">
+    <cosy-instruction>👀 Regarde. 🎧 Écoute.</cosy-instruction>
+    <cosy-image src="lessons/_media/week2/people-4-woman.svg" alt="Une femme qui salue" caption="C'est Anna."/>
+    <cosy-blockquote>A: Qui est-ce ?
+B: C'est Anna. Elle est professeure.
+A: Et lui, qui est-ce ?
+B: C'est Nico. Il est étudiant.
+A: Enchanté !
+B: Enchanté !</cosy-blockquote>
+    <cosy-instruction>🙋 Demande et réponds.</cosy-instruction>
+    <cosy-input placeholder="Qui est-ce ? C'est …"/>
+    <cosy-instruction>🔁 Encore une fois. Doucement.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-w1l2-s2" title="2. Les personnes : huit nouveaux mots" stage="input">
+    <cosy-instruction>🔗 Mot → image.</cosy-instruction>
+    <cosy-match id="fr-w1l2-s2-match">
+      <cosy-match-item src="lessons/_media/week2/people-1-boy.svg" alt="1" answer="le garçon"/>
+      <cosy-match-item src="lessons/_media/week2/people-2-girl.svg" alt="2" answer="la fille"/>
+      <cosy-match-item src="lessons/_media/week2/people-3-man.svg" alt="3" answer="l'homme"/>
+      <cosy-match-item src="lessons/_media/week2/people-4-woman.svg" alt="4" answer="la femme"/>
+      <cosy-match-item src="lessons/_media/week2/people-5-teacher-m.svg" alt="5" answer="le professeur"/>
+      <cosy-match-item src="lessons/_media/week2/people-6-teacher-f.svg" alt="6" answer="la professeure"/>
+      <cosy-match-item src="lessons/_media/week2/people-7-student-m.svg" alt="7" answer="l'étudiant"/>
+      <cosy-match-item src="lessons/_media/week2/people-8-student-f.svg" alt="8" answer="l'étudiante"/>
+    </cosy-match>
+    <cosy-instruction>📚 8 mots. Lis ce qu'ils veulent dire.</cosy-instruction>
+    <cosy-vocabulary title="Les personnes autour de nous" language="fr">
+      <cosy-vocabulary-item word="le garçon" icon="lessons/_media/week2/people-1-boy.svg" pos="nom masculin"
+        definition="un jeune enfant masculin" example="Le garçon est étudiant."/>
+      <cosy-vocabulary-item word="la fille" icon="lessons/_media/week2/people-2-girl.svg" pos="nom féminin"
+        definition="une jeune enfant féminine" example="La fille est étudiante."/>
+      <cosy-vocabulary-item word="l'homme" icon="lessons/_media/week2/people-3-man.svg" pos="nom masculin"
+        definition="un adulte masculin" example="L'homme est professeur."/>
+      <cosy-vocabulary-item word="la femme" icon="lessons/_media/week2/people-4-woman.svg" pos="nom féminin"
+        definition="une adulte féminine" example="La femme est professeure."/>
+      <cosy-vocabulary-item word="le professeur" icon="lessons/_media/week2/people-5-teacher-m.svg" pos="nom masculin"
+        definition="un homme qui enseigne" example="Le professeur parle."/>
+      <cosy-vocabulary-item word="la professeure" icon="lessons/_media/week2/people-6-teacher-f.svg" pos="nom féminin"
+        definition="une femme qui enseigne" example="La professeure parle."/>
+      <cosy-vocabulary-item word="l'étudiant" icon="lessons/_media/week2/people-7-student-m.svg" pos="nom masculin"
+        definition="un homme qui apprend dans une école" example="L'étudiant lit."/>
+      <cosy-vocabulary-item word="l'étudiante" icon="lessons/_media/week2/people-8-student-f.svg" pos="nom féminin"
+        definition="une femme qui apprend dans une école" example="L'étudiante écrit."/>
+    </cosy-vocabulary>
+    <cosy-instruction>↔️ Relie les paires : masculin ↔ féminin.</cosy-instruction>
+    <cosy-pairs id="fr-w1l2-s2-pairs">
+      <cosy-pair left="le professeur" right="la professeure"/>
+      <cosy-pair left="l'étudiant" right="l'étudiante"/>
+      <cosy-pair left="l'homme" right="la femme"/>
+      <cosy-pair left="le garçon" right="la fille"/>
+    </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="fr-w1l2-s3" title="3. Le genre : le, la, l' · un, une" stage="grammar">
+    <cosy-instruction>🔵 masculin · 🟠 féminin</cosy-instruction>
+    <ul>
+      <li>Masculin : <cosy-text type="strong">le</cosy-text> garçon, <cosy-text type="strong">le</cosy-text> professeur, <cosy-text type="strong">un</cosy-text> étudiant.</li>
+      <li>Féminin : <cosy-text type="strong">la</cosy-text> fille, <cosy-text type="strong">la</cosy-text> professeure, <cosy-text type="strong">une</cosy-text> étudiante.</li>
+      <li>Devant une voyelle ou un h muet, le et la deviennent <cosy-text type="strong">l'</cosy-text> : l'homme, l'étudiante.</li>
+    </ul>
+    <p>Le genre ne se devine pas toujours : <cosy-text type="em">le professeur</cosy-text> est masculin, <cosy-text type="em">la professeure</cosy-text> est féminin. On apprend le mot avec son article.</p>
+    <cosy-instruction>✍️ Choisis l'article.</cosy-instruction>
+    <cosy-test>
+      <cosy-test-question>
+        <cosy-test-question-text>… étudiante lit.</cosy-test-question-text>
+        <cosy-test-item correct="true">L'</cosy-test-item>
+        <cosy-test-item>Le</cosy-test-item>
+        <cosy-test-item>La</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>… professeure parle.</cosy-test-question-text>
+        <cosy-test-item correct="true">La</cosy-test-item>
+        <cosy-test-item>Le</cosy-test-item>
+        <cosy-test-item>L'</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>C'est … homme.</cosy-test-question-text>
+        <cosy-test-item correct="true">un</cosy-test-item>
+        <cosy-test-item>une</cosy-test-item>
+        <cosy-test-item>la</cosy-test-item>
+      </cosy-test-question>
+    </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/genre-des-noms-1.html" label="Toute la règle : le genre des noms"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-w1l2-s4" title="4. Pratique : qui, c'est, il est" stage="practice">
+    <cosy-instruction>✅ Tu as compris ?</cosy-instruction>
+    <cosy-test>
+      <cosy-test-question>
+        <cosy-test-question-text>Tu demandes pour un homme : … est-ce ?</cosy-test-question-text>
+        <cosy-test-item correct="true">Qui</cosy-test-item>
+        <cosy-test-item>Quoi</cosy-test-item>
+        <cosy-test-item>Où</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>— Qui est-ce ? — … Anna.</cosy-test-question-text>
+        <cosy-test-item correct="true">C'est</cosy-test-item>
+        <cosy-test-item>Il est</cosy-test-item>
+        <cosy-test-item>Elle est</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>Anna est professeure. … est professeure.</cosy-test-question-text>
+        <cosy-test-item correct="true">Elle</cosy-test-item>
+        <cosy-test-item>Il</cosy-test-item>
+        <cosy-test-item>On</cosy-test-item>
+      </cosy-test-question>
+    </cosy-test>
+    <cosy-instruction>👉 Choisis la bonne réponse.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">C'est la professeure.</cosy-select-item-title>
+      <cosy-select-item-title>C'est le professeure.</cosy-select-item-title>
+      <cosy-select-item-title>C'est une professeur.</cosy-select-item-title>
+    </cosy-select>
+    <cosy-instruction>👥 Lisez : A + B. Puis changez.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-w1l2-s5" title="5. C'est … · Il est … · Elle est …" stage="grammar">
+    <cosy-instruction>🔑 C'est … · Il est … · Elle est …</cosy-instruction>
+    <p><cosy-text type="strong">C'est</cosy-text> Nico. <cosy-text type="strong">Il est</cosy-text> étudiant.</p>
+    <p><cosy-text type="strong">C'est</cosy-text> Anna. <cosy-text type="strong">Elle est</cosy-text> professeure.</p>
+    <p><cosy-text type="strong">C'est un</cosy-text> étudiant. <cosy-text type="strong">C'est une</cosy-text> étudiante.</p>
+    <p>Devant un nom on dit <cosy-text type="strong">c'est</cosy-text> : c'est Nico, c'est une étudiante. Devant un adjectif ou un métier, sans article : <cosy-text type="strong">il est</cosy-text> étudiant, <cosy-text type="strong">elle est</cosy-text> professeure.</p>
+    <cosy-instruction>✍️ Complète.</cosy-instruction>
+    <cosy-test>
+      <cosy-test-question>
+        <cosy-test-question-text>… Anna. Elle est professeure.</cosy-test-question-text>
+        <cosy-test-item correct="true">C'est</cosy-test-item>
+        <cosy-test-item>Elle est</cosy-test-item>
+        <cosy-test-item>Il est</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>Nico est étudiant. … étudiant.</cosy-test-question-text>
+        <cosy-test-item correct="true">Il est</cosy-test-item>
+        <cosy-test-item>Elle est</cosy-test-item>
+        <cosy-test-item>C'est</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>… étudiante.</cosy-test-question-text>
+        <cosy-test-item correct="true">C'est une</cosy-test-item>
+        <cosy-test-item>C'est un</cosy-test-item>
+        <cosy-test-item>Elle</cosy-test-item>
+      </cosy-test-question>
+    </cosy-test>
+    <cosy-input placeholder="Écris : C'est … . Il est …"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-w1l2-s6" title="6. L'élision et le -e muet" stage="pronunciation">
+    <cosy-instruction>🔊 Écoute la différence. Lis à voix haute.</cosy-instruction>
+    <cosy-blockquote>le garçon — « le » devant une consonne
+la fille — « la » devant une consonne
+l'homme — « l' » devant un h muet
+l'étudiante — « l' » devant une voyelle
+étudiant [é-tu-dian] — étudiante [é-tu-diante] : on entend le t</cosy-blockquote>
+    <ul>
+      <li>Devant une voyelle, le et la perdent leur voyelle : <cosy-text type="strong">l'</cosy-text>homme, <cosy-text type="strong">l'</cosy-text>étudiant.</li>
+      <li>Le féminin de l'étudiant ajoute un <cosy-text type="strong">-e</cosy-text> muet, mais on entend le <cosy-text type="strong">t</cosy-text>.</li>
+      <li><cosy-text type="strong">professeure</cosy-text> se prononce comme <cosy-text type="strong">professeur</cosy-text>.</li>
+    </ul>
+    <cosy-test>
+      <cosy-test-question>
+        <cosy-test-question-text>Quel mot commence par « l' » ?</cosy-test-question-text>
+        <cosy-test-item correct="true">l'étudiante</cosy-test-item>
+        <cosy-test-item>la fille</cosy-test-item>
+        <cosy-test-item>le garçon</cosy-test-item>
+      </cosy-test-question>
+      <cosy-test-question>
+        <cosy-test-question-text>Dans « étudiante », on entend …</cosy-test-question-text>
+        <cosy-test-item correct="true">le t</cosy-test-item>
+        <cosy-test-item>le e</cosy-test-item>
+        <cosy-test-item>rien de plus</cosy-test-item>
+      </cosy-test-question>
+    </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-w1l2-s7" title="7. Je présente deux personnes" stage="freer-practice">
+    <cosy-instruction>🗣️ Présente deux personnes.</cosy-instruction>
+    <cosy-blockquote>A: Bonjour !
+B: Bonjour ! Qui est-ce ?
+A: C'est Nico. Il est étudiant.
+B: Et elle, qui est-ce ?
+A: C'est Anna. Elle est professeure.
+B: Enchanté !
+A: Enchanté !</cosy-blockquote>
+    <cosy-instruction>✍️ Écris deux lignes sur deux personnes.</cosy-instruction>
+    <cosy-input placeholder="C'est … . Il est … . C'est … . Elle est … ."/>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-w1l2-s8" title="8. La fin" stage="cool-down">
+    <cosy-instruction>✅ Aujourd'hui tu sais :</cosy-instruction>
+    <ul>
+      <li>huit mots pour les personnes : garçon, fille, homme, femme, professeur, professeure, étudiant, étudiante ;</li>
+      <li>le genre : le, la, l' · un, une ;</li>
+      <li>demander « Qui est-ce ? » et répondre « C'est … » ;</li>
+      <li>dire « Il est … » et « Elle est … ».</li>
+    </ul>
+    <cosy-instruction>✍️ 3 lignes pour toi.</cosy-instruction>
+    <cosy-essay>
+      <cosy-essay-topic>C'est … . Il est … . C'est … . Elle est … .</cosy-essay-topic>
+    </cosy-essay>
+    <cosy-instruction>🏠 À la maison : les huit mots avec leur article. 2 fois.</cosy-instruction>
+    <p class="lesson-credit"><small>Images : OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>
