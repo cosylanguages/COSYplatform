@@ -222,10 +222,10 @@ function Grammar({ block, onLookup, highlightTerm }) {
   );
 }
 
-function GapFill({ block, teacherMode, revealAnswers, onLookup, highlightTerm, onInput }) {
-  const [values, setValues] = useState({});
+function GapFill({ block, teacherMode, revealAnswers, instantCheck, initialValues, onLookup, highlightTerm, onInput }) {
+  const [values, setValues] = useState(initialValues || {});
   const [checkedStatus, setCheckedStatus] = useState({});
-  const status = revealAnswers ? validateGapBlock(block, values) : checkedStatus;
+  const status = revealAnswers || instantCheck ? validateGapBlock(block, values) : checkedStatus;
 
   const gapState = useMemo(
     () => Object.fromEntries(
@@ -297,9 +297,9 @@ function GapFill({ block, teacherMode, revealAnswers, onLookup, highlightTerm, o
   );
 }
 
-function Matching({ block, teacherMode, revealAnswers, onInput }) {
+function Matching({ block, teacherMode, revealAnswers, instantCheck, initialChoices, onInput }) {
   const rights = useMemo(() => stableShuffle(block.pairs.map((pair) => pair.right)), [block.pairs]);
-  const [choices, setChoices] = useState({});
+  const [choices, setChoices] = useState(initialChoices || {});
   const [checked, setChecked] = useState(false);
 
   const setChoice = (left, value) => {
@@ -309,7 +309,7 @@ function Matching({ block, teacherMode, revealAnswers, onInput }) {
     onInput?.(next);
   };
 
-  const showValidation = checked || revealAnswers;
+  const showValidation = checked || revealAnswers || instantCheck;
   const correct = block.pairs.filter((pair) => choices[pair.left] === pair.right).length;
 
   return (
@@ -406,7 +406,7 @@ function TextBlock({ block, onLookup, highlightTerm }) {
   );
 }
 
-function Block({ block, teacherMode, revealAnswers, onLookup, highlightTerm, onExerciseInput }) {
+function Block({ block, teacherMode, revealAnswers, instantCheck, initialResponses, onLookup, highlightTerm, onExerciseInput }) {
   let content = null;
   if (block.type === 'warmup') content = <Warmup block={block} onLookup={onLookup} highlightTerm={highlightTerm} />;
   else if (block.type === 'vocab-list') content = <VocabList block={block} onLookup={onLookup} highlightTerm={highlightTerm} />;
@@ -417,6 +417,8 @@ function Block({ block, teacherMode, revealAnswers, onLookup, highlightTerm, onE
         block={block}
         teacherMode={teacherMode}
         revealAnswers={revealAnswers}
+        instantCheck={instantCheck}
+        initialValues={initialResponses?.gaps}
         onLookup={onLookup}
         highlightTerm={highlightTerm}
         onInput={(values) => onExerciseInput?.('gaps', values)}
@@ -428,6 +430,8 @@ function Block({ block, teacherMode, revealAnswers, onLookup, highlightTerm, onE
         block={block}
         teacherMode={teacherMode}
         revealAnswers={revealAnswers}
+        instantCheck={instantCheck}
+        initialChoices={initialResponses?.matching}
         onInput={(choices) => onExerciseInput?.('matching', choices)}
       />
     );
@@ -446,15 +450,23 @@ export function SlideBlocks({
   slide,
   teacherMode = false,
   revealAnswers = false,
+  instantCheck = false,
+  initialResponses = {},
   onLookup,
   highlightTerm,
   onExerciseInput
 }) {
-  const exerciseRef = useRef({ gaps: {}, matching: {} });
+  const exerciseRef = useRef({
+    gaps: initialResponses?.gaps || {},
+    matching: initialResponses?.matching || {}
+  });
 
   useEffect(() => {
-    exerciseRef.current = { gaps: {}, matching: {} };
-  }, [slide.id]);
+    exerciseRef.current = {
+      gaps: initialResponses?.gaps || {},
+      matching: initialResponses?.matching || {}
+    };
+  }, [initialResponses, slide.id]);
 
   const emitExercise = (kind, values) => {
     exerciseRef.current = { ...exerciseRef.current, [kind]: values };
@@ -469,6 +481,8 @@ export function SlideBlocks({
           block={block}
           teacherMode={teacherMode}
           revealAnswers={revealAnswers}
+          instantCheck={instantCheck}
+          initialResponses={initialResponses}
           onLookup={onLookup}
           highlightTerm={highlightTerm}
           onExerciseInput={emitExercise}

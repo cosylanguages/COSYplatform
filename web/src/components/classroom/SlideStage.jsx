@@ -24,6 +24,8 @@ export default function SlideStage({
   viewRole,
   syncEnabled,
   revealAnswers,
+  instantCheck = false,
+  initialResponses = {},
   highlightedTerm,
   onLookup,
   onExerciseInput,
@@ -96,6 +98,8 @@ export default function SlideStage({
           slide={slide}
           teacherMode={false}
           revealAnswers={revealAnswers}
+          instantCheck={instantCheck}
+          initialResponses={initialResponses}
           onLookup={onLookup}
           highlightTerm={highlightedTerm}
           onExerciseInput={onExerciseInput}

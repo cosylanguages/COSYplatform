@@ -9,6 +9,7 @@ import { useAuth } from '../lib/auth.jsx';
 import { CLASSROOM_EVENTS, useClassroomSync } from '../hooks/useClassroomSync.js';
 import { languageInfo, loadText } from '../lib/data.js';
 import { LessonXmlError, parseLessonXml, toStudentLesson } from '../utils/parseLessonXml.js';
+import { homeworkSlideIds, saveCompletedClassroom } from '../services/classroomPersistence.js';
 import { selectedWord, wordAtPoint } from '../utils/wordAtPoint.js';
 
 const LESSON_ID = /^[a-z0-9][a-z0-9._-]*$/i;
@@ -105,6 +106,7 @@ export default function Classroom() {
   const [syncEnabled, setSyncEnabled] = useState(true);
   const [answersRevealed, setAnswersRevealed] = useState(false);
   const [lessonEnded, setLessonEnded] = useState(false);
+  const [persistence, setPersistence] = useState({ status: 'idle', message: '' });
   const [teacherOpen, setTeacherOpen] = useState(false);
   const [referenceOpen, setReferenceOpen] = useState(false);
   const [lookupTerm, setLookupTerm] = useState('');
@@ -135,6 +137,7 @@ export default function Classroom() {
     connected,
     solo,
     presence,
+    participants,
     lastEvent,
     send,
     sendSlideChange,
@@ -152,6 +155,7 @@ export default function Classroom() {
     setSlideIndex(0);
     setAnswersRevealed(false);
     setLessonEnded(false);
+    setPersistence({ status: 'idle', message: '' });
     setWords([]);
     setLookupTerm('');
     setLookupHint('');
@@ -197,6 +201,12 @@ export default function Classroom() {
   const teacherSlide = lesson?.slides[safeIndex] || null;
   const language = languageInfo(lesson?.lang);
   const followingTeacher = !isTeacher && syncEnabled && presence.teacher > 0;
+  const queryStudentId = params.get('student') || '';
+  const presentStudent = participants.find((person) => person.role === 'student' && person.user_id);
+  const linkedStudentId = queryStudentId || (isTeacher ? presentStudent?.user_id || '' : user?.id || '');
+  const linkedStudentName = participants.find((person) => person.user_id === linkedStudentId)?.name
+    || (linkedStudentId ? 'Linked student' : 'No student linked');
+  const homeworkSlides = useMemo(() => homeworkSlideIds(lesson), [lesson]);
 
   const addWord = useCallback((term) => {
     const clean = String(term || '').trim();
@@ -390,9 +400,42 @@ export default function Classroom() {
     if (isTeacher) sendRevealAnswers(next);
   };
 
-  const endLesson = () => {
+  const endLesson = async () => {
     setLessonEnded(true);
     if (isTeacher) send(CLASSROOM_EVENTS.LESSON_END, {});
+    if (!isTeacher) return;
+
+    if (!client || !user) {
+      setPersistence({
+        status: 'local',
+        message: 'Demo mode: the lesson ended locally. Sign in as a teacher to save it.'
+      });
+      return;
+    }
+
+    setPersistence({ status: 'saving', message: 'Saving the lesson and assigning homework…' });
+    try {
+      const saved = await saveCompletedClassroom(client, {
+        roomId: sessionId,
+        lesson,
+        studentId: linkedStudentId || null,
+        savedWords: words
+      });
+      const slideCount = saved.slideIds?.length || 0;
+      setPersistence({
+        status: 'saved',
+        message: saved.homeworkId
+          ? `Lesson saved. ${slideCount} homework slide${slideCount === 1 ? '' : 's'} assigned.`
+          : saved.persisted
+            ? 'Lesson saved. No student was linked, so no homework was assigned.'
+            : 'The lesson ended locally; persistence is unavailable.'
+      });
+    } catch (saveError) {
+      setPersistence({
+        status: 'error',
+        message: saveError.message || 'The lesson could not be saved.'
+      });
+    }
   };
 
   const removeWord = (term) => {
@@ -474,6 +517,10 @@ export default function Classroom() {
           onToggleReveal={toggleReveal}
           onEndLesson={endLesson}
           lessonEnded={lessonEnded}
+          studentId={linkedStudentId}
+          studentName={linkedStudentName}
+          homeworkSlideIds={homeworkSlides}
+          persistence={persistence}
         />
       ) : null}
 

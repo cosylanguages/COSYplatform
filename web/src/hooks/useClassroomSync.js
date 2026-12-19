@@ -86,6 +86,7 @@ export function useClassroomSync({
 
   const [connected, setConnected] = useState(false);
   const [presence, setPresence] = useState({ teacher: 0, student: 0 });
+  const [participants, setParticipants] = useState([]);
   const [lastEvent, setLastEvent] = useState(null);
 
   const localPresence = useMemo(
@@ -101,6 +102,7 @@ export function useClassroomSync({
       connectedRef.current = false;
       setConnected(false);
       setPresence(localPresence);
+      setParticipants(user?.id ? [{ user_id: user.id, name, role }] : []);
       return undefined;
     }
 
@@ -112,13 +114,21 @@ export function useClassroomSync({
 
     const readPresence = () => {
       const counts = { teacher: 0, student: 0 };
+      const people = [];
       for (const entries of Object.values(channel.presenceState() || {})) {
         for (const entry of entries || []) {
           if (entry.role === 'teacher') counts.teacher += 1;
           else if (entry.role === 'student') counts.student += 1;
+          people.push({
+            user_id: entry.user_id || null,
+            name: entry.name || 'Guest',
+            role: entry.role || 'student',
+            online_at: entry.online_at || null
+          });
         }
       }
       setPresence(counts);
+      setParticipants(people);
     };
 
     for (const event of BROADCAST_EVENTS) {
@@ -235,6 +245,7 @@ export function useClassroomSync({
     connected,
     solo,
     presence,
+    participants,
     lastEvent,
     roomName: resolvedRoom ? `classroom:${resolvedRoom}` : '',
     send,

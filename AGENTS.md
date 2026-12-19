@@ -2761,3 +2761,29 @@ Deck page link to the demo (`demo-en-b1`).
   so the local Vite server is reachable from the sandbox preview host. It is a dev-only setting and
   does not affect `npm run build` or GitHub Pages.
 
+
+## Classroom persistence and student dashboard
+
+`supabase/migrations/001_classroom_tables.sql` is the requested order-safe shape: it creates
+`classroom_sessions` and `classroom_homework` before the timestamped baseline, so it avoids foreign
+keys and uses only `auth.uid()` policies. `supabase/migrations/20261215000000_classroom_tables.sql`
+is the canonical later migration: it adds `teacher_id`, `student_id`, `saved_words`, the foreign
+keys, the student/teacher/founder RLS policies, the homework update guard and
+`save_classroom_lesson(room, lesson, title, student, words, slide_ids)`.
+
+`web/src/services/classroomPersistence.js` is the browser boundary. `homeworkSlideIds(lesson)` reads
+the parsed XML AST, `saveCompletedClassroom` calls the RPC, `loadHomeworkLesson` resolves
+`data/lessons/<id>.xml` (and folder paths), `filterHomeworkSlides` keeps the assigned order, and
+`loadStudentClassroomDashboard` reads the signed-in student's ended sessions and homework rows.
+The classroom resolves the linked student from `?student=`, the live presence roster, or the
+student's own session, then shows the target and assigned slide ids in the teacher drawer before
+`End lesson & assign homework`. Without a client or auth the lesson still ends locally; the drawer
+says persistence is unavailable rather than failing silently.
+
+`/dashboard` (`web/src/pages/Dashboard.jsx`) shows past lessons with saved-word flashcards linked to
+COSYdata, pending homework and the assigned slides through the same `SlideStage`. Homework passes
+`instantCheck` and `initialResponses`, so gap-fill and matching validate as the learner types and
+resume from `classroom_homework.responses`; answers save after a short debounce and
+`Mark homework done` writes `completed_at`. Tests: `tests/classroom-persistence.test.mjs` and
+`tests/classroom-tables-migration.test.js`.
+

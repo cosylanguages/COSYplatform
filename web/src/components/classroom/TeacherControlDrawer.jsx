@@ -25,7 +25,11 @@ export default function TeacherControlDrawer({
   answersRevealed,
   onToggleReveal,
   onEndLesson,
-  lessonEnded
+  lessonEnded,
+  studentId = '',
+  studentName = 'No student linked',
+  homeworkSlideIds = [],
+  persistence = { status: 'idle', message: '' }
 }) {
   const [confirmEnd, setConfirmEnd] = useState(false);
 
@@ -199,6 +203,18 @@ export default function TeacherControlDrawer({
           </section>
 
           <section className="space-y-2">
+            <div className="rounded-xl border border-sage-soft/50 bg-sage-mist/60 px-3 py-2">
+              <p className="font-sans text-[0.6rem] font-bold uppercase tracking-[0.14em] text-sage-dark">Homework target</p>
+              <p className="mt-1 font-reading text-sm leading-relaxed text-ink-muted">
+                <span className="font-sans font-semibold text-ink">{studentName}</span>
+                {studentId ? ' will receive the slides marked as homework.' : ' is not linked yet. Add ?student=<id> or have the student join the room.'}
+              </p>
+              <p className="mt-1 font-reading text-xs leading-relaxed text-ink-faint">
+                {homeworkSlideIds.length
+                  ? `${homeworkSlideIds.length} slide${homeworkSlideIds.length === 1 ? '' : 's'} assigned: ${homeworkSlideIds.join(', ')}`
+                  : 'This lesson has no <slide homework="true"> blocks, so only the saved words will be stored.'}
+              </p>
+            </div>
             <button
               type="button"
               onClick={onToggleReveal}
@@ -210,11 +226,15 @@ export default function TeacherControlDrawer({
             <button
               type="button"
               onClick={() => setConfirmEnd(true)}
-              disabled={lessonEnded}
+              disabled={lessonEnded || persistence.status === 'saving'}
               className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-sage px-4 py-2.5 text-sm font-semibold text-warm-white transition enabled:hover:bg-sage-dark disabled:cursor-not-allowed disabled:opacity-50"
             >
               <CheckCircle2 size={15} />
-              {lessonEnded ? 'Lesson ended · homework assigned' : 'End lesson & assign homework'}
+              {persistence.status === 'saving'
+                ? 'Saving lesson…'
+                : lessonEnded
+                  ? 'Lesson ended · homework assigned'
+                  : 'End lesson & assign homework'}
             </button>
           </section>
 
@@ -223,7 +243,10 @@ export default function TeacherControlDrawer({
               <p className="flex items-start gap-2 font-reading text-sm leading-relaxed text-ink-muted">
                 <AlertTriangle size={16} className="mt-0.5 shrink-0 text-honey" />
                 <span>
-                  End the live lesson and assign homework from today&apos;s words, gap-fill and speaking task? Students will see the lesson as complete.
+                  End the live lesson and assign {homeworkSlideIds.length
+                    ? `${homeworkSlideIds.length} homework slide${homeworkSlideIds.length === 1 ? '' : 's'}`
+                    : 'no homework slides'} to {studentId ? studentName : 'the linked student'}?
+                  The saved words and assigned slide ids are stored in Supabase.
                 </span>
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
@@ -245,6 +268,24 @@ export default function TeacherControlDrawer({
                   Cancel
                 </button>
               </div>
+            </section>
+          ) : null}
+
+          {persistence.message ? (
+            <section
+              className={`rounded-xl border px-3 py-2 ${
+                persistence.status === 'error'
+                  ? 'border-error/30 bg-error-light'
+                  : persistence.status === 'saved'
+                    ? 'border-success/30 bg-success-light'
+                    : 'border-honey/30 bg-honey-pale'
+              }`}
+            >
+              <p className={`font-reading text-sm leading-relaxed ${
+                persistence.status === 'error' ? 'text-error' : 'text-ink-muted'
+              }`}>
+                {persistence.message}
+              </p>
             </section>
           ) : null}
         </div>

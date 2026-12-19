@@ -7,6 +7,7 @@ import Catalog from './pages/Catalog.jsx';
 import Course from './pages/Course.jsx';
 import Deck from './pages/Deck.jsx';
 import Classroom from './pages/Classroom.jsx';
+import Dashboard from './pages/Dashboard.jsx';
 import Login from './pages/Login.jsx';
 import NotFound from './pages/NotFound.jsx';
 import { AuthProvider } from './lib/auth.jsx';
@@ -33,6 +34,7 @@ function Shell() {
           <Route path="/course/:courseId" element={<Course />} />
           <Route path="/deck" element={<Deck />} />
           <Route path="/classroom/:lessonId" element={<Classroom />} />
+          <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/login" element={<Login />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

@@ -51,6 +51,19 @@ export default function Header() {
               {item.label}
             </NavLink>
           ))}
+          {user ? (
+            <NavLink
+              to="/dashboard"
+              onClick={close}
+              className={({ isActive }) =>
+                `rounded-full px-3.5 py-2 text-sm font-medium transition ${
+                  isActive ? 'bg-sage-pale text-sage-dark' : 'text-ink-soft hover:bg-sage-mist hover:text-ink'
+                }`
+              }
+            >
+              Dashboard
+            </NavLink>
+          ) : null}
           <span className="mx-2 h-5 w-px bg-border-soft" aria-hidden="true" />
           {LEGACY.map((item) => (
             <a
@@ -124,6 +137,15 @@ export default function Header() {
                 {item.label}
               </NavLink>
             ))}
+            {user ? (
+              <NavLink
+                to="/dashboard"
+                onClick={close}
+                className="rounded-xl px-3 py-2.5 text-sm font-medium text-ink-soft hover:bg-sage-mist"
+              >
+                Dashboard
+              </NavLink>
+            ) : null}
             {LEGACY.map((item) => (
               <a key={item.href} href={asset(item.href)} className="rounded-xl px-3 py-2.5 text-sm font-medium text-ink-muted hover:bg-sage-mist">
                 {item.label} workspace
