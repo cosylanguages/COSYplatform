@@ -58,6 +58,13 @@ gap, not a regression.
 - `cosy-match` needs one `cosy-match-item` per picture with `answer` = the word; `cosy-pairs` takes
   `left`/`right` and shuffles the right column; `cosy-test` needs `correct="true"` on the right
   `cosy-test-item`; `cosy-sort-item box="0|1"` indexes `cosy-sort-box`.
+- **File names are the lesson's own language, transliterated** (`el-a1-w1-l6-mou-aresei-o-kafes.xml`,
+  `fr-a1-w1-l7-tu-viens-dou.xml`, `ru-a1-w2-l2-gde-bank.xml`), never an English topic label, and the
+  `<cosy-lesson id>` equals the file stem. Each module keeps a `SLUGS = {'en': …, 'el': …}` table;
+  `l4_numbers.py` uses `DIGITS` for the digit file names so the two do not collide.
+- The slug is a URL, not interface copy. `lessonTitleFor()` in `classroom.html` reads the title from
+  `data/lesson-index.json`, so the material selector shows «Semaine 2 · Leçon 2 — Où est la banque ?»
+  for any lesson opened from the catalogue; the file name is never displayed.
 - Verification used in this pass: `node scripts/check-lesson-xml.js` (well-formedness), the
   classroom at `?lesson=lessons/<folder>/<file>.xml&rehearsalRole=teacher` with `goToSlide(n, false)`,
   and clicking a `input[type=radio]` on a test slide to read `#feedback-<key>` ("Correct." /
