@@ -141,7 +141,7 @@ export default function Deck() {
               ) : null}
               {lessonXml ? (
                 <Link
-                  to={`/classroom/${encodeURIComponent(lessonXml.id)}${teacherView ? '?role=teacher' : ''}`}
+                  to={`/classroom/${encodeURIComponent(lessonXml.id)}?file=${encodeURIComponent(file)}${teacherView ? '&role=teacher' : ''}`}
                   className="inline-flex items-center gap-1.5 rounded-full bg-sage px-4 py-2 text-sm font-semibold text-warm-white hover:bg-sage-dark"
                 >
                   Open in the classroom <ExternalLink size={14} />

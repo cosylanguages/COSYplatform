@@ -1,12 +1,27 @@
-import { loadText } from '../lib/data.js';
+import { loadJson, loadText } from '../lib/data.js';
 import { parseLessonXml, toStudentLesson } from '../utils/parseLessonXml.js';
 import { dictionaryUrl } from './cosyLookup.js';
 
 export const COSYDATA_DICTIONARY = 'https://cosylanguages.github.io/COSYdata/';
 
+function isHomeworkSlide(slide) {
+  if (!slide) return false;
+  if (slide.homework === true || slide.homework === 'true') return true;
+  if (String(slide.stage || '').toLowerCase() === 'homework') return true;
+  return /homework/i.test(String(slide.title || ''));
+}
+
+/**
+ * The demo <lesson> format marks homework explicitly. The published decks carry
+ * the homework in the cool-down slide instead, so that is the fallback; a real
+ * deck must never end a lesson with no homework at all.
+ */
 export function homeworkSlideIds(lesson) {
-  return (lesson?.slides || [])
-    .filter((slide) => slide.homework === true)
+  const slides = lesson?.slides || [];
+  const explicit = slides.filter((slide) => slide.homework === true || slide.homework === 'true');
+  if (explicit.length) return explicit.map((slide) => slide.id);
+  return slides
+    .filter((slide) => isHomeworkSlide(slide) || String(slide.stage || '').toLowerCase() === 'cool-down')
     .map((slide) => slide.id);
 }
 
@@ -35,22 +50,152 @@ export function homeworkLessonCandidates(lessonId) {
   if (!clean || clean.includes('..')) return [];
 
   const candidates = [];
-  if (/\.xml$/i.test(clean)) candidates.push(clean);
+  if (/\.(xml|json)$/i.test(clean)) candidates.push(clean);
   if (clean.startsWith('data/') || clean.startsWith('lessons/')) candidates.push(clean);
-  candidates.push(`data/lessons/${clean}.xml`, `lessons/${clean}.xml`, `${clean}.xml`);
+  candidates.push(
+    `data/lessons/${clean}.xml`,
+    `data/lessons/${clean}.json`,
+    `lessons/${clean}.xml`,
+    `lessons/${clean}.json`,
+    `${clean}.xml`,
+    `${clean}.json`
+  );
   return [...new Set(candidates)];
 }
 
-export async function loadHomeworkLesson(lessonId, { loadTextImpl = loadText, DOMParserImpl } = {}) {
-  const candidates = homeworkLessonCandidates(lessonId);
+function lessonKind(path) {
+  return /\.json$/i.test(path) ? 'json' : 'xml';
+}
+
+function normaliseJsonLesson(deck, path) {
+  const slides = (deck?.slides || []).map((slide, index) => ({
+    ...slide,
+    id: slide.id || `${deck?.id || path}-slide-${index + 1}`,
+    kind: 'json'
+  }));
+  return {
+    ...deck,
+    id: deck?.id || path.split('/').pop().replace(/\.json$/i, ''),
+    title: deck?.title || 'Homework',
+    lang: deck?.language || deck?.lang || 'en',
+    level: deck?.level || '',
+    kind: 'json',
+    slides
+  };
+}
+
+function xmlText(node) {
+  return String(node?.textContent || '').replace(/\s+/g, ' ').trim();
+}
+
+function normaliseCosyXmlLesson(text, path, DOMParserImpl) {
+  const Parser = DOMParserImpl || (typeof DOMParser !== 'undefined' ? DOMParser : null);
+  if (!Parser) throw new Error('An XML parser is required to open this homework.');
+  const doc = new Parser().parseFromString(text, 'application/xml');
+  const root = doc.documentElement;
+  if (!root || root.tagName !== 'cosy-lesson') throw new Error('That XML is not a COSY lesson.');
+
+  const slides = Array.from(root.children)
+    .filter((node) => node.tagName === 'cosy-slide')
+    .map((slide, index) => {
+      const elements = [];
+      for (const child of Array.from(slide.children)) {
+        const tag = child.tagName;
+        if (tag === 'cosy-instruction' || tag === 'cosy-text' || tag === 'cosy-title') {
+          const content = xmlText(child);
+          if (content) elements.push({ type: 'instruction', content });
+        } else if (tag === 'cosy-blockquote') {
+          const content = xmlText(child);
+          if (content) elements.push({ type: 'blockquote', content });
+        } else if (tag === 'cosy-input') {
+          elements.push({ type: 'input', placeholder: child.getAttribute('placeholder') || 'Your answer' });
+        } else if (tag === 'cosy-essay') {
+          const topic = xmlText(child.querySelector('cosy-essay-topic')) || xmlText(child);
+          elements.push({ type: 'essay', label: topic || 'Write your answer', placeholder: topic || 'Write your answer' });
+        } else if (tag === 'cosy-record') {
+          elements.push({ type: 'record', content: 'Record your answer.' });
+        } else if (tag === 'cosy-test') {
+          const question = xmlText(child.querySelector('cosy-test-question-text')) || 'Choose an answer';
+          const options = Array.from(child.querySelectorAll('cosy-test-item'))
+            .map((item) => ({ text: xmlText(item), correct: item.getAttribute('correct') === 'true' }));
+          elements.push({ type: 'test', content: question, options: options.map((option) => option.text), correct: options });
+        } else if (tag === 'cosy-vocabulary') {
+          const content = Array.from(child.querySelectorAll('cosy-vocabulary-item'))
+            .map((item) => {
+              const word = item.getAttribute('word') || '';
+              const definition = item.getAttribute('definition') || '';
+              return word ? `${word} — ${definition}` : '';
+            })
+            .filter(Boolean)
+            .join('\n');
+          if (content) elements.push({ type: 'blockquote', content });
+        } else if (tag === 'ul' || tag === 'ol' || tag === 'p') {
+          const content = xmlText(child);
+          if (content) elements.push({ type: 'instruction', content });
+        }
+      }
+      return {
+        id: slide.getAttribute('id') || `${root.getAttribute('id') || path}-slide-${index + 1}`,
+        title: slide.getAttribute('title') || `Slide ${index + 1}`,
+        stage: slide.getAttribute('stage') || '',
+        homework: slide.getAttribute('homework') === 'true',
+        kind: 'json',
+        elements
+      };
+    });
+
+  return {
+    id: root.getAttribute('id') || path.split('/').pop().replace(/\.xml$/i, ''),
+    title: root.getAttribute('title') || 'Homework',
+    lang: root.getAttribute('language') || 'en',
+    level: root.getAttribute('level') || '',
+    kind: 'json',
+    slides
+  };
+}
+
+async function resolveLessonFromIndex(lessonId, loadJsonImpl) {
+  const clean = String(lessonId || '').trim();
+  if (!clean || clean.includes('..') || clean.includes('/')) return '';
+  try {
+    const index = await loadJsonImpl('data/lesson-index.json');
+    const courses = Array.isArray(index?.courses) ? index.courses : [];
+    for (const course of courses) {
+      for (const entry of course?.lessons || []) {
+        const path = Array.isArray(entry) ? entry[0] : entry?.path;
+        if (!path) continue;
+        const stem = String(path).split('/').pop().replace(/\.(xml|json)$/i, '');
+        if (stem === clean) return path;
+      }
+    }
+  } catch {
+    // The index is a convenience; a path stored in the homework row still works.
+  }
+  return '';
+}
+
+export async function loadHomeworkLesson(
+  lessonId,
+  { loadTextImpl = loadText, loadJsonImpl = loadJson, DOMParserImpl } = {}
+) {
+  const indexed = await resolveLessonFromIndex(lessonId, loadJsonImpl);
+  const candidates = indexed
+    ? [indexed, ...homeworkLessonCandidates(lessonId).filter((path) => path !== indexed)]
+    : homeworkLessonCandidates(lessonId);
   if (!candidates.length) throw new Error('That homework has no valid lesson id.');
 
   let lastError = null;
   for (const path of candidates) {
     try {
-      const xml = await loadTextImpl(path);
-      const parsed = parseLessonXml(xml, DOMParserImpl ? { DOMParser: DOMParserImpl } : {});
-      return toStudentLesson(parsed);
+      const text = await loadTextImpl(path);
+      if (lessonKind(path) === 'json') {
+        return normaliseJsonLesson(JSON.parse(text), path);
+      }
+      if (/<cosy-lesson[\s>]/i.test(text.slice(0, 2000))) {
+        return normaliseCosyXmlLesson(text, path, DOMParserImpl);
+      }
+      const parsed = parseLessonXml(text, DOMParserImpl ? { DOMParser: DOMParserImpl } : {});
+      return { ...toStudentLesson(parsed), kind: 'xml' };
     } catch (error) {
       lastError = error;
     }
@@ -66,6 +211,7 @@ export function filterHomeworkSlides(lesson, slideIds) {
 export async function saveCompletedClassroom(client, {
   roomId,
   lesson,
+  lessonPath = '',
   studentId,
   savedWords = []
 } = {}) {
@@ -76,7 +222,7 @@ export async function saveCompletedClassroom(client, {
   const words = normaliseSavedWords(savedWords);
   const { data, error } = await client.rpc('save_classroom_lesson', {
     p_room_id: String(roomId),
-    p_lesson_id: lesson?.id || null,
+    p_lesson_id: lessonPath || lesson?.id || null,
     p_lesson_title: lesson?.title || null,
     p_student_id: studentId || null,
     p_saved_words: words,

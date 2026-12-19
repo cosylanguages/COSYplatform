@@ -44,14 +44,20 @@ test('saved words are trimmed, de-duplicated and accept object rows', () => {
 test('homework lesson candidates support ids, folders and reject traversal', () => {
   assert.deepEqual(homeworkLessonCandidates('demo-en-b1'), [
     'data/lessons/demo-en-b1.xml',
+    'data/lessons/demo-en-b1.json',
     'lessons/demo-en-b1.xml',
-    'demo-en-b1.xml'
+    'lessons/demo-en-b1.json',
+    'demo-en-b1.xml',
+    'demo-en-b1.json'
   ]);
   assert.deepEqual(homeworkLessonCandidates('lessons/general-en-a1/demo.xml'), [
     'lessons/general-en-a1/demo.xml',
     'data/lessons/lessons/general-en-a1/demo.xml.xml',
+    'data/lessons/lessons/general-en-a1/demo.xml.json',
     'lessons/lessons/general-en-a1/demo.xml.xml',
-    'lessons/general-en-a1/demo.xml.xml'
+    'lessons/lessons/general-en-a1/demo.xml.json',
+    'lessons/general-en-a1/demo.xml.xml',
+    'lessons/general-en-a1/demo.xml.json'
   ]);
   assert.deepEqual(homeworkLessonCandidates('../secret.xml'), []);
 });
@@ -60,6 +66,7 @@ test('a homework lesson loads XML, hides teacher notes and filters assigned slid
   const loaded = [];
   const lesson = await loadHomeworkLesson('demo-en-b1', {
     DOMParserImpl: DOMParser,
+    loadJsonImpl: async () => ({ courses: [] }),
     loadTextImpl: async (path) => {
       loaded.push(path);
       return demoXml;
@@ -73,7 +80,80 @@ test('a homework lesson loads XML, hides teacher notes and filters assigned slid
   assert.deepEqual(filterHomeworkSlides(lesson, ['s4', 'missing']).map((slide) => slide.id), ['s4']);
 });
 
-test('ending a classroom sends saved words and homework ids to the RPC', async () => {
+test('published JSON decks get their cool-down/homework slide and load from the real lesson index', async () => {
+  const actual = {
+    id: 'en-b1-future-continuous-and-future-perfect-simple',
+    title: 'Future continuous and future perfect',
+    language: 'en',
+    level: 'B1',
+    homework: 'Write ten lines using future continuous.',
+    slides: [
+      { id: 'slide-1', title: '1. Objective', stage: 'warm-up', elements: [] },
+      {
+        id: 'slide-10',
+        title: '10. Review and homework',
+        stage: 'cool-down',
+        elements: [
+          { type: 'instruction', content: 'Homework: Write ten lines using future continuous.' },
+          { type: 'input', placeholder: 'Your answer' }
+        ]
+      }
+    ]
+  };
+
+  assert.deepEqual(homeworkSlideIds(actual), ['slide-10']);
+
+  const loaded = [];
+  const lesson = await loadHomeworkLesson('en-b1-future-continuous-and-future-perfect-simple', {
+    loadJsonImpl: async () => ({
+      courses: [
+        {
+          folder: 'general-english-b1',
+          lessons: [['lessons/general-english-b1/en-b1-future-continuous-and-future-perfect-simple.json', 'Future continuous', 'B1', 'en']]
+        }
+      ]
+    }),
+    loadTextImpl: async (path) => {
+      loaded.push(path);
+      if (path === 'lessons/general-english-b1/en-b1-future-continuous-and-future-perfect-simple.json') {
+        return JSON.stringify(actual);
+      }
+      throw new Error(`unexpected ${path}`);
+    }
+  });
+
+  assert.deepEqual(loaded, ['lessons/general-english-b1/en-b1-future-continuous-and-future-perfect-simple.json']);
+  assert.equal(lesson.kind, 'json');
+  assert.equal(lesson.lang, 'en');
+  assert.deepEqual(filterHomeworkSlides(lesson, ['slide-10']).map((slide) => slide.id), ['slide-10']);
+});
+
+test('published <cosy-lesson> XML homework is readable and keeps its cool-down slide', async () => {
+  const actualXml = readFileSync(
+    new URL('../lessons/general-english-a1/en-a1-w1-l1-hello-coffee-or-tea.xml', import.meta.url),
+    'utf8'
+  );
+  const lesson = await loadHomeworkLesson(
+    'lessons/general-english-a1/en-a1-w1-l1-hello-coffee-or-tea.xml',
+    {
+      DOMParserImpl: DOMParser,
+      loadJsonImpl: async () => ({ courses: [] }),
+      loadTextImpl: async (path) => {
+        if (path === 'lessons/general-english-a1/en-a1-w1-l1-hello-coffee-or-tea.xml') return actualXml;
+        throw new Error(`unexpected ${path}`);
+      }
+    }
+  );
+
+  assert.equal(lesson.kind, 'json');
+  assert.equal(lesson.id, 'en-a1-w1-l1-hello-coffee-or-tea');
+  assert.equal(lesson.slides.length, 10);
+  assert.deepEqual(homeworkSlideIds(lesson), ['w1l1-s10']);
+  assert.equal(lesson.slides[9].elements.some((element) => element.type === 'essay'), true);
+  assert.deepEqual(filterHomeworkSlides(lesson, ['w1l1-s10']).map((slide) => slide.id), ['w1l1-s10']);
+});
+
+test('ending a classroom sends the actual lesson path, saved words and homework ids to the RPC', async () => {
   const calls = [];
   const client = {
     rpc(name, args) {
@@ -85,6 +165,7 @@ test('ending a classroom sends saved words and homework ids to the RPC', async (
   const result = await saveCompletedClassroom(client, {
     roomId: 'room-1',
     lesson: demoLesson,
+    lessonPath: 'lessons/general-english-a1/en-a1-w1-l1-hello-coffee-or-tea.xml',
     studentId: 'student-1',
     savedWords: ['put off', 'put off', '  look forward to ']
   });
@@ -92,7 +173,7 @@ test('ending a classroom sends saved words and homework ids to the RPC', async (
   assert.equal(calls[0].name, 'save_classroom_lesson');
   assert.deepEqual(calls[0].args, {
     p_room_id: 'room-1',
-    p_lesson_id: 'demo-en-b1',
+    p_lesson_id: 'lessons/general-english-a1/en-a1-w1-l1-hello-coffee-or-tea.xml',
     p_lesson_title: 'Getting things done at work',
     p_student_id: 'student-1',
     p_saved_words: ['put off', 'look forward to'],

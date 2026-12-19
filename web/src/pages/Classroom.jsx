@@ -12,7 +12,7 @@ import { LessonXmlError, parseLessonXml, toStudentLesson } from '../utils/parseL
 import { homeworkSlideIds, saveCompletedClassroom } from '../services/classroomPersistence.js';
 import { selectedWord, wordAtPoint } from '../utils/wordAtPoint.js';
 
-const LESSON_ID = /^[a-z0-9][a-z0-9._-]*$/i;
+const LESSON_FILE = /^(lessons|data\/lessons)\/[a-z0-9][a-z0-9._/-]*\.(xml|json)$/i;
 
 function collectVocabulary(lesson) {
   const seen = new Set();
@@ -123,11 +123,13 @@ export default function Classroom() {
   const roleNotice = requestedRole === 'teacher' && !canTeach && status !== 'loading';
   const sessionId = params.get('session') || lessonId;
   const forceSolo = params.get('solo') === '1' || params.get('demo') === '1';
+  const fileParam = params.get('file') || '';
+  const lessonPath = LESSON_FILE.test(fileParam) ? fileParam : `data/lessons/${lessonId}.xml`;
 
   const session = useClassroomSync({
     client,
     roomId: sessionId,
-    lessonId,
+    lessonId: lessonPath,
     role: viewRole,
     user,
     name: profile?.display_name || user?.email || 'Guest',
@@ -164,15 +166,23 @@ export default function Classroom() {
     setHighlightedTerm('');
     setStudentAnswers({});
 
-    if (!LESSON_ID.test(lessonId)) {
-      setError('That lesson id is not valid.');
+    if (!LESSON_FILE.test(lessonPath)) {
+      setError('That lesson file is not valid.');
       setLoading(false);
       return undefined;
     }
 
-    loadText(`data/lessons/${lessonId}.xml`)
+    loadText(lessonPath)
       .then((xml) => {
         if (cancelled) return;
+        // Published decks are either JSON or the <cosy-lesson> XML the legacy
+        // classroom renders. Send those to the real classroom instead of
+        // pretending the authoring-spec parser understands them.
+        if (lessonPath.toLowerCase().endsWith('.json') || /<cosy-lesson[\s>]/i.test(xml.slice(0, 2000))) {
+          const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
+          window.location.replace(`${base}classroom.html?lesson=${encodeURIComponent(lessonPath)}`);
+          return;
+        }
         const parsed = parseLessonXml(xml);
         setLesson(parsed);
         setWords(collectVocabulary(parsed));
@@ -190,7 +200,7 @@ export default function Classroom() {
     return () => {
       cancelled = true;
     };
-  }, [lessonId]);
+  }, [lessonPath]);
 
   const studentLesson = useMemo(() => (lesson ? toStudentLesson(lesson) : null), [lesson]);
   const activeLesson = isTeacher ? lesson : studentLesson;
@@ -418,6 +428,7 @@ export default function Classroom() {
       const saved = await saveCompletedClassroom(client, {
         roomId: sessionId,
         lesson,
+        lessonPath,
         studentId: linkedStudentId || null,
         savedWords: words
       });

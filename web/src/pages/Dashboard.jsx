@@ -100,6 +100,89 @@ function PastLessonCard({ session }) {
   );
 }
 
+function JsonHomeworkSlide({ slide, responses, onInput }) {
+  const inputs = responses?.inputs || {};
+  const choices = responses?.choices || {};
+  return (
+    <section className="rounded-card border border-border-soft bg-warm-white p-5 shadow-paper">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-soft pb-3">
+        <h3 className="font-display text-xl font-semibold text-ink">{slide.title || 'Homework'}</h3>
+        {slide.stage ? (
+          <span className="rounded-full bg-cream px-2.5 py-0.5 font-sans text-[0.62rem] font-semibold uppercase tracking-wide text-ink-muted">
+            {slide.stage}
+          </span>
+        ) : null}
+      </div>
+      <div className="mt-4 space-y-3">
+        {(slide.elements || []).map((element, index) => {
+          const type = element.type || '';
+          if (type === 'input' || type === 'studio-input' || type === 'essay') {
+            return (
+              <label key={index} className="block">
+                <span className="mb-1 block font-reading text-xs font-semibold text-ink-muted">
+                  {element.label || element.placeholder || 'Your answer'}
+                </span>
+                <textarea
+                  value={inputs[index] || ''}
+                  onChange={(event) => onInput(index, event.target.value)}
+                  placeholder={element.placeholder || 'Write your answer…'}
+                  rows={type === 'essay' ? 5 : 2}
+                  className="w-full rounded-xl border border-border-soft bg-cream/40 px-3 py-2 font-reading text-sm text-ink outline-none focus:border-sage-soft focus:bg-warm-white"
+                />
+              </label>
+            );
+          }
+          if (type === 'test' || type === 'quiz') {
+            return (
+              <fieldset key={index} className="rounded-xl border border-border-soft bg-cream/40 p-3">
+                <legend className="px-1 font-reading text-sm font-semibold text-ink">
+                  {element.content || element.question || 'Choose an answer'}
+                </legend>
+                <div className="mt-2 space-y-1.5">
+                  {(element.options || []).map((option) => (
+                    <label key={option} className="flex cursor-pointer items-center gap-2 rounded-lg bg-warm-white px-3 py-2 font-reading text-sm text-ink-muted">
+                      <input
+                        type="radio"
+                        name={`${slide.id}-${index}`}
+                        value={option}
+                        checked={choices[index] === option}
+                        onChange={() => onInput(index, option, true)}
+                      />
+                      {option}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            );
+          }
+          if (type === 'record') {
+            return (
+              <p key={index} className="rounded-xl bg-sage-mist px-3 py-2 font-reading text-sm text-sage-deep">
+                🎙 {element.content || 'Record your answer.'}
+              </p>
+            );
+          }
+          if (type === 'blockquote') {
+            return (
+              <blockquote key={index} className="whitespace-pre-line rounded-r-xl border-l-2 border-sage-soft bg-sage-mist/60 px-3 py-2 font-reading text-sm leading-relaxed text-ink-muted">
+                {element.content}
+              </blockquote>
+            );
+          }
+          if (element.content) {
+            return (
+              <p key={index} className="whitespace-pre-line font-reading text-sm leading-relaxed text-ink-soft">
+                {element.content}
+              </p>
+            );
+          }
+          return null;
+        })}
+      </div>
+    </section>
+  );
+}
+
 function HomeworkRunner({ assignment, client, studentId, onCompleted }) {
   const [lesson, setLesson] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -182,10 +265,28 @@ function HomeworkRunner({ assignment, client, studentId, onCompleted }) {
     setResponses((current) => ({
       ...current,
       [payload.slideId]: {
+        ...(current[payload.slideId] || {}),
         gaps: payload.gaps || {},
         matching: payload.matching || {}
       }
     }));
+  }, []);
+
+  const handleJsonInput = useCallback((slideId, index, value, isChoice = false) => {
+    setResponses((current) => {
+      const previous = current[slideId] || {};
+      const field = isChoice ? 'choices' : 'inputs';
+      return {
+        ...current,
+        [slideId]: {
+          ...previous,
+          [field]: {
+            ...(previous[field] || {}),
+            [index]: value
+          }
+        }
+      };
+    });
   }, []);
 
   const finish = async () => {
@@ -237,20 +338,51 @@ function HomeworkRunner({ assignment, client, studentId, onCompleted }) {
         </span>
       </div>
 
-      <SlideStage
-        slide={activeSlide}
-        slideIndex={safeIndex}
-        totalSlides={slides.length}
-        viewRole="student"
-        syncEnabled={false}
-        revealAnswers={false}
-        instantCheck
-        initialResponses={responses[activeSlide.id] || {}}
-        onExerciseInput={handleExerciseInput}
-        onPrev={() => setSlideIndex(safeIndex - 1)}
-        onNext={() => setSlideIndex(safeIndex + 1)}
-        lessonEnded={false}
-      />
+      {lesson.kind === 'json' || activeSlide.kind === 'json' ? (
+        <div className="space-y-3">
+          <JsonHomeworkSlide
+            slide={activeSlide}
+            responses={responses[activeSlide.id] || {}}
+            onInput={(index, value, isChoice) => handleJsonInput(activeSlide.id, index, value, isChoice)}
+          />
+          <div className="flex items-center justify-between gap-2 rounded-card border border-border-soft bg-warm-white px-3 py-2 shadow-paper">
+            <button
+              type="button"
+              onClick={() => setSlideIndex(safeIndex - 1)}
+              disabled={safeIndex === 0}
+              className="inline-flex items-center gap-1.5 rounded-full border border-border-soft px-3 py-1.5 font-sans text-xs font-semibold text-ink-muted disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <ArrowLeft size={13} /> Previous
+            </button>
+            <span className="font-sans text-[0.65rem] font-semibold uppercase tracking-wide text-ink-faint">
+              {safeIndex + 1} / {slides.length}
+            </span>
+            <button
+              type="button"
+              onClick={() => setSlideIndex(safeIndex + 1)}
+              disabled={safeIndex >= slides.length - 1}
+              className="inline-flex items-center gap-1.5 rounded-full border border-border-soft px-3 py-1.5 font-sans text-xs font-semibold text-ink-muted disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              Next <ArrowRight size={13} />
+            </button>
+          </div>
+        </div>
+      ) : (
+        <SlideStage
+          slide={activeSlide}
+          slideIndex={safeIndex}
+          totalSlides={slides.length}
+          viewRole="student"
+          syncEnabled={false}
+          revealAnswers={false}
+          instantCheck
+          initialResponses={responses[activeSlide.id] || {}}
+          onExerciseInput={handleExerciseInput}
+          onPrev={() => setSlideIndex(safeIndex - 1)}
+          onNext={() => setSlideIndex(safeIndex + 1)}
+          lessonEnded={false}
+        />
+      )}
 
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-border-soft bg-warm-white px-4 py-3 shadow-paper">
         <div>

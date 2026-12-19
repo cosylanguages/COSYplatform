@@ -560,6 +560,9 @@
         <button data-requires="clear-answers" onclick="resetClassAnswers()" class="px-3 py-1.5 bg-red-600 text-white font-semibold rounded-lg text-xs hover:bg-red-700 transition touch-target">
           Reset Student Answers
         </button>
+        <button id="end-lesson-btn" data-requires="material-select" onclick="endLessonAndAssignHomework()" class="px-3 py-1.5 bg-cosy-700 text-white font-semibold rounded-lg text-xs hover:bg-cosy-800 transition touch-target">
+          End lesson &amp; assign homework
+        </button>
 
         <!-- Lesson / Board switch -->
         <div class="flex items-center space-x-1" role="group" aria-label="Stage view">
@@ -1186,6 +1189,7 @@
     let activeVideoLink = '';
     let currentLessonPath = 'default';
     let currentLessonTitle = 'Live lesson';
+    let lessonPersistenceEnded = false;
     let currentLessonMeta = null;
     let currentLessonLanguage = '';
     let classroomCourseId = '';
@@ -2118,6 +2122,7 @@
       }
       try {
         currentLessonPath = lessonPath;
+        lessonPersistenceEnded = false;
 
         // Keep quick selector dropdown in sync
         const selectEl = document.getElementById('quick-lesson-select');
@@ -2159,6 +2164,149 @@
       }
     }
 
+    function homeworkSlideIdsForCurrentLesson() {
+      const slides = Array.isArray(dynamicSlides) ? dynamicSlides : [];
+      const explicit = slides.filter(s => s.homework === true);
+      if (explicit.length) return explicit.map(s => s.id);
+      return slides
+        .filter(s => /homework/i.test(String(s.title || '')) ||
+          String(s.stage || '').toLowerCase() === 'homework' ||
+          String(s.stage || '').toLowerCase() === 'cool-down')
+        .map(s => s.id);
+    }
+
+    function collectLessonSavedWords() {
+      const seen = new Set();
+      const words = [];
+      const remember = (value) => {
+        const term = String(value || '').trim();
+        const key = term.toLowerCase();
+        if (!term || seen.has(key)) return;
+        seen.add(key);
+        words.push(term);
+      };
+
+      document.querySelectorAll('#slide-container .cosy-vocab-item[data-word]').forEach(item => {
+        try {
+          const payload = JSON.parse(item.getAttribute('data-word') || '{}');
+          remember(payload.term || payload.word);
+        } catch (err) {
+          // A malformed payload is not a reason to lose the rest of the list.
+        }
+      });
+
+      // Published JSON decks put the active vocabulary in a blockquote after the
+      // "Active vocabulary" instruction; there is no cosy-vocabulary tag there.
+      const slides = currentLessonMeta && Array.isArray(currentLessonMeta.slides)
+        ? currentLessonMeta.slides
+        : [];
+      slides.forEach(slide => {
+        const elements = Array.isArray(slide.elements) ? slide.elements : [];
+        elements.forEach((element, index) => {
+          if (element.type !== 'instruction' || !/active vocabulary|vocabulary to recycle/i.test(String(element.content || ''))) return;
+          const next = elements[index + 1];
+          if (!next || next.type !== 'blockquote') return;
+          String(next.content || '').split(/\n+/).forEach(line => {
+            const term = line.replace(/^[-•\d.\s]+/, '').trim();
+            if (term && term.length <= 80) remember(term);
+          });
+        });
+      });
+
+      return words;
+    }
+
+    async function classroomStudentForHomework() {
+      const queryStudent = new URLSearchParams(window.location.search).get('student');
+      if (queryStudent) return { id: queryStudent, name: 'Linked student' };
+      if (currentRole === 'student' && userProfile && userProfile.id) {
+        return { id: userProfile.id, name: userProfile.display_name || 'Student' };
+      }
+      const sessionId = classroomPresence && typeof classroomPresence.currentSessionId === 'function'
+        ? classroomPresence.currentSessionId()
+        : '';
+      const client = window.CosyAuth && window.CosyAuth.client;
+      if (!sessionId || !client || typeof client.rpc !== 'function') return null;
+      try {
+        const result = await client.rpc('list_session_participants', { p_session_id: sessionId });
+        if (result.error) throw result.error;
+        const student = (result.data || []).find(person => person.role === 'student' && person.status === 'active');
+        return student ? { id: student.user_id, name: student.display_name || 'Student' } : null;
+      } catch (err) {
+        console.warn('Could not read the classroom roster:', err);
+        return null;
+      }
+    }
+
+    async function endLessonAndAssignHomework() {
+      if (!can('material-select') || currentRole !== 'teacher') {
+        showTeacherOnlyToast();
+        return;
+      }
+      if (lessonPersistenceEnded) {
+        if (window.CosyUI && window.CosyUI.toast) CosyUI.toast('This lesson has already been saved.', 'info');
+        return;
+      }
+      if (!currentLessonPath || currentLessonPath === 'default') {
+        if (window.CosyUI && window.CosyUI.toast) CosyUI.toast('Load a real lesson before ending the class.', 'warning');
+        return;
+      }
+      if (!window.confirm('End this lesson and assign its homework to the linked student?')) return;
+
+      const client = window.CosyAuth && window.CosyAuth.client;
+      const sessionId = classroomPresence && typeof classroomPresence.currentSessionId === 'function'
+        ? classroomPresence.currentSessionId()
+        : '';
+      if (!client || !sessionId) {
+        if (window.CosyUI && window.CosyUI.toast) CosyUI.toast('The live classroom session is not ready yet.', 'error');
+        return;
+      }
+
+      const student = await classroomStudentForHomework();
+      if (!student || !student.id) {
+        if (window.CosyUI && window.CosyUI.toast) CosyUI.toast('Link a student before assigning homework.', 'warning');
+        return;
+      }
+
+      const button = document.getElementById('end-lesson-btn');
+      if (button) {
+        button.disabled = true;
+        button.textContent = 'Saving…';
+      }
+      try {
+        const result = await client.rpc('save_classroom_lesson', {
+          p_room_id: roomId,
+          p_lesson_id: currentLessonPath,
+          p_lesson_title: currentLessonTitle,
+          p_student_id: student.id,
+          p_saved_words: collectLessonSavedWords(),
+          p_homework_slide_ids: homeworkSlideIdsForCurrentLesson()
+        });
+        if (result.error) throw result.error;
+        lessonPersistenceEnded = true;
+        const row = Array.isArray(result.data) ? result.data[0] : result.data;
+        const slideCount = homeworkSlideIdsForCurrentLesson().length;
+        if (window.CosyUI && window.CosyUI.toast) {
+          CosyUI.toast(`Lesson saved. ${slideCount} homework slide${slideCount === 1 ? '' : 's'} assigned to ${student.name}.`, 'success');
+        }
+        if (button) button.textContent = 'Lesson saved';
+        if (classroomPresence && typeof classroomPresence.leave === 'function') {
+          classroomPresence.leave().catch(err => console.warn('Could not close presence tracking:', err));
+        }
+        return row;
+      } catch (err) {
+        console.error('Could not save the completed lesson:', err);
+        if (button) {
+          button.disabled = false;
+          button.textContent = 'End lesson & assign homework';
+        }
+        if (window.CosyUI && window.CosyUI.toast) {
+          CosyUI.toast(err.message || 'The lesson could not be saved.', 'error');
+        }
+        return null;
+      }
+    }
+
     function parseXmlLessonToSlides(xmlText) {
       resetLessonAnswerMetadata();
       resetStageHistory();
@@ -2182,6 +2330,7 @@
           id: s.getAttribute("id") || `slide-${idx+1}`,
           title: s.getAttribute("title") || `Slide ${idx+1}`,
           stage: s.getAttribute("stage") || "",
+          homework: s.getAttribute("homework") === "true",
           xmlNode: s
         });
       });
@@ -2210,6 +2359,7 @@
           id: s.id || `slide-${idx+1}`,
           title: s.title || `Slide ${idx+1}`,
           stage: s.stage || "",
+          homework: s.homework === true,
           jsonData: s
         });
       });
