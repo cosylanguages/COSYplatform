@@ -24,7 +24,6 @@ export default function Footer() {
           <ul className="mt-3 space-y-2 text-sm">
             <li><Link to="/catalog" className="text-ink-soft hover:text-sage-dark">Course catalog</Link></li>
             <li><Link to="/login" className="text-ink-soft hover:text-sage-dark">Sign in</Link></li>
-            <li><a href={asset('signup.html')} className="text-ink-soft hover:text-sage-dark">Create an account</a></li>
             <li><a href={asset('student.html')} className="text-ink-soft hover:text-sage-dark">Student workspace</a></li>
           </ul>
         </div>

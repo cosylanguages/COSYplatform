@@ -42,44 +42,33 @@ test('students are sent to their workspace from the catalog', () => {
   assert.equal(access.normalizeRole('FOUNDER'), 'founder');
 });
 
-test('the bare app root opens the profile while index.html stays the catalog', () => {
+test('the catalog page delegates its routing to the shared rule', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   assert.ok(html.includes('const isBareAppRoot ='));
   assert.ok(html.includes('bareRoot: isBareAppRoot && !lessonParam && !courseParam && !levelParam'));
   assert.ok(html.indexOf('catalogRoute({') < html.indexOf('renderPublicCatalog(authState)'));
 });
 
-test('a visitor reads the catalog and a roadmap but not a lesson', () => {
+test('a visitor cannot read the catalog, a roadmap or a lesson', () => {
   const access = loadAccessRules();
-
-  const catalog = access.catalogRoute({ authenticated: false });
-  assert.equal(catalog.action, 'render');
-  assert.equal(catalog.view, 'catalog');
-  assert.equal(catalog.role, 'visitor');
-  assert.equal(catalog.isStaff, false);
-  assert.equal(catalog.isVisitor, true);
-
-  const roadmap = access.catalogRoute({ authenticated: false, hasCourse: true, hasLevel: true });
-  assert.equal(roadmap.view, 'roadmap');
-  assert.equal(roadmap.isVisitor, true);
-  assert.equal(
-    access.catalogRoute({ authenticated: false, hasLesson: true }).action,
-    'redirect'
-  );
-  assert.equal(
-    access.catalogRoute({ authenticated: false, hasLesson: true }).target,
-    'login.html'
-  );
-  assert.equal(
-    access.catalogRoute({ authenticated: false, hasLesson: true }).needsLogin,
-    true
-  );
+  for (const options of [
+    {},
+    { hasCourse: true, hasLevel: true },
+    { hasLesson: true },
+    { bareRoot: true },
+    { bareRoot: true, search: '?lang=fr' }
+  ]) {
+    const route = access.catalogRoute({ authenticated: false, ...options });
+    assert.equal(route.action, 'redirect');
+    assert.equal(route.target, 'login.html');
+    assert.equal(route.needsLogin, true);
+  }
 });
 
-test('the bare app root sends a visitor to the catalog and a member to their workspace', () => {
+test('the bare app root sends a visitor to sign in and a member to their workspace', () => {
   const access = loadAccessRules();
-  assert.equal(access.catalogRoute({ authenticated: false, bareRoot: true }).target, 'index.html');
-  assert.equal(access.catalogRoute({ authenticated: false, bareRoot: true, search: '?lang=fr' }).target, 'index.html?lang=fr');
+  assert.equal(access.catalogRoute({ authenticated: false, bareRoot: true }).target, 'login.html');
+  assert.equal(access.catalogRoute({ authenticated: false, bareRoot: true, search: '?lang=fr' }).target, 'login.html');
   assert.equal(access.catalogRoute({ authenticated: true, role: 'student', bareRoot: true }).target, 'student.html');
   assert.equal(access.catalogRoute({ authenticated: true, role: 'teacher', bareRoot: true }).target, 'teacher.html');
   assert.equal(access.catalogRoute({ authenticated: true, role: 'founder', bareRoot: true }).target, 'founder.html');
@@ -124,10 +113,15 @@ test('the catalog page delegates its routing to the shared rule', () => {
   assert.match(html, /if \(route\.needsLogin\) \{\s*window\.location\.href = `login\.html\?redirect=/);
 });
 
-test('the roadmap offers a visitor a way to sign in', () => {
-  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  assert.ok(html.includes('const isVisitor = !(window.catalogAuthState && window.catalogAuthState.authenticated);'));
-  assert.ok(html.includes('data-i18n="common.signIn"'));
+test('the sign-in page is the private front door and offers no self sign-up', () => {
+  const html = fs.readFileSync(path.join(root, 'login.html'), 'utf8');
+  assert.ok(!html.includes('signup.html'));
+  assert.ok(!html.includes('data-ecosystem-strip'));
+  assert.ok(!html.includes('ecosystem-strip.js'));
+  assert.ok(html.includes('login.footerNote'));
+  const signup = fs.readFileSync(path.join(root, 'signup.html'), 'utf8');
+  assert.ok(!signup.includes('id="signup-form"'));
+  assert.ok(signup.includes('Accounts are created by the founder'));
 });
 
 test('the hub page checks the signed-in role before rendering', () => {

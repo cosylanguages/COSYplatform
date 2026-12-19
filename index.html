@@ -236,7 +236,6 @@
   <script src="shared/js/auth-guard.js?v=20261207-3"></script>
   <script src="shared/js/auth-sso.js?v=20261207-2"></script>
   <script src="shared/js/access-rules.js?v=20261207-3"></script>
-  <script src="shared/js/cms-editor.js?v=20261207-3"></script>
   <script src="shared/js/i18n.js?v=20261207-3"></script>
   <script src="shared/js/lang-switcher.js?v=20261207-3"></script>
   <script src="shared/js/lesson-resolver.js?v=20261211-2"></script>
@@ -304,9 +303,8 @@
       await window.CosyI18n.ready;
 
       const authState = await checkAuthentication();
-      // The catalog is the public face of the platform: a visitor may read the
-      // course list and a roadmap, but every lesson link still asks for an
-      // account. `CosyAccess.catalogRoute` owns that decision.
+      // The catalog is private: `CosyAccess.catalogRoute` sends anyone without
+      // a session to the sign-in page before any course or roadmap renders.
       const currentPath = window.location.pathname;
       const isBareAppRoot = /\/$/.test(currentPath) || /\/COSYplatform$/.test(currentPath);
       const route = window.CosyAccess
@@ -633,7 +631,7 @@
       const accountActions = signedIn
         ? `<a href="profile.html" class="btn catalog-profile-button">My Profile</a>
            <a href="${workspaceHref}" class="btn" style="background: var(--hub-primary) !important; color: var(--editorial-on-accent) !important; border-color: transparent !important;">Open workspace →</a>`
-        : `<a href="signup.html" class="btn catalog-profile-button" data-i18n="signup.submitBtn">${window.CosyI18n.t('signup.submitBtn')}</a>
+        : `<a href="login.html" class="btn catalog-profile-button" data-i18n="login.submitBtn">${window.CosyI18n.t('login.submitBtn')}</a>
            <a href="${signInUrl}" class="btn" style="background: var(--hub-primary) !important; color: var(--editorial-on-accent) !important; border-color: transparent !important;" data-i18n="common.signIn">${window.CosyI18n.t('common.signIn')}</a>`;
 
       const totalPublished = fullManifest.filter(catalogIsPublished).length;
@@ -865,7 +863,7 @@
               </div>
               <div style="display: flex; align-items: center; gap: 12px;">
                 <div id="header-lang-switcher"></div>
-                ${isVisitor ? `<a href="signup.html" class="btn catalog-profile-button" data-i18n="signup.submitBtn">${window.CosyI18n.t('signup.submitBtn')}</a>
+                ${isVisitor ? `<a href="login.html" class="btn catalog-profile-button" data-i18n="login.submitBtn">${window.CosyI18n.t('login.submitBtn')}</a>
                 <a href="login.html?redirect=${encodeURIComponent(window.location.href)}&v=20261125-2" class="btn" style="background: var(--hub-primary) !important; color: var(--editorial-on-accent) !important; border-color: transparent !important;" data-i18n="common.signIn">${window.CosyI18n.t('common.signIn')}</a>` : ''}
                 <a href="index.html" style="color: var(--cosy-color-ink-muted, #64748b); text-decoration: none; font-size: 0.9rem;" data-i18n="common.backToCatalog">${window.CosyI18n.t('common.backToCatalog')}</a>
               </div>

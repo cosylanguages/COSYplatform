@@ -60,6 +60,19 @@ async function copyPages() {
   }
 }
 
+async function promoteLoginPage() {
+  // Vite owns dist/index.html for the React app. The public front door is the
+  // sign-in page, so keep the app at app.html and publish login.html at the root.
+  const builtIndex = path.join(DIST, 'index.html');
+  const loginPage = path.join(DIST, 'login.html');
+  if (existsSync(builtIndex)) {
+    await cp(builtIndex, path.join(DIST, 'app.html'));
+  }
+  if (existsSync(loginPage)) {
+    await cp(loginPage, path.join(DIST, 'index.html'));
+  }
+}
+
 async function rewriteSharedScripts() {
   for (const rel of REWRITE_SCRIPTS) {
     const file = path.join(DIST, rel);
@@ -80,6 +93,7 @@ async function main() {
   await mkdir(DIST, { recursive: true });
   await copyDirectories();
   await copyPages();
+  await promoteLoginPage();
   await rewriteSharedScripts();
   await copyRootFiles();
   console.log('[copy-legacy] published legacy pages (catalog as catalog.html) and assets into dist/');

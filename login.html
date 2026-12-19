@@ -14,7 +14,6 @@
   <script src="shared/js/config.js?v=20261207-3"></script>
   <script src="shared/js/access-rules.js?v=20261214-1"></script>
   <script src="shared/js/auth-sso.js?v=20261207-2"></script>
-  <script src="shared/js/cms-editor.js?v=20261207-3"></script>
   <script src="shared/js/i18n.js?v=20261207-3"></script>
   <script src="shared/js/lang-switcher.js?v=20261207-3"></script>
   <style>
@@ -158,20 +157,37 @@
 
 
   </style>
-  <link rel="stylesheet" href="https://cosylanguages.github.io/COSYlanguages/css/ecosystem-strip.css?v=20261202-3">
   <link rel="stylesheet" href="shared/css/editorial.css?v=20261207-6">
   <link rel="stylesheet" href="shared/css/print-look.css?v=20261207-1">
+  <style>
+    .login-topbar-contact {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 0 14px;
+      border: 1px solid var(--cosy-color-border, rgba(74, 107, 80, 0.2));
+      border-radius: 999px;
+      color: var(--cosy-color-ink, #1c1917);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .login-topbar-contact:hover {
+      border-color: var(--cosy-platform-accent, #0284c7);
+      color: var(--cosy-platform-accent, #0284c7);
+    }
+  </style>
 </head>
 <body class="login-page">
-<div data-ecosystem-strip data-self="platform"></div>
 
 <div class="cosy-platform-topbar">
-  <a class="cosy-platform-brand" href="index.html" aria-label="COSYplatform home">
+  <a class="cosy-platform-brand" href="login.html" aria-label="COSYplatform sign in">
     <img src="shared/img/favicon.svg" alt="" width="26" height="26">
     <span>COSYplatform</span>
   </a>
-  <nav class="cosy-global-links" data-ecosystem-links aria-label="COSYlanguages ecosystem"></nav>
-  <div class="cosy-global-tools" data-ecosystem-tools></div>
+  <a class="login-topbar-contact" href="https://wa.me/330766784195?text=Hi!" target="_blank" rel="noopener">Contact us</a>
 </div>
 
   <main class="login-shell">
@@ -194,7 +210,7 @@
         <article class="login-role login-role--founder">
           <span>03</span>
           <h2>For the school</h2>
-          <p>A clear view of the whole learning ecosystem.</p>
+          <p>A clear view of the whole school.</p>
         </article>
       </div>
 
@@ -231,11 +247,8 @@
         <button type="submit" id="submit-btn" class="btn-submit" data-i18n="login.submitBtn">Sign In</button>
       </form>
 
-      <div class="footer-note">
-        <a href="signup.html" data-i18n="login.createAccount">New here? Create an account</a>
-      </div>
       <div class="footer-note" data-i18n="login.footerNote">
-        Teacher and founder accounts are created by the founder.
+        All accounts are created by the founder. Contact us if you need access.
       </div>
     </section>
   </main>
@@ -433,6 +446,5 @@
       }
     });
   </script>
-  <script src="https://cosylanguages.github.io/COSYlanguages/js/ecosystem-strip.js?v=20261202-3" defer></script>
 </body>
 </html>

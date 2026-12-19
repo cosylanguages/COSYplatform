@@ -1,8 +1,6 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { ArrowRight, LogIn, ShieldCheck } from 'lucide-react';
 import { goToWorkspace, useAuth, workspaceFor } from '../lib/auth.jsx';
-import { asset } from '../lib/data.js';
 
 export default function Login() {
   const { user, profile, role, signIn, signOut, client, status, error } = useAuth();
@@ -110,20 +108,10 @@ export default function Login() {
               <LogIn size={15} /> {busy ? 'Signing in…' : status === 'loading' ? 'Connecting…' : 'Sign in'}
             </button>
             <p className="mt-4 text-center text-sm text-ink-muted">
-              No account yet?{' '}
-              <a href={asset('signup.html')} className="font-semibold text-sage-dark hover:underline">
-                Create one
-              </a>
+              Accounts are created by the founder. Contact us if you need access.
             </p>
           </form>
         )}
-        <p className="mt-5 border-t border-border-soft pt-4 text-xs text-ink-faint">
-          Prefer the full catalog without signing in?{' '}
-          <Link to="/catalog" className="font-semibold text-sage-dark hover:underline">
-            Browse courses
-          </Link>
-          .
-        </p>
       </div>
     </div>
   );

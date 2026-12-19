@@ -10,7 +10,7 @@ import Classroom from './pages/Classroom.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import Login from './pages/Login.jsx';
 import NotFound from './pages/NotFound.jsx';
-import { AuthProvider } from './lib/auth.jsx';
+import { AuthProvider, useAuth } from './lib/auth.jsx';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -44,12 +44,42 @@ function Shell() {
   );
 }
 
+function RequireAuth({ children }) {
+  const { status, user } = useAuth();
+
+  useEffect(() => {
+    if (status !== 'ready' || user) return;
+    const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
+    const here = window.location.href;
+    window.location.replace(`${base}login.html?redirect=${encodeURIComponent(here)}`);
+  }, [status, user]);
+
+  if (status === 'loading') {
+    return (
+      <div className="grid min-h-screen place-items-center font-reading text-sm text-ink-muted">
+        Checking access…
+      </div>
+    );
+  }
+  if (status === 'error') {
+    return (
+      <div className="grid min-h-screen place-items-center px-6 text-center font-reading text-sm text-ink-muted">
+        The platform could not be reached. Sign in again from the login page.
+      </div>
+    );
+  }
+  if (!user) return null;
+  return children;
+}
+
 export default function App() {
   return (
     <AuthProvider>
       <HashRouter>
         <ScrollToTop />
-        <Shell />
+        <RequireAuth>
+          <Shell />
+        </RequireAuth>
       </HashRouter>
     </AuthProvider>
   );

@@ -54,10 +54,9 @@
   /**
    * Decides what the catalog entry point does for the current session.
    *
-   * A visitor reads the catalog and a roadmap; a lesson link still asks for an
-   * account. A signed-in student is sent to their workspace, staff stay. The
-   * bare app root is the front door, so everyone signed in lands on the
-   * workspace for their role.
+   * The catalog is private: anyone without a session is sent to the sign-in
+   * page before any course, roadmap or lesson content is rendered. A signed-in
+   * student is sent to their workspace; staff may browse the catalog.
    *
    * @param {{authenticated?: boolean, role?: string, bareRoot?: boolean, hasLesson?: boolean,
    *   hasCourse?: boolean, hasLevel?: boolean, search?: string}} options
@@ -71,18 +70,19 @@
     const role = authenticated ? normalizeRole(opts.role) : 'visitor';
     const isStaff = authenticated && STAFF_ROLES.includes(role);
 
+    if (!authenticated) {
+      return { action: 'redirect', target: 'login.html', needsLogin: true };
+    }
+
     if (opts.bareRoot) {
-      return authenticated
-        ? { action: 'redirect', target: landingForRole(role) || 'profile.html' }
-        : { action: 'redirect', target: 'index.html' + search };
+      return { action: 'redirect', target: landingForRole(role) || 'profile.html' };
     }
 
     if (opts.hasLesson) {
-      if (!authenticated) return { action: 'redirect', target: 'login.html', needsLogin: true };
       return { action: 'redirect', target: (isStaff ? WORKSPACES.teacher : WORKSPACES.student) + search };
     }
 
-    if (authenticated && !isStaff) {
+    if (!isStaff) {
       return { action: 'redirect', target: workspaceForRole(role) + search };
     }
 
@@ -91,7 +91,7 @@
       view: opts.hasCourse && opts.hasLevel ? 'roadmap' : 'catalog',
       role,
       isStaff,
-      isVisitor: !authenticated
+      isVisitor: false
     };
   }
 
