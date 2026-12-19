@@ -17,7 +17,7 @@
     <cosy-record time="60"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l3-moya-semya-s2" title="2. Слова семьи: девять слов" stage="input">
+  <cosy-slide id="ru-a1-w1-l3-moya-semya-s2" title="2. Семья и домашние животные: тринадцать новых слов" stage="input">
     <cosy-instruction>🔗 Слово → картинка.</cosy-instruction>
     <cosy-match id="ru-w1l3-match">
       <cosy-match-item src="lessons/_media/family/family-1-father.svg" alt="1" answer="отец"/>
@@ -30,7 +30,7 @@
       <cosy-match-item src="lessons/_media/family/family-8-wife.svg" alt="8" answer="жена"/>
       <cosy-match-item src="lessons/_media/family/family-9-friend.svg" alt="9" answer="друг"/>
       </cosy-match>
-    <cosy-instruction>📚 9 слов. Прочитай, что они значат.</cosy-instruction>
+    <cosy-instruction>📚 13 слов. Прочитай, что они значат.</cosy-instruction>
     <cosy-vocabulary title="Слова семьи" language="ru">
       <cosy-vocabulary-item word="отец" icon="lessons/_media/family/family-1-father.svg" pos="noun" cosydata="ru:otets:noun" definition="Мужчина по отношению к своим детям." example="Мой отец работает в большой больнице."/>
       <cosy-vocabulary-item word="мать" icon="lessons/_media/family/family-2-mother.svg" pos="noun" cosydata="ru:mat:noun" definition="Женщина по отношению к своим детям." example="Моя мать готовит вкусный обед сегодня."/>
@@ -41,6 +41,10 @@
       <cosy-vocabulary-item word="муж" icon="lessons/_media/family/family-7-husband.svg" pos="noun" cosydata="ru:muzh:noun" definition="Женат мужчина по отношению к своей жене." example="Её муж работает инженером на заводе."/>
       <cosy-vocabulary-item word="жена" icon="lessons/_media/family/family-8-wife.svg" pos="noun" cosydata="ru:zhena:noun" definition="Замужняя женщина по отношению к своему мужу." example="Его жена преподаёт английский язык студентам."/>
       <cosy-vocabulary-item word="друг" icon="lessons/_media/family/family-9-friend.svg" pos="noun" cosydata="ru:drug:noun" definition="Близкий человек, с которым связывает дружба." example="Мой лучший друг живёт в этом доме."/>
+      <cosy-vocabulary-item word="семья" icon="lessons/_media/family/family-0-family.svg" pos="существительное (ж. р.)" cosydata="" definition="люди, которые связаны родством" example="Моя семья небольшая."/>
+      <cosy-vocabulary-item word="кошка" pos="существительное (ж. р.)" cosydata="" definition="небольшое животное, которое живёт с людьми" example="Кошка спит на стуле."/>
+      <cosy-vocabulary-item word="собака" pos="существительное (ж. р.)" cosydata="" definition="животное, которое живёт с людьми" example="Наша собака чёрная."/>
+      <cosy-vocabulary-item word="домашнее животное" pos="существительное (ср. р.)" cosydata="" definition="животное, которое живёт дома" example="Кошка — домашнее животное."/>
       </cosy-vocabulary>
     <cosy-instruction>↔️ Соедини пары.</cosy-instruction>
     <cosy-pairs id="ru-w1l3-pairs">
@@ -261,7 +265,7 @@
   <cosy-slide id="ru-a1-w1-l3-moya-semya-s11" title="11. Конец" stage="cool-down">
     <cosy-instruction>✅ Сегодня ты знаешь:</cosy-instruction>
     <ul>
-          <li>девять слов семьи: отец, мать, сын, дочь, брат, сестра, муж, жена, друг;</li>
+          <li>тринадцать слов о семье и домашних животных: отец, мать, сын, дочь, брат, сестра, муж, жена, друг, семья, кошка, собака, домашнее животное;</li>
           <li>«У меня есть …», «У меня нет …», «У тебя есть …?»;</li>
           <li>мой / моя / мои, твой, его, её, наш, их;</li>
           <li>«Это …», «Кто это?», «Как его зовут?».</li>
@@ -270,7 +274,7 @@
     <cosy-essay>
           <cosy-essay-topic>Это моя семья. Это мой … . Его / Её зовут … . У меня есть … .</cosy-essay-topic>
         </cosy-essay>
-    <cosy-instruction>🏠 Дома: девять слов семьи с мой / моя / мои. Два раза.</cosy-instruction>
+    <cosy-instruction>🏠 Дома: тринадцать слов о семье и домашних животных с мой / моя / мои. Два раза.</cosy-instruction>
     <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
   </cosy-slide>
 </cosy-lesson>

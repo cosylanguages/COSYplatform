@@ -2787,3 +2787,9 @@ resume from `classroom_homework.responses`; answers save after a short debounce 
 `Mark homework done` writes `completed_at`. Tests: `tests/classroom-persistence.test.mjs` and
 `tests/classroom-tables-migration.test.js`.
 
+
+## Week 1 content and the catalog roadmap (2026-12-19)
+- Week 1 Lesson 2 opens with the greeting exchange on slide 1 (`How are you?` / `I'm fine, thank you.`) in all five languages.
+- Week 1 Lesson 3 teaches thirteen words: the nine family words plus `family, cat, dog, pet` (localised). `scripts/lesson-build/week_decks/l3_family.py` keeps the four in `EXTRA_WORDS`; the five XML decks are generated, not hand-edited.
+- The catalog roadmap is grouped by `sequence[].unit`: `index.html` (`renderPublicRoadmap`) and `hub.html` (`renderRoadmapViewer`) both render `.roadmap-units` / `.roadmap-unit`, one unit heading followed by its lessons, instead of the old flat card grid.
+- The React catalog is staff-only: `web/src/App.jsx` wraps `/catalog` and `/course/:courseId` in `RequireStaff`; `Header` and `Footer` hide the catalog link for students. Legacy `catalog.html` uses `CosyAccess.catalogRoute`, which already sends students to their workspace.

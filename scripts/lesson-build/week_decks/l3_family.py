@@ -67,6 +67,39 @@ WORDS = {
     ],
 }
 
+EXTRA_WORDS = {
+    'en': [
+        ('family', 'family-0-family.svg', 'a group of people who are related', 'My family is small.'),
+        ('cat', '', 'a small animal that lives with people', 'The cat sleeps on the chair.'),
+        ('dog', '', 'an animal that lives with people', 'Our dog is black.'),
+        ('pet', '', 'an animal you keep at home', 'A cat is a pet.'),
+    ],
+    'fr': [
+        ('famille', 'family-0-family.svg', 'les personnes qui sont liées', 'Ma famille est petite.'),
+        ('chat', '', 'un petit animal qui vit avec les gens', 'Le chat dort sur la chaise.'),
+        ('chien', '', 'un animal qui vit avec les gens', 'Notre chien est noir.'),
+        ('animal de compagnie', '', 'un animal qui vit à la maison', 'Un chat est un animal de compagnie.'),
+    ],
+    'it': [
+        ('famiglia', 'family-0-family.svg', 'le persone legate tra loro', 'La mia famiglia è piccola.'),
+        ('gatto', '', 'un piccolo animale che vive con le persone', 'Il gatto dorme sulla sedia.'),
+        ('cane', '', 'un animale che vive con le persone', 'Il nostro cane è nero.'),
+        ('animale domestico', '', 'un animale che vive in casa', 'Un gatto è un animale domestico.'),
+    ],
+    'ru': [
+        ('семья', 'family-0-family.svg', 'люди, которые связаны родством', 'Моя семья небольшая.'),
+        ('кошка', '', 'небольшое животное, которое живёт с людьми', 'Кошка спит на стуле.'),
+        ('собака', '', 'животное, которое живёт с людьми', 'Наша собака чёрная.'),
+        ('домашнее животное', '', 'животное, которое живёт дома', 'Кошка — домашнее животное.'),
+    ],
+    'el': [
+        ('οικογένεια', 'family-0-family.svg', 'οι άνθρωποι που είναι συγγενείς', 'Η οικογένειά μου είναι μικρή.'),
+        ('γάτα', '', 'ένα μικρό ζώο που ζει με ανθρώπους', 'Η γάτα κοιμάται στην καρέκλα.'),
+        ('σκύλος', '', 'ένα ζώο που ζει με ανθρώπους', 'Ο σκύλος μας είναι μαύρος.'),
+        ('κατοικίδιο', '', 'ένα ζώο που ζει στο σπίτι', 'Η γάτα είναι κατοικίδιο.'),
+    ],
+}
+
 SLUGS = {
     'en': 'my-family',
     'fr': 'ma-famille',
@@ -88,7 +121,7 @@ T['en'] = dict(
               'B: You have a brother!',
               'A: Yes. And one sister.'],
     s1_in='This is my … . His name is … .',
-    s2='2. Family words: nine new words', list1='Family words', cover='My family',
+    s2='2. Family and pets: thirteen new words', list1='Family words', cover='My family',
     pairs=[('father', 'mother'), ('son', 'daughter'), ('brother', 'sister'), ('husband', 'wife')],
     g1='3. I have, you have, he has',
     g1_bullets=['<strong>I have</strong> one brother. · <strong>You have</strong> one sister.',
@@ -159,12 +192,12 @@ T['en'] = dict(
              'We are four: my mother, my father, my brother and I.'],
     w_in='This is my family. …',
     e='11. The end',
-    e_bullets=['nine family words: father, mother, son, daughter, brother, sister, husband, wife, friend;',
+    e_bullets=['thirteen family and pet words: father, mother, son, daughter, brother, sister, husband, wife, friend, family, cat, dog, pet;',
                'have and has: I have, you have, he has, she has, we have, they have;',
                'my, your, his, her, our, their;',
                '«This is …», «Who is this?», «Do you have a brother?».'],
     e_essay='This is my family. This is my … . His / Her name is … . I have … .',
-    e_home='the nine family words with my and his/her. Twice.',
+    e_home='the thirteen family and pet words with my and his/her. Twice.',
 )
 
 T['fr'] = dict(
@@ -178,7 +211,7 @@ T['fr'] = dict(
               'B : Tu as un frère !',
               'A : Oui. Et une sœur.'],
     s1_in='Voici mon / ma … . Il / Elle s’appelle … .',
-    s2='2. Les mots de la famille : neuf mots', list1='Les mots de la famille', cover='Ma famille',
+    s2='2. La famille et les animaux : treize nouveaux mots', list1='Les mots de la famille', cover='Ma famille',
     pairs=[('père', 'mère'), ('fils', 'fille'), ('frère', 'sœur'), ('mari', 'femme')],
     g1='3. j’ai, tu as, il a',
     g1_bullets=['<strong>J’ai</strong> un frère. · <strong>Tu as</strong> une sœur.',
@@ -250,12 +283,12 @@ T['fr'] = dict(
              'Nous sommes quatre : ma mère, mon père, mon frère et moi.'],
     w_in='Voici ma famille. …',
     e='11. La fin',
-    e_bullets=['neuf mots de la famille : père, mère, fils, fille, frère, sœur, mari, femme, ami ;',
+    e_bullets=['treize mots de la famille et des animaux : père, mère, fils, fille, frère, sœur, mari, femme, ami, famille, chat, chien, animal de compagnie ;',
                'le verbe avoir : j’ai, tu as, il a, nous avons, vous avez, ils ont ;',
                'les possessifs mon/ma/mes, ton/ta/tes, son/sa/ses, notre/nos ;',
                '« Voici … », « Qui est-ce ? », « Tu as un frère ? ».'],
     e_essay='Voici ma famille. Voici mon / ma … . Il / Elle s’appelle … . J’ai … .',
-    e_home='les neuf mots avec mon / ma / mes. Deux fois.',
+    e_home='les treize mots de la famille et des animaux avec mon / ma / mes. Deux fois.',
 )
 
 T['it'] = dict(
@@ -269,7 +302,7 @@ T['it'] = dict(
               'B: Hai un fratello!',
               'A: Sì. E una sorella.'],
     s1_in='Questo è mio … . Si chiama … .',
-    s2='2. Le parole della famiglia: nove parole', list1='Le parole della famiglia', cover='La mia famiglia',
+    s2='2. La famiglia e gli animali: tredici parole nuove', list1='Le parole della famiglia', cover='La mia famiglia',
     pairs=[('padre', 'madre'), ('figlio', 'figlia'), ('fratello', 'sorella'), ('marito', 'moglie')],
     g1='3. ho, hai, ha',
     g1_bullets=['<strong>Ho</strong> un fratello. · <strong>Hai</strong> una sorella.',
@@ -341,12 +374,12 @@ T['it'] = dict(
              'Siamo in quattro: mia madre, mio padre, mio fratello e io.'],
     w_in='Questa è la mia famiglia. …',
     e='11. La fine',
-    e_bullets=['nove parole della famiglia: padre, madre, figlio, figlia, fratello, sorella, marito, moglie, amico;',
+    e_bullets=['tredici parole della famiglia e degli animali: padre, madre, figlio, figlia, fratello, sorella, marito, moglie, amico, famiglia, gatto, cane, animale domestico;',
                'il verbo avere: ho, hai, ha, abbiamo, avete, hanno;',
                'i possessivi mio/mia/miei, tuo/tua/tuoi, suo/sua/suoi, nostro/nostra;',
                '« Questa è … », « Chi è? », « Hai un fratello? ».'],
     e_essay='Questa è la mia famiglia. Questo è mio … . Si chiama … . Ho … .',
-    e_home='le nove parole con mio / mia / miei. Due volte.',
+    e_home='le tredici parole della famiglia e degli animali con mio / mia / miei. Due volte.',
 )
 
 T['ru'] = dict(
@@ -360,7 +393,7 @@ T['ru'] = dict(
               'B: У тебя есть брат!',
               'A: Да. И сестра.'],
     s1_in='Это мой … . Его / Её зовут … .',
-    s2='2. Слова семьи: девять слов', list1='Слова семьи', cover='Моя семья',
+    s2='2. Семья и домашние животные: тринадцать новых слов', list1='Слова семьи', cover='Моя семья',
     pairs=[('отец', 'мать'), ('сын', 'дочь'), ('брат', 'сестра'), ('муж', 'жена')],
     g1='3. У меня есть …',
     g1_bullets=['<strong>У меня есть</strong> брат. · <strong>У тебя есть</strong> сестра.',
@@ -431,12 +464,12 @@ T['ru'] = dict(
              'Нас четверо: мама, папа, брат и я.'],
     w_in='Это моя семья. …',
     e='11. Конец',
-    e_bullets=['девять слов семьи: отец, мать, сын, дочь, брат, сестра, муж, жена, друг;',
+    e_bullets=['тринадцать слов о семье и домашних животных: отец, мать, сын, дочь, брат, сестра, муж, жена, друг, семья, кошка, собака, домашнее животное;',
                '«У меня есть …», «У меня нет …», «У тебя есть …?»;',
                'мой / моя / мои, твой, его, её, наш, их;',
                '«Это …», «Кто это?», «Как его зовут?».'],
     e_essay='Это моя семья. Это мой … . Его / Её зовут … . У меня есть … .',
-    e_home='девять слов семьи с мой / моя / мои. Два раза.',
+    e_home='тринадцать слов о семье и домашних животных с мой / моя / мои. Два раза.',
 )
 
 T['el'] = dict(
@@ -450,7 +483,7 @@ T['el'] = dict(
               'B: Έχεις αδερφό!',
               'A: Ναι. Και αδερφή.'],
     s1_in='Αυτός είναι ο … . Τον / Την λένε … .',
-    s2='2. Οι λέξεις της οικογένειας: εννέα λέξεις', list1='Οι λέξεις της οικογένειας', cover='Η οικογένειά μου',
+    s2='2. Η οικογένεια και τα κατοικίδια: δεκατρείς νέες λέξεις', list1='Οι λέξεις της οικογένειας', cover='Η οικογένειά μου',
     pairs=[('πατέρας', 'μητέρα'), ('γιος', 'κόρη'), ('αδερφός', 'αδερφή'), ('άντρας', 'γυναίκα')],
     g1='3. έχω, έχεις, έχει',
     g1_bullets=['<strong>Έχω</strong> έναν αδερφό. · <strong>Έχεις</strong> μια αδερφή.',
@@ -522,12 +555,12 @@ T['el'] = dict(
              'Είμαστε τέσσερις: η μητέρα μου, ο πατέρας μου, ο αδερφός μου και εγώ.'],
     w_in='Αυτή είναι η οικογένειά μου. …',
     e='11. Το τέλος',
-    e_bullets=['εννέα λέξεις: πατέρας, μητέρα, γιος, κόρη, αδερφός, αδερφή, σύζυγος, γυναίκα, φίλος·',
+    e_bullets=['δεκατρείς λέξεις για την οικογένεια και τα κατοικίδια: πατέρας, μητέρα, γιος, κόρη, αδερφός, αδερφή, σύζυγος, γυναίκα, φίλος, οικογένεια, γάτα, σκύλος, κατοικίδιο·',
                'το ρήμα έχω: έχω, έχεις, έχει, έχουμε, έχετε, έχουν·',
                'η κτητική μετά το ουσιαστικό: ο πατέρας μου, η μητέρα σου·',
                '«Αυτός είναι …», «Ποιος είναι;», «Έχεις αδερφό;».'],
     e_essay='Αυτή είναι η οικογένειά μου. Αυτός είναι ο … . Τον / Την λένε … . Έχω … .',
-    e_home='τις εννέα λέξεις με «μου». Δύο φορές.',
+    e_home='τις δεκατρείς λέξεις για την οικογένεια και τα κατοικίδια με «μου». Δύο φορές.',
 )
 
 
@@ -535,6 +568,10 @@ def build(lang):
     t = T[lang]
     s = S[lang]
     words = [word(lang, text, FAMILY + icon, fallback) for text, icon, fallback in WORDS[lang]]
+    words += [
+        word(lang, text, FAMILY + icon if icon else '', fallback, example)
+        for text, icon, fallback, example in EXTRA_WORDS[lang]
+    ]
     n = len(words)
 
     slides = [

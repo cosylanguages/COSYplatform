@@ -132,6 +132,16 @@ test('the hub page checks the signed-in role before rendering', () => {
   assert.ok(html.indexOf('if (!isStaff)') < html.indexOf('renderHubCatalog('));
 });
 
+test('the React catalog and course routes are staff-only', () => {
+  const app = fs.readFileSync(path.join(root, 'web/src/App.jsx'), 'utf8');
+  assert.ok(app.includes('function RequireStaff'));
+  assert.ok(app.includes("role !== 'teacher' && role !== 'founder'"));
+  assert.ok(app.includes('<RequireStaff><Catalog /></RequireStaff>'));
+  assert.ok(app.includes('<RequireStaff><Course /></RequireStaff>'));
+  const header = fs.readFileSync(path.join(root, 'web/src/components/Header.jsx'), 'utf8');
+  assert.ok(header.includes("item.to !== '/catalog' || canBrowseCatalog"));
+});
+
 test('the student catalog merges granted courses that the manifest lacks', () => {
   const html = fs.readFileSync(path.join(root, 'student.html'), 'utf8');
   assert.ok(html.includes('async function withGrantedCourses(manifest)'));

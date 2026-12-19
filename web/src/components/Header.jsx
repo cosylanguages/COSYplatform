@@ -19,6 +19,8 @@ export default function Header() {
   const { user, profile, role, signOut } = useAuth();
   const [open, setOpen] = useState(false);
   const workspace = workspaceFor(role);
+  const canBrowseCatalog = role === 'teacher' || role === 'founder';
+  const navItems = NAV.filter((item) => item.to !== '/catalog' || canBrowseCatalog);
 
   const close = () => setOpen(false);
 
@@ -36,7 +38,7 @@ export default function Header() {
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
-          {NAV.map((item) => (
+          {navItems.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
@@ -126,7 +128,7 @@ export default function Header() {
       {open ? (
         <div className="border-t border-border-soft bg-warm-white px-5 pb-5 pt-3 md:hidden">
           <div className="flex flex-col gap-1">
-            {NAV.map((item) => (
+            {navItems.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}

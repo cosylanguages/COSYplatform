@@ -460,55 +460,60 @@
             </div>
             <h2 style="font-size: 1.4rem; color: var(--cosy-color-ink, #0f172a); margin-bottom: 6px;" data-i18n-skip>${roadmap.title}</h2>
             <p style="color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 20px;">${summaryText}</p>
-            <div class="unit-grid">
+            <div class="roadmap-units" style="display: flex; flex-direction: column; gap: 30px;">
         `;
 
+        const units = [];
         roadmap.sequence.forEach(item => {
-          const state = window.CosyLessons.getLessonState(item, role);
-          const lessonPath = window.CosyLessons.getLessonPath(item);
+          const unit = item.unit || 'Lessons';
+          let group = units.find(entry => entry.unit === unit);
+          if (!group) { group = { unit, lessons: [] }; units.push(group); }
+          group.lessons.push(item);
+        });
+
+        units.forEach(group => {
+          html += `
+            <section class="roadmap-unit">
+              <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px;">
+                <h3 style="margin: 0; font-size: 1.05rem; font-weight: 800; color: var(--cosy-color-ink, #0f172a);" data-i18n-skip>${group.unit}</h3>
+                <span style="font-size: 0.75rem; font-weight: 700; color: var(--cosy-color-ink-muted, #64748b); white-space: nowrap;">${window.CosyI18n.tp('common.lessons', group.lessons.length)}</span>
+              </div>
+              <div style="border-top: 1px solid var(--border-color, #e2e8f0);">
+          `;
+
+          group.lessons.forEach(item => {
+            const state = window.CosyLessons.getLessonState(item, role);
+            const lessonPath = window.CosyLessons.getLessonPath(item);
+            const row = 'display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 12px 4px; border-bottom: 1px solid var(--border-color, #e2e8f0);';
 
           if (state === 'available') {
             html += `
-              <div class="unit-card">
-                <div>
-                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                    <span style="font-size: 0.75rem; color: var(--cosy-color-ink-muted, #64748b); font-weight: 600;">${window.CosyI18n.t('common.lessonNumber', { number: item.lessonNumber })}</span>
-                  </div>
-                  <h3 style="margin: 6px 0;" data-i18n-skip>${item.title}</h3>
-                  ${item.unit ? `<p style="font-size: 0.8rem; color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 12px;" data-i18n-skip>${item.unit}</p>` : ''}
-                </div>
-                <div style="display: flex; gap: 6px; flex-direction: column; margin-top: 10px;">
-                  <a href="${targetPage}?lesson=${encodeURIComponent(lessonPath)}&course=${encodeURIComponent(courseId)}" class="btn" style="background: var(--hub-primary, #0369a1); text-align: center;" data-i18n="common.openLesson">${window.CosyI18n.t('common.openLesson')}</a>
-                </div>
-              </div>
+              <a href="${targetPage}?lesson=${encodeURIComponent(lessonPath)}&course=${encodeURIComponent(courseId)}" style="${row} text-decoration: none; color: inherit;">
+                <span style="font-size: 0.85rem; font-weight: 700; color: var(--cosy-color-ink-muted, #64748b); text-align: right;">${item.lessonNumber}</span>
+                <span style="font-size: 0.98rem; font-weight: 600; color: var(--cosy-color-ink, #0f172a);" data-i18n-skip>${item.title}</span>
+                <span style="font-size: 0.78rem; font-weight: 700; color: var(--hub-primary, #0369a1);" data-i18n="common.openLesson">${window.CosyI18n.t('common.openLesson')} →</span>
+              </a>
             `;
           } else if (state === 'teacher-led') {
             html += `
-              <div class="unit-card" style="opacity: 0.6; background: var(--subtle-surface, #f8fafc);">
-                <div>
-                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                    <span style="font-size: 0.75rem; color: var(--cosy-color-ink-muted, #64748b); font-weight: 600;">${window.CosyI18n.t('common.lessonNumber', { number: item.lessonNumber })}</span>
-                    <span style="font-size: 0.75rem; color: var(--cosy-color-ink-muted, #64748b); background: var(--subtle-surface, #f1f5f9); padding: 2px 6px; border-radius: 4px; font-weight: 600;" data-i18n="common.taughtWithTeacher">${window.CosyI18n.t('common.taughtWithTeacher')}</span>
-                  </div>
-                  <h3 style="margin: 6px 0; color: var(--cosy-color-ink-muted, #64748b);" data-i18n-skip>${item.title}</h3>
-                  ${item.unit ? `<p style="font-size: 0.8rem; color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 12px;" data-i18n-skip>${item.unit}</p>` : ''}
-                </div>
+              <div style="${row} opacity: 0.62;">
+                <span style="font-size: 0.85rem; font-weight: 700; color: var(--cosy-color-ink-muted, #64748b); text-align: right;">${item.lessonNumber}</span>
+                <span style="font-size: 0.98rem; color: var(--cosy-color-ink-muted, #64748b);" data-i18n-skip>${item.title}</span>
+                <span style="font-size: 0.72rem; color: var(--cosy-color-ink-muted, #64748b); background: #e2e8f0; padding: 3px 7px; border-radius: 999px; font-weight: 700;" data-i18n="common.taughtWithTeacher">${window.CosyI18n.t('common.taughtWithTeacher')}</span>
               </div>
             `;
           } else {
             html += `
-              <div class="unit-card" style="opacity: 0.6; background: var(--subtle-surface, #f8fafc);">
-                <div>
-                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                    <span style="font-size: 0.75rem; color: var(--cosy-color-ink-muted, #64748b); font-weight: 600;">${window.CosyI18n.t('common.lessonNumber', { number: item.lessonNumber })}</span>
-                    <span style="font-size: 0.75rem; color: var(--cosy-color-ink-muted, #64748b); background: var(--subtle-surface, #f1f5f9); padding: 2px 6px; border-radius: 4px; font-weight: 600;" data-i18n="common.planned">${window.CosyI18n.t('common.planned')}</span>
-                  </div>
-                  <h3 style="margin: 6px 0; color: var(--cosy-color-ink-muted, #64748b);" data-i18n-skip>${item.title}</h3>
-                  ${item.unit ? `<p style="font-size: 0.8rem; color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 12px;" data-i18n-skip>${item.unit}</p>` : ''}
-                </div>
+              <div style="${row} opacity: 0.62;">
+                <span style="font-size: 0.85rem; font-weight: 700; color: var(--cosy-color-ink-muted, #64748b); text-align: right;">${item.lessonNumber}</span>
+                <span style="font-size: 0.98rem; color: var(--cosy-color-ink-muted, #64748b);" data-i18n-skip>${item.title}</span>
+                <span style="font-size: 0.72rem; color: var(--cosy-color-ink-muted, #64748b); background: #e2e8f0; padding: 3px 7px; border-radius: 999px; font-weight: 700;" data-i18n="common.planned">${window.CosyI18n.t('common.planned')}</span>
               </div>
             `;
           }
+          });
+
+          html += `</div></section>`;
         });
 
         html += `</div></div>`;

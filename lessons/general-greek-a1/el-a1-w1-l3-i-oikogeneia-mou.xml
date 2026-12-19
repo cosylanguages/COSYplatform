@@ -17,7 +17,7 @@
     <cosy-record time="60"/>
   </cosy-slide>
 
-  <cosy-slide id="el-a1-w1-l3-i-oikogeneia-mou-s2" title="2. Οι λέξεις της οικογένειας: εννέα λέξεις" stage="input">
+  <cosy-slide id="el-a1-w1-l3-i-oikogeneia-mou-s2" title="2. Η οικογένεια και τα κατοικίδια: δεκατρείς νέες λέξεις" stage="input">
     <cosy-instruction>🔗 Λέξη → εικόνα.</cosy-instruction>
     <cosy-match id="el-w1l3-match">
       <cosy-match-item src="lessons/_media/family/family-1-father.svg" alt="1" answer="πατέρας"/>
@@ -30,7 +30,7 @@
       <cosy-match-item src="lessons/_media/family/family-8-wife.svg" alt="8" answer="γυναίκα"/>
       <cosy-match-item src="lessons/_media/family/family-9-friend.svg" alt="9" answer="φίλος"/>
       </cosy-match>
-    <cosy-instruction>📚 9 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
+    <cosy-instruction>📚 13 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
     <cosy-vocabulary title="Οι λέξεις της οικογένειας" language="el">
       <cosy-vocabulary-item word="πατέρας" icon="lessons/_media/family/family-1-father.svg" pos="noun" cosydata="el:pateras:noun" definition="ο άνδρας που έχει παιδί" example="Ο πατέρας μου εργάζεται σκληρά."/>
       <cosy-vocabulary-item word="μητέρα" icon="lessons/_media/family/family-2-mother.svg" pos="noun" cosydata="el:mitera:noun" definition="η γυναίκα που έχει γεννήσει ένα παιδί" example="Η μητέρα μου μαγειρεύει νόστιμα."/>
@@ -41,6 +41,10 @@
       <cosy-vocabulary-item word="σύζυγος" icon="lessons/_media/family/family-7-husband.svg" pos="noun" cosydata="el:syzygos-gynaika:noun" definition="η γυναίκα με την οποία είναι κανείς παντρεμένος" example="Η σύζυγός του εργάζεται στο τραπεζικό κατάστημα."/>
       <cosy-vocabulary-item word="γυναίκα" icon="lessons/_media/family/family-8-wife.svg" pos="noun" cosydata="el:gynaika:noun" definition="ενήλικος άνθρωπος θηλυκού γένους" example="Η γυναίκα διαβάζει εφημερίδα."/>
       <cosy-vocabulary-item word="φίλος" icon="lessons/_media/family/family-9-friend.svg" pos="noun" cosydata="el:filos:noun" definition="πρόσωπο με το οποίο συνδέεται κανείς με φιλία" example="Ο φίλος μου με βοηθάει πάντα."/>
+      <cosy-vocabulary-item word="οικογένεια" icon="lessons/_media/family/family-0-family.svg" pos="ουσιαστικό (θηλυκό)" cosydata="" definition="οι άνθρωποι που είναι συγγενείς" example="Η οικογένειά μου είναι μικρή."/>
+      <cosy-vocabulary-item word="γάτα" pos="ουσιαστικό (θηλυκό)" cosydata="" definition="ένα μικρό ζώο που ζει με ανθρώπους" example="Η γάτα κοιμάται στην καρέκλα."/>
+      <cosy-vocabulary-item word="σκύλος" pos="ουσιαστικό (αρσενικό)" cosydata="" definition="ένα ζώο που ζει με ανθρώπους" example="Ο σκύλος μας είναι μαύρος."/>
+      <cosy-vocabulary-item word="κατοικίδιο" pos="ουσιαστικό (ουδέτερο)" cosydata="" definition="ένα ζώο που ζει στο σπίτι" example="Η γάτα είναι κατοικίδιο."/>
       </cosy-vocabulary>
     <cosy-instruction>↔️ Ένωσε τα ζευγάρια.</cosy-instruction>
     <cosy-pairs id="el-w1l3-pairs">
@@ -262,7 +266,7 @@
   <cosy-slide id="el-a1-w1-l3-i-oikogeneia-mou-s11" title="11. Το τέλος" stage="cool-down">
     <cosy-instruction>✅ Σήμερα ξέρεις:</cosy-instruction>
     <ul>
-          <li>εννέα λέξεις: πατέρας, μητέρα, γιος, κόρη, αδερφός, αδερφή, σύζυγος, γυναίκα, φίλος·</li>
+          <li>δεκατρείς λέξεις για την οικογένεια και τα κατοικίδια: πατέρας, μητέρα, γιος, κόρη, αδερφός, αδερφή, σύζυγος, γυναίκα, φίλος, οικογένεια, γάτα, σκύλος, κατοικίδιο·</li>
           <li>το ρήμα έχω: έχω, έχεις, έχει, έχουμε, έχετε, έχουν·</li>
           <li>η κτητική μετά το ουσιαστικό: ο πατέρας μου, η μητέρα σου·</li>
           <li>«Αυτός είναι …», «Ποιος είναι;», «Έχεις αδερφό;».</li>
@@ -271,7 +275,7 @@
     <cosy-essay>
           <cosy-essay-topic>Αυτή είναι η οικογένειά μου. Αυτός είναι ο … . Τον / Την λένε … . Έχω … .</cosy-essay-topic>
         </cosy-essay>
-    <cosy-instruction>🏠 Στο σπίτι: τις εννέα λέξεις με «μου». Δύο φορές.</cosy-instruction>
+    <cosy-instruction>🏠 Στο σπίτι: τις δεκατρείς λέξεις για την οικογένεια και τα κατοικίδια με «μου». Δύο φορές.</cosy-instruction>
     <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
   </cosy-slide>
 </cosy-lesson>

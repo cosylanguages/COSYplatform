@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ExternalLink } from 'lucide-react';
 import { asset } from '../lib/data.js';
+import { useAuth } from '../lib/auth.jsx';
 
 const ECOSYSTEM = [
   { href: 'https://cosylanguages.github.io/COSYlanguages/', label: 'COSYlanguages' },
@@ -10,6 +11,9 @@ const ECOSYSTEM = [
 ];
 
 export default function Footer() {
+  const { role } = useAuth();
+  const canBrowseCatalog = role === 'teacher' || role === 'founder';
+
   return (
     <footer className="mt-20 border-t border-border-soft bg-cream-dark/60">
       <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 sm:grid-cols-2 lg:grid-cols-4">
@@ -22,7 +26,7 @@ export default function Footer() {
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-faint">Platform</p>
           <ul className="mt-3 space-y-2 text-sm">
-            <li><Link to="/catalog" className="text-ink-soft hover:text-sage-dark">Course catalog</Link></li>
+            {canBrowseCatalog ? <li><Link to="/catalog" className="text-ink-soft hover:text-sage-dark">Course catalog</Link></li> : null}
             <li><Link to="/login" className="text-ink-soft hover:text-sage-dark">Sign in</Link></li>
             <li><a href={asset('student.html')} className="text-ink-soft hover:text-sage-dark">Student workspace</a></li>
           </ul>

@@ -17,7 +17,7 @@
     <cosy-record time="60"/>
   </cosy-slide>
 
-  <cosy-slide id="it-a1-w1-l3-la-mia-famiglia-s2" title="2. Le parole della famiglia: nove parole" stage="input">
+  <cosy-slide id="it-a1-w1-l3-la-mia-famiglia-s2" title="2. La famiglia e gli animali: tredici parole nuove" stage="input">
     <cosy-instruction>🔗 Parola → immagine.</cosy-instruction>
     <cosy-match id="it-w1l3-match">
       <cosy-match-item src="lessons/_media/family/family-1-father.svg" alt="1" answer="padre"/>
@@ -30,7 +30,7 @@
       <cosy-match-item src="lessons/_media/family/family-8-wife.svg" alt="8" answer="moglie"/>
       <cosy-match-item src="lessons/_media/family/family-9-friend.svg" alt="9" answer="amico"/>
       </cosy-match>
-    <cosy-instruction>📚 9 parole. Leggi cosa significano.</cosy-instruction>
+    <cosy-instruction>📚 13 parole. Leggi che cosa significano.</cosy-instruction>
     <cosy-vocabulary title="Le parole della famiglia" language="it">
       <cosy-vocabulary-item word="padre" icon="lessons/_media/family/family-1-father.svg" pos="noun" cosydata="it:padre:noun" definition="Genitore di sesso maschile." example="Mio padre lavora come ingegnere in una grande azienda."/>
       <cosy-vocabulary-item word="madre" icon="lessons/_media/family/family-2-mother.svg" pos="noun" cosydata="it:madre:noun" definition="Genitore di sesso femminile." example="Mia madre cucina sempre piatti squisiti per la famiglia."/>
@@ -41,6 +41,10 @@
       <cosy-vocabulary-item word="marito" icon="lessons/_media/family/family-7-husband.svg" pos="noun" cosydata="it:marito:noun" definition="Uomo unito in matrimonio a una donna." example="Mio marito ed io facciamo spesso passeggiate nel fine settimana."/>
       <cosy-vocabulary-item word="moglie" icon="lessons/_media/family/family-8-wife.svg" pos="noun" cosydata="it:moglie:noun" definition="Donna unita in matrimonio a un uomo." example="Sua moglie lavora come professoressa a scuola."/>
       <cosy-vocabulary-item word="amico" icon="lessons/_media/family/family-9-friend.svg" pos="noun" cosydata="it:amico:noun" definition="Persona a cui si è legati da affetto e fiducia reciproca." example="Il mio migliore amico viene a trovarmi questo fine settimana."/>
+      <cosy-vocabulary-item word="famiglia" icon="lessons/_media/family/family-0-family.svg" pos="nome femminile" cosydata="" definition="le persone legate tra loro" example="La mia famiglia è piccola."/>
+      <cosy-vocabulary-item word="gatto" pos="nome maschile" cosydata="" definition="un piccolo animale che vive con le persone" example="Il gatto dorme sulla sedia."/>
+      <cosy-vocabulary-item word="cane" pos="nome maschile" cosydata="" definition="un animale che vive con le persone" example="Il nostro cane è nero."/>
+      <cosy-vocabulary-item word="animale domestico" pos="nome maschile" cosydata="" definition="un animale che vive in casa" example="Un gatto è un animale domestico."/>
       </cosy-vocabulary>
     <cosy-instruction>↔️ Unisci le coppie.</cosy-instruction>
     <cosy-pairs id="it-w1l3-pairs">
@@ -262,7 +266,7 @@
   <cosy-slide id="it-a1-w1-l3-la-mia-famiglia-s11" title="11. La fine" stage="cool-down">
     <cosy-instruction>✅ Oggi sai:</cosy-instruction>
     <ul>
-          <li>nove parole della famiglia: padre, madre, figlio, figlia, fratello, sorella, marito, moglie, amico;</li>
+          <li>tredici parole della famiglia e degli animali: padre, madre, figlio, figlia, fratello, sorella, marito, moglie, amico, famiglia, gatto, cane, animale domestico;</li>
           <li>il verbo avere: ho, hai, ha, abbiamo, avete, hanno;</li>
           <li>i possessivi mio/mia/miei, tuo/tua/tuoi, suo/sua/suoi, nostro/nostra;</li>
           <li>« Questa è … », « Chi è? », « Hai un fratello? ».</li>
@@ -271,7 +275,7 @@
     <cosy-essay>
           <cosy-essay-topic>Questa è la mia famiglia. Questo è mio … . Si chiama … . Ho … .</cosy-essay-topic>
         </cosy-essay>
-    <cosy-instruction>🏠 A casa: le nove parole con mio / mia / miei. Due volte.</cosy-instruction>
+    <cosy-instruction>🏠 A casa: le tredici parole della famiglia e degli animali con mio / mia / miei. Due volte.</cosy-instruction>
     <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
   </cosy-slide>
 </cosy-lesson>
