@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="ru-a1-w1-l6-i-like" level="A1" language="ru"
+             title="Неделя 1 · Урок 6 — Я люблю кофе" unit="Неделя 1 — Я люблю кофе">
+  <cosy-slide id="ru-a1-w1-l6-i-like-s1" title="1. Я люблю кофе" stage="warm-up">
+    <cosy-instruction>👀 Смотри. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Я люблю кофе. А ты?
+    B: Я люблю чай. Я не люблю кофе.
+    A: Ты любишь музыку?
+    B: Да. Я очень люблю музыку.
+    A: Моя семья тоже любит музыку.
+    B: Здорово!</cosy-blockquote>
+    <cosy-instruction>🙋 Скажи.</cosy-instruction>
+    <cosy-input placeholder="Я люблю … . Я не люблю … ."></cosy-input>
+    <cosy-instruction>🔁 Ещё раз. Медленно.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w1-l6-i-like-s2" title="2. Шесть слов: напитки, еда, фильмы, музыка" stage="input">
+    <cosy-instruction>🔗 Слово → картинка.</cosy-instruction>
+    <cosy-match id="ru-w1l6-match">
+      <cosy-match-item src="lessons/_media/likes/like-coffee.svg" alt="1" answer="кофе"/>
+      <cosy-match-item src="lessons/_media/likes/like-tea.svg" alt="2" answer="чай"/>
+      <cosy-match-item src="lessons/_media/likes/like-food.svg" alt="3" answer="еда"/>
+      <cosy-match-item src="lessons/_media/likes/like-film.svg" alt="4" answer="фильм"/>
+      <cosy-match-item src="lessons/_media/likes/like-music.svg" alt="5" answer="музыка"/>
+      <cosy-match-item src="lessons/_media/likes/like-family.svg" alt="6" answer="семья"/>
+      </cosy-match>
+    <cosy-instruction>📚 6 слов. Прочитай, что они значат.</cosy-instruction>
+    <cosy-vocabulary title="Что я люблю" language="ru">
+      <cosy-vocabulary-item word="кофе" icon="lessons/_media/likes/like-coffee.svg" pos="noun" cosydata="ru:kofe:noun" definition="Ароматный горячий напиток из обжаренных зёрен." example="Отец любит пить чёрный кофе за завтраком."/>
+      <cosy-vocabulary-item word="чай" icon="lessons/_media/likes/like-tea.svg" pos="noun" cosydata="ru:chai:noun" definition="Напиток, завариваемый из сухих листьев." example="Бабушка пьёт горячий чай с лимоном."/>
+      <cosy-vocabulary-item word="еда" icon="lessons/_media/likes/like-food.svg" pos="noun" cosydata="ru:eda:noun" definition="Всё, что человек ест." example="В холодильнике нет еды."/>
+      <cosy-vocabulary-item word="фильм" icon="lessons/_media/likes/like-film.svg" pos="noun" cosydata="ru:film:noun" definition="Кинокартина с движущимся видеорядом." example="Вчера мы смотрели весёлый новый фильм."/>
+      <cosy-vocabulary-item word="музыка" icon="lessons/_media/likes/like-music.svg" pos="noun" cosydata="ru:muzyka:noun" definition="Искусство гармоничного сочетания звуков." example="Мы слушаем красивую классическую музыку вечером."/>
+      <cosy-vocabulary-item word="семья" icon="lessons/_media/likes/like-family.svg" pos="noun" cosydata="ru:semya:noun" definition="Группа близких родственников, живущих вместе." example="Наша большая семья часто ужинает вместе."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Соедини пары.</cosy-instruction>
+    <cosy-pairs id="ru-w1l6-pairs">
+      <cosy-pair left="кофе" right="чай"/>
+      <cosy-pair left="фильм" right="музыка"/>
+      <cosy-pair left="я люблю" right="я не люблю"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w1-l6-i-like-s3" title="3. Я люблю / Я не люблю" stage="grammar">
+    <cosy-instruction>🔑 Прочитай правило.</cosy-instruction>
+    <ul>
+          <li><strong>Я люблю</strong> кофе. · <strong>Я не люблю</strong> чай.</li>
+          <li><strong>Ты любишь</strong> кофе? — Да. / Нет.</li>
+          <li><strong>Я люблю</strong> кофе, <strong>но</strong> не люблю чай.</li>
+        </ul>
+    <p>Глагол <strong>любить</strong>: я люблю, ты любишь, он/она любит, мы любим, вы любите, они любят. После него — винительный падеж: люблю кофе, люблю музыку.</p>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Я … кофе.</cosy-test-question-text>
+            <cosy-test-item correct="true">люблю</cosy-test-item>
+            <cosy-test-item>любишь</cosy-test-item>
+            <cosy-test-item>любит</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Я … люблю чай.</cosy-test-question-text>
+            <cosy-test-item correct="true">не</cosy-test-item>
+            <cosy-test-item>нет</cosy-test-item>
+            <cosy-test-item>ни</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… ты музыку?</cosy-test-question-text>
+            <cosy-test-item correct="true">Любишь</cosy-test-item>
+            <cosy-test-item>Люблю</cosy-test-item>
+            <cosy-test-item>Любит</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/prityazhatelnye-mestoimeniya.html" label="Правило: личные местоимения"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w1-l6-i-like-s4" title="4. Он любит, она любит, моя семья любит" stage="grammar">
+    <cosy-instruction>🔑 Прочитай правило.</cosy-instruction>
+    <ul>
+          <li><strong>Он любит</strong> кофе. · <strong>Она любит</strong> чай.</li>
+          <li><strong>Моя семья любит</strong> музыку.</li>
+          <li><strong>Он не любит</strong> чай.</li>
+        </ul>
+    <p>В 3-м лице окончание <strong>-ит</strong>: любит. Имя тоже требует этой формы: «Анна любит чай».</p>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Она … музыку.</cosy-test-question-text>
+            <cosy-test-item correct="true">любит</cosy-test-item>
+            <cosy-test-item>люблю</cosy-test-item>
+            <cosy-test-item>любишь</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Моя семья … кофе.</cosy-test-question-text>
+            <cosy-test-item correct="true">любит</cosy-test-item>
+            <cosy-test-item>люблю</cosy-test-item>
+            <cosy-test-item>любим</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Он … любит чай.</cosy-test-question-text>
+            <cosy-test-item correct="true">не</cosy-test-item>
+            <cosy-test-item>нет</cosy-test-item>
+            <cosy-test-item>ни</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/prityazhatelnye-mestoimeniya.html" label="Правило: мой, моя, моё"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w1-l6-i-like-s5" title="5. Тест" stage="practice">
+    <cosy-instruction>✅ Понятно?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Я … хороший кофе.</cosy-test-question-text>
+            <cosy-test-item correct="true">люблю</cosy-test-item>
+            <cosy-test-item>любишь</cosy-test-item>
+            <cosy-test-item>любит</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Она … чай.</cosy-test-question-text>
+            <cosy-test-item correct="true">любит</cosy-test-item>
+            <cosy-test-item>люблю</cosy-test-item>
+            <cosy-test-item>любишь</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>— Ты любишь фильмы? — Да, … .</cosy-test-question-text>
+            <cosy-test-item correct="true">люблю</cosy-test-item>
+            <cosy-test-item>любишь</cosy-test-item>
+            <cosy-test-item>любит</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Моя семья … музыку.</cosy-test-question-text>
+            <cosy-test-item correct="true">любит</cosy-test-item>
+            <cosy-test-item>люблю</cosy-test-item>
+            <cosy-test-item>любим</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Я люблю кофе, … не люблю чай.</cosy-test-question-text>
+            <cosy-test-item correct="true">но</cosy-test-item>
+            <cosy-test-item>или</cosy-test-item>
+            <cosy-test-item>и</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Он … любит холодный кофе.</cosy-test-question-text>
+            <cosy-test-item correct="true">не</cosy-test-item>
+            <cosy-test-item>нет</cosy-test-item>
+            <cosy-test-item>ни</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Я люблю горячий кофе.</cosy-select-item-title>
+      <cosy-select-item-title>Я любишь горячий кофе.</cosy-select-item-title>
+      <cosy-select-item-title>Я люблю горячая кофе.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w1-l6-i-like-s6" title="6. Звуки: «л» и «ю»" stage="pronunciation">
+    <cosy-instruction>🔊 Слушай. Повторяй за мной.</cosy-instruction>
+    <cosy-blockquote>люблю /lʲʊˈblʲu/ — мягкие «л»
+    фильм /fʲilʲm/ — «ь» смягчает
+    музыка /ˈmuzɨkə/ — «ы» после «з»
+    еда /jɪˈda/ — «е» = /jɪ/
+    семья /sʲɪˈmʲja/ — «ь» разделяет</cosy-blockquote>
+    <ul>
+          <li><strong>ю</strong> = /ju/, <strong>е</strong> = /je/ в начале слова.</li>
+          <li><strong>ь</strong> смягчает: фильм, семья.</li>
+          <li>Ударение: лю-<strong>БЛЮ</strong>.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Какой звук в слове «семья» разделяет?</cosy-test-question-text>
+            <cosy-test-item correct="true">ь</cosy-test-item>
+            <cosy-test-item>я</cosy-test-item>
+            <cosy-test-item>м</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Как звучит «ю» в «люблю»?</cosy-test-question-text>
+            <cosy-test-item correct="true">/ju/</cosy-test-item>
+            <cosy-test-item>/u/</cosy-test-item>
+            <cosy-test-item>/y/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w1-l6-i-like-s7" title="7. Напитки, еда, музыка и фильмы" stage="grammar">
+    <cosy-instruction>📦 Положи каждое слово в свою коробку.</cosy-instruction>
+    <cosy-sort id="ru-w1l6-sort">
+      <cosy-sort-box label="напитки" emoji="🥤"/>
+      <cosy-sort-box label="еда" emoji="🍽️"/>
+      <cosy-sort-box label="музыка и фильмы" emoji="🎬"/>
+      <cosy-sort-item box="0">кофе</cosy-sort-item>
+      <cosy-sort-item box="0">чай</cosy-sort-item>
+      <cosy-sort-item box="1">еда</cosy-sort-item>
+      <cosy-sort-item box="1">пирожное</cosy-sort-item>
+      <cosy-sort-item box="2">фильм</cosy-sort-item>
+      <cosy-sort-item box="2">музыка</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w1-l6-i-like-s8" title="8. Диалог: что ты любишь?" stage="input">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Что ты любишь?
+    B: Я люблю кофе и люблю фильмы.
+    A: Ты любишь музыку?
+    B: Да. Я очень люблю музыку.
+    A: Моя семья тоже любит музыку. Мама любит фильмы, но не любит кофе.
+    B: Идеальных нет!</cosy-blockquote>
+    <cosy-instruction>📚 4 слов. Прочитай, что они значат.</cosy-instruction>
+    <cosy-vocabulary title="Новые слова" language="ru">
+      <cosy-vocabulary-item word="очень" pos="adverb" cosydata="ru:ochen:adverb" definition="В высокой степени, в сильной мере." example="Сегодня на улице очень тёплая погода."/>
+      <cosy-vocabulary-item word="тоже" pos="adverb" cosydata="ru:tozhe:adverb" definition="Также, равным образом, аналогично." example="Я тоже хочу пойти в кино."/>
+      <cosy-vocabulary-item word="идеальный" pos="adjective" cosydata="ru:idealnyy:adjective" definition="Без каких-либо ошибок." example="Это был совершенно идеальный день для прогулки."/>
+      <cosy-vocabulary-item word="что" pos="pronoun" cosydata="ru:chto:pronoun" definition="Вопросительное слово о предметах и явлениях." example="Что лежит на твоём письменном столе?"/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Понятно?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… ты любишь? — Кофе и фильмы.</cosy-test-question-text>
+            <cosy-test-item correct="true">Что</cosy-test-item>
+            <cosy-test-item>Кто</cosy-test-item>
+            <cosy-test-item>Где</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Я … люблю музыку.</cosy-test-question-text>
+            <cosy-test-item correct="true">очень</cosy-test-item>
+            <cosy-test-item>много</cosy-test-item>
+            <cosy-test-item>сильно</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Моя семья … любит музыку.</cosy-test-question-text>
+            <cosy-test-item correct="true">тоже</cosy-test-item>
+            <cosy-test-item>также</cosy-test-item>
+            <cosy-test-item>и</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Читай диалог вместе с учителем.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w1-l6-i-like-s9" title="9. Спроси трёх человек" stage="practice">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Ты любишь кофе?
+    B: Да, я очень люблю кофе.
+    A: Твоя семья любит музыку?
+    B: Мама любит музыку, а папа нет.
+    A: Что ты любишь?
+    B: Я люблю фильмы и люблю чай.</cosy-blockquote>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-input placeholder="Я люблю … . Я не люблю … . Моя семья любит … ."></cosy-input>
+    <cosy-instruction>👥 Читай: A + B. Потом поменяйтесь.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w1-l6-i-like-s10" title="10. Я и моя семья" stage="freer-practice">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>Я люблю кофе и люблю фильмы.
+    Я не люблю холодный чай.
+    Мама любит музыку. Папа любит еду.
+    Моя семья очень любит музыку.</cosy-blockquote>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-input placeholder="Я люблю … . Моя семья любит … ."></cosy-input>
+    <cosy-instruction>🗣️ Скажи вслух.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w1-l6-i-like-s11" title="11. Конец" stage="cool-down">
+    <cosy-instruction>✅ Сегодня ты знаешь:</cosy-instruction>
+    <ul>
+          <li>шесть слов: кофе, чай, еда, фильм, музыка, семья;</li>
+          <li>я люблю / я не люблю / ты любишь?;</li>
+          <li>он любит, она любит, моя семья любит;</li>
+          <li>«очень», «тоже», «Что ты любишь?».</li>
+        </ul>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Я люблю … . Я не люблю … . Моя семья любит … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Дома: пять строк: три вещи, которые ты любишь, две — которые нет. Прочитай вслух.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="ru-a1-w1-l7-where-are-you-from" level="A1" language="ru"
+             title="Неделя 1 · Урок 7 — Откуда ты?" unit="Неделя 1 — Откуда ты?">
+  <cosy-slide id="ru-a1-w1-l7-where-are-you-from-s1" title="1. Откуда ты?" stage="warm-up">
+    <cosy-instruction>👀 Смотри. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Откуда ты?
+    B: Я из Греции. А ты?
+    A: Я из Англии.
+    B: Ты говоришь по-гречески?
+    A: Немного.
+    B: Твой греческий хороший!</cosy-blockquote>
+    <cosy-instruction>🙋 Скажи.</cosy-instruction>
+    <cosy-input placeholder="Я из … ."></cosy-input>
+    <cosy-instruction>🔁 Ещё раз. Медленно.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w1-l7-where-are-you-from-s2" title="2. Восемь стран" stage="input">
+    <cosy-instruction>🔗 Слово → картинка.</cosy-instruction>
+    <cosy-match id="ru-w1l7-match">
+      <cosy-match-item src="lessons/_media/countries/flag-greece.svg" alt="1" answer="Греция"/>
+      <cosy-match-item src="lessons/_media/countries/flag-france.svg" alt="2" answer="Франция"/>
+      <cosy-match-item src="lessons/_media/countries/flag-italy.svg" alt="3" answer="Италия"/>
+      <cosy-match-item src="lessons/_media/countries/flag-russia.svg" alt="4" answer="Россия"/>
+      <cosy-match-item src="lessons/_media/countries/flag-spain.svg" alt="5" answer="Испания"/>
+      <cosy-match-item src="lessons/_media/countries/flag-germany.svg" alt="6" answer="Германия"/>
+      <cosy-match-item src="lessons/_media/countries/flag-portugal.svg" alt="7" answer="Португалия"/>
+      <cosy-match-item src="lessons/_media/countries/flag-uk.svg" alt="8" answer="Великобритания"/>
+      </cosy-match>
+    <cosy-instruction>📚 8 слов. Прочитай, что они значат.</cosy-instruction>
+    <cosy-vocabulary title="Страны" language="ru">
+      <cosy-vocabulary-item word="Греция" icon="lessons/_media/countries/flag-greece.svg" pos="noun" cosydata="ru:gretsiya:noun" definition="Государство на юге Европы, столица — Афины." example="В Греции очень тёплое красивое море."/>
+      <cosy-vocabulary-item word="Франция" icon="lessons/_media/countries/flag-france.svg" pos="noun" cosydata="ru:frantsiya:noun" definition="Государство в Западной Европе, столица — Париж." example="Париж — это столица красивой Франции."/>
+      <cosy-vocabulary-item word="Италия" icon="lessons/_media/countries/flag-italy.svg" pos="noun" cosydata="ru:italiya:noun" definition="Государство на юге Европы на полуострове, столица — Рим." example="В Италии делают вкусную пиццу."/>
+      <cosy-vocabulary-item word="Россия" icon="lessons/_media/countries/flag-russia.svg" pos="noun" cosydata="ru:rossiya:noun" definition="Крупнейшее государство на материке Евразия, столица — Москва." example="Москва — это главный город России."/>
+      <cosy-vocabulary-item word="Испания" icon="lessons/_media/countries/flag-spain.svg" pos="noun" cosydata="ru:ispaniya:noun" definition="Государство на юго-западе Европы, столица — Мадрид." example="Летом многие люди едут в Испанию."/>
+      <cosy-vocabulary-item word="Германия" icon="lessons/_media/countries/flag-germany.svg" pos="noun" cosydata="ru:germaniya:noun" definition="Государство в Центральной Европе, столица — Берлин." example="Берлин — это столица современной Германии."/>
+      <cosy-vocabulary-item word="Португалия" icon="lessons/_media/countries/flag-portugal.svg" pos="noun" cosydata="ru:portugaliya:noun" definition="Государство на юго-западе Европы, столица — Лиссабон." example="Португалия находится на западе Европы."/>
+      <cosy-vocabulary-item word="Великобритания" icon="lessons/_media/countries/flag-uk.svg" pos="noun" cosydata="" definition="страна Лондона"/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Соедини пары.</cosy-instruction>
+    <cosy-pairs id="ru-w1l7-pairs">
+      <cosy-pair left="Греция" right="грек"/>
+      <cosy-pair left="Франция" right="француз"/>
+      <cosy-pair left="Италия" right="итальянец"/>
+      <cosy-pair left="Россия" right="русский"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w1-l7-where-are-you-from-s3" title="3. Я из …" stage="grammar">
+    <cosy-instruction>🔑 Прочитай правило.</cosy-instruction>
+    <ul>
+          <li><strong>Я из</strong> Греции. · <strong>Он из</strong> Италии.</li>
+          <li><strong>Откуда ты?</strong> — Я из Испании.</li>
+          <li><strong>Ты из</strong> России? — Нет, из Германии.</li>
+        </ul>
+    <p>После <strong>из</strong> нужен родительный падеж: Греция → из Греции, Италия → из Италии, Россия → из России.</p>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Я из … .</cosy-test-question-text>
+            <cosy-test-item correct="true">Греции</cosy-test-item>
+            <cosy-test-item>Греция</cosy-test-item>
+            <cosy-test-item>Грецию</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Он из … .</cosy-test-question-text>
+            <cosy-test-item correct="true">Италии</cosy-test-item>
+            <cosy-test-item>Италия</cosy-test-item>
+            <cosy-test-item>Италию</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… ты?</cosy-test-question-text>
+            <cosy-test-item correct="true">Откуда</cosy-test-item>
+            <cosy-test-item>Где</cosy-test-item>
+            <cosy-test-item>Куда</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/voprositelnye-slova-kto-chto-gde-kuda.html" label="Правило: откуда, где, куда"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w1-l7-where-are-you-from-s4" title="4. Национальность и язык" stage="grammar">
+    <cosy-instruction>🔑 Прочитай правило.</cosy-instruction>
+    <ul>
+          <li>Я <strong>грек</strong>. · Она <strong>гречанка</strong>.</li>
+          <li>Я <strong>русский</strong>. · Она <strong>русская</strong>.</li>
+          <li>Я говорю <strong>по-гречески</strong>. · Ты говоришь <strong>по-английски</strong>?</li>
+        </ul>
+    <p>Национальность зависит от пола: грек / гречанка, француз / француженка. Язык — <strong>по-</strong> + наречие: по-гречески, по-русски.</p>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Она … .</cosy-test-question-text>
+            <cosy-test-item>грек</cosy-test-item>
+            <cosy-test-item correct="true">гречанка</cosy-test-item>
+            <cosy-test-item>греческий</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Я говорю … .</cosy-test-question-text>
+            <cosy-test-item correct="true">по-гречески</cosy-test-item>
+            <cosy-test-item>греческий</cosy-test-item>
+            <cosy-test-item>греция</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Он … .</cosy-test-question-text>
+            <cosy-test-item correct="true">русский</cosy-test-item>
+            <cosy-test-item>русская</cosy-test-item>
+            <cosy-test-item>русски</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/tvoritelnyy-padezh-professii.html" label="Правило: кем работать"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w1-l7-where-are-you-from-s5" title="5. Практика: моя страна" stage="practice">
+    <cosy-instruction>✅ Понятно?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>— … ты? — Из Италии.</cosy-test-question-text>
+            <cosy-test-item correct="true">Откуда</cosy-test-item>
+            <cosy-test-item>Где</cosy-test-item>
+            <cosy-test-item>Куда</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Он из России. Он … .</cosy-test-question-text>
+            <cosy-test-item correct="true">русский</cosy-test-item>
+            <cosy-test-item>Россия</cosy-test-item>
+            <cosy-test-item>русская</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Я … по-испански.</cosy-test-question-text>
+            <cosy-test-item correct="true">говорю</cosy-test-item>
+            <cosy-test-item>скажу</cosy-test-item>
+            <cosy-test-item>расскажу</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Я из Греции.</cosy-select-item-title>
+      <cosy-select-item-title>Я из Греция.</cosy-select-item-title>
+      <cosy-select-item-title>Я с Греции.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Читай: A + B. Потом поменяйтесь.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w1-l7-where-are-you-from-s6" title="6. Звуки: «г», «ц», мягкие согласные" stage="pronunciation">
+    <cosy-instruction>🔊 Слушай. Повторяй за мной.</cosy-instruction>
+    <cosy-blockquote>Греция /ˈɡrʲetsɨjə/ — «г» твёрдое
+    Россия /rɐˈsʲijə/ — мягкое «с»
+    Италия /ɪˈtalʲɪjə/ — мягкое «л»
+    Франция /ˈfrantsɨjə/ — «ц»
+    Германия /ɡʲɪrˈmanʲɪjə/ — мягкое «н»</cosy-blockquote>
+    <ul>
+          <li><strong>ц</strong> всегда твёрдый: Франция.</li>
+          <li><strong>ь</strong> смягчает: Италия.</li>
+          <li>Безударное <strong>о</strong> звучит как «а»: Россия → «Рассия».</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Какой звук всегда твёрдый?</cosy-test-question-text>
+            <cosy-test-item correct="true">ц</cosy-test-item>
+            <cosy-test-item>ч</cosy-test-item>
+            <cosy-test-item>щ</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Как звучит безударное «о»?</cosy-test-question-text>
+            <cosy-test-item correct="true">как «а»</cosy-test-item>
+            <cosy-test-item>как «о»</cosy-test-item>
+            <cosy-test-item>как «у»</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w1-l7-where-are-you-from-s7" title="7. Страна или национальность?" stage="grammar">
+    <cosy-instruction>📦 Положи каждое слово в свою коробку.</cosy-instruction>
+    <cosy-sort id="ru-w1l7-sort">
+      <cosy-sort-box label="страна" emoji="🗺️"/>
+      <cosy-sort-box label="национальность и язык" emoji="🗣️"/>
+      <cosy-sort-item box="0">Греция</cosy-sort-item>
+      <cosy-sort-item box="1">грек</cosy-sort-item>
+      <cosy-sort-item box="0">Франция</cosy-sort-item>
+      <cosy-sort-item box="1">француз</cosy-sort-item>
+      <cosy-sort-item box="0">Италия</cosy-sort-item>
+      <cosy-sort-item box="1">итальянец</cosy-sort-item>
+      <cosy-sort-item box="0">Россия</cosy-sort-item>
+      <cosy-sort-item box="1">русский</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w1-l7-where-are-you-from-s8" title="8. Диалог: традиции" stage="input">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Откуда ты?
+    B: Я из Греции. А ты?
+    A: Я из Англии.
+    B: Ты говоришь по-гречески?
+    A: Немного. Греческий кофе очень крепкий!
+    B: Да! А английский чай очень хороший.
+    A: Ха! Это правда.</cosy-blockquote>
+    <cosy-instruction>📚 4 слов. Прочитай, что они значат.</cosy-instruction>
+    <cosy-vocabulary title="Новые слова" language="ru">
+      <cosy-vocabulary-item word="традиция" pos="noun" cosydata="ru:traditsiya:noun" definition="Обычай, который повторяется годами." example="Это семейная традиция."/>
+      <cosy-vocabulary-item word="крепкий" pos="noun" cosydata="" definition="сильный — о кофе" example="Греческий кофе крепкий."/>
+      <cosy-vocabulary-item word="правда" pos="noun" cosydata="ru:pravda:noun" definition="Истина, которая может резать глаза." example="Правда режет глаза, но дарует ясность."/>
+      <cosy-vocabulary-item word="немного" pos="adverb" cosydata="ru:nemnogo:adverb" definition="В небольшом количестве или степени." example="Я немного говорю по-русски."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Понятно?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>— … ты? — Из Греции.</cosy-test-question-text>
+            <cosy-test-item correct="true">Откуда</cosy-test-item>
+            <cosy-test-item>Где</cosy-test-item>
+            <cosy-test-item>Куда</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Греческий кофе очень … .</cosy-test-question-text>
+            <cosy-test-item correct="true">крепкий</cosy-test-item>
+            <cosy-test-item>длинный</cosy-test-item>
+            <cosy-test-item>большой</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Я говорю … по-гречески.</cosy-test-question-text>
+            <cosy-test-item correct="true">немного</cosy-test-item>
+            <cosy-test-item>мало</cosy-test-item>
+            <cosy-test-item>чуть</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Читай диалог вместе с учителем.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w1-l7-where-are-you-from-s9" title="9. Спроси о странах" stage="practice">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Откуда ты?
+    B: Я из Португалии.
+    A: Ты говоришь по-португальски?
+    B: Да, и говорю по-английски.
+    A: Португальский трудный?
+    B: Немного!</cosy-blockquote>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-input placeholder="Я из … . Я говорю … ."></cosy-input>
+    <cosy-instruction>👥 Читай: A + B. Потом поменяйтесь.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w1-l7-where-are-you-from-s10" title="10. Моя страна" stage="freer-practice">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>Я из … . Я говорю … .
+    Моя страна … .
+    В моей стране пьют … .
+    Моя любимая страна — … .</cosy-blockquote>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-input placeholder="Я из … . Моя страна … ."></cosy-input>
+    <cosy-instruction>🗣️ Скажи вслух.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w1-l7-where-are-you-from-s11" title="11. Конец" stage="cool-down">
+    <cosy-instruction>✅ Сегодня ты знаешь:</cosy-instruction>
+    <ul>
+          <li>восемь стран: Греция, Франция, Италия, Россия, Испания, Германия, Португалия, Великобритания;</li>
+          <li>я из … / откуда ты? / ты из …? ;</li>
+          <li>национальность и язык: грек/гречанка, француз/француженка, по-гречески;</li>
+          <li>«немного», «крепкий», «правда», «традиция».</li>
+        </ul>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Я из … . Я говорю … . В моей стране … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Дома: написать восемь стран и восемь национальностей. Два раза.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

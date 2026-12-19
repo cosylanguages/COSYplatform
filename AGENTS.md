@@ -34,6 +34,35 @@ node scripts/verify-course-catalog.js           # check live catalog coverage; n
 `/workspace/COSYpractice` and fail with ENOENT when it is not on the machine. That is an environment
 gap, not a regression.
 
+## A1 week decks (XML lessons)
+- The five `lessons/general-<lang>-a1/` folders hold two formats: the old ten-slide `.json` decks and
+  the newer `.xml` decks (`<cosy-lesson>` / `<cosy-slide>`). Weeks 1–2 are XML: `*-w1-l1` … `*-w2-l2`,
+  nine decks per language, 45 files. `scripts/build-lesson-index.js` picks up `.xml` as well, so a new
+  deck is listed in `data/lesson-index.json` as soon as the index is rebuilt.
+- **Generate them, do not hand-edit.** `python3 scripts/lesson-build/build_week_decks.py --all --write`
+  rebuilds every deck; `--lesson l3 --lang el` prints one to stdout for proof-reading. Scaffolding and
+  per-language instructions live in `week_decks/common.py`, content in `week_decks/l<N>_<topic>.py`.
+  Slide order is fixed at eleven: warm-up, words (match + dictionary + pairs), grammar ×2, practice,
+  sounds, sort, dialogue (+4 new words), guided speaking, free writing, close.
+- Vocabulary definitions and examples are **pulled from COSYdata** at build time
+  (`exports/vocabulary.jsonl`, `COSYDATA` env overrides the sibling checkout) and written into the
+  XML as plain text; each row keeps its `cosydata="<lang>:<word>:<pos>"` id. A word COSYdata does not
+  have falls back to the definition in the lesson module and gets no id.
+- Pictures: `scripts/lesson-build/make_week_media.py` draws the family trees, digits, flags and
+  covers into `lessons/_media/{family,numbers,countries}/` and downloads the OpenMoji ones into
+  `{likes,jobs,city}/`. OpenMoji is CC BY-SA and every close slide carries the credit line.
+- The classroom renderer needed two fixes before these decks could look right: it dropped
+  `<cosy-text>` (so `<strong>` in a rule line printed flat) and it dropped inline
+  `strong/em/b/i/small/span` inside `<li>`. Both are now passed through in
+  `renderXmlNodeToClassroomHtml`.
+- `cosy-match` needs one `cosy-match-item` per picture with `answer` = the word; `cosy-pairs` takes
+  `left`/`right` and shuffles the right column; `cosy-test` needs `correct="true"` on the right
+  `cosy-test-item`; `cosy-sort-item box="0|1"` indexes `cosy-sort-box`.
+- Verification used in this pass: `node scripts/check-lesson-xml.js` (well-formedness), the
+  classroom at `?lesson=lessons/<folder>/<file>.xml&rehearsalRole=teacher` with `goToSlide(n, false)`,
+  and clicking a `input[type=radio]` on a test slide to read `#feedback-<key>` ("Correct." /
+  "↻ Not quite—try again.").
+
 ## Database baseline
 `supabase/migrations/` is the canonical chain; `supabase/legacy-source/` is historical and is not
 applied to a fresh project. `20261201000000_workspace_tables.sql` defines the tables the teacher,

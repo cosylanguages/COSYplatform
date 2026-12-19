@@ -1,0 +1,265 @@
+"""Shared pieces for the week 1-2 A1 decks.
+
+Every deck in this programme has the same shape: eleven slides, a word slide with picture match +
+dictionary list + pairs, the rule slides, a sounds slide, a dialogue, free practice and a close.
+Only the language changes, so the scaffolding lives here and each lesson module supplies its own
+sentences.
+
+    python3 scripts/lesson-build/build_week_decks.py --lesson l3 [--lang el] [--write]
+"""
+import os
+import xml.sax.saxutils as sx
+
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+MANUAL = 'https://cosylanguages.github.io/COSYmanuals/manuals/{lang}/grammar/a1/topics/{slug}.html'
+
+LANGUAGES = ('en', 'fr', 'it', 'ru', 'el')
+
+FOLDERS = {
+    'en': 'general-english-a1', 'fr': 'general-french-a1', 'it': 'general-italian-a1',
+    'ru': 'general-russian-a1', 'el': 'general-greek-a1',
+}
+
+MEDIA = 'lessons/_media/'
+
+# Scaffolding. A deck teaches in the language it is written in, so every instruction is translated.
+S = {
+    'en': dict(
+        look='👀 Look. 🎧 Listen.', say='🙋 Say it.', again='🔁 Once more. Slowly.',
+        match='🔗 Word → picture.', words='📚 {n} words. Read what they mean.',
+        pairs='↔️ Join the pairs.', choose='✍️ Choose.', didyou='✅ Did you get it?', rule='🔑 Read the rule.',
+        read='👀 Read. 🎧 Listen.', dialogue='🔁 Read the dialogue with the teacher.',
+        write='✍️ Write.', speak='🗣️ Say it out loud.', sort='📦 Put each word in its box.',
+        listen='🔊 Listen. Say it with me.', end='✅ Today you know:',
+        homework='🏠 Home: {task}', readswap='👥 Read: A + B. Then swap.',
+    ),
+    'fr': dict(
+        look='👀 Regarde. 🎧 Écoute.', say='🙋 Dis-le.', again='🔁 Encore une fois. Doucement.',
+        match='🔗 Mot → image.', words='📚 {n} mots. Lis ce qu’ils veulent dire.',
+        pairs='↔️ Relie les paires.', choose='✍️ Choisis.', didyou='✅ Tu as compris ?', rule='🔑 Lis la règle.',
+        read='👀 Lis. 🎧 Écoute.', dialogue='🔁 Lis le dialogue avec le professeur.',
+        write='✍️ Écris.', speak='🗣️ Dis-le à voix haute.', sort='📦 Mets chaque mot dans sa case.',
+        listen='🔊 Écoute. Répète avec moi.', end='✅ Aujourd’hui, tu sais :',
+        homework='🏠 À la maison : {task}', readswap='👥 Lis : A + B. Puis changez.',
+    ),
+    'it': dict(
+        look='👀 Guarda. 🎧 Ascolta.', say='🙋 Dillo.', again='🔁 Ancora una volta. Piano.',
+        match='🔗 Parola → immagine.', words='📚 {n} parole. Leggi cosa significano.',
+        pairs='↔️ Unisci le coppie.', choose='✍️ Scegli.', didyou='✅ Hai capito?', rule='🔑 Leggi la regola.',
+        read='👀 Leggi. 🎧 Ascolta.', dialogue='🔁 Leggi il dialogo con l’insegnante.',
+        write='✍️ Scrivi.', speak='🗣️ Dillo ad alta voce.', sort='📦 Metti ogni parola nella sua casella.',
+        listen='🔊 Ascolta. Ripeti con me.', end='✅ Oggi sai:',
+        homework='🏠 A casa: {task}', readswap='👥 Leggi: A + B. Poi scambiatevi.',
+    ),
+    'ru': dict(
+        look='👀 Смотри. 🎧 Слушай.', say='🙋 Скажи.', again='🔁 Ещё раз. Медленно.',
+        match='🔗 Слово → картинка.', words='📚 {n} слов. Прочитай, что они значат.',
+        pairs='↔️ Соедини пары.', choose='✍️ Выбери.', didyou='✅ Понятно?', rule='🔑 Прочитай правило.',
+        read='👀 Читай. 🎧 Слушай.', dialogue='🔁 Читай диалог вместе с учителем.',
+        write='✍️ Напиши.', speak='🗣️ Скажи вслух.', sort='📦 Положи каждое слово в свою коробку.',
+        listen='🔊 Слушай. Повторяй за мной.', end='✅ Сегодня ты знаешь:',
+        homework='🏠 Дома: {task}', readswap='👥 Читай: A + B. Потом поменяйтесь.',
+    ),
+    'el': dict(
+        look='👀 Κοίτα. 🎧 Άκου.', say='🙋 Πες το.', again='🔁 Άλλη μία φορά. Αργά.',
+        match='🔗 Λέξη → εικόνα.', words='📚 {n} λέξεις. Διάβασε τι σημαίνουν.',
+        pairs='↔️ Ένωσε τα ζευγάρια.', choose='✍️ Διάλεξε.', didyou='✅ Το κατάλαβες;', rule='🔑 Διάβασε τον κανόνα.',
+        read='👀 Διάβασε. 🎧 Άκου.', dialogue='🔁 Διάβασε τον διάλογο με τον δάσκαλο.',
+        write='✍️ Γράψε.', speak='🗣️ Πες το δυνατά.', sort='📦 Βάλε κάθε λέξη στο κουτί της.',
+        listen='🔊 Άκου. Επανάλαβε μαζί μου.', end='✅ Σήμερα ξέρεις:',
+        homework='🏠 Στο σπίτι: {task}', readswap='👥 Διάβασε: A + B. Μετά αλλάξτε.',
+    ),
+}
+
+CREDIT = ('<p class="lesson-credit"><small>Pictures: drawn for COSY; '
+          'OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>')
+
+
+def e(text):
+    return sx.escape(str(text), {'"': '&quot;'})
+
+
+def ins(text):
+    return f'<cosy-instruction>{e(text)}</cosy-instruction>'
+
+
+def image(src, alt, caption=None):
+    cap = f' caption="{e(caption)}"' if caption else ''
+    return f'<cosy-image src="{MEDIA}{src}" alt="{e(alt)}"{cap}/>'
+
+
+def quote(lines):
+    return '<cosy-blockquote>' + e('\n'.join(lines)) + '</cosy-blockquote>'
+
+
+def inp(placeholder, answer=None):
+    body = f'<cosy-input-item>{e(answer)}</cosy-input-item>' if answer else ''
+    return f'<cosy-input placeholder="{e(placeholder)}">{body}</cosy-input>'
+
+
+def rec(seconds):
+    return f'<cosy-record time="{seconds}"/>'
+
+
+def match(ident, items):
+    rows = '\n'.join(
+        f'  <cosy-match-item src="{MEDIA}{src}" alt="{e(alt)}" answer="{e(answer)}"/>'
+        for src, alt, answer in items
+    )
+    return f'<cosy-match id="{ident}">\n{rows}\n  </cosy-match>'
+
+
+def vocab(title, lang, items):
+    rows = []
+    for item in items:
+        attrs = [f'word="{e(item["word"])}"']
+        if item.get('icon'):
+            attrs.append(f'icon="{MEDIA}{item["icon"]}"')
+        attrs.append(f'pos="{e(item.get("pos", "noun"))}"')
+        attrs.append(f'cosydata="{e(item.get("cosydata", ""))}"')
+        attrs.append(f'definition="{e(item["definition"])}"')
+        if item.get('example'):
+            attrs.append(f'example="{e(item["example"])}"')
+        if item.get('synonyms'):
+            attrs.append(f'synonyms="{e(item["synonyms"])}"')
+        rows.append('  <cosy-vocabulary-item ' + ' '.join(attrs) + '/>')
+    return (f'<cosy-vocabulary title="{e(title)}" language="{lang}">\n'
+            + '\n'.join(rows) + '\n  </cosy-vocabulary>')
+
+
+def pairs(ident, items):
+    rows = '\n'.join(f'  <cosy-pair left="{e(l)}" right="{e(r)}"/>' for l, r in items)
+    return f'<cosy-pairs id="{ident}">\n{rows}\n  </cosy-pairs>'
+
+
+def test(questions):
+    out = ['<cosy-test>']
+    for question, options, correct in questions:
+        out.append('      <cosy-test-question>')
+        out.append(f'        <cosy-test-question-text>{e(question)}</cosy-test-question-text>')
+        for index, option in enumerate(options):
+            flag = ' correct="true"' if index == correct else ''
+            out.append(f'        <cosy-test-item{flag}>{e(option)}</cosy-test-item>')
+        out.append('      </cosy-test-question>')
+    out.append('    </cosy-test>')
+    return '\n'.join(out)
+
+
+def select(options):
+    rows = '\n'.join(
+        f'  <cosy-select-item-title{(" correct=\"true\"" if correct else "")}>{e(text)}</cosy-select-item-title>'
+        for text, correct in options
+    )
+    return f'<cosy-select>\n{rows}\n  </cosy-select>'
+
+
+def sort(ident, boxes, items):
+    box_rows = '\n'.join(f'  <cosy-sort-box label="{e(l)}" emoji="{m}"/>' for l, m in boxes)
+    item_rows = '\n'.join(f'  <cosy-sort-item box="{b}">{e(t)}</cosy-sort-item>' for t, b in items)
+    return (f'<cosy-sort id="{ident}">\n{box_rows}\n{item_rows}\n  </cosy-sort>')
+
+
+def link(slug, lang, label):
+    return f'<cosy-link href="{MANUAL.format(lang=lang, slug=slug)}" label="{e(label)}"/>'
+
+
+def essay(topic):
+    return f'<cosy-essay>\n      <cosy-essay-topic>{e(topic)}</cosy-essay-topic>\n    </cosy-essay>'
+
+
+def bullets(lines):
+    return '<ul>\n' + '\n'.join(f'      <li>{line}</li>' for line in lines) + '\n    </ul>'
+
+
+def para(*lines):
+    return '\n'.join(f'<p>{line}</p>' for line in lines)
+
+
+class Deck:
+    """One lesson in one language. Slides are (title, stage, [elements]) triples."""
+
+    def __init__(self, lang, number, slug, title, unit, slides):
+        self.lang = lang
+        self.number = number
+        self.slug = slug
+        self.title = title
+        self.unit = unit
+        self.slides = slides
+
+    @property
+    def ident(self):
+        return f'{self.lang}-a1-{self.number}-{self.slug}'
+
+    def xml(self):
+        head = (f'<?xml version="1.0" encoding="UTF-8"?>\n'
+                f'<cosy-lesson id="{self.ident}" level="A1" language="{self.lang}"\n'
+                f'             title="{e(self.title)}" unit="{e(self.unit)}">')
+        body = []
+        for index, (title, stage, elements) in enumerate(self.slides, start=1):
+            body.append(f'  <cosy-slide id="{self.ident}-s{index}" title="{e(title)}" stage="{stage}">')
+            for element in elements:
+                body.append('    ' + element.replace('\n', '\n    '))
+            body.append('  </cosy-slide>\n')
+        return head + '\n' + '\n'.join(body) + '</cosy-lesson>\n'
+
+    def path(self):
+        return os.path.join(REPO, 'lessons', FOLDERS[self.lang], self.ident + '.xml')
+
+
+# --- COSYdata ---------------------------------------------------------------------------------
+
+_COSYDATA = None
+
+
+def _load_cosydata():
+    """{lang: {word: {id, definition, example}}} from the vocabulary export, loaded once."""
+    global _COSYDATA
+    if _COSYDATA is not None:
+        return _COSYDATA
+    _COSYDATA = {}
+    path = os.environ.get('COSYDATA') or os.path.join(REPO, '..', 'COSYdata')
+    export = os.path.join(path, 'exports', 'vocabulary.jsonl')
+    if not os.path.exists(export):
+        return _COSYDATA
+    import ast
+    import json
+    with open(export, encoding='utf-8') as handle:
+        for line in handle:
+            try:
+                row = json.loads(line)
+            except ValueError:
+                continue
+            lang = row.get('language')
+            word = row.get('word')
+            if lang not in LANGUAGES or not word:
+                continue
+            views = row.get('cefr_views')
+            if isinstance(views, str):
+                try:
+                    views = ast.literal_eval(views)
+                except (ValueError, SyntaxError):
+                    continue
+            view = (views or {}).get('A1') or (views or {}).get('A2') or {}
+            definitions = view.get('definitions') or []
+            if not definitions:
+                continue
+            _COSYDATA.setdefault(lang, {})[word] = {
+                'id': row.get('id', ''),
+                'definition': definitions[0],
+                'example': (view.get('examples') or [''])[0],
+            }
+    return _COSYDATA
+
+
+def word(lang, text, icon, fallback, example=None, pos='noun'):
+    """One vocabulary row. The definition and example come from COSYdata when it has the word."""
+    record = _load_cosydata().get(lang, {}).get(text)
+    if record:
+        return {
+            'word': text, 'icon': icon,
+            'pos': record['id'].rsplit(':', 1)[-1] if record['id'] else pos,
+            'definition': record['definition'],
+            'example': record['example'] or example or '',
+            'cosydata': record['id'],
+        }
+    return {'word': text, 'icon': icon, 'pos': pos, 'definition': fallback, 'example': example or ''}

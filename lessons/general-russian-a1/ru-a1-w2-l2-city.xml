@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="ru-a1-w2-l2-city" level="A1" language="ru"
+             title="Неделя 2 · Урок 2 — Где банк?" unit="Неделя 2 — Город">
+  <cosy-slide id="ru-a1-w2-l2-city-s1" title="1. Где банк?" stage="warm-up">
+    <cosy-instruction>👀 Смотри. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Извините, где банк?
+    B: Он рядом с аптекой.
+    A: А вокзал?
+    B: Вокзал в центре города.
+    A: Спасибо!
+    B: Пожалуйста.</cosy-blockquote>
+    <cosy-instruction>🙋 Скажи.</cosy-instruction>
+    <cosy-input placeholder="Где …? Он рядом с … ."></cosy-input>
+    <cosy-instruction>🔁 Ещё раз. Медленно.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w2-l2-city-s2" title="2. Двенадцать мест в городе" stage="input">
+    <cosy-instruction>🔗 Слово → картинка.</cosy-instruction>
+    <cosy-match id="ru-w2l2-match">
+      <cosy-match-item src="lessons/_media/city/city-school.svg" alt="1" answer="школа"/>
+      <cosy-match-item src="lessons/_media/city/city-hospital.svg" alt="2" answer="больница"/>
+      <cosy-match-item src="lessons/_media/city/city-bank.svg" alt="3" answer="банк"/>
+      <cosy-match-item src="lessons/_media/city/city-pharmacy.svg" alt="4" answer="аптека"/>
+      <cosy-match-item src="lessons/_media/city/city-supermarket.svg" alt="5" answer="супермаркет"/>
+      <cosy-match-item src="lessons/_media/city/city-park.svg" alt="6" answer="парк"/>
+      <cosy-match-item src="lessons/_media/city/city-station.svg" alt="7" answer="вокзал"/>
+      <cosy-match-item src="lessons/_media/city/city-cinema.svg" alt="8" answer="кинотеатр"/>
+      <cosy-match-item src="lessons/_media/city/city-restaurant.svg" alt="9" answer="ресторан"/>
+      <cosy-match-item src="lessons/_media/city/city-library.svg" alt="10" answer="библиотека"/>
+      <cosy-match-item src="lessons/_media/city/city-gym.svg" alt="11" answer="спортзал"/>
+      <cosy-match-item src="lessons/_media/city/city-cafe.svg" alt="12" answer="кафе"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 слов. Прочитай, что они значат.</cosy-instruction>
+    <cosy-vocabulary title="Места" language="ru">
+      <cosy-vocabulary-item word="школа" icon="lessons/_media/city/city-school.svg" pos="noun" cosydata="ru:shkola:noun" definition="Учебное заведение для получения знаний." example="Дети идут в школу каждое утро."/>
+      <cosy-vocabulary-item word="больница" icon="lessons/_media/city/city-hospital.svg" pos="noun" cosydata="ru:bolnitsa:noun" definition="Медицинское учреждение для лечения больных." example="Врач работает в городской новой больнице."/>
+      <cosy-vocabulary-item word="банк" icon="lessons/_media/city/city-bank.svg" pos="noun" cosydata="ru:bank:noun" definition="Учреждение для хранения денег и операций." example="Отец пошёл в банк за деньгами."/>
+      <cosy-vocabulary-item word="аптека" icon="lessons/_media/city/city-pharmacy.svg" pos="noun" cosydata="ru:apteka:noun" definition="Учреждение, где продают лекарства и медикаменты." example="Мама пошла в круглосуточную аптеку за нужными лекарствами."/>
+      <cosy-vocabulary-item word="супермаркет" icon="lessons/_media/city/city-supermarket.svg" pos="noun" cosydata="ru:supermarket:noun" definition="Крупный магазин самообслуживания с широким выбором продуктов." example="Мы ежедневно покупаем свежие продукты в большом супермаркете."/>
+      <cosy-vocabulary-item word="парк" icon="lessons/_media/city/city-park.svg" pos="noun" cosydata="ru:park:noun" definition="Открытая зеленая зона для отдыха." example="Семья гуляет в большом городском парке."/>
+      <cosy-vocabulary-item word="вокзал" icon="lessons/_media/city/city-station.svg" pos="noun" cosydata="ru:vokzal:noun" definition="Здание, где ждут поезда." example="Встретимся на вокзале в шесть."/>
+      <cosy-vocabulary-item word="кинотеатр" icon="lessons/_media/city/city-cinema.svg" pos="noun" cosydata="ru:kinoteatr:noun" definition="Место, где показывают фильмы на большом экране." example="Пойдем сегодня в кинотеатр."/>
+      <cosy-vocabulary-item word="ресторан" icon="lessons/_media/city/city-restaurant.svg" pos="noun" cosydata="ru:restoran:noun" definition="Заведение, где подают готовые блюда." example="Вечером мы ужинаем в красивом ресторане."/>
+      <cosy-vocabulary-item word="библиотека" icon="lessons/_media/city/city-library.svg" pos="noun" cosydata="ru:biblioteka:noun" definition="Учреждение для хранения и чтения книг." example="Студент берёт книги в нашей библиотеке."/>
+      <cosy-vocabulary-item word="спортзал" icon="lessons/_media/city/city-gym.svg" pos="noun" cosydata="ru:sportzal:noun" definition="Место, где занимаются спортом." example="Он ходит в спортзал три раза в неделю."/>
+      <cosy-vocabulary-item word="кафе" icon="lessons/_media/city/city-cafe.svg" pos="noun" cosydata="" definition="место для кофе"/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Соедини пары.</cosy-instruction>
+    <cosy-pairs id="ru-w2l2-pairs">
+      <cosy-pair left="школа" right="дети"/>
+      <cosy-pair left="больница" right="врач"/>
+      <cosy-pair left="банк" right="деньги"/>
+      <cosy-pair left="библиотека" right="книги"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w2-l2-city-s3" title="3. в, на, рядом с" stage="grammar">
+    <cosy-instruction>🔑 Прочитай правило.</cosy-instruction>
+    <ul>
+          <li>Я работаю <strong>в школе</strong>. · Она работает <strong>в больнице</strong>.</li>
+          <li>Я иду <strong>в банк</strong>. · Мы идём <strong>в парк</strong>.</li>
+          <li>Кафе <strong>рядом с вокзалом</strong>.</li>
+        </ul>
+    <p><strong>в</strong> + предложный падеж = где: в школе, в банке. <strong>в</strong> + винительный = куда: иду в банк. «Рядом с» + творительный: рядом с вокзалом.</p>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Я работаю … школе.</cosy-test-question-text>
+            <cosy-test-item correct="true">в</cosy-test-item>
+            <cosy-test-item>на</cosy-test-item>
+            <cosy-test-item>с</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Я иду … банк.</cosy-test-question-text>
+            <cosy-test-item correct="true">в</cosy-test-item>
+            <cosy-test-item>на</cosy-test-item>
+            <cosy-test-item>из</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Кафе рядом … вокзалом.</cosy-test-question-text>
+            <cosy-test-item correct="true">с</cosy-test-item>
+            <cosy-test-item>в</cosy-test-item>
+            <cosy-test-item>на</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/predlozhnyy-padezh-mesto.html" label="Правило: где? предложный падеж"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w2-l2-city-s4" title="4. Где они работают?" stage="grammar">
+    <cosy-instruction>🔑 Прочитай правило.</cosy-instruction>
+    <ul>
+          <li>Врач работает <strong>в больнице</strong>.</li>
+          <li>Повар работает <strong>в ресторане</strong>.</li>
+          <li>Учитель работает <strong>в школе</strong>. · Официант работает <strong>в кафе</strong>.</li>
+        </ul>
+    <p>Профессия + место: «врач работает в больнице». После «в» — предложный падеж: школа → в школе, больница → в больнице.</p>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Повар работает в … .</cosy-test-question-text>
+            <cosy-test-item correct="true">ресторане</cosy-test-item>
+            <cosy-test-item>ресторан</cosy-test-item>
+            <cosy-test-item>ресторана</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Учитель работает в … .</cosy-test-question-text>
+            <cosy-test-item correct="true">школе</cosy-test-item>
+            <cosy-test-item>школа</cosy-test-item>
+            <cosy-test-item>школу</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Врач работает в … .</cosy-test-question-text>
+            <cosy-test-item correct="true">больнице</cosy-test-item>
+            <cosy-test-item>больница</cosy-test-item>
+            <cosy-test-item>больницу</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/predlozhnyy-padezh-mesto.html" label="Правило: предложный падеж места"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w2-l2-city-s5" title="5. Практика: мой город" stage="practice">
+    <cosy-instruction>✅ Понятно?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… рядом с банком.</cosy-test-question-text>
+            <cosy-test-item correct="true">Аптека</cosy-test-item>
+            <cosy-test-item>Аптеку</cosy-test-item>
+            <cosy-test-item>Аптеки</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Я иду … супермаркет.</cosy-test-question-text>
+            <cosy-test-item correct="true">в</cosy-test-item>
+            <cosy-test-item>на</cosy-test-item>
+            <cosy-test-item>из</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Официант работает в … .</cosy-test-question-text>
+            <cosy-test-item correct="true">кафе</cosy-test-item>
+            <cosy-test-item>библиотеке</cosy-test-item>
+            <cosy-test-item>вокзале</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Банк рядом с парком.</cosy-select-item-title>
+      <cosy-select-item-title>Банк рядом парк.</cosy-select-item-title>
+      <cosy-select-item-title>Банк рядом с парк.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Читай: A + B. Потом поменяйтесь.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w2-l2-city-s6" title="6. Звуки: «г», «к», мягкие согласные" stage="pronunciation">
+    <cosy-instruction>🔊 Слушай. Повторяй за мной.</cosy-instruction>
+    <cosy-blockquote>школа /ˈʂkolə/ — «ш» твёрдый
+    больница /bɐlʲˈnʲitsə/ — «ь» смягчает
+    аптека /ɐpˈtʲekə/ — «п» мягкое
+    вокзал /vɐɡˈzal/ — «г» = /ɡ/
+    библиотека /bʲɪblʲɪɐˈtʲekə/ — «о» = «а»</cosy-blockquote>
+    <ul>
+          <li><strong>ш</strong> всегда твёрдый: школа.</li>
+          <li><strong>ь</strong> смягчает: больница.</li>
+          <li>Безударное <strong>о</strong> → «а»: вокзал, библиотека.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Какой звук всегда твёрдый?</cosy-test-question-text>
+            <cosy-test-item correct="true">ш</cosy-test-item>
+            <cosy-test-item>ч</cosy-test-item>
+            <cosy-test-item>щ</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Что делает «ь» в «больница»?</cosy-test-question-text>
+            <cosy-test-item correct="true">смягчает</cosy-test-item>
+            <cosy-test-item>ничего</cosy-test-item>
+            <cosy-test-item>разделяет</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w2-l2-city-s7" title="7. Там работают или туда идут?" stage="grammar">
+    <cosy-instruction>📦 Положи каждое слово в свою коробку.</cosy-instruction>
+    <cosy-sort id="ru-w2l2-sort">
+      <cosy-sort-box label="там работают" emoji="💼"/>
+      <cosy-sort-box label="туда идут" emoji="🚶"/>
+      <cosy-sort-item box="0">больница</cosy-sort-item>
+      <cosy-sort-item box="1">кинотеатр</cosy-sort-item>
+      <cosy-sort-item box="0">школа</cosy-sort-item>
+      <cosy-sort-item box="1">парк</cosy-sort-item>
+      <cosy-sort-item box="0">банк</cosy-sort-item>
+      <cosy-sort-item box="1">ресторан</cosy-sort-item>
+      <cosy-sort-item box="0">аптека</cosy-sort-item>
+      <cosy-sort-item box="1">спортзал</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w2-l2-city-s8" title="8. Диалог: новый город" stage="input">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Здесь есть хорошее кафе?
+    B: Да, рядом с кинотеатром.
+    A: А супермаркет?
+    B: Напротив вокзала.
+    A: Вокзал далеко?
+    B: Нет, пять минут.</cosy-blockquote>
+    <cosy-instruction>📚 4 слов. Прочитай, что они значат.</cosy-instruction>
+    <cosy-vocabulary title="Новые слова" language="ru">
+      <cosy-vocabulary-item word="центр" pos="noun" cosydata="" definition="середина города" example="Вокзал в центре города."/>
+      <cosy-vocabulary-item word="рядом" pos="noun" cosydata="" definition="не далеко" example="Здесь есть кафе рядом?"/>
+      <cosy-vocabulary-item word="далеко" pos="adverb" cosydata="ru:daleko:adverb" definition="на большом расстоянии" example="Аэропорт находится далеко."/>
+      <cosy-vocabulary-item word="напротив" pos="noun" cosydata="" definition="с другой стороны" example="Напротив вокзала."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Понятно?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Здесь есть кафе … ?</cosy-test-question-text>
+            <cosy-test-item correct="true">рядом</cosy-test-item>
+            <cosy-test-item>около</cosy-test-item>
+            <cosy-test-item>далеко от</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Супермаркет … вокзала.</cosy-test-question-text>
+            <cosy-test-item correct="true">напротив</cosy-test-item>
+            <cosy-test-item>рядом</cosy-test-item>
+            <cosy-test-item>около</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Вокзал не … .</cosy-test-question-text>
+            <cosy-test-item correct="true">далеко</cosy-test-item>
+            <cosy-test-item>рядом</cosy-test-item>
+            <cosy-test-item>близко</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Читай диалог вместе с учителем.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w2-l2-city-s9" title="9. Спроси о местах" stage="practice">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Где аптека?
+    B: Рядом с супермаркетом.
+    A: Здесь есть библиотека?
+    B: Да, за школой.
+    A: Спасибо!
+    B: Пожалуйста.</cosy-blockquote>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-input placeholder="Где …? … рядом с … ."></cosy-input>
+    <cosy-instruction>👥 Читай: A + B. Потом поменяйтесь.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w2-l2-city-s10" title="10. Мой город" stage="freer-practice">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>В моём городе есть … .
+    … рядом с … .
+    Я хожу в … каждую неделю.
+    Моё любимое место — … .</cosy-blockquote>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-input placeholder="В моём городе есть … ."></cosy-input>
+    <cosy-instruction>🗣️ Скажи вслух.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w2-l2-city-s11" title="11. Конец" stage="cool-down">
+    <cosy-instruction>✅ Сегодня ты знаешь:</cosy-instruction>
+    <ul>
+          <li>двенадцать мест: школа, больница, банк, аптека, супермаркет, парк, вокзал, кинотеатр, ресторан, библиотека, спортзал, кафе;</li>
+          <li>в школе, в банк, рядом с, напротив;</li>
+          <li>врач работает в больнице;</li>
+          <li>«Где …?», «Здесь есть …?», «рядом», «далеко».</li>
+        </ul>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>В моём городе есть … . Он рядом с … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Дома: написать двенадцать мест и куда ты ходишь каждую неделю. Два раза.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

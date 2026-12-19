@@ -2323,7 +2323,7 @@
               </div>
             `;
           }
-        } else if (["p", "ul", "ol", "li", "h1", "h2", "h3"].includes(tag)) {
+        } else if (["p", "ul", "ol", "li", "h1", "h2", "h3", "strong", "em", "b", "i", "small", "span"].includes(tag)) {
           output += `<${tag}>${renderXmlNodeToClassroomHtml(child, fKey)}</${tag}>`;
         } else if (tag === "cosy-link") {
           const href = child.getAttribute("href") || "";
@@ -2346,6 +2346,13 @@
           } else {
             output += `<blockquote class="bg-gray-50 border-l-4 border-cosy-500 p-3 my-2 rounded-r-lg text-sm">${renderXmlNodeToClassroomHtml(child, fKey)}</blockquote>`;
           }
+        } else if (tag === "cosy-text") {
+          // Bold and emphasis inside a paragraph: student.html and teacher.html already do this,
+          // the classroom used to drop the tag and print the words flat.
+          const textType = child.getAttribute("type");
+          if (textType === "strong") output += `<strong>${renderXmlNodeToClassroomHtml(child, fKey)}</strong>`;
+          else if (textType === "em") output += `<em>${renderXmlNodeToClassroomHtml(child, fKey)}</em>`;
+          else output += renderXmlNodeToClassroomHtml(child, fKey);
         } else if (tag === "cosy-vocabulary") {
           const items = child.querySelectorAll("cosy-vocabulary-item");
           const voice = lessonSpeechLocale(child.getAttribute("language") || currentLessonLanguage);

@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="it-a1-w1-l5-adjectives" level="A1" language="it"
+             title="Settimana 1 · Lezione 5 — Un buon caffè, un tè freddo" unit="Settimana 1 — Un buon caffè, un tè freddo">
+  <cosy-slide id="it-a1-w1-l5-adjectives-s1" title="1. Il caffè è caldo!" stage="warm-up">
+    <cosy-instruction>👀 Guarda. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>A: Com’è il tuo caffè?
+    B: È caldo. Molto buono!
+    A: E il tè?
+    B: Il tè è freddo. Non è buono.
+    A: Scusa! Un tè caldo?
+    B: Sì, grazie!</cosy-blockquote>
+    <cosy-instruction>🙋 Dillo.</cosy-instruction>
+    <cosy-input placeholder="Il caffè è … ."></cosy-input>
+    <cosy-instruction>🔁 Ancora una volta. Piano.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w1-l5-adjectives-s2" title="2. Quattordici aggettivi" stage="input">
+    <cosy-instruction>↔️ Unisci le coppie.</cosy-instruction>
+    <cosy-pairs id="it-w1l5-pairs">
+      <cosy-pair left="buono" right="cattivo"/>
+      <cosy-pair left="grande" right="piccolo"/>
+      <cosy-pair left="caldo" right="freddo"/>
+      <cosy-pair left="facile" right="difficile"/>
+      <cosy-pair left="interessante" right="noioso"/>
+      <cosy-pair left="caro" right="economico"/>
+      </cosy-pairs>
+    <cosy-instruction>📚 13 parole. Leggi cosa significano.</cosy-instruction>
+    <cosy-vocabulary title="Gli aggettivi" language="it">
+      <cosy-vocabulary-item word="buono" pos="adjective" cosydata="it:buono:adjective" definition="Che ha qualità positive o un gusto gradevole." example="Questa torta al cioccolato è davvero buona."/>
+      <cosy-vocabulary-item word="cattivo" pos="adjective" cosydata="it:cattivo:adjective" definition="Privo di bontà o di cattiva qualità." example="Oggi il tempo è cattivo e piove."/>
+      <cosy-vocabulary-item word="grande" pos="adjective" cosydata="it:grande:adjective" definition="Di notevoli dimensioni o estensione." example="Abita in una casa grande con giardino."/>
+      <cosy-vocabulary-item word="piccolo" pos="adjective" cosydata="it:piccolo:adjective" definition="Di ridotte dimensioni o ampiezza." example="Il gattino è ancora molto piccolo."/>
+      <cosy-vocabulary-item word="caldo" pos="adjective" cosydata="it:caldo:adjective" definition="Che ha una temperatura elevata." example="Bevo un tè ben caldo in inverno."/>
+      <cosy-vocabulary-item word="freddo" pos="adjective" cosydata="it:freddo:adjective" definition="Che ha una temperatura bassa." example="In inverno fa molto freddo fuori."/>
+      <cosy-vocabulary-item word="facile" pos="adjective" cosydata="it:facile:adjective" definition="Che si impara o si fa senza sforzo." example="Questa lezione d'italiano è molto facile."/>
+      <cosy-vocabulary-item word="difficile" pos="adjective" cosydata="it:difficile:adjective" definition="Che richiede impegno e fatica per riuscire." example="L'esame di matematica era assai difficile."/>
+      <cosy-vocabulary-item word="interessante" pos="adjective" cosydata="it:interessante:adjective" definition="Che suscita attenzione, curiosità e interesse." example="Ho letto un libro di storia davvero interessante."/>
+      <cosy-vocabulary-item word="noioso" pos="adjective" cosydata="it:noioso:adjective" definition="Che provoca noia, poco stimolante." example="Il film trasmesso ieri in televisione era noioso."/>
+      <cosy-vocabulary-item word="importante" pos="adjective" cosydata="it:importante:adjective" definition="Di grande valore o rilievo." example="Domani ho un esame importante all'università."/>
+      <cosy-vocabulary-item word="caro" pos="adjective" cosydata="it:caro:adjective" definition="Che ha un prezzo elevato o poco accessibile." example="Questo ristorante in centro è molto caro."/>
+      <cosy-vocabulary-item word="economico" pos="adjective" cosydata="it:economico:adjective" definition="Che richiede un prezzo contenuto o modesto." example="Abbiamo trovato un hotel economico vicino alla stazione."/>
+      </cosy-vocabulary>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w1-l5-adjectives-s3" title="3. Maschile, femminile, plurale" stage="grammar">
+    <cosy-instruction>🔑 Leggi la regola.</cosy-instruction>
+    <ul>
+          <li>un <strong>buon</strong> caffè · una <strong>buona</strong> idea · due <strong>buoni</strong> caffè</li>
+          <li>un caffè <strong>caldo</strong> · una idea <strong>calda</strong></li>
+          <li>un film <strong>interessante</strong> · una idea <strong>interessante</strong></li>
+        </ul>
+    <p>L’aggettivo si accorda: <strong>-o / -a / -i / -e</strong> (buono, buona, buoni, buone). Quelli in <strong>-e</strong> non cambiano al maschile e al femminile: interessante, facile, difficile.</p>
+    <cosy-instruction>✍️ Scegli.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>una … idea</cosy-test-question-text>
+            <cosy-test-item>buono</cosy-test-item>
+            <cosy-test-item correct="true">buona</cosy-test-item>
+            <cosy-test-item>buoni</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>un caffè …</cosy-test-question-text>
+            <cosy-test-item correct="true">caldo</cosy-test-item>
+            <cosy-test-item>calda</cosy-test-item>
+            <cosy-test-item>caldi</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>due film …</cosy-test-question-text>
+            <cosy-test-item>interessante</cosy-test-item>
+            <cosy-test-item correct="true">interessanti</cosy-test-item>
+            <cosy-test-item>interessanta</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/it/grammar/a1/topics/aggettivi-qualificativi.html" label="La regola: gli aggettivi"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w1-l5-adjectives-s4" title="4. Dove sta l’aggettivo?" stage="grammar">
+    <cosy-instruction>🔑 Leggi la regola.</cosy-instruction>
+    <ul>
+          <li>un <strong>piccolo</strong> caffè · una <strong>grande</strong> città</li>
+          <li>un film <strong>interessante</strong> · una idea <strong>facile</strong></li>
+          <li>molto <strong>buono</strong> · non molto <strong>buono</strong></li>
+        </ul>
+    <p>Di solito l’aggettivo sta <strong>dopo</strong> il nome: un caffè caldo. Alcuni stanno prima: un buon caffè, un piccolo bar.</p>
+    <cosy-instruction>✍️ Scegli.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>un caffè …</cosy-test-question-text>
+            <cosy-test-item correct="true">caldo</cosy-test-item>
+            <cosy-test-item>calda</cosy-test-item>
+            <cosy-test-item>caldi</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>un … caffè</cosy-test-question-text>
+            <cosy-test-item>buono</cosy-test-item>
+            <cosy-test-item correct="true">buon</cosy-test-item>
+            <cosy-test-item>buona</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Il tè è … buono.</cosy-test-question-text>
+            <cosy-test-item correct="true">molto</cosy-test-item>
+            <cosy-test-item>molti</cosy-test-item>
+            <cosy-test-item>molta</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/it/grammar/a1/topics/aggettivi-qualificativi.html" label="La regola: la posizione"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w1-l5-adjectives-s5" title="5. Esercizio: descrivere" stage="practice">
+    <cosy-instruction>✅ Hai capito?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Il caffè è … . Voglio acqua fredda.</cosy-test-question-text>
+            <cosy-test-item correct="true">caldo</cosy-test-item>
+            <cosy-test-item>freddo</cosy-test-item>
+            <cosy-test-item>piccolo</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Un film senza storia è … .</cosy-test-question-text>
+            <cosy-test-item correct="true">noioso</cosy-test-item>
+            <cosy-test-item>interessante</cosy-test-item>
+            <cosy-test-item>facile</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Due euro per un caffè? Molto … !</cosy-test-question-text>
+            <cosy-test-item>economico</cosy-test-item>
+            <cosy-test-item correct="true">caro</cosy-test-item>
+            <cosy-test-item>piccolo</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Scegli.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Il tè è molto buono.</cosy-select-item-title>
+      <cosy-select-item-title>Il tè molto è buono.</cosy-select-item-title>
+      <cosy-select-item-title>Il tè è molto molto buono?</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Leggi: A + B. Poi scambiatevi.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w1-l5-adjectives-s6" title="6. I suoni: le doppie e « gl »" stage="pronunciation">
+    <cosy-instruction>🔊 Ascolta. Ripeti con me.</cosy-instruction>
+    <cosy-blockquote>caldo /ˈkal.do/ — « l » normale
+    freddo /ˈfred.do/ — « dd » doppia
+    facile /ˈfa.tʃi.le/ — « c » dolce
+    buono /ˈbwɔ.no/ — « uo » in una sillaba
+    noioso /noˈjo.zo/ — « s » = /z/</cosy-blockquote>
+    <ul>
+          <li><strong>dd</strong> in freddo è doppia e lunga.</li>
+          <li><strong>c</strong> davanti a i, e è dolce /tʃ/: facile.</li>
+          <li><strong>s</strong> tra vocali è /z/: noioso.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Come si pronuncia « c » in « facile » ?</cosy-test-question-text>
+            <cosy-test-item correct="true">dolce /tʃ/</cosy-test-item>
+            <cosy-test-item>dura /k/</cosy-test-item>
+            <cosy-test-item>muta</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>In « freddo » le « dd » sono:</cosy-test-question-text>
+            <cosy-test-item correct="true">doppie</cosy-test-item>
+            <cosy-test-item>una sola</cosy-test-item>
+            <cosy-test-item>mute</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w1-l5-adjectives-s7" title="7. Buono o cattivo?" stage="grammar">
+    <cosy-instruction>📦 Metti ogni parola nella sua casella.</cosy-instruction>
+    <cosy-sort id="it-w1l5-form-sort">
+      <cosy-sort-box label="maschile" emoji="👨"/>
+      <cosy-sort-box label="femminile" emoji="👩"/>
+      <cosy-sort-item box="0">buono</cosy-sort-item>
+      <cosy-sort-item box="1">buona</cosy-sort-item>
+      <cosy-sort-item box="0">caldo</cosy-sort-item>
+      <cosy-sort-item box="1">calda</cosy-sort-item>
+      <cosy-sort-item box="0">piccolo</cosy-sort-item>
+      <cosy-sort-item box="1">piccola</cosy-sort-item>
+      <cosy-sort-item box="0">caro</cosy-sort-item>
+      <cosy-sort-item box="1">cara</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w1-l5-adjectives-s8" title="8. Il dialogo: un bar nuovo" stage="input">
+    <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>A: Questo bar è nuovo.
+    B: È buono?
+    A: Il caffè è molto buono, ma è caro.
+    B: Quanto caro?
+    A: Tre euro. E la torta è fredda.
+    B: Torta fredda? È cattiva!</cosy-blockquote>
+    <cosy-instruction>📚 4 parole. Leggi cosa significano.</cosy-instruction>
+    <cosy-vocabulary title="Parole nuove" language="it">
+      <cosy-vocabulary-item word="torta" pos="noun" cosydata="it:torta:noun" definition="Dolce da forno preparato con farina, uova e zucchero." example="Soffiamo sulle candeline della torta di compleanno."/>
+      <cosy-vocabulary-item word="nuovo" pos="adjective" cosydata="it:nuovo:adjective" definition="Fatto o acquistato da poco tempo." example="Ho comprato un telefono nuovo al negozio."/>
+      <cosy-vocabulary-item word="ma" pos="conjunction" cosydata="it:ma:conjunction" definition="Congiunzione usata per introdurre una contrapposizione." example="Vorrei uscire, ma purtroppo devo studiare per l'esame."/>
+      <cosy-vocabulary-item word="molto" pos="determiner" cosydata="it:molto:determiner" definition="Determinante quantitativo maschile singolare." example="Molto tempo è passato."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Hai capito?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Il caffè è buono, … è caro.</cosy-test-question-text>
+            <cosy-test-item correct="true">ma</cosy-test-item>
+            <cosy-test-item>o</cosy-test-item>
+            <cosy-test-item>e</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Tre euro per un caffè: è … .</cosy-test-question-text>
+            <cosy-test-item correct="true">caro</cosy-test-item>
+            <cosy-test-item>economico</cosy-test-item>
+            <cosy-test-item>facile</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Questo bar è … . Ha aperto oggi.</cosy-test-question-text>
+            <cosy-test-item correct="true">nuovo</cosy-test-item>
+            <cosy-test-item>freddo</cosy-test-item>
+            <cosy-test-item>noioso</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Leggi il dialogo con l’insegnante.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w1-l5-adjectives-s9" title="9. Descrivi tre cose" stage="practice">
+    <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>A: Com’è il caffè?
+    B: È caldo e molto buono.
+    A: E la torta?
+    B: La torta è fredda. Non è buona.
+    A: Il bar è caro?
+    B: No, è economico.</cosy-blockquote>
+    <cosy-instruction>✍️ Scrivi.</cosy-instruction>
+    <cosy-input placeholder="Il … è … ."></cosy-input>
+    <cosy-instruction>👥 Leggi: A + B. Poi scambiatevi.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w1-l5-adjectives-s10" title="10. Le mie cose preferite" stage="freer-practice">
+    <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>Il mio caffè è caldo e buono.
+    Il mio film preferito è … . È molto … .
+    La mia città è … . I bar sono … .
+    Mi piace … , ma non mi piace … .</cosy-blockquote>
+    <cosy-instruction>✍️ Scrivi.</cosy-instruction>
+    <cosy-input placeholder="Il mio … preferito è … ."></cosy-input>
+    <cosy-instruction>🗣️ Dillo ad alta voce.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w1-l5-adjectives-s11" title="11. La fine" stage="cool-down">
+    <cosy-instruction>✅ Oggi sai:</cosy-instruction>
+    <ul>
+          <li>quattordici aggettivi: buono, cattivo, grande, piccolo, caldo, freddo, facile, difficile, interessante, noioso, importante, caro, economico;</li>
+          <li>l’accordo: buono / buona / buoni / buone;</li>
+          <li>la posizione: un caffè caldo, un buon caffè;</li>
+          <li>« molto », « ma », « nuovo », « torta ».</li>
+        </ul>
+    <cosy-instruction>✍️ Scrivi.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Il … è … . Il mio … preferito è … . È molto … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 A casa: i quattordici aggettivi con molto e non molto. Due volte.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

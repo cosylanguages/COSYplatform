@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="ru-a1-w1-l5-adjectives" level="A1" language="ru"
+             title="Неделя 1 · Урок 5 — Хороший кофе, холодный чай" unit="Неделя 1 — Хороший кофе, холодный чай">
+  <cosy-slide id="ru-a1-w1-l5-adjectives-s1" title="1. Кофе горячий!" stage="warm-up">
+    <cosy-instruction>👀 Смотри. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Как твой кофе?
+    B: Он горячий. Очень хороший!
+    A: А чай?
+    B: Чай холодный. Нехороший.
+    A: Извини! Горячий чай?
+    B: Да, пожалуйста. Спасибо!</cosy-blockquote>
+    <cosy-instruction>🙋 Скажи.</cosy-instruction>
+    <cosy-input placeholder="Кофе … ."></cosy-input>
+    <cosy-instruction>🔁 Ещё раз. Медленно.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w1-l5-adjectives-s2" title="2. Четырнадцать прилагательных" stage="input">
+    <cosy-instruction>↔️ Соедини пары.</cosy-instruction>
+    <cosy-pairs id="ru-w1l5-pairs">
+      <cosy-pair left="хороший" right="плохой"/>
+      <cosy-pair left="большой" right="маленький"/>
+      <cosy-pair left="горячий" right="холодный"/>
+      <cosy-pair left="лёгкий" right="трудный"/>
+      <cosy-pair left="интересный" right="скучный"/>
+      <cosy-pair left="дорогой" right="дешёвый"/>
+      </cosy-pairs>
+    <cosy-instruction>📚 13 слов. Прочитай, что они значат.</cosy-instruction>
+    <cosy-vocabulary title="Прилагательные" language="ru">
+      <cosy-vocabulary-item word="хороший" pos="adjective" cosydata="ru:horoshyi:adjective" definition="Обладающий положительными качествами, приятный." example="Это очень хороший новый фильм."/>
+      <cosy-vocabulary-item word="плохой" pos="adjective" cosydata="ru:plokhoi:adjective" definition="Имеющий отрицательные свойства или недостатки." example="Сегодня на улице очень плохая погода."/>
+      <cosy-vocabulary-item word="большой" pos="adjective" cosydata="ru:bolshoi:adjective" definition="Значительного размера, превосходящий средний размер." example="Мы видим большой дом на улице."/>
+      <cosy-vocabulary-item word="маленький" pos="adjective" cosydata="ru:malenkyi:adjective" definition="Небольшого размера, незначительного объёма." example="Маленький серый котёнок спит сладко."/>
+      <cosy-vocabulary-item word="горячий" pos="adjective" cosydata="ru:goryachyi:adjective" definition="Имеющий высокую температуру, выделяющий тепло." example="Я пью горячий чай каждое утро."/>
+      <cosy-vocabulary-item word="холодный" pos="adjective" cosydata="ru:kholodnyi:adjective" definition="Имеющий низкую температуру, не тёплый." example="Зимой дует холодный сильный ветер."/>
+      <cosy-vocabulary-item word="лёгкий" pos="adjective" cosydata="ru:lyogkyi:adjective" definition="Не имеющий большого веса или несложный." example="Это был очень лёгкий урок сегодня."/>
+      <cosy-vocabulary-item word="трудный" pos="adjective" cosydata="ru:trudnyi:adjective" definition="Требующий больших усилий, не простой." example="Студент решает трудную новую задачу."/>
+      <cosy-vocabulary-item word="интересный" pos="adjective" cosydata="ru:interesnyi:adjective" definition="Возбуждающий любопытство и глубокое внимание." example="Мы прочитали очень интересный новый рассказ вчера."/>
+      <cosy-vocabulary-item word="скучный" pos="adjective" cosydata="ru:skuchnyi:adjective" definition="Не вызывающий интереса, навевающий скуку." example="Это был очень скучный старый фильм вчера."/>
+      <cosy-vocabulary-item word="важный" pos="adjective" cosydata="ru:vazhnyi:adjective" definition="Имеющий большое значение или ценность." example="Завтра у нас будет очень важный урок."/>
+      <cosy-vocabulary-item word="дорогой" pos="adjective" cosydata="ru:dorogoi:adjective" definition="Имеющий высокую цену, стоящий больших денег." example="Отец купил дорогой новый автомобиль в автосалоне города."/>
+      <cosy-vocabulary-item word="дешёвый" pos="adjective" cosydata="ru:deshyovyi:adjective" definition="Имеющий низкую цену, доступную для всех." example="На распродаже продавали дешёвые свежие фрукты и овощи."/>
+      </cosy-vocabulary>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w1-l5-adjectives-s3" title="3. Мужской, женский, средний род" stage="grammar">
+    <cosy-instruction>🔑 Прочитай правило.</cosy-instruction>
+    <ul>
+          <li><strong>хороший</strong> кофе · <strong>хорошая</strong> идея · <strong>хорошее</strong> утро</li>
+          <li><strong>горячий</strong> чай · <strong>горячая</strong> вода</li>
+          <li><strong>новый</strong> фильм · <strong>новая</strong> книга · <strong>новое</strong> кафе</li>
+        </ul>
+    <p>Прилагательное согласуется с существительным: <strong>-ый / -ий</strong> (мужской), <strong>-ая / -яя</strong> (женский), <strong>-ое / -ее</strong> (средний).</p>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… идея</cosy-test-question-text>
+            <cosy-test-item>хороший</cosy-test-item>
+            <cosy-test-item correct="true">хорошая</cosy-test-item>
+            <cosy-test-item>хорошее</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… кофе</cosy-test-question-text>
+            <cosy-test-item correct="true">горячий</cosy-test-item>
+            <cosy-test-item>горячая</cosy-test-item>
+            <cosy-test-item>горячее</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… утро</cosy-test-question-text>
+            <cosy-test-item>хороший</cosy-test-item>
+            <cosy-test-item>хорошая</cosy-test-item>
+            <cosy-test-item correct="true">хорошее</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/prilagatelnye.html" label="Правило: прилагательные"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w1-l5-adjectives-s4" title="4. Где стоит прилагательное?" stage="grammar">
+    <cosy-instruction>🔑 Прочитай правило.</cosy-instruction>
+    <ul>
+          <li><strong>горячий</strong> кофе · <strong>маленькое</strong> кафе</li>
+          <li>Кофе <strong>горячий</strong>. · Кафе <strong>маленькое</strong>.</li>
+          <li><strong>очень</strong> хороший · <strong>не очень</strong> хороший</li>
+        </ul>
+    <p>Перед существительным: «горячий кофе». После глагола «быть» в настоящем времени глагола нет: «Кофе горячий».</p>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Кофе … .</cosy-test-question-text>
+            <cosy-test-item correct="true">горячий</cosy-test-item>
+            <cosy-test-item>горячая</cosy-test-item>
+            <cosy-test-item>горячее</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… кафе</cosy-test-question-text>
+            <cosy-test-item>маленький</cosy-test-item>
+            <cosy-test-item>маленькая</cosy-test-item>
+            <cosy-test-item correct="true">маленькое</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Чай … хороший.</cosy-test-question-text>
+            <cosy-test-item correct="true">очень</cosy-test-item>
+            <cosy-test-item>много</cosy-test-item>
+            <cosy-test-item>сильно</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/soglasovanie-prilagatelnykh.html" label="Правило: согласование прилагательных"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w1-l5-adjectives-s5" title="5. Практика: опиши" stage="practice">
+    <cosy-instruction>✅ Понятно?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Кофе … . Я хочу холодную воду.</cosy-test-question-text>
+            <cosy-test-item correct="true">горячий</cosy-test-item>
+            <cosy-test-item>холодный</cosy-test-item>
+            <cosy-test-item>маленький</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Фильм без истории … .</cosy-test-question-text>
+            <cosy-test-item correct="true">скучный</cosy-test-item>
+            <cosy-test-item>интересный</cosy-test-item>
+            <cosy-test-item>лёгкий</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Два евро за кофе? Очень … !</cosy-test-question-text>
+            <cosy-test-item correct="true">дорого</cosy-test-item>
+            <cosy-test-item>дёшево</cosy-test-item>
+            <cosy-test-item>маленький</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Чай очень хороший.</cosy-select-item-title>
+      <cosy-select-item-title>Чай очень хорошая.</cosy-select-item-title>
+      <cosy-select-item-title>Чай очень хорошее.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Читай: A + B. Потом поменяйтесь.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w1-l5-adjectives-s6" title="6. Звуки: «ы» и мягкие согласные" stage="pronunciation">
+    <cosy-instruction>🔊 Слушай. Повторяй за мной.</cosy-instruction>
+    <cosy-blockquote>хороший /xɐˈroʂɨj/ — «ы» после «ш»
+    маленький /ˈmalʲɪnʲkʲɪj/ — мягкие «л» и «к»
+    горячий /ɡɐˈrʲatɕɪj/ — «ч» мягкий
+    дешёвый /dʲɪˈʂovɨj/ — «ё» всегда под ударением</cosy-blockquote>
+    <ul>
+          <li><strong>ы</strong> — твёрдый звук, его нет в английском.</li>
+          <li><strong>ь</strong> смягчает: маленький.</li>
+          <li><strong>ё</strong> всегда под ударением: дешёвый.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Какой звук твёрдый?</cosy-test-question-text>
+            <cosy-test-item correct="true">ы</cosy-test-item>
+            <cosy-test-item>и</cosy-test-item>
+            <cosy-test-item>е</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Где ударение в слове «дешёвый»?</cosy-test-question-text>
+            <cosy-test-item correct="true">на «ё»</cosy-test-item>
+            <cosy-test-item>на «де»</cosy-test-item>
+            <cosy-test-item>на «вый»</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w1-l5-adjectives-s7" title="7. Хорошо или плохо?" stage="grammar">
+    <cosy-instruction>📦 Положи каждое слово в свою коробку.</cosy-instruction>
+    <cosy-sort id="ru-w1l5-form-sort">
+      <cosy-sort-box label="мужской" emoji="👨"/>
+      <cosy-sort-box label="женский" emoji="👩"/>
+      <cosy-sort-item box="0">хороший</cosy-sort-item>
+      <cosy-sort-item box="1">хорошая</cosy-sort-item>
+      <cosy-sort-item box="0">горячий</cosy-sort-item>
+      <cosy-sort-item box="1">горячая</cosy-sort-item>
+      <cosy-sort-item box="0">новый</cosy-sort-item>
+      <cosy-sort-item box="1">новая</cosy-sort-item>
+      <cosy-sort-item box="0">дорогой</cosy-sort-item>
+      <cosy-sort-item box="1">дорогая</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w1-l5-adjectives-s8" title="8. Диалог: новое кафе" stage="input">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Это кафе новое.
+    B: Оно хорошее?
+    A: Кофе очень хороший, но дорогой.
+    B: Насколько дорогой?
+    A: Три евро. И пирожное холодное.
+    B: Холодное пирожное? Это плохо!</cosy-blockquote>
+    <cosy-instruction>📚 4 слов. Прочитай, что они значат.</cosy-instruction>
+    <cosy-vocabulary title="Новые слова" language="ru">
+      <cosy-vocabulary-item word="пирожное" pos="noun" cosydata="" definition="сладкое из печи" example="Пирожное холодное."/>
+      <cosy-vocabulary-item word="новый" pos="adjective" cosydata="ru:novyi:adjective" definition="Недавно сделанный, купленный или созданный." example="Я купил новый синий портфель вчера."/>
+      <cosy-vocabulary-item word="но" pos="conjunction" cosydata="ru:no:conjunction" definition="Противительный союз для противопоставления двух мыслей." example="На улице светит солнце, но дует холодный ветер."/>
+      <cosy-vocabulary-item word="очень" pos="adverb" cosydata="ru:ochen:adverb" definition="В высокой степени, в сильной мере." example="Сегодня на улице очень тёплая погода."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Понятно?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Кофе хороший, … дорогой.</cosy-test-question-text>
+            <cosy-test-item correct="true">но</cosy-test-item>
+            <cosy-test-item>или</cosy-test-item>
+            <cosy-test-item>и</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Три евро за кофе — это … .</cosy-test-question-text>
+            <cosy-test-item correct="true">дорого</cosy-test-item>
+            <cosy-test-item>дёшево</cosy-test-item>
+            <cosy-test-item>легко</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Это кафе … . Оно открылось сегодня.</cosy-test-question-text>
+            <cosy-test-item correct="true">новое</cosy-test-item>
+            <cosy-test-item>холодное</cosy-test-item>
+            <cosy-test-item>скучное</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Читай диалог вместе с учителем.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w1-l5-adjectives-s9" title="9. Опиши три вещи" stage="practice">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Какой кофе?
+    B: Он горячий и очень хороший.
+    A: А пирожное?
+    B: Пирожное холодное. Оно нехорошее.
+    A: Кафе дорогое?
+    B: Нет, дешёвое.</cosy-blockquote>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-input placeholder="… … ."></cosy-input>
+    <cosy-instruction>👥 Читай: A + B. Потом поменяйтесь.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w1-l5-adjectives-s10" title="10. Мои любимые вещи" stage="freer-practice">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>Мой кофе горячий и хороший.
+    Мой любимый фильм — … . Он очень … .
+    Мой город … . Кафе здесь … .
+    Я люблю … , но не люблю … .</cosy-blockquote>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-input placeholder="Мой любимый … — … ."></cosy-input>
+    <cosy-instruction>🗣️ Скажи вслух.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w1-l5-adjectives-s11" title="11. Конец" stage="cool-down">
+    <cosy-instruction>✅ Сегодня ты знаешь:</cosy-instruction>
+    <ul>
+          <li>четырнадцать прилагательных: хороший, плохой, большой, маленький, горячий, холодный, лёгкий, трудный, интересный, скучный, важный, дорогой, дешёвый;</li>
+          <li>согласование: хороший / хорошая / хорошее;</li>
+          <li>место: горячий кофе, кофе горячий;</li>
+          <li>«очень», «но», «новый», «пирожное».</li>
+        </ul>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>… … . Мой любимый … — … . Он очень … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Дома: четырнадцать прилагательных с «очень» и «не очень». Два раза.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

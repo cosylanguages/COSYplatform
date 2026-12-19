@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="en-a1-w1-l7-where-are-you-from" level="A1" language="en"
+             title="Week 1 · Lesson 7 — Where are you from?" unit="Week 1 — Where are you from?">
+  <cosy-slide id="en-a1-w1-l7-where-are-you-from-s1" title="1. Where are you from?" stage="warm-up">
+    <cosy-instruction>👀 Look. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>A: Where are you from?
+    B: I’m from Greece. And you?
+    A: I’m from England.
+    B: Do you speak Greek?
+    A: A little.
+    B: Your Greek is good!</cosy-blockquote>
+    <cosy-instruction>🙋 Say it.</cosy-instruction>
+    <cosy-input placeholder="I’m from … ."></cosy-input>
+    <cosy-instruction>🔁 Once more. Slowly.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w1-l7-where-are-you-from-s2" title="2. Eight countries" stage="input">
+    <cosy-instruction>🔗 Word → picture.</cosy-instruction>
+    <cosy-match id="en-w1l7-match">
+      <cosy-match-item src="lessons/_media/countries/flag-greece.svg" alt="1" answer="Greece"/>
+      <cosy-match-item src="lessons/_media/countries/flag-france.svg" alt="2" answer="France"/>
+      <cosy-match-item src="lessons/_media/countries/flag-italy.svg" alt="3" answer="Italy"/>
+      <cosy-match-item src="lessons/_media/countries/flag-russia.svg" alt="4" answer="Russia"/>
+      <cosy-match-item src="lessons/_media/countries/flag-spain.svg" alt="5" answer="Spain"/>
+      <cosy-match-item src="lessons/_media/countries/flag-germany.svg" alt="6" answer="Germany"/>
+      <cosy-match-item src="lessons/_media/countries/flag-portugal.svg" alt="7" answer="Portugal"/>
+      <cosy-match-item src="lessons/_media/countries/flag-uk.svg" alt="8" answer="the UK"/>
+      </cosy-match>
+    <cosy-instruction>📚 8 words. Read what they mean.</cosy-instruction>
+    <cosy-vocabulary title="Countries" language="en">
+      <cosy-vocabulary-item word="Greece" icon="lessons/_media/countries/flag-greece.svg" pos="noun" cosydata="en:greece:noun" definition="A country in Southern Europe with many beautiful islands." example="I want to visit Greece."/>
+      <cosy-vocabulary-item word="France" icon="lessons/_media/countries/flag-france.svg" pos="noun" cosydata="en:france:noun" definition="a country in western Europe" example="The capital of France is a major European city."/>
+      <cosy-vocabulary-item word="Italy" icon="lessons/_media/countries/flag-italy.svg" pos="noun" cosydata="en:italy:noun" definition="a country in southern Europe" example="The capital of Italy is a historic city."/>
+      <cosy-vocabulary-item word="Russia" icon="lessons/_media/countries/flag-russia.svg" pos="noun" cosydata="en:russia:noun" definition="a very large northern country" example="Moscow is capital of Russia."/>
+      <cosy-vocabulary-item word="Spain" icon="lessons/_media/countries/flag-spain.svg" pos="noun" cosydata="en:spain:noun" definition="a sunny country in southern Europe" example="Madrid is capital of Spain."/>
+      <cosy-vocabulary-item word="Germany" icon="lessons/_media/countries/flag-germany.svg" pos="noun" cosydata="en:germany:noun" definition="a country in central Europe" example="Berlin is capital of Germany."/>
+      <cosy-vocabulary-item word="Portugal" icon="lessons/_media/countries/flag-portugal.svg" pos="noun" cosydata="en:portugal:noun" definition="a country west of Spain" example="Lisbon is capital of Portugal."/>
+      <cosy-vocabulary-item word="the UK" icon="lessons/_media/countries/flag-uk.svg" pos="noun" cosydata="" definition="the country of London"/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Join the pairs.</cosy-instruction>
+    <cosy-pairs id="en-w1l7-pairs">
+      <cosy-pair left="Greece" right="Greek"/>
+      <cosy-pair left="France" right="French"/>
+      <cosy-pair left="Italy" right="Italian"/>
+      <cosy-pair left="Russia" right="Russian"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w1-l7-where-are-you-from-s3" title="3. I am from …" stage="grammar">
+    <cosy-instruction>🔑 Read the rule.</cosy-instruction>
+    <ul>
+          <li><strong>I’m from</strong> Greece. · <strong>He’s from</strong> Italy.</li>
+          <li><strong>Where are you from?</strong> — I’m from Spain.</li>
+          <li><strong>Are you from</strong> Russia? — No, I’m from Germany.</li>
+        </ul>
+    <p>Use <strong>from</strong> + country: from Greece, from the UK. «I am from» is often short: «I’m from».</p>
+    <cosy-instruction>✍️ Choose.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>I’m … Greece.</cosy-test-question-text>
+            <cosy-test-item correct="true">from</cosy-test-item>
+            <cosy-test-item>of</cosy-test-item>
+            <cosy-test-item>in</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… are you from?</cosy-test-question-text>
+            <cosy-test-item correct="true">Where</cosy-test-item>
+            <cosy-test-item>What</cosy-test-item>
+            <cosy-test-item>Who</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>She … from Italy.</cosy-test-question-text>
+            <cosy-test-item correct="true">is</cosy-test-item>
+            <cosy-test-item>are</cosy-test-item>
+            <cosy-test-item>am</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/en/grammar/a1/topics/to-be.html" label="The full rule: I am, you are"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w1-l7-where-are-you-from-s4" title="4. Nationality and language" stage="grammar">
+    <cosy-instruction>🔑 Read the rule.</cosy-instruction>
+    <ul>
+          <li>I’m <strong>Greek</strong>. · She’s <strong>French</strong>. · He’s <strong>Italian</strong>.</li>
+          <li>I speak <strong>Greek</strong>. · Do you speak <strong>English</strong>?</li>
+          <li>Greek coffee · English tea · Italian food</li>
+        </ul>
+    <p>The nationality has the same word as the language: Greek, French, Italian, Russian, Spanish, German, Portuguese. For the UK the nationality is <strong>British</strong>.</p>
+    <cosy-instruction>✍️ Choose.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>I’m from Greece. I’m … .</cosy-test-question-text>
+            <cosy-test-item correct="true">Greek</cosy-test-item>
+            <cosy-test-item>Greece</cosy-test-item>
+            <cosy-test-item>Grek</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>I speak … .</cosy-test-question-text>
+            <cosy-test-item correct="true">Greek</cosy-test-item>
+            <cosy-test-item>Greece</cosy-test-item>
+            <cosy-test-item>greek</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>She’s from France. She’s … .</cosy-test-question-text>
+            <cosy-test-item correct="true">French</cosy-test-item>
+            <cosy-test-item>France</cosy-test-item>
+            <cosy-test-item>Franc</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/en/grammar/a1/topics/to-be.html" label="The full rule: nationalities"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w1-l7-where-are-you-from-s5" title="5. Practice: my country" stage="practice">
+    <cosy-instruction>✅ Did you get it?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>— Where … you from? — From Italy.</cosy-test-question-text>
+            <cosy-test-item correct="true">are</cosy-test-item>
+            <cosy-test-item>is</cosy-test-item>
+            <cosy-test-item>am</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>He’s from Russia. He’s … .</cosy-test-question-text>
+            <cosy-test-item correct="true">Russian</cosy-test-item>
+            <cosy-test-item>Russia</cosy-test-item>
+            <cosy-test-item>Russe</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>I … Spanish.</cosy-test-question-text>
+            <cosy-test-item correct="true">speak</cosy-test-item>
+            <cosy-test-item>say</cosy-test-item>
+            <cosy-test-item>talk</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Choose.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">I’m from Greece.</cosy-select-item-title>
+      <cosy-select-item-title>I’m of Greece.</cosy-select-item-title>
+      <cosy-select-item-title>I from Greece am.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Read: A + B. Then swap.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w1-l7-where-are-you-from-s6" title="6. Sounds: country names" stage="pronunciation">
+    <cosy-instruction>🔊 Listen. Say it with me.</cosy-instruction>
+    <cosy-blockquote>Greece /ɡriːs/ — long «ee»
+    France /frɑːns/ — long «a»
+    Italy /ˈɪ.təl.i/ — stress on «IT»
+    Russia /ˈrʌʃ.ə/ — «sh»
+    Germany /ˈdʒɜː.mə.ni/ — soft «g»</cosy-blockquote>
+    <ul>
+          <li><strong>G</strong> in Greece is hard /ɡ/; in Germany it is soft /dʒ/.</li>
+          <li>Stress: <strong>IT</strong>aly, <strong>GER</strong>many, <strong>POR</strong>tugal.</li>
+          <li>The <strong>UK</strong> takes «the»: the UK, the USA.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Which «g» is soft?</cosy-test-question-text>
+            <cosy-test-item correct="true">Germany</cosy-test-item>
+            <cosy-test-item>Greece</cosy-test-item>
+            <cosy-test-item>Greek</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Where is the stress in «Italy»?</cosy-test-question-text>
+            <cosy-test-item correct="true">IT</cosy-test-item>
+            <cosy-test-item>tal</cosy-test-item>
+            <cosy-test-item>ly</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w1-l7-where-are-you-from-s7" title="7. Country or nationality?" stage="grammar">
+    <cosy-instruction>📦 Put each word in its box.</cosy-instruction>
+    <cosy-sort id="en-w1l7-sort">
+      <cosy-sort-box label="country" emoji="🗺️"/>
+      <cosy-sort-box label="nationality and language" emoji="🗣️"/>
+      <cosy-sort-item box="0">Greece</cosy-sort-item>
+      <cosy-sort-item box="1">Greek</cosy-sort-item>
+      <cosy-sort-item box="0">France</cosy-sort-item>
+      <cosy-sort-item box="1">French</cosy-sort-item>
+      <cosy-sort-item box="0">Italy</cosy-sort-item>
+      <cosy-sort-item box="1">Italian</cosy-sort-item>
+      <cosy-sort-item box="0">Russia</cosy-sort-item>
+      <cosy-sort-item box="1">Russian</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w1-l7-where-are-you-from-s8" title="8. The dialogue: traditions" stage="input">
+    <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>A: Where are you from?
+    B: I’m from Greece. And you?
+    A: I’m from England.
+    B: Do you speak Greek?
+    A: A little. Greek coffee is very strong!
+    B: Yes! And English tea is very good.
+    A: Ha! True.</cosy-blockquote>
+    <cosy-instruction>📚 4 words. Read what they mean.</cosy-instruction>
+    <cosy-vocabulary title="New words" language="en">
+      <cosy-vocabulary-item word="tradition" pos="noun" cosydata="en:tradition:noun" definition="a custom that people keep and pass on to others" example="Painting eggs is an old tradition."/>
+      <cosy-vocabulary-item word="strong" pos="adjective" cosydata="en:strong:adjective" definition="having powerful physical body or force" example="The strong horse pulled the cart."/>
+      <cosy-vocabulary-item word="true" pos="adjective" cosydata="en:true:adjective" definition="agreeing with facts; real and accurate" example="His story was true and honest."/>
+      <cosy-vocabulary-item word="a little" pos="adverb" cosydata="en:a-little:adverb" definition="To a small extent or degree." example="She speaks a little French."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Did you get it?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>— … are you from? — From Greece.</cosy-test-question-text>
+            <cosy-test-item correct="true">Where</cosy-test-item>
+            <cosy-test-item>What</cosy-test-item>
+            <cosy-test-item>Who</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Greek coffee is very … .</cosy-test-question-text>
+            <cosy-test-item correct="true">strong</cosy-test-item>
+            <cosy-test-item>long</cosy-test-item>
+            <cosy-test-item>big</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>I speak … Greek.</cosy-test-question-text>
+            <cosy-test-item correct="true">a little</cosy-test-item>
+            <cosy-test-item>a few</cosy-test-item>
+            <cosy-test-item>little</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Read the dialogue with the teacher.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w1-l7-where-are-you-from-s9" title="9. Ask about countries" stage="practice">
+    <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>A: Where are you from?
+    B: I’m from Portugal.
+    A: Do you speak Portuguese?
+    B: Yes, and I speak English.
+    A: Is Portuguese difficult?
+    B: A little!</cosy-blockquote>
+    <cosy-instruction>✍️ Write.</cosy-instruction>
+    <cosy-input placeholder="I’m from … . I speak … ."></cosy-input>
+    <cosy-instruction>👥 Read: A + B. Then swap.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w1-l7-where-are-you-from-s10" title="10. My country" stage="freer-practice">
+    <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>I’m from … . I speak … .
+    My country is … .
+    In my country we drink … .
+    My favourite country is … .</cosy-blockquote>
+    <cosy-instruction>✍️ Write.</cosy-instruction>
+    <cosy-input placeholder="I’m from … . My country is … ."></cosy-input>
+    <cosy-instruction>🗣️ Say it out loud.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w1-l7-where-are-you-from-s11" title="11. The end" stage="cool-down">
+    <cosy-instruction>✅ Today you know:</cosy-instruction>
+    <ul>
+          <li>eight countries: Greece, France, Italy, Russia, Spain, Germany, Portugal, the UK;</li>
+          <li>I’m from … / Where are you from? / Are you from …?;</li>
+          <li>nationality = language: Greek, French, Italian, Russian, Spanish, German, Portuguese, British;</li>
+          <li>«a little», «strong», «true», «tradition».</li>
+        </ul>
+    <cosy-instruction>✍️ Write.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>I’m from … . I speak … . In my country we … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Home: write the eight countries and the eight nationalities. Twice.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="en-a1-w2-l2-city" level="A1" language="en"
+             title="Week 2 · Lesson 2 — Where is it?" unit="Week 2 — The city">
+  <cosy-slide id="en-a1-w2-l2-city-s1" title="1. Where is the bank?" stage="warm-up">
+    <cosy-instruction>👀 Look. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>A: Excuse me, where is the bank?
+    B: It’s next to the pharmacy.
+    A: And the station?
+    B: The station is in the city centre.
+    A: Thank you!
+    B: You’re welcome.</cosy-blockquote>
+    <cosy-instruction>🙋 Say it.</cosy-instruction>
+    <cosy-input placeholder="Where is the …? It’s next to … ."></cosy-input>
+    <cosy-instruction>🔁 Once more. Slowly.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w2-l2-city-s2" title="2. Twelve places in the city" stage="input">
+    <cosy-instruction>🔗 Word → picture.</cosy-instruction>
+    <cosy-match id="en-w2l2-match">
+      <cosy-match-item src="lessons/_media/city/city-school.svg" alt="1" answer="school"/>
+      <cosy-match-item src="lessons/_media/city/city-hospital.svg" alt="2" answer="hospital"/>
+      <cosy-match-item src="lessons/_media/city/city-bank.svg" alt="3" answer="bank"/>
+      <cosy-match-item src="lessons/_media/city/city-pharmacy.svg" alt="4" answer="pharmacy"/>
+      <cosy-match-item src="lessons/_media/city/city-supermarket.svg" alt="5" answer="supermarket"/>
+      <cosy-match-item src="lessons/_media/city/city-park.svg" alt="6" answer="park"/>
+      <cosy-match-item src="lessons/_media/city/city-station.svg" alt="7" answer="station"/>
+      <cosy-match-item src="lessons/_media/city/city-cinema.svg" alt="8" answer="cinema"/>
+      <cosy-match-item src="lessons/_media/city/city-restaurant.svg" alt="9" answer="restaurant"/>
+      <cosy-match-item src="lessons/_media/city/city-library.svg" alt="10" answer="library"/>
+      <cosy-match-item src="lessons/_media/city/city-gym.svg" alt="11" answer="gym"/>
+      <cosy-match-item src="lessons/_media/city/city-cafe.svg" alt="12" answer="café"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 words. Read what they mean.</cosy-instruction>
+    <cosy-vocabulary title="Places" language="en">
+      <cosy-vocabulary-item word="school" icon="lessons/_media/city/city-school.svg" pos="noun" cosydata="en:school:noun" definition="a place where children go learn" example="Walk to school every morning."/>
+      <cosy-vocabulary-item word="hospital" icon="lessons/_media/city/city-hospital.svg" pos="noun" cosydata="en:hospital:noun" definition="a place where sick people treated" example="They took him to hospital."/>
+      <cosy-vocabulary-item word="bank" icon="lessons/_media/city/city-bank.svg" pos="verb" cosydata="en:bank:verb" definition="To put your money into a company that keeps it safe." example="They bank at a small local branch."/>
+      <cosy-vocabulary-item word="pharmacy" icon="lessons/_media/city/city-pharmacy.svg" pos="noun" cosydata="en:pharmacy:noun" definition="a shop where you buy medicine" example="I go to the pharmacy for medicine."/>
+      <cosy-vocabulary-item word="supermarket" icon="lessons/_media/city/city-supermarket.svg" pos="noun" cosydata="en:supermarket:noun" definition="a large shop that sells food" example="Buy food at the supermarket."/>
+      <cosy-vocabulary-item word="park" icon="lessons/_media/city/city-park.svg" pos="verb" cosydata="en:park:verb" definition="to leave a vehicle in a particular place" example="You can park your car near the school."/>
+      <cosy-vocabulary-item word="station" icon="lessons/_media/city/city-station.svg" pos="noun" cosydata="en:station:noun" definition="a place where trains or buses stop" example="Wait for train at station."/>
+      <cosy-vocabulary-item word="cinema" icon="lessons/_media/city/city-cinema.svg" pos="noun" cosydata="en:cinema:noun" definition="a theater where movies are shown" example="We watched film at cinema."/>
+      <cosy-vocabulary-item word="restaurant" icon="lessons/_media/city/city-restaurant.svg" pos="noun" cosydata="en:restaurant:noun" definition="a place where people can buy and eat meals" example="We ate at a nice restaurant."/>
+      <cosy-vocabulary-item word="library" icon="lessons/_media/city/city-library.svg" pos="noun" cosydata="en:library:noun" definition="a building holding books for reading" example="Read books in quiet library."/>
+      <cosy-vocabulary-item word="gym" icon="lessons/_media/city/city-gym.svg" pos="noun" cosydata="en:gym:noun" definition="a building equipped for sports and physical exercise" example="He exercises at the gym every evening."/>
+      <cosy-vocabulary-item word="café" icon="lessons/_media/city/city-cafe.svg" pos="noun" cosydata="en:cafe:noun" definition="a small restaurant serving coffee cakes" example="Drink tea at the corner café."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Join the pairs.</cosy-instruction>
+    <cosy-pairs id="en-w2l2-pairs">
+      <cosy-pair left="school" right="children"/>
+      <cosy-pair left="hospital" right="doctor"/>
+      <cosy-pair left="bank" right="money"/>
+      <cosy-pair left="library" right="books"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w2-l2-city-s3" title="3. in, at, next to" stage="grammar">
+    <cosy-instruction>🔑 Read the rule.</cosy-instruction>
+    <ul>
+          <li>I work <strong>in</strong> a school. · She works <strong>in</strong> a hospital.</li>
+          <li>I go <strong>to</strong> the bank. · We go <strong>to</strong> the park.</li>
+          <li>The café is <strong>next to</strong> the station.</li>
+        </ul>
+    <p><strong>in</strong> a place = inside it. <strong>to</strong> a place = you go there. <strong>next to</strong> = beside. «At» works for a point: at the station.</p>
+    <cosy-instruction>✍️ Choose.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>I work … a school.</cosy-test-question-text>
+            <cosy-test-item correct="true">in</cosy-test-item>
+            <cosy-test-item>to</cosy-test-item>
+            <cosy-test-item>next</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>I go … the bank.</cosy-test-question-text>
+            <cosy-test-item correct="true">to</cosy-test-item>
+            <cosy-test-item>in</cosy-test-item>
+            <cosy-test-item>at</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>The café is … to the station.</cosy-test-question-text>
+            <cosy-test-item correct="true">next</cosy-test-item>
+            <cosy-test-item>near of</cosy-test-item>
+            <cosy-test-item>in</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/en/grammar/a1/topics/prepositions-place.html" label="The full rule: in, at, next to"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w2-l2-city-s4" title="4. Where do they work?" stage="grammar">
+    <cosy-instruction>🔑 Read the rule.</cosy-instruction>
+    <ul>
+          <li>The doctor works <strong>in a hospital</strong>.</li>
+          <li>The cook works <strong>in a restaurant</strong>.</li>
+          <li>The teacher works <strong>in a school</strong>. · The waiter works <strong>in a café</strong>.</li>
+        </ul>
+    <p>A job + a place: «the doctor works in a hospital». Use <strong>a</strong> for one of many, <strong>the</strong> for one place you both know.</p>
+    <cosy-instruction>✍️ Choose.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>The cook works in a … .</cosy-test-question-text>
+            <cosy-test-item correct="true">restaurant</cosy-test-item>
+            <cosy-test-item>hospital</cosy-test-item>
+            <cosy-test-item>library</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>The teacher works in a … .</cosy-test-question-text>
+            <cosy-test-item correct="true">school</cosy-test-item>
+            <cosy-test-item>bank</cosy-test-item>
+            <cosy-test-item>gym</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>The doctor works in a … .</cosy-test-question-text>
+            <cosy-test-item correct="true">hospital</cosy-test-item>
+            <cosy-test-item>cinema</cosy-test-item>
+            <cosy-test-item>park</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/en/grammar/a1/topics/work-collocations.html" label="The full rule: work in a place"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w2-l2-city-s5" title="5. Practice: my city" stage="practice">
+    <cosy-instruction>✅ Did you get it?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>The … is next to the bank.</cosy-test-question-text>
+            <cosy-test-item correct="true">pharmacy</cosy-test-item>
+            <cosy-test-item>pharmacys</cosy-test-item>
+            <cosy-test-item>pharmacie</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>I go … the supermarket.</cosy-test-question-text>
+            <cosy-test-item correct="true">to</cosy-test-item>
+            <cosy-test-item>in</cosy-test-item>
+            <cosy-test-item>of</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>The waiter works in a … .</cosy-test-question-text>
+            <cosy-test-item correct="true">café</cosy-test-item>
+            <cosy-test-item>library</cosy-test-item>
+            <cosy-test-item>station</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Choose.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">The bank is next to the park.</cosy-select-item-title>
+      <cosy-select-item-title>The bank is next the park.</cosy-select-item-title>
+      <cosy-select-item-title>The bank is next of the park.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Read: A + B. Then swap.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w2-l2-city-s6" title="6. Sounds: place names" stage="pronunciation">
+    <cosy-instruction>🔊 Listen. Say it with me.</cosy-instruction>
+    <cosy-blockquote>hospital /ˈhɒs.pɪ.təl/ — three parts
+    pharmacy /ˈfɑː.mə.si/ — «ph» = /f/
+    library /ˈlaɪ.brər.i/ — «br» together
+    restaurant /ˈres.trɒnt/ — the «au» is weak
+    cinema /ˈsɪn.ə.mə/ — stress on «CIN»</cosy-blockquote>
+    <ul>
+          <li><strong>ph</strong> = /f/ : pharmacy, photo.</li>
+          <li><strong>ch</strong> in school is /k/ : school.</li>
+          <li>Stress: <strong>HOS</strong>pital, <strong>CIN</strong>ema, <strong>LI</strong>brary.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>How does «ph» sound in « pharmacy »?</cosy-test-question-text>
+            <cosy-test-item correct="true">/f/</cosy-test-item>
+            <cosy-test-item>/p/</cosy-test-item>
+            <cosy-test-item>/v/</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>How does «ch» sound in « school »?</cosy-test-question-text>
+            <cosy-test-item correct="true">/k/</cosy-test-item>
+            <cosy-test-item>/tʃ/</cosy-test-item>
+            <cosy-test-item>/ʃ/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w2-l2-city-s7" title="7. Work or go?" stage="grammar">
+    <cosy-instruction>📦 Put each word in its box.</cosy-instruction>
+    <cosy-sort id="en-w2l2-sort">
+      <cosy-sort-box label="you work there" emoji="💼"/>
+      <cosy-sort-box label="you go there" emoji="🚶"/>
+      <cosy-sort-item box="0">hospital</cosy-sort-item>
+      <cosy-sort-item box="1">cinema</cosy-sort-item>
+      <cosy-sort-item box="0">school</cosy-sort-item>
+      <cosy-sort-item box="1">park</cosy-sort-item>
+      <cosy-sort-item box="0">bank</cosy-sort-item>
+      <cosy-sort-item box="1">restaurant</cosy-sort-item>
+      <cosy-sort-item box="0">pharmacy</cosy-sort-item>
+      <cosy-sort-item box="1">gym</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w2-l2-city-s8" title="8. The dialogue: a new city" stage="input">
+    <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>A: Is there a good café near here?
+    B: Yes, next to the cinema.
+    A: And a supermarket?
+    B: In front of the station.
+    A: Is the station far?
+    B: No, five minutes.</cosy-blockquote>
+    <cosy-instruction>📚 4 words. Read what they mean.</cosy-instruction>
+    <cosy-vocabulary title="New words" language="en">
+      <cosy-vocabulary-item word="city centre" pos="noun" cosydata="" definition="the middle of the city" example="The station is in the city centre."/>
+      <cosy-vocabulary-item word="near" pos="preposition" cosydata="en:near:preposition" definition="short distance away from place" example="Live near the primary school."/>
+      <cosy-vocabulary-item word="far" pos="adverb" cosydata="en:far:adverb" definition="at or to a great distance, or by a great amount" example="This solution is far better than our original idea for the project."/>
+      <cosy-vocabulary-item word="in front of" pos="preposition" cosydata="en:in-front-of:preposition" definition="further forward than something" example="Wait in front of school."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Did you get it?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Is there a café … here?</cosy-test-question-text>
+            <cosy-test-item correct="true">near</cosy-test-item>
+            <cosy-test-item>next</cosy-test-item>
+            <cosy-test-item>far of</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>The supermarket is in … of the station.</cosy-test-question-text>
+            <cosy-test-item correct="true">front</cosy-test-item>
+            <cosy-test-item>next</cosy-test-item>
+            <cosy-test-item>near</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>The station is not … .</cosy-test-question-text>
+            <cosy-test-item correct="true">far</cosy-test-item>
+            <cosy-test-item>near</cosy-test-item>
+            <cosy-test-item>next</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Read the dialogue with the teacher.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w2-l2-city-s9" title="9. Ask about places" stage="practice">
+    <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>A: Where is the pharmacy?
+    B: Next to the supermarket.
+    A: Is there a library?
+    B: Yes, behind the school.
+    A: Thank you!
+    B: You’re welcome.</cosy-blockquote>
+    <cosy-instruction>✍️ Write.</cosy-instruction>
+    <cosy-input placeholder="Where is …? It’s next to … ."></cosy-input>
+    <cosy-instruction>👥 Read: A + B. Then swap.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w2-l2-city-s10" title="10. My city" stage="freer-practice">
+    <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>In my city there is a … .
+    The … is next to the … .
+    I go to the … every week.
+    My favourite place is … .</cosy-blockquote>
+    <cosy-instruction>✍️ Write.</cosy-instruction>
+    <cosy-input placeholder="In my city there is a … ."></cosy-input>
+    <cosy-instruction>🗣️ Say it out loud.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w2-l2-city-s11" title="11. The end" stage="cool-down">
+    <cosy-instruction>✅ Today you know:</cosy-instruction>
+    <ul>
+          <li>twelve places: school, hospital, bank, pharmacy, supermarket, park, station, cinema, restaurant, library, gym, café;</li>
+          <li>in a school, to the bank, next to, in front of;</li>
+          <li>the doctor works in a hospital;</li>
+          <li>«Where is …?», «Is there a …?», «near», «far».</li>
+        </ul>
+    <cosy-instruction>✍️ Write.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>In my city there is a … . It is next to the … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Home: write the twelve places and where you go every week. Twice.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>
