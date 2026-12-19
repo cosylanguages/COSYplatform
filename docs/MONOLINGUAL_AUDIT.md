@@ -8,10 +8,8 @@ another script is a defect, not a style choice. A vocabulary list counts as fore
 
 | course | lessons | lessons whose vocabulary is entirely foreign | lessons with a foreign cando |
 |---|---|---|---|
-| hy/general/A1.json | 55 | 55 | 55 |
-| ka/general/A1.json | 55 | 55 | 55 |
 | ru/general/C2.json | 65 | 1 | 0 |
-| ba/general/A1.json | 55 | 0 | 0 |
+| ba/general/A1.json | 40 | 0 | 0 |
 | ba/general/B2.json | 21 | 0 | 0 |
 | br/general/A1.json | 65 | 0 | 0 |
 | br/general/A2.json | 65 | 0 | 0 |
@@ -22,7 +20,7 @@ another script is a defect, not a style choice. A vocabulary list counts as fore
 | de/general/B1.json | 65 | 0 | 0 |
 | de/general/B2.json | 65 | 0 | 0 |
 | de/general/C1.json | 65 | 0 | 0 |
-| el/general/A1.json | 65 | 0 | 0 |
+| el/general/A1.json | 66 | 0 | 0 |
 | el/general/A2.json | 65 | 0 | 0 |
 | el/general/B1.json | 65 | 0 | 0 |
 | en/discussion/A2.json | 8 | 0 | 0 |
@@ -33,7 +31,7 @@ another script is a defect, not a style choice. A vocabulary list counts as fore
 | en/exam/B2.json | 25 | 0 | 0 |
 | en/exam/C1.json | 25 | 0 | 0 |
 | en/exam/C2.json | 25 | 0 | 0 |
-| en/general/A1.json | 180 | 0 | 0 |
+| en/general/A1.json | 181 | 0 | 0 |
 | en/general/A2.json | 141 | 0 | 0 |
 | en/general/B1.json | 120 | 0 | 0 |
 | en/general/B2.json | 160 | 0 | 0 |
@@ -55,7 +53,7 @@ another script is a defect, not a style choice. A vocabulary list counts as fore
 | en/relocation/C1.json | 1 | 0 | 0 |
 | en/spoken/A1.json | 49 | 0 | 0 |
 | en/spoken/A2.json | 98 | 0 | 0 |
-| en/spoken/B1.json | 306 | 0 | 0 |
+| en/spoken/B1.json | 303 | 0 | 0 |
 | en/spoken/B2.json | 69 | 0 | 0 |
 | en/spoken/C1.json | 75 | 0 | 0 |
 | en/spoken/C2.json | 30 | 0 | 0 |
@@ -71,7 +69,7 @@ another script is a defect, not a style choice. A vocabulary list counts as fore
 | fr/exam/B2.json | 25 | 0 | 0 |
 | fr/exam/C1.json | 25 | 0 | 0 |
 | fr/exam/C2.json | 25 | 0 | 0 |
-| fr/general/A1.json | 142 | 0 | 0 |
+| fr/general/A1.json | 143 | 0 | 0 |
 | fr/general/A2.json | 65 | 0 | 0 |
 | fr/general/B1.json | 65 | 0 | 0 |
 | fr/general/B2.json | 65 | 0 | 0 |
@@ -96,17 +94,19 @@ another script is a defect, not a style choice. A vocabulary list counts as fore
 | fr/travelling/A1.json | 20 | 0 | 0 |
 | fr/travelling/A2.json | 20 | 0 | 0 |
 | fr/travelling/B1.json | 20 | 0 | 0 |
+| hy/general/A1.json | 40 | 0 | 0 |
 | hy/general/C1.json | 21 | 0 | 0 |
-| it/general/A1.json | 65 | 0 | 0 |
+| it/general/A1.json | 66 | 0 | 0 |
 | it/general/A2.json | 65 | 0 | 0 |
 | it/general/B1.json | 65 | 0 | 0 |
+| ka/general/A1.json | 40 | 0 | 0 |
 | ka/general/C1.json | 21 | 0 | 0 |
 | pt/general/A1.json | 65 | 0 | 0 |
 | pt/general/A2.json | 65 | 0 | 0 |
 | pt/general/B1.json | 65 | 0 | 0 |
 | pt/general/B2.json | 65 | 0 | 0 |
 | pt/general/C1.json | 65 | 0 | 0 |
-| ru/general/A1.json | 142 | 0 | 0 |
+| ru/general/A1.json | 143 | 0 | 0 |
 | ru/general/A2.json | 65 | 0 | 0 |
 | ru/general/B1.json | 65 | 0 | 0 |
 | ru/general/B2.json | 65 | 0 | 0 |
@@ -130,7 +130,7 @@ another script is a defect, not a style choice. A vocabulary list counts as fore
 | ru/travelling/A1.json | 20 | 0 | 0 |
 | ru/travelling/A2.json | 20 | 0 | 0 |
 | ru/travelling/B1.json | 20 | 0 | 0 |
-| tt/general/A1.json | 55 | 0 | 0 |
+| tt/general/A1.json | 40 | 0 | 0 |
 | tt/general/B2.json | 21 | 0 | 0 |
 
 ### What the flagged lists actually contain
@@ -141,8 +141,6 @@ No curriculum pairs a language with vocabulary in another script.
 
 Recorded in `data/monolingual-exceptions.json`, with the reason each other script belongs.
 
-- **hy/general/A1.json** (55/55 lessons): English shell. The course is hidden and Armenian content has not been started; the file is a placeholder for the syllabus, not a translated lesson.
-- **ka/general/A1.json** (55/55 lessons): English shell, same as Armenian: hidden, not started.
 - **ru/general/C2.json** (1/65 lessons): Unit 13 teaches Latin and French loanwords in Russian rhetoric (Prima facie, De facto, Raison d'etre). One lesson of 65, and the loanwords are its subject.
 
 ## Decks
@@ -158,12 +156,12 @@ above cannot see.
 |---|---|---|---|
 | de | 65 | 0 | 0 |
 | el | 195 | 0 | 0 |
-| en | 1471 | 0 | 0 |
+| en | 1912 | 0 | 0 |
 | es | 65 | 0 | 0 |
-| fr | 903 | 0 | 0 |
+| fr | 908 | 0 | 0 |
 | it | 195 | 0 | 0 |
 | pt | 65 | 0 | 0 |
-| ru | 467 | 2 | 1 |
+| ru | 471 | 6 | 5 |
 
 Reviewed deck exceptions:
 

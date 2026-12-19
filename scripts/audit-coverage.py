@@ -39,10 +39,11 @@ def load_plan() -> dict:
     return json.load(open(os.path.join(ROOT, "data", "course-plan.json"), encoding="utf-8"))
 
 
-def roadmap_stats(course_id: str) -> dict:
+def roadmap_stats(course_id: str, entry: dict | None = None) -> dict:
     path = os.path.join(ROOT, "roadmaps", f"{course_id}.json")
     if not os.path.exists(path):
-        return {"roadmap": False, "planned": 0, "present": 0, "upcoming": 0, "missing_files": 0}
+        return {"roadmap": False, "planned": 0, "present": 0, "upcoming": 0, "missing_files": 0,
+                "curriculum_lessons": curriculum_lessons(entry)}
     data = json.load(open(path, encoding="utf-8"))
     sequence = data.get("sequence") or []
     def present(entry):
@@ -59,14 +60,26 @@ def roadmap_stats(course_id: str) -> dict:
         "present": len(sequence) - len(upcoming) - len(missing),
         "upcoming": len(upcoming),
         "missing_files": len(missing),
+        "curriculum_lessons": curriculum_lessons(entry),
     }
 
 
-def curriculum_path(entry: dict) -> str | None:
+def curriculum_path(entry: dict | None) -> str | None:
+    if not entry:
+        return None
     track = (entry.get("track") or "general").lower()
     level = (entry.get("level") or "").lower()
     path = os.path.join(ROOT, "curriculums", entry.get("lang", ""), track, f"{level.upper()}.json")
     return path if os.path.exists(path) else None
+
+
+def curriculum_lessons(entry: dict | None) -> int | None:
+    """How many lessons the syllabus contains, or None when no curriculum exists."""
+    path = curriculum_path(entry)
+    if not path:
+        return None
+    data = json.load(open(path, encoding="utf-8"))
+    return sum(len(unit.get("lessons") or []) for unit in data.get("units") or [])
 
 
 def band_of(entry: dict) -> str:
@@ -94,8 +107,10 @@ def collect() -> dict:
             # prefer the band's own name, and a visible entry over a retired one
             candidates.sort(key=lambda e: (band_of(e) != band, not visible(e)))
             chosen = candidates[0] if candidates else None
-            stats = roadmap_stats(chosen["id"]) if chosen else {"roadmap": False, "planned": 0, "present": 0,
-                                                                "upcoming": 0, "missing_files": 0}
+            stats = roadmap_stats(chosen["id"], chosen) if chosen else {
+                "roadmap": False, "planned": 0, "present": 0, "upcoming": 0, "missing_files": 0,
+                "curriculum_lessons": None,
+            }
             planned.append({
                 "key": key, "lang": lang, "band": band,
                 "id": chosen["id"] if chosen else None,
@@ -112,7 +127,7 @@ def collect() -> dict:
     for entry in manifest:
         if entry["id"] in planned_ids:
             continue
-        stats = roadmap_stats(entry["id"])
+        stats = roadmap_stats(entry["id"], entry)
         outside.append({
             "id": entry["id"], "lang": entry.get("lang"), "track": entry.get("track"),
             "level": band_of(entry), "visible": visible(entry), **stats,
@@ -144,15 +159,20 @@ def render(result: dict) -> str:
             parts.append(f"{row['upcoming']} announced, not built")
         if row["missing_files"]:
             parts.append(f"{row['missing_files']} broken file links")
+        if row.get("curriculum_lessons") is not None and row["planned"] < row["curriculum_lessons"]:
+            parts.append(f"roadmap covers {row['planned']}/{row['curriculum_lessons']} curriculum lessons")
         tail = f" ({'; '.join(parts)})" if parts else ""
-        if row["present"] == row["planned"]:
+        if row["present"] == row["planned"] and not parts:
             return "visible, complete"
         return f"visible, {row['present']}/{row['planned']} lessons ready{tail}"
 
     # a gap is a course that cannot be opened or a roadmap that points at files which are not there; slots the
     # roadmap announces for later are not gaps, they are the planned band the stats already publish
-    inner_gaps = [r for r in planned
-                  if not (r["id"] and r["visible"] and r["planned"] and not r["missing_files"])]
+    not_ready = [r for r in planned
+                 if r["id"] and r["visible"] and r["planned"]
+                 and (r["present"] < r["planned"] or r["missing_files"]
+                      or (r.get("curriculum_lessons") is not None
+                          and r["planned"] < r["curriculum_lessons"]))]
     visible_outside = [r for r in outside if r["visible"]]
     phantoms = [r for r in outside if not r["visible"] and not r["roadmap"] and not r["curriculum"]]
     written_unbuilt = [r for r in outside if not r["visible"] and not r["roadmap"] and r["curriculum"]]
@@ -184,9 +204,9 @@ def render(result: dict) -> str:
               f"({entry['present']}/{entry['planned']} lessons, "
               f"{'visible' if entry and entry['visible'] else 'hidden'})." if entry else "",
               "", "### Planned courses that are not fully delivered", ""]
-    if not inner_gaps:
+    if not not_ready:
         lines.append("None: every planned course is visible and complete.")
-    for row in inner_gaps:
+    for row in not_ready:
         detail = state(row)
         if row["duplicates"]:
             detail += f"; duplicate entries: {', '.join(row['duplicates'])}"
@@ -281,7 +301,11 @@ def main() -> int:
     args = parser.parse_args()
     result = collect()
     planned = result["planned"]
-    gaps = [r for r in planned if not (r["id"] and r["visible"] and r["planned"] and not r["missing_files"])]
+    gaps = [r for r in planned
+            if r["id"] and r["visible"] and r["planned"]
+            and (r["present"] < r["planned"] or r["missing_files"]
+                 or (r.get("curriculum_lessons") is not None
+                     and r["planned"] < r["curriculum_lessons"]))]
     outside_visible = [r for r in result["outside"] if r["visible"]]
     print(f"planned {len(planned)} | not delivered {len(gaps)} | visible outside plan {len(outside_visible)} "
           f"| manifest {result['manifest_size']}")

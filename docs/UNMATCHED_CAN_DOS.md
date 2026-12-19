@@ -15,18 +15,18 @@ reasons call for different work:
   does something with the language, but not something they would do outside the lesson.
 - **empty** - the deck carries no can-do at all. Content, not wording.
 
-**783 of 2949 measured decks match no function: 640 registry gap, 51 exam task, 10 activity, 82 form-first, 0 empty.**
+**902 of 3716 measured decks match no function: 714 registry gap, 62 exam task, 16 activity, 110 form-first, 0 empty.**
 
 ## Five functions no family covers
 
 These are the can-dos that a keyword cannot fix, because the 54-family model has no home for
 them. Each is taught by the courses and stated as a can-do, so the family list is short, not
-the keywords. The registry-gap count above includes these 9.
+the keywords. The registry-gap count above includes these 20.
 
 | missing function | can-dos | why |
 |---|---|---|
 | writing a text | 6 | the registry has no productive-writing function: 57 families, not one of them a written message, essay or report, while exam and professional courses state exactly that |
-| pronunciation and sounds | 3 | pronunciation is taught in every A level and stated as a can-do, and no family names it |
+| pronunciation and sounds | 14 | pronunciation is taught in every A level and stated as a can-do, and no family names it |
 | numbers and counting | 0 | numbers appear in the first weeks of every course; the closest family is time and dates |
 | spelling and the alphabet | 0 | spelling your name is an A1 function in four languages and belongs to no family |
 | building words | 0 | word formation is a lesson type at B1 and above, and the registry has no family for it |
@@ -43,6 +43,7 @@ the keywords. The registry-gap count above includes these 9.
 - **Conférence et table ronde** (general-fr-c1): prononcer une conférence
 - **Plaidoirie et réquisitoire** (general-fr-c2): prononcer une plaidoirie
 - **Классическое ораторское искусство, Этос и политический дискурс** (general-ru-c2): Может произносить публичные речи высшей категории сложности и непринужденно использовать ораторские арсеналы
+- **Твёрдые и мягкие согласные перед гласными** (pronunciation-ru-a1): Я могу произносить звуки и слова: Твёрдые и мягкие согласные перед гласными.
 
 ## The remaining registry gaps, by leading verb
 
@@ -53,24 +54,27 @@ verbs. A verb with many entries and no keyword is the cheap fix.
 |---|---|
 | parlare | 26 |
 | dire | 24 |
+| talk | 19 |
 | say | 19 |
+| μιλαω | 16 |
+| tell | 16 |
 | analyser | 14 |
+| ask | 13 |
 | use | 13 |
 | анализировать | 13 |
-| μιλαω | 11 |
-| talk | 11 |
-| ask | 10 |
-| tell | 10 |
-| analyse | 10 |
+| analyse | 11 |
 | faire | 10 |
+| make | 9 |
+| deliver | 8 |
 | λεω | 7 |
-| deliver | 7 |
 | demander | 7 |
 | exprimer | 7 |
 | esprimere | 7 |
-| make | 6 |
 | fare | 6 |
 | понимать | 6 |
+| plan | 6 |
+| συνδεω | 5 |
+| εκφραζω | 5 |
 | express | 5 |
 | situer | 5 |
 | parler | 5 |
@@ -78,9 +82,6 @@ verbs. A verb with many entries and no keyword is the cheap fix.
 | интерпретировать | 5 |
 | echanger | 5 |
 | mener | 5 |
-| understand | 4 |
-| draft | 4 |
-| suivre | 4 |
 
 ## Registry gaps on published courses
 
@@ -88,7 +89,6 @@ verbs. A verb with many entries and no keyword is the cheap fix.
 |---|---|
 | general-ru-c2 | 32 |
 | general-fr-a1 | 29 |
-| general-el-a1 | 28 |
 | general-en-b2 | 28 |
 | general-it-a1 | 27 |
 | general-it-a2 | 27 |
@@ -97,10 +97,12 @@ verbs. A verb with many entries and no keyword is the cheap fix.
 | general-en-c2 | 24 |
 | general-ru-a1 | 24 |
 | general-ru-b2 | 22 |
+| spoken-en-a2 | 22 |
 | general-fr-c2 | 21 |
+| general-el-a1 | 20 |
 | general-en-c1 | 20 |
 | general-ru-c1 | 20 |
-| general-el-a2 | 17 |
+| general-el-b1 | 16 |
 | general-fr-a2 | 16 |
 | general-fr-b1 | 16 |
 | general-ru-a2 | 16 |
@@ -108,6 +110,7 @@ verbs. A verb with many entries and no keyword is the cheap fix.
 | general-fr-c1 | 15 |
 | general-fr-b2 | 14 |
 | general-ru-b1 | 13 |
+| general-el-a2 | 11 |
 | professional-en-c2 | 9 |
 | general-en-b1 | 8 |
 | spoken-fr-a1 | 8 |
@@ -134,19 +137,13 @@ verbs. A verb with many entries and no keyword is the cheap fix.
 
 Twenty registry gaps, so the next keyword can be chosen from text rather than from a count.
 
-- **Η σειρά των λέξεων** (general-el-a1): Χτίζω μια σωστή ελληνική φράση.
 - **Πώς λειτουργεί το εγχειρίδιο** (general-el-a1): Ξέρω πώς να χρησιμοποιώ το εγχειρίδιο.
 - **Το ρήμα έχω** (general-el-a1): Λέω τι έχω και πόσο χρονών είμαι.
-- **Οι οικογένειες των ρημάτων** (general-el-a1): Ξεχωρίζω τις ομάδες των ρημάτων.
-- **Το οριστικό και το αόριστο άρθρο** (general-el-a1): Βάζω το σωστό άρθρο στα ουσιαστικά.
-- **Το γένος των ουσιαστικών** (general-el-a1): Αναγνωρίζω το γένος ενός ουσιαστικού.
 - **Επίθετα και συμφωνία** (general-el-a1): Συμφωνώ το επίθετο με το ουσιαστικό.
 - **Αυτός, αυτή, αυτό, εκείνος** (general-el-a1): Δείχνω πρόσωπα και πράγματα.
 - **Τίνος; Η κτητική** (general-el-a1): Λέω τι είναι δικό μου και τι δικό σου.
 - **Ο υπερθετικός βαθμός** (general-el-a1): Λέω ότι κάτι είναι το πιο μεγάλο ή το πιο καλό.
-- **Δεν ή μην** (general-el-a1): Διαλέγω δεν ή μην στη σωστή περίπτωση.
 - **Οι σύνδεσμοι** (general-el-a1): Συνδέω δύο προτάσεις.
-- **Χρονικά επιρρήματα** (general-el-a1): Τοποθετώ τις πράξεις στον χρόνο.
 - **Τώρα και η συνήθεια** (general-el-a1): Μιλάω για τη ρουτίνα μου.
 - **Υπάρχει και υπάρχουν** (general-el-a1): Λέω τι υπάρχει σε έναν χώρο.
 - **Μετρήσιμα και αμέτρητα** (general-el-a1): Μιλάω για ποσότητες σωστά.
@@ -154,12 +151,22 @@ Twenty registry gaps, so the next keyword can be chosen from text rather than fr
 - **Μπορώ** (general-el-a1): Λέω τι μπορώ και τι δεν μπορώ να κάνω.
 - **Ο αόριστος των κανονικών ρημάτων** (general-el-a1): Λέω τι έκανα χθες.
 - **Ο μέλλοντας με θα** (general-el-a1): Μιλάω για το μέλλον.
+- **Θα ήθελα** (general-el-a1): Ζητώ κάτι με ευγένεια.
+- **Η ελληνική στον κόσμο 1** (general-el-a1): Μιλάω για την ελληνική γλώσσα στον κόσμο.
+- **Η ελληνική στον κόσμο 2** (general-el-a1): Μιλάω για την ελληνική έξω από την Ελλάδα.
+- **Πολιτισμός και γλώσσα** (general-el-a1): Συνδέω τη γλώσσα με τον πολιτισμό.
+- **Καθημερινές συναλλαγές** (general-el-a1): Κάνω μια απλή αγορά.
+- **Προφορική επανάληψη** (general-el-a1): Κάνω έναν σύντομο διάλογο.
 
 Twenty form-first can-dos, for the same reason.
 
 - **B1 Exam Final Review: Timing Tactics, Pitfalls & Score Optimization** (exam-en-b1): Can apply personalized test-taking strategies and avoid common pitfalls to maximize B1 exam score.
 - **B2 Reading: Gapped Text & Structural Cohesion** (exam-en-b2): Can insert missing sentences into an article based on structural and cohesive clues.
 - **C2 Writing: Critical Article & Stylistic Polish** (exam-en-c2): Can produce publication-ready articles for high-brow publications with stylistic flair.
+- **Η σειρά των λέξεων** (general-el-a1): Χτίζω μια σωστή ελληνική φράση.
+- **Οι οικογένειες των ρημάτων** (general-el-a1): Ξεχωρίζω τις ομάδες των ρημάτων.
+- **Το οριστικό και το αόριστο άρθρο** (general-el-a1): Βάζω το σωστό άρθρο στα ουσιαστικά.
+- **Το γένος των ουσιαστικών** (general-el-a1): Αναγνωρίζω το γένος ενός ουσιαστικού.
 - **Ο πληθυντικός αριθμός** (general-el-a1): Σχηματίζω τον πληθυντικό των ουσιαστικών.
 - **Η κλίση του ουσιαστικού** (general-el-a1): Κλίνω ένα ουσιαστικό σε όλες τις πτώσεις.
 - **Ενεστώτας, ομάδα Α** (general-el-a1): Κλίνω τα ρήματα της πρώτης ομάδας.
@@ -167,16 +174,12 @@ Twenty form-first can-dos, for the same reason.
 - **Ανώμαλα ρήματα 1** (general-el-a1): Χρησιμοποιώ τα πιο συχνά ανώμαλα ρήματα.
 - **Ανώμαλα ρήματα 2** (general-el-a1): Χρησιμοποιώ τα ανώμαλα ρήματα κίνησης.
 - **Ρήματα σε -άμαι** (general-el-a1): Κλίνω τα ρήματα σε -άμαι.
+- **Δεν ή μην** (general-el-a1): Διαλέγω δεν ή μην στη σωστή περίπτωση.
 - **Επιτατικά μόρια** (general-el-a1): Χρησιμοποιώ τα μόρια να, ας, θα.
+- **Χρονικά επιρρήματα** (general-el-a1): Τοποθετώ τις πράξεις στον χρόνο.
 - **Προθέσεις χρόνου** (general-el-a1): Χρησιμοποιώ τις προθέσεις του χρόνου.
 - **Οι βασικές προθέσεις** (general-el-a1): Χρησιμοποιώ τις βασικές προθέσεις.
 - **Μερικοί, καθόλου, πολύς** (general-el-a1): Χρησιμοποιώ τους ποσοτικούς προσδιορισμούς.
-- **Ο αόριστος των ανώμαλων ρημάτων** (general-el-a1): Χρησιμοποιώ τους ανώμαλους τύπους του αορίστου.
-- **Η υποτακτική με να** (general-el-a1): Χρησιμοποιώ την υποτακτική μετά από ρήματα.
-- **Επανάληψη: άρθρα και ουσιαστικά** (general-el-a1): Χρησιμοποιώ άρθρα και ουσιαστικά χωρίς λάθη.
-- **Επανάληψη: ρήματα ενεστώτα** (general-el-a1): Κλίνω τα βασικά ρήματα στον ενεστώτα.
-- **Ο αόριστος των ανώμαλων ρημάτων** (general-el-a2): Χρησιμοποιώ τον αόριστο των συχνών ανώμαλων ρημάτων.
-- **Η υποτακτική με «να»** (general-el-a2): Χρησιμοποιώ την υποτακτική μετά από ρήματα.
 
 ## What this changes
 

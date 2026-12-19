@@ -4,22 +4,22 @@ How much of the curriculum vocabulary is asked about after the lesson that intro
 A word counted here is one present somewhere in a deck's text; that is a floor, not proof of
 learner production. A word **absent** from every later deck cannot have been recycled at all.
 
-- decks scanned: **3592**
-- curriculum vocabulary items: **21006** across 13 languages
-- items seen in at least one deck: **13859**
-- items seen in exactly one deck: **4270** (30.8%)
+- decks scanned: **4042**
+- curriculum vocabulary items: **20793** across 13 languages
+- items seen in at least one deck: **14054**
+- items seen in exactly one deck: **3983** (28.3%)
 
-**31% of the vocabulary is met once and never asked about again.**
+**28% of the vocabulary is met once and never asked about again.**
 
 ## By language
 
 | language | decks | items seen | one deck only | rate |
 |---|---|---|---|---|
-| en | 1501 | 4403 | 939 | 21% |
-| fr | 962 | 3465 | 856 | 25% |
-| ru | 483 | 2368 | 1058 | 45% |
-| it | 195 | 1119 | 358 | 32% |
-| el | 195 | 911 | 266 | 29% |
+| en | 1942 | 4585 | 675 | 15% |
+| fr | 967 | 3467 | 839 | 24% |
+| ru | 487 | 2368 | 1047 | 44% |
+| it | 195 | 1123 | 359 | 32% |
+| el | 195 | 918 | 270 | 29% |
 | pt | 65 | 546 | 273 | 50% |
 | es | 65 | 539 | 253 | 47% |
 | de | 65 | 508 | 267 | 53% |
@@ -28,10 +28,10 @@ learner production. A word **absent** from every later deck cannot have been rec
 
 | appearances | items | share |
 |---|---|---|
-| 1 deck only | 4270 | 30.8% |
-| 2 | 2069 | 14.9% |
-| 3-4 | 1851 | 13.4% |
-| 5+ | 5669 | 40.9% |
+| 1 deck only | 3983 | 28.3% |
+| 2 | 1965 | 14.0% |
+| 3-4 | 1800 | 12.8% |
+| 5+ | 6306 | 44.9% |
 
 ## The recycling field
 

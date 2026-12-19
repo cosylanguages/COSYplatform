@@ -9,11 +9,11 @@ A cell says `complete 65/65` when every slot the roadmap announces has a lesson 
 
 | language | A1 | A2 | B1 | B2 | C1 | C2 | delivered |
 |---|---|---|---|---|---|---|---|
-| en | complete 180/180 | complete 141/141 | complete 120/120 | complete 160/160 | complete 94/94 | complete 65/65 | 6/6 |
-| fr | complete 142/142 | complete 65/65 | complete 65/65 | complete 65/65 | complete 65/65 | complete 65/65 | 6/6 |
-| ru | complete 142/142 | complete 65/65 | complete 65/65 | complete 65/65 | complete 65/65 | complete 65/65 | 6/6 |
-| it | complete 65/65 | complete 65/65 | complete 65/65 | – | – | – | 3/3 |
-| el | complete 65/65 | complete 65/65 | – | – | – | – | 2/2 |
+| en | complete 181/181 | complete 141/141 | complete 120/120 | complete 160/160 | complete 94/94 | complete 65/65 | 6/6 |
+| fr | complete 143/143 | complete 65/65 | complete 65/65 | complete 65/65 | complete 65/65 | complete 65/65 | 6/6 |
+| ru | complete 143/143 | complete 65/65 | complete 65/65 | complete 65/65 | complete 65/65 | complete 65/65 | 6/6 |
+| it | complete 66/66 | complete 65/65 | complete 65/65 | – | – | – | 3/3 |
+| el | complete 66/66 | complete 65/65 | – | – | – | – | 2/2 |
 
 **23 of 23 promised level courses are complete.**
 

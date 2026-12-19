@@ -30,7 +30,7 @@ merged units, and a theme cannot be assigned to them.
 
 | course | units | lessons | unit sizes | legacy lessons | units if split to 5 |
 |---|---|---|---|---|---|
-| `spoken-en-b1` | 24 | 306 | 1x41, 1x40, 1x33, 1x30, 1x25, 1x19, 1x17, 1x15, 1x12, 1x10, 1x9, 1x8, 3x6, 2x5, 2x4, 2x3, 2x2, 1x1 | 0 | 62 |
+| `spoken-en-b1` | 24 | 303 | 2x40, 1x33, 1x29, 1x25, 1x18, 1x17, 1x15, 1x12, 1x10, 1x9, 1x8, 3x6, 2x5, 2x4, 2x3, 2x2, 1x1 | 0 | 61 |
 | `general-en-a1` | 24 | 181 | 1x20, 1x16, 1x12, 1x10, 2x9, 4x7, 12x6, 1x4, 1x1 | 16 | 37 |
 | `general-en-b2` | 22 | 160 | 1x29, 1x23, 1x13, 3x6, 15x5, 1x2 | 23 | 32 |
 | `general-fr-a1` | 24 | 143 | 1x10, 1x7, 20x6, 1x5, 1x1 | 0 | 29 |

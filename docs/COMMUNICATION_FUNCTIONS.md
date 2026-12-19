@@ -7,7 +7,7 @@ the stems its can-do would use. This is the other half of `docs/CAN_DO_AUDIT.md`
 can-do names a grammar form, this one asks which function the can-do performs and whether the band's
 functions are covered at all.
 
-**3279 decks carry a can-do in one of the five shipped languages; 2389 (73%) resolve to a function, 890 do not.**
+**3716 decks carry a can-do in one of the five shipped languages; 2814 (76%) resolve to a function, 902 do not.**
 An unmatched can-do is not a defect in the course: it is either a function the registry does not name yet
 or a can-do that states a skill rather than a function. Every one is listed below so it can be read.
 
@@ -21,11 +21,11 @@ and counting it would read as a gap in the band.
 
 | band | functions | courses | covered by every course | covered by some | covered by none |
 |---|---|---|---|---|---|
-| A1 | 13 | 10 | 2 | 11 | - |
-| A2 | 11 | 14 | 0 | 11 | - |
-| B1 | 12 | 12 | 0 | 12 | - |
-| B2 | 11 | 8 | 0 | 11 | - |
-| C1 | 8 | 8 | 0 | 8 | - |
+| A1 | 13 | 11 | 2 | 11 | - |
+| A2 | 11 | 10 | 1 | 10 | - |
+| B1 | 12 | 13 | 0 | 12 | - |
+| B2 | 11 | 9 | 0 | 11 | - |
+| C1 | 8 | 9 | 0 | 8 | - |
 | C2 | 6 | 9 | 0 | 6 | - |
 
 A band whose functions are covered by every course is a band whose communication syllabus is in place.
@@ -39,13 +39,13 @@ The share of each band's measured can-dos that land in each family. A band that 
 
 | band | measured | social | transactional | informational | opinion | discourse | written | system |
 |---|---|---|---|---|---|---|---|---|
-| A1 | 858 | 7% | 15% | 34% | 7% | 9% | 1% | 2% |
-| A1 | 858 | 7% | 15% | 34% | 7% | 9% | 1% | 2% |
-| A2 | 729 | 2% | 14% | 28% | 14% | 12% | 1% | 0% |
-| B1 | 558 | 4% | 6% | 21% | 25% | 14% | 4% | 1% |
-| B2 | 428 | 3% | 5% | 19% | 34% | 14% | 2% | 0% |
-| C1 | 353 | 1% | 4% | 21% | 25% | 22% | 2% | 0% |
-| C2 | 353 | 1% | 2% | 8% | 25% | 21% | 7% | 0% |
+| A1 | 1139 | 6% | 11% | 26% | 27% | 7% | 0% | 4% |
+| A1 | 1139 | 6% | 11% | 26% | 27% | 7% | 0% | 4% |
+| A2 | 685 | 2% | 15% | 28% | 11% | 12% | 1% | 3% |
+| B1 | 580 | 4% | 6% | 20% | 25% | 13% | 4% | 3% |
+| B2 | 513 | 2% | 4% | 17% | 38% | 12% | 1% | 3% |
+| C1 | 437 | 1% | 4% | 18% | 34% | 18% | 2% | 2% |
+| C2 | 362 | 1% | 2% | 7% | 24% | 20% | 7% | 2% |
 
 ## Per course
 
@@ -55,7 +55,7 @@ The share of each band's measured can-dos that land in each family. A band that 
 | cinema-french-b1 | fr | ? | 4 | 0 | 0 | 0 of 0 | - |
 | cinema-russian-b1 | ru | ? | 3 | 0 | 0 | 0 of 0 | - |
 | discussion-english-a2 | None | ? | 8 | 0 | 0 | 0 of 0 | - |
-| discussion-english-b1 | en | ? | 28 | 0 | 0 | 0 of 0 | - |
+| discussion-english-b1 | en | B1 | 28 | 1 | 1 | 1 of 12 | opinion 1 |
 | discussion-english-b2 | None | ? | 15 | 0 | 0 | 0 of 0 | - |
 | discussion-english-c1 | None | ? | 7 | 0 | 0 | 0 of 0 | - |
 | exam-en-b1 | en | B1 | 25 | 25 | 15 | 4 of 12 | opinion 7, informational 4, written 2 |
@@ -97,7 +97,7 @@ The share of each band's measured can-dos that land in each family. A band that 
 | general-ru-b2 | ru | B2 | 65 | 65 | 43 | 8 of 11 | opinion 23, discourse 8, informational 6 |
 | general-ru-c1 | ru | C1 | 65 | 65 | 44 | 3 of 8 | informational 14, opinion 14, discourse 13 |
 | general-ru-c2 | ru | C2 | 65 | 65 | 32 | 5 of 6 | opinion 10, discourse 8, written 5 |
-| curriculum-introductory-english | en | ? | 1 | 0 | 0 | 0 of 0 | - |
+| curriculum-introductory-english | en | ? | 1 | 1 | 0 | 0 of 0 | - |
 | professional-en-b1 | en | B1 | 32 | 32 | 26 | 6 of 12 | informational 9, opinion 6, discourse 5 |
 | professional-en-b2 | en | B2 | 32 | 32 | 22 | 5 of 11 | opinion 10, discourse 5, informational 5 |
 | professional-en-c1 | en | C1 | 24 | 24 | 17 | 5 of 8 | opinion 10, discourse 6, informational 1 |
@@ -106,34 +106,34 @@ The share of each band's measured can-dos that land in each family. A band that 
 | professional-fr-b2 | fr | B2 | 24 | 24 | 20 | 5 of 11 | opinion 7, discourse 6, informational 3 |
 | professional-fr-c1 | fr | C1 | 24 | 24 | 20 | 4 of 8 | opinion 7, transactional 5, discourse 5 |
 | professional-fr-c2 | fr | C2 | 24 | 24 | 17 | 1 of 6 | opinion 8, discourse 5, transactional 3 |
-| pronunciation-en-a1 | en | ? | 8 | 0 | 0 | 0 of 0 | - |
-| pronunciation-en-a2 | en | ? | 6 | 0 | 0 | 0 of 0 | - |
-| pronunciation-en-b1 | en | ? | 6 | 0 | 0 | 0 of 0 | - |
-| pronunciation-en-b2 | en | ? | 5 | 0 | 0 | 0 of 0 | - |
-| pronunciation-en-c1 | en | ? | 3 | 0 | 0 | 0 of 0 | - |
-| pronunciation-en-c2 | en | ? | 2 | 0 | 0 | 0 of 0 | - |
-| pronunciation-fr-a1 | fr | ? | 18 | 0 | 0 | 0 of 0 | - |
-| pronunciation-fr-a2 | fr | ? | 10 | 0 | 0 | 0 of 0 | - |
-| pronunciation-fr-b1 | fr | ? | 10 | 0 | 0 | 0 of 0 | - |
-| pronunciation-fr-b2 | fr | ? | 10 | 0 | 0 | 0 of 0 | - |
-| pronunciation-fr-c1 | fr | ? | 5 | 0 | 0 | 0 of 0 | - |
-| pronunciation-fr-c2 | fr | ? | 6 | 0 | 0 | 0 of 0 | - |
-| pronunciation-ru-a1 | ru | ? | 5 | 0 | 0 | 0 of 0 | - |
-| pronunciation-ru-a2 | ru | ? | 5 | 0 | 0 | 0 of 0 | - |
-| pronunciation-ru-b1 | ru | ? | 3 | 0 | 0 | 0 of 0 | - |
-| pronunciation-ru-b2 | ru | ? | 1 | 0 | 0 | 0 of 0 | - |
-| pronunciation-ru-c1 | ru | ? | 1 | 0 | 0 | 0 of 0 | - |
-| pronunciation-ru-c2 | ru | ? | 1 | 0 | 0 | 0 of 0 | - |
+| pronunciation-en-a1 | en | A1 | 8 | 8 | 8 | 2 of 13 | system 8 |
+| pronunciation-en-a2 | en | A2 | 6 | 6 | 6 | 1 of 11 | system 6 |
+| pronunciation-en-b1 | en | B1 | 6 | 6 | 6 | 1 of 12 | system 6 |
+| pronunciation-en-b2 | en | B2 | 5 | 5 | 5 | 1 of 11 | system 5 |
+| pronunciation-en-c1 | en | C1 | 3 | 3 | 3 | 0 of 8 | system 3 |
+| pronunciation-en-c2 | en | C2 | 2 | 2 | 2 | 0 of 6 | system 2 |
+| pronunciation-fr-a1 | fr | A1 | 18 | 18 | 18 | 3 of 13 | system 18 |
+| pronunciation-fr-a2 | fr | A2 | 10 | 10 | 10 | 1 of 11 | system 10 |
+| pronunciation-fr-b1 | fr | B1 | 10 | 10 | 10 | 0 of 12 | system 10 |
+| pronunciation-fr-b2 | fr | B2 | 10 | 10 | 10 | 0 of 11 | system 10 |
+| pronunciation-fr-c1 | fr | C1 | 5 | 5 | 5 | 0 of 8 | system 5 |
+| pronunciation-fr-c2 | fr | C2 | 6 | 6 | 6 | 0 of 6 | system 6 |
+| pronunciation-ru-a1 | ru | A1 | 5 | 5 | 1 | 1 of 13 | system 1 |
+| pronunciation-ru-a2 | ru | A2 | 5 | 5 | 2 | 0 of 11 | system 2 |
+| pronunciation-ru-b1 | ru | ? | 3 | 3 | 0 | 0 of 0 | - |
+| pronunciation-ru-b2 | ru | ? | 1 | 1 | 0 | 0 of 0 | - |
+| pronunciation-ru-c1 | ru | C1 | 1 | 1 | 1 | 1 of 8 | discourse 1 |
+| pronunciation-ru-c2 | ru | C2 | 1 | 1 | 1 | 0 of 6 | system 1 |
 | relocation-en-a2 | en | A2 | 2 | 2 | 1 | 1 of 11 | discourse 1 |
 | relocation-en-b1 | en | B1 | 2 | 2 | 2 | 0 of 12 | transactional 1, informational 1 |
 | relocation-en-b2 | en | B2 | 2 | 2 | 2 | 1 of 11 | transactional 1, opinion 1 |
 | relocation-en-c1 | en | ? | 1 | 1 | 0 | 0 of 0 | - |
 | science-english-b2 | None | ? | 4 | 0 | 0 | 0 of 0 | - |
-| curriculum-spoken-english-a1 | en | A2 | 49 | 22 | 12 | 4 of 11 | informational 6, discourse 3, transactional 3 |
+| curriculum-spoken-english-a1 | en | A1 | 49 | 49 | 39 | 5 of 13 | opinion 26, informational 7, discourse 3 |
 | spoken-en-a2 | en | A2 | 98 | 98 | 69 | 8 of 11 | informational 21, transactional 19, opinion 17 |
-| curriculum-spoken-english-b1 | en | A2 | 306 | 80 | 57 | 6 of 11 | informational 21, opinion 20, transactional 9 |
-| curriculum-spoken-english-b2 | en | A2 | 69 | 33 | 21 | 3 of 11 | opinion 12, informational 7, discourse 2 |
-| curriculum-spoken-english-c1 | en | A2 | 75 | 32 | 26 | 3 of 11 | opinion 20, informational 4, transactional 1 |
+| curriculum-spoken-english-b1 | en | B1 | 303 | 303 | 280 | 3 of 12 | opinion 235, informational 26, transactional 10 |
+| curriculum-spoken-english-b2 | en | B2 | 69 | 69 | 57 | 5 of 11 | opinion 47, informational 7, discourse 2 |
+| curriculum-spoken-english-c1 | en | C1 | 75 | 75 | 69 | 0 of 8 | opinion 62, informational 4, transactional 2 |
 | spoken-en-c2 | en | C2 | 30 | 30 | 25 | 5 of 6 | discourse 15, opinion 9, informational 1 |
 | spoken-fr-a1 | fr | A1 | 30 | 30 | 20 | 7 of 13 | transactional 6, informational 6, social 4 |
 | spoken-fr-a2 | fr | A2 | 30 | 30 | 22 | 8 of 11 | informational 7, transactional 6, discourse 5 |
@@ -141,7 +141,7 @@ The share of each band's measured can-dos that land in each family. A band that 
 | spoken-fr-b2 | fr | B2 | 30 | 30 | 21 | 5 of 11 | discourse 9, informational 9, opinion 3 |
 | spoken-fr-c1 | fr | C1 | 30 | 30 | 24 | 8 of 8 | discourse 15, opinion 5, informational 3 |
 | spoken-fr-c2 | fr | C2 | 30 | 30 | 23 | 5 of 6 | discourse 15, opinion 4, informational 3 |
-| curriculum-spoken-russian-b1 | ru | ? | 1 | 0 | 0 | 0 of 0 | - |
+| curriculum-spoken-russian-b1 | ru | B1 | 1 | 1 | 1 | 1 of 12 | opinion 1 |
 | travelling-en-a1 | en | A1 | 20 | 20 | 16 | 5 of 13 | transactional 10, informational 4, opinion 1 |
 | travelling-en-a2 | en | A2 | 20 | 20 | 15 | 2 of 11 | transactional 9, informational 3, discourse 2 |
 | travelling-en-b1 | en | B1 | 20 | 20 | 19 | 4 of 12 | transactional 9, opinion 7, discourse 2 |
@@ -157,17 +157,36 @@ captures the whole course. Read these rows as unclassified, not as an opinion-he
 
 | course | function | decks | of matched |
 |---|---|---|---|
+| curriculum-spoken-english-b1 | Discuss abstract and social issues | 240 | 280 |
+| curriculum-spoken-english-c1 | Discuss abstract and social issues | 65 | 69 |
 | exam-fr-b1 | Express and support an opinion | 25 | 25 |
 | exam-fr-b2 | Handle hostile questions and challenge | 25 | 25 |
 | exam-fr-c1 | Summarise and paraphrase | 25 | 25 |
 | exam-fr-c2 | Negotiate and reach agreement | 25 | 25 |
-| curriculum-spoken-english-c1 | Discuss abstract and social issues | 22 | 26 |
+| pronunciation-fr-a1 | Pronounce words and sounds clearly | 18 | 18 |
+| pronunciation-fr-a2 | Pronounce words and sounds clearly | 10 | 10 |
+| pronunciation-fr-b1 | Pronounce words and sounds clearly | 10 | 10 |
+| pronunciation-fr-b2 | Pronounce words and sounds clearly | 10 | 10 |
+| pronunciation-en-a1 | Pronounce words and sounds clearly | 8 | 8 |
+| pronunciation-en-a2 | Pronounce words and sounds clearly | 6 | 6 |
+| pronunciation-en-b1 | Pronounce words and sounds clearly | 6 | 6 |
+| pronunciation-fr-c2 | Pronounce words and sounds clearly | 6 | 6 |
+| pronunciation-en-b2 | Pronounce words and sounds clearly | 5 | 5 |
+| pronunciation-fr-c1 | Pronounce words and sounds clearly | 5 | 5 |
+| pronunciation-en-c1 | Pronounce words and sounds clearly | 3 | 3 |
+| pronunciation-en-c2 | Pronounce words and sounds clearly | 2 | 2 |
+| pronunciation-ru-a2 | Pronounce words and sounds clearly | 2 | 2 |
 | relocation-en-b1 | Describe people, places and things | 2 | 2 |
+| discussion-english-b1 | Express and support an opinion | 1 | 1 |
+| pronunciation-ru-a1 | Spell words and use the alphabet | 1 | 1 |
+| pronunciation-ru-c1 | Adapt register and style | 1 | 1 |
+| pronunciation-ru-c2 | Pronounce words and sounds clearly | 1 | 1 |
 | relocation-en-a2 | Express likes, dislikes and preferences | 1 | 1 |
+| curriculum-spoken-russian-b1 | Express and support an opinion | 1 | 1 |
 
 ## What the unmatched can-dos say
 
-The most common openings of the 890 can-dos that name no function. A cluster here is a function the
+The most common openings of the 902 can-dos that name no function. A cluster here is a function the
 registry does not name yet; a spread of one-offs is a can-do that states a skill or a grammar point.
 
 | opening | decks |
@@ -177,6 +196,7 @@ registry does not name yet; a spread of one-offs is a can-do that states a skill
 | i can talk | 19 |
 | i can tell | 15 |
 | je peux dire | 15 |
+| я могу произносить | 11 |
 | i can ask | 10 |
 | can complete a | 9 |
 | i can make | 9 |
@@ -186,10 +206,9 @@ registry does not name yet; a spread of one-offs is a can-do that states a skill
 | i can practise | 7 |
 | je peux exprimer | 6 |
 | i can analyse | 5 |
-| je peux faire | 5 |
 
 
-**36 of the 890 unmatched can-dos announce a topic rather than perform a function** - `I can talk about my
+**36 of the 902 unmatched can-dos announce a topic rather than perform a function** - `I can talk about my
 family`, `Je peux parler de mes vacances`. That is a real shape in this catalogue and not a registry gap: a
 topic statement says what the lesson is about, not what the learner does with the language, and no function
 list can classify it. `npm run audit:cando` finds the same lessons from the other side when the topic is a
@@ -260,4 +279,4 @@ look thinner than it is.
 - `general-el-a1` (A1): Χρησιμοποιώ τα ανώμαλα ρήματα κίνησης.
 - `general-el-a1` (A1): Κλίνω τα ρήματα σε -άμαι.
 - `general-el-a1` (A1): Διαλέγω δεν ή μην στη σωστή περίπτωση.
-- ... and 830 more; `--course <id> --show 0` lists them for one course.
+- ... and 842 more; `--course <id> --show 0` lists them for one course.

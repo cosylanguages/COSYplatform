@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18",
+  "generatedAt": "2026-12-19",
   "levelOrder": [
     "introductory",
     "a1",
@@ -4058,13 +4058,13 @@
         "courses": 18,
         "activeCourses": 18,
         "hiddenCourses": 0,
-        "completeCourses": 18,
-        "partialCourses": 0,
+        "completeCourses": 15,
+        "partialCourses": 3,
         "announcedCourses": 0,
         "noRoadmapCourses": 0,
         "emptyCourses": 0,
         "availableLessons": 105,
-        "plannedLessons": 0,
+        "plannedLessons": 4,
         "hiddenLessons": 0,
         "speaking": {
           "count": 18,
@@ -4143,7 +4143,7 @@
             "activeCourses": 6,
             "hiddenCourses": 0,
             "availableLessons": 16,
-            "plannedLessons": 0,
+            "plannedLessons": 4,
             "availableLevels": [
               "a1",
               "a2",
@@ -4155,12 +4155,13 @@
             "completeLevels": [
               "a1",
               "a2",
-              "b1",
+              "b1"
+            ],
+            "partialLevels": [
               "b2",
               "c1",
               "c2"
             ],
-            "partialLevels": [],
             "announcedLevels": [],
             "hiddenLevels": [],
             "hiddenOnlyLevels": [],
@@ -4169,7 +4170,7 @@
             "exitBand": "c2",
             "completeBand": {
               "from": "a1",
-              "to": "c2"
+              "to": "b1"
             }
           }
         }
@@ -4686,11 +4687,11 @@
           "track": "Pronunciation",
           "family": "pronunciation",
           "status": "active",
-          "state": "complete",
+          "state": "partial",
           "lessons": {
             "available": 1,
-            "planned": 0,
-            "total": 1
+            "planned": 2,
+            "total": 3
           },
           "roadmap": "roadmaps/pronunciation-ru-b2.json",
           "curriculum": {
@@ -4719,11 +4720,11 @@
           "track": "Pronunciation",
           "family": "pronunciation",
           "status": "active",
-          "state": "complete",
+          "state": "partial",
           "lessons": {
             "available": 1,
-            "planned": 0,
-            "total": 1
+            "planned": 1,
+            "total": 2
           },
           "roadmap": "roadmaps/pronunciation-ru-c1.json",
           "curriculum": {
@@ -4752,11 +4753,11 @@
           "track": "Pronunciation",
           "family": "pronunciation",
           "status": "active",
-          "state": "complete",
+          "state": "partial",
           "lessons": {
             "available": 1,
-            "planned": 0,
-            "total": 1
+            "planned": 1,
+            "total": 2
           },
           "roadmap": "roadmaps/pronunciation-ru-c2.json",
           "curriculum": {
@@ -4931,13 +4932,13 @@
         "courses": 18,
         "activeCourses": 13,
         "hiddenCourses": 5,
-        "completeCourses": 13,
-        "partialCourses": 0,
+        "completeCourses": 12,
+        "partialCourses": 1,
         "announcedCourses": 0,
         "noRoadmapCourses": 0,
         "emptyCourses": 0,
-        "availableLessons": 808,
-        "plannedLessons": 0,
+        "availableLessons": 805,
+        "plannedLessons": 30,
         "hiddenLessons": 0,
         "speaking": {
           "count": 13,
@@ -4949,7 +4950,7 @@
           "en": {
             "activeCourses": 6,
             "hiddenCourses": 0,
-            "availableLessons": 627,
+            "availableLessons": 624,
             "plannedLessons": 0,
             "availableLevels": [
               "a1",
@@ -5016,14 +5017,14 @@
             "activeCourses": 1,
             "hiddenCourses": 5,
             "availableLessons": 1,
-            "plannedLessons": 0,
+            "plannedLessons": 30,
             "availableLevels": [
               "b1"
             ],
-            "completeLevels": [
+            "completeLevels": [],
+            "partialLevels": [
               "b1"
             ],
-            "partialLevels": [],
             "announcedLevels": [],
             "hiddenLevels": [
               "a1",
@@ -5042,10 +5043,7 @@
             "duplicateLevels": [],
             "entryBand": "b1",
             "exitBand": "b1",
-            "completeBand": {
-              "from": "b1",
-              "to": "b1"
-            }
+            "completeBand": null
           }
         }
       },
@@ -5130,14 +5128,14 @@
           "status": "active",
           "state": "complete",
           "lessons": {
-            "available": 306,
+            "available": 303,
             "planned": 0,
-            "total": 306
+            "total": 303
           },
           "roadmap": "roadmaps/spoken-en-b1.json",
           "curriculum": {
             "file": "curriculums/en/spoken/B1.json",
-            "lessons": 306,
+            "lessons": 303,
             "speaking": {
               "count": 36,
               "min": 85,
@@ -5540,11 +5538,11 @@
           "track": "Spoken",
           "family": "spoken",
           "status": "active",
-          "state": "complete",
+          "state": "partial",
           "lessons": {
             "available": 1,
-            "planned": 0,
-            "total": 1
+            "planned": 30,
+            "total": 31
           },
           "roadmap": "roadmaps/spoken-ru-b1.json",
           "curriculum": {

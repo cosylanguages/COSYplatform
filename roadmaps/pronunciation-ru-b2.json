@@ -1,7 +1,7 @@
 {
   "curriculumId": "pronunciation-ru-b2",
   "title": "Russian Pronunciation B2",
-  "totalLessons": 1,
+  "totalLessons": 3,
   "supportedDurations": [
     50,
     80,
@@ -14,6 +14,22 @@
       "id": "ru-pron-b2-01-softness-assimilation",
       "title": "Ассимиляция согласных по мягкости",
       "lessonFile": "lessons/russian-pronunciation/b2/ru-pron-b2-01-softness-assimilation.json",
+      "teacherLed": true
+    },
+    {
+      "lessonNumber": 2,
+      "id": "foneticheskoe-slovo-proklitiki-i-enklitiki",
+      "title": "Фонетическое слово, проклитики и энклитики",
+      "module": "Раздел 1 — Ассимиляция по мягкости, фонетическое слово и подвижное ударение",
+      "status": "planned",
+      "teacherLed": true
+    },
+    {
+      "lessonNumber": 3,
+      "id": "podvizhnoe-aktsentnoe-udarenie-v-formakh-slov",
+      "title": "Подвижное акцентное ударение в формах слов",
+      "module": "Раздел 1 — Ассимиляция по мягкости, фонетическое слово и подвижное ударение",
+      "status": "planned",
       "teacherLed": true
     }
   ]

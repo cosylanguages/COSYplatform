@@ -6,25 +6,25 @@ The XML shelf converts to JSON without losing a word (see `XML_MIGRATION_DRY_RUN
 This report asks whether what it holds is enough: for each shelf, the share of lessons that
 carry each part a CosyLanguages deck is built from.
 
-## JSON: 3592 lessons, 9.8 slides on average
+## JSON: 4042 lessons, 9.6 slides on average
 
 | part | lessons that have it | share |
 |---|---|---|
-| a can-do string | 3423 | 95% |
-| an objectives list | 3531 | 98% |
-| a grammar-focus element | 3418 | 95% |
-| a reading or listening stage, or a reading element | 3470 | 97% |
-| a pronunciation stage | 3412 | 95% |
-| a test element or a controlled-practice stage | 3580 | 100% |
+| a can-do string | 3916 | 97% |
+| an objectives list | 3531 | 87% |
+| a grammar-focus element | 3418 | 85% |
+| a reading or listening stage, or a reading element | 3470 | 86% |
+| a pronunciation stage | 3412 | 84% |
+| a test element or a controlled-practice stage | 4029 | 100% |
 
-## XML (converted): 456 lessons, 8.0 slides on average
+## XML (converted): 65 lessons, 10.9 slides on average
 
 | part | lessons that have it | share |
 |---|---|---|
 | a can-do string | 0 | 0% |
 | an objectives list | 0 | 0% |
 | a grammar-focus element | 0 | 0% |
-| a reading or listening stage, or a reading element | 1 | 0% |
-| a pronunciation stage | 0 | 0% |
-| a test element or a controlled-practice stage | 454 | 100% |
+| a reading or listening stage, or a reading element | 5 | 8% |
+| a pronunciation stage | 65 | 100% |
+| a test element or a controlled-practice stage | 0 | 0% |
 

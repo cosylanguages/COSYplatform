@@ -10,8 +10,8 @@ the grammar in a thread inside a themed unit.
 themed unit should look like. The classifier is a triage aid, not a verdict: every flagged
 deck is sampled below so the call can be checked by eye.
 
-Decks read: 3487.
-form-first: 150 | task-with-grammar: 69 | task: 3204 | empty: 64
+Decks read: 3937.
+form-first: 150 | task-with-grammar: 69 | task: 3592 | empty: 126
 
 | course | decks | task | task+grammar | form-first | form share |
 |---|---|---|---|---|---|
@@ -42,6 +42,7 @@ form-first: 150 | task-with-grammar: 69 | task: 3204 | empty: 64
 | spoken-french-a1 | 30 | 29 | 0 | 1 | 3% |
 | spoken-french-b1 | 30 | 29 | 0 | 1 | 3% |
 | spoken-french-c1 | 30 | 29 | 0 | 1 | 3% |
+| discussion-en | 1 | 1 | 0 | 0 | 0% |
 | english-b2 | 1 | 0 | 0 | 0 | 0% |
 | english-c1 | 1 | 0 | 0 | 0 | 0% |
 | exam-english-c1 | 25 | 25 | 0 | 0 | 0% |
@@ -65,7 +66,7 @@ form-first: 150 | task-with-grammar: 69 | task: 3204 | empty: 64
 | general-russian-b2 | 65 | 65 | 0 | 0 | 0% |
 | general-russian-c2 | 65 | 65 | 0 | 0 | 0% |
 | general-spanish-a1 | 65 | 64 | 1 | 0 | 0% |
-| introductory | 1 | 0 | 0 | 0 | 0% |
+| introductory | 1 | 1 | 0 | 0 | 0% |
 | professional-english-b1 | 32 | 32 | 0 | 0 | 0% |
 | professional-english-c1 | 24 | 24 | 0 | 0 | 0% |
 | professional-french-b1 | 24 | 24 | 0 | 0 | 0% |
@@ -74,12 +75,15 @@ form-first: 150 | task-with-grammar: 69 | task: 3204 | empty: 64
 | relocation-english-b1 | 2 | 2 | 0 | 0 | 0% |
 | relocation-english-b2 | 2 | 2 | 0 | 0 | 0% |
 | relocation-english-c1 | 1 | 1 | 0 | 0 | 0% |
-| science-en | 61 | 0 | 0 | 0 | 0% |
+| science-en | 61 | 57 | 0 | 0 | 0% |
 | spoken-en-c1 | 32 | 32 | 0 | 0 | 0% |
+| spoken-en | 440 | 328 | 0 | 0 | 0% |
 | spoken-english-c2 | 30 | 30 | 0 | 0 | 0% |
+| spoken-fr | 5 | 0 | 0 | 0 | 0% |
 | spoken-french-a2 | 30 | 30 | 0 | 0 | 0% |
 | spoken-french-b2 | 30 | 30 | 0 | 0 | 0% |
 | spoken-french-c2 | 30 | 30 | 0 | 0 | 0% |
+| spoken-ru | 4 | 1 | 0 | 0 | 0% |
 | travelling-english-a1 | 20 | 20 | 0 | 0 | 0% |
 | travelling-english-a2 | 20 | 20 | 0 | 0 | 0% |
 | travelling-english-b1 | 20 | 20 | 0 | 0 | 0% |

@@ -48,6 +48,7 @@ A cell shows the unit number whose **primary** theme matches the slot; `—` mea
 
 - general-br-b1
 - general-de-b1
+- general-el-b1
 - discussion-en-b1
 - exam-en-b1
 - professional-en-b1

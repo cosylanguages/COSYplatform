@@ -7,28 +7,28 @@ There is no standalone beginner sub-level: the entry band is one A1 course.
 
 | course | level | manifest id | entry named | visible | lessons on disk | state |
 |---|---|---|---|---|---|---|
-| en/general | A1 | general-en-a1 | A1 | yes | 180/180 | visible, complete |
+| en/general | A1 | general-en-a1 | A1 | yes | 181/181 | visible, complete |
 | en/general | A2 | general-en-a2-curriculum | A2 | yes | 141/141 | visible, complete |
 | en/general | B1 | general-en-b1 | B1 | yes | 120/120 | visible, complete |
 | en/general | B2 | general-en-b2 | B2 | yes | 160/160 | visible, complete |
 | en/general | C1 | general-en-c1 | C1 | yes | 94/94 | visible, complete |
 | en/general | C2 | general-en-c2 | C2 | yes | 65/65 | visible, complete |
-| fr/general | A1 | general-fr-a1 | A1 | yes | 142/142 | visible, complete |
+| fr/general | A1 | general-fr-a1 | A1 | yes | 143/143 | visible, complete |
 | fr/general | A2 | general-fr-a2 | A2 | yes | 65/65 | visible, complete |
 | fr/general | B1 | general-fr-b1 | B1 | yes | 65/65 | visible, complete |
 | fr/general | B2 | general-fr-b2 | B2 | yes | 65/65 | visible, complete |
 | fr/general | C1 | general-fr-c1 | C1 | yes | 65/65 | visible, complete |
 | fr/general | C2 | general-fr-c2 | C2 | yes | 65/65 | visible, complete |
-| ru/general | A1 | general-ru-a1 | A1 | yes | 142/142 | visible, complete |
+| ru/general | A1 | general-ru-a1 | A1 | yes | 143/143 | visible, complete |
 | ru/general | A2 | general-ru-a2 | A2 | yes | 65/65 | visible, complete |
 | ru/general | B1 | general-ru-b1 | B1 | yes | 65/65 | visible, complete |
 | ru/general | B2 | general-ru-b2 | B2 | yes | 65/65 | visible, complete |
 | ru/general | C1 | general-ru-c1 | C1 | yes | 65/65 | visible, complete |
 | ru/general | C2 | general-ru-c2 | C2 | yes | 65/65 | visible, complete |
-| it/general | A1 | general-it-a1 | A1 | yes | 65/65 | visible, complete |
+| it/general | A1 | general-it-a1 | A1 | yes | 66/66 | visible, complete |
 | it/general | A2 | general-it-a2 | A2 | yes | 65/65 | visible, complete |
 | it/general | B1 | general-it-b1 | B1 | yes | 65/65 | visible, complete |
-| el/general | A1 | general-el-a1 | A1 | yes | 65/65 | visible, complete |
+| el/general | A1 | general-el-a1 | A1 | yes | 66/66 | visible, complete |
 | el/general | A2 | general-el-a2 | A2 | yes | 65/65 | visible, complete |
 | el/general | B1 | general-el-b1 | B1 | yes | 65/65 | visible, complete |
 | de/general | A1 | general-de-a1 | A1 | yes | 65/65 | visible, complete |
@@ -52,7 +52,7 @@ There is no standalone beginner sub-level: the entry band is one A1 course.
 | en/pronunciation | C2 | pronunciation-en-c2 | C2 | yes | 2/2 | visible, complete |
 | en/spoken | A1 | spoken-en-a1 | A1 | yes | 49/49 | visible, complete |
 | en/spoken | A2 | spoken-en-a2 | A2 | yes | 98/98 | visible, complete |
-| en/spoken | B1 | spoken-en-b1 | B1 | yes | 306/306 | visible, complete |
+| en/spoken | B1 | spoken-en-b1 | B1 | yes | 303/303 | visible, complete |
 | en/spoken | B2 | spoken-en-b2 | B2 | yes | 69/69 | visible, complete |
 | en/spoken | C1 | spoken-en-c1 | C1 | yes | 75/75 | visible, complete |
 | en/spoken | C2 | spoken-en-c2 | C2 | yes | 30/30 | visible, complete |
@@ -87,19 +87,22 @@ There is no standalone beginner sub-level: the entry band is one A1 course.
 | ru/pronunciation | A1 | pronunciation-ru-a1 | A1 | yes | 5/5 | visible, complete |
 | ru/pronunciation | A2 | pronunciation-ru-a2 | A2 | yes | 5/5 | visible, complete |
 | ru/pronunciation | B1 | pronunciation-ru-b1 | B1 | yes | 3/3 | visible, complete |
-| ru/pronunciation | B2 | pronunciation-ru-b2 | B2 | yes | 1/1 | visible, complete |
-| ru/pronunciation | C1 | pronunciation-ru-c1 | C1 | yes | 1/1 | visible, complete |
-| ru/pronunciation | C2 | pronunciation-ru-c2 | C2 | yes | 1/1 | visible, complete |
-| ru/spoken | B1 | spoken-ru-b1 | B1 | yes | 1/1 | visible, complete |
+| ru/pronunciation | B2 | pronunciation-ru-b2 | B2 | yes | 1/3 | visible, 1/3 lessons ready (2 announced, not built) |
+| ru/pronunciation | C1 | pronunciation-ru-c1 | C1 | yes | 1/2 | visible, 1/2 lessons ready (1 announced, not built) |
+| ru/pronunciation | C2 | pronunciation-ru-c2 | C2 | yes | 1/2 | visible, 1/2 lessons ready (1 announced, not built) |
+| ru/spoken | B1 | spoken-ru-b1 | B1 | yes | 1/31 | visible, 1/31 lessons ready (30 announced, not built) |
 
 ## Decisions already applied
 
 - A1 entry-band entries in the manifest: **25** (visible: 15), including retired starters kept for their decks.
-- The English entry band resolves to **general-en-a1** (180/180 lessons, visible).
+- The English entry band resolves to **general-en-a1** (181/181 lessons, visible).
 
 ### Planned courses that are not fully delivered
 
-None: every planned course is visible and complete.
+- **ru/pronunciation B2** — visible, 1/3 lessons ready (2 announced, not built)
+- **ru/pronunciation C1** — visible, 1/2 lessons ready (1 announced, not built)
+- **ru/pronunciation C2** — visible, 1/2 lessons ready (1 announced, not built)
+- **ru/spoken B1** — visible, 1/31 lessons ready (30 announced, not built)
 
 ## Duplicate entry-band entries
 
@@ -107,7 +110,7 @@ These languages expose the same band twice. Since A1 is the entry band, one of t
 two must be the visible entry course; the other is either the same course renamed or a
 second series that has to be merged or retired.
 
-- **en**: `general-en-a1` (a1, 180/180 lessons) and `general-en-a1-entry`
+- **en**: `general-en-a1` (a1, 181/181 lessons) and `general-en-a1-entry`
 - **en**: `general-en-a2-curriculum` (a2, 141/141 lessons) and `general-en-a2`, `phrasal-verbs-en-a2`
 - **en**: `general-en-b1` (b1, 120/120 lessons) and `phrasal-verbs-en-b1`
 - **en**: `general-en-b2` (b2, 160/160 lessons) and `phrasal-verbs-en-b2`
@@ -191,6 +194,8 @@ language and track is now declared in the plan, so the visible catalogue and the
 Left open:
 
 1. **36 hidden entries have a syllabus and no roadmap** (ba, br, de, es, hy, ka, pt, ru, tt): the thinking is done, only the decks are missing.
+
+2. **34 announced slots across 4 courses are not built yet** (ru/pronunciation B2 2, ru/pronunciation C1 1, ru/pronunciation C2 1, ru/spoken B1 30). They are counted as planned in `data/platform-stats.json`, not as available.
 
 ## What this cannot tell you
 

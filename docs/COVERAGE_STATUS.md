@@ -10,24 +10,24 @@ macro-function. An empty slot means no unit carries that theme, not that the cou
 
 | course | level | lessons | units | themed | grammar-only | slots | missing |
 |---|---|---|---|---|---|---|---|
-| general-fr-a1 | A1 | 142 | 23 | 16 | 0 | 13/13 | - |
-| general-ru-a1 | A1 | 142 | 23 | 16 | 0 | 13/13 | - |
-| general-en-a1 | A1 | 180 | 23 | 16 | 0 | 12/13 | t04 |
-| general-it-a1 | A1 | 65 | 13 | 10 | 3 | 9/13 | t06, t07, t09, t11 |
+| general-fr-a1 | A1 | 143 | 24 | 16 | 0 | 13/13 | - |
+| general-ru-a1 | A1 | 143 | 24 | 16 | 0 | 13/13 | - |
+| general-en-a1 | A1 | 181 | 24 | 16 | 0 | 12/13 | t04 |
+| general-it-a1 | A1 | 66 | 14 | 10 | 3 | 9/13 | t06, t07, t09, t11 |
+| general-el-a1 | A1 | 66 | 14 | 3 | 10 | 1/13 | t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
 | discussion-en-a1 | A1 | 0 | 1 | 0 | 1 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
-| general-ba-a1 | A1 | 55 | 6 | 0 | 6 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
+| general-ba-a1 | A1 | 40 | 6 | 0 | 6 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
 | general-br-a1 | A1 | 65 | 13 | 0 | 13 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
 | general-de-a1 | A1 | 65 | 13 | 0 | 13 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
-| general-el-a1 | A1 | 65 | 13 | 2 | 10 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
 | general-es-a1 | A1 | 65 | 13 | 0 | 13 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
-| general-hy-a1 | A1 | 55 | 6 | 0 | 6 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
-| general-ka-a1 | A1 | 55 | 6 | 0 | 6 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
+| general-hy-a1 | A1 | 40 | 6 | 0 | 6 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
+| general-ka-a1 | A1 | 40 | 6 | 0 | 6 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
 | general-pt-a1 | A1 | 65 | 13 | 0 | 13 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
-| general-tt-a1 | A1 | 55 | 6 | 0 | 6 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
+| general-tt-a1 | A1 | 40 | 6 | 0 | 6 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
 | pronunciation-en-a1 | A1 | 8 | 3 | 0 | 3 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
 | pronunciation-fr-a1 | A1 | 18 | 4 | 0 | 4 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
 | pronunciation-ru-a1 | A1 | 5 | 2 | 0 | 2 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
-| spoken-en-a1 | A1 | 52 | 7 | 0 | 7 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
+| spoken-en-a1 | A1 | 49 | 8 | 0 | 8 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
 | spoken-fr-a1 | A1 | 30 | 6 | 0 | 6 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
 | spoken-ru-a1 | A1 | 30 | 6 | 0 | 6 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
 | travelling-en-a1 | A1 | 20 | 5 | 0 | 5 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
@@ -62,6 +62,7 @@ macro-function. An empty slot means no unit carries that theme, not that the cou
 | exam-fr-b1 | B1 | 25 | 5 | 0 | 5 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
 | general-br-b1 | B1 | 65 | 13 | 0 | 13 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
 | general-de-b1 | B1 | 65 | 13 | 0 | 13 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| general-el-b1 | B1 | 65 | 13 | 0 | 13 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
 | general-es-b1 | B1 | 65 | 13 | 0 | 13 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
 | general-pt-b1 | B1 | 65 | 13 | 0 | 13 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
 | professional-en-b1 | B1 | 32 | 8 | 0 | 8 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
@@ -71,7 +72,7 @@ macro-function. An empty slot means no unit carries that theme, not that the cou
 | pronunciation-fr-b1 | B1 | 10 | 3 | 0 | 3 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
 | pronunciation-ru-b1 | B1 | 3 | 1 | 0 | 1 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
 | relocation-en-b1 | B1 | 2 | 1 | 0 | 1 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| spoken-en-b1 | B1 | 109 | 7 | 0 | 7 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| spoken-en-b1 | B1 | 303 | 24 | 0 | 24 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
 | spoken-fr-b1 | B1 | 30 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
 | spoken-ru-b1 | B1 | 30 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
 | travelling-en-b1 | B1 | 20 | 5 | 0 | 5 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
@@ -96,7 +97,7 @@ macro-function. An empty slot means no unit carries that theme, not that the cou
 | pronunciation-fr-b2 | B2 | 10 | 3 | 0 | 3 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
 | pronunciation-ru-b2 | B2 | 3 | 1 | 0 | 1 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
 | relocation-en-b2 | B2 | 2 | 1 | 0 | 1 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| spoken-en-b2 | B2 | 63 | 7 | 0 | 7 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| spoken-en-b2 | B2 | 69 | 9 | 0 | 9 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
 | spoken-fr-b2 | B2 | 30 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
 | spoken-ru-b2 | B2 | 30 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
 | general-fr-c1 | C1 | 65 | 13 | 8 | 0 | 8/13 | t13, t19, t08, t10, t06 |
@@ -117,7 +118,7 @@ macro-function. An empty slot means no unit carries that theme, not that the cou
 | pronunciation-fr-c1 | C1 | 5 | 2 | 0 | 2 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
 | pronunciation-ru-c1 | C1 | 2 | 1 | 0 | 1 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
 | relocation-en-c1 | C1 | 1 | 1 | 0 | 1 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| spoken-en-c1 | C1 | 60 | 7 | 0 | 7 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| spoken-en-c1 | C1 | 75 | 23 | 0 | 23 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
 | spoken-fr-c1 | C1 | 30 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
 | spoken-ru-c1 | C1 | 30 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
 | general-en-c2 | C2 | 65 | 13 | 7 | 0 | 7/13 | t01, t19, t08, t10, t06, t21 |
@@ -138,10 +139,10 @@ macro-function. An empty slot means no unit carries that theme, not that the cou
 
 ## What the table says
 
-- 125 courses measured: 50 subject courses (`general-*`) and 75 single-strand courses (pronunciation, spoken, discussion, travelling, professional, exam, relocation). The latter are not expected to carry the 13-theme grid, so they are measured but excluded from the summary.
+- 126 courses measured: 51 subject courses (`general-*`) and 75 single-strand courses (pronunciation, spoken, discussion, travelling, professional, exam, relocation). The latter are not expected to carry the 13-theme grid, so they are measured but excluded from the summary.
 - 4 subject course(s) cover all 13 slots: general-fr-a1, general-ru-a1, general-fr-b1, general-en-b2.
 - 27 further subject courses (ba, br, de, es, hy, ka, pt, tt) are outside the current publishing plan and are not summarised.
 - listing courses (en, fr, ru, it, el) - median slots covered per level: A1 12/13, A2 9/13, B1 11/13, B2 9/13, C1 8/13, C2 7/13.
-- 4 of those course(s) are majority grammar-only: general-el-a1, general-el-a2, general-it-a2, general-it-b1.
+- 5 of those course(s) are majority grammar-only: general-el-a1, general-el-a2, general-it-a2, general-it-b1, general-el-b1.
 - A grammar-only unit is not a defect in itself; leaving it unthemed is the honest state.
   It becomes a defect only when a topic label is put on it that the lessons do not serve.

@@ -20,14 +20,13 @@ A cell shows the unit number whose **primary** theme matches the slot; `—` mea
 | 10 | t21 | Values, ethics, beliefs | — | 2 | 2 |
 | 11 | t17 | Society, politics, law | 2, 3 | 3, 4, 5, 11 | 3, 4, 5, 11 |
 | 12 | t18 | Economy and business | 6 | 10 | 10 |
-| 13 | t22 | Language and communication | 5 | 9, 13 | 9, 13 |
+| 13 | t22 | Language and communication | 5, 8 | 9, 13 | 9, 13 |
 
 ## Findings
 
-### general-en-c1 — 5/13 slots, 5 themed units, 1 unthemed
+### general-en-c1 — 5/13 slots, 5 themed units, 0 unthemed
 - missing slots: t01 (Identity and personal details), t13 (Work and careers), t15 (Media and technology), t19 (Environment and sustainability), t08 (Health and body), t10 (Travel and transport), t06 (Shopping and money), t21 (Values, ethics, beliefs)
-- duplicate primary themes: t20 in units [1, 4]; t17 in units [2, 3]
-- unthemed unit 8: Additional Legacy Topics & Draft Lessons (40 lessons)
+- duplicate primary themes: t20 in units [1, 4]; t17 in units [2, 3]; t22 in units [5, 8]
 
 ### general-fr-c1 — 8/13 slots, 8 themed units, 0 unthemed
 - missing slots: t13 (Work and careers), t19 (Environment and sustainability), t08 (Health and body), t10 (Travel and transport), t06 (Shopping and money)
