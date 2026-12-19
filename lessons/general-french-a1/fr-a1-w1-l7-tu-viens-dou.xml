@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="fr-a1-w1-l7-tu-viens-dou" level="A1" language="fr"
+             title="Semaine 1 · Leçon 7 — Tu viens d’où ?" unit="Semaine 1 — Tu viens d’où ?">
+  <cosy-slide id="fr-a1-w1-l7-tu-viens-dou-s1" title="1. Tu viens d’où ?" stage="warm-up">
+    <cosy-instruction>👀 Regarde. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : Tu viens d’où ?
+    B : Je viens de Grèce. Et toi ?
+    A : Je viens d’Angleterre.
+    B : Tu parles grec ?
+    A : Un peu.
+    B : Ton grec est bon !</cosy-blockquote>
+    <cosy-instruction>🙋 Dis-le.</cosy-instruction>
+    <cosy-input placeholder="Je viens de … ."></cosy-input>
+    <cosy-instruction>🔁 Encore une fois. Doucement.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-l7-tu-viens-dou-s2" title="2. Huit pays" stage="input">
+    <cosy-instruction>🔗 Mot → image.</cosy-instruction>
+    <cosy-match id="fr-w1l7-match">
+      <cosy-match-item src="lessons/_media/countries/flag-greece.svg" alt="1" answer="la Grèce"/>
+      <cosy-match-item src="lessons/_media/countries/flag-france.svg" alt="2" answer="la France"/>
+      <cosy-match-item src="lessons/_media/countries/flag-italy.svg" alt="3" answer="l’Italie"/>
+      <cosy-match-item src="lessons/_media/countries/flag-russia.svg" alt="4" answer="la Russie"/>
+      <cosy-match-item src="lessons/_media/countries/flag-spain.svg" alt="5" answer="l’Espagne"/>
+      <cosy-match-item src="lessons/_media/countries/flag-germany.svg" alt="6" answer="l’Allemagne"/>
+      <cosy-match-item src="lessons/_media/countries/flag-portugal.svg" alt="7" answer="le Portugal"/>
+      <cosy-match-item src="lessons/_media/countries/flag-uk.svg" alt="8" answer="le Royaume-Uni"/>
+      </cosy-match>
+    <cosy-instruction>📚 8 mots. Lis ce qu’ils veulent dire.</cosy-instruction>
+    <cosy-vocabulary title="Les pays" language="fr">
+      <cosy-vocabulary-item word="la Grèce" icon="lessons/_media/countries/flag-greece.svg" pos="noun" cosydata="" definition="un pays du sud de l’Europe"/>
+      <cosy-vocabulary-item word="la France" icon="lessons/_media/countries/flag-france.svg" pos="noun" cosydata="" definition="un pays de l’ouest de l’Europe"/>
+      <cosy-vocabulary-item word="l’Italie" icon="lessons/_media/countries/flag-italy.svg" pos="noun" cosydata="" definition="un pays du sud de l’Europe"/>
+      <cosy-vocabulary-item word="la Russie" icon="lessons/_media/countries/flag-russia.svg" pos="noun" cosydata="" definition="le plus grand pays du monde"/>
+      <cosy-vocabulary-item word="l’Espagne" icon="lessons/_media/countries/flag-spain.svg" pos="noun" cosydata="" definition="un pays du sud-ouest de l’Europe"/>
+      <cosy-vocabulary-item word="l’Allemagne" icon="lessons/_media/countries/flag-germany.svg" pos="noun" cosydata="" definition="un pays du centre de l’Europe"/>
+      <cosy-vocabulary-item word="le Portugal" icon="lessons/_media/countries/flag-portugal.svg" pos="noun" cosydata="" definition="un pays à côté de l’Espagne"/>
+      <cosy-vocabulary-item word="le Royaume-Uni" icon="lessons/_media/countries/flag-uk.svg" pos="noun" cosydata="" definition="le pays de Londres"/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Relie les paires.</cosy-instruction>
+    <cosy-pairs id="fr-w1l7-pairs">
+      <cosy-pair left="la Grèce" right="grec"/>
+      <cosy-pair left="la France" right="français"/>
+      <cosy-pair left="l’Italie" right="italien"/>
+      <cosy-pair left="la Russie" right="russe"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-l7-tu-viens-dou-s3" title="3. Je viens de …" stage="grammar">
+    <cosy-instruction>🔑 Lis la règle.</cosy-instruction>
+    <ul>
+          <li><strong>Je viens de</strong> Grèce. · <strong>Il vient d’</strong>Italie.</li>
+          <li><strong>Tu viens d’où ?</strong> — Je viens d’Espagne.</li>
+          <li><strong>Vous venez de</strong> Russie ? — Non, d’Allemagne.</li>
+        </ul>
+    <p><strong>de</strong> + pays : de Grèce, d’Italie, du Portugal, des États-Unis. Devant une voyelle, de devient <strong>d’</strong>.</p>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Je viens … Grèce.</cosy-test-question-text>
+            <cosy-test-item correct="true">de</cosy-test-item>
+            <cosy-test-item>du</cosy-test-item>
+            <cosy-test-item>à</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Il vient … Italie.</cosy-test-question-text>
+            <cosy-test-item correct="true">d’</cosy-test-item>
+            <cosy-test-item>de</cosy-test-item>
+            <cosy-test-item>du</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Tu viens … ?</cosy-test-question-text>
+            <cosy-test-item correct="true">d’où</cosy-test-item>
+            <cosy-test-item>où</cosy-test-item>
+            <cosy-test-item>de où</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/venir-de-etre-de-pays-ou-ville.html" label="La règle : venir de + pays"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-l7-tu-viens-dou-s4" title="4. Nationalité et langue" stage="grammar">
+    <cosy-instruction>🔑 Lis la règle.</cosy-instruction>
+    <ul>
+          <li>Je suis <strong>grec</strong>. · Elle est <strong>grecque</strong>.</li>
+          <li>Je suis <strong>français</strong>. · Elle est <strong>française</strong>.</li>
+          <li>Je parle <strong>grec</strong>. · Tu parles <strong>anglais</strong> ?</li>
+        </ul>
+    <p>La nationalité s’accorde : grec / grecque, français / française, italien / italienne. La langue est masculine : le grec, le français.</p>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Elle est … .</cosy-test-question-text>
+            <cosy-test-item>grec</cosy-test-item>
+            <cosy-test-item correct="true">grecque</cosy-test-item>
+            <cosy-test-item>grecs</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Je parle … .</cosy-test-question-text>
+            <cosy-test-item correct="true">grec</cosy-test-item>
+            <cosy-test-item>grecque</cosy-test-item>
+            <cosy-test-item>la grec</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Il est … .</cosy-test-question-text>
+            <cosy-test-item correct="true">français</cosy-test-item>
+            <cosy-test-item>française</cosy-test-item>
+            <cosy-test-item>françaises</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/prepositions-pays-villes.html" label="La règle : pays et prépositions"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-l7-tu-viens-dou-s5" title="5. Entraînement : mon pays" stage="practice">
+    <cosy-instruction>✅ Tu as compris ?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>— Tu viens … ? — D’Italie.</cosy-test-question-text>
+            <cosy-test-item correct="true">d’où</cosy-test-item>
+            <cosy-test-item>où</cosy-test-item>
+            <cosy-test-item>de où</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Il vient de Russie. Il est … .</cosy-test-question-text>
+            <cosy-test-item correct="true">russe</cosy-test-item>
+            <cosy-test-item>russien</cosy-test-item>
+            <cosy-test-item>Russie</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Je … espagnol.</cosy-test-question-text>
+            <cosy-test-item correct="true">parle</cosy-test-item>
+            <cosy-test-item>dis</cosy-test-item>
+            <cosy-test-item>raconte</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Je viens de Grèce.</cosy-select-item-title>
+      <cosy-select-item-title>Je viens du Grèce.</cosy-select-item-title>
+      <cosy-select-item-title>Je viens à Grèce.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Lis : A + B. Puis changez.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-l7-tu-viens-dou-s6" title="6. Les sons : les pays" stage="pronunciation">
+    <cosy-instruction>🔊 Écoute. Répète avec moi.</cosy-instruction>
+    <cosy-blockquote>Grèce /ɡʁɛs/ — « è » ouvert
+    France /fʁɑ̃s/ — nasale
+    Italie /i.ta.li/ — pas de nasale
+    Russie /ʁy.si/ — « u » = /y/
+    Allemagne /al.maɲ/ — « gn » = /ɲ/</cosy-blockquote>
+    <ul>
+          <li><strong>gn</strong> = /ɲ/, comme dans « espagnol ».</li>
+          <li><strong>u</strong> = /y/ : Russie, Portugal.</li>
+          <li>Le <strong>s</strong> final ne se prononce pas : Français, portugais.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Quel mot a /ɲ/ ?</cosy-test-question-text>
+            <cosy-test-item correct="true">Allemagne</cosy-test-item>
+            <cosy-test-item>France</cosy-test-item>
+            <cosy-test-item>Russie</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Le « s » final de « français » se prononce ?</cosy-test-question-text>
+            <cosy-test-item correct="true">non</cosy-test-item>
+            <cosy-test-item>oui</cosy-test-item>
+            <cosy-test-item>comme /z/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-l7-tu-viens-dou-s7" title="7. Pays ou nationalité ?" stage="grammar">
+    <cosy-instruction>📦 Mets chaque mot dans sa case.</cosy-instruction>
+    <cosy-sort id="fr-w1l7-sort">
+      <cosy-sort-box label="pays" emoji="🗺️"/>
+      <cosy-sort-box label="nationalité et langue" emoji="🗣️"/>
+      <cosy-sort-item box="0">la Grèce</cosy-sort-item>
+      <cosy-sort-item box="1">grec</cosy-sort-item>
+      <cosy-sort-item box="0">la France</cosy-sort-item>
+      <cosy-sort-item box="1">français</cosy-sort-item>
+      <cosy-sort-item box="0">l’Italie</cosy-sort-item>
+      <cosy-sort-item box="1">italien</cosy-sort-item>
+      <cosy-sort-item box="0">la Russie</cosy-sort-item>
+      <cosy-sort-item box="1">russe</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-l7-tu-viens-dou-s8" title="8. Le dialogue : les traditions" stage="input">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : Tu viens d’où ?
+    B : Je viens de Grèce. Et toi ?
+    A : Je viens d’Angleterre.
+    B : Tu parles grec ?
+    A : Un peu. Le café grec est très fort !
+    B : Oui ! Et le thé anglais est très bon.
+    A : Ha ! C’est vrai.</cosy-blockquote>
+    <cosy-instruction>📚 4 mots. Lis ce qu’ils veulent dire.</cosy-instruction>
+    <cosy-vocabulary title="Nouveaux mots" language="fr">
+      <cosy-vocabulary-item word="tradition" pos="noun" cosydata="fr:tradition:noun" definition="Ce que les personnes font depuis longtemps." example="Cette fête est une tradition."/>
+      <cosy-vocabulary-item word="fort" pos="adjective" cosydata="fr:fort:adjective" definition="Qui n'est pas faible." example="Cet athlète est très fort."/>
+      <cosy-vocabulary-item word="vrai" pos="adjective" cosydata="fr:vrai:adjective" definition="Qui est conforme à la réalité." example="C'est un objet vrai."/>
+      <cosy-vocabulary-item word="un peu" pos="adverb" cosydata="fr:un-peu:adverb" definition="Une petite quantité." example="Je parle un peu français."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Tu as compris ?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>— Tu viens … ? — De Grèce.</cosy-test-question-text>
+            <cosy-test-item correct="true">d’où</cosy-test-item>
+            <cosy-test-item>où</cosy-test-item>
+            <cosy-test-item>de où</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Le café grec est très … .</cosy-test-question-text>
+            <cosy-test-item correct="true">fort</cosy-test-item>
+            <cosy-test-item>long</cosy-test-item>
+            <cosy-test-item>grand</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Je parle … grec.</cosy-test-question-text>
+            <cosy-test-item correct="true">un peu</cosy-test-item>
+            <cosy-test-item>peu de</cosy-test-item>
+            <cosy-test-item>un petit</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Lis le dialogue avec le professeur.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-l7-tu-viens-dou-s9" title="9. Pose des questions sur les pays" stage="practice">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : Tu viens d’où ?
+    B : Je viens du Portugal.
+    A : Tu parles portugais ?
+    B : Oui, et je parle anglais.
+    A : Le portugais est difficile ?
+    B : Un peu !</cosy-blockquote>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-input placeholder="Je viens de … . Je parle … ."></cosy-input>
+    <cosy-instruction>👥 Lis : A + B. Puis changez.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-l7-tu-viens-dou-s10" title="10. Mon pays" stage="freer-practice">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>Je viens de … . Je parle … .
+    Mon pays est … .
+    Dans mon pays, on boit … .
+    Mon pays préféré est … .</cosy-blockquote>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-input placeholder="Je viens de … . Mon pays est … ."></cosy-input>
+    <cosy-instruction>🗣️ Dis-le à voix haute.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-l7-tu-viens-dou-s11" title="11. La fin" stage="cool-down">
+    <cosy-instruction>✅ Aujourd’hui, tu sais :</cosy-instruction>
+    <ul>
+          <li>huit pays : la Grèce, la France, l’Italie, la Russie, l’Espagne, l’Allemagne, le Portugal, le Royaume-Uni ;</li>
+          <li>je viens de / tu viens d’où ? / vous venez de ? ;</li>
+          <li>nationalité et langue : grec/grecque, français/française, italien/italienne, russe ;</li>
+          <li>« un peu », « fort », « vrai », « tradition ».</li>
+        </ul>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Je viens de … . Je parle … . Dans mon pays, on … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 À la maison : écrire les huit pays et les huit nationalités. Deux fois.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

@@ -70,6 +70,14 @@ WORDS = {
            ('αστυνομικός', 'job-police-officer.svg', 'ο άνθρωπος που φυλάει τους ανθρώπους')],
 }
 
+SLUGS = {
+    'en': 'what-do-you-do',
+    'fr': 'quest-ce-que-tu-fais',
+    'it': 'che-cosa-fai',
+    'ru': 'kto-ty-po-professii',
+    'el': 'ti-douleia-kaneis',
+}
+
 T = {}
 
 T['en'] = dict(
@@ -555,4 +563,4 @@ def build(lang):
             CREDIT,
         ]),
     ]
-    return Deck(lang, 'w2-l1', 'jobs', t['title'], t['unit'], slides)
+    return Deck(lang, 'w2-l1', SLUGS[lang], t['title'], t['unit'], slides)

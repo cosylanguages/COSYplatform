@@ -42,6 +42,14 @@ WORDS = {
            ('οικογένεια', 'like-family.svg', 'οι άνθρωποι με τους οποίους ζεις')],
 }
 
+SLUGS = {
+    'en': 'i-like-coffee',
+    'fr': 'jaime-le-cafe',
+    'it': 'mi-piace-il-caffe',
+    'ru': 'ya-lyublyu-kofe',
+    'el': 'mou-aresei-o-kafes',
+}
+
 T = {}
 
 T['en'] = dict(
@@ -547,4 +555,4 @@ def build(lang):
             CREDIT,
         ]),
     ]
-    return Deck(lang, 'w1-l6', 'i-like', t['title'], t['unit'], slides)
+    return Deck(lang, 'w1-l6', SLUGS[lang], t['title'], t['unit'], slides)

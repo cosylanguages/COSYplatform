@@ -26,7 +26,15 @@ FALLBACK = {
     'el': ['ο αριθμός 0', 'ο αριθμός 1', 'ο αριθμός 2', 'ο αριθμός 3', 'ο αριθμός 4',
            'ο αριθμός 5', 'ο αριθμός 6', 'ο αριθμός 7', 'ο αριθμός 8', 'ο αριθμός 9'],
 }
-SLUGS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']
+DIGITS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']
+
+SLUGS = {
+    'en': 'one-coffee-two-coffees',
+    'fr': 'un-cafe-deux-cafes',
+    'it': 'un-caffe-due-caffe',
+    'ru': 'odin-kofe-dva-kofe',
+    'el': 'enan-kafe-dyo-kafedes',
+}
 
 T = {}
 
@@ -432,7 +440,7 @@ def build(lang):
     t = T[lang]
     s = S[lang]
     names = NAMES[lang]
-    words = [word(lang, names[i], f'{NUM}number-{i}-{SLUGS[i]}.svg', FALLBACK[lang][i], pos='numeral')
+    words = [word(lang, names[i], f'{NUM}number-{i}-{DIGITS[i]}.svg', FALLBACK[lang][i], pos='numeral')
              for i in range(10)]
 
     slides = [
@@ -448,7 +456,7 @@ def build(lang):
         (t['s2'], 'input', [
             ins(s['match']),
             match(f'{lang}-w1l4-match', [
-                (f'{NUM}number-{i}-{SLUGS[i]}.svg', str(i), names[i]) for i in range(10)
+                (f'{NUM}number-{i}-{DIGITS[i]}.svg', str(i), names[i]) for i in range(10)
             ]),
             ins(s['words'].format(n=10)),
             vocab(t['list1'], lang, words),
@@ -527,4 +535,4 @@ def build(lang):
             CREDIT,
         ]),
     ]
-    return Deck(lang, 'w1-l4', 'numbers', t['title'], t['unit'], slides)
+    return Deck(lang, 'w1-l4', SLUGS[lang], t['title'], t['unit'], slides)

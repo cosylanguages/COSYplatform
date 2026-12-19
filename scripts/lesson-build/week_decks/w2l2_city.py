@@ -70,6 +70,14 @@ WORDS = {
            ('καφετέρια', 'city-cafe.svg', 'χώρος για καφέ')],
 }
 
+SLUGS = {
+    'en': 'where-is-the-bank',
+    'fr': 'ou-est-la-banque',
+    'it': 'dove-e-la-banca',
+    'ru': 'gde-bank',
+    'el': 'pou-einai-i-trapeza',
+}
+
 T = {}
 
 T['en'] = dict(
@@ -559,4 +567,4 @@ def build(lang):
             CREDIT,
         ]),
     ]
-    return Deck(lang, 'w2-l2', 'city', t['title'], t['unit'], slides)
+    return Deck(lang, 'w2-l2', SLUGS[lang], t['title'], t['unit'], slides)

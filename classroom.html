@@ -2098,6 +2098,17 @@
       return lesson;
     }
 
+    // The label a lesson shows in the material selector: its title from data/lesson-index.json,
+    // falling back to a readable version of the file name.
+    async function lessonTitleFor(lessonPath) {
+      try {
+        const all = await loadLessonIndex();
+        const hit = all.find(l => l.path === lessonPath);
+        if (hit && hit.title) return hit.title;
+      } catch (e) { /* index unavailable: fall through to the file name */ }
+      return lessonPath.split('/').pop().replace(/\.(json|xml)$/, '').replace(/[-_]+/g, ' ');
+    }
+
     // Dynamic Platform Material Loader
     async function loadDynamicLesson(lessonPath) {
       if (!isSafeLessonPath(lessonPath)) {
@@ -2120,10 +2131,12 @@
             }
           }
           if (!foundOption) {
-            // Dynamically add option if loaded from full catalog
+            // Dynamically add option if loaded from full catalog. Show the lesson title, never the
+            // file slug: the slug is a URL, not something a teacher should read in the interface.
             const opt = document.createElement('option');
             opt.value = lessonPath;
-            opt.textContent = `${lessonPath.split('/').pop().replace('.json', '')}`;
+            opt.textContent = await lessonTitleFor(lessonPath);
+            opt.title = opt.textContent;
             opt.selected = true;
             selectEl.appendChild(opt);
           }

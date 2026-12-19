@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="fr-a1-w1-l4-un-cafe-deux-cafes" level="A1" language="fr"
+             title="Semaine 1 · Leçon 4 — Un café, deux cafés" unit="Semaine 1 — Un café, deux cafés">
+  <cosy-slide id="fr-a1-w1-l4-un-cafe-deux-cafes-s1" title="1. Deux cafés, s’il vous plaît" stage="warm-up">
+    <cosy-instruction>👀 Regarde. 🎧 Écoute.</cosy-instruction>
+    <cosy-image src="lessons/_media/numbers/number-2-two.svg" alt="Au café" caption="Au café"/>
+    <cosy-blockquote>A : Deux cafés, s’il vous plaît.
+    B : Deux cafés. Et avec ceci ?
+    A : Non, merci.
+    B : Quatre euros, s’il vous plaît.
+    A : Voilà.
+    B : Merci !</cosy-blockquote>
+    <cosy-instruction>🙋 Dis-le.</cosy-instruction>
+    <cosy-input placeholder="Deux … , s’il vous plaît."></cosy-input>
+    <cosy-instruction>🔁 Encore une fois. Doucement.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-l4-un-cafe-deux-cafes-s2" title="2. Les nombres de 0 à 9" stage="input">
+    <cosy-instruction>🔗 Mot → image.</cosy-instruction>
+    <cosy-match id="fr-w1l4-match">
+      <cosy-match-item src="lessons/_media/numbers/number-0-zero.svg" alt="0" answer="zéro"/>
+      <cosy-match-item src="lessons/_media/numbers/number-1-one.svg" alt="1" answer="un"/>
+      <cosy-match-item src="lessons/_media/numbers/number-2-two.svg" alt="2" answer="deux"/>
+      <cosy-match-item src="lessons/_media/numbers/number-3-three.svg" alt="3" answer="trois"/>
+      <cosy-match-item src="lessons/_media/numbers/number-4-four.svg" alt="4" answer="quatre"/>
+      <cosy-match-item src="lessons/_media/numbers/number-5-five.svg" alt="5" answer="cinq"/>
+      <cosy-match-item src="lessons/_media/numbers/number-6-six.svg" alt="6" answer="six"/>
+      <cosy-match-item src="lessons/_media/numbers/number-7-seven.svg" alt="7" answer="sept"/>
+      <cosy-match-item src="lessons/_media/numbers/number-8-eight.svg" alt="8" answer="huit"/>
+      <cosy-match-item src="lessons/_media/numbers/number-9-nine.svg" alt="9" answer="neuf"/>
+      </cosy-match>
+    <cosy-instruction>📚 10 mots. Lis ce qu’ils veulent dire.</cosy-instruction>
+    <cosy-vocabulary title="Les nombres" language="fr">
+      <cosy-vocabulary-item word="zéro" icon="lessons/_media/numbers/number-0-zero.svg" pos="number" cosydata="fr:zero:number" definition="Le nombre 0." example="Il y a zéro livres sur la table."/>
+      <cosy-vocabulary-item word="un" icon="lessons/_media/numbers/number-1-one.svg" pos="number" cosydata="fr:un:number" definition="Le nombre 1." example="Il y a un livre sur la table."/>
+      <cosy-vocabulary-item word="deux" icon="lessons/_media/numbers/number-2-two.svg" pos="number" cosydata="fr:deux:number" definition="Le nombre 2." example="Il y a deux livres sur la table."/>
+      <cosy-vocabulary-item word="trois" icon="lessons/_media/numbers/number-3-three.svg" pos="number" cosydata="fr:trois:number" definition="Le nombre 3." example="Il y a trois livres sur la table."/>
+      <cosy-vocabulary-item word="quatre" icon="lessons/_media/numbers/number-4-four.svg" pos="number" cosydata="fr:quatre:number" definition="Le nombre 4." example="Il y a quatre livres sur la table."/>
+      <cosy-vocabulary-item word="cinq" icon="lessons/_media/numbers/number-5-five.svg" pos="number" cosydata="fr:cinq:number" definition="Le nombre 5." example="Il y a cinq livres sur la table."/>
+      <cosy-vocabulary-item word="six" icon="lessons/_media/numbers/number-6-six.svg" pos="number" cosydata="fr:six:number" definition="Le nombre 6." example="Il y a six livres sur la table."/>
+      <cosy-vocabulary-item word="sept" icon="lessons/_media/numbers/number-7-seven.svg" pos="number" cosydata="fr:sept:number" definition="Le nombre 7." example="Il y a sept livres sur la table."/>
+      <cosy-vocabulary-item word="huit" icon="lessons/_media/numbers/number-8-eight.svg" pos="number" cosydata="fr:huit:number" definition="Le nombre 8." example="Il y a huit livres sur la table."/>
+      <cosy-vocabulary-item word="neuf" icon="lessons/_media/numbers/number-9-nine.svg" pos="number" cosydata="fr:neuf:number" definition="Le nombre 9." example="Il y a neuf livres sur la table."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Relie les paires.</cosy-instruction>
+    <cosy-pairs id="fr-w1l4-pairs">
+      <cosy-pair left="0" right="zéro"/>
+      <cosy-pair left="1" right="un"/>
+      <cosy-pair left="2" right="deux"/>
+      <cosy-pair left="3" right="trois"/>
+      <cosy-pair left="4" right="quatre"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-l4-un-cafe-deux-cafes-s3" title="3. Un et plusieurs" stage="grammar">
+    <cosy-instruction>🔑 Lis la règle.</cosy-instruction>
+    <ul>
+          <li><strong>un café</strong> · <strong>deux cafés</strong></li>
+          <li><strong>un euro</strong> · <strong>trois euros</strong></li>
+          <li><strong>un journal</strong> · <strong>deux journaux</strong></li>
+        </ul>
+    <p>On ajoute <strong>-s</strong> au pluriel : café → cafés. Les mots en <strong>-al</strong> font <strong>-aux</strong> : journal → journaux. Après un nombre, le nom est au pluriel.</p>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>deux …</cosy-test-question-text>
+            <cosy-test-item>café</cosy-test-item>
+            <cosy-test-item correct="true">cafés</cosy-test-item>
+            <cosy-test-item>cafées</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>trois …</cosy-test-question-text>
+            <cosy-test-item>euro</cosy-test-item>
+            <cosy-test-item correct="true">euros</cosy-test-item>
+            <cosy-test-item>euroes</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>deux …</cosy-test-question-text>
+            <cosy-test-item>journal</cosy-test-item>
+            <cosy-test-item correct="true">journaux</cosy-test-item>
+            <cosy-test-item>journals</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/pluriel-des-noms.html" label="La règle : le pluriel des noms"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-l4-un-cafe-deux-cafes-s4" title="4. Combien ?" stage="grammar">
+    <cosy-instruction>🔑 Lis la règle.</cosy-instruction>
+    <ul>
+          <li><strong>Combien ça coûte ?</strong> — Quatre euros.</li>
+          <li><strong>Combien de</strong> cafés ? — Deux.</li>
+          <li><strong>Combien de</strong> sucre ? — Un peu.</li>
+        </ul>
+    <p><strong>Combien ça coûte ?</strong> demande le prix. <strong>Combien de</strong> + nom demande la quantité : « Combien de cafés ? ».</p>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… ça coûte ?</cosy-test-question-text>
+            <cosy-test-item correct="true">Combien</cosy-test-item>
+            <cosy-test-item>Comment</cosy-test-item>
+            <cosy-test-item>Qui</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… cafés ?</cosy-test-question-text>
+            <cosy-test-item correct="true">Combien de</cosy-test-item>
+            <cosy-test-item>Combien</cosy-test-item>
+            <cosy-test-item>Quel</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… d’enfants avez-vous ?</cosy-test-question-text>
+            <cosy-test-item correct="true">Combien</cosy-test-item>
+            <cosy-test-item>Quel</cosy-test-item>
+            <cosy-test-item>Qui</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/les-nombres-jusqua-100-interrogatifs.html" label="La règle : les nombres et les questions"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-l4-un-cafe-deux-cafes-s5" title="5. Entraînement : nombres et prix" stage="practice">
+    <cosy-instruction>✅ Tu as compris ?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>— Combien ça coûte ? — … euros.</cosy-test-question-text>
+            <cosy-test-item correct="true">Quatre</cosy-test-item>
+            <cosy-test-item>Quatrième</cosy-test-item>
+            <cosy-test-item>Quatre de</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Deux … , s’il vous plaît.</cosy-test-question-text>
+            <cosy-test-item>café</cosy-test-item>
+            <cosy-test-item correct="true">cafés</cosy-test-item>
+            <cosy-test-item>cafées</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… enfants avez-vous ?</cosy-test-question-text>
+            <cosy-test-item correct="true">Combien d’</cosy-test-item>
+            <cosy-test-item>Combien des</cosy-test-item>
+            <cosy-test-item>Combien</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Deux cafés, s’il vous plaît.</cosy-select-item-title>
+      <cosy-select-item-title>Deux café, s’il vous plaît.</cosy-select-item-title>
+      <cosy-select-item-title>Deux cafés s’il vous plaît.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Lis : A + B. Puis changez.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-l4-un-cafe-deux-cafes-s6" title="6. Les sons : les nombres" stage="pronunciation">
+    <cosy-instruction>🔊 Écoute. Répète avec moi.</cosy-instruction>
+    <cosy-blockquote>deux /dø/ — un son rond
+    trois /tʁwa/ — le « r » est doux
+    six /sis/ — le « x » se prononce « s »
+    dix /dis/ — le même « s »
+    neuf /nœf/ — le « f » final se prononce</cosy-blockquote>
+    <ul>
+          <li><strong>six</strong> et <strong>dix</strong> finissent par /s/ quand ils sont seuls.</li>
+          <li><strong>neuf</strong> garde son /f/.</li>
+          <li>Devant un nom, la liaison relie : « deux euros » /dø.zø.ʁo/.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Comment finit « six » tout seul ?</cosy-test-question-text>
+            <cosy-test-item correct="true">par /s/</cosy-test-item>
+            <cosy-test-item>par /ks/</cosy-test-item>
+            <cosy-test-item>par rien</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>« deux euros » se dit avec :</cosy-test-question-text>
+            <cosy-test-item correct="true">une liaison</cosy-test-item>
+            <cosy-test-item>un silence</cosy-test-item>
+            <cosy-test-item>un /t/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-l4-un-cafe-deux-cafes-s7" title="7. Un ou plusieurs ?" stage="grammar">
+    <cosy-instruction>📦 Mets chaque mot dans sa case.</cosy-instruction>
+    <cosy-sort id="fr-w1l4-sort">
+      <cosy-sort-box label="un" emoji="1️⃣"/>
+      <cosy-sort-box label="plusieurs" emoji="3️⃣"/>
+      <cosy-sort-item box="0">un café</cosy-sort-item>
+      <cosy-sort-item box="1">deux cafés</cosy-sort-item>
+      <cosy-sort-item box="0">un euro</cosy-sort-item>
+      <cosy-sort-item box="1">quatre euros</cosy-sort-item>
+      <cosy-sort-item box="0">un journal</cosy-sort-item>
+      <cosy-sort-item box="1">deux journaux</cosy-sort-item>
+      <cosy-sort-item box="0">un thé</cosy-sort-item>
+      <cosy-sort-item box="1">trois thés</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-l4-un-cafe-deux-cafes-s8" title="8. Le dialogue : combien ça coûte ?" stage="input">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : Bonjour ! Un café et un thé, s’il vous plaît.
+    B : Un café, un thé. Et avec ceci ?
+    A : Combien ça coûte ?
+    B : Cinq euros, s’il vous plaît.
+    A : Voilà. Merci !
+    B : Merci. Au revoir !</cosy-blockquote>
+    <cosy-instruction>📚 4 mots. Lis ce qu’ils veulent dire.</cosy-instruction>
+    <cosy-vocabulary title="Nouveaux mots" language="fr">
+      <cosy-vocabulary-item word="prix" pos="noun" cosydata="fr:prix:noun" definition="Valeur en argent d'une chose." example="Le prix de ce livre est de dix euros."/>
+      <cosy-vocabulary-item word="euro" pos="noun" cosydata="fr:euro:noun" definition="Monnaie de plusieurs pays d'Europe." example="J'ai un euro dans ma poche."/>
+      <cosy-vocabulary-item word="tasse" pos="noun" cosydata="fr:tasse:noun" definition="Petit récipient avec une anse." example="Une tasse de café."/>
+      <cosy-vocabulary-item word="et avec ceci" pos="noun" cosydata="" definition="vous voulez autre chose ?" example="Et avec ceci ? Non, merci."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Tu as compris ?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>— … ça coûte ? — Cinq euros.</cosy-test-question-text>
+            <cosy-test-item correct="true">Combien</cosy-test-item>
+            <cosy-test-item>Comment</cosy-test-item>
+            <cosy-test-item>Quel</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Un café et un … .</cosy-test-question-text>
+            <cosy-test-item correct="true">thé</cosy-test-item>
+            <cosy-test-item>thés</cosy-test-item>
+            <cosy-test-item>un thé</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… , merci !</cosy-test-question-text>
+            <cosy-test-item correct="true">Voilà</cosy-test-item>
+            <cosy-test-item>Voici de</cosy-test-item>
+            <cosy-test-item>Voilà de</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Lis le dialogue avec le professeur.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-l4-un-cafe-deux-cafes-s9" title="9. Demande le prix" stage="practice">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : Combien coûte un café ?
+    B : Deux euros.
+    A : Et un thé ?
+    B : Deux euros aussi.
+    A : Deux cafés et un thé, s’il vous plaît.
+    B : Six euros, s’il vous plaît.</cosy-blockquote>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-input placeholder="Combien coûte … ? … euros."></cosy-input>
+    <cosy-instruction>👥 Lis : A + B. Puis changez.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-l4-un-cafe-deux-cafes-s10" title="10. Mes nombres" stage="freer-practice">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>Mon numéro de téléphone est le … .
+    Un café coûte … euros.
+    J’ai … frères et … sœurs.
+    Mon nombre préféré est … .</cosy-blockquote>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-input placeholder="Mon numéro de téléphone est le … ."></cosy-input>
+    <cosy-instruction>🗣️ Dis-le à voix haute.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-l4-un-cafe-deux-cafes-s11" title="11. La fin" stage="cool-down">
+    <cosy-instruction>✅ Aujourd’hui, tu sais :</cosy-instruction>
+    <ul>
+          <li>les nombres de 0 à 9 : zéro, un, deux, trois, quatre, cinq, six, sept, huit, neuf ;</li>
+          <li>un café, deux cafés — le pluriel en -s ;</li>
+          <li>« Combien ça coûte ? » pour le prix, « Combien de cafés ? » pour la quantité ;</li>
+          <li>« Et avec ceci ? », « Voilà. ».</li>
+        </ul>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Deux … , s’il vous plaît. Combien ça coûte ? … euros. Mon numéro est le … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 À la maison : compter de 0 à 9 à voix haute, puis écrire les dix mots. Deux fois.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

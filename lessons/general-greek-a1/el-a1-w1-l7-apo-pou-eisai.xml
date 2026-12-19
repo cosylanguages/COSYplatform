@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="el-a1-w1-l7-apo-pou-eisai" level="A1" language="el"
+             title="Εβδομάδα 1 · Μάθημα 7 — Από πού είσαι;" unit="Εβδομάδα 1 — Από πού είσαι;">
+  <cosy-slide id="el-a1-w1-l7-apo-pou-eisai-s1" title="1. Από πού είσαι;" stage="warm-up">
+    <cosy-instruction>👀 Κοίτα. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>A: Από πού είσαι;
+    B: Είμαι από την Ελλάδα. Κι εσύ;
+    A: Είμαι από την Αγγλία.
+    B: Μιλάς ελληνικά;
+    A: Λίγο.
+    B: Τα ελληνικά σου είναι καλά!</cosy-blockquote>
+    <cosy-instruction>🙋 Πες το.</cosy-instruction>
+    <cosy-input placeholder="Είμαι από … ."></cosy-input>
+    <cosy-instruction>🔁 Άλλη μία φορά. Αργά.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w1-l7-apo-pou-eisai-s2" title="2. Οκτώ χώρες" stage="input">
+    <cosy-instruction>🔗 Λέξη → εικόνα.</cosy-instruction>
+    <cosy-match id="el-w1l7-match">
+      <cosy-match-item src="lessons/_media/countries/flag-greece.svg" alt="1" answer="η Ελλάδα"/>
+      <cosy-match-item src="lessons/_media/countries/flag-france.svg" alt="2" answer="η Γαλλία"/>
+      <cosy-match-item src="lessons/_media/countries/flag-italy.svg" alt="3" answer="η Ιταλία"/>
+      <cosy-match-item src="lessons/_media/countries/flag-russia.svg" alt="4" answer="η Ρωσία"/>
+      <cosy-match-item src="lessons/_media/countries/flag-spain.svg" alt="5" answer="η Ισπανία"/>
+      <cosy-match-item src="lessons/_media/countries/flag-germany.svg" alt="6" answer="η Γερμανία"/>
+      <cosy-match-item src="lessons/_media/countries/flag-portugal.svg" alt="7" answer="η Πορτογαλία"/>
+      <cosy-match-item src="lessons/_media/countries/flag-uk.svg" alt="8" answer="η Αγγλία"/>
+      </cosy-match>
+    <cosy-instruction>📚 8 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
+    <cosy-vocabulary title="Οι χώρες" language="el">
+      <cosy-vocabulary-item word="η Ελλάδα" icon="lessons/_media/countries/flag-greece.svg" pos="noun" cosydata="" definition="χώρα στο νότο της Ευρώπης"/>
+      <cosy-vocabulary-item word="η Γαλλία" icon="lessons/_media/countries/flag-france.svg" pos="noun" cosydata="" definition="χώρα στη δύση της Ευρώπης"/>
+      <cosy-vocabulary-item word="η Ιταλία" icon="lessons/_media/countries/flag-italy.svg" pos="noun" cosydata="" definition="χώρα στο νότο της Ευρώπης"/>
+      <cosy-vocabulary-item word="η Ρωσία" icon="lessons/_media/countries/flag-russia.svg" pos="noun" cosydata="" definition="η μεγαλύτερη χώρα του κόσμου"/>
+      <cosy-vocabulary-item word="η Ισπανία" icon="lessons/_media/countries/flag-spain.svg" pos="noun" cosydata="" definition="χώρα στα νοτιοδυτικά της Ευρώπης"/>
+      <cosy-vocabulary-item word="η Γερμανία" icon="lessons/_media/countries/flag-germany.svg" pos="noun" cosydata="" definition="χώρα στο κέντρο της Ευρώπης"/>
+      <cosy-vocabulary-item word="η Πορτογαλία" icon="lessons/_media/countries/flag-portugal.svg" pos="noun" cosydata="" definition="χώρα δίπλα στην Ισπανία"/>
+      <cosy-vocabulary-item word="η Αγγλία" icon="lessons/_media/countries/flag-uk.svg" pos="noun" cosydata="" definition="η χώρα του Λονδίνου"/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Ένωσε τα ζευγάρια.</cosy-instruction>
+    <cosy-pairs id="el-w1l7-pairs">
+      <cosy-pair left="η Ελλάδα" right="Έλληνας"/>
+      <cosy-pair left="η Γαλλία" right="Γάλλος"/>
+      <cosy-pair left="η Ιταλία" right="Ιταλός"/>
+      <cosy-pair left="η Ρωσία" right="Ρώσος"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w1-l7-apo-pou-eisai-s3" title="3. Είμαι από …" stage="grammar">
+    <cosy-instruction>🔑 Διάβασε τον κανόνα.</cosy-instruction>
+    <ul>
+          <li><strong>Είμαι από την</strong> Ελλάδα. · <strong>Είναι από την</strong> Ιταλία.</li>
+          <li><strong>Από πού είσαι;</strong> — Είμαι από την Ισπανία.</li>
+          <li><strong>Είσαι από τη</strong> Ρωσία; — Όχι, από τη Γερμανία.</li>
+        </ul>
+    <p><strong>από</strong> + άρθρο + χώρα: από την Ελλάδα, από την Ιταλία, από την Αγγλία. Οι περισσότερες χώρες είναι θηλυκές: η Ελλάδα, η Γαλλία.</p>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Είμαι από … Ελλάδα.</cosy-test-question-text>
+            <cosy-test-item correct="true">την</cosy-test-item>
+            <cosy-test-item>τη</cosy-test-item>
+            <cosy-test-item>το</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Είναι από … Ιταλία.</cosy-test-question-text>
+            <cosy-test-item correct="true">την</cosy-test-item>
+            <cosy-test-item>τον</cosy-test-item>
+            <cosy-test-item>το</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Από … είσαι;</cosy-test-question-text>
+            <cosy-test-item correct="true">πού</cosy-test-item>
+            <cosy-test-item>πώς</cosy-test-item>
+            <cosy-test-item>τι</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/el/grammar/a1/topics/protheseis-topou.html" label="Ο κανόνας: οι προθέσεις τόπου"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w1-l7-apo-pou-eisai-s4" title="4. Εθνικότητα και γλώσσα" stage="grammar">
+    <cosy-instruction>🔑 Διάβασε τον κανόνα.</cosy-instruction>
+    <ul>
+          <li>Είμαι <strong>Έλληνας</strong>. · Είμαι <strong>Ελληνίδα</strong>.</li>
+          <li>Είμαι <strong>Γάλλος</strong>. · Είμαι <strong>Γαλλίδα</strong>.</li>
+          <li>Μιλάω <strong>ελληνικά</strong>. · Μιλάς <strong>αγγλικά</strong>;</li>
+        </ul>
+    <p>Η εθνικότητα αλλάζει με το φύλο: Έλληνας / Ελληνίδα, Γάλλος / Γαλλίδα. Η γλώσσα είναι πληθυντική: ελληνικά, αγγλικά, γαλλικά.</p>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Είμαι … .</cosy-test-question-text>
+            <cosy-test-item correct="true">Έλληνας</cosy-test-item>
+            <cosy-test-item>Ελληνίδα</cosy-test-item>
+            <cosy-test-item>Ελλάδα</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Μιλάω … .</cosy-test-question-text>
+            <cosy-test-item correct="true">ελληνικά</cosy-test-item>
+            <cosy-test-item>ελληνικός</cosy-test-item>
+            <cosy-test-item>Ελλάδα</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Είμαι … . (γυναίκα)</cosy-test-question-text>
+            <cosy-test-item>Έλληνας</cosy-test-item>
+            <cosy-test-item correct="true">Ελληνίδα</cosy-test-item>
+            <cosy-test-item>Ελληνικό</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/el/grammar/a1/topics/to-rima-eimai.html" label="Ο κανόνας: το ρήμα είμαι"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w1-l7-apo-pou-eisai-s5" title="5. Εξάσκηση: η χώρα μου" stage="practice">
+    <cosy-instruction>✅ Το κατάλαβες;</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>— Από … είσαι; — Από την Ιταλία.</cosy-test-question-text>
+            <cosy-test-item correct="true">πού</cosy-test-item>
+            <cosy-test-item>πώς</cosy-test-item>
+            <cosy-test-item>τι</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Είναι από τη Ρωσία. Είναι … .</cosy-test-question-text>
+            <cosy-test-item correct="true">Ρώσος</cosy-test-item>
+            <cosy-test-item>Ρωσία</cosy-test-item>
+            <cosy-test-item>Ρωσίδα</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… ισπανικά.</cosy-test-question-text>
+            <cosy-test-item correct="true">Μιλάω</cosy-test-item>
+            <cosy-test-item>Λέω</cosy-test-item>
+            <cosy-test-item>Μιλάς</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Είμαι από την Ελλάδα.</cosy-select-item-title>
+      <cosy-select-item-title>Είμαι από Ελλάδα.</cosy-select-item-title>
+      <cosy-select-item-title>Είμαι σε Ελλάδα.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Διάβασε: A + B. Μετά αλλάξτε.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w1-l7-apo-pou-eisai-s6" title="6. Οι ήχοι: «γγ», «ντ», «μπ»" stage="pronunciation">
+    <cosy-instruction>🔊 Άκου. Επανάλαβε μαζί μου.</cosy-instruction>
+    <cosy-blockquote>Ελλάδα /eˈla.ða/ — «δ» = /ð/
+    Γαλλία /ɣaˈli.a/ — «γ» = /ɣ/
+    Ιταλία /itaˈli.a/ — καθαρό /t/
+    Ρωσία /roˈsi.a/ — «σ» = /s/
+    Αγγλία /aŋˈɡli.a/ — «γγ» = /ŋɡ/</cosy-blockquote>
+    <ul>
+          <li><strong>γγ</strong> = /ŋɡ/: Αγγλία.</li>
+          <li><strong>δ</strong> = /ð/, <strong>γ</strong> = /ɣ/.</li>
+          <li>Ο τόνος: Ελ-<strong>ΛΑ</strong>-δα.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Πώς ακούγεται το «γγ» στο «Αγγλία»;</cosy-test-question-text>
+            <cosy-test-item correct="true">/ŋɡ/</cosy-test-item>
+            <cosy-test-item>/ɡɡ/</cosy-test-item>
+            <cosy-test-item>/nd/</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Το «δ» στο «Ελλάδα» ακούγεται:</cosy-test-question-text>
+            <cosy-test-item correct="true">/ð/</cosy-test-item>
+            <cosy-test-item>/d/</cosy-test-item>
+            <cosy-test-item>/t/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w1-l7-apo-pou-eisai-s7" title="7. Χώρα ή εθνικότητα;" stage="grammar">
+    <cosy-instruction>📦 Βάλε κάθε λέξη στο κουτί της.</cosy-instruction>
+    <cosy-sort id="el-w1l7-sort">
+      <cosy-sort-box label="χώρα" emoji="🗺️"/>
+      <cosy-sort-box label="εθνικότητα και γλώσσα" emoji="🗣️"/>
+      <cosy-sort-item box="0">η Ελλάδα</cosy-sort-item>
+      <cosy-sort-item box="1">Έλληνας</cosy-sort-item>
+      <cosy-sort-item box="0">η Γαλλία</cosy-sort-item>
+      <cosy-sort-item box="1">Γάλλος</cosy-sort-item>
+      <cosy-sort-item box="0">η Ιταλία</cosy-sort-item>
+      <cosy-sort-item box="1">Ιταλός</cosy-sort-item>
+      <cosy-sort-item box="0">η Ρωσία</cosy-sort-item>
+      <cosy-sort-item box="1">Ρώσος</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w1-l7-apo-pou-eisai-s8" title="8. Ο διάλογος: παραδόσεις" stage="input">
+    <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>A: Από πού είσαι;
+    B: Είμαι από την Ελλάδα. Κι εσύ;
+    A: Είμαι από την Αγγλία.
+    B: Μιλάς ελληνικά;
+    A: Λίγο. Ο ελληνικός καφές είναι πολύ δυνατός!
+    B: Ναι! Και το αγγλικό τσάι είναι πολύ καλό.
+    A: Χα! Αλήθεια.</cosy-blockquote>
+    <cosy-instruction>📚 4 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
+    <cosy-vocabulary title="Νέες λέξεις" language="el">
+      <cosy-vocabulary-item word="παράδοση" pos="noun" cosydata="el:paradosi:noun" definition="Κάτι που κάνουμε από πολύ παλιά." example="Η γιορτή είναι παράδοση του χωριού."/>
+      <cosy-vocabulary-item word="δυνατός" pos="adjective" cosydata="el:dynatos:adjective" definition="που έχει μεγάλη ισχύ" example="Ο αθλητής είναι πολύ δυνατός."/>
+      <cosy-vocabulary-item word="αλήθεια" pos="noun" cosydata="el:alitheia:noun" definition="Η γνησιότητα και ειλικρίνεια των συναισθημάτων." example="Η αλήθεια της καρδιάς είναι πιο δυνατή από τους κανόνες."/>
+      <cosy-vocabulary-item word="λίγο" pos="determiner" cosydata="el:ligo:determiner" definition="Ποσοτικός προσδιορισμός ουδέτερου γένους για μικρή ποσότητα." example="Λίγο νερό έμεινε."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Το κατάλαβες;</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>— Από … είσαι; — Από την Ελλάδα.</cosy-test-question-text>
+            <cosy-test-item correct="true">πού</cosy-test-item>
+            <cosy-test-item>πώς</cosy-test-item>
+            <cosy-test-item>τι</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Ο ελληνικός καφές είναι πολύ … .</cosy-test-question-text>
+            <cosy-test-item correct="true">δυνατός</cosy-test-item>
+            <cosy-test-item>μακρύς</cosy-test-item>
+            <cosy-test-item>μεγάλος</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Μιλάω … ελληνικά.</cosy-test-question-text>
+            <cosy-test-item correct="true">λίγο</cosy-test-item>
+            <cosy-test-item>λίγα</cosy-test-item>
+            <cosy-test-item>μικρά</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Διάβασε τον διάλογο με τον δάσκαλο.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w1-l7-apo-pou-eisai-s9" title="9. Ρώτα για χώρες" stage="practice">
+    <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>A: Από πού είσαι;
+    B: Είμαι από την Πορτογαλία.
+    A: Μιλάς πορτογαλικά;
+    B: Ναι, και μιλάω αγγλικά.
+    A: Τα πορτογαλικά είναι δύσκολα;
+    B: Λίγο!</cosy-blockquote>
+    <cosy-instruction>✍️ Γράψε.</cosy-instruction>
+    <cosy-input placeholder="Είμαι από … . Μιλάω … ."></cosy-input>
+    <cosy-instruction>👥 Διάβασε: A + B. Μετά αλλάξτε.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w1-l7-apo-pou-eisai-s10" title="10. Η χώρα μου" stage="freer-practice">
+    <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>Είμαι από … . Μιλάω … .
+    Η χώρα μου είναι … .
+    Στη χώρα μου πίνουμε … .
+    Η αγαπημένη μου χώρα είναι … .</cosy-blockquote>
+    <cosy-instruction>✍️ Γράψε.</cosy-instruction>
+    <cosy-input placeholder="Είμαι από … . Η χώρα μου είναι … ."></cosy-input>
+    <cosy-instruction>🗣️ Πες το δυνατά.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w1-l7-apo-pou-eisai-s11" title="11. Το τέλος" stage="cool-down">
+    <cosy-instruction>✅ Σήμερα ξέρεις:</cosy-instruction>
+    <ul>
+          <li>οκτώ χώρες: η Ελλάδα, η Γαλλία, η Ιταλία, η Ρωσία, η Ισπανία, η Γερμανία, η Πορτογαλία, η Αγγλία·</li>
+          <li>είμαι από … / από πού είσαι; / είσαι από …;</li>
+          <li>εθνικότητα και γλώσσα: Έλληνας/Ελληνίδα, Γάλλος/Γαλλίδα, ελληνικά·</li>
+          <li>«λίγο», «δυνατός», «αλήθεια», «παράδοση».</li>
+        </ul>
+    <cosy-instruction>✍️ Γράψε.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Είμαι από … . Μιλάω … . Στη χώρα μου … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Στο σπίτι: γράψε τις οκτώ χώρες και τις οκτώ εθνικότητες. Δύο φορές.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

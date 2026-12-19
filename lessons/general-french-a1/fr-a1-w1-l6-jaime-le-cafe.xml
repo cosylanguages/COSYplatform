@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="fr-a1-w1-l6-jaime-le-cafe" level="A1" language="fr"
+             title="Semaine 1 · Leçon 6 — J’aime le café" unit="Semaine 1 — J’aime le café">
+  <cosy-slide id="fr-a1-w1-l6-jaime-le-cafe-s1" title="1. J’aime le café" stage="warm-up">
+    <cosy-instruction>👀 Regarde. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : J’aime le café. Et toi ?
+    B : J’aime le thé. Je n’aime pas le café.
+    A : Tu aimes la musique ?
+    B : Oui. J’aime beaucoup la musique.
+    A : Ma famille aime la musique aussi.
+    B : Super !</cosy-blockquote>
+    <cosy-instruction>🙋 Dis-le.</cosy-instruction>
+    <cosy-input placeholder="J’aime … . Je n’aime pas … ."></cosy-input>
+    <cosy-instruction>🔁 Encore une fois. Doucement.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-l6-jaime-le-cafe-s2" title="2. Six mots : boissons, nourriture, films, musique" stage="input">
+    <cosy-instruction>🔗 Mot → image.</cosy-instruction>
+    <cosy-match id="fr-w1l6-match">
+      <cosy-match-item src="lessons/_media/likes/like-coffee.svg" alt="1" answer="café"/>
+      <cosy-match-item src="lessons/_media/likes/like-tea.svg" alt="2" answer="thé"/>
+      <cosy-match-item src="lessons/_media/likes/like-food.svg" alt="3" answer="nourriture"/>
+      <cosy-match-item src="lessons/_media/likes/like-film.svg" alt="4" answer="film"/>
+      <cosy-match-item src="lessons/_media/likes/like-music.svg" alt="5" answer="musique"/>
+      <cosy-match-item src="lessons/_media/likes/like-family.svg" alt="6" answer="famille"/>
+      </cosy-match>
+    <cosy-instruction>📚 6 mots. Lis ce qu’ils veulent dire.</cosy-instruction>
+    <cosy-vocabulary title="Ce que j’aime" language="fr">
+      <cosy-vocabulary-item word="café" icon="lessons/_media/likes/like-coffee.svg" pos="noun" cosydata="fr:cafe:noun" definition="Boisson chaude faite avec des grains." example="Elle prend un café noir le matin."/>
+      <cosy-vocabulary-item word="thé" icon="lessons/_media/likes/like-tea.svg" pos="noun" cosydata="fr:the:noun" definition="Boisson chaude faite avec des feuilles." example="Nous buvons du thé vert au citron."/>
+      <cosy-vocabulary-item word="nourriture" icon="lessons/_media/likes/like-food.svg" pos="noun" cosydata="fr:nourriture:noun" definition="Choses que les gens mangent." example="La nourriture est bonne ici."/>
+      <cosy-vocabulary-item word="film" icon="lessons/_media/likes/like-film.svg" pos="noun" cosydata="fr:film:noun" definition="Œuvre cinématographique." example="Nous regardons un bon film le vendredi soir."/>
+      <cosy-vocabulary-item word="musique" icon="lessons/_media/likes/like-music.svg" pos="noun" cosydata="fr:musique:noun" definition="Art de combiner des sons harmonieux." example="J'écoute de la musique douce pour me détendre."/>
+      <cosy-vocabulary-item word="famille" icon="lessons/_media/likes/like-family.svg" pos="noun" cosydata="fr:famille:noun" definition="Ensemble des personnes unies par des liens de parenté." example="J'aime passer du temps en famille."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Relie les paires.</cosy-instruction>
+    <cosy-pairs id="fr-w1l6-pairs">
+      <cosy-pair left="café" right="thé"/>
+      <cosy-pair left="film" right="musique"/>
+      <cosy-pair left="j’aime" right="je n’aime pas"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-l6-jaime-le-cafe-s3" title="3. J’aime / Je n’aime pas" stage="grammar">
+    <cosy-instruction>🔑 Lis la règle.</cosy-instruction>
+    <ul>
+          <li><strong>J’aime le</strong> café. · <strong>Je n’aime pas le</strong> thé.</li>
+          <li><strong>Tu aimes le</strong> café ? — Oui. / Non.</li>
+          <li><strong>J’aime le</strong> café, <strong>mais</strong> je n’aime pas le thé.</li>
+        </ul>
+    <p>Avec <strong>aimer</strong> on garde l’article défini : « le café », « la musique », « les films ». C’est le café en général, pas une tasse.</p>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>J’aime … café.</cosy-test-question-text>
+            <cosy-test-item correct="true">le</cosy-test-item>
+            <cosy-test-item>un</cosy-test-item>
+            <cosy-test-item>du</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Je … aime pas le thé.</cosy-test-question-text>
+            <cosy-test-item correct="true">n’</cosy-test-item>
+            <cosy-test-item>ne</cosy-test-item>
+            <cosy-test-item>non</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… aimes la musique ?</cosy-test-question-text>
+            <cosy-test-item correct="true">Tu</cosy-test-item>
+            <cosy-test-item>Il</cosy-test-item>
+            <cosy-test-item>Nous</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/aimer-ne-pas-aimer-nom.html" label="La règle : aimer + nom"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-l6-jaime-le-cafe-s4" title="4. Il aime, elle aime, ma famille aime" stage="grammar">
+    <cosy-instruction>🔑 Lis la règle.</cosy-instruction>
+    <ul>
+          <li><strong>Il aime le</strong> café. · <strong>Elle aime le</strong> thé.</li>
+          <li><strong>Ma famille aime la</strong> musique.</li>
+          <li><strong>Il n’aime pas le</strong> thé.</li>
+        </ul>
+    <p>Le verbe ne change pas beaucoup : j’aime, tu aimes, il/elle aime, nous aimons, vous aimez, ils/elles aiment.</p>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Elle … la musique.</cosy-test-question-text>
+            <cosy-test-item correct="true">aime</cosy-test-item>
+            <cosy-test-item>aimes</cosy-test-item>
+            <cosy-test-item>aiment</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Ma famille … le café.</cosy-test-question-text>
+            <cosy-test-item correct="true">aime</cosy-test-item>
+            <cosy-test-item>aimes</cosy-test-item>
+            <cosy-test-item>aimez</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Il … aime pas le thé.</cosy-test-question-text>
+            <cosy-test-item correct="true">n’</cosy-test-item>
+            <cosy-test-item>ne</cosy-test-item>
+            <cosy-test-item>non</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/aimer-adorer-detester.html" label="La règle : aimer, adorer, détester"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-l6-jaime-le-cafe-s5" title="5. Le test" stage="practice">
+    <cosy-instruction>✅ Tu as compris ?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>J’aime … bon café.</cosy-test-question-text>
+            <cosy-test-item correct="true">le</cosy-test-item>
+            <cosy-test-item>un</cosy-test-item>
+            <cosy-test-item>des</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Elle … le thé.</cosy-test-question-text>
+            <cosy-test-item correct="true">aime</cosy-test-item>
+            <cosy-test-item>aimes</cosy-test-item>
+            <cosy-test-item>aiment</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>— Tu aimes les films ? — Oui, … .</cosy-test-question-text>
+            <cosy-test-item correct="true">j’aime</cosy-test-item>
+            <cosy-test-item>j’aime bien</cosy-test-item>
+            <cosy-test-item>oui</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Ma famille … la musique.</cosy-test-question-text>
+            <cosy-test-item correct="true">aime</cosy-test-item>
+            <cosy-test-item>aimes</cosy-test-item>
+            <cosy-test-item>aimez</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>J’aime le café, … je n’aime pas le thé.</cosy-test-question-text>
+            <cosy-test-item correct="true">mais</cosy-test-item>
+            <cosy-test-item>ou</cosy-test-item>
+            <cosy-test-item>et</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Il … aime pas le café froid.</cosy-test-question-text>
+            <cosy-test-item correct="true">n’</cosy-test-item>
+            <cosy-test-item>ne</cosy-test-item>
+            <cosy-test-item>non</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">J’aime le café chaud.</cosy-select-item-title>
+      <cosy-select-item-title>J’aime un café chaud.</cosy-select-item-title>
+      <cosy-select-item-title>J’aimes le café chaud.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-l6-jaime-le-cafe-s6" title="6. Les sons : les voyelles nasales" stage="pronunciation">
+    <cosy-instruction>🔊 Écoute. Répète avec moi.</cosy-instruction>
+    <cosy-blockquote>film /film/ — pas de nasale
+    musique /my.zik/ — « u » = /y/
+    famille /fa.mij/ — « ll » = /j/
+    café /ka.fe/ — « é » fermé
+    thé /te/ — « th » = /t/</cosy-blockquote>
+    <ul>
+          <li><strong>u</strong> français n’existe pas en anglais : musique, tu.</li>
+          <li><strong>é</strong> est fermé : café, thé.</li>
+          <li>On ne prononce pas le <strong>t</strong> de « et » devant un mot : « et toi » /e.twa/.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Quel mot a le son /y/ ?</cosy-test-question-text>
+            <cosy-test-item correct="true">musique</cosy-test-item>
+            <cosy-test-item>film</cosy-test-item>
+            <cosy-test-item>café</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Dans « thé », « th » se prononce :</cosy-test-question-text>
+            <cosy-test-item correct="true">/t/</cosy-test-item>
+            <cosy-test-item>/θ/</cosy-test-item>
+            <cosy-test-item>/s/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-l6-jaime-le-cafe-s7" title="7. Boissons, nourriture, musique et films" stage="grammar">
+    <cosy-instruction>📦 Mets chaque mot dans sa case.</cosy-instruction>
+    <cosy-sort id="fr-w1l6-sort">
+      <cosy-sort-box label="boissons" emoji="🥤"/>
+      <cosy-sort-box label="nourriture" emoji="🍽️"/>
+      <cosy-sort-box label="musique et films" emoji="🎬"/>
+      <cosy-sort-item box="0">café</cosy-sort-item>
+      <cosy-sort-item box="0">thé</cosy-sort-item>
+      <cosy-sort-item box="1">nourriture</cosy-sort-item>
+      <cosy-sort-item box="1">gâteau</cosy-sort-item>
+      <cosy-sort-item box="2">film</cosy-sort-item>
+      <cosy-sort-item box="2">musique</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-l6-jaime-le-cafe-s8" title="8. Le dialogue : qu’est-ce que tu aimes ?" stage="input">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : Qu’est-ce que tu aimes ?
+    B : J’aime le café et j’aime les films.
+    A : Tu aimes la musique ?
+    B : Oui. J’aime beaucoup la musique.
+    A : Ma famille aime la musique aussi. Ma mère aime les films, mais elle n’aime pas le café.
+    B : Personne n’est parfait !</cosy-blockquote>
+    <cosy-instruction>📚 4 mots. Lis ce qu’ils veulent dire.</cosy-instruction>
+    <cosy-vocabulary title="Nouveaux mots" language="fr">
+      <cosy-vocabulary-item word="beaucoup" pos="adverb" cosydata="fr:beaucoup:adverb" definition="Une grande quantité ou un grand nombre." example="Il y a beaucoup d'étudiants dans la salle."/>
+      <cosy-vocabulary-item word="aussi" pos="particle" cosydata="fr:aussi:particle" definition="Particule additive qui ajoute un élément." example="Moi aussi, je viens."/>
+      <cosy-vocabulary-item word="personne" pos="pronoun" cosydata="fr:personne:pronoun" definition="Aucun être humain." example="Personne ne répond au téléphone."/>
+      <cosy-vocabulary-item word="qu’est-ce que" pos="noun" cosydata="" definition="la question pour une chose" example="Qu’est-ce que tu aimes ?"/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Tu as compris ?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… tu aimes ? — Le café et les films.</cosy-test-question-text>
+            <cosy-test-item correct="true">Qu’est-ce que</cosy-test-item>
+            <cosy-test-item>Qui</cosy-test-item>
+            <cosy-test-item>Où</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>J’aime … la musique.</cosy-test-question-text>
+            <cosy-test-item correct="true">beaucoup</cosy-test-item>
+            <cosy-test-item>très</cosy-test-item>
+            <cosy-test-item>bien</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Ma famille aime la musique … .</cosy-test-question-text>
+            <cosy-test-item correct="true">aussi</cosy-test-item>
+            <cosy-test-item>aussi bien</cosy-test-item>
+            <cosy-test-item>autant</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Lis le dialogue avec le professeur.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-l6-jaime-le-cafe-s9" title="9. Demande à trois personnes" stage="practice">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : Tu aimes le café ?
+    B : Oui, j’aime beaucoup le café.
+    A : Ta famille aime la musique ?
+    B : Ma mère aime la musique, mais mon père n’aime pas.
+    A : Qu’est-ce que tu aimes ?
+    B : J’aime les films et j’aime le thé.</cosy-blockquote>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-input placeholder="J’aime … . Je n’aime pas … . Ma famille aime … ."></cosy-input>
+    <cosy-instruction>👥 Lis : A + B. Puis changez.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-l6-jaime-le-cafe-s10" title="10. Moi et ma famille" stage="freer-practice">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>J’aime le café et j’aime les films.
+    Je n’aime pas le thé froid.
+    Ma mère aime la musique. Mon père aime la nourriture.
+    Ma famille aime beaucoup la musique.</cosy-blockquote>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-input placeholder="J’aime … . Ma famille aime … ."></cosy-input>
+    <cosy-instruction>🗣️ Dis-le à voix haute.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-l6-jaime-le-cafe-s11" title="11. La fin" stage="cool-down">
+    <cosy-instruction>✅ Aujourd’hui, tu sais :</cosy-instruction>
+    <ul>
+          <li>six mots : café, thé, nourriture, film, musique, famille ;</li>
+          <li>j’aime / je n’aime pas / tu aimes ? ;</li>
+          <li>il aime, elle aime, ma famille aime ;</li>
+          <li>« beaucoup », « aussi », « Qu’est-ce que tu aimes ? ».</li>
+        </ul>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>J’aime … . Je n’aime pas … . Ma famille aime … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 À la maison : cinq lignes : trois choses que tu aimes, deux que tu n’aimes pas. Lis-les à voix haute.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

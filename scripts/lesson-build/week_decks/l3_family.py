@@ -67,6 +67,14 @@ WORDS = {
     ],
 }
 
+SLUGS = {
+    'en': 'my-family',
+    'fr': 'ma-famille',
+    'it': 'la-mia-famiglia',
+    'ru': 'moya-semya',
+    'el': 'i-oikogeneia-mou',
+}
+
 T = {}
 
 T['en'] = dict(
@@ -621,4 +629,4 @@ def build(lang):
             CREDIT,
         ]),
     ]
-    return Deck(lang, 'w1-l3', 'my-family', t['title'], t['unit'], slides)
+    return Deck(lang, 'w1-l3', SLUGS[lang], t['title'], t['unit'], slides)

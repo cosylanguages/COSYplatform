@@ -50,6 +50,14 @@ COUNTRIES = {
            ('η Αγγλία', 'flag-uk.svg', 'η χώρα του Λονδίνου')],
 }
 
+SLUGS = {
+    'en': 'where-are-you-from',
+    'fr': 'tu-viens-dou',
+    'it': 'di-dove-sei',
+    'ru': 'otkuda-ty',
+    'el': 'apo-pou-eisai',
+}
+
 T = {}
 
 T['en'] = dict(
@@ -527,4 +535,4 @@ def build(lang):
             CREDIT,
         ]),
     ]
-    return Deck(lang, 'w1-l7', 'where-are-you-from', t['title'], t['unit'], slides)
+    return Deck(lang, 'w1-l7', SLUGS[lang], t['title'], t['unit'], slides)

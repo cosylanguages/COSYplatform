@@ -62,6 +62,14 @@ OPPOSITES = {
            ('ενδιαφέρων', 'βαρετός'), ('σημαντικός', 'ασήμαντος'), ('ακριβός', 'φτηνός')],
 }
 
+SLUGS = {
+    'en': 'good-coffee-cold-tea',
+    'fr': 'bon-cafe-the-froid',
+    'it': 'buon-caffe-te-freddo',
+    'ru': 'khoroshiy-kofe-kholodnyy-chay',
+    'el': 'kalos-kafes-kryo-tsai',
+}
+
 T = {}
 
 T['en'] = dict(
@@ -554,4 +562,4 @@ def build(lang):
             CREDIT,
         ]),
     ]
-    return Deck(lang, 'w1-l5', 'adjectives', t['title'], t['unit'], slides)
+    return Deck(lang, 'w1-l5', SLUGS[lang], t['title'], t['unit'], slides)

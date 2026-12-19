@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="fr-a1-w2-l1-quest-ce-que-tu-fais" level="A1" language="fr"
+             title="Semaine 2 · Leçon 1 — Qu’est-ce que tu fais ?" unit="Semaine 2 — Les métiers">
+  <cosy-slide id="fr-a1-w2-l1-quest-ce-que-tu-fais-s1" title="1. Qu’est-ce que tu fais ?" stage="warm-up">
+    <cosy-instruction>👀 Regarde. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : Qu’est-ce que tu fais ?
+    B : Je suis professeur. Et toi ?
+    A : Je suis cuisinier. Je travaille dans un café.
+    B : Tu aimes ton métier ?
+    A : Oui. J’aime les gens.
+    B : C’est bien !</cosy-blockquote>
+    <cosy-instruction>🙋 Dis-le.</cosy-instruction>
+    <cosy-input placeholder="Je suis … ."></cosy-input>
+    <cosy-instruction>🔁 Encore une fois. Doucement.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w2-l1-quest-ce-que-tu-fais-s2" title="2. Douze métiers" stage="input">
+    <cosy-instruction>🔗 Mot → image.</cosy-instruction>
+    <cosy-match id="fr-w2l1-match">
+      <cosy-match-item src="lessons/_media/jobs/job-teacher.svg" alt="1" answer="professeur"/>
+      <cosy-match-item src="lessons/_media/jobs/job-firefighter.svg" alt="2" answer="pompier"/>
+      <cosy-match-item src="lessons/_media/jobs/job-cook.svg" alt="3" answer="cuisinier"/>
+      <cosy-match-item src="lessons/_media/jobs/job-actor.svg" alt="4" answer="acteur"/>
+      <cosy-match-item src="lessons/_media/jobs/job-profession.svg" alt="5" answer="métier"/>
+      <cosy-match-item src="lessons/_media/jobs/job-singer.svg" alt="6" answer="chanteur"/>
+      <cosy-match-item src="lessons/_media/jobs/job-entrepreneur.svg" alt="7" answer="entrepreneur"/>
+      <cosy-match-item src="lessons/_media/jobs/job-doctor.svg" alt="8" answer="médecin"/>
+      <cosy-match-item src="lessons/_media/jobs/job-waiter.svg" alt="9" answer="serveur"/>
+      <cosy-match-item src="lessons/_media/jobs/job-programmer.svg" alt="10" answer="programmeur"/>
+      <cosy-match-item src="lessons/_media/jobs/job-shop-assistant.svg" alt="11" answer="vendeur"/>
+      <cosy-match-item src="lessons/_media/jobs/job-police-officer.svg" alt="12" answer="policier"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 mots. Lis ce qu’ils veulent dire.</cosy-instruction>
+    <cosy-vocabulary title="Les métiers" language="fr">
+      <cosy-vocabulary-item word="professeur" icon="lessons/_media/jobs/job-teacher.svg" pos="noun" cosydata="fr:professeur:noun" definition="Personne qui enseigne une matière à des élèves." example="Notre professeur de français explique bien."/>
+      <cosy-vocabulary-item word="pompier" icon="lessons/_media/jobs/job-firefighter.svg" pos="noun" cosydata="fr:pompier:noun" definition="Une personne qui arrête le feu." example="Le pompier est très courageux."/>
+      <cosy-vocabulary-item word="cuisinier" icon="lessons/_media/jobs/job-cook.svg" pos="noun" cosydata="fr:cuisinier:noun" definition="Personne qui prépare des repas dans un restaurant." example="Le cuisinier prépare un plat délicieux."/>
+      <cosy-vocabulary-item word="acteur" icon="lessons/_media/jobs/job-actor.svg" pos="noun" cosydata="fr:acteur:noun" definition="Personne qui joue un rôle dans un film." example="Cet acteur célèbre joue le rôle principal."/>
+      <cosy-vocabulary-item word="métier" icon="lessons/_media/jobs/job-profession.svg" pos="noun" cosydata="fr:metier:noun" definition="Ce que l'on fait pour gagner de l'argent." example="Quel est ton métier ?"/>
+      <cosy-vocabulary-item word="chanteur" icon="lessons/_media/jobs/job-singer.svg" pos="noun" cosydata="" definition="la personne qui chante"/>
+      <cosy-vocabulary-item word="entrepreneur" icon="lessons/_media/jobs/job-entrepreneur.svg" pos="noun" cosydata="" definition="la personne qui crée une entreprise"/>
+      <cosy-vocabulary-item word="médecin" icon="lessons/_media/jobs/job-doctor.svg" pos="noun" cosydata="fr:medecin:noun" definition="Personne diplômée qui soigne les malades." example="Le médecin regarde le patient."/>
+      <cosy-vocabulary-item word="serveur" icon="lessons/_media/jobs/job-waiter.svg" pos="noun" cosydata="fr:serveur:noun" definition="Une personne qui est de la nourriture et des boissons dans un restaurant." example="Le serveur apporte le menu."/>
+      <cosy-vocabulary-item word="programmeur" icon="lessons/_media/jobs/job-programmer.svg" pos="noun" cosydata="" definition="la personne qui écrit des programmes"/>
+      <cosy-vocabulary-item word="vendeur" icon="lessons/_media/jobs/job-shop-assistant.svg" pos="noun" cosydata="fr:vendeur:noun" definition="Personne dont le travail est de vendre." example="Le vendeur me conseille un très bon produit."/>
+      <cosy-vocabulary-item word="policier" icon="lessons/_media/jobs/job-police-officer.svg" pos="noun" cosydata="fr:policier:noun" definition="Une personne qui protège les gens." example="Le policier règle la circulation dans la rue."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Relie les paires.</cosy-instruction>
+    <cosy-pairs id="fr-w2l1-pairs">
+      <cosy-pair left="professeur" right="école"/>
+      <cosy-pair left="médecin" right="hôpital"/>
+      <cosy-pair left="cuisinier" right="café"/>
+      <cosy-pair left="chanteur" right="musique"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w2-l1-quest-ce-que-tu-fais-s3" title="3. Je suis professeur" stage="grammar">
+    <cosy-instruction>🔑 Lis la règle.</cosy-instruction>
+    <ul>
+          <li>Je suis <strong>professeur</strong>. · Il est <strong>médecin</strong>.</li>
+          <li>Elle est <strong>actrice</strong>. · Il est <strong>policier</strong>.</li>
+          <li>Qu’est-ce que tu fais ? — Je suis serveur.</li>
+        </ul>
+    <p>Avec un métier, <strong>pas d’article</strong> : « Je suis professeur », pas « un professeur ». Attention : « un professeur » existe, mais on ne le met pas après « être ».</p>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Je suis … .</cosy-test-question-text>
+            <cosy-test-item correct="true">professeur</cosy-test-item>
+            <cosy-test-item>un professeur</cosy-test-item>
+            <cosy-test-item>le professeur</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Elle est … .</cosy-test-question-text>
+            <cosy-test-item correct="true">médecin</cosy-test-item>
+            <cosy-test-item>une médecin</cosy-test-item>
+            <cosy-test-item>la médecin</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… tu fais ?</cosy-test-question-text>
+            <cosy-test-item correct="true">Qu’est-ce que</cosy-test-item>
+            <cosy-test-item>Qui</cosy-test-item>
+            <cosy-test-item>Où</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/absence-darticle-devant-les-professions-je-suis-professeur-il-est-medecin.html" label="La règle : pas d’article devant un métier"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w2-l1-quest-ce-que-tu-fais-s4" title="4. Il travaille avec des gens" stage="grammar">
+    <cosy-instruction>🔑 Lis la règle.</cosy-instruction>
+    <ul>
+          <li>Un professeur travaille <strong>avec des gens</strong>. · Un cuisinier travaille <strong>avec la nourriture</strong>.</li>
+          <li>Un programmeur travaille <strong>avec des ordinateurs</strong>.</li>
+          <li>Il <strong>travaille</strong> dans un hôpital. · Elle <strong>travaille</strong> dans une école.</li>
+        </ul>
+    <p><strong>travailler</strong> : je travaille, tu travailles, il travaille, nous travaillons. « Avec des gens » ou « avec des choses » décrit le métier.</p>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Elle … dans une école.</cosy-test-question-text>
+            <cosy-test-item correct="true">travaille</cosy-test-item>
+            <cosy-test-item>travailles</cosy-test-item>
+            <cosy-test-item>travaillent</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Un cuisinier travaille avec … .</cosy-test-question-text>
+            <cosy-test-item correct="true">la nourriture</cosy-test-item>
+            <cosy-test-item>les gens</cosy-test-item>
+            <cosy-test-item>les ordinateurs</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Un programmeur travaille avec … .</cosy-test-question-text>
+            <cosy-test-item correct="true">des ordinateurs</cosy-test-item>
+            <cosy-test-item>la nourriture</cosy-test-item>
+            <cosy-test-item>des enfants</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/absence-darticle-devant-les-professions-je-suis-professeur-il-est-medecin.html" label="La règle : le métier"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w2-l1-quest-ce-que-tu-fais-s5" title="5. Entraînement : mon métier" stage="practice">
+    <cosy-instruction>✅ Tu as compris ?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>— Qu’est-ce que tu fais ? — Je suis … .</cosy-test-question-text>
+            <cosy-test-item correct="true">professeur</cosy-test-item>
+            <cosy-test-item>un professeur</cosy-test-item>
+            <cosy-test-item>le professeur</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Il … dans un hôpital.</cosy-test-question-text>
+            <cosy-test-item correct="true">travaille</cosy-test-item>
+            <cosy-test-item>travailles</cosy-test-item>
+            <cosy-test-item>travaillent</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Un policier travaille avec … .</cosy-test-question-text>
+            <cosy-test-item correct="true">des gens</cosy-test-item>
+            <cosy-test-item>la nourriture</cosy-test-item>
+            <cosy-test-item>la musique</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Je suis médecin.</cosy-select-item-title>
+      <cosy-select-item-title>Je suis un médecin.</cosy-select-item-title>
+      <cosy-select-item-title>Je suis le médecin.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Lis : A + B. Puis changez.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w2-l1-quest-ce-que-tu-fais-s6" title="6. Les sons : « eu » et les nasales" stage="pronunciation">
+    <cosy-instruction>🔊 Écoute. Répète avec moi.</cosy-instruction>
+    <cosy-blockquote>professeur /pʁɔ.fe.sœʁ/ — « eu » = /œ/
+    chanteur /ʃɑ̃.tœʁ/ — nasale + /œ/
+    médecin /med.sɛ̃/ — nasale à la fin
+    serveur /sɛʁ.vœʁ/ — « er » final = /œʁ/
+    cuisinier /kɥi.zi.nje/ — « ier » = /je/</cosy-blockquote>
+    <ul>
+          <li><strong>-eur</strong> final = /œʁ/ : professeur, serveur.</li>
+          <li><strong>in</strong> dans médecin est nasal /ɛ̃/.</li>
+          <li>Le <strong>r</strong> français est doux, dans la gorge.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Comment finit « professeur » ?</cosy-test-question-text>
+            <cosy-test-item correct="true">/œʁ/</cosy-test-item>
+            <cosy-test-item>/er/</cosy-test-item>
+            <cosy-test-item>/ø/</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>« in » dans « médecin » est :</cosy-test-question-text>
+            <cosy-test-item correct="true">nasal</cosy-test-item>
+            <cosy-test-item>muet</cosy-test-item>
+            <cosy-test-item>/in/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w2-l1-quest-ce-que-tu-fais-s7" title="7. Des gens ou des choses ?" stage="grammar">
+    <cosy-instruction>📦 Mets chaque mot dans sa case.</cosy-instruction>
+    <cosy-sort id="fr-w2l1-sort">
+      <cosy-sort-box label="avec des gens" emoji="🧑"/>
+      <cosy-sort-box label="avec des choses" emoji="🔧"/>
+      <cosy-sort-item box="0">professeur</cosy-sort-item>
+      <cosy-sort-item box="1">programmeur</cosy-sort-item>
+      <cosy-sort-item box="0">médecin</cosy-sort-item>
+      <cosy-sort-item box="1">cuisinier</cosy-sort-item>
+      <cosy-sort-item box="0">serveur</cosy-sort-item>
+      <cosy-sort-item box="0">acteur</cosy-sort-item>
+      <cosy-sort-item box="0">policier</cosy-sort-item>
+      <cosy-sort-item box="1">pompier</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w2-l1-quest-ce-que-tu-fais-s8" title="8. Le dialogue : à une fête" stage="input">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : Qu’est-ce que tu fais ?
+    B : Je suis infirmière. Je travaille dans un hôpital.
+    A : Tu aimes ?
+    B : Oui, j’aime les gens. Et toi ?
+    A : Je suis programmeur. Je travaille avec des ordinateurs, pas avec des gens !
+    B : Ha ! Mais tu es là, avec des gens.</cosy-blockquote>
+    <cosy-instruction>📚 4 mots. Lis ce qu’ils veulent dire.</cosy-instruction>
+    <cosy-vocabulary title="Nouveaux mots" language="fr">
+      <cosy-vocabulary-item word="infirmier" pos="noun" cosydata="fr:infirmier:noun" definition="Une personne qui aide les médecins à soigner les malades." example="L'infirmier donne les médicaments."/>
+      <cosy-vocabulary-item word="métier" pos="noun" cosydata="fr:metier:noun" definition="Ce que l'on fait pour gagner de l'argent." example="Quel est ton métier ?"/>
+      <cosy-vocabulary-item word="fête" pos="noun" cosydata="fr:fete:noun" definition="Une rencontre pour un jour heureux." example="Toute la famille est réunie pour la fête."/>
+      <cosy-vocabulary-item word="ordinateur" pos="noun" cosydata="fr:ordinateur:noun" definition="Machine pour écrire et chercher des choses." example="Je travaille sur mon ordinateur portable."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Tu as compris ?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>— Qu’est-ce que tu … ? — Je suis infirmière.</cosy-test-question-text>
+            <cosy-test-item correct="true">fais</cosy-test-item>
+            <cosy-test-item>fais de</cosy-test-item>
+            <cosy-test-item>travailles</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Elle travaille dans un … .</cosy-test-question-text>
+            <cosy-test-item correct="true">hôpital</cosy-test-item>
+            <cosy-test-item>hôpital de</cosy-test-item>
+            <cosy-test-item>hôpitaux</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Je travaille … des ordinateurs.</cosy-test-question-text>
+            <cosy-test-item correct="true">avec</cosy-test-item>
+            <cosy-test-item>sur</cosy-test-item>
+            <cosy-test-item>de</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Lis le dialogue avec le professeur.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w2-l1-quest-ce-que-tu-fais-s9" title="9. Pose des questions sur les métiers" stage="practice">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : Qu’est-ce que fait ta mère ?
+    B : Elle est médecin.
+    A : Et ton père ?
+    B : Il est pompier.
+    A : Ils aiment leur métier ?
+    B : Oui.</cosy-blockquote>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-input placeholder="Ma mère est … . Mon père est … ."></cosy-input>
+    <cosy-instruction>👥 Lis : A + B. Puis changez.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w2-l1-quest-ce-que-tu-fais-s10" title="10. Les métiers dans ma famille" stage="freer-practice">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>Ma mère est … . Elle travaille dans … .
+    Mon père est … . Il travaille avec … .
+    Je veux être … .
+    Un … travaille avec des gens.</cosy-blockquote>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-input placeholder="Ma mère est … ."></cosy-input>
+    <cosy-instruction>🗣️ Dis-le à voix haute.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w2-l1-quest-ce-que-tu-fais-s11" title="11. La fin" stage="cool-down">
+    <cosy-instruction>✅ Aujourd’hui, tu sais :</cosy-instruction>
+    <ul>
+          <li>douze mots : professeur, pompier, cuisinier, acteur, métier, chanteur, entrepreneur, médecin, serveur, programmeur, vendeur, policier ;</li>
+          <li>je suis professeur — pas d’article ;</li>
+          <li>il travaille, elle travaille ;</li>
+          <li>« Qu’est-ce que tu fais ? », « avec des gens », « avec des choses ».</li>
+        </ul>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Je suis … . Je travaille avec … . Ma mère est … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 À la maison : écrire les douze métiers. Deux fois.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

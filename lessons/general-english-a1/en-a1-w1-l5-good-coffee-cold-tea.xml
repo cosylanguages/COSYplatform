@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="en-a1-w1-l5-good-coffee-cold-tea" level="A1" language="en"
+             title="Week 1 · Lesson 5 — Good coffee, cold tea" unit="Week 1 — Good coffee, cold tea">
+  <cosy-slide id="en-a1-w1-l5-good-coffee-cold-tea-s1" title="1. The coffee is hot!" stage="warm-up">
+    <cosy-instruction>👀 Look. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>A: How is your coffee?
+    B: It is hot. Very good!
+    A: And the tea?
+    B: The tea is cold. Not good.
+    A: Sorry! One hot tea?
+    B: Yes, please. Thank you!</cosy-blockquote>
+    <cosy-instruction>🙋 Say it.</cosy-instruction>
+    <cosy-input placeholder="The coffee is … ."></cosy-input>
+    <cosy-instruction>🔁 Once more. Slowly.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w1-l5-good-coffee-cold-tea-s2" title="2. Fourteen adjectives" stage="input">
+    <cosy-instruction>↔️ Join the pairs.</cosy-instruction>
+    <cosy-pairs id="en-w1l5-pairs">
+      <cosy-pair left="good" right="bad"/>
+      <cosy-pair left="big" right="small"/>
+      <cosy-pair left="hot" right="cold"/>
+      <cosy-pair left="easy" right="difficult"/>
+      <cosy-pair left="interesting" right="boring"/>
+      <cosy-pair left="important" right="unimportant"/>
+      <cosy-pair left="expensive" right="cheap"/>
+      </cosy-pairs>
+    <cosy-instruction>📚 14 words. Read what they mean.</cosy-instruction>
+    <cosy-vocabulary title="Adjectives" language="en">
+      <cosy-vocabulary-item word="good" pos="adjective" cosydata="en:good:adjective" definition="of high quality; nice" example="She is a very good student."/>
+      <cosy-vocabulary-item word="bad" pos="adjective" cosydata="en:bad:adjective" definition="of low quality, unpleasant, or harmful" example="The bad weather kept us inside."/>
+      <cosy-vocabulary-item word="big" pos="adjective" cosydata="en:big:adjective" definition="large in physical size, extent, or degree" example="Think of something big."/>
+      <cosy-vocabulary-item word="small" pos="adjective" cosydata="en:small:adjective" definition="little in size or degree; not big" example="This shirt is a small size."/>
+      <cosy-vocabulary-item word="hot" pos="adjective" cosydata="en:hot:adjective" definition="having high temperature heat" example="Drink this hot tea now."/>
+      <cosy-vocabulary-item word="cold" pos="noun" cosydata="en:cold:noun" definition="A common viral infection causing coughing and a runny nose." example="I stayed at home because I caught a bad cold."/>
+      <cosy-vocabulary-item word="easy" pos="adjective" cosydata="en:easy:adjective" definition="not difficult to do or understand" example="This English test was very easy."/>
+      <cosy-vocabulary-item word="difficult" pos="adjective" cosydata="en:difficult:adjective" definition="needing much effort or skill to do" example="Math homework was difficult today."/>
+      <cosy-vocabulary-item word="interesting" pos="adjective" cosydata="en:interesting:adjective" definition="making you want to know more" example="She read an interesting new book."/>
+      <cosy-vocabulary-item word="boring" pos="adjective" cosydata="en:boring:adjective" definition="not interesting or exciting; dull" example="The boring movie made me sleep."/>
+      <cosy-vocabulary-item word="important" pos="adjective" cosydata="en:important:adjective" definition="having great value or meaning" example="This meeting is very important today."/>
+      <cosy-vocabulary-item word="unimportant" pos="adjective" cosydata="en:unimportant:adjective" definition="Not having great value or effect." example="It is an unimportant mistake."/>
+      <cosy-vocabulary-item word="expensive" pos="adjective" cosydata="en:expensive:adjective" definition="costing a lot of money" example="That car is very expensive."/>
+      <cosy-vocabulary-item word="cheap" pos="adjective" cosydata="en:cheap:adjective" definition="costing only a small amount of money" example="Buy cheap apples at the market."/>
+      </cosy-vocabulary>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w1-l5-good-coffee-cold-tea-s3" title="3. One form for all" stage="grammar">
+    <cosy-instruction>🔑 Read the rule.</cosy-instruction>
+    <ul>
+          <li>a <strong>good</strong> coffee · a <strong>good</strong> idea · a <strong>good</strong> film</li>
+          <li>The coffee is <strong>hot</strong>. · The tea is <strong>cold</strong>.</li>
+          <li>English adjectives never change: no -a, no -o.</li>
+        </ul>
+    <p>In English the adjective has <strong>one form</strong>. «A good coffee», «a good idea», «good coffee» — the word stays the same. The article changes, the adjective does not.</p>
+    <cosy-instruction>✍️ Choose.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>a … idea</cosy-test-question-text>
+            <cosy-test-item correct="true">good</cosy-test-item>
+            <cosy-test-item>gooda</cosy-test-item>
+            <cosy-test-item>goode</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>The tea is … .</cosy-test-question-text>
+            <cosy-test-item correct="true">cold</cosy-test-item>
+            <cosy-test-item>colda</cosy-test-item>
+            <cosy-test-item>coldo</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>two … coffees</cosy-test-question-text>
+            <cosy-test-item correct="true">hot</cosy-test-item>
+            <cosy-test-item>hots</cosy-test-item>
+            <cosy-test-item>hota</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/en/grammar/a1/topics/adjectives.html" label="The full rule: adjectives"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w1-l5-good-coffee-cold-tea-s4" title="4. Where does it go?" stage="grammar">
+    <cosy-instruction>🔑 Read the rule.</cosy-instruction>
+    <ul>
+          <li>a <strong>hot</strong> coffee · a <strong>cheap</strong> tea</li>
+          <li>The coffee is <strong>hot</strong>. · The tea is <strong>cheap</strong>.</li>
+          <li><strong>very</strong> good · <strong>not</strong> very good</li>
+        </ul>
+    <p>Before a noun: «a hot coffee». After the verb <strong>be</strong>: «the coffee is hot». For «very», put it before: «very hot».</p>
+    <cosy-instruction>✍️ Choose.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>The film is … .</cosy-test-question-text>
+            <cosy-test-item correct="true">boring</cosy-test-item>
+            <cosy-test-item>a boring</cosy-test-item>
+            <cosy-test-item>boring a</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… coffee, please.</cosy-test-question-text>
+            <cosy-test-item correct="true">A hot</cosy-test-item>
+            <cosy-test-item>Hot a</cosy-test-item>
+            <cosy-test-item>A hot a</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>The tea is … good.</cosy-test-question-text>
+            <cosy-test-item correct="true">very</cosy-test-item>
+            <cosy-test-item>much</cosy-test-item>
+            <cosy-test-item>a lot</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/en/grammar/a1/topics/adjectives.html" label="The full rule: where the adjective goes"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w1-l5-good-coffee-cold-tea-s5" title="5. Practice: describe it" stage="practice">
+    <cosy-instruction>✅ Did you get it?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>The coffee is … . I want cold water.</cosy-test-question-text>
+            <cosy-test-item correct="true">hot</cosy-test-item>
+            <cosy-test-item>cold</cosy-test-item>
+            <cosy-test-item>cheap</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>A film with no story is … .</cosy-test-question-text>
+            <cosy-test-item correct="true">boring</cosy-test-item>
+            <cosy-test-item>interesting</cosy-test-item>
+            <cosy-test-item>easy</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Two euros for a coffee? Very … !</cosy-test-question-text>
+            <cosy-test-item>cheap</cosy-test-item>
+            <cosy-test-item correct="true">expensive</cosy-test-item>
+            <cosy-test-item>small</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Choose.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">The tea is very good.</cosy-select-item-title>
+      <cosy-select-item-title>The tea very is good.</cosy-select-item-title>
+      <cosy-select-item-title>The tea is very much good.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Read: A + B. Then swap.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w1-l5-good-coffee-cold-tea-s6" title="6. Sounds: -y and -ing" stage="pronunciation">
+    <cosy-instruction>🔊 Listen. Say it with me.</cosy-instruction>
+    <cosy-blockquote>easy /ˈiː.zi/ — the «s» sounds /z/
+    busy /ˈbɪ.zi/ — the same /z/
+    interesting /ˈɪn.trə.stɪŋ/ — four parts, one stress
+    expensive /ɪkˈspen.sɪv/ — stress on «pen»</cosy-blockquote>
+    <ul>
+          <li><strong>s</strong> between two vowels sounds /z/: easy, busy.</li>
+          <li>Stress <strong>IN</strong>teresting, not inte<strong>RES</strong>ting.</li>
+          <li>The <strong>-ing</strong> ending is soft: /ɪŋ/.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Which word has /z/?</cosy-test-question-text>
+            <cosy-test-item correct="true">easy</cosy-test-item>
+            <cosy-test-item>hot</cosy-test-item>
+            <cosy-test-item>cheap</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Where is the stress in «expensive»?</cosy-test-question-text>
+            <cosy-test-item correct="true">pen</cosy-test-item>
+            <cosy-test-item>ex</cosy-test-item>
+            <cosy-test-item>sive</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w1-l5-good-coffee-cold-tea-s7" title="7. Good or bad?" stage="grammar">
+    <cosy-instruction>📦 Put each word in its box.</cosy-instruction>
+    <cosy-sort id="en-w1l5-form-sort">
+      <cosy-sort-box label="before the noun" emoji="1️⃣"/>
+      <cosy-sort-box label="after «be»" emoji="2️⃣"/>
+      <cosy-sort-item box="0">a hot coffee</cosy-sort-item>
+      <cosy-sort-item box="1">the tea is cold</cosy-sort-item>
+      <cosy-sort-item box="0">a good film</cosy-sort-item>
+      <cosy-sort-item box="1">the film is boring</cosy-sort-item>
+      <cosy-sort-item box="0">a cheap tea</cosy-sort-item>
+      <cosy-sort-item box="1">the cake is cold</cosy-sort-item>
+      <cosy-sort-item box="0">a new café</cosy-sort-item>
+      <cosy-sort-item box="1">the café is new</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w1-l5-good-coffee-cold-tea-s8" title="8. The dialogue: a new café" stage="input">
+    <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>A: This café is new.
+    B: Is it good?
+    A: The coffee is very good, but it is expensive.
+    B: How expensive?
+    A: Three euros. And the cake is cold.
+    B: Cold cake? That is bad!</cosy-blockquote>
+    <cosy-instruction>📚 4 words. Read what they mean.</cosy-instruction>
+    <cosy-vocabulary title="New words" language="en">
+      <cosy-vocabulary-item word="cake" pos="noun" cosydata="en:cake:noun" definition="a sweet food often eaten at parties" example="We ate chocolate cake at the party."/>
+      <cosy-vocabulary-item word="new" pos="adjective" cosydata="en:new:adjective" definition="recently made, built, bought, or created" example="I bought a new blue shirt."/>
+      <cosy-vocabulary-item word="but" pos="conjunction" cosydata="en:but:conjunction" definition="shows a choice or difference" example="He is small but very strong."/>
+      <cosy-vocabulary-item word="very" pos="adverb" cosydata="en:very:adverb" definition="to a high degree" example="This cold water is very fresh."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Did you get it?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>The coffee is good, … it is expensive.</cosy-test-question-text>
+            <cosy-test-item correct="true">but</cosy-test-item>
+            <cosy-test-item>or</cosy-test-item>
+            <cosy-test-item>and</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Three euros for a coffee is … .</cosy-test-question-text>
+            <cosy-test-item correct="true">expensive</cosy-test-item>
+            <cosy-test-item>cheap</cosy-test-item>
+            <cosy-test-item>easy</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>This café is … . It opened today.</cosy-test-question-text>
+            <cosy-test-item correct="true">new</cosy-test-item>
+            <cosy-test-item>cold</cosy-test-item>
+            <cosy-test-item>boring</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Read the dialogue with the teacher.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w1-l5-good-coffee-cold-tea-s9" title="9. Describe three things" stage="practice">
+    <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>A: How is the coffee?
+    B: It is hot and very good.
+    A: And the cake?
+    B: The cake is cold. It is not good.
+    A: Is the café expensive?
+    B: No, it is cheap.</cosy-blockquote>
+    <cosy-instruction>✍️ Write.</cosy-instruction>
+    <cosy-input placeholder="The … is … ."></cosy-input>
+    <cosy-instruction>👥 Read: A + B. Then swap.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w1-l5-good-coffee-cold-tea-s10" title="10. My favourite things" stage="freer-practice">
+    <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>My coffee is hot and good.
+    My favourite film is … . It is very … .
+    My city is … . The cafés are … .
+    I like … , but I do not like … .</cosy-blockquote>
+    <cosy-instruction>✍️ Write.</cosy-instruction>
+    <cosy-input placeholder="My favourite … is … ."></cosy-input>
+    <cosy-instruction>🗣️ Say it out loud.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w1-l5-good-coffee-cold-tea-s11" title="11. The end" stage="cool-down">
+    <cosy-instruction>✅ Today you know:</cosy-instruction>
+    <ul>
+          <li>fourteen adjectives: good, bad, big, small, hot, cold, easy, difficult, interesting, boring, important, unimportant, expensive, cheap;</li>
+          <li>one form only: a good coffee, a good idea, two good coffees;</li>
+          <li>before a noun and after «be»: a hot coffee / the coffee is hot;</li>
+          <li>«very», «but», «new», «cake».</li>
+        </ul>
+    <cosy-instruction>✍️ Write.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>The … is … . My favourite … is … . It is very … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Home: the fourteen adjectives with very and not very. Twice.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>
