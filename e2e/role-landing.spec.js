@@ -88,7 +88,8 @@ test('the teacher catalog is one click from the dashboard', async ({ browser }) 
   await page.click('.cosy-shell__side nav a[href="teacher.html?view=catalog"]');
   await page.waitForURL(/view=catalog/);
   await expect(page.locator('.teacher-catalog-panel')).toBeVisible();
-  await expect(page.locator('#teacher-catalog-matrix .teacher-category-card').first()).toBeVisible();
+  await expect(page.locator('.cosy-explorer')).toBeVisible();
+  await expect(page.locator('.cosy-explorer [data-course-id]').first()).toBeVisible();
 
   // The catalog's Home link goes back to the dashboard.
   await page.click('.cosy-shell__side nav a[href="teacher.html?view=home"]');
