@@ -2553,3 +2553,32 @@ how the policy hole above was found.
 The footer carries only what has no place in the menu. Homework left the teacher and founder
 footers because the page has no meaning without a student attached: teachers open it from a
 student's row, and the founder goes through `profile.html?mode=founder`.
+
+## Course catalogue (2026-12-19)
+`shared/js/course-catalog.js` is the only catalogue renderer for signed-in pages: one language at a
+time, then a column per family (General, Speaking, Exam, Travelling, Relocation, Professional,
+Grammar, Pronunciation, Discussion) with one row per level, newest levels sorted by CEFR order and
+unknown levels last. `student.html` (dashboard) and the classroom "Full Catalog" modal both mount it,
+so a change to the grouping happens once. `tests/course-catalog.test.js` covers `group()`,
+`familyOf()`, `levelRank()` and the language list; run it after touching the manifest shape.
+
+- Manifest `track` values are the column keys: `General`, `Spoken`, `Exam`, `Travelling`,
+  `Relocation`, `Professional`, `Grammar`, `Pronunciation`, `Discussion`. `Spoken` shows as
+  "Speaking"; an unknown track falls into an "Other" column rather than disappearing.
+- `status: 'not_yet_available'` rows stay visible but disabled with a "Soon" tag, so the shape of a
+  course family is readable before it ships. Do not filter them out of the catalogue.
+- The classroom modal passes `search: false`: its existing search box drives `setQuery()` and the
+  lesson-title search together. The dashboard keeps the component's own search field.
+- Clicking a row calls `onPick(course, slot)`. The dashboard navigates to
+  `student.html?course=…&level=…`; the classroom expands the roadmap JSON into the row's slot
+  (`loadCourseRoadmapIntoSlot`), so one click goes from course to lesson.
+- `teacher.html?view=catalog` still renders its own `teacher-category-card` matrix; it predates this
+  component and was left alone. Unify it here rather than adding a fourth renderer.
+
+The classroom session clock is now a pill inside the top bar (`#session-clock-slot` on desktop,
+`#session-clock-slot-phone` below 640 px) instead of a card floating over the slide.
+`CosySessionClock.create({ compact: true, mount })` renders time plus icon buttons (▶/⏸, ☕, +5) with
+the words in `aria-label`/`title`; `classroom.html` moves the single clock node between the two bars
+on a `matchMedia` change rather than running a second timer. `shared/js/cms-editor.js` is no longer
+loaded on `classroom.html`: the founder "Edit Page Content" / "Save & Publish Live" toolbar belonged
+to the CMS, not the lesson.

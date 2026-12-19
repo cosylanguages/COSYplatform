@@ -524,6 +524,7 @@
   <script src="shared/js/lesson-vocab.js?v=20261218-3"></script>
   <script src="shared/js/lesson-sound.js?v=20261218-1"></script>
   <script src="shared/js/lesson-match.js?v=20261218-2"></script>
+  <script src="shared/js/course-catalog.js?v=20261219-1"></script>
   <script src="shared/js/lesson-quiz.js?v=20261218-1"></script>
   <script src="shared/js/lesson-teach.js?v=20261218-1"></script>
   <script src="shared/js/ui-toast.js?v=20261207-3"></script>
@@ -533,6 +534,7 @@
   <script src="shared/js/mode-switcher.js?v=20261207-3"></script>
   <script src="shared/js/studio-media.js?v=20261207-3"></script>
   <script src="shared/js/studio-games.js?v=20261207-3"></script>
+  <link rel="stylesheet" href="shared/css/course-catalog.css?v=20261219-1">
   <link rel="stylesheet" href="shared/css/editorial.css?v=20261207-6">
   <link rel="stylesheet" href="shared/css/student-daily.css?v=20261207-1">
 </head>
@@ -756,9 +758,7 @@
         : [];
       const fullManifest = await withGrantedCourses(manifest);
 
-      const currentLang = urlParams.get('langFilter') || 'all';
-      const currentTrack = urlParams.get('trackFilter') || 'all';
-      const currentLevel = urlParams.get('levelFilter') || 'all';
+      const currentLang = urlParams.get('langFilter') || '';
 
       const allowedCourses = fullManifest.filter(c => {
         const isEntitled = window.CosyAuth.isCourseAccessible(c, profile);
@@ -767,14 +767,6 @@
           enrollmentIds: window.CosyAuth.enrollmentCourseIds,
           grantedIds: window.CosyAuth.grantedCourseIds
         }).length) return false;
-        if (currentLang !== 'all' && c.lang !== currentLang) return false;
-        if (currentTrack !== 'all' && c.track.toLowerCase() !== currentTrack.toLowerCase()) return false;
-        if (currentLevel !== 'all') {
-          const courseLevels = Array.isArray(c.levels) ? c.levels : String(c.level || '').split('-');
-          const filterLevels = String(currentLevel).split('-');
-          const levelMatches = filterLevels.some(level => courseLevels.map(l => l.toLowerCase()).includes(level.toLowerCase()));
-          if (!levelMatches) return false;
-        }
         return true;
       });
 
@@ -1155,140 +1147,34 @@
           </div>
 
           <div class="catalog-header">
-            <h2 style="font-size: 1.2rem; font-weight: 700; color: var(--cosy-color-ink, #0f172a); margin-bottom: 8px;">Available Courses & Materials</h2>
-            <p style="color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 16px;">Filter by Language, Course Track, and CEFR Level:</p>
-
-            <div style="background: var(--card-bg, white); border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center;">
-              <div style="flex: 1; min-width: 180px;">
-                <label style="font-size: 0.85rem; font-weight: 600; color: var(--cosy-color-ink-muted, var(--cosy-color-ink-muted)); margin-right: 6px;">Search:</label>
-                <input type="text" id="studentSearchFilter" placeholder="Search course titles..." oninput="applyStudentCatalogSearch()" style="padding: 6px 12px; border-radius: 6px; border: 1px solid #cbd5e1; width: 100%;" />
-              </div>
-
-              <div>
-                <label style="font-size: 0.85rem; font-weight: 600; color: var(--cosy-color-ink-muted, var(--cosy-color-ink-muted)); margin-right: 6px;">Language:</label>
-                <select id="langFilter" onchange="updateStudentFilters()" style="padding: 6px 12px; border-radius: 6px; border: 1px solid #cbd5e1;">
-                  <option value="all" ${currentLang==='all'?'selected':''}>All Languages</option>
-                  <option value="en" ${currentLang==='en'?'selected':''}>English</option>
-                  <option value="fr" ${currentLang==='fr'?'selected':''}>French</option>
-                  <option value="ru" ${currentLang==='ru'?'selected':''}>Russian</option>
-                </select>
-              </div>
-
-              <div>
-                <label style="font-size: 0.85rem; font-weight: 600; color: var(--cosy-color-ink-muted, var(--cosy-color-ink-muted)); margin-right: 6px;">Course Type:</label>
-                <select id="trackFilter" onchange="updateStudentFilters()" style="padding: 6px 12px; border-radius: 6px; border: 1px solid #cbd5e1;">
-                  <option value="all" ${currentTrack==='all'?'selected':''}>All Types</option>
-                  <option value="General" ${currentTrack==='General'?'selected':''}>General</option>
-                  <option value="Spoken" ${currentTrack==='Spoken'?'selected':''}>Spoken</option>
-                  <option value="Grammar" ${currentTrack==='Grammar'?'selected':''}>Grammar</option>
-                  <option value="Pronunciation" ${currentTrack==='Pronunciation'?'selected':''}>Pronunciation</option>
-                </select>
-              </div>
-
-              <div>
-                <label style="font-size: 0.85rem; font-weight: 600; color: var(--cosy-color-ink-muted, var(--cosy-color-ink-muted)); margin-right: 6px;">CEFR Level:</label>
-                <select id="levelFilter" onchange="updateStudentFilters()" style="padding: 6px 12px; border-radius: 6px; border: 1px solid #cbd5e1;">
-                  <option value="all" ${currentLevel==='all'?'selected':''}>All Levels</option>
-                  <option value="a1" ${currentLevel==='a1'?'selected':''}>A1</option>
-                  <option value="a1" ${currentLevel==='a1'?'selected':''}>A1</option>
-                  <option value="a1" ${currentLevel==='a1'?'selected':''}>A1</option>
-                  <option value="a2" ${currentLevel==='a2'?'selected':''}>A2</option>
-                  <option value="b1" ${currentLevel==='b1'?'selected':''}>B1</option>
-                  <option value="b2" ${currentLevel==='b2'?'selected':''}>B2</option>
-                  <option value="c1" ${currentLevel==='c1'?'selected':''}>C1</option>
-                  <option value="c2" ${currentLevel==='c2'?'selected':''}>C2</option>
-                </select>
-              </div>
-            </div>
+            <h2 style="font-size: 1.2rem; font-weight: 700; color: var(--cosy-color-ink, #0f172a); margin-bottom: 6px;">Courses &amp; materials</h2>
+            <p style="color: var(--cosy-color-ink-muted, #64748b); margin: 0 0 14px;">Pick a language, then the course family and level you need.</p>
           </div>
+          <section id="student-catalog" aria-label="Course catalogue" style="margin-bottom: 28px;"></section>
       `;
-
-      if (allowedCourses.length === 0) {
-        html += `<p style="grid-column: 1/-1; color: var(--cosy-color-ink-muted, #64748b);">No courses match the selected filters.</p>`;
-      } else {
-        const groupedByProduct = {};
-        allowedCourses.forEach(c => {
-          const trackKey = c.track ? (c.track.charAt(0).toUpperCase() + c.track.slice(1)) : 'General';
-          const langCode = (c.lang || 'en').toLowerCase();
-          const levelKey = String(c.level || '').toLowerCase() || 'a1';
-          const groupKey = `${langCode}_${levelKey}_${trackKey}`;
-          if (!groupedByProduct[groupKey]) {
-            groupedByProduct[groupKey] = {
-              lang: langCode,
-              level: levelKey,
-              track: trackKey,
-              courses: []
-            };
-          }
-          groupedByProduct[groupKey].courses.push(c);
-        });
-
-        html += `<div class="catalog-category-grid">`;
-
-        Object.keys(groupedByProduct).forEach(groupKey => {
-          const group = groupedByProduct[groupKey];
-          const trackCourses = group.courses;
-          const availableCount = trackCourses.filter(c => c.status !== 'not_yet_available').length;
-          const comingSoonCount = trackCourses.filter(c => c.status === 'not_yet_available').length;
-          const langName = getLangName(group.lang);
-
-          html += `
-            <div class="category-card" id="scat-${groupKey}">
-              <div class="category-header" onclick="toggleStudentCategoryFold('scat-${groupKey}')">
-                <h3>${langName} • ${escapeStudentHtml(group.level.toUpperCase())} • ${escapeStudentHtml(studentCourseLabel(group.track))} (${availableCount})${comingSoonCount > 0 ? ` <span style="font-size: 0.8em; font-weight: normal; color: var(--cosy-color-ink-muted, #64748b);">+ ${comingSoonCount} coming soon</span>` : ''}</h3>
-                <span class="category-toggle-icon">▼</span>
-              </div>
-              <div class="category-body">
-          `;
-
-          trackCourses.forEach(c => {
-            const isAvailable = c.status !== 'not_yet_available';
-            const matchingEnrollment = (window.CosyAuth.activeEnrollments || [])
-              .find(row => row.course_id === c.id);
-            const enrollmentQuery = matchingEnrollment
-              ? `&enrollment=${encodeURIComponent(matchingEnrollment.enrollment_id)}`
-              : '';
-            if (isAvailable) {
-              html += `
-                <div class="course-item-card">
-                  <div>
-                    <div style="display: flex; align-items: center; gap: 8px;">
-                      <span class="course-item-level badge-student">${c.level.toUpperCase()}</span>
-                      <span class="course-item-title">${c.title}</span>
-                    </div>
-                  </div>
-                  <a href="student.html?course=${c.id}&level=${c.level.toLowerCase()}${enrollmentQuery}" class="btn" style="background: var(--student-primary); padding: 6px 12px; font-size: 0.8rem; white-space: nowrap;">
-                    View </a>
-                </div>
-              `;
-            } else {
-              html += `
-                <div class="course-item-card disabled" style="opacity: 0.6;">
-                  <div>
-                    <div style="display: flex; align-items: center; gap: 8px;">
-                      <span class="course-item-level badge-student">${c.level.toUpperCase()}</span>
-                      <span class="course-item-title">${c.title}</span>
-                    </div>
-                  </div>
-                  <span style="font-size: 0.8rem; color: var(--cosy-color-ink-muted, #64748b); font-weight: 500; white-space: nowrap;">Coming soon</span>
-                </div>
-              `;
-            }
-          });
-
-          html += `
-              </div>
-            </div>
-          `;
-        });
-
-        html += `</div>`;
-      }
 
       html += `</div>`;
       appRoot.innerHTML = html;
       window.currentStudentProfile = profile;
       window.currentStudentManifest = fullManifest;
+
+      const catalogRoot = document.getElementById('student-catalog');
+      if (catalogRoot && window.CosyCourseCatalog) {
+        window.CosyCourseCatalog.mount(catalogRoot, {
+          manifest: allowedCourses,
+          lang: currentLang || undefined,
+          onPick: (course) => {
+            const enrollment = (window.CosyAuth.activeEnrollments || []).find(row => row.course_id === course.id);
+            const query = [
+              `course=${encodeURIComponent(course.id)}`,
+              `level=${encodeURIComponent(String(course.level || '').toLowerCase())}`,
+              enrollment ? `enrollment=${encodeURIComponent(enrollment.enrollment_id)}` : ''
+            ].filter(Boolean).join('&');
+            window.location.href = `student.html?${query}`;
+          }
+        });
+      }
+
       initCourseRequestPanel();
       if (window.CosyStudentDaily) {
         window.CosyStudentDaily.mount(document.getElementById('student-today'), studentProducts, profile);
@@ -3586,34 +3472,6 @@
     window.submitAudioToTeacher = submitAudioToTeacher;
     window.getCosyRecordWidgetHtml = getCosyRecordWidgetHtml;
     window.escapeHtml = escapeHtml;
-
-    function updateStudentFilters() {
-      const lang = document.getElementById('langFilter').value;
-      const track = document.getElementById('trackFilter').value;
-      const level = document.getElementById('levelFilter').value;
-
-      const url = new URL(window.location.href);
-      url.searchParams.set('langFilter', lang);
-      url.searchParams.set('trackFilter', track);
-      url.searchParams.set('levelFilter', level);
-      window.location.href = url.toString();
-    }
-
-    function toggleStudentCategoryFold(categoryId) {
-      const card = document.getElementById(categoryId);
-      if (card) {
-        card.classList.toggle('collapsed');
-      }
-    }
-
-    function applyStudentCatalogSearch() {
-      const query = (document.getElementById('studentSearchFilter')?.value || '').toLowerCase().trim();
-      const items = document.querySelectorAll('.course-item-card');
-      items.forEach(item => {
-        const text = item.textContent.toLowerCase();
-        item.style.display = text.includes(query) ? 'flex' : 'none';
-      });
-    }
 
     async function loadUserNotes(roleType) {
       const container = document.getElementById('user-notes-container');

@@ -134,3 +134,95 @@
     width: auto;
   }
 }
+
+/* Compact variant: the clock is a pill in the classroom top bar, not a card over the slide. */
+.cosy-session-clock--compact {
+  position: static;
+  width: auto;
+  padding: 4px 6px 4px 10px;
+  border-radius: 12px;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f8fafc;
+}
+
+.cosy-session-clock--compact .cosy-session-clock__head {
+  gap: 6px;
+  flex: none;
+}
+
+.cosy-session-clock--compact .cosy-session-clock__title,
+.cosy-session-clock--compact .cosy-session-clock__bar,
+.cosy-session-clock--compact .cosy-session-clock__meta,
+.cosy-session-clock--compact .cosy-session-clock__warning {
+  display: none;
+}
+
+.cosy-session-clock--compact .cosy-session-clock__time {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+
+.cosy-session-clock--compact .cosy-session-clock__phase {
+  display: none;
+}
+
+.cosy-session-clock--compact[data-phase="running"] { border-color: #99f6e4; }
+.cosy-session-clock--compact[data-phase="paused"] { border-color: #fcd34d; }
+.cosy-session-clock--compact[data-phase="break"] { border-color: #7dd3fc; }
+.cosy-session-clock--compact[data-phase="ended"] { border-color: #fca5a5; }
+
+.cosy-session-clock--compact .cosy-session-clock__actions {
+  margin: 0;
+  gap: 3px;
+  flex: none;
+}
+
+.cosy-session-clock--compact .cosy-session-clock__actions button {
+  flex: none;
+  min-width: 26px;
+  padding: 3px 5px;
+  font-size: 0.7rem;
+  line-height: 1.1;
+  border-radius: 7px;
+  white-space: nowrap;
+}
+
+.cosy-session-clock--compact.is-warning .cosy-session-clock__time {
+  color: #b91c1c;
+}
+
+.cosy-session-clock--compact[data-phase="ended"] .cosy-session-clock__time {
+  color: #b91c1c;
+}
+
+@media (max-width: 639px) {
+  /* Phone bar: time, phase dot and the play/pause control only. */
+  .cosy-session-clock--compact {
+    padding: 3px 4px 3px 8px;
+    gap: 4px;
+  }
+  .cosy-session-clock--compact .cosy-session-clock__phase {
+    display: none;
+  }
+  .cosy-session-clock--compact .cosy-session-clock__actions button:nth-child(2),
+  .cosy-session-clock--compact .cosy-session-clock__actions button:nth-child(3) {
+    display: none;
+  }
+  .cosy-session-clock--compact .cosy-session-clock__time {
+    font-size: 0.85rem;
+  }
+}
+
+.session-clock-slot {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.session-clock-slot:empty {
+  display: none;
+}

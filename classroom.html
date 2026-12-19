@@ -26,12 +26,12 @@
   <script src="shared/js/turn.js?v=20261207-3"></script>
   <script src="shared/js/progress.js?v=20261207-3"></script>
   <script src="shared/js/auth-sso.js?v=20261207-2"></script>
-  <script src="shared/js/cms-editor.js?v=20261207-3"></script>
   <script src="shared/js/ui-toast.js?v=20261207-3"></script>
   <script src="shared/js/lesson-resolver.js?v=20261211-2"></script>
   <script src="shared/js/lesson-vocab.js?v=20261218-3"></script>
   <script src="shared/js/lesson-sound.js?v=20261218-1"></script>
   <script src="shared/js/lesson-match.js?v=20261218-2"></script>
+  <script src="shared/js/course-catalog.js?v=20261219-1"></script>
   <script src="shared/js/lesson-quiz.js?v=20261218-1"></script>
   <script src="shared/js/lesson-teach.js?v=20261218-1"></script>
   <script>
@@ -172,6 +172,7 @@
       display: none !important;
     }
   </style>
+  <link rel="stylesheet" href="shared/css/course-catalog.css?v=20261219-1">
   <link rel="stylesheet" href="shared/css/editorial.css?v=20261207-6">
 </head>
 
@@ -245,6 +246,9 @@
         <span id="active-mode-text">1-on-1</span>
       </div>
     </div>
+
+    <!-- Session clock lives in the top bar, not over the slide -->
+    <div id="session-clock-slot" class="session-clock-slot"></div>
 
     <!-- Desktop Tool Buttons (>=1024px) -->
     <div class="hidden lg:flex items-center space-x-1 bg-gray-50 p-1 rounded-xl border border-gray-200">
@@ -332,6 +336,8 @@
       <button onclick="copyShareLink()" class="font-mono text-cosy-700 hover:underline">#<span id="display-room-id-mobile">------</span></button>
       <span id="classroom-role-chip-mobile" class="classroom-role-chip" data-role="student">Student</span>
     </div>
+
+    <div id="session-clock-slot-phone" class="session-clock-slot"></div>
 
     <div class="flex items-center space-x-2">
       <!-- Host More Menu Button ⋯ -->
@@ -1089,9 +1095,23 @@
         type,
         durationMinutes,
         groupSize,
+        compact: true,
+        mount: document.getElementById('session-clock-slot') || document.body,
         labels: sessionClockLabels(),
         onBroadcast: (payload) => sendData(Object.assign({ type: 'session-clock' }, payload))
       });
+      // One clock, two bars: the phone bar is a different element, so move the card when the
+      // breakpoint flips rather than running a second timer.
+      const desktopSlot = document.getElementById('session-clock-slot');
+      const phoneSlot = document.getElementById('session-clock-slot-phone');
+      const wide = window.matchMedia('(min-width: 640px)');
+      const placeClock = () => {
+        const target = wide.matches ? desktopSlot : phoneSlot;
+        const node = window.cosySessionClock && window.cosySessionClock.element;
+        if (target && node && node.parentElement !== target) target.appendChild(node);
+      };
+      placeClock();
+      wide.addEventListener('change', placeClock);
     }
 
     // Capabilities Matrix & Role Permissions Helper
@@ -1895,6 +1915,8 @@
       }
     }
 
+    let catalogModalInstance = null;
+
     // Lesson Catalog Modal Toggle & Population
     function toggleLessonCatalogModal() {
       const modal = document.getElementById('lesson-catalog-modal');
@@ -1909,47 +1931,31 @@
       const manifest = window.CosyAuth ? window.CosyAuth.FULL_MANIFEST : [];
       const canOpen = (c) => !window.CosyAuth || typeof window.CosyAuth.isCourseAccessible !== 'function' ||
         window.CosyAuth.isCourseAccessible(c, userProfile);
-      const accessible = manifest.filter(c => c.status !== 'not_yet_available' && canOpen(c));
+      const accessible = manifest.filter(canOpen);
 
       if (accessible.length === 0) {
         body.innerHTML = '<div class="text-center py-4 text-gray-400">No accessible courses found.</div>';
         return;
       }
 
-      let html = `<div class="space-y-4">`;
-
-      for (const c of accessible) {
-        const safeTitle = escapeHtml(c.title);
-        const safeLevel = escapeHtml(c.level);
-        const safeId = escapeHtml(c.id);
-
-        html += `
-          <div class="border border-gray-200 rounded-xl p-3 bg-gray-50/50 catalog-course-item" data-title="${safeTitle.toLowerCase()}">
-            <div class="flex justify-between items-center mb-2">
-              <div class="font-bold text-gray-800 text-xs">${safeTitle} <span class="text-[10px] bg-cosy-100 text-cosy-700 px-1.5 py-0.5 rounded font-mono ml-1">${safeLevel.toUpperCase()}</span></div>
-              <button onclick="loadCourseRoadmapIntoModal('${safeId}')" class="px-2 py-1 bg-cosy-600 text-white rounded text-[11px] font-semibold hover:bg-cosy-700 transition">View Lessons </button>
-            </div>
-            <div id="course-sequence-${safeId}" class="hidden mt-2 pt-2 border-t border-gray-200 space-y-1"></div>
-          </div>
-        `;
-      }
-
-      html += `</div>`;
-      body.innerHTML = html;
+      body.innerHTML = '<div id="catalog-modal-catalog"></div>';
+      if (!window.CosyCourseCatalog) return;
+      // The modal already has one search box: it filters courses and lesson titles together.
+      catalogModalInstance = window.CosyCourseCatalog.mount(document.getElementById('catalog-modal-catalog'), {
+        manifest: accessible,
+        search: false,
+        onPick: (course, slot) => loadCourseRoadmapIntoSlot(course.id, slot)
+      });
     }
 
-    async function loadCourseRoadmapIntoModal(courseId) {
+    async function loadCourseRoadmapIntoSlot(courseId, targetDiv) {
       const safeCourseId = escapeHtml(courseId);
-      const targetDiv = document.getElementById(`course-sequence-${safeCourseId}`);
       if (!targetDiv) return;
 
-      if (!targetDiv.classList.contains('hidden')) {
-        targetDiv.classList.add('hidden');
+      if (targetDiv.dataset.loaded === '1') {
+        targetDiv.hidden = !targetDiv.hidden;
         return;
       }
-
-      targetDiv.innerHTML = '<div class="text-gray-400 text-[11px]">Fetching roadmap sequence...</div>';
-      targetDiv.classList.remove('hidden');
 
       try {
         const res = await fetch(`roadmaps/${safeCourseId}.json`);
@@ -1985,6 +1991,7 @@
         });
         seqHtml += `</div>`;
         targetDiv.innerHTML = seqHtml;
+        targetDiv.dataset.loaded = '1';
       } catch (e) {
         targetDiv.innerHTML = `<div class="text-red-500 text-[11px]">Error loading roadmap sequence.</div>`;
       }
@@ -2033,12 +2040,9 @@
     });
 
     function filterCatalogModal() {
-      const q = (document.getElementById('catalog-search')?.value || '').toLowerCase().trim();
-      document.querySelectorAll('.catalog-course-item').forEach(item => {
-        const title = item.getAttribute('data-title') || '';
-        item.style.display = title.includes(q) ? 'block' : 'none';
-      });
-      renderCatalogLessonResults(q);
+      const q = (document.getElementById('catalog-search')?.value || '').trim();
+      if (catalogModalInstance) catalogModalInstance.setQuery(q);
+      renderCatalogLessonResults(q.toLowerCase());
     }
 
     async function quickSwitchLesson(val) {

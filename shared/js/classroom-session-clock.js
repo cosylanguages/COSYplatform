@@ -195,6 +195,7 @@
     root.className = 'cosy-session-clock';
     root.setAttribute('aria-label', labels.title);
     if (opts.mount) root.classList.add('cosy-session-clock--inline');
+    if (opts.compact) root.classList.add('cosy-session-clock--compact');
     root.innerHTML = `
       <div class="cosy-session-clock__head">
         <span class="cosy-session-clock__title"></span>
@@ -253,18 +254,35 @@
       const warningKey = state.warning;
       warning.textContent = warningKey ? (labels[warningKey] || '') : '';
       warning.hidden = !warningKey;
+      if (opts.compact) {
+        // The bar has no room for the sentence; keep it reachable and colour the time instead.
+        root.classList.toggle('is-warning', Boolean(warningKey));
+        root.title = warningKey ? (labels[warningKey] || '') : labelForPhase();
+      }
 
       if (canControl) {
-        if (state.phase === 'ready') toggleButton.textContent = labels.start;
-        else if (state.phase === 'paused') toggleButton.textContent = labels.resume;
-        else if (state.phase === 'ended') toggleButton.textContent = labels.start;
-        else toggleButton.textContent = labels.pause;
+        let toggleLabel;
+        if (state.phase === 'ready') toggleLabel = labels.start;
+        else if (state.phase === 'paused') toggleLabel = labels.resume;
+        else if (state.phase === 'ended') toggleLabel = labels.start;
+        else toggleLabel = labels.pause;
+        const breakLabel = state.phase === 'break' ? labels.endBreak : labels.takeBreak;
+        // The top-bar pill has ~150px: symbols on the buttons, words in the tooltip.
+        toggleButton.textContent = opts.compact ? (state.phase === 'running' ? '⏸' : '▶') : toggleLabel;
+        breakButton.textContent = opts.compact ? (state.phase === 'break' ? '↩' : '☕') : breakLabel;
+        addButton.textContent = opts.compact ? '+5' : labels.addFive;
+        if (opts.compact) {
+          toggleButton.setAttribute('aria-label', toggleLabel);
+          toggleButton.title = toggleLabel;
+          breakButton.setAttribute('aria-label', breakLabel);
+          breakButton.title = breakLabel;
+          addButton.setAttribute('aria-label', labels.addFive);
+          addButton.title = labels.addFive;
+        }
         toggleButton.disabled = state.phase === 'break';
-        breakButton.textContent = state.phase === 'break' ? labels.endBreak : labels.takeBreak;
         breakButton.disabled = state.phase === 'break'
           ? false
           : (!next || state.phase === 'ready' || state.phase === 'ended');
-        addButton.textContent = labels.addFive;
         addButton.disabled = false;
       }
     }

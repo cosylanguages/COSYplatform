@@ -66,7 +66,9 @@ test('classroom uses the editorial shell and restricts its lesson catalog', () =
   assert.ok(classroom.includes('editorial.css'));
   assert.ok(classroom.includes('const accessible = manifest.filter'));
   assert.ok(classroom.includes('isCourseAccessible(c, userProfile)'));
-  assert.ok(classroom.indexOf('isCourseAccessible') < classroom.indexOf('for (const c of accessible)'));
+  // The modal renders the shared catalogue, so the access check must run before the mount.
+  assert.ok(classroom.indexOf('isCourseAccessible') < classroom.indexOf('CosyCourseCatalog.mount'));
+  assert.ok(classroom.includes('onPick: (course, slot) => loadCourseRoadmapIntoSlot(course.id, slot)'));
 });
 
 test('student workspace does not show placeholder teacher, session or lesson data', () => {
