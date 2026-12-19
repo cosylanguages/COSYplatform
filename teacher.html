@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="shared/css/teacher-session-status.css?v=20261214-2">
   <link rel="stylesheet" href="shared/css/teacher-taught-lessons.css?v=20261209-1">
   <link rel="stylesheet" href="shared/css/teacher-recap.css?v=20261214-1">
+  <link rel="stylesheet" href="shared/css/course-catalog.css?v=20261219-2">
   <style>
     /* Teacher Page Specific Styles */
     :root {
@@ -1249,6 +1250,7 @@
   <script src="shared/js/ui-toast.js?v=20261207-3"></script>
   <script src="shared/js/dashboard-shell.js?v=20261208-1"></script>
   <script src="shared/js/i18n.js?v=20261207-3"></script>
+  <script src="shared/js/course-catalog.js?v=20261219-2"></script>
   <script src="shared/js/ui-icons.js?v=20261214-1"></script>
   <script src="shared/js/bell-items.js?v=20261214-1"></script>
   <script src="shared/js/help-queue.js?v=20261214-1"></script>
@@ -1838,47 +1840,6 @@
 
 
 
-    const TEACHER_TRACK_META = {
-      General: { label: 'General', color: '#0ea5e9' },
-      Grammar: { label: 'Grammar', color: '#6366f1' },
-      Vocabulary: { label: 'Vocabulary', color: '#8b5cf6' },
-      'Phrasal Verbs': { label: 'Phrasal verbs', color: '#a855f7' },
-      Spoken: { label: 'Conversation', color: '#06b6d4' },
-      Pronunciation: { label: 'Pronunciation', color: '#14b8a6' },
-      Professional: { label: 'Professional', color: '#f59e0b' },
-      Travelling: { label: 'Travel', color: '#22c55e' },
-      Relocation: { label: 'Relocation', color: '#84cc16' },
-      Exam: { label: 'Exams', color: '#ef4444' },
-      Introductory: { label: 'Introductory', color: '#64748b' }
-    };
-
-    function getTeacherTrackMeta(track) {
-      return TEACHER_TRACK_META[track] || { label: track || 'General', color: '#0ea5e9' };
-    }
-
-    function teacherLevelOrder(level) {
-      const order = ['a1', 'a1', 'a2', 'b1', 'b2', 'c1', 'c2'];
-      const first = String(level || '').toLowerCase().split('-')[0];
-      const index = order.indexOf(first);
-      return index === -1 ? 99 : index;
-    }
-
-    function renderTeacherCatalogCourse(course, track) {
-      const meta = getTeacherTrackMeta(track);
-      const level = String(course.level || '').toUpperCase();
-      const title = escapeHtml(course.title || course.id);
-      const metaLine = escapeHtml([level, meta.label].filter(Boolean).join(' · '));
-      const dot = `<span class="teacher-course-dot" style="--course-dot:${meta.color}" aria-hidden="true"></span>`;
-      const copy = `<span class="teacher-course-copy"><strong>${title}</strong><small>${metaLine}</small></span>`;
-
-      if (course.status === 'not_yet_available') {
-        return `<div class="teacher-course-link is-disabled" aria-disabled="true" title="Coming soon">${dot}${copy}<span class="teacher-course-badge">Soon</span></div>`;
-      }
-
-      const href = `teacher.html?course=${encodeURIComponent(course.id)}&level=${encodeURIComponent(String(course.level || '').toLowerCase())}`;
-      return `<a class="teacher-course-link" href="${href}" data-course-id="${escapeHtml(course.id)}">${dot}${copy}<span class="teacher-course-arrow" aria-hidden="true">→</span></a>`;
-    }
-
     function teacherShellNav(isFounder) {
       return [
         { id: 'home', label: 'Home', key: 'shell.nav.home', icon: 'home', badge: 0 },
@@ -1903,7 +1864,6 @@
 
     function teacherShellChrome({ teacherName, isFounder }) {
       return {
-        // Home opens with the greeting as its h1; every other view gets the shell's title.
         viewTitles: { home: false },
         user: {
           name: teacherName || 'Teacher',
@@ -1914,8 +1874,6 @@
           badgeKey: 'teacher.mainTeacherBadge'
         },
         switcher: '<div id="founder-mode-switcher"></div>',
-        // Homework has no meaning without a student attached; teachers open it from a
-        // student's row, so the footer carries only the way out.
         footer: [
           { label: 'Log out', key: 'common.logout', icon: 'logout', action: 'logout' }
         ]
@@ -1934,61 +1892,15 @@
       const appRoot = document.getElementById('app-root');
       appRoot.classList.add('teacher-dashboard-mode');
 
-      const accessible = fullManifest.filter(c => window.CosyAuth.isCourseAccessible(c, profile));
-      const languages = [...new Set(accessible.map(c => String(c.lang || 'en').toLowerCase()))]
-        .sort((a, b) => getLangName(a).localeCompare(getLangName(b)));
-      const requested = (langParam || '').toLowerCase();
-      const profileLanguages = Array.isArray(profile.language_access)
-        ? profile.language_access.map(l => String(l).toLowerCase())
-        : [];
-      const preferredLanguage = languages.includes(requested)
-        ? requested
-        : (profileLanguages.find(l => languages.includes(l)) || (languages.includes('en') ? 'en' : languages[0] || 'en'));
-
-      window.teacherCatalogCourses = accessible;
-      window.teacherCatalogState = { lang: preferredLanguage, query: '' };
-
       const teacherName = window.currentTeacherName || 'Teacher';
       const isFounder = profile && profile.role === 'founder';
-      const languageOptions = languages.length
-        ? languages.map(code => `<option value="${escapeHtml(code)}"${code === preferredLanguage ? ' selected' : ''}>${escapeHtml(getLangName(code))}</option>`).join('')
-        : '<option value="en">English</option>';
-
+      const requested = (langParam || '').toLowerCase();
       const panel = document.createElement('div');
       panel.className = 'teacher-main teacher-catalog-main';
       panel.innerHTML = `
-            <section class="teacher-catalog-panel" aria-labelledby="teacher-catalog-title">
-              <header class="teacher-catalog-head">
-                <div>
-                  <p class="teacher-eyebrow">Teacher workspace</p>
-                  <h2 id="teacher-catalog-title">Lesson catalog</h2>
-                  <p>Choose a course, open the roadmap and prepare your next class.</p>
-                </div>
-                <label class="teacher-catalog-language">
-                  <span class="teacher-catalog-language__globe" aria-hidden="true"></span>
-                  <select id="teacher-catalog-language" onchange="changeTeacherCatalogLanguage(this.value)" aria-label="Catalog language">${languageOptions}</select>
-                  <span class="teacher-catalog-language__chevron" aria-hidden="true">▾</span>
-                </label>
-              </header>
-
-              <div class="teacher-catalog-tabs" role="tablist" aria-label="Catalog views">
-                <button type="button" class="teacher-catalog-tab is-active" role="tab" aria-selected="true">Recommended lessons</button>
-              </div>
-
-              <div class="teacher-catalog-toolbar">
-                <button type="button" class="teacher-catalog-hide" id="teacher-catalog-toggle" onclick="toggleTeacherCatalogVisibility()" aria-expanded="true">× Hide catalog</button>
-                <label class="teacher-catalog-search">
-                  <span aria-hidden="true"></span>
-                  <input id="teacher-catalog-search" type="search" placeholder="Search material" autocomplete="off" oninput="filterTeacherCatalog(this.value)">
-                </label>
-              </div>
-
-              <div class="teacher-catalog-box" id="teacher-catalog-box">
-                <div class="teacher-catalog-matrix" id="teacher-catalog-matrix"></div>
-                <p class="teacher-catalog-empty" id="teacher-catalog-empty" hidden>No courses match your search.</p>
-              </div>
-              <p class="teacher-catalog-footer" id="teacher-catalog-count"></p>
-            </section>
+        <section class="teacher-catalog-panel" aria-labelledby="teacher-catalog-title">
+          <div id="teacher-catalog-matrix"></div>
+        </section>
       `;
 
       appRoot.innerHTML = '';
@@ -2005,94 +1917,35 @@
       });
       mountTeacherModeSwitcher();
 
-      renderTeacherCatalogMatrix();
-    }
-
-    function renderTeacherCatalogMatrix() {
-      const matrix = document.getElementById('teacher-catalog-matrix');
-      const empty = document.getElementById('teacher-catalog-empty');
-      const count = document.getElementById('teacher-catalog-count');
-      if (!matrix || !empty || !count) return;
-
-      const state = window.teacherCatalogState || { lang: 'en', query: '' };
-      const allCourses = window.teacherCatalogCourses || [];
-      const query = String(state.query || '').trim().toLowerCase();
-      const courses = allCourses
-        .filter(c => String(c.lang || 'en').toLowerCase() === state.lang)
-        .filter(c => !query || [c.title, c.track, c.level, c.id, getLangName(c.lang)].join(' ').toLowerCase().includes(query));
-
-      count.textContent = `${courses.length} course${courses.length === 1 ? '' : 's'} shown${query ? ` for “${state.query.trim()}”` : ''}.`;
-
-      if (courses.length === 0) {
-        matrix.innerHTML = '';
-        empty.hidden = false;
-        empty.textContent = query ? 'No courses match your search.' : 'No courses are available for this language yet.';
+      const root = document.getElementById('teacher-catalog-matrix');
+      if (!root || !window.CosyCourseCatalog) {
+        if (root) root.innerHTML = '<p class="cosy-explorer__empty">The catalog could not be loaded.</p>';
         return;
       }
 
-      empty.hidden = true;
-      const groups = {};
-      courses.forEach(c => {
-        const track = c.track || 'General';
-        if (!groups[track]) groups[track] = [];
-        groups[track].push(c);
+      window.teacherCatalogExplorer = window.CosyCourseCatalog.mount(root, {
+        manifest: fullManifest,
+        profile,
+        role: profile.role || 'teacher',
+        lang: requested || undefined,
+        title: 'Choose a course',
+        eyebrow: 'Teacher workspace',
+        description: 'Choose a language, then a course. You see the languages you teach, and every level within them.',
+        labels: {
+          empty: 'No course matches this view.',
+          noLanguages: 'No teaching languages are assigned to your account yet. Ask a founder to add one.',
+          open: 'Open roadmap'
+        },
+        onLanguageChange: (code) => {
+          const url = new URL(window.location.href);
+          url.searchParams.set('lang', code);
+          window.history.replaceState({}, '', url);
+        },
+        onPick: (course) => {
+          window.location.href = `teacher.html?course=${encodeURIComponent(course.id)}&level=${encodeURIComponent(String(course.level || '').toLowerCase())}`;
+        }
       });
-
-      const trackOrder = ['General', 'Grammar', 'Vocabulary', 'Phrasal Verbs', 'Spoken', 'Pronunciation', 'Professional', 'Travelling', 'Relocation', 'Exam', 'Introductory'];
-      const tracks = Object.keys(groups).sort((a, b) => {
-        const ai = trackOrder.indexOf(a);
-        const bi = trackOrder.indexOf(b);
-        return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi) || a.localeCompare(b);
-      });
-      const languageName = getLangName(state.lang);
-
-      matrix.innerHTML = tracks.map(track => {
-        const items = groups[track]
-          .slice()
-          .sort((a, b) => teacherLevelOrder(a.level) - teacherLevelOrder(b.level) || String(a.title).localeCompare(String(b.title)));
-        const available = items.filter(c => c.status !== 'not_yet_available').length;
-        const comingSoon = items.length - available;
-        const meta = getTeacherTrackMeta(track);
-
-        return `
-          <article class="teacher-category-card">
-            <div class="teacher-category-card__head">
-              <h2>${escapeHtml(languageName)} · ${escapeHtml(meta.label)}</h2>
-              <span class="teacher-category-card__count">${available}${comingSoon > 0 ? ` +${comingSoon}` : ''}</span>
-            </div>
-            <div class="teacher-category-card__list">
-              ${items.map(course => renderTeacherCatalogCourse(course, track)).join('')}
-            </div>
-          </article>
-        `;
-      }).join('');
     }
-
-    function changeTeacherCatalogLanguage(value) {
-      if (!window.teacherCatalogState) return;
-      window.teacherCatalogState.lang = value;
-      const url = new URL(window.location.href);
-      url.searchParams.set('lang', value);
-      window.history.replaceState({}, '', url);
-      renderTeacherCatalogMatrix();
-    }
-
-    function filterTeacherCatalog(value) {
-      if (!window.teacherCatalogState) return;
-      window.teacherCatalogState.query = value || '';
-      renderTeacherCatalogMatrix();
-    }
-
-    function toggleTeacherCatalogVisibility() {
-      const box = document.getElementById('teacher-catalog-box');
-      const button = document.getElementById('teacher-catalog-toggle');
-      if (!box || !button) return;
-      const hidden = box.classList.toggle('is-hidden');
-      button.textContent = hidden ? '+ Show catalog' : '× Hide catalog';
-      button.setAttribute('aria-expanded', String(!hidden));
-    }
-
-
 
     async function renderTeacherOverview(profile, fullManifest) {
       const appRoot = document.getElementById('app-root');

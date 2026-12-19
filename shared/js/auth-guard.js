@@ -487,6 +487,10 @@ window.CosyAuth.isCourseAccessible = function(course, profile) {
 
   if (!langAllowed) return false;
 
+  // A teacher's scope is their teaching language, not a CEFR band: an English
+  // teacher can open every English level. Students keep the level check.
+  if (profile.role === 'teacher') return true;
+
   // 2. Level Check. Combined courses can declare `levels` (for example A1 and A1)
   // while a profile may be entitled to one level, both, or a range such as "a1".
   const normalizeLevels = (value) => {

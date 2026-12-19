@@ -446,7 +446,7 @@
   <script src="shared/js/lesson-vocab.js?v=20261218-3"></script>
   <script src="shared/js/lesson-sound.js?v=20261218-1"></script>
   <script src="shared/js/lesson-match.js?v=20261218-2"></script>
-  <script src="shared/js/course-catalog.js?v=20261219-1"></script>
+  <script src="shared/js/course-catalog.js?v=20261219-2"></script>
   <script src="shared/js/lesson-quiz.js?v=20261218-1"></script>
   <script src="shared/js/lesson-teach.js?v=20261218-1"></script>
   <script src="shared/js/ui-toast.js?v=20261207-3"></script>
@@ -456,7 +456,7 @@
   <script src="shared/js/mode-switcher.js?v=20261207-3"></script>
   <script src="shared/js/studio-media.js?v=20261207-3"></script>
   <script src="shared/js/studio-games.js?v=20261207-3"></script>
-  <link rel="stylesheet" href="shared/css/course-catalog.css?v=20261219-1">
+  <link rel="stylesheet" href="shared/css/course-catalog.css?v=20261219-2">
   <link rel="stylesheet" href="shared/css/editorial.css?v=20261207-6">
   <link rel="stylesheet" href="shared/css/student-daily.css?v=20261207-1">
 </head>
@@ -1068,10 +1068,6 @@
             </div>
           </div>
 
-          <div class="catalog-header">
-            <h2 style="font-size: 1.2rem; font-weight: 700; color: var(--cosy-color-ink, #0f172a); margin-bottom: 6px;">Courses &amp; materials</h2>
-            <p style="color: var(--cosy-color-ink-muted, #64748b); margin: 0 0 14px;">Pick a language, then the course family and level you need.</p>
-          </div>
           <section id="student-catalog" aria-label="Course catalogue" style="margin-bottom: 28px;"></section>
       `;
 
@@ -1084,7 +1080,13 @@
       if (catalogRoot && window.CosyCourseCatalog) {
         window.CosyCourseCatalog.mount(catalogRoot, {
           manifest: allowedCourses,
+          profile,
+          role: 'student',
+          scoped: true,
           lang: currentLang || undefined,
+          title: 'Your courses',
+          eyebrow: 'Learning library',
+          description: 'The courses, levels and course families open to your account.',
           onPick: (course) => {
             const enrollment = (window.CosyAuth.activeEnrollments || []).find(row => row.course_id === course.id);
             const query = [

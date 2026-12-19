@@ -99,3 +99,10 @@ test('an enrollment can open its course even without a language_access match', (
     true
   );
 });
+
+test('a teacher can open every level in a language they teach', () => {
+  const auth = loadAuthGuard();
+  const teacher = { role: 'teacher', language_access: ['en'], course_level: 'a1' };
+  assert.equal(auth.isCourseAccessible({ id: 'general-en-b2', lang: 'en', level: 'b2' }, teacher), true);
+  assert.equal(auth.isCourseAccessible({ id: 'general-fr-b2', lang: 'fr', level: 'b2' }, teacher), false);
+});

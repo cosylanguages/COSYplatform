@@ -13,23 +13,17 @@ test('the catalog page stays reachable behind ?view=catalog', () => {
 
   for (const marker of [
     'teacher-catalog-panel',
-    'teacher-catalog-head',
-    'teacher-catalog-language',
-    'teacher-catalog-tab',
-    'teacher-catalog-search',
-    'teacher-catalog-toggle',
-    'teacher-catalog-box',
     'teacher-catalog-matrix',
-    'teacher-category-card',
-    'teacher-course-link'
+    'course-catalog.css',
+    'course-catalog.js',
+    'CosyCourseCatalog.mount',
+    'cosy-explorer'
   ]) {
     assert.ok(html.includes(marker), `${marker} is present`);
   }
 
-  assert.ok(html.includes('renderTeacherCatalogMatrix'));
-  assert.ok(html.includes('changeTeacherCatalogLanguage'));
-  assert.ok(html.includes('filterTeacherCatalog'));
-  assert.ok(html.includes('toggleTeacherCatalogVisibility'));
+  assert.ok(html.includes('renderTeacherCatalog'));
+  assert.ok(html.includes('teacherShellChrome'));
   assert.ok(html.includes("(viewParam || '').toLowerCase() === 'catalog' || langParam"));
   assert.ok(html.includes('renderTeacherCatalog(authData.profile, fullManifest)'));
   assert.ok(html.includes('renderTeacherOverview(authData.profile, fullManifest)'));

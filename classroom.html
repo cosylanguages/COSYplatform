@@ -31,7 +31,7 @@
   <script src="shared/js/lesson-vocab.js?v=20261218-3"></script>
   <script src="shared/js/lesson-sound.js?v=20261218-1"></script>
   <script src="shared/js/lesson-match.js?v=20261218-2"></script>
-  <script src="shared/js/course-catalog.js?v=20261219-1"></script>
+  <script src="shared/js/course-catalog.js?v=20261219-2"></script>
   <script src="shared/js/lesson-quiz.js?v=20261218-1"></script>
   <script src="shared/js/lesson-teach.js?v=20261218-1"></script>
   <script>
@@ -172,7 +172,7 @@
       display: none !important;
     }
   </style>
-  <link rel="stylesheet" href="shared/css/course-catalog.css?v=20261219-1">
+  <link rel="stylesheet" href="shared/css/course-catalog.css?v=20261219-2">
   <link rel="stylesheet" href="shared/css/editorial.css?v=20261207-6">
 </head>
 
@@ -1947,7 +1947,14 @@
       // The modal already has one search box: it filters courses and lesson titles together.
       catalogModalInstance = window.CosyCourseCatalog.mount(document.getElementById('catalog-modal-catalog'), {
         manifest: accessible,
+        profile: userProfile,
+        role: (userProfile && userProfile.role) || 'student',
+        scoped: true,
+        mode: 'compact',
         search: false,
+        title: (userProfile && userProfile.role === 'teacher') || (userProfile && userProfile.role === 'founder') ? 'Course picker' : 'My lesson library',
+        eyebrow: 'Classroom',
+        description: 'Choose a course, then a lesson.',
         onPick: (course, slot) => loadCourseRoadmapIntoSlot(course.id, slot)
       });
     }

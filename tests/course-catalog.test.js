@@ -47,3 +47,101 @@ test('unknown levels sort after C2 rather than first', () => {
   assert.ok(catalog.levelRank('introductory-english') > catalog.levelRank('c2'));
   assert.ok(catalog.levelRank('') > catalog.levelRank('c2'));
 });
+
+test('teacher scope keeps every level in the languages they teach', () => {
+  const scoped = catalog.scopeCourses({
+    courses: COURSES,
+    role: 'teacher',
+    profile: { role: 'teacher', language_access: ['en'], course_level: 'a1' }
+  });
+  assert.deepEqual(scoped.map(c => c.id), ['general-en-b1', 'general-en-a1', 'exam-en-b1', 'spoken-en-a2', 'intro-en']);
+  assert.equal(catalog.canOpenCourse(scoped.find(c => c.id === 'general-en-a1'), { language_access: ['en'], course_level: 'a1' }, 'teacher'), true);
+  assert.equal(catalog.canOpenCourse(scoped.find(c => c.id === 'general-en-b1'), { language_access: ['en'], course_level: 'a1' }, 'teacher'), true);
+});
+
+test('founder scope includes hidden courses and every language', () => {
+  const courses = COURSES.concat([{ id: 'hidden-fr-c1', title: 'Hidden FR C1', track: 'General', lang: 'fr', level: 'c1', status: 'not_yet_available' }]);
+  const scoped = catalog.scopeCourses({ courses, role: 'founder', profile: { role: 'founder' } });
+  assert.equal(scoped.length, courses.length);
+  assert.equal(catalog.canOpenCourse(scoped.find(c => c.id === 'hidden-fr-c1'), { role: 'founder' }, 'founder'), true);
+});
+
+test('student scope is the union of grants, enrollments and taught lessons', () => {
+  const scoped = catalog.scopeCourses({
+    courses: COURSES,
+    role: 'student',
+    grants: ['general-en-a1'],
+    enrollments: [{ course_id: 'general-fr-a1' }],
+    taught: ['spoken-en-a2'],
+    profile: { role: 'student' }
+  });
+  assert.deepEqual(scoped.map(c => c.id), ['general-en-a1', 'spoken-en-a2', 'general-fr-a1']);
+});
+
+test('the explorer renders a language rail, family shelves and level rows', () => {
+  const { JSDOM } = require('jsdom');
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const dom = new JSDOM('<div id="catalog"></div>');
+  const { window } = dom;
+  window.eval(fs.readFileSync(path.join(__dirname, '..', 'shared/js/course-catalog.js'), 'utf8'));
+  const root = window.document.getElementById('catalog');
+  const catalogApi = window.CosyCourseCatalog || globalThis.CosyCourseCatalog;
+  const explorer = catalogApi.mount(root, {
+    manifest: COURSES,
+    profile: { role: 'teacher', language_access: ['en'], course_level: '*' },
+    role: 'teacher',
+    onPick: () => {}
+  });
+  assert.ok(root.querySelector('.cosy-explorer__rail'));
+  assert.equal(root.querySelectorAll('[data-lang]').length, 1);
+  assert.equal(root.querySelectorAll('.cosy-explorer__family').length, 3);
+  assert.equal(root.querySelectorAll('[data-course-id]').length, 5);
+  assert.ok(root.textContent.includes('General English A1'));
+  assert.equal(explorer.getLanguage(), 'en');
+});
+
+test('the public catalog uses the shared explorer and shows the right account actions', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const { JSDOM } = require('jsdom');
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const inline = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)].map(match => match[1]).join('\n');
+  const dom = new JSDOM(html, {
+    url: 'https://cosylanguages.github.io/COSYplatform/index.html',
+    runScripts: 'outside-only',
+    pretendToBeVisual: true
+  });
+  const { window } = dom;
+  const labels = {
+    'common.signIn': 'Sign in',
+    'index.liveClassroom': 'Live classroom',
+    'index.badgePublic': 'Public catalog'
+  };
+  window.CosyI18n = { t: key => labels[key] || key, applyDom: () => {}, ready: Promise.resolve() };
+  window.CosyLangSwitcher = { mount: () => {} };
+  window.CosyAuth = {
+    FULL_MANIFEST: COURSES,
+    isCourseAccessible: () => true
+  };
+  window.CosyAccess = { visibleCourses: manifest => manifest, catalogRoute: () => ({ action: 'allow', role: 'teacher' }) };
+  let mounted = null;
+  window.CosyCourseCatalog = {
+    mount: (root, options) => {
+      mounted = options;
+      root.innerHTML = '<div class="explorer-stub"></div>';
+      return { element: root };
+    }
+  };
+  window.eval(inline + '\nwindow.renderPublicCatalog = renderPublicCatalog;');
+  window.onload = null;
+  window.renderPublicCatalog({ authenticated: true, role: 'teacher', language_access: ['en'], course_level: '*' });
+  assert.equal(mounted.role, 'teacher');
+  assert.equal(window.document.querySelectorAll('.explorer-stub').length, 1);
+  assert.match(window.document.body.textContent, /Open workspace/);
+  assert.doesNotMatch(window.document.body.textContent, /Sign in/);
+
+  window.renderPublicCatalog({ authenticated: false });
+  assert.match(window.document.body.textContent, /Sign in/);
+  window.close();
+});

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course Explorer preview</title>
+  <link rel="stylesheet" href="../shared/css/tokens.css?v=20261207-1">
+  <link rel="stylesheet" href="../shared/css/course-catalog.css?v=20261219-2">
+  <style>
+    body { margin: 0; background: var(--cosy-color-cream); color: var(--cosy-color-ink); }
+    .preview { max-width: 1180px; margin: 0 auto; padding: 40px 24px 80px; }
+    .preview__bar { display: flex; gap: 8px; align-items: center; margin-bottom: 24px; }
+    .preview__bar button { border: 1px solid var(--cosy-color-border); background: var(--cosy-color-warm-white); color: var(--cosy-color-ink); border-radius: 999px; padding: 7px 12px; font: inherit; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
+    .preview__bar button.is-active { background: var(--cosy-color-sage); color: white; border-color: var(--cosy-color-sage); }
+  </style>
+</head>
+<body>
+  <div class="preview">
+    <div class="preview__bar">
+      <strong style="font-family: var(--cosy-font-serif); font-size: 1.2rem;">Course Explorer</strong>
+      <button type="button" data-role="teacher" class="is-active">Teacher: English + French</button>
+      <button type="button" data-role="founder">Founder: all languages</button>
+    </div>
+    <div id="catalog"></div>
+  </div>
+  <script src="../shared/js/course-catalog.js?v=20261219-2"></script>
+  <script>
+    const profiles = {
+      teacher: { role: 'teacher', language_access: ['en', 'fr'], course_level: '*' },
+      founder: { role: 'founder', language_access: ['*'], course_level: '*' }
+    };
+    let manifest = [];
+    function render(role) {
+      document.querySelectorAll('[data-role]').forEach(button => {
+        button.classList.toggle('is-active', button.getAttribute('data-role') === role);
+      });
+      const root = document.getElementById('catalog');
+      root.innerHTML = '';
+      window.CosyCourseCatalog.mount(root, {
+        manifest,
+        profile: profiles[role],
+        role,
+        title: role === 'founder' ? 'Course catalog' : 'Lesson catalog',
+        eyebrow: role === 'founder' ? 'Founder workspace' : 'Teacher workspace',
+        description: role === 'founder'
+          ? 'Every course in the manifest, including hidden entries.'
+          : 'Choose a language, then a course. You see the languages you teach, and every level within them.',
+        onPick: (course) => console.log('pick', course.id)
+      });
+    }
+    fetch('../public/data/course-manifest.json').then(r => r.json()).then(data => {
+      manifest = data;
+      render('teacher');
+    });
+    document.querySelectorAll('[data-role]').forEach(button => {
+      button.addEventListener('click', () => render(button.getAttribute('data-role')));
+    });
+  </script>
+</body>
+</html>

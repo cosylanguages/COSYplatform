@@ -2793,3 +2793,12 @@ resume from `classroom_homework.responses`; answers save after a short debounce 
 - Week 1 Lesson 3 teaches thirteen words: the nine family words plus `family, cat, dog, pet` (localised). `scripts/lesson-build/week_decks/l3_family.py` keeps the four in `EXTRA_WORDS`; the five XML decks are generated, not hand-edited.
 - The catalog roadmap is grouped by `sequence[].unit`: `index.html` (`renderPublicRoadmap`), `hub.html` (`renderRoadmapViewer`) and `teacher.html` (`renderCourseRoadmap`) all render `.roadmap-units` / `.roadmap-unit`, one unit heading followed by its lessons, instead of the old flat card grid. The teacher version keeps the `CosyTeacherTaughtLessons` marker under each open lesson.
 - The React catalog is staff-only: `web/src/App.jsx` wraps `/catalog` and `/course/:courseId` in `RequireStaff`; `Header` and `Footer` hide the catalog link for students. Legacy `catalog.html` uses `CosyAccess.catalogRoute`, which already sends students to their workspace.
+
+## One Course Explorer (2026-12-19)
+`shared/js/course-catalog.js` (`CosyCourseCatalog`) is now the catalog on `index.html`, `hub.html`,
+`student.html`, `teacher.html`, `founder.html`, `classroom.html` and the React `/catalog` route. The
+language rail, family shelves, CEFR rows, search and filters live once; each surface passes a role and
+a scoped manifest. A teacher is scoped by `language_access` only, so an English teacher sees every
+English level; a founder sees every language and hidden entries; a student sees grants, enrollments and
+taught courses. `CosyAuth.isCourseAccessible` applies the same teacher rule, while students keep the
+CEFR check. `prototypes/course-explorer-preview.html` is the visual harness.

@@ -9,6 +9,7 @@
   <link rel="icon" href="shared/img/favicon.svg" type="image/svg+xml">
   <title data-i18n="hub.title">Learning Hub · COSYlanguages</title>
   <link rel="stylesheet" href="shared/css/tokens.css?v=20261207-1">
+  <link rel="stylesheet" href="shared/css/course-catalog.css?v=20261219-2">
   <link rel="stylesheet" href="shared/styles/style.css?v=20261207-1">
   <style>
     :root {
@@ -277,6 +278,7 @@
   <script src="shared/js/auth-sso.js?v=20261207-2"></script>
   <script src="shared/js/access-rules.js?v=20261207-3"></script>
   <script src="shared/js/i18n.js?v=20261207-3"></script>
+  <script src="shared/js/course-catalog.js?v=20261219-2"></script>
   <script src="shared/js/lang-switcher.js?v=20261207-3"></script>
   <script src="shared/js/mode-switcher.js?v=20261207-3"></script>
   <script src="shared/js/lesson-resolver.js?v=20261211-2"></script>
@@ -322,12 +324,6 @@
     const courseParam = urlParams.get('course');
     const levelParam = urlParams.get('level');
     const lessonParam = urlParams.get('lesson');
-
-    function trackLabel(track) {
-      const key = 'track.' + track;
-      const v = window.CosyI18n.t(key);
-      return (v === key) ? `<span data-i18n-skip>${track}</span>` : v;
-    }
 
     async function initHubApp() {
       await window.CosyI18n.ready;
@@ -383,58 +379,36 @@
 
     function renderHubCatalog(profile, fullManifest) {
       const appRoot = document.getElementById('app-root');
-
-      let courseList = fullManifest.filter(c => window.CosyAuth.isCourseAccessible(c, profile));
-
-      let html = `
+      const role = (profile && profile.role) || 'student';
+      appRoot.innerHTML = `
         <div class="catalog-container">
-          <div style="margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center;">
+          <div style="margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
             <div>
-              <h1 style="font-size: 1.6rem; color: var(--cosy-color-ink, #0f172a);" data-i18n="hub.heading">${window.CosyI18n.t('hub.heading')}</h1>
-              <p style="color: var(--cosy-color-ink-muted, #64748b);" data-i18n="hub.subheading">${window.CosyI18n.t('hub.subheading')}</p>
+              <h1 style="font-size: 1.6rem; color: var(--cosy-color-ink, #0f172a); margin: 0;" data-i18n="hub.heading">${window.CosyI18n.t('hub.heading')}</h1>
+              <p style="color: var(--cosy-color-ink-muted, #64748b); margin: 4px 0 0;" data-i18n="hub.subheading">${window.CosyI18n.t('hub.subheading')}</p>
             </div>
             <div style="display: flex; align-items: center; gap: 8px;">
               <a href="classroom.html" class="btn" style="background: #047857; color: white; padding: 6px 14px; text-decoration: none; font-size: 0.85rem; border-radius: 6px; font-weight: 600;" data-i18n="common.liveClassroom">${window.CosyI18n.t('common.liveClassroom')}</a>
               <button onclick="window.CosyAuth.logout()" class="btn btn-outline" style="font-size: 0.85rem;" data-i18n="common.logout">${window.CosyI18n.t('common.logout')}</button>
             </div>
           </div>
-          <div class="catalog-grid">
-      `;
-
-      if (courseList.length === 0) {
-        html += `<p style="grid-column: 1/-1; color: var(--cosy-color-ink-muted, #64748b);" data-i18n="hub.noAccessibleCourses">${window.CosyI18n.t('hub.noAccessibleCourses')}</p>`;
-      } else {
-        courseList.forEach(course => {
-          const isAvailable = course.status !== 'not_yet_available';
-          if (isAvailable) {
-            html += `
-              <div class="course-card">
-                <div>
-                  <span class="badge-hub" style="margin-bottom: 8px; display: inline-block;" data-i18n-skip>${course.level.toUpperCase()}</span>
-                  <h3 style="font-size: 1.15rem; color: var(--cosy-color-ink, #0f172a); margin-bottom: 6px;" data-i18n-skip>${course.title}</h3>
-                  <p style="font-size: 0.85rem; color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 16px;">${window.CosyI18n.t('hub.trackLabel', { track: trackLabel(course.track) })}</p>
-                </div>
-                <a href="hub.html?course=${course.id}&level=${course.level.toLowerCase()}" class="btn" style="background: var(--hub-primary, #0369a1); text-align: center;" data-i18n="hub.openCourseRoadmap">${window.CosyI18n.t('hub.openCourseRoadmap')}</a>
-              </div>
-            `;
-          } else {
-            html += `
-              <div class="course-card disabled" style="opacity: 0.6;">
-                <div>
-                  <span class="badge-hub" style="margin-bottom: 8px; display: inline-block;" data-i18n-skip>${course.level.toUpperCase()}</span>
-                  <h3 style="font-size: 1.15rem; color: var(--cosy-color-ink, #0f172a); margin-bottom: 6px;" data-i18n-skip>${course.title}</h3>
-                  <p style="font-size: 0.85rem; color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 16px;">${window.CosyI18n.t('hub.trackLabel', { track: trackLabel(course.track) })}</p>
-                </div>
-                <span style="font-size: 0.85rem; color: var(--cosy-color-ink-muted, #64748b); font-weight: 500; text-align: center; display: block;" data-i18n="common.comingSoon">${window.CosyI18n.t('common.comingSoon')}</span>
-              </div>
-            `;
-          }
-        });
-      }
-
-      html += `</div></div>`;
-      appRoot.innerHTML = html;
-      window.CosyI18n.applyDom(document);
+          <div id="hub-course-explorer"></div>
+        </div>`;
+      const root = document.getElementById('hub-course-explorer');
+      if (!root || !window.CosyCourseCatalog) return;
+      window.CosyCourseCatalog.mount(root, {
+        manifest: fullManifest,
+        profile,
+        role,
+        title: 'Choose a course',
+        eyebrow: 'Library',
+        description: role === 'founder'
+          ? 'Every course, including hidden entries.'
+          : 'Choose a language, then a course. You see the languages you teach.',
+        onPick: (course) => {
+          window.location.href = `hub.html?course=${encodeURIComponent(course.id)}&level=${encodeURIComponent(String(course.level || '').toLowerCase())}`;
+        }
+      });
     }
 
     async function renderRoadmapViewer(profile, courseId, level) {

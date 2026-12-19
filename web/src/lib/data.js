@@ -1,4 +1,7 @@
+import '../../../shared/js/course-catalog.js';
+
 const BASE = import.meta.env?.BASE_URL || '/';
+const catalog = globalThis.CosyCourseCatalog;
 
 export const asset = (path) => `${BASE}${String(path).replace(/^\/+/, '')}`;
 
@@ -19,54 +22,22 @@ export const loadStats = () => loadJson('data/platform-stats.json');
 export const loadSamples = () => loadJson('data/sample-lessons.json');
 export const loadRoadmap = (courseId) => loadJson(`roadmaps/${courseId}.json`);
 
-export const LANGUAGES = [
-  { code: 'en', name: 'English', native: 'English', flag: '🇬🇧' },
-  { code: 'fr', name: 'French', native: 'Français', flag: '🇫🇷' },
-  { code: 'ru', name: 'Russian', native: 'Русский', flag: '🇷🇺' },
-  { code: 'it', name: 'Italian', native: 'Italiano', flag: '🇮🇹' },
-  { code: 'el', name: 'Greek', native: 'Ελληνικά', flag: '🇬🇷' },
-  { code: 'de', name: 'German', native: 'Deutsch', flag: '🇩🇪' },
-  { code: 'es', name: 'Spanish', native: 'Español', flag: '🇪🇸' },
-  { code: 'pt', name: 'Portuguese', native: 'Português', flag: '🇵🇹' }
-];
-
-export const FAMILIES = [
-  { key: 'General', tracks: ['general'], label: 'General', blurb: 'A full course from the entry band to C2.' },
-  { key: 'Speaking', tracks: ['spoken'], label: 'Speaking', blurb: 'Conversation-first lessons and speaking clubs.' },
-  { key: 'Exam', tracks: ['exam'], label: 'Exam', blurb: 'Preparation for recognised language exams.' },
-  { key: 'Travelling', tracks: ['travelling'], label: 'Travelling', blurb: 'The language you need on the road.' },
-  { key: 'Relocation', tracks: ['relocation'], label: 'Relocation', blurb: 'Settling in, paperwork and daily life abroad.' },
-  { key: 'Professional', tracks: ['professional'], label: 'Professional', blurb: 'Workplace and industry language.' },
-  { key: 'Grammar', tracks: ['grammar'], label: 'Grammar', blurb: 'Focused grammar practice tracks.' },
-  { key: 'Pronunciation', tracks: ['pronunciation'], label: 'Pronunciation', blurb: 'Sounds, stress and rhythm.' },
-  { key: 'Discussion', tracks: ['discussion'], label: 'Discussion', blurb: 'Ideas, debate and academic talk.' }
-];
-
-export const LEVEL_ORDER = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'];
+export const LANGUAGES = catalog.LANGUAGES;
+export const FAMILIES = catalog.FAMILIES;
+export const LEVEL_ORDER = catalog.LEVEL_ORDER;
 
 export const isAvailable = (course) => course.status !== 'not_yet_available';
 
 export function levelRank(level) {
-  const index = LEVEL_ORDER.indexOf(String(level || '').toLowerCase());
-  return index === -1 ? LEVEL_ORDER.length : index;
+  return catalog.levelRank(level);
 }
 
 export function familyOf(track) {
-  const key = String(track || '').toLowerCase();
-  const family = FAMILIES.find((entry) => entry.tracks.includes(key));
-  return family || { key: 'Other', tracks: [], label: 'Other', blurb: 'Additional course material.' };
+  return catalog.familyMeta(catalog.familyOf({ track }));
 }
 
 export function languageInfo(code) {
-  const key = String(code || '').toLowerCase();
-  return (
-    LANGUAGES.find((entry) => entry.code === key) || {
-      code: key,
-      name: key ? key.toUpperCase() : 'Language',
-      native: '',
-      flag: '🌐'
-    }
-  );
+  return catalog.languageInfo(code);
 }
 
 export function sortCourses(courses) {
