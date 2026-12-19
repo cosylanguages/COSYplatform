@@ -3,7 +3,7 @@
              title="Неделя 1 · Урок 2 — Как дела? Кто это?" unit="Неделя 1 — Кто это?">
   <cosy-slide id="ru-w1l2-s1" title="1. Как дела? Кто это?" stage="warm-up">
     <cosy-instruction>👀 Смотри. 🎧 Слушай.</cosy-instruction>
-    <cosy-image src="lessons/_media/week2/people-4-woman.svg" alt="Женщина здоровается" caption="Это Анна."/>
+    <cosy-image src="lessons/_media/people/woman.svg" alt="Женщина здоровается" caption="Это Анна."/>
     <cosy-blockquote>A: Привет! Как дела?
 B: Хорошо, спасибо. А у тебя?
 A: Хорошо, спасибо.
@@ -22,36 +22,36 @@ B: Очень приятно!</cosy-blockquote>
   <cosy-slide id="ru-w1l2-s2" title="2. Люди: восемь новых слов" stage="input">
     <cosy-instruction>🔗 Слово → картинка.</cosy-instruction>
     <cosy-match id="ru-w1l2-s2-match">
-      <cosy-match-item src="lessons/_media/week2/people-1-boy.svg" alt="1" answer="мальчик"/>
-      <cosy-match-item src="lessons/_media/week2/people-2-girl.svg" alt="2" answer="девочка"/>
-      <cosy-match-item src="lessons/_media/week2/people-3-man.svg" alt="3" answer="мужчина"/>
-      <cosy-match-item src="lessons/_media/week2/people-4-woman.svg" alt="4" answer="женщина"/>
-      <cosy-match-item src="lessons/_media/week2/people-5-teacher-m.svg" alt="5" answer="учитель"/>
-      <cosy-match-item src="lessons/_media/week2/people-6-teacher-f.svg" alt="6" answer="учительница"/>
-      <cosy-match-item src="lessons/_media/week2/people-7-student-m.svg" alt="7" answer="студент"/>
-      <cosy-match-item src="lessons/_media/week2/people-8-student-f.svg" alt="8" answer="студентка"/>
+      <cosy-match-item src="lessons/_media/people/girl.svg" alt="1" answer="девочка"/>
+      <cosy-match-item src="lessons/_media/people/boy.svg" alt="2" answer="мальчик"/>
+      <cosy-match-item src="lessons/_media/people/woman.svg" alt="3" answer="женщина"/>
+      <cosy-match-item src="lessons/_media/people/man.svg" alt="4" answer="мужчина"/>
+      <cosy-match-item src="lessons/_media/people/student-m.svg" alt="5" answer="студент"/>
+      <cosy-match-item src="lessons/_media/people/teacher-f.svg" alt="6" answer="учительница"/>
+      <cosy-match-item src="lessons/_media/people/student-f.svg" alt="7" answer="студентка"/>
+      <cosy-match-item src="lessons/_media/people/teacher-m.svg" alt="8" answer="учитель"/>
     </cosy-match>
     <cosy-instruction>📚 8 слов. Прочитай, что они значат.</cosy-instruction>
     <cosy-vocabulary title="Люди вокруг нас" language="ru">
-      <cosy-vocabulary-item word="мальчик" icon="lessons/_media/week2/people-1-boy.svg" pos="существительное (м. р.)"
-        definition="ребёнок мужского пола" example="Мальчик учится."/>
-      <cosy-vocabulary-item word="девочка" icon="lessons/_media/week2/people-2-girl.svg" pos="существительное (ж. р.)"
+      <cosy-vocabulary-item word="девочка" icon="lessons/_media/people/bust-girl.svg" pos="существительное (ж. р.)"
         definition="ребёнок женского пола" example="Девочка учится."/>
-      <cosy-vocabulary-item word="мужчина" icon="lessons/_media/week2/people-3-man.svg" pos="существительное (м. р.)"
-        definition="взрослый человек мужского пола" example="Мужчина — учитель."/>
-      <cosy-vocabulary-item word="женщина" icon="lessons/_media/week2/people-4-woman.svg" pos="существительное (ж. р.)"
+      <cosy-vocabulary-item word="мальчик" icon="lessons/_media/people/bust-boy.svg" pos="существительное (м. р.)"
+        definition="ребёнок мужского пола" example="Мальчик учится."/>
+      <cosy-vocabulary-item word="женщина" icon="lessons/_media/people/bust-woman.svg" pos="существительное (ж. р.)"
         definition="взрослый человек женского пола" example="Женщина — учительница."/>
-      <cosy-vocabulary-item word="учитель" icon="lessons/_media/week2/people-5-teacher-m.svg" pos="существительное (м. р.)"
-        definition="мужчина, который учит" example="Учитель говорит."/>
-      <cosy-vocabulary-item word="учительница" icon="lessons/_media/week2/people-6-teacher-f.svg" pos="существительное (ж. р.)"
-        definition="женщина, которая учит" example="Учительница говорит."/>
-      <cosy-vocabulary-item word="студент" icon="lessons/_media/week2/people-7-student-m.svg" pos="существительное (м. р.)"
+      <cosy-vocabulary-item word="мужчина" icon="lessons/_media/people/bust-man.svg" pos="существительное (м. р.)"
+        definition="взрослый человек мужского пола" example="Мужчина — учитель."/>
+      <cosy-vocabulary-item word="студент" icon="lessons/_media/people/bust-student-m.svg" pos="существительное (м. р.)"
         definition="мужчина, который учится" example="Студент читает."/>
-      <cosy-vocabulary-item word="студентка" icon="lessons/_media/week2/people-8-student-f.svg" pos="существительное (ж. р.)"
+      <cosy-vocabulary-item word="учительница" icon="lessons/_media/people/bust-teacher-f.svg" pos="существительное (ж. р.)"
+        definition="женщина, которая учит" example="Учительница говорит."/>
+      <cosy-vocabulary-item word="студентка" icon="lessons/_media/people/bust-student-f.svg" pos="существительное (ж. р.)"
         definition="женщина, которая учится" example="Студентка пишет."/>
+      <cosy-vocabulary-item word="учитель" icon="lessons/_media/people/bust-teacher-m.svg" pos="существительное (м. р.)"
+        definition="мужчина, который учит" example="Учитель говорит."/>
     </cosy-vocabulary>
     <cosy-instruction>↔️ Соедини пары: мужской ↔ женский.</cosy-instruction>
-    <cosy-pairs id="ru-w1l2-s2-pairs">
+        <cosy-pairs id="ru-w1l2-s2-pairs">
       <cosy-pair left="учитель" right="учительница"/>
       <cosy-pair left="студент" right="студентка"/>
       <cosy-pair left="мужчина" right="женщина"/>

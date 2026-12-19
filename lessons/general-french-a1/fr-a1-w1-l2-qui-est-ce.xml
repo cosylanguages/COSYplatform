@@ -3,7 +3,7 @@
              title="Semaine 1 · Leçon 2 — Comment vas-tu ? Qui est-ce ?" unit="Semaine 1 — Qui est-ce ?">
   <cosy-slide id="fr-w1l2-s1" title="1. Comment vas-tu ? Qui est-ce ?" stage="warm-up">
     <cosy-instruction>👀 Regarde. 🎧 Écoute.</cosy-instruction>
-    <cosy-image src="lessons/_media/week2/people-4-woman.svg" alt="Une femme qui salue" caption="C'est Anna."/>
+    <cosy-image src="lessons/_media/people/woman.svg" alt="Une femme qui salue" caption="C'est Anna."/>
     <cosy-blockquote>A : Bonjour ! Comment vas-tu ?
 B : Je vais bien, merci. Et toi ?
 A : Je vais bien, merci.
@@ -22,36 +22,36 @@ B : Enchanté !</cosy-blockquote>
   <cosy-slide id="fr-w1l2-s2" title="2. Les personnes : huit nouveaux mots" stage="input">
     <cosy-instruction>🔗 Mot → image.</cosy-instruction>
     <cosy-match id="fr-w1l2-s2-match">
-      <cosy-match-item src="lessons/_media/week2/people-1-boy.svg" alt="1" answer="le garçon"/>
-      <cosy-match-item src="lessons/_media/week2/people-2-girl.svg" alt="2" answer="la fille"/>
-      <cosy-match-item src="lessons/_media/week2/people-3-man.svg" alt="3" answer="l'homme"/>
-      <cosy-match-item src="lessons/_media/week2/people-4-woman.svg" alt="4" answer="la femme"/>
-      <cosy-match-item src="lessons/_media/week2/people-5-teacher-m.svg" alt="5" answer="le professeur"/>
-      <cosy-match-item src="lessons/_media/week2/people-6-teacher-f.svg" alt="6" answer="la professeure"/>
-      <cosy-match-item src="lessons/_media/week2/people-7-student-m.svg" alt="7" answer="l'étudiant"/>
-      <cosy-match-item src="lessons/_media/week2/people-8-student-f.svg" alt="8" answer="l'étudiante"/>
+      <cosy-match-item src="lessons/_media/people/girl.svg" alt="1" answer="la fille"/>
+      <cosy-match-item src="lessons/_media/people/boy.svg" alt="2" answer="le garçon"/>
+      <cosy-match-item src="lessons/_media/people/woman.svg" alt="3" answer="la femme"/>
+      <cosy-match-item src="lessons/_media/people/man.svg" alt="4" answer="l'homme"/>
+      <cosy-match-item src="lessons/_media/people/student-m.svg" alt="5" answer="l'étudiant"/>
+      <cosy-match-item src="lessons/_media/people/teacher-f.svg" alt="6" answer="la professeure"/>
+      <cosy-match-item src="lessons/_media/people/student-f.svg" alt="7" answer="l'étudiante"/>
+      <cosy-match-item src="lessons/_media/people/teacher-m.svg" alt="8" answer="le professeur"/>
     </cosy-match>
     <cosy-instruction>📚 8 mots. Lis ce qu'ils veulent dire.</cosy-instruction>
     <cosy-vocabulary title="Les personnes autour de nous" language="fr">
-      <cosy-vocabulary-item word="le garçon" icon="lessons/_media/week2/people-1-boy.svg" pos="nom masculin"
-        definition="un jeune enfant masculin" example="Le garçon est étudiant."/>
-      <cosy-vocabulary-item word="la fille" icon="lessons/_media/week2/people-2-girl.svg" pos="nom féminin"
+      <cosy-vocabulary-item word="la fille" icon="lessons/_media/people/bust-girl.svg" pos="nom féminin"
         definition="une jeune enfant féminine" example="La fille est étudiante."/>
-      <cosy-vocabulary-item word="l'homme" icon="lessons/_media/week2/people-3-man.svg" pos="nom masculin"
-        definition="un adulte masculin" example="L'homme est professeur."/>
-      <cosy-vocabulary-item word="la femme" icon="lessons/_media/week2/people-4-woman.svg" pos="nom féminin"
+      <cosy-vocabulary-item word="le garçon" icon="lessons/_media/people/bust-boy.svg" pos="nom masculin"
+        definition="un jeune enfant masculin" example="Le garçon est étudiant."/>
+      <cosy-vocabulary-item word="la femme" icon="lessons/_media/people/bust-woman.svg" pos="nom féminin"
         definition="une adulte féminine" example="La femme est professeure."/>
-      <cosy-vocabulary-item word="le professeur" icon="lessons/_media/week2/people-5-teacher-m.svg" pos="nom masculin"
-        definition="un homme qui enseigne" example="Le professeur parle."/>
-      <cosy-vocabulary-item word="la professeure" icon="lessons/_media/week2/people-6-teacher-f.svg" pos="nom féminin"
-        definition="une femme qui enseigne" example="La professeure parle."/>
-      <cosy-vocabulary-item word="l'étudiant" icon="lessons/_media/week2/people-7-student-m.svg" pos="nom masculin"
+      <cosy-vocabulary-item word="l'homme" icon="lessons/_media/people/bust-man.svg" pos="nom masculin"
+        definition="un adulte masculin" example="L'homme est professeur."/>
+      <cosy-vocabulary-item word="l'étudiant" icon="lessons/_media/people/bust-student-m.svg" pos="nom masculin"
         definition="un homme qui apprend dans une école" example="L'étudiant lit."/>
-      <cosy-vocabulary-item word="l'étudiante" icon="lessons/_media/week2/people-8-student-f.svg" pos="nom féminin"
+      <cosy-vocabulary-item word="la professeure" icon="lessons/_media/people/bust-teacher-f.svg" pos="nom féminin"
+        definition="une femme qui enseigne" example="La professeure parle."/>
+      <cosy-vocabulary-item word="l'étudiante" icon="lessons/_media/people/bust-student-f.svg" pos="nom féminin"
         definition="une femme qui apprend dans une école" example="L'étudiante écrit."/>
+      <cosy-vocabulary-item word="le professeur" icon="lessons/_media/people/bust-teacher-m.svg" pos="nom masculin"
+        definition="un homme qui enseigne" example="Le professeur parle."/>
     </cosy-vocabulary>
     <cosy-instruction>↔️ Relie les paires : masculin ↔ féminin.</cosy-instruction>
-    <cosy-pairs id="fr-w1l2-s2-pairs">
+        <cosy-pairs id="fr-w1l2-s2-pairs">
       <cosy-pair left="le professeur" right="la professeure"/>
       <cosy-pair left="l'étudiant" right="l'étudiante"/>
       <cosy-pair left="l'homme" right="la femme"/>

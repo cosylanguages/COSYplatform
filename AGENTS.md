@@ -716,10 +716,17 @@ writing the task.
 
 Week 1 Lesson 2 is `lessons/general-{english,french,italian,russian,greek}-a1/*-a1-w1-l2-*.xml`,
 eleven slides: `Who is it?`, the eight people, gender + articles, practice, `he is / she is`, sounds,
-who or what (with the sort task), the verb to be, the drinks dialogue, free practice, close. The
-pictures are in `lessons/_media/week2/` and credited in `lessons/_media/CREDITS.md`. English teaches
-`boy, girl, man, woman, teacher, student, he, she` because its nouns carry no gender; the other four
-languages pair the male and female forms.
+who or what (with the sort task), the verb to be, the drinks dialogue, free practice, close. English
+teaches `girl, boy, woman, man, student, teacher, he, she` because its nouns carry no gender; the other
+four languages add the second gender of `student` and of `teacher` as pictures 7 and 8.
+
+**The people pictures are drawn, not emoji.** `scripts/lesson-build/make_people_media.py` writes eight
+figures into `lessons/_media/people/` on one 240 x 300 canvas (adults 250 units tall, the two children
+210) and eight 96 x 96 busts of the same people for the word-list icon, where 24 px is all the room
+there is. Order is fixed and identical in every language: `girl, boy, woman, man, student-m,
+teacher-f`, then `student-f, teacher-m` for the gendered languages. The match task uses the figures,
+the word list uses `bust-*.svg`. Re-run the script after any change; `--check` lists what is missing.
+The old `lessons/_media/week2/people-*.svg` OpenMoji set is no longer referenced by any lesson.
 
 ## The sort task (`cosy-sort`)
 

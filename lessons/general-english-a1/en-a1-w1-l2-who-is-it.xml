@@ -3,7 +3,7 @@
              title="Week 1 · Lesson 2 — How are you? Who is it?" unit="Week 1 — Who is it?">
   <cosy-slide id="en-w1l2-s1" title="1. How are you? Who is it?" stage="warm-up">
     <cosy-instruction>👀 Look. 🎧 Listen.</cosy-instruction>
-    <cosy-image src="lessons/_media/week2/people-4-woman.svg" alt="A woman waving" caption="It's Anna."/>
+    <cosy-image src="lessons/_media/people/woman.svg" alt="A woman waving" caption="It's Anna."/>
     <cosy-blockquote>A: Hello! How are you?
 B: I'm fine, thank you. And you?
 A: I'm fine, thank you.
@@ -22,34 +22,34 @@ B: Nice to meet you!</cosy-blockquote>
   <cosy-slide id="en-w1l2-s2" title="2. People: eight new words" stage="input">
     <cosy-instruction>🔗 Word → picture.</cosy-instruction>
     <cosy-match id="en-w1l2-s2-match">
-      <cosy-match-item src="lessons/_media/week2/people-1-boy.svg" alt="1" answer="boy"/>
-      <cosy-match-item src="lessons/_media/week2/people-2-girl.svg" alt="2" answer="girl"/>
-      <cosy-match-item src="lessons/_media/week2/people-3-man.svg" alt="3" answer="man"/>
-      <cosy-match-item src="lessons/_media/week2/people-4-woman.svg" alt="4" answer="woman"/>
-      <cosy-match-item src="lessons/_media/week2/people-9-teacher.svg" alt="5" answer="teacher"/>
-      <cosy-match-item src="lessons/_media/week2/people-10-student.svg" alt="6" answer="student"/>
+      <cosy-match-item src="lessons/_media/people/girl.svg" alt="1" answer="girl"/>
+      <cosy-match-item src="lessons/_media/people/boy.svg" alt="2" answer="boy"/>
+      <cosy-match-item src="lessons/_media/people/woman.svg" alt="3" answer="woman"/>
+      <cosy-match-item src="lessons/_media/people/man.svg" alt="4" answer="man"/>
+      <cosy-match-item src="lessons/_media/people/student-m.svg" alt="5" answer="student"/>
+      <cosy-match-item src="lessons/_media/people/teacher-f.svg" alt="6" answer="teacher"/>
     </cosy-match>
     <cosy-instruction>📚 8 words. Read what they mean.</cosy-instruction>
     <cosy-vocabulary title="People around us" language="en">
-      <cosy-vocabulary-item word="boy" icon="lessons/_media/week2/people-1-boy.svg" pos="noun"
-        definition="a young male child" example="The boy is a student."/>
-      <cosy-vocabulary-item word="girl" icon="lessons/_media/week2/people-2-girl.svg" pos="noun"
+      <cosy-vocabulary-item word="girl" icon="lessons/_media/people/bust-girl.svg" pos="noun"
         definition="a young female child" example="The girl is a student."/>
-      <cosy-vocabulary-item word="man" icon="lessons/_media/week2/people-3-man.svg" pos="noun"
-        definition="an adult male person" example="The man is a teacher."/>
-      <cosy-vocabulary-item word="woman" icon="lessons/_media/week2/people-4-woman.svg" pos="noun"
+      <cosy-vocabulary-item word="boy" icon="lessons/_media/people/bust-boy.svg" pos="noun"
+        definition="a young male child" example="The boy is a student."/>
+      <cosy-vocabulary-item word="woman" icon="lessons/_media/people/bust-woman.svg" pos="noun"
         definition="an adult female person" example="The woman is a teacher."/>
-      <cosy-vocabulary-item word="teacher" icon="lessons/_media/week2/people-9-teacher.svg" pos="noun"
-        definition="a person who teaches" example="The teacher speaks."/>
-      <cosy-vocabulary-item word="student" icon="lessons/_media/week2/people-10-student.svg" pos="noun"
+      <cosy-vocabulary-item word="man" icon="lessons/_media/people/bust-man.svg" pos="noun"
+        definition="an adult male person" example="The man is a teacher."/>
+      <cosy-vocabulary-item word="student" icon="lessons/_media/people/bust-student-m.svg" pos="noun"
         definition="a person who learns at school" example="The student reads."/>
-      <cosy-vocabulary-item word="he" icon="lessons/_media/week2/people-3-man.svg" pos="pronoun"
+      <cosy-vocabulary-item word="teacher" icon="lessons/_media/people/bust-teacher-f.svg" pos="noun"
+        definition="a person who teaches" example="The teacher speaks."/>
+      <cosy-vocabulary-item word="he" icon="lessons/_media/people/bust-man.svg" pos="pronoun"
         definition="the word for a male person" example="He is a teacher."/>
-      <cosy-vocabulary-item word="she" icon="lessons/_media/week2/people-4-woman.svg" pos="pronoun"
+      <cosy-vocabulary-item word="she" icon="lessons/_media/people/bust-woman.svg" pos="pronoun"
         definition="the word for a female person" example="She is a teacher."/>
     </cosy-vocabulary>
     <cosy-instruction>↔️ Join the pairs.</cosy-instruction>
-    <cosy-pairs id="en-w1l2-s2-pairs">
+        <cosy-pairs id="en-w1l2-s2-pairs">
       <cosy-pair left="he" right="she"/>
       <cosy-pair left="boy" right="girl"/>
       <cosy-pair left="man" right="woman"/>

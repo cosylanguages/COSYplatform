@@ -3,7 +3,7 @@
              title="Εβδομάδα 1 · Μάθημα 2 — Τι κάνεις; Ποιος είναι;" unit="Εβδομάδα 1 — Ποιος είναι; Ποια είναι;">
   <cosy-slide id="el-w1l2-s1" title="1. Τι κάνεις; Ποιος είναι;" stage="warm-up">
     <cosy-instruction>👀 Κοίτα. 🎧 Άκου.</cosy-instruction>
-    <cosy-image src="lessons/_media/week2/people-4-woman.svg" alt="Μια γυναίκα χαιρετά" caption="Αυτή είναι η Άννα."/>
+    <cosy-image src="lessons/_media/people/woman.svg" alt="Μια γυναίκα χαιρετά" caption="Αυτή είναι η Άννα."/>
     <cosy-blockquote>A: Γεια σου! Τι κάνεις;
 B: Καλά, ευχαριστώ. Εσύ;
 A: Καλά, ευχαριστώ.
@@ -22,36 +22,36 @@ B: Χάρηκα!</cosy-blockquote>
   <cosy-slide id="el-w1l2-s2" title="2. Τα πρόσωπα: οκτώ νέες λέξεις" stage="input">
     <cosy-instruction>🔗 Λέξη → εικόνα.</cosy-instruction>
     <cosy-match id="el-w1l2-s2-match">
-      <cosy-match-item src="lessons/_media/week2/people-1-boy.svg" alt="1" answer="το αγόρι"/>
-      <cosy-match-item src="lessons/_media/week2/people-2-girl.svg" alt="2" answer="το κορίτσι"/>
-      <cosy-match-item src="lessons/_media/week2/people-3-man.svg" alt="3" answer="ο άντρας"/>
-      <cosy-match-item src="lessons/_media/week2/people-4-woman.svg" alt="4" answer="η γυναίκα"/>
-      <cosy-match-item src="lessons/_media/week2/people-5-teacher-m.svg" alt="5" answer="ο δάσκαλος"/>
-      <cosy-match-item src="lessons/_media/week2/people-6-teacher-f.svg" alt="6" answer="η δασκάλα"/>
-      <cosy-match-item src="lessons/_media/week2/people-7-student-m.svg" alt="7" answer="ο μαθητής"/>
-      <cosy-match-item src="lessons/_media/week2/people-8-student-f.svg" alt="8" answer="η μαθήτρια"/>
+      <cosy-match-item src="lessons/_media/people/girl.svg" alt="1" answer="το κορίτσι"/>
+      <cosy-match-item src="lessons/_media/people/boy.svg" alt="2" answer="το αγόρι"/>
+      <cosy-match-item src="lessons/_media/people/woman.svg" alt="3" answer="η γυναίκα"/>
+      <cosy-match-item src="lessons/_media/people/man.svg" alt="4" answer="ο άντρας"/>
+      <cosy-match-item src="lessons/_media/people/student-m.svg" alt="5" answer="ο μαθητής"/>
+      <cosy-match-item src="lessons/_media/people/teacher-f.svg" alt="6" answer="η δασκάλα"/>
+      <cosy-match-item src="lessons/_media/people/student-f.svg" alt="7" answer="η μαθήτρια"/>
+      <cosy-match-item src="lessons/_media/people/teacher-m.svg" alt="8" answer="ο δάσκαλος"/>
     </cosy-match>
     <cosy-instruction>📚 8 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
     <cosy-vocabulary title="Πρόσωπα γύρω μας" language="el">
-      <cosy-vocabulary-item word="το αγόρι" icon="lessons/_media/week2/people-1-boy.svg" pos="ουσιαστικό (ουδέτερο)"
-        definition="νεαρό αρσενικό παιδί" example="Το αγόρι είναι μαθητής."/>
-      <cosy-vocabulary-item word="το κορίτσι" icon="lessons/_media/week2/people-2-girl.svg" pos="ουσιαστικό (ουδέτερο)"
+      <cosy-vocabulary-item word="το κορίτσι" icon="lessons/_media/people/bust-girl.svg" pos="ουσιαστικό (ουδέτερο)"
         definition="νεαρό θηλυκό παιδί" example="Το κορίτσι είναι μαθήτρια."/>
-      <cosy-vocabulary-item word="ο άντρας" icon="lessons/_media/week2/people-3-man.svg" pos="ουσιαστικό (αρσενικό)"
-        definition="ενήλικο αρσενικό πρόσωπο" example="Ο άντρας είναι δάσκαλος."/>
-      <cosy-vocabulary-item word="η γυναίκα" icon="lessons/_media/week2/people-4-woman.svg" pos="ουσιαστικό (θηλυκό)"
+      <cosy-vocabulary-item word="το αγόρι" icon="lessons/_media/people/bust-boy.svg" pos="ουσιαστικό (ουδέτερο)"
+        definition="νεαρό αρσενικό παιδί" example="Το αγόρι είναι μαθητής."/>
+      <cosy-vocabulary-item word="η γυναίκα" icon="lessons/_media/people/bust-woman.svg" pos="ουσιαστικό (θηλυκό)"
         definition="ενήλικο θηλυκό πρόσωπο" example="Η γυναίκα είναι δασκάλα."/>
-      <cosy-vocabulary-item word="ο δάσκαλος" icon="lessons/_media/week2/people-5-teacher-m.svg" pos="ουσιαστικό (αρσενικό)"
-        definition="άντρας που διδάσκει σε σχολείο" example="Ο δάσκαλος λέει «γεια σου»."/>
-      <cosy-vocabulary-item word="η δασκάλα" icon="lessons/_media/week2/people-6-teacher-f.svg" pos="ουσιαστικό (θηλυκό)"
-        definition="γυναίκα που διδάσκει σε σχολείο" example="Η δασκάλα λέει «καλημέρα»."/>
-      <cosy-vocabulary-item word="ο μαθητής" icon="lessons/_media/week2/people-7-student-m.svg" pos="ουσιαστικό (αρσενικό)"
+      <cosy-vocabulary-item word="ο άντρας" icon="lessons/_media/people/bust-man.svg" pos="ουσιαστικό (αρσενικό)"
+        definition="ενήλικο αρσενικό πρόσωπο" example="Ο άντρας είναι δάσκαλος."/>
+      <cosy-vocabulary-item word="ο μαθητής" icon="lessons/_media/people/bust-student-m.svg" pos="ουσιαστικό (αρσενικό)"
         definition="αγόρι ή άντρας που μαθαίνει σε σχολείο" example="Ο μαθητής διαβάζει."/>
-      <cosy-vocabulary-item word="η μαθήτρια" icon="lessons/_media/week2/people-8-student-f.svg" pos="ουσιαστικό (θηλυκό)"
+      <cosy-vocabulary-item word="η δασκάλα" icon="lessons/_media/people/bust-teacher-f.svg" pos="ουσιαστικό (θηλυκό)"
+        definition="γυναίκα που διδάσκει σε σχολείο" example="Η δασκάλα λέει «καλημέρα»."/>
+      <cosy-vocabulary-item word="η μαθήτρια" icon="lessons/_media/people/bust-student-f.svg" pos="ουσιαστικό (θηλυκό)"
         definition="κορίτσι ή γυναίκα που μαθαίνει σε σχολείο" example="Η μαθήτρια γράφει."/>
+      <cosy-vocabulary-item word="ο δάσκαλος" icon="lessons/_media/people/bust-teacher-m.svg" pos="ουσιαστικό (αρσενικό)"
+        definition="άντρας που διδάσκει σε σχολείο" example="Ο δάσκαλος λέει «γεια σου»."/>
     </cosy-vocabulary>
     <cosy-instruction>↔️ Ένωσε τα ζεύγη: αρσενικό ↔ θηλυκό.</cosy-instruction>
-    <cosy-pairs id="el-w1l2-s2-pairs">
+        <cosy-pairs id="el-w1l2-s2-pairs">
       <cosy-pair left="ο δάσκαλος" right="η δασκάλα"/>
       <cosy-pair left="ο μαθητής" right="η μαθήτρια"/>
       <cosy-pair left="ο άντρας" right="η γυναίκα"/>
