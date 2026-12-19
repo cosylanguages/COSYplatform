@@ -77,13 +77,6 @@
       margin-bottom: 24px;
     }
 
-    .catalog-category-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 20px;
-      align-items: start;
-    }
-
     .student-product-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -121,76 +114,6 @@
       margin: 0;
       color: var(--cosy-color-ink-muted, #64748b);
       font-size: 0.82rem;
-    }
-
-    .category-card {
-      background: var(--accent-tint, #f0f9ff);
-      border: 1px solid #bae6fd;
-      border-radius: var(--cosy-radius-md, 14px);
-      padding: 16px;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-      transition: all 0.2s ease;
-    }
-
-    .category-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      padding-bottom: 10px;
-      border-bottom: 2px solid #e0f2fe;
-      user-select: none;
-    }
-
-    .category-header h3 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--accent-ink, #0369a1);
-      margin: 0;
-    }
-
-    .category-toggle-icon {
-      font-size: 0.9rem;
-      color: var(--student-primary, #0369a1);
-      transition: transform 0.2s ease;
-    }
-
-    .category-body {
-      margin-top: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .category-card.collapsed .category-body {
-      display: none;
-    }
-
-    .category-card.collapsed .category-toggle-icon {
-      transform: rotate(-90deg);
-    }
-
-    .course-item-card {
-      background: var(--card-bg, white);
-      border: 1px solid var(--cosy-paper-rule);
-      border-radius: var(--cosy-radius-sm, 8px);
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .course-item-card:hover {
-      border-color: #38bdf8;
-      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.08);
-    }
-
-    .course-item-title {
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: var(--cosy-color-ink, #0f172a);
     }
 
     .course-item-level {
