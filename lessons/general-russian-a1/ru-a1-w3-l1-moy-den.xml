@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="ru-a1-w3-l1-moy-den" level="A1" language="ru"
+             title="Неделя 3 · Урок 1 — Мой день" unit="Неделя 3 — Распорядок дня">
+  <cosy-slide id="ru-a1-w3-l1-moy-den-s1" title="1. Во сколько ты встаёшь?" stage="warm-up">
+    <cosy-instruction>👀 Смотри. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Во сколько ты встаёшь?
+    B: В семь. А ты?
+    A: В восемь. Я работаю допоздна.
+    B: Ты завтракаешь?
+    A: Всегда! Кофе и хлеб.
+    B: Я тоже.</cosy-blockquote>
+    <cosy-instruction>🙋 Скажи.</cosy-instruction>
+    <cosy-input placeholder="Я встаю в … ."></cosy-input>
+    <cosy-instruction>🔁 Ещё раз. Медленно.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l1-moy-den-s2" title="2. Двенадцать действий" stage="input">
+    <cosy-instruction>🔗 Слово → картинка.</cosy-instruction>
+    <cosy-match id="ru-w3l1-match">
+      <cosy-match-item src="lessons/_media/routine/routine-wake-up.svg" alt="1" answer="просыпаться"/>
+      <cosy-match-item src="lessons/_media/routine/routine-get-up.svg" alt="2" answer="вставать"/>
+      <cosy-match-item src="lessons/_media/routine/routine-breakfast.svg" alt="3" answer="завтракать"/>
+      <cosy-match-item src="lessons/_media/routine/routine-go-to-work.svg" alt="4" answer="идти на работу"/>
+      <cosy-match-item src="lessons/_media/routine/routine-work.svg" alt="5" answer="работать"/>
+      <cosy-match-item src="lessons/_media/routine/routine-lunch.svg" alt="6" answer="обедать"/>
+      <cosy-match-item src="lessons/_media/routine/routine-come-home.svg" alt="7" answer="приходить домой"/>
+      <cosy-match-item src="lessons/_media/routine/routine-cook.svg" alt="8" answer="готовить"/>
+      <cosy-match-item src="lessons/_media/routine/routine-watch-tv.svg" alt="9" answer="смотреть телевизор"/>
+      <cosy-match-item src="lessons/_media/routine/routine-go-to-bed.svg" alt="10" answer="ложиться спать"/>
+      <cosy-match-item src="lessons/_media/routine/routine-sleep.svg" alt="11" answer="спать"/>
+      <cosy-match-item src="lessons/_media/routine/routine-study.svg" alt="12" answer="учиться"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 слов. Прочитай, что они значат.</cosy-instruction>
+    <cosy-vocabulary title="Действия" language="ru">
+      <cosy-vocabulary-item word="просыпаться" icon="lessons/_media/routine-wake-up.svg" pos="verb" cosydata="ru:prosypatsya:verb" definition="Прекращать спать в утренние часы суток." example="Каждое утро я привык просыпаться ровно в семь часов."/>
+      <cosy-vocabulary-item word="вставать" icon="lessons/_media/routine-get-up.svg" pos="verb" cosydata="ru:vstavat:verb" definition="Подниматься с кровати после ночного сна." example="Мой отец встаёт очень рано утром для работы."/>
+      <cosy-vocabulary-item word="завтракать" icon="lessons/_media/routine-breakfast.svg" pos="verb" cosydata="ru:zavtrakat:verb" definition="Есть утреннюю пищу в начале дня." example="Вся наша семья завтракает вместе на светлой кухне."/>
+      <cosy-vocabulary-item word="идти на работу" icon="lessons/_media/routine-go-to-work.svg" pos="noun" cosydata="" definition="выходить из дома на работу"/>
+      <cosy-vocabulary-item word="работать" icon="lessons/_media/routine-work.svg" pos="verb" cosydata="ru:rabotat:verb" definition="Заниматься трудом, выполнять свою работу." example="Мой отец работает в центральной больнице."/>
+      <cosy-vocabulary-item word="обедать" icon="lessons/_media/routine-lunch.svg" pos="verb" cosydata="ru:obedat:verb" definition="Принимать пищу в середине дня." example="Мы обедаем в кафе каждый день."/>
+      <cosy-vocabulary-item word="приходить домой" icon="lessons/_media/routine-come-home.svg" pos="phrase" cosydata="ru:prikhodit-domoi:phrase" definition="Возвращаться в свой дом." example="Люблю приходить домой вечером."/>
+      <cosy-vocabulary-item word="готовить" icon="lessons/_media/routine-cook.svg" pos="verb" cosydata="ru:gotovit:verb" definition="Варить или жарить еду на кухне." example="Мама готовит вкусный суп на кухне."/>
+      <cosy-vocabulary-item word="смотреть телевизор" icon="lessons/_media/routine-watch-tv.svg" pos="phrase" cosydata="ru:smotret-televizor:phrase" definition="Смотреть телевизионные передачи." example="Вечером мы любим смотреть телевизор."/>
+      <cosy-vocabulary-item word="ложиться спать" icon="lessons/_media/routine-go-to-bed.svg" pos="phrase" cosydata="ru:lozhitsya-spat:phrase" definition="Идти в кровать для ночного отдыха." example="Дети обычно ложатся спать ровно в десять вечера."/>
+      <cosy-vocabulary-item word="спать" icon="lessons/_media/routine-sleep.svg" pos="verb" cosydata="ru:spat:verb" definition="Находиться в состоянии естественного отдыха." example="Маленький котёнок спит на мягком диване."/>
+      <cosy-vocabulary-item word="учиться" icon="lessons/_media/routine-study.svg" pos="verb" cosydata="ru:uchitsya:verb" definition="Приобретать знания и навыки в школе." example="Дети учатся в нашей новой школе."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Соедини пары.</cosy-instruction>
+    <cosy-pairs id="ru-w3l1-pairs">
+      <cosy-pair left="просыпаться" right="утро"/>
+      <cosy-pair left="обедать" right="полдень"/>
+      <cosy-pair left="приходить домой" right="вечер"/>
+      <cosy-pair left="ложиться спать" right="ночь"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l1-moy-den-s3" title="3. Я встаю в семь" stage="grammar">
+    <cosy-instruction>🔑 Прочитай правило.</cosy-instruction>
+    <ul>
+          <li>Я <strong>встаю</strong> в семь. · Ты <strong>встаёшь</strong> в восемь.</li>
+          <li>Он <strong>встаёт</strong> в шесть. · Она <strong>работает</strong> в девять.</li>
+          <li>Мы <strong>завтракаем</strong> в восемь. · Они <strong>ложатся</strong> в одиннадцать.</li>
+        </ul>
+    <p>Настоящее время меняется по лицам: я встаю, ты встаёшь, он встаёт, мы встаём, вы встаёте, они встают. Глаголы на -ать, как вставать, работают по этой схеме.</p>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Он … в шесть.</cosy-test-question-text>
+            <cosy-test-item correct="true">встаёт</cosy-test-item>
+            <cosy-test-item>встаю</cosy-test-item>
+            <cosy-test-item>встаёшь</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Она … в больнице.</cosy-test-question-text>
+            <cosy-test-item correct="true">работает</cosy-test-item>
+            <cosy-test-item>работаю</cosy-test-item>
+            <cosy-test-item>работаешь</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Мы … в восемь.</cosy-test-question-text>
+            <cosy-test-item correct="true">завтракаем</cosy-test-item>
+            <cosy-test-item>завтракает</cosy-test-item>
+            <cosy-test-item>завтракаешь</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/enestotas-omada-a.html" label="Правило: настоящее время"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l1-moy-den-s4" title="4. всегда, обычно, никогда" stage="grammar">
+    <cosy-instruction>🔑 Прочитай правило.</cosy-instruction>
+    <ul>
+          <li>Я <strong>всегда</strong> пью кофе. · Он <strong>обычно</strong> работает дома.</li>
+          <li>Мы <strong>часто</strong> смотрим телевизор. · Они <strong>иногда</strong> готовят.</li>
+          <li>Она <strong>никогда не</strong> спит допоздна.</li>
+        </ul>
+    <p>Наречие стоит <strong>перед глаголом</strong>: я всегда пью кофе. С «никогда» нужен двойной отрицательный: она <strong>никогда не</strong> спит.</p>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Он … работает дома.</cosy-test-question-text>
+            <cosy-test-item correct="true">обычно</cosy-test-item>
+            <cosy-test-item>обычный</cosy-test-item>
+            <cosy-test-item>обычно не</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Она … не спит допоздна.</cosy-test-question-text>
+            <cosy-test-item correct="true">никогда</cosy-test-item>
+            <cosy-test-item>никогда не не</cosy-test-item>
+            <cosy-test-item>всегда</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Они … готовят.</cosy-test-question-text>
+            <cosy-test-item correct="true">иногда</cosy-test-item>
+            <cosy-test-item>иногда не</cosy-test-item>
+            <cosy-test-item>иногдай</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/adverbs-frequency.html" label="Правило: наречия частоты"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l1-moy-den-s5" title="5. Практика: мой распорядок" stage="practice">
+    <cosy-instruction>✅ Понятно?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Я … в семь каждый день.</cosy-test-question-text>
+            <cosy-test-item correct="true">встаю</cosy-test-item>
+            <cosy-test-item>встаёт</cosy-test-item>
+            <cosy-test-item>встаёшь</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Он никогда не … телевизор утром.</cosy-test-question-text>
+            <cosy-test-item correct="true">смотрит</cosy-test-item>
+            <cosy-test-item>смотрю</cosy-test-item>
+            <cosy-test-item>смотришь</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Мы … обедаем в час.</cosy-test-question-text>
+            <cosy-test-item correct="true">обычно</cosy-test-item>
+            <cosy-test-item>обычный</cosy-test-item>
+            <cosy-test-item>обычно не</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Она всегда пьёт кофе.</cosy-select-item-title>
+      <cosy-select-item-title>Она пьёт всегда кофе.</cosy-select-item-title>
+      <cosy-select-item-title>Она всегда пьют кофе.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Читай: A + B. Потом поменяйтесь.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l1-moy-den-s6" title="6. Звуки: «вс», безударное «о», мягкие согласные" stage="pronunciation">
+    <cosy-instruction>🔊 Слушай. Повторяй за мной.</cosy-instruction>
+    <cosy-blockquote>встаю /fstɐˈju/ — «вс» = /fs/
+    просыпаюсь /prəsɨˈpajʉsʲ/ — «сь» мягкий
+    готовить /ɡɐˈtovʲɪtʲ/ — «вь» мягкий
+    обычно /ɐˈbɨtɕnə/ — «чн» = /ʂn/
+    ложиться /lɐˈʐɨtsə/ — «ться» = /tsə/</cosy-blockquote>
+    <ul>
+          <li><strong>вс</strong> в начале = /fs/: встаю.</li>
+          <li><strong>чн</strong> в «обычно» звучит /ʂn/.</li>
+          <li><strong>-ться</strong> = /tsə/: ложиться, просыпаться.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Как звучит «вс» в «встаю»?</cosy-test-question-text>
+            <cosy-test-item correct="true">/fs/</cosy-test-item>
+            <cosy-test-item>/vs/</cosy-test-item>
+            <cosy-test-item>/vz/</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Как звучит «ться» в «ложиться»?</cosy-test-question-text>
+            <cosy-test-item correct="true">/tsə/</cosy-test-item>
+            <cosy-test-item>/tʲsʲa/</cosy-test-item>
+            <cosy-test-item>/tsja/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l1-moy-den-s7" title="7. Утром или вечером?" stage="grammar">
+    <cosy-instruction>📦 Положи каждое слово в свою коробку.</cosy-instruction>
+    <cosy-sort id="ru-w3l1-sort">
+      <cosy-sort-box label="утром" emoji="🌅"/>
+      <cosy-sort-box label="вечером" emoji="🌙"/>
+      <cosy-sort-item box="0">просыпаться</cosy-sort-item>
+      <cosy-sort-item box="0">завтракать</cosy-sort-item>
+      <cosy-sort-item box="1">смотреть телевизор</cosy-sort-item>
+      <cosy-sort-item box="1">ложиться спать</cosy-sort-item>
+      <cosy-sort-item box="0">идти на работу</cosy-sort-item>
+      <cosy-sort-item box="1">готовить ужин</cosy-sort-item>
+      <cosy-sort-item box="0">учиться</cosy-sort-item>
+      <cosy-sort-item box="1">спать</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l1-moy-den-s8" title="8. Диалог: трудный день" stage="input">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Во сколько ты встаёшь?
+    B: В шесть. Утром я всегда занят.
+    A: Ты завтракаешь?
+    B: Обычно да. Потом иду на работу в семь.
+    A: А когда ты приходишь домой?
+    B: В шесть. Готовлю, потом смотрю телевизор.
+    A: У тебя есть свободное время?
+    B: Иногда, в воскресенье.</cosy-blockquote>
+    <cosy-instruction>📚 4 слов. Прочитай, что они значат.</cosy-instruction>
+    <cosy-vocabulary title="Новые слова" language="ru">
+      <cosy-vocabulary-item word="рано" pos="adverb" cosydata="ru:rano:adverb" definition="В начале дня или до нужного времени." example="Я встаю рано утром."/>
+      <cosy-vocabulary-item word="поздно" pos="adverb" cosydata="ru:pozdno:adverb" definition="В конце дня или после нужного времени." example="Уже поздно, пора спать."/>
+      <cosy-vocabulary-item word="занят" pos="adjective" cosydata="ru:zanyatyi:adjective" definition="Поглощённый работой, имеющий много разных дел." example="Мой отец сегодня очень занятый человек на работе."/>
+      <cosy-vocabulary-item word="свободное время" pos="noun" cosydata="ru:svobodnoye-vremya:noun" definition="Часы суток, незанятые учебой и важной работой." example="В свободное время я люблю читать интересные детские сказки."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Понятно?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Я встаю … в шесть.</cosy-test-question-text>
+            <cosy-test-item correct="true">рано</cosy-test-item>
+            <cosy-test-item>поздно</cosy-test-item>
+            <cosy-test-item>занят</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Он работает … , в десять вечера.</cosy-test-question-text>
+            <cosy-test-item correct="true">поздно</cosy-test-item>
+            <cosy-test-item>рано</cosy-test-item>
+            <cosy-test-item>свободно</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>У меня есть … время.</cosy-test-question-text>
+            <cosy-test-item correct="true">свободное</cosy-test-item>
+            <cosy-test-item>занятое</cosy-test-item>
+            <cosy-test-item>позднее</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Читай диалог вместе с учителем.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l1-moy-den-s9" title="9. Спроси о дне" stage="practice">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Во сколько встаёт твоя мама?
+    B: Она встаёт в пять.
+    A: Она работает?
+    B: Да, она работает в больнице.
+    A: Она смотрит телевизор?
+    B: Никогда! Она спит в девять.</cosy-blockquote>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-input placeholder="Он встаёт в … . Она работает в … ."></cosy-input>
+    <cosy-instruction>👥 Читай: A + B. Потом поменяйтесь.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l1-moy-den-s10" title="10. Мой день" stage="freer-practice">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>Я встаю в … .
+    Утром я всегда … .
+    В час я обычно … .
+    Ночью я никогда не … .</cosy-blockquote>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-input placeholder="Я встаю в … ."></cosy-input>
+    <cosy-instruction>🗣️ Скажи вслух.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l1-moy-den-s11" title="11. Конец" stage="cool-down">
+    <cosy-instruction>✅ Сегодня ты знаешь:</cosy-instruction>
+    <ul>
+          <li>двенадцать действий: просыпаться, вставать, завтракать, идти на работу, работать, обедать, приходить домой, готовить, смотреть телевизор, ложиться спать, спать, учиться;</li>
+          <li>я встаю, он встаёт — настоящее время;</li>
+          <li>всегда, обычно, часто, иногда, никогда не — перед глаголом;</li>
+          <li>«Во сколько?», «в семь», «рано», «поздно».</li>
+        </ul>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Я встаю в … . Я всегда … . Я никогда не … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Дома: написать пять предложений о своём дне со словами всегда, обычно и никогда. Два раза.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

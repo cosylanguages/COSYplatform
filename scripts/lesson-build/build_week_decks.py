@@ -24,6 +24,7 @@ LESSONS = {
     'l7': 'week_decks.l7_countries',
     'w2l1': 'week_decks.w2l1_jobs',
     'w2l2': 'week_decks.w2l2_city',
+    'w3l1': 'week_decks.w3l1_routine',
 }
 
 

@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="en-a1-w3-l1-my-day" level="A1" language="en"
+             title="Week 3 · Lesson 1 — My day" unit="Week 3 — Routines">
+  <cosy-slide id="en-a1-w3-l1-my-day-s1" title="1. What time do you get up?" stage="warm-up">
+    <cosy-instruction>👀 Look. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>A: What time do you get up?
+    B: At seven. And you?
+    A: At eight. I work late.
+    B: Do you have breakfast?
+    A: Always! Coffee and bread.
+    B: Me too.</cosy-blockquote>
+    <cosy-instruction>🙋 Say it.</cosy-instruction>
+    <cosy-input placeholder="I get up at … ."></cosy-input>
+    <cosy-instruction>🔁 Once more. Slowly.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w3-l1-my-day-s2" title="2. Twelve actions" stage="input">
+    <cosy-instruction>🔗 Word → picture.</cosy-instruction>
+    <cosy-match id="en-w3l1-match">
+      <cosy-match-item src="lessons/_media/routine/routine-wake-up.svg" alt="1" answer="wake up"/>
+      <cosy-match-item src="lessons/_media/routine/routine-get-up.svg" alt="2" answer="get up"/>
+      <cosy-match-item src="lessons/_media/routine/routine-breakfast.svg" alt="3" answer="have breakfast"/>
+      <cosy-match-item src="lessons/_media/routine/routine-go-to-work.svg" alt="4" answer="go to work"/>
+      <cosy-match-item src="lessons/_media/routine/routine-work.svg" alt="5" answer="work"/>
+      <cosy-match-item src="lessons/_media/routine/routine-lunch.svg" alt="6" answer="have lunch"/>
+      <cosy-match-item src="lessons/_media/routine/routine-come-home.svg" alt="7" answer="come home"/>
+      <cosy-match-item src="lessons/_media/routine/routine-cook.svg" alt="8" answer="cook"/>
+      <cosy-match-item src="lessons/_media/routine/routine-watch-tv.svg" alt="9" answer="watch TV"/>
+      <cosy-match-item src="lessons/_media/routine/routine-go-to-bed.svg" alt="10" answer="go to bed"/>
+      <cosy-match-item src="lessons/_media/routine/routine-sleep.svg" alt="11" answer="sleep"/>
+      <cosy-match-item src="lessons/_media/routine/routine-study.svg" alt="12" answer="study"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 words. Read what they mean.</cosy-instruction>
+    <cosy-vocabulary title="Actions" language="en">
+      <cosy-vocabulary-item word="wake up" icon="lessons/_media/routine-wake-up.svg" pos="verb" cosydata="en:wake-up:verb" definition="to stop sleeping in morning" example="I wake up at six."/>
+      <cosy-vocabulary-item word="get up" icon="lessons/_media/routine-get-up.svg" pos="verb" cosydata="en:get-up:verb" definition="to rise from bed after sleep" example="Get up and eat breakfast."/>
+      <cosy-vocabulary-item word="have breakfast" icon="lessons/_media/routine-breakfast.svg" pos="verb" cosydata="en:have-breakfast:verb" definition="To eat the morning meal." example="She always has breakfast before leaving the house."/>
+      <cosy-vocabulary-item word="go to work" icon="lessons/_media/routine-go-to-work.svg" pos="noun" cosydata="en:go-to-work:noun" definition="traveling to your job place" example="My father goes to work."/>
+      <cosy-vocabulary-item word="work" icon="lessons/_media/routine-work.svg" pos="verb" cosydata="en:work:verb" definition="to perform a job or physical effort" example="My father works in a bank."/>
+      <cosy-vocabulary-item word="have lunch" icon="lessons/_media/routine-lunch.svg" pos="noun" cosydata="en:have-lunch:noun" definition="eating the middle meal of day" example="They have lunch at noon."/>
+      <cosy-vocabulary-item word="come home" icon="lessons/_media/routine-come-home.svg" pos="noun" cosydata="en:come-home:noun" definition="returning to your house place" example="We come home after class."/>
+      <cosy-vocabulary-item word="cook" icon="lessons/_media/routine-cook.svg" pos="verb" cosydata="en:cook:verb" definition="to prepare food using heat" example="Cook fresh rice for dinner."/>
+      <cosy-vocabulary-item word="watch TV" icon="lessons/_media/routine-watch-tv.svg" pos="noun" cosydata="en:watch-tv:noun" definition="looking at television programs" example="They watch TV after dinner."/>
+      <cosy-vocabulary-item word="go to bed" icon="lessons/_media/routine-go-to-bed.svg" pos="noun" cosydata="en:go-to-bed:noun" definition="going to sleep in bed" example="I go to bed at nine."/>
+      <cosy-vocabulary-item word="sleep" icon="lessons/_media/routine-sleep.svg" pos="verb" cosydata="en:sleep:verb" definition="to rest your body and mind with your eyes closed at night" example="Sleep eight hours every night."/>
+      <cosy-vocabulary-item word="study" icon="lessons/_media/routine-study.svg" pos="verb" cosydata="en:study:verb" definition="to learn a subject in school" example="Study English every single day."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Join the pairs.</cosy-instruction>
+    <cosy-pairs id="en-w3l1-pairs">
+      <cosy-pair left="wake up" right="morning"/>
+      <cosy-pair left="have lunch" right="midday"/>
+      <cosy-pair left="come home" right="evening"/>
+      <cosy-pair left="go to bed" right="night"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w3-l1-my-day-s3" title="3. I wake up at seven" stage="grammar">
+    <cosy-instruction>🔑 Read the rule.</cosy-instruction>
+    <ul>
+          <li>I <strong>wake</strong> up at seven. · You <strong>work</strong> at nine.</li>
+          <li>He <strong>wakes</strong> up at seven. · She <strong>works</strong> at nine.</li>
+          <li>We <strong>have</strong> breakfast at eight. · They <strong>go</strong> to bed at eleven.</li>
+        </ul>
+    <p>With <strong>he, she, it</strong> the verb takes <strong>-s</strong>: wake → wakes, work → works, watch → watches, go → goes. The rest of the persons stay the same.</p>
+    <cosy-instruction>✍️ Choose.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>He … up at seven.</cosy-test-question-text>
+            <cosy-test-item>wake</cosy-test-item>
+            <cosy-test-item correct="true">wakes</cosy-test-item>
+            <cosy-test-item>waking</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>She … TV in the evening.</cosy-test-question-text>
+            <cosy-test-item>watch</cosy-test-item>
+            <cosy-test-item correct="true">watches</cosy-test-item>
+            <cosy-test-item>watching</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>I … to bed at eleven.</cosy-test-question-text>
+            <cosy-test-item correct="true">go</cosy-test-item>
+            <cosy-test-item>goes</cosy-test-item>
+            <cosy-test-item>going</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/en/grammar/a1/topics/present-simple.html" label="The full rule: the present simple"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w3-l1-my-day-s4" title="4. always, usually, never" stage="grammar">
+    <cosy-instruction>🔑 Read the rule.</cosy-instruction>
+    <ul>
+          <li>I <strong>always</strong> drink coffee. · He <strong>usually</strong> works at home.</li>
+          <li>We <strong>often</strong> watch TV. · They <strong>sometimes</strong> cook.</li>
+          <li>She <strong>never</strong> sleeps late.</li>
+        </ul>
+    <p>The frequency word goes <strong>before the verb</strong>: I always drink coffee. After <strong>be</strong> it goes after: he is always late.</p>
+    <cosy-instruction>✍️ Choose.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>He … works at home.</cosy-test-question-text>
+            <cosy-test-item correct="true">usually</cosy-test-item>
+            <cosy-test-item>usual</cosy-test-item>
+            <cosy-test-item>usualy</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>She is … late.</cosy-test-question-text>
+            <cosy-test-item correct="true">always</cosy-test-item>
+            <cosy-test-item>alway</cosy-test-item>
+            <cosy-test-item>alwayses</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>They … cook on Sunday.</cosy-test-question-text>
+            <cosy-test-item correct="true">sometimes</cosy-test-item>
+            <cosy-test-item>sometime</cosy-test-item>
+            <cosy-test-item>some times</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/en/grammar/a1/topics/adverbs-frequency.html" label="The full rule: frequency adverbs"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w3-l1-my-day-s5" title="5. Practice: my routine" stage="practice">
+    <cosy-instruction>✅ Did you get it?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>I … up at seven every day.</cosy-test-question-text>
+            <cosy-test-item correct="true">wake</cosy-test-item>
+            <cosy-test-item>wakes</cosy-test-item>
+            <cosy-test-item>waking</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>He never … TV in the morning.</cosy-test-question-text>
+            <cosy-test-item>watch</cosy-test-item>
+            <cosy-test-item correct="true">watches</cosy-test-item>
+            <cosy-test-item>watching</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>We … have lunch at one.</cosy-test-question-text>
+            <cosy-test-item correct="true">usually</cosy-test-item>
+            <cosy-test-item>usual</cosy-test-item>
+            <cosy-test-item>usuallys</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Choose.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">She always drinks coffee.</cosy-select-item-title>
+      <cosy-select-item-title>She drinks always coffee.</cosy-select-item-title>
+      <cosy-select-item-title>She always drink coffee.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Read: A + B. Then swap.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w3-l1-my-day-s6" title="6. Sounds: -s after the verb" stage="pronunciation">
+    <cosy-instruction>🔊 Listen. Say it with me.</cosy-instruction>
+    <cosy-blockquote>wakes /weɪks/ — /s/ after k
+    works /wɜːks/ — /s/ after k
+    goes /ɡəʊz/ — /z/ after a vowel
+    watches /ˈwɒtʃɪz/ — /ɪz/ after ch
+    studies /ˈstʌd.iz/ — y → ies</cosy-blockquote>
+    <ul>
+          <li><strong>-s</strong> is /s/ after p, t, k, f: works, sleeps.</li>
+          <li><strong>-s</strong> is /z/ after a vowel or b, d, g, l, m, n, r, v: goes, comes.</li>
+          <li><strong>-es</strong> is /ɪz/ after s, sh, ch, x: watches, finishes.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>How does «-s» sound in « works »?</cosy-test-question-text>
+            <cosy-test-item correct="true">/s/</cosy-test-item>
+            <cosy-test-item>/z/</cosy-test-item>
+            <cosy-test-item>/ɪz/</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>How does «-es» sound in « watches »?</cosy-test-question-text>
+            <cosy-test-item correct="true">/ɪz/</cosy-test-item>
+            <cosy-test-item>/s/</cosy-test-item>
+            <cosy-test-item>/z/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w3-l1-my-day-s7" title="7. Morning or evening?" stage="grammar">
+    <cosy-instruction>📦 Put each word in its box.</cosy-instruction>
+    <cosy-sort id="en-w3l1-sort">
+      <cosy-sort-box label="in the morning" emoji="🌅"/>
+      <cosy-sort-box label="in the evening" emoji="🌙"/>
+      <cosy-sort-item box="0">wake up</cosy-sort-item>
+      <cosy-sort-item box="0">have breakfast</cosy-sort-item>
+      <cosy-sort-item box="1">watch TV</cosy-sort-item>
+      <cosy-sort-item box="1">go to bed</cosy-sort-item>
+      <cosy-sort-item box="0">go to work</cosy-sort-item>
+      <cosy-sort-item box="1">cook dinner</cosy-sort-item>
+      <cosy-sort-item box="0">study</cosy-sort-item>
+      <cosy-sort-item box="1">sleep</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w3-l1-my-day-s8" title="8. The dialogue: a busy day" stage="input">
+    <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>A: What time do you get up?
+    B: At six. I am always busy in the morning.
+    A: Do you have breakfast?
+    B: Usually. Then I go to work at seven.
+    A: And when do you come home?
+    B: At six. I cook, then I watch TV.
+    A: Do you have free time?
+    B: Sometimes, on Sunday.</cosy-blockquote>
+    <cosy-instruction>📚 4 words. Read what they mean.</cosy-instruction>
+    <cosy-vocabulary title="New words" language="en">
+      <cosy-vocabulary-item word="early" pos="adjective" cosydata="en:early:adjective" definition="happening before the usual time" example="Wake up early in the morning."/>
+      <cosy-vocabulary-item word="late" pos="adjective" cosydata="en:late:adjective" definition="happening after the usual time" example="Do not arrive late class."/>
+      <cosy-vocabulary-item word="busy" pos="adjective" cosydata="en:busy:adjective" definition="having a lot of things to do" example="My mother is busy in the kitchen."/>
+      <cosy-vocabulary-item word="free time" pos="noun" cosydata="en:free-time:noun" definition="time when you are not working or studying" example="How do you like to spend your free time on weekends?"/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Did you get it?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>I get up … at six.</cosy-test-question-text>
+            <cosy-test-item correct="true">early</cosy-test-item>
+            <cosy-test-item>late</cosy-test-item>
+            <cosy-test-item>busy</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>He works … , at ten in the evening.</cosy-test-question-text>
+            <cosy-test-item correct="true">late</cosy-test-item>
+            <cosy-test-item>early</cosy-test-item>
+            <cosy-test-item>free</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>I have … time on Sunday.</cosy-test-question-text>
+            <cosy-test-item correct="true">free</cosy-test-item>
+            <cosy-test-item>busy</cosy-test-item>
+            <cosy-test-item>late</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Read the dialogue with the teacher.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w3-l1-my-day-s9" title="9. Ask about a day" stage="practice">
+    <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>A: What time does your mother get up?
+    B: She gets up at five.
+    A: Does she work?
+    B: Yes, she works in a hospital.
+    A: Does she watch TV?
+    B: Never! She sleeps at nine.</cosy-blockquote>
+    <cosy-instruction>✍️ Write.</cosy-instruction>
+    <cosy-input placeholder="He gets up at … . She works at … ."></cosy-input>
+    <cosy-instruction>👥 Read: A + B. Then swap.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w3-l1-my-day-s10" title="10. My day" stage="freer-practice">
+    <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>I get up at … .
+    I always … in the morning.
+    I usually … at one o’clock.
+    I never … at night.</cosy-blockquote>
+    <cosy-instruction>✍️ Write.</cosy-instruction>
+    <cosy-input placeholder="I get up at … ."></cosy-input>
+    <cosy-instruction>🗣️ Say it out loud.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w3-l1-my-day-s11" title="11. The end" stage="cool-down">
+    <cosy-instruction>✅ Today you know:</cosy-instruction>
+    <ul>
+          <li>twelve actions: wake up, get up, have breakfast, go to work, work, have lunch, come home, cook, watch TV, go to bed, sleep, study;</li>
+          <li>he wakes, she works — the -s;</li>
+          <li>always, usually, often, sometimes, never — before the verb;</li>
+          <li>«What time do you get up?», «at seven», «early», «late».</li>
+        </ul>
+    <cosy-instruction>✍️ Write.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>I get up at … . I always … . I never … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Home: write five sentences about your day with always, usually and never. Twice.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

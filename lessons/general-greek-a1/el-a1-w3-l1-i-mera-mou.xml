@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="el-a1-w3-l1-i-mera-mou" level="A1" language="el"
+             title="Εβδομάδα 3 · Μάθημα 1 — Η μέρα μου" unit="Εβδομάδα 3 — Η καθημερινότητα">
+  <cosy-slide id="el-a1-w3-l1-i-mera-mou-s1" title="1. Τι ώρα ξυπνάς;" stage="warm-up">
+    <cosy-instruction>👀 Κοίτα. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>A: Τι ώρα ξυπνάς;
+    B: Στις επτά. Κι εσύ;
+    A: Στις οκτώ. Δουλεύω μέχρι αργά.
+    B: Τρως πρωινό;
+    A: Πάντα! Καφέ και ψωμί.
+    B: Κι εγώ.</cosy-blockquote>
+    <cosy-instruction>🙋 Πες το.</cosy-instruction>
+    <cosy-input placeholder="Ξυπνάω στις … ."></cosy-input>
+    <cosy-instruction>🔁 Άλλη μία φορά. Αργά.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l1-i-mera-mou-s2" title="2. Δώδεκα πράξεις" stage="input">
+    <cosy-instruction>🔗 Λέξη → εικόνα.</cosy-instruction>
+    <cosy-match id="el-w3l1-match">
+      <cosy-match-item src="lessons/_media/routine/routine-wake-up.svg" alt="1" answer="ξυπνάω"/>
+      <cosy-match-item src="lessons/_media/routine/routine-get-up.svg" alt="2" answer="σηκώνομαι"/>
+      <cosy-match-item src="lessons/_media/routine/routine-breakfast.svg" alt="3" answer="τρώω πρωινό"/>
+      <cosy-match-item src="lessons/_media/routine/routine-go-to-work.svg" alt="4" answer="πηγαίνω στη δουλειά"/>
+      <cosy-match-item src="lessons/_media/routine/routine-work.svg" alt="5" answer="δουλεύω"/>
+      <cosy-match-item src="lessons/_media/routine/routine-lunch.svg" alt="6" answer="τρώω μεσημεριανό"/>
+      <cosy-match-item src="lessons/_media/routine/routine-come-home.svg" alt="7" answer="γυρίζω σπίτι"/>
+      <cosy-match-item src="lessons/_media/routine/routine-cook.svg" alt="8" answer="μαγειρεύω"/>
+      <cosy-match-item src="lessons/_media/routine/routine-watch-tv.svg" alt="9" answer="βλέπω τηλεόραση"/>
+      <cosy-match-item src="lessons/_media/routine/routine-go-to-bed.svg" alt="10" answer="πηγαίνω για ύπνο"/>
+      <cosy-match-item src="lessons/_media/routine/routine-sleep.svg" alt="11" answer="κοιμάμαι"/>
+      <cosy-match-item src="lessons/_media/routine/routine-study.svg" alt="12" answer="διαβάζω"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
+    <cosy-vocabulary title="Οι πράξεις" language="el">
+      <cosy-vocabulary-item word="ξυπνάω" icon="lessons/_media/routine-wake-up.svg" pos="verb" cosydata="el:xypnao:verb" definition="σταματώ να κοιμάμαι" example="Ξυπνάω στις επτά κάθε πρωί."/>
+      <cosy-vocabulary-item word="σηκώνομαι" icon="lessons/_media/routine-get-up.svg" pos="verb" cosydata="el:sikonomai:verb" definition="στέκομαι όρθιος από τη θέση μου" example="Σηκώνομαι νωρίς το πρωί από το κρεβάτι."/>
+      <cosy-vocabulary-item word="τρώω πρωινό" icon="lessons/_media/routine-breakfast.svg" pos="phrase" cosydata="el:troo-proino:phrase" definition="καταναλώνω το πρώτο γεύμα της ημέρας" example="Τρώω πρωινό κάθε μέρα στις οκτώ."/>
+      <cosy-vocabulary-item word="πηγαίνω στη δουλειά" icon="lessons/_media/routine-go-to-work.svg" pos="verb" cosydata="el:pigaino:verb" definition="μεταβαίνω σε έναν τόπο" example="Πηγαίνω στο σχολείο το πρωί."/>
+      <cosy-vocabulary-item word="δουλεύω" icon="lessons/_media/routine-work.svg" pos="verb" cosydata="el:doyleyo:verb" definition="εργάζομαι επαγγελματικά" example="Δουλεύω σε ένα γραφείο."/>
+      <cosy-vocabulary-item word="τρώω μεσημεριανό" icon="lessons/_media/routine-lunch.svg" pos="noun" cosydata="el:mesimeriano:noun" definition="το κύριο γεύμα το μεσημέρι" example="Το μεσημεριανό φαγητό είναι έτοιμο."/>
+      <cosy-vocabulary-item word="γυρίζω σπίτι" icon="lessons/_media/routine-come-home.svg" pos="verb" cosydata="el:gyrizo:verb" definition="Αλλάζω κατεύθυνση ή επιστρέφω." example="Γυρίζω σπίτι με το λεωφορείο."/>
+      <cosy-vocabulary-item word="μαγειρεύω" icon="lessons/_media/routine-cook.svg" pos="verb" cosydata="el:magireyo:verb" definition="ετοιμάζω φαγητό" example="Μαγειρεύω νόστιμη σούπα το βράδυ."/>
+      <cosy-vocabulary-item word="βλέπω τηλεόραση" icon="lessons/_media/routine-watch-tv.svg" pos="phrase" cosydata="el:vlepo-tileorasi:phrase" definition="κοιτάζω προγράμματα στην τηλεόραση" example="Βλέπω τηλεόραση το βράδυ."/>
+      <cosy-vocabulary-item word="πηγαίνω για ύπνο" icon="lessons/_media/routine-go-to-bed.svg" pos="noun" cosydata="" definition="πηγαίνω στο δωμάτιό μου το βράδυ"/>
+      <cosy-vocabulary-item word="κοιμάμαι" icon="lessons/_media/routine-sleep.svg" pos="verb" cosydata="el:koimamai:verb" definition="αναπαύομαι σε κατάσταση ύπνου" example="Κοιμάμαι οκτώ ώρες κάθε νύχτα."/>
+      <cosy-vocabulary-item word="διαβάζω" icon="lessons/_media/routine-study.svg" pos="verb" cosydata="el:diavazo:verb" definition="κατανοώ γραπτό κείμενο" example="Διαβάζω ένα βιβλίο το βράδυ."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Ένωσε τα ζευγάρια.</cosy-instruction>
+    <cosy-pairs id="el-w3l1-pairs">
+      <cosy-pair left="ξυπνάω" right="πρωί"/>
+      <cosy-pair left="τρώω μεσημεριανό" right="μεσημέρι"/>
+      <cosy-pair left="γυρίζω σπίτι" right="βράδυ"/>
+      <cosy-pair left="κοιμάμαι" right="νύχτα"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l1-i-mera-mou-s3" title="3. Ξυπνάω στις επτά" stage="grammar">
+    <cosy-instruction>🔑 Διάβασε τον κανόνα.</cosy-instruction>
+    <ul>
+          <li><strong>Ξυπνάω</strong> στις επτά. · <strong>Ξυπνάς</strong> στις οκτώ.</li>
+          <li><strong>Ξυπνάει</strong> στις έξι. · <strong>Δουλεύει</strong> στις εννιά.</li>
+          <li><strong>Τρώμε</strong> στις οκτώ. · <strong>Κοιμούνται</strong> στις έντεκα.</li>
+        </ul>
+    <p>Ο ενεστώτας αλλάζει κατά πρόσωπο: ξυπνάω, ξυπνάς, ξυπνάει, ξυπνάμε, ξυπνάτε, ξυπνάνε. Τα ρήματα σε -άω ακολουθούν αυτό το σχήμα.</p>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Αυτός … στις έξι.</cosy-test-question-text>
+            <cosy-test-item correct="true">ξυπνάει</cosy-test-item>
+            <cosy-test-item>ξυπνάω</cosy-test-item>
+            <cosy-test-item>ξυπνάς</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Αυτή … σε νοσοκομείο.</cosy-test-question-text>
+            <cosy-test-item correct="true">δουλεύει</cosy-test-item>
+            <cosy-test-item>δουλεύω</cosy-test-item>
+            <cosy-test-item>δουλεύεις</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Εμείς … στις οκτώ.</cosy-test-question-text>
+            <cosy-test-item correct="true">τρώμε</cosy-test-item>
+            <cosy-test-item>τρώει</cosy-test-item>
+            <cosy-test-item>τρως</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/el/grammar/a1/topics/enestotas-omada-a.html" label="Ο κανόνας: ενεστώτας"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l1-i-mera-mou-s4" title="4. πάντα, συνήθως, ποτέ" stage="grammar">
+    <cosy-instruction>🔑 Διάβασε τον κανόνα.</cosy-instruction>
+    <ul>
+          <li><strong>Πάντα</strong> πίνω καφέ. · <strong>Συνήθως</strong> δουλεύει στο σπίτι.</li>
+          <li><strong>Συχνά</strong> βλέπουμε τηλεόραση. · <strong>Μερικές φορές</strong> μαγειρεύουν.</li>
+          <li><strong>Δεν</strong> κοιμάται <strong>ποτέ</strong> αργά.</li>
+        </ul>
+    <p>Το επίρρημα συχνότητας μπαίνει <strong>πριν από το ρήμα</strong>: πάντα πίνω καφέ. Με άρνηση: <strong>δεν … ποτέ</strong>.</p>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… δουλεύει στο σπίτι.</cosy-test-question-text>
+            <cosy-test-item correct="true">Συνήθως</cosy-test-item>
+            <cosy-test-item>Συνήθειο</cosy-test-item>
+            <cosy-test-item>Συνήθως να</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Δεν κοιμάται … αργά.</cosy-test-question-text>
+            <cosy-test-item correct="true">ποτέ</cosy-test-item>
+            <cosy-test-item>ποτέ δεν</cosy-test-item>
+            <cosy-test-item>δεν ποτέ</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… μαγειρεύουν.</cosy-test-question-text>
+            <cosy-test-item correct="true">Μερικές φορές</cosy-test-item>
+            <cosy-test-item>Μερικά φορές</cosy-test-item>
+            <cosy-test-item>Μερικοί φορές</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/el/grammar/a1/topics/epirrimata-sychnotitas.html" label="Ο κανόνας: επιρρήματα συχνότητας"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l1-i-mera-mou-s5" title="5. Εξάσκηση: η καθημερινότητά μου" stage="practice">
+    <cosy-instruction>✅ Το κατάλαβες;</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… στις επτά κάθε μέρα.</cosy-test-question-text>
+            <cosy-test-item correct="true">Ξυπνάω</cosy-test-item>
+            <cosy-test-item>Ξυπνάει</cosy-test-item>
+            <cosy-test-item>Ξυπνάς</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Δεν βλέπει … τηλεόραση το πρωί.</cosy-test-question-text>
+            <cosy-test-item correct="true">ποτέ</cosy-test-item>
+            <cosy-test-item>δεν ποτέ</cosy-test-item>
+            <cosy-test-item>ποτέ δεν</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… τρώμε στις μία.</cosy-test-question-text>
+            <cosy-test-item correct="true">Συνήθως</cosy-test-item>
+            <cosy-test-item>Συνήθειο</cosy-test-item>
+            <cosy-test-item>Συνήθως να</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Πάντα πίνει καφέ.</cosy-select-item-title>
+      <cosy-select-item-title correct="true">Πίνει πάντα καφέ.</cosy-select-item-title>
+      <cosy-select-item-title>Πάντα πίνει καφέ δεν.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Διάβασε: A + B. Μετά αλλάξτε.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l1-i-mera-mou-s6" title="6. Οι ήχοι: «ξ», «ψ», «γγ»" stage="pronunciation">
+    <cosy-instruction>🔊 Άκου. Επανάλαβε μαζί μου.</cosy-instruction>
+    <cosy-blockquote>ξυπνάω /ksiˈpna.o/ — «ξ» = /ks/
+    ψωμί /psoˈmi/ — «ψ» = /ps/
+    αργά /arˈɣa/ — «γ» = /ɣ/
+    βράδυ /ˈvra.ði/ — «δ» = /ð/
+    πρωί /proˈi/ — δύο φωνήεντα χωριστά</cosy-blockquote>
+    <ul>
+          <li><strong>ξ</strong> = /ks/ : ξυπνάω.</li>
+          <li><strong>ψ</strong> = /ps/ : ψωμί.</li>
+          <li><strong>γ</strong> πριν από α, ο = /ɣ/ : αργά.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Πώς ακούγεται το «ξ» στο «ξυπνάω»;</cosy-test-question-text>
+            <cosy-test-item correct="true">/ks/</cosy-test-item>
+            <cosy-test-item>/z/</cosy-test-item>
+            <cosy-test-item>/k/</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Πώς ακούγεται το «ψ» στο «ψωμί»;</cosy-test-question-text>
+            <cosy-test-item correct="true">/ps/</cosy-test-item>
+            <cosy-test-item>/b/</cosy-test-item>
+            <cosy-test-item>/p/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l1-i-mera-mou-s7" title="7. Το πρωί ή το βράδυ;" stage="grammar">
+    <cosy-instruction>📦 Βάλε κάθε λέξη στο κουτί της.</cosy-instruction>
+    <cosy-sort id="el-w3l1-sort">
+      <cosy-sort-box label="το πρωί" emoji="🌅"/>
+      <cosy-sort-box label="το βράδυ" emoji="🌙"/>
+      <cosy-sort-item box="0">ξυπνάω</cosy-sort-item>
+      <cosy-sort-item box="0">τρώω πρωινό</cosy-sort-item>
+      <cosy-sort-item box="1">βλέπω τηλεόραση</cosy-sort-item>
+      <cosy-sort-item box="1">κοιμάμαι</cosy-sort-item>
+      <cosy-sort-item box="0">πηγαίνω στη δουλειά</cosy-sort-item>
+      <cosy-sort-item box="1">μαγειρεύω βραδινό</cosy-sort-item>
+      <cosy-sort-item box="0">διαβάζω</cosy-sort-item>
+      <cosy-sort-item box="1">πηγαίνω για ύπνο</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l1-i-mera-mou-s8" title="8. Ο διάλογος: μια γεμάτη μέρα" stage="input">
+    <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>A: Τι ώρα ξυπνάς;
+    B: Στις έξι. Το πρωί είμαι πάντα απασχολημένος.
+    A: Τρως πρωινό;
+    B: Συνήθως. Μετά πηγαίνω στη δουλειά στις επτά.
+    A: Και πότε γυρίζεις;
+    B: Στις έξι. Μαγειρεύω, μετά βλέπω τηλεόραση.
+    A: Έχεις ελεύθερο χρόνο;
+    B: Μερικές φορές, την Κυριακή.</cosy-blockquote>
+    <cosy-instruction>📚 4 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
+    <cosy-vocabulary title="Νέες λέξεις" language="el">
+      <cosy-vocabulary-item word="νωρίς" pos="adverb" cosydata="el:noris:adverb" definition="πριν από την καθορισμένη ώρα" example="Ήρθα νωρίς στο ραντεβού."/>
+      <cosy-vocabulary-item word="αργά" pos="adverb" cosydata="el:arga:adverb" definition="μετά την καθορισμένη ώρα" example="Έφτασα αργά στο σπίτι."/>
+      <cosy-vocabulary-item word="απασχολημένος" pos="adjective" cosydata="el:apascholimenos:adjective" definition="που έχει πολλή δουλειά να κάνει" example="Ο πατέρας είναι πολύ απασχολημένος σήμερα."/>
+      <cosy-vocabulary-item word="ελεύθερος χρόνος" pos="phrase" cosydata="el:eleftheros-chronos:phrase" definition="Ο χρόνος που δεν δουλεύουμε και κάνουμε ό,τι θέλουμε." example="Στον ελεύθερο χρόνο μου διαβάζω."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Το κατάλαβες;</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Ξυπνάω … στις έξι.</cosy-test-question-text>
+            <cosy-test-item correct="true">νωρίς</cosy-test-item>
+            <cosy-test-item>αργά</cosy-test-item>
+            <cosy-test-item>απασχολημένος</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Δουλεύει μέχρι … .</cosy-test-question-text>
+            <cosy-test-item correct="true">αργά</cosy-test-item>
+            <cosy-test-item>νωρίς</cosy-test-item>
+            <cosy-test-item>ελεύθερα</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Έχω … χρόνο την Κυριακή.</cosy-test-question-text>
+            <cosy-test-item correct="true">ελεύθερο</cosy-test-item>
+            <cosy-test-item>απασχολημένο</cosy-test-item>
+            <cosy-test-item>αργό</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Διάβασε τον διάλογο με τον δάσκαλο.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l1-i-mera-mou-s9" title="9. Ρώτα για μια μέρα" stage="practice">
+    <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>A: Τι ώρα ξυπνάει η μαμά σου;
+    B: Ξυπνάει στις πέντε.
+    A: Δουλεύει;
+    B: Ναι, δουλεύει σε νοσοκομείο.
+    A: Βλέπει τηλεόραση;
+    B: Ποτέ! Κοιμάται στις εννιά.</cosy-blockquote>
+    <cosy-instruction>✍️ Γράψε.</cosy-instruction>
+    <cosy-input placeholder="Ξυπνάει στις … . Δουλεύει στις … ."></cosy-input>
+    <cosy-instruction>👥 Διάβασε: A + B. Μετά αλλάξτε.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l1-i-mera-mou-s10" title="10. Η μέρα μου" stage="freer-practice">
+    <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>Ξυπνάω στις … .
+    Το πρωί πάντα … .
+    Στη μία συνήθως … .
+    Τη νύχτα δεν … ποτέ … .</cosy-blockquote>
+    <cosy-instruction>✍️ Γράψε.</cosy-instruction>
+    <cosy-input placeholder="Ξυπνάω στις … ."></cosy-input>
+    <cosy-instruction>🗣️ Πες το δυνατά.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l1-i-mera-mou-s11" title="11. Το τέλος" stage="cool-down">
+    <cosy-instruction>✅ Σήμερα ξέρεις:</cosy-instruction>
+    <ul>
+          <li>δώδεκα πράξεις: ξυπνάω, σηκώνομαι, τρώω πρωινό, πηγαίνω στη δουλειά, δουλεύω, τρώω μεσημεριανό, γυρίζω σπίτι, μαγειρεύω, βλέπω τηλεόραση, πηγαίνω για ύπνο, κοιμάμαι, διαβάζω·</li>
+          <li>ξυπνάω, ξυπνάς, ξυπνάει — ενεστώτας·</li>
+          <li>πάντα, συνήθως, συχνά, μερικές φορές, ποτέ — πριν από το ρήμα·</li>
+          <li>«Τι ώρα;», «στις επτά», «νωρίς», «αργά».</li>
+        </ul>
+    <cosy-instruction>✍️ Γράψε.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Ξυπνάω στις … . Πάντα … . Δεν … ποτέ … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Στο σπίτι: γράψε πέντε προτάσεις για τη μέρα σου με πάντα, συνήθως και ποτέ. Δύο φορές.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

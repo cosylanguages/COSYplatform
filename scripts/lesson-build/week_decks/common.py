@@ -251,9 +251,13 @@ def _load_cosydata():
     return _COSYDATA
 
 
-def word(lang, text, icon, fallback, example=None, pos='noun'):
-    """One vocabulary row. The definition and example come from COSYdata when it has the word."""
-    record = _load_cosydata().get(lang, {}).get(text)
+def word(lang, text, icon, fallback, example=None, pos='noun', key=None):
+    """One vocabulary row. The definition and example come from COSYdata when it has the word.
+
+    ``key`` looks up a different headword than the one displayed: COSYdata files «regarder la
+    télévision» as a phrase, so a deck row «regarder la télé» passes the phrase as its key.
+    """
+    record = _load_cosydata().get(lang, {}).get(key or text)
     if record:
         return {
             'word': text, 'icon': icon,

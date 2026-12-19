@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="fr-a1-w3-l1-ma-journee" level="A1" language="fr"
+             title="Semaine 3 · Leçon 1 — Ma journée" unit="Semaine 3 — La routine">
+  <cosy-slide id="fr-a1-w3-l1-ma-journee-s1" title="1. À quelle heure tu te lèves ?" stage="warm-up">
+    <cosy-instruction>👀 Regarde. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : À quelle heure tu te lèves ?
+    B : À sept heures. Et toi ?
+    A : À huit heures. Je travaille tard.
+    B : Tu prends le petit-déjeuner ?
+    A : Toujours ! Un café et du pain.
+    B : Moi aussi.</cosy-blockquote>
+    <cosy-instruction>🙋 Dis-le.</cosy-instruction>
+    <cosy-input placeholder="Je me lève à … ."></cosy-input>
+    <cosy-instruction>🔁 Encore une fois. Doucement.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-l1-ma-journee-s2" title="2. Douze actions" stage="input">
+    <cosy-instruction>🔗 Mot → image.</cosy-instruction>
+    <cosy-match id="fr-w3l1-match">
+      <cosy-match-item src="lessons/_media/routine/routine-wake-up.svg" alt="1" answer="se réveiller"/>
+      <cosy-match-item src="lessons/_media/routine/routine-get-up.svg" alt="2" answer="se lever"/>
+      <cosy-match-item src="lessons/_media/routine/routine-breakfast.svg" alt="3" answer="prendre le petit-déjeuner"/>
+      <cosy-match-item src="lessons/_media/routine/routine-go-to-work.svg" alt="4" answer="aller au travail"/>
+      <cosy-match-item src="lessons/_media/routine/routine-work.svg" alt="5" answer="travailler"/>
+      <cosy-match-item src="lessons/_media/routine/routine-lunch.svg" alt="6" answer="déjeuner"/>
+      <cosy-match-item src="lessons/_media/routine/routine-come-home.svg" alt="7" answer="rentrer à la maison"/>
+      <cosy-match-item src="lessons/_media/routine/routine-cook.svg" alt="8" answer="cuisiner"/>
+      <cosy-match-item src="lessons/_media/routine/routine-watch-tv.svg" alt="9" answer="regarder la télé"/>
+      <cosy-match-item src="lessons/_media/routine/routine-go-to-bed.svg" alt="10" answer="se coucher"/>
+      <cosy-match-item src="lessons/_media/routine/routine-sleep.svg" alt="11" answer="dormir"/>
+      <cosy-match-item src="lessons/_media/routine/routine-study.svg" alt="12" answer="étudier"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 mots. Lis ce qu’ils veulent dire.</cosy-instruction>
+    <cosy-vocabulary title="Les actions" language="fr">
+      <cosy-vocabulary-item word="se réveiller" icon="lessons/_media/routine-wake-up.svg" pos="verb" cosydata="fr:se-reveiller:verb" definition="Cesser de dormir." example="Je me réveille à sept heures."/>
+      <cosy-vocabulary-item word="se lever" icon="lessons/_media/routine-get-up.svg" pos="verb" cosydata="fr:se-lever:verb" definition="Se mettre sur ses pieds." example="Je me lève tôt tous les matins."/>
+      <cosy-vocabulary-item word="prendre le petit-déjeuner" icon="lessons/_media/routine-breakfast.svg" pos="phrase" cosydata="fr:prendre-le-petit-dejeuner:phrase" definition="Manger le premier repas de la journée." example="Je prends le petit-déjeuner à la maison."/>
+      <cosy-vocabulary-item word="aller au travail" icon="lessons/_media/routine-go-to-work.svg" pos="noun" cosydata="" definition="partir de la maison pour ton travail"/>
+      <cosy-vocabulary-item word="travailler" icon="lessons/_media/routine-work.svg" pos="verb" cosydata="fr:travailler:verb" definition="Faire un métier pour gagner de l'argent." example="Mon père travaille dans un grand bureau."/>
+      <cosy-vocabulary-item word="déjeuner" icon="lessons/_media/routine-lunch.svg" pos="verb" cosydata="fr:dejeuner:verb" definition="Prendre le repas de midi." example="Nous déjeunons ensemble à midi."/>
+      <cosy-vocabulary-item word="rentrer à la maison" icon="lessons/_media/routine-come-home.svg" pos="verb" cosydata="fr:rentrer:verb" definition="Entrer de nouveau ; revenir à l'intérieur." example="Je rentre à la maison après le travail."/>
+      <cosy-vocabulary-item word="cuisiner" icon="lessons/_media/routine-cook.svg" pos="verb" cosydata="fr:cuisiner:verb" definition="Préparer des repas ou des plats." example="Mon père aime cuisiner pour toute la famille."/>
+      <cosy-vocabulary-item word="regarder la télé" icon="lessons/_media/routine-watch-tv.svg" pos="phrase" cosydata="fr:regarder-la-television:phrase" definition="Voir un film à la télévision." example="Regarder la télévision est très plaisant."/>
+      <cosy-vocabulary-item word="se coucher" icon="lessons/_media/routine-go-to-bed.svg" pos="noun" cosydata="" definition="aller dans ta chambre le soir"/>
+      <cosy-vocabulary-item word="dormir" icon="lessons/_media/routine-sleep.svg" pos="verb" cosydata="fr:dormir:verb" definition="Être calme et sans effort." example="Le bébé dort huit heures par nuit."/>
+      <cosy-vocabulary-item word="étudier" icon="lessons/_media/routine-study.svg" pos="verb" cosydata="fr:etudier:verb" definition="Apprendre une matière en lisant et en travaillant." example="Elle étudie le français à l'université."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Relie les paires.</cosy-instruction>
+    <cosy-pairs id="fr-w3l1-pairs">
+      <cosy-pair left="se réveiller" right="le matin"/>
+      <cosy-pair left="déjeuner" right="midi"/>
+      <cosy-pair left="rentrer" right="le soir"/>
+      <cosy-pair left="se coucher" right="la nuit"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-l1-ma-journee-s3" title="3. Je me lève à sept heures" stage="grammar">
+    <cosy-instruction>🔑 Lis la règle.</cosy-instruction>
+    <ul>
+          <li>Je <strong>me lève</strong> à sept heures. · Tu <strong>te lèves</strong> à huit heures.</li>
+          <li>Il <strong>se lève</strong> à six heures. · Elle <strong>se lève</strong> à six heures.</li>
+          <li>Nous <strong>nous levons</strong> à sept heures. · Ils <strong>se lèvent</strong> à huit heures.</li>
+        </ul>
+    <p>Les verbes pronominaux prennent <strong>me, te, se, nous, vous, se</strong> devant le verbe : je me lève, il se couche. Le pronom change avec la personne.</p>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Je … à sept heures.</cosy-test-question-text>
+            <cosy-test-item correct="true">me lève</cosy-test-item>
+            <cosy-test-item>se lève</cosy-test-item>
+            <cosy-test-item>te lèves</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Elle … à dix heures.</cosy-test-question-text>
+            <cosy-test-item correct="true">se couche</cosy-test-item>
+            <cosy-test-item>me couche</cosy-test-item>
+            <cosy-test-item>te couches</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Nous … à huit heures.</cosy-test-question-text>
+            <cosy-test-item correct="true">nous levons</cosy-test-item>
+            <cosy-test-item>se lèvent</cosy-test-item>
+            <cosy-test-item>me lève</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/verbes-pronominaux-present.html" label="La règle : les verbes pronominaux"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-l1-ma-journee-s4" title="4. toujours, souvent, jamais" stage="grammar">
+    <cosy-instruction>🔑 Lis la règle.</cosy-instruction>
+    <ul>
+          <li>Je bois <strong>toujours</strong> du café. · Il travaille <strong>souvent</strong> à la maison.</li>
+          <li>Nous regardons <strong>parfois</strong> la télé. · Elle <strong>ne</strong> dort <strong>jamais</strong> tard.</li>
+          <li>Il est <strong>toujours</strong> en retard.</li>
+        </ul>
+    <p>L’adverbe se place <strong>après le verbe</strong> : je bois toujours du café. Avec <strong>ne … jamais</strong> : elle ne dort jamais tard.</p>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Je bois … du café.</cosy-test-question-text>
+            <cosy-test-item correct="true">toujours</cosy-test-item>
+            <cosy-test-item>toujour</cosy-test-item>
+            <cosy-test-item>toujours de</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Elle ne dort … tard.</cosy-test-question-text>
+            <cosy-test-item correct="true">jamais</cosy-test-item>
+            <cosy-test-item>jamais pas</cosy-test-item>
+            <cosy-test-item>pas jamais</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Il travaille … à la maison.</cosy-test-question-text>
+            <cosy-test-item correct="true">souvent</cosy-test-item>
+            <cosy-test-item>souvent de</cosy-test-item>
+            <cosy-test-item>souvente</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/adverbes-frequence.html" label="La règle : les adverbes de fréquence"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-l1-ma-journee-s5" title="5. Entraînement : ma routine" stage="practice">
+    <cosy-instruction>✅ Tu as compris ?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Je … à sept heures chaque jour.</cosy-test-question-text>
+            <cosy-test-item correct="true">me lève</cosy-test-item>
+            <cosy-test-item>se lève</cosy-test-item>
+            <cosy-test-item>me lèves</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Il ne regarde … la télé le matin.</cosy-test-question-text>
+            <cosy-test-item correct="true">jamais</cosy-test-item>
+            <cosy-test-item>pas jamais</cosy-test-item>
+            <cosy-test-item>jamais pas</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Nous déjeunons … à une heure.</cosy-test-question-text>
+            <cosy-test-item correct="true">souvent</cosy-test-item>
+            <cosy-test-item>souvent de</cosy-test-item>
+            <cosy-test-item>souvente</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Elle boit toujours du café.</cosy-select-item-title>
+      <cosy-select-item-title>Elle boit du café toujours.</cosy-select-item-title>
+      <cosy-select-item-title>Elle toujours boit du café.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Lis : A + B. Puis changez.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-l1-ma-journee-s6" title="6. Les sons : « eu », les nasales, le « r »" stage="pronunciation">
+    <cosy-instruction>🔊 Écoute. Répète avec moi.</cosy-instruction>
+    <cosy-blockquote>je me lève /ʒə mə lɛv/ — « eu » = /ə/
+    matin /ma.tɛ̃/ — nasale /ɛ̃/
+    souvent /su.vɑ̃/ — nasale /ɑ̃/
+    toujours /tu.ʒuʁ/ — « our » = /uʁ/
+    travailler /tʁa.va.je/ — « ill » = /j/</cosy-blockquote>
+    <ul>
+          <li><strong>eu</strong> dans « je » est muet /ə/.</li>
+          <li><strong>in</strong> et <strong>en</strong> sont nasaux : matin, souvent.</li>
+          <li><strong>ill</strong> = /j/ : travailler, réveiller.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>« in » dans « matin » est :</cosy-test-question-text>
+            <cosy-test-item correct="true">nasal</cosy-test-item>
+            <cosy-test-item>muet</cosy-test-item>
+            <cosy-test-item>/in/</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>« ill » dans « travailler » est :</cosy-test-question-text>
+            <cosy-test-item correct="true">/j/</cosy-test-item>
+            <cosy-test-item>/il/</cosy-test-item>
+            <cosy-test-item>/l/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-l1-ma-journee-s7" title="7. Le matin ou le soir ?" stage="grammar">
+    <cosy-instruction>📦 Mets chaque mot dans sa case.</cosy-instruction>
+    <cosy-sort id="fr-w3l1-sort">
+      <cosy-sort-box label="le matin" emoji="🌅"/>
+      <cosy-sort-box label="le soir" emoji="🌙"/>
+      <cosy-sort-item box="0">se réveiller</cosy-sort-item>
+      <cosy-sort-item box="0">prendre le petit-déjeuner</cosy-sort-item>
+      <cosy-sort-item box="1">regarder la télé</cosy-sort-item>
+      <cosy-sort-item box="1">se coucher</cosy-sort-item>
+      <cosy-sort-item box="0">aller au travail</cosy-sort-item>
+      <cosy-sort-item box="1">cuisiner le dîner</cosy-sort-item>
+      <cosy-sort-item box="0">étudier</cosy-sort-item>
+      <cosy-sort-item box="1">dormir</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-l1-ma-journee-s8" title="8. Le dialogue : une journée chargée" stage="input">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : À quelle heure tu te lèves ?
+    B : À six heures. Je suis toujours occupé le matin.
+    A : Tu prends le petit-déjeuner ?
+    B : Souvent. Puis je vais au travail à sept heures.
+    A : Et tu rentres quand ?
+    B : À six heures. Je cuisine, puis je regarde la télé.
+    A : Tu as du temps libre ?
+    B : Parfois, le dimanche.</cosy-blockquote>
+    <cosy-instruction>📚 4 mots. Lis ce qu’ils veulent dire.</cosy-instruction>
+    <cosy-vocabulary title="Nouveaux mots" language="fr">
+      <cosy-vocabulary-item word="tôt" pos="adverb" cosydata="fr:tot:adverb" definition="Avant l'heure." example="Le matin, je me réveille très tôt."/>
+      <cosy-vocabulary-item word="tard" pos="adverb" cosydata="fr:tard:adverb" definition="À une heure avancée de la journée ou de la nuit." example="Il arrive souvent tard le soir à la maison."/>
+      <cosy-vocabulary-item word="occupé" pos="adjective" cosydata="fr:occupe:adjective" definition="Qui a beaucoup de travail à faire." example="Le médecin est très occupé ce matin."/>
+      <cosy-vocabulary-item word="temps libre" pos="noun" cosydata="fr:temps-libre:noun" definition="Temps disponible hors des obligations." example="Pendant mon temps libre, je fais de la musique."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Tu as compris ?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Je me lève … à six heures.</cosy-test-question-text>
+            <cosy-test-item correct="true">tôt</cosy-test-item>
+            <cosy-test-item>tard</cosy-test-item>
+            <cosy-test-item>occupé</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Il travaille … , à dix heures du soir.</cosy-test-question-text>
+            <cosy-test-item correct="true">tard</cosy-test-item>
+            <cosy-test-item>tôt</cosy-test-item>
+            <cosy-test-item>libre</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>J’ai du … libre le dimanche.</cosy-test-question-text>
+            <cosy-test-item correct="true">temps</cosy-test-item>
+            <cosy-test-item>heure</cosy-test-item>
+            <cosy-test-item>jour</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Lis le dialogue avec le professeur.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-l1-ma-journee-s9" title="9. Pose des questions sur une journée" stage="practice">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : À quelle heure ta mère se lève-t-elle ?
+    B : Elle se lève à cinq heures.
+    A : Elle travaille ?
+    B : Oui, elle travaille dans un hôpital.
+    A : Elle regarde la télé ?
+    B : Jamais ! Elle dort à neuf heures.</cosy-blockquote>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-input placeholder="Il se lève à … . Elle travaille à … ."></cosy-input>
+    <cosy-instruction>👥 Lis : A + B. Puis changez.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-l1-ma-journee-s10" title="10. Ma journée" stage="freer-practice">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>Je me lève à … .
+    Je … toujours le matin.
+    Je … souvent à une heure.
+    Je ne … jamais la nuit.</cosy-blockquote>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-input placeholder="Je me lève à … ."></cosy-input>
+    <cosy-instruction>🗣️ Dis-le à voix haute.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-l1-ma-journee-s11" title="11. La fin" stage="cool-down">
+    <cosy-instruction>✅ Aujourd’hui, tu sais :</cosy-instruction>
+    <ul>
+          <li>douze actions : se réveiller, se lever, prendre le petit-déjeuner, aller au travail, travailler, déjeuner, rentrer, cuisiner, regarder la télé, se coucher, dormir, étudier ;</li>
+          <li>je me lève, il se lève — les verbes pronominaux ;</li>
+          <li>toujours, souvent, parfois, jamais — après le verbe ;</li>
+          <li>« À quelle heure ? », « à sept heures », « tôt », « tard ».</li>
+        </ul>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Je me lève à … . Je … toujours … . Je ne … jamais … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 À la maison : écrire cinq phrases sur ta journée avec toujours, souvent et jamais. Deux fois.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>
