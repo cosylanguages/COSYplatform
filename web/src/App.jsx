@@ -6,6 +6,7 @@ import Home from './pages/Home.jsx';
 import Catalog from './pages/Catalog.jsx';
 import Course from './pages/Course.jsx';
 import Deck from './pages/Deck.jsx';
+import Classroom from './pages/Classroom.jsx';
 import Login from './pages/Login.jsx';
 import NotFound from './pages/NotFound.jsx';
 import { AuthProvider } from './lib/auth.jsx';
@@ -18,25 +19,35 @@ function ScrollToTop() {
   return null;
 }
 
+function Shell() {
+  const { pathname } = useLocation();
+  const immersive = pathname.startsWith('/classroom/');
+
+  return (
+    <div className="flex min-h-screen flex-col">
+      {immersive ? null : <Header />}
+      <main className="flex-1">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/catalog" element={<Catalog />} />
+          <Route path="/course/:courseId" element={<Course />} />
+          <Route path="/deck" element={<Deck />} />
+          <Route path="/classroom/:lessonId" element={<Classroom />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      {immersive ? null : <Footer />}
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <AuthProvider>
       <HashRouter>
         <ScrollToTop />
-        <div className="flex min-h-screen flex-col">
-          <Header />
-          <main className="flex-1">
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/catalog" element={<Catalog />} />
-              <Route path="/course/:courseId" element={<Course />} />
-              <Route path="/deck" element={<Deck />} />
-              <Route path="/login" element={<Login />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </main>
-          <Footer />
-        </div>
+        <Shell />
       </HashRouter>
     </AuthProvider>
   );

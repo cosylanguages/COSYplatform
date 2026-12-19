@@ -10,6 +10,7 @@ import {
   Languages,
   LibraryBig,
   MessageCircle,
+  MonitorPlay,
   Plane,
   Presentation,
   ShieldCheck,
@@ -118,6 +119,12 @@ export default function Home() {
               >
                 Open your workspace
               </a>
+              <Link
+                to="/classroom/demo-en-b1"
+                className="inline-flex items-center gap-2 rounded-full border border-sage-soft bg-sage-mist px-5 py-3 text-sm font-semibold text-sage-deep transition hover:bg-sage-pale"
+              >
+                <MonitorPlay size={16} /> Try the classroom
+              </Link>
             </div>
             <div className="mt-10 grid max-w-lg grid-cols-2 gap-5 sm:grid-cols-4">
               <Stat value={availableCourses || '—'} label="Courses" />

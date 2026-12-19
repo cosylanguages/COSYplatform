@@ -1,21 +1,29 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, ExternalLink, Target } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Eye, EyeOff, Target } from 'lucide-react';
 import Badge from '../components/Badge.jsx';
 import { deckMeta, JsonDeck, XmlDeck } from '../components/DeckView.jsx';
+import LessonXmlView from '../components/LessonXmlView.jsx';
 import { ErrorState, Loading } from '../components/State.jsx';
+import { useAuth } from '../lib/auth.jsx';
 import { asset, languageInfo, loadText } from '../lib/data.js';
+import { parseLessonXml, toStudentLesson } from '../utils/parseLessonXml.js';
 
 function isSafeLessonPath(file) {
   return /^(lessons|data\/lessons)\//.test(file) && !file.includes('..');
 }
 
 export default function Deck() {
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
+  const { role } = useAuth();
   const file = params.get('file') || '';
   const courseId = params.get('course') || '';
+  const teacherMode = params.get('teacher') === '1';
+  const canUseTeacherMode = role === 'teacher' || role === 'founder';
+  const teacherView = canUseTeacherMode && teacherMode;
   const [deck, setDeck] = useState(null);
   const [doc, setDoc] = useState(null);
+  const [lessonXml, setLessonXml] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -23,6 +31,7 @@ export default function Deck() {
     let cancelled = false;
     setDeck(null);
     setDoc(null);
+    setLessonXml(null);
     setError('');
     if (!file || !isSafeLessonPath(file)) {
       setError(file ? 'That lesson path is not available.' : 'No lesson was selected.');
@@ -40,7 +49,11 @@ export default function Deck() {
         } else {
           const parsed = new DOMParser().parseFromString(text, 'application/xml');
           if (parsed.querySelector('parsererror')) throw new Error('The lesson file could not be parsed.');
-          setDoc(parsed);
+          if (parsed.documentElement.tagName === 'lesson') {
+            setLessonXml(parseLessonXml(text));
+          } else {
+            setDoc(parsed);
+          }
         }
         setLoading(false);
       })
@@ -54,9 +67,30 @@ export default function Deck() {
     };
   }, [file]);
 
-  const meta = deckMeta(deck, doc);
+  const meta = lessonXml
+    ? {
+        title: lessonXml.title,
+        level: lessonXml.level,
+        language: lessonXml.lang,
+        unit: '',
+        canDo: '',
+        objectives: []
+      }
+    : deckMeta(deck, doc);
   const language = languageInfo(meta.language);
   const backTo = courseId ? `/course/${encodeURIComponent(courseId)}` : '/catalog';
+
+  const renderedLesson = useMemo(
+    () => (lessonXml ? (teacherView ? lessonXml : toStudentLesson(lessonXml)) : null),
+    [lessonXml, teacherView]
+  );
+
+  const toggleTeacherMode = () => {
+    const next = new URLSearchParams(params);
+    if (teacherView) next.delete('teacher');
+    else next.set('teacher', '1');
+    setParams(next, { replace: true });
+  };
 
   return (
     <div className="mx-auto max-w-4xl px-5 py-10">
@@ -77,6 +111,7 @@ export default function Deck() {
               <Badge tone="sage">{meta.level || 'Lesson'}</Badge>
               <Badge tone="neutral">{language.name}</Badge>
               {meta.unit ? <Badge tone="honey">{meta.unit}</Badge> : null}
+              {lessonXml ? <Badge tone="honey">Authoring XML</Badge> : null}
             </div>
             <h1 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{meta.title}</h1>
             {meta.canDo ? (
@@ -94,12 +129,31 @@ export default function Deck() {
               </ul>
             ) : null}
             <div className="mt-5 flex flex-wrap gap-2">
-              <a
-                href={`${asset('classroom.html')}?lesson=${encodeURIComponent(file)}`}
-                className="inline-flex items-center gap-1.5 rounded-full bg-sage px-4 py-2 text-sm font-semibold text-warm-white hover:bg-sage-dark"
-              >
-                Open in the classroom <ExternalLink size={14} />
-              </a>
+              {lessonXml && canUseTeacherMode ? (
+                <button
+                  type="button"
+                  onClick={toggleTeacherMode}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border-soft px-4 py-2 text-sm font-semibold text-ink-muted hover:border-sage-soft hover:text-sage-dark"
+                >
+                  {teacherView ? <EyeOff size={14} /> : <Eye size={14} />}
+                  {teacherView ? 'Student view' : 'Teacher notes'}
+                </button>
+              ) : null}
+              {lessonXml ? (
+                <Link
+                  to={`/classroom/${encodeURIComponent(lessonXml.id)}${teacherView ? '?role=teacher' : ''}`}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-sage px-4 py-2 text-sm font-semibold text-warm-white hover:bg-sage-dark"
+                >
+                  Open in the classroom <ExternalLink size={14} />
+                </Link>
+              ) : (
+                <a
+                  href={`${asset('classroom.html')}?lesson=${encodeURIComponent(file)}`}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-sage px-4 py-2 text-sm font-semibold text-warm-white hover:bg-sage-dark"
+                >
+                  Open in the classroom <ExternalLink size={14} />
+                </a>
+              )}
               <a
                 href={asset(file)}
                 className="inline-flex items-center gap-1.5 rounded-full border border-border-soft px-4 py-2 text-sm font-semibold text-ink-soft hover:border-sage-soft"
@@ -112,6 +166,7 @@ export default function Deck() {
           <div className="mt-6">
             {deck ? <JsonDeck deck={deck} /> : null}
             {doc ? <XmlDeck doc={doc} /> : null}
+            {renderedLesson ? <LessonXmlView lesson={renderedLesson} teacherMode={teacherView} /> : null}
           </div>
         </>
       )}

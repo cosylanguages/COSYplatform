@@ -2660,6 +2660,83 @@ through `head` while checking it: closing the pipe early sends SIGPIPE and can s
 leaving a 2 MB `dist/` with no lessons. Use `tail` or redirect to a log.
 
 The two known failing tests (`tests/course-daily.test.js`, `tests/student-daily.render.test.js`) still
-fail only because `/workspace/COSYpractice` is absent; `npm test` otherwise reads 832 pass, 2 fail,
+fail only because `/workspace/COSYpractice` is absent; `npm test` otherwise reads 853 pass, 2 fail,
 1 skipped.
+
+## Authoring XML (`<lesson>`) and the React renderer
+
+There are now two XML dialects and they must not be confused. The legacy classroom decks are rooted
+at `<cosy-lesson>` / `<cosy-slide>` and are rendered by `classroom.html`, `student.html` and
+`teacher.html`. The authoring format is rooted at `<lesson>` and is rendered by the React app. A file
+with a `<lesson>` root never reaches the legacy renderer, and a `<cosy-lesson>` file never reaches
+the new parser.
+
+- Spec: `docs/LESSON_XML_SPEC.md` (tags, attributes, validation rules, AST, error shape).
+- Sample: `public/data/lessons/demo-en-b1.xml` (seven slides, every block type, teacher notes).
+- Parser: `web/src/utils/parseLessonXml.js` — native `DOMParser`, no dependencies; exports
+  `parseLessonXml`, `LessonXmlError` and `toStudentLesson`. It validates the root and every block,
+  reports malformed XML with line/column from the browser parser, and names the tag and slide for
+  structural errors.
+- Renderer: `web/src/components/LessonXmlView.jsx`; `web/src/pages/Deck.jsx` detects a `<lesson>` root
+  and switches to it, leaving the legacy `XmlDeck` path untouched.
+- Tests: `tests/lesson-xml-parser.test.mjs` (21 tests). It imports the parser as ESM and injects
+  jsdom's `DOMParser`; `web/package.json` declares `"type": "module"` so Node reads the parser as ESM
+  without the typeless-package warning.
+
+Teacher notes are collected into `teacherNotes` arrays on the lesson, slide and block and removed
+from student content. `toStudentLesson()` deep-clones and deletes every `teacherNotes` key; the Deck
+page renders that clone for students. The teacher toggle is only shown to a signed-in teacher or
+founder (`useAuth().role`), and `?teacher=1` is ignored for every other role. The answer keys on
+gap-fill and matching are gated the same way. The default demo URL is
+`#/deck?file=data%2Flessons%2Fdemo-en-b1.xml`.
+
+Inline `<term lookup="…">` becomes `{ type: 'term', value, lookup }`; the renderer links it to
+`https://cosylanguages.github.io/COSYdata/?q=<term>`. The parser deliberately does not fetch the
+dictionary: resolution belongs to the runtime, and `lookup` is its hint (COSYdata dictionary,
+COSYtools verb + preposition engine). `<vocab-list>` items keep `word`, `pos`, `lookup` and
+`definition` for the same reason.
+
+The new parser's 21 tests are part of the 853 passes; the two failures are still the missing
+`/workspace/COSYpractice` checkout, not the new format.
+
+## React classroom (`#/classroom/:lessonId`)
+
+`web/src/pages/Classroom.jsx` is the Vimbox-style live room. It fetches
+`public/data/lessons/<lessonId>.xml` through `loadText('data/lessons/…')`, parses it with
+`parseLessonXml`, and renders the student-safe clone from `toStudentLesson`. It is the front door
+for the authoring format; the legacy `classroom.html` still owns `<cosy-lesson>` decks. Home and the
+Deck page link to the demo (`demo-en-b1`).
+
+- **Role gate.** The route defaults to student. `?role=teacher` is honoured only when
+  `useAuth().role` is `teacher` or `founder`; everyone else sees the student view plus a
+  “Teacher view needs a teacher account” notice. There is no client-side bypass.
+- **Layout.** `ClassroomTopBar` (back link, lesson title, level/language, slide stepper, live
+  presence, sync toggle), `SlideStage` (warm card, reading typography, previous/next), and
+  `ReferenceSidebar` (right drawer). The global `Header`/`Footer` are hidden for `/classroom/*` by
+  `Shell` in `web/src/App.jsx`.
+- **Teacher controls.** `TeacherControlDrawer` is a left drawer, only rendered for
+  `viewRole === 'teacher'`. It lists the lesson/slide/block `teacher-note` text, every gap-fill
+  accepted answer and hint, a Reveal/Hide answers action and an End lesson action behind a
+  confirmation. Answer chips are only rendered when `answersRevealed` is true, and student mode
+  receives the note-free AST.
+- **Live sync without tables.** `web/src/lib/classroom-session.js` uses Supabase Realtime
+  presence + broadcast on `cosy-classroom:<lessonId>`: `slide-change`, `sync-toggle`,
+  `sync-request`, `sync-state`, `answers-reveal`, `lesson-end`. Presence carries `role` and `name`.
+  When the client is null or Realtime is unavailable, the hook reports the caller's own role and the
+  room stays local. A student follows only while a teacher is present and sync is on; with no
+  teacher online the same student can move freely. A joining student sends `sync-request`; a
+  connecting teacher announces `sync-state`; both sides converge on slide, sync and reveal state.
+- **Keyboard.** ArrowLeft/ArrowRight move the class for teachers only, except while an input,
+  textarea, select or contenteditable has focus. Student navigation is through the buttons/stepper.
+- **Dictionary.** `web/src/lib/dictionary.js` reads the public COSYdata `vocabulary/<lang>/index.json`
+  and entry files from `raw.githubusercontent.com/cosylanguages/COSYdata/main`, caches both, and
+  resolves a term to its headword, POS, level, transcription, definition and examples. The
+  sidebar also links to the COSYdata site and COSYtools for verb + preposition patterns. Lookups are
+  runtime-only; the XML keeps `lookup` as a hint and never embeds a definition.
+- **Gap placeholders.** `LessonXmlView` shows a gap's `hint`/`answer` only when `teacherMode` or
+  `revealAnswers` is true; student inputs use a neutral `…` placeholder. The teacher drawer is the
+  place to read accepted answers before revealing them.
+- **Dev host.** `vite.config.js` allows `.prod-runtime.all-hands.dev` under `server.allowedHosts`
+  so the local Vite server is reachable from the sandbox preview host. It is a dev-only setting and
+  does not affect `npm run build` or GitHub Pages.
 

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lesson id="demo-en-b1" lang="en" level="B1" title="Getting things done at work">
+  <teacher-note>
+    This demo lesson shows every authoring tag in docs/LESSON_XML_SPEC.md. The
+    register is workplace B1: learners describe a busy week, use six phrasal verbs
+    and keep the object in the right place.
+  </teacher-note>
+
+  <slide id="s1" title="Warm-up" homework="false">
+    <warmup timer="180">
+      <question>
+        Which task at work or school do you keep <term lookup="phrasal verb">putting off</term>,
+        and what makes it easy to delay?
+      </question>
+      <teacher-note>
+        Give learners 30 seconds to think, then nominate two. Elicit "put off" and
+        write it on the board with a small clock icon.
+      </teacher-note>
+    </warmup>
+    <p>
+      Today we are talking about a busy week: the work we <strong>look forward to</strong>
+      and the work we <em>avoid</em>.
+    </p>
+  </slide>
+
+  <slide id="s2" title="Six phrasal verbs for a busy week" homework="false">
+    <vocab-list title="Phrasal verbs for work">
+      <item word="look forward to" pos="phrasal verb" lookup="verb + preposition"
+            definition="feel excited about something that is going to happen" />
+      <item word="put off" pos="phrasal verb" lookup="verb + particle"
+            definition="delay something to a later time" />
+      <item word="come up with" pos="phrasal verb" lookup="verb + particle"
+            definition="think of an idea, plan or solution" />
+      <item word="run out of" pos="phrasal verb" lookup="verb + preposition"
+            definition="use all of something and have none left" />
+      <item word="get on with" pos="phrasal verb" lookup="verb + preposition"
+            definition="have a good working relationship with someone" />
+      <item word="turn down" pos="phrasal verb" lookup="verb + particle"
+            definition="refuse an offer, request or invitation" />
+    </vocab-list>
+    <teacher-note>
+      Check the stress: look FORward to, put OFF, come UP with, run OUT of,
+      get ON with, turn DOWN. The particle usually carries the stress.
+    </teacher-note>
+  </slide>
+
+  <slide id="s3" title="Keep the verb and its preposition together" homework="false">
+    <grammar title="Verb + preposition, not verb + object + preposition">
+      <explanation>
+        A phrasal verb is one unit. The preposition or particle belongs to the verb,
+        so the object goes <strong>after</strong> the whole phrase:
+        <term lookup="verb + preposition">look forward to something</term>,
+        not <em>look something forward to</em>.
+      </explanation>
+      <explanation>
+        With a pronoun object, the same rule applies:
+        <term lookup="pronoun placement">look forward to it</term>,
+        <term lookup="pronoun placement">put it off</term>.
+      </explanation>
+      <example>I'm looking forward to the launch.</example>
+      <example>We put off the meeting until Friday.</example>
+      <example>Marta came up with a simple plan.</example>
+      <teacher-note>
+        The common error is "look forward to meet". Remind learners that "to" here
+        is a preposition, so the next verb takes -ing: looking forward to meeting.
+      </teacher-note>
+    </grammar>
+  </slide>
+
+  <slide id="s4" title="A difficult week" homework="true">
+    <gap-fill title="Complete the update with one word or phrase per gap">
+      <p>
+        I'm really <gap id="g1" answer="looking forward to|looking forward" hint="look forward to" />
+        the launch next month, but we had to
+        <gap id="g2" answer="put off|postpone" hint="delay" /> the planning meeting twice.
+        On Tuesday Marta <gap id="g3" answer="came up with|proposed" hint="thought of an idea" />
+        a shorter agenda, which helped. By Thursday we had
+        <gap id="g4" answer="run out of|used all" hint="had none left" /> time, so we moved two
+        items to next week.
+      </p>
+      <p>
+        I <gap id="g5" answer="get on with|work well with" hint="have a good relationship with" />
+        my new colleague, which makes the long days easier. She
+        <gap id="g6" answer="turned down|refused" hint="said no to" /> another project because
+        her team was already at capacity.
+      </p>
+      <teacher-note>
+        Accepted answers are listed in each gap. g1 accepts "looking forward" because
+        the object "the launch" already follows; g2 accepts "postpone"; g3 accepts
+        "proposed"; g4 accepts "used all"; g5 accepts "work well with"; g6 accepts
+        "refused".
+      </teacher-note>
+    </gap-fill>
+  </slide>
+
+  <slide id="s5" title="Match the meaning" homework="false">
+    <matching title="Match each phrasal verb with its meaning">
+      <pair left="look forward to" right="feel excited about" />
+      <pair left="put off" right="delay" />
+      <pair left="come up with" right="think of an idea" />
+      <pair left="run out of" right="have none left" />
+      <pair left="get on with" right="have a good relationship with" />
+      <pair left="turn down" right="refuse" />
+    </matching>
+    <teacher-note>
+      Ask learners to cover the right column and say the meaning from memory before
+      they match. That turns the task into retrieval rather than recognition.
+    </teacher-note>
+  </slide>
+
+  <slide id="s6" title="Tell the story" homework="false">
+    <speaking timer="300">
+      <prompt>
+        Tell your partner about a week when you had to
+        <term lookup="phrasal verb">put something off</term> and then
+        <term lookup="phrasal verb">come up with</term> a solution. What happened in the end?
+      </prompt>
+      <FollowUp>Who did you <term lookup="phrasal verb">get on with</term> best that week, and why?</FollowUp>
+      <FollowUp>What would you <term lookup="phrasal verb">turn down</term> next time?</FollowUp>
+      <teacher-note>
+        Model a 30-second answer first. Listen for the object after the whole phrasal
+        verb: "I put the meeting off", not "I put off it".
+      </teacher-note>
+    </speaking>
+  </slide>
+
+  <slide id="s7" title="Close" homework="false">
+    <p>
+      Choose one phrase from today and write a sentence about your own week.
+      Then say it aloud twice: once slowly, once at natural speed.
+    </p>
+    <teacher-note>
+      Collect three sentences and correct only the verb + object order. The lesson's
+      target is the phrasal verb frame, not every small error.
+    </teacher-note>
+  </slide>
+</lesson>

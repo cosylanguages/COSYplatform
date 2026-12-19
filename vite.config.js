@@ -67,6 +67,7 @@ module.exports = async () => {
     },
     server: {
       port: 5173,
+      allowedHosts: ['.prod-runtime.all-hands.dev'],
       fs: { allow: [ROOT] }
     }
   };
