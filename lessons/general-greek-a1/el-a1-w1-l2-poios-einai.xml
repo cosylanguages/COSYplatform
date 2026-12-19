@@ -5,16 +5,16 @@
     <cosy-instruction>👀 Κοίτα. 🎧 Άκου.</cosy-instruction>
     <cosy-image src="lessons/_media/people/woman.svg" alt="Μια γυναίκα χαιρετά" caption="Αυτή είναι η Άννα."/>
     <cosy-blockquote>A: Γεια σου! Τι κάνεις;
-B: Καλά, ευχαριστώ. Εσύ;
-A: Καλά, ευχαριστώ.
-A: Ποια είναι;
-B: Είναι η Άννα. Είναι δασκάλα.
-A: Ποιος είναι;
-B: Είναι ο Νίκος. Είναι μαθητής.
-A: Χάρηκα!
-B: Χάρηκα!</cosy-blockquote>
+    B: Καλά, ευχαριστώ. Εσύ;
+    A: Καλά, ευχαριστώ.
+    A: Ποια είναι;
+    B: Είναι η Άννα. Είναι δασκάλα.
+    A: Ποιος είναι;
+    B: Είναι ο Νίκος. Είναι μαθητής.
+    A: Χάρηκα!
+    B: Χάρηκα!</cosy-blockquote>
     <cosy-instruction>🙋 Ρώτα και απάντησε.</cosy-instruction>
-    <cosy-input placeholder="Τι κάνεις; Καλά, ευχαριστώ. · Ποιος / Ποια είναι; Είναι …"/>
+    <cosy-input placeholder="Τι κάνεις; Καλά, ευχαριστώ. · Ποιος / Ποια είναι; Είναι …"></cosy-input>
     <cosy-instruction>🔁 Άλλη μια φορά. Αργά.</cosy-instruction>
     <cosy-record time="60"/>
   </cosy-slide>
@@ -30,178 +30,166 @@ B: Χάρηκα!</cosy-blockquote>
       <cosy-match-item src="lessons/_media/people/teacher-f.svg" alt="6" answer="η δασκάλα"/>
       <cosy-match-item src="lessons/_media/people/student-f.svg" alt="7" answer="η μαθήτρια"/>
       <cosy-match-item src="lessons/_media/people/teacher-m.svg" alt="8" answer="ο δάσκαλος"/>
-    </cosy-match>
+      </cosy-match>
     <cosy-instruction>📚 8 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
     <cosy-vocabulary title="Πρόσωπα γύρω μας" language="el">
-      <cosy-vocabulary-item word="το κορίτσι" icon="lessons/_media/people/bust-girl.svg" pos="ουσιαστικό (ουδέτερο)"
-        definition="νεαρό θηλυκό παιδί" example="Το κορίτσι είναι μαθήτρια."/>
-      <cosy-vocabulary-item word="το αγόρι" icon="lessons/_media/people/bust-boy.svg" pos="ουσιαστικό (ουδέτερο)"
-        definition="νεαρό αρσενικό παιδί" example="Το αγόρι είναι μαθητής."/>
-      <cosy-vocabulary-item word="η γυναίκα" icon="lessons/_media/people/bust-woman.svg" pos="ουσιαστικό (θηλυκό)"
-        definition="ενήλικο θηλυκό πρόσωπο" example="Η γυναίκα είναι δασκάλα."/>
-      <cosy-vocabulary-item word="ο άντρας" icon="lessons/_media/people/bust-man.svg" pos="ουσιαστικό (αρσενικό)"
-        definition="ενήλικο αρσενικό πρόσωπο" example="Ο άντρας είναι δάσκαλος."/>
-      <cosy-vocabulary-item word="ο μαθητής" icon="lessons/_media/people/bust-student-m.svg" pos="ουσιαστικό (αρσενικό)"
-        definition="αγόρι ή άντρας που μαθαίνει σε σχολείο" example="Ο μαθητής διαβάζει."/>
-      <cosy-vocabulary-item word="η δασκάλα" icon="lessons/_media/people/bust-teacher-f.svg" pos="ουσιαστικό (θηλυκό)"
-        definition="γυναίκα που διδάσκει σε σχολείο" example="Η δασκάλα λέει «καλημέρα»."/>
-      <cosy-vocabulary-item word="η μαθήτρια" icon="lessons/_media/people/bust-student-f.svg" pos="ουσιαστικό (θηλυκό)"
-        definition="κορίτσι ή γυναίκα που μαθαίνει σε σχολείο" example="Η μαθήτρια γράφει."/>
-      <cosy-vocabulary-item word="ο δάσκαλος" icon="lessons/_media/people/bust-teacher-m.svg" pos="ουσιαστικό (αρσενικό)"
-        definition="άντρας που διδάσκει σε σχολείο" example="Ο δάσκαλος λέει «γεια σου»."/>
-    </cosy-vocabulary>
+      <cosy-vocabulary-item word="το κορίτσι" icon="lessons/_media/people/bust-girl.svg" pos="ουσιαστικό (ουδέτερο)" cosydata="el:koritsi:noun" definition="νεαρό θηλυκό παιδί" example="Το κορίτσι είναι μαθήτρια."/>
+      <cosy-vocabulary-item word="το αγόρι" icon="lessons/_media/people/bust-boy.svg" pos="ουσιαστικό (ουδέτερο)" cosydata="el:agori:noun" definition="νεαρό αρσενικό παιδί" example="Το αγόρι είναι μαθητής."/>
+      <cosy-vocabulary-item word="η γυναίκα" icon="lessons/_media/people/bust-woman.svg" pos="ουσιαστικό (θηλυκό)" cosydata="el:gynaika:noun" definition="ενήλικο θηλυκό πρόσωπο" example="Η γυναίκα είναι δασκάλα."/>
+      <cosy-vocabulary-item word="ο άντρας" icon="lessons/_media/people/bust-man.svg" pos="ουσιαστικό (αρσενικό)" cosydata="el:andras:noun" definition="ενήλικο αρσενικό πρόσωπο" example="Ο άντρας είναι δάσκαλος."/>
+      <cosy-vocabulary-item word="ο μαθητής" icon="lessons/_media/people/bust-student-m.svg" pos="ουσιαστικό (αρσενικό)" cosydata="el:mathitis:noun" definition="αγόρι ή άντρας που μαθαίνει σε σχολείο" example="Ο μαθητής διαβάζει."/>
+      <cosy-vocabulary-item word="η δασκάλα" icon="lessons/_media/people/bust-teacher-f.svg" pos="ουσιαστικό (θηλυκό)" cosydata="el:daskala:noun" definition="γυναίκα που διδάσκει σε σχολείο" example="Η δασκάλα λέει «καλημέρα»."/>
+      <cosy-vocabulary-item word="η μαθήτρια" icon="lessons/_media/people/bust-student-f.svg" pos="ουσιαστικό (θηλυκό)" cosydata="" definition="κορίτσι ή γυναίκα που μαθαίνει σε σχολείο" example="Η μαθήτρια γράφει."/>
+      <cosy-vocabulary-item word="ο δάσκαλος" icon="lessons/_media/people/bust-teacher-m.svg" pos="ουσιαστικό (αρσενικό)" cosydata="el:daskalos:noun" definition="άντρας που διδάσκει σε σχολείο" example="Ο δάσκαλος λέει «γεια σου»."/>
+      </cosy-vocabulary>
     <cosy-instruction>↔️ Ένωσε τα ζεύγη: αρσενικό ↔ θηλυκό.</cosy-instruction>
-        <cosy-pairs id="el-w1l2-s2-pairs">
+    <cosy-pairs id="el-w1l2-s2-pairs">
       <cosy-pair left="ο δάσκαλος" right="η δασκάλα"/>
       <cosy-pair left="ο μαθητής" right="η μαθήτρια"/>
       <cosy-pair left="ο άντρας" right="η γυναίκα"/>
       <cosy-pair left="το αγόρι" right="το κορίτσι"/>
-    </cosy-pairs>
+      </cosy-pairs>
   </cosy-slide>
 
   <cosy-slide id="el-w1l2-s3" title="3. Το γένος: ο, η, το · ένας, μια, ένα" stage="grammar">
     <cosy-instruction>🔵 αρσενικό · 🟠 θηλυκό · ⚪ ουδέτερο</cosy-instruction>
     <ul>
-      <li>Αρσενικό: <cosy-text type="strong">ο</cosy-text> δάσκαλος, <cosy-text type="strong">ο</cosy-text> μαθητής, <cosy-text type="strong">ο</cosy-text> άντρας.</li>
-      <li>Θηλυκό: <cosy-text type="strong">η</cosy-text> δασκάλα, <cosy-text type="strong">η</cosy-text> μαθήτρια, <cosy-text type="strong">η</cosy-text> γυναίκα.</li>
-      <li>Ουδέτερο: <cosy-text type="strong">το</cosy-text> αγόρι, <cosy-text type="strong">το</cosy-text> κορίτσι.</li>
-      <li>Αόριστο: <cosy-text type="strong">ένας</cosy-text> δάσκαλος, <cosy-text type="strong">μια</cosy-text> δασκάλα, <cosy-text type="strong">ένα</cosy-text> αγόρι.</li>
-    </ul>
-    <p>Το γραμματικό γένος δεν είναι πάντα το φυσικό: το <cosy-text type="em">κορίτσι</cosy-text> είναι θηλυκό πρόσωπο, αλλά ουδέτερη λέξη. Γι' αυτό μαθαίνουμε τη λέξη με το άρθρο της.</p>
+          <li>Αρσενικό: <strong>ο</strong> δάσκαλος, <strong>ο</strong> μαθητής, <strong>ο</strong> άντρας.</li>
+          <li>Θηλυκό: <strong>η</strong> δασκάλα, <strong>η</strong> μαθήτρια, <strong>η</strong> γυναίκα.</li>
+          <li>Ουδέτερο: <strong>το</strong> αγόρι, <strong>το</strong> κορίτσι.</li>
+          <li>Αόριστο: <strong>ένας</strong> δάσκαλος, <strong>μια</strong> δασκάλα, <strong>ένα</strong> αγόρι.</li>
+        </ul>
+    <p>Το γραμματικό γένος δεν είναι πάντα το φυσικό: το <em>κορίτσι</em> είναι θηλυκό πρόσωπο, αλλά ουδέτερη λέξη. Γι' αυτό μαθαίνουμε τη λέξη με το άρθρο της.</p>
     <cosy-instruction>✍️ Διάλεξε το άρθρο.</cosy-instruction>
     <cosy-test>
-      <cosy-test-question>
-        <cosy-test-question-text>… δασκάλα λέει «καλημέρα».</cosy-test-question-text>
-        <cosy-test-item correct="true">Η</cosy-test-item>
-        <cosy-test-item>Ο</cosy-test-item>
-        <cosy-test-item>Το</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>… αγόρι είναι μαθητής.</cosy-test-question-text>
-        <cosy-test-item correct="true">Το</cosy-test-item>
-        <cosy-test-item>Ο</cosy-test-item>
-        <cosy-test-item>Η</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>… άντρας είναι δάσκαλος.</cosy-test-question-text>
-        <cosy-test-item correct="true">Ο</cosy-test-item>
-        <cosy-test-item>Η</cosy-test-item>
-        <cosy-test-item>Το</cosy-test-item>
-      </cosy-test-question>
-    </cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… δασκάλα λέει «καλημέρα».</cosy-test-question-text>
+            <cosy-test-item correct="true">Η</cosy-test-item>
+            <cosy-test-item>Ο</cosy-test-item>
+            <cosy-test-item>Το</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… αγόρι είναι μαθητής.</cosy-test-question-text>
+            <cosy-test-item correct="true">Το</cosy-test-item>
+            <cosy-test-item>Ο</cosy-test-item>
+            <cosy-test-item>Η</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… άντρας είναι δάσκαλος.</cosy-test-question-text>
+            <cosy-test-item correct="true">Ο</cosy-test-item>
+            <cosy-test-item>Η</cosy-test-item>
+            <cosy-test-item>Το</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/el/grammar/a1/topics/arthra-oristiko-kai-aoristo.html" label="Ολόκληρος ο κανόνας: το οριστικό και το αόριστο άρθρο"/>
   </cosy-slide>
 
   <cosy-slide id="el-w1l2-s4" title="4. Πρακτική: ποιος, ποια, τι" stage="practice">
     <cosy-instruction>✅ Κατάλαβες;</cosy-instruction>
     <cosy-test>
-      <cosy-test-question>
-        <cosy-test-question-text>Ρωτάς για έναν άντρα: … είναι;</cosy-test-question-text>
-        <cosy-test-item correct="true">Ποιος</cosy-test-item>
-        <cosy-test-item>Ποια</cosy-test-item>
-        <cosy-test-item>Τι</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>Ρωτάς για μια γυναίκα: … είναι;</cosy-test-question-text>
-        <cosy-test-item correct="true">Ποια</cosy-test-item>
-        <cosy-test-item>Ποιος</cosy-test-item>
-        <cosy-test-item>Πού</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>— Ποια είναι; — … η Άννα.</cosy-test-question-text>
-        <cosy-test-item correct="true">Είναι</cosy-test-item>
-        <cosy-test-item>Είμαι</cosy-test-item>
-        <cosy-test-item>Είσαι</cosy-test-item>
-      </cosy-test-question>
-    </cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Ρωτάς για έναν άντρα: … είναι;</cosy-test-question-text>
+            <cosy-test-item correct="true">Ποιος</cosy-test-item>
+            <cosy-test-item>Ποια</cosy-test-item>
+            <cosy-test-item>Τι</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Ρωτάς για μια γυναίκα: … είναι;</cosy-test-question-text>
+            <cosy-test-item correct="true">Ποια</cosy-test-item>
+            <cosy-test-item>Ποιος</cosy-test-item>
+            <cosy-test-item>Πού</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>— Ποια είναι; — … η Άννα.</cosy-test-question-text>
+            <cosy-test-item correct="true">Είναι</cosy-test-item>
+            <cosy-test-item>Είμαι</cosy-test-item>
+            <cosy-test-item>Είσαι</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
     <cosy-instruction>👉 Διάλεξε τη σωστή απάντηση.</cosy-instruction>
     <cosy-select>
       <cosy-select-item-title correct="true">Είναι η δασκάλα.</cosy-select-item-title>
       <cosy-select-item-title>Είναι ο δασκάλα.</cosy-select-item-title>
       <cosy-select-item-title>Είναι το δασκάλα.</cosy-select-item-title>
-    </cosy-select>
+      </cosy-select>
     <cosy-instruction>👥 Διαβάστε: A + B. Μετά αλλάξτε.</cosy-instruction>
     <cosy-record time="90"/>
   </cosy-slide>
 
   <cosy-slide id="el-w1l2-s5" title="5. Αυτός είναι … · Αυτή είναι …" stage="grammar">
     <cosy-instruction>🔑 Αυτός είναι … · Αυτή είναι …</cosy-instruction>
-    <p><cosy-text type="strong">Αυτός είναι</cosy-text> ο Νίκος. <cosy-text type="em">Είναι μαθητής.</cosy-text></p>
-    <p><cosy-text type="strong">Αυτή είναι</cosy-text> η Άννα. <cosy-text type="em">Είναι δασκάλα.</cosy-text></p>
-    <p><cosy-text type="strong">Αυτό είναι</cosy-text> το αγόρι. <cosy-text type="em">Είναι μαθητής.</cosy-text></p>
-    <p>Το <cosy-text type="strong">αυτός</cosy-text> πάει με αρσενικό, το <cosy-text type="strong">αυτή</cosy-text> με θηλυκό, το <cosy-text type="strong">αυτό</cosy-text> με ουδέτερο. Το ρήμα <cosy-text type="strong">είναι</cosy-text> δεν αλλάζει: είναι ο Νίκος, είναι η Άννα, είναι το αγόρι.</p>
+    <p><strong>Αυτός είναι</strong> ο Νίκος. <em>Είναι μαθητής.</em></p>
+    <p><strong>Αυτή είναι</strong> η Άννα. <em>Είναι δασκάλα.</em></p>
+    <p><strong>Αυτό είναι</strong> το αγόρι. <em>Είναι μαθητής.</em></p>
+    <p>Το <strong>αυτός</strong> πάει με αρσενικό, το <strong>αυτή</strong> με θηλυκό, το <strong>αυτό</strong> με ουδέτερο. Το ρήμα <strong>είναι</strong> δεν αλλάζει: είναι ο Νίκος, είναι η Άννα, είναι το αγόρι.</p>
     <cosy-instruction>✍️ Συμπλήρωσε.</cosy-instruction>
     <cosy-test>
-      <cosy-test-question>
-        <cosy-test-question-text>… είναι η δασκάλα.</cosy-test-question-text>
-        <cosy-test-item correct="true">Αυτή</cosy-test-item>
-        <cosy-test-item>Αυτός</cosy-test-item>
-        <cosy-test-item>Αυτό</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>… είναι ο μαθητής.</cosy-test-question-text>
-        <cosy-test-item correct="true">Αυτός</cosy-test-item>
-        <cosy-test-item>Αυτή</cosy-test-item>
-        <cosy-test-item>Αυτό</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>… είναι το κορίτσι.</cosy-test-question-text>
-        <cosy-test-item correct="true">Αυτό</cosy-test-item>
-        <cosy-test-item>Αυτός</cosy-test-item>
-        <cosy-test-item>Αυτή</cosy-test-item>
-      </cosy-test-question>
-    </cosy-test>
-    <cosy-input placeholder="Γράψε: Αυτός είναι …"/>
+          <cosy-test-question>
+            <cosy-test-question-text>… είναι η δασκάλα.</cosy-test-question-text>
+            <cosy-test-item correct="true">Αυτή</cosy-test-item>
+            <cosy-test-item>Αυτός</cosy-test-item>
+            <cosy-test-item>Αυτό</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… είναι ο μαθητής.</cosy-test-question-text>
+            <cosy-test-item correct="true">Αυτός</cosy-test-item>
+            <cosy-test-item>Αυτή</cosy-test-item>
+            <cosy-test-item>Αυτό</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… είναι το κορίτσι.</cosy-test-question-text>
+            <cosy-test-item correct="true">Αυτό</cosy-test-item>
+            <cosy-test-item>Αυτός</cosy-test-item>
+            <cosy-test-item>Αυτή</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-input placeholder="Γράψε: Αυτός είναι …"></cosy-input>
   </cosy-slide>
 
   <cosy-slide id="el-w1l2-s6" title="6. Ο τόνος και οι καταλήξεις" stage="pronunciation">
     <cosy-instruction>🔊 Ο τόνος αλλάζει τη λέξη. Διάβασε δυνατά.</cosy-instruction>
     <cosy-blockquote>δά-σκα-λος — ο τόνος στην πρώτη συλλαβή
-δα-σκά-λα — ο τόνος στη δεύτερη, και θηλυκό
-μα-θη-τής — ο τόνος στην τελευταία
-μα-θή-τρια — ο τόνος στη δεύτερη</cosy-blockquote>
+    δα-σκά-λα — ο τόνος στη δεύτερη, και θηλυκό
+    μα-θη-τής — ο τόνος στην τελευταία
+    μα-θή-τρια — ο τόνος στη δεύτερη</cosy-blockquote>
     <ul>
-      <li>Αρσενικό σε <cosy-text type="strong">-ος</cosy-text>: ο δάσκαλος.</li>
-      <li>Θηλυκό σε <cosy-text type="strong">-α</cosy-text>: η δασκάλα.</li>
-      <li>Αρσενικό σε <cosy-text type="strong">-ής</cosy-text>: ο μαθητής.</li>
-      <li>Θηλυκό σε <cosy-text type="strong">-τρια</cosy-text>: η μαθήτρια.</li>
-    </ul>
+          <li>Αρσενικό σε <strong>-ος</strong>: ο δάσκαλος.</li>
+          <li>Θηλυκό σε <strong>-α</strong>: η δασκάλα.</li>
+          <li>Αρσενικό σε <strong>-ής</strong>: ο μαθητής.</li>
+          <li>Θηλυκό σε <strong>-τρια</strong>: η μαθήτρια.</li>
+        </ul>
     <cosy-instruction>🎧 Άκου. 🔁 Επανάλαβε.</cosy-instruction>
     <cosy-test>
-      <cosy-test-question>
-        <cosy-test-question-text>Πού είναι ο τόνος στο «δάσκαλος»;</cosy-test-question-text>
-        <cosy-test-item correct="true">δά</cosy-test-item>
-        <cosy-test-item>σκα</cosy-test-item>
-        <cosy-test-item>λος</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>Πού είναι ο τόνος στο «μαθητής»;</cosy-test-question-text>
-        <cosy-test-item correct="true">τής</cosy-test-item>
-        <cosy-test-item>μα</cosy-test-item>
-        <cosy-test-item>θη</cosy-test-item>
-      </cosy-test-question>
-    </cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Πού είναι ο τόνος στο «δάσκαλος»;</cosy-test-question-text>
+            <cosy-test-item correct="true">δά</cosy-test-item>
+            <cosy-test-item>σκα</cosy-test-item>
+            <cosy-test-item>λος</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Πού είναι ο τόνος στο «μαθητής»;</cosy-test-question-text>
+            <cosy-test-item correct="true">τής</cosy-test-item>
+            <cosy-test-item>μα</cosy-test-item>
+            <cosy-test-item>θη</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
     <cosy-record time="60"/>
   </cosy-slide>
 
   <cosy-slide id="el-w1l2-s7" title="7. Ποιος ή τι; Πρόσωπο ή πράγμα" stage="grammar">
     <cosy-instruction>🔑 Δύο ερωτήσεις, δύο δουλειές.</cosy-instruction>
     <ul>
-      <li><cosy-text type="strong">Ποιος; Ποια; Ποιο;</cosy-text> → για πρόσωπα. «Ποιος είναι;» — «Είναι ο Νίκος.»</li>
-      <li><cosy-text type="strong">Τι;</cosy-text> → για πράγματα. «Τι είναι;» — «Είναι καφές.»</li>
-    </ul>
-    <p>Το γένος λέει αρσενικό, θηλυκό ή ουδέτερο. Η ερώτηση λέει πρόσωπο ή πράγμα. Δεν είναι το ίδιο: ο <cosy-text type="em">καφές</cosy-text> είναι αρσενικό, αλλά δεν είναι πρόσωπο — ρωτάμε «Τι είναι;».</p>
+          <li><strong>Ποιος; Ποια; Ποιο;</strong> → για πρόσωπα. «Ποιος είναι;» — «Είναι ο Νίκος.»</li>
+          <li><strong>Τι;</strong> → για πράγματα. «Τι είναι;» — «Είναι καφές.»</li>
+        </ul>
+    <p>Το γένος λέει αρσενικό, θηλυκό ή ουδέτερο. Η ερώτηση λέει πρόσωπο ή πράγμα. Δεν είναι το ίδιο: ο <em>καφές</em> είναι αρσενικό, αλλά δεν είναι πρόσωπο — ρωτάμε «Τι είναι;».</p>
     <cosy-instruction>📚 4 λέξεις.</cosy-instruction>
     <cosy-vocabulary title="Ερωτήσεις και λέξεις" language="el">
-      <cosy-vocabulary-item word="ποιος / ποια / ποιο" icon="lessons/_media/week2/word-who.svg" pos="ερωτηματική αντωνυμία"
-        definition="ερώτηση για πρόσωπο" example="Ποιος είναι; Είναι ο δάσκαλος."/>
-      <cosy-vocabulary-item word="τι" icon="lessons/_media/week2/word-what.svg" pos="ερωτηματική αντωνυμία"
-        definition="ερώτηση για πράγμα" example="Τι είναι; Είναι τσάι."/>
-      <cosy-vocabulary-item word="το πράγμα" icon="lessons/_media/week2/word-thing.svg" pos="ουσιαστικό (ουδέτερο)"
-        definition="κάτι που δεν είναι πρόσωπο" example="Το τσάι είναι πράγμα."/>
-      <cosy-vocabulary-item word="το πρόσωπο" icon="lessons/_media/week2/word-person.svg" pos="ουσιαστικό (ουδέτερο)"
-        definition="άνθρωπος" example="Ο δάσκαλος είναι πρόσωπο."/>
-    </cosy-vocabulary>
+      <cosy-vocabulary-item word="ποιος / ποια / ποιο" icon="lessons/_media/week2/word-who.svg" pos="ερωτηματική αντωνυμία" cosydata="" definition="ερώτηση για πρόσωπο" example="Ποιος είναι; Είναι ο δάσκαλος."/>
+      <cosy-vocabulary-item word="τι" icon="lessons/_media/week2/word-what.svg" pos="ερωτηματική αντωνυμία" cosydata="el:ti:pronoun" definition="ερώτηση για πράγμα" example="Τι είναι; Είναι τσάι."/>
+      <cosy-vocabulary-item word="το πράγμα" icon="lessons/_media/week2/word-thing.svg" pos="ουσιαστικό (ουδέτερο)" cosydata="el:pragma:noun" definition="κάτι που δεν είναι πρόσωπο" example="Το τσάι είναι πράγμα."/>
+      <cosy-vocabulary-item word="το πρόσωπο" icon="lessons/_media/week2/word-person.svg" pos="ουσιαστικό (ουδέτερο)" cosydata="" definition="άνθρωπος" example="Ο δάσκαλος είναι πρόσωπο."/>
+      </cosy-vocabulary>
     <cosy-instruction>📦 Βάλε κάθε λέξη στο κουτί της. Πρόσωπο → ποιος, ποια, ποιο. Πράγμα → τι.</cosy-instruction>
     <cosy-sort id="el-w1l2-s7-sort">
       <cosy-sort-box label="Ποιος" emoji="👨"/>
@@ -220,85 +208,81 @@ B: Χάρηκα!</cosy-blockquote>
       <cosy-sort-item box="3">το τσάι</cosy-sort-item>
       <cosy-sort-item box="3">η κάρτα</cosy-sort-item>
       <cosy-sort-item box="3">τα μετρητά</cosy-sort-item>
-    </cosy-sort>
+      </cosy-sort>
   </cosy-slide>
 
   <cosy-slide id="el-w1l2-s8" title="8. Είμαι, είσαι, είναι" stage="grammar">
     <cosy-instruction>🔑 Το ρήμα «είμαι» έχει τρία πρόσωπα.</cosy-instruction>
     <ul>
-      <li><cosy-text type="strong">εγώ είμαι</cosy-text> — Είμαι η Άννα.</li>
-      <li><cosy-text type="strong">εσύ είσαι</cosy-text> — Είσαι ο Νίκος;</li>
-      <li><cosy-text type="strong">αυτός είναι · αυτή είναι · αυτό είναι</cosy-text> — Είναι δασκάλα.</li>
-    </ul>
-    <p>Στα ελληνικά δεν λέμε πάντα την αντωνυμία: λέμε «Είμαι η Άννα», όχι «Εγώ είμαι η Άννα». Η κατάληξη δείχνει το πρόσωπο. Την αντωνυμία τη λέμε όταν θέλουμε έμφαση: «<cosy-text type="em">Εγώ</cosy-text> είμαι η Άννα, <cosy-text type="em">εσύ</cosy-text> είσαι ο Νίκος;»</p>
+          <li><strong>εγώ είμαι</strong> — Είμαι η Άννα.</li>
+          <li><strong>εσύ είσαι</strong> — Είσαι ο Νίκος;</li>
+          <li><strong>αυτός είναι · αυτή είναι · αυτό είναι</strong> — Είναι δασκάλα.</li>
+        </ul>
+    <p>Στα ελληνικά δεν λέμε πάντα την αντωνυμία: λέμε «Είμαι η Άννα», όχι «Εγώ είμαι η Άννα». Η κατάληξη δείχνει το πρόσωπο. Την αντωνυμία τη λέμε όταν θέλουμε έμφαση: «<em>Εγώ</em> είμαι η Άννα, <em>εσύ</em> είσαι ο Νίκος;»</p>
     <cosy-instruction>✍️ Συμπλήρωσε.</cosy-instruction>
     <cosy-test>
-      <cosy-test-question>
-        <cosy-test-question-text>Εγώ … η Άννα.</cosy-test-question-text>
-        <cosy-test-item correct="true">είμαι</cosy-test-item>
-        <cosy-test-item>είσαι</cosy-test-item>
-        <cosy-test-item>είναι</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>Εσύ … ο Νίκος;</cosy-test-question-text>
-        <cosy-test-item correct="true">είσαι</cosy-test-item>
-        <cosy-test-item>είμαι</cosy-test-item>
-        <cosy-test-item>είναι</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>Αυτή … δασκάλα.</cosy-test-question-text>
-        <cosy-test-item correct="true">είναι</cosy-test-item>
-        <cosy-test-item>είμαι</cosy-test-item>
-        <cosy-test-item>είσαι</cosy-test-item>
-      </cosy-test-question>
-    </cosy-test>
-    <cosy-input placeholder="Γράψε: Είμαι … . Είσαι … ."/>
+          <cosy-test-question>
+            <cosy-test-question-text>Εγώ … η Άννα.</cosy-test-question-text>
+            <cosy-test-item correct="true">είμαι</cosy-test-item>
+            <cosy-test-item>είσαι</cosy-test-item>
+            <cosy-test-item>είναι</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Εσύ … ο Νίκος;</cosy-test-question-text>
+            <cosy-test-item correct="true">είσαι</cosy-test-item>
+            <cosy-test-item>είμαι</cosy-test-item>
+            <cosy-test-item>είναι</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Αυτή … δασκάλα.</cosy-test-question-text>
+            <cosy-test-item correct="true">είναι</cosy-test-item>
+            <cosy-test-item>είμαι</cosy-test-item>
+            <cosy-test-item>είσαι</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-input placeholder="Γράψε: Είμαι … . Είσαι … ."></cosy-input>
   </cosy-slide>
 
   <cosy-slide id="el-w1l2-s9" title="9. Ο διάλογος: δύο ποτά" stage="input">
     <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
     <cosy-blockquote>A: Γεια σου!
-B: Γεια σας! Είμαι η Άννα. Είσαι ο Νίκος;
-A: Ναι, είμαι ο Νίκος. Χαίρω πολύ!
-B: Χαίρω πολύ! Καφές ή τσάι;
-A: Ένα τσάι, παρακαλώ. Για μένα.
-B: Κανένα πρόβλημα. Μετρητά ή κάρτα;
-A: Κάρτα, παρακαλώ.
-B: Εντάξει. Ορίστε το ποτό σας.
-A: Ευχαριστώ! Αντίο!
-B: Αντίο! Τα λέμε!</cosy-blockquote>
+    B: Γεια σας! Είμαι η Άννα. Είσαι ο Νίκος;
+    A: Ναι, είμαι ο Νίκος. Χαίρω πολύ!
+    B: Χαίρω πολύ! Καφές ή τσάι;
+    A: Ένα τσάι, παρακαλώ. Για μένα.
+    B: Κανένα πρόβλημα. Μετρητά ή κάρτα;
+    A: Κάρτα, παρακαλώ.
+    B: Εντάξει. Ορίστε το ποτό σας.
+    A: Ευχαριστώ! Αντίο!
+    B: Αντίο! Τα λέμε!</cosy-blockquote>
     <cosy-instruction>📚 4 νέες φράσεις.</cosy-instruction>
     <cosy-vocabulary title="Νέες φράσεις" language="el">
-      <cosy-vocabulary-item word="Χαίρω πολύ" icon="lessons/_media/week2/talk-meet.svg" pos="φράση"
-        definition="το λέμε όταν γνωρίζουμε κάποιον" example="Χαίρω πολύ! Είμαι ο Νίκος."/>
-      <cosy-vocabulary-item word="Κανένα πρόβλημα" icon="lessons/_media/week2/talk-noproblem.svg" pos="φράση"
-        definition="δεν υπάρχει πρόβλημα, εντάξει" example="— Κάρτα; — Κανένα πρόβλημα."/>
-      <cosy-vocabulary-item word="το ποτό" icon="lessons/_media/week2/word-drink.svg" pos="ουσιαστικό (ουδέτερο)"
-        definition="κάτι που πίνουμε" example="Το τσάι είναι ποτό."/>
-      <cosy-vocabulary-item word="για μένα" icon="lessons/_media/week2/talk-forme.svg" pos="φράση"
-        definition="για το πρόσωπό μου" example="Ένα τσάι για μένα, παρακαλώ."/>
-    </cosy-vocabulary>
+      <cosy-vocabulary-item word="Χαίρω πολύ" icon="lessons/_media/week2/talk-meet.svg" pos="φράση" cosydata="" definition="το λέμε όταν γνωρίζουμε κάποιον" example="Χαίρω πολύ! Είμαι ο Νίκος."/>
+      <cosy-vocabulary-item word="Κανένα πρόβλημα" icon="lessons/_media/week2/talk-noproblem.svg" pos="φράση" cosydata="" definition="δεν υπάρχει πρόβλημα, εντάξει" example="— Κάρτα; — Κανένα πρόβλημα."/>
+      <cosy-vocabulary-item word="το ποτό" icon="lessons/_media/week2/word-drink.svg" pos="ουσιαστικό (ουδέτερο)" cosydata="" definition="κάτι που πίνουμε" example="Το τσάι είναι ποτό."/>
+      <cosy-vocabulary-item word="για μένα" icon="lessons/_media/week2/talk-forme.svg" pos="φράση" cosydata="" definition="για το πρόσωπό μου" example="Ένα τσάι για μένα, παρακαλώ."/>
+      </cosy-vocabulary>
     <cosy-instruction>✅ Κατάλαβες;</cosy-instruction>
     <cosy-test>
-      <cosy-test-question>
-        <cosy-test-question-text>— Καφές ή τσάι; — Ένα τσάι, παρακαλώ. … μένα.</cosy-test-question-text>
-        <cosy-test-item correct="true">Για</cosy-test-item>
-        <cosy-test-item>Με</cosy-test-item>
-        <cosy-test-item>Σε</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>— Κάρτα, παρακαλώ. — … πρόβλημα.</cosy-test-question-text>
-        <cosy-test-item correct="true">Κανένα</cosy-test-item>
-        <cosy-test-item>Κάθε</cosy-test-item>
-        <cosy-test-item>Μια</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>Το τσάι είναι … .</cosy-test-question-text>
-        <cosy-test-item correct="true">ποτό</cosy-test-item>
-        <cosy-test-item>πρόσωπο</cosy-test-item>
-        <cosy-test-item>κάρτα</cosy-test-item>
-      </cosy-test-question>
-    </cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>— Καφές ή τσάι; — Ένα τσάι, παρακαλώ. … μένα.</cosy-test-question-text>
+            <cosy-test-item correct="true">Για</cosy-test-item>
+            <cosy-test-item>Με</cosy-test-item>
+            <cosy-test-item>Σε</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>— Κάρτα, παρακαλώ. — … πρόβλημα.</cosy-test-question-text>
+            <cosy-test-item correct="true">Κανένα</cosy-test-item>
+            <cosy-test-item>Κάθε</cosy-test-item>
+            <cosy-test-item>Μια</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Το τσάι είναι … .</cosy-test-question-text>
+            <cosy-test-item correct="true">ποτό</cosy-test-item>
+            <cosy-test-item>πρόσωπο</cosy-test-item>
+            <cosy-test-item>κάρτα</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
     <cosy-instruction>🔁 Διάβασε τον διάλογο με τον δάσκαλο.</cosy-instruction>
     <cosy-record time="90"/>
   </cosy-slide>
@@ -306,32 +290,32 @@ B: Αντίο! Τα λέμε!</cosy-blockquote>
   <cosy-slide id="el-w1l2-s10" title="10. Γνωρίζω δύο πρόσωπα" stage="freer-practice">
     <cosy-instruction>🗣️ Παρουσίασε δύο πρόσωπα.</cosy-instruction>
     <cosy-blockquote>A: Γεια σου!
-B: Γεια σου! Ποιος είναι;
-A: Είναι ο Νίκος. Είναι μαθητής.
-B: Και ποια είναι;
-A: Είναι η Άννα. Είναι δασκάλα.
-B: Χάρηκα!
-A: Χάρηκα!</cosy-blockquote>
+    B: Γεια σου! Ποιος είναι;
+    A: Είναι ο Νίκος. Είναι μαθητής.
+    B: Και ποια είναι;
+    A: Είναι η Άννα. Είναι δασκάλα.
+    B: Χάρηκα!
+    A: Χάρηκα!</cosy-blockquote>
     <cosy-instruction>✍️ Γράψε δύο γραμμές για δύο πρόσωπα.</cosy-instruction>
-    <cosy-input placeholder="Αυτός είναι … . Αυτή είναι … ."/>
+    <cosy-input placeholder="Αυτός είναι … . Αυτή είναι … ."></cosy-input>
     <cosy-record time="120"/>
   </cosy-slide>
 
   <cosy-slide id="el-w1l2-s11" title="11. Το τέλος" stage="cool-down">
     <cosy-instruction>✅ Σήμερα ξέρεις:</cosy-instruction>
     <ul>
-      <li>οκτώ λέξεις για πρόσωπα: αγόρι, κορίτσι, άντρας, γυναίκα, δάσκαλος, δασκάλα, μαθητής, μαθήτρια·</li>
-      <li>το γένος: ο, η, το · ένας, μια, ένα·</li>
-      <li>να ρωτάς «Ποιος είναι;» και «Ποια είναι;»·</li>
-      <li>να λες «Αυτός είναι …» και «Αυτή είναι …».</li>
-      <li>«Ποιος; Ποια; Ποιο;» για πρόσωπα, «Τι;» για πράγματα·</li>
-      <li>«Είμαι, είσαι, είναι»·</li>
-      <li>«Χαίρω πολύ», «Κανένα πρόβλημα», «το ποτό», «για μένα».</li>
-    </ul>
+          <li>οκτώ λέξεις για πρόσωπα: αγόρι, κορίτσι, άντρας, γυναίκα, δάσκαλος, δασκάλα, μαθητής, μαθήτρια·</li>
+          <li>το γένος: ο, η, το · ένας, μια, ένα·</li>
+          <li>να ρωτάς «Ποιος είναι;» και «Ποια είναι;»·</li>
+          <li>να λες «Αυτός είναι …» και «Αυτή είναι …».</li>
+          <li>«Ποιος; Ποια; Ποιο;» για πρόσωπα, «Τι;» για πράγματα·</li>
+          <li>«Είμαι, είσαι, είναι»·</li>
+          <li>«Χαίρω πολύ», «Κανένα πρόβλημα», «το ποτό», «για μένα».</li>
+        </ul>
     <cosy-instruction>✍️ 3 γραμμές για σένα.</cosy-instruction>
     <cosy-essay>
-      <cosy-essay-topic>Αυτός είναι … . Είναι … . Αυτή είναι … . Είναι … .</cosy-essay-topic>
-    </cosy-essay>
+          <cosy-essay-topic>Αυτός είναι … . Είναι … . Αυτή είναι … . Είναι … .</cosy-essay-topic>
+        </cosy-essay>
     <cosy-instruction>🏠 Σπίτι: οι οκτώ λέξεις με το άρθρο τους. 2 φορές.</cosy-instruction>
     <p class="lesson-credit"><small>Εικόνες: OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
   </cosy-slide>

@@ -116,3 +116,44 @@ test('the roadmap is grouped into unit sections with their lessons', () => {
   assert.ok(teacher.includes('class="roadmap-unit"'));
   assert.ok(teacher.includes('CosyTeacherTaughtLessons.placeholderHtml(lessonPath'));
 });
+
+// Lessons 1 and 2 were hand-written XML until they moved into week_decks/; the move is only worth
+// anything if their words reach COSYdata. Every row must carry a record id, and the few words the
+// export does not file (or files as another sense: «carte» is a map, «latte» is milk) are named here
+// so a regeneration cannot quietly drop a link.
+const UNLINKED = {
+  'en-a1-w1-l1': ['alright', 'cappuccino', 'latte'],
+  'en-a1-w1-l2': ['for me'],
+  'fr-a1-w1-l1': ['une carte', 'un thé noir', 'un expresso', 'un cappuccino', 'un latte'],
+  'fr-a1-w1-l2': ['la fille', "l'étudiant", 'la professeure', "l'étudiante", 'Enchanté / Enchantée',
+                  'pour moi'],
+  'el-a1-w1-l1': ['γεια σας', 'εντάξει', 'ένα μαύρο τσάι', 'ένα πράσινο τσάι', 'έναν εσπρέσο',
+                  'έναν καπουτσίνο', 'ένα λάτε'],
+  'el-a1-w1-l2': ['η μαθήτρια', 'ποιος / ποια / ποιο', 'το πρόσωπο', 'Χαίρω πολύ', 'Κανένα πρόβλημα',
+                  'το ποτό', 'για μένα'],
+  'it-a1-w1-l1': ['va bene', 'una carta', 'un tè nero', 'un tè verde', 'un latte'],
+  'it-a1-w1-l2': ["l'uomo", 'la professoressa', 'la studentessa', 'che cosa', 'la cosa', 'per me'],
+  'ru-a1-w1-l1': ['хорошо', 'карта', 'чёрный чай', 'зелёный чай', 'эспрессо', 'капучино', 'латте'],
+  'ru-a1-w1-l2': ['учительница', 'студентка', 'предмет', 'Очень приятно', 'Без проблем', 'для меня'],
+};
+
+for (const deck of DECKS) {
+  for (const lesson of ['1', '2']) {
+    test(`${deck.lang}: lesson ${lesson} links its words to COSYdata`, () => {
+      const found = fs.readdirSync(path.dirname(path.join(root, deck.lesson2)))
+        .find((name) => name.startsWith(`${deck.lang}-a1-w1-l${lesson}-`) && name.endsWith('.xml'));
+      assert.ok(found, `no lesson ${lesson} deck for ${deck.lang}`);
+      const xml = read(path.join(path.dirname(deck.lesson2), found));
+      const rows = [...xml.matchAll(/<cosy-vocabulary-item\b([^>]*)>/g)].map((m) => m[1]);
+      assert.ok(rows.length >= 10, `only ${rows.length} rows in ${found}`);
+      const unlinked = [];
+      for (const attrs of rows) {
+        const word = /word="([^"]*)"/.exec(attrs);
+        const ident = /cosydata="([^"]*)"/.exec(attrs);
+        if (!ident || !ident[1]) unlinked.push(word && word[1]);
+      }
+      assert.deepEqual(unlinked.sort(), (UNLINKED[`${deck.lang}-a1-w1-l${lesson}`] || []).sort(),
+        `${found}: unlinked words changed`);
+    });
+  }
+}

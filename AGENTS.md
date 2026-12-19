@@ -736,6 +736,28 @@ authored one. Where the sense matters and the export files two records, name it 
 `week_decks/common.py` — `('en', 'cold')` is the only entry, because the export lists the illness
 before the temperature and the last record wins.
 
+**Lessons 1 and 2 are modules now.** `week_decks/l1_hello.py` and `week_decks/l2_people.py` were
+transcribed from the hand-written XML, so all nine week 1-2 decks build from `build_week_decks.py`.
+They are the only two that use `SLIDES`, a list of `(title, stage, [blocks])`, because their element
+order is not the order the other lessons use: lesson 1 puts the menu picture before its word list and
+a quiz before the rule. `common.block_element()` renders one block; the block list keeps the order
+verbatim. The transcription is verified by rebuilding and comparing the XML trees — the only
+differences allowed are the added `cosydata` attribute, `cosy-text type=strong` written as
+`<strong>` (the renderer emits the same tag), an empty `<cosy-input/>` written with a closing tag,
+and whitespace inside a blockquote (`lesson-skin.lines()` trims it).
+**Slide ids are data.** Lessons 1 and 2 shipped with `w1l1-s3`, and `classroom-persistence` asserts
+the cool-down id because homework assignments and saved answers store those strings. `Deck(..., ids=)`
+lets a module keep its published ids; do not let a rebuild renumber them.
+**The links are the point of the port.** 15/18, 15/16, 13/18, 10/16, 14/19, 10/16, 11/18, 10/16,
+11/18, 9/16 rows carry a COSYdata id (en/fr/it/ru/el for lesson 1, then lesson 2). Six ids in the old
+lesson 1 pointed at records that do not exist (`en:hello:phrase`, `en:goodbye:phrase`, `en:yes:phrase`,
+`en:no:adverb`, `en:please:phrase`, `en:sorry:phrase`); the export files those words as
+`interjection`, and `check_links()` now fails the build on any id the export lacks. The rows left
+unlinked are deliberate: the export has no record, or has the wrong sense — `fr:carte` is a map,
+`it:carta` is paper, `it:latte` is milk, `ru:карта` is a map, `ru:предмет` is a school subject,
+`fr:fille` is a daughter, `el:πρόσωπο` is the face, `el:παρακαλώ` splits "please" and "you're
+welcome" into two records. `tests/week1-lesson-content.test.js` pins the unlinked list, so dropping
+a link fails CI instead of passing silently.
 **Lesson 4 teaches the plural, and two languages taught it wrongly.** `week_decks/l4_numbers.py`
 gives the rule per language; Russian takes the genitive singular after 2, 3, 4 (`два студента`) and the
 genitive plural after 5 (`пять студентов`), with `кофе` named as the indeclinable word, so the slide no

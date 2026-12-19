@@ -5,16 +5,16 @@
     <cosy-instruction>👀 Смотри. 🎧 Слушай.</cosy-instruction>
     <cosy-image src="lessons/_media/people/woman.svg" alt="Женщина здоровается" caption="Это Анна."/>
     <cosy-blockquote>A: Привет! Как дела?
-B: Хорошо, спасибо. А у тебя?
-A: Хорошо, спасибо.
-A: Кто это?
-B: Это Анна. Она учительница.
-A: А это кто?
-B: Это Нико. Он студент.
-A: Очень приятно!
-B: Очень приятно!</cosy-blockquote>
+    B: Хорошо, спасибо. А у тебя?
+    A: Хорошо, спасибо.
+    A: Кто это?
+    B: Это Анна. Она учительница.
+    A: А это кто?
+    B: Это Нико. Он студент.
+    A: Очень приятно!
+    B: Очень приятно!</cosy-blockquote>
     <cosy-instruction>🙋 Спроси и ответь.</cosy-instruction>
-    <cosy-input placeholder="Как дела? Хорошо, спасибо. · Кто это? Это …"/>
+    <cosy-input placeholder="Как дела? Хорошо, спасибо. · Кто это? Это …"></cosy-input>
     <cosy-instruction>🔁 Ещё раз. Медленно.</cosy-instruction>
     <cosy-record time="60"/>
   </cosy-slide>
@@ -30,176 +30,164 @@ B: Очень приятно!</cosy-blockquote>
       <cosy-match-item src="lessons/_media/people/teacher-f.svg" alt="6" answer="учительница"/>
       <cosy-match-item src="lessons/_media/people/student-f.svg" alt="7" answer="студентка"/>
       <cosy-match-item src="lessons/_media/people/teacher-m.svg" alt="8" answer="учитель"/>
-    </cosy-match>
+      </cosy-match>
     <cosy-instruction>📚 8 слов. Прочитай, что они значат.</cosy-instruction>
     <cosy-vocabulary title="Люди вокруг нас" language="ru">
-      <cosy-vocabulary-item word="девочка" icon="lessons/_media/people/bust-girl.svg" pos="существительное (ж. р.)"
-        definition="ребёнок женского пола" example="Девочка учится."/>
-      <cosy-vocabulary-item word="мальчик" icon="lessons/_media/people/bust-boy.svg" pos="существительное (м. р.)"
-        definition="ребёнок мужского пола" example="Мальчик учится."/>
-      <cosy-vocabulary-item word="женщина" icon="lessons/_media/people/bust-woman.svg" pos="существительное (ж. р.)"
-        definition="взрослый человек женского пола" example="Женщина — учительница."/>
-      <cosy-vocabulary-item word="мужчина" icon="lessons/_media/people/bust-man.svg" pos="существительное (м. р.)"
-        definition="взрослый человек мужского пола" example="Мужчина — учитель."/>
-      <cosy-vocabulary-item word="студент" icon="lessons/_media/people/bust-student-m.svg" pos="существительное (м. р.)"
-        definition="мужчина, который учится" example="Студент читает."/>
-      <cosy-vocabulary-item word="учительница" icon="lessons/_media/people/bust-teacher-f.svg" pos="существительное (ж. р.)"
-        definition="женщина, которая учит" example="Учительница говорит."/>
-      <cosy-vocabulary-item word="студентка" icon="lessons/_media/people/bust-student-f.svg" pos="существительное (ж. р.)"
-        definition="женщина, которая учится" example="Студентка пишет."/>
-      <cosy-vocabulary-item word="учитель" icon="lessons/_media/people/bust-teacher-m.svg" pos="существительное (м. р.)"
-        definition="мужчина, который учит" example="Учитель говорит."/>
-    </cosy-vocabulary>
+      <cosy-vocabulary-item word="девочка" icon="lessons/_media/people/bust-girl.svg" pos="существительное (ж. р.)" cosydata="ru:devochka:noun" definition="ребёнок женского пола" example="Девочка учится."/>
+      <cosy-vocabulary-item word="мальчик" icon="lessons/_media/people/bust-boy.svg" pos="существительное (м. р.)" cosydata="ru:malchik:noun" definition="ребёнок мужского пола" example="Мальчик учится."/>
+      <cosy-vocabulary-item word="женщина" icon="lessons/_media/people/bust-woman.svg" pos="существительное (ж. р.)" cosydata="ru:zhenshchina:noun" definition="взрослый человек женского пола" example="Женщина — учительница."/>
+      <cosy-vocabulary-item word="мужчина" icon="lessons/_media/people/bust-man.svg" pos="существительное (м. р.)" cosydata="ru:muzhchina:noun" definition="взрослый человек мужского пола" example="Мужчина — учитель."/>
+      <cosy-vocabulary-item word="студент" icon="lessons/_media/people/bust-student-m.svg" pos="существительное (м. р.)" cosydata="ru:student:noun" definition="мужчина, который учится" example="Студент читает."/>
+      <cosy-vocabulary-item word="учительница" icon="lessons/_media/people/bust-teacher-f.svg" pos="существительное (ж. р.)" cosydata="" definition="женщина, которая учит" example="Учительница говорит."/>
+      <cosy-vocabulary-item word="студентка" icon="lessons/_media/people/bust-student-f.svg" pos="существительное (ж. р.)" cosydata="" definition="женщина, которая учится" example="Студентка пишет."/>
+      <cosy-vocabulary-item word="учитель" icon="lessons/_media/people/bust-teacher-m.svg" pos="существительное (м. р.)" cosydata="ru:uchitel:noun" definition="мужчина, который учит" example="Учитель говорит."/>
+      </cosy-vocabulary>
     <cosy-instruction>↔️ Соедини пары: мужской ↔ женский.</cosy-instruction>
-        <cosy-pairs id="ru-w1l2-s2-pairs">
+    <cosy-pairs id="ru-w1l2-s2-pairs">
       <cosy-pair left="учитель" right="учительница"/>
       <cosy-pair left="студент" right="студентка"/>
       <cosy-pair left="мужчина" right="женщина"/>
       <cosy-pair left="мальчик" right="девочка"/>
-    </cosy-pairs>
+      </cosy-pairs>
   </cosy-slide>
 
   <cosy-slide id="ru-w1l2-s3" title="3. Род: он, она, оно" stage="grammar">
     <cosy-instruction>🔵 мужской · 🟠 женский · ⚪ средний</cosy-instruction>
     <ul>
-      <li>Мужской род: <cosy-text type="strong">он</cosy-text> — учитель, студент, мальчик.</li>
-      <li>Женский род: <cosy-text type="strong">она</cosy-text> — учительница, студентка, девочка.</li>
-      <li>Средний род: <cosy-text type="strong">оно</cosy-text> — окно, имя.</li>
-    </ul>
-    <p>Слова на <cosy-text type="strong">-а</cosy-text> и <cosy-text type="strong">-я</cosy-text> обычно женского рода: студентка, девочка, женщина. Слова на согласную обычно мужского рода: студент, учитель, мальчик. Род слова и пол человека совпадают не всегда, поэтому учи слово с местоимением: <cosy-text type="em">она — учительница</cosy-text>.</p>
+          <li>Мужской род: <strong>он</strong> — учитель, студент, мальчик.</li>
+          <li>Женский род: <strong>она</strong> — учительница, студентка, девочка.</li>
+          <li>Средний род: <strong>оно</strong> — окно, имя.</li>
+        </ul>
+    <p>Слова на <strong>-а</strong> и <strong>-я</strong> обычно женского рода: студентка, девочка, женщина. Слова на согласную обычно мужского рода: студент, учитель, мальчик. Род слова и пол человека совпадают не всегда, поэтому учи слово с местоимением: <em>она — учительница</em>.</p>
     <cosy-instruction>✍️ Выбери местоимение.</cosy-instruction>
     <cosy-test>
-      <cosy-test-question>
-        <cosy-test-question-text>… — учительница.</cosy-test-question-text>
-        <cosy-test-item correct="true">Она</cosy-test-item>
-        <cosy-test-item>Он</cosy-test-item>
-        <cosy-test-item>Оно</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>… — студент.</cosy-test-question-text>
-        <cosy-test-item correct="true">Он</cosy-test-item>
-        <cosy-test-item>Она</cosy-test-item>
-        <cosy-test-item>Оно</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>… — девочка.</cosy-test-question-text>
-        <cosy-test-item correct="true">Она</cosy-test-item>
-        <cosy-test-item>Он</cosy-test-item>
-        <cosy-test-item>Оно</cosy-test-item>
-      </cosy-test-question>
-    </cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… — учительница.</cosy-test-question-text>
+            <cosy-test-item correct="true">Она</cosy-test-item>
+            <cosy-test-item>Он</cosy-test-item>
+            <cosy-test-item>Оно</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… — студент.</cosy-test-question-text>
+            <cosy-test-item correct="true">Он</cosy-test-item>
+            <cosy-test-item>Она</cosy-test-item>
+            <cosy-test-item>Оно</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… — девочка.</cosy-test-question-text>
+            <cosy-test-item correct="true">Она</cosy-test-item>
+            <cosy-test-item>Он</cosy-test-item>
+            <cosy-test-item>Оно</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/rod-sushchestvitelnykh.html" label="Полное правило: род существительных"/>
   </cosy-slide>
 
   <cosy-slide id="ru-w1l2-s4" title="4. Практика: кто, это, он, она" stage="practice">
     <cosy-instruction>✅ Ты понял?</cosy-instruction>
     <cosy-test>
-      <cosy-test-question>
-        <cosy-test-question-text>Спрашиваешь о человеке: … это?</cosy-test-question-text>
-        <cosy-test-item correct="true">Кто</cosy-test-item>
-        <cosy-test-item>Что</cosy-test-item>
-        <cosy-test-item>Где</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>— Кто это? — … Анна.</cosy-test-question-text>
-        <cosy-test-item correct="true">Это</cosy-test-item>
-        <cosy-test-item>Он</cosy-test-item>
-        <cosy-test-item>Она</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>Анна — учительница. … учительница.</cosy-test-question-text>
-        <cosy-test-item correct="true">Она</cosy-test-item>
-        <cosy-test-item>Он</cosy-test-item>
-        <cosy-test-item>Оно</cosy-test-item>
-      </cosy-test-question>
-    </cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Спрашиваешь о человеке: … это?</cosy-test-question-text>
+            <cosy-test-item correct="true">Кто</cosy-test-item>
+            <cosy-test-item>Что</cosy-test-item>
+            <cosy-test-item>Где</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>— Кто это? — … Анна.</cosy-test-question-text>
+            <cosy-test-item correct="true">Это</cosy-test-item>
+            <cosy-test-item>Он</cosy-test-item>
+            <cosy-test-item>Она</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Анна — учительница. … учительница.</cosy-test-question-text>
+            <cosy-test-item correct="true">Она</cosy-test-item>
+            <cosy-test-item>Он</cosy-test-item>
+            <cosy-test-item>Оно</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
     <cosy-instruction>👉 Выбери правильный ответ.</cosy-instruction>
     <cosy-select>
       <cosy-select-item-title correct="true">Это учительница.</cosy-select-item-title>
       <cosy-select-item-title>Это учитель.</cosy-select-item-title>
       <cosy-select-item-title>Это студентка.</cosy-select-item-title>
-    </cosy-select>
+      </cosy-select>
     <cosy-instruction>👥 Читайте: A + B. Потом поменяйтесь.</cosy-instruction>
     <cosy-record time="90"/>
   </cosy-slide>
 
   <cosy-slide id="ru-w1l2-s5" title="5. Это … · Он … · Она …" stage="grammar">
     <cosy-instruction>🔑 Это … · Он … · Она …</cosy-instruction>
-    <p><cosy-text type="strong">Это</cosy-text> Нико. <cosy-text type="strong">Он</cosy-text> студент.</p>
-    <p><cosy-text type="strong">Это</cosy-text> Анна. <cosy-text type="strong">Она</cosy-text> учительница.</p>
-    <p><cosy-text type="strong">Это не</cosy-text> студент, <cosy-text type="strong">а</cosy-text> учитель.</p>
-    <p><cosy-text type="strong">Это</cosy-text> называют человека: это Нико, это Анна. Потом говорят о нём: <cosy-text type="strong">он</cosy-text> студент, <cosy-text type="strong">она</cosy-text> учительница.</p>
+    <p><strong>Это</strong> Нико. <strong>Он</strong> студент.</p>
+    <p><strong>Это</strong> Анна. <strong>Она</strong> учительница.</p>
+    <p><strong>Это не</strong> студент, <strong>а</strong> учитель.</p>
+    <p><strong>Это</strong> называют человека: это Нико, это Анна. Потом говорят о нём: <strong>он</strong> студент, <strong>она</strong> учительница.</p>
     <cosy-instruction>✍️ Дополни.</cosy-instruction>
     <cosy-test>
-      <cosy-test-question>
-        <cosy-test-question-text>Это Анна. … учительница.</cosy-test-question-text>
-        <cosy-test-item correct="true">Она</cosy-test-item>
-        <cosy-test-item>Он</cosy-test-item>
-        <cosy-test-item>Это</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>Это Нико. … студент.</cosy-test-question-text>
-        <cosy-test-item correct="true">Он</cosy-test-item>
-        <cosy-test-item>Она</cosy-test-item>
-        <cosy-test-item>Оно</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>Это не студент, … учитель.</cosy-test-question-text>
-        <cosy-test-item correct="true">а</cosy-test-item>
-        <cosy-test-item>и</cosy-test-item>
-        <cosy-test-item>или</cosy-test-item>
-      </cosy-test-question>
-    </cosy-test>
-    <cosy-input placeholder="Напиши: Это … . Он …"/>
+          <cosy-test-question>
+            <cosy-test-question-text>Это Анна. … учительница.</cosy-test-question-text>
+            <cosy-test-item correct="true">Она</cosy-test-item>
+            <cosy-test-item>Он</cosy-test-item>
+            <cosy-test-item>Это</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Это Нико. … студент.</cosy-test-question-text>
+            <cosy-test-item correct="true">Он</cosy-test-item>
+            <cosy-test-item>Она</cosy-test-item>
+            <cosy-test-item>Оно</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Это не студент, … учитель.</cosy-test-question-text>
+            <cosy-test-item correct="true">а</cosy-test-item>
+            <cosy-test-item>и</cosy-test-item>
+            <cosy-test-item>или</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-input placeholder="Напиши: Это … . Он …"></cosy-input>
   </cosy-slide>
 
   <cosy-slide id="ru-w1l2-s6" title="6. Ударение и суффиксы" stage="pronunciation">
     <cosy-instruction>🔊 Ударение меняет слово. Читай вслух.</cosy-instruction>
     <cosy-blockquote>у-чи́-тель — ударение на «и»
-у-чи́-тель-ни-ца — тот же корень, дальше -ница
-сту-де́нт — ударение на «е»
-сту-де́нт-ка — тот же корень, дальше -ка
-же́н-щи-на — «ж» твёрдое, «щ» мягкое</cosy-blockquote>
+    у-чи́-тель-ни-ца — тот же корень, дальше -ница
+    сту-де́нт — ударение на «е»
+    сту-де́нт-ка — тот же корень, дальше -ка
+    же́н-щи-на — «ж» твёрдое, «щ» мягкое</cosy-blockquote>
     <ul>
-      <li>Мужской род: <cosy-text type="strong">-тель</cosy-text>, <cosy-text type="strong">-ент</cosy-text> — учитель, студент.</li>
-      <li>Женский род: <cosy-text type="strong">-ница</cosy-text>, <cosy-text type="strong">-ка</cosy-text> — учительница, студентка.</li>
-      <li>Без ударения «о» звучит как «а»: <cosy-text type="em">студент</cosy-text> — [студ'энт], <cosy-text type="em">хорошо</cosy-text> — [харашо].</li>
-    </ul>
+          <li>Мужской род: <strong>-тель</strong>, <strong>-ент</strong> — учитель, студент.</li>
+          <li>Женский род: <strong>-ница</strong>, <strong>-ка</strong> — учительница, студентка.</li>
+          <li>Без ударения «о» звучит как «а»: <em>студент</em> — [студ'энт], <em>хорошо</em> — [харашо].</li>
+        </ul>
     <cosy-test>
-      <cosy-test-question>
-        <cosy-test-question-text>Где ударение в слове «студентка»?</cosy-test-question-text>
-        <cosy-test-item correct="true">де</cosy-test-item>
-        <cosy-test-item>сту</cosy-test-item>
-        <cosy-test-item>ка</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>Какое слово женского рода?</cosy-test-question-text>
-        <cosy-test-item correct="true">учительница</cosy-test-item>
-        <cosy-test-item>учитель</cosy-test-item>
-        <cosy-test-item>студент</cosy-test-item>
-      </cosy-test-question>
-    </cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Где ударение в слове «студентка»?</cosy-test-question-text>
+            <cosy-test-item correct="true">де</cosy-test-item>
+            <cosy-test-item>сту</cosy-test-item>
+            <cosy-test-item>ка</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Какое слово женского рода?</cosy-test-question-text>
+            <cosy-test-item correct="true">учительница</cosy-test-item>
+            <cosy-test-item>учитель</cosy-test-item>
+            <cosy-test-item>студент</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
     <cosy-record time="60"/>
   </cosy-slide>
 
   <cosy-slide id="ru-w1l2-s7" title="7. Кто или что? Человек или предмет" stage="grammar">
     <cosy-instruction>🔑 Два вопроса, две работы.</cosy-instruction>
     <ul>
-      <li><cosy-text type="strong">Кто?</cosy-text> → о людях. «Кто это?» — «Это Ник.»</li>
-      <li><cosy-text type="strong">Что?</cosy-text> → о предметах. «Что это?» — «Это чай.»</li>
-    </ul>
-    <p>Род говорит он, она или оно. Вопрос говорит человек или предмет. Это не одно и то же: <cosy-text type="em">кофе</cosy-text> — он, но это не человек. Спрашиваем «Что это?».</p>
+          <li><strong>Кто?</strong> → о людях. «Кто это?» — «Это Ник.»</li>
+          <li><strong>Что?</strong> → о предметах. «Что это?» — «Это чай.»</li>
+        </ul>
+    <p>Род говорит он, она или оно. Вопрос говорит человек или предмет. Это не одно и то же: <em>кофе</em> — он, но это не человек. Спрашиваем «Что это?».</p>
     <cosy-instruction>📚 4 слова.</cosy-instruction>
     <cosy-vocabulary title="Вопросы и слова" language="ru">
-      <cosy-vocabulary-item word="кто" icon="lessons/_media/week2/word-who.svg" pos="вопросительное слово"
-        definition="вопрос о человеке" example="Кто это? Это учитель."/>
-      <cosy-vocabulary-item word="что" icon="lessons/_media/week2/word-what.svg" pos="вопросительное слово"
-        definition="вопрос о предмете" example="Что это? Это чай."/>
-      <cosy-vocabulary-item word="предмет" icon="lessons/_media/week2/word-thing.svg" pos="существительное (м.)"
-        definition="то, что не человек" example="Чай — это предмет."/>
-      <cosy-vocabulary-item word="человек" icon="lessons/_media/week2/word-person.svg" pos="существительное (м.)"
-        definition="люди" example="Учитель — это человек."/>
-    </cosy-vocabulary>
+      <cosy-vocabulary-item word="кто" icon="lessons/_media/week2/word-who.svg" pos="вопросительное слово" cosydata="ru:kto:pronoun" definition="вопрос о человеке" example="Кто это? Это учитель."/>
+      <cosy-vocabulary-item word="что" icon="lessons/_media/week2/word-what.svg" pos="вопросительное слово" cosydata="ru:chto:pronoun" definition="вопрос о предмете" example="Что это? Это чай."/>
+      <cosy-vocabulary-item word="предмет" icon="lessons/_media/week2/word-thing.svg" pos="существительное (м.)" cosydata="" definition="то, что не человек" example="Чай — это предмет."/>
+      <cosy-vocabulary-item word="человек" icon="lessons/_media/week2/word-person.svg" pos="существительное (м.)" cosydata="ru:chelovek:noun" definition="люди" example="Учитель — это человек."/>
+      </cosy-vocabulary>
     <cosy-instruction>📦 Поставь каждое слово в свой блок. Человек → Кто? Предмет → Что?</cosy-instruction>
     <cosy-sort id="ru-w1l2-s7-sort">
       <cosy-sort-box label="Кто?" emoji="🧑"/>
@@ -216,85 +204,81 @@ B: Очень приятно!</cosy-blockquote>
       <cosy-sort-item box="1">чай</cosy-sort-item>
       <cosy-sort-item box="1">карта</cosy-sort-item>
       <cosy-sort-item box="1">наличные</cosy-sort-item>
-    </cosy-sort>
+      </cosy-sort>
   </cosy-slide>
 
   <cosy-slide id="ru-w1l2-s8" title="8. Я, ты, он, она, оно" stage="grammar">
     <cosy-instruction>🔑 В настоящем времени «быть» не говорят.</cosy-instruction>
     <ul>
-      <li><cosy-text type="strong">я</cosy-text> — Я Анна.</li>
-      <li><cosy-text type="strong">ты</cosy-text> — Ты Ник?</li>
-      <li><cosy-text type="strong">он · она · оно</cosy-text> — Он студент. Она учительница.</li>
-    </ul>
-    <p>По-русски говорят «Я Анна», «Это Ник», «Он студент» — без глагола. Слово <cosy-text type="em">есть</cosy-text> здесь не нужно. Местоимение <cosy-text type="strong">он</cosy-text> — для мужчины, <cosy-text type="strong">она</cosy-text> — для женщины, <cosy-text type="strong">оно</cosy-text> — для предмета среднего рода.</p>
+          <li><strong>я</strong> — Я Анна.</li>
+          <li><strong>ты</strong> — Ты Ник?</li>
+          <li><strong>он · она · оно</strong> — Он студент. Она учительница.</li>
+        </ul>
+    <p>По-русски говорят «Я Анна», «Это Ник», «Он студент» — без глагола. Слово <em>есть</em> здесь не нужно. Местоимение <strong>он</strong> — для мужчины, <strong>она</strong> — для женщины, <strong>оно</strong> — для предмета среднего рода.</p>
     <cosy-instruction>✍️ Дополни.</cosy-instruction>
     <cosy-test>
-      <cosy-test-question>
-        <cosy-test-question-text>… Анна.</cosy-test-question-text>
-        <cosy-test-item correct="true">Я</cosy-test-item>
-        <cosy-test-item>Ты</cosy-test-item>
-        <cosy-test-item>Он</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>Ник студент. … студент.</cosy-test-question-text>
-        <cosy-test-item correct="true">Он</cosy-test-item>
-        <cosy-test-item>Она</cosy-test-item>
-        <cosy-test-item>Оно</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>Анна учительница. … учительница.</cosy-test-question-text>
-        <cosy-test-item correct="true">Она</cosy-test-item>
-        <cosy-test-item>Он</cosy-test-item>
-        <cosy-test-item>Оно</cosy-test-item>
-      </cosy-test-question>
-    </cosy-test>
-    <cosy-input placeholder="Напиши: Я … . Он … ."/>
+          <cosy-test-question>
+            <cosy-test-question-text>… Анна.</cosy-test-question-text>
+            <cosy-test-item correct="true">Я</cosy-test-item>
+            <cosy-test-item>Ты</cosy-test-item>
+            <cosy-test-item>Он</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Ник студент. … студент.</cosy-test-question-text>
+            <cosy-test-item correct="true">Он</cosy-test-item>
+            <cosy-test-item>Она</cosy-test-item>
+            <cosy-test-item>Оно</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Анна учительница. … учительница.</cosy-test-question-text>
+            <cosy-test-item correct="true">Она</cosy-test-item>
+            <cosy-test-item>Он</cosy-test-item>
+            <cosy-test-item>Оно</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-input placeholder="Напиши: Я … . Он … ."></cosy-input>
   </cosy-slide>
 
   <cosy-slide id="ru-w1l2-s9" title="9. Диалог: два напитка" stage="input">
     <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
     <cosy-blockquote>A: Здравствуйте!
-B: Здравствуйте! Я Анна. Вы Ник?
-A: Да, я Ник. Очень приятно!
-B: Очень приятно! Кофе или чай?
-A: Чай, пожалуйста. Для меня.
-B: Без проблем. Наличные или карта?
-A: Карта, пожалуйста.
-B: Хорошо. Вот ваш напиток.
-A: Спасибо! До свидания!
-B: До свидания! До встречи!</cosy-blockquote>
+    B: Здравствуйте! Я Анна. Вы Ник?
+    A: Да, я Ник. Очень приятно!
+    B: Очень приятно! Кофе или чай?
+    A: Чай, пожалуйста. Для меня.
+    B: Без проблем. Наличные или карта?
+    A: Карта, пожалуйста.
+    B: Хорошо. Вот ваш напиток.
+    A: Спасибо! До свидания!
+    B: До свидания! До встречи!</cosy-blockquote>
     <cosy-instruction>📚 4 новых выражения.</cosy-instruction>
     <cosy-vocabulary title="Новые выражения" language="ru">
-      <cosy-vocabulary-item word="Очень приятно" icon="lessons/_media/week2/talk-meet.svg" pos="выражение"
-        definition="говорят при знакомстве" example="Очень приятно! Я Ник."/>
-      <cosy-vocabulary-item word="Без проблем" icon="lessons/_media/week2/talk-noproblem.svg" pos="выражение"
-        definition="нет проблемы, хорошо" example="— Карта? — Без проблем."/>
-      <cosy-vocabulary-item word="напиток" icon="lessons/_media/week2/word-drink.svg" pos="существительное (м.)"
-        definition="то, что пьют" example="Чай — это напиток."/>
-      <cosy-vocabulary-item word="для меня" icon="lessons/_media/week2/talk-forme.svg" pos="выражение"
-        definition="для себя" example="Чай для меня, пожалуйста."/>
-    </cosy-vocabulary>
+      <cosy-vocabulary-item word="Очень приятно" icon="lessons/_media/week2/talk-meet.svg" pos="выражение" cosydata="" definition="говорят при знакомстве" example="Очень приятно! Я Ник."/>
+      <cosy-vocabulary-item word="Без проблем" icon="lessons/_media/week2/talk-noproblem.svg" pos="выражение" cosydata="" definition="нет проблемы, хорошо" example="— Карта? — Без проблем."/>
+      <cosy-vocabulary-item word="напиток" icon="lessons/_media/week2/word-drink.svg" pos="существительное (м.)" cosydata="ru:napitok:noun" definition="то, что пьют" example="Чай — это напиток."/>
+      <cosy-vocabulary-item word="для меня" icon="lessons/_media/week2/talk-forme.svg" pos="выражение" cosydata="" definition="для себя" example="Чай для меня, пожалуйста."/>
+      </cosy-vocabulary>
     <cosy-instruction>✅ Понятно?</cosy-instruction>
     <cosy-test>
-      <cosy-test-question>
-        <cosy-test-question-text>— Кофе или чай? — Чай, пожалуйста. … меня.</cosy-test-question-text>
-        <cosy-test-item correct="true">Для</cosy-test-item>
-        <cosy-test-item>Без</cosy-test-item>
-        <cosy-test-item>С</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>— Карта, пожалуйста. — … проблем.</cosy-test-question-text>
-        <cosy-test-item correct="true">Без</cosy-test-item>
-        <cosy-test-item>Для</cosy-test-item>
-        <cosy-test-item>Очень</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>Чай — это … .</cosy-test-question-text>
-        <cosy-test-item correct="true">напиток</cosy-test-item>
-        <cosy-test-item>человек</cosy-test-item>
-        <cosy-test-item>карта</cosy-test-item>
-      </cosy-test-question>
-    </cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>— Кофе или чай? — Чай, пожалуйста. … меня.</cosy-test-question-text>
+            <cosy-test-item correct="true">Для</cosy-test-item>
+            <cosy-test-item>Без</cosy-test-item>
+            <cosy-test-item>С</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>— Карта, пожалуйста. — … проблем.</cosy-test-question-text>
+            <cosy-test-item correct="true">Без</cosy-test-item>
+            <cosy-test-item>Для</cosy-test-item>
+            <cosy-test-item>Очень</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Чай — это … .</cosy-test-question-text>
+            <cosy-test-item correct="true">напиток</cosy-test-item>
+            <cosy-test-item>человек</cosy-test-item>
+            <cosy-test-item>карта</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
     <cosy-instruction>🔁 Прочитай диалог с учителем.</cosy-instruction>
     <cosy-record time="90"/>
   </cosy-slide>
@@ -302,32 +286,32 @@ B: До свидания! До встречи!</cosy-blockquote>
   <cosy-slide id="ru-w1l2-s10" title="10. Представляю двух человек" stage="freer-practice">
     <cosy-instruction>🗣️ Представь двух человек.</cosy-instruction>
     <cosy-blockquote>A: Привет!
-B: Привет! Кто это?
-A: Это Нико. Он студент.
-B: А это кто?
-A: Это Анна. Она учительница.
-B: Очень приятно!
-A: Очень приятно!</cosy-blockquote>
+    B: Привет! Кто это?
+    A: Это Нико. Он студент.
+    B: А это кто?
+    A: Это Анна. Она учительница.
+    B: Очень приятно!
+    A: Очень приятно!</cosy-blockquote>
     <cosy-instruction>✍️ Напиши две строки о двух людях.</cosy-instruction>
-    <cosy-input placeholder="Это … . Он … . Это … . Она … ."/>
+    <cosy-input placeholder="Это … . Он … . Это … . Она … ."></cosy-input>
     <cosy-record time="120"/>
   </cosy-slide>
 
   <cosy-slide id="ru-w1l2-s11" title="11. Конец урока" stage="cool-down">
     <cosy-instruction>✅ Сегодня ты знаешь:</cosy-instruction>
     <ul>
-      <li>восемь слов о людях: мальчик, девочка, мужчина, женщина, учитель, учительница, студент, студентка;</li>
-      <li>род: он, она, оно;</li>
-      <li>как спросить «Кто это?» и ответить «Это …»;</li>
-      <li>как сказать «Он …» и «Она …».</li>
-      <li>«Кто?» о человеке, «Что?» о предмете;</li>
-      <li>я, ты, он, она, оно — без глагола «быть»;</li>
-      <li>«Очень приятно», «Без проблем», «напиток», «для меня».</li>
-    </ul>
+          <li>восемь слов о людях: мальчик, девочка, мужчина, женщина, учитель, учительница, студент, студентка;</li>
+          <li>род: он, она, оно;</li>
+          <li>как спросить «Кто это?» и ответить «Это …»;</li>
+          <li>как сказать «Он …» и «Она …».</li>
+          <li>«Кто?» о человеке, «Что?» о предмете;</li>
+          <li>я, ты, он, она, оно — без глагола «быть»;</li>
+          <li>«Очень приятно», «Без проблем», «напиток», «для меня».</li>
+        </ul>
     <cosy-instruction>✍️ 3 строки о себе.</cosy-instruction>
     <cosy-essay>
-      <cosy-essay-topic>Это … . Он … . Это … . Она … .</cosy-essay-topic>
-    </cosy-essay>
+          <cosy-essay-topic>Это … . Он … . Это … . Она … .</cosy-essay-topic>
+        </cosy-essay>
     <cosy-instruction>🏠 Дома: восемь слов с местоимением. 2 раза.</cosy-instruction>
     <p class="lesson-credit"><small>Картинки: OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
   </cosy-slide>

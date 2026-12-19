@@ -5,16 +5,16 @@
     <cosy-instruction>👀 Look. 🎧 Listen.</cosy-instruction>
     <cosy-image src="lessons/_media/people/woman.svg" alt="A woman waving" caption="It's Anna."/>
     <cosy-blockquote>A: Hello! How are you?
-B: I'm fine, thank you. And you?
-A: I'm fine, thank you.
-A: Who is it?
-B: It's Anna. She's a teacher.
-A: And who is he?
-B: He's Nico. He's a student.
-A: Nice to meet you!
-B: Nice to meet you!</cosy-blockquote>
+    B: I'm fine, thank you. And you?
+    A: I'm fine, thank you.
+    A: Who is it?
+    B: It's Anna. She's a teacher.
+    A: And who is he?
+    B: He's Nico. He's a student.
+    A: Nice to meet you!
+    B: Nice to meet you!</cosy-blockquote>
     <cosy-instruction>🙋 Ask and answer.</cosy-instruction>
-    <cosy-input placeholder="How are you? I'm fine, thank you. · Who is it? It's …"/>
+    <cosy-input placeholder="How are you? I'm fine, thank you. · Who is it? It's …"></cosy-input>
     <cosy-instruction>🔁 Once more. Slowly.</cosy-instruction>
     <cosy-record time="60"/>
   </cosy-slide>
@@ -28,175 +28,163 @@ B: Nice to meet you!</cosy-blockquote>
       <cosy-match-item src="lessons/_media/people/man.svg" alt="4" answer="man"/>
       <cosy-match-item src="lessons/_media/people/student-m.svg" alt="5" answer="student"/>
       <cosy-match-item src="lessons/_media/people/teacher-f.svg" alt="6" answer="teacher"/>
-    </cosy-match>
+      </cosy-match>
     <cosy-instruction>📚 8 words. Read what they mean.</cosy-instruction>
     <cosy-vocabulary title="People around us" language="en">
-      <cosy-vocabulary-item word="girl" icon="lessons/_media/people/bust-girl.svg" pos="noun"
-        definition="a young female child" example="The girl is a student."/>
-      <cosy-vocabulary-item word="boy" icon="lessons/_media/people/bust-boy.svg" pos="noun"
-        definition="a young male child" example="The boy is a student."/>
-      <cosy-vocabulary-item word="woman" icon="lessons/_media/people/bust-woman.svg" pos="noun"
-        definition="an adult female person" example="The woman is a teacher."/>
-      <cosy-vocabulary-item word="man" icon="lessons/_media/people/bust-man.svg" pos="noun"
-        definition="an adult male person" example="The man is a teacher."/>
-      <cosy-vocabulary-item word="student" icon="lessons/_media/people/bust-student-m.svg" pos="noun"
-        definition="a person who learns at school" example="The student reads."/>
-      <cosy-vocabulary-item word="teacher" icon="lessons/_media/people/bust-teacher-f.svg" pos="noun"
-        definition="a person who teaches" example="The teacher speaks."/>
-      <cosy-vocabulary-item word="he" icon="lessons/_media/people/bust-man.svg" pos="pronoun"
-        definition="the word for a male person" example="He is a teacher."/>
-      <cosy-vocabulary-item word="she" icon="lessons/_media/people/bust-woman.svg" pos="pronoun"
-        definition="the word for a female person" example="She is a teacher."/>
-    </cosy-vocabulary>
+      <cosy-vocabulary-item word="girl" icon="lessons/_media/people/bust-girl.svg" pos="noun" cosydata="en:girl:noun" definition="a young female child" example="The girl is a student."/>
+      <cosy-vocabulary-item word="boy" icon="lessons/_media/people/bust-boy.svg" pos="noun" cosydata="en:boy:noun" definition="a young male child" example="The boy is a student."/>
+      <cosy-vocabulary-item word="woman" icon="lessons/_media/people/bust-woman.svg" pos="noun" cosydata="en:woman:noun" definition="an adult female person" example="The woman is a teacher."/>
+      <cosy-vocabulary-item word="man" icon="lessons/_media/people/bust-man.svg" pos="noun" cosydata="en:man:noun" definition="an adult male person" example="The man is a teacher."/>
+      <cosy-vocabulary-item word="student" icon="lessons/_media/people/bust-student-m.svg" pos="noun" cosydata="en:student:noun" definition="a person who learns at school" example="The student reads."/>
+      <cosy-vocabulary-item word="teacher" icon="lessons/_media/people/bust-teacher-f.svg" pos="noun" cosydata="en:teacher:noun" definition="a person who teaches" example="The teacher speaks."/>
+      <cosy-vocabulary-item word="he" icon="lessons/_media/people/bust-man.svg" pos="pronoun" cosydata="en:he:pronoun" definition="the word for a male person" example="He is a teacher."/>
+      <cosy-vocabulary-item word="she" icon="lessons/_media/people/bust-woman.svg" pos="pronoun" cosydata="en:she:pronoun" definition="the word for a female person" example="She is a teacher."/>
+      </cosy-vocabulary>
     <cosy-instruction>↔️ Join the pairs.</cosy-instruction>
-        <cosy-pairs id="en-w1l2-s2-pairs">
+    <cosy-pairs id="en-w1l2-s2-pairs">
       <cosy-pair left="he" right="she"/>
       <cosy-pair left="boy" right="girl"/>
       <cosy-pair left="man" right="woman"/>
       <cosy-pair left="teacher" right="student"/>
-    </cosy-pairs>
+      </cosy-pairs>
   </cosy-slide>
 
   <cosy-slide id="en-w1l2-s3" title="3. a / an / the — and no gender" stage="grammar">
     <cosy-instruction>🔵 one of many · 🟠 the one we know</cosy-instruction>
     <ul>
-      <li><cosy-text type="strong">a</cosy-text> teacher, <cosy-text type="strong">a</cosy-text> student, <cosy-text type="strong">a</cosy-text> boy — one of many.</li>
-      <li><cosy-text type="strong">an</cosy-text> artist, <cosy-text type="strong">an</cosy-text> engineer — before a vowel sound.</li>
-      <li><cosy-text type="strong">the</cosy-text> teacher, <cosy-text type="strong">the</cosy-text> student — the one we already know.</li>
-    </ul>
-    <p>English nouns have <cosy-text type="strong">no gender</cosy-text>: the teacher can be a man or a woman, and the word does not change. Only the pronoun shows it: <cosy-text type="em">he</cosy-text> for a man, <cosy-text type="em">she</cosy-text> for a woman.</p>
+          <li><strong>a</strong> teacher, <strong>a</strong> student, <strong>a</strong> boy — one of many.</li>
+          <li><strong>an</strong> artist, <strong>an</strong> engineer — before a vowel sound.</li>
+          <li><strong>the</strong> teacher, <strong>the</strong> student — the one we already know.</li>
+        </ul>
+    <p>English nouns have <strong>no gender</strong>: the teacher can be a man or a woman, and the word does not change. Only the pronoun shows it: <em>he</em> for a man, <em>she</em> for a woman.</p>
     <cosy-instruction>✍️ Choose a, an or the.</cosy-instruction>
     <cosy-test>
-      <cosy-test-question>
-        <cosy-test-question-text>She is … teacher.</cosy-test-question-text>
-        <cosy-test-item correct="true">a</cosy-test-item>
-        <cosy-test-item>an</cosy-test-item>
-        <cosy-test-item>the</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>He is … student.</cosy-test-question-text>
-        <cosy-test-item correct="true">a</cosy-test-item>
-        <cosy-test-item>an</cosy-test-item>
-        <cosy-test-item>the</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>… teacher is Anna. We know her.</cosy-test-question-text>
-        <cosy-test-item correct="true">The</cosy-test-item>
-        <cosy-test-item>A</cosy-test-item>
-        <cosy-test-item>An</cosy-test-item>
-      </cosy-test-question>
-    </cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>She is … teacher.</cosy-test-question-text>
+            <cosy-test-item correct="true">a</cosy-test-item>
+            <cosy-test-item>an</cosy-test-item>
+            <cosy-test-item>the</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>He is … student.</cosy-test-question-text>
+            <cosy-test-item correct="true">a</cosy-test-item>
+            <cosy-test-item>an</cosy-test-item>
+            <cosy-test-item>the</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… teacher is Anna. We know her.</cosy-test-question-text>
+            <cosy-test-item correct="true">The</cosy-test-item>
+            <cosy-test-item>A</cosy-test-item>
+            <cosy-test-item>An</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/en/grammar/a1/topics/articles-a-an-the.html" label="The full rule: a, an, the"/>
   </cosy-slide>
 
   <cosy-slide id="en-w1l2-s4" title="4. Practice: who, it, he, she" stage="practice">
     <cosy-instruction>✅ Did you get it?</cosy-instruction>
     <cosy-test>
-      <cosy-test-question>
-        <cosy-test-question-text>You ask about a person: … is it?</cosy-test-question-text>
-        <cosy-test-item correct="true">Who</cosy-test-item>
-        <cosy-test-item>What</cosy-test-item>
-        <cosy-test-item>Where</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>— Who is it? — … Anna.</cosy-test-question-text>
-        <cosy-test-item correct="true">It's</cosy-test-item>
-        <cosy-test-item>He's</cosy-test-item>
-        <cosy-test-item>She's</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>Anna is a teacher. … is a teacher.</cosy-test-question-text>
-        <cosy-test-item correct="true">She</cosy-test-item>
-        <cosy-test-item>He</cosy-test-item>
-        <cosy-test-item>It</cosy-test-item>
-      </cosy-test-question>
-    </cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>You ask about a person: … is it?</cosy-test-question-text>
+            <cosy-test-item correct="true">Who</cosy-test-item>
+            <cosy-test-item>What</cosy-test-item>
+            <cosy-test-item>Where</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>— Who is it? — … Anna.</cosy-test-question-text>
+            <cosy-test-item correct="true">It's</cosy-test-item>
+            <cosy-test-item>He's</cosy-test-item>
+            <cosy-test-item>She's</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Anna is a teacher. … is a teacher.</cosy-test-question-text>
+            <cosy-test-item correct="true">She</cosy-test-item>
+            <cosy-test-item>He</cosy-test-item>
+            <cosy-test-item>It</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
     <cosy-instruction>👉 Choose the right answer.</cosy-instruction>
     <cosy-select>
       <cosy-select-item-title correct="true">She's a teacher.</cosy-select-item-title>
       <cosy-select-item-title>He's a teacher.</cosy-select-item-title>
       <cosy-select-item-title>She's teacher.</cosy-select-item-title>
-    </cosy-select>
+      </cosy-select>
     <cosy-instruction>👥 Read: A + B. Then swap.</cosy-instruction>
     <cosy-record time="90"/>
   </cosy-slide>
 
   <cosy-slide id="en-w1l2-s5" title="5. It's … · He's … · She's …" stage="grammar">
     <cosy-instruction>🔑 It's … · He's … · She's …</cosy-instruction>
-    <p><cosy-text type="strong">It's</cosy-text> Nico. <cosy-text type="strong">He's</cosy-text> a student.</p>
-    <p><cosy-text type="strong">It's</cosy-text> Anna. <cosy-text type="strong">She's</cosy-text> a teacher.</p>
-    <p><cosy-text type="strong">He isn't</cosy-text> a student, <cosy-text type="strong">but</cosy-text> he's a teacher.</p>
-    <p><cosy-text type="strong">It's</cosy-text> names the person: it's Nico, it's Anna. Then we say more: <cosy-text type="strong">he's</cosy-text> a student, <cosy-text type="strong">she's</cosy-text> a teacher.</p>
+    <p><strong>It's</strong> Nico. <strong>He's</strong> a student.</p>
+    <p><strong>It's</strong> Anna. <strong>She's</strong> a teacher.</p>
+    <p><strong>He isn't</strong> a student, <strong>but</strong> he's a teacher.</p>
+    <p><strong>It's</strong> names the person: it's Nico, it's Anna. Then we say more: <strong>he's</strong> a student, <strong>she's</strong> a teacher.</p>
     <cosy-instruction>✍️ Complete.</cosy-instruction>
     <cosy-test>
-      <cosy-test-question>
-        <cosy-test-question-text>It's Anna. … a teacher.</cosy-test-question-text>
-        <cosy-test-item correct="true">She's</cosy-test-item>
-        <cosy-test-item>He's</cosy-test-item>
-        <cosy-test-item>It's</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>It's Nico. … a student.</cosy-test-question-text>
-        <cosy-test-item correct="true">He's</cosy-test-item>
-        <cosy-test-item>She's</cosy-test-item>
-        <cosy-test-item>It's</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>He … a student, but he's a teacher.</cosy-test-question-text>
-        <cosy-test-item correct="true">isn't</cosy-test-item>
-        <cosy-test-item>is</cosy-test-item>
-        <cosy-test-item>aren't</cosy-test-item>
-      </cosy-test-question>
-    </cosy-test>
-    <cosy-input placeholder="Write: It's … . He's …"/>
+          <cosy-test-question>
+            <cosy-test-question-text>It's Anna. … a teacher.</cosy-test-question-text>
+            <cosy-test-item correct="true">She's</cosy-test-item>
+            <cosy-test-item>He's</cosy-test-item>
+            <cosy-test-item>It's</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>It's Nico. … a student.</cosy-test-question-text>
+            <cosy-test-item correct="true">He's</cosy-test-item>
+            <cosy-test-item>She's</cosy-test-item>
+            <cosy-test-item>It's</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>He … a student, but he's a teacher.</cosy-test-question-text>
+            <cosy-test-item correct="true">isn't</cosy-test-item>
+            <cosy-test-item>is</cosy-test-item>
+            <cosy-test-item>aren't</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-input placeholder="Write: It's … . He's …"></cosy-input>
   </cosy-slide>
 
   <cosy-slide id="en-w1l2-s6" title="6. Sounds: /ð/, the schwa" stage="pronunciation">
     <cosy-instruction>🔊 Listen. Say it with me.</cosy-instruction>
     <cosy-blockquote>the teacher — «the» has a soft /ð/, not /d/
-this, that, they — the same /ð/
-teacher /ˈtiː.tʃə/ — the last part is a soft «uh»
-student /ˈstjuː.dənt/ — the middle «u» is a soft «uh»</cosy-blockquote>
+    this, that, they — the same /ð/
+    teacher /ˈtiː.tʃə/ — the last part is a soft «uh»
+    student /ˈstjuː.dənt/ — the middle «u» is a soft «uh»</cosy-blockquote>
     <ul>
-      <li><cosy-text type="strong">th</cosy-text> in the, this, that is voiced: tongue between the teeth.</li>
-      <li>The <cosy-text type="strong">schwa</cosy-text> /ə/ is the soft «uh» in teacher and student.</li>
-      <li>Stress the first part: <cosy-text type="strong">TEA</cosy-text>cher, <cosy-text type="strong">STU</cosy-text>dent.</li>
-    </ul>
+          <li><strong>th</strong> in the, this, that is voiced: tongue between the teeth.</li>
+          <li>The <strong>schwa</strong> /ə/ is the soft «uh» in teacher and student.</li>
+          <li>Stress the first part: <strong>TEA</strong>cher, <strong>STU</strong>dent.</li>
+        </ul>
     <cosy-test>
-      <cosy-test-question>
-        <cosy-test-question-text>Which word has /ð/ ?</cosy-test-question-text>
-        <cosy-test-item correct="true">the</cosy-test-item>
-        <cosy-test-item>teacher</cosy-test-item>
-        <cosy-test-item>student</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>Where is the stress in «teacher»?</cosy-test-question-text>
-        <cosy-test-item correct="true">TEA</cosy-test-item>
-        <cosy-test-item>cher</cosy-test-item>
-        <cosy-test-item>both</cosy-test-item>
-      </cosy-test-question>
-    </cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Which word has /ð/ ?</cosy-test-question-text>
+            <cosy-test-item correct="true">the</cosy-test-item>
+            <cosy-test-item>teacher</cosy-test-item>
+            <cosy-test-item>student</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Where is the stress in «teacher»?</cosy-test-question-text>
+            <cosy-test-item correct="true">TEA</cosy-test-item>
+            <cosy-test-item>cher</cosy-test-item>
+            <cosy-test-item>both</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
     <cosy-record time="60"/>
   </cosy-slide>
 
   <cosy-slide id="en-w1l2-s7" title="7. Who or what? Person or thing" stage="grammar">
     <cosy-instruction>🔑 Two questions, two jobs.</cosy-instruction>
     <ul>
-      <li><cosy-text type="strong">Who?</cosy-text> → for people. «Who is it?» — «It is Nick.»</li>
-      <li><cosy-text type="strong">What?</cosy-text> → for things. «What is it?» — «It is coffee.»</li>
-    </ul>
-    <p>English nouns have no gender, so the question only says person or thing. <cosy-text type="em">Coffee</cosy-text> is a thing: we ask «What is it?». <cosy-text type="em">Nick</cosy-text> is a person: we ask «Who is it?».</p>
+          <li><strong>Who?</strong> → for people. «Who is it?» — «It is Nick.»</li>
+          <li><strong>What?</strong> → for things. «What is it?» — «It is coffee.»</li>
+        </ul>
+    <p>English nouns have no gender, so the question only says person or thing. <em>Coffee</em> is a thing: we ask «What is it?». <em>Nick</em> is a person: we ask «Who is it?».</p>
     <cosy-instruction>📚 4 words.</cosy-instruction>
     <cosy-vocabulary title="Questions and words" language="en">
-      <cosy-vocabulary-item word="who" icon="lessons/_media/week2/word-who.svg" pos="question word"
-        definition="asks about a person" example="Who is it? It is the teacher."/>
-      <cosy-vocabulary-item word="what" icon="lessons/_media/week2/word-what.svg" pos="question word"
-        definition="asks about a thing" example="What is it? It is tea."/>
-      <cosy-vocabulary-item word="thing" icon="lessons/_media/week2/word-thing.svg" pos="noun"
-        definition="not a person" example="Tea is a thing."/>
-      <cosy-vocabulary-item word="person" icon="lessons/_media/week2/word-person.svg" pos="noun"
-        definition="a human being" example="The teacher is a person."/>
-    </cosy-vocabulary>
+      <cosy-vocabulary-item word="who" icon="lessons/_media/week2/word-who.svg" pos="question word" cosydata="en:who:pronoun" definition="asks about a person" example="Who is it? It is the teacher."/>
+      <cosy-vocabulary-item word="what" icon="lessons/_media/week2/word-what.svg" pos="question word" cosydata="en:what:pronoun" definition="asks about a thing" example="What is it? It is tea."/>
+      <cosy-vocabulary-item word="thing" icon="lessons/_media/week2/word-thing.svg" pos="noun" cosydata="en:thing:noun" definition="not a person" example="Tea is a thing."/>
+      <cosy-vocabulary-item word="person" icon="lessons/_media/week2/word-person.svg" pos="noun" cosydata="en:person:noun" definition="a human being" example="The teacher is a person."/>
+      </cosy-vocabulary>
     <cosy-instruction>📦 Put each word in its box. Person → Who? Thing → What?</cosy-instruction>
     <cosy-sort id="en-w1l2-s7-sort">
       <cosy-sort-box label="Who?" emoji="🧑"/>
@@ -211,85 +199,81 @@ student /ˈstjuː.dənt/ — the middle «u» is a soft «uh»</cosy-blockquote>
       <cosy-sort-item box="1">tea</cosy-sort-item>
       <cosy-sort-item box="1">card</cosy-sort-item>
       <cosy-sort-item box="1">cash</cosy-sort-item>
-    </cosy-sort>
+      </cosy-sort>
   </cosy-slide>
 
   <cosy-slide id="en-w1l2-s8" title="8. The verb to be: I, you, he, she, it" stage="grammar">
     <cosy-instruction>🔑 Three forms of «to be».</cosy-instruction>
     <ul>
-      <li><cosy-text type="strong">I am</cosy-text> — I am Anna.</li>
-      <li><cosy-text type="strong">you are</cosy-text> — Are you Nick?</li>
-      <li><cosy-text type="strong">he is · she is · it is</cosy-text> — She is a teacher.</li>
-    </ul>
-    <p>English always says the pronoun: «I am Anna», not «Am Anna». For a thing we say <cosy-text type="strong">it</cosy-text>: «It is tea.» For a man we say <cosy-text type="strong">he</cosy-text>, for a woman <cosy-text type="strong">she</cosy-text>.</p>
+          <li><strong>I am</strong> — I am Anna.</li>
+          <li><strong>you are</strong> — Are you Nick?</li>
+          <li><strong>he is · she is · it is</strong> — She is a teacher.</li>
+        </ul>
+    <p>English always says the pronoun: «I am Anna», not «Am Anna». For a thing we say <strong>it</strong>: «It is tea.» For a man we say <strong>he</strong>, for a woman <strong>she</strong>.</p>
     <cosy-instruction>✍️ Complete.</cosy-instruction>
     <cosy-test>
-      <cosy-test-question>
-        <cosy-test-question-text>I … Anna.</cosy-test-question-text>
-        <cosy-test-item correct="true">am</cosy-test-item>
-        <cosy-test-item>are</cosy-test-item>
-        <cosy-test-item>is</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>You … Nick?</cosy-test-question-text>
-        <cosy-test-item correct="true">are</cosy-test-item>
-        <cosy-test-item>am</cosy-test-item>
-        <cosy-test-item>is</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>It … tea.</cosy-test-question-text>
-        <cosy-test-item correct="true">is</cosy-test-item>
-        <cosy-test-item>am</cosy-test-item>
-        <cosy-test-item>are</cosy-test-item>
-      </cosy-test-question>
-    </cosy-test>
-    <cosy-input placeholder="Write: I am … . He is … ."/>
+          <cosy-test-question>
+            <cosy-test-question-text>I … Anna.</cosy-test-question-text>
+            <cosy-test-item correct="true">am</cosy-test-item>
+            <cosy-test-item>are</cosy-test-item>
+            <cosy-test-item>is</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>You … Nick?</cosy-test-question-text>
+            <cosy-test-item correct="true">are</cosy-test-item>
+            <cosy-test-item>am</cosy-test-item>
+            <cosy-test-item>is</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>It … tea.</cosy-test-question-text>
+            <cosy-test-item correct="true">is</cosy-test-item>
+            <cosy-test-item>am</cosy-test-item>
+            <cosy-test-item>are</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-input placeholder="Write: I am … . He is … ."></cosy-input>
   </cosy-slide>
 
   <cosy-slide id="en-w1l2-s9" title="9. The dialogue: two drinks" stage="input">
     <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
     <cosy-blockquote>A: Hello!
-B: Hello! I am Anna. Are you Nick?
-A: Yes, I am Nick. Nice to meet you!
-B: Nice to meet you! Coffee or tea?
-A: Tea, please. For me.
-B: No problem. Cash or card?
-A: Card, please.
-B: All right. Here is your drink.
-A: Thank you! Goodbye!
-B: Goodbye! See you!</cosy-blockquote>
+    B: Hello! I am Anna. Are you Nick?
+    A: Yes, I am Nick. Nice to meet you!
+    B: Nice to meet you! Coffee or tea?
+    A: Tea, please. For me.
+    B: No problem. Cash or card?
+    A: Card, please.
+    B: All right. Here is your drink.
+    A: Thank you! Goodbye!
+    B: Goodbye! See you!</cosy-blockquote>
     <cosy-instruction>📚 4 new phrases.</cosy-instruction>
     <cosy-vocabulary title="New phrases" language="en">
-      <cosy-vocabulary-item word="Nice to meet you" icon="lessons/_media/week2/talk-meet.svg" pos="phrase"
-        definition="you say it when you meet someone" example="Nice to meet you! I am Nick."/>
-      <cosy-vocabulary-item word="No problem" icon="lessons/_media/week2/talk-noproblem.svg" pos="phrase"
-        definition="it is all right" example="— Card? — No problem."/>
-      <cosy-vocabulary-item word="drink" icon="lessons/_media/week2/word-drink.svg" pos="noun"
-        definition="something you drink" example="Tea is a drink."/>
-      <cosy-vocabulary-item word="for me" icon="lessons/_media/week2/talk-forme.svg" pos="phrase"
-        definition="for my person" example="Tea for me, please."/>
-    </cosy-vocabulary>
+      <cosy-vocabulary-item word="Nice to meet you" icon="lessons/_media/week2/talk-meet.svg" pos="phrase" cosydata="en:nice-to-meet-you:phrase" definition="you say it when you meet someone" example="Nice to meet you! I am Nick."/>
+      <cosy-vocabulary-item word="No problem" icon="lessons/_media/week2/talk-noproblem.svg" pos="phrase" cosydata="en:no-problem:phrase" definition="it is all right" example="— Card? — No problem."/>
+      <cosy-vocabulary-item word="drink" icon="lessons/_media/week2/word-drink.svg" pos="noun" cosydata="en:drink:noun" definition="something you drink" example="Tea is a drink."/>
+      <cosy-vocabulary-item word="for me" icon="lessons/_media/week2/talk-forme.svg" pos="phrase" cosydata="" definition="for my person" example="Tea for me, please."/>
+      </cosy-vocabulary>
     <cosy-instruction>✅ Got it?</cosy-instruction>
     <cosy-test>
-      <cosy-test-question>
-        <cosy-test-question-text>— Coffee or tea? — Tea, please. … me.</cosy-test-question-text>
-        <cosy-test-item correct="true">For</cosy-test-item>
-        <cosy-test-item>With</cosy-test-item>
-        <cosy-test-item>To</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>— Card, please. — … problem.</cosy-test-question-text>
-        <cosy-test-item correct="true">No</cosy-test-item>
-        <cosy-test-item>Not</cosy-test-item>
-        <cosy-test-item>Any</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>Tea is a … .</cosy-test-question-text>
-        <cosy-test-item correct="true">drink</cosy-test-item>
-        <cosy-test-item>person</cosy-test-item>
-        <cosy-test-item>card</cosy-test-item>
-      </cosy-test-question>
-    </cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>— Coffee or tea? — Tea, please. … me.</cosy-test-question-text>
+            <cosy-test-item correct="true">For</cosy-test-item>
+            <cosy-test-item>With</cosy-test-item>
+            <cosy-test-item>To</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>— Card, please. — … problem.</cosy-test-question-text>
+            <cosy-test-item correct="true">No</cosy-test-item>
+            <cosy-test-item>Not</cosy-test-item>
+            <cosy-test-item>Any</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Tea is a … .</cosy-test-question-text>
+            <cosy-test-item correct="true">drink</cosy-test-item>
+            <cosy-test-item>person</cosy-test-item>
+            <cosy-test-item>card</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
     <cosy-instruction>🔁 Read the dialogue with the teacher.</cosy-instruction>
     <cosy-record time="90"/>
   </cosy-slide>
@@ -297,32 +281,32 @@ B: Goodbye! See you!</cosy-blockquote>
   <cosy-slide id="en-w1l2-s10" title="10. I introduce two people" stage="freer-practice">
     <cosy-instruction>🗣️ Introduce two people.</cosy-instruction>
     <cosy-blockquote>A: Hi!
-B: Hi! Who is it?
-A: It's Nico. He's a student.
-B: And who is she?
-A: It's Anna. She's a teacher.
-B: Nice to meet you!
-A: Nice to meet you!</cosy-blockquote>
+    B: Hi! Who is it?
+    A: It's Nico. He's a student.
+    B: And who is she?
+    A: It's Anna. She's a teacher.
+    B: Nice to meet you!
+    A: Nice to meet you!</cosy-blockquote>
     <cosy-instruction>✍️ Write two lines about two people.</cosy-instruction>
-    <cosy-input placeholder="It's … . He's … . It's … . She's … ."/>
+    <cosy-input placeholder="It's … . He's … . It's … . She's … ."></cosy-input>
     <cosy-record time="120"/>
   </cosy-slide>
 
   <cosy-slide id="en-w1l2-s11" title="11. The end" stage="cool-down">
     <cosy-instruction>✅ Today you know:</cosy-instruction>
     <ul>
-      <li>eight words for people: boy, girl, man, woman, teacher, student, he, she;</li>
-      <li>a, an, the — and that English nouns have no gender;</li>
-      <li>how to ask «Who is it?» and answer «It's …»;</li>
-      <li>how to say «He's …» and «She's …».</li>
-      <li>«Who?» for a person, «What?» for a thing;</li>
-      <li>to be: I am, you are, he is, she is, it is;</li>
-      <li>«Nice to meet you», «No problem», «drink», «for me».</li>
-    </ul>
+          <li>eight words for people: boy, girl, man, woman, teacher, student, he, she;</li>
+          <li>a, an, the — and that English nouns have no gender;</li>
+          <li>how to ask «Who is it?» and answer «It's …»;</li>
+          <li>how to say «He's …» and «She's …».</li>
+          <li>«Who?» for a person, «What?» for a thing;</li>
+          <li>to be: I am, you are, he is, she is, it is;</li>
+          <li>«Nice to meet you», «No problem», «drink», «for me».</li>
+        </ul>
     <cosy-instruction>✍️ 3 lines about you.</cosy-instruction>
     <cosy-essay>
-      <cosy-essay-topic>It's … . He's … . It's … . She's … .</cosy-essay-topic>
-    </cosy-essay>
+          <cosy-essay-topic>It's … . He's … . It's … . She's … .</cosy-essay-topic>
+        </cosy-essay>
     <cosy-instruction>🏠 Home: the eight words with a or the. Twice.</cosy-instruction>
     <p class="lesson-credit"><small>Pictures: OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
   </cosy-slide>

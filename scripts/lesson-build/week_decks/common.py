@@ -178,13 +178,16 @@ def para(*lines):
 class Deck:
     """One lesson in one language. Slides are (title, stage, [elements]) triples."""
 
-    def __init__(self, lang, number, slug, title, unit, slides):
+    def __init__(self, lang, number, slug, title, unit, slides, ids=None):
         self.lang = lang
         self.number = number
         self.slug = slug
         self.title = title
         self.unit = unit
         self.slides = slides
+        # Lessons 1 and 2 shipped with short slide ids (`w1l1-s3`); homework assignments and saved
+        # answers store those strings, so a rebuild must not renumber them.
+        self.ids = ids
 
     @property
     def ident(self):
@@ -196,7 +199,8 @@ class Deck:
                 f'             title="{e(self.title)}" unit="{e(self.unit)}">')
         body = []
         for index, (title, stage, elements) in enumerate(self.slides, start=1):
-            body.append(f'  <cosy-slide id="{self.ident}-s{index}" title="{e(title)}" stage="{stage}">')
+            ident = self.ids[index - 1] if self.ids else f'{self.ident}-s{index}'
+            body.append(f'  <cosy-slide id="{ident}" title="{e(title)}" stage="{stage}">')
             for element in elements:
                 body.append('    ' + element.replace('\n', '\n    '))
             body.append('  </cosy-slide>\n')
@@ -284,3 +288,65 @@ def word(lang, text, icon, fallback, example=None, pos='noun', key=None):
             'cosydata': record['id'],
         }
     return {'word': text, 'icon': icon, 'pos': pos, 'definition': fallback, 'example': example or ''}
+
+
+# --- Declarative blocks ------------------------------------------------------------------------
+
+def block_element(block, lang):
+    """One slide element from a block tuple.
+
+    Lessons 1 and 2 were hand-written XML before the modules existed, and their element order is
+    not the order the other lessons use: a quiz can sit before its rule, the menu picture before
+    the word list. A block list keeps that order verbatim, so the module states the slide exactly
+    as the file did and the builder cannot silently reorder it.
+    """
+    kind = block[0]
+    if kind == 'ins':
+        return ins(block[1])
+    if kind == 'img':
+        return image(block[1], block[2], block[3] if len(block) > 3 else None)
+    if kind == 'quote':
+        return quote(block[1])
+    if kind == 'inp':
+        return inp(block[1], block[2] if len(block) > 2 else None)
+    if kind == 'rec':
+        return rec(block[1])
+    if kind == 'match':
+        return match(block[1], block[2])
+    if kind == 'vocab':
+        return vocab(block[1], lang, block[2])
+    if kind == 'pairs':
+        return pairs(block[1], block[2])
+    if kind == 'test':
+        return test(block[1])
+    if kind == 'select':
+        return select(block[1])
+    if kind == 'p':
+        return f'<p>{block[1]}</p>'
+    if kind == 'ul':
+        return bullets(block[1])
+    if kind == 'link':
+        return link(block[1], lang, block[2])
+    if kind == 'essay':
+        return essay(block[1])
+    if kind == 'sort':
+        return sort(block[1], block[2], block[3])
+    if kind == 'raw':
+        return block[1]
+    raise ValueError(f'unknown block {kind!r}')
+
+
+def check_links(lang, links):
+    """Refuse to ship a cosydata id the export does not contain.
+
+    Six ids in lesson 1 pointed at records that were never in the export (`en:hello:phrase` and
+    five more), so the dictionary could not resolve the word at all. The check is silent when the
+    export is absent, because CI builds without it.
+    """
+    data = _load_cosydata().get(lang) or {}
+    known = {rec['id'] for bucket in data.values() for rec in bucket}
+    if not known:
+        return
+    dead = {word: ident for word, ident in links.items() if ident and ident not in known}
+    if dead:
+        raise SystemExit(f'{lang}: cosydata id not in the export: {dead}')

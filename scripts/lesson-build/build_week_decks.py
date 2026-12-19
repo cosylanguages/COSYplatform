@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the week 1-2 A1 decks (lessons 3-7 and week 2 lessons 1-2) in five languages.
+"""Build the week 1-2 A1 decks (lessons 1-7 and week 2 lessons 1-2) in five languages.
 
     python3 scripts/lesson-build/build_week_decks.py --lesson l3 [--lang el] [--write]
     python3 scripts/lesson-build/build_week_decks.py --all --write
@@ -17,6 +17,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from week_decks.common import Deck, LANGUAGES  # noqa: E402
 
 LESSONS = {
+    'l1': 'week_decks.l1_hello',
+    'l2': 'week_decks.l2_people',
     'l3': 'week_decks.l3_family',
     'l4': 'week_decks.l4_numbers',
     'l5': 'week_decks.l5_adjectives',

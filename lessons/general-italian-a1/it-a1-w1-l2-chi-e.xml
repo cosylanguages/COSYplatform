@@ -5,16 +5,16 @@
     <cosy-instruction>👀 Guarda. 🎧 Ascolta.</cosy-instruction>
     <cosy-image src="lessons/_media/people/woman.svg" alt="Una donna che saluta" caption="È Anna."/>
     <cosy-blockquote>A: Ciao! Come stai?
-B: Sto bene, grazie. E tu?
-A: Sto bene, grazie.
-A: Chi è?
-B: È Anna. È professoressa.
-A: E lui, chi è?
-B: È Nico. È studente.
-A: Piacere!
-B: Piacere!</cosy-blockquote>
+    B: Sto bene, grazie. E tu?
+    A: Sto bene, grazie.
+    A: Chi è?
+    B: È Anna. È professoressa.
+    A: E lui, chi è?
+    B: È Nico. È studente.
+    A: Piacere!
+    B: Piacere!</cosy-blockquote>
     <cosy-instruction>🙋 Chiedi e rispondi.</cosy-instruction>
-    <cosy-input placeholder="Come stai? Sto bene, grazie. · Chi è? È …"/>
+    <cosy-input placeholder="Come stai? Sto bene, grazie. · Chi è? È …"></cosy-input>
     <cosy-instruction>🔁 Ancora una volta. Piano.</cosy-instruction>
     <cosy-record time="60"/>
   </cosy-slide>
@@ -30,177 +30,165 @@ B: Piacere!</cosy-blockquote>
       <cosy-match-item src="lessons/_media/people/teacher-f.svg" alt="6" answer="la professoressa"/>
       <cosy-match-item src="lessons/_media/people/student-f.svg" alt="7" answer="la studentessa"/>
       <cosy-match-item src="lessons/_media/people/teacher-m.svg" alt="8" answer="il professore"/>
-    </cosy-match>
+      </cosy-match>
     <cosy-instruction>📚 8 parole. Leggi che cosa significano.</cosy-instruction>
     <cosy-vocabulary title="Le persone intorno a noi" language="it">
-      <cosy-vocabulary-item word="la ragazza" icon="lessons/_media/people/bust-girl.svg" pos="nome femminile"
-        definition="una giovane femmina" example="La ragazza è studentessa."/>
-      <cosy-vocabulary-item word="il ragazzo" icon="lessons/_media/people/bust-boy.svg" pos="nome maschile"
-        definition="un giovane maschio" example="Il ragazzo è studente."/>
-      <cosy-vocabulary-item word="la donna" icon="lessons/_media/people/bust-woman.svg" pos="nome femminile"
-        definition="un'adulta femmina" example="La donna è professoressa."/>
-      <cosy-vocabulary-item word="l'uomo" icon="lessons/_media/people/bust-man.svg" pos="nome maschile"
-        definition="un adulto maschio" example="L'uomo è professore."/>
-      <cosy-vocabulary-item word="lo studente" icon="lessons/_media/people/bust-student-m.svg" pos="nome maschile"
-        definition="un uomo che impara a scuola" example="Lo studente legge."/>
-      <cosy-vocabulary-item word="la professoressa" icon="lessons/_media/people/bust-teacher-f.svg" pos="nome femminile"
-        definition="una donna che insegna" example="La professoressa parla."/>
-      <cosy-vocabulary-item word="la studentessa" icon="lessons/_media/people/bust-student-f.svg" pos="nome femminile"
-        definition="una donna che impara a scuola" example="La studentessa scrive."/>
-      <cosy-vocabulary-item word="il professore" icon="lessons/_media/people/bust-teacher-m.svg" pos="nome maschile"
-        definition="un uomo che insegna" example="Il professore parla."/>
-    </cosy-vocabulary>
+      <cosy-vocabulary-item word="la ragazza" icon="lessons/_media/people/bust-girl.svg" pos="nome femminile" cosydata="it:ragazza:noun" definition="una giovane femmina" example="La ragazza è studentessa."/>
+      <cosy-vocabulary-item word="il ragazzo" icon="lessons/_media/people/bust-boy.svg" pos="nome maschile" cosydata="it:ragazzo:noun" definition="un giovane maschio" example="Il ragazzo è studente."/>
+      <cosy-vocabulary-item word="la donna" icon="lessons/_media/people/bust-woman.svg" pos="nome femminile" cosydata="it:donna:noun" definition="un'adulta femmina" example="La donna è professoressa."/>
+      <cosy-vocabulary-item word="l'uomo" icon="lessons/_media/people/bust-man.svg" pos="nome maschile" cosydata="" definition="un adulto maschio" example="L'uomo è professore."/>
+      <cosy-vocabulary-item word="lo studente" icon="lessons/_media/people/bust-student-m.svg" pos="nome maschile" cosydata="it:studente:noun" definition="un uomo che impara a scuola" example="Lo studente legge."/>
+      <cosy-vocabulary-item word="la professoressa" icon="lessons/_media/people/bust-teacher-f.svg" pos="nome femminile" cosydata="" definition="una donna che insegna" example="La professoressa parla."/>
+      <cosy-vocabulary-item word="la studentessa" icon="lessons/_media/people/bust-student-f.svg" pos="nome femminile" cosydata="" definition="una donna che impara a scuola" example="La studentessa scrive."/>
+      <cosy-vocabulary-item word="il professore" icon="lessons/_media/people/bust-teacher-m.svg" pos="nome maschile" cosydata="it:professore:noun" definition="un uomo che insegna" example="Il professore parla."/>
+      </cosy-vocabulary>
     <cosy-instruction>↔️ Unisci le coppie: maschile ↔ femminile.</cosy-instruction>
-        <cosy-pairs id="it-w1l2-s2-pairs">
+    <cosy-pairs id="it-w1l2-s2-pairs">
       <cosy-pair left="il professore" right="la professoressa"/>
       <cosy-pair left="lo studente" right="la studentessa"/>
       <cosy-pair left="l'uomo" right="la donna"/>
       <cosy-pair left="il ragazzo" right="la ragazza"/>
-    </cosy-pairs>
+      </cosy-pairs>
   </cosy-slide>
 
   <cosy-slide id="it-w1l2-s3" title="3. Il genere: il, lo, la, l' · un, uno, una" stage="grammar">
     <cosy-instruction>🔵 maschile · 🟠 femminile</cosy-instruction>
     <ul>
-      <li>Maschile: <cosy-text type="strong">il</cosy-text> ragazzo, <cosy-text type="strong">il</cosy-text> professore.</li>
-      <li>Maschile davanti a s + consonante: <cosy-text type="strong">lo</cosy-text> studente.</li>
-      <li>Femminile: <cosy-text type="strong">la</cosy-text> ragazza, <cosy-text type="strong">la</cosy-text> professoressa.</li>
-      <li>Davanti a vocale: <cosy-text type="strong">l'</cosy-text>uomo, <cosy-text type="strong">l'</cosy-text>amica.</li>
-      <li>Indeterminativo: <cosy-text type="strong">un</cosy-text> ragazzo, <cosy-text type="strong">uno</cosy-text> studente, <cosy-text type="strong">una</cosy-text> ragazza.</li>
-    </ul>
-    <p>Il femminile spesso aggiunge <cosy-text type="strong">-a</cosy-text> o <cosy-text type="strong">-essa</cosy-text>: professore → professoressa, studente → studentessa. Il genere si impara con l'articolo.</p>
+          <li>Maschile: <strong>il</strong> ragazzo, <strong>il</strong> professore.</li>
+          <li>Maschile davanti a s + consonante: <strong>lo</strong> studente.</li>
+          <li>Femminile: <strong>la</strong> ragazza, <strong>la</strong> professoressa.</li>
+          <li>Davanti a vocale: <strong>l'</strong>uomo, <strong>l'</strong>amica.</li>
+          <li>Indeterminativo: <strong>un</strong> ragazzo, <strong>uno</strong> studente, <strong>una</strong> ragazza.</li>
+        </ul>
+    <p>Il femminile spesso aggiunge <strong>-a</strong> o <strong>-essa</strong>: professore → professoressa, studente → studentessa. Il genere si impara con l'articolo.</p>
     <cosy-instruction>✍️ Scegli l'articolo.</cosy-instruction>
     <cosy-test>
-      <cosy-test-question>
-        <cosy-test-question-text>… studentessa scrive.</cosy-test-question-text>
-        <cosy-test-item correct="true">La</cosy-test-item>
-        <cosy-test-item>Lo</cosy-test-item>
-        <cosy-test-item>L'</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>… studente legge.</cosy-test-question-text>
-        <cosy-test-item correct="true">Lo</cosy-test-item>
-        <cosy-test-item>Il</cosy-test-item>
-        <cosy-test-item>La</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>… uomo è professore.</cosy-test-question-text>
-        <cosy-test-item correct="true">L'</cosy-test-item>
-        <cosy-test-item>Il</cosy-test-item>
-        <cosy-test-item>Lo</cosy-test-item>
-      </cosy-test-question>
-    </cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… studentessa scrive.</cosy-test-question-text>
+            <cosy-test-item correct="true">La</cosy-test-item>
+            <cosy-test-item>Lo</cosy-test-item>
+            <cosy-test-item>L'</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… studente legge.</cosy-test-question-text>
+            <cosy-test-item correct="true">Lo</cosy-test-item>
+            <cosy-test-item>Il</cosy-test-item>
+            <cosy-test-item>La</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… uomo è professore.</cosy-test-question-text>
+            <cosy-test-item correct="true">L'</cosy-test-item>
+            <cosy-test-item>Il</cosy-test-item>
+            <cosy-test-item>Lo</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/it/grammar/a1/topics/articoli-determinativi.html" label="Tutta la regola: gli articoli determinativi"/>
   </cosy-slide>
 
   <cosy-slide id="it-w1l2-s4" title="4. Pratica: chi, è, lui, lei" stage="practice">
     <cosy-instruction>✅ Hai capito?</cosy-instruction>
     <cosy-test>
-      <cosy-test-question>
-        <cosy-test-question-text>Chiedi di una persona: … è?</cosy-test-question-text>
-        <cosy-test-item correct="true">Chi</cosy-test-item>
-        <cosy-test-item>Che</cosy-test-item>
-        <cosy-test-item>Dove</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>— Chi è? — … Anna.</cosy-test-question-text>
-        <cosy-test-item correct="true">È</cosy-test-item>
-        <cosy-test-item>Sono</cosy-test-item>
-        <cosy-test-item>Sei</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>Anna è professoressa. … è professoressa.</cosy-test-question-text>
-        <cosy-test-item correct="true">Lei</cosy-test-item>
-        <cosy-test-item>Lui</cosy-test-item>
-        <cosy-test-item>Loro</cosy-test-item>
-      </cosy-test-question>
-    </cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Chiedi di una persona: … è?</cosy-test-question-text>
+            <cosy-test-item correct="true">Chi</cosy-test-item>
+            <cosy-test-item>Che</cosy-test-item>
+            <cosy-test-item>Dove</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>— Chi è? — … Anna.</cosy-test-question-text>
+            <cosy-test-item correct="true">È</cosy-test-item>
+            <cosy-test-item>Sono</cosy-test-item>
+            <cosy-test-item>Sei</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Anna è professoressa. … è professoressa.</cosy-test-question-text>
+            <cosy-test-item correct="true">Lei</cosy-test-item>
+            <cosy-test-item>Lui</cosy-test-item>
+            <cosy-test-item>Loro</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
     <cosy-instruction>👉 Scegli la risposta giusta.</cosy-instruction>
     <cosy-select>
       <cosy-select-item-title correct="true">È la professoressa.</cosy-select-item-title>
       <cosy-select-item-title>È il professoressa.</cosy-select-item-title>
       <cosy-select-item-title>È lo professoressa.</cosy-select-item-title>
-    </cosy-select>
+      </cosy-select>
     <cosy-instruction>👥 Leggete: A + B. Poi cambiate.</cosy-instruction>
     <cosy-record time="90"/>
   </cosy-slide>
 
   <cosy-slide id="it-w1l2-s5" title="5. È … · Lui è … · Lei è …" stage="grammar">
     <cosy-instruction>🔑 È … · Lui è … · Lei è …</cosy-instruction>
-    <p><cosy-text type="strong">È</cosy-text> Nico. <cosy-text type="strong">Lui è</cosy-text> studente.</p>
-    <p><cosy-text type="strong">È</cosy-text> Anna. <cosy-text type="strong">Lei è</cosy-text> professoressa.</p>
-    <p><cosy-text type="strong">Non è</cosy-text> uno studente, <cosy-text type="strong">ma è</cosy-text> un professore.</p>
-    <p>Il verbo <cosy-text type="strong">è</cosy-text> va bene per tutti: è Nico, è Anna. <cosy-text type="strong">Lui</cosy-text> e <cosy-text type="strong">lei</cosy-text> servono per chiarire: lui è …, lei è ….</p>
+    <p><strong>È</strong> Nico. <strong>Lui è</strong> studente.</p>
+    <p><strong>È</strong> Anna. <strong>Lei è</strong> professoressa.</p>
+    <p><strong>Non è</strong> uno studente, <strong>ma è</strong> un professore.</p>
+    <p>Il verbo <strong>è</strong> va bene per tutti: è Nico, è Anna. <strong>Lui</strong> e <strong>lei</strong> servono per chiarire: lui è …, lei è ….</p>
     <cosy-instruction>✍️ Completa.</cosy-instruction>
     <cosy-test>
-      <cosy-test-question>
-        <cosy-test-question-text>Anna è professoressa. … è professoressa.</cosy-test-question-text>
-        <cosy-test-item correct="true">Lei</cosy-test-item>
-        <cosy-test-item>Lui</cosy-test-item>
-        <cosy-test-item>Io</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>Nico è studente. … è studente.</cosy-test-question-text>
-        <cosy-test-item correct="true">Lui</cosy-test-item>
-        <cosy-test-item>Lei</cosy-test-item>
-        <cosy-test-item>Noi</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>… è una studentessa, ma è una professoressa.</cosy-test-question-text>
-        <cosy-test-item correct="true">Non</cosy-test-item>
-        <cosy-test-item>Ma</cosy-test-item>
-        <cosy-test-item>Sì</cosy-test-item>
-      </cosy-test-question>
-    </cosy-test>
-    <cosy-input placeholder="Scrivi: È … . Lui è …"/>
+          <cosy-test-question>
+            <cosy-test-question-text>Anna è professoressa. … è professoressa.</cosy-test-question-text>
+            <cosy-test-item correct="true">Lei</cosy-test-item>
+            <cosy-test-item>Lui</cosy-test-item>
+            <cosy-test-item>Io</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Nico è studente. … è studente.</cosy-test-question-text>
+            <cosy-test-item correct="true">Lui</cosy-test-item>
+            <cosy-test-item>Lei</cosy-test-item>
+            <cosy-test-item>Noi</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… è una studentessa, ma è una professoressa.</cosy-test-question-text>
+            <cosy-test-item correct="true">Non</cosy-test-item>
+            <cosy-test-item>Ma</cosy-test-item>
+            <cosy-test-item>Sì</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-input placeholder="Scrivi: È … . Lui è …"></cosy-input>
   </cosy-slide>
 
   <cosy-slide id="it-w1l2-s6" title="6. Le doppie e gli articoli" stage="pronunciation">
     <cosy-instruction>🔊 Le doppie si sentono. Leggi a voce alta.</cosy-instruction>
     <cosy-blockquote>ragazzo — doppia z: ragaz-zo
-professoressa — doppia s: profes-so-res-sa
-studentessa — doppia s: stu-den-tes-sa
-uomo — «uo» in una sillaba: uo-mo</cosy-blockquote>
+    professoressa — doppia s: profes-so-res-sa
+    studentessa — doppia s: stu-den-tes-sa
+    uomo — «uo» in una sillaba: uo-mo</cosy-blockquote>
     <ul>
-      <li>La doppia consonante allunga il suono: <cosy-text type="strong">ragazzo</cosy-text>, <cosy-text type="strong">professoressa</cosy-text>.</li>
-      <li><cosy-text type="strong">lo</cosy-text> davanti a s + consonante: lo studente.</li>
-      <li><cosy-text type="strong">l'</cosy-text> davanti a vocale: l'uomo.</li>
-    </ul>
+          <li>La doppia consonante allunga il suono: <strong>ragazzo</strong>, <strong>professoressa</strong>.</li>
+          <li><strong>lo</strong> davanti a s + consonante: lo studente.</li>
+          <li><strong>l'</strong> davanti a vocale: l'uomo.</li>
+        </ul>
     <cosy-test>
-      <cosy-test-question>
-        <cosy-test-question-text>Quale parola ha una doppia?</cosy-test-question-text>
-        <cosy-test-item correct="true">studentessa</cosy-test-item>
-        <cosy-test-item>studente</cosy-test-item>
-        <cosy-test-item>donna</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>Come si dice: … uomo?</cosy-test-question-text>
-        <cosy-test-item correct="true">l'</cosy-test-item>
-        <cosy-test-item>lo</cosy-test-item>
-        <cosy-test-item>il</cosy-test-item>
-      </cosy-test-question>
-    </cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Quale parola ha una doppia?</cosy-test-question-text>
+            <cosy-test-item correct="true">studentessa</cosy-test-item>
+            <cosy-test-item>studente</cosy-test-item>
+            <cosy-test-item>donna</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Come si dice: … uomo?</cosy-test-question-text>
+            <cosy-test-item correct="true">l'</cosy-test-item>
+            <cosy-test-item>lo</cosy-test-item>
+            <cosy-test-item>il</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
     <cosy-record time="60"/>
   </cosy-slide>
 
   <cosy-slide id="it-w1l2-s7" title="7. Chi o che cosa? Persona o cosa" stage="grammar">
     <cosy-instruction>🔑 Due domande, due usi.</cosy-instruction>
     <ul>
-      <li><cosy-text type="strong">Chi?</cosy-text> → per le persone. « Chi è? » — « È Nicola. »</li>
-      <li><cosy-text type="strong">Che cosa?</cosy-text> → per le cose. « Che cosa è? » — « È un caffè. »</li>
-    </ul>
-    <p>Il genere dice maschile o femminile. La domanda dice persona o cosa. Non è la stessa cosa: <cosy-text type="em">il caffè</cosy-text> è maschile, ma non è una persona — chiediamo « Che cosa è? ».</p>
+          <li><strong>Chi?</strong> → per le persone. « Chi è? » — « È Nicola. »</li>
+          <li><strong>Che cosa?</strong> → per le cose. « Che cosa è? » — « È un caffè. »</li>
+        </ul>
+    <p>Il genere dice maschile o femminile. La domanda dice persona o cosa. Non è la stessa cosa: <em>il caffè</em> è maschile, ma non è una persona — chiediamo « Che cosa è? ».</p>
     <cosy-instruction>📚 4 parole.</cosy-instruction>
     <cosy-vocabulary title="Domande e parole" language="it">
-      <cosy-vocabulary-item word="chi" icon="lessons/_media/week2/word-who.svg" pos="pronome interrogativo"
-        definition="domanda su una persona" example="Chi è? È il professore."/>
-      <cosy-vocabulary-item word="che cosa" icon="lessons/_media/week2/word-what.svg" pos="pronome interrogativo"
-        definition="domanda su una cosa" example="Che cosa è? È un tè."/>
-      <cosy-vocabulary-item word="la cosa" icon="lessons/_media/week2/word-thing.svg" pos="nome (femminile)"
-        definition="ciò che non è una persona" example="Il tè è una cosa."/>
-      <cosy-vocabulary-item word="la persona" icon="lessons/_media/week2/word-person.svg" pos="nome (femminile)"
-        definition="un essere umano" example="Il professore è una persona."/>
-    </cosy-vocabulary>
+      <cosy-vocabulary-item word="chi" icon="lessons/_media/week2/word-who.svg" pos="pronome interrogativo" cosydata="it:chi:pronoun" definition="domanda su una persona" example="Chi è? È il professore."/>
+      <cosy-vocabulary-item word="che cosa" icon="lessons/_media/week2/word-what.svg" pos="pronome interrogativo" cosydata="" definition="domanda su una cosa" example="Che cosa è? È un tè."/>
+      <cosy-vocabulary-item word="la cosa" icon="lessons/_media/week2/word-thing.svg" pos="nome (femminile)" cosydata="" definition="ciò che non è una persona" example="Il tè è una cosa."/>
+      <cosy-vocabulary-item word="la persona" icon="lessons/_media/week2/word-person.svg" pos="nome (femminile)" cosydata="it:persona:noun" definition="un essere umano" example="Il professore è una persona."/>
+      </cosy-vocabulary>
     <cosy-instruction>📦 Metti ogni parola nella sua casella. Persona → Chi? Cosa → Che cosa?</cosy-instruction>
     <cosy-sort id="it-w1l2-s7-sort">
       <cosy-sort-box label="Chi?" emoji="🧑"/>
@@ -217,85 +205,81 @@ uomo — «uo» in una sillaba: uo-mo</cosy-blockquote>
       <cosy-sort-item box="1">il tè</cosy-sort-item>
       <cosy-sort-item box="1">la carta</cosy-sort-item>
       <cosy-sort-item box="1">i contanti</cosy-sort-item>
-    </cosy-sort>
+      </cosy-sort>
   </cosy-slide>
 
   <cosy-slide id="it-w1l2-s8" title="8. Il verbo essere: io, tu, lui, lei" stage="grammar">
     <cosy-instruction>🔑 Il verbo « essere » ha tre forme qui.</cosy-instruction>
     <ul>
-      <li><cosy-text type="strong">io sono</cosy-text> — Sono Anna.</li>
-      <li><cosy-text type="strong">tu sei</cosy-text> — Sei Nicola?</li>
-      <li><cosy-text type="strong">lui è · lei è</cosy-text> — Lei è professoressa.</li>
-    </ul>
-    <p>L'italiano non ha una parola per <cosy-text type="em">it</cosy-text> : una cosa è <cosy-text type="strong">lui</cosy-text> o <cosy-text type="strong">lei</cosy-text>, come il suo nome. « Il caffè » → lui. « La carta » → lei. In italiano il pronome si può omettere: « Sono Anna » va bene.</p>
+          <li><strong>io sono</strong> — Sono Anna.</li>
+          <li><strong>tu sei</strong> — Sei Nicola?</li>
+          <li><strong>lui è · lei è</strong> — Lei è professoressa.</li>
+        </ul>
+    <p>L'italiano non ha una parola per <em>it</em> : una cosa è <strong>lui</strong> o <strong>lei</strong>, come il suo nome. « Il caffè » → lui. « La carta » → lei. In italiano il pronome si può omettere: « Sono Anna » va bene.</p>
     <cosy-instruction>✍️ Completa.</cosy-instruction>
     <cosy-test>
-      <cosy-test-question>
-        <cosy-test-question-text>Io … Anna.</cosy-test-question-text>
-        <cosy-test-item correct="true">sono</cosy-test-item>
-        <cosy-test-item>sei</cosy-test-item>
-        <cosy-test-item>è</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>Tu … Nicola?</cosy-test-question-text>
-        <cosy-test-item correct="true">sei</cosy-test-item>
-        <cosy-test-item>sono</cosy-test-item>
-        <cosy-test-item>è</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>Lei … professoressa.</cosy-test-question-text>
-        <cosy-test-item correct="true">è</cosy-test-item>
-        <cosy-test-item>sei</cosy-test-item>
-        <cosy-test-item>sono</cosy-test-item>
-      </cosy-test-question>
-    </cosy-test>
-    <cosy-input placeholder="Scrivi: Sono … . Sei … ."/>
+          <cosy-test-question>
+            <cosy-test-question-text>Io … Anna.</cosy-test-question-text>
+            <cosy-test-item correct="true">sono</cosy-test-item>
+            <cosy-test-item>sei</cosy-test-item>
+            <cosy-test-item>è</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Tu … Nicola?</cosy-test-question-text>
+            <cosy-test-item correct="true">sei</cosy-test-item>
+            <cosy-test-item>sono</cosy-test-item>
+            <cosy-test-item>è</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Lei … professoressa.</cosy-test-question-text>
+            <cosy-test-item correct="true">è</cosy-test-item>
+            <cosy-test-item>sei</cosy-test-item>
+            <cosy-test-item>sono</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-input placeholder="Scrivi: Sono … . Sei … ."></cosy-input>
   </cosy-slide>
 
   <cosy-slide id="it-w1l2-s9" title="9. Il dialogo: due bevande" stage="input">
     <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
     <cosy-blockquote>A: Ciao!
-B: Buongiorno! Sono Anna. Tu sei Nicola?
-A: Sì, sono Nicola. Piacere!
-B: Piacere! Un caffè o un tè?
-A: Un tè, per favore. Per me.
-B: Nessun problema. In contanti o con la carta?
-A: Con la carta, per favore.
-B: Va bene. Ecco la sua bevanda.
-A: Grazie! Arrivederci!
-B: Arrivederci! A presto!</cosy-blockquote>
+    B: Buongiorno! Sono Anna. Tu sei Nicola?
+    A: Sì, sono Nicola. Piacere!
+    B: Piacere! Un caffè o un tè?
+    A: Un tè, per favore. Per me.
+    B: Nessun problema. In contanti o con la carta?
+    A: Con la carta, per favore.
+    B: Va bene. Ecco la sua bevanda.
+    A: Grazie! Arrivederci!
+    B: Arrivederci! A presto!</cosy-blockquote>
     <cosy-instruction>📚 4 nuove espressioni.</cosy-instruction>
     <cosy-vocabulary title="Nuove espressioni" language="it">
-      <cosy-vocabulary-item word="Piacere" icon="lessons/_media/week2/talk-meet.svg" pos="espressione"
-        definition="si dice quando si conosce qualcuno" example="Piacere! Sono Nicola."/>
-      <cosy-vocabulary-item word="Nessun problema" icon="lessons/_media/week2/talk-noproblem.svg" pos="espressione"
-        definition="non c'è problema" example="— Con la carta? — Nessun problema."/>
-      <cosy-vocabulary-item word="la bevanda" icon="lessons/_media/week2/word-drink.svg" pos="nome (femminile)"
-        definition="ciò che si beve" example="Il tè è una bevanda."/>
-      <cosy-vocabulary-item word="per me" icon="lessons/_media/week2/talk-forme.svg" pos="espressione"
-        definition="per la mia persona" example="Un tè per me, per favore."/>
-    </cosy-vocabulary>
+      <cosy-vocabulary-item word="Piacere" icon="lessons/_media/week2/talk-meet.svg" pos="espressione" cosydata="it:piacere:interjection" definition="si dice quando si conosce qualcuno" example="Piacere! Sono Nicola."/>
+      <cosy-vocabulary-item word="Nessun problema" icon="lessons/_media/week2/talk-noproblem.svg" pos="espressione" cosydata="it:nessun-problema:phrase" definition="non c'è problema" example="— Con la carta? — Nessun problema."/>
+      <cosy-vocabulary-item word="la bevanda" icon="lessons/_media/week2/word-drink.svg" pos="nome (femminile)" cosydata="it:bevanda:noun" definition="ciò che si beve" example="Il tè è una bevanda."/>
+      <cosy-vocabulary-item word="per me" icon="lessons/_media/week2/talk-forme.svg" pos="espressione" cosydata="" definition="per la mia persona" example="Un tè per me, per favore."/>
+      </cosy-vocabulary>
     <cosy-instruction>✅ Capito?</cosy-instruction>
     <cosy-test>
-      <cosy-test-question>
-        <cosy-test-question-text>— Un caffè o un tè? — Un tè, per favore. … me.</cosy-test-question-text>
-        <cosy-test-item correct="true">Per</cosy-test-item>
-        <cosy-test-item>Con</cosy-test-item>
-        <cosy-test-item>In</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>— In contanti o con la carta? — Con la carta. — Nessun … .</cosy-test-question-text>
-        <cosy-test-item correct="true">problema</cosy-test-item>
-        <cosy-test-item>grazie</cosy-test-item>
-        <cosy-test-item>carta</cosy-test-item>
-      </cosy-test-question>
-      <cosy-test-question>
-        <cosy-test-question-text>Il caffè è una … .</cosy-test-question-text>
-        <cosy-test-item correct="true">bevanda</cosy-test-item>
-        <cosy-test-item>persona</cosy-test-item>
-        <cosy-test-item>carta</cosy-test-item>
-      </cosy-test-question>
-    </cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>— Un caffè o un tè? — Un tè, per favore. … me.</cosy-test-question-text>
+            <cosy-test-item correct="true">Per</cosy-test-item>
+            <cosy-test-item>Con</cosy-test-item>
+            <cosy-test-item>In</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>— In contanti o con la carta? — Con la carta. — Nessun … .</cosy-test-question-text>
+            <cosy-test-item correct="true">problema</cosy-test-item>
+            <cosy-test-item>grazie</cosy-test-item>
+            <cosy-test-item>carta</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Il caffè è una … .</cosy-test-question-text>
+            <cosy-test-item correct="true">bevanda</cosy-test-item>
+            <cosy-test-item>persona</cosy-test-item>
+            <cosy-test-item>carta</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
     <cosy-instruction>🔁 Leggi il dialogo con il professore.</cosy-instruction>
     <cosy-record time="90"/>
   </cosy-slide>
@@ -303,32 +287,32 @@ B: Arrivederci! A presto!</cosy-blockquote>
   <cosy-slide id="it-w1l2-s10" title="10. Presento due persone" stage="freer-practice">
     <cosy-instruction>🗣️ Presenta due persone.</cosy-instruction>
     <cosy-blockquote>A: Ciao!
-B: Ciao! Chi è?
-A: È Nico. È studente.
-B: E lei, chi è?
-A: È Anna. È professoressa.
-B: Piacere!
-A: Piacere!</cosy-blockquote>
+    B: Ciao! Chi è?
+    A: È Nico. È studente.
+    B: E lei, chi è?
+    A: È Anna. È professoressa.
+    B: Piacere!
+    A: Piacere!</cosy-blockquote>
     <cosy-instruction>✍️ Scrivi due righe su due persone.</cosy-instruction>
-    <cosy-input placeholder="È … . Lui è … . È … . Lei è … ."/>
+    <cosy-input placeholder="È … . Lui è … . È … . Lei è … ."></cosy-input>
     <cosy-record time="120"/>
   </cosy-slide>
 
   <cosy-slide id="it-w1l2-s11" title="11. La fine" stage="cool-down">
     <cosy-instruction>✅ Oggi sai:</cosy-instruction>
     <ul>
-      <li>otto parole per le persone: ragazzo, ragazza, uomo, donna, professore, professoressa, studente, studentessa;</li>
-      <li>il genere: il, lo, la, l' · un, uno, una;</li>
-      <li>chiedere « Chi è? » e rispondere « È … »;</li>
-      <li>dire « Lui è … » e « Lei è … ».</li>
-      <li>« Chi? » per una persona, « Che cosa? » per una cosa;</li>
-      <li>il verbo essere: io sono, tu sei, lui è, lei è;</li>
-      <li>« Piacere », « Nessun problema », « la bevanda », « per me ».</li>
-    </ul>
+          <li>otto parole per le persone: ragazzo, ragazza, uomo, donna, professore, professoressa, studente, studentessa;</li>
+          <li>il genere: il, lo, la, l' · un, uno, una;</li>
+          <li>chiedere « Chi è? » e rispondere « È … »;</li>
+          <li>dire « Lui è … » e « Lei è … ».</li>
+          <li>« Chi? » per una persona, « Che cosa? » per una cosa;</li>
+          <li>il verbo essere: io sono, tu sei, lui è, lei è;</li>
+          <li>« Piacere », « Nessun problema », « la bevanda », « per me ».</li>
+        </ul>
     <cosy-instruction>✍️ 3 righe per te.</cosy-instruction>
     <cosy-essay>
-      <cosy-essay-topic>È … . Lui è … . È … . Lei è … .</cosy-essay-topic>
-    </cosy-essay>
+          <cosy-essay-topic>È … . Lui è … . È … . Lei è … .</cosy-essay-topic>
+        </cosy-essay>
     <cosy-instruction>🏠 A casa: le otto parole con l'articolo. 2 volte.</cosy-instruction>
     <p class="lesson-credit"><small>Immagini: OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
   </cosy-slide>
