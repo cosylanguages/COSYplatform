@@ -3451,43 +3451,63 @@
               <p style="color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 20px;">${summaryText}</p>
 
               ${window.CosyTeacherTaughtLessons ? window.CosyTeacherTaughtLessons.hintHtml(taughtTranslate) + window.CosyTeacherTaughtLessons.bulkPlaceholderHtml() : ''}
-              <div class="unit-grid">
+              <div class="roadmap-units" style="display: flex; flex-direction: column; gap: 30px;">
         `;
 
+        const units = [];
         roadmap.sequence.forEach(item => {
-          const state = window.CosyLessons.getLessonState(item, role);
-          const lessonPath = window.CosyLessons.getLessonPath(item);
+          const unit = item.unit || 'Lessons';
+          let group = units.find(entry => entry.unit === unit);
+          if (!group) { group = { unit, lessons: [] }; units.push(group); }
+          group.lessons.push(item);
+        });
 
-          if (state === 'available') {
-            html += `
-              <div class="unit-card">
-                <div>
-                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                    <span style="font-size: 0.75rem; color: var(--cosy-color-ink-muted, #64748b); font-weight: 600;">LESSON #${item.lessonNumber}</span>
-                  </div>
-                  <h3 style="margin: 6px 0;">${item.title}</h3>
-                  ${item.unit ? `<p style="font-size: 0.8rem; color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 12px;">${item.unit}</p>` : ''}
-                </div>
-                <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 10px;">
-                  <a href="teacher.html?lesson=${encodeURIComponent(lessonPath)}&course=${encodeURIComponent(courseId)}" class="btn" style="background: var(--teacher-primary); padding: 6px 12px; font-size: 0.8rem; text-align: center;">Open lesson</a>
-                </div>
-                ${window.CosyTeacherTaughtLessons ? window.CosyTeacherTaughtLessons.placeholderHtml(lessonPath, item.lessonNumber) : ''}
+        const lessonCount = (count) => (window.CosyI18n && typeof window.CosyI18n.tp === 'function')
+          ? window.CosyI18n.tp('common.lessons', count)
+          : `${count} lesson${count === 1 ? '' : 's'}`;
+        const lessonRow = 'display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: start; gap: 14px; padding: 12px 4px; border-bottom: 1px solid var(--border-color, #e2e8f0);';
+
+        units.forEach(group => {
+          html += `
+            <section class="roadmap-unit">
+              <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px;">
+                <h3 style="margin: 0; font-size: 1.05rem; font-weight: 800; color: var(--cosy-color-ink, #0f172a);">${group.unit}</h3>
+                <span style="font-size: 0.75rem; font-weight: 700; color: var(--cosy-color-ink-muted, #64748b); white-space: nowrap;">${lessonCount(group.lessons.length)}</span>
               </div>
-            `;
-          } else {
-            html += `
-              <div class="unit-card" style="opacity: 0.6; background: var(--subtle-surface, #f8fafc);">
-                <div>
-                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                    <span style="font-size: 0.75rem; color: var(--cosy-color-ink-muted, #64748b); font-weight: 600;">LESSON #${item.lessonNumber}</span>
-                    <span style="font-size: 0.75rem; color: var(--cosy-color-ink-muted, #64748b); background: var(--subtle-surface, #f1f5f9); padding: 2px 6px; border-radius: 4px; font-weight: 600;">Planned</span>
+              <div style="border-top: 1px solid var(--border-color, #e2e8f0);">
+          `;
+
+          group.lessons.forEach(item => {
+            const state = window.CosyLessons.getLessonState(item, role);
+            const lessonPath = window.CosyLessons.getLessonPath(item);
+
+            if (state === 'available') {
+              html += `
+                <div style="${lessonRow}">
+                  <span style="font-size: 0.85rem; font-weight: 700; color: var(--cosy-color-ink-muted, #64748b); text-align: right;">${item.lessonNumber}</span>
+                  <div>
+                    <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+                      <span style="font-size: 0.98rem; font-weight: 600; color: var(--cosy-color-ink, #0f172a);">${item.title}</span>
+                      <a href="teacher.html?lesson=${encodeURIComponent(lessonPath)}&course=${encodeURIComponent(courseId)}" style="font-size: 0.78rem; font-weight: 700; color: var(--teacher-primary, #047857); text-decoration: none; white-space: nowrap;">Open lesson →</a>
+                    </div>
+                    ${window.CosyTeacherTaughtLessons ? window.CosyTeacherTaughtLessons.placeholderHtml(lessonPath, item.lessonNumber) : ''}
                   </div>
-                  <h3 style="margin: 6px 0; color: var(--cosy-color-ink-muted, #64748b);">${item.title}</h3>
-                  ${item.unit ? `<p style="font-size: 0.8rem; color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 12px;">${item.unit}</p>` : ''}
                 </div>
-              </div>
-            `;
-          }
+              `;
+            } else {
+              html += `
+                <div style="${lessonRow} opacity: 0.62;">
+                  <span style="font-size: 0.85rem; font-weight: 700; color: var(--cosy-color-ink-muted, #64748b); text-align: right;">${item.lessonNumber}</span>
+                  <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+                    <span style="font-size: 0.98rem; color: var(--cosy-color-ink-muted, #64748b);">${item.title}</span>
+                    <span style="font-size: 0.72rem; color: var(--cosy-color-ink-muted, #64748b); background: var(--subtle-surface, #f1f5f9); padding: 3px 7px; border-radius: 999px; font-weight: 700;">Planned</span>
+                  </div>
+                </div>
+              `;
+            }
+          });
+
+          html += `</div></section>`;
         });
 
         html += `</div></div></div>`;

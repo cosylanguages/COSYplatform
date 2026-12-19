@@ -92,4 +92,9 @@ test('the roadmap is grouped into unit sections with their lessons', () => {
   assert.ok(hub.includes('const units = [];'));
   assert.ok(hub.includes('units.forEach(group => {'));
   assert.ok(hub.includes('class="roadmap-unit"'));
+  const teacher = read('teacher.html');
+  assert.ok(teacher.includes('const units = [];'));
+  assert.ok(teacher.includes('units.forEach(group => {'));
+  assert.ok(teacher.includes('class="roadmap-unit"'));
+  assert.ok(teacher.includes('CosyTeacherTaughtLessons.placeholderHtml(lessonPath'));
 });
