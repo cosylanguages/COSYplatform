@@ -2627,3 +2627,39 @@ the words in `aria-label`/`title`; `classroom.html` moves the single clock node 
 on a `matchMedia` change rather than running a second timer. `shared/js/cms-editor.js` is no longer
 loaded on `classroom.html`: the founder "Edit Page Content" / "Save & Publish Live" toolbar belonged
 to the CMS, not the lesson.
+
+## React front end and GitHub Pages pipeline (2026-12-19)
+
+`web/` is a Vite + React + Tailwind v4 app that is the new front door; the legacy HTML app stays at
+the repository root and is untouched. `vite.config.js` sets `base: '/COSYplatform/'`, `root: web`,
+`publicDir: public`, `outDir: dist`, and in dev serves `shared/`, `lessons/`, `roadmaps/`, `data/`,
+`activities/`, `templates/`, `vendor/`, `prototypes/` and `teacher-guides/` from the repo root. The
+config is CommonJS with dynamic imports because `package.json` is not `"type": "module"`; Vite 8 warns
+about ESM syntax in a `.js` config, so do not switch it back to `export default`.
+
+Routes are `HashRouter` (`#/`, `#/catalog`, `#/course/:id`, `#/deck?file=…`, `#/login`), so a direct
+load of any route works on Pages without a rewrite. `web/src/lib/data.js` fetches the manifest,
+course plan, stats and roadmaps; `web/src/lib/auth.jsx` wraps `@supabase/supabase-js` with the same
+anon config the legacy pages use. Course and deck links that need the live classroom or graded widgets
+still point at the legacy `classroom.html` with `asset()`.
+
+Data is projected, never hand-copied: `npm run dev` and `npm run build` first run
+`scripts/sync-public-data.mjs`, which writes `public/data/course-manifest.json`,
+`course-plan.json`, `course-family-matrix.json`, `platform-stats.json`, `english-course-plan.json`,
+`lesson-index.json`, `config.json`, ten sample decks under `public/data/lessons/` and the generated
+`web/src/tokens.generated.css` (tokens.css minus its cache-busted fonts `@import`). The sync also
+regenerates that CSS file, so edit `shared/css/tokens.css`, not the projection. `scripts/copy-legacy.mjs`
+runs after `vite build`, copies the legacy HTML pages and assets into `dist/`, renames the legacy
+catalog to `catalog.html`, and rewrites `index.html` links so the legacy catalog never shadows the
+React front door.
+
+`npm run build` is the deploy command; `.github/workflows/deploy.yml` runs `npm ci` then `npm run build`
+on every push to `main` and deploys `dist/` with `actions/configure-pages`, `upload-pages-artifact` and
+`deploy-pages`. The artifact is about 76 MB because it carries the lesson decks. Do not pipe the build
+through `head` while checking it: closing the pipe early sends SIGPIPE and can skip `copy-legacy.mjs`,
+leaving a 2 MB `dist/` with no lessons. Use `tail` or redirect to a log.
+
+The two known failing tests (`tests/course-daily.test.js`, `tests/student-daily.render.test.js`) still
+fail only because `/workspace/COSYpractice` is absent; `npm test` otherwise reads 832 pass, 2 fail,
+1 skipped.
+

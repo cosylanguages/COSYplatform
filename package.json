@@ -2,6 +2,9 @@
   "name": "cosyplatform",
   "private": true,
   "scripts": {
+    "dev": "node scripts/sync-public-data.mjs && vite",
+    "build": "node scripts/sync-public-data.mjs && vite build && node scripts/copy-legacy.mjs",
+    "preview": "vite preview",
     "test": "node --test",
     "check:credit-sql": "bash scripts/verify-credit-sql.sh",
     "check:legacy-tables": "node scripts/check-legacy-table-references.js",
@@ -70,6 +73,17 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",
-    "jsdom": "^31.1.0"
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^31.1.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.4"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
   }
 }

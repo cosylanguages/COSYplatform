@@ -1,0 +1,73 @@
+@import "tailwindcss";
+@import "../../shared/css/fonts.css";
+@import "./tokens.generated.css";
+
+@theme {
+  --font-sans: "Commissioner", system-ui, -apple-system, "Segoe UI", Roboto, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Noto Emoji", sans-serif;
+  --font-serif: "Fraunces", "Literata", Georgia, "Times New Roman", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Noto Emoji", serif;
+  --font-hand: "Caveat", "Segoe Script", cursive;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+  --color-cream: #faf7f2;
+  --color-cream-dark: #f3ede4;
+  --color-warm-white: #fffdf8;
+  --color-surface: #ffffff;
+  --color-ink: #1c1917;
+  --color-ink-soft: #4a4a4a;
+  --color-ink-muted: #5c5957;
+  --color-ink-faint: #8a8580;
+  --color-sage: #416b49;
+  --color-sage-dark: #375742;
+  --color-sage-deep: #233827;
+  --color-sage-soft: #6b9474;
+  --color-sage-mist: #f0f5f1;
+  --color-sage-pale: #e8f0e9;
+  --color-accent: #0ca2b0;
+  --color-platform: #1e2f6b;
+  --color-platform-light: #e8ecf5;
+  --color-student: #b84318;
+  --color-student-light: #faeee8;
+  --color-teacher: #416b49;
+  --color-teacher-light: #e8f0e9;
+  --color-founder: #1e2f6b;
+  --color-founder-light: #e8ecf5;
+  --color-honey: #945e05;
+  --color-honey-pale: #fff8e7;
+  --color-error: #a32d2d;
+  --color-error-light: #fcebeb;
+  --color-success: #416b49;
+  --color-success-light: #e5f4ec;
+  --color-warning: #945e05;
+  --color-warning-light: #fff8e7;
+  --color-paper-rule: rgba(65, 107, 73, 0.14);
+  --color-border-soft: rgba(65, 107, 73, 0.16);
+
+  --radius-card: 1.25rem;
+  --shadow-paper: 0 1px 0 rgba(65, 107, 73, 0.04), 0 10px 26px -18px rgba(28, 25, 23, 0.32);
+  --shadow-lift: 0 2px 0 rgba(65, 107, 73, 0.04), 0 18px 36px -22px rgba(28, 25, 23, 0.42);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-sage-pale);
+    color: var(--color-sage-deep);
+  }
+
+  :focus-visible {
+    outline: 3px solid rgba(243, 201, 105, 0.65);
+    outline-offset: 2px;
+  }
+}
