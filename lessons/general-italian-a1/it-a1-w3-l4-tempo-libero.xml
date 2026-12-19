@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="it-a1-w3-l4-tempo-libero" level="A1" language="it"
+             title="Settimana 3 · Lezione 4 — Il tempo libero" unit="Settimana 3 — Il tempo libero">
+  <cosy-slide id="it-a1-w3-l4-tempo-libero-s1" title="1. Che cosa fai nel tempo libero?" stage="warm-up">
+    <cosy-instruction>👀 Guarda. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>A: Che cosa fai nel tempo libero?
+    B: Leggo e gioco a calcio.
+    A: Sai nuotare?
+    B: Sì, so. Ma non mi piace.
+    A: Balli?
+    B: Mai! Canto.</cosy-blockquote>
+    <cosy-instruction>🙋 Dillo.</cosy-instruction>
+    <cosy-input placeholder="Nel tempo libero … ."></cosy-input>
+    <cosy-instruction>🔁 Ancora una volta. Piano.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w3-l4-tempo-libero-s2" title="2. Dodici attività" stage="input">
+    <cosy-instruction>🔗 Parola → immagine.</cosy-instruction>
+    <cosy-match id="it-w3l4-match">
+      <cosy-match-item src="lessons/_media/hobbies/hobby-read.svg" alt="1" answer="leggere"/>
+      <cosy-match-item src="lessons/_media/hobbies/hobby-music.svg" alt="2" answer="ascoltare la musica"/>
+      <cosy-match-item src="lessons/_media/hobbies/hobby-football.svg" alt="3" answer="giocare a calcio"/>
+      <cosy-match-item src="lessons/_media/hobbies/hobby-swim.svg" alt="4" answer="nuotare"/>
+      <cosy-match-item src="lessons/_media/hobbies/hobby-dance.svg" alt="5" answer="ballare"/>
+      <cosy-match-item src="lessons/_media/hobbies/hobby-sing.svg" alt="6" answer="cantare"/>
+      <cosy-match-item src="lessons/_media/hobbies/hobby-draw.svg" alt="7" answer="disegnare"/>
+      <cosy-match-item src="lessons/_media/hobbies/hobby-photos.svg" alt="8" answer="fare foto"/>
+      <cosy-match-item src="lessons/_media/hobbies/hobby-games.svg" alt="9" answer="giocare ai videogiochi"/>
+      <cosy-match-item src="lessons/_media/hobbies/hobby-run.svg" alt="10" answer="correre"/>
+      <cosy-match-item src="lessons/_media/hobbies/hobby-travel.svg" alt="11" answer="viaggiare"/>
+      <cosy-match-item src="lessons/_media/hobbies/hobby-films.svg" alt="12" answer="guardare film"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 parole. Leggi cosa significano.</cosy-instruction>
+    <cosy-vocabulary title="Il tempo libero" language="it">
+      <cosy-vocabulary-item word="leggere" icon="lessons/_media/hobbies/hobby-read.svg" pos="verb" cosydata="it:leggere:verb" definition="Decifrare con la vista un testo scritto." example="Leggo un libro interessante prima di dormire."/>
+      <cosy-vocabulary-item word="ascoltare la musica" icon="lessons/_media/hobbies/hobby-music.svg" pos="noun" cosydata="it:musica:noun" definition="Arte di combinare i suoni in modo melodico e armonioso." example="Ascolto la musica italiana mentre cucino il pranzo."/>
+      <cosy-vocabulary-item word="giocare a calcio" icon="lessons/_media/hobbies/hobby-football.svg" pos="noun" cosydata="it:calcio:noun" definition="Sport di squadra in cui si gioca con una palla." example="Giochiamo a calcio."/>
+      <cosy-vocabulary-item word="nuotare" icon="lessons/_media/hobbies/hobby-swim.svg" pos="verb" cosydata="it:nuotare:verb" definition="Muoversi nell'acqua con il corpo." example="Nuoto volentieri nel mare azzurro d'estate."/>
+      <cosy-vocabulary-item word="ballare" icon="lessons/_media/hobbies/hobby-dance.svg" pos="verb" cosydata="it:ballare:verb" definition="Muovere il corpo a ritmo di musica." example="Balliamo insieme durante la festa di compleanno."/>
+      <cosy-vocabulary-item word="cantare" icon="lessons/_media/hobbies/hobby-sing.svg" pos="verb" cosydata="it:cantare:verb" definition="Emettere con la voce suoni melodiosi o canzoni." example="Mia sorella canta una bella canzone in coro."/>
+      <cosy-vocabulary-item word="disegnare" icon="lessons/_media/hobbies/hobby-draw.svg" pos="verb" cosydata="it:disegnare:verb" definition="Rappresentare figure e immagini su carta con matite." example="Mio figlio ama disegnare paesaggi con le matite colorate."/>
+      <cosy-vocabulary-item word="fare foto" icon="lessons/_media/hobbies/hobby-photos.svg" pos="noun" cosydata="it:foto:noun" definition="Immagine impressa mediante fotografia." example="Mostro le foto delle vacanze al mare ai miei amici."/>
+      <cosy-vocabulary-item word="giocare ai videogiochi" icon="lessons/_media/hobbies/hobby-games.svg" pos="noun" cosydata="" definition="giocare al computer"/>
+      <cosy-vocabulary-item word="correre" icon="lessons/_media/hobbies/hobby-run.svg" pos="verb" cosydata="it:correre:verb" definition="Muoversi a piedi a ritmo molto veloce." example="Mio fratello corre veloce per prendere il treno."/>
+      <cosy-vocabulary-item word="viaggiare" icon="lessons/_media/hobbies/hobby-travel.svg" pos="verb" cosydata="it:viaggiare:verb" definition="Spostarsi e visitare Paesi e città diverse." example="Amo viaggiare all'estero durante le vacanze estive."/>
+      <cosy-vocabulary-item word="guardare film" icon="lessons/_media/hobbies/hobby-films.svg" pos="noun" cosydata="it:film:noun" definition="Opera cinematografica proiettata al cinema o in tv." example="Guardiamo un bel film comico al cinema stasera."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Unisci le coppie.</cosy-instruction>
+    <cosy-pairs id="it-w3l4-pairs">
+      <cosy-pair left="leggere" right="libro"/>
+      <cosy-pair left="nuotare" right="acqua"/>
+      <cosy-pair left="ballare" right="musica"/>
+      <cosy-pair left="viaggiare" right="treno"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w3-l4-tempo-libero-s3" title="3. Mi piace nuotare" stage="grammar">
+    <cosy-instruction>🔑 Leggi la regola.</cosy-instruction>
+    <ul>
+          <li><strong>Mi piace</strong> nuotare. · <strong>Le piace</strong> ballare.</li>
+          <li><strong>Ci piace</strong> giocare a calcio. · <strong>Gli piace</strong> leggere.</li>
+          <li><strong>Non mi piace</strong> correre.</li>
+        </ul>
+    <p>Con <strong>piacere</strong> il soggetto è l’attività: mi piace nuotare. Per due o più attività: mi piacciono leggere e ballare.</p>
+    <cosy-instruction>✍️ Scegli.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Mi piace … .</cosy-test-question-text>
+            <cosy-test-item correct="true">nuotare</cosy-test-item>
+            <cosy-test-item>nuoto</cosy-test-item>
+            <cosy-test-item>nuotando</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Le … ballare.</cosy-test-question-text>
+            <cosy-test-item correct="true">piace</cosy-test-item>
+            <cosy-test-item>piacciono</cosy-test-item>
+            <cosy-test-item>piaci</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Ci piace … a calcio.</cosy-test-question-text>
+            <cosy-test-item correct="true">giocare</cosy-test-item>
+            <cosy-test-item>giochiamo</cosy-test-item>
+            <cosy-test-item>giocato</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/it/grammar/a1/topics/piacere.html" label="La regola: il verbo piacere"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w3-l4-tempo-libero-s4" title="4. So nuotare" stage="grammar">
+    <cosy-instruction>🔑 Leggi la regola.</cosy-instruction>
+    <ul>
+          <li><strong>So</strong> nuotare. · <strong>Sa</strong> cantare molto bene.</li>
+          <li><strong>Sai</strong> ballare? — Sì, so. / No, non so.</li>
+          <li><strong>Non so</strong> disegnare.</li>
+        </ul>
+    <p>Per una capacità si usa <strong>sapere</strong> + infinito: so nuotare. « Posso nuotare » parla di possibilità, non di capacità.</p>
+    <cosy-instruction>✍️ Scegli.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… nuotare.</cosy-test-question-text>
+            <cosy-test-item correct="true">So</cosy-test-item>
+            <cosy-test-item>Sa</cosy-test-item>
+            <cosy-test-item>Sapere</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… ballare?</cosy-test-question-text>
+            <cosy-test-item correct="true">Sai</cosy-test-item>
+            <cosy-test-item>Sai di</cosy-test-item>
+            <cosy-test-item>Sei</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Non … disegnare.</cosy-test-question-text>
+            <cosy-test-item correct="true">so</cosy-test-item>
+            <cosy-test-item>sa</cosy-test-item>
+            <cosy-test-item>sapere</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/it/grammar/a1/topics/sapere-potere.html" label="La regola: sapere e potere"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w3-l4-tempo-libero-s5" title="5. Esercizio: il mio tempo libero" stage="practice">
+    <cosy-instruction>✅ Hai capito?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Mi piace … la musica.</cosy-test-question-text>
+            <cosy-test-item correct="true">ascoltare</cosy-test-item>
+            <cosy-test-item>ascolto</cosy-test-item>
+            <cosy-test-item>ascoltato</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Le … giocare ai videogiochi.</cosy-test-question-text>
+            <cosy-test-item correct="true">piace</cosy-test-item>
+            <cosy-test-item>piacciono</cosy-test-item>
+            <cosy-test-item>piaci</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… cantare?</cosy-test-question-text>
+            <cosy-test-item correct="true">Sai</cosy-test-item>
+            <cosy-test-item>Sai di</cosy-test-item>
+            <cosy-test-item>Sei</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Scegli.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Mi piace nuotare.</cosy-select-item-title>
+      <cosy-select-item-title>Mi piace nuoto.</cosy-select-item-title>
+      <cosy-select-item-title>So a nuotare.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Leggi: A + B. Poi scambiatevi.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w3-l4-tempo-libero-s6" title="6. I suoni: « sc », « gli », « gn »" stage="pronunciation">
+    <cosy-instruction>🔊 Ascolta. Ripeti con me.</cosy-instruction>
+    <cosy-blockquote>nuotare /nwoˈta.re/ — « uo » = /wo/
+    ballare /balˈla.re/ — « ll » doppia
+    disegnare /di.zeɲˈɲa.re/ — « gn » = /ɲ/
+    sciare /ʃiˈa.re/ — « sc » + i = /ʃ/
+    giocare /dʒoˈka.re/ — « gi » = /dʒ/</cosy-blockquote>
+    <ul>
+          <li><strong>gn</strong> = /ɲ/ : disegnare.</li>
+          <li><strong>sc</strong> + i = /ʃ/ : sciare.</li>
+          <li><strong>ll</strong> è doppia: ballare.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>« gn » in « disegnare » è:</cosy-test-question-text>
+            <cosy-test-item correct="true">/ɲ/</cosy-test-item>
+            <cosy-test-item>/ɡn/</cosy-test-item>
+            <cosy-test-item>/n/</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>« gi » in « giocare » è:</cosy-test-question-text>
+            <cosy-test-item correct="true">/dʒ/</cosy-test-item>
+            <cosy-test-item>/ɡi/</cosy-test-item>
+            <cosy-test-item>/ʒ/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w3-l4-tempo-libero-s7" title="7. Dentro o fuori?" stage="grammar">
+    <cosy-instruction>📦 Metti ogni parola nella sua casella.</cosy-instruction>
+    <cosy-sort id="it-w3l4-sort">
+      <cosy-sort-box label="dentro" emoji="🏠"/>
+      <cosy-sort-box label="fuori" emoji="🌳"/>
+      <cosy-sort-item box="0">leggere</cosy-sort-item>
+      <cosy-sort-item box="1">giocare a calcio</cosy-sort-item>
+      <cosy-sort-item box="0">giocare ai videogiochi</cosy-sort-item>
+      <cosy-sort-item box="1">nuotare</cosy-sort-item>
+      <cosy-sort-item box="0">guardare film</cosy-sort-item>
+      <cosy-sort-item box="1">correre</cosy-sort-item>
+      <cosy-sort-item box="0">ascoltare la musica</cosy-sort-item>
+      <cosy-sort-item box="1">viaggiare</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w3-l4-tempo-libero-s8" title="8. Il dialogo: un nuovo amico" stage="input">
+    <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>A: Che cosa fai nel fine settimana?
+    B: Gioco a calcio e faccio foto.
+    A: Sai nuotare?
+    B: Sì. Nuoto ogni domenica.
+    A: Io non so nuotare.
+    B: Vieni con me! È facile.
+    A: Forse. Mi piace di più correre.</cosy-blockquote>
+    <cosy-instruction>📚 4 parole. Leggi cosa significano.</cosy-instruction>
+    <cosy-vocabulary title="Parole nuove" language="it">
+      <cosy-vocabulary-item word="fine settimana" pos="noun" cosydata="it:fine-settimana:noun" definition="I giorni di sabato e domenica dedicati al riposo." example="Incontrerò gli amici durante questo fine settimana."/>
+      <cosy-vocabulary-item word="ogni" pos="pronoun" cosydata="it:ogni:pronoun" definition="Ciascuno di un insieme preso singolarmente." example="Ogni mattina faccio una passeggiata al parco."/>
+      <cosy-vocabulary-item word="facile" pos="adjective" cosydata="it:facile:adjective" definition="Che si impara o si fa senza sforzo." example="Questa lezione d'italiano è molto facile."/>
+      <cosy-vocabulary-item word="forse" pos="adverb" cosydata="it:forse:adverb" definition="Esprime dubbio o possibilità che un fatto avvenga." example="Forse andrò al cinema con i miei amici stasera."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Hai capito?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Che cosa fai nel … ?</cosy-test-question-text>
+            <cosy-test-item correct="true">fine settimana</cosy-test-item>
+            <cosy-test-item>settimana</cosy-test-item>
+            <cosy-test-item>weekend di</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Nuoto … domenica.</cosy-test-question-text>
+            <cosy-test-item correct="true">ogni</cosy-test-item>
+            <cosy-test-item>tutto</cosy-test-item>
+            <cosy-test-item>tutti</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>È … .</cosy-test-question-text>
+            <cosy-test-item correct="true">facile</cosy-test-item>
+            <cosy-test-item>facilmente</cosy-test-item>
+            <cosy-test-item>facilità</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Leggi il dialogo con l’insegnante.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w3-l4-tempo-libero-s9" title="9. Chiedi dei passatempi" stage="practice">
+    <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>A: Che cosa fa tuo fratello nel tempo libero?
+    B: Gioca ai videogiochi e disegna.
+    A: Sa cantare?
+    B: No, non sa!
+    A: Gli piace lo sport?
+    B: Sì, corre ogni mattina.</cosy-blockquote>
+    <cosy-instruction>✍️ Scrivi.</cosy-instruction>
+    <cosy-input placeholder="Gli piace … . Sa … ."></cosy-input>
+    <cosy-instruction>👥 Leggi: A + B. Poi scambiatevi.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w3-l4-tempo-libero-s10" title="10. Il mio tempo libero" stage="freer-practice">
+    <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>Nel tempo libero … .
+    Mi piace … ma non mi piace … .
+    So … , ma non so … .
+    Il mio giorno preferito è … .</cosy-blockquote>
+    <cosy-instruction>✍️ Scrivi.</cosy-instruction>
+    <cosy-input placeholder="Nel tempo libero … ."></cosy-input>
+    <cosy-instruction>🗣️ Dillo ad alta voce.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w3-l4-tempo-libero-s11" title="11. La fine" stage="cool-down">
+    <cosy-instruction>✅ Oggi sai:</cosy-instruction>
+    <ul>
+          <li>dodici attività: leggere, ascoltare la musica, giocare a calcio, nuotare, ballare, cantare, disegnare, fare foto, giocare ai videogiochi, correre, viaggiare, guardare film;</li>
+          <li>mi piace nuotare, le piace ballare — piacere + infinito;</li>
+          <li>so nuotare, sai ballare?;</li>
+          <li>nel tempo libero, nel fine settimana, ogni domenica.</li>
+        </ul>
+    <cosy-instruction>✍️ Scrivi.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Nel tempo libero … . Mi piace … . So … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 A casa: scrivere sei frasi sul tuo tempo libero con piacere e sapere. Due volte.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

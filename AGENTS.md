@@ -36,8 +36,8 @@ gap, not a regression.
 
 ## A1 week decks (XML lessons)
 - The five `lessons/general-<lang>-a1/` folders hold two formats: the old ten-slide `.json` decks and
-  the newer `.xml` decks (`<cosy-lesson>` / `<cosy-slide>`). Weeks 1–3 are XML: `*-w1-l1` … `*-w3-l1`,
-  ten decks per language, 50 files. `scripts/build-lesson-index.js` picks up `.xml` as well, so a new
+  the newer `.xml` decks (`<cosy-lesson>` / `<cosy-slide>`). Weeks 1–3 are XML: `*-w1-l1` … `*-w3-l4`,
+  thirteen decks per language, 65 files. `scripts/build-lesson-index.js` picks up `.xml` as well, so a new
   deck is listed in `data/lesson-index.json` as soon as the index is rebuilt.
 - **Generate them, do not hand-edit.** `python3 scripts/lesson-build/build_week_decks.py --all --write`
   rebuilds every deck; `--lesson l3 --lang el` prints one to stdout for proof-reading. Scaffolding and
@@ -65,6 +65,11 @@ gap, not a regression.
 - The slug is a URL, not interface copy. `lessonTitleFor()` in `classroom.html` reads the title from
   `data/lesson-index.json`, so the material selector shows «Semaine 2 · Leçon 2 — Où est la banque ?»
   for any lesson opened from the catalogue; the file name is never displayed.
+- **Rooms and furniture are drawn, not downloaded.** Emoji have no fridge, wardrobe, washing
+  machine, balcony or stairs, so `make_week_media.py` builds all 24 pictograms from `_p/_r/_c/_l`
+  primitives on the same 72 px grid, stroke and teal accent as the family and digit sets
+  (`lessons/_media/homes/`, `lessons/_media/furniture/`). Do not mix an OpenMoji icon into those
+  two slides: the two styles read as two lessons.
 - A word slide's row may pass `key=` to look up a different COSYdata headword than the one it
   displays: the French row «regarder la télé» reads `regarder la télévision`, the Russian «занят»
   reads `занятый`. Rows whose phrase has no honest headword (aller au travail, se coucher,

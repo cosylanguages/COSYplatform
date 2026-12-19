@@ -25,6 +25,9 @@ LESSONS = {
     'w2l1': 'week_decks.w2l1_jobs',
     'w2l2': 'week_decks.w2l2_city',
     'w3l1': 'week_decks.w3l1_routine',
+    'w3l2': 'week_decks.w3l2_home',
+    'w3l3': 'week_decks.w3l3_furniture',
+    'w3l4': 'week_decks.w3l4_hobbies',
 }
 
 

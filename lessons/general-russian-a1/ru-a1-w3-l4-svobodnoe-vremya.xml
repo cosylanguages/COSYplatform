@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="ru-a1-w3-l4-svobodnoe-vremya" level="A1" language="ru"
+             title="Неделя 3 · Урок 4 — Свободное время" unit="Неделя 3 — Свободное время">
+  <cosy-slide id="ru-a1-w3-l4-svobodnoe-vremya-s1" title="1. Что ты делаешь в свободное время?" stage="warm-up">
+    <cosy-instruction>👀 Смотри. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Что ты делаешь в свободное время?
+    B: Я читаю и играю в футбол.
+    A: Ты умеешь плавать?
+    B: Да, умею. Но я не люблю плавать.
+    A: Ты танцуешь?
+    B: Никогда! Я пою.</cosy-blockquote>
+    <cosy-instruction>🙋 Скажи.</cosy-instruction>
+    <cosy-input placeholder="В свободное время я … ."></cosy-input>
+    <cosy-instruction>🔁 Ещё раз. Медленно.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l4-svobodnoe-vremya-s2" title="2. Двенадцать занятий" stage="input">
+    <cosy-instruction>🔗 Слово → картинка.</cosy-instruction>
+    <cosy-match id="ru-w3l4-match">
+      <cosy-match-item src="lessons/_media/hobbies/hobby-read.svg" alt="1" answer="читать"/>
+      <cosy-match-item src="lessons/_media/hobbies/hobby-music.svg" alt="2" answer="слушать музыку"/>
+      <cosy-match-item src="lessons/_media/hobbies/hobby-football.svg" alt="3" answer="играть в футбол"/>
+      <cosy-match-item src="lessons/_media/hobbies/hobby-swim.svg" alt="4" answer="плавать"/>
+      <cosy-match-item src="lessons/_media/hobbies/hobby-dance.svg" alt="5" answer="танцевать"/>
+      <cosy-match-item src="lessons/_media/hobbies/hobby-sing.svg" alt="6" answer="петь"/>
+      <cosy-match-item src="lessons/_media/hobbies/hobby-draw.svg" alt="7" answer="рисовать"/>
+      <cosy-match-item src="lessons/_media/hobbies/hobby-photos.svg" alt="8" answer="фотографировать"/>
+      <cosy-match-item src="lessons/_media/hobbies/hobby-games.svg" alt="9" answer="играть в игры"/>
+      <cosy-match-item src="lessons/_media/hobbies/hobby-run.svg" alt="10" answer="бегать"/>
+      <cosy-match-item src="lessons/_media/hobbies/hobby-travel.svg" alt="11" answer="путешествовать"/>
+      <cosy-match-item src="lessons/_media/hobbies/hobby-films.svg" alt="12" answer="смотреть фильмы"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 слов. Прочитай, что они значат.</cosy-instruction>
+    <cosy-vocabulary title="Свободное время" language="ru">
+      <cosy-vocabulary-item word="читать" icon="lessons/_media/hobbies/hobby-read.svg" pos="verb" cosydata="ru:chitat:verb" definition="Воспринимать написанный текст и понимание его." example="Бабушка читает интересную книгу каждый вечер."/>
+      <cosy-vocabulary-item word="слушать музыку" icon="lessons/_media/hobbies/hobby-music.svg" pos="phrase" cosydata="ru:slushat-muzyku:phrase" definition="Слушать песни дома." example="Люблю слушать музыку вечером."/>
+      <cosy-vocabulary-item word="играть в футбол" icon="lessons/_media/hobbies/hobby-football.svg" pos="noun" cosydata="" definition="играть с мячом"/>
+      <cosy-vocabulary-item word="плавать" icon="lessons/_media/hobbies/hobby-swim.svg" pos="verb" cosydata="ru:plavat:verb" definition="Перемещаться по поверхности воды со сноровкой." example="Дети любят плавать в тёплом море."/>
+      <cosy-vocabulary-item word="танцевать" icon="lessons/_media/hobbies/hobby-dance.svg" pos="verb" cosydata="ru:tantsevat:verb" definition="Двигаться ритмично под звучащую музыку." example="Они любят танцевать на весёлом празднике."/>
+      <cosy-vocabulary-item word="петь" icon="lessons/_media/hobbies/hobby-sing.svg" pos="verb" cosydata="ru:pet:verb" definition="Исполнять музыкальные звуки голосом." example="Девочка красиво поёт весёлую детскую песню."/>
+      <cosy-vocabulary-item word="рисовать" icon="lessons/_media/hobbies/hobby-draw.svg" pos="verb" cosydata="ru:risovat:verb" definition="Изображать предметы красками и карандашом." example="Девочка любит рисовать цветными карандашами в альбоме."/>
+      <cosy-vocabulary-item word="фотографировать" icon="lessons/_media/hobbies/hobby-photos.svg" pos="verb" cosydata="ru:fotografirovat:verb" definition="Делать снимки предметов на фотоаппарат." example="Туристы начинают фотографировать старинные здания в городе."/>
+      <cosy-vocabulary-item word="играть в игры" icon="lessons/_media/hobbies/hobby-games.svg" pos="noun" cosydata="ru:igra:noun" definition="Занятие для развлечения и отдыха." example="У детей сегодня интересная настольная игра."/>
+      <cosy-vocabulary-item word="бегать" icon="lessons/_media/hobbies/hobby-run.svg" pos="verb" cosydata="ru:begat:verb" definition="Двигаться очень быстро ногами по земле." example="Собака весело бегает по зелёной траве."/>
+      <cosy-vocabulary-item word="путешествовать" icon="lessons/_media/hobbies/hobby-travel.svg" pos="verb" cosydata="ru:puteshestvovat:verb" definition="Совершать поездки по разным дальним странам." example="Летом мы любим путешествовать по красивым древним городам."/>
+      <cosy-vocabulary-item word="смотреть фильмы" icon="lessons/_media/hobbies/hobby-films.svg" pos="noun" cosydata="ru:film:noun" definition="Кинокартина с движущимся видеорядом." example="Вчера мы смотрели весёлый новый фильм."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Соедини пары.</cosy-instruction>
+    <cosy-pairs id="ru-w3l4-pairs">
+      <cosy-pair left="читать" right="книга"/>
+      <cosy-pair left="плавать" right="вода"/>
+      <cosy-pair left="танцевать" right="музыка"/>
+      <cosy-pair left="путешествовать" right="поезд"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l4-svobodnoe-vremya-s3" title="3. Я люблю плавать" stage="grammar">
+    <cosy-instruction>🔑 Прочитай правило.</cosy-instruction>
+    <ul>
+          <li>Я <strong>люблю плавать</strong>. · Она <strong>любит танцевать</strong>.</li>
+          <li>Мы <strong>любим играть</strong> в футбол. · Они <strong>любят читать</strong>.</li>
+          <li>Я <strong>не люблю бегать</strong>.</li>
+        </ul>
+    <p>После «любить» — инфинитив: я люблю плавать. Отрицание: я не люблю бегать. «Люблю» меняется: люблю, любишь, любит, любим, любят.</p>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Я люблю … .</cosy-test-question-text>
+            <cosy-test-item correct="true">плавать</cosy-test-item>
+            <cosy-test-item>плаваю</cosy-test-item>
+            <cosy-test-item>плавая</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Она … танцевать.</cosy-test-question-text>
+            <cosy-test-item correct="true">любит</cosy-test-item>
+            <cosy-test-item>люблю</cosy-test-item>
+            <cosy-test-item>любишь</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Мы любим … в футбол.</cosy-test-question-text>
+            <cosy-test-item correct="true">играть</cosy-test-item>
+            <cosy-test-item>играем</cosy-test-item>
+            <cosy-test-item>играли</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/lyubit-infinitiv.html" label="Правило: любить + инфинитив"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l4-svobodnoe-vremya-s4" title="4. Я умею плавать" stage="grammar">
+    <cosy-instruction>🔑 Прочитай правило.</cosy-instruction>
+    <ul>
+          <li>Я <strong>умею плавать</strong>. · Он <strong>умеет</strong> хорошо петь.</li>
+          <li><strong>Ты умеешь</strong> танцевать? — Да, умею. / Нет, не умею.</li>
+          <li>Я <strong>не умею</strong> рисовать.</li>
+        </ul>
+    <p>Умение — <strong>уметь</strong> + инфинитив: я умею плавать. «Могу плавать» говорит о возможности, а не об умении.</p>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Я … плавать.</cosy-test-question-text>
+            <cosy-test-item correct="true">умею</cosy-test-item>
+            <cosy-test-item>умеет</cosy-test-item>
+            <cosy-test-item>уметь</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… танцевать?</cosy-test-question-text>
+            <cosy-test-item correct="true">Ты умеешь</cosy-test-item>
+            <cosy-test-item>Ты умеет</cosy-test-item>
+            <cosy-test-item>Умеешь ты</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Он не … рисовать.</cosy-test-question-text>
+            <cosy-test-item correct="true">умеет</cosy-test-item>
+            <cosy-test-item>умею</cosy-test-item>
+            <cosy-test-item>уметь</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/umet-moch.html" label="Правило: уметь и мочь"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l4-svobodnoe-vremya-s5" title="5. Практика: моё свободное время" stage="practice">
+    <cosy-instruction>✅ Понятно?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Я люблю … музыку.</cosy-test-question-text>
+            <cosy-test-item correct="true">слушать</cosy-test-item>
+            <cosy-test-item>слушаю</cosy-test-item>
+            <cosy-test-item>слушал</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Она … играть в игры.</cosy-test-question-text>
+            <cosy-test-item correct="true">любит</cosy-test-item>
+            <cosy-test-item>люблю</cosy-test-item>
+            <cosy-test-item>любишь</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… петь?</cosy-test-question-text>
+            <cosy-test-item correct="true">Ты умеешь</cosy-test-item>
+            <cosy-test-item>Ты умеет</cosy-test-item>
+            <cosy-test-item>Умеешь</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Я люблю плавать.</cosy-select-item-title>
+      <cosy-select-item-title>Я люблю плаваю.</cosy-select-item-title>
+      <cosy-select-item-title>Я умею к плавать.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Читай: A + B. Потом поменяйтесь.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l4-svobodnoe-vremya-s6" title="6. Звуки: «ть», «ся», мягкий знак" stage="pronunciation">
+    <cosy-instruction>🔊 Слушай. Повторяй за мной.</cosy-instruction>
+    <cosy-blockquote>плавать /ˈplavətʲ/ — «ть» = /tʲ/
+    танцевать /təntsɨˈvatʲ/ — «ц» твёрдый
+    кататься /kɐˈtatsə/ — «ться» = /tsə/
+    петь /pʲetʲ/ — «ть» мягкий
+    бегать /ˈbʲeɡətʲ/ — «г» = /ɡ/</cosy-blockquote>
+    <ul>
+          <li><strong>-ть</strong> в инфинитиве — мягкий /tʲ/.</li>
+          <li><strong>-ться</strong> = /tsə/: кататься.</li>
+          <li><strong>ц</strong> всегда твёрдый: танцевать.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Как звучит «-ть» в «плавать»?</cosy-test-question-text>
+            <cosy-test-item correct="true">/tʲ/</cosy-test-item>
+            <cosy-test-item>/t/</cosy-test-item>
+            <cosy-test-item>/ts/</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Как звучит «-ться» в «кататься»?</cosy-test-question-text>
+            <cosy-test-item correct="true">/tsə/</cosy-test-item>
+            <cosy-test-item>/tʲsʲa/</cosy-test-item>
+            <cosy-test-item>/tsa/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l4-svobodnoe-vremya-s7" title="7. Дома или на улице?" stage="grammar">
+    <cosy-instruction>📦 Положи каждое слово в свою коробку.</cosy-instruction>
+    <cosy-sort id="ru-w3l4-sort">
+      <cosy-sort-box label="дома" emoji="🏠"/>
+      <cosy-sort-box label="на улице" emoji="🌳"/>
+      <cosy-sort-item box="0">читать</cosy-sort-item>
+      <cosy-sort-item box="1">играть в футбол</cosy-sort-item>
+      <cosy-sort-item box="0">играть в игры</cosy-sort-item>
+      <cosy-sort-item box="1">плавать</cosy-sort-item>
+      <cosy-sort-item box="0">смотреть фильмы</cosy-sort-item>
+      <cosy-sort-item box="1">бегать</cosy-sort-item>
+      <cosy-sort-item box="0">слушать музыку</cosy-sort-item>
+      <cosy-sort-item box="1">путешествовать</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l4-svobodnoe-vremya-s8" title="8. Диалог: новый друг" stage="input">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Что ты делаешь на выходных?
+    B: Играю в футбол и фотографирую.
+    A: Ты умеешь плавать?
+    B: Да. Я плаваю каждое воскресенье.
+    A: Я не умею плавать.
+    B: Пойдём со мной! Это легко.
+    A: Может быть. Я больше люблю бегать.</cosy-blockquote>
+    <cosy-instruction>📚 4 слов. Прочитай, что они значат.</cosy-instruction>
+    <cosy-vocabulary title="Новые слова" language="ru">
+      <cosy-vocabulary-item word="выходные" pos="noun" cosydata="ru:vykhodnye:noun" definition="Суббота и воскресенье, дни свободные от работы." example="В эти долгожданные выходные мы поедем за город."/>
+      <cosy-vocabulary-item word="каждый" pos="pronoun" cosydata="ru:kazhdyi:pronoun" definition="Всякий человек или предмет из группы." example="Каждый день мы чистим зубы утром и вечером."/>
+      <cosy-vocabulary-item word="легко" pos="adjective" cosydata="ru:lyogkyi:adjective" definition="Не имеющий большого веса или несложный." example="Это был очень лёгкий урок сегодня."/>
+      <cosy-vocabulary-item word="может быть" pos="adverb" cosydata="ru:mozhet-byt:adverb" definition="Выражение вероятности или предположения." example="Может быть, завтра мы пойдем гулять."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Понятно?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Что ты делаешь на … ?</cosy-test-question-text>
+            <cosy-test-item correct="true">выходных</cosy-test-item>
+            <cosy-test-item>выходной</cosy-test-item>
+            <cosy-test-item>выходные</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Я плаваю … воскресенье.</cosy-test-question-text>
+            <cosy-test-item correct="true">каждое</cosy-test-item>
+            <cosy-test-item>каждый</cosy-test-item>
+            <cosy-test-item>каждая</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Это … .</cosy-test-question-text>
+            <cosy-test-item correct="true">легко</cosy-test-item>
+            <cosy-test-item>лёгкий</cosy-test-item>
+            <cosy-test-item>лёгкая</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Читай диалог вместе с учителем.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l4-svobodnoe-vremya-s9" title="9. Спроси о занятиях" stage="practice">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Что твой брат делает в свободное время?
+    B: Он играет в игры и рисует.
+    A: Он умеет петь?
+    B: Нет, не умеет!
+    A: Он любит спорт?
+    B: Да, он бегает каждое утро.</cosy-blockquote>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-input placeholder="Он любит … . Он умеет … ."></cosy-input>
+    <cosy-instruction>👥 Читай: A + B. Потом поменяйтесь.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l4-svobodnoe-vremya-s10" title="10. Моё свободное время" stage="freer-practice">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>В свободное время я … .
+    Я люблю … , но не люблю … .
+    Я умею … , но не умею … .
+    Мой любимый день — … .</cosy-blockquote>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-input placeholder="В свободное время я … ."></cosy-input>
+    <cosy-instruction>🗣️ Скажи вслух.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l4-svobodnoe-vremya-s11" title="11. Конец" stage="cool-down">
+    <cosy-instruction>✅ Сегодня ты знаешь:</cosy-instruction>
+    <ul>
+          <li>двенадцать занятий: читать, слушать музыку, играть в футбол, плавать, танцевать, петь, рисовать, фотографировать, играть в игры, бегать, путешествовать, смотреть фильмы;</li>
+          <li>я люблю плавать, она любит танцевать — любить + инфинитив;</li>
+          <li>я умею плавать, ты умеешь танцевать?;</li>
+          <li>на выходных, каждое воскресенье.</li>
+        </ul>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>В свободное время я … . Я люблю … . Я умею … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Дома: написать шесть предложений о своём свободном времени с «любить» и «уметь». Два раза.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

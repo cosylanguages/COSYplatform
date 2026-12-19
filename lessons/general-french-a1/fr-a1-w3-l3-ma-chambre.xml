@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="fr-a1-w3-l3-ma-chambre" level="A1" language="fr"
+             title="Semaine 3 · Leçon 3 — Ma chambre" unit="Semaine 3 — Chez moi">
+  <cosy-slide id="fr-a1-w3-l3-ma-chambre-s1" title="1. Où est la lampe ?" stage="warm-up">
+    <cosy-instruction>👀 Regarde. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : Où est la lampe ?
+    B : Sur le bureau, à côté du lit.
+    A : Et les livres ?
+    B : Sur l’étagère, devant la fenêtre.
+    A : Il y a une chaise ?
+    B : Oui, sous le bureau.</cosy-blockquote>
+    <cosy-instruction>🙋 Dis-le.</cosy-instruction>
+    <cosy-input placeholder="La … est sur le … ."></cosy-input>
+    <cosy-instruction>🔁 Encore une fois. Doucement.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-l3-ma-chambre-s2" title="2. Douze meubles" stage="input">
+    <cosy-instruction>🔗 Mot → image.</cosy-instruction>
+    <cosy-match id="fr-w3l3-match">
+      <cosy-match-item src="lessons/_media/furniture/furniture-0-table.svg" alt="1" answer="table"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-1-chair.svg" alt="2" answer="chaise"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-2-bed.svg" alt="3" answer="lit"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-3-sofa.svg" alt="4" answer="canapé"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-4-armchair.svg" alt="5" answer="fauteuil"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-5-wardrobe.svg" alt="6" answer="armoire"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-6-desk.svg" alt="7" answer="bureau"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-7-lamp.svg" alt="8" answer="lampe"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-8-shelf.svg" alt="9" answer="étagère"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-9-fridge.svg" alt="10" answer="réfrigérateur"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-10-washer.svg" alt="11" answer="machine à laver"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-11-mirror.svg" alt="12" answer="miroir"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 mots. Lis ce qu’ils veulent dire.</cosy-instruction>
+    <cosy-vocabulary title="Les meubles" language="fr">
+      <cosy-vocabulary-item word="table" icon="lessons/_media/furniture/furniture-0-table.svg" pos="noun" cosydata="fr:table:noun" definition="Meuble avec un dessus et des pieds." example="Le repas chaud est servi sur la table."/>
+      <cosy-vocabulary-item word="chaise" icon="lessons/_media/furniture/furniture-1-chair.svg" pos="noun" cosydata="fr:chaise:noun" definition="Un siège avec des pieds et un dossier." example="Asseyez-vous sur cette chaise en bois."/>
+      <cosy-vocabulary-item word="lit" icon="lessons/_media/furniture/furniture-2-bed.svg" pos="noun" cosydata="fr:lit:noun" definition="Un meuble pour dormir." example="Le bébé dort paisiblement dans son petit lit."/>
+      <cosy-vocabulary-item word="canapé" icon="lessons/_media/furniture/furniture-3-sofa.svg" pos="noun" cosydata="fr:canape:noun" definition="Un grand siège pour deux personnes." example="Le chat dort sur le canapé."/>
+      <cosy-vocabulary-item word="fauteuil" icon="lessons/_media/furniture/furniture-4-armchair.svg" pos="noun" cosydata="fr:fauteuil:noun" definition="Siège avec accoudoirs." example="Il lit dans le fauteuil."/>
+      <cosy-vocabulary-item word="armoire" icon="lessons/_media/furniture/furniture-5-wardrobe.svg" pos="noun" cosydata="fr:armoire:noun" definition="Un meuble pour ranger les vêtements." example="Mes vêtements sont dans l'armoire."/>
+      <cosy-vocabulary-item word="bureau" icon="lessons/_media/furniture/furniture-6-desk.svg" pos="noun" cosydata="fr:bureau:noun" definition="Table de travail pour écrire et étudier." example="Mon ordinateur est posé sur le bureau."/>
+      <cosy-vocabulary-item word="lampe" icon="lessons/_media/furniture/furniture-7-lamp.svg" pos="noun" cosydata="fr:lampe:noun" definition="Objet qui donne de la lumière." example="La lampe éclaire le salon."/>
+      <cosy-vocabulary-item word="étagère" icon="lessons/_media/furniture/furniture-8-shelf.svg" pos="noun" cosydata="fr:etagere:noun" definition="Planche pour ranger des objets." example="L'étagère est fixée au mur."/>
+      <cosy-vocabulary-item word="réfrigérateur" icon="lessons/_media/furniture/furniture-9-fridge.svg" pos="noun" cosydata="fr:refrigerateur:noun" definition="L'appareil qui garde les aliments au frais." example="Le réfrigérateur est vide."/>
+      <cosy-vocabulary-item word="machine à laver" icon="lessons/_media/furniture/furniture-10-washer.svg" pos="noun" cosydata="" definition="elle lave les vêtements"/>
+      <cosy-vocabulary-item word="miroir" icon="lessons/_media/furniture/furniture-11-mirror.svg" pos="noun" cosydata="fr:miroir:noun" definition="Objet en verre où l'on voit son visage." example="Elle se regarde dans le grand miroir."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Relie les paires.</cosy-instruction>
+    <cosy-pairs id="fr-w3l3-pairs">
+      <cosy-pair left="lit" right="dormir"/>
+      <cosy-pair left="chaise" right="s’asseoir"/>
+      <cosy-pair left="réfrigérateur" right="nourriture"/>
+      <cosy-pair left="miroir" right="se regarder"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-l3-ma-chambre-s3" title="3. sur, sous, à côté de" stage="grammar">
+    <cosy-instruction>🔑 Lis la règle.</cosy-instruction>
+    <ul>
+          <li>La lampe est <strong>sur</strong> le bureau. · La chaise est <strong>sous</strong> le bureau.</li>
+          <li>Le canapé est <strong>à côté de</strong> la fenêtre. · Le lit est <strong>devant</strong> la porte.</li>
+          <li>Le miroir est <strong>derrière</strong> l’armoire.</li>
+        </ul>
+    <p><strong>sur</strong> = dessus. <strong>sous</strong> = dessous. <strong>à côté de</strong> = près de. Devant <strong>de</strong> + le = du : devant du lit n’existe pas — on dit « devant le lit ».</p>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>La lampe est … le bureau.</cosy-test-question-text>
+            <cosy-test-item correct="true">sur</cosy-test-item>
+            <cosy-test-item>dans</cosy-test-item>
+            <cosy-test-item>à</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>La chaise est … le bureau.</cosy-test-question-text>
+            <cosy-test-item correct="true">sous</cosy-test-item>
+            <cosy-test-item>sur</cosy-test-item>
+            <cosy-test-item>à côté</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Le canapé est … de la fenêtre.</cosy-test-question-text>
+            <cosy-test-item correct="true">à côté</cosy-test-item>
+            <cosy-test-item>devant</cosy-test-item>
+            <cosy-test-item>sous</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/prepositions-lieu-1.html" label="La règle : les prépositions de lieu"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-l3-ma-chambre-s4" title="4. Dans ma chambre, il y a …" stage="grammar">
+    <cosy-instruction>🔑 Lis la règle.</cosy-instruction>
+    <ul>
+          <li>Dans ma chambre <strong>il y a</strong> un lit, un bureau et une étagère.</li>
+          <li>Ma chambre <strong>a</strong> une grande fenêtre.</li>
+          <li>Il y a deux chaises et une lampe.</li>
+        </ul>
+    <p>On liste avec <strong>et</strong> : un lit, un bureau et une étagère. « Ma chambre a » est l’autre façon de dire « dans ma chambre il y a ».</p>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Dans ma chambre il y a … lit.</cosy-test-question-text>
+            <cosy-test-item correct="true">un</cosy-test-item>
+            <cosy-test-item>une</cosy-test-item>
+            <cosy-test-item>des</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Il y a deux … .</cosy-test-question-text>
+            <cosy-test-item correct="true">chaises</cosy-test-item>
+            <cosy-test-item>chaise</cosy-test-item>
+            <cosy-test-item>chaises de</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Ma chambre … une grande fenêtre.</cosy-test-question-text>
+            <cosy-test-item correct="true">a</cosy-test-item>
+            <cosy-test-item>as</cosy-test-item>
+            <cosy-test-item>est</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/il-y-a.html" label="La règle : il y a"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-l3-ma-chambre-s5" title="5. Entraînement : décris ta chambre" stage="practice">
+    <cosy-instruction>✅ Tu as compris ?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>La lampe est … le bureau.</cosy-test-question-text>
+            <cosy-test-item correct="true">sur</cosy-test-item>
+            <cosy-test-item>à</cosy-test-item>
+            <cosy-test-item>de</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Dans ma chambre il y a … bureau.</cosy-test-question-text>
+            <cosy-test-item correct="true">un</cosy-test-item>
+            <cosy-test-item>une</cosy-test-item>
+            <cosy-test-item>des</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Le miroir est … l’armoire.</cosy-test-question-text>
+            <cosy-test-item correct="true">derrière</cosy-test-item>
+            <cosy-test-item>derrière de</cosy-test-item>
+            <cosy-test-item>derrière du</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">La chaise est sous le bureau.</cosy-select-item-title>
+      <cosy-select-item-title>La chaise est sous du bureau.</cosy-select-item-title>
+      <cosy-select-item-title>La chaise est sous bureau.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Lis : A + B. Puis changez.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-l3-ma-chambre-s6" title="6. Les sons : « eu », « oi », les nasales" stage="pronunciation">
+    <cosy-instruction>🔊 Écoute. Répète avec moi.</cosy-instruction>
+    <cosy-blockquote>meuble /mœbl/ — « eu » = /œ/
+    fauteuil /fo.tœj/ — « eui » = /œj/
+    armoire /aʁ.mwaʁ/ — « oi » = /wa/
+    bureau /by.ʁo/ — « eau » = /o/
+    chambre /ʃɑ̃bʁ/ — nasale /ɑ̃/</cosy-blockquote>
+    <ul>
+          <li><strong>eu</strong> = /œ/ : meuble, fauteuil.</li>
+          <li><strong>oi</strong> = /wa/ : armoire.</li>
+          <li><strong>eau</strong> = /o/ : bureau.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>« oi » dans « armoire » se prononce :</cosy-test-question-text>
+            <cosy-test-item correct="true">/wa/</cosy-test-item>
+            <cosy-test-item>/oj/</cosy-test-item>
+            <cosy-test-item>/o/</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>« eau » dans « bureau » se prononce :</cosy-test-question-text>
+            <cosy-test-item correct="true">/o/</cosy-test-item>
+            <cosy-test-item>/eo/</cosy-test-item>
+            <cosy-test-item>/y/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-l3-ma-chambre-s7" title="7. Dans la cuisine ou dans la chambre ?" stage="grammar">
+    <cosy-instruction>📦 Mets chaque mot dans sa case.</cosy-instruction>
+    <cosy-sort id="fr-w3l3-sort">
+      <cosy-sort-box label="dans la cuisine" emoji="🍳"/>
+      <cosy-sort-box label="dans la chambre" emoji="🛏️"/>
+      <cosy-sort-item box="0">réfrigérateur</cosy-sort-item>
+      <cosy-sort-item box="1">lit</cosy-sort-item>
+      <cosy-sort-item box="0">machine à laver</cosy-sort-item>
+      <cosy-sort-item box="1">armoire</cosy-sort-item>
+      <cosy-sort-item box="0">table</cosy-sort-item>
+      <cosy-sort-item box="1">oreiller</cosy-sort-item>
+      <cosy-sort-item box="0">étagère</cosy-sort-item>
+      <cosy-sort-item box="1">miroir</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-l3-ma-chambre-s8" title="8. Le dialogue : un nouvel appartement" stage="input">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : Ta chambre est jolie !
+    B : Merci. Il y a un lit, un bureau et une étagère.
+    A : Où est l’armoire ?
+    B : Derrière la porte.
+    A : Il y a une lampe ?
+    B : Oui, sur le bureau. Mais il n’y a pas de chaise !
+    A : Tu as besoin d’une chaise.
+    B : Je sais. J’en achète une demain.</cosy-blockquote>
+    <cosy-instruction>📚 4 mots. Lis ce qu’ils veulent dire.</cosy-instruction>
+    <cosy-vocabulary title="Nouveaux mots" language="fr">
+      <cosy-vocabulary-item word="avoir besoin de" pos="verb" cosydata="fr:avoir-besoin-de:verb" definition="Manquer de quelque chose d'essentiel." example="J'ai besoin d'eau."/>
+      <cosy-vocabulary-item word="acheter" pos="verb" cosydata="fr:acheter:verb" definition="Obtenir un bien en échange d'argent." example="J'achète du pain frais chaque matin."/>
+      <cosy-vocabulary-item word="demain" pos="adverb" cosydata="fr:demain:adverb" definition="Le jour juste après aujourd'hui." example="Demain matin, je vais au travail à huit heures."/>
+      <cosy-vocabulary-item word="confortable" pos="adjective" cosydata="fr:confortable:adjective" definition="Qui procure du bien-être physique." example="Ce grand canapé du salon est très confortable."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Tu as compris ?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Tu … d’une chaise.</cosy-test-question-text>
+            <cosy-test-item correct="true">as besoin</cosy-test-item>
+            <cosy-test-item>es besoin</cosy-test-item>
+            <cosy-test-item>a besoin</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>J’… une chaise demain.</cosy-test-question-text>
+            <cosy-test-item correct="true">achète</cosy-test-item>
+            <cosy-test-item>achètes</cosy-test-item>
+            <cosy-test-item>acheté</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Le canapé est … .</cosy-test-question-text>
+            <cosy-test-item correct="true">confortable</cosy-test-item>
+            <cosy-test-item>confortablement</cosy-test-item>
+            <cosy-test-item>confort</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Lis le dialogue avec le professeur.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-l3-ma-chambre-s9" title="9. Pose des questions sur une chambre" stage="practice">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : Qu’est-ce qu’il y a dans ta chambre ?
+    B : Un lit, un bureau et deux chaises.
+    A : Il y a une étagère ?
+    B : Oui, au-dessus du bureau.
+    A : Où sont tes vêtements ?
+    B : Dans l’armoire.</cosy-blockquote>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-input placeholder="Dans ma chambre il y a … ."></cosy-input>
+    <cosy-instruction>👥 Lis : A + B. Puis changez.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-l3-ma-chambre-s10" title="10. Ma chambre" stage="freer-practice">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>Dans ma chambre il y a … .
+    La … est à côté du … .
+    J’aime ma chambre parce que … .
+    Elle est … mais … .</cosy-blockquote>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-input placeholder="Dans ma chambre il y a … ."></cosy-input>
+    <cosy-instruction>🗣️ Dis-le à voix haute.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-l3-ma-chambre-s11" title="11. La fin" stage="cool-down">
+    <cosy-instruction>✅ Aujourd’hui, tu sais :</cosy-instruction>
+    <ul>
+          <li>douze meubles : table, chaise, lit, canapé, fauteuil, armoire, bureau, lampe, étagère, réfrigérateur, machine à laver, miroir ;</li>
+          <li>sur le bureau, sous le lit, à côté de la fenêtre, derrière la porte ;</li>
+          <li>dans ma chambre il y a un lit, un bureau et une étagère ;</li>
+          <li>ma chambre a une grande fenêtre.</li>
+        </ul>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Dans ma chambre il y a … . La … est à côté du … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 À la maison : écrire six phrases sur ta chambre avec sur, sous et à côté de. Deux fois.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

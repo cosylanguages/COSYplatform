@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="fr-a1-w3-l2-mon-logement" level="A1" language="fr"
+             title="Semaine 3 · Leçon 2 — Mon logement" unit="Semaine 3 — Chez moi">
+  <cosy-slide id="fr-a1-w3-l2-mon-logement-s1" title="1. Il y a un jardin ?" stage="warm-up">
+    <cosy-instruction>👀 Regarde. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : Il y a un jardin ?
+    B : Oui, et un balcon.
+    A : Combien de pièces ?
+    B : Deux chambres, une cuisine et un salon.
+    A : C’est grand ?
+    B : Non, mais c’est très joli.</cosy-blockquote>
+    <cosy-instruction>🙋 Dis-le.</cosy-instruction>
+    <cosy-input placeholder="Il y a … ."></cosy-input>
+    <cosy-instruction>🔁 Encore une fois. Doucement.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-l2-mon-logement-s2" title="2. Douze endroits chez soi" stage="input">
+    <cosy-instruction>🔗 Mot → image.</cosy-instruction>
+    <cosy-match id="fr-w3l2-match">
+      <cosy-match-item src="lessons/_media/homes/home-0-house.svg" alt="1" answer="maison"/>
+      <cosy-match-item src="lessons/_media/homes/home-1-flat.svg" alt="2" answer="appartement"/>
+      <cosy-match-item src="lessons/_media/homes/home-2-kitchen.svg" alt="3" answer="cuisine"/>
+      <cosy-match-item src="lessons/_media/homes/home-3-bedroom.svg" alt="4" answer="chambre"/>
+      <cosy-match-item src="lessons/_media/homes/home-4-bathroom.svg" alt="5" answer="salle de bains"/>
+      <cosy-match-item src="lessons/_media/homes/home-5-living-room.svg" alt="6" answer="salon"/>
+      <cosy-match-item src="lessons/_media/homes/home-6-garden.svg" alt="7" answer="jardin"/>
+      <cosy-match-item src="lessons/_media/homes/home-7-balcony.svg" alt="8" answer="balcon"/>
+      <cosy-match-item src="lessons/_media/homes/home-8-door.svg" alt="9" answer="porte"/>
+      <cosy-match-item src="lessons/_media/homes/home-9-window.svg" alt="10" answer="fenêtre"/>
+      <cosy-match-item src="lessons/_media/homes/home-10-stairs.svg" alt="11" answer="escalier"/>
+      <cosy-match-item src="lessons/_media/homes/home-11-key.svg" alt="12" answer="clé"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 mots. Lis ce qu’ils veulent dire.</cosy-instruction>
+    <cosy-vocabulary title="Chez moi" language="fr">
+      <cosy-vocabulary-item word="maison" icon="lessons/_media/homes/home-0-house.svg" pos="noun" cosydata="fr:maison:noun" definition="Bâtiment où l'on habite." example="Leur maison a un jardin."/>
+      <cosy-vocabulary-item word="appartement" icon="lessons/_media/homes/home-1-flat.svg" pos="noun" cosydata="fr:appartement:noun" definition="Ensemble de pièces formant un logement dans un immeuble." example="Ils louent un bel appartement au centre-ville."/>
+      <cosy-vocabulary-item word="cuisine" icon="lessons/_media/homes/home-2-kitchen.svg" pos="noun" cosydata="fr:cuisine:noun" definition="Pièce où l'on prépare les repas." example="La cuisine est petite mais lumineuse."/>
+      <cosy-vocabulary-item word="chambre" icon="lessons/_media/homes/home-3-bedroom.svg" pos="noun" cosydata="fr:chambre:noun" definition="Pièce où l'on dort." example="La chambre donne sur le jardin."/>
+      <cosy-vocabulary-item word="salle de bains" icon="lessons/_media/homes/home-4-bathroom.svg" pos="noun" cosydata="fr:salle-de-bains:noun" definition="Pièce équipée d'une baignoire ou d'une douche." example="Je me lave les mains dans la salle de bains."/>
+      <cosy-vocabulary-item word="salon" icon="lessons/_media/homes/home-5-living-room.svg" pos="noun" cosydata="fr:salon:noun" definition="Pièce où l'on se détend." example="Le salon donne sur le balcon."/>
+      <cosy-vocabulary-item word="jardin" icon="lessons/_media/homes/home-6-garden.svg" pos="noun" cosydata="fr:jardin:noun" definition="Endroit avec des plantes et des fleurs." example="Le jardin est rempli de fleurs."/>
+      <cosy-vocabulary-item word="balcon" icon="lessons/_media/homes/home-7-balcony.svg" pos="noun" cosydata="fr:balcon:noun" definition="Plateforme extérieure d'un étage." example="Nous prenons le café sur le balcon."/>
+      <cosy-vocabulary-item word="porte" icon="lessons/_media/homes/home-8-door.svg" pos="noun" cosydata="fr:porte:noun" definition="Panneau qui ferme une ouverture." example="La porte de la chambre est fermée."/>
+      <cosy-vocabulary-item word="fenêtre" icon="lessons/_media/homes/home-9-window.svg" pos="noun" cosydata="fr:fenetre:noun" definition="Ouverture vitrée d'une pièce." example="La fenêtre est ouverte."/>
+      <cosy-vocabulary-item word="escalier" icon="lessons/_media/homes/home-10-stairs.svg" pos="noun" cosydata="fr:escalier:noun" definition="Des marches pour monter." example="L'escalier mène au premier étage."/>
+      <cosy-vocabulary-item word="clé" icon="lessons/_media/homes/home-11-key.svg" pos="noun" cosydata="fr:cle:noun" definition="Un objet en métal pour ouvrir une porte." example="J'ai oublié ma clé de maison."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Relie les paires.</cosy-instruction>
+    <cosy-pairs id="fr-w3l2-pairs">
+      <cosy-pair left="cuisine" right="cuisiner"/>
+      <cosy-pair left="chambre" right="dormir"/>
+      <cosy-pair left="salle de bains" right="se laver"/>
+      <cosy-pair left="jardin" right="arbres"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-l2-mon-logement-s3" title="3. Il y a" stage="grammar">
+    <cosy-instruction>🔑 Lis la règle.</cosy-instruction>
+    <ul>
+          <li><strong>Il y a</strong> une cuisine. · <strong>Il y a</strong> deux chambres.</li>
+          <li><strong>Il y a</strong> un jardin ? — Oui, il y a un jardin.</li>
+          <li><strong>Il n’y a pas</strong> de balcon.</li>
+        </ul>
+    <p><strong>Il y a</strong> sert pour un ou plusieurs objets. À la forme négative : <strong>il n’y a pas de</strong> + nom. La question : il y a un jardin ?</p>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… une cuisine dans mon appartement.</cosy-test-question-text>
+            <cosy-test-item correct="true">Il y a</cosy-test-item>
+            <cosy-test-item>Il est</cosy-test-item>
+            <cosy-test-item>Ils ont</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Il n’y a pas … balcon.</cosy-test-question-text>
+            <cosy-test-item correct="true">de</cosy-test-item>
+            <cosy-test-item>un</cosy-test-item>
+            <cosy-test-item>des</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… un jardin ?</cosy-test-question-text>
+            <cosy-test-item correct="true">Il y a</cosy-test-item>
+            <cosy-test-item>Il est</cosy-test-item>
+            <cosy-test-item>Est</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/il-y-a.html" label="La règle : il y a"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-l2-mon-logement-s4" title="4. Mon appartement est petit mais cosy" stage="grammar">
+    <cosy-instruction>🔑 Lis la règle.</cosy-instruction>
+    <ul>
+          <li>Mon appartement est <strong>petit mais cosy</strong>. · La maison est <strong>vieille</strong>.</li>
+          <li>La cuisine est <strong>grande et claire</strong>. · Les chambres sont <strong>jolies</strong>.</li>
+          <li>La salle de bains est petite, <strong>mais</strong> la cuisine est grande.</li>
+        </ul>
+    <p>Deux adjectifs se relient avec <strong>et</strong> ; une opposition avec <strong>mais</strong>. L’adjectif s’accorde : une cuisine clair<strong>e</strong>, des chambres joli<strong>es</strong>.</p>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>La cuisine est grande … claire.</cosy-test-question-text>
+            <cosy-test-item correct="true">et</cosy-test-item>
+            <cosy-test-item>mais</cosy-test-item>
+            <cosy-test-item>ou</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>L’appartement est petit … cosy.</cosy-test-question-text>
+            <cosy-test-item correct="true">mais</cosy-test-item>
+            <cosy-test-item>et</cosy-test-item>
+            <cosy-test-item>ou</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Les chambres sont … .</cosy-test-question-text>
+            <cosy-test-item correct="true">jolies</cosy-test-item>
+            <cosy-test-item>jolis</cosy-test-item>
+            <cosy-test-item>jolie</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/adjectifs-accord.html" label="La règle : l’accord de l’adjectif"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-l2-mon-logement-s5" title="5. Entraînement : décris ton logement" stage="practice">
+    <cosy-instruction>✅ Tu as compris ?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… trois pièces dans mon appartement.</cosy-test-question-text>
+            <cosy-test-item correct="true">Il y a</cosy-test-item>
+            <cosy-test-item>Il est</cosy-test-item>
+            <cosy-test-item>Ils sont</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Il n’y a pas … balcon.</cosy-test-question-text>
+            <cosy-test-item correct="true">de</cosy-test-item>
+            <cosy-test-item>un</cosy-test-item>
+            <cosy-test-item>le</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Ma chambre est petite … jolie.</cosy-test-question-text>
+            <cosy-test-item correct="true">mais</cosy-test-item>
+            <cosy-test-item>et</cosy-test-item>
+            <cosy-test-item>ou</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Il y a un jardin.</cosy-select-item-title>
+      <cosy-select-item-title>Il y a une jardin.</cosy-select-item-title>
+      <cosy-select-item-title>Il est un jardin.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Lis : A + B. Puis changez.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-l2-mon-logement-s6" title="6. Les sons : « ch », « j », les nasales" stage="pronunciation">
+    <cosy-instruction>🔊 Écoute. Répète avec moi.</cosy-instruction>
+    <cosy-blockquote>chambre /ʃɑ̃bʁ/ — « ch » = /ʃ/
+    jardin /ʒaʁ.dɛ̃/ — « j » = /ʒ/
+    maison /mɛ.zɔ̃/ — « ai » = /ɛ/
+    cuisine /kɥi.zin/ — « ui » = /ɥi/
+    balcon /bal.kɔ̃/ — nasale /ɔ̃/</cosy-blockquote>
+    <ul>
+          <li><strong>ch</strong> = /ʃ/ : chambre.</li>
+          <li><strong>j</strong> = /ʒ/ : jardin, jolie.</li>
+          <li><strong>on</strong> est nasal : balcon, maison.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>« ch » dans « chambre » se prononce :</cosy-test-question-text>
+            <cosy-test-item correct="true">/ʃ/</cosy-test-item>
+            <cosy-test-item>/k/</cosy-test-item>
+            <cosy-test-item>/tʃ/</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>« on » dans « balcon » est :</cosy-test-question-text>
+            <cosy-test-item correct="true">nasal</cosy-test-item>
+            <cosy-test-item>oral</cosy-test-item>
+            <cosy-test-item>muet</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-l2-mon-logement-s7" title="7. Une pièce ou un objet ?" stage="grammar">
+    <cosy-instruction>📦 Mets chaque mot dans sa case.</cosy-instruction>
+    <cosy-sort id="fr-w3l2-sort">
+      <cosy-sort-box label="une pièce" emoji="🚪"/>
+      <cosy-sort-box label="un objet" emoji="🔑"/>
+      <cosy-sort-item box="0">cuisine</cosy-sort-item>
+      <cosy-sort-item box="1">porte</cosy-sort-item>
+      <cosy-sort-item box="0">chambre</cosy-sort-item>
+      <cosy-sort-item box="1">clé</cosy-sort-item>
+      <cosy-sort-item box="0">salle de bains</cosy-sort-item>
+      <cosy-sort-item box="1">fenêtre</cosy-sort-item>
+      <cosy-sort-item box="0">salon</cosy-sort-item>
+      <cosy-sort-item box="1">escalier</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-l2-mon-logement-s8" title="8. Le dialogue : visiter un appartement" stage="input">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : Bonjour ! Il y a un appartement à louer ?
+    B : Oui, deux pièces et une cuisine.
+    A : Il y a un balcon ?
+    B : Oui, et un petit jardin.
+    A : C’est combien ?
+    B : Six cents par mois.
+    A : C’est calme ?
+    B : Très calme. Les voisins sont gentils.</cosy-blockquote>
+    <cosy-instruction>📚 4 mots. Lis ce qu’ils veulent dire.</cosy-instruction>
+    <cosy-vocabulary title="Nouveaux mots" language="fr">
+      <cosy-vocabulary-item word="louer" pos="verb" cosydata="fr:louer:verb" definition="Payer régulièrement pour utiliser un bien appartenant à quelqu'un d'autre." example="Ils préfèrent louer un appartement meublé."/>
+      <cosy-vocabulary-item word="mois" pos="noun" cosydata="fr:mois:noun" definition="Une des douze divisions de l'année." example="Ce mois-ci, nous apprenons le français."/>
+      <cosy-vocabulary-item word="calme" pos="noun" cosydata="fr:calme:noun" definition="Absence d'agitation." example="Le calme revient après la tempête."/>
+      <cosy-vocabulary-item word="voisin" pos="noun" cosydata="fr:voisin:noun" definition="Une personne qui habite près de chez soi." example="Mon voisin m'a prêté sa perceuse."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Tu as compris ?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>L’appartement est à … .</cosy-test-question-text>
+            <cosy-test-item correct="true">louer</cosy-test-item>
+            <cosy-test-item>loué</cosy-test-item>
+            <cosy-test-item>louant</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Six cents par … .</cosy-test-question-text>
+            <cosy-test-item correct="true">mois</cosy-test-item>
+            <cosy-test-item>moi</cosy-test-item>
+            <cosy-test-item>mois de</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>La rue est … .</cosy-test-question-text>
+            <cosy-test-item correct="true">calme</cosy-test-item>
+            <cosy-test-item>calmement</cosy-test-item>
+            <cosy-test-item>calmes</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Lis le dialogue avec le professeur.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-l2-mon-logement-s9" title="9. Pose des questions sur un logement" stage="practice">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : Il y a combien de pièces ?
+    B : Trois pièces et une salle de bains.
+    A : Il y a un jardin ?
+    B : Non, mais il y a un balcon.
+    A : Tu aimes ?
+    B : Oui, j’adore.</cosy-blockquote>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-input placeholder="Il y a … . Il n’y a pas … ."></cosy-input>
+    <cosy-instruction>👥 Lis : A + B. Puis changez.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-l2-mon-logement-s10" title="10. Mon logement" stage="freer-practice">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>J’habite dans … .
+    Il y a … et il y a … .
+    Ma pièce préférée est … .
+    C’est … mais … .</cosy-blockquote>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-input placeholder="J’habite dans … ."></cosy-input>
+    <cosy-instruction>🗣️ Dis-le à voix haute.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-l2-mon-logement-s11" title="11. La fin" stage="cool-down">
+    <cosy-instruction>✅ Aujourd’hui, tu sais :</cosy-instruction>
+    <ul>
+          <li>douze endroits : maison, appartement, cuisine, chambre, salle de bains, salon, jardin, balcon, porte, fenêtre, escalier, clé ;</li>
+          <li>il y a une cuisine, il y a deux chambres ;</li>
+          <li>il n’y a pas de balcon ;</li>
+          <li>petit mais cosy, grande et claire.</li>
+        </ul>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>J’habite dans … . Il y a … . Ma pièce préférée est … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 À la maison : écrire six phrases sur ton logement avec il y a. Deux fois.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

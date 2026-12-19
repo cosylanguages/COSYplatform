@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="en-a1-w3-l2-my-home" level="A1" language="en"
+             title="Week 3 · Lesson 2 — My home" unit="Week 3 — At home">
+  <cosy-slide id="en-a1-w3-l2-my-home-s1" title="1. Is there a garden?" stage="warm-up">
+    <cosy-instruction>👀 Look. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>A: Is there a garden?
+    B: Yes, there is. And a balcony.
+    A: How many rooms?
+    B: Two bedrooms, a kitchen and a living room.
+    A: Is it big?
+    B: No, but it is very nice.</cosy-blockquote>
+    <cosy-instruction>🙋 Say it.</cosy-instruction>
+    <cosy-input placeholder="There is a … . There are … rooms."></cosy-input>
+    <cosy-instruction>🔁 Once more. Slowly.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w3-l2-my-home-s2" title="2. Twelve places at home" stage="input">
+    <cosy-instruction>🔗 Word → picture.</cosy-instruction>
+    <cosy-match id="en-w3l2-match">
+      <cosy-match-item src="lessons/_media/homes/home-0-house.svg" alt="1" answer="house"/>
+      <cosy-match-item src="lessons/_media/homes/home-1-flat.svg" alt="2" answer="flat"/>
+      <cosy-match-item src="lessons/_media/homes/home-2-kitchen.svg" alt="3" answer="kitchen"/>
+      <cosy-match-item src="lessons/_media/homes/home-3-bedroom.svg" alt="4" answer="bedroom"/>
+      <cosy-match-item src="lessons/_media/homes/home-4-bathroom.svg" alt="5" answer="bathroom"/>
+      <cosy-match-item src="lessons/_media/homes/home-5-living-room.svg" alt="6" answer="living room"/>
+      <cosy-match-item src="lessons/_media/homes/home-6-garden.svg" alt="7" answer="garden"/>
+      <cosy-match-item src="lessons/_media/homes/home-7-balcony.svg" alt="8" answer="balcony"/>
+      <cosy-match-item src="lessons/_media/homes/home-8-door.svg" alt="9" answer="door"/>
+      <cosy-match-item src="lessons/_media/homes/home-9-window.svg" alt="10" answer="window"/>
+      <cosy-match-item src="lessons/_media/homes/home-10-stairs.svg" alt="11" answer="stairs"/>
+      <cosy-match-item src="lessons/_media/homes/home-11-key.svg" alt="12" answer="key"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 words. Read what they mean.</cosy-instruction>
+    <cosy-vocabulary title="At home" language="en">
+      <cosy-vocabulary-item word="house" icon="lessons/_media/homes/home-0-house.svg" pos="noun" cosydata="en:house:noun" definition="a building where a family lives" example="We live in a white house."/>
+      <cosy-vocabulary-item word="flat" icon="lessons/_media/homes/home-1-flat.svg" pos="noun" cosydata="en:flat:noun" definition="a set of rooms on one floor" example="Their flat is on the third floor."/>
+      <cosy-vocabulary-item word="kitchen" icon="lessons/_media/homes/home-2-kitchen.svg" pos="noun" cosydata="en:kitchen:noun" definition="a room used for cooking food" example="Mother cooks in the kitchen."/>
+      <cosy-vocabulary-item word="bedroom" icon="lessons/_media/homes/home-3-bedroom.svg" pos="noun" cosydata="en:bedroom:noun" definition="a room used for sleeping in bed" example="I sleep in my bedroom."/>
+      <cosy-vocabulary-item word="bathroom" icon="lessons/_media/homes/home-4-bathroom.svg" pos="noun" cosydata="en:bathroom:noun" definition="a room with a toilet and often a bath or shower" example="Wash your hands in the bathroom."/>
+      <cosy-vocabulary-item word="living room" icon="lessons/_media/homes/home-5-living-room.svg" pos="noun" cosydata="en:living-room:noun" definition="a main room for relaxing together" example="We watch TV in living room."/>
+      <cosy-vocabulary-item word="garden" icon="lessons/_media/homes/home-6-garden.svg" pos="verb" cosydata="en:garden:verb" definition="to grow plants in the ground for pleasure" example="My grandparents love to garden together on weekends."/>
+      <cosy-vocabulary-item word="balcony" icon="lessons/_media/homes/home-7-balcony.svg" pos="noun" cosydata="en:balcony:noun" definition="A platform built on the outer wall of a building." example="We sat on the balcony watching sunset."/>
+      <cosy-vocabulary-item word="door" icon="lessons/_media/homes/home-8-door.svg" pos="noun" cosydata="en:door:noun" definition="a thing you open and close to enter or leave a room or building" example="Open the door for your grandmother."/>
+      <cosy-vocabulary-item word="window" icon="lessons/_media/homes/home-9-window.svg" pos="noun" cosydata="en:window:noun" definition="a glass opening in a wall" example="Look out the bright window."/>
+      <cosy-vocabulary-item word="stairs" icon="lessons/_media/homes/home-10-stairs.svg" pos="noun" cosydata="en:stairs:noun" definition="steps used for going between floors" example="Walk up the wooden stairs."/>
+      <cosy-vocabulary-item word="key" icon="lessons/_media/homes/home-11-key.svg" pos="noun" cosydata="en:key:noun" definition="a metal object opening door locks" example="I lost my key yesterday."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Join the pairs.</cosy-instruction>
+    <cosy-pairs id="en-w3l2-pairs">
+      <cosy-pair left="kitchen" right="cook"/>
+      <cosy-pair left="bedroom" right="sleep"/>
+      <cosy-pair left="bathroom" right="wash"/>
+      <cosy-pair left="garden" right="trees"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w3-l2-my-home-s3" title="3. There is / There are" stage="grammar">
+    <cosy-instruction>🔑 Read the rule.</cosy-instruction>
+    <ul>
+          <li><strong>There is</strong> a kitchen. · <strong>There are</strong> two bedrooms.</li>
+          <li><strong>Is there</strong> a garden? — Yes, there is. / No, there isn’t.</li>
+          <li><strong>Are there</strong> stairs? — Yes, there are.</li>
+        </ul>
+    <p><strong>There is</strong> + one thing. <strong>There are</strong> + two or more. The question turns them round: is there a garden?</p>
+    <cosy-instruction>✍️ Choose.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… a kitchen in my flat.</cosy-test-question-text>
+            <cosy-test-item correct="true">There is</cosy-test-item>
+            <cosy-test-item>There are</cosy-test-item>
+            <cosy-test-item>It is</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… two bedrooms.</cosy-test-question-text>
+            <cosy-test-item>There is</cosy-test-item>
+            <cosy-test-item correct="true">There are</cosy-test-item>
+            <cosy-test-item>There is a</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… there a garden? — Yes, there is.</cosy-test-question-text>
+            <cosy-test-item correct="true">Is</cosy-test-item>
+            <cosy-test-item>Are</cosy-test-item>
+            <cosy-test-item>Do</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/en/grammar/a1/topics/there-is-there-are.html" label="The full rule: there is / there are"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w3-l2-my-home-s4" title="4. My flat is small but cosy" stage="grammar">
+    <cosy-instruction>🔑 Read the rule.</cosy-instruction>
+    <ul>
+          <li>My flat is <strong>small but cosy</strong>. · The house is <strong>old</strong>.</li>
+          <li>The kitchen is <strong>big and light</strong>. · The rooms are <strong>nice</strong>.</li>
+          <li>The bathroom is small, <strong>but</strong> the kitchen is big.</li>
+        </ul>
+    <p>Two adjectives join with <strong>and</strong>; a contrast joins with <strong>but</strong>. The adjective comes before the noun: a big kitchen, a nice room.</p>
+    <cosy-instruction>✍️ Choose.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>The kitchen is big … light.</cosy-test-question-text>
+            <cosy-test-item correct="true">and</cosy-test-item>
+            <cosy-test-item>but</cosy-test-item>
+            <cosy-test-item>or</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>The flat is small … cosy.</cosy-test-question-text>
+            <cosy-test-item correct="true">but</cosy-test-item>
+            <cosy-test-item>and</cosy-test-item>
+            <cosy-test-item>or</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>It is a … kitchen.</cosy-test-question-text>
+            <cosy-test-item correct="true">big</cosy-test-item>
+            <cosy-test-item>bigs</cosy-test-item>
+            <cosy-test-item>very big kitchen</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/en/grammar/a1/topics/adjectives.html" label="The full rule: adjectives"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w3-l2-my-home-s5" title="5. Practice: describe your home" stage="practice">
+    <cosy-instruction>✅ Did you get it?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… three rooms in my flat.</cosy-test-question-text>
+            <cosy-test-item correct="true">There are</cosy-test-item>
+            <cosy-test-item>There is</cosy-test-item>
+            <cosy-test-item>It is</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… there a balcony?</cosy-test-question-text>
+            <cosy-test-item correct="true">Is</cosy-test-item>
+            <cosy-test-item>Are</cosy-test-item>
+            <cosy-test-item>Do</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>My room is small … nice.</cosy-test-question-text>
+            <cosy-test-item correct="true">but</cosy-test-item>
+            <cosy-test-item>and</cosy-test-item>
+            <cosy-test-item>or</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Choose.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">There is a garden.</cosy-select-item-title>
+      <cosy-select-item-title>There are a garden.</cosy-select-item-title>
+      <cosy-select-item-title>It is a garden in my house.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Read: A + B. Then swap.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w3-l2-my-home-s6" title="6. Sounds: th and the silent letters" stage="pronunciation">
+    <cosy-instruction>🔊 Listen. Say it with me.</cosy-instruction>
+    <cosy-blockquote>there /ðeə/ — «th» voiced
+    bathroom /ˈbɑːθ.ruːm/ — «th» voiceless
+    kitchen /ˈkɪtʃ.ɪn/ — «tch» = /tʃ/
+    balcony /ˈbæl.kə.ni/ — stress on «BAL»
+    stairs /steəz/ — «ai» = /eə/</cosy-blockquote>
+    <ul>
+          <li><strong>th</strong> in «there» is voiced /ð/; in «bath» it is /θ/.</li>
+          <li><strong>tch</strong> = /tʃ/ : kitchen.</li>
+          <li><strong>ai</strong> before r = /eə/ : stairs, chair.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>How does «th» sound in « there »?</cosy-test-question-text>
+            <cosy-test-item correct="true">/ð/</cosy-test-item>
+            <cosy-test-item>/θ/</cosy-test-item>
+            <cosy-test-item>/t/</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>How does «tch» sound in « kitchen »?</cosy-test-question-text>
+            <cosy-test-item correct="true">/tʃ/</cosy-test-item>
+            <cosy-test-item>/k/</cosy-test-item>
+            <cosy-test-item>/ʃ/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w3-l2-my-home-s7" title="7. A room or a thing?" stage="grammar">
+    <cosy-instruction>📦 Put each word in its box.</cosy-instruction>
+    <cosy-sort id="en-w3l2-sort">
+      <cosy-sort-box label="a room" emoji="🚪"/>
+      <cosy-sort-box label="a thing" emoji="🔑"/>
+      <cosy-sort-item box="0">kitchen</cosy-sort-item>
+      <cosy-sort-item box="1">door</cosy-sort-item>
+      <cosy-sort-item box="0">bedroom</cosy-sort-item>
+      <cosy-sort-item box="1">key</cosy-sort-item>
+      <cosy-sort-item box="0">bathroom</cosy-sort-item>
+      <cosy-sort-item box="1">window</cosy-sort-item>
+      <cosy-sort-item box="0">living room</cosy-sort-item>
+      <cosy-sort-item box="1">stairs</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w3-l2-my-home-s8" title="8. The dialogue: looking at a flat" stage="input">
+    <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>A: Hello! Is there a flat for rent?
+    B: Yes, two rooms and a kitchen.
+    A: Is there a balcony?
+    B: Yes, and a small garden.
+    A: How much is it?
+    B: Six hundred a month.
+    A: Is it quiet?
+    B: Very quiet. The neighbours are nice.</cosy-blockquote>
+    <cosy-instruction>📚 4 words. Read what they mean.</cosy-instruction>
+    <cosy-vocabulary title="New words" language="en">
+      <cosy-vocabulary-item word="rent" pos="verb" cosydata="en:rent:verb" definition="To pay money to live in a property." example="We rent a flat near the university."/>
+      <cosy-vocabulary-item word="month" pos="noun" cosydata="en:month:noun" definition="one of the twelve periods in a year" example="May is a warm month."/>
+      <cosy-vocabulary-item word="quiet" pos="adjective" cosydata="en:quiet:adjective" definition="making little or no noise" example="Please be quiet in the library."/>
+      <cosy-vocabulary-item word="neighbour" pos="noun" cosydata="en:neighbour:noun" definition="a person who lives near your house (British spelling)" example="Our neighbour works at school."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Did you get it?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>The flat is for … .</cosy-test-question-text>
+            <cosy-test-item correct="true">rent</cosy-test-item>
+            <cosy-test-item>renting</cosy-test-item>
+            <cosy-test-item>rented</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Six hundred a … .</cosy-test-question-text>
+            <cosy-test-item correct="true">month</cosy-test-item>
+            <cosy-test-item>mont</cosy-test-item>
+            <cosy-test-item>months of</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>The street is … .</cosy-test-question-text>
+            <cosy-test-item correct="true">quiet</cosy-test-item>
+            <cosy-test-item>quietly</cosy-test-item>
+            <cosy-test-item>quite</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Read the dialogue with the teacher.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w3-l2-my-home-s9" title="9. Ask about a home" stage="practice">
+    <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>A: How many rooms are there?
+    B: Three rooms and a bathroom.
+    A: Is there a garden?
+    B: No, there isn’t, but there is a balcony.
+    A: Do you like it?
+    B: Yes, I love it.</cosy-blockquote>
+    <cosy-instruction>✍️ Write.</cosy-instruction>
+    <cosy-input placeholder="There is … . There are … ."></cosy-input>
+    <cosy-instruction>👥 Read: A + B. Then swap.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w3-l2-my-home-s10" title="10. My home" stage="freer-practice">
+    <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>I live in a … .
+    There is a … and there are … .
+    My favourite room is the … .
+    It is … but … .</cosy-blockquote>
+    <cosy-instruction>✍️ Write.</cosy-instruction>
+    <cosy-input placeholder="I live in a … ."></cosy-input>
+    <cosy-instruction>🗣️ Say it out loud.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w3-l2-my-home-s11" title="11. The end" stage="cool-down">
+    <cosy-instruction>✅ Today you know:</cosy-instruction>
+    <ul>
+          <li>twelve places: house, flat, kitchen, bedroom, bathroom, living room, garden, balcony, door, window, stairs, key;</li>
+          <li>there is a kitchen, there are two bedrooms;</li>
+          <li>is there a garden? — yes, there is / no, there isn’t;</li>
+          <li>small but cosy, big and light.</li>
+        </ul>
+    <cosy-instruction>✍️ Write.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>I live in a … . There is … . My favourite room is … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Home: write six sentences about your home with there is and there are. Twice.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

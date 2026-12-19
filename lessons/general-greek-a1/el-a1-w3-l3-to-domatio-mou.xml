@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="el-a1-w3-l3-to-domatio-mou" level="A1" language="el"
+             title="Εβδομάδα 3 · Μάθημα 3 — Το δωμάτιό μου" unit="Εβδομάδα 3 — Στο σπίτι">
+  <cosy-slide id="el-a1-w3-l3-to-domatio-mou-s1" title="1. Πού είναι η λάμπα;" stage="warm-up">
+    <cosy-instruction>👀 Κοίτα. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>A: Πού είναι η λάμπα;
+    B: Στο γραφείο, δίπλα στο κρεβάτι.
+    A: Και τα βιβλία;
+    B: Στο ράφι, μπροστά στο παράθυρο.
+    A: Υπάρχει καρέκλα;
+    B: Ναι, κάτω από το γραφείο.</cosy-blockquote>
+    <cosy-instruction>🙋 Πες το.</cosy-instruction>
+    <cosy-input placeholder="Η … είναι στο … ."></cosy-input>
+    <cosy-instruction>🔁 Άλλη μία φορά. Αργά.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l3-to-domatio-mou-s2" title="2. Δώδεκα έπιπλα" stage="input">
+    <cosy-instruction>🔗 Λέξη → εικόνα.</cosy-instruction>
+    <cosy-match id="el-w3l3-match">
+      <cosy-match-item src="lessons/_media/furniture/furniture-0-table.svg" alt="1" answer="τραπέζι"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-1-chair.svg" alt="2" answer="καρέκλα"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-2-bed.svg" alt="3" answer="κρεβάτι"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-3-sofa.svg" alt="4" answer="καναπές"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-4-armchair.svg" alt="5" answer="πολυθρόνα"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-5-wardrobe.svg" alt="6" answer="ντουλάπα"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-6-desk.svg" alt="7" answer="γραφείο"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-7-lamp.svg" alt="8" answer="λάμπα"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-8-shelf.svg" alt="9" answer="ράφι"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-9-fridge.svg" alt="10" answer="ψυγείο"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-10-washer.svg" alt="11" answer="πλυντήριο"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-11-mirror.svg" alt="12" answer="καθρέφτης"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
+    <cosy-vocabulary title="Τα έπιπλα" language="el">
+      <cosy-vocabulary-item word="τραπέζι" icon="lessons/_media/furniture/furniture-0-table.svg" pos="noun" cosydata="el:trapezi:noun" definition="Έπιπλο με επίπεδη επιφάνεια." example="Το τραπέζι είναι στην κουζίνα."/>
+      <cosy-vocabulary-item word="καρέκλα" icon="lessons/_media/furniture/furniture-1-chair.svg" pos="noun" cosydata="el:karekla:noun" definition="Έπιπλο για να κάθεται ένα άτομο." example="Η καρέκλα είναι δίπλα στο τραπέζι."/>
+      <cosy-vocabulary-item word="κρεβάτι" icon="lessons/_media/furniture/furniture-2-bed.svg" pos="noun" cosydata="el:krevati:noun" definition="Έπιπλο για ύπνο." example="Το κρεβάτι είναι στο υπνοδωμάτιο."/>
+      <cosy-vocabulary-item word="καναπές" icon="lessons/_media/furniture/furniture-3-sofa.svg" pos="noun" cosydata="el:kanapes:noun" definition="Έπιπλο για να κάθονται πολλά άτομα." example="Ο καναπές είναι στο σαλόνι."/>
+      <cosy-vocabulary-item word="πολυθρόνα" icon="lessons/_media/furniture/furniture-4-armchair.svg" pos="noun" cosydata="el:polythrona:noun" definition="Μεγάλη άνετη καρέκλα." example="Η πολυθρόνα είναι δίπλα στο τζάκι."/>
+      <cosy-vocabulary-item word="ντουλάπα" icon="lessons/_media/furniture/furniture-5-wardrobe.svg" pos="noun" cosydata="el:ntoylapa:noun" definition="Έπιπλο για ρούχα." example="Τα ρούχα είναι στη ντουλάπα."/>
+      <cosy-vocabulary-item word="γραφείο" icon="lessons/_media/furniture/furniture-6-desk.svg" pos="noun" cosydata="el:grafeio:noun" definition="έπιπλο εργασίας και μελέτης" example="Το βιβλίο είναι πάνω στο γραφείο."/>
+      <cosy-vocabulary-item word="λάμπα" icon="lessons/_media/furniture/furniture-7-lamp.svg" pos="noun" cosydata="el:lampa:noun" definition="Αντικείμενο που δίνει φως." example="Η λάμπα είναι αναμμένη."/>
+      <cosy-vocabulary-item word="ράφι" icon="lessons/_media/furniture/furniture-8-shelf.svg" pos="noun" cosydata="el:rafi:noun" definition="Επίπεδη επιφάνεια για αντικείμενα." example="Τα βιβλία είναι στο ράφι."/>
+      <cosy-vocabulary-item word="ψυγείο" icon="lessons/_media/furniture/furniture-9-fridge.svg" pos="noun" cosydata="el:psygeio:noun" definition="Συσκευή για κρύα τρόφιμα." example="Το γάλα είναι στο ψυγείο."/>
+      <cosy-vocabulary-item word="πλυντήριο" icon="lessons/_media/furniture/furniture-10-washer.svg" pos="noun" cosydata="el:plyntirio:noun" definition="Μια μηχανή που πλένει τα ρούχα." example="Βάζω τα ρούχα στο πλυντήριο κάθε Σάββατο."/>
+      <cosy-vocabulary-item word="καθρέφτης" icon="lessons/_media/furniture/furniture-11-mirror.svg" pos="noun" cosydata="el:kathreftis:noun" definition="Μια γυαλιστερή επιφάνεια όπου βλέπουμε το είδωλό μας." example="Κοιτάχτηκε στον καθρέφτη πριν βγει από το σπίτι."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Ένωσε τα ζευγάρια.</cosy-instruction>
+    <cosy-pairs id="el-w3l3-pairs">
+      <cosy-pair left="κρεβάτι" right="κοιμάμαι"/>
+      <cosy-pair left="καρέκλα" right="κάθομαι"/>
+      <cosy-pair left="ψυγείο" right="φαγητό"/>
+      <cosy-pair left="καθρέφτης" right="βλέπω τον εαυτό μου"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l3-to-domatio-mou-s3" title="3. στο, κάτω από, δίπλα σε" stage="grammar">
+    <cosy-instruction>🔑 Διάβασε τον κανόνα.</cosy-instruction>
+    <ul>
+          <li>Η λάμπα είναι <strong>στο</strong> γραφείο. · Η καρέκλα είναι <strong>κάτω από</strong> το γραφείο.</li>
+          <li>Ο καναπές είναι <strong>δίπλα στο</strong> παράθυρο. · Το κρεβάτι είναι <strong>μπροστά στην</strong> πόρτα.</li>
+          <li>Ο καθρέφτης είναι <strong>πίσω από</strong> την ντουλάπα.</li>
+        </ul>
+    <p><strong>σε</strong> + άρθρο: σε + το = στο, σε + τη = στη, σε + την = στην. «Κάτω από», «δίπλα σε», «μπροστά σε», «πίσω από».</p>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Η λάμπα είναι … γραφείο.</cosy-test-question-text>
+            <cosy-test-item correct="true">στο</cosy-test-item>
+            <cosy-test-item>στη</cosy-test-item>
+            <cosy-test-item>στον</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Η καρέκλα είναι … το γραφείο.</cosy-test-question-text>
+            <cosy-test-item correct="true">κάτω από</cosy-test-item>
+            <cosy-test-item>πάνω</cosy-test-item>
+            <cosy-test-item>δίπλα</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Ο καναπές είναι … στο παράθυρο.</cosy-test-question-text>
+            <cosy-test-item correct="true">δίπλα</cosy-test-item>
+            <cosy-test-item>κάτω</cosy-test-item>
+            <cosy-test-item>πίσω</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/el/grammar/a1/topics/protheseis-topou.html" label="Ο κανόνας: οι προθέσεις τόπου"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l3-to-domatio-mou-s4" title="4. Στο δωμάτιό μου υπάρχει …" stage="grammar">
+    <cosy-instruction>🔑 Διάβασε τον κανόνα.</cosy-instruction>
+    <ul>
+          <li>Στο δωμάτιό μου <strong>υπάρχει</strong> κρεβάτι, γραφείο και ράφι.</li>
+          <li>Το δωμάτιό μου <strong>έχει</strong> ένα μεγάλο παράθυρο.</li>
+          <li>Υπάρχουν δύο καρέκλες και μια λάμπα.</li>
+        </ul>
+    <p>Απαρίθμηση με <strong>και</strong>: κρεβάτι, γραφείο και ράφι. «Το δωμάτιό μου έχει» είναι ο άλλος τρόπος να πεις «υπάρχει».</p>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Στο δωμάτιό μου υπάρχει … .</cosy-test-question-text>
+            <cosy-test-item correct="true">κρεβάτι</cosy-test-item>
+            <cosy-test-item>κρεβάτια</cosy-test-item>
+            <cosy-test-item>κρεβατιού</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… δύο καρέκλες.</cosy-test-question-text>
+            <cosy-test-item correct="true">Υπάρχουν</cosy-test-item>
+            <cosy-test-item>Υπάρχει</cosy-test-item>
+            <cosy-test-item>Είναι</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Το δωμάτιό μου … μεγάλο παράθυρο.</cosy-test-question-text>
+            <cosy-test-item correct="true">έχει</cosy-test-item>
+            <cosy-test-item>έχω</cosy-test-item>
+            <cosy-test-item>είναι</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/el/grammar/a1/topics/yparchei-kai-yparchoyn.html" label="Ο κανόνας: υπάρχει"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l3-to-domatio-mou-s5" title="5. Εξάσκηση: περιγράφω το δωμάτιό μου" stage="practice">
+    <cosy-instruction>✅ Το κατάλαβες;</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Η λάμπα είναι … γραφείο.</cosy-test-question-text>
+            <cosy-test-item correct="true">στο</cosy-test-item>
+            <cosy-test-item>στη</cosy-test-item>
+            <cosy-test-item>σε</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Στο δωμάτιο υπάρχει … .</cosy-test-question-text>
+            <cosy-test-item correct="true">γραφείο</cosy-test-item>
+            <cosy-test-item>γραφεία</cosy-test-item>
+            <cosy-test-item>γραφείου</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Ο καθρέφτης είναι … την ντουλάπα.</cosy-test-question-text>
+            <cosy-test-item correct="true">πίσω από</cosy-test-item>
+            <cosy-test-item>πίσω</cosy-test-item>
+            <cosy-test-item>πίσω σε</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Η καρέκλα είναι κάτω από το γραφείο.</cosy-select-item-title>
+      <cosy-select-item-title>Η καρέκλα είναι κάτω από γραφείο το.</cosy-select-item-title>
+      <cosy-select-item-title>Η καρέκλα είναι κάτω το γραφείο.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Διάβασε: A + B. Μετά αλλάξτε.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l3-to-domatio-mou-s6" title="6. Οι ήχοι: «μπ», «ντ», «γκ»" stage="pronunciation">
+    <cosy-instruction>🔊 Άκου. Επανάλαβε μαζί μου.</cosy-instruction>
+    <cosy-blockquote>ντουλάπα /duˈla.pa/ — «ντ» = /d/
+    λάμπα /ˈlam.ba/ — «μπ» = /b/
+    γραφείο /ɣraˈfi.o/ — «γ» = /ɣ/
+    καρέκλα /kaˈre.kla/ — καθαρό /k/
+    καθρέφτης /kaˈθre.ftis/ — «θ» = /θ/</cosy-blockquote>
+    <ul>
+          <li><strong>ντ</strong> = /d/ : ντουλάπα.</li>
+          <li><strong>μπ</strong> = /b/ : λάμπα.</li>
+          <li><strong>θ</strong> = /θ/ : καθρέφτης.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Πώς ακούγεται το «ντ» στο «ντουλάπα»;</cosy-test-question-text>
+            <cosy-test-item correct="true">/d/</cosy-test-item>
+            <cosy-test-item>/nd/</cosy-test-item>
+            <cosy-test-item>/t/</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Το «θ» στο «καθρέφτης» ακούγεται:</cosy-test-question-text>
+            <cosy-test-item correct="true">/θ/</cosy-test-item>
+            <cosy-test-item>/t/</cosy-test-item>
+            <cosy-test-item>/ð/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l3-to-domatio-mou-s7" title="7. Στην κουζίνα ή στο δωμάτιο;" stage="grammar">
+    <cosy-instruction>📦 Βάλε κάθε λέξη στο κουτί της.</cosy-instruction>
+    <cosy-sort id="el-w3l3-sort">
+      <cosy-sort-box label="στην κουζίνα" emoji="🍳"/>
+      <cosy-sort-box label="στο δωμάτιο" emoji="🛏️"/>
+      <cosy-sort-item box="0">ψυγείο</cosy-sort-item>
+      <cosy-sort-item box="1">κρεβάτι</cosy-sort-item>
+      <cosy-sort-item box="0">πλυντήριο</cosy-sort-item>
+      <cosy-sort-item box="1">ντουλάπα</cosy-sort-item>
+      <cosy-sort-item box="0">τραπέζι</cosy-sort-item>
+      <cosy-sort-item box="1">μαξιλάρι</cosy-sort-item>
+      <cosy-sort-item box="0">ράφι</cosy-sort-item>
+      <cosy-sort-item box="1">καθρέφτης</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l3-to-domatio-mou-s8" title="8. Ο διάλογος: ένα νέο διαμέρισμα" stage="input">
+    <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>A: Το δωμάτιό σου είναι ωραίο!
+    B: Ευχαριστώ. Υπάρχει κρεβάτι, γραφείο και ράφι.
+    A: Πού είναι η ντουλάπα;
+    B: Πίσω από την πόρτα.
+    A: Υπάρχει λάμπα;
+    B: Ναι, στο γραφείο. Αλλά δεν υπάρχει καρέκλα!
+    A: Χρειάζεσαι καρέκλα.
+    B: Το ξέρω. Αγοράζω μία αύριο.</cosy-blockquote>
+    <cosy-instruction>📚 4 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
+    <cosy-vocabulary title="Νέες λέξεις" language="el">
+      <cosy-vocabulary-item word="χρειάζομαι" pos="verb" cosydata="el:chreiazomai:verb" definition="έχω ανάγκη από κάτι" example="Χρειάζομαι βοήθεια με τις ασκήσεις."/>
+      <cosy-vocabulary-item word="αγοράζω" pos="verb" cosydata="el:agorazo:verb" definition="αποκτώ κάτι πληρώνοντας" example="Αγοράζω φρέσκο ψωμί."/>
+      <cosy-vocabulary-item word="αύριο" pos="adverb" cosydata="el:ayrio:adverb" definition="την ημέρα μετά τη σημερινή" example="Αύριο θα πάμε στο σχολείο."/>
+      <cosy-vocabulary-item word="άνετος" pos="adjective" cosydata="el:anetos:adjective" definition="Που είναι χαλαρός και ήρεμος." example="Ο άνετος καθηγητής μιλάει ήρεμα."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Το κατάλαβες;</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… καρέκλα.</cosy-test-question-text>
+            <cosy-test-item correct="true">Χρειάζεσαι</cosy-test-item>
+            <cosy-test-item>Χρειάζομαι</cosy-test-item>
+            <cosy-test-item>Χρειάζεται</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… μία καρέκλα αύριο.</cosy-test-question-text>
+            <cosy-test-item correct="true">Αγοράζω</cosy-test-item>
+            <cosy-test-item>Αγοράζεις</cosy-test-item>
+            <cosy-test-item>Αγοράζει</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Ο καναπές είναι … .</cosy-test-question-text>
+            <cosy-test-item correct="true">άνετος</cosy-test-item>
+            <cosy-test-item>άνετα</cosy-test-item>
+            <cosy-test-item>άνεση</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Διάβασε τον διάλογο με τον δάσκαλο.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l3-to-domatio-mou-s9" title="9. Ρώτα για ένα δωμάτιο" stage="practice">
+    <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>A: Τι υπάρχει στο δωμάτιό σου;
+    B: Κρεβάτι, γραφείο και δύο καρέκλες.
+    A: Υπάρχει ράφι;
+    B: Ναι, πάνω από το γραφείο.
+    A: Πού είναι τα ρούχα σου;
+    B: Στην ντουλάπα.</cosy-blockquote>
+    <cosy-instruction>✍️ Γράψε.</cosy-instruction>
+    <cosy-input placeholder="Στο δωμάτιό μου υπάρχει … ."></cosy-input>
+    <cosy-instruction>👥 Διάβασε: A + B. Μετά αλλάξτε.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l3-to-domatio-mou-s10" title="10. Το δωμάτιό μου" stage="freer-practice">
+    <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>Στο δωμάτιό μου υπάρχει … .
+    Η … είναι δίπλα στο … .
+    Μου αρέσει το δωμάτιό μου γιατί … .
+    Είναι … αλλά … .</cosy-blockquote>
+    <cosy-instruction>✍️ Γράψε.</cosy-instruction>
+    <cosy-input placeholder="Στο δωμάτιό μου υπάρχει … ."></cosy-input>
+    <cosy-instruction>🗣️ Πες το δυνατά.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l3-to-domatio-mou-s11" title="11. Το τέλος" stage="cool-down">
+    <cosy-instruction>✅ Σήμερα ξέρεις:</cosy-instruction>
+    <ul>
+          <li>δώδεκα έπιπλα: τραπέζι, καρέκλα, κρεβάτι, καναπές, πολυθρόνα, ντουλάπα, γραφείο, λάμπα, ράφι, ψυγείο, πλυντήριο, καθρέφτης·</li>
+          <li>στο γραφείο, κάτω από το κρεβάτι, δίπλα στο παράθυρο, πίσω από την πόρτα·</li>
+          <li>στο δωμάτιό μου υπάρχει κρεβάτι, γραφείο και ράφι·</li>
+          <li>το δωμάτιό μου έχει μεγάλο παράθυρο.</li>
+        </ul>
+    <cosy-instruction>✍️ Γράψε.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Στο δωμάτιό μου υπάρχει … . Η … είναι δίπλα στο … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Στο σπίτι: γράψε έξι προτάσεις για το δωμάτιό σου με «στο», «κάτω από» και «δίπλα σε». Δύο φορές.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

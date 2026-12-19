@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="el-a1-w3-l4-eleutheros-chronos" level="A1" language="el"
+             title="Εβδομάδα 3 · Μάθημα 4 — Ο ελεύθερος χρόνος" unit="Εβδομάδα 3 — Ελεύθερος χρόνος">
+  <cosy-slide id="el-a1-w3-l4-eleutheros-chronos-s1" title="1. Τι κάνεις στον ελεύθερο χρόνο σου;" stage="warm-up">
+    <cosy-instruction>👀 Κοίτα. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>A: Τι κάνεις στον ελεύθερο χρόνο σου;
+    B: Διαβάζω και παίζω ποδόσφαιρο.
+    A: Ξέρεις να κολυμπάς;
+    B: Ναι, ξέρω. Αλλά δεν μου αρέσει.
+    A: Χορεύεις;
+    B: Ποτέ! Τραγουδάω.</cosy-blockquote>
+    <cosy-instruction>🙋 Πες το.</cosy-instruction>
+    <cosy-input placeholder="Στον ελεύθερο χρόνο μου … ."></cosy-input>
+    <cosy-instruction>🔁 Άλλη μία φορά. Αργά.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l4-eleutheros-chronos-s2" title="2. Δώδεκα δραστηριότητες" stage="input">
+    <cosy-instruction>🔗 Λέξη → εικόνα.</cosy-instruction>
+    <cosy-match id="el-w3l4-match">
+      <cosy-match-item src="lessons/_media/hobbies/hobby-read.svg" alt="1" answer="διαβάζω"/>
+      <cosy-match-item src="lessons/_media/hobbies/hobby-music.svg" alt="2" answer="ακούω μουσική"/>
+      <cosy-match-item src="lessons/_media/hobbies/hobby-football.svg" alt="3" answer="παίζω ποδόσφαιρο"/>
+      <cosy-match-item src="lessons/_media/hobbies/hobby-swim.svg" alt="4" answer="κολυμπάω"/>
+      <cosy-match-item src="lessons/_media/hobbies/hobby-dance.svg" alt="5" answer="χορεύω"/>
+      <cosy-match-item src="lessons/_media/hobbies/hobby-sing.svg" alt="6" answer="τραγουδάω"/>
+      <cosy-match-item src="lessons/_media/hobbies/hobby-draw.svg" alt="7" answer="ζωγραφίζω"/>
+      <cosy-match-item src="lessons/_media/hobbies/hobby-photos.svg" alt="8" answer="βγάζω φωτογραφίες"/>
+      <cosy-match-item src="lessons/_media/hobbies/hobby-games.svg" alt="9" answer="παίζω παιχνίδια"/>
+      <cosy-match-item src="lessons/_media/hobbies/hobby-run.svg" alt="10" answer="τρέχω"/>
+      <cosy-match-item src="lessons/_media/hobbies/hobby-travel.svg" alt="11" answer="ταξιδεύω"/>
+      <cosy-match-item src="lessons/_media/hobbies/hobby-films.svg" alt="12" answer="βλέπω ταινίες"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
+    <cosy-vocabulary title="Ο ελεύθερος χρόνος" language="el">
+      <cosy-vocabulary-item word="διαβάζω" icon="lessons/_media/hobbies/hobby-read.svg" pos="verb" cosydata="el:diavazo:verb" definition="κατανοώ γραπτό κείμενο" example="Διαβάζω ένα βιβλίο το βράδυ."/>
+      <cosy-vocabulary-item word="ακούω μουσική" icon="lessons/_media/hobbies/hobby-music.svg" pos="phrase" cosydata="el:akouo-mousiki:phrase" definition="ακούω τραγούδια στο δωμάτιο" example="Μου αρέσει να ακούω μουσική."/>
+      <cosy-vocabulary-item word="παίζω ποδόσφαιρο" icon="lessons/_media/hobbies/hobby-football.svg" pos="noun" cosydata="el:podosfairo:noun" definition="Άθλημα με μπάλα ανάμεσα σε δύο ομάδες." example="Παίζουμε ποδόσφαιρο στο γήπεδο κάθε Κυριακή."/>
+      <cosy-vocabulary-item word="κολυμπάω" icon="lessons/_media/hobbies/hobby-swim.svg" pos="verb" cosydata="el:kolympao:verb" definition="κινούμαι στο νερό" example="Κολυμπάω στη θάλασσα το καλοκαίρι."/>
+      <cosy-vocabulary-item word="χορεύω" icon="lessons/_media/hobbies/hobby-dance.svg" pos="verb" cosydata="el:choreyo:verb" definition="κινώ το σώμα στον ρυθμό της μουσικής" example="Χορεύουμε στο πάρτι."/>
+      <cosy-vocabulary-item word="τραγουδάω" icon="lessons/_media/hobbies/hobby-sing.svg" pos="verb" cosydata="el:tragoudao:verb" definition="εκφέρω μουσικούς ήχους με τη φωνή" example="Τραγουδάω ένα ωραίο τραγούδι."/>
+      <cosy-vocabulary-item word="ζωγραφίζω" icon="lessons/_media/hobbies/hobby-draw.svg" pos="verb" cosydata="el:zografizo:verb" definition="Φτιάχνω εικόνες με χρώματα." example="Ζωγραφίζω ένα δέντρο."/>
+      <cosy-vocabulary-item word="βγάζω φωτογραφίες" icon="lessons/_media/hobbies/hobby-photos.svg" pos="noun" cosydata="el:fotografia:noun" definition="Μια εικόνα που τραβάμε με μηχανή." example="Η φωτογραφία δείχνει την παραλία."/>
+      <cosy-vocabulary-item word="παίζω παιχνίδια" icon="lessons/_media/hobbies/hobby-games.svg" pos="noun" cosydata="el:paichnidi:noun" definition="δραστηριότητα για διασκέδαση" example="Τα παιδιά παίζουν ένα παιχνίδι."/>
+      <cosy-vocabulary-item word="τρέχω" icon="lessons/_media/hobbies/hobby-run.svg" pos="verb" cosydata="el:trecho:verb" definition="κινούμαι πολύ γρήγορα με τα πόδια" example="Τρέχω για να προλάβω το λεωφορείο."/>
+      <cosy-vocabulary-item word="ταξιδεύω" icon="lessons/_media/hobbies/hobby-travel.svg" pos="verb" cosydata="el:taxideyo:verb" definition="μεταβαίνω σε μακρινούς τόπους" example="Ταξιδεύω στην Ελλάδα κάθε καλοκαίρι."/>
+      <cosy-vocabulary-item word="βλέπω ταινίες" icon="lessons/_media/hobbies/hobby-films.svg" pos="noun" cosydata="el:tainia:noun" definition="κινηματογραφικό έργο" example="Βλέπουμε μια ωραία ταινία."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Ένωσε τα ζευγάρια.</cosy-instruction>
+    <cosy-pairs id="el-w3l4-pairs">
+      <cosy-pair left="διαβάζω" right="βιβλίο"/>
+      <cosy-pair left="κολυμπάω" right="νερό"/>
+      <cosy-pair left="χορεύω" right="μουσική"/>
+      <cosy-pair left="ταξιδεύω" right="τρένο"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l4-eleutheros-chronos-s3" title="3. Μου αρέσει να κολυμπάω" stage="grammar">
+    <cosy-instruction>🔑 Διάβασε τον κανόνα.</cosy-instruction>
+    <ul>
+          <li><strong>Μου αρέσει να</strong> κολυμπάω. · <strong>Της αρέσει να</strong> χορεύει.</li>
+          <li><strong>Μας αρέσει να</strong> παίζουμε ποδόσφαιρο. · <strong>Τους αρέσει να</strong> διαβάζουν.</li>
+          <li><strong>Δεν μου αρέσει να</strong> τρέχω.</li>
+        </ul>
+    <p>Με το «αρέσει» χρειάζεται το <strong>να</strong> + ρήμα: μου αρέσει να κολυμπάω. Το «να» δεν λείπει ποτέ.</p>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Μου αρέσει … κολυμπάω.</cosy-test-question-text>
+            <cosy-test-item correct="true">να</cosy-test-item>
+            <cosy-test-item>θα</cosy-test-item>
+            <cosy-test-item>ότι</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Της … να χορεύει.</cosy-test-question-text>
+            <cosy-test-item correct="true">αρέσει</cosy-test-item>
+            <cosy-test-item>αρέσουν</cosy-test-item>
+            <cosy-test-item>αρέσω</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Μας αρέσει να … ποδόσφαιρο.</cosy-test-question-text>
+            <cosy-test-item correct="true">παίζουμε</cosy-test-item>
+            <cosy-test-item>παίζω</cosy-test-item>
+            <cosy-test-item>παίζουν</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/el/grammar/a1/topics/moy-aresei-na.html" label="Ο κανόνας: μου αρέσει να"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l4-eleutheros-chronos-s4" title="4. Ξέρω να κολυμπάω" stage="grammar">
+    <cosy-instruction>🔑 Διάβασε τον κανόνα.</cosy-instruction>
+    <ul>
+          <li><strong>Ξέρω να</strong> κολυμπάω. · <strong>Ξέρει να</strong> τραγουδάει πολύ καλά.</li>
+          <li><strong>Ξέρεις να</strong> χορεύεις; — Ναι, ξέρω. / Όχι, δεν ξέρω.</li>
+          <li><strong>Δεν ξέρω να</strong> ζωγραφίζω.</li>
+        </ul>
+    <p>Για ικανότητα: <strong>ξέρω να</strong> + ρήμα. Το «μπορώ να» δηλώνει δυνατότητα, όχι ικανότητα.</p>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… να κολυμπάω.</cosy-test-question-text>
+            <cosy-test-item correct="true">Ξέρω</cosy-test-item>
+            <cosy-test-item>Ξέρει</cosy-test-item>
+            <cosy-test-item>Ξέρετε</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… να χορεύεις;</cosy-test-question-text>
+            <cosy-test-item correct="true">Ξέρεις</cosy-test-item>
+            <cosy-test-item>Ξέρει</cosy-test-item>
+            <cosy-test-item>Ξέρω</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Δεν … να ζωγραφίζω.</cosy-test-question-text>
+            <cosy-test-item correct="true">ξέρω</cosy-test-item>
+            <cosy-test-item>ξέρει</cosy-test-item>
+            <cosy-test-item>ξέρεις</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/el/grammar/a1/topics/xero-na.html" label="Ο κανόνας: ξέρω να"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l4-eleutheros-chronos-s5" title="5. Εξάσκηση: ο ελεύθερος χρόνος μου" stage="practice">
+    <cosy-instruction>✅ Το κατάλαβες;</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Μου αρέσει να … μουσική.</cosy-test-question-text>
+            <cosy-test-item correct="true">ακούω</cosy-test-item>
+            <cosy-test-item>ακούσω</cosy-test-item>
+            <cosy-test-item>άκουσα</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Της … να παίζει παιχνίδια.</cosy-test-question-text>
+            <cosy-test-item correct="true">αρέσει</cosy-test-item>
+            <cosy-test-item>αρέσουν</cosy-test-item>
+            <cosy-test-item>αρέσω</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… να τραγουδάς;</cosy-test-question-text>
+            <cosy-test-item correct="true">Ξέρεις</cosy-test-item>
+            <cosy-test-item>Ξέρει</cosy-test-item>
+            <cosy-test-item>Ξέρω</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Μου αρέσει να κολυμπάω.</cosy-select-item-title>
+      <cosy-select-item-title>Μου αρέσει κολυμπάω.</cosy-select-item-title>
+      <cosy-select-item-title>Ξέρω κολυμπάω.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Διάβασε: A + B. Μετά αλλάξτε.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l4-eleutheros-chronos-s6" title="6. Οι ήχοι: «μπ», «ντ», «γγ»" stage="pronunciation">
+    <cosy-instruction>🔊 Άκου. Επανάλαβε μαζί μου.</cosy-instruction>
+    <cosy-blockquote>κολυμπάω /koliˈba.o/ — «μπ» = /b/
+    χορεύω /xoˈre.vo/ — «ευ» = /ev/
+    τραγουδάω /traɣuˈða.o/ — «γ» = /ɣ/
+    ζωγραφίζω /zoɣraˈfi.zo/ — «ζ» = /z/
+    ταξιδεύω /taksiˈðe.vo/ — «ξ» = /ks/</cosy-blockquote>
+    <ul>
+          <li><strong>μπ</strong> = /b/ : κολυμπάω.</li>
+          <li><strong>ευ</strong> = /ev/ : χορεύω.</li>
+          <li><strong>ζ</strong> = /z/ : ζωγραφίζω.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Πώς ακούγεται το «μπ» στο «κολυμπάω»;</cosy-test-question-text>
+            <cosy-test-item correct="true">/b/</cosy-test-item>
+            <cosy-test-item>/mb/</cosy-test-item>
+            <cosy-test-item>/p/</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Το «ευ» στο «χορεύω» ακούγεται:</cosy-test-question-text>
+            <cosy-test-item correct="true">/ev/</cosy-test-item>
+            <cosy-test-item>/ef/</cosy-test-item>
+            <cosy-test-item>/eu/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l4-eleutheros-chronos-s7" title="7. Μέσα ή έξω;" stage="grammar">
+    <cosy-instruction>📦 Βάλε κάθε λέξη στο κουτί της.</cosy-instruction>
+    <cosy-sort id="el-w3l4-sort">
+      <cosy-sort-box label="μέσα" emoji="🏠"/>
+      <cosy-sort-box label="έξω" emoji="🌳"/>
+      <cosy-sort-item box="0">διαβάζω</cosy-sort-item>
+      <cosy-sort-item box="1">παίζω ποδόσφαιρο</cosy-sort-item>
+      <cosy-sort-item box="0">παίζω παιχνίδια</cosy-sort-item>
+      <cosy-sort-item box="1">κολυμπάω</cosy-sort-item>
+      <cosy-sort-item box="0">βλέπω ταινίες</cosy-sort-item>
+      <cosy-sort-item box="1">τρέχω</cosy-sort-item>
+      <cosy-sort-item box="0">ακούω μουσική</cosy-sort-item>
+      <cosy-sort-item box="1">ταξιδεύω</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l4-eleutheros-chronos-s8" title="8. Ο διάλογος: ένας νέος φίλος" stage="input">
+    <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>A: Τι κάνεις το σαββατοκύριακο;
+    B: Παίζω ποδόσφαιρο και βγάζω φωτογραφίες.
+    A: Ξέρεις να κολυμπάς;
+    B: Ναι. Κολυμπάω κάθε Κυριακή.
+    A: Εγώ δεν ξέρω να κολυμπάω.
+    B: Έλα μαζί μου! Είναι εύκολο.
+    A: Ίσως. Μου αρέσει περισσότερο να τρέχω.</cosy-blockquote>
+    <cosy-instruction>📚 4 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
+    <cosy-vocabulary title="Νέες λέξεις" language="el">
+      <cosy-vocabulary-item word="σαββατοκύριακο" pos="noun" cosydata="el:savvatokyriako:noun" definition="Το Σάββατο και η Κυριακή." example="Το σαββατοκύριακο ξεκουράζομαι."/>
+      <cosy-vocabulary-item word="κάθε" pos="determiner" cosydata="el:kathe:determiner" definition="όλα τα μέλη ενός συνόλου" example="Κάθε μέρα πηγαίνω σχολείο."/>
+      <cosy-vocabulary-item word="εύκολος" pos="adjective" cosydata="el:eykolos:adjective" definition="που γίνεται χωρίς δυσκολία" example="Το μάθημα είναι πολύ εύκολο."/>
+      <cosy-vocabulary-item word="ίσως" pos="particle" cosydata="el:isos:particle" definition="Μόριο που δηλώνει πιθανότητα." example="Ίσως έρθω."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Το κατάλαβες;</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Τι κάνεις το … ;</cosy-test-question-text>
+            <cosy-test-item correct="true">σαββατοκύριακο</cosy-test-item>
+            <cosy-test-item>εβδομάδα</cosy-test-item>
+            <cosy-test-item>Σάββατο της</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Κολυμπάω … Κυριακή.</cosy-test-question-text>
+            <cosy-test-item correct="true">κάθε</cosy-test-item>
+            <cosy-test-item>όλα</cosy-test-item>
+            <cosy-test-item>όλες</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Είναι … .</cosy-test-question-text>
+            <cosy-test-item correct="true">εύκολο</cosy-test-item>
+            <cosy-test-item>εύκολα</cosy-test-item>
+            <cosy-test-item>ευκολία</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Διάβασε τον διάλογο με τον δάσκαλο.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l4-eleutheros-chronos-s9" title="9. Ρώτα για τα χόμπι" stage="practice">
+    <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>A: Τι κάνει ο αδερφός σου στον ελεύθερο χρόνο;
+    B: Παίζει παιχνίδια και ζωγραφίζει.
+    A: Ξέρει να τραγουδάει;
+    B: Όχι, δεν ξέρει!
+    A: Του αρέσει ο αθλητισμός;
+    B: Ναι, τρέχει κάθε πρωί.</cosy-blockquote>
+    <cosy-instruction>✍️ Γράψε.</cosy-instruction>
+    <cosy-input placeholder="Του αρέσει να … . Ξέρει να … ."></cosy-input>
+    <cosy-instruction>👥 Διάβασε: A + B. Μετά αλλάξτε.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l4-eleutheros-chronos-s10" title="10. Ο ελεύθερος χρόνος μου" stage="freer-practice">
+    <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>Στον ελεύθερο χρόνο μου … .
+    Μου αρέσει να … αλλά δεν μου αρέσει να … .
+    Ξέρω να … , αλλά δεν ξέρω να … .
+    Η αγαπημένη μου μέρα είναι … .</cosy-blockquote>
+    <cosy-instruction>✍️ Γράψε.</cosy-instruction>
+    <cosy-input placeholder="Στον ελεύθερο χρόνο μου … ."></cosy-input>
+    <cosy-instruction>🗣️ Πες το δυνατά.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l4-eleutheros-chronos-s11" title="11. Το τέλος" stage="cool-down">
+    <cosy-instruction>✅ Σήμερα ξέρεις:</cosy-instruction>
+    <ul>
+          <li>δώδεκα δραστηριότητες: διαβάζω, ακούω μουσική, παίζω ποδόσφαιρο, κολυμπάω, χορεύω, τραγουδάω, ζωγραφίζω, βγάζω φωτογραφίες, παίζω παιχνίδια, τρέχω, ταξιδεύω, βλέπω ταινίες·</li>
+          <li>μου αρέσει να κολυμπάω, της αρέσει να χορεύει·</li>
+          <li>ξέρω να κολυμπάω, ξέρεις να χορεύεις;·</li>
+          <li>το σαββατοκύριακο, κάθε Κυριακή.</li>
+        </ul>
+    <cosy-instruction>✍️ Γράψε.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Στον ελεύθερο χρόνο μου … . Μου αρέσει να … . Ξέρω να … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Στο σπίτι: γράψε έξι προτάσεις για τον ελεύθερο χρόνο σου με «μου αρέσει να» και «ξέρω να». Δύο φορές.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

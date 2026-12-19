@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="it-a1-w3-l2-la-mia-casa" level="A1" language="it"
+             title="Settimana 3 · Lezione 2 — La mia casa" unit="Settimana 3 — A casa">
+  <cosy-slide id="it-a1-w3-l2-la-mia-casa-s1" title="1. C’è un giardino?" stage="warm-up">
+    <cosy-instruction>👀 Guarda. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>A: C’è un giardino?
+    B: Sì, e anche un balcone.
+    A: Quante stanze?
+    B: Due camere, una cucina e un soggiorno.
+    A: È grande?
+    B: No, ma è molto carina.</cosy-blockquote>
+    <cosy-instruction>🙋 Dillo.</cosy-instruction>
+    <cosy-input placeholder="C’è … . Ci sono … ."></cosy-input>
+    <cosy-instruction>🔁 Ancora una volta. Piano.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w3-l2-la-mia-casa-s2" title="2. Dodici posti in casa" stage="input">
+    <cosy-instruction>🔗 Parola → immagine.</cosy-instruction>
+    <cosy-match id="it-w3l2-match">
+      <cosy-match-item src="lessons/_media/homes/home-0-house.svg" alt="1" answer="casa"/>
+      <cosy-match-item src="lessons/_media/homes/home-1-flat.svg" alt="2" answer="appartamento"/>
+      <cosy-match-item src="lessons/_media/homes/home-2-kitchen.svg" alt="3" answer="cucina"/>
+      <cosy-match-item src="lessons/_media/homes/home-3-bedroom.svg" alt="4" answer="camera"/>
+      <cosy-match-item src="lessons/_media/homes/home-4-bathroom.svg" alt="5" answer="bagno"/>
+      <cosy-match-item src="lessons/_media/homes/home-5-living-room.svg" alt="6" answer="soggiorno"/>
+      <cosy-match-item src="lessons/_media/homes/home-6-garden.svg" alt="7" answer="giardino"/>
+      <cosy-match-item src="lessons/_media/homes/home-7-balcony.svg" alt="8" answer="balcone"/>
+      <cosy-match-item src="lessons/_media/homes/home-8-door.svg" alt="9" answer="porta"/>
+      <cosy-match-item src="lessons/_media/homes/home-9-window.svg" alt="10" answer="finestra"/>
+      <cosy-match-item src="lessons/_media/homes/home-10-stairs.svg" alt="11" answer="scale"/>
+      <cosy-match-item src="lessons/_media/homes/home-11-key.svg" alt="12" answer="chiave"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 parole. Leggi cosa significano.</cosy-instruction>
+    <cosy-vocabulary title="A casa" language="it">
+      <cosy-vocabulary-item word="casa" icon="lessons/_media/homes/home-0-house.svg" pos="noun" cosydata="it:casa:noun" definition="Edificio dove abita una famiglia." example="La nostra casa è accanto al parco."/>
+      <cosy-vocabulary-item word="appartamento" icon="lessons/_media/homes/home-1-flat.svg" pos="noun" cosydata="it:appartamento:noun" definition="Abitazione formata da più stanze." example="Viviamo in un appartamento al terzo piano."/>
+      <cosy-vocabulary-item word="cucina" icon="lessons/_media/homes/home-2-kitchen.svg" pos="noun" cosydata="it:cucina:noun" definition="Stanza dove si preparano i pasti." example="La cucina è piccola ma comoda."/>
+      <cosy-vocabulary-item word="camera" icon="lessons/_media/homes/home-3-bedroom.svg" pos="noun" cosydata="it:camera:noun" definition="La stanza di un albergo dove si dorme." example="La camera ha una bella vista sul mare."/>
+      <cosy-vocabulary-item word="bagno" icon="lessons/_media/homes/home-4-bathroom.svg" pos="noun" cosydata="it:bagno:noun" definition="Stanza con la doccia o la vasca." example="Il bagno è accanto alla camera."/>
+      <cosy-vocabulary-item word="soggiorno" icon="lessons/_media/homes/home-5-living-room.svg" pos="noun" cosydata="it:soggiorno:noun" definition="Stanza per stare insieme." example="La sera guardiamo la TV in soggiorno."/>
+      <cosy-vocabulary-item word="giardino" icon="lessons/_media/homes/home-6-garden.svg" pos="noun" cosydata="it:giardino:noun" definition="Area all'aperto coltivata a piante e fiori." example="Il giardino è pieno di fiori."/>
+      <cosy-vocabulary-item word="balcone" icon="lessons/_media/homes/home-7-balcony.svg" pos="noun" cosydata="it:balcone:noun" definition="Spazio esterno di un appartamento." example="Le piante sono sul balcone."/>
+      <cosy-vocabulary-item word="porta" icon="lessons/_media/homes/home-8-door.svg" pos="noun" cosydata="it:porta:noun" definition="Apertura che si apre e si chiude." example="Chiudi la porta, per favore."/>
+      <cosy-vocabulary-item word="finestra" icon="lessons/_media/homes/home-9-window.svg" pos="noun" cosydata="it:finestra:noun" definition="Apertura con vetro in un muro." example="Apri la finestra, per favore."/>
+      <cosy-vocabulary-item word="scale" icon="lessons/_media/homes/home-10-stairs.svg" pos="noun" cosydata="it:scale:noun" definition="Gradini per salire o scendere." example="Le scale portano al piano di sopra."/>
+      <cosy-vocabulary-item word="chiave" icon="lessons/_media/homes/home-11-key.svg" pos="noun" cosydata="it:chiave:noun" definition="Oggetto per aprire una serratura." example="Ho perso la chiave di casa."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Unisci le coppie.</cosy-instruction>
+    <cosy-pairs id="it-w3l2-pairs">
+      <cosy-pair left="cucina" right="cucinare"/>
+      <cosy-pair left="camera" right="dormire"/>
+      <cosy-pair left="bagno" right="lavarsi"/>
+      <cosy-pair left="giardino" right="alberi"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w3-l2-la-mia-casa-s3" title="3. C’è / Ci sono" stage="grammar">
+    <cosy-instruction>🔑 Leggi la regola.</cosy-instruction>
+    <ul>
+          <li><strong>C’è</strong> una cucina. · <strong>Ci sono</strong> due camere.</li>
+          <li><strong>C’è</strong> un giardino? — Sì, c’è. / No, non c’è.</li>
+          <li><strong>Non ci sono</strong> scale.</li>
+        </ul>
+    <p><strong>C’è</strong> + una cosa. <strong>Ci sono</strong> + due o più. La domanda: c’è un giardino? La negazione: non c’è / non ci sono.</p>
+    <cosy-instruction>✍️ Scegli.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… una cucina nel mio appartamento.</cosy-test-question-text>
+            <cosy-test-item correct="true">C’è</cosy-test-item>
+            <cosy-test-item>Ci sono</cosy-test-item>
+            <cosy-test-item>È</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… due camere.</cosy-test-question-text>
+            <cosy-test-item>C’è</cosy-test-item>
+            <cosy-test-item correct="true">Ci sono</cosy-test-item>
+            <cosy-test-item>È</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… un giardino? — Sì, c’è.</cosy-test-question-text>
+            <cosy-test-item correct="true">C’è</cosy-test-item>
+            <cosy-test-item>Ci sono</cosy-test-item>
+            <cosy-test-item>Ha</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/it/grammar/a1/topics/c-e-ci-sono.html" label="La regola: c’è e ci sono"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w3-l2-la-mia-casa-s4" title="4. Il mio appartamento è piccolo ma accogliente" stage="grammar">
+    <cosy-instruction>🔑 Leggi la regola.</cosy-instruction>
+    <ul>
+          <li>Il mio appartamento è <strong>piccolo ma accogliente</strong>. · La casa è <strong>vecchia</strong>.</li>
+          <li>La cucina è <strong>grande e luminosa</strong>. · Le camere sono <strong>carine</strong>.</li>
+          <li>Il bagno è piccolo, <strong>ma</strong> la cucina è grande.</li>
+        </ul>
+    <p>Due aggettivi si uniscono con <strong>e</strong>; un contrasto con <strong>ma</strong>. L’aggettivo si accorda: una cucina luminos<strong>a</strong>, camere carin<strong>e</strong>.</p>
+    <cosy-instruction>✍️ Scegli.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>La cucina è grande … luminosa.</cosy-test-question-text>
+            <cosy-test-item correct="true">e</cosy-test-item>
+            <cosy-test-item>ma</cosy-test-item>
+            <cosy-test-item>o</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>L’appartamento è piccolo … accogliente.</cosy-test-question-text>
+            <cosy-test-item correct="true">ma</cosy-test-item>
+            <cosy-test-item>e</cosy-test-item>
+            <cosy-test-item>o</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Le camere sono … .</cosy-test-question-text>
+            <cosy-test-item correct="true">carine</cosy-test-item>
+            <cosy-test-item>carini</cosy-test-item>
+            <cosy-test-item>carina</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/it/grammar/a1/topics/aggettivi-accordo.html" label="La regola: accordo dell’aggettivo"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w3-l2-la-mia-casa-s5" title="5. Esercizio: descrivi la tua casa" stage="practice">
+    <cosy-instruction>✅ Hai capito?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… tre stanze nel mio appartamento.</cosy-test-question-text>
+            <cosy-test-item correct="true">Ci sono</cosy-test-item>
+            <cosy-test-item>C’è</cosy-test-item>
+            <cosy-test-item>Sono</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… un balcone?</cosy-test-question-text>
+            <cosy-test-item correct="true">C’è</cosy-test-item>
+            <cosy-test-item>Ci sono</cosy-test-item>
+            <cosy-test-item>Ha</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>La mia camera è piccola … carina.</cosy-test-question-text>
+            <cosy-test-item correct="true">ma</cosy-test-item>
+            <cosy-test-item>e</cosy-test-item>
+            <cosy-test-item>o</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Scegli.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">C’è un giardino.</cosy-select-item-title>
+      <cosy-select-item-title>Ci sono un giardino.</cosy-select-item-title>
+      <cosy-select-item-title>È un giardino in casa.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Leggi: A + B. Poi scambiatevi.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w3-l2-la-mia-casa-s6" title="6. I suoni: « c », « g », « gn »" stage="pronunciation">
+    <cosy-instruction>🔊 Ascolta. Ripeti con me.</cosy-instruction>
+    <cosy-blockquote>cucina /kuˈtʃi.na/ — « ci » = /tʃ/
+    casa /ˈka.za/ — « s » = /z/
+    giardino /dʒarˈdi.no/ — « gi » = /dʒ/
+    bagno /ˈbaɲ.ɲo/ — « gn » = /ɲ/
+    finestra /fiˈnɛ.stra/ — « e » aperta</cosy-blockquote>
+    <ul>
+          <li><strong>ci</strong> = /tʃ/ : cucina.</li>
+          <li><strong>gi</strong> = /dʒ/ : giardino.</li>
+          <li><strong>gn</strong> = /ɲ/ : bagno.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Come si pronuncia « ci » in « cucina » ?</cosy-test-question-text>
+            <cosy-test-item correct="true">/tʃ/</cosy-test-item>
+            <cosy-test-item>/k/</cosy-test-item>
+            <cosy-test-item>/ʃ/</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>« gn » in « bagno » è:</cosy-test-question-text>
+            <cosy-test-item correct="true">/ɲ/</cosy-test-item>
+            <cosy-test-item>/ɡn/</cosy-test-item>
+            <cosy-test-item>/n/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w3-l2-la-mia-casa-s7" title="7. Una stanza o un oggetto?" stage="grammar">
+    <cosy-instruction>📦 Metti ogni parola nella sua casella.</cosy-instruction>
+    <cosy-sort id="it-w3l2-sort">
+      <cosy-sort-box label="una stanza" emoji="🚪"/>
+      <cosy-sort-box label="un oggetto" emoji="🔑"/>
+      <cosy-sort-item box="0">cucina</cosy-sort-item>
+      <cosy-sort-item box="1">porta</cosy-sort-item>
+      <cosy-sort-item box="0">camera</cosy-sort-item>
+      <cosy-sort-item box="1">chiave</cosy-sort-item>
+      <cosy-sort-item box="0">bagno</cosy-sort-item>
+      <cosy-sort-item box="1">finestra</cosy-sort-item>
+      <cosy-sort-item box="0">soggiorno</cosy-sort-item>
+      <cosy-sort-item box="1">scale</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w3-l2-la-mia-casa-s8" title="8. Il dialogo: visitare un appartamento" stage="input">
+    <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>A: Buongiorno! C’è un appartamento in affitto?
+    B: Sì, due stanze e una cucina.
+    A: C’è un balcone?
+    B: Sì, e un piccolo giardino.
+    A: Quanto costa?
+    B: Seicento al mese.
+    A: È tranquillo?
+    B: Molto tranquillo. I vicini sono gentili.</cosy-blockquote>
+    <cosy-instruction>📚 4 parole. Leggi cosa significano.</cosy-instruction>
+    <cosy-vocabulary title="Parole nuove" language="it">
+      <cosy-vocabulary-item word="affitto" pos="noun" cosydata="it:affitto:noun" definition="Somma pagata per usare una casa." example="L'affitto è alto in centro."/>
+      <cosy-vocabulary-item word="mese" pos="noun" cosydata="it:mese:noun" definition="Periodo di circa trenta giorni." example="Il mese prossimo andrò in vacanza."/>
+      <cosy-vocabulary-item word="tranquillo" pos="adjective" cosydata="it:tranquillo:adjective" definition="Calmo, senza rumore e senza problemi." example="Il paese è tranquillo anche d’estate."/>
+      <cosy-vocabulary-item word="vicino" pos="adjective" cosydata="it:vicino:adjective" definition="A breve distanza nello spazio." example="La mia scuola è molto vicina a casa mia."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Hai capito?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>L’appartamento è in … .</cosy-test-question-text>
+            <cosy-test-item correct="true">affitto</cosy-test-item>
+            <cosy-test-item>affittato</cosy-test-item>
+            <cosy-test-item>affittare</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Seicento al … .</cosy-test-question-text>
+            <cosy-test-item correct="true">mese</cosy-test-item>
+            <cosy-test-item>mesi</cosy-test-item>
+            <cosy-test-item>meso</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>La strada è … .</cosy-test-question-text>
+            <cosy-test-item correct="true">tranquilla</cosy-test-item>
+            <cosy-test-item>tranquillo</cosy-test-item>
+            <cosy-test-item>tranquilli</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Leggi il dialogo con l’insegnante.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w3-l2-la-mia-casa-s9" title="9. Chiedi di una casa" stage="practice">
+    <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>A: Quante stanze ci sono?
+    B: Tre stanze e un bagno.
+    A: C’è un giardino?
+    B: No, ma c’è un balcone.
+    A: Ti piace?
+    B: Sì, mi piace molto.</cosy-blockquote>
+    <cosy-instruction>✍️ Scrivi.</cosy-instruction>
+    <cosy-input placeholder="C’è … . Ci sono … ."></cosy-input>
+    <cosy-instruction>👥 Leggi: A + B. Poi scambiatevi.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w3-l2-la-mia-casa-s10" title="10. La mia casa" stage="freer-practice">
+    <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>Abito in … .
+    C’è … e ci sono … .
+    La mia stanza preferita è … .
+    È … ma … .</cosy-blockquote>
+    <cosy-instruction>✍️ Scrivi.</cosy-instruction>
+    <cosy-input placeholder="Abito in … ."></cosy-input>
+    <cosy-instruction>🗣️ Dillo ad alta voce.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w3-l2-la-mia-casa-s11" title="11. La fine" stage="cool-down">
+    <cosy-instruction>✅ Oggi sai:</cosy-instruction>
+    <ul>
+          <li>dodici posti: casa, appartamento, cucina, camera, bagno, soggiorno, giardino, balcone, porta, finestra, scale, chiave;</li>
+          <li>c’è una cucina, ci sono due camere;</li>
+          <li>c’è un giardino? — sì, c’è / no, non c’è;</li>
+          <li>piccolo ma accogliente, grande e luminosa.</li>
+        </ul>
+    <cosy-instruction>✍️ Scrivi.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Abito in … . C’è … . La mia stanza preferita è … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 A casa: scrivere sei frasi sulla tua casa con c’è e ci sono. Due volte.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

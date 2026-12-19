@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="ru-a1-w3-l2-moy-dom" level="A1" language="ru"
+             title="Неделя 3 · Урок 2 — Мой дом" unit="Неделя 3 — Дома">
+  <cosy-slide id="ru-a1-w3-l2-moy-dom-s1" title="1. У тебя есть сад?" stage="warm-up">
+    <cosy-instruction>👀 Смотри. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: У тебя есть сад?
+    B: Да, и балкон.
+    A: Сколько комнат?
+    B: Две спальни, кухня и гостиная.
+    A: Квартира большая?
+    B: Нет, но очень хорошая.</cosy-blockquote>
+    <cosy-instruction>🙋 Скажи.</cosy-instruction>
+    <cosy-input placeholder="У меня есть … ."></cosy-input>
+    <cosy-instruction>🔁 Ещё раз. Медленно.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l2-moy-dom-s2" title="2. Двенадцать мест в доме" stage="input">
+    <cosy-instruction>🔗 Слово → картинка.</cosy-instruction>
+    <cosy-match id="ru-w3l2-match">
+      <cosy-match-item src="lessons/_media/homes/home-0-house.svg" alt="1" answer="дом"/>
+      <cosy-match-item src="lessons/_media/homes/home-1-flat.svg" alt="2" answer="квартира"/>
+      <cosy-match-item src="lessons/_media/homes/home-2-kitchen.svg" alt="3" answer="кухня"/>
+      <cosy-match-item src="lessons/_media/homes/home-3-bedroom.svg" alt="4" answer="спальня"/>
+      <cosy-match-item src="lessons/_media/homes/home-4-bathroom.svg" alt="5" answer="ванная"/>
+      <cosy-match-item src="lessons/_media/homes/home-5-living-room.svg" alt="6" answer="гостиная"/>
+      <cosy-match-item src="lessons/_media/homes/home-6-garden.svg" alt="7" answer="сад"/>
+      <cosy-match-item src="lessons/_media/homes/home-7-balcony.svg" alt="8" answer="балкон"/>
+      <cosy-match-item src="lessons/_media/homes/home-8-door.svg" alt="9" answer="дверь"/>
+      <cosy-match-item src="lessons/_media/homes/home-9-window.svg" alt="10" answer="окно"/>
+      <cosy-match-item src="lessons/_media/homes/home-10-stairs.svg" alt="11" answer="лестница"/>
+      <cosy-match-item src="lessons/_media/homes/home-11-key.svg" alt="12" answer="ключ"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 слов. Прочитай, что они значат.</cosy-instruction>
+    <cosy-vocabulary title="Дома" language="ru">
+      <cosy-vocabulary-item word="дом" icon="lessons/_media/homes/home-0-house.svg" pos="noun" cosydata="ru:dom:noun" definition="Здание, где живут люди." example="Наш дом стоит у реки."/>
+      <cosy-vocabulary-item word="квартира" icon="lessons/_media/homes/home-1-flat.svg" pos="noun" cosydata="ru:kvartira:noun" definition="Жилое помещение в доме." example="Наша квартира на третьем этаже."/>
+      <cosy-vocabulary-item word="кухня" icon="lessons/_media/homes/home-2-kitchen.svg" pos="noun" cosydata="ru:kukhnya:noun" definition="Комната для приготовления еды." example="Кухня у нас маленькая."/>
+      <cosy-vocabulary-item word="спальня" icon="lessons/_media/homes/home-3-bedroom.svg" pos="noun" cosydata="ru:spalnya:noun" definition="Комната для сна." example="Спальня находится на втором этаже."/>
+      <cosy-vocabulary-item word="ванная" icon="lessons/_media/homes/home-4-bathroom.svg" pos="noun" cosydata="ru:vannaya:noun" definition="комната для мытья" example="Ванная находится рядом со спальней."/>
+      <cosy-vocabulary-item word="гостиная" icon="lessons/_media/homes/home-5-living-room.svg" pos="noun" cosydata="ru:gostinaya:noun" definition="Комната для отдыха и гостей." example="Гостиная находится на первом этаже."/>
+      <cosy-vocabulary-item word="сад" icon="lessons/_media/homes/home-6-garden.svg" pos="noun" cosydata="ru:sad:noun" definition="Участок с посаженными растениями, обычно при доме." example="В саду растут яблони."/>
+      <cosy-vocabulary-item word="балкон" icon="lessons/_media/homes/home-7-balcony.svg" pos="noun" cosydata="ru:balkon:noun" definition="Открытая площадка на этаже дома." example="На балконе стоят цветы."/>
+      <cosy-vocabulary-item word="дверь" icon="lessons/_media/homes/home-8-door.svg" pos="noun" cosydata="ru:dver:noun" definition="Подвижная панель, закрывающая вход в помещение." example="Дверь в кухню открыта."/>
+      <cosy-vocabulary-item word="окно" icon="lessons/_media/homes/home-9-window.svg" pos="noun" cosydata="ru:okno:noun" definition="Застеклённый проём в стене для света и воздуха." example="Окно выходит во двор."/>
+      <cosy-vocabulary-item word="лестница" icon="lessons/_media/homes/home-10-stairs.svg" pos="noun" cosydata="ru:lestnitsa:noun" definition="Сооружение для подъёма." example="Лестница ведёт на второй этаж."/>
+      <cosy-vocabulary-item word="ключ" icon="lessons/_media/homes/home-11-key.svg" pos="noun" cosydata="ru:klyuch:noun" definition="Предмет для открывания замка." example="Ключ лежит на столе."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Соедини пары.</cosy-instruction>
+    <cosy-pairs id="ru-w3l2-pairs">
+      <cosy-pair left="кухня" right="готовить"/>
+      <cosy-pair left="спальня" right="спать"/>
+      <cosy-pair left="ванная" right="мыться"/>
+      <cosy-pair left="сад" right="деревья"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l2-moy-dom-s3" title="3. Есть" stage="grammar">
+    <cosy-instruction>🔑 Прочитай правило.</cosy-instruction>
+    <ul>
+          <li>В квартире <strong>есть</strong> кухня. · <strong>Есть</strong> две комнаты.</li>
+          <li><strong>У тебя есть</strong> балкон? — Да, есть. / Нет, нет.</li>
+          <li>В доме <strong>нет</strong> сада.</li>
+        </ul>
+    <p>О наличии говорят «есть»: в квартире есть кухня. Отрицание — «нет» + родительный падеж: нет сада. Вопрос: у тебя есть балкон?</p>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>В квартире … кухня.</cosy-test-question-text>
+            <cosy-test-item correct="true">есть</cosy-test-item>
+            <cosy-test-item>быть</cosy-test-item>
+            <cosy-test-item>имеет</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>В доме нет … .</cosy-test-question-text>
+            <cosy-test-item correct="true">сада</cosy-test-item>
+            <cosy-test-item>сад</cosy-test-item>
+            <cosy-test-item>саду</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>У тебя … балкон?</cosy-test-question-text>
+            <cosy-test-item correct="true">есть</cosy-test-item>
+            <cosy-test-item>имеешь</cosy-test-item>
+            <cosy-test-item>быть</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/yparchei-kai-yparchoyn.html" label="Правило: есть / нет"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l2-moy-dom-s4" title="4. Моя квартира маленькая, но уютная" stage="grammar">
+    <cosy-instruction>🔑 Прочитай правило.</cosy-instruction>
+    <ul>
+          <li>Моя квартира <strong>маленькая, но уютная</strong>. · Дом <strong>старый</strong>.</li>
+          <li>Кухня <strong>большая и светлая</strong>. · Комнаты <strong>хорошие</strong>.</li>
+          <li>Ванная маленькая, <strong>но</strong> кухня большая.</li>
+        </ul>
+    <p>Два прилагательных соединяются через <strong>и</strong>; противопоставление — через <strong>но</strong>. Прилагательное согласуется: больш<strong>ая</strong> кухня, светл<strong>ые</strong> комнаты.</p>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Кухня большая … светлая.</cosy-test-question-text>
+            <cosy-test-item correct="true">и</cosy-test-item>
+            <cosy-test-item>но</cosy-test-item>
+            <cosy-test-item>или</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Квартира маленькая, … уютная.</cosy-test-question-text>
+            <cosy-test-item correct="true">но</cosy-test-item>
+            <cosy-test-item>и</cosy-test-item>
+            <cosy-test-item>или</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Комнаты … .</cosy-test-question-text>
+            <cosy-test-item correct="true">светлые</cosy-test-item>
+            <cosy-test-item>светлый</cosy-test-item>
+            <cosy-test-item>светлая</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/prilagatelnye-soglasovanie.html" label="Правило: согласование прилагательных"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l2-moy-dom-s5" title="5. Практика: опиши свой дом" stage="practice">
+    <cosy-instruction>✅ Понятно?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>В квартире … три комнаты.</cosy-test-question-text>
+            <cosy-test-item correct="true">есть</cosy-test-item>
+            <cosy-test-item>быть</cosy-test-item>
+            <cosy-test-item>имеет</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>В доме нет … .</cosy-test-question-text>
+            <cosy-test-item correct="true">балкона</cosy-test-item>
+            <cosy-test-item>балкон</cosy-test-item>
+            <cosy-test-item>балкону</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Моя комната маленькая, … уютная.</cosy-test-question-text>
+            <cosy-test-item correct="true">но</cosy-test-item>
+            <cosy-test-item>и</cosy-test-item>
+            <cosy-test-item>или</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">В квартире есть кухня.</cosy-select-item-title>
+      <cosy-select-item-title>В квартире есть кухню.</cosy-select-item-title>
+      <cosy-select-item-title>В квартире имеет кухня.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Читай: A + B. Потом поменяйтесь.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l2-moy-dom-s6" title="6. Звуки: «щ», «ч», безударное «о»" stage="pronunciation">
+    <cosy-instruction>🔊 Слушай. Повторяй за мной.</cosy-instruction>
+    <cosy-blockquote>квартира /kvɐrˈtʲirə/ — «а» = /ɐ/
+    кухня /ˈkuxnʲə/ — «х» = /x/
+    лестница /ˈlʲesʲnʲɪtsə/ — «т» не слышно
+    ключ /klʲutɕ/ — «ч» мягкий
+    окно /ɐkˈno/ — «о» = /ɐ/</cosy-blockquote>
+    <ul>
+          <li><strong>х</strong> = /x/: кухня.</li>
+          <li>В «лестница» <strong>т</strong> не произносится.</li>
+          <li>Безударное <strong>о</strong> → «а»: окно, квартира.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Как звучит «х» в «кухня»?</cosy-test-question-text>
+            <cosy-test-item correct="true">/x/</cosy-test-item>
+            <cosy-test-item>/k/</cosy-test-item>
+            <cosy-test-item>/h/</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Какая буква не слышна в «лестница»?</cosy-test-question-text>
+            <cosy-test-item correct="true">т</cosy-test-item>
+            <cosy-test-item>с</cosy-test-item>
+            <cosy-test-item>ц</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l2-moy-dom-s7" title="7. Комната или предмет?" stage="grammar">
+    <cosy-instruction>📦 Положи каждое слово в свою коробку.</cosy-instruction>
+    <cosy-sort id="ru-w3l2-sort">
+      <cosy-sort-box label="комната" emoji="🚪"/>
+      <cosy-sort-box label="предмет" emoji="🔑"/>
+      <cosy-sort-item box="0">кухня</cosy-sort-item>
+      <cosy-sort-item box="1">дверь</cosy-sort-item>
+      <cosy-sort-item box="0">спальня</cosy-sort-item>
+      <cosy-sort-item box="1">ключ</cosy-sort-item>
+      <cosy-sort-item box="0">ванная</cosy-sort-item>
+      <cosy-sort-item box="1">окно</cosy-sort-item>
+      <cosy-sort-item box="0">гостиная</cosy-sort-item>
+      <cosy-sort-item box="1">лестница</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l2-moy-dom-s8" title="8. Диалог: смотрим квартиру" stage="input">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Здравствуйте! Есть квартира в аренду?
+    B: Да, две комнаты и кухня.
+    A: Есть балкон?
+    B: Да, и маленький сад.
+    A: Сколько стоит?
+    B: Шестьсот в месяц.
+    A: Здесь тихо?
+    B: Очень тихо. Соседи хорошие.</cosy-blockquote>
+    <cosy-instruction>📚 4 слов. Прочитай, что они значат.</cosy-instruction>
+    <cosy-vocabulary title="Новые слова" language="ru">
+      <cosy-vocabulary-item word="аренда" pos="noun" cosydata="ru:arenda:noun" definition="Плата за пользование квартирой или домом." example="Аренда квартиры стоит дорого."/>
+      <cosy-vocabulary-item word="месяц" pos="noun" cosydata="ru:mesyats:noun" definition="Период времени, который равен примерно четырём неделям." example="В одном году есть двенадцать месяцев."/>
+      <cosy-vocabulary-item word="тихо" pos="noun" cosydata="" definition="без шума" example="На улице тихо."/>
+      <cosy-vocabulary-item word="сосед" pos="noun" cosydata="ru:sosed:noun" definition="Человек, живущий в доме по соседству." example="Шумные соседи часто мешают заснуть по ночам."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Понятно?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Квартира в … .</cosy-test-question-text>
+            <cosy-test-item correct="true">аренду</cosy-test-item>
+            <cosy-test-item>аренда</cosy-test-item>
+            <cosy-test-item>аренде</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Шестьсот в … .</cosy-test-question-text>
+            <cosy-test-item correct="true">месяц</cosy-test-item>
+            <cosy-test-item>месяца</cosy-test-item>
+            <cosy-test-item>месяцев</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>На улице … .</cosy-test-question-text>
+            <cosy-test-item correct="true">тихо</cosy-test-item>
+            <cosy-test-item>тихий</cosy-test-item>
+            <cosy-test-item>тихая</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Читай диалог вместе с учителем.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l2-moy-dom-s9" title="9. Спроси о доме" stage="practice">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Сколько комнат?
+    B: Три комнаты и ванная.
+    A: Есть сад?
+    B: Нет, но есть балкон.
+    A: Тебе нравится?
+    B: Да, очень.</cosy-blockquote>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-input placeholder="В квартире есть … ."></cosy-input>
+    <cosy-instruction>👥 Читай: A + B. Потом поменяйтесь.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l2-moy-dom-s10" title="10. Мой дом" stage="freer-practice">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>Я живу в … .
+    В квартире есть … .
+    Моя любимая комната — … .
+    Она … , но … .</cosy-blockquote>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-input placeholder="Я живу в … ."></cosy-input>
+    <cosy-instruction>🗣️ Скажи вслух.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l2-moy-dom-s11" title="11. Конец" stage="cool-down">
+    <cosy-instruction>✅ Сегодня ты знаешь:</cosy-instruction>
+    <ul>
+          <li>двенадцать мест: дом, квартира, кухня, спальня, ванная, гостиная, сад, балкон, дверь, окно, лестница, ключ;</li>
+          <li>в квартире есть кухня, есть две комнаты;</li>
+          <li>у тебя есть балкон? — да, есть / нет;</li>
+          <li>маленькая, но уютная; большая и светлая.</li>
+        </ul>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Я живу в … . В квартире есть … . Моя любимая комната — … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Дома: написать шесть предложений о своём доме со словом «есть». Два раза.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

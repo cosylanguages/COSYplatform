@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="el-a1-w3-l2-to-spiti-mou" level="A1" language="el"
+             title="Εβδομάδα 3 · Μάθημα 2 — Το σπίτι μου" unit="Εβδομάδα 3 — Στο σπίτι">
+  <cosy-slide id="el-a1-w3-l2-to-spiti-mou-s1" title="1. Υπάρχει κήπος;" stage="warm-up">
+    <cosy-instruction>👀 Κοίτα. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>A: Υπάρχει κήπος;
+    B: Ναι, και μπαλκόνι.
+    A: Πόσα δωμάτια;
+    B: Δύο κρεβατοκάμαρες, κουζίνα και σαλόνι.
+    A: Είναι μεγάλο;
+    B: Όχι, αλλά είναι πολύ ωραίο.</cosy-blockquote>
+    <cosy-instruction>🙋 Πες το.</cosy-instruction>
+    <cosy-input placeholder="Υπάρχει … . Υπάρχουν … ."></cosy-input>
+    <cosy-instruction>🔁 Άλλη μία φορά. Αργά.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l2-to-spiti-mou-s2" title="2. Δώδεκα μέρη στο σπίτι" stage="input">
+    <cosy-instruction>🔗 Λέξη → εικόνα.</cosy-instruction>
+    <cosy-match id="el-w3l2-match">
+      <cosy-match-item src="lessons/_media/homes/home-0-house.svg" alt="1" answer="σπίτι"/>
+      <cosy-match-item src="lessons/_media/homes/home-1-flat.svg" alt="2" answer="διαμέρισμα"/>
+      <cosy-match-item src="lessons/_media/homes/home-2-kitchen.svg" alt="3" answer="κουζίνα"/>
+      <cosy-match-item src="lessons/_media/homes/home-3-bedroom.svg" alt="4" answer="κρεβατοκάμαρα"/>
+      <cosy-match-item src="lessons/_media/homes/home-4-bathroom.svg" alt="5" answer="μπάνιο"/>
+      <cosy-match-item src="lessons/_media/homes/home-5-living-room.svg" alt="6" answer="σαλόνι"/>
+      <cosy-match-item src="lessons/_media/homes/home-6-garden.svg" alt="7" answer="κήπος"/>
+      <cosy-match-item src="lessons/_media/homes/home-7-balcony.svg" alt="8" answer="μπαλκόνι"/>
+      <cosy-match-item src="lessons/_media/homes/home-8-door.svg" alt="9" answer="πόρτα"/>
+      <cosy-match-item src="lessons/_media/homes/home-9-window.svg" alt="10" answer="παράθυρο"/>
+      <cosy-match-item src="lessons/_media/homes/home-10-stairs.svg" alt="11" answer="σκάλα"/>
+      <cosy-match-item src="lessons/_media/homes/home-11-key.svg" alt="12" answer="κλειδί"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
+    <cosy-vocabulary title="Στο σπίτι" language="el">
+      <cosy-vocabulary-item word="σπίτι" icon="lessons/_media/homes/home-0-house.svg" pos="noun" cosydata="el:spiti:noun" definition="Κτίριο όπου μένει μια οικογένεια." example="Το σπίτι μας είναι κοντά στην παραλία."/>
+      <cosy-vocabulary-item word="διαμέρισμα" icon="lessons/_media/homes/home-1-flat.svg" pos="noun" cosydata="el:diamerisma:noun" definition="Χώρος κατοικίας μέσα σε πολυκατοικία." example="Μένουμε σε ένα διαμέρισμα στον τρίτο όροφο."/>
+      <cosy-vocabulary-item word="κουζίνα" icon="lessons/_media/homes/home-2-kitchen.svg" pos="noun" cosydata="el:koyzina:noun" definition="Χώρος για μαγείρεμα." example="Η κουζίνα είναι μικρή."/>
+      <cosy-vocabulary-item word="κρεβατοκάμαρα" icon="lessons/_media/homes/home-3-bedroom.svg" pos="noun" cosydata="el:krevatokamara:noun" definition="δωμάτιο για ύπνο" example="Η κρεβατοκάμαρα είναι μεγάλη."/>
+      <cosy-vocabulary-item word="μπάνιο" icon="lessons/_media/homes/home-4-bathroom.svg" pos="noun" cosydata="el:mpanio:noun" definition="Χώρος για πλύσιμο." example="Το μπάνιο είναι δίπλα στην κουζίνα."/>
+      <cosy-vocabulary-item word="σαλόνι" icon="lessons/_media/homes/home-5-living-room.svg" pos="noun" cosydata="el:saloni:noun" definition="Δωμάτιο για ξεκούραση." example="Το σαλόνι έχει μεγάλο καναπέ."/>
+      <cosy-vocabulary-item word="κήπος" icon="lessons/_media/homes/home-6-garden.svg" pos="noun" cosydata="el:kipos:noun" definition="Χώρος με φυτά έξω από το σπίτι." example="Ο κήπος έχει πολλά λουλούδια."/>
+      <cosy-vocabulary-item word="μπαλκόνι" icon="lessons/_media/homes/home-7-balcony.svg" pos="noun" cosydata="el:mpalkoni:noun" definition="Εξωτερικός χώρος σε έναν όροφο." example="Το μπαλκόνι έχει θέα στη θάλασσα."/>
+      <cosy-vocabulary-item word="πόρτα" icon="lessons/_media/homes/home-8-door.svg" pos="noun" cosydata="el:porta:noun" definition="Άνοιγμα για να μπαίνεις σε χώρο." example="Η πόρτα είναι κλειστή."/>
+      <cosy-vocabulary-item word="παράθυρο" icon="lessons/_media/homes/home-9-window.svg" pos="noun" cosydata="el:parathyro:noun" definition="Άνοιγμα στον τοίχο για φως." example="Το παράθυρο είναι ανοιχτό."/>
+      <cosy-vocabulary-item word="σκάλα" icon="lessons/_media/homes/home-10-stairs.svg" pos="noun" cosydata="el:skala:noun" definition="Η κατασκευή που ενώνει τους ορόφους." example="Η σκάλα είναι στενή."/>
+      <cosy-vocabulary-item word="κλειδί" icon="lessons/_media/homes/home-11-key.svg" pos="noun" cosydata="el:kleidi:noun" definition="Αντικείμενο με το οποίο ανοίγουμε μια πόρτα." example="Έχασα το κλειδί του σπιτιού."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Ένωσε τα ζευγάρια.</cosy-instruction>
+    <cosy-pairs id="el-w3l2-pairs">
+      <cosy-pair left="κουζίνα" right="μαγειρεύω"/>
+      <cosy-pair left="κρεβατοκάμαρα" right="κοιμάμαι"/>
+      <cosy-pair left="μπάνιο" right="πλένομαι"/>
+      <cosy-pair left="κήπος" right="δέντρα"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l2-to-spiti-mou-s3" title="3. Υπάρχει / Υπάρχουν" stage="grammar">
+    <cosy-instruction>🔑 Διάβασε τον κανόνα.</cosy-instruction>
+    <ul>
+          <li><strong>Υπάρχει</strong> κουζίνα. · <strong>Υπάρχουν</strong> δύο δωμάτια.</li>
+          <li><strong>Υπάρχει</strong> κήπος; — Ναι, υπάρχει. / Όχι, δεν υπάρχει.</li>
+          <li><strong>Δεν υπάρχει</strong> μπαλκόνι.</li>
+        </ul>
+    <p><strong>Υπάρχει</strong> + ένα πράγμα. <strong>Υπάρχουν</strong> + δύο ή περισσότερα. Άρνηση: δεν υπάρχει / δεν υπάρχουν.</p>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… κουζίνα στο διαμέρισμά μου.</cosy-test-question-text>
+            <cosy-test-item correct="true">Υπάρχει</cosy-test-item>
+            <cosy-test-item>Υπάρχουν</cosy-test-item>
+            <cosy-test-item>Είναι</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… δύο δωμάτια.</cosy-test-question-text>
+            <cosy-test-item>Υπάρχει</cosy-test-item>
+            <cosy-test-item correct="true">Υπάρχουν</cosy-test-item>
+            <cosy-test-item>Είναι</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… κήπος; — Ναι, υπάρχει.</cosy-test-question-text>
+            <cosy-test-item correct="true">Υπάρχει</cosy-test-item>
+            <cosy-test-item>Υπάρχουν</cosy-test-item>
+            <cosy-test-item>Έχει</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/el/grammar/a1/topics/yparchei-kai-yparchoyn.html" label="Ο κανόνας: υπάρχει και υπάρχουν"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l2-to-spiti-mou-s4" title="4. Το διαμέρισμά μου είναι μικρό αλλά ζεστό" stage="grammar">
+    <cosy-instruction>🔑 Διάβασε τον κανόνα.</cosy-instruction>
+    <ul>
+          <li>Το διαμέρισμά μου είναι <strong>μικρό αλλά ζεστό</strong>. · Το σπίτι είναι <strong>παλιό</strong>.</li>
+          <li>Η κουζίνα είναι <strong>μεγάλη και φωτεινή</strong>. · Τα δωμάτια είναι <strong>ωραία</strong>.</li>
+          <li>Το μπάνιο είναι μικρό, <strong>αλλά</strong> η κουζίνα είναι μεγάλη.</li>
+        </ul>
+    <p>Δύο επίθετα ενώνονται με <strong>και</strong>· αντίθεση με <strong>αλλά</strong>. Το επίθετο συμφωνεί: μεγάλ<strong>η</strong> κουζίνα, ωραί<strong>α</strong> δωμάτια.</p>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Η κουζίνα είναι μεγάλη … φωτεινή.</cosy-test-question-text>
+            <cosy-test-item correct="true">και</cosy-test-item>
+            <cosy-test-item>αλλά</cosy-test-item>
+            <cosy-test-item>ή</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Το διαμέρισμα είναι μικρό, … ζεστό.</cosy-test-question-text>
+            <cosy-test-item correct="true">αλλά</cosy-test-item>
+            <cosy-test-item>και</cosy-test-item>
+            <cosy-test-item>ή</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Τα δωμάτια είναι … .</cosy-test-question-text>
+            <cosy-test-item correct="true">ωραία</cosy-test-item>
+            <cosy-test-item>ωραίος</cosy-test-item>
+            <cosy-test-item>ωραίο</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/el/grammar/a1/topics/epitheta-symfonia.html" label="Ο κανόνας: συμφωνία επιθέτων"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l2-to-spiti-mou-s5" title="5. Εξάσκηση: περιγράφω το σπίτι μου" stage="practice">
+    <cosy-instruction>✅ Το κατάλαβες;</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… τρία δωμάτια στο διαμέρισμά μου.</cosy-test-question-text>
+            <cosy-test-item correct="true">Υπάρχουν</cosy-test-item>
+            <cosy-test-item>Υπάρχει</cosy-test-item>
+            <cosy-test-item>Είναι</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… μπαλκόνι;</cosy-test-question-text>
+            <cosy-test-item correct="true">Υπάρχει</cosy-test-item>
+            <cosy-test-item>Υπάρχουν</cosy-test-item>
+            <cosy-test-item>Έχει</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Το δωμάτιό μου είναι μικρό … ωραίο.</cosy-test-question-text>
+            <cosy-test-item correct="true">αλλά</cosy-test-item>
+            <cosy-test-item>και</cosy-test-item>
+            <cosy-test-item>ή</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Υπάρχει κήπος.</cosy-select-item-title>
+      <cosy-select-item-title>Υπάρχουν κήπος.</cosy-select-item-title>
+      <cosy-select-item-title>Είναι κήπος στο σπίτι.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Διάβασε: A + B. Μετά αλλάξτε.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l2-to-spiti-mou-s6" title="6. Οι ήχοι: «κ», «γ», «χ»" stage="pronunciation">
+    <cosy-instruction>🔊 Άκου. Επανάλαβε μαζί μου.</cosy-instruction>
+    <cosy-blockquote>κουζίνα /kuˈzi.na/ — «ζ» = /z/
+    κήπος /ˈci.pos/ — «κ» + ι = /c/
+    σπίτι /ˈspi.ti/ — «π» καθαρό
+    μπάνιο /ˈba.ɲo/ — «μπ» = /b/
+    πόρτα /ˈpor.ta/ — «ρ» κυλάει</cosy-blockquote>
+    <ul>
+          <li><strong>κ</strong> πριν από ι, ε = /c/ : κήπος.</li>
+          <li><strong>μπ</strong> = /b/ : μπάνιο.</li>
+          <li><strong>ζ</strong> = /z/ : κουζίνα.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Πώς ακούγεται το «κ» στο «κήπος»;</cosy-test-question-text>
+            <cosy-test-item correct="true">/c/</cosy-test-item>
+            <cosy-test-item>/k/</cosy-test-item>
+            <cosy-test-item>/x/</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Το «μπ» στο «μπάνιο» ακούγεται:</cosy-test-question-text>
+            <cosy-test-item correct="true">/b/</cosy-test-item>
+            <cosy-test-item>/mb/</cosy-test-item>
+            <cosy-test-item>/p/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l2-to-spiti-mou-s7" title="7. Δωμάτιο ή αντικείμενο;" stage="grammar">
+    <cosy-instruction>📦 Βάλε κάθε λέξη στο κουτί της.</cosy-instruction>
+    <cosy-sort id="el-w3l2-sort">
+      <cosy-sort-box label="δωμάτιο" emoji="🚪"/>
+      <cosy-sort-box label="αντικείμενο" emoji="🔑"/>
+      <cosy-sort-item box="0">κουζίνα</cosy-sort-item>
+      <cosy-sort-item box="1">πόρτα</cosy-sort-item>
+      <cosy-sort-item box="0">κρεβατοκάμαρα</cosy-sort-item>
+      <cosy-sort-item box="1">κλειδί</cosy-sort-item>
+      <cosy-sort-item box="0">μπάνιο</cosy-sort-item>
+      <cosy-sort-item box="1">παράθυρο</cosy-sort-item>
+      <cosy-sort-item box="0">σαλόνι</cosy-sort-item>
+      <cosy-sort-item box="1">σκάλα</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l2-to-spiti-mou-s8" title="8. Ο διάλογος: βλέπουμε ένα διαμέρισμα" stage="input">
+    <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>A: Καλημέρα! Υπάρχει διαμέρισμα για νοίκι;
+    B: Ναι, δύο δωμάτια και κουζίνα.
+    A: Υπάρχει μπαλκόνι;
+    B: Ναι, και ένας μικρός κήπος.
+    A: Πόσο κάνει;
+    B: Εξακόσια τον μήνα.
+    A: Είναι ήσυχα;
+    B: Πολύ ήσυχα. Οι γείτονες είναι καλοί.</cosy-blockquote>
+    <cosy-instruction>📚 4 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
+    <cosy-vocabulary title="Νέες λέξεις" language="el">
+      <cosy-vocabulary-item word="νοίκι" pos="noun" cosydata="el:noiki:noun" definition="Το ποσό που πληρώνω για το σπίτι." example="Το νοίκι ανεβαίνει κάθε χρόνο."/>
+      <cosy-vocabulary-item word="μήνας" pos="noun" cosydata="el:minas:noun" definition="χρονικό διάστημα περίπου τριάντα ημερών" example="Αυτός ο μήνας έχει τριάντα ημέρες."/>
+      <cosy-vocabulary-item word="ήσυχος" pos="adjective" cosydata="el:isychos:adjective" definition="που δεν κάνει θόρυβο" example="Το δωμάτιο είναι ήσυχο για διάβασμα."/>
+      <cosy-vocabulary-item word="γείτονας" pos="noun" cosydata="el:geitonas:noun" definition="Το πρόσωπο που μένει δίπλα στο σπίτι μου." example="Ο γείτονας χαιρετά κάθε πρωί."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Το κατάλαβες;</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Το διαμέρισμα είναι για … .</cosy-test-question-text>
+            <cosy-test-item correct="true">νοίκι</cosy-test-item>
+            <cosy-test-item>νοικιάζω</cosy-test-item>
+            <cosy-test-item>νοικιασμένο</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Εξακόσια τον … .</cosy-test-question-text>
+            <cosy-test-item correct="true">μήνα</cosy-test-item>
+            <cosy-test-item>μήνας</cosy-test-item>
+            <cosy-test-item>μήνες</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Ο δρόμος είναι … .</cosy-test-question-text>
+            <cosy-test-item correct="true">ήσυχος</cosy-test-item>
+            <cosy-test-item>ήσυχα</cosy-test-item>
+            <cosy-test-item>ήσυχη</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Διάβασε τον διάλογο με τον δάσκαλο.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l2-to-spiti-mou-s9" title="9. Ρώτα για ένα σπίτι" stage="practice">
+    <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>A: Πόσα δωμάτια υπάρχουν;
+    B: Τρία δωμάτια και ένα μπάνιο.
+    A: Υπάρχει κήπος;
+    B: Όχι, αλλά υπάρχει μπαλκόνι.
+    A: Σου αρέσει;
+    B: Ναι, μου αρέσει πολύ.</cosy-blockquote>
+    <cosy-instruction>✍️ Γράψε.</cosy-instruction>
+    <cosy-input placeholder="Υπάρχει … . Υπάρχουν … ."></cosy-input>
+    <cosy-instruction>👥 Διάβασε: A + B. Μετά αλλάξτε.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l2-to-spiti-mou-s10" title="10. Το σπίτι μου" stage="freer-practice">
+    <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>Μένω σε … .
+    Υπάρχει … και υπάρχουν … .
+    Το αγαπημένο μου δωμάτιο είναι … .
+    Είναι … αλλά … .</cosy-blockquote>
+    <cosy-instruction>✍️ Γράψε.</cosy-instruction>
+    <cosy-input placeholder="Μένω σε … ."></cosy-input>
+    <cosy-instruction>🗣️ Πες το δυνατά.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w3-l2-to-spiti-mou-s11" title="11. Το τέλος" stage="cool-down">
+    <cosy-instruction>✅ Σήμερα ξέρεις:</cosy-instruction>
+    <ul>
+          <li>δώδεκα μέρη: σπίτι, διαμέρισμα, κουζίνα, κρεβατοκάμαρα, μπάνιο, σαλόνι, κήπος, μπαλκόνι, πόρτα, παράθυρο, σκάλα, κλειδί·</li>
+          <li>υπάρχει κουζίνα, υπάρχουν δύο δωμάτια·</li>
+          <li>υπάρχει κήπος; — ναι, υπάρχει / όχι, δεν υπάρχει·</li>
+          <li>μικρό αλλά ζεστό, μεγάλη και φωτεινή.</li>
+        </ul>
+    <cosy-instruction>✍️ Γράψε.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Μένω σε … . Υπάρχει … . Το αγαπημένο μου δωμάτιο είναι … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Στο σπίτι: γράψε έξι προτάσεις για το σπίτι σου με «υπάρχει». Δύο φορές.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

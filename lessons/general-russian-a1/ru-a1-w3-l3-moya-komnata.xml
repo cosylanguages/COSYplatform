@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="ru-a1-w3-l3-moya-komnata" level="A1" language="ru"
+             title="Неделя 3 · Урок 3 — Моя комната" unit="Неделя 3 — Дома">
+  <cosy-slide id="ru-a1-w3-l3-moya-komnata-s1" title="1. Где лампа?" stage="warm-up">
+    <cosy-instruction>👀 Смотри. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Где лампа?
+    B: На столе, рядом с кроватью.
+    A: А книги?
+    B: На полке, перед окном.
+    A: Есть стул?
+    B: Да, под столом.</cosy-blockquote>
+    <cosy-instruction>🙋 Скажи.</cosy-instruction>
+    <cosy-input placeholder="Лампа на … ."></cosy-input>
+    <cosy-instruction>🔁 Ещё раз. Медленно.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l3-moya-komnata-s2" title="2. Двенадцать предметов мебели" stage="input">
+    <cosy-instruction>🔗 Слово → картинка.</cosy-instruction>
+    <cosy-match id="ru-w3l3-match">
+      <cosy-match-item src="lessons/_media/furniture/furniture-0-table.svg" alt="1" answer="стол"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-1-chair.svg" alt="2" answer="стул"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-2-bed.svg" alt="3" answer="кровать"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-3-sofa.svg" alt="4" answer="диван"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-4-armchair.svg" alt="5" answer="кресло"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-5-wardrobe.svg" alt="6" answer="шкаф"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-6-desk.svg" alt="7" answer="письменный стол"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-7-lamp.svg" alt="8" answer="лампа"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-8-shelf.svg" alt="9" answer="полка"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-9-fridge.svg" alt="10" answer="холодильник"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-10-washer.svg" alt="11" answer="стиральная машина"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-11-mirror.svg" alt="12" answer="зеркало"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 слов. Прочитай, что они значат.</cosy-instruction>
+    <cosy-vocabulary title="Мебель" language="ru">
+      <cosy-vocabulary-item word="стол" icon="lessons/_media/furniture/furniture-0-table.svg" pos="noun" cosydata="ru:stol:noun" definition="Предмет мебели с плоской горизонтальной поверхностью." example="На деревянном столе стоит большая белая тарелка."/>
+      <cosy-vocabulary-item word="стул" icon="lessons/_media/furniture/furniture-1-chair.svg" pos="noun" cosydata="ru:stul:noun" definition="Предмет мебели со спинкой для одного человека." example="Студент сидит на удобном деревянном стуле."/>
+      <cosy-vocabulary-item word="кровать" icon="lessons/_media/furniture/furniture-2-bed.svg" pos="noun" cosydata="ru:krovat:noun" definition="Предмет мебели для лежания и сна." example="В комнате стоит большая мягкая кровать."/>
+      <cosy-vocabulary-item word="диван" icon="lessons/_media/furniture/furniture-3-sofa.svg" pos="noun" cosydata="ru:divan:noun" definition="Мягкая мебель для сидения или отдыха." example="Кот спит на диване."/>
+      <cosy-vocabulary-item word="кресло" icon="lessons/_media/furniture/furniture-4-armchair.svg" pos="noun" cosydata="ru:kreslo:noun" definition="Мягкое место для одного." example="Кресло стоит у окна."/>
+      <cosy-vocabulary-item word="шкаф" icon="lessons/_media/furniture/furniture-5-wardrobe.svg" pos="noun" cosydata="ru:shkaf:noun" definition="Мебель для хранения вещей." example="Шкаф стоит в спальне."/>
+      <cosy-vocabulary-item word="письменный стол" icon="lessons/_media/furniture/furniture-6-desk.svg" pos="noun" cosydata="ru:pismennyi-stol:noun" definition="Стол, приспособленный для школьной работы." example="В моей комнате стоит удобный письменный стол."/>
+      <cosy-vocabulary-item word="лампа" icon="lessons/_media/furniture/furniture-7-lamp.svg" pos="noun" cosydata="ru:lampa:noun" definition="Прибор, который даёт свет." example="Лампа освещает комнату."/>
+      <cosy-vocabulary-item word="полка" icon="lessons/_media/furniture/furniture-8-shelf.svg" pos="noun" cosydata="ru:polka:noun" definition="Доска для хранения вещей." example="Полка висит над столом."/>
+      <cosy-vocabulary-item word="холодильник" icon="lessons/_media/furniture/furniture-9-fridge.svg" pos="noun" cosydata="ru:kholodilnik:noun" definition="Устройство для хранения продуктов в холоде." example="Холодильник стоит на кухне."/>
+      <cosy-vocabulary-item word="стиральная машина" icon="lessons/_media/furniture/furniture-10-washer.svg" pos="noun" cosydata="ru:stiralnaya-mashina:noun" definition="Прибор для стирки." example="Стиральная машина работает тихо."/>
+      <cosy-vocabulary-item word="зеркало" icon="lessons/_media/furniture/furniture-11-mirror.svg" pos="noun" cosydata="" definition="в нём видят себя"/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Соедини пары.</cosy-instruction>
+    <cosy-pairs id="ru-w3l3-pairs">
+      <cosy-pair left="кровать" right="спать"/>
+      <cosy-pair left="стул" right="сидеть"/>
+      <cosy-pair left="холодильник" right="еда"/>
+      <cosy-pair left="зеркало" right="смотреть на себя"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l3-moya-komnata-s3" title="3. на, под, рядом с" stage="grammar">
+    <cosy-instruction>🔑 Прочитай правило.</cosy-instruction>
+    <ul>
+          <li>Лампа <strong>на</strong> столе. · Стул <strong>под</strong> столом.</li>
+          <li>Диван <strong>рядом с</strong> окном. · Кровать <strong>перед</strong> дверью.</li>
+          <li>Зеркало <strong>за</strong> шкафом.</li>
+        </ul>
+    <p><strong>на</strong> + предложный падеж: на столе. <strong>под</strong> + творительный: под столом. <strong>рядом с</strong> + творительный: рядом с окном.</p>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Лампа … столе.</cosy-test-question-text>
+            <cosy-test-item correct="true">на</cosy-test-item>
+            <cosy-test-item>в</cosy-test-item>
+            <cosy-test-item>с</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Стул … столом.</cosy-test-question-text>
+            <cosy-test-item correct="true">под</cosy-test-item>
+            <cosy-test-item>на</cosy-test-item>
+            <cosy-test-item>рядом</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Диван рядом … окном.</cosy-test-question-text>
+            <cosy-test-item correct="true">с</cosy-test-item>
+            <cosy-test-item>на</cosy-test-item>
+            <cosy-test-item>в</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/predlozhnyy-padezh-mesto.html" label="Правило: где? предложный падеж"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l3-moya-komnata-s4" title="4. В моей комнате есть …" stage="grammar">
+    <cosy-instruction>🔑 Прочитай правило.</cosy-instruction>
+    <ul>
+          <li>В моей комнате <strong>есть</strong> кровать, стол и шкаф.</li>
+          <li>В моей комнате <strong>большое окно</strong>.</li>
+          <li>Есть два стула и лампа.</li>
+        </ul>
+    <p>Перечисление через <strong>и</strong>: кровать, стол и шкаф. О наличии — «есть»: в комнате есть стол.</p>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>В моей комнате … кровать.</cosy-test-question-text>
+            <cosy-test-item correct="true">есть</cosy-test-item>
+            <cosy-test-item>быть</cosy-test-item>
+            <cosy-test-item>имеет</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>В комнате … два стула.</cosy-test-question-text>
+            <cosy-test-item correct="true">есть</cosy-test-item>
+            <cosy-test-item>быть</cosy-test-item>
+            <cosy-test-item>имеет</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>В комнате … окно.</cosy-test-question-text>
+            <cosy-test-item correct="true">большое</cosy-test-item>
+            <cosy-test-item>большой</cosy-test-item>
+            <cosy-test-item>большая</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/yparchei-kai-yparchoyn.html" label="Правило: есть"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l3-moya-komnata-s5" title="5. Практика: опиши свою комнату" stage="practice">
+    <cosy-instruction>✅ Понятно?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Лампа … столе.</cosy-test-question-text>
+            <cosy-test-item correct="true">на</cosy-test-item>
+            <cosy-test-item>в</cosy-test-item>
+            <cosy-test-item>из</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>В комнате есть … .</cosy-test-question-text>
+            <cosy-test-item correct="true">стол</cosy-test-item>
+            <cosy-test-item>стола</cosy-test-item>
+            <cosy-test-item>столу</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Зеркало … шкафом.</cosy-test-question-text>
+            <cosy-test-item correct="true">за</cosy-test-item>
+            <cosy-test-item>на</cosy-test-item>
+            <cosy-test-item>в</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Стул под столом.</cosy-select-item-title>
+      <cosy-select-item-title>Стул под стола.</cosy-select-item-title>
+      <cosy-select-item-title>Стул под стол.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Читай: A + B. Потом поменяйтесь.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l3-moya-komnata-s6" title="6. Звуки: «ж», «ш», «щ»" stage="pronunciation">
+    <cosy-instruction>🔊 Слушай. Повторяй за мной.</cosy-instruction>
+    <cosy-blockquote>шкаф /ʂkaf/ — «ш» твёрдый
+    лампа /ˈlampə/ — «а» ясно
+    кресло /ˈkrʲeslə/ — «р» мягкое
+    зеркало /ˈzʲerkələ/ — «з» мягкое
+    полка /ˈpolkə/ — «л» твёрдый</cosy-blockquote>
+    <ul>
+          <li><strong>ш</strong> и <strong>ж</strong> всегда твёрдые: шкаф.</li>
+          <li><strong>щ</strong> всегда мягкий.</li>
+          <li>Пишем «полка», слышим /polkə/.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Какой звук всегда твёрдый?</cosy-test-question-text>
+            <cosy-test-item correct="true">ш</cosy-test-item>
+            <cosy-test-item>щ</cosy-test-item>
+            <cosy-test-item>ч</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Какой звук всегда мягкий?</cosy-test-question-text>
+            <cosy-test-item correct="true">щ</cosy-test-item>
+            <cosy-test-item>ш</cosy-test-item>
+            <cosy-test-item>ж</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l3-moya-komnata-s7" title="7. На кухне или в спальне?" stage="grammar">
+    <cosy-instruction>📦 Положи каждое слово в свою коробку.</cosy-instruction>
+    <cosy-sort id="ru-w3l3-sort">
+      <cosy-sort-box label="на кухне" emoji="🍳"/>
+      <cosy-sort-box label="в спальне" emoji="🛏️"/>
+      <cosy-sort-item box="0">холодильник</cosy-sort-item>
+      <cosy-sort-item box="1">кровать</cosy-sort-item>
+      <cosy-sort-item box="0">стиральная машина</cosy-sort-item>
+      <cosy-sort-item box="1">шкаф</cosy-sort-item>
+      <cosy-sort-item box="0">стол</cosy-sort-item>
+      <cosy-sort-item box="1">подушка</cosy-sort-item>
+      <cosy-sort-item box="0">полка</cosy-sort-item>
+      <cosy-sort-item box="1">зеркало</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l3-moya-komnata-s8" title="8. Диалог: новая квартира" stage="input">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: У тебя хорошая комната!
+    B: Спасибо. Здесь есть кровать, стол и шкаф.
+    A: Где шкаф?
+    B: За дверью.
+    A: Есть лампа?
+    B: Да, на столе. Но нет стула!
+    A: Тебе нужен стул.
+    B: Я знаю. Куплю завтра.</cosy-blockquote>
+    <cosy-instruction>📚 4 слов. Прочитай, что они значат.</cosy-instruction>
+    <cosy-vocabulary title="Новые слова" language="ru">
+      <cosy-vocabulary-item word="нужен" pos="noun" cosydata="" definition="без этого нельзя" example="Тебе нужен стул."/>
+      <cosy-vocabulary-item word="купить" pos="verb" cosydata="ru:kupit:verb" definition="Совершить покупку товара за деньги." example="Отец хочет купить новый белый автомобиль."/>
+      <cosy-vocabulary-item word="завтра" pos="adverb" cosydata="ru:zavtra:adverb" definition="В день, который будет после сегодняшнего дня." example="Завтра мой брат пойдёт в школу."/>
+      <cosy-vocabulary-item word="удобный" pos="adjective" cosydata="ru:udobnyi:adjective" definition="Благоприятный для использования, комфортный для человека." example="В нашей гостиной стоит очень удобный мягкий диван."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Понятно?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Тебе … стул.</cosy-test-question-text>
+            <cosy-test-item correct="true">нужен</cosy-test-item>
+            <cosy-test-item>нужна</cosy-test-item>
+            <cosy-test-item>нужно</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Я … стул завтра.</cosy-test-question-text>
+            <cosy-test-item correct="true">куплю</cosy-test-item>
+            <cosy-test-item>купишь</cosy-test-item>
+            <cosy-test-item>купит</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Диван … .</cosy-test-question-text>
+            <cosy-test-item correct="true">удобный</cosy-test-item>
+            <cosy-test-item>удобная</cosy-test-item>
+            <cosy-test-item>удобно</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Читай диалог вместе с учителем.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l3-moya-komnata-s9" title="9. Спроси о комнате" stage="practice">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Что есть в твоей комнате?
+    B: Кровать, стол и два стула.
+    A: Есть полка?
+    B: Да, над столом.
+    A: Где твоя одежда?
+    B: В шкафу.</cosy-blockquote>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-input placeholder="В моей комнате есть … ."></cosy-input>
+    <cosy-instruction>👥 Читай: A + B. Потом поменяйтесь.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l3-moya-komnata-s10" title="10. Моя комната" stage="freer-practice">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>В моей комнате есть … .
+    … рядом с … .
+    Мне нравится моя комната, потому что … .
+    Она … , но … .</cosy-blockquote>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-input placeholder="В моей комнате есть … ."></cosy-input>
+    <cosy-instruction>🗣️ Скажи вслух.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w3-l3-moya-komnata-s11" title="11. Конец" stage="cool-down">
+    <cosy-instruction>✅ Сегодня ты знаешь:</cosy-instruction>
+    <ul>
+          <li>двенадцать предметов: стол, стул, кровать, диван, кресло, шкаф, письменный стол, лампа, полка, холодильник, стиральная машина, зеркало;</li>
+          <li>на столе, под столом, рядом с окном, за дверью;</li>
+          <li>в моей комнате есть кровать, стол и шкаф;</li>
+          <li>в комнате большое окно.</li>
+        </ul>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>В моей комнате есть … . … рядом с … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Дома: написать шесть предложений о своей комнате с «на», «под» и «рядом с». Два раза.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

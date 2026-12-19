@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="it-a1-w3-l3-la-mia-camera" level="A1" language="it"
+             title="Settimana 3 · Lezione 3 — La mia camera" unit="Settimana 3 — A casa">
+  <cosy-slide id="it-a1-w3-l3-la-mia-camera-s1" title="1. Dov’è la lampada?" stage="warm-up">
+    <cosy-instruction>👀 Guarda. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>A: Dov’è la lampada?
+    B: Sulla scrivania, accanto al letto.
+    A: E i libri?
+    B: Sullo scaffale, davanti alla finestra.
+    A: C’è una sedia?
+    B: Sì, sotto la scrivania.</cosy-blockquote>
+    <cosy-instruction>🙋 Dillo.</cosy-instruction>
+    <cosy-input placeholder="La … è sul … ."></cosy-input>
+    <cosy-instruction>🔁 Ancora una volta. Piano.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w3-l3-la-mia-camera-s2" title="2. Dodici mobili" stage="input">
+    <cosy-instruction>🔗 Parola → immagine.</cosy-instruction>
+    <cosy-match id="it-w3l3-match">
+      <cosy-match-item src="lessons/_media/furniture/furniture-0-table.svg" alt="1" answer="tavolo"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-1-chair.svg" alt="2" answer="sedia"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-2-bed.svg" alt="3" answer="letto"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-3-sofa.svg" alt="4" answer="divano"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-4-armchair.svg" alt="5" answer="poltrona"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-5-wardrobe.svg" alt="6" answer="armadio"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-6-desk.svg" alt="7" answer="scrivania"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-7-lamp.svg" alt="8" answer="lampada"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-8-shelf.svg" alt="9" answer="scaffale"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-9-fridge.svg" alt="10" answer="frigorifero"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-10-washer.svg" alt="11" answer="lavatrice"/>
+      <cosy-match-item src="lessons/_media/furniture/furniture-11-mirror.svg" alt="12" answer="specchio"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 parole. Leggi cosa significano.</cosy-instruction>
+    <cosy-vocabulary title="I mobili" language="it">
+      <cosy-vocabulary-item word="tavolo" icon="lessons/_media/furniture/furniture-0-table.svg" pos="noun" cosydata="it:tavolo:noun" definition="Mobile con un piano e le gambe." example="Il tavolo è in cucina."/>
+      <cosy-vocabulary-item word="sedia" icon="lessons/_media/furniture/furniture-1-chair.svg" pos="noun" cosydata="it:sedia:noun" definition="Mobile per sedersi." example="La sedia è accanto al tavolo."/>
+      <cosy-vocabulary-item word="letto" icon="lessons/_media/furniture/furniture-2-bed.svg" pos="noun" cosydata="it:letto:noun" definition="Mobile su cui si dorme." example="Il letto è vicino alla finestra."/>
+      <cosy-vocabulary-item word="divano" icon="lessons/_media/furniture/furniture-3-sofa.svg" pos="noun" cosydata="it:divano:noun" definition="Mobile imbottito per sedersi o sdraiarsi." example="Il gatto dorme sul divano."/>
+      <cosy-vocabulary-item word="poltrona" icon="lessons/_media/furniture/furniture-4-armchair.svg" pos="noun" cosydata="it:poltrona:noun" definition="Sedia grande e comoda." example="La poltrona è accanto al camino."/>
+      <cosy-vocabulary-item word="armadio" icon="lessons/_media/furniture/furniture-5-wardrobe.svg" pos="noun" cosydata="it:armadio:noun" definition="Un mobile per riporre i vestiti." example="I miei vestiti sono nell'armadio."/>
+      <cosy-vocabulary-item word="scrivania" icon="lessons/_media/furniture/furniture-6-desk.svg" pos="noun" cosydata="it:scrivania:noun" definition="Tavolo da lavoro usato per studiare o scrivere." example="Il mio computer si trova sopra la mia scrivania."/>
+      <cosy-vocabulary-item word="lampada" icon="lessons/_media/furniture/furniture-7-lamp.svg" pos="noun" cosydata="it:lampada:noun" definition="Dispositivo che produce luce." example="La lampada del salotto è accesa."/>
+      <cosy-vocabulary-item word="scaffale" icon="lessons/_media/furniture/furniture-8-shelf.svg" pos="noun" cosydata="it:scaffale:noun" definition="Mobile con piani per gli oggetti." example="I libri sono sullo scaffale."/>
+      <cosy-vocabulary-item word="frigorifero" icon="lessons/_media/furniture/furniture-9-fridge.svg" pos="noun" cosydata="it:frigorifero:noun" definition="Apparecchio per conservare il cibo." example="Il latte è nel frigorifero."/>
+      <cosy-vocabulary-item word="lavatrice" icon="lessons/_media/furniture/furniture-10-washer.svg" pos="noun" cosydata="it:lavatrice:noun" definition="Macchina per lavare i vestiti." example="La lavatrice è accesa."/>
+      <cosy-vocabulary-item word="specchio" icon="lessons/_media/furniture/furniture-11-mirror.svg" pos="noun" cosydata="" definition="ci si guarda"/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Unisci le coppie.</cosy-instruction>
+    <cosy-pairs id="it-w3l3-pairs">
+      <cosy-pair left="letto" right="dormire"/>
+      <cosy-pair left="sedia" right="sedersi"/>
+      <cosy-pair left="frigorifero" right="cibo"/>
+      <cosy-pair left="specchio" right="guardarsi"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w3-l3-la-mia-camera-s3" title="3. su, sotto, accanto a" stage="grammar">
+    <cosy-instruction>🔑 Leggi la regola.</cosy-instruction>
+    <ul>
+          <li>La lampada è <strong>sulla</strong> scrivania. · La sedia è <strong>sotto</strong> la scrivania.</li>
+          <li>Il divano è <strong>accanto alla</strong> finestra. · Il letto è <strong>davanti alla</strong> porta.</li>
+          <li>Lo specchio è <strong>dietro</strong> l’armadio.</li>
+        </ul>
+    <p><strong>su</strong> + il = sul, su + la = sulla. <strong>sotto</strong> = in basso. <strong>accanto a</strong> + la = accanto alla.</p>
+    <cosy-instruction>✍️ Scegli.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>La lampada è … scrivania.</cosy-test-question-text>
+            <cosy-test-item correct="true">sulla</cosy-test-item>
+            <cosy-test-item>sul</cosy-test-item>
+            <cosy-test-item>nella</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>La sedia è … la scrivania.</cosy-test-question-text>
+            <cosy-test-item correct="true">sotto</cosy-test-item>
+            <cosy-test-item>su</cosy-test-item>
+            <cosy-test-item>accanto</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Il divano è … alla finestra.</cosy-test-question-text>
+            <cosy-test-item correct="true">accanto</cosy-test-item>
+            <cosy-test-item>sotto</cosy-test-item>
+            <cosy-test-item>davanti</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/it/grammar/a1/topics/preposizioni-luogo.html" label="La regola: le preposizioni di luogo"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w3-l3-la-mia-camera-s4" title="4. Nella mia camera c’è …" stage="grammar">
+    <cosy-instruction>🔑 Leggi la regola.</cosy-instruction>
+    <ul>
+          <li>Nella mia camera <strong>c’è</strong> un letto, una scrivania e uno scaffale.</li>
+          <li>La mia camera <strong>ha</strong> una grande finestra.</li>
+          <li>Ci sono due sedie e una lampada.</li>
+        </ul>
+    <p>Si elenca con <strong>e</strong>: un letto, una scrivania e uno scaffale. «La mia camera ha» è l’altro modo per dire «nella mia camera c’è».</p>
+    <cosy-instruction>✍️ Scegli.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Nella mia camera c’è … letto.</cosy-test-question-text>
+            <cosy-test-item correct="true">un</cosy-test-item>
+            <cosy-test-item>una</cosy-test-item>
+            <cosy-test-item>uno</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Ci sono due … .</cosy-test-question-text>
+            <cosy-test-item correct="true">sedie</cosy-test-item>
+            <cosy-test-item>sedia</cosy-test-item>
+            <cosy-test-item>sedie di</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>La mia camera … una grande finestra.</cosy-test-question-text>
+            <cosy-test-item correct="true">ha</cosy-test-item>
+            <cosy-test-item>ho</cosy-test-item>
+            <cosy-test-item>è</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/it/grammar/a1/topics/c-e-ci-sono.html" label="La regola: c’è e ci sono"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w3-l3-la-mia-camera-s5" title="5. Esercizio: descrivi la tua camera" stage="practice">
+    <cosy-instruction>✅ Hai capito?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>La lampada è … scrivania.</cosy-test-question-text>
+            <cosy-test-item correct="true">sulla</cosy-test-item>
+            <cosy-test-item>alla</cosy-test-item>
+            <cosy-test-item>di</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Nella mia camera c’è … scrivania.</cosy-test-question-text>
+            <cosy-test-item correct="true">una</cosy-test-item>
+            <cosy-test-item>un</cosy-test-item>
+            <cosy-test-item>uno</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Lo specchio è … l’armadio.</cosy-test-question-text>
+            <cosy-test-item correct="true">dietro</cosy-test-item>
+            <cosy-test-item>dietro di</cosy-test-item>
+            <cosy-test-item>dietro al</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Scegli.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">La sedia è sotto la scrivania.</cosy-select-item-title>
+      <cosy-select-item-title>La sedia è sotto della scrivania.</cosy-select-item-title>
+      <cosy-select-item-title>La sedia è sotto scrivania.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Leggi: A + B. Poi scambiatevi.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w3-l3-la-mia-camera-s6" title="6. I suoni: « sc », « gl », le doppie" stage="pronunciation">
+    <cosy-instruction>🔊 Ascolta. Ripeti con me.</cosy-instruction>
+    <cosy-blockquote>scrivania /skri.vaˈni.a/ — « scr » = /skr/
+    sedia /ˈsɛ.dja/ — « di » = /dj/
+    armadio /arˈma.djo/ — « dio » = /djo/
+    specchio /ˈspɛk.kjo/ — « cch » = /kkj/
+    mobili /ˈmɔ.bi.li/ — « o » aperta</cosy-blockquote>
+    <ul>
+          <li><strong>sc</strong> + r = /skr/ : scrivania.</li>
+          <li><strong>cch</strong> = /kkj/ : specchio.</li>
+          <li>L’accento: MO-bili, spe-CCHIO.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Come si pronuncia « sc » in « scrivania » ?</cosy-test-question-text>
+            <cosy-test-item correct="true">/skr/</cosy-test-item>
+            <cosy-test-item>/ʃr/</cosy-test-item>
+            <cosy-test-item>/sr/</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>« cch » in « specchio » è:</cosy-test-question-text>
+            <cosy-test-item correct="true">/kkj/</cosy-test-item>
+            <cosy-test-item>/tʃ/</cosy-test-item>
+            <cosy-test-item>/k/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w3-l3-la-mia-camera-s7" title="7. In cucina o in camera?" stage="grammar">
+    <cosy-instruction>📦 Metti ogni parola nella sua casella.</cosy-instruction>
+    <cosy-sort id="it-w3l3-sort">
+      <cosy-sort-box label="in cucina" emoji="🍳"/>
+      <cosy-sort-box label="in camera" emoji="🛏️"/>
+      <cosy-sort-item box="0">frigorifero</cosy-sort-item>
+      <cosy-sort-item box="1">letto</cosy-sort-item>
+      <cosy-sort-item box="0">lavatrice</cosy-sort-item>
+      <cosy-sort-item box="1">armadio</cosy-sort-item>
+      <cosy-sort-item box="0">tavolo</cosy-sort-item>
+      <cosy-sort-item box="1">cuscino</cosy-sort-item>
+      <cosy-sort-item box="0">scaffale</cosy-sort-item>
+      <cosy-sort-item box="1">specchio</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w3-l3-la-mia-camera-s8" title="8. Il dialogo: un appartamento nuovo" stage="input">
+    <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>A: La tua camera è carina!
+    B: Grazie. C’è un letto, una scrivania e uno scaffale.
+    A: Dov’è l’armadio?
+    B: Dietro la porta.
+    A: C’è una lampada?
+    B: Sì, sulla scrivania. Ma non c’è una sedia!
+    A: Hai bisogno di una sedia.
+    B: Lo so. Ne compro una domani.</cosy-blockquote>
+    <cosy-instruction>📚 4 parole. Leggi cosa significano.</cosy-instruction>
+    <cosy-vocabulary title="Parole nuove" language="it">
+      <cosy-vocabulary-item word="avere bisogno di" pos="phrase" cosydata="it:avere-bisogno-di:phrase" definition="Necessitare di qualcosa o qualcuno." example="Ho bisogno di un bicchiere d'acqua adesso."/>
+      <cosy-vocabulary-item word="comprare" pos="verb" cosydata="it:comprare:verb" definition="Acquistare beni pagando un prezzo in denaro." example="Compro il pane fresco dal fornaio ogni mattina."/>
+      <cosy-vocabulary-item word="domani" pos="adverb" cosydata="it:domani:adverb" definition="Nel giorno successivo a oggi." example="Domani andrò al mercato per comprare la frutta."/>
+      <cosy-vocabulary-item word="comodo" pos="adjective" cosydata="it:comodo:adjective" definition="Che offre grande agio e comodità al corpo." example="Questo divano del soggiorno è veramente comodo."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Hai capito?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Hai … di una sedia.</cosy-test-question-text>
+            <cosy-test-item correct="true">bisogno</cosy-test-item>
+            <cosy-test-item>bisogna</cosy-test-item>
+            <cosy-test-item>bisogni</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Ne … una domani.</cosy-test-question-text>
+            <cosy-test-item correct="true">compro</cosy-test-item>
+            <cosy-test-item>compra</cosy-test-item>
+            <cosy-test-item>comprare</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Il divano è … .</cosy-test-question-text>
+            <cosy-test-item correct="true">comodo</cosy-test-item>
+            <cosy-test-item>comodamente</cosy-test-item>
+            <cosy-test-item>comodità</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Leggi il dialogo con l’insegnante.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w3-l3-la-mia-camera-s9" title="9. Chiedi di una camera" stage="practice">
+    <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>A: Che cosa c’è nella tua camera?
+    B: Un letto, una scrivania e due sedie.
+    A: C’è uno scaffale?
+    B: Sì, sopra la scrivania.
+    A: Dove tieni i vestiti?
+    B: Nell’armadio.</cosy-blockquote>
+    <cosy-instruction>✍️ Scrivi.</cosy-instruction>
+    <cosy-input placeholder="Nella mia camera c’è … ."></cosy-input>
+    <cosy-instruction>👥 Leggi: A + B. Poi scambiatevi.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w3-l3-la-mia-camera-s10" title="10. La mia camera" stage="freer-practice">
+    <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>Nella mia camera c’è … .
+    La … è accanto al … .
+    Mi piace la mia camera perché … .
+    È … ma … .</cosy-blockquote>
+    <cosy-instruction>✍️ Scrivi.</cosy-instruction>
+    <cosy-input placeholder="Nella mia camera c’è … ."></cosy-input>
+    <cosy-instruction>🗣️ Dillo ad alta voce.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w3-l3-la-mia-camera-s11" title="11. La fine" stage="cool-down">
+    <cosy-instruction>✅ Oggi sai:</cosy-instruction>
+    <ul>
+          <li>dodici mobili: tavolo, sedia, letto, divano, poltrona, armadio, scrivania, lampada, scaffale, frigorifero, lavatrice, specchio;</li>
+          <li>sulla scrivania, sotto il letto, accanto alla finestra, dietro la porta;</li>
+          <li>nella mia camera c’è un letto, una scrivania e uno scaffale;</li>
+          <li>la mia camera ha una grande finestra.</li>
+        </ul>
+    <cosy-instruction>✍️ Scrivi.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Nella mia camera c’è … . La … è accanto al … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 A casa: scrivere sei frasi sulla tua camera con su, sotto e accanto a. Due volte.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>
