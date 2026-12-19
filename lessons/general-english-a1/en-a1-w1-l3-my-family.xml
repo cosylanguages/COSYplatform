@@ -3,7 +3,7 @@
              title="Week 1 · Lesson 3 — My family" unit="Week 1 — My family">
   <cosy-slide id="en-a1-w1-l3-my-family-s1" title="1. This is my family" stage="warm-up">
     <cosy-instruction>👀 Look. 🎧 Listen.</cosy-instruction>
-    <cosy-image src="lessons/_media/family/family-0-family.svg" alt="My family" caption="My family"/>
+    <cosy-image src="lessons/_media/family-scenes/family.svg" alt="My family" caption="My family"/>
     <cosy-blockquote>A: Look! This is my family.
     B: Who is this?
     A: This is my father. His name is Tom.
@@ -17,34 +17,34 @@
     <cosy-record time="60"/>
   </cosy-slide>
 
-  <cosy-slide id="en-a1-w1-l3-my-family-s2" title="2. Family and pets: thirteen new words" stage="input">
+  <cosy-slide id="en-a1-w1-l3-my-family-s2" title="2. Family words: eleven new words" stage="input">
     <cosy-instruction>🔗 Word → picture.</cosy-instruction>
     <cosy-match id="en-w1l3-match">
-      <cosy-match-item src="lessons/_media/family/family-1-father.svg" alt="1" answer="father"/>
-      <cosy-match-item src="lessons/_media/family/family-2-mother.svg" alt="2" answer="mother"/>
-      <cosy-match-item src="lessons/_media/family/family-3-son.svg" alt="3" answer="son"/>
-      <cosy-match-item src="lessons/_media/family/family-4-daughter.svg" alt="4" answer="daughter"/>
-      <cosy-match-item src="lessons/_media/family/family-5-brother.svg" alt="5" answer="brother"/>
-      <cosy-match-item src="lessons/_media/family/family-6-sister.svg" alt="6" answer="sister"/>
-      <cosy-match-item src="lessons/_media/family/family-7-husband.svg" alt="7" answer="husband"/>
-      <cosy-match-item src="lessons/_media/family/family-8-wife.svg" alt="8" answer="wife"/>
-      <cosy-match-item src="lessons/_media/family/family-9-friend.svg" alt="9" answer="friend"/>
+      <cosy-match-item src="lessons/_media/family-scenes/dog.svg" alt="1" answer="dog"/>
+      <cosy-match-item src="lessons/_media/family-scenes/cat.svg" alt="2" answer="cat"/>
+      <cosy-match-item src="lessons/_media/family-scenes/family.svg" alt="3" answer="family"/>
+      <cosy-match-item src="lessons/_media/family-scenes/husband.svg" alt="4" answer="husband"/>
+      <cosy-match-item src="lessons/_media/family-scenes/wife.svg" alt="5" answer="wife"/>
+      <cosy-match-item src="lessons/_media/family-scenes/brother.svg" alt="6" answer="brother"/>
+      <cosy-match-item src="lessons/_media/family-scenes/sister.svg" alt="7" answer="sister"/>
+      <cosy-match-item src="lessons/_media/family-scenes/daughter.svg" alt="8" answer="daughter"/>
+      <cosy-match-item src="lessons/_media/family-scenes/son.svg" alt="9" answer="son"/>
+      <cosy-match-item src="lessons/_media/family-scenes/father.svg" alt="10" answer="father"/>
+      <cosy-match-item src="lessons/_media/family-scenes/mother.svg" alt="11" answer="mother"/>
       </cosy-match>
-    <cosy-instruction>📚 13 words. Read what they mean.</cosy-instruction>
+    <cosy-instruction>📚 11 words. Read what they mean.</cosy-instruction>
     <cosy-vocabulary title="Family words" language="en">
-      <cosy-vocabulary-item word="father" icon="lessons/_media/family/family-1-father.svg" pos="noun" cosydata="en:father:noun" definition="a male parent of a child" example="My father works in an office."/>
-      <cosy-vocabulary-item word="mother" icon="lessons/_media/family/family-2-mother.svg" pos="noun" cosydata="en:mother:noun" definition="a female parent of a child" example="My mother cooks delicious food."/>
-      <cosy-vocabulary-item word="son" icon="lessons/_media/family/family-3-son.svg" pos="noun" cosydata="en:son:noun" definition="a male child of parents" example="Their son goes to primary school."/>
-      <cosy-vocabulary-item word="daughter" icon="lessons/_media/family/family-4-daughter.svg" pos="noun" cosydata="en:daughter:noun" definition="a female child of parents" example="Our daughter plays piano very well."/>
-      <cosy-vocabulary-item word="brother" icon="lessons/_media/family/family-5-brother.svg" pos="noun" cosydata="en:brother:noun" definition="a boy or man with same parents" example="My brother plays soccer with me."/>
-      <cosy-vocabulary-item word="sister" icon="lessons/_media/family/family-6-sister.svg" pos="noun" cosydata="en:sister:noun" definition="a girl or woman with same parents" example="My sister reads books at home."/>
-      <cosy-vocabulary-item word="husband" icon="lessons/_media/family/family-7-husband.svg" pos="noun" cosydata="en:husband:noun" definition="the man that a woman is married to" example="Her husband works as a doctor."/>
-      <cosy-vocabulary-item word="wife" icon="lessons/_media/family/family-8-wife.svg" pos="noun" cosydata="en:wife:noun" definition="the woman that a man is married to" example="His wife cooks fresh vegetable soup."/>
-      <cosy-vocabulary-item word="friend" icon="lessons/_media/family/family-9-friend.svg" pos="noun" cosydata="en:friend:noun" definition="a person you like and know" example="I played games with my friend."/>
-      <cosy-vocabulary-item word="family" icon="lessons/_media/family/family-0-family.svg" pos="noun" cosydata="" definition="a group of people who are related" example="My family is small."/>
-      <cosy-vocabulary-item word="cat" pos="noun" cosydata="" definition="a small animal that lives with people" example="The cat sleeps on the chair."/>
-      <cosy-vocabulary-item word="dog" pos="noun" cosydata="" definition="an animal that lives with people" example="Our dog is black."/>
-      <cosy-vocabulary-item word="pet" pos="noun" cosydata="" definition="an animal you keep at home" example="A cat is a pet."/>
+      <cosy-vocabulary-item word="dog" icon="lessons/_media/family-scenes/icon-dog.svg" pos="noun" cosydata="en:dog:noun" definition="a loyal pet animal that barks" example="The dog runs in a green park."/>
+      <cosy-vocabulary-item word="cat" icon="lessons/_media/family-scenes/icon-cat.svg" pos="noun" cosydata="en:cat:noun" definition="a small animal that people often keep as a pet" example="The cat sleeps on a sofa."/>
+      <cosy-vocabulary-item word="family" icon="lessons/_media/family-scenes/icon-family.svg" pos="noun" cosydata="en:family:noun" definition="a group of related people living together" example="I love my family very much."/>
+      <cosy-vocabulary-item word="husband" icon="lessons/_media/people/bust-man.svg" pos="noun" cosydata="en:husband:noun" definition="the man that a woman is married to" example="Her husband works as a doctor."/>
+      <cosy-vocabulary-item word="wife" icon="lessons/_media/people/bust-woman.svg" pos="noun" cosydata="en:wife:noun" definition="the woman that a man is married to" example="His wife cooks fresh vegetable soup."/>
+      <cosy-vocabulary-item word="brother" icon="lessons/_media/people/bust-boy.svg" pos="noun" cosydata="en:brother:noun" definition="a boy or man with same parents" example="My brother plays soccer with me."/>
+      <cosy-vocabulary-item word="sister" icon="lessons/_media/people/bust-girl.svg" pos="noun" cosydata="en:sister:noun" definition="a girl or woman with same parents" example="My sister reads books at home."/>
+      <cosy-vocabulary-item word="daughter" icon="lessons/_media/people/bust-girl.svg" pos="noun" cosydata="en:daughter:noun" definition="a female child of parents" example="Our daughter plays piano very well."/>
+      <cosy-vocabulary-item word="son" icon="lessons/_media/people/bust-boy.svg" pos="noun" cosydata="en:son:noun" definition="a male child of parents" example="Their son goes to primary school."/>
+      <cosy-vocabulary-item word="father" icon="lessons/_media/people/bust-man.svg" pos="noun" cosydata="en:father:noun" definition="a male parent of a child" example="My father works in an office."/>
+      <cosy-vocabulary-item word="mother" icon="lessons/_media/people/bust-woman.svg" pos="noun" cosydata="en:mother:noun" definition="a female parent of a child" example="My mother cooks delicious food."/>
       </cosy-vocabulary>
     <cosy-instruction>↔️ Join the pairs.</cosy-instruction>
     <cosy-pairs id="en-w1l3-pairs">
@@ -206,9 +206,9 @@
     A: That is a family!</cosy-blockquote>
     <cosy-instruction>📚 4 words. Read what they mean.</cosy-instruction>
     <cosy-vocabulary title="New words" language="en">
-      <cosy-vocabulary-item word="family" pos="noun" cosydata="en:family:noun" definition="a group of related people living together" example="I love my family very much."/>
       <cosy-vocabulary-item word="child" pos="noun" cosydata="en:child:noun" definition="a young human boy or girl" example="The child ran into the garden."/>
-      <cosy-vocabulary-item word="dog" pos="noun" cosydata="en:dog:noun" definition="a loyal pet animal that barks" example="The dog runs in a green park."/>
+      <cosy-vocabulary-item word="eyes" pos="noun" cosydata="" definition="the two parts of the face you see with" example="He has your eyes!"/>
+      <cosy-vocabulary-item word="name" pos="verb" cosydata="en:name:verb" definition="To give a word to a person or thing." example="They will name the baby after her grandmother."/>
       <cosy-vocabulary-item word="photo" pos="noun" cosydata="en:photo:noun" definition="a photograph taken with a camera" example="Take a photo of the family."/>
       </cosy-vocabulary>
     <cosy-instruction>✅ Did you get it?</cosy-instruction>
@@ -265,7 +265,7 @@
   <cosy-slide id="en-a1-w1-l3-my-family-s11" title="11. The end" stage="cool-down">
     <cosy-instruction>✅ Today you know:</cosy-instruction>
     <ul>
-          <li>thirteen family and pet words: father, mother, son, daughter, brother, sister, husband, wife, friend, family, cat, dog, pet;</li>
+          <li>eleven family words: dog, cat, family, husband, wife, brother, sister, daughter, son, father, mother;</li>
           <li>have and has: I have, you have, he has, she has, we have, they have;</li>
           <li>my, your, his, her, our, their;</li>
           <li>«This is …», «Who is this?», «Do you have a brother?».</li>
@@ -274,7 +274,7 @@
     <cosy-essay>
           <cosy-essay-topic>This is my family. This is my … . His / Her name is … . I have … .</cosy-essay-topic>
         </cosy-essay>
-    <cosy-instruction>🏠 Home: the thirteen family and pet words with my and his/her. Twice.</cosy-instruction>
+    <cosy-instruction>🏠 Home: the eleven family words with my and his/her. Twice.</cosy-instruction>
     <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
   </cosy-slide>
 </cosy-lesson>

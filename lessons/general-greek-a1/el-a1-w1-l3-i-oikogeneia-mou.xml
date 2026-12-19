@@ -3,7 +3,7 @@
              title="Εβδομάδα 1 · Μάθημα 3 — Η οικογένειά μου" unit="Εβδομάδα 1 — Η οικογένειά μου">
   <cosy-slide id="el-a1-w1-l3-i-oikogeneia-mou-s1" title="1. Αυτή είναι η οικογένειά μου" stage="warm-up">
     <cosy-instruction>👀 Κοίτα. 🎧 Άκου.</cosy-instruction>
-    <cosy-image src="lessons/_media/family/family-0-family.svg" alt="Η οικογένειά μου" caption="Η οικογένειά μου"/>
+    <cosy-image src="lessons/_media/family-scenes/family.svg" alt="Η οικογένειά μου" caption="Η οικογένειά μου"/>
     <cosy-blockquote>A: Κοίτα! Αυτή είναι η οικογένειά μου.
     B: Ποιος είναι αυτός;
     A: Αυτός είναι ο πατέρας μου. Τον λένε Τομ.
@@ -17,34 +17,34 @@
     <cosy-record time="60"/>
   </cosy-slide>
 
-  <cosy-slide id="el-a1-w1-l3-i-oikogeneia-mou-s2" title="2. Η οικογένεια και τα κατοικίδια: δεκατρείς νέες λέξεις" stage="input">
+  <cosy-slide id="el-a1-w1-l3-i-oikogeneia-mou-s2" title="2. Οι λέξεις της οικογένειας: έντεκα λέξεις" stage="input">
     <cosy-instruction>🔗 Λέξη → εικόνα.</cosy-instruction>
     <cosy-match id="el-w1l3-match">
-      <cosy-match-item src="lessons/_media/family/family-1-father.svg" alt="1" answer="πατέρας"/>
-      <cosy-match-item src="lessons/_media/family/family-2-mother.svg" alt="2" answer="μητέρα"/>
-      <cosy-match-item src="lessons/_media/family/family-3-son.svg" alt="3" answer="γιος"/>
-      <cosy-match-item src="lessons/_media/family/family-4-daughter.svg" alt="4" answer="κόρη"/>
-      <cosy-match-item src="lessons/_media/family/family-5-brother.svg" alt="5" answer="αδερφός"/>
-      <cosy-match-item src="lessons/_media/family/family-6-sister.svg" alt="6" answer="αδερφή"/>
-      <cosy-match-item src="lessons/_media/family/family-7-husband.svg" alt="7" answer="σύζυγος"/>
-      <cosy-match-item src="lessons/_media/family/family-8-wife.svg" alt="8" answer="γυναίκα"/>
-      <cosy-match-item src="lessons/_media/family/family-9-friend.svg" alt="9" answer="φίλος"/>
+      <cosy-match-item src="lessons/_media/family-scenes/dog.svg" alt="1" answer="σκύλος"/>
+      <cosy-match-item src="lessons/_media/family-scenes/cat.svg" alt="2" answer="γάτα"/>
+      <cosy-match-item src="lessons/_media/family-scenes/family.svg" alt="3" answer="οικογένεια"/>
+      <cosy-match-item src="lessons/_media/family-scenes/husband.svg" alt="4" answer="σύζυγος"/>
+      <cosy-match-item src="lessons/_media/family-scenes/wife.svg" alt="5" answer="γυναίκα"/>
+      <cosy-match-item src="lessons/_media/family-scenes/brother.svg" alt="6" answer="αδερφός"/>
+      <cosy-match-item src="lessons/_media/family-scenes/sister.svg" alt="7" answer="αδερφή"/>
+      <cosy-match-item src="lessons/_media/family-scenes/daughter.svg" alt="8" answer="κόρη"/>
+      <cosy-match-item src="lessons/_media/family-scenes/son.svg" alt="9" answer="γιος"/>
+      <cosy-match-item src="lessons/_media/family-scenes/father.svg" alt="10" answer="πατέρας"/>
+      <cosy-match-item src="lessons/_media/family-scenes/mother.svg" alt="11" answer="μητέρα"/>
       </cosy-match>
-    <cosy-instruction>📚 13 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
+    <cosy-instruction>📚 11 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
     <cosy-vocabulary title="Οι λέξεις της οικογένειας" language="el">
-      <cosy-vocabulary-item word="πατέρας" icon="lessons/_media/family/family-1-father.svg" pos="noun" cosydata="el:pateras:noun" definition="ο άνδρας που έχει παιδί" example="Ο πατέρας μου εργάζεται σκληρά."/>
-      <cosy-vocabulary-item word="μητέρα" icon="lessons/_media/family/family-2-mother.svg" pos="noun" cosydata="el:mitera:noun" definition="η γυναίκα που έχει γεννήσει ένα παιδί" example="Η μητέρα μου μαγειρεύει νόστιμα."/>
-      <cosy-vocabulary-item word="γιος" icon="lessons/_media/family/family-3-son.svg" pos="noun" cosydata="el:gios:noun" definition="το αρσενικό παιδί μιας οικογένειας" example="Ο γιος τους πηγαίνει στο σχολείο."/>
-      <cosy-vocabulary-item word="κόρη" icon="lessons/_media/family/family-4-daughter.svg" pos="noun" cosydata="el:kori:noun" definition="το θηλυκό παιδί μιας οικογένειας" example="Η κόρη της είναι πολύ έξυπνη."/>
-      <cosy-vocabulary-item word="αδερφός" icon="lessons/_media/family/family-5-brother.svg" pos="noun" cosydata="el:aderfos:noun" definition="Το αρσενικό παιδί των ίδιων γονέων." example="Ο αδερφός μου είναι πιο μεγάλος."/>
-      <cosy-vocabulary-item word="αδερφή" icon="lessons/_media/family/family-6-sister.svg" pos="noun" cosydata="el:aderfi:noun" definition="Το θηλυκό παιδί των ίδιων γονέων." example="Η αδερφή μου μένει στην Αθήνα."/>
-      <cosy-vocabulary-item word="σύζυγος" icon="lessons/_media/family/family-7-husband.svg" pos="noun" cosydata="el:syzygos-gynaika:noun" definition="η γυναίκα με την οποία είναι κανείς παντρεμένος" example="Η σύζυγός του εργάζεται στο τραπεζικό κατάστημα."/>
-      <cosy-vocabulary-item word="γυναίκα" icon="lessons/_media/family/family-8-wife.svg" pos="noun" cosydata="el:gynaika:noun" definition="ενήλικος άνθρωπος θηλυκού γένους" example="Η γυναίκα διαβάζει εφημερίδα."/>
-      <cosy-vocabulary-item word="φίλος" icon="lessons/_media/family/family-9-friend.svg" pos="noun" cosydata="el:filos:noun" definition="πρόσωπο με το οποίο συνδέεται κανείς με φιλία" example="Ο φίλος μου με βοηθάει πάντα."/>
-      <cosy-vocabulary-item word="οικογένεια" icon="lessons/_media/family/family-0-family.svg" pos="ουσιαστικό (θηλυκό)" cosydata="" definition="οι άνθρωποι που είναι συγγενείς" example="Η οικογένειά μου είναι μικρή."/>
-      <cosy-vocabulary-item word="γάτα" pos="ουσιαστικό (θηλυκό)" cosydata="" definition="ένα μικρό ζώο που ζει με ανθρώπους" example="Η γάτα κοιμάται στην καρέκλα."/>
-      <cosy-vocabulary-item word="σκύλος" pos="ουσιαστικό (αρσενικό)" cosydata="" definition="ένα ζώο που ζει με ανθρώπους" example="Ο σκύλος μας είναι μαύρος."/>
-      <cosy-vocabulary-item word="κατοικίδιο" pos="ουσιαστικό (ουδέτερο)" cosydata="" definition="ένα ζώο που ζει στο σπίτι" example="Η γάτα είναι κατοικίδιο."/>
+      <cosy-vocabulary-item word="σκύλος" icon="lessons/_media/family-scenes/icon-dog.svg" pos="ουσιαστικό (αρσενικό)" cosydata="el:skylos:noun" definition="πιστό κατοικίδιο ζώο που γαβγίζει" example="Ο σκύλος τρέχει στον κήπο."/>
+      <cosy-vocabulary-item word="γάτα" icon="lessons/_media/family-scenes/icon-cat.svg" pos="ουσιαστικό (θηλυκό)" cosydata="el:gata:noun" definition="μικρό κατοικίδιο ζώο που νιαουρίζει" example="Η γάτα κοιμάται στον καναπέ."/>
+      <cosy-vocabulary-item word="οικογένεια" icon="lessons/_media/family-scenes/icon-family.svg" pos="ουσιαστικό (θηλυκό)" cosydata="el:oikogeneia:noun" definition="σύνολο ανθρώπων που συνδέονται με συγγένεια" example="Έχουμε μεγάλη και αγαπημένη οικογένεια."/>
+      <cosy-vocabulary-item word="σύζυγος" icon="lessons/_media/people/bust-man.svg" pos="ουσιαστικό (αρσενικό)" cosydata="el:syzygos-gynaika:noun" definition="η γυναίκα με την οποία είναι κανείς παντρεμένος" example="Η σύζυγός του εργάζεται στο τραπεζικό κατάστημα."/>
+      <cosy-vocabulary-item word="γυναίκα" icon="lessons/_media/people/bust-woman.svg" pos="ουσιαστικό (θηλυκό)" cosydata="el:gynaika:noun" definition="ενήλικος άνθρωπος θηλυκού γένους" example="Η γυναίκα διαβάζει εφημερίδα."/>
+      <cosy-vocabulary-item word="αδερφός" icon="lessons/_media/people/bust-boy.svg" pos="ουσιαστικό (αρσενικό)" cosydata="el:aderfos:noun" definition="Το αρσενικό παιδί των ίδιων γονέων." example="Ο αδερφός μου είναι πιο μεγάλος."/>
+      <cosy-vocabulary-item word="αδερφή" icon="lessons/_media/people/bust-girl.svg" pos="ουσιαστικό (θηλυκό)" cosydata="el:aderfi:noun" definition="Το θηλυκό παιδί των ίδιων γονέων." example="Η αδερφή μου μένει στην Αθήνα."/>
+      <cosy-vocabulary-item word="κόρη" icon="lessons/_media/people/bust-girl.svg" pos="ουσιαστικό (θηλυκό)" cosydata="el:kori:noun" definition="το θηλυκό παιδί μιας οικογένειας" example="Η κόρη της είναι πολύ έξυπνη."/>
+      <cosy-vocabulary-item word="γιος" icon="lessons/_media/people/bust-boy.svg" pos="ουσιαστικό (αρσενικό)" cosydata="el:gios:noun" definition="το αρσενικό παιδί μιας οικογένειας" example="Ο γιος τους πηγαίνει στο σχολείο."/>
+      <cosy-vocabulary-item word="πατέρας" icon="lessons/_media/people/bust-man.svg" pos="ουσιαστικό (αρσενικό)" cosydata="el:pateras:noun" definition="ο άνδρας που έχει παιδί" example="Ο πατέρας μου εργάζεται σκληρά."/>
+      <cosy-vocabulary-item word="μητέρα" icon="lessons/_media/people/bust-woman.svg" pos="ουσιαστικό (θηλυκό)" cosydata="el:mitera:noun" definition="η γυναίκα που έχει γεννήσει ένα παιδί" example="Η μητέρα μου μαγειρεύει νόστιμα."/>
       </cosy-vocabulary>
     <cosy-instruction>↔️ Ένωσε τα ζευγάρια.</cosy-instruction>
     <cosy-pairs id="el-w1l3-pairs">
@@ -207,9 +207,9 @@
     A: Είναι οικογένεια!</cosy-blockquote>
     <cosy-instruction>📚 4 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
     <cosy-vocabulary title="Νέες λέξεις" language="el">
-      <cosy-vocabulary-item word="οικογένεια" pos="noun" cosydata="el:oikogeneia:noun" definition="σύνολο ανθρώπων που συνδέονται με συγγένεια" example="Έχουμε μεγάλη και αγαπημένη οικογένεια."/>
       <cosy-vocabulary-item word="παιδί" pos="noun" cosydata="el:paidi:noun" definition="νεαρό αεροδιάγραμμα ή τέκνο" example="Το παιδί παίζει στο πάρκο."/>
-      <cosy-vocabulary-item word="σκύλος" pos="noun" cosydata="el:skylos:noun" definition="πιστό κατοικίδιο ζώο που γαβγίζει" example="Ο σκύλος τρέχει στον κήπο."/>
+      <cosy-vocabulary-item word="μάτια" pos="noun" cosydata="" definition="τα δύο μέρη του προσώπου με τα οποία βλέπεις" example="Έχει τα μάτια σου!"/>
+      <cosy-vocabulary-item word="όνομα" pos="noun" cosydata="el:onoma:noun" definition="λέξη με την οποία προσδιορίζεται κάποιος" example="Το όνομά μου είναι Γιώργος."/>
       <cosy-vocabulary-item word="φωτογραφία" pos="noun" cosydata="el:fotografia:noun" definition="Μια εικόνα που τραβάμε με μηχανή." example="Η φωτογραφία δείχνει την παραλία."/>
       </cosy-vocabulary>
     <cosy-instruction>✅ Το κατάλαβες;</cosy-instruction>
@@ -266,7 +266,7 @@
   <cosy-slide id="el-a1-w1-l3-i-oikogeneia-mou-s11" title="11. Το τέλος" stage="cool-down">
     <cosy-instruction>✅ Σήμερα ξέρεις:</cosy-instruction>
     <ul>
-          <li>δεκατρείς λέξεις για την οικογένεια και τα κατοικίδια: πατέρας, μητέρα, γιος, κόρη, αδερφός, αδερφή, σύζυγος, γυναίκα, φίλος, οικογένεια, γάτα, σκύλος, κατοικίδιο·</li>
+          <li>έντεκα λέξεις: σκύλος, γάτα, οικογένεια, σύζυγος, γυναίκα, αδερφός, αδερφή, κόρη, γιος, πατέρας, μητέρα·</li>
           <li>το ρήμα έχω: έχω, έχεις, έχει, έχουμε, έχετε, έχουν·</li>
           <li>η κτητική μετά το ουσιαστικό: ο πατέρας μου, η μητέρα σου·</li>
           <li>«Αυτός είναι …», «Ποιος είναι;», «Έχεις αδερφό;».</li>
@@ -275,7 +275,7 @@
     <cosy-essay>
           <cosy-essay-topic>Αυτή είναι η οικογένειά μου. Αυτός είναι ο … . Τον / Την λένε … . Έχω … .</cosy-essay-topic>
         </cosy-essay>
-    <cosy-instruction>🏠 Στο σπίτι: τις δεκατρείς λέξεις για την οικογένεια και τα κατοικίδια με «μου». Δύο φορές.</cosy-instruction>
+    <cosy-instruction>🏠 Στο σπίτι: τις έντεκα λέξεις με «μου». Δύο φορές.</cosy-instruction>
     <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
   </cosy-slide>
 </cosy-lesson>

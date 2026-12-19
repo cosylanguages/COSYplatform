@@ -7,98 +7,101 @@ says it.
 """
 from .common import Deck, S, CREDIT, ins, image, quote, inp, rec, match, vocab, pairs, test, select, sort, link, essay, bullets, para, word
 
-FAMILY = 'family/'
+SCENES = 'family-scenes/'
+BUSTS = 'people/'
+LEGACY = 'family/'
 
 WORDS = {
     'en': [
-        ('father', 'family-1-father.svg', 'a male parent'),
-        ('mother', 'family-2-mother.svg', 'a female parent'),
-        ('son', 'family-3-son.svg', 'a male child'),
-        ('daughter', 'family-4-daughter.svg', 'a female child'),
-        ('brother', 'family-5-brother.svg', 'a boy or man with the same parents as you'),
-        ('sister', 'family-6-sister.svg', 'a girl or woman with the same parents as you'),
-        ('husband', 'family-7-husband.svg', 'the man a woman is married to'),
-        ('wife', 'family-8-wife.svg', 'the woman a man is married to'),
-        ('friend', 'family-9-friend.svg', 'a person you like and know well'),
+        ('dog', ('dog', 'icon-dog'), 'a pet that barks and wags its tail', 'The dog is in the garden.'),
+        ('cat', ('cat', 'icon-cat'), 'a small pet that says meow', 'The cat sleeps on the chair.'),
+        ('family', ('family', 'icon-family'), 'parents and their children', 'My family is small.'),
+        ('husband', ('husband', 'bust-man'), 'the man a woman is married to', 'Tom is her husband.'),
+        ('wife', ('wife', 'bust-woman'), 'the woman a man is married to', 'Lisa is his wife.'),
+        ('brother', ('brother', 'bust-boy'), 'a boy or man with the same parents as you', 'I have one brother.'),
+        ('sister', ('sister', 'bust-girl'), 'a girl or woman with the same parents as you', 'She has two sisters.'),
+        ('daughter', ('daughter', 'bust-girl'), 'a girl or woman in relation to her parents', 'Their daughter is six.'),
+        ('son', ('son', 'bust-boy'), 'a boy or man in relation to his parents', 'My son is at school.'),
+        ('father', ('father', 'bust-man'), 'a male parent', 'My father is a teacher.'),
+        ('mother', ('mother', 'bust-woman'), 'a female parent', 'Her mother is a doctor.'),
     ],
     'fr': [
-        ('père', 'family-1-father.svg', 'le parent masculin'),
-        ('mère', 'family-2-mother.svg', 'le parent féminin'),
-        ('fils', 'family-3-son.svg', 'l’enfant de sexe masculin'),
-        ('fille', 'family-4-daughter.svg', 'l’enfant de sexe féminin'),
-        ('frère', 'family-5-brother.svg', 'le garçon qui a les mêmes parents que toi'),
-        ('sœur', 'family-6-sister.svg', 'la fille qui a les mêmes parents que toi'),
-        ('mari', 'family-7-husband.svg', 'l’homme marié, vu par sa femme'),
-        ('femme', 'family-8-wife.svg', 'l’épouse, vue par son mari'),
-        ('ami', 'family-9-friend.svg', 'la personne que tu aimes bien'),
+        ('chien', ('dog', 'icon-dog'), 'un animal de compagnie qui aboie', 'Le chien est dans le jardin.'),
+        ('chat', ('cat', 'icon-cat'), 'un petit animal de compagnie qui miaule', 'Le chat dort sur la chaise.'),
+        ('famille', ('family', 'icon-family'), 'les parents et leurs enfants', 'Ma famille est petite.'),
+        ('mari', ('husband', 'bust-man'), 'l’homme marié, vu par sa femme', 'Tom est son mari.'),
+        ('femme', ('wife', 'bust-woman'), 'l’épouse, vue par son mari', 'Lisa est sa femme.'),
+        ('frère', ('brother', 'bust-boy'), 'le garçon qui a les mêmes parents que toi', 'J’ai un frère.'),
+        ('sœur', ('sister', 'bust-girl'), 'la fille qui a les mêmes parents que toi', 'Elle a deux sœurs.'),
+        ('fille', ('daughter', 'bust-girl'), 'l’enfant de sexe féminin', 'Leur fille a six ans.'),
+        ('fils', ('son', 'bust-boy'), 'l’enfant de sexe masculin', 'Mon fils est à l’école.'),
+        ('père', ('father', 'bust-man'), 'le parent masculin', 'Mon père est professeur.'),
+        ('mère', ('mother', 'bust-woman'), 'le parent féminin', 'Sa mère est médecin.'),
     ],
     'it': [
-        ('padre', 'family-1-father.svg', 'il genitore maschio'),
-        ('madre', 'family-2-mother.svg', 'la genitrice femmina'),
-        ('figlio', 'family-3-son.svg', 'il bambino di una famiglia'),
-        ('figlia', 'family-4-daughter.svg', 'la bambina di una famiglia'),
-        ('fratello', 'family-5-brother.svg', 'il ragazzo con gli stessi genitori'),
-        ('sorella', 'family-6-sister.svg', 'la ragazza con gli stessi genitori'),
-        ('marito', 'family-7-husband.svg', 'l’uomo sposato'),
-        ('moglie', 'family-8-wife.svg', 'la donna sposata'),
-        ('amico', 'family-9-friend.svg', 'la persona a cui vuoi bene'),
+        ('cane', ('dog', 'icon-dog'), 'un animale domestico che abbaia', 'Il cane è in giardino.'),
+        ('gatto', ('cat', 'icon-cat'), 'un piccolo animale domestico che miagola', 'Il gatto dorme sulla sedia.'),
+        ('famiglia', ('family', 'icon-family'), 'i genitori e i loro figli', 'La mia famiglia è piccola.'),
+        ('marito', ('husband', 'bust-man'), 'l’uomo sposato', 'Tom è suo marito.'),
+        ('moglie', ('wife', 'bust-woman'), 'la donna sposata', 'Lisa è sua moglie.'),
+        ('fratello', ('brother', 'bust-boy'), 'il ragazzo con gli stessi genitori', 'Ho un fratello.'),
+        ('sorella', ('sister', 'bust-girl'), 'la ragazza con gli stessi genitori', 'Ha due sorelle.'),
+        ('figlia', ('daughter', 'bust-girl'), 'la bambina di una famiglia', 'La loro figlia ha sei anni.'),
+        ('figlio', ('son', 'bust-boy'), 'il bambino di una famiglia', 'Mio figlio va a scuola.'),
+        ('padre', ('father', 'bust-man'), 'il genitore maschio', 'Mio padre è professore.'),
+        ('madre', ('mother', 'bust-woman'), 'la genitrice femmina', 'Sua madre è medico.'),
     ],
     'ru': [
-        ('отец', 'family-1-father.svg', 'мужчина по отношению к своим детям'),
-        ('мать', 'family-2-mother.svg', 'женщина по отношению к своим детям'),
-        ('сын', 'family-3-son.svg', 'мальчик по отношению к родителям'),
-        ('дочь', 'family-4-daughter.svg', 'девочка по отношению к родителям'),
-        ('брат', 'family-5-brother.svg', 'сын тех же родителей'),
-        ('сестра', 'family-6-sister.svg', 'дочь тех же родителей'),
-        ('муж', 'family-7-husband.svg', 'мужчина, с которым женщина в браке'),
-        ('жена', 'family-8-wife.svg', 'женщина, с которой мужчина в браке'),
-        ('друг', 'family-9-friend.svg', 'человек, с которым тебе хорошо'),
+        ('собака', ('dog', 'icon-dog'), 'домашнее животное, которое лает', 'Собака в саду.'),
+        ('кошка', ('cat', 'icon-cat'), 'домашнее животное, которое мяукает', 'Кошка спит на стуле.'),
+        ('семья', ('family', 'icon-family'), 'родители и их дети', 'Моя семья небольшая.'),
+        ('муж', ('husband', 'bust-man'), 'мужчина, с которым женщина в браке', 'Том — её муж.'),
+        ('жена', ('wife', 'bust-woman'), 'женщина, с которой мужчина в браке', 'Лиза — его жена.'),
+        ('брат', ('brother', 'bust-boy'), 'сын тех же родителей', 'У меня есть брат.'),
+        ('сестра', ('sister', 'bust-girl'), 'дочь тех же родителей', 'У неё две сестры.'),
+        ('дочь', ('daughter', 'bust-girl'), 'девочка по отношению к родителям', 'Их дочери шесть лет.'),
+        ('сын', ('son', 'bust-boy'), 'мальчик по отношению к родителям', 'Мой сын учится в школе.'),
+        ('отец', ('father', 'bust-man'), 'мужчина по отношению к своим детям', 'Мой отец — учитель.'),
+        ('мать', ('mother', 'bust-woman'), 'женщина по отношению к своим детям', 'Её мать — врач.'),
     ],
     'el': [
-        ('πατέρας', 'family-1-father.svg', 'ο άνδρας που έχει παιδιά'),
-        ('μητέρα', 'family-2-mother.svg', 'η γυναίκα που έχει παιδιά'),
-        ('γιος', 'family-3-son.svg', 'το αρσενικό παιδί'),
-        ('κόρη', 'family-4-daughter.svg', 'το θηλυκό παιδί'),
-        ('αδερφός', 'family-5-brother.svg', 'το αγόρι με τους ίδιους γονείς'),
-        ('αδερφή', 'family-6-sister.svg', 'το κορίτσι με τους ίδιους γονείς'),
-        ('σύζυγος', 'family-7-husband.svg', 'ο άντρας σε γάμο'),
-        ('γυναίκα', 'family-8-wife.svg', 'η σύζυγος, από την πλευρά του άντρα'),
-        ('φίλος', 'family-9-friend.svg', 'το πρόσωπο που αγαπάς και ξέρεις καλά'),
+        ('σκύλος', ('dog', 'icon-dog'), 'κατοικίδιο ζώο που γαβγίζει', 'Ο σκύλος είναι στον κήπο.'),
+        ('γάτα', ('cat', 'icon-cat'), 'μικρό κατοικίδιο ζώο που νιαουρίζει', 'Η γάτα κοιμάται στην καρέκλα.'),
+        ('οικογένεια', ('family', 'icon-family'), 'οι γονείς και τα παιδιά τους', 'Η οικογένειά μου είναι μικρή.'),
+        ('σύζυγος', ('husband', 'bust-man'), 'ο άντρας σε γάμο', 'Ο Τομ είναι ο σύζυγός της.'),
+        ('γυναίκα', ('wife', 'bust-woman'), 'η σύζυγος, από την πλευρά του άντρα', 'Η Λίζα είναι η γυναίκα του.'),
+        ('αδερφός', ('brother', 'bust-boy'), 'το αγόρι με τους ίδιους γονείς', 'Έχω έναν αδερφό.'),
+        ('αδερφή', ('sister', 'bust-girl'), 'το κορίτσι με τους ίδιους γονείς', 'Έχει δύο αδερφές.'),
+        ('κόρη', ('daughter', 'bust-girl'), 'το θηλυκό παιδί', 'Η κόρη τους είναι έξι χρονών.'),
+        ('γιος', ('son', 'bust-boy'), 'το αρσενικό παιδί', 'Ο γιος μου πηγαίνει σχολείο.'),
+        ('πατέρας', ('father', 'bust-man'), 'ο άνδρας που έχει παιδιά', 'Ο πατέρας μου είναι δάσκαλος.'),
+        ('μητέρα', ('mother', 'bust-woman'), 'η γυναίκα που έχει παιδιά', 'Η μητέρα της είναι γιατρός.'),
     ],
 }
 
-EXTRA_WORDS = {
-    'en': [
-        ('family', 'family-0-family.svg', 'a group of people who are related', 'My family is small.'),
-        ('cat', '', 'a small animal that lives with people', 'The cat sleeps on the chair.'),
-        ('dog', '', 'an animal that lives with people', 'Our dog is black.'),
-        ('pet', '', 'an animal you keep at home', 'A cat is a pet.'),
-    ],
-    'fr': [
-        ('famille', 'family-0-family.svg', 'les personnes qui sont liées', 'Ma famille est petite.'),
-        ('chat', '', 'un petit animal qui vit avec les gens', 'Le chat dort sur la chaise.'),
-        ('chien', '', 'un animal qui vit avec les gens', 'Notre chien est noir.'),
-        ('animal de compagnie', '', 'un animal qui vit à la maison', 'Un chat est un animal de compagnie.'),
-    ],
-    'it': [
-        ('famiglia', 'family-0-family.svg', 'le persone legate tra loro', 'La mia famiglia è piccola.'),
-        ('gatto', '', 'un piccolo animale che vive con le persone', 'Il gatto dorme sulla sedia.'),
-        ('cane', '', 'un animale che vive con le persone', 'Il nostro cane è nero.'),
-        ('animale domestico', '', 'un animale che vive in casa', 'Un gatto è un animale domestico.'),
-    ],
-    'ru': [
-        ('семья', 'family-0-family.svg', 'люди, которые связаны родством', 'Моя семья небольшая.'),
-        ('кошка', '', 'небольшое животное, которое живёт с людьми', 'Кошка спит на стуле.'),
-        ('собака', '', 'животное, которое живёт с людьми', 'Наша собака чёрная.'),
-        ('домашнее животное', '', 'животное, которое живёт дома', 'Кошка — домашнее животное.'),
-    ],
-    'el': [
-        ('οικογένεια', 'family-0-family.svg', 'οι άνθρωποι που είναι συγγενείς', 'Η οικογένειά μου είναι μικρή.'),
-        ('γάτα', '', 'ένα μικρό ζώο που ζει με ανθρώπους', 'Η γάτα κοιμάται στην καρέκλα.'),
-        ('σκύλος', '', 'ένα ζώο που ζει με ανθρώπους', 'Ο σκύλος μας είναι μαύρος.'),
-        ('κατοικίδιο', '', 'ένα ζώο που ζει στο σπίτι', 'Η γάτα είναι κατοικίδιο.'),
-    ],
+# grammatical gender, in the same order as WORDS - the deck teaches «un chien / une famille»
+POS = {
+    'en': ['noun'] * 11,
+    'fr': ['nom masculin', 'nom masculin', 'nom féminin', 'nom masculin', 'nom féminin',
+           'nom masculin', 'nom féminin', 'nom féminin', 'nom masculin', 'nom masculin',
+           'nom féminin'],
+    'it': ['nome maschile', 'nome maschile', 'nome femminile', 'nome maschile', 'nome femminile',
+           'nome maschile', 'nome femminile', 'nome femminile', 'nome maschile', 'nome maschile',
+           'nome femminile'],
+    'ru': ['существительное (ж. р.)', 'существительное (ж. р.)', 'существительное (ж. р.)',
+           'существительное (м. р.)', 'существительное (ж. р.)', 'существительное (м. р.)',
+           'существительное (ж. р.)', 'существительное (ж. р.)', 'существительное (м. р.)',
+           'существительное (м. р.)', 'существительное (ж. р.)'],
+    'el': ['ουσιαστικό (αρσενικό)', 'ουσιαστικό (θηλυκό)', 'ουσιαστικό (θηλυκό)',
+           'ουσιαστικό (αρσενικό)', 'ουσιαστικό (θηλυκό)', 'ουσιαστικό (αρσενικό)',
+           'ουσιαστικό (θηλυκό)', 'ουσιαστικό (θηλυκό)', 'ουσιαστικό (αρσενικό)',
+           'ουσιαστικό (αρσενικό)', 'ουσιαστικό (θηλυκό)'],
 }
+
+
+def icon_path(name):
+    return (SCENES if name.startswith('icon-') else BUSTS) + name + '.svg'
+
 
 SLUGS = {
     'en': 'my-family',
@@ -121,7 +124,7 @@ T['en'] = dict(
               'B: You have a brother!',
               'A: Yes. And one sister.'],
     s1_in='This is my … . His name is … .',
-    s2='2. Family and pets: thirteen new words', list1='Family words', cover='My family',
+    s2='2. Family words: eleven new words', list1='Family words', cover='My family',
     pairs=[('father', 'mother'), ('son', 'daughter'), ('brother', 'sister'), ('husband', 'wife')],
     g1='3. I have, you have, he has',
     g1_bullets=['<strong>I have</strong> one brother. · <strong>You have</strong> one sister.',
@@ -170,9 +173,9 @@ T['en'] = dict(
              'A: Do you have a big family?',
              'B: Not very big. Two children, one husband, one dog.',
              'A: That is a family!'],
-    list2='New words', d_words=[('family', 'a group of people who are related', 'My family is small.'),
-             ('child', 'a young person', 'They have two children.'),
-             ('dog', 'an animal that lives with people', 'Our dog is black.'),
+    list2='New words', d_words=[('child', 'a young person', 'They have two children.'),
+             ('eyes', 'the two parts of the face you see with', 'He has your eyes!'),
+             ('name', 'the word you call a person', 'His name is Tom.'),
              ('photo', 'a picture from a camera', 'This is a photo of my family.')],
     d_test=[('— Is this your family? — Yes, this is … family.', ['my', 'me', 'I'], 0),
             ('He has … eyes!', ['your', 'you', 'yours'], 0),
@@ -192,12 +195,12 @@ T['en'] = dict(
              'We are four: my mother, my father, my brother and I.'],
     w_in='This is my family. …',
     e='11. The end',
-    e_bullets=['thirteen family and pet words: father, mother, son, daughter, brother, sister, husband, wife, friend, family, cat, dog, pet;',
+    e_bullets=['eleven family words: dog, cat, family, husband, wife, brother, sister, daughter, son, father, mother;',
                'have and has: I have, you have, he has, she has, we have, they have;',
                'my, your, his, her, our, their;',
                '«This is …», «Who is this?», «Do you have a brother?».'],
     e_essay='This is my family. This is my … . His / Her name is … . I have … .',
-    e_home='the thirteen family and pet words with my and his/her. Twice.',
+    e_home='the eleven family words with my and his/her. Twice.',
 )
 
 T['fr'] = dict(
@@ -211,7 +214,7 @@ T['fr'] = dict(
               'B : Tu as un frère !',
               'A : Oui. Et une sœur.'],
     s1_in='Voici mon / ma … . Il / Elle s’appelle … .',
-    s2='2. La famille et les animaux : treize nouveaux mots', list1='Les mots de la famille', cover='Ma famille',
+    s2='2. Les mots de la famille : onze mots', list1='Les mots de la famille', cover='Ma famille',
     pairs=[('père', 'mère'), ('fils', 'fille'), ('frère', 'sœur'), ('mari', 'femme')],
     g1='3. j’ai, tu as, il a',
     g1_bullets=['<strong>J’ai</strong> un frère. · <strong>Tu as</strong> une sœur.',
@@ -261,9 +264,9 @@ T['fr'] = dict(
              'A : Tu as une grande famille ?',
              'B : Pas très grande. Deux enfants, un mari, un chien.',
              'A : C’est une famille !'],
-    list2='Nouveaux mots', d_words=[('famille', 'les personnes qui sont liées', 'Ma famille est petite.'),
-             ('enfant', 'une personne jeune', 'Ils ont deux enfants.'),
-             ('chien', 'un animal qui vit avec les gens', 'Notre chien est noir.'),
+    list2='Nouveaux mots', d_words=[('enfant', 'une personne jeune', 'Ils ont deux enfants.'),
+             ('yeux', 'les deux parties du visage pour voir', 'Il a tes yeux !'),
+             ('nom', 'le mot pour appeler une personne', 'Son nom est Tom.'),
              ('photo', 'une image prise avec un appareil', 'Voici une photo de ma famille.')],
     d_test=[('— C’est ta famille ? — Oui, c’est … famille.', ['ma', 'mon', 'mes'], 0),
             ('Il a … yeux !', ['tes', 'ton', 'ta'], 0),
@@ -283,12 +286,12 @@ T['fr'] = dict(
              'Nous sommes quatre : ma mère, mon père, mon frère et moi.'],
     w_in='Voici ma famille. …',
     e='11. La fin',
-    e_bullets=['treize mots de la famille et des animaux : père, mère, fils, fille, frère, sœur, mari, femme, ami, famille, chat, chien, animal de compagnie ;',
+    e_bullets=['onze mots de la famille : chien, chat, famille, mari, femme, frère, sœur, fille, fils, père, mère ;',
                'le verbe avoir : j’ai, tu as, il a, nous avons, vous avez, ils ont ;',
                'les possessifs mon/ma/mes, ton/ta/tes, son/sa/ses, notre/nos ;',
                '« Voici … », « Qui est-ce ? », « Tu as un frère ? ».'],
     e_essay='Voici ma famille. Voici mon / ma … . Il / Elle s’appelle … . J’ai … .',
-    e_home='les treize mots de la famille et des animaux avec mon / ma / mes. Deux fois.',
+    e_home='les onze mots avec mon / ma / mes. Deux fois.',
 )
 
 T['it'] = dict(
@@ -302,7 +305,7 @@ T['it'] = dict(
               'B: Hai un fratello!',
               'A: Sì. E una sorella.'],
     s1_in='Questo è mio … . Si chiama … .',
-    s2='2. La famiglia e gli animali: tredici parole nuove', list1='Le parole della famiglia', cover='La mia famiglia',
+    s2='2. Le parole della famiglia: undici parole', list1='Le parole della famiglia', cover='La mia famiglia',
     pairs=[('padre', 'madre'), ('figlio', 'figlia'), ('fratello', 'sorella'), ('marito', 'moglie')],
     g1='3. ho, hai, ha',
     g1_bullets=['<strong>Ho</strong> un fratello. · <strong>Hai</strong> una sorella.',
@@ -352,9 +355,9 @@ T['it'] = dict(
              'A: Avete una famiglia grande?',
              'B: Non molto grande. Due figli, un marito, un cane.',
              'A: È una famiglia!'],
-    list2='Parole nuove', d_words=[('famiglia', 'le persone legate tra loro', 'La mia famiglia è piccola.'),
-             ('bambino', 'una persona piccola', 'Hanno due bambini.'),
-             ('cane', 'un animale che vive con le persone', 'Il nostro cane è nero.'),
+    list2='Parole nuove', d_words=[('bambino', 'una persona piccola', 'Hanno due bambini.'),
+             ('occhi', 'le due parti del viso con cui vedi', 'Ha i tuoi occhi!'),
+             ('nome', 'il modo per chiamare una persona', 'Il suo nome è Tom.'),
              ('foto', 'un’immagine fatta con la macchina fotografica', 'Ecco una foto della mia famiglia.')],
     d_test=[('— È la tua famiglia? — Sì, è … famiglia.', ['mia', 'mio', 'mie'], 0),
             ('Ha i … occhi!', ['tuoi', 'tuo', 'tua'], 0),
@@ -374,12 +377,12 @@ T['it'] = dict(
              'Siamo in quattro: mia madre, mio padre, mio fratello e io.'],
     w_in='Questa è la mia famiglia. …',
     e='11. La fine',
-    e_bullets=['tredici parole della famiglia e degli animali: padre, madre, figlio, figlia, fratello, sorella, marito, moglie, amico, famiglia, gatto, cane, animale domestico;',
+    e_bullets=['undici parole della famiglia: cane, gatto, famiglia, marito, moglie, fratello, sorella, figlia, figlio, padre, madre;',
                'il verbo avere: ho, hai, ha, abbiamo, avete, hanno;',
                'i possessivi mio/mia/miei, tuo/tua/tuoi, suo/sua/suoi, nostro/nostra;',
                '« Questa è … », « Chi è? », « Hai un fratello? ».'],
     e_essay='Questa è la mia famiglia. Questo è mio … . Si chiama … . Ho … .',
-    e_home='le tredici parole della famiglia e degli animali con mio / mia / miei. Due volte.',
+    e_home='le undici parole con mio / mia / miei. Due volte.',
 )
 
 T['ru'] = dict(
@@ -393,7 +396,7 @@ T['ru'] = dict(
               'B: У тебя есть брат!',
               'A: Да. И сестра.'],
     s1_in='Это мой … . Его / Её зовут … .',
-    s2='2. Семья и домашние животные: тринадцать новых слов', list1='Слова семьи', cover='Моя семья',
+    s2='2. Слова семьи: одиннадцать слов', list1='Слова семьи', cover='Моя семья',
     pairs=[('отец', 'мать'), ('сын', 'дочь'), ('брат', 'сестра'), ('муж', 'жена')],
     g1='3. У меня есть …',
     g1_bullets=['<strong>У меня есть</strong> брат. · <strong>У тебя есть</strong> сестра.',
@@ -442,9 +445,9 @@ T['ru'] = dict(
              'A: У вас большая семья?',
              'B: Не очень. Двое детей, муж и собака.',
              'A: Это семья!'],
-    list2='Новые слова', d_words=[('семья', 'люди, которые связаны родством', 'Моя семья небольшая.'),
-             ('ребёнок', 'мальчик или девочка', 'У них двое детей.'),
-             ('собака', 'животное, которое живёт с людьми', 'Наша собака чёрная.'),
+    list2='Новые слова', d_words=[('ребёнок', 'мальчик или девочка', 'У них двое детей.'),
+             ('глаза', 'две части лица, которыми видят', 'У него твои глаза!'),
+             ('имя', 'слово, которым называют человека', 'Его зовут Том.'),
              ('фото', 'снимок, сделанный камерой', 'Вот фото моей семьи.')],
     d_test=[('— Это твоя семья? — Да, это … семья.', ['моя', 'мой', 'мои'], 0),
             ('У него … глаза!', ['твои', 'твой', 'твоя'], 0),
@@ -464,12 +467,12 @@ T['ru'] = dict(
              'Нас четверо: мама, папа, брат и я.'],
     w_in='Это моя семья. …',
     e='11. Конец',
-    e_bullets=['тринадцать слов о семье и домашних животных: отец, мать, сын, дочь, брат, сестра, муж, жена, друг, семья, кошка, собака, домашнее животное;',
+    e_bullets=['одиннадцать слов семьи: собака, кошка, семья, муж, жена, брат, сестра, дочь, сын, отец, мать;',
                '«У меня есть …», «У меня нет …», «У тебя есть …?»;',
                'мой / моя / мои, твой, его, её, наш, их;',
                '«Это …», «Кто это?», «Как его зовут?».'],
     e_essay='Это моя семья. Это мой … . Его / Её зовут … . У меня есть … .',
-    e_home='тринадцать слов о семье и домашних животных с мой / моя / мои. Два раза.',
+    e_home='одиннадцать слов семьи с мой / моя / мои. Два раза.',
 )
 
 T['el'] = dict(
@@ -483,7 +486,7 @@ T['el'] = dict(
               'B: Έχεις αδερφό!',
               'A: Ναι. Και αδερφή.'],
     s1_in='Αυτός είναι ο … . Τον / Την λένε … .',
-    s2='2. Η οικογένεια και τα κατοικίδια: δεκατρείς νέες λέξεις', list1='Οι λέξεις της οικογένειας', cover='Η οικογένειά μου',
+    s2='2. Οι λέξεις της οικογένειας: έντεκα λέξεις', list1='Οι λέξεις της οικογένειας', cover='Η οικογένειά μου',
     pairs=[('πατέρας', 'μητέρα'), ('γιος', 'κόρη'), ('αδερφός', 'αδερφή'), ('άντρας', 'γυναίκα')],
     g1='3. έχω, έχεις, έχει',
     g1_bullets=['<strong>Έχω</strong> έναν αδερφό. · <strong>Έχεις</strong> μια αδερφή.',
@@ -533,9 +536,9 @@ T['el'] = dict(
              'A: Έχετε μεγάλη οικογένεια;',
              'B: Όχι πολύ μεγάλη. Δύο παιδιά, ένας άντρας, ένας σκύλος.',
              'A: Είναι οικογένεια!'],
-    list2='Νέες λέξεις', d_words=[('οικογένεια', 'οι άνθρωποι που είναι συγγενείς', 'Η οικογένειά μου είναι μικρή.'),
-             ('παιδί', 'ένα μικρό πρόσωπο', 'Έχουν δύο παιδιά.'),
-             ('σκύλος', 'ζώο που ζει με τους ανθρώπους', 'Ο σκύλος μας είναι μαύρος.'),
+    list2='Νέες λέξεις', d_words=[('παιδί', 'ένα νεαρό πρόσωπο', 'Έχουν δύο παιδιά.'),
+             ('μάτια', 'τα δύο μέρη του προσώπου με τα οποία βλέπεις', 'Έχει τα μάτια σου!'),
+             ('όνομα', 'η λέξη με την οποία λες κάποιον', 'Το όνομά του είναι Τομ.'),
              ('φωτογραφία', 'εικόνα από φωτογραφική μηχανή', 'Να μια φωτογραφία της οικογένειάς μου.')],
     d_test=[('— Είναι η οικογένειά σου; — Ναι, είναι η … μου.', ['οικογένεια', 'πατέρας', 'σπίτι'], 0),
             ('Έχει τα … σου!', ['μάτια', 'χέρια', 'πόδια'], 0),
@@ -555,29 +558,27 @@ T['el'] = dict(
              'Είμαστε τέσσερις: η μητέρα μου, ο πατέρας μου, ο αδερφός μου και εγώ.'],
     w_in='Αυτή είναι η οικογένειά μου. …',
     e='11. Το τέλος',
-    e_bullets=['δεκατρείς λέξεις για την οικογένεια και τα κατοικίδια: πατέρας, μητέρα, γιος, κόρη, αδερφός, αδερφή, σύζυγος, γυναίκα, φίλος, οικογένεια, γάτα, σκύλος, κατοικίδιο·',
+    e_bullets=['έντεκα λέξεις: σκύλος, γάτα, οικογένεια, σύζυγος, γυναίκα, αδερφός, αδερφή, κόρη, γιος, πατέρας, μητέρα·',
                'το ρήμα έχω: έχω, έχεις, έχει, έχουμε, έχετε, έχουν·',
                'η κτητική μετά το ουσιαστικό: ο πατέρας μου, η μητέρα σου·',
                '«Αυτός είναι …», «Ποιος είναι;», «Έχεις αδερφό;».'],
     e_essay='Αυτή είναι η οικογένειά μου. Αυτός είναι ο … . Τον / Την λένε … . Έχω … .',
-    e_home='τις δεκατρείς λέξεις για την οικογένεια και τα κατοικίδια με «μου». Δύο φορές.',
+    e_home='τις έντεκα λέξεις με «μου». Δύο φορές.',
 )
 
 
 def build(lang):
     t = T[lang]
     s = S[lang]
-    words = [word(lang, text, FAMILY + icon, fallback) for text, icon, fallback in WORDS[lang]]
-    words += [
-        word(lang, text, FAMILY + icon if icon else '', fallback, example)
-        for text, icon, fallback, example in EXTRA_WORDS[lang]
-    ]
+    words = [word(lang, text, icon_path(paths[1]), definition, example, pos=POS[lang][i])
+             for i, (text, paths, definition, example) in enumerate(WORDS[lang])]
+    scenes = [SCENES + paths[0] + '.svg' for _, paths, _, _ in WORDS[lang]]
     n = len(words)
 
     slides = [
         (t['s1'], 'warm-up', [
             ins(s['look']),
-            image(FAMILY + 'family-0-family.svg', t['cover'], t['cover']),
+            image(SCENES + 'family.svg', t['cover'], t['cover']),
             quote(t['s1_quote']),
             ins(s['say']),
             inp(t['s1_in']),
@@ -587,7 +588,7 @@ def build(lang):
         (t['s2'], 'input', [
             ins(s['match']),
             match(f'{lang}-w1l3-match', [
-                (FAMILY + icon, str(i + 1), text) for i, (text, icon, _) in enumerate(WORDS[lang])
+                (scenes[i], str(i + 1), text) for i, (text, _, _, _) in enumerate(WORDS[lang])
             ]),
             ins(s['words'].format(n=n)),
             vocab(t['list1'], lang, words),

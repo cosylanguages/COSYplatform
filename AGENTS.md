@@ -720,6 +720,22 @@ who or what (with the sort task), the verb to be, the drinks dialogue, free prac
 teaches `girl, boy, woman, man, student, teacher, he, she` because its nouns carry no gender; the other
 four languages add the second gender of `student` and of `teacher` as pictures 7 and 8.
 
+**Lesson 3 is eleven words, not nine.** The order is fixed and shared: dog, cat, family, husband,
+wife, brother, sister, daughter, son, father, mother. Eight of them are two-person scenes with a teal
+arrow on the head the word names, so `husband` and `wife` are one photo with the arrow moved — the pair
+difference is visible instead of explained. `scripts/lesson-build/make_family_media.py` draws the
+eleven scenes into `lessons/_media/family-scenes/` on one 300 x 300 canvas, plus `icon-dog`,
+`icon-cat` and `icon-family` for the word list; the eight person words reuse the lesson 2 busts.
+The dialogue word list teaches `child, eyes, name, photo`, because `family` and `dog` moved up into
+the main list. A `EXTRA_WORDS` table that made the lesson thirteen words (adding `pet`) was merged in
+upstream and dropped here; `tests/week1-lesson-content.test.js` now asserts the eleven-word order for
+the word list and the picture row, so a later edit cannot reshuffle one without the other. `WORDS` in `week_decks/l3_family.py` carries `(word, (scene, icon), definition,
+example)` and `POS` carries the gender for fr/it/ru/el — the deck shows «nom masculin», not «noun»,
+because a COSYdata id ends in `:noun` for every noun in the export and that tag never overrides an
+authored one. Where the sense matters and the export files two records, name it in `_SENSE` in
+`week_decks/common.py` — `('en', 'cold')` is the only entry, because the export lists the illness
+before the temperature and the last record wins.
+
 **The people pictures are drawn, not emoji.** `scripts/lesson-build/make_people_media.py` writes eight
 figures into `lessons/_media/people/` on one 240 x 300 canvas (adults 250 units tall, the two children
 210) and eight 96 x 96 busts of the same people for the word-list icon, where 24 px is all the room

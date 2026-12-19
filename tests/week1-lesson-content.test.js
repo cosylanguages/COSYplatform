@@ -14,7 +14,8 @@ const DECKS = [
     lesson3: 'lessons/general-english-a1/en-a1-w1-l3-my-family.xml',
     question: 'How are you?',
     answer: "I'm fine, thank you.",
-    words: ['family', 'cat', 'dog', 'pet']
+    words: ['dog', 'cat', 'family', 'husband', 'wife', 'brother', 'sister', 'daughter', 'son',
+            'father', 'mother']
   },
   {
     lang: 'fr',
@@ -22,7 +23,8 @@ const DECKS = [
     lesson3: 'lessons/general-french-a1/fr-a1-w1-l3-ma-famille.xml',
     question: 'Comment vas-tu ?',
     answer: 'Je vais bien, merci.',
-    words: ['famille', 'chat', 'chien', 'animal de compagnie']
+    words: ['chien', 'chat', 'famille', 'mari', 'femme', 'frère', 'sœur', 'fille', 'fils',
+            'père', 'mère']
   },
   {
     lang: 'it',
@@ -30,7 +32,8 @@ const DECKS = [
     lesson3: 'lessons/general-italian-a1/it-a1-w1-l3-la-mia-famiglia.xml',
     question: 'Come stai?',
     answer: 'Sto bene, grazie.',
-    words: ['famiglia', 'gatto', 'cane', 'animale domestico']
+    words: ['cane', 'gatto', 'famiglia', 'marito', 'moglie', 'fratello', 'sorella', 'figlia',
+            'figlio', 'padre', 'madre']
   },
   {
     lang: 'ru',
@@ -38,7 +41,8 @@ const DECKS = [
     lesson3: 'lessons/general-russian-a1/ru-a1-w1-l3-moya-semya.xml',
     question: 'Как дела?',
     answer: 'Хорошо, спасибо.',
-    words: ['семья', 'кошка', 'собака', 'домашнее животное']
+    words: ['собака', 'кошка', 'семья', 'муж', 'жена', 'брат', 'сестра', 'дочь', 'сын', 'отец',
+            'мать']
   },
   {
     lang: 'el',
@@ -46,7 +50,8 @@ const DECKS = [
     lesson3: 'lessons/general-greek-a1/el-a1-w1-l3-i-oikogeneia-mou.xml',
     question: 'Τι κάνεις;',
     answer: 'Καλά, ευχαριστώ.',
-    words: ['οικογένεια', 'γάτα', 'σκύλος', 'κατοικίδιο']
+    words: ['σκύλος', 'γάτα', 'οικογένεια', 'σύζυγος', 'γυναίκα', 'αδερφός', 'αδερφή', 'κόρη',
+            'γιος', 'πατέρας', 'μητέρα']
   }
 ];
 
@@ -67,19 +72,32 @@ for (const deck of DECKS) {
     assert.ok(first.includes(deck.answer), `missing answer in ${deck.lesson2}`);
   });
 
-  test(`${deck.lang}: lesson 3 wordlist carries family, cat, dog and pet`, () => {
+  test(`${deck.lang}: lesson 3 teaches eleven words in the agreed order`, () => {
     const words = slide(read(deck.lesson3), 's2');
-    for (const word of deck.words) {
-      assert.match(words, new RegExp(`<cosy-vocabulary-item\\b[^>]*\\bword="${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`));
+    const listed = [...words.matchAll(/<cosy-vocabulary-item\b[^>]*\bword="([^"]*)"/g)].map((m) => m[1]);
+    assert.deepEqual(listed, deck.words);
+  });
+
+  test(`${deck.lang}: lesson 3 shows one picture per word, in the same order`, () => {
+    const s2 = slide(read(deck.lesson3), 's2');
+    const pictures = [...s2.matchAll(/<cosy-match-item\b[^>]*\bsrc="([^"]*)"[^>]*\banswer="([^"]*)"/g)]
+      .map((m) => m[2]);
+    assert.deepEqual(pictures, deck.words);
+    for (const [, src] of s2.matchAll(/<cosy-match-item\b[^>]*\bsrc="([^"]*)"/g)) {
+      assert.ok(fs.existsSync(path.join(root, src)), `missing picture ${src}`);
     }
-    assert.equal((words.match(/<cosy-vocabulary-item\b/g) || []).length, 13);
   });
 }
 
-test('the lesson 3 builder keeps the four extra words', () => {
+test('the lesson 3 builder draws the scenes it names', () => {
   const builder = fs.readFileSync(path.join(root, 'scripts/lesson-build/week_decks/l3_family.py'), 'utf8');
-  assert.ok(builder.includes('EXTRA_WORDS'));
-  assert.ok(builder.includes('for text, icon, fallback, example in EXTRA_WORDS[lang]'));
+  assert.ok(builder.includes("SCENES = 'family-scenes/'"));
+  const scenes = ['dog', 'cat', 'family', 'husband', 'wife', 'brother', 'sister', 'daughter', 'son',
+    'father', 'mother'];
+  for (const scene of scenes) {
+    assert.ok(fs.existsSync(path.join(root, 'lessons/_media/family-scenes', `${scene}.svg`)),
+      `missing ${scene}.svg`);
+  }
 });
 
 test('the roadmap is grouped into unit sections with their lessons', () => {

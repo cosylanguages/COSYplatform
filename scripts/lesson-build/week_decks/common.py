@@ -210,6 +210,13 @@ class Deck:
 
 _COSYDATA = None
 
+# A word can have one COSYdata record per part of speech, and the first one is not always the sense
+# the deck teaches: «cold» is filed as the illness before the temperature. A module that depends on
+# the sense names it here rather than guessing from the default `pos`.
+_SENSE = {
+    ('en', 'cold'): 'adjective',
+}
+
 
 def _load_cosydata():
     """{lang: {word: {id, definition, example}}} from the vocabulary export, loaded once."""
@@ -243,11 +250,15 @@ def _load_cosydata():
             definitions = view.get('definitions') or []
             if not definitions:
                 continue
-            _COSYDATA.setdefault(lang, {})[word] = {
-                'id': row.get('id', ''),
-                'definition': definitions[0],
-                'example': (view.get('examples') or [''])[0],
-            }
+            # a word can carry one record per part of speech (en:cold:adjective, en:cold:noun);
+            # the last one wins, as it always has, unless _SENSE asks for a different one
+            bucket = _COSYDATA.setdefault(lang, {}).setdefault(word, [])
+            if not any(item['id'] == row.get('id', '') for item in bucket):
+                bucket.append({
+                    'id': row.get('id', ''),
+                    'definition': definitions[0],
+                    'example': (view.get('examples') or [''])[0],
+                })
     return _COSYDATA
 
 
@@ -257,11 +268,17 @@ def word(lang, text, icon, fallback, example=None, pos='noun', key=None):
     ``key`` looks up a different headword than the one displayed: COSYdata files «regarder la
     télévision» as a phrase, so a deck row «regarder la télé» passes the phrase as its key.
     """
-    record = _load_cosydata().get(lang, {}).get(key or text)
+    records = _load_cosydata().get(lang, {}).get(key or text) or []
+    wanted = _SENSE.get((lang, text))
+    record = next((item for item in records if item['id'].rsplit(':', 1)[-1] == wanted),
+                  records[-1] if records else None) if records else None
     if record:
+        # the export tags French «chien» as a bare noun; the deck's «nom masculin» is the better
+        # label for a learner, so a generic tag never overrides the authored one
+        tagged = record['id'].rsplit(':', 1)[-1] if record['id'] else ''
         return {
             'word': text, 'icon': icon,
-            'pos': record['id'].rsplit(':', 1)[-1] if record['id'] else pos,
+            'pos': tagged if tagged and tagged != 'noun' else pos,
             'definition': record['definition'],
             'example': record['example'] or example or '',
             'cosydata': record['id'],
