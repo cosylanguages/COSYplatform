@@ -5,6 +5,7 @@ export const CLASSROOM_EVENTS = Object.freeze({
   SLIDE_CHANGE: 'SLIDE_CHANGE',
   EXERCISE_INPUT: 'EXERCISE_INPUT',
   HIGHLIGHT_WORD: 'HIGHLIGHT_WORD',
+  WORD_SAVED: 'WORD_SAVED',
   REVEAL_ANSWERS: 'REVEAL_ANSWERS',
   SYNC_TOGGLE: 'SYNC_TOGGLE',
   SYNC_REQUEST: 'SYNC_REQUEST',
@@ -18,6 +19,7 @@ const EVENT_ALIASES = Object.freeze({
   'slide-change': CLASSROOM_EVENTS.SLIDE_CHANGE,
   'exercise-input': CLASSROOM_EVENTS.EXERCISE_INPUT,
   'highlight-word': CLASSROOM_EVENTS.HIGHLIGHT_WORD,
+  'word-saved': CLASSROOM_EVENTS.WORD_SAVED,
   'answers-reveal': CLASSROOM_EVENTS.REVEAL_ANSWERS,
   'sync-toggle': CLASSROOM_EVENTS.SYNC_TOGGLE,
   'sync-request': CLASSROOM_EVENTS.SYNC_REQUEST,
@@ -194,6 +196,11 @@ export function useClassroomSync({
     [send]
   );
 
+  const sendWordSaved = useCallback(
+    (term) => send(CLASSROOM_EVENTS.WORD_SAVED, { term: String(term || '').trim() }),
+    [send]
+  );
+
   const sendRevealAnswers = useCallback(
     (revealed) => send(CLASSROOM_EVENTS.REVEAL_ANSWERS, { revealed: Boolean(revealed) }),
     [send]
@@ -235,6 +242,7 @@ export function useClassroomSync({
     sendExerciseInput,
     flushExerciseInput,
     sendHighlightWord,
+    sendWordSaved,
     sendRevealAnswers
   };
 }

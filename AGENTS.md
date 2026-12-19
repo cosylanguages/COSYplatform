@@ -2721,7 +2721,8 @@ Deck page link to the demo (`demo-en-b1`).
   is true, and student mode receives the note-free AST.
 - **Live sync without tables.** `web/src/hooks/useClassroomSync.js` uses Supabase Realtime
   presence + broadcast on `classroom:<sessionOrLessonId>`: `SLIDE_CHANGE`, `EXERCISE_INPUT`,
-  `HIGHLIGHT_WORD`, `REVEAL_ANSWERS`, `SYNC_TOGGLE`, `SYNC_REQUEST`, `SYNC_STATE`, `LESSON_END`.
+  `HIGHLIGHT_WORD`, `WORD_SAVED`, `REVEAL_ANSWERS`, `SYNC_TOGGLE`, `SYNC_REQUEST`, `SYNC_STATE`,
+  `LESSON_END`.
   Presence carries `role`, `name` and `id`, and `ClassroomTopBar` renders Teacher/Student online
   badges. When the client is null, the env has no Supabase config, `?solo=1`/`?demo=1` is set, or
   Realtime is unavailable, the hook reports Solo mode and the room stays local. A student follows
@@ -2733,15 +2734,26 @@ Deck page link to the demo (`demo-en-b1`).
   when answers are revealed, and send their state to the teacher. `REVEAL_ANSWERS` shows the answer
   key and validates the student's current inputs.
 - **Word highlight.** `web/src/utils/wordAtPoint.js` expands a caret to a word (Latin, Cyrillic and
-  Greek). Clicking a `<term>` or Alt-clicking any lesson word opens the reference sidebar,
-  highlights the term and broadcasts `HIGHLIGHT_WORD`, so the other tab opens the same lookup.
+  Greek). Clicking a `<term>`, Alt-clicking or double-clicking any lesson word opens the reference
+  sidebar, highlights the term and broadcasts `HIGHLIGHT_WORD`, so the other tab opens the same lookup.
+  A lookup no longer adds the word to “Words learned today” by itself: the result card’s
+  **Save to lesson wordlist** button adds it locally and broadcasts `WORD_SAVED`, which the other tab
+  applies through the same word-list reducer.
 - **Keyboard.** ArrowLeft/ArrowRight move the class for teachers only, except while an input,
   textarea, select or contenteditable has focus. Student navigation is through the buttons/stepper.
-- **Dictionary.** `web/src/lib/dictionary.js` reads the public COSYdata `vocabulary/<lang>/index.json`
-  and entry files from `raw.githubusercontent.com/cosylanguages/COSYdata/main`, caches both, and
-  resolves a term to its headword, POS, level, transcription, definition and examples. The
-  sidebar also links to the COSYdata site and COSYtools for verb + preposition patterns. Lookups are
-  runtime-only; the XML keeps `lookup` as a hint and never embeds a definition.
+- **Dictionary and verbs.** `web/src/config/ecosystem.js` mirrors
+  `COSYlanguages/js/core/config.js` (`COSYdata` and `COSYtools` production bases, local/preview
+  bases, `VITE_COSY_DATA_URL` / `VITE_COSY_TOOLS_URL` and `window.COSY_CONFIG.urls` overrides).
+  `web/src/services/cosyLookup.js` reads COSYdata `vocabulary/<lang>/index.json` plus entry files
+  for definitions, POS, transcription and examples; it reads COSYtools `shared/data/verbs-<lang>.json`
+  for conjugation tables and the per-language verb + preposition engine
+  (`tools/en/verb-prep`, `tools/fr/regime`, `tools/it/reggenza`, `tools/el/syntaxi`) for patterns,
+  rules and mistakes. A non-Latin term falls back to COSYdata `flat-index.json`. The service keeps
+  promise caches for JSON files and completed lookups, so a repeated lookup in the same lesson is
+  immediate. The sidebar shows a loading skeleton and a “not found in either repository” state.
+  Lookups are runtime-only; the XML keeps `lookup` as a hint and never embeds a definition.
+  `web/src/lib/dictionary.js` re-exports the service for older imports. Tests:
+  `tests/cosy-lookup.test.mjs`.
 - **Gap placeholders.** `LessonXmlView` shows a gap's `hint`/`answer` only when `teacherMode` or
   `revealAnswers` is true; student inputs use a neutral `…` placeholder. The teacher drawer is the
   place to read accepted answers before revealing them.

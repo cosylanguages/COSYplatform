@@ -126,12 +126,15 @@ test('the hook joins classroom:<room>, tracks presence and broadcasts with actor
     await act(async () => {
       latest.sendRevealAnswers(true);
       latest.sendHighlightWord({ term: 'put off', lookup: 'phrasal verb', slideId: 's4', slideIndex: 3 });
+      latest.sendWordSaved('  look forward to  ');
     });
     const sends = calls.filter((call) => call.type === 'send');
-    assert.equal(sends.at(-2).message.event, 'REVEAL_ANSWERS');
-    assert.equal(sends.at(-2).message.payload.revealed, true);
-    assert.equal(sends.at(-1).message.event, 'HIGHLIGHT_WORD');
-    assert.equal(sends.at(-1).message.payload.term, 'put off');
+    assert.equal(sends.at(-3).message.event, 'REVEAL_ANSWERS');
+    assert.equal(sends.at(-3).message.payload.revealed, true);
+    assert.equal(sends.at(-2).message.event, 'HIGHLIGHT_WORD');
+    assert.equal(sends.at(-2).message.payload.term, 'put off');
+    assert.equal(sends.at(-1).message.event, 'WORD_SAVED');
+    assert.equal(sends.at(-1).message.payload.term, 'look forward to');
   } finally {
     await act(async () => {
       root.unmount();

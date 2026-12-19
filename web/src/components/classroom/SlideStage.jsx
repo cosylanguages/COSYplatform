@@ -43,7 +43,7 @@ export default function SlideStage({
   const canNavigate = isTeacher || !syncEnabled;
 
   return (
-    <section className="overflow-hidden rounded-card border border-border-soft bg-warm-white shadow-paper">
+    <section data-slide-stage className="overflow-hidden rounded-card border border-border-soft bg-warm-white shadow-paper">
       <div className="border-b border-border-soft bg-[linear-gradient(135deg,_#fffdf8_0%,_#f7f1e7_100%)] px-5 py-5 sm:px-7">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="font-sans text-[0.65rem] font-bold uppercase tracking-[0.2em] text-sage">

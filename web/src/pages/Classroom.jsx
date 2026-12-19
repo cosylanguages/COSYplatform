@@ -140,6 +140,7 @@ export default function Classroom() {
     sendSlideChange,
     sendExerciseInput,
     sendHighlightWord,
+    sendWordSaved,
     sendRevealAnswers
   } = session;
 
@@ -220,9 +221,8 @@ export default function Classroom() {
     setLookupTerm(term);
     setLookupHint(payload?.lookup || '');
     setReferenceOpen(true);
-    addWord(term);
     markHighlight(term);
-  }, [addWord, markHighlight]);
+  }, [markHighlight]);
 
   const handleLookup = useCallback((term, hint = '', options = {}) => {
     const clean = String(term || '').trim();
@@ -230,7 +230,6 @@ export default function Classroom() {
     setLookupTerm(clean);
     setLookupHint(hint || '');
     setReferenceOpen(true);
-    addWord(clean);
     markHighlight(clean);
     if (options.broadcast !== false) {
       sendHighlightWord({
@@ -240,7 +239,14 @@ export default function Classroom() {
         slideIndex: safeIndex
       });
     }
-  }, [activeSlide?.id, addWord, markHighlight, safeIndex, sendHighlightWord]);
+  }, [activeSlide?.id, markHighlight, safeIndex, sendHighlightWord]);
+
+  const saveWord = useCallback((term) => {
+    const clean = String(term || '').trim();
+    if (!clean) return;
+    addWord(clean);
+    sendWordSaved(clean);
+  }, [addWord, sendWordSaved]);
 
   const handleExerciseInput = useCallback((payload) => {
     if (isTeacher) return;
@@ -275,6 +281,11 @@ export default function Classroom() {
     if (!lastEvent) return;
     const { event, payload } = lastEvent;
 
+    if (event === CLASSROOM_EVENTS.WORD_SAVED) {
+      addWord(payload?.term);
+      return;
+    }
+
     if (!isTeacher) {
       if (event === CLASSROOM_EVENTS.SLIDE_CHANGE && syncEnabled) {
         setSlideIndex(clamp(payload?.index, Math.max(0, totalSlides - 1)));
@@ -302,7 +313,7 @@ export default function Classroom() {
     } else if (event === CLASSROOM_EVENTS.HIGHLIGHT_WORD) {
       handleRemoteHighlight(payload);
     }
-  }, [answersRevealed, handleRemoteHighlight, isTeacher, lastEvent, safeIndex, send, syncEnabled, totalSlides]);
+  }, [addWord, answersRevealed, handleRemoteHighlight, isTeacher, lastEvent, safeIndex, send, syncEnabled, totalSlides]);
 
   useEffect(() => {
     if (isTeacher || !connected) return;
@@ -334,6 +345,7 @@ export default function Classroom() {
   useEffect(() => {
     const handleAltClick = (event) => {
       if (!event.altKey) return;
+      if (!event.target.closest?.('[data-slide-stage]')) return;
       if (event.target.closest?.('input, textarea, select, option, a, button')) return;
       const word = wordAtPoint(event.clientX, event.clientY) || selectedWord();
       if (!word) return;
@@ -342,6 +354,19 @@ export default function Classroom() {
     };
     document.addEventListener('click', handleAltClick);
     return () => document.removeEventListener('click', handleAltClick);
+  }, [handleLookup]);
+
+  useEffect(() => {
+    const handleDoubleClick = (event) => {
+      if (!event.target.closest?.('[data-slide-stage]')) return;
+      if (event.target.closest?.('input, textarea, select, option, a, button')) return;
+      const word = wordAtPoint(event.clientX, event.clientY) || selectedWord();
+      if (!word) return;
+      event.preventDefault();
+      handleLookup(word);
+    };
+    document.addEventListener('dblclick', handleDoubleClick);
+    return () => document.removeEventListener('dblclick', handleDoubleClick);
   }, [handleLookup]);
 
   const toggleRole = () => {
@@ -459,6 +484,7 @@ export default function Classroom() {
         lookupTerm={lookupTerm}
         lookupHint={lookupHint}
         onLookup={handleLookup}
+        onSaveWord={saveWord}
         onRemoveWord={removeWord}
         lang={lesson.lang}
         level={lesson.level}
