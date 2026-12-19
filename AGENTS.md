@@ -690,6 +690,22 @@ into Τι, which is the lesson's point: `ο καφές` is masculine but answers
 languages have no gendered "who", so they use two boxes (who/quoi/che cosa/что vs what). Do not give
 them four boxes to match the Greek layout.
 
+## Exercise types
+
+`docs/EXERCISE_CATALOGUE.md` is the menu: which of the eleven reference templates (Edvibe screenshots,
+2026-12-19) the classroom already runs — `cosy-match`, `cosy-pairs`, `cosy-sort`, `cosy-input`,
+`cosy-select`, `cosy-test` — which are missing (`cosy-dnd-text`, sentence-from-words, put-lines-in-order,
+unscramble, dropdown-under-picture), and the retention argument for each.
+
+- `cosy-match` chips are reusable **on purpose**. Greek παρακαλώ and Russian пожалуйста answer both
+  "please" and "you're welcome", so eight pictures can share a seven-chip bank; the slot also accepts
+  typing. Do not "fix" the chip count to equal the picture count.
+- A block needs four renderer branches: `classroom.html` XML, `classroom.html` JSON, `student.html`,
+  `teacher.html`. That is why new exercise types are expensive; normalising the renderers is phase 0
+  of the catalogue.
+- `cosy-input` keeps only the first `<cosy-input-item>` (`answersMap[fKey] = ansList[0]`), so two
+  acceptable spellings cannot both pass. Fix before authoring many gap-fills.
+
 ## Lesson sound cues
 
 - `shared/js/lesson-sound.js` (`window.CosyLessonSound`) is the only place that decides what a
