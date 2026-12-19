@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AlertTriangle, CheckCircle2, Eye, EyeOff, ShieldCheck, X } from 'lucide-react';
+import { gapIsCorrect } from '../../utils/answers.js';
 
 function collectNotes(slide, lessonNotes) {
   const notes = (lessonNotes || []).map((text) => ({ scope: 'Lesson', text }));
@@ -19,6 +20,8 @@ export default function TeacherControlDrawer({
   slideIndex,
   totalSlides,
   lessonNotes,
+  slides = [],
+  studentAnswers = [],
   answersRevealed,
   onToggleReveal,
   onEndLesson,
@@ -34,6 +37,17 @@ export default function TeacherControlDrawer({
 
   const notes = collectNotes(slide, lessonNotes);
   const gapBlocks = slide.blocks.filter((block) => block.type === 'gap-fill');
+  const gapDefs = new Map();
+  const pairDefs = new Map();
+  for (const lessonSlide of slides) {
+    for (const block of lessonSlide.blocks || []) {
+      if (block.type === 'gap-fill') {
+        for (const gap of block.gaps) gapDefs.set(gap.id, gap);
+      } else if (block.type === 'matching') {
+        for (const pair of block.pairs) pairDefs.set(pair.left, pair);
+      }
+    }
+  }
 
   return (
     <div className="fixed inset-0 z-50">
@@ -88,6 +102,72 @@ export default function TeacherControlDrawer({
             ) : (
               <p className="mt-2 rounded-xl border border-border-soft bg-cream/60 px-3 py-2 font-reading text-sm text-ink-muted">
                 No teacher notes on this slide.
+              </p>
+            )}
+          </section>
+
+          <section>
+            <h3 className="font-sans text-[0.65rem] font-bold uppercase tracking-[0.18em] text-ink-faint">Live student input</h3>
+            {studentAnswers.length ? (
+              <div className="mt-2 space-y-3">
+                {studentAnswers.map((answer, index) => {
+                  const studentSlide = slides[answer.slideIndex] || slides.find((item) => item.id === answer.slideId);
+                  const gaps = Object.entries(answer.gaps || {});
+                  const pairs = Object.entries(answer.matching || {});
+                  return (
+                    <div key={`${answer.from?.id || answer.from?.name || 'student'}-${index}`} className="rounded-xl border border-sage-soft bg-sage-mist/50 px-3 py-2">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <p className="font-sans text-xs font-semibold text-ink">
+                          {answer.from?.name || 'Student'}
+                        </p>
+                        <p className="font-sans text-[0.6rem] font-bold uppercase tracking-wide text-sage-dark">
+                          {studentSlide ? `Slide ${(answer.slideIndex || 0) + 1} · ${studentSlide.title}` : 'Current slide'}
+                        </p>
+                      </div>
+                      {gaps.length ? (
+                        <ul className="mt-2 space-y-1">
+                          {gaps.map(([id, value]) => {
+                            const gap = gapDefs.get(id);
+                            const correct = gapIsCorrect(gap, value);
+                            return (
+                              <li key={id} className="flex flex-wrap items-baseline gap-x-2 font-reading text-sm text-ink-muted">
+                                <span className="font-sans text-[0.65rem] font-bold uppercase tracking-wide text-sage-dark">{id}</span>
+                                <span className={correct ? 'text-success' : value ? 'text-error' : 'text-ink-faint'}>
+                                  {value || '—'}
+                                </span>
+                                {gap ? <span className="text-[0.65rem] text-ink-faint">→ {gap.answers.join(' / ')}</span> : null}
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      ) : null}
+                      {pairs.length ? (
+                        <ul className="mt-2 space-y-1">
+                          {pairs.map(([left, value]) => {
+                            const pair = pairDefs.get(left);
+                            const correct = Boolean(pair && value === pair.right);
+                            return (
+                              <li key={left} className="flex flex-wrap items-baseline gap-x-2 font-reading text-sm text-ink-muted">
+                                <span className="font-sans text-[0.65rem] font-bold uppercase tracking-wide text-sage-dark">{left}</span>
+                                <span className={correct ? 'text-success' : value ? 'text-error' : 'text-ink-faint'}>
+                                  {value || '—'}
+                                </span>
+                                {pair ? <span className="text-[0.65rem] text-ink-faint">→ {pair.right}</span> : null}
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      ) : null}
+                      {!gaps.length && !pairs.length ? (
+                        <p className="mt-1 font-reading text-sm text-ink-faint">No typed answers yet.</p>
+                      ) : null}
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <p className="mt-2 rounded-xl border border-border-soft bg-cream/60 px-3 py-2 font-reading text-sm text-ink-muted">
+                Waiting for the student to type. Answers appear here as they work.
               </p>
             )}
           </section>

@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, Check, Clock3, RotateCcw } from 'lucide-react';
 import Badge from './Badge.jsx';
+import { normalizeAnswer, validateGapBlock } from '../utils/answers.js';
 
 const DICTIONARY_URL = 'https://cosylanguages.github.io/COSYdata/';
 
@@ -15,8 +16,25 @@ function formatTimer(seconds) {
   return `${minutes}:${String(rest).padStart(2, '0')}`;
 }
 
-function normalizeAnswer(value) {
-  return String(value || '').trim().toLowerCase().replace(/\s+/g, ' ');
+function escapeRegExp(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function highlightText(value, term) {
+  const needle = String(term || '').trim();
+  if (!needle) return value;
+  const pattern = new RegExp(`(${escapeRegExp(needle)})`, 'gi');
+  return String(value)
+    .split(pattern)
+    .map((part, index) =>
+      index % 2 ? (
+        <mark key={`${part}-${index}`} className="rounded bg-honey-pale px-0.5 text-ink">
+          {part}
+        </mark>
+      ) : (
+        part
+      )
+    );
 }
 
 function stableShuffle(values) {
@@ -52,13 +70,15 @@ function TeacherNotes({ notes }) {
   );
 }
 
-function Inline({ nodes, gapState, onGapChange, teacherMode, revealAnswers, onLookup }) {
+function Inline({ nodes, gapState, onGapChange, teacherMode, revealAnswers, onLookup, highlightTerm }) {
   return nodes.map((node, index) => {
-    if (node.type === 'text') return <span key={index}>{node.value}</span>;
+    if (node.type === 'text') return <span key={index}>{highlightText(node.value, highlightTerm)}</span>;
     if (node.type === 'break') return <br key={index} />;
     if (node.type === 'term') {
       const title = node.lookup ? `Look up ${node.lookup}: ${node.value}` : `Look up ${node.value}`;
       const className = 'border-b border-dotted border-sage-soft font-medium text-sage-deep decoration-sage-soft hover:border-sage hover:text-sage';
+      const highlighted = highlightTerm && normalizeAnswer(node.value) === normalizeAnswer(highlightTerm);
+      const highlightClass = highlighted ? 'rounded bg-honey-pale px-0.5 ring-1 ring-honey/40' : '';
       if (typeof onLookup === 'function') {
         return (
           <button
@@ -66,14 +86,14 @@ function Inline({ nodes, gapState, onGapChange, teacherMode, revealAnswers, onLo
             type="button"
             onClick={() => onLookup(node.value, node.lookup)}
             title={title}
-            className={`${className} cursor-pointer bg-transparent p-0 text-left`}
+            className={`${className} ${highlightClass} cursor-pointer bg-transparent p-0 text-left`}
           >
             {node.value}
           </button>
         );
       }
       return (
-        <a key={index} href={lookupHref(node.value)} target="_blank" rel="noreferrer" title={title} className={className}>
+        <a key={index} href={lookupHref(node.value)} target="_blank" rel="noreferrer" title={title} className={`${className} ${highlightClass}`}>
           {node.value}
         </a>
       );
@@ -89,6 +109,7 @@ function Inline({ nodes, gapState, onGapChange, teacherMode, revealAnswers, onLo
             teacherMode={teacherMode}
             revealAnswers={revealAnswers}
             onLookup={onLookup}
+            highlightTerm={highlightTerm}
           />
         </Tag>
       );
@@ -119,7 +140,7 @@ function Inline({ nodes, gapState, onGapChange, teacherMode, revealAnswers, onLo
   });
 }
 
-function Warmup({ block, onLookup }) {
+function Warmup({ block, onLookup, highlightTerm }) {
   return (
     <section>
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -127,13 +148,13 @@ function Warmup({ block, onLookup }) {
         <TimerBadge seconds={block.timer} />
       </div>
       <p className="mt-2 font-reading text-base leading-relaxed text-ink">
-        <Inline nodes={block.question} onLookup={onLookup} />
+        <Inline nodes={block.question} onLookup={onLookup} highlightTerm={highlightTerm} />
       </p>
     </section>
   );
 }
 
-function VocabList({ block, onLookup }) {
+function VocabList({ block, onLookup, highlightTerm }) {
   return (
     <section>
       <h4 className="text-sm font-bold uppercase tracking-[0.14em] text-sage-dark">
@@ -147,7 +168,11 @@ function VocabList({ block, onLookup }) {
                 <button
                   type="button"
                   onClick={() => onLookup(item.word, item.lookup)}
-                  className="bg-transparent p-0 text-left font-sans text-sm font-semibold text-ink hover:text-sage-dark"
+                  className={`bg-transparent p-0 text-left font-sans text-sm font-semibold text-ink hover:text-sage-dark ${
+                    highlightTerm && normalizeAnswer(item.word) === normalizeAnswer(highlightTerm)
+                      ? 'rounded bg-honey-pale px-0.5 ring-1 ring-honey/40'
+                      : ''
+                  }`}
                   title={`Look up ${item.word}`}
                 >
                   {item.word}
@@ -175,21 +200,21 @@ function VocabList({ block, onLookup }) {
   );
 }
 
-function Grammar({ block, onLookup }) {
+function Grammar({ block, onLookup, highlightTerm }) {
   return (
     <section>
       <h4 className="font-display text-lg font-semibold text-ink">{block.title}</h4>
       <div className="mt-2 space-y-2">
         {block.explanation.map((paragraph, index) => (
           <p key={index} className="font-reading text-sm leading-relaxed text-ink-soft">
-            <Inline nodes={paragraph} onLookup={onLookup} />
+            <Inline nodes={paragraph} onLookup={onLookup} highlightTerm={highlightTerm} />
           </p>
         ))}
       </div>
       <ul className="mt-3 space-y-1.5">
         {block.examples.map((example, index) => (
           <li key={index} className="rounded-r-lg border-l-2 border-sage-soft bg-sage-mist/60 px-3 py-1.5 font-reading text-sm text-ink-muted">
-            <Inline nodes={example} onLookup={onLookup} />
+            <Inline nodes={example} onLookup={onLookup} highlightTerm={highlightTerm} />
           </li>
         ))}
       </ul>
@@ -197,9 +222,10 @@ function Grammar({ block, onLookup }) {
   );
 }
 
-function GapFill({ block, teacherMode, revealAnswers, onLookup }) {
+function GapFill({ block, teacherMode, revealAnswers, onLookup, highlightTerm, onInput }) {
   const [values, setValues] = useState({});
-  const [status, setStatus] = useState({});
+  const [checkedStatus, setCheckedStatus] = useState({});
+  const status = revealAnswers ? validateGapBlock(block, values) : checkedStatus;
 
   const gapState = useMemo(
     () => Object.fromEntries(
@@ -209,22 +235,20 @@ function GapFill({ block, teacherMode, revealAnswers, onLookup }) {
   );
 
   const setValue = (id, value) => {
-    setValues((previous) => ({ ...previous, [id]: value }));
-    setStatus((previous) => ({ ...previous, [id]: '' }));
+    const next = { ...values, [id]: value };
+    setValues(next);
+    setCheckedStatus((previous) => ({ ...previous, [id]: '' }));
+    onInput?.(next);
   };
 
   const check = () => {
-    const next = {};
-    for (const gap of block.gaps) {
-      const value = normalizeAnswer(values[gap.id]);
-      next[gap.id] = value && gap.answers.some((answer) => normalizeAnswer(answer) === value) ? 'ok' : 'bad';
-    }
-    setStatus(next);
+    setCheckedStatus(validateGapBlock(block, values, { markEmpty: true }));
   };
 
   const reset = () => {
     setValues({});
-    setStatus({});
+    setCheckedStatus({});
+    onInput?.({});
   };
 
   const answered = block.gaps.filter((gap) => status[gap.id]).length;
@@ -245,6 +269,7 @@ function GapFill({ block, teacherMode, revealAnswers, onLookup }) {
               teacherMode={teacherMode}
               revealAnswers={revealAnswers}
               onLookup={onLookup}
+              highlightTerm={highlightTerm}
             />
           </p>
         ))}
@@ -272,16 +297,19 @@ function GapFill({ block, teacherMode, revealAnswers, onLookup }) {
   );
 }
 
-function Matching({ block, teacherMode, revealAnswers }) {
+function Matching({ block, teacherMode, revealAnswers, onInput }) {
   const rights = useMemo(() => stableShuffle(block.pairs.map((pair) => pair.right)), [block.pairs]);
   const [choices, setChoices] = useState({});
   const [checked, setChecked] = useState(false);
 
   const setChoice = (left, value) => {
-    setChoices((previous) => ({ ...previous, [left]: value }));
+    const next = { ...choices, [left]: value };
+    setChoices(next);
     setChecked(false);
+    onInput?.(next);
   };
 
+  const showValidation = checked || revealAnswers;
   const correct = block.pairs.filter((pair) => choices[pair.left] === pair.right).length;
 
   return (
@@ -302,7 +330,7 @@ function Matching({ block, teacherMode, revealAnswers }) {
                 value={choices[pair.left] || ''}
                 onChange={(event) => setChoice(pair.left, event.target.value)}
                 className={`rounded-lg border px-2 py-1.5 text-sm ${
-                  checked && choices[pair.left]
+                  showValidation && choices[pair.left]
                     ? ok
                       ? 'border-success bg-success-light'
                       : 'border-error bg-error-light'
@@ -326,12 +354,12 @@ function Matching({ block, teacherMode, revealAnswers }) {
         </button>
         <button
           type="button"
-          onClick={() => { setChoices({}); setChecked(false); }}
+          onClick={() => { setChoices({}); setChecked(false); onInput?.({}); }}
           className="inline-flex items-center gap-1.5 rounded-full border border-border-soft px-3 py-1.5 text-xs font-semibold text-ink-muted hover:border-sage-soft"
         >
           <RotateCcw size={13} /> Reset
         </button>
-        {checked ? <span className="text-xs font-semibold text-ink-muted">{correct} / {block.pairs.length} correct</span> : null}
+        {showValidation ? <span className="text-xs font-semibold text-ink-muted">{correct} / {block.pairs.length} correct</span> : null}
         {teacherMode || revealAnswers ? (
           <span className="text-[0.65rem] text-ink-faint">
             Key: {block.pairs.map((pair) => `${pair.left} = ${pair.right}`).join('; ')}
@@ -342,7 +370,7 @@ function Matching({ block, teacherMode, revealAnswers }) {
   );
 }
 
-function Speaking({ block, onLookup }) {
+function Speaking({ block, onLookup, highlightTerm }) {
   return (
     <section>
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -350,14 +378,14 @@ function Speaking({ block, onLookup }) {
         <TimerBadge seconds={block.timer} />
       </div>
       <p className="mt-2 font-reading text-sm leading-relaxed text-ink">
-        <Inline nodes={block.prompt} onLookup={onLookup} />
+        <Inline nodes={block.prompt} onLookup={onLookup} highlightTerm={highlightTerm} />
       </p>
       {block.followUps.length ? (
         <ul className="mt-2 space-y-1.5">
           {block.followUps.map((followUp, index) => (
             <li key={index} className="rounded-lg bg-sage-mist/70 px-3 py-1.5 font-reading text-sm text-ink-muted">
               <span className="mr-1 font-sans font-semibold text-sage-dark">Follow-up:</span>
-              <Inline nodes={followUp} onLookup={onLookup} />
+              <Inline nodes={followUp} onLookup={onLookup} highlightTerm={highlightTerm} />
             </li>
           ))}
         </ul>
@@ -366,27 +394,45 @@ function Speaking({ block, onLookup }) {
   );
 }
 
-function TextBlock({ block, onLookup }) {
+function TextBlock({ block, onLookup, highlightTerm }) {
   return (
     <section className="space-y-2">
       {block.paragraphs.map((paragraph, index) => (
         <p key={index} className="font-reading text-sm leading-relaxed text-ink-soft">
-          <Inline nodes={paragraph} onLookup={onLookup} />
+          <Inline nodes={paragraph} onLookup={onLookup} highlightTerm={highlightTerm} />
         </p>
       ))}
     </section>
   );
 }
 
-function Block({ block, teacherMode, revealAnswers, onLookup }) {
+function Block({ block, teacherMode, revealAnswers, onLookup, highlightTerm, onExerciseInput }) {
   let content = null;
-  if (block.type === 'warmup') content = <Warmup block={block} onLookup={onLookup} />;
-  else if (block.type === 'vocab-list') content = <VocabList block={block} onLookup={onLookup} />;
-  else if (block.type === 'grammar') content = <Grammar block={block} onLookup={onLookup} />;
-  else if (block.type === 'gap-fill') content = <GapFill block={block} teacherMode={teacherMode} revealAnswers={revealAnswers} onLookup={onLookup} />;
-  else if (block.type === 'matching') content = <Matching block={block} teacherMode={teacherMode} revealAnswers={revealAnswers} />;
-  else if (block.type === 'speaking') content = <Speaking block={block} onLookup={onLookup} />;
-  else if (block.type === 'text') content = <TextBlock block={block} onLookup={onLookup} />;
+  if (block.type === 'warmup') content = <Warmup block={block} onLookup={onLookup} highlightTerm={highlightTerm} />;
+  else if (block.type === 'vocab-list') content = <VocabList block={block} onLookup={onLookup} highlightTerm={highlightTerm} />;
+  else if (block.type === 'grammar') content = <Grammar block={block} onLookup={onLookup} highlightTerm={highlightTerm} />;
+  else if (block.type === 'gap-fill') {
+    content = (
+      <GapFill
+        block={block}
+        teacherMode={teacherMode}
+        revealAnswers={revealAnswers}
+        onLookup={onLookup}
+        highlightTerm={highlightTerm}
+        onInput={(values) => onExerciseInput?.('gaps', values)}
+      />
+    );
+  } else if (block.type === 'matching') {
+    content = (
+      <Matching
+        block={block}
+        teacherMode={teacherMode}
+        revealAnswers={revealAnswers}
+        onInput={(choices) => onExerciseInput?.('matching', choices)}
+      />
+    );
+  } else if (block.type === 'speaking') content = <Speaking block={block} onLookup={onLookup} highlightTerm={highlightTerm} />;
+  else if (block.type === 'text') content = <TextBlock block={block} onLookup={onLookup} highlightTerm={highlightTerm} />;
 
   return (
     <div>
@@ -396,7 +442,25 @@ function Block({ block, teacherMode, revealAnswers, onLookup }) {
   );
 }
 
-export function SlideBlocks({ slide, teacherMode = false, revealAnswers = false, onLookup }) {
+export function SlideBlocks({
+  slide,
+  teacherMode = false,
+  revealAnswers = false,
+  onLookup,
+  highlightTerm,
+  onExerciseInput
+}) {
+  const exerciseRef = useRef({ gaps: {}, matching: {} });
+
+  useEffect(() => {
+    exerciseRef.current = { gaps: {}, matching: {} };
+  }, [slide.id]);
+
+  const emitExercise = (kind, values) => {
+    exerciseRef.current = { ...exerciseRef.current, [kind]: values };
+    onExerciseInput?.({ slideId: slide.id, ...exerciseRef.current });
+  };
+
   return (
     <div className="mt-4 space-y-5">
       {slide.blocks.map((block, blockIndex) => (
@@ -406,13 +470,15 @@ export function SlideBlocks({ slide, teacherMode = false, revealAnswers = false,
           teacherMode={teacherMode}
           revealAnswers={revealAnswers}
           onLookup={onLookup}
+          highlightTerm={highlightTerm}
+          onExerciseInput={emitExercise}
         />
       ))}
     </div>
   );
 }
 
-function SlideCard({ slide, index, teacherMode, revealAnswers, onLookup }) {
+function SlideCard({ slide, index, teacherMode, revealAnswers, onLookup, highlightTerm, onExerciseInput }) {
   return (
     <section className="rounded-card border border-border-soft bg-warm-white p-5 shadow-paper">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-soft pb-3">
@@ -428,12 +494,21 @@ function SlideCard({ slide, index, teacherMode, revealAnswers, onLookup }) {
         teacherMode={teacherMode}
         revealAnswers={revealAnswers}
         onLookup={onLookup}
+        highlightTerm={highlightTerm}
+        onExerciseInput={onExerciseInput}
       />
     </section>
   );
 }
 
-export default function LessonXmlView({ lesson, teacherMode = false, revealAnswers = false, onLookup }) {
+export default function LessonXmlView({
+  lesson,
+  teacherMode = false,
+  revealAnswers = false,
+  onLookup,
+  highlightTerm,
+  onExerciseInput
+}) {
   return (
     <div className="space-y-4">
       {teacherMode ? <TeacherNotes notes={lesson.teacherNotes} /> : null}
@@ -445,6 +520,8 @@ export default function LessonXmlView({ lesson, teacherMode = false, revealAnswe
           teacherMode={teacherMode}
           revealAnswers={revealAnswers}
           onLookup={onLookup}
+          highlightTerm={highlightTerm}
+          onExerciseInput={onExerciseInput}
         />
       ))}
     </div>

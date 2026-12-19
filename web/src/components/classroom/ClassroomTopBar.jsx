@@ -63,6 +63,7 @@ export default function ClassroomTopBar({
   teacherCount,
   studentCount,
   connected,
+  solo = false,
   syncEnabled,
   onToggleSync,
   onOpenTeacher,
@@ -89,6 +90,7 @@ export default function ClassroomTopBar({
               <Badge tone="sage">{level || 'Lesson'}</Badge>
               {language ? <Badge tone="neutral">{language}</Badge> : null}
               <Badge tone={isTeacher ? 'honey' : 'neutral'}>{isTeacher ? 'Teacher view' : 'Student view'}</Badge>
+              {solo ? <Badge tone="honey">Solo demo</Badge> : null}
             </div>
             <h1 className="mt-1 truncate font-display text-lg font-semibold leading-tight text-ink sm:text-xl">{lessonTitle}</h1>
           </div>
@@ -134,8 +136,8 @@ export default function ClassroomTopBar({
             <OnlineDot label="Teacher" count={teacherCount} tone="bg-sage" />
             <OnlineDot label="Student" count={studentCount} tone="bg-student" />
             <span className="inline-flex items-center gap-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-ink-faint">
-              {connected ? <Wifi size={12} className="text-sage" /> : <WifiOff size={12} />}
-              {connected ? 'Live' : 'Local'}
+              {solo ? <WifiOff size={12} /> : connected ? <Wifi size={12} className="text-sage" /> : <WifiOff size={12} />}
+              {solo ? 'Solo / demo' : connected ? 'Live' : 'Offline'}
             </span>
             {isTeacher ? (
               <button

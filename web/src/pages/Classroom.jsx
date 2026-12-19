@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, Loader2, TriangleAlert } from 'lucide-react';
 import ClassroomTopBar from '../components/classroom/ClassroomTopBar.jsx';
@@ -6,9 +6,10 @@ import SlideStage from '../components/classroom/SlideStage.jsx';
 import TeacherControlDrawer from '../components/classroom/TeacherControlDrawer.jsx';
 import ReferenceSidebar from '../components/classroom/ReferenceSidebar.jsx';
 import { useAuth } from '../lib/auth.jsx';
-import { useClassroomSession } from '../lib/classroom-session.js';
+import { CLASSROOM_EVENTS, useClassroomSync } from '../hooks/useClassroomSync.js';
 import { languageInfo, loadText } from '../lib/data.js';
 import { LessonXmlError, parseLessonXml, toStudentLesson } from '../utils/parseLessonXml.js';
+import { selectedWord, wordAtPoint } from '../utils/wordAtPoint.js';
 
 const LESSON_ID = /^[a-z0-9][a-z0-9._-]*$/i;
 
@@ -109,21 +110,38 @@ export default function Classroom() {
   const [lookupTerm, setLookupTerm] = useState('');
   const [lookupHint, setLookupHint] = useState('');
   const [words, setWords] = useState([]);
+  const [highlightedTerm, setHighlightedTerm] = useState('');
+  const [studentAnswers, setStudentAnswers] = useState({});
+  const highlightTimerRef = useRef(null);
 
   const canTeach = role === 'teacher' || role === 'founder';
   const requestedRole = params.get('role');
   const viewRole = requestedRole === 'teacher' && canTeach ? 'teacher' : 'student';
   const isTeacher = viewRole === 'teacher';
   const roleNotice = requestedRole === 'teacher' && !canTeach && status !== 'loading';
+  const sessionId = params.get('session') || lessonId;
+  const forceSolo = params.get('solo') === '1' || params.get('demo') === '1';
 
-  const session = useClassroomSession({
+  const session = useClassroomSync({
     client,
+    roomId: sessionId,
     lessonId,
     role: viewRole,
     user,
-    name: profile?.display_name || user?.email || 'Guest'
+    name: profile?.display_name || user?.email || 'Guest',
+    enabled: !forceSolo
   });
-  const { connected, presence, send, lastEvent } = session;
+  const {
+    connected,
+    solo,
+    presence,
+    lastEvent,
+    send,
+    sendSlideChange,
+    sendExerciseInput,
+    sendHighlightWord,
+    sendRevealAnswers
+  } = session;
 
   useEffect(() => {
     let cancelled = false;
@@ -138,6 +156,8 @@ export default function Classroom() {
     setLookupHint('');
     setReferenceOpen(false);
     setTeacherOpen(false);
+    setHighlightedTerm('');
+    setStudentAnswers({});
 
     if (!LESSON_ID.test(lessonId)) {
       setError('That lesson id is not valid.');
@@ -177,6 +197,64 @@ export default function Classroom() {
   const language = languageInfo(lesson?.lang);
   const followingTeacher = !isTeacher && syncEnabled && presence.teacher > 0;
 
+  const addWord = useCallback((term) => {
+    const clean = String(term || '').trim();
+    if (!clean) return;
+    setWords((current) => {
+      if (current.some((word) => word.toLowerCase() === clean.toLowerCase())) return current;
+      return [...current, clean];
+    });
+  }, []);
+
+  const markHighlight = useCallback((term) => {
+    const clean = String(term || '').trim();
+    if (!clean) return;
+    setHighlightedTerm(clean);
+    if (highlightTimerRef.current) clearTimeout(highlightTimerRef.current);
+    highlightTimerRef.current = setTimeout(() => setHighlightedTerm(''), 10000);
+  }, []);
+
+  const handleRemoteHighlight = useCallback((payload) => {
+    const term = String(payload?.term || '').trim();
+    if (!term) return;
+    setLookupTerm(term);
+    setLookupHint(payload?.lookup || '');
+    setReferenceOpen(true);
+    addWord(term);
+    markHighlight(term);
+  }, [addWord, markHighlight]);
+
+  const handleLookup = useCallback((term, hint = '', options = {}) => {
+    const clean = String(term || '').trim();
+    if (!clean) return;
+    setLookupTerm(clean);
+    setLookupHint(hint || '');
+    setReferenceOpen(true);
+    addWord(clean);
+    markHighlight(clean);
+    if (options.broadcast !== false) {
+      sendHighlightWord({
+        term: clean,
+        lookup: hint || '',
+        slideId: activeSlide?.id || '',
+        slideIndex: safeIndex
+      });
+    }
+  }, [activeSlide?.id, addWord, markHighlight, safeIndex, sendHighlightWord]);
+
+  const handleExerciseInput = useCallback((payload) => {
+    if (isTeacher) return;
+    sendExerciseInput({
+      ...payload,
+      slideId: activeSlide?.id || payload?.slideId || '',
+      slideIndex: safeIndex
+    });
+  }, [activeSlide?.id, isTeacher, safeIndex, sendExerciseInput]);
+
+  useEffect(() => () => {
+    if (highlightTimerRef.current) clearTimeout(highlightTimerRef.current);
+  }, [lessonId]);
+
   useEffect(() => {
     if (!isTeacher) setTeacherOpen(false);
   }, [isTeacher]);
@@ -190,42 +268,52 @@ export default function Classroom() {
     if (!totalSlides) return;
     const target = clamp(next, totalSlides - 1);
     setSlideIndex(target);
-    if (isTeacher && syncEnabled) send('slide-change', { index: target });
-  }, [isTeacher, send, syncEnabled, totalSlides]);
+    if (isTeacher && syncEnabled) sendSlideChange(target);
+  }, [isTeacher, sendSlideChange, syncEnabled, totalSlides]);
 
   useEffect(() => {
     if (!lastEvent) return;
     const { event, payload } = lastEvent;
 
     if (!isTeacher) {
-      if (event === 'slide-change' && syncEnabled) {
+      if (event === CLASSROOM_EVENTS.SLIDE_CHANGE && syncEnabled) {
         setSlideIndex(clamp(payload?.index, Math.max(0, totalSlides - 1)));
-      } else if (event === 'sync-toggle') {
+      } else if (event === CLASSROOM_EVENTS.SYNC_TOGGLE) {
         setSyncEnabled(Boolean(payload?.enabled));
-      } else if (event === 'sync-state') {
+      } else if (event === CLASSROOM_EVENTS.SYNC_STATE) {
         setSyncEnabled(Boolean(payload?.enabled));
         setAnswersRevealed(Boolean(payload?.revealed));
         if (payload?.enabled) setSlideIndex(clamp(payload?.index, Math.max(0, totalSlides - 1)));
-      } else if (event === 'answers-reveal') {
+      } else if (event === CLASSROOM_EVENTS.REVEAL_ANSWERS) {
         setAnswersRevealed(Boolean(payload?.revealed));
-      } else if (event === 'lesson-end') {
+      } else if (event === CLASSROOM_EVENTS.HIGHLIGHT_WORD) {
+        handleRemoteHighlight(payload);
+      } else if (event === CLASSROOM_EVENTS.LESSON_END) {
         setLessonEnded(true);
       }
-    } else if (event === 'sync-request') {
-      send('sync-state', { enabled: syncEnabled, index: safeIndex, revealed: answersRevealed });
+    } else if (event === CLASSROOM_EVENTS.SYNC_REQUEST) {
+      send(CLASSROOM_EVENTS.SYNC_STATE, { enabled: syncEnabled, index: safeIndex, revealed: answersRevealed });
+    } else if (event === CLASSROOM_EVENTS.EXERCISE_INPUT) {
+      const key = payload?.from?.id || payload?.from?.name || 'student';
+      setStudentAnswers((current) => ({
+        ...current,
+        [key]: { ...payload, receivedAt: Date.now() }
+      }));
+    } else if (event === CLASSROOM_EVENTS.HIGHLIGHT_WORD) {
+      handleRemoteHighlight(payload);
     }
-  }, [answersRevealed, isTeacher, lastEvent, safeIndex, send, syncEnabled, totalSlides]);
+  }, [answersRevealed, handleRemoteHighlight, isTeacher, lastEvent, safeIndex, send, syncEnabled, totalSlides]);
 
   useEffect(() => {
     if (isTeacher || !connected) return;
-    send('sync-request', {});
+    send(CLASSROOM_EVENTS.SYNC_REQUEST, {});
   }, [connected, isTeacher, send]);
 
   useEffect(() => {
     if (!isTeacher || !connected) return;
-    send('sync-state', { enabled: syncEnabled, index: safeIndex, revealed: answersRevealed });
+    send(CLASSROOM_EVENTS.SYNC_STATE, { enabled: syncEnabled, index: safeIndex, revealed: answersRevealed });
     // Announce the teacher's current state once the channel is live; later
-    // changes travel as sync-toggle / slide-change / answers-reveal.
+    // changes travel as SYNC_TOGGLE / SLIDE_CHANGE / REVEAL_ANSWERS.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [connected, isTeacher, send]);
 
@@ -243,6 +331,19 @@ export default function Classroom() {
     return () => window.removeEventListener('keydown', handleKey);
   }, [goToSlide, isTeacher, safeIndex, totalSlides]);
 
+  useEffect(() => {
+    const handleAltClick = (event) => {
+      if (!event.altKey) return;
+      if (event.target.closest?.('input, textarea, select, option, a, button')) return;
+      const word = wordAtPoint(event.clientX, event.clientY) || selectedWord();
+      if (!word) return;
+      event.preventDefault();
+      handleLookup(word);
+    };
+    document.addEventListener('click', handleAltClick);
+    return () => document.removeEventListener('click', handleAltClick);
+  }, [handleLookup]);
+
   const toggleRole = () => {
     const next = new URLSearchParams(params);
     if (isTeacher) next.delete('role');
@@ -254,42 +355,29 @@ export default function Classroom() {
     if (!isTeacher) return;
     const next = !syncEnabled;
     setSyncEnabled(next);
-    send('sync-toggle', { enabled: next });
-    if (next) send('slide-change', { index: safeIndex });
+    send(CLASSROOM_EVENTS.SYNC_TOGGLE, { enabled: next });
+    if (next) sendSlideChange(safeIndex);
   };
 
   const toggleReveal = () => {
     const next = !answersRevealed;
     setAnswersRevealed(next);
-    if (isTeacher) send('answers-reveal', { revealed: next });
+    if (isTeacher) sendRevealAnswers(next);
   };
 
   const endLesson = () => {
     setLessonEnded(true);
-    if (isTeacher) send('lesson-end', {});
-  };
-
-  const addWord = (term) => {
-    const clean = String(term || '').trim();
-    if (!clean) return;
-    setWords((current) => {
-      if (current.some((word) => word.toLowerCase() === clean.toLowerCase())) return current;
-      return [...current, clean];
-    });
-  };
-
-  const handleLookup = (term, hint = '') => {
-    const clean = String(term || '').trim();
-    if (!clean) return;
-    setLookupTerm(clean);
-    setLookupHint(hint || '');
-    setReferenceOpen(true);
-    addWord(clean);
+    if (isTeacher) send(CLASSROOM_EVENTS.LESSON_END, {});
   };
 
   const removeWord = (term) => {
     setWords((current) => current.filter((word) => word !== term));
   };
+
+  const studentAnswerList = useMemo(
+    () => Object.values(studentAnswers).sort((a, b) => (b.receivedAt || 0) - (a.receivedAt || 0)),
+    [studentAnswers]
+  );
 
   if (loading) return <LoadingScreen />;
   if (error || !lesson) return <ErrorScreen message={error || 'The lesson file is empty.'} />;
@@ -307,6 +395,7 @@ export default function Classroom() {
         teacherCount={presence.teacher}
         studentCount={presence.student}
         connected={connected}
+        solo={solo}
         syncEnabled={isTeacher ? syncEnabled : followingTeacher}
         onToggleSync={toggleSync}
         onOpenTeacher={() => setTeacherOpen(true)}
@@ -332,7 +421,9 @@ export default function Classroom() {
           viewRole={viewRole}
           syncEnabled={isTeacher ? syncEnabled : followingTeacher}
           revealAnswers={answersRevealed}
+          highlightedTerm={highlightedTerm}
           onLookup={handleLookup}
+          onExerciseInput={handleExerciseInput}
           onPrev={() => goToSlide(safeIndex - 1)}
           onNext={() => goToSlide(safeIndex + 1)}
           lessonEnded={lessonEnded}
@@ -352,6 +443,8 @@ export default function Classroom() {
           slideIndex={safeIndex}
           totalSlides={totalSlides}
           lessonNotes={lesson.teacherNotes}
+          slides={lesson.slides}
+          studentAnswers={studentAnswerList}
           answersRevealed={answersRevealed}
           onToggleReveal={toggleReveal}
           onEndLesson={endLesson}

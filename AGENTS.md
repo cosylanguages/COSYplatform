@@ -2716,16 +2716,25 @@ Deck page link to the demo (`demo-en-b1`).
   `Shell` in `web/src/App.jsx`.
 - **Teacher controls.** `TeacherControlDrawer` is a left drawer, only rendered for
   `viewRole === 'teacher'`. It lists the lesson/slide/block `teacher-note` text, every gap-fill
-  accepted answer and hint, a Reveal/Hide answers action and an End lesson action behind a
-  confirmation. Answer chips are only rendered when `answersRevealed` is true, and student mode
-  receives the note-free AST.
-- **Live sync without tables.** `web/src/lib/classroom-session.js` uses Supabase Realtime
-  presence + broadcast on `cosy-classroom:<lessonId>`: `slide-change`, `sync-toggle`,
-  `sync-request`, `sync-state`, `answers-reveal`, `lesson-end`. Presence carries `role` and `name`.
-  When the client is null or Realtime is unavailable, the hook reports the caller's own role and the
-  room stays local. A student follows only while a teacher is present and sync is on; with no
-  teacher online the same student can move freely. A joining student sends `sync-request`; a
-  connecting teacher announces `sync-state`; both sides converge on slide, sync and reveal state.
+  accepted answer and hint, live student input (`EXERCISE_INPUT`), a Reveal/Hide answers action and
+  an End lesson action behind a confirmation. Answer chips are only rendered when `answersRevealed`
+  is true, and student mode receives the note-free AST.
+- **Live sync without tables.** `web/src/hooks/useClassroomSync.js` uses Supabase Realtime
+  presence + broadcast on `classroom:<sessionOrLessonId>`: `SLIDE_CHANGE`, `EXERCISE_INPUT`,
+  `HIGHLIGHT_WORD`, `REVEAL_ANSWERS`, `SYNC_TOGGLE`, `SYNC_REQUEST`, `SYNC_STATE`, `LESSON_END`.
+  Presence carries `role`, `name` and `id`, and `ClassroomTopBar` renders Teacher/Student online
+  badges. When the client is null, the env has no Supabase config, `?solo=1`/`?demo=1` is set, or
+  Realtime is unavailable, the hook reports Solo mode and the room stays local. A student follows
+  only while a teacher is present and sync is on; with no teacher online the same student can move
+  freely. A joining student sends `SYNC_REQUEST`; a connecting teacher announces `SYNC_STATE`; both
+  sides converge on slide, sync and reveal state.
+- **Exercise answers.** `web/src/utils/answers.js` normalises typed answers and compares them with
+  the pipe-split `answer="a|b"` list from the XML. `GapFill` and `Matching` validate on Check or
+  when answers are revealed, and send their state to the teacher. `REVEAL_ANSWERS` shows the answer
+  key and validates the student's current inputs.
+- **Word highlight.** `web/src/utils/wordAtPoint.js` expands a caret to a word (Latin, Cyrillic and
+  Greek). Clicking a `<term>` or Alt-clicking any lesson word opens the reference sidebar,
+  highlights the term and broadcasts `HIGHLIGHT_WORD`, so the other tab opens the same lookup.
 - **Keyboard.** ArrowLeft/ArrowRight move the class for teachers only, except while an input,
   textarea, select or contenteditable has focus. Student navigation is through the buttons/stepper.
 - **Dictionary.** `web/src/lib/dictionary.js` reads the public COSYdata `vocabulary/<lang>/index.json`

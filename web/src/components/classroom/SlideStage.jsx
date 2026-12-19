@@ -24,7 +24,9 @@ export default function SlideStage({
   viewRole,
   syncEnabled,
   revealAnswers,
+  highlightedTerm,
   onLookup,
+  onExerciseInput,
   onPrev,
   onNext,
   lessonEnded
@@ -62,6 +64,15 @@ export default function SlideStage({
         </p>
       </div>
 
+      {highlightedTerm ? (
+        <div className="mx-5 mt-5 flex items-start gap-2 rounded-xl border border-honey/30 bg-honey-pale px-3 py-2 sm:mx-7">
+          <Eye size={16} className="mt-0.5 shrink-0 text-honey" />
+          <p className="font-reading text-sm leading-relaxed text-ink-muted">
+            <span className="font-sans font-semibold text-ink">Highlighted:</span> “{highlightedTerm}”
+          </p>
+        </div>
+      ) : null}
+
       {revealAnswers && !isTeacher ? (
         <div className="mx-5 mt-5 flex items-start gap-2 rounded-xl border border-honey/30 bg-honey-pale px-3 py-2 sm:mx-7">
           <Eye size={16} className="mt-0.5 shrink-0 text-honey" />
@@ -86,6 +97,8 @@ export default function SlideStage({
           teacherMode={false}
           revealAnswers={revealAnswers}
           onLookup={onLookup}
+          highlightTerm={highlightedTerm}
+          onExerciseInput={onExerciseInput}
         />
       </div>
 
