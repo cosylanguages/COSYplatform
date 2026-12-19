@@ -266,13 +266,34 @@ def _load_cosydata():
     return _COSYDATA
 
 
+_ARTICLES = {
+    'fr': ('la ', 'le ', 'les ', 'un ', 'une ', 'des ', 'du ', "l'"),
+    'it': ('la ', 'il ', 'lo ', 'i ', 'gli ', 'le ', 'un ', 'uno ', 'una ', 'dei ', 'degli ', "l'"),
+    'el': ('ο ', 'η ', 'το ', 'τον ', 'την ', 'ένα ', 'έναν ', 'μία ', 'μια ', 'τα ', 'οι '),
+    'en': ('a ', 'an ', 'the '),
+}
+
+
+def _bare(lang, text):
+    """The word without the article a deck shows in front of it («la Grèce» -> «Grèce»)."""
+    low = text.lower()
+    for article in sorted(_ARTICLES.get(lang, ()), key=len, reverse=True):
+        if low.startswith(article) and len(low) > len(article):
+            return text[len(article):].lstrip()
+    return text
+
+
 def word(lang, text, icon, fallback, example=None, pos='noun', key=None):
     """One vocabulary row. The definition and example come from COSYdata when it has the word.
 
     ``key`` looks up a different headword than the one displayed: COSYdata files «regarder la
     télévision» as a phrase, so a deck row «regarder la télé» passes the phrase as its key.
     """
-    records = _load_cosydata().get(lang, {}).get(key or text) or []
+    data = _load_cosydata().get(lang, {})
+    records = data.get(key or text) or []
+    if not records and not key:
+        bare = _bare(lang, text)
+        records = data.get(bare) or [] if bare != text else []
     wanted = _SENSE.get((lang, text))
     record = next((item for item in records if item['id'].rsplit(':', 1)[-1] == wanted),
                   records[-1] if records else None) if records else None
