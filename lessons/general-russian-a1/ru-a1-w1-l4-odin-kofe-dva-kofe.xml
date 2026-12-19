@@ -56,30 +56,30 @@
   <cosy-slide id="ru-a1-w1-l4-odin-kofe-dva-kofe-s3" title="3. Один и много" stage="grammar">
     <cosy-instruction>🔑 Прочитай правило.</cosy-instruction>
     <ul>
-          <li><strong>один кофе</strong> · <strong>два кофе</strong></li>
-          <li><strong>один евро</strong> · <strong>три евро</strong></li>
-          <li><strong>один студент</strong> · <strong>два студента</strong></li>
+          <li><strong>один студент</strong> · <strong>два студента</strong> · <strong>пять студентов</strong></li>
+          <li><strong>один чай</strong> · <strong>два чая</strong> · <strong>три чая</strong></li>
+          <li><strong>один кофе</strong> · <strong>два кофе</strong> — слово не меняется</li>
         </ul>
-    <p>После <strong>2, 3, 4</strong> существительное стоит в форме единственного числа: <strong>два кофе</strong>. После <strong>5 и больше</strong> — множественное: пять кофе? Нет: <strong>пять студентов</strong>.</p>
+    <p>После <strong>2, 3, 4</strong> — родительный падеж единственного числа: <strong>два студента, три студента</strong>. После <strong>5 и больше</strong> — родительный падеж множественного числа: <strong>пять студентов</strong>. Слово <strong>кофе</strong> не меняется: два кофе, пять кофе.</p>
     <cosy-instruction>✍️ Выбери.</cosy-instruction>
     <cosy-test>
           <cosy-test-question>
             <cosy-test-question-text>два …</cosy-test-question-text>
-            <cosy-test-item correct="true">кофе</cosy-test-item>
-            <cosy-test-item>кофеи</cosy-test-item>
-            <cosy-test-item>кофа</cosy-test-item>
+            <cosy-test-item>студент</cosy-test-item>
+            <cosy-test-item correct="true">студента</cosy-test-item>
+            <cosy-test-item>студентов</cosy-test-item>
           </cosy-test-question>
           <cosy-test-question>
             <cosy-test-question-text>пять …</cosy-test-question-text>
             <cosy-test-item>студент</cosy-test-item>
-            <cosy-test-item correct="true">студенты</cosy-test-item>
             <cosy-test-item>студента</cosy-test-item>
+            <cosy-test-item correct="true">студентов</cosy-test-item>
           </cosy-test-question>
           <cosy-test-question>
             <cosy-test-question-text>три …</cosy-test-question-text>
-            <cosy-test-item correct="true">евро</cosy-test-item>
-            <cosy-test-item>евры</cosy-test-item>
-            <cosy-test-item>евра</cosy-test-item>
+            <cosy-test-item>чашка</cosy-test-item>
+            <cosy-test-item correct="true">чашки</cosy-test-item>
+            <cosy-test-item>чашек</cosy-test-item>
           </cosy-test-question>
         </cosy-test>
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/mnozhestvennoe-chislo-sushchestvitelnykh.html" label="Правило: единственное и множественное число"/>
@@ -128,9 +128,9 @@
           </cosy-test-question>
           <cosy-test-question>
             <cosy-test-question-text>Два … , пожалуйста.</cosy-test-question-text>
-            <cosy-test-item correct="true">кофе</cosy-test-item>
-            <cosy-test-item>кофеи</cosy-test-item>
-            <cosy-test-item>кофа</cosy-test-item>
+            <cosy-test-item correct="true">чая</cosy-test-item>
+            <cosy-test-item>чай</cosy-test-item>
+            <cosy-test-item>чаи</cosy-test-item>
           </cosy-test-question>
           <cosy-test-question>
             <cosy-test-question-text>… у тебя детей?</cosy-test-question-text>
@@ -141,9 +141,9 @@
         </cosy-test>
     <cosy-instruction>✍️ Выбери.</cosy-instruction>
     <cosy-select>
-      <cosy-select-item-title correct="true">Два кофе, пожалуйста.</cosy-select-item-title>
-      <cosy-select-item-title>Два кофея, пожалуйста.</cosy-select-item-title>
-      <cosy-select-item-title>Два кофе пожалуйста.</cosy-select-item-title>
+      <cosy-select-item-title correct="true">Пять студентов.</cosy-select-item-title>
+      <cosy-select-item-title>Пять студенты.</cosy-select-item-title>
+      <cosy-select-item-title>Пять студент.</cosy-select-item-title>
       </cosy-select>
     <cosy-instruction>👥 Читай: A + B. Потом поменяйтесь.</cosy-instruction>
     <cosy-record time="90"/>

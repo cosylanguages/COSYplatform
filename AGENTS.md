@@ -736,6 +736,15 @@ authored one. Where the sense matters and the export files two records, name it 
 `week_decks/common.py` — `('en', 'cold')` is the only entry, because the export lists the illness
 before the temperature and the last record wins.
 
+**Lesson 4 teaches the plural, and two languages taught it wrongly.** `week_decks/l4_numbers.py`
+gives the rule per language; Russian takes the genitive singular after 2, 3, 4 (`два студента`) and the
+genitive plural after 5 (`пять студентов`), with `кофе` named as the indeclinable word, so the slide no
+longer claims 2–4 take "the singular form" and no longer offers made-up forms (`кофеи`, `евры`) as
+distractors. Greek maps each ending to its own example: `-ές → -έδες` (καφές), `-α → -ες` (τσάντα),
+`-ί → -ιά` (παιδί), with `-ος → -οι` (δρόμος) as the fourth line; the old note paired `-ος` with
+καφές and `-η` with τσάντα, so every label contradicted the word beside it. When editing an item,
+keep every option a real word — an invented distractor teaches nothing in an inflection drill.
+
 **The people pictures are drawn, not emoji.** `scripts/lesson-build/make_people_media.py` writes eight
 figures into `lessons/_media/people/` on one 240 x 300 canvas (adults 250 units tall, the two children
 210) and eight 96 x 96 busts of the same people for the word-list icon, where 24 px is all the room
