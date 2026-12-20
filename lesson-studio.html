@@ -41,7 +41,7 @@
     <a class="studio-brand" href="teacher.html" aria-label="Back to teacher workspace">COSYlanguages <span>Lesson Studio</span></a>
     <div class="studio-top-actions">
       <span id="save-status" role="status" aria-live="polite">Draft not saved</span>
-      <button id="preview-button" class="studio-button studio-button-secondary" type="button">Preview</button>
+      <button id="preview-button" class="studio-button studio-button-secondary" type="button">Block check</button>
       <button id="save-button" class="studio-button studio-button-secondary" type="button">Save draft</button>
       <button id="publish-open-button" class="studio-button studio-button-primary" type="button">Publish to course</button>
     </div>
@@ -148,11 +148,15 @@
       </section>
 
       <aside class="studio-preview-panel">
-        <div class="studio-panel-header"><div><h2 id="preview-title">Student preview</h2><p id="preview-subtitle">Exactly what students will see</p></div>
-          <div class="studio-preview-toggle" role="group" aria-label="Preview as">
-            <button id="preview-mode-student" type="button" aria-pressed="true">Student</button>
-            <button id="preview-mode-teacher" type="button" aria-pressed="false">Teacher</button>
+        <div class="studio-panel-header"><div><h2 id="preview-title">Block check</h2><p id="preview-subtitle">The blocks as you typed them. A learner sees the converted lesson.</p></div>
+          <div class="studio-preview-toggle" role="group" aria-label="Block check view">
+            <button id="preview-mode-student" type="button" aria-pressed="true">Blocks</button>
+            <button id="preview-mode-teacher" type="button" aria-pressed="false">Blocks + keys</button>
           </div></div>
+        <p class="studio-preview-note" id="preview-as-student-row">
+          <a id="preview-as-student" href="student.html" hidden>Open the published lesson</a>
+          <span id="preview-as-student-hint">Publish the lesson to open what a learner sees.</span>
+        </p>
         <div id="lesson-preview" class="lesson-preview"></div>
       </aside>
     </div>
@@ -164,7 +168,7 @@
   <script src="shared/vendor/language-menu.js" defer></script>
   <script src="shared/js/grammar-picker.js?v=20261207-3"></script>
   <script src="shared/js/studio-deck.js?v=20261220-1"></script>
-  <script src="shared/js/lesson-studio.js?v=20261220-1"></script>
+  <script src="shared/js/lesson-studio.js?v=20261220-2"></script>
 
   <script>
     // Filter the block library as the author types.
