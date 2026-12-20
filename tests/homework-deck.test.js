@@ -149,7 +149,8 @@ test('the roadmap hands out the week 1 homework in lesson order', () => {
     ['fr-a1-w1-hw-phonetique-ou-u', 'fr-a1-w1-hw-elision-e-muet',
      'fr-a1-w1-hw-possessifs-mon-ma-mes', 'fr-a1-w1-hw-nombres-prix-age',
      'fr-a1-w2-hw-metiers-feminin', 'fr-a1-w2-hw-ville-il-y-a',
-     'fr-a1-w3-hw-routine-pronominaux-heure', 'fr-a1-w3-hw-loisirs-aimer-jouer-faire']);
+     'fr-a1-w3-hw-routine-pronominaux-heure', 'fr-a1-w3-hw-logement-il-y-a-accord',
+     'fr-a1-w3-hw-meubles-sur-sous-a-cote', 'fr-a1-w3-hw-loisirs-aimer-jouer-faire']);
   for (const entry of homework) assert.match(entry.unit, /Devoirs — Semaine \d/);
 });
 
@@ -329,4 +330,43 @@ test('the leisure deck keeps the contractions au, aux and du', () => {
   const gaps = [...table.querySelectorAll('cosy-table-cell[gap]')].map((cell) => cell.getAttribute('gap'));
   assert.deepEqual(gaps, ['nager', 'nager', 'au football', 'du sport', 'aux jeux vidéo', 'de la photo']);
   for (const gap of gaps) assert.ok(!/ à le | de le /.test(gap), `${gap} keeps a split article`);
+});
+
+// The last two week 3 decks: the article and the adjective agreement, then the prepositions that place
+// a piece of furniture. Every quiz option set must be distinct — a repeated option is a question that
+// answers itself.
+const LOGEMENT = join(ROOT, 'lessons', 'general-french-a1', 'fr-a1-w3-hw-logement-il-y-a-accord.xml');
+const MEUBLES = join(ROOT, 'lessons', 'general-french-a1', 'fr-a1-w3-hw-meubles-sur-sous-a-cote.xml');
+const logementDoc = parse(readFileSync(LOGEMENT, 'utf8'));
+const meublesDoc = parse(readFileSync(MEUBLES, 'utf8'));
+
+test('the housing deck asks for un, une, des and pas de', () => {
+  const table = logementDoc.querySelector('cosy-table');
+  const gaps = [...table.querySelectorAll('cosy-table-cell[gap]')].map((cell) => cell.getAttribute('gap'));
+  assert.deepEqual(gaps, ['un', 'une', 'des', 'de', 'une … un']);
+});
+
+test('the furniture deck asks for the five prepositions', () => {
+  const gaps = [...meublesDoc.querySelectorAll('cosy-table')][0];
+  const answers = [...gaps.querySelectorAll('cosy-table-cell[gap]')].map((cell) => cell.getAttribute('gap'));
+  assert.deepEqual(answers, ['sur', 'sous', 'à côté de', 'dans', 'en face de']);
+});
+
+test('no quiz in any homework deck repeats an option', () => {
+  const decks = ['fr-a1-w1-hw-phonetique-ou-u', 'fr-a1-w1-hw-elision-e-muet',
+                 'fr-a1-w1-hw-possessifs-mon-ma-mes', 'fr-a1-w1-hw-nombres-prix-age',
+                 'fr-a1-w2-hw-metiers-feminin', 'fr-a1-w2-hw-ville-il-y-a',
+                 'fr-a1-w3-hw-routine-pronominaux-heure', 'fr-a1-w3-hw-logement-il-y-a-accord',
+                 'fr-a1-w3-hw-meubles-sur-sous-a-cote', 'fr-a1-w3-hw-loisirs-aimer-jouer-faire'];
+  for (const name of decks) {
+    const doc = parse(readFileSync(join(ROOT, 'lessons', 'general-french-a1', `${name}.xml`), 'utf8'));
+    const tests = [...doc.querySelectorAll('cosy-test')];
+    assert.ok(tests.length >= 2, `${name}: ${tests.length} tests`);
+    for (const item of tests) {
+      const prompt = item.textContent.trim().slice(0, 40);
+      const options = [...item.querySelectorAll('cosy-test-option')].map((node) => node.textContent.trim());
+      assert.equal(new Set(options).size, options.length,
+                   `${name}: repeated option in « ${prompt} » — ${options.join(' / ')}`);
+    }
+  }
 });

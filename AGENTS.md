@@ -1893,10 +1893,17 @@ words, plus the trap that a feminine noun starting with a vowel still takes `mon
 The fourth is `fr-a1-w1-hw-nombres-prix-age.xml` (order 4, lesson 4): the ten numbers on a price,
 an age and a phone number, with the eight additions written in words.
 
-Week 3 adds two: `fr-a1-w3-hw-routine-pronominaux-heure.xml` (the reflexive pronoun that must sit
-before the verb, « se lever » at six persons, and the clock: *et demie*, *et quart*, *moins le quart*)
-and `fr-a1-w3-hw-loisirs-aimer-jouer-faire.xml` (*aimer* + infinitive is pleasure, *savoir* +
-infinitive is ability, and the *jouer à* / *faire de* split with its contractions *au, aux, du*).
+Week 3 adds four, one per lesson: `fr-a1-w3-hw-routine-pronominaux-heure.xml` (the reflexive pronoun
+that must sit before the verb, « se lever » at six persons, the clock), `fr-a1-w3-hw-logement-il-y-a-accord.xml`
+(*il y a un/une/des*, *pas de*, and adjective agreement), `fr-a1-w3-hw-meubles-sur-sous-a-cote.xml`
+(the five prepositions and the article each piece needs) and `fr-a1-w3-hw-loisirs-aimer-jouer-faire.xml`
+(*aimer* + infinitive is pleasure, *savoir* + infinitive is ability, *jouer à* / *faire de* with *au,
+aux, du*).
+
+**Ten decks, one per lesson of weeks 1–3.** `tests/homework-deck.test.js` now checks every deck for a
+repeated quiz option — two slipped through (« infirmière / infirmière / infirmière », « à côté de la
+table » twice) and neither would have failed a scoring test, because option 0 was the right answer.
+Write the options so the wrong ones are plausible and different.
 
 Week 2 adds two more: `fr-a1-w2-hw-metiers-feminin.xml` (the trade takes no article after « être »,
 and the feminine has four endings, not one) and `fr-a1-w2-hw-ville-il-y-a.xml` (« il y a » presents a

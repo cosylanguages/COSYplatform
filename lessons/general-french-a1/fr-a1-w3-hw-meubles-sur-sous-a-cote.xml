@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="fr-a1-w3-hw-meubles-sur-sous-a-cote" level="A1" language="fr" homework-order="3"
+             title="Semaine 3 · Devoir 3 — les meubles : où est la lampe ?" unit="Semaine 3 — La maison et la journée">
+  <cosy-slide id="fr-a1-w3-hw-meubles-sur-sous-a-cote-s1" title="Devoir 3 : placer les meubles" stage="warm-up" homework="true">
+    <cosy-instruction>🏠 Devoir — tu travailles seul, sans professeur. Compte 20 minutes.</cosy-instruction>
+    <p>Pour dire où est un meuble, le français a une phrase toute faite : <strong>le / la / les</strong> + meuble + <strong>est / sont</strong> + préposition. <em>La lampe est sur la table.</em></p>
+    <cosy-instruction>📋 Ce que tu vas faire</cosy-instruction>
+    <ul>
+          <li>1. Les cinq prépositions de place.</li>
+          <li>2. Un tri : le meuble est masculin ou féminin ?</li>
+          <li>3. Le tableau à trous : la préposition de chaque phrase.</li>
+          <li>4. L’article de chaque meuble.</li>
+          <li>5. Tu t’enregistres — c’est ce que tu envoies au professeur.</li>
+          <li>6. Tu vérifies ce que tu sais.</li>
+        </ul>
+    <cosy-instruction>🔁 Tu peux répéter chaque étape autant de fois que tu veux. Rien n’est chronométré.</cosy-instruction>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-hw-meubles-sur-sous-a-cote-s2" title="1. Cinq prépositions de place" stage="grammar" homework="true">
+    <ul>
+          <li><strong>sur</strong> — au-dessus, en contact : <em>sur la table</em>.</li>
+          <li><strong>sous</strong> — en dessous : <em>sous la table</em>.</li>
+          <li><strong>dans</strong> — à l’intérieur : <em>dans l’armoire</em>.</li>
+          <li><strong>à côté de</strong> — tout près : <em>à côté du lit</em>.</li>
+          <li><strong>en face de</strong> — de l’autre côté : <em>en face de la porte</em>.</li>
+        </ul>
+    <p>Devant <em>le</em>, <strong>de</strong> devient <strong>du</strong> : <em>à côté du bureau</em>. Devant <em>la</em>, rien ne change : <em>à côté de la table</em>.</p>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>On dit …</cosy-test-question-text>
+            <cosy-test-item correct="true">à côté du bureau</cosy-test-item>
+            <cosy-test-item>à côté de le bureau</cosy-test-item>
+            <cosy-test-item>à côté de bureau</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>On dit …</cosy-test-question-text>
+            <cosy-test-item correct="true">à côté de la table</cosy-test-item>
+            <cosy-test-item>à côté du table</cosy-test-item>
+            <cosy-test-item>à côté de le table</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>« sous » veut dire …</cosy-test-question-text>
+            <cosy-test-item correct="true">en dessous</cosy-test-item>
+            <cosy-test-item>au-dessus</cosy-test-item>
+            <cosy-test-item>à l’intérieur</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-hw-meubles-sur-sous-a-cote-s3" title="2. Un tri : masculin ou féminin ?" stage="practice" homework="true">
+    <cosy-instruction>📦 Deux cases : le meuble prend « le » ou « la » ?</cosy-instruction>
+    <cosy-sort id="fr-hw10-sort">
+      <cosy-sort-box label="le · un" emoji="🔵"/>
+      <cosy-sort-box label="la · une" emoji="🟠"/>
+      <cosy-sort-item box="0">lit</cosy-sort-item>
+      <cosy-sort-item box="0">canapé</cosy-sort-item>
+      <cosy-sort-item box="0">bureau</cosy-sort-item>
+      <cosy-sort-item box="1">table</cosy-sort-item>
+      <cosy-sort-item box="1">chaise</cosy-sort-item>
+      <cosy-sort-item box="1">armoire</cosy-sort-item>
+      </cosy-sort>
+    <cosy-instruction>👀 Maintenant le tableau : remets la préposition de chaque phrase.</cosy-instruction>
+    <cosy-table id="fr-hw10-table" caption="Cinq phrases, cinq prépositions" hint="👆 Choisis la préposition, puis pose-le dans le trou.">
+      <cosy-table-head>
+        <cosy-table-cell>Phrase</cosy-table-cell>
+        <cosy-table-cell>Préposition</cosy-table-cell>
+        <cosy-table-cell>Pourquoi</cosy-table-cell>
+      </cosy-table-head>
+      <cosy-table-row>
+        <cosy-table-cell>La lampe est ␣ la table.</cosy-table-cell>
+        <cosy-table-cell gap="sur"/>
+        <cosy-table-cell>au-dessus, en contact</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>Le chat est ␣ la table.</cosy-table-cell>
+        <cosy-table-cell gap="sous"/>
+        <cosy-table-cell>en dessous</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>La chaise est ␣ la table.</cosy-table-cell>
+        <cosy-table-cell gap="à côté de"/>
+        <cosy-table-cell>tout près</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>Les livres sont ␣ l’étagère.</cosy-table-cell>
+        <cosy-table-cell gap="dans"/>
+        <cosy-table-cell>à l’intérieur</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>Le miroir est ␣ la porte.</cosy-table-cell>
+        <cosy-table-cell gap="en face de"/>
+        <cosy-table-cell>de l’autre côté</cosy-table-cell>
+      </cosy-table-row>
+    </cosy-table>
+    <cosy-instruction>👀 Et l’article de chaque meuble :</cosy-instruction>
+    <cosy-table id="fr-hw10-gender" caption="Six meubles, six articles" hint="👆 Choisis l’article indéfini, puis pose-le dans le trou.">
+      <cosy-table-head>
+        <cosy-table-cell>Défini</cosy-table-cell>
+        <cosy-table-cell>Indéfini</cosy-table-cell>
+        <cosy-table-cell>Genre</cosy-table-cell>
+      </cosy-table-head>
+      <cosy-table-row>
+        <cosy-table-cell>la table</cosy-table-cell>
+        <cosy-table-cell gap="une table"/>
+        <cosy-table-cell>féminin</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>le lit</cosy-table-cell>
+        <cosy-table-cell gap="un lit"/>
+        <cosy-table-cell>masculin</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>la chaise</cosy-table-cell>
+        <cosy-table-cell gap="une chaise"/>
+        <cosy-table-cell>féminin</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>le canapé</cosy-table-cell>
+        <cosy-table-cell gap="un canapé"/>
+        <cosy-table-cell>masculin</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>l’armoire</cosy-table-cell>
+        <cosy-table-cell gap="une armoire"/>
+        <cosy-table-cell>féminin</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>le bureau</cosy-table-cell>
+        <cosy-table-cell gap="un bureau"/>
+        <cosy-table-cell>masculin</cosy-table-cell>
+      </cosy-table-row>
+    </cosy-table>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-hw-meubles-sur-sous-a-cote-s4" title="3. À toi : lis et enregistre" stage="practice" homework="true">
+    <cosy-instruction>🗣️ Décris ta chambre à voix haute. D’abord doucement, puis à vitesse normale.</cosy-instruction>
+    <cosy-blockquote>Dans ma chambre, il y a un lit et une armoire.
+    La lampe est sur la table, à côté du lit.
+    Les livres sont dans l’étagère.
+    Le miroir est en face de la porte.</cosy-blockquote>
+    <p>Écoute les contractions : <em>à côté du lit</em> [a kote dy li], <em>dans l’étagère</em> [dɑ̃z‿etaʒɛʁ].</p>
+    <cosy-record time="75"/>
+    <cosy-instruction>🔁 Réécoute-toi : as-tu dit « à côté de le lit » ? Il faut « du ».</cosy-instruction>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-hw-meubles-sur-sous-a-cote-s5" title="4. Vérifie" stage="freer-practice" homework="true">
+    <cosy-instruction>✅ Quatre questions, puis ta chambre en trois phrases.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Le livre est ___ la table. (à l’intérieur)</cosy-test-question-text>
+            <cosy-test-item correct="true">dans</cosy-test-item>
+            <cosy-test-item>sur</cosy-test-item>
+            <cosy-test-item>sous</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>« la table » est …</cosy-test-question-text>
+            <cosy-test-item correct="true">féminin</cosy-test-item>
+            <cosy-test-item>masculin</cosy-test-item>
+            <cosy-test-item>pluriel</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>On dit …</cosy-test-question-text>
+            <cosy-test-item correct="true">à côté du canapé</cosy-test-item>
+            <cosy-test-item>à côté de le canapé</cosy-test-item>
+            <cosy-test-item>à côté de canapé</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>« dans » veut dire …</cosy-test-question-text>
+            <cosy-test-item correct="true">à l’intérieur</cosy-test-item>
+            <cosy-test-item>au-dessus</cosy-test-item>
+            <cosy-test-item>de l’autre côté</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-essay>
+          <cosy-essay-topic>Décris ta chambre en trois phrases avec trois prépositions différentes. Exemple : « La lampe est sur la table. Le lit est à côté de l’armoire. »</cosy-essay-topic>
+        </cosy-essay>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-hw-meubles-sur-sous-a-cote-s6" title="5. La fin" stage="wrap-up" homework="true">
+    <cosy-instruction>✅ Maintenant tu sais :</cosy-instruction>
+    <ul>
+          <li>les cinq prépositions : <strong>sur, sous, dans, à côté de, en face de</strong> ;</li>
+          <li>la phrase : <em>le / la / les + meuble + est / sont + préposition</em> ;</li>
+          <li><strong>de + le = du</strong> — <em>à côté du bureau</em> ;</li>
+          <li>le genre du meuble : <em>la table</em>, <em>le lit</em>, <em>l’armoire</em>.</li>
+        </ul>
+    <p>Prochaine étape : les loisirs de la leçon 12 — j’aime, je sais, je joue.</p>
+    <cosy-instruction>🏠 Devoir terminé. Envoie ton enregistrement au professeur.</cosy-instruction>
+  </cosy-slide>
+</cosy-lesson>
