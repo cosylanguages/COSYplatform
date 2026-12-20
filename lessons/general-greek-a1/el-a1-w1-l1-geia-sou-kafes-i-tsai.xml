@@ -25,10 +25,8 @@
       <cosy-match-item src="lessons/_media/week1/greeting-4-welcome.png" alt="4" answer="παρακαλώ"/>
       <cosy-match-item src="lessons/_media/week1/greeting-5-yes.png" alt="5" answer="ναι"/>
       <cosy-match-item src="lessons/_media/week1/greeting-6-no.png" alt="6" answer="όχι"/>
-      <cosy-match-item src="lessons/_media/week1/greeting-7-please.png" alt="7" answer="παρακαλώ"/>
-      <cosy-match-item src="lessons/_media/week1/greeting-8-sorry.svg" alt="8" answer="συγνώμη"/>
       </cosy-match>
-    <cosy-instruction>📚 9 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
+    <cosy-instruction>📚 7 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
     <cosy-vocabulary title="Λέξεις της ημέρας" language="el">
       <cosy-vocabulary-item word="γεια σου" icon="lessons/_media/week1/greeting-1-hello.png" pos="φράση" cosydata="el:geia-sou:phrase" definition="χαιρετισμός σε ένα πρόσωπο" example="Γεια σου, Άννα!" synonyms="γεια σας"/>
       <cosy-vocabulary-item word="γεια σας" icon="lessons/_media/week1/greeting-1-hello.png" pos="φράση" cosydata="" definition="χαιρετισμός σε πολλά πρόσωπα ή ευγενικά" example="Γεια σας, κύριε." synonyms="γεια σου"/>
@@ -37,8 +35,6 @@
       <cosy-vocabulary-item word="παρακαλώ" icon="lessons/_media/week1/greeting-7-please.png" pos="φράση" cosydata="el:parakalo-welcome:interjection" definition="ευγενική απάντηση στο «ευχαριστώ» και ευγενική λέξη στην παράκληση" example="Παρακαλώ! Έναν καφέ, παρακαλώ."/>
       <cosy-vocabulary-item word="ναι" icon="lessons/_media/week1/greeting-5-yes.png" pos="μόριο" cosydata="el:nai:interjection" definition="λέξη συμφωνίας" example="Ναι, παρακαλώ."/>
       <cosy-vocabulary-item word="όχι" icon="lessons/_media/week1/greeting-6-no.png" pos="μόριο" cosydata="el:ochi:interjection" definition="λέξη άρνησης" example="Όχι, ευχαριστώ."/>
-      <cosy-vocabulary-item word="εντάξει" icon="lessons/_media/week1/greeting-9-ok.svg" pos="επίρρημα" cosydata="" definition="λέξη για «ok, καλά»" example="Εντάξει! Έναν καφέ." synonyms="καλά"/>
-      <cosy-vocabulary-item word="συγνώμη" icon="lessons/_media/week1/greeting-8-sorry.svg" pos="φράση" cosydata="el:syggnomi:interjection" definition="λέξη για συγγνώμη ή για να ρωτήσεις ξανά" example="Συγνώμη, έναν καφέ;"/>
       </cosy-vocabulary>
     <cosy-instruction>↔️ Αντίθετα. Ένωσε τα ζεύγη.</cosy-instruction>
     <cosy-pairs id="el-a1-w1-l1-s2-pairs">
@@ -48,19 +44,23 @@
       </cosy-pairs>
   </cosy-slide>
 
-  <cosy-slide id="el-w1l1-s3" title="3. Στο καφέ: τέσσερις νέες λέξεις" stage="input">
+  <cosy-slide id="el-w1l1-s3" title="3. Στο καφέ: έξι νέες λέξεις" stage="input">
     <cosy-instruction>☕ Καφές. 🔗 Εικόνα → λέξη.</cosy-instruction>
     <cosy-match id="el-w1l1-s3-match">
       <cosy-match-item src="lessons/_media/week1/cafe-1-cash.png" alt="1" answer="μετρητά"/>
       <cosy-match-item src="lessons/_media/week1/cafe-2-card.png" alt="2" answer="μια κάρτα"/>
       <cosy-match-item src="lessons/_media/week1/cafe-3-coffee.png" alt="3" answer="έναν καφέ"/>
       <cosy-match-item src="lessons/_media/week1/cafe-4-tea.png" alt="4" answer="ένα τσάι"/>
+      <cosy-match-item src="lessons/_media/week1/greeting-9-ok.svg" alt="5" answer="εντάξει"/>
+      <cosy-match-item src="lessons/_media/week1/greeting-8-sorry.svg" alt="6" answer="συγνώμη"/>
       </cosy-match>
     <cosy-vocabulary title="Στο καφέ" language="el">
       <cosy-vocabulary-item word="μετρητά" icon="lessons/_media/week1/cafe-1-cash.png" pos="ουσιαστικό (πληθ.)" cosydata="el:metrita:noun" definition="χρήματα σε κέρματα και χαρτονομίσματα" example="Μετρητά ή κάρτα;"/>
       <cosy-vocabulary-item word="μια κάρτα" icon="lessons/_media/week1/cafe-2-card.png" pos="ουσιαστικό" cosydata="el:karta:noun" definition="μικρή πλαστική κάρτα για πληρωμή" example="Κάρτα, παρακαλώ."/>
       <cosy-vocabulary-item word="έναν καφέ" icon="lessons/_media/week1/cafe-3-coffee.png" pos="ουσιαστικό" cosydata="el:kafes:noun" definition="ζεστό σκούρο ρόφημα από κόκκους" example="Έναν καφέ, παρακαλώ."/>
       <cosy-vocabulary-item word="ένα τσάι" icon="lessons/_media/week1/cafe-4-tea.png" pos="ουσιαστικό" cosydata="el:tsai:noun" definition="ζεστό ρόφημα από φύλλα" example="Τσάι ή καφές;"/>
+      <cosy-vocabulary-item word="εντάξει" icon="lessons/_media/week1/greeting-9-ok.svg" pos="επίρρημα" cosydata="" definition="λέξη για «ok, καλά»" example="Εντάξει! Έναν καφέ." synonyms="καλά"/>
+      <cosy-vocabulary-item word="συγνώμη" icon="lessons/_media/week1/greeting-8-sorry.svg" pos="φράση" cosydata="el:syggnomi:interjection" definition="λέξη για συγγνώμη ή για να ρωτήσεις ξανά" example="Συγνώμη, έναν καφέ;"/>
       </cosy-vocabulary>
     <cosy-test>
           <cosy-test-question>

@@ -1,6 +1,6 @@
 """Week 1 · Lesson 1 — hello, goodbye, coffee or tea.
 
-Nine greeting words, four café words and the menu, with three rules: «What is it? — It is …»,
+Seven greeting words, six café words and the menu, with three rules: «What is it? — It is …»,
 «but» and «or», and the gender of a noun where the language has one. The deck ends with the
 café dialogue the learner has been rehearsing since the first slide.
 
@@ -57,6 +57,7 @@ SLIDE_IDS = {
     ],
 }
 
+
 SLIDES = {
     'en': [
         ('1. Hello! I am …', 'warm-up', [
@@ -67,8 +68,8 @@ SLIDES = {
         ]),
         ('2. First words', 'input', [
           ('ins', '🔗 Word → picture.'),
-          ('match', 'w1l1-s2-match', [('week1/greeting-1-hello.png', '1', 'hello'), ('week1/greeting-2-goodbye.png', '2', 'goodbye'), ('week1/greeting-3-thank-you.png', '3', 'thank you'), ('week1/greeting-4-welcome.png', '4', "you're welcome"), ('week1/greeting-5-yes.png', '5', 'yes'), ('week1/greeting-6-no.png', '6', 'no'), ('week1/greeting-7-please.png', '7', 'please'), ('week1/greeting-8-sorry.svg', '8', 'sorry')]),
-          ('ins', '📚 9 words. Read what they mean.'),
+          ('match', 'w1l1-s2-match', [('week1/greeting-1-hello.png', '1', 'hello'), ('week1/greeting-2-goodbye.png', '2', 'goodbye'), ('week1/greeting-3-thank-you.png', '3', 'thank you'), ('week1/greeting-4-welcome.png', '4', "you're welcome"), ('week1/greeting-5-yes.png', '5', 'yes'), ('week1/greeting-6-no.png', '6', 'no'), ('week1/greeting-7-please.png', '7', 'please')]),
+          ('ins', '📚 7 words. Read what they mean.'),
                     ('vocab', 'Words for today', [{
                                  'word': 'hello',
                                  'icon': 'week1/greeting-1-hello.png',
@@ -107,24 +108,13 @@ SLIDES = {
                                  'icon': 'week1/greeting-7-please.png',
                                  'pos': 'phrase',
                                  'definition': 'a polite word you use when you ask for something',
-                                 'example': 'A coffee, please.'}, {
-                                 'word': 'alright',
-                                 'icon': 'week1/greeting-9-ok.svg',
-                                 'pos': 'adverb',
-                                 'definition': 'a word for “okay”, “fine”',
-                                 'example': 'Alright! One coffee.',
-                                 'synonyms': 'OK'}, {
-                                 'word': 'sorry',
-                                 'icon': 'week1/greeting-8-sorry.svg',
-                                 'pos': 'phrase',
-                                 'definition': 'a word for “excuse me” or “I feel bad about it”',
-                                 'example': 'Sorry, a coffee?'}]),
+                                 'example': 'A coffee, please.'}]),
           ('ins', '↔️ Opposites. Join the pairs.'),
           ('pairs', 'en-a1-w1-l1-s2-pairs', [('hello', 'goodbye'), ('thank you', "you're welcome"), ('yes', 'no')]),
         ]),
-        ('3. At the café: four new words', 'input', [
+        ('3. At the café: six new words', 'input', [
           ('ins', '☕ Café. 🔗 Picture → word.'),
-          ('match', 'w1l1-s3-match', [('week1/cafe-1-cash.png', '1', 'cash'), ('week1/cafe-2-card.png', '2', 'card'), ('week1/cafe-3-coffee.png', '3', 'coffee'), ('week1/cafe-4-tea.png', '4', 'tea')]),
+          ('match', 'w1l1-s3-match', [('week1/cafe-1-cash.png', '1', 'cash'), ('week1/cafe-2-card.png', '2', 'card'), ('week1/cafe-3-coffee.png', '3', 'coffee'), ('week1/cafe-4-tea.png', '4', 'tea'), ('week1/greeting-9-ok.svg', '5', 'alright'), ('week1/greeting-8-sorry.svg', '6', 'sorry')]),
                     ('vocab', 'At the café', [{
                                  'word': 'cash',
                                  'icon': 'week1/cafe-1-cash.png',
@@ -145,7 +135,18 @@ SLIDES = {
                                  'icon': 'week1/cafe-4-tea.png',
                                  'pos': 'noun',
                                  'definition': 'a hot drink made from leaves',
-                                 'example': 'Tea or coffee?'}]),
+                                 'example': 'Tea or coffee?'}, {
+                                 'word': 'alright',
+                                 'icon': 'week1/greeting-9-ok.svg',
+                                 'pos': 'adverb',
+                                 'definition': 'a word for “okay”, “fine”',
+                                 'example': 'Alright! One coffee.',
+                                 'synonyms': 'OK'}, {
+                                 'word': 'sorry',
+                                 'icon': 'week1/greeting-8-sorry.svg',
+                                 'pos': 'phrase',
+                                 'definition': 'a word for “excuse me” or “I feel bad about it”',
+                                 'example': 'Sorry, a coffee?'}]),
           ('test', [('You pay with a …', ['card', 'coffee', 'tea'], 0), ('You drink …', ['coffee', 'cash', 'card'], 0)]),
         ]),
         ('4. The dialogue', 'reading-listening', [
@@ -236,8 +237,8 @@ SLIDES = {
         ]),
         ('2. Les premiers mots', 'input', [
           ('ins', '🔗 Mot → image.'),
-          ('match', 'fr-w1l1-s2-match', [('week1/greeting-1-hello.png', '1', 'bonjour'), ('week1/greeting-2-goodbye.png', '2', 'au revoir'), ('week1/greeting-3-thank-you.png', '3', 'merci'), ('week1/greeting-4-welcome.png', '4', 'de rien'), ('week1/greeting-5-yes.png', '5', 'oui'), ('week1/greeting-6-no.png', '6', 'non'), ('week1/greeting-7-please.png', '7', "s'il vous plaît"), ('week1/greeting-8-sorry.svg', '8', 'pardon')]),
-          ('ins', '📚 9 mots. Lis leur sens.'),
+          ('match', 'fr-w1l1-s2-match', [('week1/greeting-1-hello.png', '1', 'bonjour'), ('week1/greeting-2-goodbye.png', '2', 'au revoir'), ('week1/greeting-3-thank-you.png', '3', 'merci'), ('week1/greeting-4-welcome.png', '4', 'de rien'), ('week1/greeting-5-yes.png', '5', 'oui'), ('week1/greeting-6-no.png', '6', 'non'), ('week1/greeting-7-please.png', '7', "s'il vous plaît")]),
+          ('ins', '📚 7 mots. Lis leur sens.'),
                     ('vocab', 'Mots du jour', [{
                                  'word': 'bonjour',
                                  'icon': 'week1/greeting-1-hello.png',
@@ -275,25 +276,13 @@ SLIDES = {
                                  'icon': 'week1/greeting-7-please.png',
                                  'pos': 'phrase',
                                  'definition': 'un mot poli quand on demande quelque chose',
-                                 'example': "Un café, s'il vous plaît."}, {
-                                 'word': "d'accord",
-                                 'icon': 'week1/greeting-9-ok.svg',
-                                 'pos': 'phrase',
-                                 'definition': "un mot pour dire « oui, c'est bien »",
-                                 'example': "D'accord ! Un café.",
-                                 'synonyms': 'OK'}, {
-                                 'word': 'pardon',
-                                 'icon': 'week1/greeting-8-sorry.svg',
-                                 'pos': 'phrase',
-                                 'definition': "un mot pour s'excuser ou pour demander de répéter",
-                                 'example': 'Pardon, un café ?',
-                                 'synonyms': 'excusez-moi'}]),
+                                 'example': "Un café, s'il vous plaît."}]),
           ('ins', '↔️ Contraires. Relie les paires.'),
           ('pairs', 'fr-a1-w1-l1-s2-pairs', [('bonjour', 'au revoir'), ('merci', 'de rien'), ('oui', 'non')]),
         ]),
-        ('3. Au café : quatre nouveaux mots', 'input', [
+        ('3. Au café : six nouveaux mots', 'input', [
           ('ins', '☕ Le café. 🔗 Image → mot.'),
-          ('match', 'fr-w1l1-s3-match', [('week1/cafe-1-cash.png', '1', 'des espèces'), ('week1/cafe-2-card.png', '2', 'une carte'), ('week1/cafe-3-coffee.png', '3', 'un café'), ('week1/cafe-4-tea.png', '4', 'un thé')]),
+          ('match', 'fr-w1l1-s3-match', [('week1/cafe-1-cash.png', '1', 'des espèces'), ('week1/cafe-2-card.png', '2', 'une carte'), ('week1/cafe-3-coffee.png', '3', 'un café'), ('week1/cafe-4-tea.png', '4', 'un thé'), ('week1/greeting-9-ok.svg', '5', "d'accord"), ('week1/greeting-8-sorry.svg', '6', 'pardon')]),
                     ('vocab', 'Au café', [{
                                  'word': 'des espèces',
                                  'icon': 'week1/cafe-1-cash.png',
@@ -314,7 +303,19 @@ SLIDES = {
                                  'icon': 'week1/cafe-4-tea.png',
                                  'pos': 'nom',
                                  'definition': 'une boisson chaude faite avec des feuilles',
-                                 'example': 'Un thé ou un café ?'}]),
+                                 'example': 'Un thé ou un café ?'}, {
+                                 'word': "d'accord",
+                                 'icon': 'week1/greeting-9-ok.svg',
+                                 'pos': 'phrase',
+                                 'definition': "un mot pour dire « oui, c'est bien »",
+                                 'example': "D'accord ! Un café.",
+                                 'synonyms': 'OK'}, {
+                                 'word': 'pardon',
+                                 'icon': 'week1/greeting-8-sorry.svg',
+                                 'pos': 'phrase',
+                                 'definition': "un mot pour s'excuser ou pour demander de répéter",
+                                 'example': 'Pardon, un café ?',
+                                 'synonyms': 'excusez-moi'}]),
           ('test', [('On paie avec la …', ['carte', 'café', 'thé'], 0), ('On boit le …', ['café', 'espèces', 'carte'], 0)]),
         ]),
         ('4. Le dialogue', 'reading-listening', [
@@ -409,8 +410,8 @@ SLIDES = {
         ]),
         ('2. Le prime parole', 'input', [
           ('ins', '🔗 Parola → immagine.'),
-          ('match', 'it-w1l1-s2-match', [('week1/greeting-1-hello.png', '1', 'ciao'), ('week1/greeting-2-goodbye.png', '2', 'arrivederci'), ('week1/greeting-3-thank-you.png', '3', 'grazie'), ('week1/greeting-4-welcome.png', '4', 'prego'), ('week1/greeting-5-yes.png', '5', 'sì'), ('week1/greeting-6-no.png', '6', 'no'), ('week1/greeting-7-please.png', '7', 'per favore'), ('week1/greeting-8-sorry.svg', '8', 'scusi')]),
-          ('ins', '📚 10 parole. Leggi cosa significano.'),
+          ('match', 'it-w1l1-s2-match', [('week1/greeting-1-hello.png', '1', 'ciao'), ('week1/greeting-2-goodbye.png', '2', 'arrivederci'), ('week1/greeting-3-thank-you.png', '3', 'grazie'), ('week1/greeting-4-welcome.png', '4', 'prego'), ('week1/greeting-5-yes.png', '5', 'sì'), ('week1/greeting-6-no.png', '6', 'no'), ('week1/greeting-7-please.png', '7', 'per favore')]),
+          ('ins', '📚 8 parole. Leggi cosa significano.'),
                     ('vocab', 'Parole di oggi', [{
                                  'word': 'ciao',
                                  'icon': 'week1/greeting-1-hello.png',
@@ -454,24 +455,13 @@ SLIDES = {
                                  'icon': 'week1/greeting-7-please.png',
                                  'pos': 'espressione',
                                  'definition': 'una parola educata quando chiedi qualcosa',
-                                 'example': 'Un caffè, per favore.'}, {
-                                 'word': 'va bene',
-                                 'icon': 'week1/greeting-9-ok.svg',
-                                 'pos': 'espressione',
-                                 'definition': 'una parola per dire «ok»',
-                                 'example': 'Va bene! Un caffè.',
-                                 'synonyms': 'OK'}, {
-                                 'word': 'scusi',
-                                 'icon': 'week1/greeting-8-sorry.svg',
-                                 'pos': 'espressione',
-                                 'definition': 'una parola per scusarsi o per chiedere di ripetere',
-                                 'example': 'Scusi, un caffè?'}]),
+                                 'example': 'Un caffè, per favore.'}]),
           ('ins', '↔️ Contrari. Unisci le coppie.'),
           ('pairs', 'it-a1-w1-l1-s2-pairs', [('ciao', 'arrivederci'), ('grazie', 'prego'), ('sì', 'no')]),
         ]),
-        ('3. Al bar: quattro parole nuove', 'input', [
+        ('3. Al bar: sei parole nuove', 'input', [
           ('ins', '☕ Il bar. 🔗 Immagine → parola.'),
-          ('match', 'it-w1l1-s3-match', [('week1/cafe-1-cash.png', '1', 'dei contanti'), ('week1/cafe-2-card.png', '2', 'una carta'), ('week1/cafe-3-coffee.png', '3', 'un caffè'), ('week1/cafe-4-tea.png', '4', 'un tè')]),
+          ('match', 'it-w1l1-s3-match', [('week1/cafe-1-cash.png', '1', 'dei contanti'), ('week1/cafe-2-card.png', '2', 'una carta'), ('week1/cafe-3-coffee.png', '3', 'un caffè'), ('week1/cafe-4-tea.png', '4', 'un tè'), ('week1/greeting-9-ok.svg', '5', 'va bene'), ('week1/greeting-8-sorry.svg', '6', 'scusi')]),
                     ('vocab', 'Al bar', [{
                                  'word': 'dei contanti',
                                  'icon': 'week1/cafe-1-cash.png',
@@ -492,7 +482,18 @@ SLIDES = {
                                  'icon': 'week1/cafe-4-tea.png',
                                  'pos': 'sostantivo',
                                  'definition': 'una bevanda calda fatta con le foglie',
-                                 'example': 'Un tè o un caffè?'}]),
+                                 'example': 'Un tè o un caffè?'}, {
+                                 'word': 'va bene',
+                                 'icon': 'week1/greeting-9-ok.svg',
+                                 'pos': 'espressione',
+                                 'definition': 'una parola per dire «ok»',
+                                 'example': 'Va bene! Un caffè.',
+                                 'synonyms': 'OK'}, {
+                                 'word': 'scusi',
+                                 'icon': 'week1/greeting-8-sorry.svg',
+                                 'pos': 'espressione',
+                                 'definition': 'una parola per scusarsi o per chiedere di ripetere',
+                                 'example': 'Scusi, un caffè?'}]),
           ('test', [('Paghi con la …', ['carta', 'caffè', 'tè'], 0), ('Bevi il …', ['caffè', 'contanti', 'carta'], 0)]),
         ]),
         ('4. Il dialogo', 'reading-listening', [
@@ -583,8 +584,8 @@ SLIDES = {
         ]),
         ('2. Первые слова', 'input', [
           ('ins', '🔗 Слово → картинка.'),
-          ('match', 'ru-w1l1-s2-match', [('week1/greeting-1-hello.png', '1', 'здравствуйте'), ('week1/greeting-2-goodbye.png', '2', 'до свидания'), ('week1/greeting-3-thank-you.png', '3', 'спасибо'), ('week1/greeting-4-welcome.png', '4', 'пожалуйста'), ('week1/greeting-5-yes.png', '5', 'да'), ('week1/greeting-6-no.png', '6', 'нет'), ('week1/greeting-7-please.png', '7', 'пожалуйста'), ('week1/greeting-8-sorry.svg', '8', 'извините')]),
-          ('ins', '📚 9 слов. Прочитай значение.'),
+          ('match', 'ru-w1l1-s2-match', [('week1/greeting-1-hello.png', '1', 'здравствуйте'), ('week1/greeting-2-goodbye.png', '2', 'до свидания'), ('week1/greeting-3-thank-you.png', '3', 'спасибо'), ('week1/greeting-4-welcome.png', '4', 'пожалуйста'), ('week1/greeting-5-yes.png', '5', 'да'), ('week1/greeting-6-no.png', '6', 'нет')]),
+          ('ins', '📚 7 слов. Прочитай значение.'),
                     ('vocab', 'Слова урока', [{
                                  'word': 'здравствуйте',
                                  'icon': 'week1/greeting-1-hello.png',
@@ -623,25 +624,13 @@ SLIDES = {
                                  'icon': 'week1/greeting-6-no.png',
                                  'pos': 'частица',
                                  'definition': 'слово отказа',
-                                 'example': 'Нет, спасибо.'}, {
-                                 'word': 'хорошо',
-                                 'icon': 'week1/greeting-9-ok.svg',
-                                 'pos': 'наречие',
-                                 'definition': 'слово «ладно, нормально»',
-                                 'example': 'Хорошо! Один кофе.',
-                                 'synonyms': 'ладно'}, {
-                                 'word': 'извините',
-                                 'icon': 'week1/greeting-8-sorry.svg',
-                                 'pos': 'фраза',
-                                 'definition': 'слово, чтобы извиниться или переспросить',
-                                 'example': 'Извините, кофе?',
-                                 'synonyms': 'простите'}]),
+                                 'example': 'Нет, спасибо.'}]),
           ('ins', '↔️ Антонимы. Соедини пары.'),
           ('pairs', 'ru-a1-w1-l1-s2-pairs', [('здравствуйте', 'до свидания'), ('спасибо', 'пожалуйста'), ('да', 'нет')]),
         ]),
-        ('3. В кафе: четыре новых слова', 'input', [
+        ('3. В кафе: шесть новых слов', 'input', [
           ('ins', '☕ Кафе. 🔗 Картинка → слово.'),
-          ('match', 'ru-w1l1-s3-match', [('week1/cafe-1-cash.png', '1', 'наличные'), ('week1/cafe-2-card.png', '2', 'карта'), ('week1/cafe-3-coffee.png', '3', 'кофе'), ('week1/cafe-4-tea.png', '4', 'чай')]),
+          ('match', 'ru-w1l1-s3-match', [('week1/cafe-1-cash.png', '1', 'наличные'), ('week1/cafe-2-card.png', '2', 'карта'), ('week1/cafe-3-coffee.png', '3', 'кофе'), ('week1/cafe-4-tea.png', '4', 'чай'), ('week1/greeting-9-ok.svg', '5', 'хорошо'), ('week1/greeting-8-sorry.svg', '6', 'извините')]),
                     ('vocab', 'В кафе', [{
                                  'word': 'наличные',
                                  'icon': 'week1/cafe-1-cash.png',
@@ -662,7 +651,19 @@ SLIDES = {
                                  'icon': 'week1/cafe-4-tea.png',
                                  'pos': 'существительное (м. р.)',
                                  'definition': 'горячий напиток из листьев',
-                                 'example': 'Чай или кофе?'}]),
+                                 'example': 'Чай или кофе?'}, {
+                                 'word': 'хорошо',
+                                 'icon': 'week1/greeting-9-ok.svg',
+                                 'pos': 'наречие',
+                                 'definition': 'слово «ладно, нормально»',
+                                 'example': 'Хорошо! Один кофе.',
+                                 'synonyms': 'ладно'}, {
+                                 'word': 'извините',
+                                 'icon': 'week1/greeting-8-sorry.svg',
+                                 'pos': 'фраза',
+                                 'definition': 'слово, чтобы извиниться или переспросить',
+                                 'example': 'Извините, кофе?',
+                                 'synonyms': 'простите'}]),
           ('test', [('Вы платите …', ['картой', 'кофе', 'чаем'], 0), ('Вы пьёте …', ['кофе', 'наличные', 'карту'], 0)]),
         ]),
         ('4. Диалог', 'reading-listening', [
@@ -753,8 +754,8 @@ SLIDES = {
         ]),
         ('2. Οι πρώτες λέξεις', 'input', [
           ('ins', '🔗 Λέξη → εικόνα.'),
-          ('match', 'el-w1l1-s2-match', [('week1/greeting-1-hello.png', '1', 'γεια σου'), ('week1/greeting-2-goodbye.png', '2', 'αντίο'), ('week1/greeting-3-thank-you.png', '3', 'ευχαριστώ'), ('week1/greeting-4-welcome.png', '4', 'παρακαλώ'), ('week1/greeting-5-yes.png', '5', 'ναι'), ('week1/greeting-6-no.png', '6', 'όχι'), ('week1/greeting-7-please.png', '7', 'παρακαλώ'), ('week1/greeting-8-sorry.svg', '8', 'συγνώμη')]),
-          ('ins', '📚 9 λέξεις. Διάβασε τι σημαίνουν.'),
+          ('match', 'el-w1l1-s2-match', [('week1/greeting-1-hello.png', '1', 'γεια σου'), ('week1/greeting-2-goodbye.png', '2', 'αντίο'), ('week1/greeting-3-thank-you.png', '3', 'ευχαριστώ'), ('week1/greeting-4-welcome.png', '4', 'παρακαλώ'), ('week1/greeting-5-yes.png', '5', 'ναι'), ('week1/greeting-6-no.png', '6', 'όχι')]),
+          ('ins', '📚 7 λέξεις. Διάβασε τι σημαίνουν.'),
                     ('vocab', 'Λέξεις της ημέρας', [{
                                  'word': 'γεια σου',
                                  'icon': 'week1/greeting-1-hello.png',
@@ -793,24 +794,13 @@ SLIDES = {
                                  'icon': 'week1/greeting-6-no.png',
                                  'pos': 'μόριο',
                                  'definition': 'λέξη άρνησης',
-                                 'example': 'Όχι, ευχαριστώ.'}, {
-                                 'word': 'εντάξει',
-                                 'icon': 'week1/greeting-9-ok.svg',
-                                 'pos': 'επίρρημα',
-                                 'definition': 'λέξη για «ok, καλά»',
-                                 'example': 'Εντάξει! Έναν καφέ.',
-                                 'synonyms': 'καλά'}, {
-                                 'word': 'συγνώμη',
-                                 'icon': 'week1/greeting-8-sorry.svg',
-                                 'pos': 'φράση',
-                                 'definition': 'λέξη για συγγνώμη ή για να ρωτήσεις ξανά',
-                                 'example': 'Συγνώμη, έναν καφέ;'}]),
+                                 'example': 'Όχι, ευχαριστώ.'}]),
           ('ins', '↔️ Αντίθετα. Ένωσε τα ζεύγη.'),
           ('pairs', 'el-a1-w1-l1-s2-pairs', [('γεια σου', 'αντίο'), ('ευχαριστώ', 'παρακαλώ'), ('ναι', 'όχι')]),
         ]),
-        ('3. Στο καφέ: τέσσερις νέες λέξεις', 'input', [
+        ('3. Στο καφέ: έξι νέες λέξεις', 'input', [
           ('ins', '☕ Καφές. 🔗 Εικόνα → λέξη.'),
-          ('match', 'el-w1l1-s3-match', [('week1/cafe-1-cash.png', '1', 'μετρητά'), ('week1/cafe-2-card.png', '2', 'μια κάρτα'), ('week1/cafe-3-coffee.png', '3', 'έναν καφέ'), ('week1/cafe-4-tea.png', '4', 'ένα τσάι')]),
+          ('match', 'el-w1l1-s3-match', [('week1/cafe-1-cash.png', '1', 'μετρητά'), ('week1/cafe-2-card.png', '2', 'μια κάρτα'), ('week1/cafe-3-coffee.png', '3', 'έναν καφέ'), ('week1/cafe-4-tea.png', '4', 'ένα τσάι'), ('week1/greeting-9-ok.svg', '5', 'εντάξει'), ('week1/greeting-8-sorry.svg', '6', 'συγνώμη')]),
                     ('vocab', 'Στο καφέ', [{
                                  'word': 'μετρητά',
                                  'icon': 'week1/cafe-1-cash.png',
@@ -831,7 +821,18 @@ SLIDES = {
                                  'icon': 'week1/cafe-4-tea.png',
                                  'pos': 'ουσιαστικό',
                                  'definition': 'ζεστό ρόφημα από φύλλα',
-                                 'example': 'Τσάι ή καφές;'}]),
+                                 'example': 'Τσάι ή καφές;'}, {
+                                 'word': 'εντάξει',
+                                 'icon': 'week1/greeting-9-ok.svg',
+                                 'pos': 'επίρρημα',
+                                 'definition': 'λέξη για «ok, καλά»',
+                                 'example': 'Εντάξει! Έναν καφέ.',
+                                 'synonyms': 'καλά'}, {
+                                 'word': 'συγνώμη',
+                                 'icon': 'week1/greeting-8-sorry.svg',
+                                 'pos': 'φράση',
+                                 'definition': 'λέξη για συγγνώμη ή για να ρωτήσεις ξανά',
+                                 'example': 'Συγνώμη, έναν καφέ;'}]),
           ('test', [('Πληρώνεις με …', ['κάρτα', 'καφέ', 'τσάι'], 0), ('Πίνεις …', ['καφέ', 'μετρητά', 'κάρτα'], 0)]),
         ]),
         ('4. Ο διάλογος', 'reading-listening', [
@@ -914,7 +915,6 @@ SLIDES = {
         ]),
     ],
 }
-
 
 LINKS = {
   'en': {

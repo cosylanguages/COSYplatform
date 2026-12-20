@@ -25,10 +25,8 @@
       <cosy-match-item src="lessons/_media/week1/greeting-4-welcome.png" alt="4" answer="пожалуйста"/>
       <cosy-match-item src="lessons/_media/week1/greeting-5-yes.png" alt="5" answer="да"/>
       <cosy-match-item src="lessons/_media/week1/greeting-6-no.png" alt="6" answer="нет"/>
-      <cosy-match-item src="lessons/_media/week1/greeting-7-please.png" alt="7" answer="пожалуйста"/>
-      <cosy-match-item src="lessons/_media/week1/greeting-8-sorry.svg" alt="8" answer="извините"/>
       </cosy-match>
-    <cosy-instruction>📚 9 слов. Прочитай значение.</cosy-instruction>
+    <cosy-instruction>📚 7 слов. Прочитай значение.</cosy-instruction>
     <cosy-vocabulary title="Слова урока" language="ru">
       <cosy-vocabulary-item word="здравствуйте" icon="lessons/_media/week1/greeting-1-hello.png" pos="фраза" cosydata="ru:zdravstvuite:interjection" definition="вежливое слово при встрече" example="Здравствуйте, Анна!" synonyms="привет"/>
       <cosy-vocabulary-item word="привет" icon="lessons/_media/week1/greeting-1-hello.png" pos="фраза" cosydata="ru:privet:interjection" definition="слово при встрече с другом" example="Привет, Нико!" synonyms="здравствуйте"/>
@@ -37,8 +35,6 @@
       <cosy-vocabulary-item word="пожалуйста" icon="lessons/_media/week1/greeting-4-welcome.png" pos="фраза" cosydata="ru:pozhaluista:interjection" definition="вежливый ответ на «спасибо» и вежливое слово в просьбе" example="Пожалуйста! Кофе, пожалуйста."/>
       <cosy-vocabulary-item word="да" icon="lessons/_media/week1/greeting-5-yes.png" pos="частица" cosydata="ru:da:interjection" definition="слово согласия" example="Да, пожалуйста."/>
       <cosy-vocabulary-item word="нет" icon="lessons/_media/week1/greeting-6-no.png" pos="частица" cosydata="ru:net:particle" definition="слово отказа" example="Нет, спасибо."/>
-      <cosy-vocabulary-item word="хорошо" icon="lessons/_media/week1/greeting-9-ok.svg" pos="наречие" cosydata="" definition="слово «ладно, нормально»" example="Хорошо! Один кофе." synonyms="ладно"/>
-      <cosy-vocabulary-item word="извините" icon="lessons/_media/week1/greeting-8-sorry.svg" pos="фраза" cosydata="ru:izvinite:interjection" definition="слово, чтобы извиниться или переспросить" example="Извините, кофе?" synonyms="простите"/>
       </cosy-vocabulary>
     <cosy-instruction>↔️ Антонимы. Соедини пары.</cosy-instruction>
     <cosy-pairs id="ru-a1-w1-l1-s2-pairs">
@@ -48,19 +44,23 @@
       </cosy-pairs>
   </cosy-slide>
 
-  <cosy-slide id="ru-w1l1-s3" title="3. В кафе: четыре новых слова" stage="input">
+  <cosy-slide id="ru-w1l1-s3" title="3. В кафе: шесть новых слов" stage="input">
     <cosy-instruction>☕ Кафе. 🔗 Картинка → слово.</cosy-instruction>
     <cosy-match id="ru-w1l1-s3-match">
       <cosy-match-item src="lessons/_media/week1/cafe-1-cash.png" alt="1" answer="наличные"/>
       <cosy-match-item src="lessons/_media/week1/cafe-2-card.png" alt="2" answer="карта"/>
       <cosy-match-item src="lessons/_media/week1/cafe-3-coffee.png" alt="3" answer="кофе"/>
       <cosy-match-item src="lessons/_media/week1/cafe-4-tea.png" alt="4" answer="чай"/>
+      <cosy-match-item src="lessons/_media/week1/greeting-9-ok.svg" alt="5" answer="хорошо"/>
+      <cosy-match-item src="lessons/_media/week1/greeting-8-sorry.svg" alt="6" answer="извините"/>
       </cosy-match>
     <cosy-vocabulary title="В кафе" language="ru">
       <cosy-vocabulary-item word="наличные" icon="lessons/_media/week1/cafe-1-cash.png" pos="существительное (мн. ч.)" cosydata="ru:nalichnye:noun" definition="деньги монетами и купюрами" example="Наличные или карта?"/>
       <cosy-vocabulary-item word="карта" icon="lessons/_media/week1/cafe-2-card.png" pos="существительное (ж. р.)" cosydata="" definition="маленькая пластиковая карточка для оплаты" example="Картой, пожалуйста."/>
       <cosy-vocabulary-item word="кофе" icon="lessons/_media/week1/cafe-3-coffee.png" pos="существительное (м. р.)" cosydata="ru:kofe:noun" definition="горячий тёмный напиток из зёрен" example="Кофе, пожалуйста."/>
       <cosy-vocabulary-item word="чай" icon="lessons/_media/week1/cafe-4-tea.png" pos="существительное (м. р.)" cosydata="ru:chai:noun" definition="горячий напиток из листьев" example="Чай или кофе?"/>
+      <cosy-vocabulary-item word="хорошо" icon="lessons/_media/week1/greeting-9-ok.svg" pos="наречие" cosydata="" definition="слово «ладно, нормально»" example="Хорошо! Один кофе." synonyms="ладно"/>
+      <cosy-vocabulary-item word="извините" icon="lessons/_media/week1/greeting-8-sorry.svg" pos="фраза" cosydata="ru:izvinite:interjection" definition="слово, чтобы извиниться или переспросить" example="Извините, кофе?" synonyms="простите"/>
       </cosy-vocabulary>
     <cosy-test>
           <cosy-test-question>

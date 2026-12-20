@@ -26,9 +26,8 @@
       <cosy-match-item src="lessons/_media/week1/greeting-5-yes.png" alt="5" answer="sì"/>
       <cosy-match-item src="lessons/_media/week1/greeting-6-no.png" alt="6" answer="no"/>
       <cosy-match-item src="lessons/_media/week1/greeting-7-please.png" alt="7" answer="per favore"/>
-      <cosy-match-item src="lessons/_media/week1/greeting-8-sorry.svg" alt="8" answer="scusi"/>
       </cosy-match>
-    <cosy-instruction>📚 10 parole. Leggi cosa significano.</cosy-instruction>
+    <cosy-instruction>📚 8 parole. Leggi cosa significano.</cosy-instruction>
     <cosy-vocabulary title="Parole di oggi" language="it">
       <cosy-vocabulary-item word="ciao" icon="lessons/_media/week1/greeting-1-hello.png" pos="espressione" cosydata="it:ciao:interjection" definition="un saluto tra amici, quando arrivi o quando parti" example="Ciao, Anna!" synonyms="salve"/>
       <cosy-vocabulary-item word="buongiorno" icon="lessons/_media/week1/greeting-1-hello.png" pos="espressione" cosydata="it:buongiorno:interjection" definition="un saluto educato, di mattina" example="Buongiorno, signora." synonyms="salve"/>
@@ -38,8 +37,6 @@
       <cosy-vocabulary-item word="sì" icon="lessons/_media/week1/greeting-5-yes.png" pos="avverbio" cosydata="it:si:interjection" definition="una parola per dire sì" example="Sì, per favore."/>
       <cosy-vocabulary-item word="no" icon="lessons/_media/week1/greeting-6-no.png" pos="avverbio" cosydata="it:no:interjection" definition="una parola per rifiutare" example="No, grazie."/>
       <cosy-vocabulary-item word="per favore" icon="lessons/_media/week1/greeting-7-please.png" pos="espressione" cosydata="it:per-favore:phrase" definition="una parola educata quando chiedi qualcosa" example="Un caffè, per favore."/>
-      <cosy-vocabulary-item word="va bene" icon="lessons/_media/week1/greeting-9-ok.svg" pos="espressione" cosydata="" definition="una parola per dire «ok»" example="Va bene! Un caffè." synonyms="OK"/>
-      <cosy-vocabulary-item word="scusi" icon="lessons/_media/week1/greeting-8-sorry.svg" pos="espressione" cosydata="it:scusi:interjection" definition="una parola per scusarsi o per chiedere di ripetere" example="Scusi, un caffè?"/>
       </cosy-vocabulary>
     <cosy-instruction>↔️ Contrari. Unisci le coppie.</cosy-instruction>
     <cosy-pairs id="it-a1-w1-l1-s2-pairs">
@@ -49,19 +46,23 @@
       </cosy-pairs>
   </cosy-slide>
 
-  <cosy-slide id="it-w1l1-s3" title="3. Al bar: quattro parole nuove" stage="input">
+  <cosy-slide id="it-w1l1-s3" title="3. Al bar: sei parole nuove" stage="input">
     <cosy-instruction>☕ Il bar. 🔗 Immagine → parola.</cosy-instruction>
     <cosy-match id="it-w1l1-s3-match">
       <cosy-match-item src="lessons/_media/week1/cafe-1-cash.png" alt="1" answer="dei contanti"/>
       <cosy-match-item src="lessons/_media/week1/cafe-2-card.png" alt="2" answer="una carta"/>
       <cosy-match-item src="lessons/_media/week1/cafe-3-coffee.png" alt="3" answer="un caffè"/>
       <cosy-match-item src="lessons/_media/week1/cafe-4-tea.png" alt="4" answer="un tè"/>
+      <cosy-match-item src="lessons/_media/week1/greeting-9-ok.svg" alt="5" answer="va bene"/>
+      <cosy-match-item src="lessons/_media/week1/greeting-8-sorry.svg" alt="6" answer="scusi"/>
       </cosy-match>
     <cosy-vocabulary title="Al bar" language="it">
       <cosy-vocabulary-item word="dei contanti" icon="lessons/_media/week1/cafe-1-cash.png" pos="sostantivo (pl.)" cosydata="it:contanti:noun" definition="i soldi in monete e banconote" example="Contanti o carta?"/>
       <cosy-vocabulary-item word="una carta" icon="lessons/_media/week1/cafe-2-card.png" pos="sostantivo" cosydata="" definition="un piccolo rettangolo di plastica per pagare" example="Con la carta, per favore."/>
       <cosy-vocabulary-item word="un caffè" icon="lessons/_media/week1/cafe-3-coffee.png" pos="sostantivo" cosydata="it:caffe:noun" definition="una bevanda calda scura, fatta con i chicchi" example="Un caffè, per favore."/>
       <cosy-vocabulary-item word="un tè" icon="lessons/_media/week1/cafe-4-tea.png" pos="sostantivo" cosydata="it:te:noun" definition="una bevanda calda fatta con le foglie" example="Un tè o un caffè?"/>
+      <cosy-vocabulary-item word="va bene" icon="lessons/_media/week1/greeting-9-ok.svg" pos="espressione" cosydata="" definition="una parola per dire «ok»" example="Va bene! Un caffè." synonyms="OK"/>
+      <cosy-vocabulary-item word="scusi" icon="lessons/_media/week1/greeting-8-sorry.svg" pos="espressione" cosydata="it:scusi:interjection" definition="una parola per scusarsi o per chiedere di ripetere" example="Scusi, un caffè?"/>
       </cosy-vocabulary>
     <cosy-test>
           <cosy-test-question>
