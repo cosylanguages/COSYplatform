@@ -576,10 +576,11 @@ practice, `What is it? It is …` with `but`/`or`, gender, sounds, the menu + fr
   `{lesson id: {slide index: file}}` and wins over the kind rule. Lesson 1 needs it because both word
   slides are `input` + `cosy-match`, so the kind alone gave the café picture to the greetings slide as
   well; the café art is on index 2 only (`Al bar: sei parole nuove` / `Στο καφέ: έξι νέες λέξεις`).
-- **The café banners are localised the same way as the openers.** `it-a1-w1-l1-cafe.jpg` says `Al
-  caffè`, `el-a1-w1-l1-cafe.jpg` says `Στο καφέ`; the English words were painted out of the teal
-  panel and replaced in Nunito on the original baselines (cap 117 px, baselines 361 and 513). The
-  user supplies these as PNG pairs; only the q90 JPEG goes in the tree.
+- **The café banners are localised the same way as the openers.** `en-a1-w1-l1-cafe.jpg` says `At the
+  café`, `fr` says `Au café`, `it` says `Al caffè`, `el` says `Στο καφέ`; Russian has none yet. The
+  source words are painted out of the teal panel and redrawn in Nunito on the original baselines
+  (cap 117 px, baselines 361 and 513), so the brush texture survives. The user supplies these as
+  1344 × 756 PNGs; only the q90 JPEG goes in the tree.
 - **Section banners are assigned, not hand-written.** `apply_section_banners()` in
   `week_decks/common.py` puts `{lang}-vocabulary.jpg` on an `input` slide carrying `cosy-match` or
   `cosy-pairs`, `{lang}-dialogue.jpg` on an `input` slide carrying `cosy-blockquote`, and

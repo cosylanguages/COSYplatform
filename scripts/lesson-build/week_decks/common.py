@@ -245,6 +245,8 @@ LESSON_BANNERS = {
 # One slide of one lesson, by 0-based index, when its kind is shared with a neighbour: lesson 1 has two
 # `input` word slides (greetings, then the café words) and only the second is about the café.
 LESSON_SLIDE_BANNERS = {
+    'en-a1-w1-l1-hello-coffee-or-tea': {2: 'en-a1-w1-l1-cafe.jpg'},
+    'fr-a1-w1-l1-bonjour-cafe-ou-the': {2: 'fr-a1-w1-l1-cafe.jpg'},
     'it-a1-w1-l1-ciao-caffe-o-te': {2: 'it-a1-w1-l1-cafe.jpg'},
     'el-a1-w1-l1-geia-sou-kafes-i-tsai': {2: 'el-a1-w1-l1-cafe.jpg'},
 }
