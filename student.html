@@ -1422,15 +1422,14 @@
               ${progressError ? `<div style="color: #ef4444; font-size: 0.85rem; margin-bottom: 16px;">${window.CosyI18n ? window.CosyI18n.t('progress.error') : 'Could not load progress'}</div>` : ''}
 
               ${window.currentTaughtLessons ? window.CosyTaughtLessons.roadmapNoteHtml(studentTaughtTranslate) : ''}
-              <div class="unit-grid">
+              <div class="student-units">
         `;
 
-        roadmap.sequence.forEach((item) => {
+        const lessonCardHtml = (item) => {
           const state = window.CosyLessons.getLessonState(item, role);
           const lessonPath = window.CosyLessons.getLessonPath(item);
           if (window.CosyTaughtLessons && !window.CosyTaughtLessons.isOpen(window.currentTaughtLessons, lessonPath)) {
-            html += window.CosyTaughtLessons.lockedCardHtml(item.lessonNumber, studentTaughtTranslate);
-            return;
+            return window.CosyTaughtLessons.lockedCardHtml(item.lessonNumber, studentTaughtTranslate);
           }
           const prog = lessonPath ? progressMap[lessonPath] : null;
 
@@ -1460,14 +1459,13 @@
           }
 
           if (state === 'available') {
-            html += `
+            return `
               <div class="unit-card">
                 <div>
                   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
                     <span style="font-size: 0.75rem; color: var(--cosy-color-ink-muted, #64748b); font-weight: 600;">LESSON #${item.lessonNumber}</span>
                   </div>
                   <h3 style="margin: 6px 0;">${item.title}</h3>
-                  ${item.unit ? `<p style="font-size: 0.8rem; color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 12px;">${item.unit}</p>` : ''}
                   ${progressHtml}
                 </div>
                 <div style="display: flex; gap: 6px; flex-direction: column; margin-top: 12px;">
@@ -1475,8 +1473,9 @@
                 </div>
               </div>
             `;
-          } else if (state === 'teacher-led') {
-            html += `
+          }
+          if (state === 'teacher-led') {
+            return `
               <div class="unit-card" style="opacity: 0.6; background: var(--subtle-surface, #f8fafc);">
                 <div>
                   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
@@ -1484,13 +1483,12 @@
                     <span style="font-size: 0.75rem; color: var(--cosy-color-ink-muted, #64748b); background: var(--subtle-surface, #f1f5f9); padding: 2px 6px; border-radius: 4px; font-weight: 600;">Taught live with your teacher</span>
                   </div>
                   <h3 style="margin: 6px 0; color: var(--cosy-color-ink-muted, #64748b);">${item.title}</h3>
-                  ${item.unit ? `<p style="font-size: 0.8rem; color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 12px;">${item.unit}</p>` : ''}
                   ${progressHtml}
                 </div>
               </div>
             `;
-          } else {
-            html += `
+          }
+          return `
               <div class="unit-card" style="opacity: 0.6; background: var(--subtle-surface, #f8fafc);">
                 <div>
                   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
@@ -1498,12 +1496,34 @@
                     <span style="font-size: 0.75rem; color: var(--cosy-color-ink-muted, #64748b); background: var(--subtle-surface, #f1f5f9); padding: 2px 6px; border-radius: 4px; font-weight: 600;">Planned</span>
                   </div>
                   <h3 style="margin: 6px 0; color: var(--cosy-color-ink-muted, #64748b);">${item.title}</h3>
-                  ${item.unit ? `<p style="font-size: 0.8rem; color: var(--cosy-color-ink-muted, #64748b); margin-bottom: 12px;">${item.unit}</p>` : ''}
                   ${progressHtml}
                 </div>
               </div>
             `;
-          }
+        };
+
+        const units = [];
+        roadmap.sequence.forEach((item) => {
+          const unit = item.unit || 'Lessons';
+          let group = units.find((entry) => entry.unit === unit);
+          if (!group) { group = { unit, lessons: [] }; units.push(group); }
+          group.lessons.push(item);
+        });
+
+        units.forEach((group) => {
+          const countText = window.CosyI18n
+            ? window.CosyI18n.tp('common.lessons', group.lessons.length)
+            : `${group.lessons.length} lessons`;
+          html += `
+            <section class="student-unit" style="margin-bottom: 28px;">
+              <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--cosy-paper-rule);">
+                <h3 style="margin: 0; font-size: 1.02rem; font-weight: 800; color: var(--cosy-color-ink, #0f172a);">${window.cosyEscapeHtml(group.unit)}</h3>
+                <span style="font-size: 0.75rem; font-weight: 700; color: var(--cosy-color-ink-muted, #64748b); white-space: nowrap;">${countText}</span>
+              </div>
+              <div class="unit-grid">
+          `;
+          group.lessons.forEach((item) => { html += lessonCardHtml(item); });
+          html += `</div></section>`;
         });
 
         html += `</div></div></div>`;

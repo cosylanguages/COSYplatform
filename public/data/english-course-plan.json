@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19",
+  "generatedAt": "2026-12-20",
   "summary": {
     "courses": 29,
     "active": 23,
@@ -7,11 +7,11 @@
     "complete": 23,
     "partial": 0,
     "announced": 0,
-    "aligned": 23,
-    "needsAlignment": 0,
-    "availableLessons": 1657,
+    "aligned": 22,
+    "needsAlignment": 1,
+    "availableLessons": 1669,
     "plannedLessons": 0,
-    "availableUnmatched": 0
+    "availableUnmatched": 12
   },
   "courses": [
     {
@@ -24,9 +24,9 @@
       "state": "complete",
       "action": "complete",
       "lessons": {
-        "available": 181,
+        "available": 193,
         "planned": 0,
-        "total": 181
+        "total": 193
       },
       "roadmap": "roadmaps/general-en-a1.json",
       "curriculum": {
@@ -34,16 +34,42 @@
         "lessons": 181
       },
       "alignment": {
-        "status": "aligned",
+        "status": "partial",
         "matched": 181,
-        "roadmapOnly": 0,
+        "roadmapOnly": 12,
         "curriculumOnly": 0,
-        "availableUnmatched": 0,
+        "availableUnmatched": 12,
         "plannedMatched": 0,
         "plannedUnmatched": 0,
-        "roadmapOnlyTitles": [],
+        "roadmapOnlyTitles": [
+          "1.2 How are you? Who is it?",
+          "1.3 My family",
+          "1.4 One coffee, two coffees",
+          "1.5 Good coffee, cold tea",
+          "1.6 I like coffee",
+          "1.7 Where are you from?",
+          "2.1 What do you do?",
+          "2.2 Where is it?",
+          "3.1 My day",
+          "3.2 My home",
+          "3.3 My room",
+          "3.4 Free time"
+        ],
         "curriculumOnlyTitles": [],
-        "availableUnmatchedTitles": []
+        "availableUnmatchedTitles": [
+          "1.2 How are you? Who is it?",
+          "1.3 My family",
+          "1.4 One coffee, two coffees",
+          "1.5 Good coffee, cold tea",
+          "1.6 I like coffee",
+          "1.7 Where are you from?",
+          "2.1 What do you do?",
+          "2.2 Where is it?",
+          "3.1 My day",
+          "3.2 My home",
+          "3.3 My room",
+          "3.4 Free time"
+        ]
       }
     },
     {
