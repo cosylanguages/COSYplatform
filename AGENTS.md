@@ -3453,6 +3453,21 @@ Still duplicated, and the next candidates: `renderJsonSlideToStudentHtml` (297 l
 because the live room skins the same content with its own classes and live-answer hooks. The classroom
 reads `tag` from a declared local, so it does not share the teacher's bug.
 
+## A select may have two right answers (2026-12-20)
+
+`cosy-select` is graded from the item marked `correct="true"`, and **31 decks mark two** — weeks 4-5
+in all five languages ask "which sentence is correct?" and offer two correct sentences ("It's seven
+o'clock." and "I get up at seven o'clock."). The student renderer kept only the first, so choosing
+the second was marked wrong; the teacher renderer kept only the last, looked for `cosy-select-item`
+where the decks write `cosy-select-item-title`, and therefore drew **no exercise and no key**. Both
+branches now read every marked item, the student emits them pipe-joined (the grader already splits
+on `|`), and the teacher draws the options with the right ones marked plus a key naming all of them.
+`tests/select-render.test.js` covers the render and the grading; `tests/select-answer-data.test.js`
+holds the data rule (at least one right answer — two is legitimate).
+
+The audit's own claim that 254 selects carried no answer was wrong: all 95 do. It had been measured
+before the renderer learned the `-title` tag, and it survived two rounds of quoting.
+
 ## Guards that were themselves broken (2026-12-20)
 
 Three of this audit's own instruments had holes, and each was found by using it.

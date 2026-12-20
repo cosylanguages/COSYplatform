@@ -153,23 +153,34 @@
         
           }} else if (tagName === "cosy-select") {
           if (mode === "teacher") {
-          const items = child.querySelectorAll("cosy-select-item");
-          let correct = "";
-          items.forEach(it => {
-            if (it.getAttribute("correct") === "true") correct = it.textContent;
-          });
+          const items = child.querySelectorAll("cosy-select-item-title, cosy-select-item");
+          const rights = Array.from(items)
+            .filter(it => it.getAttribute("correct") === "true")
+            .map(it => it.textContent.trim())
+            .filter(Boolean);
 
-          output += `<div style="margin: 10px 0;">${render(child, ctx, fieldKey)}`;
-          if (correct) {
-            output += `<div class="answer-key-box"><div class="answer-key-title">Answer Key:</div><div>${correct}</div></div>`;
+          output += `<div class="cosy-select-box" style="margin: 10px 0;">`;
+          items.forEach(it => {
+            const txt = it.textContent.trim();
+            const isRight = it.getAttribute("correct") === "true";
+            output += `<div class="cosy-select-option${isRight ? " is-right" : ""}" style="padding: 4px 8px; margin: 4px 0;${isRight ? " background: #dcfce7; font-weight: 600;" : ""}">${escapeHtml(txt)}</div>`;
+          });
+          if (rights.length) {
+            output += `<div class="answer-key-box"><div class="answer-key-title">Answer Key:</div><div>${escapeHtml(rights.join(" / "))}</div></div>`;
           }
           output += `</div>`;
         
           } else {
           const items = child.querySelectorAll("cosy-select-item-title, cosy-select-item");
           const saved = getSavedInput(fieldKey);
-          const rightItem = Array.from(items).find(it => it.getAttribute("correct") === "true");
-          const correctValue = rightItem ? rightItem.textContent.trim() : "";
+          // A lesson may mark two sentences correct ("It's seven o'clock." and "I get up at seven
+          // o'clock."), and the grader splits its answer on "|". Keeping only the first marked a
+          // right answer wrong in 31 decks.
+          const correctValue = Array.from(items)
+            .filter(it => it.getAttribute("correct") === "true")
+            .map(it => it.textContent.trim())
+            .filter(Boolean)
+            .join("|");
           output += `<div class="cosy-select-box"><select onchange="saveStudentInput('${fieldKey}', this.value)"${correctValue ? ` data-correct-value="${escapeHtml(correctValue)}"` : ''} style="padding: 6px 12px; border-radius: 6px; border: 1px solid #cbd5e1; margin: 6px 0; font-size: 0.9rem;"><option value="">${escapeHtml(lessonText("lesson.selectPlaceholder", "-- Select option --"))}</option>`;
           items.forEach(it => {
             const txt = it.textContent.trim();

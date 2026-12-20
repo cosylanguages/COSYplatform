@@ -162,9 +162,13 @@ constructor.
    follows from it. *(Still open.)*
 2. **Where answer keys live** — *answered for the moment*: the key travels in the deck markup and
    `shared/js/lesson-grading.js` grades every answer the moment it is given, which is what the user
-   asked for. It is a deliberate trade: the student page can grade because it holds the key. 254
-   `cosy-select` elements still carry no correct option, so those cannot be graded until the decks are
-   authored — a materials gap, not a code one.
+   asked for. It is a deliberate trade: the student page can grade because it holds the key. The
+   earlier note here claimed **254 `cosy-select` elements carried no correct option**; measured, that
+   was false — all 95 select blocks carry one, the count had been taken before the renderer learned
+   `cosy-select-item-title`. The real defect was the opposite: **31 decks mark two sentences correct**
+   and the renderer kept only the first, so choosing the second right answer was graded wrong, and the
+   teacher view drew no exercise and no key at all. Both fixed; `tests/select-render.test.js` and
+   `tests/select-answer-data.test.js`.
 3. **Recording in the live room** — the classroom shows a speaking card rather than a recorder.
    Whether a recording made in class should be stored, and where, is still a product decision.
 4. **Unit labels** — roadmap prefix or deck string, one of the two. *(Still open.)*
