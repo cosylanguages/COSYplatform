@@ -151,7 +151,8 @@ test('the roadmap hands out the week 1 homework in lesson order', () => {
      'fr-a1-w2-hw-metiers-feminin', 'fr-a1-w2-hw-ville-il-y-a',
      'fr-a1-w3-hw-routine-pronominaux-heure', 'fr-a1-w3-hw-logement-il-y-a-accord',
      'fr-a1-w3-hw-meubles-sur-sous-a-cote', 'fr-a1-w3-hw-loisirs-aimer-jouer-faire',
-     'fr-a1-w4-hw-heure-lire-et-dire']);
+     'fr-a1-w4-hw-heure-lire-et-dire', 'fr-a1-w4-hw-jours-le-lundi-ou-lundi',
+     'fr-a1-w4-hw-saisons-mois-et-date']);
   for (const entry of homework) assert.match(entry.unit, /Devoirs — Semaine \d/);
 });
 
@@ -359,7 +360,8 @@ test('no quiz in any homework deck repeats an option', () => {
                  'fr-a1-w2-hw-metiers-feminin', 'fr-a1-w2-hw-ville-il-y-a',
                  'fr-a1-w3-hw-routine-pronominaux-heure', 'fr-a1-w3-hw-logement-il-y-a-accord',
                  'fr-a1-w3-hw-meubles-sur-sous-a-cote', 'fr-a1-w3-hw-loisirs-aimer-jouer-faire',
-                 'fr-a1-w4-hw-heure-lire-et-dire'];
+                 'fr-a1-w4-hw-heure-lire-et-dire', 'fr-a1-w4-hw-jours-le-lundi-ou-lundi',
+                 'fr-a1-w4-hw-saisons-mois-et-date'];
   for (const name of decks) {
     const doc = parse(readFileSync(join(ROOT, 'lessons', 'general-french-a1', `${name}.xml`), 'utf8'));
     const tests = [...doc.querySelectorAll('cosy-test')];

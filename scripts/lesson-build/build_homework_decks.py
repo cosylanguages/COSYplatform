@@ -30,6 +30,8 @@ DECKS = {
     'hw-fr-logement': 'week_decks.hw_fr_logement',
     'hw-fr-meubles': 'week_decks.hw_fr_meubles',
     'hw-fr-heure': 'week_decks.hw_fr_heure',
+    'hw-fr-jours': 'week_decks.hw_fr_jours',
+    'hw-fr-saisons': 'week_decks.hw_fr_saisons',
 }
 
 

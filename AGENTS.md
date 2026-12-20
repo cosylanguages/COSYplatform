@@ -1916,13 +1916,24 @@ eight routine verbs from lesson 9 and asks morning or evening.
 
 **Planned lessons, in this order** (each reuses the previous ones):
 
-| # | lesson | new structure | reuses |
-|---|---|---|---|
-| 14 | days of the week | `le lundi` / `tous les lundis` | routine verbs, time |
-| 15 | seasons and months | `en été`, `au printemps`, dates | numbers, `il y a` |
-| 16 | the weather | `il fait froid`, `il pleut`, `il y a du vent` | seasons, `il y a` |
-| 17 | clothes | `je porte`, colour agreement | weather, numbers/prices |
-| 18 | food | partitives `du / de la / des` | café words (lesson 1), numbers |
+| # | lesson | new structure | reuses | state |
+|---|---|---|---|---|
+| 14 | days of the week | `le lundi` / `lundi` | routine verbs, ordinals, time | done |
+| 15 | seasons and months | `au printemps` / `en été`, dates | ordinals, months, numbers | done |
+| 16 | the weather | `il fait froid`, `il pleut`, `il y a du vent` | seasons, `il y a` | next |
+| 17 | clothes | `je porte`, colour agreement | weather, numbers/prices | todo |
+| 18 | food | partitives `du / de la / des` | café words (lesson 1), numbers | todo |
+
+Lessons 14 and 15 follow the same pattern as 13: twelve drawn pictures in `lessons/_media/days/`
+(calendar pages 1–7 from Monday, plus today/tomorrow/yesterday) and `lessons/_media/seasons/`
+(four seasons, a month grid, a year of twelve squares, a cake, bunting, and the pages for January,
+June, September, December). Each has a French homework deck — `hw_fr_jours` drills the article and
+the order of the week, `hw_fr_saisons` drills `au printemps` against `en été` and the date
+(`le 3 mai`, day before month).
+
+Two traps worth keeping: the day pictures are numbered from Monday, which an American learner's
+calendar does not do (the English note says so), and `time-afternoon` had to become a clock at 3:00
+because a sun over a horizon is `time-morning`.
 
 Week 3 adds four, one per lesson: `fr-a1-w3-hw-routine-pronominaux-heure.xml` (the reflexive pronoun
 that must sit before the verb, « se lever » at six persons, the clock), `fr-a1-w3-hw-logement-il-y-a-accord.xml`
