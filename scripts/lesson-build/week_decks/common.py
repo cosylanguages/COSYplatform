@@ -237,6 +237,10 @@ LANGUAGE_BANNERS = ('vocabulary', 'dialogue', 'grammar')
 # deck ident, because the same slide kind appears in every lesson.
 LESSON_BANNERS = {
     'en-a1-w1-l1-hello-coffee-or-tea': {'warm-up': 'en-a1-w1-l1-hello.jpg'},
+    'fr-a1-w1-l1-bonjour-cafe-ou-the': {'warm-up': 'en-a1-w1-l1-hello.jpg'},
+    'it-a1-w1-l1-ciao-caffe-o-te': {'warm-up': 'en-a1-w1-l1-hello.jpg'},
+    'ru-a1-w1-l1-zdravstvuyte-kofe-ili-chay': {'warm-up': 'en-a1-w1-l1-hello.jpg'},
+    'el-a1-w1-l1-geia-sou-kafes-i-tsai': {'warm-up': 'en-a1-w1-l1-hello.jpg'},
 }
 # Stage -> banner kind, for the stages whose name is already the whole story.
 STAGE_KINDS = {
