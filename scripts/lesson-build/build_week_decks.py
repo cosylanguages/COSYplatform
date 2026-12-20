@@ -31,6 +31,7 @@ LESSONS = {
     'w3l3': 'week_decks.w3l3_furniture',
     'w3l4': 'week_decks.w3l4_hobbies',
     'w4l1': 'week_decks.w4l1_time',
+    'w4l2': 'week_decks.w4l2_days',
 }
 
 

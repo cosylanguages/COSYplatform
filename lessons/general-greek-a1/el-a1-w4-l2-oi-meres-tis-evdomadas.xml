@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="el-a1-w4-l2-oi-meres-tis-evdomadas" level="A1" language="el"
+             title="Εβδομάδα 4 · Μάθημα 2 — Οι μέρες της εβδομάδας" unit="Εβδομάδα 4 — Ο χρόνος και οι εποχές">
+  <cosy-slide id="el-a1-w4-l2-oi-meres-tis-evdomadas-s1" title="1. Τι μέρα είναι;" stage="warm-up" banner="lessons/_media/banners/task-warm-up.jpg">
+    <cosy-instruction>👀 Κοίτα. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>A: Τι μέρα είναι σήμερα;
+    B: Είναι Δευτέρα.
+    A: Δευτέρα; Είσαι ελεύθερος την Τετάρτη;
+    B: Την Τετάρτη το απόγευμα, ναι.
+    A: Στις τρεις;
+    B: Στις τρεις και μισή.</cosy-blockquote>
+    <cosy-instruction>🙋 Πες το.</cosy-instruction>
+    <cosy-input placeholder="Σήμερα είναι … ."></cosy-input>
+    <cosy-instruction>🔁 Άλλη μία φορά. Αργά.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l2-oi-meres-tis-evdomadas-s2" title="2. Δώδεκα λέξεις της εβδομάδας" stage="input" banner="lessons/_media/banners/el-vocabulary.jpg">
+    <cosy-instruction>🔗 Λέξη → εικόνα.</cosy-instruction>
+    <cosy-match id="el-w4l2-match">
+      <cosy-match-item src="lessons/_media/days/days-mon.svg" alt="1" answer="Δευτέρα"/>
+      <cosy-match-item src="lessons/_media/days/days-tue.svg" alt="2" answer="Τρίτη"/>
+      <cosy-match-item src="lessons/_media/days/days-wed.svg" alt="3" answer="Τετάρτη"/>
+      <cosy-match-item src="lessons/_media/days/days-thu.svg" alt="4" answer="Πέμπτη"/>
+      <cosy-match-item src="lessons/_media/days/days-fri.svg" alt="5" answer="Παρασκευή"/>
+      <cosy-match-item src="lessons/_media/days/days-sat.svg" alt="6" answer="Σάββατο"/>
+      <cosy-match-item src="lessons/_media/days/days-sun.svg" alt="7" answer="Κυριακή"/>
+      <cosy-match-item src="lessons/_media/days/days-week.svg" alt="8" answer="η εβδομάδα"/>
+      <cosy-match-item src="lessons/_media/days/days-weekend.svg" alt="9" answer="το σαββατοκύριακο"/>
+      <cosy-match-item src="lessons/_media/days/days-today.svg" alt="10" answer="σήμερα"/>
+      <cosy-match-item src="lessons/_media/days/days-tomorrow.svg" alt="11" answer="αύριο"/>
+      <cosy-match-item src="lessons/_media/days/days-yesterday.svg" alt="12" answer="χθες"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
+    <cosy-vocabulary title="Η εβδομάδα" language="el">
+      <cosy-vocabulary-item word="Δευτέρα" icon="lessons/_media/days/days-mon.svg" pos="noun" cosydata="el:deytera:noun" definition="η μέρα μετά την Κυριακή και πριν την Τρίτη" example="Τη Δευτέρα πηγαίνω στο σχολείο."/>
+      <cosy-vocabulary-item word="Τρίτη" icon="lessons/_media/days/days-tue.svg" pos="noun" cosydata="el:triti:noun" definition="η μέρα μετά τη Δευτέρα και πριν την Τετάρτη" example="Την Τρίτη έχουμε μάθημα ελληνικών."/>
+      <cosy-vocabulary-item word="Τετάρτη" icon="lessons/_media/days/days-wed.svg" pos="noun" cosydata="el:tetarti:noun" definition="η μέρα μετά την Τρίτη και πριν την Πέμπτη" example="Την Τετάρτη εκείνη δουλεύει στο σπίτι."/>
+      <cosy-vocabulary-item word="Πέμπτη" icon="lessons/_media/days/days-thu.svg" pos="noun" cosydata="el:pempti:noun" definition="η μέρα μετά την Τετάρτη και πριν την Παρασκευή" example="Την Πέμπτη η μαμά μου φτιάχνει σούπα."/>
+      <cosy-vocabulary-item word="Παρασκευή" icon="lessons/_media/days/days-fri.svg" pos="noun" cosydata="el:paraskevi:noun" definition="η μέρα μετά την Πέμπτη και πριν το Σάββατο" example="Την Παρασκευή τελειώνω νωρίς τη δουλειά."/>
+      <cosy-vocabulary-item word="Σάββατο" icon="lessons/_media/days/days-sat.svg" pos="noun" cosydata="el:sabbato:noun" definition="η μέρα μετά την Παρασκευή και πριν την Κυριακή" example="Το Σάββατο κοιμάμαι μέχρι αργά."/>
+      <cosy-vocabulary-item word="Κυριακή" icon="lessons/_media/days/days-sun.svg" pos="noun" cosydata="el:kyriaki:noun" definition="η μέρα μετά το Σάββατο και πριν τη Δευτέρα" example="Την Κυριακή ξεκουράζομαι στο σπίτι."/>
+      <cosy-vocabulary-item word="η εβδομάδα" icon="lessons/_media/days/days-week.svg" pos="noun" cosydata="el:evdomada:noun" definition="χρονικό διάστημα επτά ημερών" example="Η εβδομάδα περνάει πολύ γρήγορα."/>
+      <cosy-vocabulary-item word="το σαββατοκύριακο" icon="lessons/_media/days/days-weekend.svg" pos="noun" cosydata="el:savvatokyriako:noun" definition="Το Σάββατο και η Κυριακή." example="Το σαββατοκύριακο ξεκουράζομαι."/>
+      <cosy-vocabulary-item word="σήμερα" icon="lessons/_media/days/days-today.svg" pos="adverb" cosydata="el:simera:adverb" definition="την ημέρα που διανύουμε τώρα" example="Σήμερα ο καιρός είναι αίθριος."/>
+      <cosy-vocabulary-item word="αύριο" icon="lessons/_media/days/days-tomorrow.svg" pos="adverb" cosydata="el:ayrio:adverb" definition="την ημέρα μετά τη σημερινή" example="Αύριο θα πάμε στο σχολείο."/>
+      <cosy-vocabulary-item word="χθες" icon="lessons/_media/days/days-yesterday.svg" pos="adverb" cosydata="el:chthes:adverb" definition="την ημέρα πριν τη σημερινή" example="Χθες το βράδυ έβρεχε πολύ."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Ένωσε τα ζευγάρια.</cosy-instruction>
+    <cosy-pairs id="el-w4l2-pairs">
+      <cosy-pair left="Δευτέρα" right="δουλειά"/>
+      <cosy-pair left="Σάββατο" right="ξεκούραση"/>
+      <cosy-pair left="σήμερα" right="τώρα"/>
+      <cosy-pair left="Κυριακή" right="σαββατοκύριακο"/>
+      </cosy-pairs>
+    <cosy-instruction>↔️ Δώδεκα λέξεις της εβδομάδας: ένωσε καθεμιά με τη μέρα που είναι.</cosy-instruction>
+    <cosy-pairs id="el-w4l2-definitions">
+      <cosy-pair left="Δευτέρα" right="η πρώτη μέρα της εβδομάδας"/>
+      <cosy-pair left="Τρίτη" right="η δεύτερη μέρα"/>
+      <cosy-pair left="Τετάρτη" right="η τρίτη μέρα"/>
+      <cosy-pair left="Πέμπτη" right="η τέταρτη μέρα"/>
+      <cosy-pair left="Παρασκευή" right="η πέμπτη μέρα"/>
+      <cosy-pair left="Σάββατο" right="η έκτη μέρα, δεν δουλεύουμε"/>
+      <cosy-pair left="Κυριακή" right="η έβδομη μέρα, δεν δουλεύουμε"/>
+      <cosy-pair left="η εβδομάδα" right="επτά μέρες, Δευτέρα ως Κυριακή"/>
+      <cosy-pair left="το σαββατοκύριακο" right="Σάββατο και Κυριακή"/>
+      <cosy-pair left="σήμερα" right="η μέρα που έχουμε τώρα"/>
+      <cosy-pair left="αύριο" right="η μέρα μετά το σήμερα"/>
+      <cosy-pair left="χθες" right="η μέρα πριν το σήμερα"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l2-oi-meres-tis-evdomadas-s3" title="3. Είναι Δευτέρα" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
+    <cosy-instruction>🔑 Διάβασε τον κανόνα.</cosy-instruction>
+    <ul>
+          <li><strong>Τι μέρα είναι;</strong> · <strong>Είναι Δευτέρα.</strong></li>
+          <li><strong>Σήμερα είναι Δευτέρα.</strong> · <strong>Αύριο είναι Τρίτη.</strong></li>
+          <li>Οι μέρες γράφονται με <strong>κεφαλαίο</strong> γράμμα.</li>
+        </ul>
+    <p>Η ερώτηση είναι «Τι μέρα είναι;» ή «Τι μέρα είναι σήμερα;». Η απάντηση αρχίζει με <strong>Είναι</strong> ή <strong>Σήμερα είναι</strong>. Οι μέρες θέλουν κεφαλαίο: Δευτέρα, Τρίτη.</p>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… μέρα είναι;</cosy-test-question-text>
+            <cosy-test-item correct="true">Τι</cosy-test-item>
+            <cosy-test-item>Ποια μέρα του</cosy-test-item>
+            <cosy-test-item>Πώς</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… Δευτέρα.</cosy-test-question-text>
+            <cosy-test-item correct="true">Είναι</cosy-test-item>
+            <cosy-test-item>Είσαι</cosy-test-item>
+            <cosy-test-item>Είμαστε</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Σήμερα είναι … .</cosy-test-question-text>
+            <cosy-test-item correct="true">Δευτέρα</cosy-test-item>
+            <cosy-test-item>δευτέρα</cosy-test-item>
+            <cosy-test-item>η Δευτέρα μέρα</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/el/grammar/a1/topics/arithmoi-meres-kai-mines.html" label="Ο κανόνας: αριθμοί, μέρες και μήνες"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l2-oi-meres-tis-evdomadas-s4" title="4. Τη Δευτέρα ή κάθε Δευτέρα;" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
+    <cosy-instruction>🔑 Διάβασε τον κανόνα.</cosy-instruction>
+    <ul>
+          <li><strong>Τη Δευτέρα</strong> δουλεύω — αυτή τη Δευτέρα, μία φορά.</li>
+          <li><strong>Κάθε Δευτέρα</strong> δουλεύω — όλες τις Δευτέρες.</li>
+          <li><strong>Τις Δευτέρες</strong> δουλεύω.</li>
+          <li>Είμαι ελεύθερος <strong>την Τετάρτη</strong> το απόγευμα.</li>
+        </ul>
+    <p>Το άρθρο αλλάζει το νόημα: <strong>τη Δευτέρα</strong> = αυτή τη Δευτέρα, μία φορά ; <strong>κάθε Δευτέρα</strong> ή <strong>τις Δευτέρες</strong> = όλες τις Δευτέρες.</p>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… δουλεύω. (κάθε Δευτέρα)</cosy-test-question-text>
+            <cosy-test-item correct="true">Κάθε Δευτέρα</cosy-test-item>
+            <cosy-test-item>Τη Δευτέρα</cosy-test-item>
+            <cosy-test-item>Στη Δευτέρα</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… δουλεύω. (αυτή τη Δευτέρα)</cosy-test-question-text>
+            <cosy-test-item correct="true">Τη Δευτέρα</cosy-test-item>
+            <cosy-test-item>Κάθε Δευτέρα</cosy-test-item>
+            <cosy-test-item>Σε Δευτέρα</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Δουλεύω … Δευτέρες.</cosy-test-question-text>
+            <cosy-test-item correct="true">τις</cosy-test-item>
+            <cosy-test-item>τες</cosy-test-item>
+            <cosy-test-item>στις</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/el/grammar/a1/topics/chronika-epirrimata.html" label="Ο κανόνας: χρονικά επιρρήματα"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l2-oi-meres-tis-evdomadas-s5" title="5. Εξάσκηση: η εβδομάδα μου" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>✅ Το κατάλαβες;</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… μέρα είναι; — Παρασκευή.</cosy-test-question-text>
+            <cosy-test-item correct="true">Τι</cosy-test-item>
+            <cosy-test-item>Ποια</cosy-test-item>
+            <cosy-test-item>Πώς</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Δουλεύω … Δευτέρα και Τρίτη.</cosy-test-question-text>
+            <cosy-test-item correct="true">τη</cosy-test-item>
+            <cosy-test-item>τις</cosy-test-item>
+            <cosy-test-item>σε</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Αύριο είναι … .</cosy-test-question-text>
+            <cosy-test-item correct="true">Σάββατο</cosy-test-item>
+            <cosy-test-item>σαββάτο</cosy-test-item>
+            <cosy-test-item>το Σάββατο μέρα</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Είναι Δευτέρα.</cosy-select-item-title>
+      <cosy-select-item-title>Είναι δευτέρα.</cosy-select-item-title>
+      <cosy-select-item-title correct="true">Κάθε Δευτέρα δουλεύω.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Διάβασε: A + B. Μετά αλλάξτε.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l2-oi-meres-tis-evdomadas-s6" title="6. Ήχοι: δ, μπ, αυ" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+    <cosy-instruction>🔊 Άκου. Επανάλαβε μαζί μου.</cosy-instruction>
+    <cosy-blockquote>Δευτέρα /ðefˈtera/ — δ = /ð/
+    Τρίτη /ˈtriti/
+    Τετάρτη /teˈtarti/
+    Πέμπτη /ˈpempti/ — μπ = /b/
+    Παρασκευή /paraskeˈvi/ — αυ = /av/</cosy-blockquote>
+    <ul>
+          <li>Το <strong>δ</strong> είναι /ð/, όπως το «th» στο αγγλικό «this».</li>
+          <li>Το <strong>μπ</strong> είναι /b/ : Πέμπτη, όχι /mp/.</li>
+          <li>Το <strong>αυ</strong> είναι /av/ : Παρασκευή, αύριο.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Το «δ» στη «Δευτέρα» είναι …</cosy-test-question-text>
+            <cosy-test-item correct="true">/ð/</cosy-test-item>
+            <cosy-test-item>/d/</cosy-test-item>
+            <cosy-test-item>/θ/</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Το «μπ» στη «Πέμπτη» είναι …</cosy-test-question-text>
+            <cosy-test-item correct="true">/b/</cosy-test-item>
+            <cosy-test-item>/mp/</cosy-test-item>
+            <cosy-test-item>/p/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l2-oi-meres-tis-evdomadas-s7" title="7. Καθημερινές ή σαββατοκύριακο;" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
+    <cosy-instruction>📦 Βάλε κάθε λέξη στο κουτί της.</cosy-instruction>
+    <cosy-sort id="el-w4l2-sort">
+      <cosy-sort-box label="καθημερινές" emoji="💼"/>
+      <cosy-sort-box label="σαββατοκύριακο" emoji="🎉"/>
+      <cosy-sort-item box="0">δουλεύω</cosy-sort-item>
+      <cosy-sort-item box="0">πηγαίνω στο σχολείο</cosy-sort-item>
+      <cosy-sort-item box="0">ξυπνάω στις επτά</cosy-sort-item>
+      <cosy-sort-item box="0">τρώω μεσημεριανό στις δώδεκα</cosy-sort-item>
+      <cosy-sort-item box="1">κοιμάμαι ως αργά</cosy-sort-item>
+      <cosy-sort-item box="1">βλέπω τους φίλους μου</cosy-sort-item>
+      <cosy-sort-item box="1">παίζω ποδόσφαιρο</cosy-sort-item>
+      <cosy-sort-item box="1">κοιμάμαι στα μεσάνυχτα</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l2-oi-meres-tis-evdomadas-s8" title="8. Ο διάλογος: ένα ραντεβού" stage="input" banner="lessons/_media/banners/el-dialogue.jpg">
+    <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>A: Είσαι ελεύθερος την Τρίτη;
+    B: Την Τρίτη; Όχι, την Τρίτη δουλεύω.
+    A: Την Τετάρτη τότε;
+    B: Την Τετάρτη το απόγευμα, ναι.
+    A: Στις τρεις;
+    B: Στις τρεις και μισή.
+    A: Εντάξει. Τα λέμε την Τετάρτη!
+    B: Τα λέμε την Τετάρτη!</cosy-blockquote>
+    <cosy-instruction>📚 4 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
+    <cosy-vocabulary title="Νέες λέξεις" language="el">
+      <cosy-vocabulary-item word="ελεύθερος" pos="adjective" cosydata="el:eleytheros:adjective" definition="που δεν περιορίζεται από κάποιον" example="Έχω ελεύθερο χρόνο το Σαββατοκύριακο."/>
+      <cosy-vocabulary-item word="τότε" pos="adverb" cosydata="el:tote:adverb" definition="Εκείνη τη στιγμή." example="Τότε ήμουν μικρός."/>
+      <cosy-vocabulary-item word="εντάξει" pos="noun" cosydata="" definition="ναι, συμφωνώ" example="Εντάξει."/>
+      <cosy-vocabulary-item word="τα λέμε" pos="noun" cosydata="" definition="θα συναντηθούμε" example="Τα λέμε την Τετάρτη!"/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Το κατάλαβες;</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Είσαι … την Τρίτη;</cosy-test-question-text>
+            <cosy-test-item correct="true">ελεύθερος</cosy-test-item>
+            <cosy-test-item>ελεύθερα</cosy-test-item>
+            <cosy-test-item>ελευθερία</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… δουλεύω.</cosy-test-question-text>
+            <cosy-test-item correct="true">Την Τρίτη</cosy-test-item>
+            <cosy-test-item>Της Τρίτης</cosy-test-item>
+            <cosy-test-item>Σε Τρίτη</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Στις τρεις … .</cosy-test-question-text>
+            <cosy-test-item correct="true">και μισή</cosy-test-item>
+            <cosy-test-item>και μισό</cosy-test-item>
+            <cosy-test-item>μισή</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Διάβασε τον διάλογο με τον δάσκαλο.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l2-oi-meres-tis-evdomadas-s9" title="9. Ρώτα για την εβδομάδα ενός φίλου" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>A: Τι κάνεις κάθε Δευτέρα;
+    B: Κάθε Δευτέρα δουλεύω. Αρχίζω στις οκτώ.
+    A: Και κάθε Σάββατο;
+    B: Κάθε Σάββατο κοιμάμαι ως αργά και βλέπω τους φίλους μου.
+    A: Δουλεύεις κάθε Κυριακή;
+    B: Όχι, ποτέ!</cosy-blockquote>
+    <cosy-instruction>✍️ Γράψε.</cosy-instruction>
+    <cosy-input placeholder="Κάθε Δευτέρα … . Κάθε Σάββατο … ."></cosy-input>
+    <cosy-instruction>👥 Διάβασε: A + B. Μετά αλλάξτε.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l2-oi-meres-tis-evdomadas-s10" title="10. Η εβδομάδα μου" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+    <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>Κάθε Δευτέρα … .
+    Κάθε Τετάρτη … .
+    Κάθε Σάββατο … .
+    Κάθε Κυριακή … .</cosy-blockquote>
+    <cosy-instruction>✍️ Γράψε.</cosy-instruction>
+    <cosy-input placeholder="Κάθε Δευτέρα … και κάθε Κυριακή … ."></cosy-input>
+    <cosy-instruction>🗣️ Πες το δυνατά.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l2-oi-meres-tis-evdomadas-s11" title="11. Το τέλος" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+    <cosy-instruction>✅ Σήμερα ξέρεις:</cosy-instruction>
+    <ul>
+          <li>δώδεκα λέξεις: Δευτέρα, Τρίτη, Τετάρτη, Πέμπτη, Παρασκευή, Σάββατο, Κυριακή, η εβδομάδα, το σαββατοκύριακο, σήμερα, αύριο, χθες ;</li>
+          <li>Τι μέρα είναι; — Είναι Δευτέρα. Με κεφαλαίο ;</li>
+          <li>τη Δευτέρα = αυτή τη φορά ; κάθε Δευτέρα = όλες τις φορές ;</li>
+          <li>και χρησιμοποιείς τους αριθμούς και την ώρα: η τρίτη μέρα είναι η Τετάρτη ; ξυπνάω στις επτά κάθε Δευτέρα.</li>
+        </ul>
+    <cosy-instruction>✍️ Γράψε.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Κάθε Δευτέρα … . Κάθε Σάββατο … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Στο σπίτι: γράψε πέντε προτάσεις για την εβδομάδα σου με «κάθε» και διάβασε τον διάλογο δύο φορές.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

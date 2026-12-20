@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="it-a1-w4-l2-i-giorni-della-settimana" level="A1" language="it"
+             title="Settimana 4 · Lezione 2 — I giorni della settimana" unit="Settimana 4 — Il tempo e le stagioni">
+  <cosy-slide id="it-a1-w4-l2-i-giorni-della-settimana-s1" title="1. Che giorno è?" stage="warm-up" banner="lessons/_media/banners/task-warm-up.jpg">
+    <cosy-instruction>👀 Guarda. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>A: Che giorno è oggi?
+    B: È lunedì.
+    A: Lunedì? Sei libero mercoledì?
+    B: Mercoledì pomeriggio, sì.
+    A: Alle tre?
+    B: Alle tre e mezza.</cosy-blockquote>
+    <cosy-instruction>🙋 Dillo.</cosy-instruction>
+    <cosy-input placeholder="Oggi è … ."></cosy-input>
+    <cosy-instruction>🔁 Ancora una volta. Piano.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w4-l2-i-giorni-della-settimana-s2" title="2. Dodici parole della settimana" stage="input" banner="lessons/_media/banners/it-vocabulary.jpg">
+    <cosy-instruction>🔗 Parola → immagine.</cosy-instruction>
+    <cosy-match id="it-w4l2-match">
+      <cosy-match-item src="lessons/_media/days/days-mon.svg" alt="1" answer="lunedì"/>
+      <cosy-match-item src="lessons/_media/days/days-tue.svg" alt="2" answer="martedì"/>
+      <cosy-match-item src="lessons/_media/days/days-wed.svg" alt="3" answer="mercoledì"/>
+      <cosy-match-item src="lessons/_media/days/days-thu.svg" alt="4" answer="giovedì"/>
+      <cosy-match-item src="lessons/_media/days/days-fri.svg" alt="5" answer="venerdì"/>
+      <cosy-match-item src="lessons/_media/days/days-sat.svg" alt="6" answer="sabato"/>
+      <cosy-match-item src="lessons/_media/days/days-sun.svg" alt="7" answer="domenica"/>
+      <cosy-match-item src="lessons/_media/days/days-week.svg" alt="8" answer="la settimana"/>
+      <cosy-match-item src="lessons/_media/days/days-weekend.svg" alt="9" answer="il fine settimana"/>
+      <cosy-match-item src="lessons/_media/days/days-today.svg" alt="10" answer="oggi"/>
+      <cosy-match-item src="lessons/_media/days/days-tomorrow.svg" alt="11" answer="domani"/>
+      <cosy-match-item src="lessons/_media/days/days-yesterday.svg" alt="12" answer="ieri"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 parole. Leggi cosa significano.</cosy-instruction>
+    <cosy-vocabulary title="La settimana" language="it">
+      <cosy-vocabulary-item word="lunedì" icon="lessons/_media/days/days-mon.svg" pos="noun" cosydata="it:lunedi:noun" definition="il giorno dopo la domenica e prima del martedì" example="Il lunedì vado a scuola."/>
+      <cosy-vocabulary-item word="martedì" icon="lessons/_media/days/days-tue.svg" pos="noun" cosydata="it:martedi:noun" definition="il giorno dopo il lunedì e prima del mercoledì" example="Il martedì abbiamo lezione di italiano."/>
+      <cosy-vocabulary-item word="mercoledì" icon="lessons/_media/days/days-wed.svg" pos="noun" cosydata="it:mercoledi:noun" definition="il giorno dopo il martedì e prima del giovedì" example="Il mercoledì lei lavora a casa."/>
+      <cosy-vocabulary-item word="giovedì" icon="lessons/_media/days/days-thu.svg" pos="noun" cosydata="it:giovedi:noun" definition="il giorno dopo il mercoledì e prima del venerdì" example="Il giovedì mia madre prepara la zuppa."/>
+      <cosy-vocabulary-item word="venerdì" icon="lessons/_media/days/days-fri.svg" pos="noun" cosydata="it:venerdi:noun" definition="il giorno dopo il giovedì e prima del sabato" example="Il venerdì finisco presto il lavoro."/>
+      <cosy-vocabulary-item word="sabato" icon="lessons/_media/days/days-sat.svg" pos="noun" cosydata="it:sabato:noun" definition="il giorno dopo il venerdì e prima della domenica" example="Il sabato dormo fino a tardi."/>
+      <cosy-vocabulary-item word="domenica" icon="lessons/_media/days/days-sun.svg" pos="noun" cosydata="it:domenica:noun" definition="il giorno dopo il sabato e prima del lunedì" example="La domenica riposo a casa."/>
+      <cosy-vocabulary-item word="la settimana" icon="lessons/_media/days/days-week.svg" pos="noun" cosydata="it:settimana:noun" definition="Periodo di sette giorni consecutivi." example="Lavoro cinque giorni alla settimana."/>
+      <cosy-vocabulary-item word="il fine settimana" icon="lessons/_media/days/days-weekend.svg" pos="noun" cosydata="it:fine-settimana:noun" definition="I giorni di sabato e domenica dedicati al riposo." example="Incontrerò gli amici durante questo fine settimana."/>
+      <cosy-vocabulary-item word="oggi" icon="lessons/_media/days/days-today.svg" pos="adverb" cosydata="it:oggi:adverb" definition="Nel giorno corrente." example="Oggi il tempo è molto bello e soleggiato."/>
+      <cosy-vocabulary-item word="domani" icon="lessons/_media/days/days-tomorrow.svg" pos="adverb" cosydata="it:domani:adverb" definition="Nel giorno successivo a oggi." example="Domani andrò al mercato per comprare la frutta."/>
+      <cosy-vocabulary-item word="ieri" icon="lessons/_media/days/days-yesterday.svg" pos="adverb" cosydata="it:ieri:adverb" definition="Nel giorno precedente a oggi." example="Ieri ho visto un bel film al cinema."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Unisci le coppie.</cosy-instruction>
+    <cosy-pairs id="it-w4l2-pairs">
+      <cosy-pair left="lunedì" right="lavoro"/>
+      <cosy-pair left="sabato" right="riposo"/>
+      <cosy-pair left="oggi" right="adesso"/>
+      <cosy-pair left="domenica" right="weekend"/>
+      </cosy-pairs>
+    <cosy-instruction>↔️ Dodici parole della settimana: unisci ognuna al giorno che è.</cosy-instruction>
+    <cosy-pairs id="it-w4l2-definitions">
+      <cosy-pair left="lunedì" right="il primo giorno della settimana"/>
+      <cosy-pair left="martedì" right="il secondo giorno"/>
+      <cosy-pair left="mercoledì" right="il terzo giorno"/>
+      <cosy-pair left="giovedì" right="il quarto giorno"/>
+      <cosy-pair left="venerdì" right="il quinto giorno"/>
+      <cosy-pair left="sabato" right="il sesto giorno, non si lavora"/>
+      <cosy-pair left="domenica" right="il settimo giorno, non si lavora"/>
+      <cosy-pair left="la settimana" right="sette giorni, da lunedì a domenica"/>
+      <cosy-pair left="il fine settimana" right="sabato e domenica"/>
+      <cosy-pair left="oggi" right="il giorno in cui siamo"/>
+      <cosy-pair left="domani" right="il giorno dopo oggi"/>
+      <cosy-pair left="ieri" right="il giorno prima di oggi"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w4-l2-i-giorni-della-settimana-s3" title="3. È lunedì" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">
+    <cosy-instruction>🔑 Leggi la regola.</cosy-instruction>
+    <ul>
+          <li><strong>Che giorno è?</strong> · <strong>È lunedì.</strong></li>
+          <li><strong>Oggi è lunedì.</strong> · <strong>Domani è martedì.</strong></li>
+          <li>I giorni in italiano si scrivono in <strong>minuscolo</strong>.</li>
+        </ul>
+    <p>La domanda è «Che giorno è?» oppure «Che giorno è oggi?». La risposta comincia con <strong>È</strong> o <strong>Oggi è</strong>. I giorni sono minuscoli: lunedì, martedì.</p>
+    <cosy-instruction>✍️ Scegli.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… giorno è?</cosy-test-question-text>
+            <cosy-test-item correct="true">Che</cosy-test-item>
+            <cosy-test-item>Quale giorno di</cosy-test-item>
+            <cosy-test-item>Come</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… lunedì.</cosy-test-question-text>
+            <cosy-test-item correct="true">È</cosy-test-item>
+            <cosy-test-item>Sono</cosy-test-item>
+            <cosy-test-item>Sei</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Oggi è … .</cosy-test-question-text>
+            <cosy-test-item correct="true">lunedì</cosy-test-item>
+            <cosy-test-item>Lunedì</cosy-test-item>
+            <cosy-test-item>il Lunedì</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/it/grammar/a1/topics/numeri-ora-tempo.html" label="La regola: i numeri, l’ora, i giorni"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w4-l2-i-giorni-della-settimana-s4" title="4. Il lunedì o lunedì?" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">
+    <cosy-instruction>🔑 Leggi la regola.</cosy-instruction>
+    <ul>
+          <li><strong>Lunedì</strong> lavoro — questo lunedì, una volta.</li>
+          <li><strong>Il lunedì</strong> lavoro — tutti i lunedì.</li>
+          <li><strong>Tutti i lunedì</strong> lavoro.</li>
+          <li>Sono libero <strong>mercoledì</strong> pomeriggio.</li>
+        </ul>
+    <p>L’articolo cambia il senso: <strong>il lunedì</strong> = ogni lunedì, un’abitudine ; <strong>lunedì</strong> senza articolo = il prossimo lunedì, una volta sola. Si dice anche <strong>tutti i lunedì</strong>.</p>
+    <cosy-instruction>✍️ Scegli.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… lunedì lavoro. (ogni lunedì)</cosy-test-question-text>
+            <cosy-test-item correct="true">Il</cosy-test-item>
+            <cosy-test-item>Un</cosy-test-item>
+            <cosy-test-item>—</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… lunedì lavoro. (questo lunedì)</cosy-test-question-text>
+            <cosy-test-item correct="true">—</cosy-test-item>
+            <cosy-test-item>Il</cosy-test-item>
+            <cosy-test-item>I</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Lavoro … i lunedì.</cosy-test-question-text>
+            <cosy-test-item correct="true">tutti</cosy-test-item>
+            <cosy-test-item>tutto</cosy-test-item>
+            <cosy-test-item>tutte</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/it/grammar/a1/topics/preposizioni-tempo.html" label="La regola: le preposizioni di tempo"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w4-l2-i-giorni-della-settimana-s5" title="5. Esercizio: la mia settimana" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>✅ Hai capito?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… giorno è? — È venerdì.</cosy-test-question-text>
+            <cosy-test-item correct="true">Che</cosy-test-item>
+            <cosy-test-item>Quale</cosy-test-item>
+            <cosy-test-item>Come</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Lavoro … lunedì e martedì.</cosy-test-question-text>
+            <cosy-test-item correct="true">il</cosy-test-item>
+            <cosy-test-item>i</cosy-test-item>
+            <cosy-test-item>un</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Domani è … .</cosy-test-question-text>
+            <cosy-test-item correct="true">sabato</cosy-test-item>
+            <cosy-test-item>Sabato</cosy-test-item>
+            <cosy-test-item>il sabato di</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Scegli.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">È lunedì.</cosy-select-item-title>
+      <cosy-select-item-title>È Lunedì.</cosy-select-item-title>
+      <cosy-select-item-title correct="true">Il lunedì lavoro.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Leggi: A + B. Poi scambiatevi.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w4-l2-i-giorni-della-settimana-s6" title="6. I suoni: l’accento e «gi»" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+    <cosy-instruction>🔊 Ascolta. Ripeti con me.</cosy-instruction>
+    <cosy-blockquote>lunedì /lu.neˈdi/ — accento sul dì
+    martedì /mar.teˈdi/
+    mercoledì /mer.ko.leˈdi/
+    giovedì /dʒo.veˈdi/ — «gi» = /dʒ/
+    domenica /doˈme.ni.ka/ — accento su «me»</cosy-blockquote>
+    <ul>
+          <li>Cinque giorni finiscono in <strong>-dì</strong> con l’accento: lunedì, martedì, mercoledì, giovedì, venerdì.</li>
+          <li><strong>gi</strong> = /dʒ/ : giovedì, oggi.</li>
+          <li><strong>domenica</strong> ha l’accento sulla <em>me</em>, non sulla i.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>«giovedì» : «gi» = …</cosy-test-question-text>
+            <cosy-test-item correct="true">/dʒ/</cosy-test-item>
+            <cosy-test-item>/ɡ/</cosy-test-item>
+            <cosy-test-item>/ʒ/</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>«domenica» : l’accento è su …</cosy-test-question-text>
+            <cosy-test-item correct="true">me</cosy-test-item>
+            <cosy-test-item>do</cosy-test-item>
+            <cosy-test-item>ca</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w4-l2-i-giorni-della-settimana-s7" title="7. In settimana o nel fine settimana?" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">
+    <cosy-instruction>📦 Metti ogni parola nella sua casella.</cosy-instruction>
+    <cosy-sort id="it-w4l2-sort">
+      <cosy-sort-box label="in settimana" emoji="💼"/>
+      <cosy-sort-box label="fine settimana" emoji="🎉"/>
+      <cosy-sort-item box="0">lavoro</cosy-sort-item>
+      <cosy-sort-item box="0">vado a scuola</cosy-sort-item>
+      <cosy-sort-item box="0">mi alzo alle sette</cosy-sort-item>
+      <cosy-sort-item box="0">pranzo a mezzogiorno</cosy-sort-item>
+      <cosy-sort-item box="1">dormo fino a tardi</cosy-sort-item>
+      <cosy-sort-item box="1">vedo gli amici</cosy-sort-item>
+      <cosy-sort-item box="1">gioco a calcio</cosy-sort-item>
+      <cosy-sort-item box="1">vado a letto a mezzanotte</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w4-l2-i-giorni-della-settimana-s8" title="8. Il dialogo: un appuntamento" stage="input" banner="lessons/_media/banners/it-dialogue.jpg">
+    <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>A: Sei libero martedì?
+    B: Martedì? No, martedì lavoro.
+    A: Mercoledì allora?
+    B: Mercoledì pomeriggio, sì.
+    A: Alle tre?
+    B: Alle tre e mezza.
+    A: Va bene. A mercoledì!
+    B: A mercoledì!</cosy-blockquote>
+    <cosy-instruction>📚 4 parole. Leggi cosa significano.</cosy-instruction>
+    <cosy-vocabulary title="Parole nuove" language="it">
+      <cosy-vocabulary-item word="libero" pos="adjective" cosydata="it:libero:adjective" definition="Non occupato da altri o svincolato da impegni." example="C'è un posto libero vicino alla finestra sul treno."/>
+      <cosy-vocabulary-item word="allora" pos="noun" cosydata="" definition="in questo caso" example="Mercoledì allora?"/>
+      <cosy-vocabulary-item word="va bene" pos="noun" cosydata="" definition="sì, sono d’accordo" example="Va bene."/>
+      <cosy-vocabulary-item word="a mercoledì" pos="noun" cosydata="" definition="ci vediamo mercoledì" example="A mercoledì!"/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Hai capito?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Sei … martedì?</cosy-test-question-text>
+            <cosy-test-item correct="true">libero</cosy-test-item>
+            <cosy-test-item>liberamente</cosy-test-item>
+            <cosy-test-item>libertà</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… lavoro.</cosy-test-question-text>
+            <cosy-test-item correct="true">Martedì</cosy-test-item>
+            <cosy-test-item>Il martedì di</cosy-test-item>
+            <cosy-test-item>Martedì il</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Alle tre … .</cosy-test-question-text>
+            <cosy-test-item correct="true">e mezza</cosy-test-item>
+            <cosy-test-item>e mezzo</cosy-test-item>
+            <cosy-test-item>mezza</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Leggi il dialogo con l’insegnante.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w4-l2-i-giorni-della-settimana-s9" title="9. Chiedi della settimana di un amico" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>A: Cosa fai il lunedì?
+    B: Il lunedì lavoro. Comincio alle otto.
+    A: E il sabato?
+    B: Il sabato dormo fino a tardi e vedo gli amici.
+    A: Lavori la domenica?
+    B: No, mai!</cosy-blockquote>
+    <cosy-instruction>✍️ Scrivi.</cosy-instruction>
+    <cosy-input placeholder="Il lunedì … . Il sabato … ."></cosy-input>
+    <cosy-instruction>👥 Leggi: A + B. Poi scambiatevi.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w4-l2-i-giorni-della-settimana-s10" title="10. La mia settimana" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+    <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>Il lunedì … .
+    Il mercoledì … .
+    Il sabato … .
+    La domenica … .</cosy-blockquote>
+    <cosy-instruction>✍️ Scrivi.</cosy-instruction>
+    <cosy-input placeholder="Il lunedì … e la domenica … ."></cosy-input>
+    <cosy-instruction>🗣️ Dillo ad alta voce.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w4-l2-i-giorni-della-settimana-s11" title="11. La fine" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+    <cosy-instruction>✅ Oggi sai:</cosy-instruction>
+    <ul>
+          <li>dodici parole: lunedì, martedì, mercoledì, giovedì, venerdì, sabato, domenica, la settimana, il fine settimana, oggi, domani, ieri;</li>
+          <li>Che giorno è? — È lunedì. In minuscolo;</li>
+          <li>il lunedì = ogni lunedì ; lunedì = questo lunedì ;</li>
+          <li>e riusi i numeri e l’ora: il terzo giorno è mercoledì ; mi alzo alle sette il lunedì.</li>
+        </ul>
+    <cosy-instruction>✍️ Scrivi.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Il lunedì … . Il sabato … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 A casa: scrivi cinque frasi sulla tua settimana con il + giorno, e leggi il dialogo due volte.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

@@ -266,3 +266,40 @@ for (const [lang, [file, first, last]] of Object.entries(TIME_WORDS)) {
     assert.ok(!/\p{Extended_Pictographic}/u.test(match), 'the match board carries an emoji');
   });
 }
+
+// Week 4 lesson 2 is the week. The pictures are calendar pages numbered 1 to 7 from Monday, so the
+// match is only doable if the glosses carry the ordinal — that is the whole point of the board.
+const DAY_WORDS = {
+  en: ['lessons/general-english-a1/en-a1-w4-l2-days-of-the-week.xml', 'Monday', 'the day before today'],
+  fr: ['lessons/general-french-a1/fr-a1-w4-l2-les-jours-de-la-semaine.xml', 'lundi', 'le jour avant aujourd’hui'],
+  it: ['lessons/general-italian-a1/it-a1-w4-l2-i-giorni-della-settimana.xml', 'lunedì', 'il giorno prima di oggi'],
+  ru: ['lessons/general-russian-a1/ru-a1-w4-l2-dni-nedeli.xml', 'понедельник', 'день до сегодня'],
+  el: ['lessons/general-greek-a1/el-a1-w4-l2-oi-meres-tis-evdomadas.xml', 'Δευτέρα', 'η μέρα πριν το σήμερα']
+};
+
+for (const [lang, [file, first, last]] of Object.entries(DAY_WORDS)) {
+  test(`${lang}: the week board pairs each day with its place in the week`, () => {
+    const xml = read(file);
+    const block = new RegExp(`<cosy-pairs id="${lang}-w4l2-definitions">([\\s\\S]*?)</cosy-pairs>`).exec(xml);
+    assert.ok(block, 'no week board');
+    const pairs = [...block[1].matchAll(/<cosy-pair left="([^"]*)" right="([^"]*)"\/>/g)]
+      .map((m) => [m[1], m[2]]);
+    assert.equal(pairs.length, 12);
+    assert.equal(pairs[0][0], first);
+    assert.equal(pairs[6][0] === first, false);
+    assert.equal(pairs[11][1], last);
+    assert.equal(new Set(pairs.map((pair) => pair[1])).size, 12, 'no gloss twice');
+  });
+
+  test(`${lang}: the week board draws seven numbered calendar pages`, () => {
+    const xml = read(file);
+    const items = [...xml.matchAll(/<cosy-match-item src="([^"]+)" alt="([^"]*)" answer="([^"]*)"/g)];
+    assert.equal(items.length, 12);
+    for (const [, src] of items) {
+      assert.match(src, /^lessons\/_media\/days\/days-[a-z]+\.svg$/);
+      assert.ok(fs.existsSync(path.join(root, src)), `${src} exists`);
+    }
+    const svg = fs.readFileSync(path.join(root, 'lessons/_media/days/days-mon.svg'), 'utf8');
+    assert.match(svg, />1</, 'Monday is the first page');
+  });
+}

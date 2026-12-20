@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="fr-a1-w4-l2-les-jours-de-la-semaine" level="A1" language="fr"
+             title="Semaine 4 · Leçon 2 — Les jours de la semaine" unit="Semaine 4 — Le temps et les saisons">
+  <cosy-slide id="fr-a1-w4-l2-les-jours-de-la-semaine-s1" title="1. Quel jour sommes-nous ?" stage="warm-up" banner="lessons/_media/banners/task-warm-up.jpg">
+    <cosy-instruction>👀 Regarde. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : Quel jour sommes-nous aujourd’hui ?
+    B : Nous sommes lundi.
+    A : Lundi ? Tu es libre mercredi ?
+    B : Mercredi après-midi, oui.
+    A : À trois heures ?
+    B : À trois heures et demie.</cosy-blockquote>
+    <cosy-instruction>🙋 Dis-le.</cosy-instruction>
+    <cosy-input placeholder="Aujourd’hui, c’est … ."></cosy-input>
+    <cosy-instruction>🔁 Encore une fois. Doucement.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l2-les-jours-de-la-semaine-s2" title="2. Douze mots de la semaine" stage="input" banner="lessons/_media/banners/fr-vocabulary.jpg">
+    <cosy-instruction>🔗 Mot → image.</cosy-instruction>
+    <cosy-match id="fr-w4l2-match">
+      <cosy-match-item src="lessons/_media/days/days-mon.svg" alt="1" answer="lundi"/>
+      <cosy-match-item src="lessons/_media/days/days-tue.svg" alt="2" answer="mardi"/>
+      <cosy-match-item src="lessons/_media/days/days-wed.svg" alt="3" answer="mercredi"/>
+      <cosy-match-item src="lessons/_media/days/days-thu.svg" alt="4" answer="jeudi"/>
+      <cosy-match-item src="lessons/_media/days/days-fri.svg" alt="5" answer="vendredi"/>
+      <cosy-match-item src="lessons/_media/days/days-sat.svg" alt="6" answer="samedi"/>
+      <cosy-match-item src="lessons/_media/days/days-sun.svg" alt="7" answer="dimanche"/>
+      <cosy-match-item src="lessons/_media/days/days-week.svg" alt="8" answer="la semaine"/>
+      <cosy-match-item src="lessons/_media/days/days-weekend.svg" alt="9" answer="le week-end"/>
+      <cosy-match-item src="lessons/_media/days/days-today.svg" alt="10" answer="aujourd’hui"/>
+      <cosy-match-item src="lessons/_media/days/days-tomorrow.svg" alt="11" answer="demain"/>
+      <cosy-match-item src="lessons/_media/days/days-yesterday.svg" alt="12" answer="hier"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 mots. Lis ce qu’ils veulent dire.</cosy-instruction>
+    <cosy-vocabulary title="La semaine" language="fr">
+      <cosy-vocabulary-item word="lundi" icon="lessons/_media/days/days-mon.svg" pos="noun" cosydata="fr:lundi:noun" definition="le jour après le dimanche et avant le mardi" example="Le lundi, je vais à l'école."/>
+      <cosy-vocabulary-item word="mardi" icon="lessons/_media/days/days-tue.svg" pos="noun" cosydata="fr:mardi:noun" definition="le jour après le lundi et avant le mercredi" example="Le mardi, nous avons un cours de français."/>
+      <cosy-vocabulary-item word="mercredi" icon="lessons/_media/days/days-wed.svg" pos="noun" cosydata="fr:mercredi:noun" definition="le jour après le mardi et avant le jeudi" example="Le mercredi, elle travaille à la maison."/>
+      <cosy-vocabulary-item word="jeudi" icon="lessons/_media/days/days-thu.svg" pos="noun" cosydata="fr:jeudi:noun" definition="le jour après le mercredi et avant le vendredi" example="Le jeudi, ma mère fait de la soupe."/>
+      <cosy-vocabulary-item word="vendredi" icon="lessons/_media/days/days-fri.svg" pos="noun" cosydata="fr:vendredi:noun" definition="le jour après le jeudi et avant le samedi" example="Le vendredi, je finis le travail tôt."/>
+      <cosy-vocabulary-item word="samedi" icon="lessons/_media/days/days-sat.svg" pos="noun" cosydata="fr:samedi:noun" definition="le jour après le vendredi et avant le dimanche" example="Le samedi, je dors tard."/>
+      <cosy-vocabulary-item word="dimanche" icon="lessons/_media/days/days-sun.svg" pos="noun" cosydata="fr:dimanche:noun" definition="le jour après le samedi et avant le lundi" example="Le dimanche, je me repose à la maison."/>
+      <cosy-vocabulary-item word="la semaine" icon="lessons/_media/days/days-week.svg" pos="noun" cosydata="fr:semaine:noun" definition="Un temps de sept jours." example="Je travaille cinq jours par semaine."/>
+      <cosy-vocabulary-item word="le week-end" icon="lessons/_media/days/days-weekend.svg" pos="noun" cosydata="fr:week-end:noun" definition="Fin de semaine du samedi et dimanche." example="Passez un très bon week-end reposant !"/>
+      <cosy-vocabulary-item word="aujourd’hui" icon="lessons/_media/days/days-today.svg" pos="noun" cosydata="" definition="le jour où nous sommes"/>
+      <cosy-vocabulary-item word="demain" icon="lessons/_media/days/days-tomorrow.svg" pos="adverb" cosydata="fr:demain:adverb" definition="Le jour juste après aujourd'hui." example="Demain matin, je vais au travail à huit heures."/>
+      <cosy-vocabulary-item word="hier" icon="lessons/_media/days/days-yesterday.svg" pos="adverb" cosydata="fr:hier:adverb" definition="Le jour juste avant aujourd'hui." example="Hier soir, j'ai mangé une bonne soupe."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Relie les paires.</cosy-instruction>
+    <cosy-pairs id="fr-w4l2-pairs">
+      <cosy-pair left="lundi" right="travail"/>
+      <cosy-pair left="samedi" right="repos"/>
+      <cosy-pair left="aujourd’hui" right="maintenant"/>
+      <cosy-pair left="week-end" right="dimanche"/>
+      </cosy-pairs>
+    <cosy-instruction>↔️ Douze mots de la semaine : relie chaque mot au jour qu’il est.</cosy-instruction>
+    <cosy-pairs id="fr-w4l2-definitions">
+      <cosy-pair left="lundi" right="le premier jour de la semaine"/>
+      <cosy-pair left="mardi" right="le deuxième jour"/>
+      <cosy-pair left="mercredi" right="le troisième jour"/>
+      <cosy-pair left="jeudi" right="le quatrième jour"/>
+      <cosy-pair left="vendredi" right="le cinquième jour"/>
+      <cosy-pair left="samedi" right="le sixième jour, on ne travaille pas"/>
+      <cosy-pair left="dimanche" right="le septième jour, on ne travaille pas"/>
+      <cosy-pair left="la semaine" right="sept jours, de lundi à dimanche"/>
+      <cosy-pair left="le week-end" right="samedi et dimanche"/>
+      <cosy-pair left="aujourd’hui" right="le jour où nous sommes"/>
+      <cosy-pair left="demain" right="le jour après aujourd’hui"/>
+      <cosy-pair left="hier" right="le jour avant aujourd’hui"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l2-les-jours-de-la-semaine-s3" title="3. Nous sommes lundi" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
+    <cosy-instruction>🔑 Lis la règle.</cosy-instruction>
+    <ul>
+          <li><strong>Quel jour sommes-nous ?</strong> · <strong>Nous sommes lundi.</strong></li>
+          <li><strong>Aujourd’hui, c’est lundi.</strong> · <strong>Demain, c’est mardi.</strong></li>
+          <li>Les jours ne prennent <strong>pas</strong> de majuscule en français.</li>
+        </ul>
+    <p>Deux réponses : <strong>Nous sommes lundi</strong> et <strong>C’est lundi</strong>. En français, les jours s’écrivent en minuscule : lundi, mardi.</p>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… jour sommes-nous ?</cosy-test-question-text>
+            <cosy-test-item correct="true">Quel</cosy-test-item>
+            <cosy-test-item>Quelle</cosy-test-item>
+            <cosy-test-item>Quels</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Nous … lundi.</cosy-test-question-text>
+            <cosy-test-item correct="true">sommes</cosy-test-item>
+            <cosy-test-item>êtes</cosy-test-item>
+            <cosy-test-item>sont</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Aujourd’hui, c’est … .</cosy-test-question-text>
+            <cosy-test-item correct="true">lundi</cosy-test-item>
+            <cosy-test-item>Lundi</cosy-test-item>
+            <cosy-test-item>le Lundi</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/jours-de-la-semaine-samedi-dimanche.html" label="La règle : les jours de la semaine"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l2-les-jours-de-la-semaine-s4" title="4. Le lundi ou lundi ?" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
+    <cosy-instruction>🔑 Lis la règle.</cosy-instruction>
+    <ul>
+          <li><strong>Lundi</strong>, je travaille — ce lundi, une fois.</li>
+          <li><strong>Le lundi</strong>, je travaille — tous les lundis.</li>
+          <li><strong>Tous les lundis</strong>, je travaille.</li>
+          <li>Je suis libre <strong>mercredi</strong> après-midi.</li>
+        </ul>
+    <p>L’article change le sens : <strong>le lundi</strong> = chaque lundi, une habitude ; <strong>lundi</strong> sans article = le prochain lundi, une seule fois. On peut aussi dire <strong>tous les lundis</strong>.</p>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… lundi, je travaille. (chaque lundi)</cosy-test-question-text>
+            <cosy-test-item correct="true">Le</cosy-test-item>
+            <cosy-test-item>Un</cosy-test-item>
+            <cosy-test-item>—</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… lundi, je travaille. (ce lundi)</cosy-test-question-text>
+            <cosy-test-item correct="true">—</cosy-test-item>
+            <cosy-test-item>Le</cosy-test-item>
+            <cosy-test-item>Les</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Je travaille … les lundis.</cosy-test-question-text>
+            <cosy-test-item correct="true">tous</cosy-test-item>
+            <cosy-test-item>tout</cosy-test-item>
+            <cosy-test-item>toutes</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/adverbes-de-frequence-toujours-dhabitude-parfois-jamais.html" label="La règle : la fréquence"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l2-les-jours-de-la-semaine-s5" title="5. Entraînement : ma semaine" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>✅ Tu as compris ?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… jour sommes-nous ? — Nous sommes vendredi.</cosy-test-question-text>
+            <cosy-test-item correct="true">Quel</cosy-test-item>
+            <cosy-test-item>Quelle</cosy-test-item>
+            <cosy-test-item>Quels</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Je travaille … lundis et mardi.</cosy-test-question-text>
+            <cosy-test-item correct="true">le</cosy-test-item>
+            <cosy-test-item>les</cosy-test-item>
+            <cosy-test-item>un</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Demain, c’est … .</cosy-test-question-text>
+            <cosy-test-item correct="true">samedi</cosy-test-item>
+            <cosy-test-item>Samedi</cosy-test-item>
+            <cosy-test-item>le samedi de</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Nous sommes lundi.</cosy-select-item-title>
+      <cosy-select-item-title>Nous sommes Lundi.</cosy-select-item-title>
+      <cosy-select-item-title correct="true">Le lundi, je travaille.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Lis : A + B. Puis changez.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l2-les-jours-de-la-semaine-s6" title="6. Les sons : un nasal et le e qui tombe" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+    <cosy-instruction>🔊 Écoute. Répète avec moi.</cosy-instruction>
+    <cosy-blockquote>lundi /lœ̃di/ — nasale « un »
+    mardi /maʁdi/ — le r grasseyé
+    mercredi /mɛʁ.kʁə.di/ — trois syllabes
+    jeudi /ʒødi/ — « eu » = /ø/
+    samedi /samdi/ — le e tombe</cosy-blockquote>
+    <ul>
+          <li>On dit <em>samedi</em> /samdi/, pas /samədi/.</li>
+          <li>Dans <strong>lundi</strong>, « un » est nasal : /œ̃/.</li>
+          <li>Le <strong>d</strong> final de « lundi » ne s’entend pas.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>« samedi » a … syllabes</cosy-test-question-text>
+            <cosy-test-item correct="true">deux</cosy-test-item>
+            <cosy-test-item>trois</cosy-test-item>
+            <cosy-test-item>quatre</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Dans « lundi », le d final …</cosy-test-question-text>
+            <cosy-test-item correct="true">est muet</cosy-test-item>
+            <cosy-test-item>s’entend</cosy-test-item>
+            <cosy-test-item>devient t</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l2-les-jours-de-la-semaine-s7" title="7. En semaine ou le week-end ?" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
+    <cosy-instruction>📦 Mets chaque mot dans sa case.</cosy-instruction>
+    <cosy-sort id="fr-w4l2-sort">
+      <cosy-sort-box label="en semaine" emoji="💼"/>
+      <cosy-sort-box label="le week-end" emoji="🎉"/>
+      <cosy-sort-item box="0">je travaille</cosy-sort-item>
+      <cosy-sort-item box="0">je vais à l’école</cosy-sort-item>
+      <cosy-sort-item box="0">je me lève à sept heures</cosy-sort-item>
+      <cosy-sort-item box="0">je déjeune à midi</cosy-sort-item>
+      <cosy-sort-item box="1">je dors tard</cosy-sort-item>
+      <cosy-sort-item box="1">je vois mes amis</cosy-sort-item>
+      <cosy-sort-item box="1">je fais du sport</cosy-sort-item>
+      <cosy-sort-item box="1">je me couche à minuit</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l2-les-jours-de-la-semaine-s8" title="8. Le dialogue : un rendez-vous" stage="input" banner="lessons/_media/banners/fr-dialogue.jpg">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : Tu es libre mardi ?
+    B : Mardi ? Non, mardi je travaille.
+    A : Mercredi alors ?
+    B : Mercredi après-midi, oui.
+    A : À trois heures ?
+    B : À trois heures et demie.
+    A : D’accord. À mercredi !
+    B : À mercredi !</cosy-blockquote>
+    <cosy-instruction>📚 4 mots. Lis ce qu’ils veulent dire.</cosy-instruction>
+    <cosy-vocabulary title="Nouveaux mots" language="fr">
+      <cosy-vocabulary-item word="libre" pos="adjective" cosydata="fr:libre:adjective" definition="Qui n'est pas retenu ou indisponible." example="Cette chaise près de la fenêtre est-elle libre ?"/>
+      <cosy-vocabulary-item word="alors" pos="noun" cosydata="" definition="dans ce cas" example="Mercredi alors ?"/>
+      <cosy-vocabulary-item word="d’accord" pos="noun" cosydata="" definition="oui, je suis d’accord" example="D’accord."/>
+      <cosy-vocabulary-item word="à mercredi" pos="noun" cosydata="" definition="on se voit mercredi" example="À mercredi !"/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Tu as compris ?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Tu es … mardi ?</cosy-test-question-text>
+            <cosy-test-item correct="true">libre</cosy-test-item>
+            <cosy-test-item>librement</cosy-test-item>
+            <cosy-test-item>liberté</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… je travaille.</cosy-test-question-text>
+            <cosy-test-item correct="true">Mardi</cosy-test-item>
+            <cosy-test-item>Le mardi de</cosy-test-item>
+            <cosy-test-item>Mardi le</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>À trois heures … .</cosy-test-question-text>
+            <cosy-test-item correct="true">et demie</cosy-test-item>
+            <cosy-test-item>et demi</cosy-test-item>
+            <cosy-test-item>demi</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Lis le dialogue avec le professeur.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l2-les-jours-de-la-semaine-s9" title="9. Pose des questions sur la semaine" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : Qu’est-ce que tu fais le lundi ?
+    B : Le lundi, je travaille. Je commence à huit heures.
+    A : Et le samedi ?
+    B : Le samedi, je dors tard et je vois mes amis.
+    A : Tu travailles le dimanche ?
+    B : Non, jamais !</cosy-blockquote>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-input placeholder="Le lundi, je … . Le samedi, je … ."></cosy-input>
+    <cosy-instruction>👥 Lis : A + B. Puis changez.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l2-les-jours-de-la-semaine-s10" title="10. Ma semaine" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>Le lundi, je … .
+    Le mercredi, je … .
+    Le samedi, je … .
+    Le dimanche, je … .</cosy-blockquote>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-input placeholder="Le lundi, je … et le dimanche, je … ."></cosy-input>
+    <cosy-instruction>🗣️ Dis-le à voix haute.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l2-les-jours-de-la-semaine-s11" title="11. La fin" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+    <cosy-instruction>✅ Aujourd’hui, tu sais :</cosy-instruction>
+    <ul>
+          <li>douze mots : lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche, la semaine, le week-end, aujourd’hui, demain, hier ;</li>
+          <li>Quel jour sommes-nous ? — Nous sommes lundi. En minuscule ;</li>
+          <li>le lundi = chaque lundi ; lundi = ce lundi ;</li>
+          <li>et tu réutilises les nombres et l’heure : le troisième jour, c’est mercredi ; je me lève à sept heures le lundi.</li>
+        </ul>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Le lundi, je … . Le samedi, je … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 À la maison : écris cinq phrases sur ta semaine avec le + jour, et lis le dialogue deux fois.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

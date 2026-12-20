@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="ru-a1-w4-l2-dni-nedeli" level="A1" language="ru"
+             title="Неделя 4 · Урок 2 — Дни недели" unit="Неделя 4 — Время и времена года">
+  <cosy-slide id="ru-a1-w4-l2-dni-nedeli-s1" title="1. Какой сегодня день?" stage="warm-up" banner="lessons/_media/banners/task-warm-up.jpg">
+    <cosy-instruction>👀 Смотри. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Какой сегодня день?
+    B: Сегодня понедельник.
+    A: Понедельник? Ты свободен в среду?
+    B: В среду после обеда, да.
+    A: В три часа?
+    B: В половине четвёртого.</cosy-blockquote>
+    <cosy-instruction>🙋 Скажи.</cosy-instruction>
+    <cosy-input placeholder="Сегодня … ."></cosy-input>
+    <cosy-instruction>🔁 Ещё раз. Медленно.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l2-dni-nedeli-s2" title="2. Двенадцать слов недели" stage="input" banner="lessons/_media/banners/ru-vocabulary.jpg">
+    <cosy-instruction>🔗 Слово → картинка.</cosy-instruction>
+    <cosy-match id="ru-w4l2-match">
+      <cosy-match-item src="lessons/_media/days/days-mon.svg" alt="1" answer="понедельник"/>
+      <cosy-match-item src="lessons/_media/days/days-tue.svg" alt="2" answer="вторник"/>
+      <cosy-match-item src="lessons/_media/days/days-wed.svg" alt="3" answer="среда"/>
+      <cosy-match-item src="lessons/_media/days/days-thu.svg" alt="4" answer="четверг"/>
+      <cosy-match-item src="lessons/_media/days/days-fri.svg" alt="5" answer="пятница"/>
+      <cosy-match-item src="lessons/_media/days/days-sat.svg" alt="6" answer="суббота"/>
+      <cosy-match-item src="lessons/_media/days/days-sun.svg" alt="7" answer="воскресенье"/>
+      <cosy-match-item src="lessons/_media/days/days-week.svg" alt="8" answer="неделя"/>
+      <cosy-match-item src="lessons/_media/days/days-weekend.svg" alt="9" answer="выходные"/>
+      <cosy-match-item src="lessons/_media/days/days-today.svg" alt="10" answer="сегодня"/>
+      <cosy-match-item src="lessons/_media/days/days-tomorrow.svg" alt="11" answer="завтра"/>
+      <cosy-match-item src="lessons/_media/days/days-yesterday.svg" alt="12" answer="вчера"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 слов. Прочитай, что они значат.</cosy-instruction>
+    <cosy-vocabulary title="Неделя" language="ru">
+      <cosy-vocabulary-item word="понедельник" icon="lessons/_media/days/days-mon.svg" pos="noun" cosydata="ru:ponedelnik:noun" definition="день после воскресенья и перед вторником" example="Понедельник — первый день недели."/>
+      <cosy-vocabulary-item word="вторник" icon="lessons/_media/days/days-tue.svg" pos="noun" cosydata="ru:vtornik:noun" definition="день после понедельника и перед средой" example="Вторник — второй день недели."/>
+      <cosy-vocabulary-item word="среда" icon="lessons/_media/days/days-wed.svg" pos="noun" cosydata="ru:sreda:noun" definition="день после вторника и перед четвергом" example="Среда — середина недели."/>
+      <cosy-vocabulary-item word="четверг" icon="lessons/_media/days/days-thu.svg" pos="noun" cosydata="ru:chetverg:noun" definition="день после среды и перед пятницей" example="Четверг — хороший день для прогулки."/>
+      <cosy-vocabulary-item word="пятница" icon="lessons/_media/days/days-fri.svg" pos="noun" cosydata="ru:pyatnitsa:noun" definition="день после четверга и перед субботой" example="Пятница — мой любимый день."/>
+      <cosy-vocabulary-item word="суббота" icon="lessons/_media/days/days-sat.svg" pos="noun" cosydata="ru:subbota:noun" definition="день после пятницы и перед воскресеньем" example="Суббота — свободный день."/>
+      <cosy-vocabulary-item word="воскресенье" icon="lessons/_media/days/days-sun.svg" pos="noun" cosydata="ru:voskresenye:noun" definition="день после субботы и перед понедельником" example="Воскресенье — последний день недели."/>
+      <cosy-vocabulary-item word="неделя" icon="lessons/_media/days/days-week.svg" pos="noun" cosydata="ru:nedelya:noun" definition="Период времени, который равен семи дням." example="Одна неделя состоит из семи дней."/>
+      <cosy-vocabulary-item word="выходные" icon="lessons/_media/days/days-weekend.svg" pos="noun" cosydata="ru:vykhodnye:noun" definition="Суббота и воскресенье, дни свободные от работы." example="В эти долгожданные выходные мы поедем за город."/>
+      <cosy-vocabulary-item word="сегодня" icon="lessons/_media/days/days-today.svg" pos="adverb" cosydata="ru:segodnya:adverb" definition="В текущий день, в настоящий момент." example="Сегодня мы идём в большой парк."/>
+      <cosy-vocabulary-item word="завтра" icon="lessons/_media/days/days-tomorrow.svg" pos="adverb" cosydata="ru:zavtra:adverb" definition="В день, который будет после сегодняшнего дня." example="Завтра мой брат пойдёт в школу."/>
+      <cosy-vocabulary-item word="вчера" icon="lessons/_media/days/days-yesterday.svg" pos="adverb" cosydata="ru:vchera:adverb" definition="В день, который был перед сегодняшним днём." example="Вчера я прочитал интересную новую книгу."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Соедини пары.</cosy-instruction>
+    <cosy-pairs id="ru-w4l2-pairs">
+      <cosy-pair left="понедельник" right="работа"/>
+      <cosy-pair left="суббота" right="отдых"/>
+      <cosy-pair left="сегодня" right="сейчас"/>
+      <cosy-pair left="воскресенье" right="выходной"/>
+      </cosy-pairs>
+    <cosy-instruction>↔️ Двенадцать слов недели: соедини слово с тем, какой это день.</cosy-instruction>
+    <cosy-pairs id="ru-w4l2-definitions">
+      <cosy-pair left="понедельник" right="первый день недели"/>
+      <cosy-pair left="вторник" right="второй день"/>
+      <cosy-pair left="среда" right="третий день"/>
+      <cosy-pair left="четверг" right="четвёртый день"/>
+      <cosy-pair left="пятница" right="пятый день"/>
+      <cosy-pair left="суббота" right="шестой день, выходной"/>
+      <cosy-pair left="воскресенье" right="седьмой день, выходной"/>
+      <cosy-pair left="неделя" right="семь дней, с понедельника по воскресенье"/>
+      <cosy-pair left="выходные" right="суббота и воскресенье"/>
+      <cosy-pair left="сегодня" right="этот день сейчас"/>
+      <cosy-pair left="завтра" right="день после сегодня"/>
+      <cosy-pair left="вчера" right="день до сегодня"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l2-dni-nedeli-s3" title="3. Сегодня понедельник" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
+    <cosy-instruction>🔑 Прочитай правило.</cosy-instruction>
+    <ul>
+          <li><strong>Какой сегодня день?</strong> · <strong>Сегодня понедельник.</strong></li>
+          <li><strong>Завтра вторник.</strong> · <strong>Вчера было воскресенье.</strong></li>
+          <li>Дни недели пишутся с <strong>маленькой</strong> буквы.</li>
+        </ul>
+    <p>Вопрос: «Какой сегодня день?» Ответ: «Сегодня понедельник». Слово «день» здесь мужского рода, а «среда», «пятница», «суббота» — женского: «сегодня среда».</p>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… сегодня день?</cosy-test-question-text>
+            <cosy-test-item correct="true">Какой</cosy-test-item>
+            <cosy-test-item>Какая</cosy-test-item>
+            <cosy-test-item>Какие</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Сегодня … .</cosy-test-question-text>
+            <cosy-test-item correct="true">понедельник</cosy-test-item>
+            <cosy-test-item>понедельника</cosy-test-item>
+            <cosy-test-item>понедельнику</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… вторник.</cosy-test-question-text>
+            <cosy-test-item correct="true">Завтра</cosy-test-item>
+            <cosy-test-item>Вчера</cosy-test-item>
+            <cosy-test-item>Сейчас</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/dni-nedeli-i-mesyatsy.html" label="Полное правило: дни недели и месяцы"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l2-dni-nedeli-s4" title="4. В понедельник или по понедельникам?" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
+    <cosy-instruction>🔑 Прочитай правило.</cosy-instruction>
+    <ul>
+          <li><strong>В понедельник</strong> я работаю — этот понедельник, один раз.</li>
+          <li><strong>По понедельникам</strong> я работаю — каждый понедельник.</li>
+          <li><strong>Каждый понедельник</strong> я работаю.</li>
+          <li>Я свободен <strong>в среду</strong> после обеда.</li>
+        </ul>
+    <p>Привычка — <strong>по</strong> + дательный падеж множественного числа: по понедельникам, по вторникам. Один день — <strong>в</strong> + винительный: в понедельник, в среду.</p>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… я работаю. (каждый понедельник)</cosy-test-question-text>
+            <cosy-test-item correct="true">По понедельникам</cosy-test-item>
+            <cosy-test-item>В понедельник</cosy-test-item>
+            <cosy-test-item>На понедельник</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… я работаю. (этот понедельник)</cosy-test-question-text>
+            <cosy-test-item correct="true">В понедельник</cosy-test-item>
+            <cosy-test-item>По понедельникам</cosy-test-item>
+            <cosy-test-item>За понедельник</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Я работаю … понедельникам.</cosy-test-question-text>
+            <cosy-test-item correct="true">по</cosy-test-item>
+            <cosy-test-item>в</cosy-test-item>
+            <cosy-test-item>на</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/narechiya-chastoty.html" label="Полное правило: наречия частоты"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l2-dni-nedeli-s5" title="5. Практика: моя неделя" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>✅ Понятно?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… сегодня день? — Пятница.</cosy-test-question-text>
+            <cosy-test-item correct="true">Какой</cosy-test-item>
+            <cosy-test-item>Какая</cosy-test-item>
+            <cosy-test-item>Какое</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Я работаю … понедельник и вторник.</cosy-test-question-text>
+            <cosy-test-item correct="true">в</cosy-test-item>
+            <cosy-test-item>по</cosy-test-item>
+            <cosy-test-item>на</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… среда.</cosy-test-question-text>
+            <cosy-test-item correct="true">Завтра</cosy-test-item>
+            <cosy-test-item>Вчера</cosy-test-item>
+            <cosy-test-item>Позавчера</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Сегодня понедельник.</cosy-select-item-title>
+      <cosy-select-item-title>Сегодня Понедельник.</cosy-select-item-title>
+      <cosy-select-item-title correct="true">По понедельникам я работаю.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Читай: A + B. Потом поменяйтесь.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l2-dni-nedeli-s6" title="6. Звуки: вт, ч, мягкий знак" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+    <cosy-instruction>🔊 Слушай. Повторяй за мной.</cosy-instruction>
+    <cosy-blockquote>понедельник /pənʲɪˈdʲelʲnʲɪk/ — длинное слово
+    вторник /ˈftornʲɪk/ — в и т вместе
+    среда /srʲɪˈda/ — с мягкое
+    четверг /t͡ɕɪtˈvʲerk/ — г на конце
+    воскресенье /vəskrʲɪˈsʲenʲjə/</cosy-blockquote>
+    <ul>
+          <li><strong>вторник</strong> начинается с «вт» — обе буквы слышны.</li>
+          <li>В конце <strong>четверг</strong> звук /k/, как «четверк».</li>
+          <li><strong>среда</strong> — «с» мягкое, как в слове «всё».</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>«четверг» на конце …</cosy-test-question-text>
+            <cosy-test-item correct="true">/k/</cosy-test-item>
+            <cosy-test-item>/g/</cosy-test-item>
+            <cosy-test-item>/x/</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>«среда» — это …</cosy-test-question-text>
+            <cosy-test-item correct="true">средний день</cosy-test-item>
+            <cosy-test-item>первый день</cosy-test-item>
+            <cosy-test-item>выходной</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l2-dni-nedeli-s7" title="7. Будни или выходные?" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
+    <cosy-instruction>📦 Положи каждое слово в свою коробку.</cosy-instruction>
+    <cosy-sort id="ru-w4l2-sort">
+      <cosy-sort-box label="будни" emoji="💼"/>
+      <cosy-sort-box label="выходные" emoji="🎉"/>
+      <cosy-sort-item box="0">я работаю</cosy-sort-item>
+      <cosy-sort-item box="0">я иду в школу</cosy-sort-item>
+      <cosy-sort-item box="0">я встаю в семь</cosy-sort-item>
+      <cosy-sort-item box="0">я обедаю в двенадцать</cosy-sort-item>
+      <cosy-sort-item box="1">я сплю до обеда</cosy-sort-item>
+      <cosy-sort-item box="1">я вижу друзей</cosy-sort-item>
+      <cosy-sort-item box="1">я играю в футбол</cosy-sort-item>
+      <cosy-sort-item box="1">я ложусь в полночь</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l2-dni-nedeli-s8" title="8. Диалог: встреча" stage="input" banner="lessons/_media/banners/ru-dialogue.jpg">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Ты свободен во вторник?
+    B: Во вторник? Нет, во вторник я работаю.
+    A: Тогда в среду?
+    B: В среду после обеда, да.
+    A: В три часа?
+    B: В половине четвёртого.
+    A: Хорошо. До среды!
+    B: До среды!</cosy-blockquote>
+    <cosy-instruction>📚 4 слов. Прочитай, что они значат.</cosy-instruction>
+    <cosy-vocabulary title="Новые слова" language="ru">
+      <cosy-vocabulary-item word="свободен" pos="noun" cosydata="" definition="без работы" example="Ты свободен во вторник?"/>
+      <cosy-vocabulary-item word="тогда" pos="noun" cosydata="" definition="в этом случае" example="Тогда в среду?"/>
+      <cosy-vocabulary-item word="хорошо" pos="noun" cosydata="" definition="да, я согласен" example="Хорошо."/>
+      <cosy-vocabulary-item word="до среды" pos="noun" cosydata="" definition="увидимся в среду" example="До среды!"/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Понятно?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Ты … во вторник?</cosy-test-question-text>
+            <cosy-test-item correct="true">свободен</cosy-test-item>
+            <cosy-test-item>свободно</cosy-test-item>
+            <cosy-test-item>свобода</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… я работаю.</cosy-test-question-text>
+            <cosy-test-item correct="true">Во вторник</cosy-test-item>
+            <cosy-test-item>В вторник</cosy-test-item>
+            <cosy-test-item>На вторник</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>В три часа … .</cosy-test-question-text>
+            <cosy-test-item correct="true">ровно</cosy-test-item>
+            <cosy-test-item>ровный</cosy-test-item>
+            <cosy-test-item>ровнота</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Читай диалог вместе с учителем.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l2-dni-nedeli-s9" title="9. Спроси о неделе друга" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Что ты делаешь по понедельникам?
+    B: По понедельникам я работаю. Начинаю в восемь.
+    A: А по субботам?
+    B: По субботам я сплю до обеда и вижу друзей.
+    A: Ты работаешь по воскресеньям?
+    B: Нет, никогда!</cosy-blockquote>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-input placeholder="По понедельникам я … . По субботам я … ."></cosy-input>
+    <cosy-instruction>👥 Читай: A + B. Потом поменяйтесь.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l2-dni-nedeli-s10" title="10. Моя неделя" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>По понедельникам я … .
+    По средам я … .
+    По субботам я … .
+    По воскресеньям я … .</cosy-blockquote>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-input placeholder="По понедельникам я … , а по воскресеньям … ."></cosy-input>
+    <cosy-instruction>🗣️ Скажи вслух.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l2-dni-nedeli-s11" title="11. Конец" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+    <cosy-instruction>✅ Сегодня ты знаешь:</cosy-instruction>
+    <ul>
+          <li>двенадцать слов: понедельник, вторник, среда, четверг, пятница, суббота, воскресенье, неделя, выходные, сегодня, завтра, вчера ;</li>
+          <li>Какой сегодня день? — Сегодня понедельник ;</li>
+          <li>в понедельник = этот день ; по понедельникам = каждую неделю ;</li>
+          <li>и ты используешь числа и время: третий день — среда ; я встаю в семь по понедельникам.</li>
+        </ul>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>По понедельникам я … . По субботам я … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Дома: напиши пять предложений о своей неделе с «по …» и прочитай диалог два раза.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

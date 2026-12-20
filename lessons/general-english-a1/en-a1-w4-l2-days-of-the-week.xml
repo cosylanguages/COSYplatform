@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="en-a1-w4-l2-days-of-the-week" level="A1" language="en"
+             title="Week 4 · Lesson 2 — The days of the week" unit="Week 4 — Time and seasons">
+  <cosy-slide id="en-a1-w4-l2-days-of-the-week-s1" title="1. What day is it?" stage="warm-up" banner="lessons/_media/banners/task-warm-up.jpg">
+    <cosy-instruction>👀 Look. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>A: What day is it today?
+    B: It’s Monday.
+    A: Monday? Are you free on Wednesday?
+    B: Wednesday afternoon, yes.
+    A: At three o’clock?
+    B: At half past three.</cosy-blockquote>
+    <cosy-instruction>🙋 Say it.</cosy-instruction>
+    <cosy-input placeholder="Today is … ."></cosy-input>
+    <cosy-instruction>🔁 Once more. Slowly.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l2-days-of-the-week-s2" title="2. Twelve words of the week" stage="input" banner="lessons/_media/banners/en-vocabulary.jpg">
+    <cosy-instruction>🔗 Word → picture.</cosy-instruction>
+    <cosy-match id="en-w4l2-match">
+      <cosy-match-item src="lessons/_media/days/days-mon.svg" alt="1" answer="Monday"/>
+      <cosy-match-item src="lessons/_media/days/days-tue.svg" alt="2" answer="Tuesday"/>
+      <cosy-match-item src="lessons/_media/days/days-wed.svg" alt="3" answer="Wednesday"/>
+      <cosy-match-item src="lessons/_media/days/days-thu.svg" alt="4" answer="Thursday"/>
+      <cosy-match-item src="lessons/_media/days/days-fri.svg" alt="5" answer="Friday"/>
+      <cosy-match-item src="lessons/_media/days/days-sat.svg" alt="6" answer="Saturday"/>
+      <cosy-match-item src="lessons/_media/days/days-sun.svg" alt="7" answer="Sunday"/>
+      <cosy-match-item src="lessons/_media/days/days-week.svg" alt="8" answer="the week"/>
+      <cosy-match-item src="lessons/_media/days/days-weekend.svg" alt="9" answer="the weekend"/>
+      <cosy-match-item src="lessons/_media/days/days-today.svg" alt="10" answer="today"/>
+      <cosy-match-item src="lessons/_media/days/days-tomorrow.svg" alt="11" answer="tomorrow"/>
+      <cosy-match-item src="lessons/_media/days/days-yesterday.svg" alt="12" answer="yesterday"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 words. Read what they mean.</cosy-instruction>
+    <cosy-vocabulary title="The week" language="en">
+      <cosy-vocabulary-item word="Monday" icon="lessons/_media/days/days-mon.svg" pos="noun" cosydata="en:monday:noun" definition="the day after Sunday and before Tuesday" example="I go to school on Monday."/>
+      <cosy-vocabulary-item word="Tuesday" icon="lessons/_media/days/days-tue.svg" pos="noun" cosydata="en:tuesday:noun" definition="the day after Monday and before Wednesday" example="We have English on Tuesday."/>
+      <cosy-vocabulary-item word="Wednesday" icon="lessons/_media/days/days-wed.svg" pos="noun" cosydata="en:wednesday:noun" definition="the day after Tuesday and before Thursday" example="She works at home on Wednesday."/>
+      <cosy-vocabulary-item word="Thursday" icon="lessons/_media/days/days-thu.svg" pos="noun" cosydata="en:thursday:noun" definition="the day after Wednesday and before Friday" example="My mother makes soup on Thursday."/>
+      <cosy-vocabulary-item word="Friday" icon="lessons/_media/days/days-fri.svg" pos="noun" cosydata="en:friday:noun" definition="the day after Thursday and before Saturday" example="I finish work early on Friday."/>
+      <cosy-vocabulary-item word="Saturday" icon="lessons/_media/days/days-sat.svg" pos="noun" cosydata="en:saturday:noun" definition="the day after Friday and before Sunday" example="I sleep late on Saturday."/>
+      <cosy-vocabulary-item word="Sunday" icon="lessons/_media/days/days-sun.svg" pos="noun" cosydata="en:sunday:noun" definition="the day after Saturday and before Monday" example="I rest at home on Sunday."/>
+      <cosy-vocabulary-item word="the week" icon="lessons/_media/days/days-week.svg" pos="noun" cosydata="en:week:noun" definition="a period of seven days" example="I go swimming twice a week."/>
+      <cosy-vocabulary-item word="the weekend" icon="lessons/_media/days/days-weekend.svg" pos="noun" cosydata="en:weekend:noun" definition="Saturday and Sunday, when many people do not work" example="I rest at home at the weekend."/>
+      <cosy-vocabulary-item word="today" icon="lessons/_media/days/days-today.svg" pos="noun" cosydata="en:today:noun" definition="the present day we are in" example="Today is a sunny day."/>
+      <cosy-vocabulary-item word="tomorrow" icon="lessons/_media/days/days-tomorrow.svg" pos="noun" cosydata="en:tomorrow:noun" definition="the day after today" example="We will travel home tomorrow."/>
+      <cosy-vocabulary-item word="yesterday" icon="lessons/_media/days/days-yesterday.svg" pos="noun" cosydata="en:yesterday:noun" definition="the day before today" example="It rained heavily yesterday."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Join the pairs.</cosy-instruction>
+    <cosy-pairs id="en-w4l2-pairs">
+      <cosy-pair left="Monday" right="work"/>
+      <cosy-pair left="Saturday" right="day off"/>
+      <cosy-pair left="today" right="now"/>
+      <cosy-pair left="weekend" right="Sunday"/>
+      </cosy-pairs>
+    <cosy-instruction>↔️ Twelve words of the week: join each with the day it is.</cosy-instruction>
+    <cosy-pairs id="en-w4l2-definitions">
+      <cosy-pair left="Monday" right="the first day of the week"/>
+      <cosy-pair left="Tuesday" right="the second day"/>
+      <cosy-pair left="Wednesday" right="the third day"/>
+      <cosy-pair left="Thursday" right="the fourth day"/>
+      <cosy-pair left="Friday" right="the fifth day"/>
+      <cosy-pair left="Saturday" right="the sixth day, a day off"/>
+      <cosy-pair left="Sunday" right="the seventh day, a day off"/>
+      <cosy-pair left="the week" right="seven days, Monday to Sunday"/>
+      <cosy-pair left="the weekend" right="Saturday and Sunday"/>
+      <cosy-pair left="today" right="the day we are in"/>
+      <cosy-pair left="tomorrow" right="the day after today"/>
+      <cosy-pair left="yesterday" right="the day before today"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l2-days-of-the-week-s3" title="3. It’s Monday" stage="grammar" banner="lessons/_media/banners/en-grammar.jpg">
+    <cosy-instruction>🔑 Read the rule.</cosy-instruction>
+    <ul>
+          <li><strong>What day is it?</strong> · <strong>It’s Monday.</strong></li>
+          <li><strong>Today is Monday.</strong> · <strong>Tomorrow is Tuesday.</strong></li>
+          <li>Days take a <strong>capital letter</strong> in English.</li>
+        </ul>
+    <p>The question is «What day is it?» or «What day is it today?». The answer starts with <strong>It’s</strong> or <strong>Today is</strong>. Monday, Tuesday, Wednesday — always with a capital letter. The pictures number the days 1 to 7 from Monday, as the calendar does in most of Europe; in Britain and America the week often starts on Sunday.</p>
+    <cosy-instruction>✍️ Choose.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… day is it?</cosy-test-question-text>
+            <cosy-test-item correct="true">What</cosy-test-item>
+            <cosy-test-item>How</cosy-test-item>
+            <cosy-test-item>Which day of</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… is Monday.</cosy-test-question-text>
+            <cosy-test-item correct="true">It’s</cosy-test-item>
+            <cosy-test-item>He’s</cosy-test-item>
+            <cosy-test-item>They’re</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Today is … .</cosy-test-question-text>
+            <cosy-test-item correct="true">monday</cosy-test-item>
+            <cosy-test-item>Monday</cosy-test-item>
+            <cosy-test-item>MONDAY DAY</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/en/grammar/a1/topics/numbers-dates.html" label="The full rule: days and dates"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l2-days-of-the-week-s4" title="4. On Monday or on Mondays?" stage="grammar" banner="lessons/_media/banners/en-grammar.jpg">
+    <cosy-instruction>🔑 Read the rule.</cosy-instruction>
+    <ul>
+          <li><strong>On Monday</strong> — this Monday, one time.</li>
+          <li><strong>On Mondays</strong> — every Monday, all of them.</li>
+          <li>I work <strong>on Mondays</strong>. · I’m free <strong>on Wednesday</strong>.</li>
+          <li><strong>at</strong> the weekend (British) / <strong>on</strong> the weekend (American).</li>
+        </ul>
+    <p>The plural means the habit: <strong>on Mondays</strong> = every Monday. The singular means one day: <strong>on Monday</strong> = next Monday. The same difference exists in «in the morning» and «in the mornings».</p>
+    <cosy-instruction>✍️ Choose.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>I work … Mondays.</cosy-test-question-text>
+            <cosy-test-item correct="true">on</cosy-test-item>
+            <cosy-test-item>in</cosy-test-item>
+            <cosy-test-item>at</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>I’m free … Wednesday.</cosy-test-question-text>
+            <cosy-test-item correct="true">on</cosy-test-item>
+            <cosy-test-item>in</cosy-test-item>
+            <cosy-test-item>at</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… Mondays I get up late.</cosy-test-question-text>
+            <cosy-test-item correct="true">On</cosy-test-item>
+            <cosy-test-item>In</cosy-test-item>
+            <cosy-test-item>At</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/en/grammar/a1/topics/prepositions-time.html" label="The full rule: in, on, at"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l2-days-of-the-week-s5" title="5. Practice: my week" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>✅ Did you get it?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… day is it? — It’s Friday.</cosy-test-question-text>
+            <cosy-test-item correct="true">What</cosy-test-item>
+            <cosy-test-item>How</cosy-test-item>
+            <cosy-test-item>Which</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>I work … Mondays and Tuesdays.</cosy-test-question-text>
+            <cosy-test-item correct="true">on</cosy-test-item>
+            <cosy-test-item>in</cosy-test-item>
+            <cosy-test-item>at</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… is Saturday. I don’t work.</cosy-test-question-text>
+            <cosy-test-item correct="true">Tomorrow</cosy-test-item>
+            <cosy-test-item>Yesterday</cosy-test-item>
+            <cosy-test-item>Today is past</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Choose.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">It’s Monday.</cosy-select-item-title>
+      <cosy-select-item-title>It’s monday.</cosy-select-item-title>
+      <cosy-select-item-title correct="true">I work on Mondays.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Read: A + B. Then swap.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l2-days-of-the-week-s6" title="6. Sounds: Wednesday and Thursday" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+    <cosy-instruction>🔊 Listen. Say it with me.</cosy-instruction>
+    <cosy-blockquote>Monday /ˈmʌn.deɪ/ — «o» = /ʌ/
+    Tuesday /ˈtjuːz.deɪ/
+    Wednesday /ˈwenz.deɪ/ — two syllables
+    Thursday /ˈθɜːz.deɪ/ — th
+    Saturday /ˈsæt.ə.deɪ/</cosy-blockquote>
+    <ul>
+          <li><strong>Wednesday</strong> is written with three syllables and said with two: /ˈwenzdeɪ/.</li>
+          <li><strong>Thursday</strong> starts with <strong>th</strong> /θ/, tongue between the teeth.</li>
+          <li>The <strong>d</strong> of Wednesday and Thursday is not said.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>«Wednesday» has … syllables</cosy-test-question-text>
+            <cosy-test-item correct="true">two</cosy-test-item>
+            <cosy-test-item>three</cosy-test-item>
+            <cosy-test-item>four</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>«Thursday» starts with …</cosy-test-question-text>
+            <cosy-test-item correct="true">/θ/</cosy-test-item>
+            <cosy-test-item>/t/</cosy-test-item>
+            <cosy-test-item>/s/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l2-days-of-the-week-s7" title="7. Week or weekend?" stage="grammar" banner="lessons/_media/banners/en-grammar.jpg">
+    <cosy-instruction>📦 Put each word in its box.</cosy-instruction>
+    <cosy-sort id="en-w4l2-sort">
+      <cosy-sort-box label="week" emoji="💼"/>
+      <cosy-sort-box label="weekend" emoji="🎉"/>
+      <cosy-sort-item box="0">I work</cosy-sort-item>
+      <cosy-sort-item box="0">I go to school</cosy-sort-item>
+      <cosy-sort-item box="0">I get up at seven</cosy-sort-item>
+      <cosy-sort-item box="0">I have lunch at midday</cosy-sort-item>
+      <cosy-sort-item box="1">I sleep late</cosy-sort-item>
+      <cosy-sort-item box="1">I see my friends</cosy-sort-item>
+      <cosy-sort-item box="1">I play football</cosy-sort-item>
+      <cosy-sort-item box="1">I go to bed at midnight</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l2-days-of-the-week-s8" title="8. The dialogue: making a plan" stage="input" banner="lessons/_media/banners/en-dialogue.jpg">
+    <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>A: Are you free on Tuesday?
+    B: Tuesday? No, on Tuesday I work.
+    A: Wednesday then?
+    B: Wednesday afternoon, yes.
+    A: At three o’clock?
+    B: At half past three.
+    A: OK. See you on Wednesday!
+    B: See you on Wednesday!</cosy-blockquote>
+    <cosy-instruction>📚 4 words. Read what they mean.</cosy-instruction>
+    <cosy-vocabulary title="New words" language="en">
+      <cosy-vocabulary-item word="free" pos="adjective" cosydata="en:free:adjective" definition="costing no money" example="The museum is free on Sundays."/>
+      <cosy-vocabulary-item word="then" pos="noun" cosydata="en:then:noun" definition="that time in past or future" example="We lived in the city then."/>
+      <cosy-vocabulary-item word="OK" pos="noun" cosydata="" definition="yes, I agree" example="OK. See you on Wednesday!"/>
+      <cosy-vocabulary-item word="see you" pos="noun" cosydata="" definition="goodbye, we meet again" example="See you on Wednesday!"/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Did you get it?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Are you … on Tuesday?</cosy-test-question-text>
+            <cosy-test-item correct="true">free</cosy-test-item>
+            <cosy-test-item>freely</cosy-test-item>
+            <cosy-test-item>freedom</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… I work.</cosy-test-question-text>
+            <cosy-test-item correct="true">On Tuesday</cosy-test-item>
+            <cosy-test-item>In Tuesday</cosy-test-item>
+            <cosy-test-item>At Tuesday</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… on Wednesday!</cosy-test-question-text>
+            <cosy-test-item correct="true">See you</cosy-test-item>
+            <cosy-test-item>See</cosy-test-item>
+            <cosy-test-item>You see</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Read the dialogue with the teacher.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l2-days-of-the-week-s9" title="9. Ask about a friend’s week" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>A: What do you do on Mondays?
+    B: On Mondays I work. I start at eight.
+    A: And on Saturdays?
+    B: On Saturdays I sleep late and I see my friends.
+    A: Do you work on Sundays?
+    B: No, never!</cosy-blockquote>
+    <cosy-instruction>✍️ Write.</cosy-instruction>
+    <cosy-input placeholder="On Mondays I … . On Saturdays I … ."></cosy-input>
+    <cosy-instruction>👥 Read: A + B. Then swap.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l2-days-of-the-week-s10" title="10. My week" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+    <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>On Mondays I … .
+    On Wednesdays I … .
+    On Saturdays I … .
+    On Sundays I … .</cosy-blockquote>
+    <cosy-instruction>✍️ Write.</cosy-instruction>
+    <cosy-input placeholder="On Mondays I … and on Sundays I … ."></cosy-input>
+    <cosy-instruction>🗣️ Say it out loud.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l2-days-of-the-week-s11" title="11. The end" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+    <cosy-instruction>✅ Today you know:</cosy-instruction>
+    <ul>
+          <li>twelve words: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday, the week, the weekend, today, tomorrow, yesterday;</li>
+          <li>What day is it? — It’s Monday. Days take a capital letter;</li>
+          <li>on Monday = this Monday, on Mondays = every Monday;</li>
+          <li>and you reuse the numbers and the time: the third day is Wednesday, I get up at seven on Mondays.</li>
+        </ul>
+    <cosy-instruction>✍️ Write.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>On Mondays I … . On Saturdays I … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Home: write five sentences about your week with on + day, and read the dialogue twice.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>
