@@ -3539,3 +3539,27 @@ Three of this audit's own instruments had holes, and each was found by using it.
   ship as JPEG at 1344×756 (≈180 KB each, re-encoded from the user's PNGs with a canvas at q92):
   the PNG originals were 930 KB, and a deck holds seven banners, so PNG would have put ~6 MB on every
   lesson page.
+
+## The wordlist row, and where the dictionary lives
+
+A wordlist row prints **the word and its meaning**, nothing else. The word is a button
+(`data-word-card`, `data-word-card-id`); tapping it opens `shared/js/lesson-word-card.js`
+(`CosyWordCard`), which reads the entry from COSYdata by id through the shipped
+`shared/js/vocab-index.js` and shows the headword, transcription, part of speech, gender and
+article, every sense and up to three examples. Position, example, synonyms and the raw
+`en:tea:noun` id used to be printed in the row; that is dictionary content, and it made an A1
+row five lines tall. `tests/lesson-word-card.test.js` holds the rule, and the three lesson pages
+load the card.
+
+## Banner words are baked into the artwork, not a text layer
+
+The nine `task-*.jpg` banners carry the English word painted into the teal panel, with a soft
+shadow of the same word underneath it (`task-pronunciation.jpg` carries two lines,
+"Pronunciation & Phonetics"). There is no text layer to translate: the word is pixels.
+
+Re-lettering them programmatically was tried and **abandoned**: four masking strategies (brightness,
+"flanked by teal", colour spread, distance from the row's median colour) all leave either a ghost
+of the English word and its shadow, or a flat patch that reads as a rectangle on the painted
+texture. A single-line banner on flat colour (`task-practice.jpg`) cleans up acceptably; the ones
+with a shadow do not. The fix is localised artwork, supplied per language, as the fifteen existing
+`{lang}-vocabulary/grammar/dialogue` and `{lang}-a1-w1-*` files were.

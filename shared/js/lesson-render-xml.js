@@ -292,11 +292,8 @@
             output += `<div class="cosy-vocab-item" data-word="${payload}">
               ${icon ? `<img class="cosy-vocab-item__icon" src="${escapeHtml(icon)}" alt="" loading="lazy">` : ""}
               <div class="cosy-vocab-item__body">
-                <div class="cosy-vocab-item__term">${escapeHtml(word)}${pos ? `<span class="cosy-vocab-item__pos">${escapeHtml(pos)}</span>` : ""}</div>
-                ${root.CosyLessonVocab ? root.CosyLessonVocab.synonymLine(v.getAttribute("synonyms")) : ""}
+                <button type="button" class="cosy-vocab-item__term" data-word-card="${escapeHtml(word)}" data-word-card-id="${escapeHtml(cosyId)}">${escapeHtml(word)}</button>
                 <div class="cosy-vocab-item__def">${escapeHtml(definition)}</div>
-                ${example ? `<div class="cosy-vocab-item__ex">${escapeHtml(example)}</div>` : ""}
-                ${cosyId ? `<div class="cosy-vocab-item__src">${escapeHtml(cosyId)}</div>` : ""}
               </div>
               <button type="button" class="add-vocab-btn" data-scope="one" onclick="addLessonWords(this)">+ Add</button>
             </div>`;
