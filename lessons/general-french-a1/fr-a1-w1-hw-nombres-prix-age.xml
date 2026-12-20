@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="fr-a1-w1-hw-nombres-prix-age" level="A1" language="fr" homework-order="4"
+             title="Semaine 1 · Devoir 4 — les nombres : prix, âge, téléphone" unit="Semaine 1 — Premier contact">
+  <cosy-slide id="fr-a1-w1-hw-nombres-prix-age-s1" title="Devoir 4 : huit additions et trois usages" stage="warm-up" homework="true">
+    <cosy-instruction>🏠 Devoir — tu travailles seul, sans professeur. Compte 20 minutes.</cosy-instruction>
+    <p>Les nombres de la leçon vont de <strong>zéro</strong> à <strong>neuf</strong>. Tu vas les lire, les additionner, puis les utiliser pour un <strong>prix</strong>, un <strong>âge</strong> et un <strong>numéro de téléphone</strong>.</p>
+    <cosy-instruction>📋 Ce que tu vas faire</cosy-instruction>
+    <ul>
+          <li>1. Lire les nombres à voix haute.</li>
+          <li>2. Huit additions écrites en mots.</li>
+          <li>3. Le tableau à trous : la prononciation.</li>
+          <li>4. Un prix, un âge, un numéro.</li>
+          <li>5. Tu t’enregistres — c’est ce que tu envoies au professeur.</li>
+          <li>6. Tu vérifies ce que tu sais.</li>
+        </ul>
+    <cosy-instruction>🔁 Tu peux répéter chaque étape autant de fois que tu veux. Rien n’est chronométré.</cosy-instruction>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-hw-nombres-prix-age-s2" title="1. Les nombres de zéro à neuf" stage="grammar" homework="true">
+    <cosy-blockquote>zéro · un · deux · trois · quatre
+    cinq · six · sept · huit · neuf</cosy-blockquote>
+    <p>On dit <strong>un café</strong>, <strong>deux cafés</strong> : le nom prend un <strong>-s</strong> au pluriel. <em>Un</em> devient <em>une</em> devant un nom féminin : <em>une tasse</em>.</p>
+    <p>Devant un prix ou un âge, le nombre ne change pas : <em>trois euros</em>, <em>dix ans</em>.</p>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>On dit …</cosy-test-question-text>
+            <cosy-test-item correct="true">deux cafés</cosy-test-item>
+            <cosy-test-item>deux café</cosy-test-item>
+            <cosy-test-item>deux cafées</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>On dit …</cosy-test-question-text>
+            <cosy-test-item correct="true">une tasse</cosy-test-item>
+            <cosy-test-item>un tasse</cosy-test-item>
+            <cosy-test-item>unes tasse</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>« 7 » s’écrit …</cosy-test-question-text>
+            <cosy-test-item correct="true">sept</cosy-test-item>
+            <cosy-test-item>set</cosy-test-item>
+            <cosy-test-item>septte</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-hw-nombres-prix-age-s3" title="2. Huit additions" stage="practice" homework="true">
+    <cosy-instruction>➕ Lis chaque addition en mots, puis trouve le résultat.</cosy-instruction>
+    <cosy-sort id="fr-hw4-sort">
+      <cosy-sort-box label="petit (0–4)" emoji="🔵"/>
+      <cosy-sort-box label="grand (5–9)" emoji="🟠"/>
+      <cosy-sort-item box="0">zéro</cosy-sort-item>
+      <cosy-sort-item box="0">deux</cosy-sort-item>
+      <cosy-sort-item box="0">quatre</cosy-sort-item>
+      <cosy-sort-item box="1">cinq</cosy-sort-item>
+      <cosy-sort-item box="1">sept</cosy-sort-item>
+      <cosy-sort-item box="1">neuf</cosy-sort-item>
+      </cosy-sort>
+    <cosy-table id="fr-hw4-table" caption="Huit additions, huit résultats" hint="👆 Choisis le résultat, puis pose-le dans le trou.">
+      <cosy-table-head>
+        <cosy-table-cell>Addition</cosy-table-cell>
+        <cosy-table-cell>Résultat</cosy-table-cell>
+        <cosy-table-cell>Chiffre</cosy-table-cell>
+      </cosy-table-head>
+      <cosy-table-row>
+        <cosy-table-cell>un + un</cosy-table-cell>
+        <cosy-table-cell gap="deux"/>
+        <cosy-table-cell>2</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>un + deux</cosy-table-cell>
+        <cosy-table-cell gap="trois"/>
+        <cosy-table-cell>3</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>deux + deux</cosy-table-cell>
+        <cosy-table-cell gap="quatre"/>
+        <cosy-table-cell>4</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>deux + trois</cosy-table-cell>
+        <cosy-table-cell gap="cinq"/>
+        <cosy-table-cell>5</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>trois + trois</cosy-table-cell>
+        <cosy-table-cell gap="six"/>
+        <cosy-table-cell>6</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>trois + quatre</cosy-table-cell>
+        <cosy-table-cell gap="sept"/>
+        <cosy-table-cell>7</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>quatre + quatre</cosy-table-cell>
+        <cosy-table-cell gap="huit"/>
+        <cosy-table-cell>8</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>quatre + cinq</cosy-table-cell>
+        <cosy-table-cell gap="neuf"/>
+        <cosy-table-cell>9</cosy-table-cell>
+      </cosy-table-row>
+    </cosy-table>
+    <cosy-instruction>👀 Maintenant la prononciation : quatre mots, quatre pièges.</cosy-instruction>
+    <cosy-table id="fr-hw4-pron" caption="Quatre mots à écouter" hint="👆 Choisis la prononciation, puis pose-la dans le trou.">
+      <cosy-table-head>
+        <cosy-table-cell>Mot</cosy-table-cell>
+        <cosy-table-cell>Prononciation</cosy-table-cell>
+        <cosy-table-cell>Attention</cosy-table-cell>
+      </cosy-table-head>
+      <cosy-table-row>
+        <cosy-table-cell>deux</cosy-table-cell>
+        <cosy-table-cell gap="[dø]"/>
+        <cosy-table-cell>un son rond, la bouche avancée</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>trois</cosy-table-cell>
+        <cosy-table-cell gap="[tʁwa]"/>
+        <cosy-table-cell>le r est doux, pas roulé</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>six</cosy-table-cell>
+        <cosy-table-cell gap="[sis]"/>
+        <cosy-table-cell>le x se prononce [s]</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>huit</cosy-table-cell>
+        <cosy-table-cell gap="[ɥit]"/>
+        <cosy-table-cell>le h ne s’entend pas</cosy-table-cell>
+      </cosy-table-row>
+    </cosy-table>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-hw-nombres-prix-age-s4" title="3. Un prix, un âge, un numéro" stage="practice" homework="true">
+    <cosy-instruction>💶 Lis à voix haute : chaque phrase utilise un nombre de la leçon.</cosy-instruction>
+    <cosy-blockquote>— Combien ça coûte ? — Quatre euros, s’il vous plaît.
+    — Quel âge as-tu ? — J’ai huit ans.
+    — Ton numéro de téléphone ? — Zéro six, un deux, trois quatre, cinq six.
+    — Deux cafés, s’il vous plaît. — Voilà.</cosy-blockquote>
+    <p>Au téléphone, on dit les chiffres <strong>un par un</strong>, et on les groupe deux par deux.</p>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>— Combien ça coûte ? — … euros.</cosy-test-question-text>
+            <cosy-test-item correct="true">Quatre</cosy-test-item>
+            <cosy-test-item>Quatrième</cosy-test-item>
+            <cosy-test-item>Quatre de</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>— Quel âge as-tu ? — J’ai … ans.</cosy-test-question-text>
+            <cosy-test-item correct="true">huit</cosy-test-item>
+            <cosy-test-item>huitième</cosy-test-item>
+            <cosy-test-item>huit de</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Au téléphone, on dit les chiffres …</cosy-test-question-text>
+            <cosy-test-item correct="true">un par un</cosy-test-item>
+            <cosy-test-item>en un seul mot</cosy-test-item>
+            <cosy-test-item>en anglais</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-hw-nombres-prix-age-s5" title="4. Vérifie" stage="freer-practice" homework="true">
+    <cosy-instruction>✅ Quatre questions, puis trois phrases à écrire.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>« 5 » s’écrit …</cosy-test-question-text>
+            <cosy-test-item correct="true">cinq</cosy-test-item>
+            <cosy-test-item>sinq</cosy-test-item>
+            <cosy-test-item>cinc</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>« deux + trois » font …</cosy-test-question-text>
+            <cosy-test-item correct="true">cinq</cosy-test-item>
+            <cosy-test-item>six</cosy-test-item>
+            <cosy-test-item>quatre</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Dans « six », le x se prononce …</cosy-test-question-text>
+            <cosy-test-item correct="true">[s]</cosy-test-item>
+            <cosy-test-item>[ks]</cosy-test-item>
+            <cosy-test-item>rien</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>« 2 cafés » : on écrit …</cosy-test-question-text>
+            <cosy-test-item correct="true">deux cafés</cosy-test-item>
+            <cosy-test-item>deux café</cosy-test-item>
+            <cosy-test-item>deux cafées</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-essay>
+          <cosy-essay-topic>Écris trois phrases avec un nombre : un prix, un âge et un numéro de téléphone. Exemple : « Le café coûte deux euros. J’ai huit ans. »</cosy-essay-topic>
+        </cosy-essay>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-hw-nombres-prix-age-s6" title="5. La fin" stage="wrap-up" homework="true">
+    <cosy-instruction>✅ Maintenant tu sais :</cosy-instruction>
+    <ul>
+          <li>les nombres <strong>zéro → neuf</strong> à l’écrit et à l’oral ;</li>
+          <li>lire une addition en mots : <em>trois + quatre = sept</em> ;</li>
+          <li>un prix (<em>quatre euros</em>), un âge (<em>huit ans</em>), un numéro dit chiffre par chiffre ;</li>
+          <li>la prononciation : <em>deux</em> [dø], <em>six</em> [sis], <em>huit</em> [ɥit].</li>
+        </ul>
+    <p>Prochaine étape : les adjectifs de la leçon 5 — grand, petit, beau, cher.</p>
+    <cosy-instruction>🏠 Devoir terminé. Envoie ton enregistrement au professeur.</cosy-instruction>
+  </cosy-slide>
+</cosy-lesson>

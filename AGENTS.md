@@ -1890,10 +1890,15 @@ taught, and both are French first because French is where the contrast is audibl
 `fr-a1-w1-hw-possessifs-mon-ma-mes.xml` (order 3, lesson 3): mon / ma / mes on the eleven family
 words, plus the trap that a feminine noun starting with a vowel still takes `mon` (*mon amie*).
 
+The fourth is `fr-a1-w1-hw-nombres-prix-age.xml` (order 4, lesson 4): the ten numbers on a price,
+an age and a phone number, with the eight additions written in words.
+
 The week 1 vocabulary pages each end with a word ↔ gloss matching (`cosy-pairs`), and the glosses are
 authored, not taken from COSYdata: the export's definitions are dictionary prose («Mammifère
-domestique fidèle ami de l'homme») and too hard for A1. Lessons 4 to 7 do not need the board — their
-vocabulary pages already pair digits with words, opposites, and countries with nationalities.
+domestique fidèle ami de l'homme») and too hard for A1. Lesson 4 cannot use a gloss board — its words
+are the ten digits — so it carries eight sums in words instead (`xx-w1l4-sums`), each with a different
+result so the board cannot be solved by elimination. Lessons 5 to 7 keep their existing boards:
+opposites, and countries against nationalities.
 
 ## Homework pages
 

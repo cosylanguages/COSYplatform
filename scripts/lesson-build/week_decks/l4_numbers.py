@@ -441,6 +441,50 @@ T['el'] = dict(
 )
 
 
+# The sums page: eight additions written out in words, each with a different result, all inside the
+# ten numbers of the lesson. Reading «trois + quatre» to find «sept» is the practice a number lesson
+# needs; matching the digit to the word is already on the vocabulary page.
+SUMS = {
+    'en': [('one + one', 'two'), ('one + two', 'three'), ('two + two', 'four'),
+           ('two + three', 'five'), ('three + three', 'six'), ('three + four', 'seven'),
+           ('four + four', 'eight'), ('four + five', 'nine')],
+    'fr': [('un + un', 'deux'), ('un + deux', 'trois'), ('deux + deux', 'quatre'),
+           ('deux + trois', 'cinq'), ('trois + trois', 'six'), ('trois + quatre', 'sept'),
+           ('quatre + quatre', 'huit'), ('quatre + cinq', 'neuf')],
+    'it': [('uno + uno', 'due'), ('uno + due', 'tre'), ('due + due', 'quattro'),
+           ('due + tre', 'cinque'), ('tre + tre', 'sei'), ('tre + quattro', 'sette'),
+           ('quattro + quattro', 'otto'), ('quattro + cinque', 'nove')],
+    'ru': [('один + один', 'два'), ('один + два', 'три'), ('два + два', 'четыре'),
+           ('два + три', 'пять'), ('три + три', 'шесть'), ('три + четыре', 'семь'),
+           ('четыре + четыре', 'восемь'), ('четыре + пять', 'девять')],
+    'el': [('ένα + ένα', 'δύο'), ('ένα + δύο', 'τρία'), ('δύο + δύο', 'τέσσερα'),
+           ('δύο + τρία', 'πέντε'), ('τρία + τρία', 'έξι'), ('τρία + τέσσερα', 'επτά'),
+           ('τέσσερα + τέσσερα', 'οκτώ'), ('τέσσερα + πέντε', 'εννέα')],
+}
+
+SUM_LABEL = {
+    'en': '➕ Eight sums: read the words, then find the result.',
+    'fr': '➕ Huit additions : lis les mots, puis trouve le résultat.',
+    'it': '➕ Otto addizioni: leggi le parole, poi trova il risultato.',
+    'ru': '➕ Восемь примеров: прочитай слова и найди результат.',
+    'el': '➕ Οκτώ προσθέσεις: διάβασε τις λέξεις και βρες το αποτέλεσμα.',
+}
+
+
+def _with_sums(slides, lang):
+    sums = SUMS[lang]
+    names = set(NAMES[lang])
+    for left, right in sums:
+        assert right in names, f'{lang}: {right} is not one of the lesson numbers'
+        for part in left.split(' + '):
+            assert part in names, f'{lang}: {part} is not one of the lesson numbers'
+    assert len({right for _, right in sums}) == len(sums), f'{lang}: two sums share a result'
+    index = next(i for i, (_, stage, _) in enumerate(slides) if stage == 'practice')
+    title, stage, elements = slides[index]
+    extra = [ins(SUM_LABEL[lang]), pairs(f'{lang}-w1l4-sums', sums)]
+    return slides[:index] + [(title, stage, list(elements) + extra)] + slides[index + 1:]
+
+
 def build(lang):
     t = T[lang]
     s = S[lang]
@@ -541,4 +585,5 @@ def build(lang):
         ]),
     ]
     slides = with_table(slides, table(f'{lang}-w1l4-table', hint=TABLE_HINTS[lang], **TABLE[lang]), 0)
+    slides = _with_sums(slides, lang)
     return Deck(lang, 'w1-l4', SLUGS[lang], t['title'], t['unit'], slides)

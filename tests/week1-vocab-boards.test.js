@@ -123,3 +123,29 @@ for (const [lang, file] of Object.entries(FAMILY)) {
     }
   });
 }
+
+// Lesson 4's vocabulary is the ten digits, so a gloss board would have nothing to gloss. The sums
+// board does the next thing instead: eight additions written in words, each with a different result,
+// so the learner reads « trois + quatre » and answers « sept ».
+const NUMBERS = {
+  en: ['lessons/general-english-a1/en-a1-w1-l4-one-coffee-two-coffees.xml', 'two', 'nine'],
+  fr: ['lessons/general-french-a1/fr-a1-w1-l4-un-cafe-deux-cafes.xml', 'deux', 'neuf'],
+  it: ['lessons/general-italian-a1/it-a1-w1-l4-un-caffe-due-caffe.xml', 'due', 'nove'],
+  ru: ['lessons/general-russian-a1/ru-a1-w1-l4-odin-kofe-dva-kofe.xml', 'два', 'девять'],
+  el: ['lessons/general-greek-a1/el-a1-w1-l4-enan-kafe-dyo-kafedes.xml', 'δύο', 'εννέα']
+};
+
+for (const [lang, [file, first, last]] of Object.entries(NUMBERS)) {
+  test(`${lang}: lesson 4 matches eight sums to their results`, () => {
+    const xml = read(file);
+    const board = new RegExp(`<cosy-pairs id="${lang}-w1l4-sums">([\\s\\S]*?)</cosy-pairs>`).exec(xml);
+    assert.ok(board, 'no sums board on the numbers page');
+    const pairs = [...board[1].matchAll(/<cosy-pair left="([^"]*)" right="([^"]*)"\/>/g)]
+      .map((m) => [m[1], m[2]]);
+    assert.equal(pairs.length, 8);
+    assert.equal(pairs[0][1], first);
+    assert.equal(pairs[7][1], last);
+    assert.equal(new Set(pairs.map((pair) => pair[1])).size, 8, 'two sums share a result');
+    for (const [sum] of pairs) assert.ok(!/\d/.test(sum), `${sum} is written in digits`);
+  });
+}

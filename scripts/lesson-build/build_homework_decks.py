@@ -22,6 +22,7 @@ DECKS = {
     'hw-fr-phonetics-ou-u': 'week_decks.hw_fr_phonetics',
     'hw-fr-elision': 'week_decks.hw_fr_elision',
     'hw-fr-possessifs': 'week_decks.hw_fr_possessifs',
+    'hw-fr-nombres': 'week_decks.hw_fr_nombres',
 }
 
 

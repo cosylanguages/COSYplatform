@@ -147,7 +147,7 @@ test('the roadmap hands out the week 1 homework in lesson order', () => {
   const homework = roadmap.sequence.filter((item) => /-hw-/.test(item.id));
   assert.deepEqual(homework.map((item) => item.id),
     ['fr-a1-w1-hw-phonetique-ou-u', 'fr-a1-w1-hw-elision-e-muet',
-     'fr-a1-w1-hw-possessifs-mon-ma-mes']);
+     'fr-a1-w1-hw-possessifs-mon-ma-mes', 'fr-a1-w1-hw-nombres-prix-age']);
   for (const entry of homework) assert.match(entry.unit, /Devoirs — Semaine 1/);
 });
 
@@ -187,4 +187,40 @@ test('the possessive deck transcribes seven phrases and warns about mon amie', (
                           '[mɛ paʁɑ̃]', '[mɔ̃n ami]']);
   assert.match(possSource, /mon amie/);
   assert.match(possSource, /ma amie/);
+});
+
+// Homework 4 follows lesson 4 and puts the ten numbers to work: the additions are written in words,
+// so the learner has to read « trois + quatre » before answering « sept ».
+const NUMBERS = join(ROOT, 'lessons', 'general-french-a1', 'fr-a1-w1-hw-nombres-prix-age.xml');
+const numbersDoc = parse(readFileSync(NUMBERS, 'utf8'));
+
+test('the numbers deck is a homework deck that follows lesson 4', () => {
+  assert.equal(numbersDoc.documentElement.getAttribute('homework-order'), '4');
+  const list = [...numbersDoc.querySelectorAll('cosy-slide')];
+  assert.ok(list.length >= 5, `${list.length} slides`);
+  for (const slide of list) assert.equal(slide.getAttribute('homework'), 'true');
+});
+
+test('the numbers deck writes the sums in words and answers in words', () => {
+  const tables = [...numbersDoc.querySelectorAll('cosy-table')];
+  const sums = tables[0];
+  const rows = [...sums.querySelectorAll('cosy-table-row')];
+  assert.equal(rows.length, 8);
+  const answers = rows.map((row) => {
+    const cells = [...row.querySelectorAll('cosy-table-cell')];
+    return [cells[0].textContent.trim(), cells[1].getAttribute('gap'), cells[2].textContent.trim()];
+  });
+  assert.deepEqual(answers[0], ['un + un', 'deux', '2']);
+  assert.deepEqual(answers[7], ['quatre + cinq', 'neuf', '9']);
+  for (const [sum, result, digit] of answers) {
+    assert.ok(!/\d/.test(sum), `${sum} should be written in words`);
+    assert.equal(result.length > 0, true);
+    assert.ok(digit.length === 1);
+  }
+});
+
+test('the numbers deck pronounces the four traps', () => {
+  const pron = [...numbersDoc.querySelectorAll('cosy-table')][1];
+  const gaps = [...pron.querySelectorAll('cosy-table-cell[gap]')].map((cell) => cell.getAttribute('gap'));
+  assert.deepEqual(gaps, ['[dø]', '[tʁwa]', '[sis]', '[ɥit]']);
 });
