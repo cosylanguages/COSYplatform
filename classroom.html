@@ -30,6 +30,7 @@
   <script src="shared/js/lesson-resolver.js?v=20261211-2"></script>
   <script src="shared/js/lesson-vocab.js?v=20261218-3"></script>
   <script src="shared/js/lesson-sound.js?v=20261218-1"></script>
+  <script src="shared/js/lesson-word-card.js?v=20261220-2"></script>
   <script src="shared/js/lesson-match.js?v=20261218-2"></script>
   <script src="shared/js/lesson-table.js?v=20261218-2"></script>
   <script src="shared/js/grammar-spotlight.js?v=20261220-1"></script>
@@ -65,7 +66,7 @@
   <script src="shared/js/classroom-help-log.js?v=20261214-1"></script>
   <!-- Design Tokens -->
   <link rel="stylesheet" href="shared/css/tokens.css?v=20261207-1">
-  <link rel="stylesheet" href="shared/css/lesson-skin.css?v=20261220-3">
+  <link rel="stylesheet" href="shared/css/lesson-skin.css?v=20261220-4">
   <link rel="stylesheet" href="shared/css/classroom-journey.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/classroom-media-check.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/classroom-session-clock.css?v=20261207-1">
@@ -2563,11 +2564,8 @@
             output += `<div class="cosy-vocab-item" data-word="${payload}">
               ${icon ? `<img class="cosy-vocab-item__icon" src="${escapeHtml(icon)}" alt="" loading="lazy">` : ""}
               <div class="cosy-vocab-item__body">
-                <div class="cosy-vocab-item__term">${escapeHtml(word)}${pos ? `<span class="cosy-vocab-item__pos">${escapeHtml(pos)}</span>` : ""}</div>
-                ${window.CosyLessonVocab ? window.CosyLessonVocab.synonymLine(v.getAttribute("synonyms")) : ""}
+                <button type="button" class="cosy-vocab-item__term" data-word-card="${escapeHtml(word)}" data-word-card-id="${escapeHtml(cosyId)}">${escapeHtml(word)}</button>
                 <div class="cosy-vocab-item__def">${escapeHtml(definition)}</div>
-                ${example ? `<div class="cosy-vocab-item__ex">${escapeHtml(example)}</div>` : ""}
-                ${cosyId ? `<div class="cosy-vocab-item__src">${escapeHtml(cosyId)}</div>` : ""}
               </div>
               <button type="button" class="w-8 h-8 rounded-lg bg-cosy-600 text-white flex items-center justify-center shadow-sm hover:scale-105 transition flex-none" data-speak="${escapeHtml(word)}" data-speak-lang="${voice}" onclick="speakText(this.dataset.speak, this.dataset.speakLang)" aria-label="Listen to ${escapeHtml(word)}">
                 <i class="fa-solid fa-volume-high text-xs"></i>
