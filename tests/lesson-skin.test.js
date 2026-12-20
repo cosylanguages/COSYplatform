@@ -21,13 +21,11 @@ test('everything user-supplied is escaped', () => {
   assert.ok(!Skin.cardList([{ title: evil, stage: 'input' }], 0).includes('<img'));
 });
 
-test('slide header drops the numeric prefix and maps stages to banners', () => {
+test('the slide header is screen-reader only: no number, title or stage stamp on screen', () => {
   const h = Skin.slideHeader({ title: '3. Core Chunks', stage: 'input' }, 2, 10);
-  assert.match(h, /Core Chunks/);
-  assert.ok(!/3\. Core/.test(h));
-  assert.match(h, /3 of 10/);
-  assert.match(h, /ls-tone-sky/);
-  assert.match(Skin.slideHeader({ title: 'x', stage: 'unknown-stage' }, 0, 1), /unknown stage/);
+  assert.match(h, /^<h2 class="ls-sr-only">3\. Core Chunks<\/h2>$/);
+  assert.ok(!/ls-hero|ls-tone|of 10/.test(h), 'nothing visible is rendered');
+  assert.match(Skin.slideHeader({ title: 'x', stage: 'unknown-stage' }, 0, 1), /1\. x/);
 });
 
 test('a slide banner renders only for an allowed media path', () => {
@@ -37,7 +35,8 @@ test('a slide banner renders only for an allowed media path', () => {
   const html = Skin.slideBanner({ banner: 'lessons/_media/banners/en-a1-w1-l3.jpg' });
   assert.match(html, /<figure class="ls-banner"><img src="lessons\/_media\/banners\/en-a1-w1-l3\.jpg"/);
   const shell = Skin.slideShell({ title: 'Hi', stage: 'warm-up', banner: 'lessons/_media/banners/en-a1-w1-l3.jpg' }, 0, 3, '<p>x</p>');
-  assert.ok(shell.indexOf('ls-hero') < shell.indexOf('ls-banner'), 'the header sits above the banner');
+  assert.ok(!/ls-hero/.test(shell), 'no visible header');
+  assert.ok(shell.indexOf('ls-banner') < shell.indexOf('ls-body'), 'the banner opens the slide');
 });
 
 test('every spoken-en-b2 blockquote renders to something non-empty', () => {
@@ -83,11 +82,11 @@ test('bullet-only blocks become lists; sentence lists use a single column', () =
   assert.match(Skin.blockquote(sentences), /--ls-cols:1/);
 });
 
-test('free-text and catalog stage names map to known banners', () => {
-  assert.match(Skin.slideHeader({ title: 'x', stage: 'Warm-up & Context' }, 0, 1), /ls-tone-sun/);
-  assert.match(Skin.slideHeader({ title: 'x', stage: 'Interactive Discussion' }, 0, 1), /ls-tone-rose/);
-  assert.match(Skin.slideHeader({ title: 'x', stage: 'round-2' }, 0, 1), / Round/);
-  assert.match(Skin.slideHeader({ title: 'x', stage: 'homework' }, 0, 1), / Homework/);
+test('free-text and catalog stage names map to a known stage label', () => {
+  assert.match(Skin.slideHeader({ stage: 'Warm-up & Context' }, 0, 1), /Warm-up/);
+  assert.match(Skin.slideHeader({ stage: 'Interactive Discussion' }, 0, 1), /Speaking/);
+  assert.match(Skin.slideHeader({ stage: 'round-2' }, 0, 1), /Round/);
+  assert.match(Skin.slideHeader({ stage: 'homework' }, 0, 1), /Homework/);
 });
 
 test('catalog block types render, escape and tolerate missing fields', () => {

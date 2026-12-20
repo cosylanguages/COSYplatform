@@ -78,24 +78,15 @@
     return String(title || '').replace(/^\s*\d+\s*[.)]\s*/, '').trim();
   }
 
-  /** Hero banner shown at the top of a slide. */
-  function slideHeader(slide, index, total, opts) {
+  /**
+   * The visible slide header (number badge, title, stage stamp) was removed on the user's request.
+   * The section name stays as a screen-reader heading so a deck keeps its outline.
+   */
+  function slideHeader(slide, index) {
     slide = slide || {};
-    opts = opts || {};
-    var info = stageInfo(slide.stage);
-    // Decks store `duration` inconsistently, so a time chip is shown only when the caller passes minutes.
-    var chip = opts.minutes ? '<span class="ls-chip">' + esc(opts.minutes) + ' min</span>' : '';
-    var counter = '<span class="ls-hero__stamp"> ' + esc(info.label) +
-      (total ? ' <i>' + esc(L('of', '{n} of {total}', { n: index + 1, total: total })) + '</i>' : '') +
-      '</span>';
-    return '<header class="ls-hero ls-tone-' + info.tone + '">' +
-      '<span class="ls-hero__num" aria-hidden="true">' + esc(index + 1) + '</span>' +
-      '<div class="ls-hero__text">' +
-        '<h2 class="ls-hero__title"><span class="ls-hero__icon" aria-hidden="true">' + info.icon + '</span>' +
-          esc(cleanTitle(slide.title)) + '</h2>' +
-        counter + chip +
-      '</div>' +
-    '</header>';
+    var title = cleanTitle(slide.title) || stageInfo(slide.stage).label;
+    var n = (typeof index === 'number' ? index : 0) + 1;
+    return '<h2 class="ls-sr-only">' + esc(n + '. ' + title) + '</h2>';
   }
 
   /**

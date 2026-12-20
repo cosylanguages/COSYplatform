@@ -20,39 +20,18 @@
   color: var(--ls-ink);
 }
 
-/* ── Hero: paper card with a tinted edge, oversized serif numeral ─────── */
-.ls-banner { margin: 0 0 14px; border-radius: 18px; overflow: hidden; background: var(--ls-paper, #fffdf7); }
-.ls-hero + .ls-banner { margin-top: 14px; }
-/* The art is 16:9 and the word sits on the left, so a centre crop keeps it while leaving room for
-   the task under it. Uncapped, the picture pushed the exercise below the fold on a laptop. */
-.ls-banner img { display: block; width: 100%; height: auto; max-height: 34vh; object-fit: cover; object-position: center; }
+/* Stage tints: a deck's rail icon takes the tone of its stage. */
+.ls-tone-sky    { --ls-rail-bg: #d9f0f2; }
+.ls-tone-sun    { --ls-rail-bg: #fdf0d5; }
+.ls-tone-mint   { --ls-rail-bg: var(--ls-sage-pale); }
+.ls-tone-violet { --ls-rail-bg: #efe8f6; }
+.ls-tone-rose   { --ls-rail-bg: #f6dfd6; }
 
-.ls-hero {
-  display: flex; align-items: center; gap: 16px; padding: 18px 20px;
-  border-radius: 16px; background: #fff; border: 1px solid #e7eaf3;
+/* The visible slide header was removed; the section name is kept for screen readers only. */
+.ls-sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
 }
-.ls-hero__num {
-  flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px;
-  font-size: 1.25rem; font-weight: 750; letter-spacing: -.02em;
-  color: var(--ls-hero-edge, var(--ls-sage)); background: var(--ls-hero-bg, var(--ls-sage-pale));
-}
-.ls-hero__text { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-width: 0; }
-.ls-hero__title {
-  flex-basis: 100%; margin: 0; font-size: clamp(1.3rem, 2.4vw, 1.6rem); line-height: 1.2; font-weight: 700;
-  letter-spacing: -.01em; color: #1d2433; overflow-wrap: anywhere;
-}
-.ls-hero__icon { margin-right: .4em; }
-.ls-hero__stamp {
-  font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #8b93a7;
-}
-.ls-hero__stamp i { font-style: normal; opacity: .6; margin-left: 6px; }
-.ls-chip { font-size: .72rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: #f2f4f9; color: #5b6478; }
-
-.ls-tone-sky    { --ls-hero-bg: #e4f3f4; --ls-hero-edge: #12808c; --ls-rail-bg: #d9f0f2; }
-.ls-tone-sun    { --ls-hero-bg: #fdf3dc; --ls-hero-edge: #a9740d; --ls-rail-bg: #fdf0d5; }
-.ls-tone-mint   { --ls-hero-bg: var(--ls-sage-pale); --ls-hero-edge: #46704f; --ls-rail-bg: var(--ls-sage-pale); }
-.ls-tone-violet { --ls-hero-bg: #efe8f6; --ls-hero-edge: #6b4f95; --ls-rail-bg: #efe8f6; }
-.ls-tone-rose   { --ls-hero-bg: #f9e6df; --ls-hero-edge: #ab5232; --ls-rail-bg: #f6dfd6; }
 
 .ls-body { padding-top: 18px; display: flex; flex-direction: column; gap: 14px; }
 
@@ -186,8 +165,6 @@
 .ls-rail-pop[hidden] { display: none; }
 
 @media (max-width: 640px) {
-  .ls-hero { padding: 14px 16px; gap: 12px; }
-  .ls-hero__num { width: 40px; height: 40px; border-radius: 12px; font-size: 1.05rem; }
   .ls-wordlist ol { grid-template-columns: repeat(min(var(--ls-cols, 1), 2), minmax(0, 1fr)); }
   .ls-bubble { max-width: 100%; }
 }

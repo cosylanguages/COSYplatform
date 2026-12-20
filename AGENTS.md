@@ -554,19 +554,20 @@ practice, `What is it? It is …` with `but`/`or`, gender, sounds, the menu + fr
 - `cosy-image` / `cosy-image-grid` accept only `https:` URLs or paths inside `lessons/`;
   `lesson-skin.js` rejects `..`, absolute paths and other schemes. Media for this lesson lives in
   `lessons/_media/week1/`.
-- **The lesson chrome follows the Edvibe/ProgressMe card, not a book spread.** `slideHeader()` emits a
-  48 px number chip, the stage emoji inside the title, a bold sans title and a small-caps stamp with
-  the localised `n of N` counter; `.ls-hero` is a white card with a hairline border, not a tinted
-  band. The stage tones now colour the chip only. `tests/lesson-skin.test.js` still expects the
-  stamp (`/ Round/`, `3 of 10`), so keep the label in a span with a leading space and the counter in
-  `<i>`.
+- **A slide has no visible header (user decision, 2026-12-20).** The number chip, the title with its
+  stage emoji and the `Nouvelle langue · 3 of 10` stamp are gone from every deck in every language;
+  the slide opens on its banner. `slideHeader()` now returns only an `.ls-sr-only` `<h2>` ("3. Au
+  café") so a deck keeps its outline for screen readers and print. `.ls-hero*`, `.ls-chip` and the
+  `--ls-hero-*` variables were deleted with it; `.ls-tone-*` survives because the rail icon uses
+  `--ls-rail-bg`. Do not bring the header back on one page: `slideShell()` is shared by the
+  classroom, student and teacher viewers.
 - **A1 copy is written as picture-first, not prose.** Each instruction is a short imperative plus an
   emoji (`👀 Look. 🎧 Listen.`, `🔗 Word → picture.`, `✍️ Complete.`), 2–6 words. The "how" lives in
   the widget (`cosy-match__hint`, `👆 Tap a word, then the picture.`) because an A1 learner cannot
   read a long target-language sentence at the start of a lesson. Do not reintroduce multi-clause
   instructions; put the explanation on a teacher-facing line instead.
 - **A lesson banner is a slide attribute, not a slide element.** `<cosy-slide banner="lessons/_media/banners/en-a1-w1-l3.jpg">`
-  renders a full-width picture above the slide header in all three viewers (classroom, student,
+  renders a full-width picture at the top of the slide in all three viewers (classroom, student,
   teacher) through `CosyLessonSkin.slideBanner`, which reuses `safeMediaSrc` — so the path must start
   with `lessons/`. Only the opening slide carries one. Deck modules set it with `deck.banners = {0: …}`
   in `Deck.xml()`. Banners live in `lessons/_media/banners/` and ship as JPEG q88: the same artwork as
