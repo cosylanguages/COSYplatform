@@ -388,7 +388,7 @@
       </div>
     </div>
   </div>
-  <div id="classroom-recap-note" class="classroom-recap-note" hidden></div>
+  <div id="classroom-recap-note-card" class="classroom-recap-note" hidden></div>
 
   <!-- Main Workspace Container -->
   <main id="workspace-container" class="flex-1 flex flex-col md:flex-row overflow-hidden relative bg-gray-100">
@@ -4123,7 +4123,7 @@
 
     function showStudentRecapNote(data) {
       if (!CLASSROOM_JOURNEY_ENABLED || currentRole !== 'student' || !window.CosyClassroomJourney) return;
-      const panel = document.getElementById('classroom-recap-note');
+      const panel = document.getElementById('classroom-recap-note-card');
       if (!panel) return;
       panel.innerHTML = window.CosyClassroomJourney.renderRecapNote({
         lessonTitle: String(data.lessonTitle || currentLessonTitle || ''),

@@ -140,18 +140,21 @@ def collect() -> dict:
     a1_named = [e["id"] for e in manifest if band_of(e) == "a1"]
     visible_a1 = [e["id"] for e in manifest if band_of(e) == "a1" and visible(e)]
     return {"planned": planned, "outside": outside, "manifest_size": len(manifest),
-            "a1_named": a1_named, "visible_a1": visible_a1}
+            "a1_named": a1_named, "visible_a1": visible_a1,
+            "hidden_ok": set(plan.get("hidden_ok") or []),
+            "hidden_ok_note": plan.get("hidden_ok_note") or ""}
 
 
 def render(result: dict) -> str:
     planned = result["planned"]
     outside = result["outside"]
+    hidden_ok = result["hidden_ok"]
 
     def state(row):
         if not row["id"]:
             return "no entry"
         if not row["visible"]:
-            return "hidden"
+            return "hidden on purpose" if row["id"] in hidden_ok else "hidden"
         if row["planned"] == 0:
             return "visible, no roadmap"
         parts = []
@@ -258,11 +261,17 @@ def render(result: dict) -> str:
               f"{len(hidden_outside)} entries are not yet available and outside the plan. That is the intended",
               "default for work not started, so nothing here needs a decision.", "",
               "Languages with a hidden general track: "
-              + ", ".join(sorted({r["lang"] for r in hidden_outside if (r["track"] or "").lower() == "general"})) + "",
-              "", "## Decisions taken, and what is left", "",
+              + ", ".join(sorted({r["lang"] for r in hidden_outside if (r["track"] or "").lower() == "general"})) + ""]
+    if hidden_ok:
+        lines += ["", "## Hidden on purpose", "", result["hidden_ok_note"], "",
+                  "| course |", "|---|"]
+        for course_id in sorted(hidden_ok):
+            lines.append(f"| {course_id} |")
+    lines += ["", "## Decisions taken, and what is left", "",
               "Taken: the A1 level is gone, because no language has an A1 curriculum. The one A1-named entry",
               "left is the retired `general-en-a1-entry` starter, hidden and kept for its decks. Every published",
-              "language and track is now declared in the plan, so the visible catalogue and the plan agree.",
+              "language and track is declared in the plan, so the visible catalogue and the plan agree; the",
+              "pronunciation family is declared and hidden on purpose, not missing.",
               "", "Left open:", ""]
     open_items = []
     if visible_outside:
@@ -276,11 +285,12 @@ def render(result: dict) -> str:
         languages = sorted({(r["id"] or "").split("-")[1] for r in written_unbuilt if r["id"] and "-" in r["id"]})
         open_items.append(f"**{len(written_unbuilt)} hidden entries have a syllabus and no roadmap**"
                           f" ({', '.join(languages)}): the thinking is done, only the decks are missing.")
-    announced = [r for r in planned if r.get("upcoming")]
+    announced = [r for r in planned if r.get("upcoming") and r["id"] not in hidden_ok]
     if announced:
         slots = sum(r["upcoming"] for r in announced)
+        course_word = "course" if len(announced) == 1 else "courses"
         open_items.append(
-            f"**{slots} announced slots across {len(announced)} courses are not built yet**"
+            f"**{slots} announced slots across {len(announced)} {course_word} are not built yet**"
             f" ({', '.join(f'{r["key"]} {r["band"].upper()} {r["upcoming"]}' for r in announced)})."
             " They are counted as planned in `data/platform-stats.json`, not as available.")
     if not open_items:

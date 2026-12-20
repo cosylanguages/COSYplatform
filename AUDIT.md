@@ -1,5 +1,10 @@
 # COSYplatform Repository Audit
 
+> **Historical snapshot (2026-11-25).** The counts below are out of date: the repository now carries
+> 159 manifest entries and 4,153 lesson files, and `npm run validate` runs 131 test files. The
+> product-boundary findings (public content source, orphan previews, misplaced manuals, legacy tables)
+> still hold. For current numbers run `npm run stats:build` and read `data/platform-stats.json`.
+
 **Date:** 2026-11-25
 **Scope:** structure, product boundaries, content pipeline, access control, links/assets, dead code, documentation accuracy.
 **Method:** repository scan, `npm run validate`, `npm run check:legacy-tables`, targeted remote URL checks, and manual review of runtime imports.

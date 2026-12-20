@@ -178,7 +178,7 @@ These are not standalone courses. They are add-ons, practice tracks, or the firs
 | Discussion | addon | 4 | 4 | 0 | 0 | 2 | 58 | 0 |
 | Grammar | practice | 0 | 0 | 0 | 0 | 5 | 0 | 0 |
 | Phrasal-verbs | practice | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
-| Pronunciation | addon | 18 | 15 | 3 | 0 | 0 | 105 | 4 |
+| Pronunciation | addon | 0 | 0 | 0 | 0 | 18 | 0 | 0 |
 
 ## Largest announced gaps
 
@@ -194,7 +194,7 @@ These are not standalone courses. They are add-ons, practice tracks, or the firs
 - Exam: EN b1–c2; FR b1–c2.
 - Professional: EN b1–c2; FR b1–c2.
 - Travelling: EN a1–b1; FR a1–b1.
-- Outside the six core families: Diagnostic (diagnostic) 1/1 active; Discussion (addon) 4/6 active; Grammar (practice) 0/5 active; Phrasal-verbs (practice) 0/3 active; Pronunciation (addon) 18/18 active.
+- Outside the six core families: Diagnostic (diagnostic) 1/1 active; Discussion (addon) 4/6 active; Grammar (practice) 0/5 active; Phrasal-verbs (practice) 0/3 active; Pronunciation (addon) 0/18 active.
 - Introductory is the diagnostic used in the first lesson of any course, not a General course.
 - General tracks with no active course or only A1 are self-study candidates, not teacher-led products: BA, BR, DE, ES, HY, KA, PT, TT.
 - Median course speaking share: General 50%; Spoken 85%; Relocation —; Exam 20%; Professional —; Travelling —.

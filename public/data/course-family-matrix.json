@@ -752,7 +752,7 @@
         "announcedCourses": 0,
         "noRoadmapCourses": 0,
         "emptyCourses": 0,
-        "availableLessons": 2344,
+        "availableLessons": 2390,
         "plannedLessons": 0,
         "hiddenLessons": 141,
         "speaking": {
@@ -852,7 +852,7 @@
           "el": {
             "activeCourses": 3,
             "hiddenCourses": 3,
-            "availableLessons": 208,
+            "availableLessons": 214,
             "plannedLessons": 0,
             "availableLevels": [
               "a1",
@@ -887,7 +887,7 @@
           "en": {
             "activeCourses": 6,
             "hiddenCourses": 2,
-            "availableLessons": 773,
+            "availableLessons": 779,
             "plannedLessons": 0,
             "availableLevels": [
               "a1",
@@ -958,7 +958,7 @@
           "fr": {
             "activeCourses": 6,
             "hiddenCourses": 0,
-            "availableLessons": 480,
+            "availableLessons": 502,
             "plannedLessons": 0,
             "availableLevels": [
               "a1",
@@ -1021,7 +1021,7 @@
           "it": {
             "activeCourses": 3,
             "hiddenCourses": 3,
-            "availableLessons": 208,
+            "availableLessons": 214,
             "plannedLessons": 0,
             "availableLevels": [
               "a1",
@@ -1121,7 +1121,7 @@
           "ru": {
             "activeCourses": 6,
             "hiddenCourses": 0,
-            "availableLessons": 480,
+            "availableLessons": 486,
             "plannedLessons": 0,
             "availableLevels": [
               "a1",
@@ -1633,9 +1633,9 @@
           "status": "active",
           "state": "complete",
           "lessons": {
-            "available": 78,
+            "available": 84,
             "planned": 0,
-            "total": 78
+            "total": 84
           },
           "roadmap": "roadmaps/general-el-a1.json",
           "curriculum": {
@@ -1789,9 +1789,9 @@
           "status": "active",
           "state": "complete",
           "lessons": {
-            "available": 193,
+            "available": 199,
             "planned": 0,
-            "total": 193
+            "total": 199
           },
           "roadmap": "roadmaps/general-en-a1.json",
           "curriculum": {
@@ -2299,9 +2299,9 @@
           "status": "active",
           "state": "complete",
           "lessons": {
-            "available": 155,
+            "available": 177,
             "planned": 0,
-            "total": 155
+            "total": 177
           },
           "roadmap": "roadmaps/general-fr-a1.json",
           "curriculum": {
@@ -2642,9 +2642,9 @@
           "status": "active",
           "state": "complete",
           "lessons": {
-            "available": 78,
+            "available": 84,
             "planned": 0,
-            "total": 78
+            "total": 84
           },
           "roadmap": "roadmaps/general-it-a1.json",
           "curriculum": {
@@ -3128,9 +3128,9 @@
           "status": "active",
           "state": "complete",
           "lessons": {
-            "available": 155,
+            "available": 161,
             "planned": 0,
-            "total": 155
+            "total": 161
           },
           "roadmap": "roadmaps/general-ru-a1.json",
           "curriculum": {
@@ -4056,95 +4056,58 @@
       "core": false,
       "summary": {
         "courses": 18,
-        "activeCourses": 18,
-        "hiddenCourses": 0,
-        "completeCourses": 15,
-        "partialCourses": 3,
+        "activeCourses": 0,
+        "hiddenCourses": 18,
+        "completeCourses": 0,
+        "partialCourses": 0,
         "announcedCourses": 0,
         "noRoadmapCourses": 0,
         "emptyCourses": 0,
-        "availableLessons": 105,
-        "plannedLessons": 4,
-        "hiddenLessons": 0,
-        "speaking": {
-          "count": 18,
-          "min": 80,
-          "median": 80,
-          "max": 90
-        },
+        "availableLessons": 0,
+        "plannedLessons": 0,
+        "hiddenLessons": 109,
+        "speaking": null,
         "languages": {
           "en": {
-            "activeCourses": 6,
-            "hiddenCourses": 0,
-            "availableLessons": 30,
+            "activeCourses": 0,
+            "hiddenCourses": 6,
+            "availableLessons": 0,
             "plannedLessons": 0,
-            "availableLevels": [
-              "a1",
-              "a2",
-              "b1",
-              "b2",
-              "c1",
-              "c2"
-            ],
-            "completeLevels": [
-              "a1",
-              "a2",
-              "b1",
-              "b2",
-              "c1",
-              "c2"
-            ],
+            "availableLevels": [],
+            "completeLevels": [],
             "partialLevels": [],
             "announcedLevels": [],
-            "hiddenLevels": [],
-            "hiddenOnlyLevels": [],
+            "hiddenLevels": [
+              "a1",
+              "a2",
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "hiddenOnlyLevels": [
+              "a1",
+              "a2",
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
             "duplicateLevels": [],
-            "entryBand": "a1",
-            "exitBand": "c2",
-            "completeBand": {
-              "from": "a1",
-              "to": "c2"
-            }
+            "entryBand": null,
+            "exitBand": null,
+            "completeBand": null
           },
           "fr": {
-            "activeCourses": 6,
-            "hiddenCourses": 0,
-            "availableLessons": 59,
+            "activeCourses": 0,
+            "hiddenCourses": 6,
+            "availableLessons": 0,
             "plannedLessons": 0,
-            "availableLevels": [
-              "a1",
-              "a2",
-              "b1",
-              "b2",
-              "c1",
-              "c2"
-            ],
-            "completeLevels": [
-              "a1",
-              "a2",
-              "b1",
-              "b2",
-              "c1",
-              "c2"
-            ],
+            "availableLevels": [],
+            "completeLevels": [],
             "partialLevels": [],
             "announcedLevels": [],
-            "hiddenLevels": [],
-            "hiddenOnlyLevels": [],
-            "duplicateLevels": [],
-            "entryBand": "a1",
-            "exitBand": "c2",
-            "completeBand": {
-              "from": "a1",
-              "to": "c2"
-            }
-          },
-          "ru": {
-            "activeCourses": 6,
-            "hiddenCourses": 0,
-            "availableLessons": 16,
-            "plannedLessons": 4,
-            "availableLevels": [
+            "hiddenLevels": [
               "a1",
               "a2",
               "b1",
@@ -4152,26 +4115,48 @@
               "c1",
               "c2"
             ],
-            "completeLevels": [
+            "hiddenOnlyLevels": [
               "a1",
               "a2",
-              "b1"
-            ],
-            "partialLevels": [
+              "b1",
               "b2",
               "c1",
               "c2"
             ],
-            "announcedLevels": [],
-            "hiddenLevels": [],
-            "hiddenOnlyLevels": [],
             "duplicateLevels": [],
-            "entryBand": "a1",
-            "exitBand": "c2",
-            "completeBand": {
-              "from": "a1",
-              "to": "b1"
-            }
+            "entryBand": null,
+            "exitBand": null,
+            "completeBand": null
+          },
+          "ru": {
+            "activeCourses": 0,
+            "hiddenCourses": 6,
+            "availableLessons": 0,
+            "plannedLessons": 0,
+            "availableLevels": [],
+            "completeLevels": [],
+            "partialLevels": [],
+            "announcedLevels": [],
+            "hiddenLevels": [
+              "a1",
+              "a2",
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "hiddenOnlyLevels": [
+              "a1",
+              "a2",
+              "b1",
+              "b2",
+              "c1",
+              "c2"
+            ],
+            "duplicateLevels": [],
+            "entryBand": null,
+            "exitBand": null,
+            "completeBand": null
           }
         }
       },
@@ -4183,8 +4168,8 @@
           "level": "a1",
           "track": "Pronunciation",
           "family": "pronunciation",
-          "status": "active",
-          "state": "complete",
+          "status": "hidden",
+          "state": "hidden",
           "lessons": {
             "available": 8,
             "planned": 0,
@@ -4217,8 +4202,8 @@
           "level": "a2",
           "track": "Pronunciation",
           "family": "pronunciation",
-          "status": "active",
-          "state": "complete",
+          "status": "hidden",
+          "state": "hidden",
           "lessons": {
             "available": 6,
             "planned": 0,
@@ -4250,8 +4235,8 @@
           "level": "b1",
           "track": "Pronunciation",
           "family": "pronunciation",
-          "status": "active",
-          "state": "complete",
+          "status": "hidden",
+          "state": "hidden",
           "lessons": {
             "available": 6,
             "planned": 0,
@@ -4284,8 +4269,8 @@
           "level": "b2",
           "track": "Pronunciation",
           "family": "pronunciation",
-          "status": "active",
-          "state": "complete",
+          "status": "hidden",
+          "state": "hidden",
           "lessons": {
             "available": 5,
             "planned": 0,
@@ -4318,8 +4303,8 @@
           "level": "c1",
           "track": "Pronunciation",
           "family": "pronunciation",
-          "status": "active",
-          "state": "complete",
+          "status": "hidden",
+          "state": "hidden",
           "lessons": {
             "available": 3,
             "planned": 0,
@@ -4351,8 +4336,8 @@
           "level": "c2",
           "track": "Pronunciation",
           "family": "pronunciation",
-          "status": "active",
-          "state": "complete",
+          "status": "hidden",
+          "state": "hidden",
           "lessons": {
             "available": 2,
             "planned": 0,
@@ -4385,8 +4370,8 @@
           "level": "a1",
           "track": "Pronunciation",
           "family": "pronunciation",
-          "status": "active",
-          "state": "complete",
+          "status": "hidden",
+          "state": "hidden",
           "lessons": {
             "available": 18,
             "planned": 0,
@@ -4420,8 +4405,8 @@
           "level": "a2",
           "track": "Pronunciation",
           "family": "pronunciation",
-          "status": "active",
-          "state": "complete",
+          "status": "hidden",
+          "state": "hidden",
           "lessons": {
             "available": 10,
             "planned": 0,
@@ -4453,8 +4438,8 @@
           "level": "b1",
           "track": "Pronunciation",
           "family": "pronunciation",
-          "status": "active",
-          "state": "complete",
+          "status": "hidden",
+          "state": "hidden",
           "lessons": {
             "available": 10,
             "planned": 0,
@@ -4486,8 +4471,8 @@
           "level": "b2",
           "track": "Pronunciation",
           "family": "pronunciation",
-          "status": "active",
-          "state": "complete",
+          "status": "hidden",
+          "state": "hidden",
           "lessons": {
             "available": 10,
             "planned": 0,
@@ -4519,8 +4504,8 @@
           "level": "c1",
           "track": "Pronunciation",
           "family": "pronunciation",
-          "status": "active",
-          "state": "complete",
+          "status": "hidden",
+          "state": "hidden",
           "lessons": {
             "available": 5,
             "planned": 0,
@@ -4552,8 +4537,8 @@
           "level": "c2",
           "track": "Pronunciation",
           "family": "pronunciation",
-          "status": "active",
-          "state": "complete",
+          "status": "hidden",
+          "state": "hidden",
           "lessons": {
             "available": 6,
             "planned": 0,
@@ -4586,8 +4571,8 @@
           "level": "a1",
           "track": "Pronunciation",
           "family": "pronunciation",
-          "status": "active",
-          "state": "complete",
+          "status": "hidden",
+          "state": "hidden",
           "lessons": {
             "available": 5,
             "planned": 0,
@@ -4620,8 +4605,8 @@
           "level": "a2",
           "track": "Pronunciation",
           "family": "pronunciation",
-          "status": "active",
-          "state": "complete",
+          "status": "hidden",
+          "state": "hidden",
           "lessons": {
             "available": 5,
             "planned": 0,
@@ -4653,8 +4638,8 @@
           "level": "b1",
           "track": "Pronunciation",
           "family": "pronunciation",
-          "status": "active",
-          "state": "complete",
+          "status": "hidden",
+          "state": "hidden",
           "lessons": {
             "available": 3,
             "planned": 0,
@@ -4686,8 +4671,8 @@
           "level": "b2",
           "track": "Pronunciation",
           "family": "pronunciation",
-          "status": "active",
-          "state": "partial",
+          "status": "hidden",
+          "state": "hidden",
           "lessons": {
             "available": 1,
             "planned": 2,
@@ -4719,8 +4704,8 @@
           "level": "c1",
           "track": "Pronunciation",
           "family": "pronunciation",
-          "status": "active",
-          "state": "partial",
+          "status": "hidden",
+          "state": "hidden",
           "lessons": {
             "available": 1,
             "planned": 1,
@@ -4752,8 +4737,8 @@
           "level": "c2",
           "track": "Pronunciation",
           "family": "pronunciation",
-          "status": "active",
-          "state": "partial",
+          "status": "hidden",
+          "state": "hidden",
           "lessons": {
             "available": 1,
             "planned": 1,

@@ -2083,6 +2083,28 @@ the data flow and the follow-ups (native copy review, a teacher assignment form,
 audio). Tests: `tests/homework-model.test.js` (model and render) and
 `tests/homework-page.init.test.js` (routing, page init and submission persistence).
 
+## The pronunciation family is hidden on purpose
+
+All 18 pronunciation courses (`pronunciation-{en,fr,ru}-{a1..c2}`, 105 decks) carry
+`"status":"not_yet_available"` in `FULL_MANIFEST`. They are not lessons: each is a three-slide
+`Gabarit 14 Champs — Pedagogical Rule & Structure Fiche` copied into English, French and Russian
+courses. The files stay so the family can be rebuilt, and the entries stay so a founder can open them.
+`data/course-plan.json` lists them under `hidden_ok` with `hidden_ok_note`, and
+`scripts/audit-coverage.py` renders that as a **Hidden on purpose** section instead of counting them
+as undelivered work. Do not "fix" the hidden flag without rebuilding the decks first.
+
+Hiding closes discovery and the deep link (`canAccessCourseId` refuses it) but does not revoke an
+existing grant (`isCourseAccessible` still says yes), because the hidden legacy `general-en-a2` course
+still has learners on it. `tests/course-access-auth.test.js` pins both halves.
+
+## public/data is a projection, and now checked
+
+`scripts/sync-public-data.mjs` exports `projectOutputs()`, which builds every projected file in
+memory; `main()` writes them and `scripts/check-public-data.mjs` (`npm run check:public-data`, part of
+`validate`) compares them byte for byte, including orphan files under `public/data/lessons/`. The
+committed copies had drifted for four datasets before this existed. Never hand-edit `public/data/` or
+`web/src/tokens.generated.css`: run the sync.
+
 ## Status (last update)
 - French: A1 142 lessons, A2 65, B1 65, B2 65, C1 65 and C2 65 lessons, all six published in the
   manifest. General French C1 and C2 were published last: 130 decks under `lessons/general-french-c1`
