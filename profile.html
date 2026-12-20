@@ -1178,7 +1178,7 @@
   <link rel="stylesheet" href="https://cosylanguages.github.io/COSYlanguages/css/ecosystem-strip.css?v=20261202-3">
   <script src="vendor/supabase-js-2.49.1/supabase.js"></script>
   <script src="shared/js/config.js?v=20261207-3"></script>
-  <script src="shared/js/auth-guard.js?v=20261207-3"></script>
+  <script src="shared/js/auth-guard.js?v=20261218-1"></script>
   <script src="shared/js/auth-sso.js?v=20261207-2"></script>
   <script src="shared/js/lazy-script.js?v=20261207-3"></script>
   <script src="shared/js/i18n.js?v=20261207-3"></script>
@@ -2465,7 +2465,7 @@
       }
     } catch (error) {}
 
-    if (role === 'teacher') {
+    if (role === 'teacher' || role === 'founder') {
       try {
         const { data: links } = await client
           .from('teacher_students')

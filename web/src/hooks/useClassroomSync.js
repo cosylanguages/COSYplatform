@@ -91,7 +91,7 @@ export function useClassroomSync({
 
   const localPresence = useMemo(
     () => ({
-      teacher: role === 'teacher' ? 1 : 0,
+      teacher: role === 'teacher' || role === 'founder' ? 1 : 0,
       student: role === 'student' ? 1 : 0
     }),
     [role]
@@ -117,7 +117,7 @@ export function useClassroomSync({
       const people = [];
       for (const entries of Object.values(channel.presenceState() || {})) {
         for (const entry of entries || []) {
-          if (entry.role === 'teacher') counts.teacher += 1;
+          if (entry.role === 'teacher' || entry.role === 'founder') counts.teacher += 1;
           else if (entry.role === 'student') counts.student += 1;
           people.push({
             user_id: entry.user_id || null,

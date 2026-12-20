@@ -516,6 +516,9 @@ window.CosyAuth.isCourseAccessible = function(course, profile) {
 
 window.CosyAuth.canAccessCourseId = function(courseId, profile) {
   if (!profile) return false;
+  // The founder teaches every language and is not bound by the static manifest:
+  // a course that exists in the database but not yet in FULL_MANIFEST must still open.
+  if (profile.role === 'founder') return true;
   const course = (window.CosyAuth.FULL_MANIFEST || []).find(item => item.id === courseId);
   if (!course) {
     return Boolean(window.CosyAuth.grantedCourseIds && window.CosyAuth.grantedCourseIds.has(courseId));
