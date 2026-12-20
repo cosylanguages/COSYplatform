@@ -69,6 +69,20 @@ where that happened it is said so, because the correction is the useful part.
   concatenates has no rule left; deleting the two tone rules makes it fail, which is how it was
   proved.
 
+### Broken, and fixed
+
+- **The grammar spotlight rendered as an empty box on 57 science-en decks.** `renderGrammarSpotlight`
+  existed twice (97 lines in `student.html`, 97 in `teacher.html`), both nested inside the JSON slide
+  renderer, and both had lost the emoji that mark the sections, so the section test read
+  `line.startsWith("")` — always true. Every line fell into "speaking", and the learner saw a
+  196-character box instead of the authored 2,525 characters: a rule, five word-bank chips, two task
+  blocks and eight gaps. One module (`shared/js/grammar-spotlight.js`) now serves both pages and the
+  classroom, and `tests/grammar-spotlight.test.js` fails if a copy with empty markers returns.
+- **Eight assets were referenced with two versions.** Every prototype was pinned to an older `?v=`
+  than the page it previews, so a preview could show a stylesheet the live page had already replaced.
+  All references now carry the version recorded in `data/asset_versions.json`; `check:assets` reads
+  103 matching assets.
+
 ### Misleading, and fixed
 
 - **Toast types did nothing.** `CosyUI.toast(message, type)` accepts `success`, `error`, `warning`

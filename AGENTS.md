@@ -2132,6 +2132,36 @@ Three consequences shape what the Studio can be:
   `cosy-pairs`, `cosy-table`), not the plain gap-fill. Only the 111 XML decks carry a key in the file
   (`correct="true"`), which is why the student page can mark those quizzes client-side.
 
+## A marker string with no character in it matches everything
+
+`renderGrammarSpotlight` turned one `grammar-spotlight` element into a rule, a word bank, numbered
+tasks and a speaking prompt. It existed twice, 97 lines in `student.html` and 97 in `teacher.html`,
+both **nested inside the JSON slide renderer**, and both had lost the emoji that marked their
+sections, so the test read `line.startsWith("")`. That is true for every line: the first line entered
+the task branch, the inner `startsWith("")` sent it to speaking mode, and every following line joined
+it. The student page rendered the science-en spotlight as a 196-character box with a header and
+nothing else; the authored element is 2,525 characters of rule, five word-bank chips, two task blocks
+and eight gaps.
+
+It is now `shared/js/grammar-spotlight.js` (`CosyGrammarSpotlight.render(title, content, escapeHtml)`),
+loaded by `student.html`, `teacher.html` and `classroom.html`, with a three-line delegation at page
+scope in the two pages that used to carry a copy. The markers are `🧩 … Word Bank:`, `📝 Task N` and
+`🗣️ … Speaking`; `Check Answers`, `Reset Board` and `Tap a word chip` are widget chrome and are
+dropped. `tests/grammar-spotlight.test.js` holds the four sections, the escaping and the delegation;
+putting `line.startsWith("")` back makes it fail.
+
+The classroom was never affected: it routes `grammar-spotlight` through `CosyLessonSkin.hasBlock` /
+`block`, which reads the same markers correctly and draws its own markup. A census that looks only for
+`el.type === "x"` therefore under-counts the classroom by seven block types (`lead-in`,
+`vocab-cards`, `reading-insight`, `discussion-prompts`, `error-correction`, `headline-builder`,
+`grammar-spotlight`) and will report a parity gap that does not exist. Check for the `hasBlock`
+fallback before believing such a census.
+
+The same pass found eight assets referenced with two different `?v=` values, all of them a prototype
+pinned to an older version than the live page it exercises. `node scripts/check_asset_versions.js`
+names them; every reference now carries the version recorded in `data/asset_versions.json`, and the
+check reads 103 assets matching their content.
+
 ## Dead CSS is only dead when nothing builds it
 
 Twenty-two rules in `teacher.html` named classes that appear nowhere else in the repo — the old
