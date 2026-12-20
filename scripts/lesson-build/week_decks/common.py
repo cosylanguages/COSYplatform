@@ -244,14 +244,19 @@ class Deck:
         # A homework deck is assigned to the learner instead of being taught: every slide carries
         # `homework="true"`, which is what the classroom's "End lesson & assign homework" collects.
         self.homework = False
+        # Homework decks sort by the lesson they follow, not by filename: `elision` would otherwise
+        # come before `phonetique` and week 1 would hand out lesson 2's homework first.
+        self.homework_order = None
 
     @property
     def ident(self):
         return f'{self.lang}-a1-{self.number}-{self.slug}'
 
     def xml(self):
+        order = (f' homework-order="{self.homework_order}"'
+                 if self.homework and self.homework_order else '')
         head = (f'<?xml version="1.0" encoding="UTF-8"?>\n'
-                f'<cosy-lesson id="{self.ident}" level="A1" language="{self.lang}"\n'
+                f'<cosy-lesson id="{self.ident}" level="A1" language="{self.lang}"{order}\n'
                 f'             title="{e(self.title)}" unit="{e(self.unit)}">')
         body = []
         for index, (title, stage, elements) in enumerate(self.slides, start=1):

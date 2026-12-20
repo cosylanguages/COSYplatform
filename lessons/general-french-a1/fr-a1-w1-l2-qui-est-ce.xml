@@ -49,6 +49,17 @@
       <cosy-pair left="l'homme" right="la femme"/>
       <cosy-pair left="le garçon" right="la fille"/>
       </cosy-pairs>
+    <cosy-instruction>↔️ Huit mots : relie chaque personne à ce qu’elle est.</cosy-instruction>
+    <cosy-pairs id="fr-w1l2-s2-definitions">
+      <cosy-pair left="la fille" right="une enfant, féminin"/>
+      <cosy-pair left="le garçon" right="un enfant, masculin"/>
+      <cosy-pair left="la femme" right="une adulte, féminin"/>
+      <cosy-pair left="l'homme" right="un adulte, masculin"/>
+      <cosy-pair left="l'étudiant" right="un homme qui apprend"/>
+      <cosy-pair left="l'étudiante" right="une femme qui apprend"/>
+      <cosy-pair left="le professeur" right="un homme qui enseigne"/>
+      <cosy-pair left="la professeure" right="une femme qui enseigne"/>
+      </cosy-pairs>
   </cosy-slide>
 
   <cosy-slide id="fr-w1l2-s3" title="3. Le genre : le, la, l' · un, une" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
@@ -168,17 +179,17 @@
   </cosy-slide>
 
   <cosy-slide id="fr-w1l2-s6" title="6. L'élision et le -e muet" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
-    <cosy-instruction>🔊 Écoute la différence. Lis à voix haute.</cosy-instruction>
-    <cosy-blockquote>le garçon — « le » devant une consonne
-    la fille — « la » devant une consonne
-    l'homme — « l' » devant un h muet
-    l'étudiante — « l' » devant une voyelle
-    étudiant [é-tu-dian] — étudiante [é-tu-diante] : on entend le t</cosy-blockquote>
-    <ul>
-          <li>Devant une voyelle, le et la perdent leur voyelle : <strong>l'</strong>homme, <strong>l'</strong>étudiant.</li>
-          <li>Le féminin de l'étudiant ajoute un <strong>-e</strong> muet, mais on entend le <strong>t</strong>.</li>
-          <li><strong>professeure</strong> se prononce comme <strong>professeur</strong>.</li>
-        </ul>
+    <cosy-instruction>🔊 Trois règles, les mots de la leçon.</cosy-instruction>
+    <p><strong>Élision.</strong> <em>le</em> et <em>la</em> perdent leur voyelle devant une voyelle ou un <em>h</em> muet : <em>l'homme</em>, <em>l'étudiant</em>, <em>l'étudiante</em>. Jamais devant une consonne : <em>le garçon</em>, <em>la fille</em>.</p>
+    <p><strong>-e muet final.</strong> Il ne s'entend pas : <em>fille</em> [fij], <em>femme</em> [fam], <em>professeure</em> [pʁɔfɛsœʁ] — le féminin sonne comme le masculin <em>professeur</em>.</p>
+    <p><strong>Le piège.</strong> Dans <em>femme</em>, le <em>e</em> n'est pas muet : il se lit [a]. <em>la femme</em> [la fam], pas « la fèm ».</p>
+    <cosy-blockquote>le garçon — [lə ɡaʁsɔ̃]
+    la fille — [la fij]
+    l'homme — [lɔm]
+    l'étudiant — [letydjɑ̃]
+    l'étudiante — [letydjɑ̃t] : le t s'entend
+    la femme — [la fam] : le e = [a]</cosy-blockquote>
+    <cosy-instruction>🎧 Écoute. 🔁 Répète. Tous les mots viennent de la leçon.</cosy-instruction>
     <cosy-test>
           <cosy-test-question>
             <cosy-test-question-text>Quel mot commence par « l' » ?</cosy-test-question-text>
@@ -191,6 +202,12 @@
             <cosy-test-item correct="true">le t</cosy-test-item>
             <cosy-test-item>le e</cosy-test-item>
             <cosy-test-item>rien de plus</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Dans « femme », le e se lit …</cosy-test-question-text>
+            <cosy-test-item correct="true">[a]</cosy-test-item>
+            <cosy-test-item>muet</cosy-test-item>
+            <cosy-test-item>[e]</cosy-test-item>
           </cosy-test-question>
         </cosy-test>
     <cosy-record time="60"/>

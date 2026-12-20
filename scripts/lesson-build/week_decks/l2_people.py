@@ -8,7 +8,7 @@ The slide list is data, not code, because this deck was written by hand before t
 existed and its order is its own. `LINKS` carries the COSYdata record for every word the export
 files with the sense taught here.
 """
-from .common import Deck, block_element, check_links, vocab, table, with_table, TABLE_HINTS
+from .common import Deck, block_element, check_links, ins, pairs, vocab, table, with_table, TABLE_HINTS
 
 TABLE = {'en': {'caption': 'a / an / the', 'head': ['Word', 'Article', 'Example'], 'rows': [['a consonant', ('gap', 'a'), 'a café'], ['a vowel', ('gap', 'an'), 'an apple'], ['we both know it', ('gap', 'the'), 'the café']]}, 'fr': {'caption': 'Le genre : le, la, l’', 'head': ['Genre', 'Article', 'Exemple'], 'rows': [['masculin', ('gap', 'le'), 'le café'], ['féminin', ('gap', 'la'), 'la table'], ['devant une voyelle', ('gap', 'l’'), 'l’ami']]}, 'it': {'caption': 'Il genere: il, lo, la, l’', 'head': ['Genere', 'Articolo', 'Esempio'], 'rows': [['maschile', ('gap', 'il'), 'il caffè'], ['maschile + s', ('gap', 'lo'), 'lo studente'], ['femminile', ('gap', 'la'), 'la tavola'], ['vocale', ('gap', 'l’'), 'l’amico']]}, 'ru': {'caption': 'Род: он, она, оно', 'head': ['Род', 'Местоимение', 'Пример'], 'rows': [['мужской', ('gap', 'он'), 'брат'], ['женский', ('gap', 'она'), 'сестра'], ['средний', ('gap', 'оно'), 'окно']]}, 'el': {'caption': 'Το γένος: ο, η, το', 'head': ['Γένος', 'Άρθρο', 'Παράδειγμα'], 'rows': [['αρσενικό', ('gap', 'ο'), 'ο καφές'], ['θηλυκό', ('gap', 'η'), 'η δασκάλα'], ['ουδέτερο', ('gap', 'το'), 'το κρασί']]}}
 
@@ -307,10 +307,19 @@ SLIDES = {
           ('inp', "Écris : C'est … . Il est …"),
         ]),
         ("6. L'élision et le -e muet", 'pronunciation', [
-          ('ins', '🔊 Écoute la différence. Lis à voix haute.'),
-          ('quote', ['le garçon — « le » devant une consonne', 'la fille — « la » devant une consonne', "l'homme — « l' » devant un h muet", "l'étudiante — « l' » devant une voyelle", 'étudiant [é-tu-dian] — étudiante [é-tu-diante] : on entend le t']),
-          ('ul', ["Devant une voyelle, le et la perdent leur voyelle : <strong>l'</strong>homme, <strong>l'</strong>étudiant.", "Le féminin de l'étudiant ajoute un <strong>-e</strong> muet, mais on entend le <strong>t</strong>.", '<strong>professeure</strong> se prononce comme <strong>professeur</strong>.']),
-          ('test', [("Quel mot commence par « l' » ?", ["l'étudiante", 'la fille', 'le garçon'], 0), ('Dans « étudiante », on entend …', ['le t', 'le e', 'rien de plus'], 0)]),
+          ('ins', '🔊 Trois règles, les mots de la leçon.'),
+          ('p', "<strong>Élision.</strong> <em>le</em> et <em>la</em> perdent leur voyelle devant une voyelle ou un <em>h</em> muet : "
+                "<em>l'homme</em>, <em>l'étudiant</em>, <em>l'étudiante</em>. Jamais devant une consonne : <em>le garçon</em>, <em>la fille</em>."),
+          ('p', "<strong>-e muet final.</strong> Il ne s'entend pas : <em>fille</em> [fij], <em>femme</em> [fam], "
+                "<em>professeure</em> [pʁɔfɛsœʁ] — le féminin sonne comme le masculin <em>professeur</em>."),
+          ('p', "<strong>Le piège.</strong> Dans <em>femme</em>, le <em>e</em> n'est pas muet : il se lit [a]. "
+                "<em>la femme</em> [la fam], pas « la fèm »."),
+          ('quote', ['le garçon — [lə ɡaʁsɔ̃]', 'la fille — [la fij]', "l'homme — [lɔm]", "l'étudiant — [letydjɑ̃]",
+                     "l'étudiante — [letydjɑ̃t] : le t s'entend", 'la femme — [la fam] : le e = [a]']),
+          ('ins', '🎧 Écoute. 🔁 Répète. Tous les mots viennent de la leçon.'),
+          ('test', [("Quel mot commence par « l' » ?", ["l'étudiante", 'la fille', 'le garçon'], 0),
+                    ('Dans « étudiante », on entend …', ['le t', 'le e', 'rien de plus'], 0),
+                    ('Dans « femme », le e se lit …', ['[a]', 'muet', '[e]'], 0)]),
           ('rec', 60),
         ]),
         ('7. Qui ou quoi ? Personne ou chose', 'grammar', [
@@ -960,6 +969,46 @@ LINKS = {
   },
 }
 
+# Eight people, eight glosses: the matching rehearses the word list without a translation column.
+# The pairs that differ only by gender (« un homme qui apprend » / « une femme qui apprend ») are the
+# ones worth matching, because the learner has to read the article to tell them apart.
+PEOPLE = {
+    'en': [('girl', 'a young female'), ('boy', 'a young male'), ('woman', 'an adult female'),
+           ('man', 'an adult male'), ('student', 'learns at school'), ('teacher', 'teaches at school'),
+           ('he', 'a man or a boy'), ('she', 'a woman or a girl')],
+    'fr': [('la fille', 'une enfant, féminin'), ('le garçon', 'un enfant, masculin'),
+           ('la femme', 'une adulte, féminin'), ("l'homme", 'un adulte, masculin'),
+           ("l'étudiant", 'un homme qui apprend'), ("l'étudiante", 'une femme qui apprend'),
+           ('le professeur', 'un homme qui enseigne'), ('la professeure', 'une femme qui enseigne')],
+    'it': [('la ragazza', 'una giovane, femminile'), ('il ragazzo', 'un giovane, maschile'),
+           ('la donna', "un'adulta, femminile"), ("l'uomo", 'un adulto, maschile'),
+           ('lo studente', 'un uomo che impara'), ('la studentessa', 'una donna che impara'),
+           ('il professore', 'un uomo che insegna'), ('la professoressa', 'una donna che insegna')],
+    'ru': [('девочка', 'ребёнок, женский род'), ('мальчик', 'ребёнок, мужской род'),
+           ('женщина', 'взрослая, женский род'), ('мужчина', 'взрослый, мужской род'),
+           ('студент', 'мужчина, который учится'), ('студентка', 'женщина, которая учится'),
+           ('учитель', 'мужчина, который учит'), ('учительница', 'женщина, которая учит')],
+    'el': [('το κορίτσι', 'νεαρό θηλυκό'), ('το αγόρι', 'νεαρό αρσενικό'),
+           ('η γυναίκα', 'ενήλικη, θηλυκό'), ('ο άντρας', 'ενήλικος, αρσενικό'),
+           ('ο μαθητής', 'αγόρι στο σχολείο'), ('η μαθήτρια', 'κορίτσι στο σχολείο'),
+           ('ο δάσκαλος', 'άντρας που διδάσκει'), ('η δασκάλα', 'γυναίκα που διδάσκει')],
+}
+
+PEOPLE_LABEL = {
+    'en': '↔️ Eight words: join each person with what they are.',
+    'fr': '↔️ Huit mots : relie chaque personne à ce qu’elle est.',
+    'it': '↔️ Otto parole: unisci ogni persona a ciò che è.',
+    'ru': '↔️ Восемь слов: соедини человека с тем, кто он.',
+    'el': '↔️ Οκτώ λέξεις: ένωσε κάθε πρόσωπο μ’ αυτό που είναι.',
+}
+
+
+def _with_people_review(slides, lang):
+    title, stage, elements = slides[1]
+    extra = [ins(PEOPLE_LABEL[lang]), pairs(f'{lang}-w1l2-s2-definitions', PEOPLE[lang])]
+    return slides[:1] + [(title, stage, list(elements) + extra)] + slides[2:]
+
+
 def build(lang):
     links = LINKS[lang]
     check_links(lang, links)
@@ -976,4 +1025,5 @@ def build(lang):
                 elements.append(block_element(block, lang))
         slides.append((title, stage, elements))
     slides = with_table(slides, table(f'{lang}-w1l2-table', hint=TABLE_HINTS[lang], **TABLE[lang]), 0)
+    slides = _with_people_review(slides, lang)
     return Deck(lang, 'w1-l2', SLUGS[lang], TITLES[lang], UNITS[lang], slides, SLIDE_IDS[lang])

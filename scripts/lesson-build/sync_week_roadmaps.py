@@ -85,6 +85,13 @@ def week_entries(lang, directory, keep_titles):
     return [item['entry'] for item in entries]
 
 
+def homework_order(path):
+    with open(path, encoding='utf-8') as handle:
+        head = handle.read(2000)
+    match = re.search(r'homework-order="(\d+)"', head)
+    return int(match.group(1)) if match else 99
+
+
 def homework_entries(lang, directory, keep_titles):
     entries = []
     for path in sorted(glob.glob(os.path.join(ROOT, 'lessons', directory, '*.xml'))):
@@ -95,6 +102,7 @@ def homework_entries(lang, directory, keep_titles):
         entries.append({
             'week': week,
             'lesson': 99,
+            'order': homework_order(path),
             'entry': {
                 'lessonNumber': 0,
                 'id': stem,
@@ -106,7 +114,7 @@ def homework_entries(lang, directory, keep_titles):
                 'lessonFile': f'lessons/{directory}/{stem}.xml',
             },
         })
-    entries.sort(key=lambda item: (item['week'], item['lesson']))
+    entries.sort(key=lambda item: (item['week'], item['lesson'], item['order'], item['entry']['id']))
     return [item['entry'] for item in entries]
 
 

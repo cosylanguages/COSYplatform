@@ -20,6 +20,7 @@ from week_decks.common import Deck  # noqa: E402
 
 DECKS = {
     'hw-fr-phonetics-ou-u': 'week_decks.hw_fr_phonetics',
+    'hw-fr-elision': 'week_decks.hw_fr_elision',
 }
 
 

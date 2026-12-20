@@ -130,4 +130,5 @@ SLIDES = [
 def build(lang=LANG):
     deck = Deck(lang, 'w1-hw', 'phonetique-ou-u', TITLE, UNIT, SLIDES)
     deck.homework = True
+    deck.homework_order = 1
     return deck

@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="fr-a1-w1-hw-elision-e-muet" level="A1" language="fr" homework-order="2"
+             title="Semaine 1 · Devoir 2 — L’élision et le e muet" unit="Semaine 1 — Premier contact">
+  <cosy-slide id="fr-a1-w1-hw-elision-e-muet-s1" title="Devoir 2 : deux règles, huit mots" stage="warm-up" homework="true">
+    <cosy-instruction>🏠 Devoir — tu travailles seul, sans professeur. Compte 20 minutes.</cosy-instruction>
+    <p><strong>l’homme</strong>, pas « le homme » ; <strong>la fille</strong> [la fij], pas « la fill-e ». Deux règles expliquent tout : l’<strong>élision</strong> et le <strong>e muet</strong>.</p>
+    <cosy-instruction>📋 Ce que tu vas faire</cosy-instruction>
+    <ul>
+          <li>1. La règle de l’élision.</li>
+          <li>2. Huit mots à trier : <strong>l’</strong> ou <strong>le / la</strong> ?</li>
+          <li>3. Le tableau à trous : la prononciation de chaque mot.</li>
+          <li>4. Le e muet et son piège : <em>femme</em>.</li>
+          <li>5. Tu t’enregistres — c’est ce que tu envoies au professeur.</li>
+          <li>6. Tu vérifies ce que tu sais.</li>
+        </ul>
+    <cosy-instruction>🔁 Tu peux répéter chaque étape autant de fois que tu veux. Rien n’est chronométré.</cosy-instruction>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-hw-elision-e-muet-s2" title="1. L’élision : une voyelle qui tombe" stage="grammar" homework="true">
+    <p><strong>le</strong> et <strong>la</strong> perdent leur voyelle devant une voyelle ou un <strong>h</strong> muet, et prennent une apostrophe : <em>le + homme → l’homme</em>, <em>la + étudiante → l’étudiante</em>.</p>
+    <p>Devant une consonne, rien ne tombe : <em>le garçon</em>, <em>la fille</em>, <em>la femme</em>. C’est pour cela qu’on dit <em>le garçon</em> mais <em>l’homme</em>.</p>
+    <p>Les mêmes mots se collent de la même façon : <em>je + aime → j’aime</em>, <em>ce + est → c’est</em>, <em>que + il → qu’il</em>.</p>
+    <cosy-blockquote>le + homme  →  l’homme
+    la + étudiante  →  l’étudiante
+    le + garçon  →  le garçon  (consonne : rien ne tombe)</cosy-blockquote>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>On dit …</cosy-test-question-text>
+            <cosy-test-item correct="true">l’homme</cosy-test-item>
+            <cosy-test-item>le homme</cosy-test-item>
+            <cosy-test-item>la homme</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>On dit …</cosy-test-question-text>
+            <cosy-test-item correct="true">le garçon</cosy-test-item>
+            <cosy-test-item>l’garçon</cosy-test-item>
+            <cosy-test-item>la garçon</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>« ce » + « est » donne …</cosy-test-question-text>
+            <cosy-test-item correct="true">c’est</cosy-test-item>
+            <cosy-test-item>ce est</cosy-test-item>
+            <cosy-test-item>c’est pas</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-hw-elision-e-muet-s3" title="2. Huit mots : l’ ou le / la ?" stage="practice" homework="true">
+    <cosy-instruction>📦 Deux cases : &lt;strong&gt;l’&lt;/strong&gt; (la voyelle tombe) et &lt;strong&gt;le / la&lt;/strong&gt; (rien ne tombe).</cosy-instruction>
+    <cosy-sort id="fr-hw2-sort">
+      <cosy-sort-box label="l’" emoji="🔵"/>
+      <cosy-sort-box label="le / la" emoji="🟠"/>
+      <cosy-sort-item box="0">l’homme</cosy-sort-item>
+      <cosy-sort-item box="0">l’étudiant</cosy-sort-item>
+      <cosy-sort-item box="0">l’étudiante</cosy-sort-item>
+      <cosy-sort-item box="1">le garçon</cosy-sort-item>
+      <cosy-sort-item box="1">la fille</cosy-sort-item>
+      <cosy-sort-item box="1">la femme</cosy-sort-item>
+      <cosy-sort-item box="1">le professeur</cosy-sort-item>
+      <cosy-sort-item box="1">la professeure</cosy-sort-item>
+      </cosy-sort>
+    <cosy-instruction>👀 Maintenant le tableau : remets la prononciation dans chaque trou.</cosy-instruction>
+    <cosy-table id="fr-hw2-table" caption="Huit mots, huit prononciations" hint="👆 Choisis la prononciation, puis pose-la dans le trou.">
+      <cosy-table-head>
+        <cosy-table-cell>Mot</cosy-table-cell>
+        <cosy-table-cell>Prononciation</cosy-table-cell>
+        <cosy-table-cell>Pourquoi</cosy-table-cell>
+      </cosy-table-head>
+      <cosy-table-row>
+        <cosy-table-cell>l'homme</cosy-table-cell>
+        <cosy-table-cell gap="[lɔm]"/>
+        <cosy-table-cell>élision devant un h muet</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>l'étudiant</cosy-table-cell>
+        <cosy-table-cell gap="[letydjɑ̃]"/>
+        <cosy-table-cell>élision devant une voyelle</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>l'étudiante</cosy-table-cell>
+        <cosy-table-cell gap="[letydjɑ̃t]"/>
+        <cosy-table-cell>élision, et le t du féminin s’entend</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>le garçon</cosy-table-cell>
+        <cosy-table-cell gap="[lə ɡaʁsɔ̃]"/>
+        <cosy-table-cell>pas d’élision : consonne</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>la fille</cosy-table-cell>
+        <cosy-table-cell gap="[la fij]"/>
+        <cosy-table-cell>pas d’élision ; le -lle = [j]</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>la femme</cosy-table-cell>
+        <cosy-table-cell gap="[la fam]"/>
+        <cosy-table-cell>le e se lit [a] — le piège</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>le professeur</cosy-table-cell>
+        <cosy-table-cell gap="[lə pʁɔfɛsœʁ]"/>
+        <cosy-table-cell>pas d’élision ; -eur = [œʁ]</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>la professeure</cosy-table-cell>
+        <cosy-table-cell gap="[la pʁɔfɛsœʁ]"/>
+        <cosy-table-cell>le -e final ne s’entend pas</cosy-table-cell>
+      </cosy-table-row>
+    </cosy-table>
+    <p>Regarde la colonne « Pourquoi » : trois mots commencent par <strong>l’</strong>, cinq gardent <strong>le</strong> ou <strong>la</strong>.</p>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-hw-elision-e-muet-s4" title="3. Le e muet : il ne s’entend pas" stage="pronunciation" homework="true">
+    <p>Un <strong>e</strong> à la fin d’un mot ne s’entend pas : <em>fille</em> [fij], <em>professeure</em> [pʁɔfɛsœʁ]. Le féminin sonne exactement comme le masculin <em>professeur</em>.</p>
+    <p>Le <strong>-e</strong> de <em>étudiante</em> ne s’entend pas non plus, mais le <strong>t</strong> qui le précède, oui : [letydjɑ̃t]. C’est le <strong>t</strong> qui marque le féminin, pas le e.</p>
+    <p><strong>Le piège.</strong> Dans <em>femme</em>, le <strong>e</strong> n’est pas muet : il se lit [a]. <em>la femme</em> [la fam] — pas « la fèm », pas « la fam-e ».</p>
+    <cosy-blockquote>la fille — [la fij]
+    la femme — [la fam]
+    la professeure — [la pʁɔfɛsœʁ]
+    l’étudiante — [letydjɑ̃t] : le t s’entend</cosy-blockquote>
+    <cosy-instruction>🎧 Écoute. 🔁 Répète. Tous les mots viennent de la leçon.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Dans « fille », le -lle se lit …</cosy-test-question-text>
+            <cosy-test-item correct="true">[j]</cosy-test-item>
+            <cosy-test-item>[l]</cosy-test-item>
+            <cosy-test-item>[lj]</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Dans « femme », le e se lit …</cosy-test-question-text>
+            <cosy-test-item correct="true">[a]</cosy-test-item>
+            <cosy-test-item>muet</cosy-test-item>
+            <cosy-test-item>[e]</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>« professeur » et « professeure » …</cosy-test-question-text>
+            <cosy-test-item correct="true">se prononcent pareil</cosy-test-item>
+            <cosy-test-item>diffèrent par le e final</cosy-test-item>
+            <cosy-test-item>diffèrent par le r</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Dans « étudiante », on entend …</cosy-test-question-text>
+            <cosy-test-item correct="true">le t</cosy-test-item>
+            <cosy-test-item>le e</cosy-test-item>
+            <cosy-test-item>ni l’un ni l’autre</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="45"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-hw-elision-e-muet-s5" title="4. À toi : lis et enregistre" stage="practice" homework="true">
+    <cosy-instruction>🗣️ Lis à voix haute. D’abord doucement, puis à vitesse normale.</cosy-instruction>
+    <cosy-blockquote>l’homme · l’étudiant · l’étudiante · le garçon · la fille · la femme
+    Qui est-ce ? — C’est l’étudiant.
+    Qui est-ce ? — C’est la professeure.
+    C’est l’homme ou la femme ? — C’est la femme.</cosy-blockquote>
+    <p>Chaque phrase contient une élision ou un e muet : <em>l’étudiant</em>, <em>la professeure</em>, <em>la femme</em> [la fam].</p>
+    <cosy-record time="60"/>
+    <cosy-instruction>🔁 Réécoute-toi : est-ce que tu entends un « e » à la fin de &lt;em&gt;fille&lt;/em&gt; ? Il ne doit pas y en avoir.</cosy-instruction>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-hw-elision-e-muet-s6" title="5. Vérifie" stage="freer-practice" homework="true">
+    <cosy-instruction>✅ Quatre questions, puis trois phrases à écrire.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Quel mot commence par « l’ » ?</cosy-test-question-text>
+            <cosy-test-item correct="true">l’étudiant</cosy-test-item>
+            <cosy-test-item>le garçon</cosy-test-item>
+            <cosy-test-item>la fille</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Quel mot garde « la » ?</cosy-test-question-text>
+            <cosy-test-item correct="true">la femme</cosy-test-item>
+            <cosy-test-item>l’homme</cosy-test-item>
+            <cosy-test-item>l’étudiante</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>« l’homme » se prononce …</cosy-test-question-text>
+            <cosy-test-item correct="true">[lɔm]</cosy-test-item>
+            <cosy-test-item>[lə ɔm]</cosy-test-item>
+            <cosy-test-item>[lom]</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Quel mot a un e qui se lit [a] ?</cosy-test-question-text>
+            <cosy-test-item correct="true">la femme</cosy-test-item>
+            <cosy-test-item>la fille</cosy-test-item>
+            <cosy-test-item>la professeure</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-essay>
+          <cosy-essay-topic>Écris trois phrases avec une personne de la leçon. Exemple : « C’est l’étudiant, et voici la professeure. »</cosy-essay-topic>
+        </cosy-essay>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-hw-elision-e-muet-s7" title="6. La fin" stage="wrap-up" homework="true">
+    <cosy-instruction>✅ Maintenant tu sais :</cosy-instruction>
+    <ul>
+          <li>élision : <strong>le / la + voyelle ou h muet → l’</strong> — <em>l’homme</em>, <em>l’étudiante</em>.</li>
+          <li>pas d’élision devant une consonne — <em>le garçon</em>, <em>la fille</em>.</li>
+          <li>le <strong>e</strong> final ne s’entend pas — <em>fille</em> [fij], <em>professeure</em> [pʁɔfɛsœʁ].</li>
+          <li>le piège : dans <em>femme</em>, le e se lit [a] — [la fam].</li>
+        </ul>
+    <p>Prochaine étape : les articles définis et indéfinis de la leçon 1, revus avec ces huit mots.</p>
+    <cosy-instruction>🏠 Devoir terminé. Envoie ton enregistrement au professeur.</cosy-instruction>
+  </cosy-slide>
+</cosy-lesson>

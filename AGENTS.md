@@ -1881,6 +1881,13 @@ and instructions that say what to do rather than what to ask. The first one is
 `lessons/general-french-a1/fr-a1-w1-hw-phonetique-ou-u.xml` (ou [u] against u [y];
 `tests/homework-deck.test.js` guards its shape).
 
+Homework decks sort by `homework-order` on the `<cosy-lesson>` root, not by filename: alphabetically
+`hw-elision` would come before `hw-phonetique` and week 1 would hand out lesson 2's homework first.
+Set `deck.homework_order` in the module. The week 1 pair is the phonetics deck (order 1, lesson 1)
+and `fr-a1-w1-hw-elision-e-muet.xml` (order 2, lesson 2: `le / la → l'` before a vowel or mute h,
+the silent final `e`, and the trap that `femme` is [fam]). Both use only words the lesson already
+taught, and both are French first because French is where the contrast is audible.
+
 ## Homework pages
 
 `homework.html` is the learner-facing homework surface; `shared/js/homework-model.js` derives the

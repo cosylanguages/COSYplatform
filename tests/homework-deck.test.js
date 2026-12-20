@@ -90,3 +90,62 @@ test('the roadmap lists the deck so it can be opened and assigned', () => {
   assert.equal(entry.lessonFile, 'lessons/general-french-a1/fr-a1-w1-hw-phonetique-ou-u.xml');
   assert.match(entry.unit, /Devoirs/);
 });
+
+// The second deck follows lesson 2, so it is named for the two rules it drills and every word in it
+// comes from the lesson's own people list. The trap is « femme »: a learner who has just been told
+// that final e is silent will read it « fèm », and it is [fam].
+const ELISION = join(ROOT, 'lessons', 'general-french-a1', 'fr-a1-w1-hw-elision-e-muet.xml');
+const elisionSource = readFileSync(ELISION, 'utf8');
+const elisionDoc = parse(elisionSource);
+const elisionSlides = [...elisionDoc.querySelectorAll('cosy-slide')];
+
+test('the elision deck is a homework deck that follows lesson 2', () => {
+  assert.equal(elisionDoc.documentElement.getAttribute('id'), 'fr-a1-w1-hw-elision-e-muet');
+  assert.equal(elisionDoc.documentElement.getAttribute('homework-order'), '2');
+  assert.ok(elisionSlides.length >= 6, `${elisionSlides.length} slides`);
+  for (const slide of elisionSlides) {
+    assert.equal(slide.getAttribute('homework'), 'true', `${slide.getAttribute('id')} is homework`);
+  }
+});
+
+test('the elision deck sorts the eight people by article, not by meaning', () => {
+  const boxes = [...elisionDoc.querySelectorAll('cosy-sort-box')];
+  assert.deepEqual(boxes.map((box) => box.getAttribute('label')), ['l’', 'le / la']);
+  const items = [...elisionDoc.querySelectorAll('cosy-sort-item')];
+  assert.equal(items.length, 8);
+  for (const item of items) {
+    const word = item.textContent.trim();
+    const expected = word.startsWith('l’') ? '0' : '1';
+    assert.equal(item.getAttribute('box'), expected, `${word} goes to box ${expected}`);
+  }
+});
+
+test('the elision deck transcribes all eight words, answer inside the gap', () => {
+  const table = elisionDoc.querySelector('cosy-table');
+  const rows = [...table.querySelectorAll('cosy-table-row')];
+  assert.equal(rows.length, 8);
+  const gaps = rows.map((row) => row.querySelector('cosy-table-cell[gap]').getAttribute('gap'));
+  assert.deepEqual(gaps, ['[lɔm]', '[letydjɑ̃]', '[letydjɑ̃t]', '[lə ɡaʁsɔ̃]', '[la fij]', '[la fam]',
+                          '[lə pʁɔfɛsœʁ]', '[la pʁɔfɛsœʁ]']);
+  assert.notEqual(table.getAttribute('bank'), 'none');
+});
+
+test('the elision deck warns that « femme » is [fam]', () => {
+  assert.match(elisionSource, /\[la fam\]/);
+  assert.match(elisionSource, /le e se lit \[a\]/);
+  const questions = [...elisionDoc.querySelectorAll('cosy-test-question')];
+  assert.ok(questions.length >= 8, `${questions.length} questions`);
+  for (const question of questions) {
+    const correct = [...question.querySelectorAll('cosy-test-item')]
+      .filter((item) => item.getAttribute('correct') === 'true');
+    assert.equal(correct.length, 1, question.querySelector('cosy-test-question-text').textContent);
+  }
+});
+
+test('the roadmap hands out the week 1 homework in lesson order', () => {
+  const roadmap = JSON.parse(readFileSync(join(ROOT, 'roadmaps', 'general-fr-a1.json'), 'utf8'));
+  const homework = roadmap.sequence.filter((item) => /-hw-/.test(item.id));
+  assert.deepEqual(homework.map((item) => item.id),
+    ['fr-a1-w1-hw-phonetique-ou-u', 'fr-a1-w1-hw-elision-e-muet']);
+  for (const entry of homework) assert.match(entry.unit, /Devoirs — Semaine 1/);
+});
