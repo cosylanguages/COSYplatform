@@ -3621,3 +3621,9 @@ the rows, paints each marker inline (`taughtMarker()`) and hands the same data t
 only. `renderTeacherOverview` awaits `loadMyStudentsProgress`, `loadTeacherBlocks` and `loadTeacherSubmissions`
 before `mountTeacherShell`, so the queue is in place when the shell is painted. Both orders are guarded by
 `tests/teacher-page-layout.test.js`, because they are what regressed and a diff does not show them.
+
+**The teacher lesson page's utility rail was unreadable.** Three 40 px buttons sat in the left rail: the
+dictionary one had no label at all, and `V1` / `Timer` were 1.2 rem text inside a 40 px circle, so `Timer`
+spilled out of its button. They now read `Aa`, `V1` and the house `clock` icon from `shared/js/ui-icons.js`
+(`CosyIcons.svg`), each with a `title` and an `aria-label`; the emoji versions were rejected because the
+container that renders the screenshots has no emoji font and drew tofu boxes.

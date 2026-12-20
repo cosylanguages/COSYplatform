@@ -320,7 +320,10 @@
       border-radius: 10px;
       border: 1px solid #cbd5e1;
       background: var(--subtle-surface, #f8fafc);
-      font-size: 1.2rem;
+      /* "Timer" at 1.2rem spilled out of a 40 px button; the label is the title, the face is a glyph. */
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -3682,9 +3685,9 @@
         <div class="edvibe-workspace">
           <!-- Left Utility Rail -->
           <div class="left-utility-rail">
-            <button class="rail-btn ${window.activeDrawer==='dict'?'active':''}" onclick="toggleUtilityDrawer('dict')" title="COSYdata Dictionary"></button>
-            <button class="rail-btn ${window.activeDrawer==='verbs'?'active':''}" onclick="toggleUtilityDrawer('verbs')" title="Irregular Verbs">V1</button>
-            <button class="rail-btn ${window.activeDrawer==='timer'?'active':''}" onclick="toggleUtilityDrawer('timer')" title="Lesson Timer">Timer</button>
+            <button class="rail-btn ${window.activeDrawer==='dict'?'active':''}" onclick="toggleUtilityDrawer('dict')" title="COSYdata Dictionary" aria-label="COSYdata Dictionary">Aa</button>
+            <button class="rail-btn ${window.activeDrawer==='verbs'?'active':''}" onclick="toggleUtilityDrawer('verbs')" title="Irregular Verbs" aria-label="Irregular Verbs">V1</button>
+            <button class="rail-btn ${window.activeDrawer==='timer'?'active':''}" onclick="toggleUtilityDrawer('timer')" title="Lesson Timer" aria-label="Lesson Timer">${window.CosyIcons ? window.CosyIcons.svg('clock') : 'T'}</button>
           </div>
 
           <!-- Main Slide Content Area -->
