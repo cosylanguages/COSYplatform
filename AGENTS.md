@@ -1893,6 +1893,11 @@ words, plus the trap that a feminine noun starting with a vowel still takes `mon
 The fourth is `fr-a1-w1-hw-nombres-prix-age.xml` (order 4, lesson 4): the ten numbers on a price,
 an age and a phone number, with the eight additions written in words.
 
+Week 3 adds two: `fr-a1-w3-hw-routine-pronominaux-heure.xml` (the reflexive pronoun that must sit
+before the verb, « se lever » at six persons, and the clock: *et demie*, *et quart*, *moins le quart*)
+and `fr-a1-w3-hw-loisirs-aimer-jouer-faire.xml` (*aimer* + infinitive is pleasure, *savoir* +
+infinitive is ability, and the *jouer à* / *faire de* split with its contractions *au, aux, du*).
+
 Week 2 adds two more: `fr-a1-w2-hw-metiers-feminin.xml` (the trade takes no article after « être »,
 and the feminine has four endings, not one) and `fr-a1-w2-hw-ville-il-y-a.xml` (« il y a » presents a
 place, « est » locates a known one, plus the five prepositions and « de + le = du »).
@@ -1903,8 +1908,14 @@ words share a gloss. The glosses are authored, not taken from COSYdata: the expo
 dictionary prose («Mammifère domestique fidèle ami de l'homme») and too hard for A1. Lesson 4 cannot use a gloss board — its words
 are the ten digits — so it carries eight sums in words instead (`xx-w1l4-sums`), each with a different
 result so the board cannot be solved by elimination. Lessons 5 and 6 (week 2) gloss what the person
-does and what you do in the place, twelve pairs each. Lesson 7 keeps its country ↔ nationality board:
-that pairing already is the lesson's rule.
+does and what you do in the place, twelve pairs each. Week 3 (routine, home, furniture, hobbies) all
+carry twelve-pair boards too: the action, the room's use, the piece of furniture's purpose, the prop an
+activity needs. Lesson 7 keeps its country ↔ nationality board: that pairing already is the lesson's
+rule.
+
+A gloss that restates the word is worse than no board: « τρώω πρωινό » glossed « τρώω το πρωί » was
+rejected and rewritten as « το πρώτο φαγητό της μέρας ». Read every board as a learner would before
+committing it.
 
 ## Homework pages
 

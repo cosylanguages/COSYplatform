@@ -5,7 +5,7 @@ Twelve actions carry the day from waking up to going to bed, and the frequency a
 present for habits and where the adverb sits — before the verb in English, after it in French
 and Italian, before it in Russian and Greek, with the double negative «никогда не» / «δεν … ποτέ».
 """
-from .common import Deck, S, CREDIT, ins, quote, inp, rec, match, vocab, pairs, test, select, sort, link, essay, bullets, para, word
+from .common import Deck, add_board, S, CREDIT, ins, quote, inp, rec, match, vocab, pairs, test, select, sort, link, essay, bullets, para, word
 
 SLUGS = {
     'en': 'my-day',
@@ -67,7 +67,7 @@ WORDS = {
            ('учиться', 'routine-study.svg', 'учиться в школе или дома')],
     'el': [('ξυπνάω', 'routine-wake-up.svg', 'ανοίγω τα μάτια το πρωί'),
            ('σηκώνομαι', 'routine-get-up.svg', 'βγαίνω από το κρεβάτι'),
-           ('τρώω πρωινό', 'routine-breakfast.svg', 'τρώω το πρωί'),
+           ('τρώω πρωινό', 'routine-breakfast.svg', 'το πρώτο φαγητό της μέρας'),
            ('πηγαίνω στη δουλειά', 'routine-go-to-work.svg', 'φεύγω από το σπίτι για τη δουλειά', 'πηγαίνω'),
            ('δουλεύω', 'routine-work.svg', 'κάνω τη δουλειά μου'),
            ('τρώω μεσημεριανό', 'routine-lunch.svg', 'τρώω το μεσημέρι', 'μεσημεριανό'),
@@ -487,6 +487,40 @@ T['el'] = dict(
 )
 
 
+# Twelve glosses in the order of WORDS: what you do, not the name of the action. « manger le matin »
+# can only be « prendre le petit-déjeuner », and « sortir du lit » can only be « se lever ».
+GLOSS = {
+    'en': ['open your eyes in the morning', 'leave the bed', 'eat in the morning',
+           'leave for the office', 'do your job', 'eat at midday', 'go back to your house',
+           'make the food', 'see a film or the news', 'lie down to sleep',
+           'at night, eyes closed', 'learn for school'],
+    'fr': ['ouvrir les yeux le matin', 'sortir du lit', 'manger le matin', 'partir au bureau',
+           'faire son métier', 'manger à midi', 'revenir chez soi', 'préparer à manger',
+           'voir un film ou les infos', 'aller au lit', 'la nuit, les yeux fermés',
+           'apprendre pour l’école'],
+    'it': ['aprire gli occhi la mattina', 'uscire dal letto', 'mangiare la mattina',
+           'partire per l’ufficio', 'fare il proprio mestiere', 'mangiare a mezzogiorno',
+           'rientrare a casa propria', 'preparare da mangiare', 'vedere un film o le notizie',
+           'mettersi a dormire', 'di notte, con gli occhi chiusi', 'imparare per la scuola'],
+    'ru': ['открыть глаза утром', 'выйти из кровати', 'есть утром', 'уходить в офис',
+           'делать свою работу', 'есть в полдень', 'возвращаться к себе', 'делать еду',
+           'смотреть фильм или новости', 'идти в кровать', 'ночью, с закрытыми глазами',
+           'учиться для школы'],
+    'el': ['ανοίγω τα μάτια το πρωί', 'βγαίνω από το κρεβάτι', 'το πρώτο φαγητό της μέρας',
+           'φεύγω για το γραφείο', 'κάνω τη δουλειά μου', 'τρώω το μεσημέρι',
+           'επιστρέφω στο σπίτι μου', 'φτιάχνω φαγητό', 'βλέπω ταινία ή ειδήσεις',
+           'πέφτω στο κρεβάτι', 'τη νύχτα, με κλειστά μάτια', 'μαθαίνω για το σχολείο'],
+}
+
+REVIEW = {
+    'en': '↔️ Twelve actions: join each one with what you do.',
+    'fr': '↔️ Douze actions : relie chaque action à ce que tu fais.',
+    'it': '↔️ Dodici azioni: unisci ogni azione a ciò che fai.',
+    'ru': '↔️ Двенадцать действий: соедини действие с тем, что делают.',
+    'el': '↔️ Δώδεκα πράξεις: ένωσε κάθε πράξη μ’ αυτό που κάνεις.',
+}
+
+
 def build(lang):
     t = T[lang]
     s = S[lang]
@@ -584,4 +618,7 @@ def build(lang):
             CREDIT,
         ]),
     ]
+    board = [(row['word'], gloss) for row, gloss in zip(words, GLOSS[lang])]
+    assert len(board) == len(words), f'{lang}: {len(board)} glosses for {len(words)} words'
+    slides = add_board(slides, 1, f'{lang}-w3l1-definitions', REVIEW[lang], board, words)
     return Deck(lang, 'w3-l1', SLUGS[lang], t['title'], t['unit'], slides)

@@ -184,3 +184,47 @@ for (const [lang, files] of Object.entries(WEEK2)) {
     });
   }
 }
+
+// Week 3 has four twelve-word pages: routine, home, furniture, hobbies. Every board must cover the
+// whole list, and no gloss may repeat inside one board.
+const WEEK3 = {
+  en: ['lessons/general-english-a1/en-a1-w3-l1-my-day.xml',
+       'lessons/general-english-a1/en-a1-w3-l2-my-home.xml',
+       'lessons/general-english-a1/en-a1-w3-l3-my-room.xml',
+       'lessons/general-english-a1/en-a1-w3-l4-free-time.xml'],
+  fr: ['lessons/general-french-a1/fr-a1-w3-l1-ma-journee.xml',
+       'lessons/general-french-a1/fr-a1-w3-l2-mon-logement.xml',
+       'lessons/general-french-a1/fr-a1-w3-l3-ma-chambre.xml',
+       'lessons/general-french-a1/fr-a1-w3-l4-temps-libre.xml'],
+  it: ['lessons/general-italian-a1/it-a1-w3-l1-la-mia-giornata.xml',
+       'lessons/general-italian-a1/it-a1-w3-l2-la-mia-casa.xml',
+       'lessons/general-italian-a1/it-a1-w3-l3-la-mia-camera.xml',
+       'lessons/general-italian-a1/it-a1-w3-l4-tempo-libero.xml'],
+  ru: ['lessons/general-russian-a1/ru-a1-w3-l1-moy-den.xml',
+       'lessons/general-russian-a1/ru-a1-w3-l2-moy-dom.xml',
+       'lessons/general-russian-a1/ru-a1-w3-l3-moya-komnata.xml',
+       'lessons/general-russian-a1/ru-a1-w3-l4-svobodnoe-vremya.xml'],
+  el: ['lessons/general-greek-a1/el-a1-w3-l1-i-mera-mou.xml',
+       'lessons/general-greek-a1/el-a1-w3-l2-to-spiti-mou.xml',
+       'lessons/general-greek-a1/el-a1-w3-l3-to-domatio-mou.xml',
+       'lessons/general-greek-a1/el-a1-w3-l4-eleutheros-chronos.xml']
+};
+
+for (const [lang, files] of Object.entries(WEEK3)) {
+  for (const [index, file] of files.entries()) {
+    const board = `${lang}-w3l${index + 1}-definitions`;
+    test(`${lang}: week 3 lesson ${index + 1} matches twelve words to twelve glosses`, () => {
+      const xml = read(file);
+      const block = new RegExp(`<cosy-pairs id="${board}">([\\s\\S]*?)</cosy-pairs>`).exec(xml);
+      assert.ok(block, `no ${board} board`);
+      const pairs = [...block[1].matchAll(/<cosy-pair left="([^"]*)" right="([^"]*)"\/>/g)]
+        .map((m) => [m[1], m[2]]);
+      assert.equal(pairs.length, 12);
+      assert.equal(new Set(pairs.map((pair) => pair[0])).size, 12, 'no word twice');
+      assert.equal(new Set(pairs.map((pair) => pair[1])).size, 12, 'no gloss twice');
+      const vocab = [...xml.matchAll(/<cosy-vocabulary-item\b[^>]*word="([^"]*)"[^>]*>/g)]
+        .map((m) => m[1]);
+      for (const [word] of pairs) assert.ok(vocab.includes(word), `${word} is not a word of the lesson`);
+    });
+  }
+}

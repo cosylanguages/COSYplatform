@@ -4,7 +4,7 @@ Twelve pieces of furniture, then the prepositions that place them (on, under, ne
 behind) and the sentence that describes a whole room: «in my room there is a bed, a desk and a
 shelf». The room words from lesson 2 come back as the frame for the new nouns.
 """
-from .common import Deck, S, CREDIT, ins, quote, inp, rec, match, vocab, pairs, test, select, sort, link, essay, bullets, para, word
+from .common import Deck, add_board, S, CREDIT, ins, quote, inp, rec, match, vocab, pairs, test, select, sort, link, essay, bullets, para, word
 
 SLUGS = {
     'en': 'my-room',
@@ -481,6 +481,38 @@ T['el'] = dict(
 )
 
 
+# Twelve glosses in the order of WORDS: what the piece of furniture is for. « on s’assied, deux ou
+# trois personnes » separates the sofa from the armchair, which no picture can do reliably.
+GLOSS = {
+    'en': ['you eat at it', 'you sit on it', 'you sleep in it', 'two or three people sit on it',
+           'one person sits in it', 'you keep clothes in it', 'you work at it', 'it gives light',
+           'you put books on it', 'it keeps food cold', 'it washes clothes',
+           'you look at yourself in it'],
+    'fr': ['on y mange', 'on s’assied dessus, pour manger', 'on y dort',
+           'deux ou trois personnes s’y asseyent', 'une seule personne s’y assied',
+           'on y range les vêtements', 'on y travaille',
+           'elle donne de la lumière', 'on y pose des livres', 'il garde la nourriture froide',
+           'elle lave le linge', 'on s’y regarde'],
+    'it': ['si mangia', 'ci si siede', 'si dorme', 'ci si siede in tre', 'ci si siede in uno',
+           'si tengono i vestiti', 'si lavora', 'fa luce', 'si mettono i libri',
+           'tiene il cibo freddo', 'lava i vestiti', 'ci si guarda'],
+    'ru': ['за ним едят', 'на нём сидят', 'на ней спят', 'на нём сидят трое', 'в нём сидит один',
+           'там хранят одежду', 'за ним работают', 'она даёт свет', 'на неё ставят книги',
+           'он хранит еду холодной', 'она стирает бельё', 'в него смотрят'],
+    'el': ['εκεί τρως', 'κάθεσαι πάνω', 'εκεί κοιμάσαι', 'κάθονται τρεις', 'κάθεται ένας',
+           'εκεί βάζεις ρούχα', 'εκεί δουλεύεις', 'δίνει φως', 'εκεί βάζεις βιβλία',
+           'κρατάει το φαγητό κρύο', 'πλένει τα ρούχα', 'εκεί κοιτάζεσαι'],
+}
+
+REVIEW = {
+    'en': '↔️ Twelve pieces of furniture: join each with what it is for.',
+    'fr': '↔️ Douze meubles : relie chaque meuble à son usage.',
+    'it': '↔️ Dodici mobili: unisci ognuno al suo uso.',
+    'ru': '↔️ Двенадцать предметов мебели: соедини предмет с его назначением.',
+    'el': '↔️ Δώδεκα έπιπλα: ένωσε κάθε έπιπλο με τη χρήση του.',
+}
+
+
 def build(lang):
     t = T[lang]
     s = S[lang]
@@ -578,4 +610,7 @@ def build(lang):
             CREDIT,
         ]),
     ]
+    board = [(row['word'], gloss) for row, gloss in zip(words, GLOSS[lang])]
+    assert len(board) == len(words), f'{lang}: {len(board)} glosses for {len(words)} words'
+    slides = add_board(slides, 1, f'{lang}-w3l3-definitions', REVIEW[lang], board, words)
     return Deck(lang, 'w3-l3', SLUGS[lang], t['title'], t['unit'], slides)

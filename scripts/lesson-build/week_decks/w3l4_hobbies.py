@@ -5,7 +5,7 @@ and «I can swim». English uses the -ing form, French, Italian, Russian and Gre
 after like; the second rule is ability, which each language builds differently (can / savoir /
 sapere / уметь / ξέρω να).
 """
-from .common import Deck, S, CREDIT, ins, quote, inp, rec, match, vocab, pairs, test, select, sort, link, essay, bullets, para, word
+from .common import Deck, add_board, S, CREDIT, ins, quote, inp, rec, match, vocab, pairs, test, select, sort, link, essay, bullets, para, word
 
 SLUGS = {
     'en': 'free-time',
@@ -483,6 +483,40 @@ T['el'] = dict(
 )
 
 
+# Twelve glosses in the order of WORDS: the prop or the place the activity needs. « avec un ballon et
+# deux équipes » can only be football; « avec un crayon » can only be drawing.
+GLOSS = {
+    'en': ['a book, eyes on the pages', 'with headphones', 'with a ball and two teams',
+           'in a pool or the sea', 'move to the music', 'with your voice', 'with a pencil',
+           'with a camera', 'on a screen', 'fast, on foot', 'go to another country',
+           'at the cinema or at home'],
+    'fr': ['un livre, les yeux sur les pages', 'avec des écouteurs', 'avec un ballon et deux équipes',
+           'dans la piscine ou la mer', 'bouger avec la musique', 'avec sa voix', 'avec un crayon',
+           'avec un appareil photo', 'sur un écran', 'vite, à pied', 'aller dans un autre pays',
+           'au cinéma ou à la maison'],
+    'it': ['un libro, gli occhi sulle pagine', 'con le cuffie', 'con un pallone e due squadre',
+           'in piscina o al mare', 'muoversi con la musica', 'con la voce', 'con una matita',
+           'con una macchina fotografica', 'su uno schermo', 'veloce, a piedi',
+           'andare in un altro paese', 'al cinema o a casa'],
+    'ru': ['книгу, глаза на страницах', 'в наушниках', 'с мячом и двумя командами',
+           'в бассейне или в море', 'двигаться под музыку', 'своим голосом', 'карандашом',
+           'фотоаппаратом', 'на экране', 'быстро, пешком', 'ехать в другую страну',
+           'в кино или дома'],
+    'el': ['ένα βιβλίο, μάτια στις σελίδες', 'με ακουστικά', 'με μπάλα και δύο ομάδες',
+           'στην πισίνα ή στη θάλασσα', 'κινούμαι με τη μουσική', 'με τη φωνή μου', 'με μολύβι',
+           'με φωτογραφική μηχανή', 'σε οθόνη', 'γρήγορα, με τα πόδια', 'πάω σε άλλη χώρα',
+           'στο σινεμά ή στο σπίτι'],
+}
+
+REVIEW = {
+    'en': '↔️ Twelve activities: join each with what it needs.',
+    'fr': '↔️ Douze activités : relie chaque activité à ce qu’il faut pour la faire.',
+    'it': '↔️ Dodici attività: unisci ognuna a ciò che serve.',
+    'ru': '↔️ Двенадцать занятий: соедини занятие с тем, что для него нужно.',
+    'el': '↔️ Δώδεκα δραστηριότητες: ένωσε καθεμιά μ’ αυτό που χρειάζεται.',
+}
+
+
 def build(lang):
     t = T[lang]
     s = S[lang]
@@ -581,4 +615,7 @@ def build(lang):
             CREDIT,
         ]),
     ]
+    board = [(row['word'], gloss) for row, gloss in zip(words, GLOSS[lang])]
+    assert len(board) == len(words), f'{lang}: {len(board)} glosses for {len(words)} words'
+    slides = add_board(slides, 1, f'{lang}-w3l4-definitions', REVIEW[lang], board, words)
     return Deck(lang, 'w3-l4', SLUGS[lang], t['title'], t['unit'], slides)

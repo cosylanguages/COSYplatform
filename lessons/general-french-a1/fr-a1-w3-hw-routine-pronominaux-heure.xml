@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="fr-a1-w3-hw-routine-pronominaux-heure" level="A1" language="fr" homework-order="1"
+             title="Semaine 3 · Devoir 1 — la routine : je me lève à sept heures" unit="Semaine 3 — La maison et la journée">
+  <cosy-slide id="fr-a1-w3-hw-routine-pronominaux-heure-s1" title="Devoir 1 : le pronom et l’heure" stage="warm-up" homework="true">
+    <cosy-instruction>🏠 Devoir — tu travailles seul, sans professeur. Compte 20 minutes.</cosy-instruction>
+    <p>Deux choses font la routine en français : le <strong>pronom</strong> qui revient (<em>je <strong>me</strong> lève</em>) et l’<strong>heure</strong> (<em>à sept heures</em>).</p>
+    <cosy-instruction>📋 Ce que tu vas faire</cosy-instruction>
+    <ul>
+          <li>1. Le pronom réfléchi : me, te, se, nous, vous, se.</li>
+          <li>2. Le tri : verbe pronominal ou pas ?</li>
+          <li>3. Le tableau à trous : « se lever » aux six personnes.</li>
+          <li>4. Lire l’heure : et demie, et quart, moins le quart.</li>
+          <li>5. Tu t’enregistres — c’est ce que tu envoies au professeur.</li>
+          <li>6. Tu vérifies ce que tu sais.</li>
+        </ul>
+    <cosy-instruction>🔁 Tu peux répéter chaque étape autant de fois que tu veux. Rien n’est chronométré.</cosy-instruction>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-hw-routine-pronominaux-heure-s2" title="1. Le pronom réfléchi" stage="grammar" homework="true">
+    <p>Un verbe <strong>pronominal</strong> garde un pronom qui renvoie au sujet : <em>je me lève</em>, <em>tu te lèves</em>, <em>il se lève</em>.</p>
+    <p>Le pronom change avec la personne : <strong>me, te, se, nous, vous, se</strong>.</p>
+    <p>Sans le pronom, le verbe change de sens : <em>je lève</em> (je soulève quelque chose) n’est pas <em>je me lève</em> (je sors du lit).</p>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>On dit …</cosy-test-question-text>
+            <cosy-test-item correct="true">Je me lève à sept heures.</cosy-test-item>
+            <cosy-test-item>Je lève à sept heures.</cosy-test-item>
+            <cosy-test-item>Je me lève sept heures.</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>« tu » + « se coucher » donne …</cosy-test-question-text>
+            <cosy-test-item correct="true">tu te couches</cosy-test-item>
+            <cosy-test-item>tu se couches</cosy-test-item>
+            <cosy-test-item>tu couches</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>« nous » + « se lever » donne …</cosy-test-question-text>
+            <cosy-test-item correct="true">nous nous levons</cosy-test-item>
+            <cosy-test-item>nous se levons</cosy-test-item>
+            <cosy-test-item>nous me levons</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-hw-routine-pronominaux-heure-s3" title="2. Le tri : pronominal ou pas ?" stage="practice" homework="true">
+    <cosy-instruction>📦 Deux cases : les verbes qui prennent un pronom, et les autres.</cosy-instruction>
+    <cosy-sort id="fr-hw7-sort">
+      <cosy-sort-box label="pronominal" emoji="🔵"/>
+      <cosy-sort-box label="pas de pronom" emoji="🟠"/>
+      <cosy-sort-item box="0">se réveiller</cosy-sort-item>
+      <cosy-sort-item box="0">se lever</cosy-sort-item>
+      <cosy-sort-item box="0">se coucher</cosy-sort-item>
+      <cosy-sort-item box="1">travailler</cosy-sort-item>
+      <cosy-sort-item box="1">déjeuner</cosy-sort-item>
+      <cosy-sort-item box="1">dormir</cosy-sort-item>
+      </cosy-sort>
+    <cosy-instruction>👀 Maintenant le tableau : remets la forme du verbe dans chaque trou.</cosy-instruction>
+    <cosy-table id="fr-hw7-table" caption="se lever, six personnes" hint="👆 Choisis la forme, puis pose-la dans le trou.">
+      <cosy-table-head>
+        <cosy-table-cell>Personne</cosy-table-cell>
+        <cosy-table-cell>Forme</cosy-table-cell>
+        <cosy-table-cell>Exemple</cosy-table-cell>
+      </cosy-table-head>
+      <cosy-table-row>
+        <cosy-table-cell>je</cosy-table-cell>
+        <cosy-table-cell gap="me lève"/>
+        <cosy-table-cell>je me lève à sept heures</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>tu</cosy-table-cell>
+        <cosy-table-cell gap="te lèves"/>
+        <cosy-table-cell>tu te lèves à sept heures</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>il / elle</cosy-table-cell>
+        <cosy-table-cell gap="se lève"/>
+        <cosy-table-cell>il se lève à sept heures</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>nous</cosy-table-cell>
+        <cosy-table-cell gap="nous levons"/>
+        <cosy-table-cell>nous nous levons à sept heures</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>vous</cosy-table-cell>
+        <cosy-table-cell gap="vous levez"/>
+        <cosy-table-cell>vous vous levez à sept heures</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>ils / elles</cosy-table-cell>
+        <cosy-table-cell gap="se lèvent"/>
+        <cosy-table-cell>ils se lèvent à sept heures</cosy-table-cell>
+      </cosy-table-row>
+    </cosy-table>
+    <p>Regarde « nous » et « vous » : le pronom apparaît <strong>deux fois</strong> — <em>nous <strong>nous</strong> levons</em>.</p>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-hw-routine-pronominaux-heure-s4" title="3. Lire l’heure" stage="practice" homework="true">
+    <p>L’heure se dit avec <strong>à</strong> : <em>à sept heures</em>. Jamais « en sept heures ».</p>
+    <p><strong>et demie</strong> (30), <strong>et quart</strong> (15), <strong>moins le quart</strong> (45).</p>
+    <cosy-table id="fr-hw7-times" caption="Quatre heures à lire" hint="👆 Choisis ce qu’on dit, puis pose-le dans le trou.">
+      <cosy-table-head>
+        <cosy-table-cell>Heure</cosy-table-cell>
+        <cosy-table-cell>On dit</cosy-table-cell>
+        <cosy-table-cell>Prononciation</cosy-table-cell>
+      </cosy-table-head>
+      <cosy-table-row>
+        <cosy-table-cell>7 h 00</cosy-table-cell>
+        <cosy-table-cell gap="sept heures"/>
+        <cosy-table-cell>[sɛt œʁ]</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>7 h 30</cosy-table-cell>
+        <cosy-table-cell gap="sept heures et demie"/>
+        <cosy-table-cell>[sɛt œʁ e dəmi]</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>8 h 15</cosy-table-cell>
+        <cosy-table-cell gap="huit heures et quart"/>
+        <cosy-table-cell>[ɥit œʁ e kaʁ]</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>9 h 45</cosy-table-cell>
+        <cosy-table-cell gap="dix heures moins le quart"/>
+        <cosy-table-cell>[diz œʁ mwɛ̃ lə kaʁ]</cosy-table-cell>
+      </cosy-table-row>
+    </cosy-table>
+    <cosy-blockquote>Je me lève à sept heures.
+    Je déjeune à midi et demie.
+    Je rentre à la maison à six heures.
+    Je me couche à onze heures.</cosy-blockquote>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>« 7 h 30 » se dit …</cosy-test-question-text>
+            <cosy-test-item correct="true">sept heures et demie</cosy-test-item>
+            <cosy-test-item>sept heures et trente</cosy-test-item>
+            <cosy-test-item>sept et demie heures</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>On dit …</cosy-test-question-text>
+            <cosy-test-item correct="true">à huit heures</cosy-test-item>
+            <cosy-test-item>en huit heures</cosy-test-item>
+            <cosy-test-item>sur huit heures</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>« 9 h 45 » se dit …</cosy-test-question-text>
+            <cosy-test-item correct="true">dix heures moins le quart</cosy-test-item>
+            <cosy-test-item>neuf heures quarante-cinq</cosy-test-item>
+            <cosy-test-item>dix heures et quart</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-hw-routine-pronominaux-heure-s5" title="4. À toi : lis et enregistre" stage="practice" homework="true">
+    <cosy-instruction>🗣️ Lis ta journée à voix haute. D’abord doucement, puis à vitesse normale.</cosy-instruction>
+    <cosy-blockquote>Je me réveille à sept heures.
+    Je me lève à sept heures et demie.
+    Je prends le petit-déjeuner, puis je vais au travail.
+    Je rentre à la maison à six heures et je cuisine.
+    Je me couche à onze heures.</cosy-blockquote>
+    <p>Chaque phrase a le pronom et l’heure : <em>je <strong>me</strong> lève</em>, <em>à sept heures et demie</em>.</p>
+    <cosy-record time="75"/>
+    <cosy-instruction>🔁 Réécoute-toi : est-ce que tu as dit « je lève » ? Il manque le pronom.</cosy-instruction>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-hw-routine-pronominaux-heure-s6" title="5. Vérifie" stage="freer-practice" homework="true">
+    <cosy-instruction>✅ Quatre questions, puis ta journée en trois phrases.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>On dit …</cosy-test-question-text>
+            <cosy-test-item correct="true">Je me couche à onze heures.</cosy-test-item>
+            <cosy-test-item>Je couche à onze heures.</cosy-test-item>
+            <cosy-test-item>Je me couche onze heures.</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>« ils » + « se lever » donne …</cosy-test-question-text>
+            <cosy-test-item correct="true">ils se lèvent</cosy-test-item>
+            <cosy-test-item>ils se lève</cosy-test-item>
+            <cosy-test-item>ils nous lèvent</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>« 8 h 15 » se dit …</cosy-test-question-text>
+            <cosy-test-item correct="true">huit heures et quart</cosy-test-item>
+            <cosy-test-item>huit heures et quinze</cosy-test-item>
+            <cosy-test-item>huit et quart heures</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>« toujours » se place …</cosy-test-question-text>
+            <cosy-test-item correct="true">après le verbe</cosy-test-item>
+            <cosy-test-item>avant le sujet</cosy-test-item>
+            <cosy-test-item>à la fin de la phrase</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-essay>
+          <cosy-essay-topic>Écris trois phrases de ta journée avec le pronom et l’heure. Exemple : « Je me réveille à sept heures. Je me lève à sept heures et demie. »</cosy-essay-topic>
+        </cosy-essay>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w3-hw-routine-pronominaux-heure-s7" title="6. La fin" stage="wrap-up" homework="true">
+    <cosy-instruction>✅ Maintenant tu sais :</cosy-instruction>
+    <ul>
+          <li>le pronom réfléchi : <strong>me, te, se, nous, vous, se</strong> — <em>je me lève</em> ;</li>
+          <li>« se lever » : je me lève, tu te lèves, il se lève, nous nous levons ;</li>
+          <li>l’heure avec <strong>à</strong> : <em>à sept heures et demie</em> ;</li>
+          <li><strong>et quart</strong> (15), <strong>moins le quart</strong> (45).</li>
+        </ul>
+    <p>Prochaine étape : le logement de la leçon 10 — <em>il y a</em>, les pièces, et les adjectifs.</p>
+    <cosy-instruction>🏠 Devoir terminé. Envoie ton enregistrement au professeur.</cosy-instruction>
+  </cosy-slide>
+</cosy-lesson>

@@ -8,7 +8,7 @@ This report follows the content: a course is **complete** only when every roadma
 
 | Family | Active | Complete | Partial | Announced | Hidden | Lessons available | Lessons planned | Median course speaking share |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| General | 27 | 27 | 0 | 0 | 47 | 2350 | 0 | 50% |
+| General | 27 | 27 | 0 | 0 | 47 | 2352 | 0 | 50% |
 | Spoken | 13 | 12 | 1 | 0 | 5 | 805 | 30 | 85% |
 | Relocation | 0 | 0 | 0 | 0 | 4 | 0 | 0 | — |
 | Exam | 8 | 8 | 0 | 0 | 1 | 200 | 0 | 20% |
@@ -69,7 +69,7 @@ The bands below come from available lesson files, not from the declared plan. A 
 | EN | c1 | general-en-c1 | complete | 94/94 | curriculums/en/general/C1.json | 40–80 (med 65) | 60, 65, 90 |
 | EN | c2 | general-en-c2 | complete | 65/65 | curriculums/en/general/C2.json | 45–80 (med 50) | 60, 90 |
 | ES | a1 | general-es-a1 | complete | 65/65 | curriculums/es/general/A1.json | 55–55 (med 55) | 60 |
-| FR | a1 | general-fr-a1 | complete | 161/161 | curriculums/fr/general/A1.json | 60–60 (med 60) | 60 |
+| FR | a1 | general-fr-a1 | complete | 163/163 | curriculums/fr/general/A1.json | 60–60 (med 60) | 60 |
 | FR | a2 | general-fr-a2 | complete | 65/65 | curriculums/fr/general/A2.json | 45–70 (med 50) | 60, 90 |
 | FR | b1 | general-fr-b1 | complete | 65/65 | curriculums/fr/general/B1.json | 45–70 (med 50) | 60, 90 |
 | FR | b2 | general-fr-b2 | complete | 65/65 | curriculums/fr/general/B2.json | 45–75 (med 50) | 60, 90 |

@@ -148,7 +148,8 @@ test('the roadmap hands out the week 1 homework in lesson order', () => {
   assert.deepEqual(homework.map((item) => item.id),
     ['fr-a1-w1-hw-phonetique-ou-u', 'fr-a1-w1-hw-elision-e-muet',
      'fr-a1-w1-hw-possessifs-mon-ma-mes', 'fr-a1-w1-hw-nombres-prix-age',
-     'fr-a1-w2-hw-metiers-feminin', 'fr-a1-w2-hw-ville-il-y-a']);
+     'fr-a1-w2-hw-metiers-feminin', 'fr-a1-w2-hw-ville-il-y-a',
+     'fr-a1-w3-hw-routine-pronominaux-heure', 'fr-a1-w3-hw-loisirs-aimer-jouer-faire']);
   for (const entry of homework) assert.match(entry.unit, /Devoirs — Semaine \d/);
 });
 
@@ -281,4 +282,51 @@ test('the city deck asks for the five prepositions', () => {
   const tables = [...villeDoc.querySelectorAll('cosy-table')];
   const gaps = [...tables[0].querySelectorAll('cosy-table-cell[gap]')].map((cell) => cell.getAttribute('gap'));
   assert.deepEqual(gaps, ['à côté de', 'en face de', 'près de', 'dans', 'loin']);
+});
+
+// Week 3 homework: the reflexive pronoun and the clock, then the three verbs of leisure. Both decks
+// sort a decision the learner has to make rather than a vocabulary list.
+const ROUTINE = join(ROOT, 'lessons', 'general-french-a1', 'fr-a1-w3-hw-routine-pronominaux-heure.xml');
+const LOISIRS = join(ROOT, 'lessons', 'general-french-a1', 'fr-a1-w3-hw-loisirs-aimer-jouer-faire.xml');
+const routineDoc = parse(readFileSync(ROUTINE, 'utf8'));
+const loisirsDoc = parse(readFileSync(LOISIRS, 'utf8'));
+
+test('the routine deck separates reflexive verbs from the rest', () => {
+  const boxes = [...routineDoc.querySelectorAll('cosy-sort-box')];
+  assert.deepEqual(boxes.map((box) => box.getAttribute('label')), ['pronominal', 'pas de pronom']);
+  const items = [...routineDoc.querySelectorAll('cosy-sort-item')];
+  assert.equal(items.length, 6);
+  for (const item of items) {
+    const verb = item.textContent.trim();
+    const expected = verb.startsWith('se ') ? '0' : '1';
+    assert.equal(item.getAttribute('box'), expected, verb);
+  }
+});
+
+test('the routine deck conjugates se lever and reads four clock times', () => {
+  const tables = [...routineDoc.querySelectorAll('cosy-table')];
+  const forms = [...tables[0].querySelectorAll('cosy-table-cell[gap]')].map((cell) => cell.getAttribute('gap'));
+  assert.deepEqual(forms, ['me lève', 'te lèves', 'se lève', 'nous levons', 'vous levez', 'se lèvent']);
+  const times = [...tables[1].querySelectorAll('cosy-table-cell[gap]')].map((cell) => cell.getAttribute('gap'));
+  assert.deepEqual(times, ['sept heures', 'sept heures et demie', 'huit heures et quart',
+                           'dix heures moins le quart']);
+});
+
+test('the leisure deck separates pleasure from ability', () => {
+  const boxes = [...loisirsDoc.querySelectorAll('cosy-sort-box')];
+  assert.deepEqual(boxes.map((box) => box.getAttribute('label')), ['j’aime', 'je sais']);
+  const items = [...loisirsDoc.querySelectorAll('cosy-sort-item')];
+  assert.equal(items.length, 6);
+  for (const item of items) {
+    const sentence = item.textContent.trim();
+    const expected = sentence.startsWith('J’aime') ? '0' : '1';
+    assert.equal(item.getAttribute('box'), expected, sentence);
+  }
+});
+
+test('the leisure deck keeps the contractions au, aux and du', () => {
+  const table = loisirsDoc.querySelector('cosy-table');
+  const gaps = [...table.querySelectorAll('cosy-table-cell[gap]')].map((cell) => cell.getAttribute('gap'));
+  assert.deepEqual(gaps, ['nager', 'nager', 'au football', 'du sport', 'aux jeux vidéo', 'de la photo']);
+  for (const gap of gaps) assert.ok(!/ à le | de le /.test(gap), `${gap} keeps a split article`);
 });

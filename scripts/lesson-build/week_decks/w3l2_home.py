@@ -4,7 +4,7 @@ Twelve places in a home, then «there is / there are» — the sentence a learne
 where they live. Each language states its own device: there is/there are, il y a, c'è/ci sono,
 есть, υπάρχει/υπάρχουν. The second rule recycles the adjectives from lesson 5 to describe a home.
 """
-from .common import Deck, S, CREDIT, ins, quote, inp, rec, match, vocab, pairs, test, select, sort, link, essay, bullets, para, word
+from .common import Deck, add_board, S, CREDIT, ins, quote, inp, rec, match, vocab, pairs, test, select, sort, link, essay, bullets, para, word
 
 SLUGS = {
     'en': 'my-home',
@@ -482,6 +482,40 @@ T['el'] = dict(
 )
 
 
+# Twelve glosses in the order of WORDS: what happens there, or what you do with it. « on y dort » can
+# only be the bedroom, and « on monte et on descend » can only be the stairs.
+GLOSS = {
+    'en': ['the whole building you live in', 'a home inside a bigger building', 'you cook there',
+           'you sleep there', 'you wash there', 'you watch TV there', 'outside, with plants',
+           'outside, up high', 'you open it to go in', 'you look out through it',
+           'you go up and down', 'it opens the door'],
+    'fr': ['tout le bâtiment où on habite', 'un logement dans un immeuble', 'on y prépare les repas',
+           'on y dort', 'on s’y lave', 'on y regarde la télé', 'dehors, avec des plantes',
+           'dehors, en hauteur', 'on l’ouvre pour entrer', 'on regarde dehors par là',
+           'on monte et on descend', 'on ouvre la porte avec'],
+    'it': ['tutto l’edificio dove abiti', 'una casa dentro un palazzo', 'si preparano i pasti',
+           'si dorme', 'ci si lava', 'si guarda la TV', 'fuori, con le piante', 'fuori, in alto',
+           'si apre per entrare', 'si guarda fuori da lì', 'si sale e si scende',
+           'apre la porta'],
+    'ru': ['всё здание, где живут', 'жильё в большом доме', 'там готовят еду', 'там спят',
+           'там моются', 'там смотрят телевизор', 'на улице, с растениями', 'на улице, высоко',
+           'её открывают, чтобы войти', 'через него смотрят наружу',
+           'по ней поднимаются и спускаются', 'им открывают дверь'],
+    'el': ['όλο το κτίριο που μένεις', 'ένα σπίτι μέσα σε πολυκατοικία', 'εκεί μαγειρεύεις',
+           'εκεί κοιμάσαι', 'εκεί πλένεσαι', 'εκεί βλέπεις τηλεόραση', 'έξω, με φυτά',
+           'έξω, ψηλά', 'την ανοίγεις για να μπεις', 'από εκεί βλέπεις έξω',
+           'ανεβαίνεις και κατεβαίνεις', 'ανοίγει την πόρτα'],
+}
+
+REVIEW = {
+    'en': '↔️ Twelve places at home: join each with what you do there.',
+    'fr': '↔️ Douze endroits : relie chaque endroit à ce qu’on y fait.',
+    'it': '↔️ Dodici luoghi di casa: unisci ognuno a ciò che si fa lì.',
+    'ru': '↔️ Двенадцать мест в доме: соедини место с тем, что там делают.',
+    'el': '↔️ Δώδεκα μέρη του σπιτιού: ένωσε το καθένα μ’ αυτό που κάνεις εκεί.',
+}
+
+
 def build(lang):
     t = T[lang]
     s = S[lang]
@@ -579,4 +613,7 @@ def build(lang):
             CREDIT,
         ]),
     ]
+    board = [(row['word'], gloss) for row, gloss in zip(words, GLOSS[lang])]
+    assert len(board) == len(words), f'{lang}: {len(board)} glosses for {len(words)} words'
+    slides = add_board(slides, 1, f'{lang}-w3l2-definitions', REVIEW[lang], board, words)
     return Deck(lang, 'w3-l2', SLUGS[lang], t['title'], t['unit'], slides)
