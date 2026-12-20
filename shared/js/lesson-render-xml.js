@@ -220,7 +220,7 @@
           drags.forEach(d => dragWords.push(d.textContent.trim()));
 
           output += `<div style="background: var(--subtle-surface, #f8fafc); border: 1px solid var(--cosy-paper-rule); border-radius: 8px; padding: 16px; margin: 16px 0;">`;
-          output += `<div style="margin-bottom: 12px; font-weight: 600; font-size: 0.85rem; color: var(--cosy-color-ink-muted, var(--cosy-color-ink-muted));">Word Bank (Choose the missing words):</div>`;
+          output += `<div style="margin-bottom: 12px; font-weight: 600; font-size: 0.85rem; color: var(--cosy-color-ink-muted, #5C5957);">Word Bank (Choose the missing words):</div>`;
           output += `<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;">`;
           dragWords.forEach(w => {
             output += `<span style="background: var(--student-light); color: var(--student-primary); border: 1px solid #bae6fd; font-weight: 600; padding: 4px 10px; border-radius: 16px; font-size: 0.85rem;">${w}</span>`;

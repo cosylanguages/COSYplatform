@@ -4,6 +4,13 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { JSDOM } = require('jsdom');
 
+const PRACTICE = path.join(__dirname, '../../COSYpractice/data/daily');
+if (!fs.existsSync(PRACTICE)) {
+  // Same environment gap as course-daily: the bank is in the sibling practice repo.
+  test('the student daily strip needs the COSYpractice checkout', { skip: 'COSYpractice is not on this machine' }, () => {});
+  return;
+}
+
 const core = require('../shared/js/course-daily-core.js');
 const coreSource = fs.readFileSync(path.join(__dirname, '../shared/js/course-daily-core.js'), 'utf8');
 const uiSource = fs.readFileSync(path.join(__dirname, '../shared/js/student-daily.js'), 'utf8');

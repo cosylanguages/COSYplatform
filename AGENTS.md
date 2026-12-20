@@ -31,8 +31,9 @@ node scripts/verify-course-catalog.js           # check live catalog coverage; n
 ```
 
 `tests/course-daily.test.js` and `tests/student-daily.render.test.js` read the sibling checkout
-`/workspace/COSYpractice` and fail with ENOENT when it is not on the machine. That is an environment
-gap, not a regression.
+`/workspace/COSYpractice`. When it is absent they now **skip with a reason** instead of throwing while
+the file loads — a permanent red that reads exactly like a regression is the worst property a test can
+have. `tests/environment-skips.test.js` fails if the guard is removed or placed after the read.
 
 ## A1 week decks (XML lessons)
 - The five `lessons/general-<lang>-a1/` folders hold two formats: the old ten-slide `.json` decks and
@@ -3451,6 +3452,22 @@ Still duplicated, and the next candidates: `renderJsonSlideToStudentHtml` (297 l
 `classroom.html` keeps `renderXmlNodeToClassroomHtml` (291) plus `renderJsonSlideToClassroomHtml` (101)
 because the live room skins the same content with its own classes and live-answer hooks. The classroom
 reads `tag` from a declared local, so it does not share the teacher's bug.
+
+## Guards that were themselves broken (2026-12-20)
+
+Three of this audit's own instruments had holes, and each was found by using it.
+
+- **`check:assets` ignored an asset it had never seen.** `check_asset_versions.js` failed a *changed*
+  file whose `?v=` had not moved, but a file **absent from the record** passed silently — so the three
+  modules added in one week (`lesson-render-xml.js`, `lesson-grading.js`, `studio-deck.js`) were the
+  only ones nothing had a hash for, and the check said "106 assets match". It now fails on an
+  unrecorded reference, the three are recorded, and `tests/asset-version-record.test.js` runs the
+  check itself. Negative control: deleting one entry fails both of its tests.
+- **`var(--x, var(--x))`** — a fallback that names itself falls back to nothing. Sixteen copies sat in
+  `student.html`; they now name the token's real value (`#5C5957`), and
+  `tests/css-var-fallbacks.test.js` fails on any self-reference in the pages or `shared/js`.
+- **A suite that needs a sibling checkout** threw while loading, so `npm test` read "2 failed" on every
+  machine without `/workspace/COSYpractice`. Both now skip with a reason; see the Commands section.
 
 ## Slide and task banners (2026-12-20)
 - `section_kind()` in `scripts/lesson-build/week_decks/common.py` classifies a slide as `warm-up`,

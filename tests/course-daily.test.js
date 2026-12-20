@@ -5,6 +5,14 @@ const path = require('node:path');
 
 const core = require('../shared/js/course-daily-core.js');
 
+const PRACTICE = path.join(__dirname, '../../COSYpractice/data/daily');
+if (!fs.existsSync(PRACTICE)) {
+  // The bank lives in the sibling practice repo. Absent, this file used to throw on load and read
+  // as a broken test; an environment gap is a skip, and CI (which clones the repo) still runs it.
+  test('course daily challenges need the COSYpractice checkout', { skip: 'COSYpractice is not on this machine' }, () => {});
+  return;
+}
+
 const bank = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/daily/en/course-challenges.json'), 'utf8'));
 const speaking = JSON.parse(fs.readFileSync(path.join(__dirname, '../../COSYpractice/data/daily/en/speaking.json'), 'utf8'));
 const writing = JSON.parse(fs.readFileSync(path.join(__dirname, '../../COSYpractice/data/daily/en/writing.json'), 'utf8'));
