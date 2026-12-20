@@ -3595,7 +3595,9 @@ curriculum's `1.N X` — and the deck titles cannot be rebuilt here (that needs 
 course roadmap once, caches it, and returns the roadmap title for a lesson path, or null for a deck the roadmap
 does not list. `teacher.html`, `student.html` and `classroom.html` print that title when the lesson was opened with
 `?course=`, so the catalog and the page agree; a lesson opened by URL keeps the deck's own title. The classroom's
-material selector (`lessonTitleFor`) prefers it too. The deck title is still what `data/lesson-index.json` indexes,
+material selector (`lessonTitleFor`) prefers it too, and so does the journey rail — **`classroom.html` had three
+`getElementById("lesson-title")` calls and no such element**, so the room never printed a lesson name at all
+outside the recap panel; the rail is where it goes, and the dead lookups are gone. The deck title is still what `data/lesson-index.json` indexes,
 which is the right fallback for the 19 decks the two English A1 roadmaps share but do not list.
 
 **A student could not open their homework.** `CosyTaughtLessons.isOpen` gates every lesson on

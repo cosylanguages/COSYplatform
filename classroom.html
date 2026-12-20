@@ -2344,8 +2344,8 @@
       window.CosyLessonTitle.forLesson(courseId, lessonPath).then(title => {
         if (!title || title === currentLessonTitle) return;
         currentLessonTitle = title;
-        const titleEl = document.getElementById("lesson-title");
-        if (titleEl) titleEl.innerText = title;
+        // The journey rail is where the room shows the lesson's name.
+        if (typeof updateClassroomJourney === 'function') updateClassroomJourney();
       }).catch(() => {});
     }
 
@@ -2360,8 +2360,6 @@
       currentLessonMeta = null;
       currentLessonLanguage = cosyLesson ? (cosyLesson.getAttribute("language") || "").toLowerCase() : "";
       applyLessonLanguage(currentLessonLanguage);
-      const titleEl = document.getElementById("lesson-title");
-      if (titleEl) titleEl.innerText = title;
       applyRoadmapLessonTitle();
 
       const slideEls = xmlDoc.querySelectorAll("cosy-slide");
@@ -2393,8 +2391,6 @@
         currentLessonLanguage = String(jsonData.language).toLowerCase();
         applyLessonLanguage(currentLessonLanguage);
       }
-      const titleEl = document.getElementById("lesson-title");
-      if (titleEl) titleEl.innerText = jsonData.title || "Live Lesson";
       applyRoadmapLessonTitle();
       if (!jsonData.slides || jsonData.slides.length === 0) return;
 
