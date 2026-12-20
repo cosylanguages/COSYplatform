@@ -3,7 +3,7 @@
  *
  * The server says which lessons those are (public.list_my_taught_lessons()). This module
  * turns that into three small decisions the student page asks:
- *   - isOpen(state, lessonPath)      may this lesson be opened?
+ *   - isOpen(state, lessonPath)      may this lesson be opened? A homework deck always is.
  *   - scopeCourses(state, courses)   which courses are listed?
  *   - the HTML for a locked lesson and a locked roadmap card.
  *
@@ -72,11 +72,16 @@
     }
   }
 
+  // A homework deck is self-study: the learner does it alone, so it is open from the day the
+  // course is. `sync_week_roadmaps.py` names them `xx-a1-wN-hw-<slug>.xml`.
+  const HOMEWORK = /(^|[/-])hw([-/]|$)/;
+
   function isOpen(state, lessonPath) {
     if (!state) return true;
     const path = String(lessonPath || '').trim();
     if (!path) return false;
     if (path.startsWith(STUDIO_PREFIX)) return true;
+    if (HOMEWORK.test(path.split('/').pop() || '')) return true;
     return state.paths.has(path);
   }
 

@@ -28,6 +28,7 @@
   <script src="shared/js/auth-sso.js?v=20261207-2"></script>
   <script src="shared/js/ui-toast.js?v=20261207-3"></script>
   <script src="shared/js/lesson-resolver.js?v=20261211-2"></script>
+  <script src="shared/js/lesson-title.js?v=20261220-1"></script>
   <script src="shared/js/lesson-vocab.js?v=20261218-3"></script>
   <script src="shared/js/lesson-sound.js?v=20261218-1"></script>
   <script src="shared/js/lesson-word-card.js?v=20261220-2"></script>
@@ -2126,6 +2127,13 @@
     // falling back to a readable version of the file name.
     async function lessonTitleFor(lessonPath) {
       try {
+        const courseId = new URLSearchParams(location.search).get('course');
+        if (courseId && window.CosyLessonTitle) {
+          const roadmapTitle = await window.CosyLessonTitle.forLesson(courseId, lessonPath);
+          if (roadmapTitle) return roadmapTitle;
+        }
+      } catch (e) { /* no roadmap: fall through to the index */ }
+      try {
         const all = await loadLessonIndex();
         const hit = all.find(l => l.path === lessonPath);
         if (hit && hit.title) return hit.title;
@@ -2327,6 +2335,20 @@
       }
     }
 
+    // The catalog names a lesson with its roadmap title; the deck carries its own. Print the
+    // catalog's name in the classroom header too, so one lesson does not read as two.
+    function applyRoadmapLessonTitle() {
+      const courseId = new URLSearchParams(location.search).get('course');
+      const lessonPath = currentLessonPath;
+      if (!courseId || !lessonPath || !window.CosyLessonTitle) return;
+      window.CosyLessonTitle.forLesson(courseId, lessonPath).then(title => {
+        if (!title || title === currentLessonTitle) return;
+        currentLessonTitle = title;
+        const titleEl = document.getElementById("lesson-title");
+        if (titleEl) titleEl.innerText = title;
+      }).catch(() => {});
+    }
+
     function parseXmlLessonToSlides(xmlText) {
       resetLessonAnswerMetadata();
       resetStageHistory();
@@ -2340,6 +2362,7 @@
       applyLessonLanguage(currentLessonLanguage);
       const titleEl = document.getElementById("lesson-title");
       if (titleEl) titleEl.innerText = title;
+      applyRoadmapLessonTitle();
 
       const slideEls = xmlDoc.querySelectorAll("cosy-slide");
       if (slideEls.length === 0) return;
@@ -2372,6 +2395,7 @@
       }
       const titleEl = document.getElementById("lesson-title");
       if (titleEl) titleEl.innerText = jsonData.title || "Live Lesson";
+      applyRoadmapLessonTitle();
       if (!jsonData.slides || jsonData.slides.length === 0) return;
 
       dynamicSlides = [];

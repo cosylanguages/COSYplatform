@@ -443,6 +443,7 @@
   <script src="shared/js/grammar-focus.js?v=20261207-3"></script>
   <script src="shared/js/lesson-skin.js?v=20261220-2"></script>
   <script src="shared/js/lesson-resolver.js?v=20261211-2"></script>
+  <script src="shared/js/lesson-title.js?v=20261220-1"></script>
   <script src="shared/js/lesson-vocab.js?v=20261218-3"></script>
   <script src="shared/js/lesson-sound.js?v=20261218-1"></script>
   <script src="shared/js/lesson-word-card.js?v=20261220-2"></script>
@@ -2096,6 +2097,7 @@
         }
         window.currentStudentLessonTitle = lessonTitle;
         renderStudentLessonUI();
+        applyRoadmapLessonTitle(urlParams.get('course'), lessonPath);
 
         window.onkeydown = function(e) {
           const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : "";
@@ -2126,6 +2128,18 @@
       }
     }
 
+    // The catalog names a lesson with its roadmap title; the deck carries its own. Print the
+    // catalog's name here too, so one lesson does not read as two.
+    function applyRoadmapLessonTitle(courseId, lessonPath) {
+      if (!courseId || !window.CosyLessonTitle) return;
+      window.CosyLessonTitle.forLesson(courseId, lessonPath).then(title => {
+        if (!title) return;
+        window.currentStudentLessonTitle = title;
+        const el = document.getElementById('lesson-page-title');
+        if (el) el.textContent = title;
+      }).catch(() => {});
+    }
+
     function renderStudentLessonUI() {
       const appRoot = document.getElementById('app-root');
       const lessonTitle = window.currentStudentLessonTitle;
@@ -2147,7 +2161,7 @@
           ` : ''}
           <div class="lesson-nav-header">
             <a href="${backHref}" class="back-btn">← Back to Course</a>
-            <span style="font-weight: 700; color: var(--cosy-color-ink, #0f172a); font-size: 1.1rem;">${lessonTitle}</span>
+            <span id="lesson-page-title" style="font-weight: 700; color: var(--cosy-color-ink, #0f172a); font-size: 1.1rem;">${lessonTitle}</span>
             <div style="display: flex; gap: 8px; align-items: center;">
               ${backCourse ? `<a class="slide-nav-btn" style="text-decoration: none;" href="homework.html?course=${encodeURIComponent(backCourse)}&lesson=${encodeURIComponent(lessonParam || window.currentStudentLessonPath || '')}${enrollmentParam ? `&enrollment=${encodeURIComponent(enrollmentParam)}` : ''}">Homework</a>` : ''}
               <button class="slide-nav-btn" onclick="toggleStudentViewMode()">${window.studentViewModeAll ? 'Single Slide' : 'Scroll All'}</button>

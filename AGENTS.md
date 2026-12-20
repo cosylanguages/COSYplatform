@@ -3580,3 +3580,42 @@ which is the check that would have caught the English word on a French lesson.
 
 The one artwork the script cannot touch: `{lang}-vocabulary.jpg`, `{lang}-grammar.jpg`,
 `{lang}-dialogue.jpg` and the `{lang}-a1-w1-*` covers, which the owner supplied already lettered.
+
+## One name per lesson, homework that opens, and two layout shifts (2026-12-20)
+
+**A lesson had two names.** The catalog, the teacher roadmap and the student roadmap list a lesson by its
+`roadmaps/*.json` title (`1.1 Bonjour ! Je m'appelle … Un café ou un thé ?`); the lesson page printed the deck's
+own `<cosy-lesson title>` (`Semaine 1 · Leçon 1 — Bonjour ! Un café ou un thé ?`). Measured over every roadmap:
+**185 of 4 196 scheduled lessons disagree**, concentrated in the week decks of the five A1 courses and the spoken
+courses (`general-en-a1` 36, `general-fr-a1` 35, `general-ru-a1`/`general-it-a1`/`general-el-a1` 19 each). The two
+strings come from two generators — the week builder composes `Week 1 · Lesson 1 — X`, the roadmap keeps the
+curriculum's `1.N X` — and the deck titles cannot be rebuilt here (that needs COSYdata).
+
+`shared/js/lesson-title.js` (`CosyLessonTitle.forLesson(courseId, lessonPath)`) is the lookup: it fetches the
+course roadmap once, caches it, and returns the roadmap title for a lesson path, or null for a deck the roadmap
+does not list. `teacher.html`, `student.html` and `classroom.html` print that title when the lesson was opened with
+`?course=`, so the catalog and the page agree; a lesson opened by URL keeps the deck's own title. The classroom's
+material selector (`lessonTitleFor`) prefers it too. The deck title is still what `data/lesson-index.json` indexes,
+which is the right fallback for the 19 decks the two English A1 roadmaps share but do not list.
+
+**A student could not open their homework.** `CosyTaughtLessons.isOpen` gates every lesson on
+`list_my_taught_lessons()`, so on a granted course a student saw 177 rows and **0 links** — including the 16
+homework decks under `Devoirs — Semaine N`. Homework is done alone, so `isOpen` now always opens a path whose file
+name carries the `hw` token (`xx-a1-wN-hw-<slug>.xml`, the naming `sync_week_roadmaps.py` writes). Verified in the
+browser: 16 homework rows open, the other 161 stay locked.
+
+**The layout moved after the first paint, and it was measurable.** `layout-shift` entries with `sources` name the
+node that moved, so the complaint ("the size changes a few seconds after I enter") became four numbers:
+
+| page | before | cause | after |
+| --- | --- | --- | --- |
+| teacher course roadmap | 0.238 | 177 `taught-marker` boxes painted after the rows, ~63 px each | 0.004 |
+| teacher dashboard | 0.116 | the "Needs you" queue appearing pushed every card down | 0.049 |
+| student dashboard | 0.055 | `student-session-card` filling after paint | 0.055 |
+| teacher catalog | 0.018 | language chips re-rendered | 0.018 |
+
+`CosyTeacherTaughtLessons.load()` reads the students and marks, `renderCourseRoadmap` awaits it **before** writing
+the rows, paints each marker inline (`taughtMarker()`) and hands the same data to `mount({ data })` for the wiring
+only. `renderTeacherOverview` awaits `loadMyStudentsProgress`, `loadTeacherBlocks` and `loadTeacherSubmissions`
+before `mountTeacherShell`, so the queue is in place when the shell is painted. Both orders are guarded by
+`tests/teacher-page-layout.test.js`, because they are what regressed and a diff does not show them.
