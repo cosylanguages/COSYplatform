@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="el-a1-w4-l4-o-keros" level="A1" language="el"
+             title="Εβδομάδα 4 · Μάθημα 4 — Ο καιρός" unit="Εβδομάδα 4 — Ο χρόνος και οι εποχές">
+  <cosy-slide id="el-a1-w4-l4-o-keros-s1" title="1. Τι καιρό κάνει;" stage="warm-up" banner="lessons/_media/banners/task-warm-up.jpg">
+    <cosy-instruction>👀 Κοίτα. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>A: Τι καιρό κάνει σήμερα;
+    B: Κάνει κρύο και βρέχει.
+    A: Βρέχει εκεί;
+    B: Ναι, και έχει αέρα.
+    A: Πάρε μια ομπρέλα!
+    B: Έχω μία.</cosy-blockquote>
+    <cosy-instruction>🙋 Πες το.</cosy-instruction>
+    <cosy-input placeholder="Σήμερα … ."></cosy-input>
+    <cosy-instruction>🔁 Άλλη μία φορά. Αργά.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l4-o-keros-s2" title="2. Δώδεκα λέξεις του καιρού" stage="input" banner="lessons/_media/banners/el-vocabulary.jpg">
+    <cosy-instruction>🔗 Λέξη → εικόνα.</cosy-instruction>
+    <cosy-match id="el-w4l4-match">
+      <cosy-match-item src="lessons/_media/weather/weather-sun.svg" alt="1" answer="ο ήλιος"/>
+      <cosy-match-item src="lessons/_media/weather/weather-cloud.svg" alt="2" answer="ένα σύννεφο"/>
+      <cosy-match-item src="lessons/_media/weather/weather-rain.svg" alt="3" answer="η βροχή"/>
+      <cosy-match-item src="lessons/_media/weather/weather-snow.svg" alt="4" answer="το χιόνι"/>
+      <cosy-match-item src="lessons/_media/weather/weather-wind.svg" alt="5" answer="ο άνεμος"/>
+      <cosy-match-item src="lessons/_media/weather/weather-storm.svg" alt="6" answer="μια καταιγίδα"/>
+      <cosy-match-item src="lessons/_media/weather/weather-fog.svg" alt="7" answer="η ομίχλη"/>
+      <cosy-match-item src="lessons/_media/weather/weather-hot.svg" alt="8" answer="ζέστη"/>
+      <cosy-match-item src="lessons/_media/weather/weather-cold.svg" alt="9" answer="κρύο"/>
+      <cosy-match-item src="lessons/_media/weather/weather-umbrella.svg" alt="10" answer="μια ομπρέλα"/>
+      <cosy-match-item src="lessons/_media/weather/weather-rainbow.svg" alt="11" answer="ένα ουράνιο τόξο"/>
+      <cosy-match-item src="lessons/_media/weather/weather-forecast.svg" alt="12" answer="το δελτίο καιρού"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
+    <cosy-vocabulary title="Ο καιρός" language="el">
+      <cosy-vocabulary-item word="ο ήλιος" icon="lessons/_media/weather/weather-sun.svg" pos="noun" cosydata="el:ilios:noun" definition="το ουράνιο σώμα που δίνει φως" example="Ο ήλιος λάμπει στον ουρανό."/>
+      <cosy-vocabulary-item word="ένα σύννεφο" icon="lessons/_media/weather/weather-cloud.svg" pos="noun" cosydata="el:synnefo:noun" definition="λευκό ή γκρι σώμα στον ουρανό" example="Ένα λευκό σύννεφο καλύπτει τον ήλιο."/>
+      <cosy-vocabulary-item word="η βροχή" icon="lessons/_media/weather/weather-rain.svg" pos="noun" cosydata="el:vrochi:noun" definition="νερό που πέφτει από τα σύννεφα" example="Η βροχή πέφτει δυνατά έξω."/>
+      <cosy-vocabulary-item word="το χιόνι" icon="lessons/_media/weather/weather-snow.svg" pos="noun" cosydata="el:chioni:noun" definition="παγωμένος λευκός κρύσταλλος νερού" example="Το χιόνι καλύπτει το βουνό."/>
+      <cosy-vocabulary-item word="ο άνεμος" icon="lessons/_media/weather/weather-wind.svg" pos="noun" cosydata="el:anemos:noun" definition="το ρεύμα αέρα που φυσάει" example="Ο άνεμος είναι πολύ δυνατός."/>
+      <cosy-vocabulary-item word="μια καταιγίδα" icon="lessons/_media/weather/weather-storm.svg" pos="noun" cosydata="el:kataigida:noun" definition="Μια δυνατή βροχή με αέρα και κεραυνούς." example="Η καταιγίδα κράτησε όλη τη νύχτα."/>
+      <cosy-vocabulary-item word="η ομίχλη" icon="lessons/_media/weather/weather-fog.svg" pos="noun" cosydata="el:omichli:noun" definition="Ένα πυκνό σύννεφο κοντά στο έδαφος που μειώνει την ορατότητα." example="Η ομίχλη καλύπτει το βουνό."/>
+      <cosy-vocabulary-item word="ζέστη" icon="lessons/_media/weather/weather-hot.svg" pos="noun" cosydata="el:zesti:noun" definition="Υψηλή θερμοκρασία, όταν ο καιρός είναι πολύ θερμός." example="Το καλοκαίρι έχει πολλή ζέστη."/>
+      <cosy-vocabulary-item word="κρύο" icon="lessons/_media/weather/weather-cold.svg" pos="noun" cosydata="el:kryo:noun" definition="Χαμηλή θερμοκρασία, όταν ο καιρός είναι πολύ ψυχρός." example="Το χειμώνα κάνει κρύο."/>
+      <cosy-vocabulary-item word="μια ομπρέλα" icon="lessons/_media/weather/weather-umbrella.svg" pos="noun" cosydata="" definition="την ανοίγεις όταν βρέχει"/>
+      <cosy-vocabulary-item word="ένα ουράνιο τόξο" icon="lessons/_media/weather/weather-rainbow.svg" pos="noun" cosydata="el:ouranio-toxo:noun" definition="Το χρωματιστό τόξο που εμφανίζεται μετά τη βροχή." example="Μετά τη βροχή είδαμε ένα ουράνιο τόξο."/>
+      <cosy-vocabulary-item word="το δελτίο καιρού" icon="lessons/_media/weather/weather-forecast.svg" pos="noun" cosydata="" definition="στην τηλεόραση, μετά τις ειδήσεις"/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Ένωσε τα ζευγάρια.</cosy-instruction>
+    <cosy-pairs id="el-w4l4-pairs">
+      <cosy-pair left="ήλιος" right="ζέστη"/>
+      <cosy-pair left="βροχή" right="ομπρέλα"/>
+      <cosy-pair left="χιόνι" right="κρύο"/>
+      <cosy-pair left="άνεμος" right="σύννεφο"/>
+      </cosy-pairs>
+    <cosy-instruction>↔️ Δώδεκα λέξεις του καιρού: ένωσε καθεμιά με αυτό που κάνει.</cosy-instruction>
+    <cosy-pairs id="el-w4l4-definitions">
+      <cosy-pair left="ο ήλιος" right="λάμπει στον γαλάζιο ουρανό"/>
+      <cosy-pair left="ένα σύννεφο" right="είναι άσπρο ή γκρι στον ουρανό"/>
+      <cosy-pair left="η βροχή" right="νερό που πέφτει από τον ουρανό"/>
+      <cosy-pair left="το χιόνι" right="είναι άσπρο και κρύο"/>
+      <cosy-pair left="ο άνεμος" right="κουνάει τα φύλλα"/>
+      <cosy-pair left="μια καταιγίδα" right="βροντές και αστραπές"/>
+      <cosy-pair left="η ομίχλη" right="δεν βλέπεις μακριά"/>
+      <cosy-pair left="ζέστη" right="τριάντα βαθμοί, διψάς"/>
+      <cosy-pair left="κρύο" right="μείον πέντε, θέλεις παλτό"/>
+      <cosy-pair left="μια ομπρέλα" right="την ανοίγεις όταν βρέχει"/>
+      <cosy-pair left="ένα ουράνιο τόξο" right="επτά χρώματα μετά τη βροχή"/>
+      <cosy-pair left="το δελτίο καιρού" right="στην τηλεόραση, μετά τις ειδήσεις"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l4-o-keros-s3" title="3. Κάνει κρύο, βρέχει" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
+    <cosy-instruction>🔑 Διάβασε τον κανόνα.</cosy-instruction>
+    <ul>
+          <li><strong>Τι καιρό κάνει;</strong> — <strong>Κάνει κρύο.</strong></li>
+          <li><strong>Κάνει ζέστη.</strong></li>
+          <li><strong>Βρέχει.</strong> · <strong>Χιονίζει.</strong></li>
+          <li><strong>Κάνει</strong> + ουσιαστικό : κάνει κρύο, κάνει ζέστη.</li>
+        </ul>
+    <p>Προσοχή : στα ελληνικά λέμε <strong>κάνει κρύο</strong> με ουσιαστικό, όχι με επίθετο. Και το «βρέχει» / «χιονίζει» είναι ρήματα μόνα, χωρίς «κάνει».</p>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… καιρό κάνει;</cosy-test-question-text>
+            <cosy-test-item correct="true">Τι</cosy-test-item>
+            <cosy-test-item>Ποιος</cosy-test-item>
+            <cosy-test-item>Πώς</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… κρύο.</cosy-test-question-text>
+            <cosy-test-item correct="true">Κάνει</cosy-test-item>
+            <cosy-test-item>Είναι</cosy-test-item>
+            <cosy-test-item>Έχει</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… .</cosy-test-question-text>
+            <cosy-test-item correct="true">Βρέχει</cosy-test-item>
+            <cosy-test-item>Βρέχει κρύο</cosy-test-item>
+            <cosy-test-item>Κάνει βρέχει</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/el/grammar/a1/topics/o-kairos.html" label="Ο κανόνας: ο καιρός"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l4-o-keros-s4" title="4. Έχει ήλιο, έχει αέρα" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
+    <cosy-instruction>🔑 Διάβασε τον κανόνα.</cosy-instruction>
+    <ul>
+          <li><strong>Έχει ήλιο.</strong> · <strong>Έχει αέρα.</strong></li>
+          <li><strong>Έχει ομίχλη.</strong></li>
+          <li><strong>Έχει</strong> + αιτιατική : έχει ήλιο, έχει αέρα.</li>
+          <li>Το χειμώνα κάνει κρύο και χιονίζει.</li>
+        </ul>
+    <p>Για ένα πράγμα στον ουρανό χρησιμοποιούμε <strong>έχει</strong> : έχει ήλιο, έχει αέρα, έχει ομίχλη. Εναλλακτικά «κάνει κρύο» για τη θερμοκρασία.</p>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… ήλιο.</cosy-test-question-text>
+            <cosy-test-item correct="true">Έχει</cosy-test-item>
+            <cosy-test-item>Κάνει</cosy-test-item>
+            <cosy-test-item>Είναι</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… αέρα.</cosy-test-question-text>
+            <cosy-test-item correct="true">Έχει</cosy-test-item>
+            <cosy-test-item>Κάνει</cosy-test-item>
+            <cosy-test-item>Είναι</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Το χειμώνα … κρύο.</cosy-test-question-text>
+            <cosy-test-item correct="true">κάνει</cosy-test-item>
+            <cosy-test-item>είναι</cosy-test-item>
+            <cosy-test-item>έχει</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/el/grammar/a1/topics/to-rima-echo.html" label="Ο κανόνας: το ρήμα «έχω»"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l4-o-keros-s5" title="5. Εξάσκηση: ο καιρός εδώ" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>✅ Το κατάλαβες;</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… καιρό κάνει;</cosy-test-question-text>
+            <cosy-test-item correct="true">Τι</cosy-test-item>
+            <cosy-test-item>Ποιος</cosy-test-item>
+            <cosy-test-item>Πού</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… .</cosy-test-question-text>
+            <cosy-test-item correct="true">Χιονίζει</cosy-test-item>
+            <cosy-test-item>Χιονίζει κρύο</cosy-test-item>
+            <cosy-test-item>Κάνει χιονίζει</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… ομίχλη.</cosy-test-question-text>
+            <cosy-test-item correct="true">Έχει</cosy-test-item>
+            <cosy-test-item>Κάνει</cosy-test-item>
+            <cosy-test-item>Είναι</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Βρέχει.</cosy-select-item-title>
+      <cosy-select-item-title>Κάνει βρέχει.</cosy-select-item-title>
+      <cosy-select-item-title correct="true">Έχει αέρα.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Διάβασε: A + B. Μετά αλλάξτε.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l4-o-keros-s6" title="6. Ήχοι: χ, β, και τα διπλά" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+    <cosy-instruction>🔊 Άκου. Επανάλαβε μαζί μου.</cosy-instruction>
+    <cosy-blockquote>βρέχει /ˈvreçi/ — χ = /ç/
+    χιόνι /ˈçoni/ — χ = /ç/
+    κρύο /ˈkrio/ — δύο σύμφωνα
+    άνεμος /ˈanemos/ — πρώτο ο άτονο
+    ομπρέλα /omˈbrela/ — μπ = /b/</cosy-blockquote>
+    <ul>
+          <li>Το <strong>χ</strong> πριν από <strong>ι</strong> και <strong>ε</strong> είναι /ç/ : βρέχει, χιόνι.</li>
+          <li>Το <strong>μπ</strong> είναι /b/ : ομπρέλα.</li>
+          <li>Το <strong>κρ</strong> στο «κρύο» προφέρεται καθαρά, χωρίς φωνήεν ανάμεσα.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Το «χ» στο «χιόνι» είναι …</cosy-test-question-text>
+            <cosy-test-item correct="true">/ç/</cosy-test-item>
+            <cosy-test-item>/x/</cosy-test-item>
+            <cosy-test-item>/k/</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Το «μπ» στην «ομπρέλα» είναι …</cosy-test-question-text>
+            <cosy-test-item correct="true">/b/</cosy-test-item>
+            <cosy-test-item>/mp/</cosy-test-item>
+            <cosy-test-item>/p/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l4-o-keros-s7" title="7. Καλός καιρός ή κακός καιρός;" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
+    <cosy-instruction>📦 Βάλε κάθε λέξη στο κουτί της.</cosy-instruction>
+    <cosy-sort id="el-w4l4-sort">
+      <cosy-sort-box label="καλός καιρός" emoji="😀"/>
+      <cosy-sort-box label="κακός καιρός" emoji="😖"/>
+      <cosy-sort-item box="0">έχει ήλιο</cosy-sort-item>
+      <cosy-sort-item box="0">κάνει ζέστη</cosy-sort-item>
+      <cosy-sort-item box="0">ουράνιο τόξο</cosy-sort-item>
+      <cosy-sort-item box="0">είκοσι πέντε βαθμοί</cosy-sort-item>
+      <cosy-sort-item box="1">βρέχει</cosy-sort-item>
+      <cosy-sort-item box="1">καταιγίδα</cosy-sort-item>
+      <cosy-sort-item box="1">ομίχλη</cosy-sort-item>
+      <cosy-sort-item box="1">μείον δέκα</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l4-o-keros-s8" title="8. Ο διάλογος: στο τηλέφωνο" stage="input" banner="lessons/_media/banners/el-dialogue.jpg">
+    <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>A: Εμπρός;
+    B: Γεια σου! Τι καιρό κάνει εκεί;
+    A: Βρέχει. Κι εκεί;
+    B: Έχει ήλιο και κάνει ζέστη.
+    A: Τι καλά!
+    B: Θα βρεθούμε αύριο;
+    A: Ναι, αν δεν βρέχει.
+    B: Πάρε μια ομπρέλα!</cosy-blockquote>
+    <cosy-instruction>📚 4 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
+    <cosy-vocabulary title="Νέες λέξεις" language="el">
+      <cosy-vocabulary-item word="εκεί" pos="adverb" cosydata="el:ekei:adverb" definition="σε αυτό το μέρος" example="Το αυτοκίνητο είναι εκεί."/>
+      <cosy-vocabulary-item word="τι καλά" pos="noun" cosydata="" definition="τυχερός είσαι" example="Τι καλά!"/>
+      <cosy-vocabulary-item word="βρισκόμαστε" pos="noun" cosydata="" definition="συναντιόμαστε" example="Θα βρεθούμε αύριο;"/>
+      <cosy-vocabulary-item word="αν δεν βρέχει" pos="noun" cosydata="" definition="αν ο καιρός είναι καλός" example="Ναι, αν δεν βρέχει."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Το κατάλαβες;</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Τι καιρό κάνει … ;</cosy-test-question-text>
+            <cosy-test-item correct="true">εκεί</cosy-test-item>
+            <cosy-test-item>εδώ είναι</cosy-test-item>
+            <cosy-test-item>στο</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Τι … !</cosy-test-question-text>
+            <cosy-test-item correct="true">καλά</cosy-test-item>
+            <cosy-test-item>καλός</cosy-test-item>
+            <cosy-test-item>καλή</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Θα … αύριο;</cosy-test-question-text>
+            <cosy-test-item correct="true">βρεθούμε</cosy-test-item>
+            <cosy-test-item>βρίσκω</cosy-test-item>
+            <cosy-test-item>βρεθεί</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Διάβασε τον διάλογο με τον δάσκαλο.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l4-o-keros-s9" title="9. Ρώτα για τον καιρό σε άλλες πόλεις" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>A: Τι καιρό κάνει στη Ρώμη;
+    B: Έχει ήλιο και κάνει ζέστη.
+    A: Και στο Λονδίνο;
+    B: Βρέχει και έχει αέρα.
+    A: Κάνει κρύο;
+    B: Όχι, δώδεκα βαθμοί.</cosy-blockquote>
+    <cosy-instruction>✍️ Γράψε.</cosy-instruction>
+    <cosy-input placeholder="Στη Ρώμη … . Στο Λονδίνο … ."></cosy-input>
+    <cosy-instruction>👥 Διάβασε: A + B. Μετά αλλάξτε.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l4-o-keros-s10" title="10. Ο καιρός μου" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+    <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>Σήμερα … .
+    Το καλοκαίρι … .
+    Το χειμώνα … .
+    Όταν βρέχει, … .</cosy-blockquote>
+    <cosy-instruction>✍️ Γράψε.</cosy-instruction>
+    <cosy-input placeholder="Σήμερα … και όταν βρέχει … ."></cosy-input>
+    <cosy-instruction>🗣️ Πες το δυνατά.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l4-o-keros-s11" title="11. Το τέλος" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+    <cosy-instruction>✅ Σήμερα ξέρεις:</cosy-instruction>
+    <ul>
+          <li>δώδεκα λέξεις: ήλιος, σύννεφο, βροχή, χιόνι, άνεμος, καταιγίδα, ομίχλη, ζέστη, κρύο, ομπρέλα, ουράνιο τόξο, δελτίο καιρού ;</li>
+          <li>Τι καιρό κάνει; — Κάνει κρύο. Βρέχει ;</li>
+          <li>έχει ήλιο, έχει αέρα — έχει + αιτιατική ;</li>
+          <li>και χρησιμοποιείς τις εποχές: το χειμώνα κάνει κρύο και χιονίζει.</li>
+        </ul>
+    <cosy-instruction>✍️ Γράψε.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Σήμερα … . Το καλοκαίρι … . Όταν βρέχει, … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Στο σπίτι: γράψε πέντε προτάσεις για τον καιρό αυτής της εβδομάδας και διάβασε τον διάλογο δύο φορές.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

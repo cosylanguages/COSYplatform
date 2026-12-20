@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="it-a1-w4-l4-il-tempo" level="A1" language="it"
+             title="Settimana 4 · Lezione 4 — Il tempo" unit="Settimana 4 — Il tempo e le stagioni">
+  <cosy-slide id="it-a1-w4-l4-il-tempo-s1" title="1. Che tempo fa?" stage="warm-up" banner="lessons/_media/banners/task-warm-up.jpg">
+    <cosy-instruction>👀 Guarda. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>A: Che tempo fa oggi?
+    B: Fa freddo e piove.
+    A: Piove da te?
+    B: Sì, e c’è vento.
+    A: Prendi un ombrello!
+    B: Ne ho uno.</cosy-blockquote>
+    <cosy-instruction>🙋 Dillo.</cosy-instruction>
+    <cosy-input placeholder="Oggi … ."></cosy-input>
+    <cosy-instruction>🔁 Ancora una volta. Piano.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w4-l4-il-tempo-s2" title="2. Dodici parole del tempo" stage="input" banner="lessons/_media/banners/it-vocabulary.jpg">
+    <cosy-instruction>🔗 Parola → immagine.</cosy-instruction>
+    <cosy-match id="it-w4l4-match">
+      <cosy-match-item src="lessons/_media/weather/weather-sun.svg" alt="1" answer="il sole"/>
+      <cosy-match-item src="lessons/_media/weather/weather-cloud.svg" alt="2" answer="una nuvola"/>
+      <cosy-match-item src="lessons/_media/weather/weather-rain.svg" alt="3" answer="la pioggia"/>
+      <cosy-match-item src="lessons/_media/weather/weather-snow.svg" alt="4" answer="la neve"/>
+      <cosy-match-item src="lessons/_media/weather/weather-wind.svg" alt="5" answer="il vento"/>
+      <cosy-match-item src="lessons/_media/weather/weather-storm.svg" alt="6" answer="un temporale"/>
+      <cosy-match-item src="lessons/_media/weather/weather-fog.svg" alt="7" answer="la nebbia"/>
+      <cosy-match-item src="lessons/_media/weather/weather-hot.svg" alt="8" answer="caldo"/>
+      <cosy-match-item src="lessons/_media/weather/weather-cold.svg" alt="9" answer="freddo"/>
+      <cosy-match-item src="lessons/_media/weather/weather-umbrella.svg" alt="10" answer="un ombrello"/>
+      <cosy-match-item src="lessons/_media/weather/weather-rainbow.svg" alt="11" answer="un arcobaleno"/>
+      <cosy-match-item src="lessons/_media/weather/weather-forecast.svg" alt="12" answer="le previsioni"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 parole. Leggi cosa significano.</cosy-instruction>
+    <cosy-vocabulary title="Il tempo" language="it">
+      <cosy-vocabulary-item word="il sole" icon="lessons/_media/weather/weather-sun.svg" pos="noun" cosydata="it:sole:noun" definition="Stella centrale del nostro sistema che illumina la Terra." example="Oggi il sole splende caldo in un cielo azzurro."/>
+      <cosy-vocabulary-item word="una nuvola" icon="lessons/_media/weather/weather-cloud.svg" pos="noun" cosydata="it:nuvola:noun" definition="Massa visibile di vapore acqueo sospeso in cielo." example="C'è qualche nuvola bianca nel cielo azzurro oggi."/>
+      <cosy-vocabulary-item word="la pioggia" icon="lessons/_media/weather/weather-rain.svg" pos="noun" cosydata="it:pioggia:noun" definition="Precipitazione atmosferica d'acqua in forma di gocce." example="Prendo l'ombrello perché sta cadendo la pioggia."/>
+      <cosy-vocabulary-item word="la neve" icon="lessons/_media/weather/weather-snow.svg" pos="noun" cosydata="it:neve:noun" definition="Precipitazione di cristalli di ghiaccio bianchi e soffici." example="In inverno la neve ricopre le vette delle montagne."/>
+      <cosy-vocabulary-item word="il vento" icon="lessons/_media/weather/weather-wind.svg" pos="noun" cosydata="it:vento:noun" definition="Spostamento d'aria nell'atmosfera terrestre." example="Un vento forte soffiò tra gli alberi del giardino."/>
+      <cosy-vocabulary-item word="un temporale" icon="lessons/_media/weather/weather-storm.svg" pos="noun" cosydata="it:temporale:noun" definition="Forte precipitazione atmosferica accompagnata da tuoni e fulmini." example="Un forte temporale estivo è arrivato nel pomeriggio."/>
+      <cosy-vocabulary-item word="la nebbia" icon="lessons/_media/weather/weather-fog.svg" pos="noun" cosydata="it:nebbia:noun" definition="Massa di goccioline d'acqua in sospensione vicina al suolo." example="C'è una fitta nebbia sulla strada stamattina."/>
+      <cosy-vocabulary-item word="caldo" icon="lessons/_media/weather/weather-hot.svg" pos="adjective" cosydata="it:caldo:adjective" definition="Che ha una temperatura elevata." example="Bevo un tè ben caldo in inverno."/>
+      <cosy-vocabulary-item word="freddo" icon="lessons/_media/weather/weather-cold.svg" pos="adjective" cosydata="it:freddo:adjective" definition="Che ha una temperatura bassa." example="In inverno fa molto freddo fuori."/>
+      <cosy-vocabulary-item word="un ombrello" icon="lessons/_media/weather/weather-umbrella.svg" pos="noun" cosydata="it:ombrello:noun" definition="Oggetto pieghevole di stoffa per ripararsi dalla pioggia." example="Apro l'ombrello perché fuori ha iniziato a piovere."/>
+      <cosy-vocabulary-item word="un arcobaleno" icon="lessons/_media/weather/weather-rainbow.svg" pos="noun" cosydata="it:arcobaleno:noun" definition="L'arco colorato che appare dopo la pioggia." example="Dopo il temporale c'è un arcobaleno."/>
+      <cosy-vocabulary-item word="le previsioni" icon="lessons/_media/weather/weather-forecast.svg" pos="noun" cosydata="" definition="alla TV, dopo il telegiornale"/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Unisci le coppie.</cosy-instruction>
+    <cosy-pairs id="it-w4l4-pairs">
+      <cosy-pair left="sole" right="caldo"/>
+      <cosy-pair left="pioggia" right="ombrello"/>
+      <cosy-pair left="neve" right="freddo"/>
+      <cosy-pair left="vento" right="nuvola"/>
+      </cosy-pairs>
+    <cosy-instruction>↔️ Dodici parole del tempo: unisci ognuna a quello che fa.</cosy-instruction>
+    <cosy-pairs id="it-w4l4-definitions">
+      <cosy-pair left="il sole" right="brilla nel cielo blu"/>
+      <cosy-pair left="una nuvola" right="è bianca o grigia nel cielo"/>
+      <cosy-pair left="la pioggia" right="acqua che cade dal cielo"/>
+      <cosy-pair left="la neve" right="è bianca e fredda"/>
+      <cosy-pair left="il vento" right="muove le foglie"/>
+      <cosy-pair left="un temporale" right="ci sono tuoni e lampi"/>
+      <cosy-pair left="la nebbia" right="non si vede lontano"/>
+      <cosy-pair left="caldo" right="trenta gradi, hai sete"/>
+      <cosy-pair left="freddo" right="meno cinque gradi, vuoi un cappotto"/>
+      <cosy-pair left="un ombrello" right="lo apri quando piove"/>
+      <cosy-pair left="un arcobaleno" right="sette colori dopo la pioggia"/>
+      <cosy-pair left="le previsioni" right="alla TV, dopo il telegiornale"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w4-l4-il-tempo-s3" title="3. Fa freddo, piove" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">
+    <cosy-instruction>🔑 Leggi la regola.</cosy-instruction>
+    <ul>
+          <li><strong>Che tempo fa?</strong> — <strong>Fa freddo.</strong></li>
+          <li><strong>Piove.</strong> · <strong>Nevica.</strong></li>
+          <li><strong>Fa</strong> + aggettivo : fa caldo, fa bello, fa brutto.</li>
+          <li><strong>Piove</strong> e <strong>nevica</strong> sono verbi soli.</li>
+        </ul>
+    <p>Non si dice «fa pioggia». <strong>Piove</strong> e <strong>nevica</strong> sono verbi: niente aggettivo, niente articolo. Con un aggettivo si usa sempre <strong>fa</strong> : fa freddo.</p>
+    <cosy-instruction>✍️ Scegli.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… tempo fa?</cosy-test-question-text>
+            <cosy-test-item correct="true">Che</cosy-test-item>
+            <cosy-test-item>Quale</cosy-test-item>
+            <cosy-test-item>Come</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… freddo.</cosy-test-question-text>
+            <cosy-test-item correct="true">Fa</cosy-test-item>
+            <cosy-test-item>È</cosy-test-item>
+            <cosy-test-item>C’è</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… .</cosy-test-question-text>
+            <cosy-test-item correct="true">Piove</cosy-test-item>
+            <cosy-test-item>Piove freddo</cosy-test-item>
+            <cosy-test-item>Fa piove</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/it/grammar/a1/topics/il-tempo-atmosferico.html" label="La regola: il tempo atmosferico"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w4-l4-il-tempo-s4" title="4. C’è il sole, c’è vento" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">
+    <cosy-instruction>🔑 Leggi la regola.</cosy-instruction>
+    <ul>
+          <li><strong>C’è il sole.</strong> · <strong>C’è vento.</strong></li>
+          <li><strong>C’è nebbia.</strong></li>
+          <li><strong>C’è</strong> + singolare : c’è il sole, c’è vento.</li>
+          <li>In inverno fa freddo e nevica.</li>
+        </ul>
+    <p>Per un nome si usa <strong>c’è</strong> : c’è il sole, c’è vento, c’è nebbia. Al plurale diventa <strong>ci sono</strong> : ci sono le nuvole.</p>
+    <cosy-instruction>✍️ Scegli.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… il sole.</cosy-test-question-text>
+            <cosy-test-item correct="true">C’è</cosy-test-item>
+            <cosy-test-item>Ci sono</cosy-test-item>
+            <cosy-test-item>È</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… vento.</cosy-test-question-text>
+            <cosy-test-item correct="true">C’è</cosy-test-item>
+            <cosy-test-item>Ci sono</cosy-test-item>
+            <cosy-test-item>Fa</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>In inverno … freddo.</cosy-test-question-text>
+            <cosy-test-item correct="true">fa</cosy-test-item>
+            <cosy-test-item>è</cosy-test-item>
+            <cosy-test-item>ha</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/it/grammar/a1/topics/c-e-ci-sono.html" label="La regola: c’è / ci sono"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w4-l4-il-tempo-s5" title="5. Esercizio: il tempo da me" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>✅ Hai capito?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… tempo fa?</cosy-test-question-text>
+            <cosy-test-item correct="true">Che</cosy-test-item>
+            <cosy-test-item>Quale</cosy-test-item>
+            <cosy-test-item>Come</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… .</cosy-test-question-text>
+            <cosy-test-item correct="true">Nevica</cosy-test-item>
+            <cosy-test-item>Nevica freddo</cosy-test-item>
+            <cosy-test-item>Fa nevica</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… nebbia.</cosy-test-question-text>
+            <cosy-test-item correct="true">C’è</cosy-test-item>
+            <cosy-test-item>Ci sono</cosy-test-item>
+            <cosy-test-item>È</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Scegli.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Piove.</cosy-select-item-title>
+      <cosy-select-item-title>Fa pioggia.</cosy-select-item-title>
+      <cosy-select-item-title correct="true">C’è vento.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Leggi: A + B. Poi scambiatevi.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w4-l4-il-tempo-s6" title="6. I suoni: «gl», «gn» e le doppie" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+    <cosy-instruction>🔊 Ascolta. Ripeti con me.</cosy-instruction>
+    <cosy-blockquote>piove /ˈpjɔ.ve/ — «io» = /jɔ/
+    nebbia /ˈneb.bja/ — doppia b
+    neve /ˈne.ve/ — una v sola
+    nuvola /ˈnu.vo.la/ — accento sulla prima
+    sole /ˈso.le/ — o chiusa</cosy-blockquote>
+    <ul>
+          <li><strong>nebbia</strong> ha due <strong>b</strong>; <strong>neve</strong> no.</li>
+          <li><strong>piove</strong> : « io » = /jɔ/, come in «pioggia».</li>
+          <li><strong>nuvola</strong> : l’accento è sulla prima sillaba.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>« nebbia » ha …</cosy-test-question-text>
+            <cosy-test-item correct="true">due b</cosy-test-item>
+            <cosy-test-item>una b</cosy-test-item>
+            <cosy-test-item>una p</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>« piove » : « io » = …</cosy-test-question-text>
+            <cosy-test-item correct="true">/jɔ/</cosy-test-item>
+            <cosy-test-item>/io/</cosy-test-item>
+            <cosy-test-item>/i.o/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w4-l4-il-tempo-s7" title="7. Bel tempo o maltempo?" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">
+    <cosy-instruction>📦 Metti ogni parola nella sua casella.</cosy-instruction>
+    <cosy-sort id="it-w4l4-sort">
+      <cosy-sort-box label="bel tempo" emoji="😀"/>
+      <cosy-sort-box label="maltempo" emoji="😖"/>
+      <cosy-sort-item box="0">c’è il sole</cosy-sort-item>
+      <cosy-sort-item box="0">fa caldo</cosy-sort-item>
+      <cosy-sort-item box="0">c’è l’arcobaleno</cosy-sort-item>
+      <cosy-sort-item box="0">ci sono 25 gradi</cosy-sort-item>
+      <cosy-sort-item box="1">piove</cosy-sort-item>
+      <cosy-sort-item box="1">c’è un temporale</cosy-sort-item>
+      <cosy-sort-item box="1">c’è nebbia</cosy-sort-item>
+      <cosy-sort-item box="1">fa meno dieci</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w4-l4-il-tempo-s8" title="8. Il dialogo: al telefono" stage="input" banner="lessons/_media/banners/it-dialogue.jpg">
+    <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>A: Pronto?
+    B: Ciao! Che tempo fa da te?
+    A: Piove. E da te?
+    B: C’è il sole e fa caldo.
+    A: Beato te!
+    B: Ci vediamo domani?
+    A: Sì, se non piove.
+    B: Prendi un ombrello!</cosy-blockquote>
+    <cosy-instruction>📚 4 parole. Leggi cosa significano.</cosy-instruction>
+    <cosy-vocabulary title="Parole nuove" language="it">
+      <cosy-vocabulary-item word="da te" pos="noun" cosydata="" definition="nella tua città, a casa tua" example="Che tempo fa da te?"/>
+      <cosy-vocabulary-item word="beato te" pos="noun" cosydata="" definition="hai fortuna" example="Beato te!"/>
+      <cosy-vocabulary-item word="ci vediamo" pos="noun" cosydata="" definition="ci incontriamo" example="Ci vediamo domani?"/>
+      <cosy-vocabulary-item word="se non piove" pos="noun" cosydata="" definition="se il tempo è buono" example="Sì, se non piove."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Hai capito?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Che tempo fa … te?</cosy-test-question-text>
+            <cosy-test-item correct="true">da</cosy-test-item>
+            <cosy-test-item>in</cosy-test-item>
+            <cosy-test-item>a</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… te!</cosy-test-question-text>
+            <cosy-test-item correct="true">Beato</cosy-test-item>
+            <cosy-test-item>Beato di</cosy-test-item>
+            <cosy-test-item>Beatitudine</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Ci … domani?</cosy-test-question-text>
+            <cosy-test-item correct="true">vediamo</cosy-test-item>
+            <cosy-test-item>vedo</cosy-test-item>
+            <cosy-test-item>vedere</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Leggi il dialogo con l’insegnante.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w4-l4-il-tempo-s9" title="9. Chiedi del tempo in altre città" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>A: Che tempo fa a Roma?
+    B: C’è il sole e fa caldo.
+    A: E a Londra?
+    B: Piove e c’è vento.
+    A: Fa freddo?
+    B: No, ci sono dodici gradi.</cosy-blockquote>
+    <cosy-instruction>✍️ Scrivi.</cosy-instruction>
+    <cosy-input placeholder="A Roma … . A Londra … ."></cosy-input>
+    <cosy-instruction>👥 Leggi: A + B. Poi scambiatevi.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w4-l4-il-tempo-s10" title="10. Il mio tempo" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+    <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>Oggi … .
+    In estate … .
+    In inverno … .
+    Quando piove, … .</cosy-blockquote>
+    <cosy-instruction>✍️ Scrivi.</cosy-instruction>
+    <cosy-input placeholder="Oggi … e quando piove … ."></cosy-input>
+    <cosy-instruction>🗣️ Dillo ad alta voce.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w4-l4-il-tempo-s11" title="11. La fine" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+    <cosy-instruction>✅ Oggi sai:</cosy-instruction>
+    <ul>
+          <li>dodici parole: il sole, una nuvola, la pioggia, la neve, il vento, un temporale, la nebbia, caldo, freddo, un ombrello, un arcobaleno, le previsioni;</li>
+          <li>Che tempo fa? — Fa freddo. Piove ;</li>
+          <li>c’è il sole, c’è vento — c’è + singolare ;</li>
+          <li>e riusi le stagioni: in inverno fa freddo e nevica.</li>
+        </ul>
+    <cosy-instruction>✍️ Scrivi.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Oggi … . In estate … . Quando piove … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 A casa: scrivi cinque frasi sul tempo di questa settimana, e leggi il dialogo due volte.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

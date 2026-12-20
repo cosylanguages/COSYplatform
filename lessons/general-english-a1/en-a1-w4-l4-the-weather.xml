@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="en-a1-w4-l4-the-weather" level="A1" language="en"
+             title="Week 4 · Lesson 4 — The weather" unit="Week 4 — Time and seasons">
+  <cosy-slide id="en-a1-w4-l4-the-weather-s1" title="1. What is the weather like?" stage="warm-up" banner="lessons/_media/banners/task-warm-up.jpg">
+    <cosy-instruction>👀 Look. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>A: What is the weather like today?
+    B: It’s cold and it’s raining.
+    A: Is it raining in your city?
+    B: Yes, and there is wind.
+    A: Take an umbrella!
+    B: I have one.</cosy-blockquote>
+    <cosy-instruction>🙋 Say it.</cosy-instruction>
+    <cosy-input placeholder="Today it is … ."></cosy-input>
+    <cosy-instruction>🔁 Once more. Slowly.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l4-the-weather-s2" title="2. Twelve words of the weather" stage="input" banner="lessons/_media/banners/en-vocabulary.jpg">
+    <cosy-instruction>🔗 Word → picture.</cosy-instruction>
+    <cosy-match id="en-w4l4-match">
+      <cosy-match-item src="lessons/_media/weather/weather-sun.svg" alt="1" answer="the sun"/>
+      <cosy-match-item src="lessons/_media/weather/weather-cloud.svg" alt="2" answer="a cloud"/>
+      <cosy-match-item src="lessons/_media/weather/weather-rain.svg" alt="3" answer="rain"/>
+      <cosy-match-item src="lessons/_media/weather/weather-snow.svg" alt="4" answer="snow"/>
+      <cosy-match-item src="lessons/_media/weather/weather-wind.svg" alt="5" answer="wind"/>
+      <cosy-match-item src="lessons/_media/weather/weather-storm.svg" alt="6" answer="a storm"/>
+      <cosy-match-item src="lessons/_media/weather/weather-fog.svg" alt="7" answer="fog"/>
+      <cosy-match-item src="lessons/_media/weather/weather-hot.svg" alt="8" answer="hot"/>
+      <cosy-match-item src="lessons/_media/weather/weather-cold.svg" alt="9" answer="cold"/>
+      <cosy-match-item src="lessons/_media/weather/weather-umbrella.svg" alt="10" answer="an umbrella"/>
+      <cosy-match-item src="lessons/_media/weather/weather-rainbow.svg" alt="11" answer="a rainbow"/>
+      <cosy-match-item src="lessons/_media/weather/weather-forecast.svg" alt="12" answer="the forecast"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 words. Read what they mean.</cosy-instruction>
+    <cosy-vocabulary title="The weather" language="en">
+      <cosy-vocabulary-item word="the sun" icon="lessons/_media/weather/weather-sun.svg" pos="noun" cosydata="en:sun:noun" definition="the star providing light to earth" example="The sun gives light and heat."/>
+      <cosy-vocabulary-item word="a cloud" icon="lessons/_media/weather/weather-cloud.svg" pos="noun" cosydata="en:cloud:noun" definition="a white shape floating in sky" example="A white cloud covers the sun."/>
+      <cosy-vocabulary-item word="rain" icon="lessons/_media/weather/weather-rain.svg" pos="verb" cosydata="en:rain:verb" definition="to fall as drops of water from clouds" example="It starts to rain outside."/>
+      <cosy-vocabulary-item word="snow" icon="lessons/_media/weather/weather-snow.svg" pos="verb" cosydata="en:snow:verb" definition="to fall as frozen white ice from clouds" example="It began to snow in the evening."/>
+      <cosy-vocabulary-item word="wind" icon="lessons/_media/weather/weather-wind.svg" pos="noun" cosydata="en:wind:noun" definition="moving air outside on earth" example="Strong wind blew through trees."/>
+      <cosy-vocabulary-item word="a storm" icon="lessons/_media/weather/weather-storm.svg" pos="verb" cosydata="en:storm:verb" definition="To move somewhere in a very angry and noisy way." example="They storm out of the room in anger."/>
+      <cosy-vocabulary-item word="fog" icon="lessons/_media/weather/weather-fog.svg" pos="noun" cosydata="en:fog:noun" definition="Thick cloud close to land making it hard to see." example="Drive slowly because the fog is thick."/>
+      <cosy-vocabulary-item word="hot" icon="lessons/_media/weather/weather-hot.svg" pos="adjective" cosydata="en:hot:adjective" definition="having high temperature heat" example="Drink this hot tea now."/>
+      <cosy-vocabulary-item word="cold" icon="lessons/_media/weather/weather-cold.svg" pos="adjective" cosydata="en:cold:adjective" definition="having low temperature heat" example="I feel cold in winter time."/>
+      <cosy-vocabulary-item word="an umbrella" icon="lessons/_media/weather/weather-umbrella.svg" pos="noun" cosydata="en:umbrella:noun" definition="an object opened above your head to keep off rain" example="Open umbrella in heavy rain."/>
+      <cosy-vocabulary-item word="a rainbow" icon="lessons/_media/weather/weather-rainbow.svg" pos="noun" cosydata="" definition="seven colours after the rain"/>
+      <cosy-vocabulary-item word="the forecast" icon="lessons/_media/weather/weather-forecast.svg" pos="noun" cosydata="en:forecast:noun" definition="A statement predicting future weather conditions." example="The weather forecast predicts rain tomorrow."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Join the pairs.</cosy-instruction>
+    <cosy-pairs id="en-w4l4-pairs">
+      <cosy-pair left="sun" right="sunny"/>
+      <cosy-pair left="rain" right="rainy"/>
+      <cosy-pair left="cloud" right="cloudy"/>
+      <cosy-pair left="fog" right="foggy"/>
+      </cosy-pairs>
+    <cosy-instruction>↔️ Twelve words of the weather: join each with what it does.</cosy-instruction>
+    <cosy-pairs id="en-w4l4-definitions">
+      <cosy-pair left="the sun" right="it shines in a blue sky"/>
+      <cosy-pair left="a cloud" right="it is white or grey in the sky"/>
+      <cosy-pair left="rain" right="water that falls from the sky"/>
+      <cosy-pair left="snow" right="it is white and cold"/>
+      <cosy-pair left="wind" right="it moves the leaves"/>
+      <cosy-pair left="a storm" right="there is thunder and lightning"/>
+      <cosy-pair left="fog" right="you cannot see far"/>
+      <cosy-pair left="hot" right="thirty degrees, you are thirsty"/>
+      <cosy-pair left="cold" right="minus five degrees, you want a coat"/>
+      <cosy-pair left="an umbrella" right="you open it when it rains"/>
+      <cosy-pair left="a rainbow" right="seven colours after the rain"/>
+      <cosy-pair left="the forecast" right="on television, after the news"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l4-the-weather-s3" title="3. It’s cold, it’s raining" stage="grammar" banner="lessons/_media/banners/en-grammar.jpg">
+    <cosy-instruction>🔑 Read the rule.</cosy-instruction>
+    <ul>
+          <li><strong>What’s the weather like?</strong> — <strong>It’s cold.</strong></li>
+          <li><strong>It’s raining.</strong> · <strong>It’s snowing.</strong></li>
+          <li>It’s + adjective for everything: it’s hot, it’s cold, it’s windy.</li>
+          <li>It’s + -ing for rain and snow: it’s raining, it’s snowing.</li>
+        </ul>
+    <p>The question is «What’s the weather like?», not «How is the weather?». The answer is always <strong>It’s</strong> + something: an adjective (cold) or a verb in -ing (raining).</p>
+    <cosy-instruction>✍️ Choose.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… the weather like?</cosy-test-question-text>
+            <cosy-test-item correct="true">What’s</cosy-test-item>
+            <cosy-test-item>How’s</cosy-test-item>
+            <cosy-test-item>Which’s</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>It’s … .</cosy-test-question-text>
+            <cosy-test-item correct="true">raining</cosy-test-item>
+            <cosy-test-item>rain</cosy-test-item>
+            <cosy-test-item>to rain</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>It’s … today.</cosy-test-question-text>
+            <cosy-test-item correct="true">cold</cosy-test-item>
+            <cosy-test-item>coldly</cosy-test-item>
+            <cosy-test-item>coldness</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/en/grammar/a1/topics/question-words.html" label="The full rule: question words"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l4-the-weather-s4" title="4. Sun, sunny" stage="grammar" banner="lessons/_media/banners/en-grammar.jpg">
+    <cosy-instruction>🔑 Read the rule.</cosy-instruction>
+    <ul>
+          <li>sun → <strong>sunny</strong> · wind → <strong>windy</strong> · fog → <strong>foggy</strong></li>
+          <li>rain → <strong>rainy</strong> · cloud → <strong>cloudy</strong> · snow → <strong>snowy</strong></li>
+          <li>Double the consonant before -y: su<strong>nn</strong>y, fo<strong>gg</strong>y.</li>
+          <li>It’s sunny. · It’s windy. · It’s foggy.</li>
+        </ul>
+    <p>The noun becomes an adjective with <strong>-y</strong>. Short words double the last consonant: sun → sunny, fog → foggy. The others just add -y: wind → windy.</p>
+    <cosy-instruction>✍️ Choose.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>sun → …</cosy-test-question-text>
+            <cosy-test-item correct="true">sunny</cosy-test-item>
+            <cosy-test-item>suny</cosy-test-item>
+            <cosy-test-item>sunney</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>fog → …</cosy-test-question-text>
+            <cosy-test-item correct="true">foggy</cosy-test-item>
+            <cosy-test-item>fogy</cosy-test-item>
+            <cosy-test-item>foggey</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>It’s … .</cosy-test-question-text>
+            <cosy-test-item correct="true">windy</cosy-test-item>
+            <cosy-test-item>wind</cosy-test-item>
+            <cosy-test-item>windly</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/en/grammar/a1/topics/there-is-are.html" label="The full rule: there is / there are"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l4-the-weather-s5" title="5. Practice: the weather where I am" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>✅ Did you get it?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… the weather like?</cosy-test-question-text>
+            <cosy-test-item correct="true">What’s</cosy-test-item>
+            <cosy-test-item>How’s</cosy-test-item>
+            <cosy-test-item>Where’s</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>It’s … .</cosy-test-question-text>
+            <cosy-test-item correct="true">snowing</cosy-test-item>
+            <cosy-test-item>snow</cosy-test-item>
+            <cosy-test-item>to snow</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>sun → …</cosy-test-question-text>
+            <cosy-test-item correct="true">sunny</cosy-test-item>
+            <cosy-test-item>sunny day</cosy-test-item>
+            <cosy-test-item>sun</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Choose.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">It’s raining.</cosy-select-item-title>
+      <cosy-select-item-title>It rains now.</cosy-select-item-title>
+      <cosy-select-item-title correct="true">It’s windy.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Read: A + B. Then swap.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l4-the-weather-s6" title="6. Sounds: the short words" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+    <cosy-instruction>🔊 Listen. Say it with me.</cosy-instruction>
+    <cosy-blockquote>sun /sʌn/ — short u
+    rain /reɪn/ — long a
+    snow /snəʊ/ — the w is silent
+    wind /wɪnd/ — short i
+    weather /ˈweð.ə/ — th as in «this»</cosy-blockquote>
+    <ul>
+          <li><strong>snow</strong> rhymes with «no»: the <strong>w</strong> is silent.</li>
+          <li><strong>weather</strong> has the voiced <strong>th</strong> /ð/, as in «this».</li>
+          <li><strong>wind</strong> (the weather) has a short i: /wɪnd/.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>The w of «snow» is …</cosy-test-question-text>
+            <cosy-test-item correct="true">silent</cosy-test-item>
+            <cosy-test-item>said</cosy-test-item>
+            <cosy-test-item>like «v»</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>«weather» has …</cosy-test-question-text>
+            <cosy-test-item correct="true">/ð/</cosy-test-item>
+            <cosy-test-item>/θ/</cosy-test-item>
+            <cosy-test-item>/t/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l4-the-weather-s7" title="7. Good weather or bad weather?" stage="grammar" banner="lessons/_media/banners/en-grammar.jpg">
+    <cosy-instruction>📦 Put each word in its box.</cosy-instruction>
+    <cosy-sort id="en-w4l4-sort">
+      <cosy-sort-box label="good weather" emoji="😀"/>
+      <cosy-sort-box label="bad weather" emoji="😖"/>
+      <cosy-sort-item box="0">it’s sunny</cosy-sort-item>
+      <cosy-sort-item box="0">it’s warm</cosy-sort-item>
+      <cosy-sort-item box="0">there’s a rainbow</cosy-sort-item>
+      <cosy-sort-item box="0">it’s 25 degrees</cosy-sort-item>
+      <cosy-sort-item box="1">it’s raining</cosy-sort-item>
+      <cosy-sort-item box="1">there’s a storm</cosy-sort-item>
+      <cosy-sort-item box="1">it’s foggy</cosy-sort-item>
+      <cosy-sort-item box="1">it’s minus 10</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l4-the-weather-s8" title="8. The dialogue: on the phone" stage="input" banner="lessons/_media/banners/en-dialogue.jpg">
+    <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>A: Hello?
+    B: Hi! What’s the weather like at your place?
+    A: It’s raining. And at yours?
+    B: It’s sunny, and it’s hot.
+    A: Lucky you!
+    B: Are we meeting tomorrow?
+    A: Yes, if it’s not raining.
+    B: Take an umbrella!</cosy-blockquote>
+    <cosy-instruction>📚 4 words. Read what they mean.</cosy-instruction>
+    <cosy-vocabulary title="New words" language="en">
+      <cosy-vocabulary-item word="at your place" pos="noun" cosydata="" definition="in your city, in your home" example="What’s the weather like at your place?"/>
+      <cosy-vocabulary-item word="lucky you" pos="noun" cosydata="" definition="you have good luck" example="Lucky you!"/>
+      <cosy-vocabulary-item word="to meet" pos="noun" cosydata="" definition="to see each other" example="Are we meeting tomorrow?"/>
+      <cosy-vocabulary-item word="if" pos="noun" cosydata="" definition="only when" example="Yes, if it’s not raining."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Did you get it?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>What’s the weather like … your place?</cosy-test-question-text>
+            <cosy-test-item correct="true">at</cosy-test-item>
+            <cosy-test-item>in</cosy-test-item>
+            <cosy-test-item>on</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… you!</cosy-test-question-text>
+            <cosy-test-item correct="true">Lucky</cosy-test-item>
+            <cosy-test-item>Luck</cosy-test-item>
+            <cosy-test-item>Luckily</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Are we … tomorrow?</cosy-test-question-text>
+            <cosy-test-item correct="true">meeting</cosy-test-item>
+            <cosy-test-item>meet</cosy-test-item>
+            <cosy-test-item>met</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Read the dialogue with the teacher.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l4-the-weather-s9" title="9. Ask about the weather in other cities" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>A: What’s the weather like in Rome?
+    B: It’s sunny and warm.
+    A: And in London?
+    B: It’s raining, and it’s windy.
+    A: Is it cold?
+    B: No, it’s 12 degrees.</cosy-blockquote>
+    <cosy-instruction>✍️ Write.</cosy-instruction>
+    <cosy-input placeholder="In Rome it’s … . In London it’s … ."></cosy-input>
+    <cosy-instruction>👥 Read: A + B. Then swap.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l4-the-weather-s10" title="10. My weather" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+    <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>Today it’s … .
+    In summer it’s … .
+    In winter it’s … .
+    When it rains, I … .</cosy-blockquote>
+    <cosy-instruction>✍️ Write.</cosy-instruction>
+    <cosy-input placeholder="Today it’s … and when it rains I … ."></cosy-input>
+    <cosy-instruction>🗣️ Say it out loud.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l4-the-weather-s11" title="11. The end" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+    <cosy-instruction>✅ Today you know:</cosy-instruction>
+    <ul>
+          <li>twelve words: the sun, a cloud, rain, snow, wind, a storm, fog, hot, cold, an umbrella, a rainbow, the forecast;</li>
+          <li>What’s the weather like? — It’s cold. It’s raining;</li>
+          <li>sun → sunny, fog → foggy: -y, and double the consonant;</li>
+          <li>and you reuse the seasons: in winter it’s cold and it’s snowing.</li>
+        </ul>
+    <cosy-instruction>✍️ Write.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Today it’s … . In summer it’s … . When it rains, I … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Home: write five sentences about the weather this week, and read the dialogue twice.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

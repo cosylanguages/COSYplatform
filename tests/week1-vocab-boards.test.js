@@ -328,3 +328,30 @@ for (const [lang, [file, first, last]] of Object.entries(SEASON_WORDS)) {
     for (const [, gloss] of pairs) assert.ok(gloss.length > 5, `gloss too short: ${gloss}`);
   });
 }
+
+// Week 4 lesson 4 is the weather: the glosses describe what the thing does, so the match is a
+// comprehension check rather than a translation exercise.
+const WEATHER_WORDS = {
+  en: ['lessons/general-english-a1/en-a1-w4-l4-the-weather.xml', 'the sun', 'the forecast'],
+  fr: ['lessons/general-french-a1/fr-a1-w4-l4-le-temps-quil-fait.xml', 'le soleil', 'la météo'],
+  it: ['lessons/general-italian-a1/it-a1-w4-l4-il-tempo.xml', 'il sole', 'le previsioni'],
+  ru: ['lessons/general-russian-a1/ru-a1-w4-l4-pogoda.xml', 'солнце', 'прогноз погоды'],
+  el: ['lessons/general-greek-a1/el-a1-w4-l4-o-keros.xml', 'ο ήλιος', 'το δελτίο καιρού']
+};
+
+for (const [lang, [file, first, last]] of Object.entries(WEATHER_WORDS)) {
+  test(`${lang}: the weather board pairs twelve things with what they do`, () => {
+    const xml = read(file);
+    const block = new RegExp(`<cosy-pairs id="${lang}-w4l4-definitions">([\\s\\S]*?)</cosy-pairs>`).exec(xml);
+    assert.ok(block, 'no weather board');
+    const pairs = [...block[1].matchAll(/<cosy-pair left="([^"]*)" right="([^"]*)"\/>/g)]
+      .map((m) => [m[1], m[2]]);
+    assert.equal(pairs.length, 12);
+    assert.equal(pairs[0][0], first);
+    assert.equal(pairs[11][0], last);
+    assert.equal(new Set(pairs.map((pair) => pair[1])).size, 12, 'no gloss twice');
+    const items = [...xml.matchAll(/<cosy-match-item src="lessons\/_media\/(weather\/[^"]+)"/g)];
+    assert.equal(items.length, 12);
+    for (const [, src] of items) assert.ok(fs.existsSync(path.join(root, 'lessons/_media', src)), src);
+  });
+}

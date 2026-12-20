@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="fr-a1-w4-l4-le-temps-quil-fait" level="A1" language="fr"
+             title="Semaine 4 · Leçon 4 — Le temps qu’il fait" unit="Semaine 4 — Le temps et les saisons">
+  <cosy-slide id="fr-a1-w4-l4-le-temps-quil-fait-s1" title="1. Quel temps fait-il ?" stage="warm-up" banner="lessons/_media/banners/task-warm-up.jpg">
+    <cosy-instruction>👀 Regarde. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : Quel temps fait-il aujourd’hui ?
+    B : Il fait froid et il pleut.
+    A : Il pleut chez toi ?
+    B : Oui, et il y a du vent.
+    A : Prends un parapluie !
+    B : J’en ai un.</cosy-blockquote>
+    <cosy-instruction>🙋 Dis-le.</cosy-instruction>
+    <cosy-input placeholder="Aujourd’hui, il … ."></cosy-input>
+    <cosy-instruction>🔁 Encore une fois. Doucement.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l4-le-temps-quil-fait-s2" title="2. Douze mots du temps" stage="input" banner="lessons/_media/banners/fr-vocabulary.jpg">
+    <cosy-instruction>🔗 Mot → image.</cosy-instruction>
+    <cosy-match id="fr-w4l4-match">
+      <cosy-match-item src="lessons/_media/weather/weather-sun.svg" alt="1" answer="le soleil"/>
+      <cosy-match-item src="lessons/_media/weather/weather-cloud.svg" alt="2" answer="un nuage"/>
+      <cosy-match-item src="lessons/_media/weather/weather-rain.svg" alt="3" answer="la pluie"/>
+      <cosy-match-item src="lessons/_media/weather/weather-snow.svg" alt="4" answer="la neige"/>
+      <cosy-match-item src="lessons/_media/weather/weather-wind.svg" alt="5" answer="le vent"/>
+      <cosy-match-item src="lessons/_media/weather/weather-storm.svg" alt="6" answer="un orage"/>
+      <cosy-match-item src="lessons/_media/weather/weather-fog.svg" alt="7" answer="le brouillard"/>
+      <cosy-match-item src="lessons/_media/weather/weather-hot.svg" alt="8" answer="chaud"/>
+      <cosy-match-item src="lessons/_media/weather/weather-cold.svg" alt="9" answer="froid"/>
+      <cosy-match-item src="lessons/_media/weather/weather-umbrella.svg" alt="10" answer="un parapluie"/>
+      <cosy-match-item src="lessons/_media/weather/weather-rainbow.svg" alt="11" answer="un arc-en-ciel"/>
+      <cosy-match-item src="lessons/_media/weather/weather-forecast.svg" alt="12" answer="la météo"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 mots. Lis ce qu’ils veulent dire.</cosy-instruction>
+    <cosy-vocabulary title="Le temps" language="fr">
+      <cosy-vocabulary-item word="le soleil" icon="lessons/_media/weather/weather-sun.svg" pos="noun" cosydata="fr:soleil:noun" definition="La chose jaune dans le ciel." example="Le soleil brille fort aujourd'hui."/>
+      <cosy-vocabulary-item word="un nuage" icon="lessons/_media/weather/weather-cloud.svg" pos="noun" cosydata="fr:nuage:noun" definition="Masse de vapeur d'eau suspendue dans le ciel." example="Un gros nuage gris cache le soleil."/>
+      <cosy-vocabulary-item word="la pluie" icon="lessons/_media/weather/weather-rain.svg" pos="noun" cosydata="fr:pluie:noun" definition="De l'eau qui tombe du ciel." example="La pluie tombe doucement sur la ville."/>
+      <cosy-vocabulary-item word="la neige" icon="lessons/_media/weather/weather-snow.svg" pos="noun" cosydata="fr:neige:noun" definition="Eau congelée blanche qui tombe en hiver." example="La neige recouvre le toit de la maison."/>
+      <cosy-vocabulary-item word="le vent" icon="lessons/_media/weather/weather-wind.svg" pos="noun" cosydata="fr:vent:noun" definition="Déplacement de l'air de l'atmosphère." example="Le vent souffle fort cet après-midi."/>
+      <cosy-vocabulary-item word="un orage" icon="lessons/_media/weather/weather-storm.svg" pos="noun" cosydata="fr:orage:noun" definition="Perturbation avec de la pluie et du tonnerre." example="Un grand orage a éclaté cette nuit."/>
+      <cosy-vocabulary-item word="le brouillard" icon="lessons/_media/weather/weather-fog.svg" pos="noun" cosydata="fr:brouillard:noun" definition="Nuage épais touchant le sol." example="Le brouillard masque la route ce matin."/>
+      <cosy-vocabulary-item word="chaud" icon="lessons/_media/weather/weather-hot.svg" pos="adjective" cosydata="fr:chaud:adjective" definition="Qui a une température élevée." example="Je bois du thé chaud en hiver."/>
+      <cosy-vocabulary-item word="froid" icon="lessons/_media/weather/weather-cold.svg" pos="adjective" cosydata="fr:froid:adjective" definition="Qui a une basse température." example="L'eau de la rivière est très froide."/>
+      <cosy-vocabulary-item word="un parapluie" icon="lessons/_media/weather/weather-umbrella.svg" pos="noun" cosydata="fr:parapluie:noun" definition="Objet dépliant qui protège de la pluie." example="Ouvre ton parapluie, il commence à pleuvoir."/>
+      <cosy-vocabulary-item word="un arc-en-ciel" icon="lessons/_media/weather/weather-rainbow.svg" pos="noun" cosydata="fr:arc-en-ciel:noun" definition="Arc coloré au ciel." example="Un beau arc-en-ciel."/>
+      <cosy-vocabulary-item word="la météo" icon="lessons/_media/weather/weather-forecast.svg" pos="noun" cosydata="fr:meteo:noun" definition="Le temps qu'il fait." example="Je regarde la météo avant de sortir."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Relie les paires.</cosy-instruction>
+    <cosy-pairs id="fr-w4l4-pairs">
+      <cosy-pair left="soleil" right="chaud"/>
+      <cosy-pair left="pluie" right="parapluie"/>
+      <cosy-pair left="neige" right="froid"/>
+      <cosy-pair left="vent" right="nuage"/>
+      </cosy-pairs>
+    <cosy-instruction>↔️ Douze mots du temps : relie chaque mot à ce qu’il fait.</cosy-instruction>
+    <cosy-pairs id="fr-w4l4-definitions">
+      <cosy-pair left="le soleil" right="il brille dans le ciel bleu"/>
+      <cosy-pair left="un nuage" right="il est blanc ou gris dans le ciel"/>
+      <cosy-pair left="la pluie" right="de l’eau qui tombe du ciel"/>
+      <cosy-pair left="la neige" right="elle est blanche et froide"/>
+      <cosy-pair left="le vent" right="il fait bouger les feuilles"/>
+      <cosy-pair left="un orage" right="il y a du tonnerre et des éclairs"/>
+      <cosy-pair left="le brouillard" right="on ne voit pas loin"/>
+      <cosy-pair left="chaud" right="trente degrés, on a soif"/>
+      <cosy-pair left="froid" right="moins cinq degrés, on met un manteau"/>
+      <cosy-pair left="un parapluie" right="on l’ouvre quand il pleut"/>
+      <cosy-pair left="un arc-en-ciel" right="sept couleurs après la pluie"/>
+      <cosy-pair left="la météo" right="à la télé, après les informations"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l4-le-temps-quil-fait-s3" title="3. Il fait froid, il pleut" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
+    <cosy-instruction>🔑 Lis la règle.</cosy-instruction>
+    <ul>
+          <li><strong>Quel temps fait-il ?</strong> — <strong>Il fait froid.</strong></li>
+          <li><strong>Il pleut.</strong> · <strong>Il neige.</strong></li>
+          <li><strong>Il fait</strong> + adjectif : il fait chaud, il fait beau, il fait mauvais.</li>
+          <li><strong>Il pleut</strong> et <strong>il neige</strong> sont des verbes seuls.</li>
+        </ul>
+    <p>On ne dit pas «il fait pluie». <strong>Il pleut</strong> et <strong>il neige</strong> sont des verbes : pas d’adjectif, pas d’article. Avec un adjectif, c’est toujours <strong>il fait</strong> : il fait froid.</p>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… temps fait-il ?</cosy-test-question-text>
+            <cosy-test-item correct="true">Quel</cosy-test-item>
+            <cosy-test-item>Quelle</cosy-test-item>
+            <cosy-test-item>Quels</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… froid.</cosy-test-question-text>
+            <cosy-test-item correct="true">Il fait</cosy-test-item>
+            <cosy-test-item>Il est</cosy-test-item>
+            <cosy-test-item>C’est</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… pleut.</cosy-test-question-text>
+            <cosy-test-item correct="true">Il</cosy-test-item>
+            <cosy-test-item>Elle</cosy-test-item>
+            <cosy-test-item>On</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/il-impersonnel.html" label="La règle : le « il » impersonnel"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l4-le-temps-quil-fait-s4" title="4. Il y a du vent" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
+    <cosy-instruction>🔑 Lis la règle.</cosy-instruction>
+    <ul>
+          <li><strong>Il y a du</strong> vent. · <strong>Il y a du</strong> soleil.</li>
+          <li><strong>Il y a du</strong> brouillard.</li>
+          <li><strong>Il y a</strong> + <strong>du</strong> + nom masculin.</li>
+          <li>En hiver, il fait froid et il neige.</li>
+        </ul>
+    <p>Pour un nom, on utilise <strong>il y a du</strong> : il y a du vent, il y a du soleil, il y a du brouillard. C’est le même <strong>il y a</strong> que dans «il y a un café», mais avec <strong>du</strong>.</p>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Il y a … vent.</cosy-test-question-text>
+            <cosy-test-item correct="true">du</cosy-test-item>
+            <cosy-test-item>de la</cosy-test-item>
+            <cosy-test-item>des</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Il y a … soleil.</cosy-test-question-text>
+            <cosy-test-item correct="true">du</cosy-test-item>
+            <cosy-test-item>de la</cosy-test-item>
+            <cosy-test-item>le</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>En hiver, il … froid.</cosy-test-question-text>
+            <cosy-test-item correct="true">fait</cosy-test-item>
+            <cosy-test-item>est</cosy-test-item>
+            <cosy-test-item>a</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/il-y-a.html" label="La règle : il y a"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l4-le-temps-quil-fait-s5" title="5. Entraînement : le temps chez moi" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>✅ Tu as compris ?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… temps fait-il ?</cosy-test-question-text>
+            <cosy-test-item correct="true">Quel</cosy-test-item>
+            <cosy-test-item>Quelle</cosy-test-item>
+            <cosy-test-item>Comment</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… neige.</cosy-test-question-text>
+            <cosy-test-item correct="true">Il</cosy-test-item>
+            <cosy-test-item>Elle</cosy-test-item>
+            <cosy-test-item>On</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Il y a … brouillard.</cosy-test-question-text>
+            <cosy-test-item correct="true">du</cosy-test-item>
+            <cosy-test-item>de la</cosy-test-item>
+            <cosy-test-item>des</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Il pleut.</cosy-select-item-title>
+      <cosy-select-item-title>Il fait pluie.</cosy-select-item-title>
+      <cosy-select-item-title correct="true">Il y a du vent.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Lis : A + B. Puis changez.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l4-le-temps-quil-fait-s6" title="6. Les sons : « il » et les nasales" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+    <cosy-instruction>🔊 Écoute. Répète avec moi.</cosy-instruction>
+    <cosy-blockquote>il pleut /il plø/ — « eu» = /ø/
+    il neige /il nɛʒ/ — « ei » = /ɛ/
+    le vent /lə vɑ̃/ — nasale
+    le brouillard /lə bʁu.jaʁ/ — le r
+    chaud /ʃo/ — le d est muet</cosy-blockquote>
+    <ul>
+          <li><strong>chaud</strong> : le <strong>d</strong> ne s’entend pas.</li>
+          <li><strong>le vent</strong> est nasal : /vɑ̃/.</li>
+          <li><strong>il pleut</strong> : « eu » se dit /ø/, comme dans « deux ».</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Dans « chaud », le d …</cosy-test-question-text>
+            <cosy-test-item correct="true">est muet</cosy-test-item>
+            <cosy-test-item>s’entend</cosy-test-item>
+            <cosy-test-item>devient t</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>« le vent » est …</cosy-test-question-text>
+            <cosy-test-item correct="true">nasal</cosy-test-item>
+            <cosy-test-item>oral</cosy-test-item>
+            <cosy-test-item>muet</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l4-le-temps-quil-fait-s7" title="7. Beau temps ou mauvais temps ?" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
+    <cosy-instruction>📦 Mets chaque mot dans sa case.</cosy-instruction>
+    <cosy-sort id="fr-w4l4-sort">
+      <cosy-sort-box label="beau temps" emoji="😀"/>
+      <cosy-sort-box label="mauvais temps" emoji="😖"/>
+      <cosy-sort-item box="0">il y a du soleil</cosy-sort-item>
+      <cosy-sort-item box="0">il fait doux</cosy-sort-item>
+      <cosy-sort-item box="0">il y a un arc-en-ciel</cosy-sort-item>
+      <cosy-sort-item box="0">il fait vingt-cinq degrés</cosy-sort-item>
+      <cosy-sort-item box="1">il pleut</cosy-sort-item>
+      <cosy-sort-item box="1">il y a un orage</cosy-sort-item>
+      <cosy-sort-item box="1">il y a du brouillard</cosy-sort-item>
+      <cosy-sort-item box="1">il fait moins dix</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l4-le-temps-quil-fait-s8" title="8. Le dialogue : au téléphone" stage="input" banner="lessons/_media/banners/fr-dialogue.jpg">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : Allô ?
+    B : Salut ! Quel temps fait-il chez toi ?
+    A : Il pleut. Et chez toi ?
+    B : Il y a du soleil, et il fait chaud.
+    A : Tu as de la chance !
+    B : On se voit demain ?
+    A : Oui, s’il ne pleut pas.
+    B : Prends un parapluie !</cosy-blockquote>
+    <cosy-instruction>📚 4 mots. Lis ce qu’ils veulent dire.</cosy-instruction>
+    <cosy-vocabulary title="Nouveaux mots" language="fr">
+      <cosy-vocabulary-item word="chez toi" pos="noun" cosydata="" definition="dans ta ville, dans ta maison" example="Quel temps fait-il chez toi ?"/>
+      <cosy-vocabulary-item word="avoir de la chance" pos="phrase" cosydata="fr:avoir-de-la-chance:phrase" definition="Bénéficier d'une situation très favorable." example="Elle a de la chance de vivre près de la mer."/>
+      <cosy-vocabulary-item word="se voir" pos="noun" cosydata="" definition="se rencontrer" example="On se voit demain ?"/>
+      <cosy-vocabulary-item word="s’il ne pleut pas" pos="noun" cosydata="" definition="si le temps est bon" example="Oui, s’il ne pleut pas."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Tu as compris ?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Quel temps fait-il … toi ?</cosy-test-question-text>
+            <cosy-test-item correct="true">chez</cosy-test-item>
+            <cosy-test-item>dans</cosy-test-item>
+            <cosy-test-item>à</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Tu as de la … !</cosy-test-question-text>
+            <cosy-test-item correct="true">chance</cosy-test-item>
+            <cosy-test-item>chancun</cosy-test-item>
+            <cosy-test-item>chante</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>On se … demain ?</cosy-test-question-text>
+            <cosy-test-item correct="true">voit</cosy-test-item>
+            <cosy-test-item>voir</cosy-test-item>
+            <cosy-test-item>vois</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Lis le dialogue avec le professeur.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l4-le-temps-quil-fait-s9" title="9. Pose des questions sur d’autres villes" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : Quel temps fait-il à Rome ?
+    B : Il y a du soleil et il fait doux.
+    A : Et à Londres ?
+    B : Il pleut, et il y a du vent.
+    A : Il fait froid ?
+    B : Non, il fait douze degrés.</cosy-blockquote>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-input placeholder="À Rome, il … . À Londres, il … ."></cosy-input>
+    <cosy-instruction>👥 Lis : A + B. Puis changez.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l4-le-temps-quil-fait-s10" title="10. Mon temps" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>Aujourd’hui, il … .
+    En été, il … .
+    En hiver, il … .
+    Quand il pleut, je … .</cosy-blockquote>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-input placeholder="Aujourd’hui, il … et quand il pleut, je … ."></cosy-input>
+    <cosy-instruction>🗣️ Dis-le à voix haute.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l4-le-temps-quil-fait-s11" title="11. La fin" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+    <cosy-instruction>✅ Aujourd’hui, tu sais :</cosy-instruction>
+    <ul>
+          <li>douze mots : le soleil, un nuage, la pluie, la neige, le vent, un orage, le brouillard, chaud, froid, un parapluie, un arc-en-ciel, la météo ;</li>
+          <li>Quel temps fait-il ? — Il fait froid. Il pleut ;</li>
+          <li>il y a du vent, il y a du soleil — il y a + du ;</li>
+          <li>et tu réutilises les saisons : en hiver, il fait froid et il neige.</li>
+        </ul>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Aujourd’hui, il … . En été, il … . Quand il pleut, je … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 À la maison : écris cinq phrases sur le temps cette semaine, et lis le dialogue deux fois.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

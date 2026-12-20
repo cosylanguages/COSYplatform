@@ -1920,8 +1920,8 @@ eight routine verbs from lesson 9 and asks morning or evening.
 |---|---|---|---|---|
 | 14 | days of the week | `le lundi` / `lundi` | routine verbs, ordinals, time | done |
 | 15 | seasons and months | `au printemps` / `en été`, dates | ordinals, months, numbers | done |
-| 16 | the weather | `il fait froid`, `il pleut`, `il y a du vent` | seasons, `il y a` | next |
-| 17 | clothes | `je porte`, colour agreement | weather, numbers/prices | todo |
+| 16 | the weather | `il fait froid` / `il pleut`, `il y a du vent` | seasons, `il y a`, `il fait` | done |
+| 17 | clothes | `je porte`, colour agreement | weather, numbers/prices | next |
 | 18 | food | partitives `du / de la / des` | café words (lesson 1), numbers | todo |
 
 Lessons 14 and 15 follow the same pattern as 13: twelve drawn pictures in `lessons/_media/days/`
@@ -1930,6 +1930,11 @@ Lessons 14 and 15 follow the same pattern as 13: twelve drawn pictures in `lesso
 June, September, December). Each has a French homework deck — `hw_fr_jours` drills the article and
 the order of the week, `hw_fr_saisons` drills `au printemps` against `en été` and the date
 (`le 3 mai`, day before month).
+
+Lesson 16 adds `lessons/_media/weather/` — sun, cloud, rain, snow, wind, storm, fog, two
+thermometers, umbrella, rainbow, a television. Its trap is «il fait froid» against «il pleut»: an
+adjective takes «il fait», a rain or snow verb takes nothing, and no language agrees on the
+impersonal — Russian drops the verb entirely («холодно»), Greek uses a noun («κάνει κρύο»).
 
 Two traps worth keeping: the day pictures are numbered from Monday, which an American learner's
 calendar does not do (the English note says so), and `time-afternoon` had to become a clock at 3:00

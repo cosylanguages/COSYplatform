@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="ru-a1-w4-l4-pogoda" level="A1" language="ru"
+             title="Неделя 4 · Урок 4 — Погода" unit="Неделя 4 — Время и времена года">
+  <cosy-slide id="ru-a1-w4-l4-pogoda-s1" title="1. Какая сегодня погода?" stage="warm-up" banner="lessons/_media/banners/task-warm-up.jpg">
+    <cosy-instruction>👀 Смотри. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Какая сегодня погода?
+    B: Холодно, и идёт дождь.
+    A: У тебя дождь?
+    B: Да, и ветер.
+    A: Возьми зонт!
+    B: У меня есть.</cosy-blockquote>
+    <cosy-instruction>🙋 Скажи.</cosy-instruction>
+    <cosy-input placeholder="Сегодня … ."></cosy-input>
+    <cosy-instruction>🔁 Ещё раз. Медленно.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l4-pogoda-s2" title="2. Двенадцать слов погоды" stage="input" banner="lessons/_media/banners/ru-vocabulary.jpg">
+    <cosy-instruction>🔗 Слово → картинка.</cosy-instruction>
+    <cosy-match id="ru-w4l4-match">
+      <cosy-match-item src="lessons/_media/weather/weather-sun.svg" alt="1" answer="солнце"/>
+      <cosy-match-item src="lessons/_media/weather/weather-cloud.svg" alt="2" answer="облако"/>
+      <cosy-match-item src="lessons/_media/weather/weather-rain.svg" alt="3" answer="дождь"/>
+      <cosy-match-item src="lessons/_media/weather/weather-snow.svg" alt="4" answer="снег"/>
+      <cosy-match-item src="lessons/_media/weather/weather-wind.svg" alt="5" answer="ветер"/>
+      <cosy-match-item src="lessons/_media/weather/weather-storm.svg" alt="6" answer="гроза"/>
+      <cosy-match-item src="lessons/_media/weather/weather-fog.svg" alt="7" answer="туман"/>
+      <cosy-match-item src="lessons/_media/weather/weather-hot.svg" alt="8" answer="жарко"/>
+      <cosy-match-item src="lessons/_media/weather/weather-cold.svg" alt="9" answer="холодно"/>
+      <cosy-match-item src="lessons/_media/weather/weather-umbrella.svg" alt="10" answer="зонт"/>
+      <cosy-match-item src="lessons/_media/weather/weather-rainbow.svg" alt="11" answer="радуга"/>
+      <cosy-match-item src="lessons/_media/weather/weather-forecast.svg" alt="12" answer="прогноз погоды"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 слов. Прочитай, что они значат.</cosy-instruction>
+    <cosy-vocabulary title="Погода" language="ru">
+      <cosy-vocabulary-item word="солнце" icon="lessons/_media/weather/weather-sun.svg" pos="noun" cosydata="ru:solntse:noun" definition="Яркая звезда, дающая свет и тепло Земле." example="Сегодня на небе светит яркое солнце."/>
+      <cosy-vocabulary-item word="облако" icon="lessons/_media/weather/weather-cloud.svg" pos="noun" cosydata="ru:oblako:noun" definition="Белое туманное скопление пара в небе." example="На синем небе плывёт белое облако."/>
+      <cosy-vocabulary-item word="дождь" icon="lessons/_media/weather/weather-rain.svg" pos="noun" cosydata="ru:dozhd:noun" definition="Вода, падающая в каплях с облаков." example="На улице идёт сильный осенний дождь."/>
+      <cosy-vocabulary-item word="снег" icon="lessons/_media/weather/weather-snow.svg" pos="noun" cosydata="ru:sneg:noun" definition="Осадки в виде белых пушистых хлопьев." example="Зимой на улице падает белый снег."/>
+      <cosy-vocabulary-item word="ветер" icon="lessons/_media/weather/weather-wind.svg" pos="noun" cosydata="ru:veter:noun" definition="Движение потока воздуха в атмосфере." example="Сегодня дует сильный холодный осенний ветер."/>
+      <cosy-vocabulary-item word="гроза" icon="lessons/_media/weather/weather-storm.svg" pos="noun" cosydata="ru:groza:noun" definition="Атмосферное явление с дождём, молнией и громом." example="Летом часто бывает гроза."/>
+      <cosy-vocabulary-item word="туман" icon="lessons/_media/weather/weather-fog.svg" pos="noun" cosydata="ru:tuman:noun" definition="Густое облако пара около самой земли." example="Густой белый туман опустился на город ранним утром."/>
+      <cosy-vocabulary-item word="жарко" icon="lessons/_media/weather/weather-hot.svg" pos="noun" cosydata="" definition="тридцать градусов, хочется пить"/>
+      <cosy-vocabulary-item word="холодно" icon="lessons/_media/weather/weather-cold.svg" pos="adverb" cosydata="ru:kholodno:adverb" definition="О низкой температуре." example="Зимой в России очень холодно."/>
+      <cosy-vocabulary-item word="зонт" icon="lessons/_media/weather/weather-umbrella.svg" pos="noun" cosydata="ru:zont:noun" definition="Приспособление для защиты человека от проливного дождя." example="Возьми большой чёрный зонт, потому что идет дождь."/>
+      <cosy-vocabulary-item word="радуга" icon="lessons/_media/weather/weather-rainbow.svg" pos="noun" cosydata="" definition="семь цветов после дождя"/>
+      <cosy-vocabulary-item word="прогноз погоды" icon="lessons/_media/weather/weather-forecast.svg" pos="noun" cosydata="" definition="по телевизору, после новостей"/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Соедини пары.</cosy-instruction>
+    <cosy-pairs id="ru-w4l4-pairs">
+      <cosy-pair left="солнце" right="жарко"/>
+      <cosy-pair left="дождь" right="зонт"/>
+      <cosy-pair left="снег" right="холодно"/>
+      <cosy-pair left="ветер" right="облако"/>
+      </cosy-pairs>
+    <cosy-instruction>↔️ Двенадцать слов погоды: соедини слово с тем, что оно делает.</cosy-instruction>
+    <cosy-pairs id="ru-w4l4-definitions">
+      <cosy-pair left="солнце" right="светит в синем небе"/>
+      <cosy-pair left="облако" right="белое или серое в небе"/>
+      <cosy-pair left="дождь" right="вода падает с неба"/>
+      <cosy-pair left="снег" right="белый и холодный"/>
+      <cosy-pair left="ветер" right="двигает листья"/>
+      <cosy-pair left="гроза" right="гром и молния"/>
+      <cosy-pair left="туман" right="далеко не видно"/>
+      <cosy-pair left="жарко" right="тридцать градусов, хочется пить"/>
+      <cosy-pair left="холодно" right="минус пять, нужна куртка"/>
+      <cosy-pair left="зонт" right="его открывают, когда идёт дождь"/>
+      <cosy-pair left="радуга" right="семь цветов после дождя"/>
+      <cosy-pair left="прогноз погоды" right="по телевизору, после новостей"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l4-pogoda-s3" title="3. Холодно, идёт дождь" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
+    <cosy-instruction>🔑 Прочитай правило.</cosy-instruction>
+    <ul>
+          <li><strong>Какая погода?</strong> — <strong>Холодно.</strong></li>
+          <li><strong>Жарко.</strong> · <strong>Тепло.</strong></li>
+          <li>В русском нет глагола «есть»: просто «холодно».</li>
+          <li><strong>Идёт дождь.</strong> · <strong>Идёт снег.</strong></li>
+        </ul>
+    <p>По-русски не говорят «есть холодно». Просто <strong>холодно</strong>, <strong>жарко</strong>. А дождь и снег — с глаголом: <strong>идёт дождь</strong>.</p>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… погода?</cosy-test-question-text>
+            <cosy-test-item correct="true">Какая</cosy-test-item>
+            <cosy-test-item>Какой</cosy-test-item>
+            <cosy-test-item>Какие</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… .</cosy-test-question-text>
+            <cosy-test-item correct="true">Холодно</cosy-test-item>
+            <cosy-test-item>Холодный</cosy-test-item>
+            <cosy-test-item>Холод</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… дождь.</cosy-test-question-text>
+            <cosy-test-item correct="true">Идёт</cosy-test-item>
+            <cosy-test-item>Идут</cosy-test-item>
+            <cosy-test-item>Идти</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/lichnye-mestoimeniya-i-nulevaya-svyazka.html" label="Полное правило: предложение без глагола"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l4-pogoda-s4" title="4. Ветер, солнце, дождь" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
+    <cosy-instruction>🔑 Прочитай правило.</cosy-instruction>
+    <ul>
+          <li><strong>Сегодня ветер.</strong> · <strong>Светит солнце.</strong></li>
+          <li><strong>Идёт дождь.</strong> · <strong>Идёт снег.</strong></li>
+          <li>Зимой холодно и идёт снег.</li>
+          <li>Летом жарко и светит солнце.</li>
+        </ul>
+    <p>Часто без глагола: «Сегодня ветер», «Сегодня дождь». Но «идёт дождь» тоже правильно и звучит лучше, когда важен процесс.</p>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… солнце.</cosy-test-question-text>
+            <cosy-test-item correct="true">Светит</cosy-test-item>
+            <cosy-test-item>Светят</cosy-test-item>
+            <cosy-test-item>Светит есть</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Зимой … и идёт снег.</cosy-test-question-text>
+            <cosy-test-item correct="true">холодно</cosy-test-item>
+            <cosy-test-item>холодный</cosy-test-item>
+            <cosy-test-item>холод</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… дождь.</cosy-test-question-text>
+            <cosy-test-item correct="true">Идёт</cosy-test-item>
+            <cosy-test-item>Идут</cosy-test-item>
+            <cosy-test-item>Есть</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/chisla-dni-mesyatsy.html" label="Полное правило: времена года и месяцы"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l4-pogoda-s5" title="5. Практика: погода у меня" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>✅ Понятно?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… погода?</cosy-test-question-text>
+            <cosy-test-item correct="true">Какая</cosy-test-item>
+            <cosy-test-item>Какой</cosy-test-item>
+            <cosy-test-item>Как</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… снег.</cosy-test-question-text>
+            <cosy-test-item correct="true">Идёт</cosy-test-item>
+            <cosy-test-item>Идут</cosy-test-item>
+            <cosy-test-item>Идти</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Летом … .</cosy-test-question-text>
+            <cosy-test-item correct="true">жарко</cosy-test-item>
+            <cosy-test-item>жаркий</cosy-test-item>
+            <cosy-test-item>жара есть</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Идёт дождь.</cosy-select-item-title>
+      <cosy-select-item-title>Есть дождь.</cosy-select-item-title>
+      <cosy-select-item-title correct="true">Сегодня ветер.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Читай: A + B. Потом поменяйтесь.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l4-pogoda-s6" title="6. Звуки: дождь и мягкий знак" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+    <cosy-instruction>🔊 Слушай. Повторяй за мной.</cosy-instruction>
+    <cosy-blockquote>дождь /doɕː/ — мягкий знак
+    снег /sʲnʲek/ — г на конце как /k/
+    ветер /ˈvʲetʲɪr/ — два е
+    солнце /ˈsont͡sə/ — л не слышна
+    облако /ˈobləkə/ — первое о как /o/</cosy-blockquote>
+    <ul>
+          <li>В слове <strong>солнце</strong> буква «л» не произносится: /ˈsont͡sə/.</li>
+          <li>В конце <strong>снег</strong> звук /k/, как «снек».</li>
+          <li><strong>дождь</strong> — мягкий знак на конце, звук долгий и мягкий.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>В «солнце» …</cosy-test-question-text>
+            <cosy-test-item correct="true">л не слышна</cosy-test-item>
+            <cosy-test-item>л слышна</cosy-test-item>
+            <cosy-test-item>о не слышна</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>«снег» на конце …</cosy-test-question-text>
+            <cosy-test-item correct="true">/k/</cosy-test-item>
+            <cosy-test-item>/g/</cosy-test-item>
+            <cosy-test-item>/x/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l4-pogoda-s7" title="7. Хорошая погода или плохая?" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
+    <cosy-instruction>📦 Положи каждое слово в свою коробку.</cosy-instruction>
+    <cosy-sort id="ru-w4l4-sort">
+      <cosy-sort-box label="хорошая" emoji="😀"/>
+      <cosy-sort-box label="плохая" emoji="😖"/>
+      <cosy-sort-item box="0">светит солнце</cosy-sort-item>
+      <cosy-sort-item box="0">тепло</cosy-sort-item>
+      <cosy-sort-item box="0">радуга</cosy-sort-item>
+      <cosy-sort-item box="0">двадцать пять градусов</cosy-sort-item>
+      <cosy-sort-item box="1">идёт дождь</cosy-sort-item>
+      <cosy-sort-item box="1">гроза</cosy-sort-item>
+      <cosy-sort-item box="1">туман</cosy-sort-item>
+      <cosy-sort-item box="1">минус десять</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l4-pogoda-s8" title="8. Диалог: по телефону" stage="input" banner="lessons/_media/banners/ru-dialogue.jpg">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Алло?
+    B: Привет! Какая у тебя погода?
+    A: Идёт дождь. А у тебя?
+    B: Светит солнце, и жарко.
+    A: Тебе везёт!
+    B: Мы встречаемся завтра?
+    A: Да, если не будет дождя.
+    B: Возьми зонт!</cosy-blockquote>
+    <cosy-instruction>📚 4 слов. Прочитай, что они значат.</cosy-instruction>
+    <cosy-vocabulary title="Новые слова" language="ru">
+      <cosy-vocabulary-item word="у тебя" pos="noun" cosydata="" definition="в твоём городе, в твоём доме" example="Какая у тебя погода?"/>
+      <cosy-vocabulary-item word="тебе везёт" pos="noun" cosydata="" definition="у тебя удача" example="Тебе везёт!"/>
+      <cosy-vocabulary-item word="встречаться" pos="verb" cosydata="ru:vstrechatsya:verb" definition="Видеться с кем-либо, сходиться в одном месте." example="Мы встречаемся в кафе по пятницам."/>
+      <cosy-vocabulary-item word="если" pos="conjunction" cosydata="ru:esli:conjunction" definition="Подчинительный союз для указания важного условия." example="Если завтра будет хорошая погода, мы пойдём гулять."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Понятно?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Какая … тебя погода?</cosy-test-question-text>
+            <cosy-test-item correct="true">у</cosy-test-item>
+            <cosy-test-item>в</cosy-test-item>
+            <cosy-test-item>на</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Тебе … !</cosy-test-question-text>
+            <cosy-test-item correct="true">везёт</cosy-test-item>
+            <cosy-test-item>везти</cosy-test-item>
+            <cosy-test-item>везёт есть</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Мы … завтра?</cosy-test-question-text>
+            <cosy-test-item correct="true">встречаемся</cosy-test-item>
+            <cosy-test-item>встречаться</cosy-test-item>
+            <cosy-test-item>встречаю</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Читай диалог вместе с учителем.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l4-pogoda-s9" title="9. Спроси о погоде в других городах" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Какая погода в Риме?
+    B: Светит солнце и тепло.
+    A: А в Лондоне?
+    B: Идёт дождь и ветер.
+    A: Холодно?
+    B: Нет, двенадцать градусов.</cosy-blockquote>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-input placeholder="В Риме … . В Лондоне … ."></cosy-input>
+    <cosy-instruction>👥 Читай: A + B. Потом поменяйтесь.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l4-pogoda-s10" title="10. Моя погода" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>Сегодня … .
+    Летом … .
+    Зимой … .
+    Когда идёт дождь, я … .</cosy-blockquote>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-input placeholder="Сегодня … , а когда идёт дождь, я … ."></cosy-input>
+    <cosy-instruction>🗣️ Скажи вслух.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l4-pogoda-s11" title="11. Конец" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+    <cosy-instruction>✅ Сегодня ты знаешь:</cosy-instruction>
+    <ul>
+          <li>двенадцать слов: солнце, облако, дождь, снег, ветер, гроза, туман, жарко, холодно, зонт, радуга, прогноз погоды ;</li>
+          <li>Какая погода? — Холодно. Идёт дождь ;</li>
+          <li>по-русски без глагола: «сегодня ветер», «светит солнце» ;</li>
+          <li>и ты используешь времена года: зимой холодно и идёт снег.</li>
+        </ul>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Сегодня … . Летом … . Когда идёт дождь, я … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Дома: напиши пять предложений о погоде на этой неделе и прочитай диалог два раза.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>
