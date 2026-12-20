@@ -9,7 +9,7 @@ from .common import Deck, S, CREDIT, ins, image, quote, inp, rec, match, vocab, 
 
 SCENES = 'family-scenes/'
 BUSTS = 'people/'
-LEGACY = 'family/'
+FAMILY = 'family/'
 
 WORDS = {
     'en': [
@@ -572,13 +572,13 @@ def build(lang):
     s = S[lang]
     words = [word(lang, text, icon_path(paths[1]), definition, example, pos=POS[lang][i])
              for i, (text, paths, definition, example) in enumerate(WORDS[lang])]
-    scenes = [SCENES + paths[0] + '.svg' for _, paths, _, _ in WORDS[lang]]
+    scenes = [FAMILY + paths[0] + '.png' for _, paths, _, _ in WORDS[lang]]
     n = len(words)
 
     slides = [
         (t['s1'], 'warm-up', [
             ins(s['look']),
-            image(SCENES + 'family.svg', t['cover'], t['cover']),
+            image(FAMILY + 'family.png', t['cover'], t['cover']),
             quote(t['s1_quote']),
             ins(s['say']),
             inp(t['s1_in']),
