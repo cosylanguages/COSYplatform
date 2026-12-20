@@ -2892,3 +2892,14 @@ sees `not_yet_available` courses and may open a course id the static `FULL_MANIF
 `tests/founder-teaches-all-languages.test.js` pins it; the teacher case in the same file proves the
 scope did not leak. When adding a role check, write `role === 'teacher' || role === 'founder'`
 (or use `isStaff`), not `role === 'teacher'`.
+
+### A lesson exists only when its roadmap lists it (2026-12-18)
+`build_week_decks.py` writes thirteen A1 week decks per language (Week 1 lessons 1-7, Week 2
+lessons 1-2, Week 3 lessons 1-4), but the catalog, the classroom picker, the homework pages and the
+teacher roadmap all render `roadmaps/<course>.json`. Only Week 1 Lesson 1 had been added to the
+five A1 roadmaps, so twelve decks per language were invisible while sitting in `lessons/`.
+`scripts/lesson-build/sync_week_roadmaps.py --write` rebuilds the week block (units, order, titles,
+`lessonNumber`, `section`, `totalLessons`) and `--check` guards it; `tests/week-roadmaps.test.js`
+runs the check. After any deck build, run `--write`, then regenerate the artefacts that read the
+roadmaps: `node scripts/build-platform-stats.js`, `node scripts/audit-course-families.js`,
+`node scripts/audit-english-courses.js` — their tests fail otherwise.
