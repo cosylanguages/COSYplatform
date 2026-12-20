@@ -715,6 +715,32 @@ practice, `What is it? It is …` with `but`/`or`, gender, sounds, the menu + fr
 - Only English carries `vocabularyIds` on the lesson; the id map for the other four needs COSYdata,
   which is not checked out here.
 
+## "This lesson could not be loaded" — how to read it
+
+The student and teacher pages turn *any* exception in the loader or the slide renderer into that one
+sentence, so the sentence names no cause. Two things now help:
+
+- The catch logs `[Lesson] failed to load <path> <error>` to the console, and a **teacher or founder**
+  sees the message and the path under the panel. A student still sees the plain notice.
+- A body that parses to zero slides now says so (`The lesson body parsed but carries no slides.`)
+  instead of looking like a network failure.
+
+**The 2026-12-20 outage was a cache-busting bug, not a content bug.** `lesson-skin.js` gained
+`reading()` and `embed()` while its `?v=` stayed at `20261220-1`, so every browser that had visited
+before served the old copy. The page checked `window.CosyLessonSkin` (present) and then called
+`CosyLessonSkin.reading` (absent) — so lessons 1–2 opened and every lesson with a passage died.
+Two fixes, keep both:
+
+- `?v=` must change whenever the file changes. `npm run check:assets` hashes every versioned asset
+  into `data/asset_versions.json` and fails when content moves without the version moving. Bump the
+  query, then `node scripts/check_asset_versions.js --update`. CI runs it in `validate-content.yml`.
+- A renderer branch that calls into the skin checks `typeof CosyLessonSkin.<method> === "function"`
+  and falls back to plain markup, so an old cached copy degrades instead of taking the lesson down.
+
+`e2e/week1-decks.spec.js` opens one deck per language through the real player and runs a second pass
+with `reading`/`embed`/`sources` deleted from the skin — the stale-cache case. It fails if either
+path shows the error panel.
+
 ## External media (`cosy-embed`) and the Sources block
 
 A lesson may play a video or a track, but only through the platform's own player, and only from the

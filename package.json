@@ -9,6 +9,7 @@
     "check:credit-sql": "bash scripts/verify-credit-sql.sh",
     "check:legacy-tables": "node scripts/check-legacy-table-references.js",
     "check:content": "node scripts/check-content-integrity.js",
+    "check:assets": "node scripts/check_asset_versions.js",
     "check:languages": "node scripts/check-lesson-languages.js",
     "check:protected": "node scripts/check_protected_keys.js",
     "check:workspace-schema": "node scripts/check-workspace-schema.js",

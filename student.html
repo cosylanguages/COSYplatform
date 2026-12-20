@@ -9,7 +9,7 @@
   <link rel="icon" href="shared/img/favicon.svg" type="image/svg+xml">
   <title>Student Workspace · COSYlanguages</title>
   <link rel="stylesheet" href="shared/css/tokens.css?v=20261207-1">
-  <link rel="stylesheet" href="shared/css/lesson-skin.css?v=20261218-1">
+  <link rel="stylesheet" href="shared/css/lesson-skin.css?v=20261220-2">
   <link rel="stylesheet" href="shared/styles/style.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/dashboard-shell.css?v=20261208-1">
   <link rel="stylesheet" href="shared/css/student-continue.css?v=20261207-1">
@@ -441,7 +441,7 @@
   <script src="shared/js/auth-sso.js?v=20261207-2"></script>
   <script src="shared/js/lazy-script.js?v=20261207-3"></script>
   <script src="shared/js/grammar-focus.js?v=20261207-3"></script>
-  <script src="shared/js/lesson-skin.js?v=20261220-1"></script>
+  <script src="shared/js/lesson-skin.js?v=20261220-2"></script>
   <script src="shared/js/lesson-resolver.js?v=20261211-2"></script>
   <script src="shared/js/lesson-vocab.js?v=20261218-3"></script>
   <script src="shared/js/lesson-sound.js?v=20261218-1"></script>
@@ -2087,6 +2087,9 @@
           });
         }
 
+        if (!window.currentStudentSlides.length) {
+          throw new Error('The lesson body parsed but carries no slides.');
+        }
         window.currentStudentLessonTitle = lessonTitle;
         renderStudentLessonUI();
 
@@ -2098,12 +2101,19 @@
         };
 
       } catch (err) {
+        // The page used to swallow this, so "This lesson could not be loaded" was the only clue.
+        // A teacher or a founder now sees which step failed; a student still sees the plain notice.
+        console.error('[Lesson] failed to load', lessonPath, err);
+        const staff = ['founder', 'teacher'].includes((profile && profile.role) || '');
+        const detail = staff
+          ? `<p style="font-size: 0.8rem; opacity: 0.75; margin-top: 8px;">${escapeHtml(err && err.message ? err.message : String(err))}<br>${escapeHtml(lessonPath || '')}</p>`
+          : '';
         const backCourse = urlParams.get('course');
         const backHref = backCourse ? `student.html?course=${encodeURIComponent(backCourse)}` : 'student.html';
         appRoot.innerHTML = `
           <div class="access-denied">
             <h2>Lesson Error</h2>
-            <p>This lesson could not be loaded.</p>
+            <p>This lesson could not be loaded.</p>${detail}
             <div style="margin-top: 16px;">
               <a href="${backHref}" class="btn" style="background: var(--student-primary); text-decoration: none;">← Back to Course</a>
             </div>
@@ -2432,7 +2442,9 @@
         } else if (tagName === "cosy-instruction") {
           output += `<cosy-instruction>${renderXmlNodeToStudentHtml(child, fieldKey)}</cosy-instruction>`;
         } else if (tagName === "cosy-embed") {
-          if (window.CosyLessonSkin) {
+          // The method check, not the object check: a browser holding a cached lesson-skin.js from
+          // before this tag existed has the object and no method, and calling it kills the lesson.
+          if (window.CosyLessonSkin && typeof window.CosyLessonSkin.embed === "function") {
             output += window.CosyLessonSkin.embed({
               provider: child.getAttribute("provider") || "",
               id: child.getAttribute("id") || "",
@@ -2445,26 +2457,31 @@
             });
           }
         } else if (tagName === "cosy-sources") {
-          if (window.CosyLessonSkin) {
-            const items = Array.from(child.querySelectorAll("cosy-source")).map((n) => ({
-              provider: n.getAttribute("provider") || "",
-              title: n.getAttribute("title") || "",
-              by: n.getAttribute("by") || "",
-              minutes: n.getAttribute("minutes") || "",
-              href: n.getAttribute("href") || "",
-            }));
+          const items = Array.from(child.querySelectorAll("cosy-source")).map((n) => ({
+            provider: n.getAttribute("provider") || "",
+            title: n.getAttribute("title") || "",
+            by: n.getAttribute("by") || "",
+            minutes: n.getAttribute("minutes") || "",
+            href: n.getAttribute("href") || "",
+          }));
+          if (window.CosyLessonSkin && typeof window.CosyLessonSkin.sources === "function") {
             output += window.CosyLessonSkin.sources({ items: items, title: child.getAttribute("title") || "" });
+          } else if (items.length) {
+            output += `<div class="ls-sources"><p class="ls-sources__title">${escapeHtml(child.getAttribute("title") || "Sources")}</p><ul>${items.map((i) => `<li>${escapeHtml(i.title)}${i.by ? ` — ${escapeHtml(i.by)}` : ""}${i.href ? ` · <a href="${escapeHtml(i.href)}" target="_blank" rel="noopener">${escapeHtml(i.provider)}</a>` : ""}</li>`).join("")}</ul></div>`;
           }
         } else if (tagName === "cosy-reading") {
           const lines = Array.from(child.querySelectorAll("cosy-reading-line"))
             .map((n) => (n.textContent || "").trim()).filter(Boolean);
-          if (window.CosyLessonSkin && lines.length) {
+          if (window.CosyLessonSkin && typeof window.CosyLessonSkin.reading === "function") {
             output += window.CosyLessonSkin.reading({
               title: child.getAttribute("title") || "",
               words: Number(child.getAttribute("words")) || 0,
               source: child.getAttribute("source") || "",
               lines: lines,
             });
+          } else if (lines.length) {
+            // A cached skin without reading() must still show the passage, not swallow it.
+            output += `<div class="ls-reading"><h4>${escapeHtml(child.getAttribute("title") || "Reading")}</h4>${lines.map((l) => `<p>${escapeHtml(l)}</p>`).join("")}</div>`;
           }
         } else if (tagName === "cosy-blockquote") {
           // Plain text: let the skin draw bubbles, wordlists and overviews. Markup keeps the raw box.

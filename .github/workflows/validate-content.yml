@@ -28,6 +28,9 @@ jobs:
       - name: Check content integrity
         run: node scripts/check-content-integrity.js
 
+      - name: Check shared assets are cache-busted
+        run: npm run check:assets
+
       - name: Check lesson XML is well-formed
         run: node scripts/check-lesson-xml.js
 
