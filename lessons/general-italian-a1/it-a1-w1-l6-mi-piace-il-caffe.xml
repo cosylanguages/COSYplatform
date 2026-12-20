@@ -72,6 +72,28 @@
           </cosy-test-question>
         </cosy-test>
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/it/grammar/a1/topics/presente-regolare.html" label="La regola: il presente"/>
+    <cosy-table id="it-w1l6-table" caption="Mi piace / ti piace" hint="👆 Trascina la parola nello spazio.">
+      <cosy-table-head>
+        <cosy-table-cell>Persona</cosy-table-cell>
+        <cosy-table-cell>Forma</cosy-table-cell>
+        <cosy-table-cell>Esempio</cosy-table-cell>
+      </cosy-table-head>
+      <cosy-table-row>
+        <cosy-table-cell>mi</cosy-table-cell>
+        <cosy-table-cell gap="piace"/>
+        <cosy-table-cell>il caffè.</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>ti</cosy-table-cell>
+        <cosy-table-cell gap="piace"/>
+        <cosy-table-cell>il tè.</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>gli</cosy-table-cell>
+        <cosy-table-cell gap="piace"/>
+        <cosy-table-cell>la musica.</cosy-table-cell>
+      </cosy-table-row>
+    </cosy-table>
   </cosy-slide>
 
   <cosy-slide id="it-a1-w1-l6-mi-piace-il-caffe-s4" title="4. Gli piace, le piace, alla mia famiglia piace" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">

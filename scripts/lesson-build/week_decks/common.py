@@ -110,6 +110,56 @@ def match(ident, items):
     return f'<cosy-match id="{ident}">\n{rows}\n  </cosy-match>'
 
 
+TABLE_HINTS = {
+    'en': '👆 Drag the word into the gap.',
+    'fr': '👆 Fais glisser le mot dans le trou.',
+    'it': '👆 Trascina la parola nello spazio.',
+    'ru': '👆 Перетащите слово в пропуск.',
+    'el': '👆 Σύρε τη λέξη στο κενό.',
+}
+
+
+def with_table(slides, xml, which=0):
+    """Put a grammar table on the `which`-th grammar slide of a deck (0 = the first)."""
+    seen = -1
+    out = []
+    for title, stage, elements in slides:
+        if stage == 'grammar':
+            seen += 1
+            if seen == which and xml:
+                elements = list(elements) + [xml]
+        out.append((title, stage, elements))
+    return out
+
+
+def table(ident, caption, head, rows, hint=None, bank=True):
+    """A grammar table with holes (`('gap', answer)` cells) the learner fills from a chip bank.
+
+    The table is the rule and the holes are the part a beginner has to produce. `bank=False` drops
+    the chips so the same table can be used as a recall task on the next slide.
+    """
+    def cell(spec):
+        if isinstance(spec, tuple) and spec and spec[0] == 'gap':
+            return f'<cosy-table-cell gap="{e(spec[1])}"/>'
+        if isinstance(spec, tuple) and spec and spec[0] == 'head':
+            return f'<cosy-table-cell head="true">{e(spec[1])}</cosy-table-cell>'
+        return f'<cosy-table-cell>{e(spec)}</cosy-table-cell>'
+
+    head_xml = ''
+    if head:
+        head_xml = '  <cosy-table-head>\n' + ''.join(
+            f'    <cosy-table-cell>{e(h)}</cosy-table-cell>\n' for h in head) + '  </cosy-table-head>\n'
+    body = ''.join(
+        '  <cosy-table-row>\n' + ''.join(f'    {cell(c)}\n' for c in row) + '  </cosy-table-row>\n'
+        for row in rows)
+    attrs = f'id="{ident}" caption="{e(caption)}"'
+    if hint:
+        attrs += f' hint="{e(hint)}"'
+    if not bank:
+        attrs += ' bank="none"'
+    return f'<cosy-table {attrs}>\n{head_xml}{body}</cosy-table>'
+
+
 def vocab(title, lang, items):
     rows = []
     for item in items:

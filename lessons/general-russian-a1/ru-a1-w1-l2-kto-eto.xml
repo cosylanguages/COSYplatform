@@ -81,6 +81,28 @@
           </cosy-test-question>
         </cosy-test>
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/rod-sushchestvitelnykh.html" label="Полное правило: род существительных"/>
+    <cosy-table id="ru-w1l2-table" caption="Род: он, она, оно" hint="👆 Перетащите слово в пропуск.">
+      <cosy-table-head>
+        <cosy-table-cell>Род</cosy-table-cell>
+        <cosy-table-cell>Местоимение</cosy-table-cell>
+        <cosy-table-cell>Пример</cosy-table-cell>
+      </cosy-table-head>
+      <cosy-table-row>
+        <cosy-table-cell>мужской</cosy-table-cell>
+        <cosy-table-cell gap="он"/>
+        <cosy-table-cell>брат</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>женский</cosy-table-cell>
+        <cosy-table-cell gap="она"/>
+        <cosy-table-cell>сестра</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>средний</cosy-table-cell>
+        <cosy-table-cell gap="оно"/>
+        <cosy-table-cell>окно</cosy-table-cell>
+      </cosy-table-row>
+    </cosy-table>
   </cosy-slide>
 
   <cosy-slide id="ru-w1l2-s4" title="4. Практика: кто, это, он, она" stage="practice" banner="lessons/_media/banners/task-practice.jpg">

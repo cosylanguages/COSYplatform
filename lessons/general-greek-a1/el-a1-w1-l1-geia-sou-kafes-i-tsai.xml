@@ -161,6 +161,28 @@
           </cosy-test-question>
         </cosy-test>
     <cosy-input placeholder="Κάνε την ερώτηση: … είναι;"></cosy-input>
+    <cosy-table id="el-w1l1-table" caption="Τι είναι; — Είναι …" hint="👆 Σύρε τη λέξη στο κενό.">
+      <cosy-table-head>
+        <cosy-table-cell>Ερώτηση</cosy-table-cell>
+        <cosy-table-cell>Ρήμα</cosy-table-cell>
+        <cosy-table-cell>Συνέχεια</cosy-table-cell>
+      </cosy-table-head>
+      <cosy-table-row>
+        <cosy-table-cell>Τι είναι;</cosy-table-cell>
+        <cosy-table-cell gap="Είναι"/>
+        <cosy-table-cell>ένας καφές.</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>Είναι τσάι;</cosy-table-cell>
+        <cosy-table-cell gap="Δεν είναι"/>
+        <cosy-table-cell>τσάι.</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>Καφές ή τσάι;</cosy-table-cell>
+        <cosy-table-cell gap="Είναι"/>
+        <cosy-table-cell>καφές.</cosy-table-cell>
+      </cosy-table-row>
+    </cosy-table>
   </cosy-slide>
 
   <cosy-slide id="el-w1l1-s7" title="7. Το άρθρο: ο, η, το · ένας, μια, ένα" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">

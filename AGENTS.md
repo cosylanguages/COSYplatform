@@ -814,6 +814,28 @@ into Τι, which is the lesson's point: `ο καφές` is masculine but answers
 languages have no gendered "who", so they use two boxes (who/quoi/che cosa/что vs what). Do not give
 them four boxes to match the Greek layout.
 
+## Grammar tables (`cosy-table`)
+
+The table is a widget, not markup. `shared/js/lesson-table.js` renders `<cosy-table>` into a paper
+card: sage header band, cream/paper row bands, one dashed teal slot per gap. A gap is
+`<cosy-table-cell gap="ο"/>`; the bank holds the unique gap answers, shuffled per table id, so a
+repeated answer is one reusable chip (the same reason `cosy-match` chips are reusable). Tap chip →
+tap slot, drag on desktop, or type; `bank="none"` drops the chips for recall; teacher mode puts the
+answer in the placeholder.
+
+- **Author with `table()` in `week_decks/common.py`**, never as raw XML, and place it with
+  `with_table(slides, xml, which)`. `which` counts grammar slides: lesson 3's possessives table is
+  `which=1`, because its first grammar slide is έχω/avoir. Each module carries a `TABLE` dict keyed
+  by language.
+- **Compare `tagName` case-insensitively.** The classroom parses lesson XML with DOMParser in XML
+  mode, where `tagName` keeps the source case (`cosy-table-row`). The first version matched
+  uppercase and silently rendered nothing.
+- Week 1 lessons 1-7 carry exactly one table per language: what-is-it, gender/article, possessives,
+  one-and-many, adjective agreement, like, nationality. `tests/week1-tables.test.js` holds the
+  contract (id `{lang}-w1l{n}-table`, three or more gaps, no empty gap).
+- The styling follows the COSY paper look, not the reference Google Doc: the doc's saturated teal
+  and black grid were the *idea* (a banded paradigm), not the target.
+
 ## Exercise types
 
 `docs/EXERCISE_CATALOGUE.md` is the menu: which of the eleven reference templates (Edvibe screenshots,

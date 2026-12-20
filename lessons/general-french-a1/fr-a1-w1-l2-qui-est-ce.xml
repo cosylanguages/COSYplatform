@@ -81,6 +81,28 @@
           </cosy-test-question>
         </cosy-test>
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/genre-des-noms-1.html" label="Toute la règle : le genre des noms"/>
+    <cosy-table id="fr-w1l2-table" caption="Le genre : le, la, l’" hint="👆 Fais glisser le mot dans le trou.">
+      <cosy-table-head>
+        <cosy-table-cell>Genre</cosy-table-cell>
+        <cosy-table-cell>Article</cosy-table-cell>
+        <cosy-table-cell>Exemple</cosy-table-cell>
+      </cosy-table-head>
+      <cosy-table-row>
+        <cosy-table-cell>masculin</cosy-table-cell>
+        <cosy-table-cell gap="le"/>
+        <cosy-table-cell>le café</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>féminin</cosy-table-cell>
+        <cosy-table-cell gap="la"/>
+        <cosy-table-cell>la table</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>devant une voyelle</cosy-table-cell>
+        <cosy-table-cell gap="l’"/>
+        <cosy-table-cell>l’ami</cosy-table-cell>
+      </cosy-table-row>
+    </cosy-table>
   </cosy-slide>
 
   <cosy-slide id="fr-w1l2-s4" title="4. Pratique : qui, c'est, il est" stage="practice" banner="lessons/_media/banners/task-practice.jpg">

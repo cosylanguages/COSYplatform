@@ -1243,6 +1243,7 @@
   <script src="shared/js/lesson-vocab.js?v=20261218-3"></script>
   <script src="shared/js/lesson-sound.js?v=20261218-1"></script>
   <script src="shared/js/lesson-match.js?v=20261218-2"></script>
+  <script src="shared/js/lesson-table.js?v=20261218-2"></script>
   <script src="shared/js/lesson-quiz.js?v=20261218-1"></script>
   <script src="shared/js/lesson-teach.js?v=20261218-1"></script>
   <script src="shared/js/studio-media.js?v=20261207-3"></script>
@@ -4092,6 +4093,31 @@
           if (window.CosyLessonMatch && items.length) {
             output += window.CosyLessonMatch.render(items, {
               id: matchId,
+              language: window.currentStudentLessonLanguage,
+              showAnswers: true
+            });
+          }
+        } else if (tag === "cosy-table") {
+          const tableHead = Array.from(child.children).find(k => k.tagName.toLowerCase() === "cosy-table-head");
+          const head = tableHead ? Array.from(tableHead.children).map(c => c.textContent.trim()) : [];
+          const rows = Array.from(child.children).filter(k => k.tagName.toLowerCase() === "cosy-table-row").map(row =>
+            Array.from(row.children).map(cell => {
+              if (cell.hasAttribute("gap")) return { gap: cell.getAttribute("gap") || "" };
+              const out = { text: cell.textContent.trim() };
+              const span = Number(cell.getAttribute("span") || 0);
+              if (span > 1) out.span = span;
+              return out;
+            }));
+          const tableId = child.getAttribute("id") || `${fieldKey}_table`;
+          if (window.CosyLessonTable && rows.length) {
+            output += window.CosyLessonTable.render({
+              head,
+              rows,
+              caption: child.getAttribute("caption") || "",
+              hint: child.getAttribute("hint") || "",
+              bank: child.getAttribute("bank") !== "none"
+            }, {
+              id: tableId,
               language: window.currentStudentLessonLanguage,
               showAnswers: true
             });

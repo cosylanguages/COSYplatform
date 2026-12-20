@@ -4,7 +4,7 @@ The flags are drawn for this lesson in the same line-art style. «From» is the 
 needs de/du/d', Italian dalla/dall', Russian the genitive, Greek από την. Each deck shows its own
 preposition with the country it needs.
 """
-from .common import Deck, S, CREDIT, ins, quote, inp, rec, match, vocab, pairs, test, select, sort, link, essay, bullets, para, word
+from .common import Deck, S, CREDIT, ins, quote, inp, rec, match, vocab, pairs, test, select, sort, link, essay, bullets, para, word, table, with_table, TABLE_HINTS
 
 FLAGS = 'countries/'
 COUNTRIES = {
@@ -49,6 +49,9 @@ COUNTRIES = {
            ('η Πορτογαλία', 'flag-portugal.svg', 'χώρα δίπλα στην Ισπανία'),
            ('η Αγγλία', 'flag-uk.svg', 'η χώρα του Λονδίνου')],
 }
+
+TABLE = {'en': {'caption': 'I am from … / I am …', 'head': ['Country', 'Nationality', 'Sentence'], 'rows': [['Greece', ('gap', 'Greek'), 'I am Greek.'], ['France', ('gap', 'French'), 'I am French.'], ['Italy', ('gap', 'Italian'), 'I am Italian.']]}, 'fr': {'caption': 'Je suis de … / Je suis …', 'head': ['Pays', 'Nationalité', 'Phrase'], 'rows': [['la Grèce', ('gap', 'grec'), 'Il est grec.'], ['la Grèce (elle)', ('gap', 'grecque'), 'Elle est grecque.'], ['la France', ('gap', 'français'), 'Il est français.'], ['l’Italie', ('gap', 'italien'), 'Il est italien.']]}, 'it': {'caption': 'Sono di … / Sono …', 'head': ['Paese', 'Nazionalità', 'Frase'], 'rows': [['la Grecia', ('gap', 'greco'), 'Sono greco.'], ['la Francia', ('gap', 'francese'), 'Sono francese.'], ['l’Italia', ('gap', 'italiano'), 'Sono italiano.']]}, 'ru': {'caption': 'Я из … / Я …', 'head': ['Страна', 'Национальность', 'Фраза'], 'rows': [['Греция', ('gap', 'грек'), 'Я грек.'], ['Греция (она)', ('gap', 'гречанка'), 'Я гречанка.'], ['Франция', ('gap', 'француз'), 'Я француз.'], ['Италия', ('gap', 'итальянец'), 'Я итальянец.']]}, 'el': {'caption': 'Είμαι από … / Είμαι …', 'head': ['Χώρα', 'Εθνικότητα', 'Φράση'], 'rows': [['η Ελλάδα', ('gap', 'Έλληνας'), 'Είμαι Έλληνας.'], ['η Ελλάδα (αυτή)', ('gap', 'Ελληνίδα'), 'Είμαι Ελληνίδα.'], ['η Γαλλία', ('gap', 'Γάλλος'), 'Είμαι Γάλλος.'], ['η Ιταλία', ('gap', 'Ιταλός'), 'Είμαι Ιταλός.']]}}
+
 
 SLUGS = {
     'en': 'where-are-you-from',
@@ -535,4 +538,5 @@ def build(lang):
             CREDIT,
         ]),
     ]
+    slides = with_table(slides, table(f'{lang}-w1l7-table', hint=TABLE_HINTS[lang], **TABLE[lang]), 0)
     return Deck(lang, 'w1-l7', SLUGS[lang], t['title'], t['unit'], slides)

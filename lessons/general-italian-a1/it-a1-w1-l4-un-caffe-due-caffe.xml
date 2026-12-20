@@ -83,6 +83,28 @@
           </cosy-test-question>
         </cosy-test>
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/it/grammar/a1/topics/singolare-plurale.html" label="La regola: singolare e plurale"/>
+    <cosy-table id="it-w1l4-table" caption="Uno e molti" hint="👆 Trascina la parola nello spazio.">
+      <cosy-table-head>
+        <cosy-table-cell>Uno</cosy-table-cell>
+        <cosy-table-cell>Molti</cosy-table-cell>
+        <cosy-table-cell>Regola</cosy-table-cell>
+      </cosy-table-head>
+      <cosy-table-row>
+        <cosy-table-cell>un caffè</cosy-table-cell>
+        <cosy-table-cell gap="due caffè"/>
+        <cosy-table-cell>—</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>una pizza</cosy-table-cell>
+        <cosy-table-cell gap="due pizze"/>
+        <cosy-table-cell>-a → -e</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>un amico</cosy-table-cell>
+        <cosy-table-cell gap="due amici"/>
+        <cosy-table-cell>-o → -i</cosy-table-cell>
+      </cosy-table-row>
+    </cosy-table>
   </cosy-slide>
 
   <cosy-slide id="it-a1-w1-l4-un-caffe-due-caffe-s4" title="4. Quanto?" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">

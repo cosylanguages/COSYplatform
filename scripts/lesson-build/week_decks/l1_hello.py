@@ -9,7 +9,10 @@ existed and its order is its own: the menu picture comes before the word list, a
 quiz comes before the rule it checks. `SLIDES` keeps that order; `LINKS` carries the COSYdata
 record for every word the export files with the sense taught here.
 """
-from .common import Deck, block_element, check_links, vocab
+from .common import Deck, block_element, check_links, vocab, table, with_table, TABLE_HINTS
+
+TABLE = {'en': {'caption': 'What is it? — It is …', 'head': ['Question', 'Verb', 'Rest'], 'rows': [['What is it?', ('gap', 'It is'), 'coffee.'], ['Is it tea?', ('gap', 'It is not'), 'tea.'], ['Coffee or tea?', ('gap', 'It is'), 'coffee.']]}, 'fr': {'caption': 'Qu’est-ce que c’est ? — C’est …', 'head': ['Question', 'Verbe', 'Suite'], 'rows': [['Qu’est-ce que c’est ?', ('gap', 'C’est'), 'un café.'], ['C’est du thé ?', ('gap', 'Ce n’est pas'), 'du thé.'], ['Un café ou un thé ?', ('gap', 'C’est'), 'un café.']]}, 'it': {'caption': 'Che cos’è? — È …', 'head': ['Domanda', 'Verbo', 'Resto'], 'rows': [['Che cos’è?', ('gap', 'È'), 'un caffè.'], ['È tè?', ('gap', 'Non è'), 'tè.'], ['Caffè o tè?', ('gap', 'È'), 'un caffè.']]}, 'ru': {'caption': 'Что это? — Это …', 'head': ['Вопрос', 'Глагол', 'Дальше'], 'rows': [['Что это?', ('gap', 'Это'), 'кофе.'], ['Это чай?', ('gap', 'Это не'), 'чай.'], ['Кофе или чай?', ('gap', 'Это'), 'кофе.']]}, 'el': {'caption': 'Τι είναι; — Είναι …', 'head': ['Ερώτηση', 'Ρήμα', 'Συνέχεια'], 'rows': [['Τι είναι;', ('gap', 'Είναι'), 'ένας καφές.'], ['Είναι τσάι;', ('gap', 'Δεν είναι'), 'τσάι.'], ['Καφές ή τσάι;', ('gap', 'Είναι'), 'καφές.']]}}
+
 
 SLUGS = {
     'en': 'hello-coffee-or-tea',
@@ -1001,4 +1004,5 @@ def build(lang):
             else:
                 elements.append(block_element(block, lang))
         slides.append((title, stage, elements))
+    slides = with_table(slides, table(f'{lang}-w1l1-table', hint=TABLE_HINTS[lang], **TABLE[lang]), 0)
     return Deck(lang, 'w1-l1', SLUGS[lang], TITLES[lang], UNITS[lang], slides, SLIDE_IDS[lang])

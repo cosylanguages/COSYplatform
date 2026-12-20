@@ -163,6 +163,28 @@
           </cosy-test-question>
         </cosy-test>
     <cosy-input placeholder="Fai la domanda: … è?"></cosy-input>
+    <cosy-table id="it-w1l1-table" caption="Che cos’è? — È …" hint="👆 Trascina la parola nello spazio.">
+      <cosy-table-head>
+        <cosy-table-cell>Domanda</cosy-table-cell>
+        <cosy-table-cell>Verbo</cosy-table-cell>
+        <cosy-table-cell>Resto</cosy-table-cell>
+      </cosy-table-head>
+      <cosy-table-row>
+        <cosy-table-cell>Che cos’è?</cosy-table-cell>
+        <cosy-table-cell gap="È"/>
+        <cosy-table-cell>un caffè.</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>È tè?</cosy-table-cell>
+        <cosy-table-cell gap="Non è"/>
+        <cosy-table-cell>tè.</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>Caffè o tè?</cosy-table-cell>
+        <cosy-table-cell gap="È"/>
+        <cosy-table-cell>un caffè.</cosy-table-cell>
+      </cosy-table-row>
+    </cosy-table>
   </cosy-slide>
 
   <cosy-slide id="it-w1l1-s7" title="7. Gli articoli indeterminativi" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">

@@ -83,6 +83,28 @@
           </cosy-test-question>
         </cosy-test>
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/mnozhestvennoe-chislo-sushchestvitelnykh.html" label="Правило: единственное и множественное число"/>
+    <cosy-table id="ru-w1l4-table" caption="Один и много" hint="👆 Перетащите слово в пропуск.">
+      <cosy-table-head>
+        <cosy-table-cell>Один</cosy-table-cell>
+        <cosy-table-cell>Много</cosy-table-cell>
+        <cosy-table-cell>Правило</cosy-table-cell>
+      </cosy-table-head>
+      <cosy-table-row>
+        <cosy-table-cell>один брат</cosy-table-cell>
+        <cosy-table-cell gap="два брата"/>
+        <cosy-table-cell>-а</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>одна сестра</cosy-table-cell>
+        <cosy-table-cell gap="две сестры"/>
+        <cosy-table-cell>-ы</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>одно окно</cosy-table-cell>
+        <cosy-table-cell gap="два окна"/>
+        <cosy-table-cell>-а</cosy-table-cell>
+      </cosy-table-row>
+    </cosy-table>
   </cosy-slide>
 
   <cosy-slide id="ru-a1-w1-l4-odin-kofe-dva-kofe-s4" title="4. Сколько?" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">

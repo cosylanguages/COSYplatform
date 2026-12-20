@@ -77,6 +77,33 @@
           </cosy-test-question>
         </cosy-test>
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/el/grammar/a1/topics/protheseis-topou.html" label="Ο κανόνας: οι προθέσεις τόπου"/>
+    <cosy-table id="el-w1l7-table" caption="Είμαι από … / Είμαι …" hint="👆 Σύρε τη λέξη στο κενό.">
+      <cosy-table-head>
+        <cosy-table-cell>Χώρα</cosy-table-cell>
+        <cosy-table-cell>Εθνικότητα</cosy-table-cell>
+        <cosy-table-cell>Φράση</cosy-table-cell>
+      </cosy-table-head>
+      <cosy-table-row>
+        <cosy-table-cell>η Ελλάδα</cosy-table-cell>
+        <cosy-table-cell gap="Έλληνας"/>
+        <cosy-table-cell>Είμαι Έλληνας.</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>η Ελλάδα (αυτή)</cosy-table-cell>
+        <cosy-table-cell gap="Ελληνίδα"/>
+        <cosy-table-cell>Είμαι Ελληνίδα.</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>η Γαλλία</cosy-table-cell>
+        <cosy-table-cell gap="Γάλλος"/>
+        <cosy-table-cell>Είμαι Γάλλος.</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>η Ιταλία</cosy-table-cell>
+        <cosy-table-cell gap="Ιταλός"/>
+        <cosy-table-cell>Είμαι Ιταλός.</cosy-table-cell>
+      </cosy-table-row>
+    </cosy-table>
   </cosy-slide>
 
   <cosy-slide id="el-a1-w1-l7-apo-pou-eisai-s4" title="4. Εθνικότητα και γλώσσα" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">

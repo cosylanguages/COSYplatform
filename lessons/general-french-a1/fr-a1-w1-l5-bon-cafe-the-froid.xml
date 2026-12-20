@@ -73,6 +73,28 @@
           </cosy-test-question>
         </cosy-test>
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/accord-des-adjectifs.html" label="La règle : l’accord des adjectifs"/>
+    <cosy-table id="fr-w1l5-table" caption="Masculin, féminin, pluriel" hint="👆 Fais glisser le mot dans le trou.">
+      <cosy-table-head>
+        <cosy-table-cell>Nom</cosy-table-cell>
+        <cosy-table-cell>Adjectif</cosy-table-cell>
+        <cosy-table-cell>Exemple</cosy-table-cell>
+      </cosy-table-head>
+      <cosy-table-row>
+        <cosy-table-cell>un café (m.)</cosy-table-cell>
+        <cosy-table-cell gap="chaud"/>
+        <cosy-table-cell>un café chaud</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>une soupe (f.)</cosy-table-cell>
+        <cosy-table-cell gap="chaude"/>
+        <cosy-table-cell>une soupe chaude</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>des cafés (pl.)</cosy-table-cell>
+        <cosy-table-cell gap="chauds"/>
+        <cosy-table-cell>des cafés chauds</cosy-table-cell>
+      </cosy-table-row>
+    </cosy-table>
   </cosy-slide>
 
   <cosy-slide id="fr-a1-w1-l5-bon-cafe-the-froid-s4" title="4. Où est l’adjectif ?" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">

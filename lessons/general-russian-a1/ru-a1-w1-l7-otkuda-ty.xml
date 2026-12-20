@@ -77,6 +77,33 @@
           </cosy-test-question>
         </cosy-test>
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/voprositelnye-slova-kto-chto-gde-kuda.html" label="Правило: откуда, где, куда"/>
+    <cosy-table id="ru-w1l7-table" caption="Я из … / Я …" hint="👆 Перетащите слово в пропуск.">
+      <cosy-table-head>
+        <cosy-table-cell>Страна</cosy-table-cell>
+        <cosy-table-cell>Национальность</cosy-table-cell>
+        <cosy-table-cell>Фраза</cosy-table-cell>
+      </cosy-table-head>
+      <cosy-table-row>
+        <cosy-table-cell>Греция</cosy-table-cell>
+        <cosy-table-cell gap="грек"/>
+        <cosy-table-cell>Я грек.</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>Греция (она)</cosy-table-cell>
+        <cosy-table-cell gap="гречанка"/>
+        <cosy-table-cell>Я гречанка.</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>Франция</cosy-table-cell>
+        <cosy-table-cell gap="француз"/>
+        <cosy-table-cell>Я француз.</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>Италия</cosy-table-cell>
+        <cosy-table-cell gap="итальянец"/>
+        <cosy-table-cell>Я итальянец.</cosy-table-cell>
+      </cosy-table-row>
+    </cosy-table>
   </cosy-slide>
 
   <cosy-slide id="ru-a1-w1-l7-otkuda-ty-s4" title="4. Национальность и язык" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">

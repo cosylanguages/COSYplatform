@@ -72,6 +72,28 @@
           </cosy-test-question>
         </cosy-test>
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/aimer-ne-pas-aimer-nom.html" label="La règle : aimer + nom"/>
+    <cosy-table id="fr-w1l6-table" caption="J’aime / tu aimes" hint="👆 Fais glisser le mot dans le trou.">
+      <cosy-table-head>
+        <cosy-table-cell>Personne</cosy-table-cell>
+        <cosy-table-cell>Forme</cosy-table-cell>
+        <cosy-table-cell>Exemple</cosy-table-cell>
+      </cosy-table-head>
+      <cosy-table-row>
+        <cosy-table-cell>j’</cosy-table-cell>
+        <cosy-table-cell gap="aime"/>
+        <cosy-table-cell>le café.</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>tu</cosy-table-cell>
+        <cosy-table-cell gap="aimes"/>
+        <cosy-table-cell>le thé.</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>il</cosy-table-cell>
+        <cosy-table-cell gap="aime"/>
+        <cosy-table-cell>la musique.</cosy-table-cell>
+      </cosy-table-row>
+    </cosy-table>
   </cosy-slide>
 
   <cosy-slide id="fr-a1-w1-l6-jaime-le-cafe-s4" title="4. Il aime, elle aime, ma famille aime" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">

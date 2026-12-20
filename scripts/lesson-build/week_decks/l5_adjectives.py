@@ -5,7 +5,7 @@ lesson spends two slides on the forms (masculine, feminine, neuter) and one on w
 stands. There is no picture match here: «boring» and «expensive» do not draw, and a bad drawing
 teaches the wrong thing. The word slide uses opposites and a good/bad sort instead.
 """
-from .common import Deck, S, CREDIT, ins, quote, inp, rec, vocab, pairs, test, select, sort, link, essay, bullets, para, word
+from .common import Deck, S, CREDIT, ins, quote, inp, rec, vocab, pairs, test, select, sort, link, essay, bullets, para, word, table, with_table, TABLE_HINTS
 
 # (word used for the dictionary lookup, fallback definition)
 ADJ = {
@@ -61,6 +61,9 @@ OPPOSITES = {
     'el': [('καλός', 'κακός'), ('μεγάλος', 'μικρός'), ('ζεστός', 'κρύος'), ('εύκολος', 'δύσκολος'),
            ('ενδιαφέρων', 'βαρετός'), ('σημαντικός', 'ασήμαντος'), ('ακριβός', 'φτηνός')],
 }
+
+TABLE = {'en': {'caption': 'One form for all', 'head': ['Noun', 'Adjective', 'Phrase'], 'rows': [['coffee', ('gap', 'hot'), 'hot coffee'], ['tea', ('gap', 'hot'), 'hot tea'], ['milk', ('gap', 'hot'), 'hot milk']]}, 'fr': {'caption': 'Masculin, féminin, pluriel', 'head': ['Nom', 'Adjectif', 'Exemple'], 'rows': [['un café (m.)', ('gap', 'chaud'), 'un café chaud'], ['une soupe (f.)', ('gap', 'chaude'), 'une soupe chaude'], ['des cafés (pl.)', ('gap', 'chauds'), 'des cafés chauds']]}, 'it': {'caption': 'Maschile, femminile, plurale', 'head': ['Nome', 'Aggettivo', 'Esempio'], 'rows': [['un caffè (m.)', ('gap', 'caldo'), 'un caffè caldo'], ['una pizza (f.)', ('gap', 'calda'), 'una pizza calda'], ['due caffè (pl.)', ('gap', 'caldi'), 'due caffè caldi']]}, 'ru': {'caption': 'Мужской, женский, средний род', 'head': ['Род', 'Форма', 'Пример'], 'rows': [['мужской', ('gap', 'горячий'), 'горячий чай'], ['женский', ('gap', 'горячая'), 'горячая вода'], ['средний', ('gap', 'горячее'), 'горячее молоко']]}, 'el': {'caption': 'Αρσενικό, θηλυκό, ουδέτερο', 'head': ['Γένος', 'Μορφή', 'Παράδειγμα'], 'rows': [['αρσενικό', ('gap', 'ζεστός'), 'ζεστός καφές'], ['θηλυκό', ('gap', 'ζεστή'), 'ζεστή σούπα'], ['ουδέτερο', ('gap', 'ζεστό'), 'ζεστό γάλα']]}}
+
 
 SLUGS = {
     'en': 'good-coffee-cold-tea',
@@ -562,4 +565,5 @@ def build(lang):
             CREDIT,
         ]),
     ]
+    slides = with_table(slides, table(f'{lang}-w1l5-table', hint=TABLE_HINTS[lang], **TABLE[lang]), 0)
     return Deck(lang, 'w1-l5', SLUGS[lang], t['title'], t['unit'], slides)

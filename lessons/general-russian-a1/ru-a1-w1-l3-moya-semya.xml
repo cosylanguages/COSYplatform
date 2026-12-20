@@ -117,6 +117,33 @@
           </cosy-test-question>
         </cosy-test>
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/prityazhatelnye-mestoimeniya.html" label="Полное правило: мой, твой, наш"/>
+    <cosy-table id="ru-w1l3-table" caption="мой, твой, его, её" hint="👆 Перетащите слово в пропуск.">
+      <cosy-table-head>
+        <cosy-table-cell>Кто</cosy-table-cell>
+        <cosy-table-cell>Чей</cosy-table-cell>
+        <cosy-table-cell>Пример</cosy-table-cell>
+      </cosy-table-head>
+      <cosy-table-row>
+        <cosy-table-cell>я</cosy-table-cell>
+        <cosy-table-cell gap="мой"/>
+        <cosy-table-cell>брат</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>ты</cosy-table-cell>
+        <cosy-table-cell gap="твой"/>
+        <cosy-table-cell>брат</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>он</cosy-table-cell>
+        <cosy-table-cell gap="его"/>
+        <cosy-table-cell>брат</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>она</cosy-table-cell>
+        <cosy-table-cell gap="её"/>
+        <cosy-table-cell>брат</cosy-table-cell>
+      </cosy-table-row>
+    </cosy-table>
   </cosy-slide>
 
   <cosy-slide id="ru-a1-w1-l3-moya-semya-s5" title="5. Практика: семья и «есть»" stage="practice" banner="lessons/_media/banners/task-practice.jpg">

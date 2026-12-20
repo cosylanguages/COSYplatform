@@ -117,6 +117,33 @@
           </cosy-test-question>
         </cosy-test>
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/adjectifs-possessifs.html" label="La règle complète : mon, ma, mes"/>
+    <cosy-table id="fr-w1l3-table" caption="mon, ton, son, sa" hint="👆 Fais glisser le mot dans le trou.">
+      <cosy-table-head>
+        <cosy-table-cell>Personne</cosy-table-cell>
+        <cosy-table-cell>Possessif</cosy-table-cell>
+        <cosy-table-cell>Nom</cosy-table-cell>
+      </cosy-table-head>
+      <cosy-table-row>
+        <cosy-table-cell>je</cosy-table-cell>
+        <cosy-table-cell gap="mon"/>
+        <cosy-table-cell>père</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>tu</cosy-table-cell>
+        <cosy-table-cell gap="ton"/>
+        <cosy-table-cell>mère</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>il</cosy-table-cell>
+        <cosy-table-cell gap="son"/>
+        <cosy-table-cell>frère</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>elle</cosy-table-cell>
+        <cosy-table-cell gap="sa"/>
+        <cosy-table-cell>sœur</cosy-table-cell>
+      </cosy-table-row>
+    </cosy-table>
   </cosy-slide>
 
   <cosy-slide id="fr-a1-w1-l3-ma-famille-s5" title="5. Entraînement : la famille et avoir" stage="practice" banner="lessons/_media/banners/task-practice.jpg">

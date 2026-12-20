@@ -83,6 +83,28 @@
           </cosy-test-question>
         </cosy-test>
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/el/grammar/a1/topics/plithyntikos-arithmos.html" label="Ο κανόνας: ο πληθυντικός"/>
+    <cosy-table id="el-w1l4-table" caption="Ένα και πολλά" hint="👆 Σύρε τη λέξη στο κενό.">
+      <cosy-table-head>
+        <cosy-table-cell>Ένα</cosy-table-cell>
+        <cosy-table-cell>Πολλά</cosy-table-cell>
+        <cosy-table-cell>Κανόνας</cosy-table-cell>
+      </cosy-table-head>
+      <cosy-table-row>
+        <cosy-table-cell>ένας καφές</cosy-table-cell>
+        <cosy-table-cell gap="δύο καφέδες"/>
+        <cosy-table-cell>-ες</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>μια δασκάλα</cosy-table-cell>
+        <cosy-table-cell gap="δύο δασκάλες"/>
+        <cosy-table-cell>-ες</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>ένα κρασί</cosy-table-cell>
+        <cosy-table-cell gap="δύο κρασιά"/>
+        <cosy-table-cell>-ιά</cosy-table-cell>
+      </cosy-table-row>
+    </cosy-table>
   </cosy-slide>
 
   <cosy-slide id="el-a1-w1-l4-enan-kafe-dyo-kafedes-s4" title="4. Πόσο; Πόσα;" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">

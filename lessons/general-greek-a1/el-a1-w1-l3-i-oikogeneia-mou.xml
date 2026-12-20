@@ -117,6 +117,33 @@
           </cosy-test-question>
         </cosy-test>
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/el/grammar/a1/topics/tinos-i-ktitiki-ptosi.html" label="Ο κανόνας: η κτητική"/>
+    <cosy-table id="el-w1l3-table" caption="μου, σου, του, της" hint="👆 Σύρε τη λέξη στο κενό.">
+      <cosy-table-head>
+        <cosy-table-cell>Πρόσωπο</cosy-table-cell>
+        <cosy-table-cell>Ουσιαστικό</cosy-table-cell>
+        <cosy-table-cell>Κτητική</cosy-table-cell>
+      </cosy-table-head>
+      <cosy-table-row>
+        <cosy-table-cell>εγώ</cosy-table-cell>
+        <cosy-table-cell>ο πατέρας</cosy-table-cell>
+        <cosy-table-cell gap="μου"/>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>εσύ</cosy-table-cell>
+        <cosy-table-cell>η μητέρα</cosy-table-cell>
+        <cosy-table-cell gap="σου"/>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>αυτός</cosy-table-cell>
+        <cosy-table-cell>ο αδερφός</cosy-table-cell>
+        <cosy-table-cell gap="του"/>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>αυτή</cosy-table-cell>
+        <cosy-table-cell>η αδερφή</cosy-table-cell>
+        <cosy-table-cell gap="της"/>
+      </cosy-table-row>
+    </cosy-table>
   </cosy-slide>
 
   <cosy-slide id="el-a1-w1-l3-i-oikogeneia-mou-s5" title="5. Εξάσκηση: οικογένεια και έχω" stage="practice" banner="lessons/_media/banners/task-practice.jpg">

@@ -117,6 +117,33 @@
           </cosy-test-question>
         </cosy-test>
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/en/grammar/a1/topics/possessive-adjectives.html" label="The full rule: my, your, his, her"/>
+    <cosy-table id="en-w1l3-table" caption="my, your, his, her" hint="👆 Drag the word into the gap.">
+      <cosy-table-head>
+        <cosy-table-cell>Person</cosy-table-cell>
+        <cosy-table-cell>Possessive</cosy-table-cell>
+        <cosy-table-cell>Noun</cosy-table-cell>
+      </cosy-table-head>
+      <cosy-table-row>
+        <cosy-table-cell>I</cosy-table-cell>
+        <cosy-table-cell gap="my"/>
+        <cosy-table-cell>father</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>you</cosy-table-cell>
+        <cosy-table-cell gap="your"/>
+        <cosy-table-cell>mother</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>he</cosy-table-cell>
+        <cosy-table-cell gap="his"/>
+        <cosy-table-cell>wife</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>she</cosy-table-cell>
+        <cosy-table-cell gap="her"/>
+        <cosy-table-cell>husband</cosy-table-cell>
+      </cosy-table-row>
+    </cosy-table>
   </cosy-slide>
 
   <cosy-slide id="en-a1-w1-l3-my-family-s5" title="5. Practice: family and have" stage="practice" banner="lessons/_media/banners/task-practice.jpg">

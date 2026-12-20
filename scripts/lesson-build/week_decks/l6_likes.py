@@ -6,7 +6,7 @@ shape in the five languages: English adds -s, French needs the article, Italian 
 thing in the subject («mi piace», «μου αρέσει»), Russian uses любить + accusative. Each deck
 teaches its own shape.
 """
-from .common import Deck, S, CREDIT, ins, quote, inp, rec, match, vocab, pairs, test, select, sort, link, essay, bullets, para, word
+from .common import Deck, S, CREDIT, ins, quote, inp, rec, match, vocab, pairs, test, select, sort, link, essay, bullets, para, word, table, with_table, TABLE_HINTS
 
 LIKES = 'likes/'
 WORDS = {
@@ -41,6 +41,9 @@ WORDS = {
            ('μουσική', 'like-music.svg', 'αυτό που ακούς'),
            ('οικογένεια', 'like-family.svg', 'οι άνθρωποι με τους οποίους ζεις')],
 }
+
+TABLE = {'en': {'caption': 'I like / he likes', 'head': ['Person', 'Form', 'Example'], 'rows': [['I', ('gap', 'like'), 'coffee.'], ['he', ('gap', 'likes'), 'tea.'], ['they', ('gap', 'like'), 'music.']]}, 'fr': {'caption': 'J’aime / tu aimes', 'head': ['Personne', 'Forme', 'Exemple'], 'rows': [['j’', ('gap', 'aime'), 'le café.'], ['tu', ('gap', 'aimes'), 'le thé.'], ['il', ('gap', 'aime'), 'la musique.']]}, 'it': {'caption': 'Mi piace / ti piace', 'head': ['Persona', 'Forma', 'Esempio'], 'rows': [['mi', ('gap', 'piace'), 'il caffè.'], ['ti', ('gap', 'piace'), 'il tè.'], ['gli', ('gap', 'piace'), 'la musica.']]}, 'ru': {'caption': 'Я люблю / он любит', 'head': ['Кто', 'Форма', 'Пример'], 'rows': [['я', ('gap', 'люблю'), 'кофе.'], ['ты', ('gap', 'любишь'), 'чай.'], ['он', ('gap', 'любит'), 'музыку.']]}, 'el': {'caption': 'Μου αρέσει / δεν μου αρέσει', 'head': ['Πρόσωπο', 'Ρήμα', 'Παράδειγμα'], 'rows': [['μου', ('gap', 'αρέσει'), 'ο καφές.'], ['σου', ('gap', 'αρέσει'), 'το τσάι.'], ['μου (πολλά)', ('gap', 'αρέσουν'), 'τα φρούτα.']]}}
+
 
 SLUGS = {
     'en': 'i-like-coffee',
@@ -555,4 +558,5 @@ def build(lang):
             CREDIT,
         ]),
     ]
+    slides = with_table(slides, table(f'{lang}-w1l6-table', hint=TABLE_HINTS[lang], **TABLE[lang]), 0)
     return Deck(lang, 'w1-l6', SLUGS[lang], t['title'], t['unit'], slides)

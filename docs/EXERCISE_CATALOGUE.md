@@ -180,7 +180,7 @@ S = a day, M = two to three days, L = a week or more, including tests and five-l
 |---|---|---|---|---|
 | Dictation | `cosy-dictation` | listening → spelling | M | The single best A1 exercise for form. Audio plays, learner types the word or sentence. Needs the existing speech synthesis, no new media. |
 | Minimal pairs | `cosy-minimal-pairs` | sound discrimination | M | Two words, one audio, learner picks. The only honest way to teach /θ/ vs /t/, Greek /θ/ vs /s/, Russian ы vs и. |
-| Table with gaps | `cosy-table-gaps` | paradigm | M | A gender or conjugation table with holes. Fits Greek articles (ο/η/το) and Russian gender, which the decks teach but do not drill. |
+| Table with gaps | `cosy-table` ✅ built | paradigm | M | A gender or conjugation table with holes, filled from a chip bank (tap-then-place, drag on desktop, or typed when `bank="none"`). Lessons 1-7 of week 1 carry one in all five languages. |
 | Substitution drill | `cosy-substitution` | frame + slot | S | "I'd like ___, please" with a rolling word bank. Teaches the frame, not the sentence. |
 | Error correction | `cosy-correct` | noticing | S | One sentence, one planted error, learner fixes it. Cheap, and the only type that trains monitoring. |
 | Gapped summary | `cosy-summary-gaps` | gist → detail | M | Read or listen, then fill a 4-line summary. Forces comprehension, not scanning. |
@@ -210,7 +210,7 @@ The five A1 decks already exist. Applying the menu to lesson 1, per slide:
 | 4 The dialogue | `cosy-blockquote` bubbles | add `cosy-order-lines` on the next slide |
 | 5 Practice | `cosy-pairs` | add `cosy-dnd-text`: "A ___, please." / "Cash or ___?" |
 | 6 What is it? | explanation + `cosy-input` | add `cosy-word-order` for "It is not tea, but it is coffee" |
-| 7 Gender / articles | table | add `cosy-table-gaps` |
+| 7 Gender / articles | table | `cosy-table` with the article as the hole |
 | 8 Pronunciation | explanation | add `cosy-minimal-pairs` and `cosy-unscramble` |
 | 9 The menu | image + `cosy-select` | add `cosy-dictation` for the five drinks |
 | 10 The end | recap | add `cosy-exit-ticket` |

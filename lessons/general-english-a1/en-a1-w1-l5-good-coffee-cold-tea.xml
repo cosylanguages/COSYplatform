@@ -75,6 +75,28 @@
           </cosy-test-question>
         </cosy-test>
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/en/grammar/a1/topics/adjectives.html" label="The full rule: adjectives"/>
+    <cosy-table id="en-w1l5-table" caption="One form for all" hint="👆 Drag the word into the gap.">
+      <cosy-table-head>
+        <cosy-table-cell>Noun</cosy-table-cell>
+        <cosy-table-cell>Adjective</cosy-table-cell>
+        <cosy-table-cell>Phrase</cosy-table-cell>
+      </cosy-table-head>
+      <cosy-table-row>
+        <cosy-table-cell>coffee</cosy-table-cell>
+        <cosy-table-cell gap="hot"/>
+        <cosy-table-cell>hot coffee</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>tea</cosy-table-cell>
+        <cosy-table-cell gap="hot"/>
+        <cosy-table-cell>hot tea</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>milk</cosy-table-cell>
+        <cosy-table-cell gap="hot"/>
+        <cosy-table-cell>hot milk</cosy-table-cell>
+      </cosy-table-row>
+    </cosy-table>
   </cosy-slide>
 
   <cosy-slide id="en-a1-w1-l5-good-coffee-cold-tea-s4" title="4. Where does it go?" stage="grammar" banner="lessons/_media/banners/en-grammar.jpg">

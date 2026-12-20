@@ -4,7 +4,7 @@ The pictures are the digits with their dots, drawn for this lesson, so a learner
 before they read the word. The plural slide is the reason the lesson exists: after it the learner
 can order two coffees instead of pointing at one.
 """
-from .common import Deck, S, CREDIT, ins, image, quote, inp, rec, match, vocab, pairs, test, select, sort, link, essay, bullets, para, word
+from .common import Deck, S, CREDIT, ins, image, quote, inp, rec, match, vocab, pairs, test, select, sort, link, essay, bullets, para, word, table, with_table, TABLE_HINTS
 
 NUM = 'numbers/'
 NAMES = {
@@ -27,6 +27,9 @@ FALLBACK = {
            'ο αριθμός 5', 'ο αριθμός 6', 'ο αριθμός 7', 'ο αριθμός 8', 'ο αριθμός 9'],
 }
 DIGITS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']
+
+TABLE = {'en': {'caption': 'One and many', 'head': ['One', 'Many', 'Rule'], 'rows': [['a coffee', ('gap', 'coffees'), '+s'], ['a bus', ('gap', 'buses'), '+es'], ['a city', ('gap', 'cities'), 'y → ies']]}, 'fr': {'caption': 'Un et plusieurs', 'head': ['Un', 'Plusieurs', 'Règle'], 'rows': [['un café', ('gap', 'des cafés'), '+s'], ['une table', ('gap', 'des tables'), '+s'], ['un journal', ('gap', 'des journaux'), '+aux']]}, 'it': {'caption': 'Uno e molti', 'head': ['Uno', 'Molti', 'Regola'], 'rows': [['un caffè', ('gap', 'due caffè'), '—'], ['una pizza', ('gap', 'due pizze'), '-a → -e'], ['un amico', ('gap', 'due amici'), '-o → -i']]}, 'ru': {'caption': 'Один и много', 'head': ['Один', 'Много', 'Правило'], 'rows': [['один брат', ('gap', 'два брата'), '-а'], ['одна сестра', ('gap', 'две сестры'), '-ы'], ['одно окно', ('gap', 'два окна'), '-а']]}, 'el': {'caption': 'Ένα και πολλά', 'head': ['Ένα', 'Πολλά', 'Κανόνας'], 'rows': [['ένας καφές', ('gap', 'δύο καφέδες'), '-ες'], ['μια δασκάλα', ('gap', 'δύο δασκάλες'), '-ες'], ['ένα κρασί', ('gap', 'δύο κρασιά'), '-ιά']]}}
+
 
 SLUGS = {
     'en': 'one-coffee-two-coffees',
@@ -537,4 +540,5 @@ def build(lang):
             CREDIT,
         ]),
     ]
+    slides = with_table(slides, table(f'{lang}-w1l4-table', hint=TABLE_HINTS[lang], **TABLE[lang]), 0)
     return Deck(lang, 'w1-l4', SLUGS[lang], t['title'], t['unit'], slides)

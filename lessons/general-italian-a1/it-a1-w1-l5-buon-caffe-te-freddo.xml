@@ -73,6 +73,28 @@
           </cosy-test-question>
         </cosy-test>
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/it/grammar/a1/topics/aggettivi-qualificativi.html" label="La regola: gli aggettivi"/>
+    <cosy-table id="it-w1l5-table" caption="Maschile, femminile, plurale" hint="👆 Trascina la parola nello spazio.">
+      <cosy-table-head>
+        <cosy-table-cell>Nome</cosy-table-cell>
+        <cosy-table-cell>Aggettivo</cosy-table-cell>
+        <cosy-table-cell>Esempio</cosy-table-cell>
+      </cosy-table-head>
+      <cosy-table-row>
+        <cosy-table-cell>un caffè (m.)</cosy-table-cell>
+        <cosy-table-cell gap="caldo"/>
+        <cosy-table-cell>un caffè caldo</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>una pizza (f.)</cosy-table-cell>
+        <cosy-table-cell gap="calda"/>
+        <cosy-table-cell>una pizza calda</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>due caffè (pl.)</cosy-table-cell>
+        <cosy-table-cell gap="caldi"/>
+        <cosy-table-cell>due caffè caldi</cosy-table-cell>
+      </cosy-table-row>
+    </cosy-table>
   </cosy-slide>
 
   <cosy-slide id="it-a1-w1-l5-buon-caffe-te-freddo-s4" title="4. Dove sta l’aggettivo?" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">

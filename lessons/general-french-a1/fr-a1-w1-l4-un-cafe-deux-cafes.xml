@@ -83,6 +83,28 @@
           </cosy-test-question>
         </cosy-test>
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/pluriel-des-noms.html" label="La règle : le pluriel des noms"/>
+    <cosy-table id="fr-w1l4-table" caption="Un et plusieurs" hint="👆 Fais glisser le mot dans le trou.">
+      <cosy-table-head>
+        <cosy-table-cell>Un</cosy-table-cell>
+        <cosy-table-cell>Plusieurs</cosy-table-cell>
+        <cosy-table-cell>Règle</cosy-table-cell>
+      </cosy-table-head>
+      <cosy-table-row>
+        <cosy-table-cell>un café</cosy-table-cell>
+        <cosy-table-cell gap="des cafés"/>
+        <cosy-table-cell>+s</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>une table</cosy-table-cell>
+        <cosy-table-cell gap="des tables"/>
+        <cosy-table-cell>+s</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>un journal</cosy-table-cell>
+        <cosy-table-cell gap="des journaux"/>
+        <cosy-table-cell>+aux</cosy-table-cell>
+      </cosy-table-row>
+    </cosy-table>
   </cosy-slide>
 
   <cosy-slide id="fr-a1-w1-l4-un-cafe-deux-cafes-s4" title="4. Combien ?" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">

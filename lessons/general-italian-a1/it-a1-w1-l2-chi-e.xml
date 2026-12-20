@@ -83,6 +83,33 @@
           </cosy-test-question>
         </cosy-test>
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/it/grammar/a1/topics/articoli-determinativi.html" label="Tutta la regola: gli articoli determinativi"/>
+    <cosy-table id="it-w1l2-table" caption="Il genere: il, lo, la, l’" hint="👆 Trascina la parola nello spazio.">
+      <cosy-table-head>
+        <cosy-table-cell>Genere</cosy-table-cell>
+        <cosy-table-cell>Articolo</cosy-table-cell>
+        <cosy-table-cell>Esempio</cosy-table-cell>
+      </cosy-table-head>
+      <cosy-table-row>
+        <cosy-table-cell>maschile</cosy-table-cell>
+        <cosy-table-cell gap="il"/>
+        <cosy-table-cell>il caffè</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>maschile + s</cosy-table-cell>
+        <cosy-table-cell gap="lo"/>
+        <cosy-table-cell>lo studente</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>femminile</cosy-table-cell>
+        <cosy-table-cell gap="la"/>
+        <cosy-table-cell>la tavola</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>vocale</cosy-table-cell>
+        <cosy-table-cell gap="l’"/>
+        <cosy-table-cell>l’amico</cosy-table-cell>
+      </cosy-table-row>
+    </cosy-table>
   </cosy-slide>
 
   <cosy-slide id="it-w1l2-s4" title="4. Pratica: chi, è, lui, lei" stage="practice" banner="lessons/_media/banners/task-practice.jpg">

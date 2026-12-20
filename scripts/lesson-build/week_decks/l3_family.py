@@ -5,7 +5,7 @@ before they can say whose brother is whose. The Russian deck teaches «У мен
 иметь, and the Greek deck puts the possessive after the noun, because that is how the language
 says it.
 """
-from .common import MEDIA, Deck, S, CREDIT, ins, image, quote, inp, rec, match, vocab, pairs, test, select, sort, link, essay, bullets, para, word
+from .common import MEDIA, Deck, S, CREDIT, ins, image, quote, inp, rec, match, vocab, pairs, test, select, sort, link, essay, bullets, para, word, table, with_table, TABLE_HINTS
 
 FAMILY = 'family/'
 
@@ -95,6 +95,9 @@ POS = {
            'ουσιαστικό (θηλυκό)', 'ουσιαστικό (θηλυκό)', 'ουσιαστικό (αρσενικό)',
            'ουσιαστικό (αρσενικό)', 'ουσιαστικό (θηλυκό)'],
 }
+
+
+TABLE = {'en': {'caption': 'my, your, his, her', 'head': ['Person', 'Possessive', 'Noun'], 'rows': [['I', ('gap', 'my'), 'father'], ['you', ('gap', 'your'), 'mother'], ['he', ('gap', 'his'), 'wife'], ['she', ('gap', 'her'), 'husband']]}, 'fr': {'caption': 'mon, ton, son, sa', 'head': ['Personne', 'Possessif', 'Nom'], 'rows': [['je', ('gap', 'mon'), 'père'], ['tu', ('gap', 'ton'), 'mère'], ['il', ('gap', 'son'), 'frère'], ['elle', ('gap', 'sa'), 'sœur']]}, 'it': {'caption': 'mio, tuo, suo, sua', 'head': ['Persona', 'Possessivo', 'Nome'], 'rows': [['io', ('gap', 'mio'), 'padre'], ['tu', ('gap', 'tuo'), 'madre'], ['lui', ('gap', 'suo'), 'fratello'], ['lei', ('gap', 'sua'), 'sorella']]}, 'ru': {'caption': 'мой, твой, его, её', 'head': ['Кто', 'Чей', 'Пример'], 'rows': [['я', ('gap', 'мой'), 'брат'], ['ты', ('gap', 'твой'), 'брат'], ['он', ('gap', 'его'), 'брат'], ['она', ('gap', 'её'), 'брат']]}, 'el': {'caption': 'μου, σου, του, της', 'head': ['Πρόσωπο', 'Ουσιαστικό', 'Κτητική'], 'rows': [['εγώ', 'ο πατέρας', ('gap', 'μου')], ['εσύ', 'η μητέρα', ('gap', 'σου')], ['αυτός', 'ο αδερφός', ('gap', 'του')], ['αυτή', 'η αδερφή', ('gap', 'της')]]}}
 
 
 SLUGS = {
@@ -661,6 +664,7 @@ def build(lang):
             CREDIT,
         ]),
     ]
+    slides = with_table(slides, table(f'{lang}-w1l3-table', hint=TABLE_HINTS[lang], **TABLE[lang]), 1)
     deck = Deck(lang, 'w1-l3', SLUGS[lang], t['title'], t['unit'], slides)
     deck.banners = {0: f'{MEDIA}banners/{lang}-a1-w1-l3.jpg'}
     return deck

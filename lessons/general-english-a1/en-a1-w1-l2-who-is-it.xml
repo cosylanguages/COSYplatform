@@ -79,6 +79,28 @@
           </cosy-test-question>
         </cosy-test>
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/en/grammar/a1/topics/articles-a-an-the.html" label="The full rule: a, an, the"/>
+    <cosy-table id="en-w1l2-table" caption="a / an / the" hint="👆 Drag the word into the gap.">
+      <cosy-table-head>
+        <cosy-table-cell>Word</cosy-table-cell>
+        <cosy-table-cell>Article</cosy-table-cell>
+        <cosy-table-cell>Example</cosy-table-cell>
+      </cosy-table-head>
+      <cosy-table-row>
+        <cosy-table-cell>a consonant</cosy-table-cell>
+        <cosy-table-cell gap="a"/>
+        <cosy-table-cell>a café</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>a vowel</cosy-table-cell>
+        <cosy-table-cell gap="an"/>
+        <cosy-table-cell>an apple</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>we both know it</cosy-table-cell>
+        <cosy-table-cell gap="the"/>
+        <cosy-table-cell>the café</cosy-table-cell>
+      </cosy-table-row>
+    </cosy-table>
   </cosy-slide>
 
   <cosy-slide id="en-w1l2-s4" title="4. Practice: who, it, he, she" stage="practice" banner="lessons/_media/banners/task-practice.jpg">

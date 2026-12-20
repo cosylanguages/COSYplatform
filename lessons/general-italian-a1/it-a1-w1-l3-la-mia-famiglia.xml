@@ -117,6 +117,33 @@
           </cosy-test-question>
         </cosy-test>
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/it/grammar/a1/topics/pronomi-possessivi.html" label="La regola completa: mio, tuo, suo"/>
+    <cosy-table id="it-w1l3-table" caption="mio, tuo, suo, sua" hint="👆 Trascina la parola nello spazio.">
+      <cosy-table-head>
+        <cosy-table-cell>Persona</cosy-table-cell>
+        <cosy-table-cell>Possessivo</cosy-table-cell>
+        <cosy-table-cell>Nome</cosy-table-cell>
+      </cosy-table-head>
+      <cosy-table-row>
+        <cosy-table-cell>io</cosy-table-cell>
+        <cosy-table-cell gap="mio"/>
+        <cosy-table-cell>padre</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>tu</cosy-table-cell>
+        <cosy-table-cell gap="tuo"/>
+        <cosy-table-cell>madre</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>lui</cosy-table-cell>
+        <cosy-table-cell gap="suo"/>
+        <cosy-table-cell>fratello</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>lei</cosy-table-cell>
+        <cosy-table-cell gap="sua"/>
+        <cosy-table-cell>sorella</cosy-table-cell>
+      </cosy-table-row>
+    </cosy-table>
   </cosy-slide>
 
   <cosy-slide id="it-a1-w1-l3-la-mia-famiglia-s5" title="5. Esercizio: la famiglia e avere" stage="practice" banner="lessons/_media/banners/task-practice.jpg">

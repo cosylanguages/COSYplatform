@@ -163,6 +163,28 @@
         </cosy-test>
     <cosy-input placeholder="Ask about the picture: … is it?"><cosy-input-item>What is it?</cosy-input-item></cosy-input>
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/en/grammar/a1/topics/question-words.html" label="Full rule: question words — What is it?"/>
+    <cosy-table id="en-w1l1-table" caption="What is it? — It is …" hint="👆 Drag the word into the gap.">
+      <cosy-table-head>
+        <cosy-table-cell>Question</cosy-table-cell>
+        <cosy-table-cell>Verb</cosy-table-cell>
+        <cosy-table-cell>Rest</cosy-table-cell>
+      </cosy-table-head>
+      <cosy-table-row>
+        <cosy-table-cell>What is it?</cosy-table-cell>
+        <cosy-table-cell gap="It is"/>
+        <cosy-table-cell>coffee.</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>Is it tea?</cosy-table-cell>
+        <cosy-table-cell gap="It is not"/>
+        <cosy-table-cell>tea.</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>Coffee or tea?</cosy-table-cell>
+        <cosy-table-cell gap="It is"/>
+        <cosy-table-cell>coffee.</cosy-table-cell>
+      </cosy-table-row>
+    </cosy-table>
   </cosy-slide>
 
   <cosy-slide id="w1l1-s7" title="7. Sounds: /h/, /θ/, /ð/" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">

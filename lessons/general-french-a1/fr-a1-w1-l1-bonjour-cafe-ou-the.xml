@@ -162,6 +162,28 @@
           </cosy-test-question>
         </cosy-test>
     <cosy-input placeholder="Posez la question : … que c'est ?"></cosy-input>
+    <cosy-table id="fr-w1l1-table" caption="Qu’est-ce que c’est ? — C’est …" hint="👆 Fais glisser le mot dans le trou.">
+      <cosy-table-head>
+        <cosy-table-cell>Question</cosy-table-cell>
+        <cosy-table-cell>Verbe</cosy-table-cell>
+        <cosy-table-cell>Suite</cosy-table-cell>
+      </cosy-table-head>
+      <cosy-table-row>
+        <cosy-table-cell>Qu’est-ce que c’est ?</cosy-table-cell>
+        <cosy-table-cell gap="C’est"/>
+        <cosy-table-cell>un café.</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>C’est du thé ?</cosy-table-cell>
+        <cosy-table-cell gap="Ce n’est pas"/>
+        <cosy-table-cell>du thé.</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>Un café ou un thé ?</cosy-table-cell>
+        <cosy-table-cell gap="C’est"/>
+        <cosy-table-cell>un café.</cosy-table-cell>
+      </cosy-table-row>
+    </cosy-table>
   </cosy-slide>
 
   <cosy-slide id="fr-w1l1-s7" title="7. Les articles : défini et indéfini" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">

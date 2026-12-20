@@ -77,6 +77,33 @@
           </cosy-test-question>
         </cosy-test>
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/venir-de-etre-de-pays-ou-ville.html" label="La règle : venir de + pays"/>
+    <cosy-table id="fr-w1l7-table" caption="Je suis de … / Je suis …" hint="👆 Fais glisser le mot dans le trou.">
+      <cosy-table-head>
+        <cosy-table-cell>Pays</cosy-table-cell>
+        <cosy-table-cell>Nationalité</cosy-table-cell>
+        <cosy-table-cell>Phrase</cosy-table-cell>
+      </cosy-table-head>
+      <cosy-table-row>
+        <cosy-table-cell>la Grèce</cosy-table-cell>
+        <cosy-table-cell gap="grec"/>
+        <cosy-table-cell>Il est grec.</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>la Grèce (elle)</cosy-table-cell>
+        <cosy-table-cell gap="grecque"/>
+        <cosy-table-cell>Elle est grecque.</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>la France</cosy-table-cell>
+        <cosy-table-cell gap="français"/>
+        <cosy-table-cell>Il est français.</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>l’Italie</cosy-table-cell>
+        <cosy-table-cell gap="italien"/>
+        <cosy-table-cell>Il est italien.</cosy-table-cell>
+      </cosy-table-row>
+    </cosy-table>
   </cosy-slide>
 
   <cosy-slide id="fr-a1-w1-l7-tu-viens-dou-s4" title="4. Nationalité et langue" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">

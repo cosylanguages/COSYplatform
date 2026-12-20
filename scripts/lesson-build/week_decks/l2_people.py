@@ -8,7 +8,10 @@ The slide list is data, not code, because this deck was written by hand before t
 existed and its order is its own. `LINKS` carries the COSYdata record for every word the export
 files with the sense taught here.
 """
-from .common import Deck, block_element, check_links, vocab
+from .common import Deck, block_element, check_links, vocab, table, with_table, TABLE_HINTS
+
+TABLE = {'en': {'caption': 'a / an / the', 'head': ['Word', 'Article', 'Example'], 'rows': [['a consonant', ('gap', 'a'), 'a café'], ['a vowel', ('gap', 'an'), 'an apple'], ['we both know it', ('gap', 'the'), 'the café']]}, 'fr': {'caption': 'Le genre : le, la, l’', 'head': ['Genre', 'Article', 'Exemple'], 'rows': [['masculin', ('gap', 'le'), 'le café'], ['féminin', ('gap', 'la'), 'la table'], ['devant une voyelle', ('gap', 'l’'), 'l’ami']]}, 'it': {'caption': 'Il genere: il, lo, la, l’', 'head': ['Genere', 'Articolo', 'Esempio'], 'rows': [['maschile', ('gap', 'il'), 'il caffè'], ['maschile + s', ('gap', 'lo'), 'lo studente'], ['femminile', ('gap', 'la'), 'la tavola'], ['vocale', ('gap', 'l’'), 'l’amico']]}, 'ru': {'caption': 'Род: он, она, оно', 'head': ['Род', 'Местоимение', 'Пример'], 'rows': [['мужской', ('gap', 'он'), 'брат'], ['женский', ('gap', 'она'), 'сестра'], ['средний', ('gap', 'оно'), 'окно']]}, 'el': {'caption': 'Το γένος: ο, η, το', 'head': ['Γένος', 'Άρθρο', 'Παράδειγμα'], 'rows': [['αρσενικό', ('gap', 'ο'), 'ο καφές'], ['θηλυκό', ('gap', 'η'), 'η δασκάλα'], ['ουδέτερο', ('gap', 'το'), 'το κρασί']]}}
+
 
 SLUGS = {
     'en': 'who-is-it',
@@ -972,4 +975,5 @@ def build(lang):
             else:
                 elements.append(block_element(block, lang))
         slides.append((title, stage, elements))
+    slides = with_table(slides, table(f'{lang}-w1l2-table', hint=TABLE_HINTS[lang], **TABLE[lang]), 0)
     return Deck(lang, 'w1-l2', SLUGS[lang], TITLES[lang], UNITS[lang], slides, SLIDE_IDS[lang])

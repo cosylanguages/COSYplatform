@@ -202,6 +202,53 @@
 .lesson-credit { margin: 22px 0 0; color: var(--ls-soft, #6b6b6b); }
 .lesson-credit small { font-size: .76rem; }
 
+/* Grammar table (cosy-table) — the paradigm with holes, not a black grid.
+   Header band is sage-pale with a serif head, rows alternate cream/paper, and only the gaps get
+   the teal accent so the eye goes to what the learner must produce. */
+.cosy-table { margin: 18px 0 6px; padding: 14px 16px 12px; border-radius: var(--ls-radius);
+  background: var(--ls-paper, #fffdf7); border: 1px solid var(--ls-rule, rgba(65, 107, 73, .14)); }
+.cosy-table__caption { margin: 0 0 10px; font-family: var(--cosy-font-serif, Georgia, serif);
+  font-size: 1.02rem; font-weight: 700; color: var(--ls-sage-dark, #375742); }
+.cosy-table__grid { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.cosy-table__grid th {
+  padding: 9px 12px; text-align: left; font-family: var(--cosy-font-serif, Georgia, serif);
+  font-size: .82rem; font-weight: 700; letter-spacing: .02em; text-transform: none;
+  color: var(--ls-sage-dark, #375742); background: var(--ls-sage-pale, #e8f0e9);
+  border-bottom: 1px solid var(--ls-rule, rgba(65, 107, 73, .2));
+}
+.cosy-table__grid tbody tr:nth-child(odd) { background: var(--ls-cream, #faf7f2); }
+.cosy-table__cell { padding: 8px 12px; vertical-align: middle; border-bottom: 1px solid var(--ls-rule, rgba(65, 107, 73, .12)); }
+.cosy-table__grid tbody tr:last-child .cosy-table__cell { border-bottom: 0; }
+.cosy-table__cell.is-head { font-weight: 700; color: var(--ls-sage-dark, #375742); }
+.cosy-table__cell.is-gap { width: 1%; white-space: nowrap; background: rgba(12, 162, 176, .06); }
+.cosy-table__slot {
+  width: 7.5em; max-width: 100%; padding: 5px 8px; border: 0; border-bottom: 2px dashed rgba(12, 162, 176, .55);
+  border-radius: 4px 4px 0 0; background: transparent; font: inherit; font-weight: 650; text-align: center;
+  color: var(--ls-ink, #16323a);
+}
+.cosy-table__slot::placeholder { color: rgba(12, 162, 176, .45); font-weight: 400; }
+.cosy-table__slot.is-right { border-bottom-color: #2f9e57; background: #f1faf4; }
+.cosy-table__slot.is-wrong { border-bottom-color: #d9534f; background: #fdf2f2; }
+.cosy-table__slot:focus-visible { outline: 2px solid #0CA2B0; outline-offset: 1px; }
+.cosy-table__key { margin-left: 8px; font-size: .78rem; font-weight: 700; color: #2f9e57; }
+.cosy-table__bank { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.cosy-table__chip {
+  padding: 7px 16px; border-radius: 10px; border: 1px solid #e2dfd4; background: #fff;
+  color: var(--ls-ink, #16323a); font: inherit; font-size: .95rem; cursor: grab;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.cosy-table__chip:hover { border-color: #b7e3e8; }
+.cosy-table__chip.is-picked { background: #0CA2B0; border-color: #0CA2B0; color: #fff; cursor: grabbing; }
+.cosy-table__hint { margin: 10px 0 0; font-size: .86rem; color: var(--ls-soft, #6b6b6b); }
+.cosy-table__actions { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.cosy-table__btn {
+  padding: 7px 18px; border-radius: 999px; border: 0; background: var(--ls-sage, #416b49); color: #fff;
+  font: inherit; font-weight: 700; font-size: .9rem; cursor: pointer;
+}
+.cosy-table__btn.is-ghost { background: transparent; color: var(--ls-soft, #6b6b6b); font-weight: 600; }
+.cosy-table__score { font-size: .9rem; font-weight: 700; color: var(--ls-sage-dark, #375742); }
+.cosy-table__score.is-full { color: #2f9e57; }
+
 /* Match the pictures (cosy-match) */
 .cosy-match { margin: 18px 0 6px; }
 .cosy-match__bank { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
@@ -317,6 +364,10 @@
   .cosy-img-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cosy-match__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .cosy-match__chip { padding: 7px 12px; font-size: .9rem; }
+  .cosy-table { padding: 10px 10px 8px; }
+  .cosy-table__grid { font-size: .86rem; }
+  .cosy-table__cell, .cosy-table__grid th { padding: 6px 7px; }
+  .cosy-table__slot { width: 5.5em; }
   .cosy-pairs__board { column-gap: 26px; }
   .cosy-pairs__item { padding: 12px 10px; font-size: .92rem; }
 }
