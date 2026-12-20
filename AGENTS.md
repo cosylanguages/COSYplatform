@@ -2132,6 +2132,25 @@ Three consequences shape what the Studio can be:
   `cosy-pairs`, `cosy-table`), not the plain gap-fill. Only the 111 XML decks carry a key in the file
   (`correct="true"`), which is why the student page can mark those quizzes client-side.
 
+## Every answer is graded the moment it is given
+
+No task ships a Check button. `shared/js/lesson-grading.js` (`CosyLessonGrading`) owns the rule for
+typed gaps and selects: a gap is graded on `change` (blur or Enter, because a typed answer cannot be
+judged mid-word), a select on the choice itself, and an untouched control is never marked wrong.
+Comparison reuses `CosyLessonMatch.normalize`, so case, accents, Greek final sigma and Russian ё fold
+the same way they do in the matching task — do not add a second folding function.
+
+The student page keeps the answer in the markup (`data-answer` on a gap, `data-correct-value` on a
+select) and the correct option is emitted only when the deck marks one. `lesson.correct` and
+`lesson.tryAgain` exist in all five locales. The classroom still grades with its own
+`handleBlankInput` / `checkAnswerForField`; the two must agree, and consolidating them is part of
+moving to one renderer with two views.
+
+A measurement worth keeping: of the 380 `cosy-select` blocks in the XML decks, **126 carry
+`correct="true"` and 254 carry no correct option at all**, so two thirds of the select tasks cannot
+be graded by anyone. That is a materials gap, not a renderer one — no code change makes an unmarked
+option right.
+
 ## A marker string with no character in it matches everything
 
 `renderGrammarSpotlight` turned one `grammar-spotlight` element into a rule, a word bank, numbered

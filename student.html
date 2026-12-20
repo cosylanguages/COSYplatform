@@ -9,7 +9,7 @@
   <link rel="icon" href="shared/img/favicon.svg" type="image/svg+xml">
   <title>Student Workspace · COSYlanguages</title>
   <link rel="stylesheet" href="shared/css/tokens.css?v=20261207-1">
-  <link rel="stylesheet" href="shared/css/lesson-skin.css?v=20261220-2">
+  <link rel="stylesheet" href="shared/css/lesson-skin.css?v=20261220-3">
   <link rel="stylesheet" href="shared/styles/style.css?v=20261207-2">
   <link rel="stylesheet" href="shared/css/dashboard-shell.css?v=20261208-1">
   <link rel="stylesheet" href="shared/css/student-continue.css?v=20261207-1">
@@ -448,6 +448,7 @@
   <script src="shared/js/lesson-match.js?v=20261218-2"></script>
   <script src="shared/js/lesson-table.js?v=20261218-2"></script>
   <script src="shared/js/grammar-spotlight.js?v=20261220-1"></script>
+  <script src="shared/js/lesson-grading.js?v=20261220-1"></script>
   <script src="shared/js/course-catalog.js?v=20261218-1"></script>
   <script src="shared/js/lesson-quiz.js?v=20261218-1"></script>
   <script src="shared/js/lesson-teach.js?v=20261218-1"></script>
@@ -2250,6 +2251,14 @@
 
       appRoot.innerHTML = html;
       if (window.CosyLessonSound) window.CosyLessonSound.init({ language: window.currentStudentLessonLanguage });
+      if (window.CosyLessonGrading) {
+        window.CosyLessonGrading.mount({
+          labels: {
+            correct: lessonText("lesson.correct", "Correct."),
+            wrong: lessonText("lesson.tryAgain", "Not quite — try again.")
+          }
+        });
+      }
       if (window.CosyLessonTeach) {
         window.CosyLessonTeachInstance = window.CosyLessonTeach.mount(appRoot, { language: window.currentStudentLessonLanguage, locked: true });
         window.CosyLessonTeachInstance.refresh();
@@ -2503,17 +2512,20 @@
           output += `
             <div class="cosy-input-box" style="display: inline-block;">
               <input type="text" placeholder="${escapeHtml(placeholder)}" value="${saved.replace(/"/g, '&quot;')}"${gapAnswer ? ` data-answer="${escapeHtml(gapAnswer)}"` : ''} oninput="saveStudentInput('${fieldKey}', this.value)" />
+              <span class="cosy-feedback" aria-live="polite"></span>
             </div>
           `;
         } else if (tagName === "cosy-select") {
-          const items = child.querySelectorAll("cosy-select-item-title");
+          const items = child.querySelectorAll("cosy-select-item-title, cosy-select-item");
           const saved = getSavedStudentInput(fieldKey);
-          output += `<select onchange="saveStudentInput('${fieldKey}', this.value)" style="padding: 6px 12px; border-radius: 6px; border: 1px solid #cbd5e1; margin: 6px 0; font-size: 0.9rem;"><option value="">${escapeHtml(lessonText("lesson.selectPlaceholder", "-- Select option --"))}</option>`;
+          const rightItem = Array.from(items).find(it => it.getAttribute("correct") === "true");
+          const correctValue = rightItem ? rightItem.textContent.trim() : "";
+          output += `<div class="cosy-select-box"><select onchange="saveStudentInput('${fieldKey}', this.value)"${correctValue ? ` data-correct-value="${escapeHtml(correctValue)}"` : ''} style="padding: 6px 12px; border-radius: 6px; border: 1px solid #cbd5e1; margin: 6px 0; font-size: 0.9rem;"><option value="">${escapeHtml(lessonText("lesson.selectPlaceholder", "-- Select option --"))}</option>`;
           items.forEach(it => {
             const txt = it.textContent.trim();
             output += `<option value="${escapeHtml(txt)}" ${saved === txt ? 'selected' : ''}>${escapeHtml(txt)}</option>`;
           });
-          output += `</select>`;
+          output += `</select><span class="cosy-feedback" aria-live="polite"></span></div>`;
         } else if (tagName === "cosy-test") {
           const questions = child.querySelectorAll("cosy-test-question");
           if (questions.length > 0) {
@@ -3033,7 +3045,8 @@
             flushVocabBatch();
             const inputKey = `${elKey}_input`;
             const savedInput = getSavedStudentInput(inputKey) || "";
-            output += `<div class="cosy-input-box"><input type="text" placeholder="${escapeHtml(el.placeholder || 'Type answer...')}" value="${escapeHtml(savedInput)}" oninput="saveStudentInput('${inputKey}', this.value);" style="width: 100%; max-width: 480px; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 8px;" /></div>`;
+            const inputAnswers = Array.isArray(el.answers) ? el.answers.join('|') : (el.answer || '');
+            output += `<div class="cosy-input-box"><input type="text" placeholder="${escapeHtml(el.placeholder || 'Type answer...')}" value="${escapeHtml(savedInput)}"${inputAnswers ? ` data-answer="${escapeHtml(inputAnswers)}"` : ''} oninput="saveStudentInput('${inputKey}', this.value);" style="width: 100%; max-width: 480px; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 8px;" /><span class="cosy-feedback" aria-live="polite"></span></div>`;
           } else if (el.type === "image") {
             flushVocabBatch();
             const src = el.src || el.resourceId || "";

@@ -585,3 +585,11 @@ body:has([data-ecosystem-strip]) .cosy-teach { bottom: 84px; }
 .ls-sources__t { font-weight: 600; }
 .ls-sources__m { display: block; color: #7d857b; font-size: .78rem; }
 .ls-sources__note { margin: 8px 0 0; font-size: .74rem; color: #8a9187; font-style: italic; }
+
+/* Instant grading: an answer is marked the moment it is given, never by a Check button. */
+.cosy-feedback { display: block; margin-top: 4px; font-size: .78rem; font-weight: 600; min-height: 1em; }
+.cosy-feedback.is-correct { color: var(--cosy-semantic-success); }
+.cosy-feedback.is-wrong { color: var(--cosy-semantic-error); }
+input.is-correct, select.is-correct { border-color: var(--cosy-semantic-success) !important; background: var(--cosy-semantic-success-light); }
+input.is-wrong, select.is-wrong { border-color: var(--cosy-semantic-error) !important; background: var(--cosy-semantic-error-light); }
+.cosy-select-box { display: inline-flex; flex-direction: column; gap: 2px; }
