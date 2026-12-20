@@ -2083,6 +2083,289 @@ the data flow and the follow-ups (native copy review, a teacher assignment form,
 audio). Tests: `tests/homework-model.test.js` (model and render) and
 `tests/homework-page.init.test.js` (routing, page init and submission persistence).
 
+## The pronunciation family is hidden on purpose
+
+All 18 pronunciation courses (`pronunciation-{en,fr,ru}-{a1..c2}`, 105 decks) carry
+`"status":"not_yet_available"` in `FULL_MANIFEST`. They are not lessons: each is a three-slide
+`Gabarit 14 Champs — Pedagogical Rule & Structure Fiche` copied into English, French and Russian
+courses. The files stay so the family can be rebuilt, and the entries stay so a founder can open them.
+`data/course-plan.json` lists them under `hidden_ok` with `hidden_ok_note`, and
+`scripts/audit-coverage.py` renders that as a **Hidden on purpose** section instead of counting them
+as undelivered work. Do not "fix" the hidden flag without rebuilding the decks first.
+
+Hiding closes discovery and the deep link (`canAccessCourseId` refuses it) but does not revoke an
+existing grant (`isCourseAccessible` still says yes), because the hidden legacy `general-en-a2` course
+still has learners on it. `tests/course-access-auth.test.js` pins both halves.
+
+## The Studio is a second material pipeline
+
+`lesson-studio.html` + `shared/js/lesson-studio.js` (1 686 lines) edit a document that is neither
+deck format: `{ schemaVersion: 1, title, language, level, blocks: [ { id, type, … } ] }` — **flat
+blocks, no slides**. `publish_lesson_studio_draft` converts each block into its own slide
+(`id: 'slide-N'`, `title: 'Part N'`, `stage: ''`) and writes three rows: the student body into
+`lesson_student_content`, the answer key into `lesson_protected`, and a `course_lessons` placement
+of `studio:<draft id>`. That placement id is namespaced, so `scripts/ingest_roadmaps.js` (which
+conflicts on `course_id,placement_id`) cannot overwrite a Studio lesson.
+
+The chain is consistent today, and that is worth stating because it crosses three files that nothing
+kept in step: **25 block types are whitelisted, all 25 have a conversion branch, and the 15 element
+types those branches emit are all rendered** on the classroom, student and teacher pages — through
+`el.type` branches, `CosyLessonSkin.BLOCKS`, `CosyStudioGames` and `CosyStudioMedia`.
+`tests/studio-block-coverage.test.js` pins it: a block type added to a migration whitelist with no
+branch fails with its name, and an emitted element no renderer handles fails with the type and the
+three files to edit.
+
+Three consequences shape what the Studio can be:
+
+- **A Studio lesson is never a file.** It exists in `lesson_student_content` and `course_lessons`
+  only, so it is outside `data/lesson-index.json`, outside `check:lesson-xml` and `check:content`,
+  outside git review, and invisible to the can-do, monolingual, manual-link, vocabulary and chunk
+  audits. The repo files stay the source of truth for every course in the catalog; the Studio is a
+  parallel store that no audit reads.
+- **It cannot express the house frame.** One block becomes one slide with an empty `stage`, no
+  duration and no grammar link, so a Studio lesson is a linear list rather than a ten-slide staged
+  deck. That is the distance to the Edvibe/ProgressMe constructor the brief asks for: the constructor
+  there produces the same slide shape the player renders.
+- **Answers never reach the browser.** They live in `lesson_protected`, so a `studio-input` cannot be
+  graded in the classroom. The deck path is the same: **0 of 4 042 JSON decks carry `answers` on an
+  `input` or `test` element**, so the graded exercises are the widgets (`cosy-test`, `cosy-match`,
+  `cosy-pairs`, `cosy-table`), not the plain gap-fill. Only the 111 XML decks carry a key in the file
+  (`correct="true"`), which is why the student page can mark those quizzes client-side.
+
+## Studio lessons are slides with stages
+
+`shared/js/studio-deck.js` (`CosyStudioDeck`) owns the shape. The authoring document keeps
+`slides: [{ id, title, stage }]` and every block carries `slideId`; `flatten()` rewrites `blocks`
+for the publish function, which reads `blocks`, not `slides`. The grouping travels on each block as
+`slideId`, `slideStart` (first block of its slide), `slideTitle` and `slideStage`, and
+`publish_lesson_studio_draft` (`20261221000000_publish_studio_slides.sql`) opens a slide when
+`slideStart` is true and appends elements to the last slide otherwise.
+
+Stages come from `CosyStudioDeck.STAGES`, which is the classroom journey rail's own vocabulary
+(`warm-up`, `recycling`, `input`, `pronunciation`, `grammar`, `reading-listening`, `practice`,
+`freer-practice`, `production`, `cool-down`), so a Studio lesson shows the same stage labels as a
+built deck.
+
+**An untouched old draft must republish byte-identically.** `ensureSlides` therefore turns a
+`blocks`-only document into **one derived slide per block**, and `flatten` sends no slide id, title
+or stage for a derived slide — the publish function then builds `slide-<n>` / `Part N` / `''`
+exactly as before. The first edit on the rail (add, rename, stage, move, remove, or moving a block
+to another slide) calls `markAuthored`, and the slides become the author's own.
+
+The Studio preview groups by slide and names the stage, so an author sees the shape the learner
+will get. The preview is still its own renderer (see the audit document); the published lesson is
+what a student actually loads.
+
+The migration is a **mechanical copy** of `20261123000000` with two hunks: the slide append and the
+teacher-note index (a note now attaches to the slide, not the block number). It was generated from
+that file rather than retyped, and `supabase/tests/studio_slides.test.sql` exercises both paths for
+`supabase test db`; there is no Postgres in this sandbox, so that test has not been run here.
+
+## Every answer is graded the moment it is given
+
+No task ships a Check button. `shared/js/lesson-grading.js` (`CosyLessonGrading`) owns the rule for
+typed gaps and selects: a gap is graded on `change` (blur or Enter, because a typed answer cannot be
+judged mid-word), a select on the choice itself, and an untouched control is never marked wrong.
+Comparison reuses `CosyLessonMatch.normalize`, so case, accents, Greek final sigma and Russian ё fold
+the same way they do in the matching task — do not add a second folding function.
+
+The student page keeps the answer in the markup (`data-answer` on a gap, `data-correct-value` on a
+select) and the correct option is emitted only when the deck marks one. `lesson.correct` and
+`lesson.tryAgain` exist in all five locales. The classroom still grades with its own
+`handleBlankInput` / `checkAnswerForField`; the two must agree, and consolidating them is part of
+moving to one renderer with two views.
+
+A measurement worth keeping: of the 380 `cosy-select` blocks in the XML decks, **126 carry
+`correct="true"` and 254 carry no correct option at all**, so two thirds of the select tasks cannot
+be graded by anyone. That is a materials gap, not a renderer one — no code change makes an unmarked
+option right.
+
+## A marker string with no character in it matches everything
+
+`renderGrammarSpotlight` turned one `grammar-spotlight` element into a rule, a word bank, numbered
+tasks and a speaking prompt. It existed twice, 97 lines in `student.html` and 97 in `teacher.html`,
+both **nested inside the JSON slide renderer**, and both had lost the emoji that marked their
+sections, so the test read `line.startsWith("")`. That is true for every line: the first line entered
+the task branch, the inner `startsWith("")` sent it to speaking mode, and every following line joined
+it. The student page rendered the science-en spotlight as a 196-character box with a header and
+nothing else; the authored element is 2,525 characters of rule, five word-bank chips, two task blocks
+and eight gaps.
+
+It is now `shared/js/grammar-spotlight.js` (`CosyGrammarSpotlight.render(title, content, escapeHtml)`),
+loaded by `student.html`, `teacher.html` and `classroom.html`, with a three-line delegation at page
+scope in the two pages that used to carry a copy. The markers are `🧩 … Word Bank:`, `📝 Task N` and
+`🗣️ … Speaking`; `Check Answers`, `Reset Board` and `Tap a word chip` are widget chrome and are
+dropped. `tests/grammar-spotlight.test.js` holds the four sections, the escaping and the delegation;
+putting `line.startsWith("")` back makes it fail.
+
+The classroom was never affected: it routes `grammar-spotlight` through `CosyLessonSkin.hasBlock` /
+`block`, which reads the same markers correctly and draws its own markup. A census that looks only for
+`el.type === "x"` therefore under-counts the classroom by seven block types (`lead-in`,
+`vocab-cards`, `reading-insight`, `discussion-prompts`, `error-correction`, `headline-builder`,
+`grammar-spotlight`) and will report a parity gap that does not exist. Check for the `hasBlock`
+fallback before believing such a census.
+
+The same pass found eight assets referenced with two different `?v=` values, all of them a prototype
+pinned to an older version than the live page it exercises. `node scripts/check_asset_versions.js`
+names them; every reference now carries the version recorded in `data/asset_versions.json`, and the
+check reads 103 assets matching their content.
+
+## Dead CSS is only dead when nothing builds it
+
+Twenty-two rules in `teacher.html` named classes that appear nowhere else in the repo — the old
+`schedule-*` timeline, `event-*` colours, `slide-nav-bar`, `teacher-catalog-*` chrome, the
+category-card list. Twenty were genuinely dead and are gone (157 lines). Two were not:
+`'teacher-event teacher-event--' + event.tone` builds the modifier at runtime, so
+`.teacher-event--green` and `.teacher-event--amber` had no literal use and were live. They were
+restored the moment the schedule code was read.
+
+`tests/dynamic-class-css.test.js` is the guard: for every page it takes each `class="…' + expr`
+prefix and fails when no rule starts with it. It caught the mistake on the second attempt (the first
+scanner assumed the attribute closed with `"`, and this markup closes it with `'"'`). Element ids
+such as `getElementById('sidebar-tab-' + tab)` are not classes and are excluded.
+
+The same pass found the toasts: `CosyUI.toast(message, type)` accepts four types and 65 call sites
+pass one, but only the base `.cosy-toast` had a rule, so `error` and `success` looked identical. The
+four variants now use `--cosy-semantic-*`, and `tests/toast-variants.test.js` fails when a used type
+has no rule.
+
+## Reports must say what a learner can reach
+
+`docs/COVERAGE_STATUS.md` measured 126 courses against the theme grid and never said which of
+them a learner can open, so after the hide it presented 61 `not_yet_available` courses (the
+pronunciation decks, the legacy A2 coursebook, the unwritten languages) as ordinary rows next to
+the live ones. `scripts/coverage-status.py` now carries a `status` column read from
+`public/data/course-manifest.json` — `visible`, `hidden` or `unlisted` — and the summary counts
+them (65 visible, 61 hidden, 0 unlisted). A hidden course is still measured, because its syllabus
+exists; the column only says the catalog does not offer it.
+
+That is the rule for every generated report: measure the thing, then say whether it is reachable.
+`docs/ENGLISH_COMPLETION_PLAN.md` already did it (`general-en-a2` hidden, `general-en-a2-curriculum`
+complete), which is why the prose in this file was the stale part, not the report.
+
+## Materials inventory (measured 2026-12-20)
+
+4 153 deck files: **4 042 JSON and 111 XML**, so the "everything in XML" direction is about 3%
+done — the 111 are the five A1 week-deck sets. 4 196 roadmap entries name a file, 380 announce a
+slot with no file yet, and the rest of the shape is clean: **0 broken references, 0 byte-identical
+duplicate files, 0 decks whose `level` or `language` disagrees with its folder** (the French A2
+"Niveau : A1" class of bug is gone).
+
+Slide shape is not uniform and is not meant to be: 3 417 decks carry the ten-slide house frame,
+517 carry eight (`spoken-en` 440, `science-en` 57, `general-english-a2` 11, `spoken-fr` 5,
+`spoken-ru` 4), 105 carry three (the hidden pronunciation decks), and three are one-offs
+(`introductory-b1` 7, `english-b2` 9, `english-c1` 4). **126 decks carry no `canDo`** — `spoken-en`
+112, `spoken-fr` 5, `science-en` 4, `spoken-ru` 3, the two legacy one-offs — which is why the
+can-do and function audits skip them.
+
+Two checks now hold the inventory, both in `scripts/check-content-integrity.js` so CI runs them:
+
+- **Check 2 resolves every `lessonFile`.** It used to check only that the field was non-empty, so a
+  roadmap entry naming a deleted deck passed CI and sent the learner to "This lesson could not be
+  loaded". Pointing one entry at a missing file now fails with the file name.
+- **Check 6 fails on a deck no roadmap lists**, because material nobody lists is material no learner
+  can reach. Nine decks are declared in `scripts/data/orphan-lessons.json` with a reason each: the
+  two legacy single-deck folders (`english-b2`, `english-c1`, still indexed so the picker can open
+  them by path) and seven spoken club/song decks dropped when those roadmaps were rebuilt from the
+  curriculum. Adding an undeclared deck now fails with its path.
+
+Unit labels drift in one place and it is worth knowing before rewriting either side:
+`general-en-a1-entry` prefixes its roadmap units with `A1 ` ("A1 Unit 1. Hello there!") while the
+decks say "Unit 1. Hello there!" — 48 decks — and seven legacy `general-en-a1` decks say
+"Unit N. …" under roadmaps whose units are "MODULE N. …". Nothing reads the deck's `unit` to group
+lessons (the roadmap does the grouping), so this is display drift on slide 1, not a routing bug.
+
+English A2 is **not** two live syllabi any more: `general-en-a2-curriculum` (141 decks) is the
+visible "General English A2", and the 93-deck coursebook course is `not_yet_available` as
+"General English A2 (legacy)". 55 lesson titles are shared, 86 curriculum lessons have no
+coursebook counterpart. The picker hides `not_yet_available` rows for everyone but a founder, so the
+hide holds there; the decks stay readable by URL, which is the point of hiding rather than deleting.
+
+## Three slide renderers, one parity rule
+
+`renderXmlNodeToClassroomHtml`, `renderXmlNodeToStudentHtml` and
+`renderXmlNodeToTeacherHtml` are three separate 230-330 line implementations of the same deck
+format, and nothing kept them in step. Measured against the tags the 4 153 XML decks actually use,
+all three now handle the same eighteen parent tags. The two gaps that comparison found are closed:
+
+- **`cosy-record` (613 uses)** rendered nothing in the classroom or the teacher view. It is
+  self-closing (`<cosy-record time="90"/>`, with the prompt in the instruction above), so both views
+  now draw a speaking card: the task name, the limit as `m:ss`, and one line telling the learner to
+  say it aloud and record it in their own view. It does **not** fake a recorder. The MediaRecorder
+  widget stays on `student.html`, where the submission path lives; putting recording into the live
+  room is a product decision (what happens to a recording made in class), not a renderer branch.
+- **`cosy-essay` (111 uses)** had no teacher branch, and the classroom branch dropped the task: it
+  printed a hardcoded `Open Text Practice` and never read `cosy-essay-topic`, so a learner in a live
+  class saw a blank box where the student page shows "Parle de ta famille". Both views now render the
+  topic, fall back to `lesson.essayTopicFallback`, use `lesson.essayPlaceholder` and escape the topic.
+  The teacher box is disabled, because a teacher reads the submitted essay on the review surface.
+
+`tests/renderer-essay-branch.test.js` and `tests/renderer-record-branch.test.js` run the **real
+renderer functions** out of the two pages in jsdom (`tests/helpers/page-renderer.js` stubs only the
+page helpers), so they fail on a branch that drops the topic, on a missing fallback label, on an
+unescaped topic, on an unformatted time limit and on a hardcoded English label. Verified by restoring
+the old classroom essay branch and by renaming each new branch, which fails every case for that page.
+
+What the comparison did find was escaping. Two guards now hold the line:
+
+- `tests/deck-attribute-escaping.test.js` scans each renderer body for a deck attribute or
+  `textContent` that reaches markup without `escapeHtml`. It tracks locals assigned from
+  `getAttribute`/`textContent` and treats a local assigned through `escapeHtml` as safe (the
+  classroom escapes at assignment, the student page mostly does not). It found fourteen: nine
+  attributes and five text nodes, all in `student.html` and `teacher.html` — image `alt` and
+  caption, the gap-fill `placeholder`, the vocabulary `word`/`pos`/`definition`/`example`, the
+  teacher-note `title`, and the quiz question and option text. All are escaped now.
+- `tests/page-scripts-parse.test.js` parses every inline script in the thirteen root pages with
+  `new Function`, without running it. Those pages carry no build step, so a broken template literal
+  is otherwise only found by opening the page. Verified against a deliberately broken
+  `classroom.html`: it reports `classroom.html:5604 SyntaxError`.
+
+Keep both when editing a renderer: the class of bug they catch is invisible in a diff and in the
+unit suite, which is exactly how `cosy-reading` stayed missing from the classroom for a while.
+
+The renderers also hardcoded English interface text — `Type here...`, `Question`,
+`-- Select option --`, `Writing Assignment`, `Student input...`, `(Correct Answer)` — so every
+Russian, French, Italian and Greek deck showed it in English. Four of those strings already had
+translations in all five locales (`lesson.typeHere`, `lesson.questionFallback`,
+`lesson.selectPlaceholder`, `lesson.essayTopicFallback`) that **nothing referenced**; the other two
+are new (`lesson.studentInputPlaceholder`, `lesson.correctAnswer`). Each page now has
+`lessonText(key, fallback)` beside `escapeHtml`, which asks `CosyI18n` and falls back to English.
+`tests/renderer-locale-strings.test.js` pins the wiring and fails when a renderer asks for a key a
+locale lacks.
+
+Two functions were dead and are gone: `makeElementDraggable` (34 lines in `classroom.html`, left
+behind when the floating video tile moved to CSS) and `sidebarText` (8 lines in `teacher.html`).
+The check that found them is worth repeating after a refactor: list every `function name(` and count
+`name(` uses — but confirm by hand, because `window.onload = initStudentApp` and
+`const original = initTeacherApp` are uses a call-count misses.
+
+## One escaping contract, thirty-five copies
+
+The repository carries 35 copies of `escapeHtml`/`esc`/`escapeAttr` across `shared/js/`, the root
+pages and `web/`. They used to implement ten different behaviours; six were wrong: `classroom.html`,
+`lesson-studio.js`, `studio-games.js` and `studio-media.js` did not escape `'` (so a name typed into a
+single-quoted attribute could break out), and `student.html`/`teacher.html` returned `''` for `0`
+while writing `&#039;` where everyone else wrote `&#39;`. All 35 now escape the same five characters,
+read `null`/`undefined` as empty, and stringify numbers and objects.
+
+`tests/escape-html-consistency.test.js` is the guard: it extracts every helper body from the tree,
+evaluates it, and compares it with the contract over fourteen fixtures, so a new copy that drifts
+fails CI. It fails if it finds fewer than thirty copies, because a scan that silently matches nothing
+would pass for the wrong reason.
+
+The copies are still copies. Collapsing them needs `shared/js/html.js` included by all 16 pages
+before the modules that would call it (56 module/page include pairs), and no test executes a page's
+`<script src>` — the page tests run with `runScripts: 'outside-only'`. Do that as its own change,
+with a static guard that a page loading a migrated module also loads `html.js` earlier.
+
+## public/data is a projection, and now checked
+
+`scripts/sync-public-data.mjs` exports `projectOutputs()`, which builds every projected file in
+memory; `main()` writes them and `scripts/check-public-data.mjs` (`npm run check:public-data`, part of
+`validate`) compares them byte for byte, including orphan files under `public/data/lessons/`. The
+committed copies had drifted for four datasets before this existed. Never hand-edit `public/data/` or
+`web/src/tokens.generated.css`: run the sync.
+
 ## Status (last update)
 - French: A1 142 lessons, A2 65, B1 65, B2 65, C1 65 and C2 65 lessons, all six published in the
   manifest. General French C1 and C2 were published last: 130 decks under `lessons/general-french-c1`
@@ -3129,6 +3412,45 @@ five A1 roadmaps, so twelve decks per language were invisible while sitting in `
 runs the check. After any deck build, run `--write`, then regenerate the artefacts that read the
 roadmaps: `node scripts/build-platform-stats.js`, `node scripts/audit-course-families.js`,
 `node scripts/audit-english-courses.js` — their tests fail otherwise.
+
+## One lesson renderer, two views (2026-12-20)
+
+A lesson has two views, the student's and the teacher's, and they are the same content. They used to be
+two hand-copied renderers — `renderXmlNodeToStudentHtml` (326 lines in `student.html`) and
+`renderXmlNodeToTeacherHtml` (245 lines in `teacher.html`) — and the copy had drifted in a way that broke
+the page: the teacher version tested `tag === "cosy-table"` where it meant `tagName`, `tag` is declared
+nowhere, so **every slide carrying a table, sort, image, link or image grid threw a `ReferenceError`** and
+the teacher saw "This lesson could not be loaded". Measured on ten A1 decks: 68 of 94 slides threw.
+
+Both pages now call `shared/js/lesson-render-xml.js`:
+
+```js
+window.CosyLessonRenderXml.render(node, { mode: "student" | "teacher", escapeHtml, lessonText,
+                                          getSavedInput, recordWidget }, pathPrefix)
+```
+
+- `mode: 'student'` keeps every answer in the markup (`data-answer`, `data-correct-value`,
+  `data-correct="1"`) and renders controls, which is what `lesson-grading.js` grades and
+  `lesson-teach.js` reveals. `mode: 'teacher'` renders the answer key in place of the control, plus
+  `<cosy-teacher-notes>` (a student never receives a note).
+- The page supplies `escapeHtml`, `lessonText`, `getSavedInput`, `recordWidget`; the module reads the
+  widgets from the page's globals (`root.CosyLessonSkin`, `root.CosyLessonMatch`, …) so it stays
+  dependency-free and testable in Node.
+- Proof of the extraction: the module's student output is **byte-identical** to the old function on 149
+  real slides across five languages plus a synthetic slide covering all 24 element types; teacher output
+  is byte-identical on the 26 slides the old teacher renderer could survive.
+- `tests/lesson-render-xml.test.js` guards the two views, the note rule, the table/sort/image fix and that
+  each page is a delegation (≤14 lines), not a second renderer. Negative control: restoring the `tag`
+  typo fails 3 of its 7 tests.
+- `tests/helpers/page-renderer.js` now loads the module before the page function, so every existing
+  page-renderer test exercises the real path. Source-grep tests (`renderer-locale-strings`,
+  `lesson-grading`, `lesson-manual-links`) point at the module for the copy it now owns.
+
+Still duplicated, and the next candidates: `renderJsonSlideToStudentHtml` (297 lines) and
+`renderJsonSlideToTeacherHtml` (289 lines) are the same pair for the JSON deck format, and
+`classroom.html` keeps `renderXmlNodeToClassroomHtml` (291) plus `renderJsonSlideToClassroomHtml` (101)
+because the live room skins the same content with its own classes and live-answer hooks. The classroom
+reads `tag` from a declared local, so it does not share the teacher's bug.
 
 ## Slide and task banners (2026-12-20)
 - `section_kind()` in `scripts/lesson-build/week_decks/common.py` classifies a slide as `warm-up`,

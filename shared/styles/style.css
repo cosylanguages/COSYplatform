@@ -48,6 +48,13 @@
   animation: cosyToastIn 0.2s ease-out;
 }
 
+/* The type argument chooses the colour; without these four rules every toast
+   looked the same whatever the caller asked for. */
+.cosy-toast-success { background: var(--cosy-semantic-success, #416b49); }
+.cosy-toast-error   { background: var(--cosy-semantic-error, #a32d2d); }
+.cosy-toast-warning { background: var(--cosy-semantic-warning, #945e05); }
+.cosy-toast-info    { background: var(--cosy-color-ink-soft, #334155); }
+
 .cosy-toast-fade-out {
   opacity: 0;
   transform: translateY(10px);

@@ -7,11 +7,11 @@
   <title>Lesson Studio · COSYlanguages</title>
   <link rel="icon" href="shared/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="shared/css/tokens.css?v=20261207-1">
-  <link rel="stylesheet" href="shared/styles/style.css?v=20261207-1">
-  <link rel="stylesheet" href="shared/css/lesson-studio.css?v=20261207-1">
+  <link rel="stylesheet" href="shared/styles/style.css?v=20261207-2">
+  <link rel="stylesheet" href="shared/css/lesson-studio.css?v=20261220-1">
   <script src="vendor/supabase-js-2.49.1/supabase.js"></script>
   <script src="shared/js/config.js?v=20261207-3"></script>
-  <script src="shared/js/auth-guard.js?v=20261218-1"></script>
+  <script src="shared/js/auth-guard.js?v=20261218-2"></script>
   <script src="shared/js/auth-sso.js?v=20261207-2"></script>
   <script>
     (function () {
@@ -59,7 +59,7 @@
 
     <section class="studio-metadata" aria-label="Lesson details">
       <label>Lesson title<input id="lesson-title" maxlength="160" value="At the restaurant"></label>
-      <label>Language<select id="lesson-language"><option value="English">English</option><option value="French">French</option><option value="Spanish">Spanish</option><option value="German">German</option><option value="Italian">Italian</option><option value="Other">Other</option></select></label>
+      <label>Language<select id="lesson-language"><option value="English">English</option><option value="French">French</option><option value="Italian">Italian</option><option value="Russian">Russian</option><option value="Greek">Greek</option><option value="Spanish">Spanish</option><option value="German">German</option><option value="Other">Other</option></select></label>
       <label>Level<select id="lesson-level"><option>A1</option><option selected>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label>
     </section>
 
@@ -158,12 +158,13 @@
     </div>
     <p class="studio-footnote">Your lesson is stored as a Studio draft. It is not added to a course roadmap and is not published to students yet.</p>
   </main>
-  <script src="shared/js/studio-media.js?v=20261207-3"></script>
-  <script src="shared/js/studio-games.js?v=20261207-3"></script>
+  <script src="shared/js/studio-media.js?v=20261207-4"></script>
+  <script src="shared/js/studio-games.js?v=20261207-4"></script>
   <script src="shared/js/grammar-focus.js?v=20261207-3"></script>
   <script src="shared/vendor/language-menu.js" defer></script>
   <script src="shared/js/grammar-picker.js?v=20261207-3"></script>
-  <script src="shared/js/lesson-studio.js?v=20261207-3"></script>
+  <script src="shared/js/studio-deck.js?v=20261220-1"></script>
+  <script src="shared/js/lesson-studio.js?v=20261220-1"></script>
 
   <script>
     // Filter the block library as the author types.

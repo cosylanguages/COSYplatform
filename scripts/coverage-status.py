@@ -46,6 +46,17 @@ def main() -> int:
         return slots
     themes = alignment.load_themes()
     grid = [s["theme"] for s in slots]
+    manifest_path = os.path.join(ROOT, "public", "data", "course-manifest.json")
+    manifest = {}
+    if os.path.exists(manifest_path):
+        for entry in json.load(open(manifest_path, encoding="utf-8")):
+            manifest[entry.get("id")] = entry.get("status") or "visible"
+
+    def reachable(name: str) -> str:
+        """Whether a learner can open the course, not whether its syllabus is written."""
+        if name not in manifest:
+            return "unlisted"
+        return "hidden" if manifest[name] == "not_yet_available" else "visible"
 
     rows = []
     for level in LEVELS:
@@ -64,6 +75,7 @@ def main() -> int:
                 "covered": len(result["covered"]),
                 "missing": result["missing"],
                 "duplicates": result["duplicates"],
+                "status": reachable(name),
             })
 
     order = {lvl: i for i, lvl in enumerate(LEVELS)}
@@ -79,13 +91,17 @@ def main() -> int:
         "which include the topics the B1 grid leaves out (family, home, routine, food, clothes, weather,",
         "places). B1, C1 and C2 share `unit-slots.json`: C-level reuses the B1 themes with a new",
         "macro-function. An empty slot means no unit carries that theme, not that the course is bad.",
+        "`status` is what the manifest says about reach: `visible` courses are in the catalog,",
+        "`hidden` ones carry `not_yet_available` (the 105 pronunciation decks, the legacy A2",
+        "coursebook, and the unwritten languages), and `unlisted` has a curriculum but no manifest",
+        "entry. A hidden course can still be measured here; a learner cannot open it.",
         "",
-        "| course | level | lessons | units | themed | grammar-only | slots | missing |",
-        "|---|---|---|---|---|---|---|---|",
+        "| course | level | status | lessons | units | themed | grammar-only | slots | missing |",
+        "|---|---|---|---|---|---|---|---|---|",
     ]
     for row in rows:
         missing = ", ".join(row["missing"]) or "-"
-        lines.append(f"| {row['course']} | {row['level']} | {row['lessons']} | {row['units']} | "
+        lines.append(f"| {row['course']} | {row['level']} | {row['status']} | {row['lessons']} | {row['units']} | "
                      f"{row['themed']} | {row['grammar_only']} | {row['covered']}/13 | {missing} |")
 
     total_courses = len(rows)
@@ -107,6 +123,10 @@ def main() -> int:
         f"{len(skills)} single-strand courses (pronunciation, spoken, discussion, travelling, "
         "professional, exam, relocation). The latter are not expected to carry the 13-theme grid, "
         "so they are measured but excluded from the summary.",
+        f"- of the {len(rows)} measured courses, "
+        f"{sum(1 for r in rows if r['status'] == 'visible')} are visible in the catalog, "
+        f"{sum(1 for r in rows if r['status'] == 'hidden')} hidden and "
+        f"{sum(1 for r in rows if r['status'] == 'unlisted')} unlisted.",
         f"- {len(complete)} subject course(s) cover all {len(grid)} slots: "
         + (", ".join(r["course"] for r in complete) if complete else "none") + ".",
         f"- {len(other)} further subject courses ({', '.join(sorted({r['language'] for r in other}))}) "

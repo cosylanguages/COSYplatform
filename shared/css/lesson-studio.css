@@ -350,3 +350,12 @@ body.lesson-studio-page .studio-preview-toggle button[aria-pressed="true"] {
   text-transform: uppercase;
   color: #64748b;
 }
+
+/* Slides: the author groups blocks into slides with a stage, and the published lesson keeps them. */
+.studio-slide-rail { border: 1px solid #dbe3e8; border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; background: #f8fafb; }
+.studio-slide-rail-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.studio-slide-row { display: grid; grid-template-columns: 24px minmax(120px, 1fr) minmax(120px, 180px) 32px 32px 32px; gap: 6px; align-items: center; margin-bottom: 6px; }
+.studio-slide-row input, .studio-slide-row select { padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: .86rem; }
+.studio-slide-num { font-weight: 700; color: #64748b; text-align: center; }
+.studio-slide-band { margin: 16px 0 8px; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #2c5a52; border-top: 1px dashed #cbd5e1; padding-top: 10px; }
+.preview-slide-title { margin: 18px 0 6px; font-size: .8rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #2c5a52; }

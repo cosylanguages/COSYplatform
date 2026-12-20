@@ -7,7 +7,7 @@
  *
  * Run by `npm run dev` and `npm run build`; safe to run by hand.
  */
-import { readFile, writeFile, mkdir, copyFile, readdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -76,23 +76,23 @@ function extractConfig(source) {
 
 async function collectSamples() {
   const samples = [];
-  const lessonsOut = path.join(OUT, 'lessons');
-  await mkdir(lessonsOut, { recursive: true });
+  const copies = [];
   for (const course of SAMPLE_COURSES) {
     const dir = path.join(ROOT, 'lessons', course);
     if (!existsSync(dir)) continue;
     const jsonFiles = (await readdir(dir)).filter((name) => name.endsWith('.json')).sort();
     for (const name of jsonFiles.slice(0, 2)) {
       const source = path.join(dir, name);
+      const bytes = await readFile(source);
       let deck;
       try {
-        deck = JSON.parse(await readFile(source, 'utf8'));
+        deck = JSON.parse(bytes.toString('utf8'));
       } catch {
         continue;
       }
       if (!Array.isArray(deck.slides) || deck.slides.length === 0) continue;
       const target = `${course}__${name}`;
-      await copyFile(source, path.join(lessonsOut, target));
+      copies.push({ name: target, bytes });
       samples.push({
         courseId: course,
         title: deck.title || name.replace(/\.json$/, ''),
@@ -104,41 +104,69 @@ async function collectSamples() {
       });
     }
   }
-  return samples;
+  return { samples, copies };
 }
 
-async function main() {
-  await mkdir(OUT, { recursive: true });
+/**
+ * Builds every file the projection owns, in memory. `main()` writes them and
+ * `scripts/check-public-data.mjs` compares them, so the two cannot disagree.
+ */
+export async function projectOutputs() {
+  const files = [];
 
   for (const name of SHARED_FILES) {
-    await copyFile(path.join(ROOT, 'data', name), path.join(OUT, name));
+    files.push({ path: path.join(OUT, name), bytes: await readFile(path.join(ROOT, 'data', name)) });
   }
 
   const manifest = extractManifest(await readText('shared/js/auth-guard.js'));
-  await writeFile(path.join(OUT, 'course-manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
+  files.push({
+    path: path.join(OUT, 'course-manifest.json'),
+    bytes: Buffer.from(`${JSON.stringify(manifest, null, 2)}\n`)
+  });
 
   const config = extractConfig(await readText('shared/js/config.js'));
-  await writeFile(path.join(OUT, 'config.json'), `${JSON.stringify(config, null, 2)}\n`);
+  files.push({
+    path: path.join(OUT, 'config.json'),
+    bytes: Buffer.from(`${JSON.stringify(config, null, 2)}\n`)
+  });
 
   // The master tokens import their fonts with a cache-busting query that a
   // bundler cannot resolve; the app imports fonts.css itself, so project the
   // tokens without that one line.
   const tokens = await readText('shared/css/tokens.css');
-  await writeFile(
-    path.join(ROOT, 'web', 'src', 'tokens.generated.css'),
-    `/* Generated from shared/css/tokens.css by scripts/sync-public-data.mjs. */\n${tokens.replace(/@import\s+url\(["']fonts\.css[^"')]*["']\);\s*/g, '')}`
-  );
+  files.push({
+    path: path.join(ROOT, 'web', 'src', 'tokens.generated.css'),
+    bytes: Buffer.from(
+      `/* Generated from shared/css/tokens.css by scripts/sync-public-data.mjs. */\n${tokens.replace(/@import\s+url\(["']fonts\.css[^"')]*["']\);\s*/g, '')}`
+    )
+  });
 
-  const samples = await collectSamples();
-  await writeFile(
-    path.join(OUT, 'sample-lessons.json'),
-    `${JSON.stringify({ note: 'A few real decks copied from lessons/ for the React lesson viewer.', lessons: samples }, null, 2)}\n`
-  );
+  const { samples, copies } = await collectSamples();
+  files.push({
+    path: path.join(OUT, 'sample-lessons.json'),
+    bytes: Buffer.from(
+      `${JSON.stringify({ note: 'A few real decks copied from lessons/ for the React lesson viewer.', lessons: samples }, null, 2)}\n`
+    )
+  });
+  for (const copy of copies) {
+    files.push({ path: path.join(OUT, 'lessons', copy.name), bytes: copy.bytes });
+  }
 
-  console.log(`[sync-public-data] wrote ${SHARED_FILES.length} datasets, ${manifest.length} manifest entries, ${samples.length} sample lessons to public/data/`);
+  return { files, manifestCount: manifest.length, sampleCount: samples.length };
 }
 
-main().catch((error) => {
-  console.error('[sync-public-data] failed:', error.message);
-  process.exit(1);
-});
+async function main() {
+  const { files, manifestCount, sampleCount } = await projectOutputs();
+  for (const file of files) {
+    await mkdir(path.dirname(file.path), { recursive: true });
+    await writeFile(file.path, file.bytes);
+  }
+  console.log(`[sync-public-data] wrote ${SHARED_FILES.length} datasets, ${manifestCount} manifest entries, ${sampleCount} sample lessons to public/data/`);
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  main().catch((error) => {
+    console.error('[sync-public-data] failed:', error.message);
+    process.exit(1);
+  });
+}

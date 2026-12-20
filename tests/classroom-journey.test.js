@@ -410,6 +410,8 @@ test('classroom.html mounts the path by default with an off switch', () => {
   assert.match(html, /event\.key !== 'Escape'/);
   assert.match(html, /if \(recap && !recap\.hidden\) closeClassroomRecap\(\)/);
   assert.match(html, /id="classroom-recap-note"/);
+  assert.match(html, /id="classroom-recap-note-card"/);
+  assert.match(html, /getElementById\('classroom-recap-note-card'\)/);
   assert.match(html, /function sendClassroomRecapNote\(\)/);
   assert.match(html, /function showStudentRecapNote\(data\)/);
   assert.match(html, /type: 'recap-note'/);
@@ -426,6 +428,15 @@ test('classroom.html mounts the path by default with an off switch', () => {
   assert.match(html, /classroom\.recapAcks/);
   assert.doesNotMatch(html, /allowedTypesOnHost = \[[^\]]*'recap-note'/);
   assert.doesNotMatch(html, /stages: entries\.map\([\s\S]{0,180}?seconds/);
+});
+
+test('the classroom markup carries no duplicate element id', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'classroom.html'), 'utf8');
+  // Template strings build ids at runtime ("${fKey}"), so only literal ids are comparable.
+  const ids = [...html.matchAll(/\bid="([^"$]+)"/g)].map((m) => m[1]);
+  const seen = new Set();
+  const duplicates = ids.filter((id) => (seen.has(id) ? true : (seen.add(id), false)));
+  assert.deepEqual(duplicates, [], `duplicate ids: ${duplicates.join(', ')}`);
 });
 
 test('the whiteboard alert is a fixed pill with a hidden state', () => {

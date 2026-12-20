@@ -9,10 +9,10 @@
   <link rel="icon" href="shared/img/favicon.svg" type="image/svg+xml">
   <title>Teacher Workspace · COSYlanguages</title>
   <link rel="stylesheet" href="shared/css/tokens.css?v=20261207-1">
-  <link rel="stylesheet" href="shared/css/lesson-skin.css?v=20261220-2">
-  <link rel="stylesheet" href="shared/styles/style.css?v=20261207-1">
+  <link rel="stylesheet" href="shared/css/lesson-skin.css?v=20261220-3">
+  <link rel="stylesheet" href="shared/styles/style.css?v=20261207-2">
   <link rel="stylesheet" href="shared/css/dashboard-shell.css?v=20261208-1">
-  <link rel="stylesheet" href="shared/css/teacher-attention.css?v=20261207-1">
+  <link rel="stylesheet" href="shared/css/teacher-attention.css?v=20261214-1">
   <link rel="stylesheet" href="shared/css/wallet.css?v=20261214-1">
   <link rel="stylesheet" href="shared/css/teacher-next.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/teacher-session-status.css?v=20261214-2">
@@ -177,27 +177,6 @@
       box-shadow: var(--cosy-shadow-sm);
     }
 
-    /* Slide Navigation Controls */
-    .slide-nav-bar {
-      background: var(--card-bg, white);
-      border: 1px solid #e2e8f0;
-      border-radius: var(--cosy-radius-md, 14px);
-      padding: 12px 20px;
-      margin-bottom: 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: var(--cosy-shadow-sm);
-    }
-
-    .slide-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
     .slide-pill {
       padding: 6px 14px;
       border-radius: var(--cosy-radius-full, 100px);
@@ -260,35 +239,6 @@
       background: var(--subtle-surface, #f8fafc);
     }
 
-    /* Weekly Schedule Timetable Grid */
-    .schedule-wrapper {
-      background: var(--card-bg, white);
-      border: 1px solid #cbd5e1;
-      border-radius: var(--cosy-radius-md, 14px);
-      padding: 20px;
-      margin-bottom: 30px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-    }
-
-    .schedule-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .schedule-nav {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .schedule-grid-container {
-      overflow-x: auto;
-    }
-
     .schedule-grid {
       display: grid;
       grid-template-columns: 60px repeat(7, minmax(110px, 1fr));
@@ -315,26 +265,6 @@
       border-radius: 6px 6px 0 0;
     }
 
-    .schedule-time-label {
-      padding: 12px 6px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--cosy-color-ink-muted, #94a3b8);
-      text-align: center;
-      border-bottom: 1px solid #f1f5f9;
-      border-right: 1px solid #e2e8f0;
-      background: var(--subtle-surface, #fafafa);
-    }
-
-    .schedule-cell {
-      border-bottom: 1px solid #f1f5f9;
-      border-right: 1px solid #f1f5f9;
-      min-height: 48px;
-      padding: 4px;
-      position: relative;
-
-    }
-
     .schedule-card-event {
       padding: 6px 8px;
       border-radius: 6px;
@@ -351,37 +281,6 @@
     .schedule-card-event:hover {
       transform: translateY(-1px);
       box-shadow: 0 3px 6px rgba(0,0,0,0.1);
-    }
-
-    .schedule-avatar {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.8);
-      color: var(--cosy-color-ink, #0f172a);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.7rem;
-      font-weight: 800;
-    }
-
-    .event-green {
-      background: #bbf7d0;
-      color: #166534;
-      border: 1px solid #86efac;
-    }
-
-    .event-orange {
-      background: #fde68a;
-      color: #92400e;
-      border: 1px solid #fcd34d;
-    }
-
-    .event-blue {
-      background: #bae6fd;
-      color: var(--accent-ink, #0369a1);
-      border: 1px solid #7dd3fc;
     }
 
     /* Edvibe Workspace Layout */
@@ -807,15 +706,6 @@
     .teacher-scope-option input { margin: 3px 0 0; accent-color: var(--cosy-platform-teacher, #b45309); }
     .teacher-scope-option strong { display: block; color: var(--cosy-color-ink, #0f172a); font-size: 0.84rem; }
     .teacher-scope-option small { display: block; margin-top: 3px; color: var(--cosy-color-ink-muted, #64748b); font-size: 0.73rem; line-height: 1.4; }
-    .teacher-delete-note {
-      padding: 10px 12px;
-      border-radius: 9px;
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      color: #92400e;
-      font-size: 0.75rem;
-      line-height: 1.45;
-    }
     .teacher-delete-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
     .teacher-delete-actions .btn { padding: 8px 12px; font-size: 0.8rem; }
 
@@ -958,21 +848,6 @@
       cursor: pointer;
     }
 
-    .teacher-catalog-language__globe {
-      position: absolute;
-      left: 13px;
-      font-size: 0.9rem;
-      pointer-events: none;
-    }
-
-    .teacher-catalog-language__chevron {
-      position: absolute;
-      right: 13px;
-      font-size: 0.7rem;
-      color: var(--cosy-color-ink-muted, #64748b);
-      pointer-events: none;
-    }
-
     .teacher-catalog-tabs {
       display: flex;
       gap: 24px;
@@ -1104,8 +979,6 @@
       font-weight: 800;
     }
 
-    .teacher-category-card__list { display: flex; flex-direction: column; gap: 2px; }
-
     .teacher-course-link {
       display: flex;
       align-items: flex-start;
@@ -1120,15 +993,6 @@
 
     .teacher-course-link:hover { background: var(--subtle-surface, #f8fafc); }
     .teacher-course-link.is-disabled { opacity: 0.62; cursor: default; }
-
-    .teacher-course-dot {
-      flex: 0 0 auto;
-      width: 9px;
-      height: 9px;
-      margin-top: 5px;
-      border-radius: 50%;
-      background: var(--course-dot, #0ea5e9);
-    }
 
     .teacher-course-copy { flex: 1; min-width: 0; }
 
@@ -1160,28 +1024,7 @@
       letter-spacing: 0.04em;
     }
 
-    .teacher-course-arrow {
-      flex: 0 0 auto;
-      margin-top: 1px;
-      color: var(--cosy-color-ink-muted, #94a3b8);
-      font-size: 0.8rem;
-    }
-
-    .teacher-catalog-empty {
-      margin: 0;
-      padding: 42px 20px;
-      text-align: center;
-      color: var(--cosy-color-ink-muted, #64748b);
-      font-size: 0.86rem;
-    }
-
     .teacher-catalog-box.is-hidden { display: none; }
-
-    .teacher-catalog-footer {
-      margin: 14px 0 0;
-      color: var(--cosy-color-ink-muted, #64748b);
-      font-size: 0.72rem;
-    }
 
 
 
@@ -1234,20 +1077,22 @@
   </style>
   <script src="vendor/supabase-js-2.49.1/supabase.js"></script>
   <script src="shared/js/config.js?v=20261207-3"></script>
-  <script src="shared/js/auth-guard.js?v=20261218-1"></script>
+  <script src="shared/js/auth-guard.js?v=20261218-2"></script>
   <script src="shared/js/auth-sso.js?v=20261207-2"></script>
   <script src="shared/js/lazy-script.js?v=20261207-3"></script>
   <script src="shared/js/grammar-focus.js?v=20261207-3"></script>
   <script src="shared/js/lesson-skin.js?v=20261220-2"></script>
+  <script src="shared/js/lesson-render-xml.js?v=20261220-1"></script>
   <script src="shared/js/lesson-resolver.js?v=20261211-2"></script>
   <script src="shared/js/lesson-vocab.js?v=20261218-3"></script>
   <script src="shared/js/lesson-sound.js?v=20261218-1"></script>
   <script src="shared/js/lesson-match.js?v=20261218-2"></script>
   <script src="shared/js/lesson-table.js?v=20261218-2"></script>
+  <script src="shared/js/grammar-spotlight.js?v=20261220-1"></script>
   <script src="shared/js/lesson-quiz.js?v=20261218-1"></script>
   <script src="shared/js/lesson-teach.js?v=20261218-1"></script>
-  <script src="shared/js/studio-media.js?v=20261207-3"></script>
-  <script src="shared/js/studio-games.js?v=20261207-3"></script>
+  <script src="shared/js/studio-media.js?v=20261207-4"></script>
+  <script src="shared/js/studio-games.js?v=20261207-4"></script>
   <script src="shared/js/ui-toast.js?v=20261207-3"></script>
   <script src="shared/js/dashboard-shell.js?v=20261208-1"></script>
   <script src="shared/js/i18n.js?v=20261207-3"></script>
@@ -1824,14 +1669,6 @@
     window.refreshTeacherDashboardMetrics = refreshTeacherDashboardMetrics;
     window.refreshTeacherNext = refreshTeacherNext;
     // Sidebar text: the page's translation when it exists, English otherwise. data-i18n lets applyDom() keep it in sync.
-    function sidebarText(key, fallback) {
-      let text = fallback;
-      try {
-        const translated = window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key) : key;
-        if (translated && translated !== key) text = translated;
-      } catch (error) { /* keep the English fallback */ }
-      return `<span data-i18n="${key}">${escapeHtml(text)}</span>`;
-    }
     function sidebarRaw(key, fallback) {
       try {
         const translated = window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key) : key;
@@ -3992,232 +3829,15 @@
     }
 
     function renderXmlNodeToTeacherHtml(node) {
-      let output = "";
+      // The teacher view is the same renderer as the student view in `mode: 'teacher'`
+      // (shared/js/lesson-render-xml.js). It used to be a copy that threw on `tag`
+      // (undefined) for every table, sort, image and link, which put "This lesson could
+      // not be loaded" in front of the teacher.
+      return window.CosyLessonRenderXml.render(node, { mode: "teacher", escapeHtml, lessonText }, "teacher");
+    }
 
-      for (let child of node.childNodes) {
-        if (child.nodeType === Node.TEXT_NODE) {
-          output += child.nodeValue;
-          continue;
-        }
-
-        const tagName = child.tagName ? child.tagName.toLowerCase() : "";
-
-        if (tagName === "cosy-teacher-notes") {
-          const type = child.getAttribute("type") || "instruction";
-          const title = child.getAttribute("title") || (type === "speech" ? "Suggested Speech Script & CCQs" : "Stage Aim & Guidance");
-          const noteClass = type === "speech" ? "teacher-note-speech" : "teacher-note-instruction";
-          const icon = type === "speech" ? "" : "";
-
-          output += `
-            <div class="teacher-note-box ${noteClass}">
-              <div class="teacher-note-header">${icon} ${title}</div>
-              <div>${renderXmlNodeToTeacherHtml(child)}</div>
-            </div>
-          `;
-        } else if (tagName === "p" || tagName === "ul" || tagName === "ol" || tagName === "li" || tagName === "h1" || tagName === "h2" || tagName === "h3") {
-          const plainClass = (child.getAttribute("class") || "").replace(/[^A-Za-z0-9 _-]/g, "").trim();
-          output += `<${tagName}${plainClass ? ` class="${escapeHtml(plainClass)}"` : ""}>${renderXmlNodeToTeacherHtml(child)}</${tagName}>`;
-        } else if (tagName === "cosy-instruction") {
-          output += `<cosy-instruction>${renderXmlNodeToTeacherHtml(child)}</cosy-instruction>`;
-        } else if (tagName === "cosy-embed") {
-          // The method check, not the object check: a browser holding a cached lesson-skin.js from
-          // before this tag existed has the object and no method, and calling it kills the lesson.
-          if (window.CosyLessonSkin && typeof window.CosyLessonSkin.embed === "function") {
-            output += window.CosyLessonSkin.embed({
-              provider: child.getAttribute("provider") || "",
-              id: child.getAttribute("id") || "",
-              kind: child.getAttribute("kind") || "",
-              url: child.getAttribute("url") || "",
-              title: child.getAttribute("title") || "",
-              by: child.getAttribute("by") || "",
-              minutes: child.getAttribute("minutes") || "",
-              start: child.getAttribute("start") || "",
-            });
-          }
-        } else if (tagName === "cosy-sources") {
-          const items = Array.from(child.querySelectorAll("cosy-source")).map((n) => ({
-            provider: n.getAttribute("provider") || "",
-            title: n.getAttribute("title") || "",
-            by: n.getAttribute("by") || "",
-            minutes: n.getAttribute("minutes") || "",
-            href: n.getAttribute("href") || "",
-          }));
-          if (window.CosyLessonSkin && typeof window.CosyLessonSkin.sources === "function") {
-            output += window.CosyLessonSkin.sources({ items: items, title: child.getAttribute("title") || "" });
-          } else if (items.length) {
-            output += `<div class="ls-sources"><p class="ls-sources__title">${escapeHtml(child.getAttribute("title") || "Sources")}</p><ul>${items.map((i) => `<li>${escapeHtml(i.title)}${i.by ? ` — ${escapeHtml(i.by)}` : ""}${i.href ? ` · <a href="${escapeHtml(i.href)}" target="_blank" rel="noopener">${escapeHtml(i.provider)}</a>` : ""}</li>`).join("")}</ul></div>`;
-          }
-        } else if (tagName === "cosy-reading") {
-          const lines = Array.from(child.querySelectorAll("cosy-reading-line"))
-            .map((n) => (n.textContent || "").trim()).filter(Boolean);
-          if (window.CosyLessonSkin && typeof window.CosyLessonSkin.reading === "function") {
-            output += window.CosyLessonSkin.reading({
-              title: child.getAttribute("title") || "",
-              words: Number(child.getAttribute("words")) || 0,
-              source: child.getAttribute("source") || "",
-              lines: lines,
-            });
-          } else if (lines.length) {
-            // A cached skin without reading() must still show the passage, not swallow it.
-            output += `<div class="ls-reading"><h4>${escapeHtml(child.getAttribute("title") || "Reading")}</h4>${lines.map((l) => `<p>${escapeHtml(l)}</p>`).join("")}</div>`;
-          }
-        } else if (tagName === "cosy-blockquote") {
-          if (window.CosyLessonSkin && child.children.length === 0) {
-            output += `<div class="cosy-quote">${window.CosyLessonSkin.blockquote(child.textContent || '')}</div>`;
-          } else {
-            output += `<cosy-blockquote>${renderXmlNodeToTeacherHtml(child)}</cosy-blockquote>`;
-          }
-        } else if (tagName === "cosy-text") {
-          const type = child.getAttribute("type");
-          if (type === "strong") output += `<strong>${renderXmlNodeToTeacherHtml(child)}</strong>`;
-          else if (type === "em") output += `<em>${renderXmlNodeToTeacherHtml(child)}</em>`;
-          else output += renderXmlNodeToTeacherHtml(child);
-        } else if (tagName === "cosy-input") {
-          const answers = child.querySelectorAll("cosy-input-item");
-          let ansList = [];
-          answers.forEach(a => ansList.push(a.textContent));
-
-          output += `
-            <div style="margin: 12px 0;">
-              <input type="text" disabled placeholder="${child.getAttribute("placeholder") || "Student input..."}" style="padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px;" />
-              <div class="answer-key-box">
-                <div class="answer-key-title">Answer Key:</div>
-                <div>${ansList.join(" / ") || "Free response"}</div>
-              </div>
-            </div>
-          `;
-        } else if (tagName === "cosy-select") {
-          const items = child.querySelectorAll("cosy-select-item");
-          let correct = "";
-          items.forEach(it => {
-            if (it.getAttribute("correct") === "true") correct = it.textContent;
-          });
-
-          output += `<div style="margin: 10px 0;">${renderXmlNodeToTeacherHtml(child)}`;
-          if (correct) {
-            output += `<div class="answer-key-box"><div class="answer-key-title">Answer Key:</div><div>${correct}</div></div>`;
-          }
-          output += `</div>`;
-        } else if (tagName === "cosy-test") {
-          const questions = child.querySelectorAll("cosy-test-question");
-          questions.forEach(q => {
-            const qText = q.querySelector("cosy-test-question-text")?.textContent || "Question";
-            output += `<div style="background: var(--subtle-surface, #f8fafc); padding: 12px; border-radius: 8px; margin: 12px 0; border: 1px solid #e2e8f0;"><strong>${qText}</strong>`;
-            const answers = q.querySelectorAll("cosy-test-item");
-            answers.forEach(a => {
-              const isCorrect = a.getAttribute("correct") === "true";
-              output += `<div style="padding: 4px 8px; margin: 4px 0; ${isCorrect ? 'background: #dcfce7; font-weight: 600; color: #15803d;' : ''}">${a.textContent} ${isCorrect ? '(Correct Answer)' : ''}</div>`;
-            });
-            output += `</div>`;
-          });
-        } else if (tagName === "cosy-vocabulary") {
-          const items = child.querySelectorAll("cosy-vocabulary-item");
-          output += `<div style="background: var(--subtle-surface, #f8fafc); border-radius: 8px; padding: 12px; margin: 12px 0;">`;
-          items.forEach(v => {
-            const example = v.getAttribute("example") || "";
-            const pos = v.getAttribute("pos") || "";
-            output += `<div style="padding: 6px 0; border-bottom: 1px solid #e2e8f0;"><strong>${v.getAttribute("word")}</strong>${pos ? ` <span style="font-size:.7rem;text-transform:uppercase;color:#64748b;">${pos}</span>` : ""}: ${v.getAttribute("definition")}${example ? `<div style="font-style:italic;color:#64748b;font-size:.85rem;">“${example}”</div>` : ""}</div>`;
-          });
-          output += `</div>`;
-        } else if (tagName === "cosy-choice" || tagName === "cosy-choice-image") {
-          output += `<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 16px 0;">${renderXmlNodeToTeacherHtml(child)}</div>`;
-        } else if (tagName === "cosy-choice-option" || tagName === "cosy-choice-image-option") {
-          output += `<div style="border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; background: var(--card-bg, white);">${renderXmlNodeToTeacherHtml(child)}</div>`;
-        } else if (tagName === "cosy-pairs") {
-          const pairs = Array.from(child.querySelectorAll("cosy-pair")).map(node => ({
-            left: node.getAttribute("left") || "",
-            right: node.getAttribute("right") || ""
-          })).filter(pair => pair.left && pair.right);
-          if (window.CosyLessonMatch && pairs.length) {
-            output += window.CosyLessonMatch.renderPairs(pairs, {
-              id: child.getAttribute("id") || `${fieldKey}_pairs`,
-              language: window.currentStudentLessonLanguage,
-              showAnswers: true
-            });
-          }
-        } else if (tagName === "cosy-match") {
-          const items = Array.from(child.querySelectorAll("cosy-match-item")).map(item => ({
-            src: item.getAttribute("src") || "",
-            alt: item.getAttribute("alt") || "",
-            answer: item.getAttribute("answer") || item.getAttribute("word") || ""
-          })).filter(item => item.src && item.answer);
-          const matchId = child.getAttribute("id") || `${fieldKey}_match`;
-          if (window.CosyLessonMatch && items.length) {
-            output += window.CosyLessonMatch.render(items, {
-              id: matchId,
-              language: window.currentStudentLessonLanguage,
-              showAnswers: true
-            });
-          }
-        } else if (tag === "cosy-table") {
-          const tableHead = Array.from(child.children).find(k => k.tagName.toLowerCase() === "cosy-table-head");
-          const head = tableHead ? Array.from(tableHead.children).map(c => c.textContent.trim()) : [];
-          const rows = Array.from(child.children).filter(k => k.tagName.toLowerCase() === "cosy-table-row").map(row =>
-            Array.from(row.children).map(cell => {
-              if (cell.hasAttribute("gap")) return { gap: cell.getAttribute("gap") || "" };
-              const out = { text: cell.textContent.trim() };
-              const span = Number(cell.getAttribute("span") || 0);
-              if (span > 1) out.span = span;
-              return out;
-            }));
-          const tableId = child.getAttribute("id") || `${fieldKey}_table`;
-          if (window.CosyLessonTable && rows.length) {
-            output += window.CosyLessonTable.render({
-              head,
-              rows,
-              caption: child.getAttribute("caption") || "",
-              hint: child.getAttribute("hint") || "",
-              bank: child.getAttribute("bank") !== "none"
-            }, {
-              id: tableId,
-              language: window.currentStudentLessonLanguage,
-              showAnswers: true
-            });
-          }
-        } else if (tagName === "cosy-sort") {
-          const sortBoxes = Array.from(child.querySelectorAll("cosy-sort-box")).map(node => ({
-            label: node.getAttribute("label") || "",
-            emoji: node.getAttribute("emoji") || ""
-          }));
-          const sortItems = Array.from(child.querySelectorAll("cosy-sort-item")).map(node => ({
-            text: (node.textContent || "").trim(),
-            box: Number(node.getAttribute("box"))
-          })).filter(item => item.text && Number.isInteger(item.box));
-          if (window.CosyLessonMatch && sortBoxes.length && sortItems.length) {
-            output += window.CosyLessonMatch.renderSort(sortBoxes, sortItems, {
-              id: child.getAttribute("id") || `${fieldKey}_sort`,
-              language: window.currentStudentLessonLanguage,
-              showAnswers: true
-            });
-          }
-        } else if (tagName === "cosy-image") {
-          const src = window.CosyLessonSkin
-            ? window.CosyLessonSkin.safeMediaSrc(child.getAttribute("src") || child.getAttribute("resource-id") || "")
-            : "";
-          if (src) {
-            const alt = child.getAttribute("alt") || "";
-            const caption = child.getAttribute("caption") || "";
-            output += `<figure class="cosy-img"><img src="${src}" loading="lazy" alt="${alt}" />` +
-              (caption ? `<figcaption>${caption}</figcaption>` : "") + `</figure>`;
-          }
-        } else if (tagName === "cosy-link") {
-          const href = child.getAttribute("href") || "";
-          const label = child.getAttribute("label") || child.textContent || href;
-          if (/^https:\/\//.test(href)) {
-            output += `<p class="cosy-link-row"><a class="cosy-link" href="${escapeHtml(href)}" target="_blank" rel="noopener">${escapeHtml(label)}<span aria-hidden="true"> ↗</span></a></p>`;
-          }
-        } else if (tagName === "cosy-image-grid") {
-          output += `<div class="cosy-img-grid">${renderXmlNodeToTeacherHtml(child)}</div>`;
-        } else if (tagName === "cosy-iframe") {
-          const src = child.getAttribute("src") || "";
-          if (src.startsWith("https://")) {
-            output += `<iframe src="${src}" sandbox="allow-scripts allow-same-origin allow-presentation" allow="fullscreen" style="width: 100%; height: 350px; border: none; border-radius: 8px; margin: 12px 0;"></iframe>`;
-          }
-        } else {
-          output += renderXmlNodeToTeacherHtml(child);
-        }
-      }
-      return output;
+    function renderGrammarSpotlight(title, content) {
+      return window.CosyGrammarSpotlight.render(title, content, escapeHtml);
     }
 
     function renderJsonSlideToTeacherHtml(slide) {
@@ -4328,103 +3948,6 @@
         return `<cosy-blockquote>${escapeHtml(trimmed)}</cosy-blockquote>`;
       }
 
-      function renderGrammarSpotlight(title, content) {
-        if (!content || typeof content !== "string") {
-          return `<div class="grammar-box"><div class="grammar-box-header">${escapeHtml(title || 'Language Focus')}</div></div>`;
-        }
-        const lines = content.split("\n").map(l => l.trim()).filter(Boolean);
-        const explanationLines = [];
-        const wordBank = [];
-        const tasks = [];
-        let speakingPrompt = "";
-        let mode = "explanation";
-        let currentTask = null;
-
-        lines.forEach(line => {
-          if (line.includes("Interactive Word Bank:") || line.includes("Word Bank:")) {
-            mode = "word_bank";
-            return;
-          }
-          if (line.includes("Task 1") || line.includes("Task 2") || line.startsWith("") || line.startsWith("")) {
-            if (line.includes("Speaking") || line.startsWith("")) {
-              mode = "speaking";
-              currentTask = null;
-              return;
-            } else {
-              mode = "tasks";
-              currentTask = { title: line.replace(/^\s*/, ""), sentences: [] };
-              tasks.push(currentTask);
-              return;
-            }
-          }
-          if (line.startsWith("Tap a word chip") || line.startsWith("Check Answers") || line.startsWith("Reset Board")) {
-            return;
-          }
-          if (mode === "explanation") {
-            explanationLines.push(line);
-          } else if (mode === "word_bank") {
-            wordBank.push(line);
-          } else if (mode === "tasks") {
-            if (currentTask) {
-              currentTask.sentences.push(line);
-            } else {
-              tasks.push({ title: "Structured Practice", sentences: [line] });
-            }
-          } else if (mode === "speaking") {
-            speakingPrompt += (speakingPrompt ? " " : "") + line;
-          }
-        });
-
-        let html = '<div class="grammar-box">';
-        html += `<div class="grammar-box-header">${escapeHtml(title || 'Language Focus & Structural Patterns')}</div>`;
-
-        if (explanationLines.length > 0) {
-          html += `<div class="grammar-rule-text">${escapeHtml(explanationLines.join(" "))}</div>`;
-        }
-
-        if (wordBank.length > 0) {
-          html += `
-            <div class="grammar-word-bank">
-              <div class="word-bank-title">Word Bank (Tap / Copy into gaps):</div>
-              <div class="word-bank-chips">
-                ${wordBank.map(w => `<span class="word-bank-chip">${escapeHtml(w)}</span>`).join("")}
-              </div>
-            </div>
-          `;
-        }
-
-        if (tasks.length > 0) {
-          tasks.forEach(t => {
-            html += `
-              <div class="grammar-task-block">
-                <div class="grammar-task-title">${escapeHtml(t.title)}</div>
-                <div class="grammar-task-sentences">
-                  ${t.sentences.map((s, sIdx) => {
-                    const formatted = escapeHtml(s).replace(/_{3,}/g, '<span class="grammar-gap">[ _____ ]</span>');
-                    return `
-                      <div class="grammar-sentence-item">
-                        <span class="grammar-sentence-num">${sIdx + 1}.</span>
-                        <span>${formatted}</span>
-                      </div>
-                    `;
-                  }).join("")}
-                </div>
-              </div>
-            `;
-          });
-        }
-
-        if (speakingPrompt) {
-          html += `
-            <div class="grammar-speaking-box">
-              <strong> Active Speaking Prompt:</strong> ${escapeHtml(speakingPrompt)}
-            </div>
-          `;
-        }
-
-        html += '</div>';
-        return html;
-      }
 
       if (slide.elements) {
         let currentVocabBatch = [];
@@ -4566,7 +4089,7 @@
             if (el.options) {
               el.options.forEach(opt => {
                 const isCorrect = (el.answers && el.answers.includes(opt)) || el.answer === opt || (Array.isArray(el.teacherKey) && el.teacherKey.includes(opt));
-                output += `<div style="padding: 4px 8px; margin: 4px 0; ${isCorrect ? 'background: #dcfce7; font-weight: 600; color: #15803d;' : ''}">${escapeHtml(opt)} ${isCorrect ? '(Correct Answer)' : ''}</div>`;
+                output += `<div style="padding: 4px 8px; margin: 4px 0; ${isCorrect ? 'background: #dcfce7; font-weight: 600; color: #15803d;' : ''}">${escapeHtml(opt)} ${isCorrect ? `(${escapeHtml(lessonText('lesson.correctAnswer', 'Correct Answer'))})` : ''}</div>`;
               });
             }
             output += `</div>`;
@@ -4731,13 +4254,21 @@
     }
 
     function escapeHtml(str) {
-      if (!str) return "";
-      return String(str)
+      return String(str == null ? '' : str)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
+        .replace(/'/g, "&#39;");
+    }
+
+    function lessonText(key, fallback) {
+      try {
+        const translated = window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key) : null;
+        return translated && translated !== key ? translated : fallback;
+      } catch (error) {
+        return fallback;
+      }
     }
 
     window.allTeacherSubmissions = [];

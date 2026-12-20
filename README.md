@@ -19,9 +19,16 @@ COSY is for adults. There are no accounts for anyone under 18, and no age data i
 
 ## Content source files
 
-`curriculums/`, `roadmaps/`, `lessons/`, `activities/` and `schemas/` are source material for the publish pipeline. The deployed app reads lesson bodies from Supabase, not directly from `lessons/`.
+`curriculums/`, `roadmaps/`, `lessons/`, `activities/` and `schemas/` are the source material. `lessons/` is published as part of the static build, so a lesson file is reachable by URL: `shared/js/lesson-resolver.js` prefers the `lesson_content` / `student_lesson_content` tables and falls back to `fetch(lessonPath)`. The database copy is what a signed-in workspace reads; it is not a secrecy boundary.
 
-This repository is public. Do not add answer keys, unpublished workbook masters, service-role keys or other protected material. See `docs/known-limitations.md`.
+This repository is public, and so is everything in it. Do not add answer keys, unpublished workbook masters, service-role keys or any material that must not be readable by URL. See `docs/known-limitations.md`.
+
+## Repository layout
+
+- **Platform** — `index.html` (public catalogue), `student.html`, `teacher.html`, `founder.html`, `profile.html` and the live room `classroom.html`.
+- **Materials** — one product per language, under `curriculums/`, `roadmaps/` and `lessons/`. A course is listed in `shared/js/auth-guard.js`; `status: "not_yet_available"` hides it from learners and keeps it out of the stats, while a founder can still open it.
+- **Studio** — `lesson-studio.html` builds a lesson from blocks and publishes it; `studio-results.html` is the author's view of it.
+- **`web/`** — a Vite + React app that `npm run build` publishes as `app.html`. The platform pages do not link to it yet: it is kept for the `<lesson>` authoring format (`docs/LESSON_XML_SPEC.md`), not as a live front door.
 
 ## Local checks
 
