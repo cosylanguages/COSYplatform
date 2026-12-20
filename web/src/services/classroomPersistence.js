@@ -104,6 +104,30 @@ function normaliseCosyXmlLesson(text, path, DOMParserImpl) {
         if (tag === 'cosy-instruction' || tag === 'cosy-text' || tag === 'cosy-title') {
           const content = xmlText(child);
           if (content) elements.push({ type: 'instruction', content });
+        } else if (tag === 'cosy-embed') {
+          const provider = (child.getAttribute('provider') || '').toLowerCase();
+          if (['youtube', 'vimeo', 'spotify', 'soundcloud'].includes(provider)) {
+            elements.push({
+              type: 'embed',
+              provider,
+              id: child.getAttribute('id') || '',
+              kind: child.getAttribute('kind') || '',
+              url: child.getAttribute('url') || '',
+              title: child.getAttribute('title') || '',
+              by: child.getAttribute('by') || '',
+              minutes: child.getAttribute('minutes') || '',
+              start: child.getAttribute('start') || ''
+            });
+          }
+        } else if (tag === 'cosy-sources') {
+          const items = Array.from(child.querySelectorAll('cosy-source')).map((n) => ({
+            provider: n.getAttribute('provider') || '',
+            title: n.getAttribute('title') || '',
+            by: n.getAttribute('by') || '',
+            minutes: n.getAttribute('minutes') || '',
+            href: n.getAttribute('href') || ''
+          }));
+          if (items.length) elements.push({ type: 'sources', title: child.getAttribute('title') || '', items });
         } else if (tag === 'cosy-reading') {
           const lines = Array.from(child.querySelectorAll('cosy-reading-line'))
             .map(xmlText).filter(Boolean);

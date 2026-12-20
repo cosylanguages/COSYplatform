@@ -112,6 +112,72 @@ def rec(seconds):
     return f'<cosy-record time="{seconds}"/>'
 
 
+# ── External media ─────────────────────────────────────────────────────────────
+# A lesson may play a video or a track, but only through the platform that publishes it. The deck
+# stores a provider and an id, never a media file: the file stays on YouTube/Vimeo/Spotify/
+# SoundCloud's servers, they keep the advertising and the analytics, and nothing is downloaded or
+# re-hosted. `Deck.xml()` reads the embeds back and writes the Sources block on the last slide, so
+# a citation cannot be forgotten.
+EMBED_PROVIDERS = ('youtube', 'vimeo', 'spotify', 'soundcloud')
+WATCH = {
+    'youtube': 'https://www.youtube.com/watch?v={id}',
+    'vimeo': 'https://vimeo.com/{id}',
+    'spotify': 'https://open.spotify.com/{kind}/{id}',
+    'soundcloud': '{url}',
+}
+
+
+def embed(provider, ident, title, by=None, minutes=None, start=None, kind=None, url=None):
+    """A video or a track the learner plays inside the lesson.
+
+    provider: youtube | vimeo | spotify | soundcloud.
+    ident:    the platform's own id — the 11 characters after `watch?v=` for YouTube, the episode
+              or track id for Spotify. SoundCloud has no ids, so pass its share URL as `url`.
+    """
+    assert provider in EMBED_PROVIDERS, f'unsupported provider: {provider}'
+    attrs = [f'provider="{provider}"']
+    if provider == 'soundcloud':
+        assert url and url.startswith('https://soundcloud.com/'), 'soundcloud needs its share url'
+        attrs.append(f'url="{e(url)}"')
+    else:
+        assert ident and re.fullmatch(r'[A-Za-z0-9_-]{6,64}', ident), f'bad {provider} id: {ident!r}'
+        attrs.append(f'id="{ident}"')
+    attrs.append(f'title="{e(title)}"')
+    if by:
+        attrs.append(f'by="{e(by)}"')
+    if minutes:
+        attrs.append(f'minutes="{int(minutes)}"')
+    if start:
+        attrs.append(f'start="{int(start)}"')
+    if kind:
+        assert kind in ('track', 'album', 'playlist', 'episode', 'show'), f'bad kind: {kind}'
+        attrs.append(f'kind="{kind}"')
+    return f'<cosy-embed {" ".join(attrs)}/>'
+
+
+def _embeds_in(xml_fragment):
+    """Every <cosy-embed> in one slide element, as a dict of its attributes."""
+    found = []
+    for raw in re.findall(r'<cosy-embed\b[^>]*/>', xml_fragment):
+        attrs = dict(re.findall(r'([a-z]+)="([^"]*)"', raw))
+        if attrs.get('provider') in EMBED_PROVIDERS:
+            found.append(attrs)
+    return found
+
+
+def _sources_block(items):
+    rows = []
+    for it in items:
+        kind = it.get('kind') or 'track'
+        href = WATCH[it['provider']].format(id=it.get('id', ''), kind=kind, url=it.get('url', ''))
+        attrs = [f'provider="{it["provider"]}"', f'title="{it["title"]}"', f'href="{e(href)}"']
+        for key in ('by', 'minutes'):
+            if it.get(key):
+                attrs.append(f'{key}="{e(it[key])}"')
+        rows.append(f'    <cosy-source {" ".join(attrs)}/>')
+    return '<cosy-sources>\n' + '\n'.join(rows) + '\n  </cosy-sources>'
+
+
 def reading(ident, title, lines, source=None):
     """A reading passage. Lines are paragraphs, not sentences: the renderer keeps them apart.
 
@@ -274,6 +340,33 @@ class Deck:
     def ident(self):
         return f'{self.lang}-a1-{self.number}-{self.slug}'
 
+    def _with_sources(self):
+        """Append one Sources block to the last slide, built from every embed in the deck."""
+        seen, items = set(), []
+        for _, _, elements in self.slides:
+            for element in elements:
+                for attrs in _embeds_in(element):
+                    key = (attrs['provider'], attrs.get('id') or attrs.get('url'))
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    items.append(attrs)
+        if not items:
+            return self.slides
+        slides = list(self.slides)
+        title, stage, elements = slides[-1]
+        block = _sources_block(items)
+        elements = list(elements)
+        # The credit line is the last thing on the page; the sources go just above it.
+        for i in range(len(elements) - 1, -1, -1):
+            if 'lesson-credit' in elements[i]:
+                elements.insert(i, block)
+                break
+        else:
+            elements.append(block)
+        slides[-1] = (title, stage, elements)
+        return slides
+
     def xml(self):
         order = (f' homework-order="{self.homework_order}"'
                  if self.homework and self.homework_order else '')
@@ -281,7 +374,8 @@ class Deck:
                 f'<cosy-lesson id="{self.ident}" level="A1" language="{self.lang}"{order}\n'
                 f'             title="{e(self.title)}" unit="{e(self.unit)}">')
         body = []
-        for index, (title, stage, elements) in enumerate(self.slides, start=1):
+        slides = self._with_sources()
+        for index, (title, stage, elements) in enumerate(slides, start=1):
             ident = self.ids[index - 1] if self.ids else f'{self.ident}-s{index}'
             banner = self.banners.get(index - 1)
             banner_attr = f' banner="{e(banner)}"' if banner else ''

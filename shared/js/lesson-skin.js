@@ -332,12 +332,129 @@
       '</article>';
   }
 
+
+  /* ── External media ────────────────────────────────────────────────────────
+   * A lesson embeds a video or a track through the platform's own player, never a copied file:
+   * the media stays on YouTube/Vimeo/Spotify/SoundCloud's servers, they keep the advertising and
+   * the analytics, and the lesson only points at it. Nothing is requested from those hosts until
+   * the learner presses play, so a page that is opened and not played sets no third-party cookie.
+   */
+  var EMBED_PROVIDERS = {
+    youtube: {
+      label: 'YouTube',
+      // youtube-nocookie.com is the same player without the advertising cookie before playback.
+      frame: function (el) {
+        var start = Number(el.start) || 0;
+        return 'https://www.youtube-nocookie.com/embed/' + el.id + (start ? '?start=' + start : '');
+      },
+      watch: function (el) {
+        var start = Number(el.start) || 0;
+        return 'https://www.youtube.com/watch?v=' + el.id + (start ? '&t=' + start + 's' : '');
+      }
+    },
+    vimeo: {
+      label: 'Vimeo',
+      frame: function (el) { return 'https://player.vimeo.com/video/' + el.id; },
+      watch: function (el) { return 'https://vimeo.com/' + el.id; }
+    },
+    spotify: {
+      label: 'Spotify',
+      frame: function (el) {
+        return 'https://open.spotify.com/embed/' + (el.kind || 'track') + '/' + el.id;
+      },
+      watch: function (el) {
+        return 'https://open.spotify.com/' + (el.kind || 'track') + '/' + el.id;
+      }
+    },
+    soundcloud: {
+      label: 'SoundCloud',
+      frame: function (el) {
+        return 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(el.url || '') +
+          '&color=%230ca2b0&hide_related=true&show_comments=false';
+      },
+      watch: function (el) { return el.url || ''; }
+    }
+  };
+
+  /** The frame URL for an embed, or '' when the provider is not on the list. */
+  function embedSrc(el) {
+    var p = EMBED_PROVIDERS[String(el && el.provider || '').toLowerCase()];
+    return p ? p.frame(el || {}) : '';
+  }
+
+  /** Where the media actually lives, for the sources block at the end of the lesson. */
+  function embedWatch(el) {
+    var p = EMBED_PROVIDERS[String(el && el.provider || '').toLowerCase()];
+    return p ? p.watch(el || {}) : '';
+  }
+
+  function providerLabel(name) {
+    var p = EMBED_PROVIDERS[String(name || '').toLowerCase()];
+    return p ? p.label : '';
+  }
+
+  /**
+   * A video or a track. el = { provider, id, kind, url, title, by, minutes, start }.
+   * Drawn as a poster the learner presses, not as a live iframe: an iframe here would call the
+   * provider on page load and set cookies for a learner who never plays anything.
+   */
+  function embed(el) {
+    el = el || {};
+    var src = embedSrc(el);
+    if (!src) return '';
+    var provider = providerLabel(el.provider);
+    var meta = [];
+    if (el.by) meta.push(el.by);
+    if (el.minutes) meta.push(L('minutes', '{n} min', { n: el.minutes }));
+    var payload = esc(JSON.stringify({
+      src: src, title: el.title || provider, provider: el.provider
+    }));
+    return '<section class="ls-embed" data-ls="embed">' +
+      '<button type="button" class="ls-embed__poster" data-ls-load="' + payload + '" ' +
+        'aria-label="' + esc(L('play', 'Play: {title}', { title: el.title || provider })) + '">' +
+        '<span class="ls-embed__play" aria-hidden="true">' +
+          '<svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>' +
+        '</span>' +
+        '<span class="ls-embed__text">' +
+          '<span class="ls-embed__chip">' + esc(provider) + '</span>' +
+          (el.title ? '<span class="ls-embed__title">' + esc(el.title) + '</span>' : '') +
+          (meta.length ? '<span class="ls-embed__meta">' + esc(meta.join(' · ')) + '</span>' : '') +
+        '</span>' +
+      '</button>' +
+      '<p class="ls-embed__note">' + esc(L('embedNotice',
+        'The media stays on {provider}. It loads only when you press play.', { provider: provider })) +
+      '</p></section>';
+  }
+
+  /** Where the listening came from. Built from the embeds, so a deck cannot forget to cite one. */
+  function sources(el) {
+    el = el || {};
+    var items = Array.isArray(el.items) ? el.items : [];
+    if (!items.length) return '';
+    return '<section class="ls-sources">' +
+      '<h3 class="ls-sources__h">' + esc(el.title || L('sources', 'Sources')) + '</h3>' +
+      '<ol class="ls-sources__list">' + items.map(function (it) {
+        var label = providerLabel(it.provider);
+        var meta = [it.by, label, it.minutes ? L('minutes', '{n} min', { n: it.minutes }) : '']
+          .filter(Boolean).join(' · ');
+        var href = it.href || embedWatch(it);
+        var body = (it.title ? '<span class="ls-sources__t">' + esc(it.title) + '</span>' : '') +
+          (meta ? '<span class="ls-sources__m">' + esc(meta) + '</span>' : '');
+        return '<li>' + (href && /^https:\/\//i.test(href)
+          ? '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer nofollow">' + body + '</a>'
+          : body) + '</li>';
+      }).join('') + '</ol>' +
+      '<p class="ls-sources__note">' + esc(L('sourcesNote',
+        'Linked, not copied: the media is played from the platform that publishes it.')) + '</p>' +
+      '</section>';
+  }
+
   var BLOCKS = {
     'record': recordTask,
     'lead-in': leadIn, 'reading-insight': readingInsight, 'vocab-cards': vocabCards, 'discussion-prompts': discussionPrompts,
     'error-correction': errorCorrection, 'headline-builder': headlineBuilder, 'grammar-spotlight': grammarSpotlight,
     'choose-card': choiceCards, 'wheel': wheel,
-    'reading': reading
+    'reading': reading, 'embed': embed, 'sources': sources
   };
 
   /**
@@ -371,6 +488,25 @@
 
   function onClick(e) {
     var t = e.target; if (!t || !t.closest) return;
+    var load = t.closest('[data-ls-load]');
+    if (load) {
+      var box = load.closest('[data-ls="embed"]');
+      var payload = null;
+      try { payload = JSON.parse(load.getAttribute('data-ls-load')); } catch (err) { payload = null; }
+      // The attribute is in the DOM, so the URL is checked again here: only the four players the
+      // skin builds itself may ever become an iframe on the page.
+      if (box && payload && payload.src &&
+          /^https:\/\/(www\.youtube-nocookie\.com|player\.vimeo\.com|open\.spotify\.com|w\.soundcloud\.com)\//.test(payload.src)) {
+        var audio = /open\.spotify\.com|w\.soundcloud\.com/.test(payload.src);
+        box.innerHTML = '<iframe class="ls-embed__frame' + (audio ? ' ls-embed__frame--audio' : '') + '"' +
+          ' src="' + esc(payload.src) + '" title="' + esc(payload.title || '') + '"' +
+          ' loading="lazy" allowfullscreen' +
+          ' allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; clipboard-write"' +
+          ' referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+        box.classList.add('is-playing');
+      }
+      return;
+    }
     var card = t.closest('[data-ls-card]');
     if (card) {
       var sec = card.closest('[data-ls="choose"]');
@@ -476,7 +612,7 @@
 
   return {
     stageInfo: stageInfo, cleanTitle: cleanTitle, classify: classify,
-    slideHeader: slideHeader, instruction: instruction, blockquote: blockquote, reading: reading,
+    slideHeader: slideHeader, instruction: instruction, blockquote: blockquote, reading: reading, embed: embed, sources: sources, embedSrc: embedSrc, embedWatch: embedWatch,
     slideShell: slideShell, label: L, block: block, hasBlock: hasBlock, cardList: cardList, lessonOverview: lessonOverview, teacherNotes: teacherNotes, choiceCards: choiceCards, wheel: wheel, hydrate: hydrate, escapeHtml: esc,
     safeMediaSrc: safeMediaSrc, imageFigure: imageFigure, slideBanner: slideBanner
   };

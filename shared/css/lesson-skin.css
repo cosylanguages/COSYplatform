@@ -547,3 +547,41 @@ body:has([data-ecosystem-strip]) .cosy-teach { bottom: 84px; }
   .ls-reading__body { font-size: 1rem; line-height: 1.65; }
   .ls-reading__meta { margin-left: 0; }
 }
+
+/* External media. The poster is a button, not an iframe: nothing is requested from the platform
+   until the learner presses play, so an unplayed page sets no third-party cookie. */
+.ls-embed { margin: 14px 0; }
+.ls-embed__poster {
+  display: flex; align-items: center; gap: 14px; width: 100%; max-width: 44rem;
+  padding: 14px 16px; text-align: left; cursor: pointer;
+  background: linear-gradient(135deg, #1f2a30 0%, #2f3b42 100%);
+  color: #f4f1e8; border: 0; border-radius: var(--ls-radius);
+  box-shadow: 0 2px 10px rgba(31, 42, 48, .18);
+}
+.ls-embed__poster:hover .ls-embed__play { transform: scale(1.06); }
+.ls-embed__poster:focus-visible { outline: 3px solid var(--ls-sage); outline-offset: 2px; }
+.ls-embed__play {
+  flex: 0 0 auto; display: grid; place-items: center; width: 46px; height: 46px;
+  border-radius: 50%; background: rgba(255, 255, 255, .14); color: #fff;
+  transition: transform .15s ease;
+}
+.ls-embed__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ls-embed__chip {
+  align-self: flex-start; font-size: .66rem; font-weight: 700; letter-spacing: .09em;
+  text-transform: uppercase; color: #cfd8d3;
+}
+.ls-embed__title { font-size: 1rem; font-weight: 600; line-height: 1.35; }
+.ls-embed__meta { font-size: .8rem; color: #b9c4be; }
+.ls-embed__note { margin: 6px 0 0; font-size: .76rem; color: #7d857b; }
+.ls-embed__frame { display: block; width: 100%; max-width: 44rem; aspect-ratio: 16 / 9; border: 0; border-radius: var(--ls-radius); background: #000; }
+.ls-embed__frame--audio { aspect-ratio: auto; height: 232px; background: transparent; }
+
+/* Sources: one list per lesson, generated from the embeds so a citation cannot be forgotten. */
+.ls-sources { margin: 16px 0 0; padding: 12px 16px; background: var(--ls-cream); border-radius: var(--ls-radius); max-width: 44rem; }
+.ls-sources__h { margin: 0 0 6px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #5c6b57; }
+.ls-sources__list { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.ls-sources__list li { font-size: .84rem; line-height: 1.4; }
+.ls-sources__list a { color: #2c5a52; text-decoration: underline; text-underline-offset: 2px; }
+.ls-sources__t { font-weight: 600; }
+.ls-sources__m { display: block; color: #7d857b; font-size: .78rem; }
+.ls-sources__note { margin: 8px 0 0; font-size: .74rem; color: #8a9187; font-style: italic; }

@@ -4009,6 +4009,30 @@
           output += `<${tagName}${plainClass ? ` class="${escapeHtml(plainClass)}"` : ""}>${renderXmlNodeToTeacherHtml(child)}</${tagName}>`;
         } else if (tagName === "cosy-instruction") {
           output += `<cosy-instruction>${renderXmlNodeToTeacherHtml(child)}</cosy-instruction>`;
+        } else if (tagName === "cosy-embed") {
+          if (window.CosyLessonSkin) {
+            output += window.CosyLessonSkin.embed({
+              provider: child.getAttribute("provider") || "",
+              id: child.getAttribute("id") || "",
+              kind: child.getAttribute("kind") || "",
+              url: child.getAttribute("url") || "",
+              title: child.getAttribute("title") || "",
+              by: child.getAttribute("by") || "",
+              minutes: child.getAttribute("minutes") || "",
+              start: child.getAttribute("start") || "",
+            });
+          }
+        } else if (tagName === "cosy-sources") {
+          if (window.CosyLessonSkin) {
+            const items = Array.from(child.querySelectorAll("cosy-source")).map((n) => ({
+              provider: n.getAttribute("provider") || "",
+              title: n.getAttribute("title") || "",
+              by: n.getAttribute("by") || "",
+              minutes: n.getAttribute("minutes") || "",
+              href: n.getAttribute("href") || "",
+            }));
+            output += window.CosyLessonSkin.sources({ items: items, title: child.getAttribute("title") || "" });
+          }
         } else if (tagName === "cosy-reading") {
           const lines = Array.from(child.querySelectorAll("cosy-reading-line"))
             .map((n) => (n.textContent || "").trim()).filter(Boolean);
@@ -4489,6 +4513,9 @@
           } else if (el.type === "instruction") {
             flushVocabBatch();
             output += window.CosyLessonSkin ? window.CosyLessonSkin.instruction(el.content) : `<cosy-instruction>${escapeHtml(el.content)}</cosy-instruction>`;
+          } else if ((el.type === "embed" || el.type === "sources") && window.CosyLessonSkin) {
+            flushVocabBatch();
+            output += el.type === "embed" ? window.CosyLessonSkin.embed(el) : window.CosyLessonSkin.sources(el);
           } else if (el.type === "reading" && window.CosyLessonSkin) {
             flushVocabBatch();
             output += window.CosyLessonSkin.reading(el);

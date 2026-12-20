@@ -2705,6 +2705,44 @@
               <textarea id="${fKey}" oninput="handleBlankInput('${fKey}', this.value)" placeholder="Write your paragraph response here..." class="w-full h-24 p-2 border border-gray-300 rounded-lg text-xs font-sans"></textarea>
             </div>
           `;
+        } else if (tag === "cosy-reading") {
+          if (window.CosyLessonSkin) {
+            const lines = Array.from(child.querySelectorAll("cosy-reading-line"))
+              .map((n) => n.textContent.trim()).filter(Boolean);
+            output += window.CosyLessonSkin.reading({
+              title: child.getAttribute("title") || "",
+              words: Number(child.getAttribute("words")) || 0,
+              lines: lines,
+            });
+          } else {
+            output += renderXmlNodeToClassroomHtml(child, fKey);
+          }
+        } else if (tag === "cosy-embed") {
+          // A listening activity is useless if the live class cannot play it, so the classroom
+          // renders the same poster the student page does.
+          if (window.CosyLessonSkin) {
+            output += window.CosyLessonSkin.embed({
+              provider: child.getAttribute("provider") || "",
+              id: child.getAttribute("id") || "",
+              kind: child.getAttribute("kind") || "",
+              url: child.getAttribute("url") || "",
+              title: child.getAttribute("title") || "",
+              by: child.getAttribute("by") || "",
+              minutes: child.getAttribute("minutes") || "",
+              start: child.getAttribute("start") || "",
+            });
+          }
+        } else if (tag === "cosy-sources") {
+          if (window.CosyLessonSkin) {
+            const items = Array.from(child.querySelectorAll("cosy-source")).map((n) => ({
+              provider: n.getAttribute("provider") || "",
+              title: n.getAttribute("title") || "",
+              by: n.getAttribute("by") || "",
+              minutes: n.getAttribute("minutes") || "",
+              href: n.getAttribute("href") || "",
+            }));
+            output += window.CosyLessonSkin.sources({ items: items, title: child.getAttribute("title") || "" });
+          }
         } else {
           output += renderXmlNodeToClassroomHtml(child, fKey);
         }

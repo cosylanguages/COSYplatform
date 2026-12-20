@@ -715,6 +715,29 @@ practice, `What is it? It is …` with `but`/`or`, gender, sounds, the menu + fr
 - Only English carries `vocabularyIds` on the lesson; the id map for the other four needs COSYdata,
   which is not checked out here.
 
+## External media (`cosy-embed`) and the Sources block
+
+A lesson may play a video or a track, but only through the platform's own player, and only from the
+four providers in `EMBED_PROVIDERS` (YouTube, Vimeo, Spotify, SoundCloud). Read
+`docs/EMBEDDING_POLICY.md` before adding one: the file is never downloaded or re-hosted, YouTube goes
+through `youtube-nocookie.com`, and nothing is requested until the learner presses play.
+
+- Authoring: `embed(provider, id, title, by=..., minutes=..., start=..., kind=...)` in
+  `week_decks/common.py`. SoundCloud takes its share URL as `url=` instead of an id. The build
+  asserts the provider and the id shape, so a typo fails the build rather than shipping a dead frame.
+- The skin draws a **poster button**, not an iframe. `CosyLessonSkin.embed()` builds the frame URL;
+  the click handler re-validates it against the four hosts before it becomes an iframe, so a tampered
+  `data-ls-load` payload cannot load another site.
+- `Deck.xml()` scans every element for `<cosy-embed>`, dedupes by `(provider, id)`, and writes one
+  `<cosy-sources>` block on the **last slide, above the picture credit**. A deck with no media gets
+  no block. The block is generated, not typed: `_sources_block()` builds the watch URL from the
+  provider, so a citation cannot drift from the clip it cites.
+- Four renderers know the tags: the XML and JSON paths in `student.html`, `teacher.html` and
+  `classroom.html`, plus `classroomPersistence.js` for homework decks. **`classroom.html` was
+  missing `cosy-reading` too** — the live class showed the passage as flat text; both are fixed.
+- Tests: `tests/lesson-embed.test.js` (skin, URL building, click-to-load, tampered payload, escaping)
+  and `tests/lesson-embed-build.test.js` (build-time refusal, dedupe, block position, no-media deck).
+
 ## Reading passages (`cosy-reading`)
 
 The reading strand starts at **Lesson 3 (the family)** and grows a line per lesson, because the user
