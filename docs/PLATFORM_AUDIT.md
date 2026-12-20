@@ -27,13 +27,25 @@ where that happened it is said so, because the correction is the useful part.
 
 ### Duplicated, measured, and left alone on purpose
 
-- **Three deck renderers**, 230–330 lines each (`renderXmlNodeToClassroomHtml`,
-  `renderXmlNodeToStudentHtml`, `renderXmlNodeToTeacherHtml`). They are the same format written three
-  times. All eighteen parent tags the 4 153 XML decks use are now handled by all three. Collapsing
-  them into one renderer with a per-surface skin is the right end state, but it is a rewrite of the
-  three most-trafficked pages in the product and cannot be verified by the unit suite alone; it needs
-  a browser pass per surface. **Decision:** schedule it as its own change, behind the existing jsdom
-  harness plus a Playwright run.
+- **The XML deck renderer, once, for the student and the teacher** — *done.* `student.html` and
+  `teacher.html` each carried a copy (326 and 245 lines) and the copy had drifted: the teacher version
+  tested `tag` where it meant `tagName`, `tag` is declared nowhere, so every slide with a table, sort,
+  image, link or image grid threw `ReferenceError` and the teacher saw "This lesson could not be
+  loaded" — **68 of 94 slides** in ten A1 decks. `shared/js/lesson-render-xml.js` renders both views
+  (`mode: 'student'` keeps the answers in the markup for the grader and the reveal, `mode: 'teacher'`
+  draws the answer key and the notes); student output is byte-identical to the old function on 149
+  real slides plus a synthetic slide covering all 24 element types. Guard:
+  `tests/lesson-render-xml.test.js`; restoring the typo fails 3 of its 7 tests.
+- **The same pair for the JSON format** — `renderJsonSlideToStudentHtml` (297) against
+  `renderJsonSlideToTeacherHtml` (289). Measured, not yet done: the teacher copy drops `media`, the
+  four games, `studio-*` and `record`, but **0 of 4 042 JSON decks use those types today**, so the
+  divergence is latent. The teacher's JSON essay branch is its own static markup rather than the
+  student's control. **Open:** fold it into the same module as `mode: 'teacher'`.
+- **`classroom.html` keeps its own two** (`renderXmlNodeToClassroomHtml` 291,
+  `renderJsonSlideToClassroomHtml` 101) because the live room skins the same content with its own
+  classes and its live-answer hooks, and it reads `tag` from a declared local, so it never shared the
+  teacher's bug. **Decision:** whether the classroom adopts the shared renderer and changes its look,
+  or stays a skin of its own.
 - **Eleven escaping helpers** (33 definitions) across the pages and shared modules, all escaping the
   same five characters. They are copies because each module must load alone, in the browser and under
   `require`; a shared file would add a `<script>` to thirteen pages and a load-order dependency to
@@ -147,16 +159,17 @@ constructor.
 ## What needs your decision, in order
 
 1. **The Studio's output format** — XML files or database rows. Everything else about the constructor
-   follows from it.
-2. **Where answer keys live** — in the file (student page can grade, but the key is readable), in
-   `lesson_protected` (safe, needs a server call to grade), or not at all (teacher checks). The
-   student page currently grades nothing on `cosy-input`/`cosy-select` (380 elements) because the
-   keys are not in the deck; the classroom grades them only when an element carries `answers`, which
-   no deck element does.
-3. **Recording in the live room** — the classroom now shows a speaking card rather than a recorder.
-   Whether a recording made in class should be stored, and where, is a product decision.
-4. **Unit labels** — roadmap prefix or deck string, one of the two.
-5. **Collapsing the three renderers** — worth doing, needs a browser pass.
+   follows from it. *(Still open.)*
+2. **Where answer keys live** — *answered for the moment*: the key travels in the deck markup and
+   `shared/js/lesson-grading.js` grades every answer the moment it is given, which is what the user
+   asked for. It is a deliberate trade: the student page can grade because it holds the key. 254
+   `cosy-select` elements still carry no correct option, so those cannot be graded until the decks are
+   authored — a materials gap, not a code one.
+3. **Recording in the live room** — the classroom shows a speaking card rather than a recorder.
+   Whether a recording made in class should be stored, and where, is still a product decision.
+4. **Unit labels** — roadmap prefix or deck string, one of the two. *(Still open.)*
+5. **The renderers** — *answered and done for the XML format*: one module, two views. The JSON pair and
+   the classroom's own skin are the remaining question, above.
 
 ## What this branch changed
 
@@ -165,11 +178,14 @@ constructor.
 `b82e07a` renderer UI translated, two dead functions removed · `831ef54` roadmap `lessonFile`
 resolution and the orphan check · `49cb0f5` the Studio chain guard · `878d40d` the essay task in the
 teacher view · `de715e7` recording tasks rendered as speaking cards · `036b1d0` reachability in the
-coverage report.
+coverage report · `2875e3d` the grammar spotlight parser, one module for three pages · `64a8b3b`
+instant grading (`shared/js/lesson-grading.js`) · `d745324` Studio slides and stages, with the
+migration and its pgTAP test · `993b12a` one lesson renderer, two views · `433a929` and `8e63c77`
+the legacy slide rule the first migration got wrong.
 
-Test suite: **1 172 tests, 1 169 pass, 2 fail, 1 skipped**. The two failures are `course-daily` and
-`student-daily.render`, which read the sibling `/workspace/COSYpractice` checkout; CI clones it, so
-they pass there. That is an environment gap, not a regression.
+Test suite: **1 209 tests, 1 206 pass, 2 fail, 1 skipped** locally; CI runs **1 240** (it has the
+`COSYpractice` checkout) and all seven workflows are green on `main` at `1dc6a93`. The two local
+failures are `course-daily` and `student-daily.render`, which read that sibling checkout.
 
 ## Studio
 
@@ -196,13 +212,17 @@ consolidates it should be the only one to touch it.
 conversion; it is to label the in-page view a block check and let "Preview as a student" open the
 published lesson, which the publish panel already links to. This needs a product decision.
 
-**Slides and stages — done.** The document keeps `slides: [{ id, title, stage }]`, each block
-carries its `slideId`, and `shared/js/studio-deck.js` flattens that into the `blocks` array the
-publish function reads (`slideId`, `slideStart`, `slideTitle`, `slideStage`).
-`20261221000000_publish_studio_slides.sql` opens a slide on `slideStart` and appends elements to the
-last slide otherwise, so a lesson now publishes the author's slides and the journey rail's own
-stage names. An untouched old draft is turned into one *derived* slide per block and sends no
-grouping, so it republishes exactly as it did — `slide-<n>`, `Part N`, empty stage. The migration is
-a mechanical copy of the previous one with two hunks (the slide append and the teacher-note index);
-`supabase/tests/studio_slides.test.sql` covers both paths for CI, and there is no Postgres here, so
-that test has not been run in this sandbox.
+**Slides and stages — done, and the first version was wrong.** The document keeps
+`slides: [{ id, title, stage }]`, each block carries its `slideId`, and `shared/js/studio-deck.js`
+flattens that into the `blocks` array the publish function reads (`slideId`, `slideStart`,
+`slideTitle`, `slideStage`). `20261221000000_publish_studio_slides.sql` opens a slide on `slideStart`
+and appends elements to the last slide otherwise.
+
+The first version of that rule keyed off the block alone, so every block after the first joined slide
+0 and **a legacy draft with seven blocks published one slide**. No local test could see it — there is
+no Postgres in this sandbox — and CI's `test-db-rls` caught it: `STUDIO-3`, `STUDIO-17`,
+`NOTES-5/6/9`, `GAMES-6`, `MEDIA-7` and `WORDS-8` all read `slides->N` and got NULL. The publish
+function now reads one flag before the loop — does the document carry any slide key at all? — and a
+document that does not keeps one slide per block with `slide-<n>` and `Part N`. `tests/studio-deck.test.js`
+pins the rule, and deleting `NOT v_grouped` fails it. `supabase/tests/studio_slides.test.sql` covers
+both paths and now runs green in CI against a real Postgres.
