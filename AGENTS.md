@@ -2905,12 +2905,17 @@ roadmaps: `node scripts/build-platform-stats.js`, `node scripts/audit-course-fam
 `node scripts/audit-english-courses.js` — their tests fail otherwise.
 
 ## Slide and task banners (2026-12-20)
-- `section_kind()` in `scripts/lesson-build/week_decks/common.py` classifies a slide as `vocabulary`,
-  `dialogue`, `grammar`, `reading`, `pronunciation`, `writing` or `speaking`, and
-  `banner_path()` sends the first three to the per-language `lessons/_media/banners/{lang}-*.jpg` set
-  and the task kinds to language-neutral `task-<kind>.png`. `reading` needs a `reading-listening`
-  slide with prose and no speaker turns; every such slide in the 65 week decks is a script, so it
-  counts as `dialogue` and no deck names `task-reading.png` yet.
+- `section_kind()` in `scripts/lesson-build/week_decks/common.py` classifies a slide as `warm-up`,
+  `vocabulary`, `dialogue`, `grammar`, `pronunciation`, `practice`, `outro`, `reading`, `writing` or
+  `speaking`; `banner_path()` sends the first three to the per-language
+  `lessons/_media/banners/{lang}-*.jpg` set and the rest to language-neutral `task-<kind>.png`.
+- **A slide gets one banner, so the order in `section_kind()` decides collisions.** The cool-down page
+  is `outro` even though it holds the essay, and a `practice` slide is `practice` even when it has a
+  recording task; `writing` and `speaking` therefore only reach a slide with no stronger claim
+  (free-practice). Lesson 3 keeps its custom `{lang}-a1-w1-l3.jpg` cover because that slide is
+  already bannered. `reading` needs a `reading-listening` slide with prose and no speaker turns;
+  every such slide in the 65 week decks is a script, so it counts as `dialogue` and no deck names
+  `task-reading.png` yet. `writing` has no deck home while the essay sits on the outro page.
 - **`apply_section_banners()` names a banner only when the file exists.** `week1-lesson-content.test.js`
   fails a deck that points at missing artwork, so the builder checks `os.path.exists` first: the decks
   stay valid, and dropping the PNGs in plus `build_week_decks.py --all --write` activates them with no

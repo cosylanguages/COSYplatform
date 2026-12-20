@@ -233,32 +233,45 @@ _SPEAKER_TURN = re.compile(r'^\s*[^\W\d_]\s*:', re.M)
 DIALOGUE_STAGES = ('input', 'reading-listening')
 SPEAKING_STAGES = ('practice', 'freer-practice')
 LANGUAGE_BANNERS = ('vocabulary', 'dialogue', 'grammar')
+# Stage -> banner kind, for the stages whose name is already the whole story.
+STAGE_KINDS = {
+    'grammar': 'grammar',
+    'pronunciation': 'pronunciation',
+    'practice': 'practice',
+    'cool-down': 'outro',
+}
 
 
 def section_kind(stage, elements):
-    """vocabulary / dialogue / grammar / reading / pronunciation / speaking / writing, else ''.
+    """One banner kind per slide, or '' for a slide that takes none.
 
-    The stage says what the slide is for and the widgets say what it holds, so the rule reads both:
-    a dialogue is the slide that introduces the script, a word slide carries the picture match, and
-    grammar is a stage of its own. Warm-up and cool-down slides carry no banner: the cool-down holds
-    the writing task and the homework note at once, and one slide can only show one banner.
+    The stage says what the slide is for and the widgets say what it holds, so the rule reads both.
+    Order matters, because a slide is only one thing on screen:
 
-    The first three kinds have per-language artwork ({lang}-grammar.jpg); the task kinds are
-    language-neutral (task-writing.png) because the artwork carries an English word.
+    warm-up     the first page of every lesson
+    dialogue    the slide that introduces the script
+    vocabulary  a word slide with the picture match
+    grammar / pronunciation / practice / outro   taken from the stage
+    reading     a reading-listening slide that is prose, not a script
+    writing     a slide that carries the essay
+    speaking    a free-practice slide with a recording task
+
+    The final page is `outro` even though it also holds the essay and the homework note: it is the
+    page where the lesson is wrapped up, and one slide can only show one banner.
     """
     body = ' '.join(elements)
+    if stage == 'warm-up':
+        return 'warm-up'
     if stage in DIALOGUE_STAGES:
         quotes = re.findall(r'<cosy-blockquote>(.*?)</cosy-blockquote>', body, re.S)
         if any(len(_SPEAKER_TURN.findall(q)) >= 2 for q in quotes):
             return 'dialogue'
     if stage == 'input' and ('cosy-match' in body or 'cosy-pairs' in body):
         return 'vocabulary'
-    if stage == 'grammar':
-        return 'grammar'
+    if stage in STAGE_KINDS:
+        return STAGE_KINDS[stage]
     if stage == 'reading-listening':
         return 'reading'
-    if stage == 'pronunciation':
-        return 'pronunciation'
     if '<cosy-essay' in body:
         return 'writing'
     if stage in SPEAKING_STAGES and '<cosy-record' in body:
