@@ -514,8 +514,15 @@ def apply_section_banners(deck):
 
 
 def banner_path(lang, kind):
-    if kind in LANGUAGE_BANNERS:
-        return f'{MEDIA}banners/{lang}-{kind}.jpg'
+    """The language's own artwork when it exists, the English original otherwise.
+
+    Every kind is lettered in the five languages by `localise_banners.py`, so the check is on the
+    file rather than on a list: a language that has not been lettered yet keeps the English picture
+    instead of pointing at a missing file.
+    """
+    localised = f'{MEDIA}banners/{lang}-{kind}.jpg'
+    if os.path.exists(os.path.join(REPO, localised)):
+        return localised
     return f'{MEDIA}banners/task-{kind}.jpg'
 
 

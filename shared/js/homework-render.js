@@ -137,7 +137,14 @@
     return global.COSY_BASE_PATH || '';
   }
 
-  const SECTION_BANNERS = { speaking: 'task-speaking.jpg', writing: 'task-writing.jpg', listening: 'task-listening.jpg' };
+  const SECTION_BANNERS = { speaking: 'speaking', writing: 'writing', listening: 'listening' };
+
+  // The artwork is lettered in the lesson's own language; the English file is the fallback for a
+  // language that has not been lettered yet, and the image drops itself if the file is absent.
+  function bannerFile(kind) {
+    const lang = global.currentStudentLessonLanguage || '';
+    return lang && lang !== 'en' ? `${lang}-${kind}.jpg` : `task-${kind}.jpg`;
+  }
 
   // The banner is decoration: if the file is not deployed the image is dropped on error, so the
   // heading never renders as a broken-image icon.
@@ -452,7 +459,7 @@
         </div>
         <span class="hw-section__state ${done ? 'is-done' : ''}">${done ? 'Done' : 'To do'}</span>
       </div>
-      ${banner ? bannerImg(banner, 'hw-task-banner') : ''}
+      ${banner ? bannerImg(bannerFile(banner), 'hw-task-banner') : ''}
     `;
   }
 
@@ -484,7 +491,7 @@
 
         <main class="hw-main">
           <section class="hw-hero">
-            ${bannerImg('task-homework.jpg', 'hw-hero__banner')}
+            ${bannerImg(bannerFile('homework'), 'hw-hero__banner')}
             <div class="hw-hero__copy">
               <p class="hw-eyebrow">${escapeHtml(t('homework.kicker'))} · ${escapeHtml(lesson.level || '')}</p>
               <h1>${escapeHtml(lesson.title)}</h1>

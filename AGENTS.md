@@ -3551,15 +3551,32 @@ article, every sense and up to three examples. Position, example, synonyms and t
 row five lines tall. `tests/lesson-word-card.test.js` holds the rule, and the three lesson pages
 load the card.
 
-## Banner words are baked into the artwork, not a text layer
+## Banner words are baked into the artwork, and are re-lettered per language
 
-The nine `task-*.jpg` banners carry the English word painted into the teal panel, with a soft
-shadow of the same word underneath it (`task-pronunciation.jpg` carries two lines,
-"Pronunciation & Phonetics"). There is no text layer to translate: the word is pixels.
+The nine `task-*.jpg` banners carry the English word painted into the teal panel, with a soft shadow
+of the same word below and to the right. There is no text layer, so the word is pixels.
 
-Re-lettering them programmatically was tried and **abandoned**: four masking strategies (brightness,
-"flanked by teal", colour spread, distance from the row's median colour) all leave either a ghost
-of the English word and its shadow, or a flat patch that reads as a rectangle on the painted
-texture. A single-line banner on flat colour (`task-practice.jpg`) cleans up acceptably; the ones
-with a shadow do not. The fix is localised artwork, supplied per language, as the fifteen existing
-`{lang}-vocabulary/grammar/dialogue` and `{lang}-a1-w1-*` files were.
+`scripts/lesson-build/localise_banners.py --write` letters them in French, Italian, Russian and
+Greek. The recipe that works, after four that did not: find the white word as letter-sized
+connected components (plus the dot of an `i`, which is its own component), grow that mask over the
+shadow, remove it with **`cv2.inpaint` (TELEA)** and redraw in **Noto Sans Bold** - one file with
+Latin, Cyrillic and Greek, fetched to `/tmp`, never committed. Nunito has no Greek and renders tofu.
+
+What fails, so nobody spends the time again: filling the mask with a per-row colour (leaves a ghost
+of the shadow, or a flat rectangle on the painted texture), copying the same row from beside the word
+(the copy runs into the illustration), copying the band from 45 px above or below (tone shift shows
+as a block), and masking by "distance from the row's median" (the panel's own brush texture is caught
+too). Inpainting is the only one of the five that leaves no trace.
+
+`task-pronunciation.jpg` carries **two** lines ("Pronunciation & Phonetics"), so `WORDS` holds a
+list per kind and the layout keeps the original's line count; a translation wider than 600 px is
+shrunk to fit rather than wrapped.
+
+`banner_path()` in `week_decks/common.py` now prefers `{lang}-{kind}.jpg` for **every** kind when
+the file exists, so dropping artwork in activates it with no code change, and `homework-render.js`
+picks its section banners from `currentStudentLessonLanguage` the same way.
+`tests/week-deck-banner-language.test.js` fails any non-English deck that opens on a `task-*.jpg`,
+which is the check that would have caught the English word on a French lesson.
+
+The one artwork the script cannot touch: `{lang}-vocabulary.jpg`, `{lang}-grammar.jpg`,
+`{lang}-dialogue.jpg` and the `{lang}-a1-w1-*` covers, which the owner supplied already lettered.
