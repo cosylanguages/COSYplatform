@@ -221,7 +221,58 @@
       </cosy-sort>
   </cosy-slide>
 
-  <cosy-slide id="en-a1-w1-l6-i-like-coffee-s8" title="8. The dialogue: what do you like?" stage="input" banner="lessons/_media/banners/en-dialogue.jpg">
+  <cosy-slide id="en-a1-w1-l6-i-like-coffee-s8" title="8. Read: what we like" stage="reading">
+    <cosy-instruction>👀 Look at the title. Who is in the text?</cosy-instruction>
+    <cosy-reading id="en-w1l6-reading" title="My family and I" words="70">
+      <cosy-reading-line>I like coffee, but I don’t like tea.</cosy-reading-line>
+      <cosy-reading-line>My brother likes tea and chocolate. He doesn’t like coffee.</cosy-reading-line>
+      <cosy-reading-line>My mother likes music and films. She loves Italian films.</cosy-reading-line>
+      <cosy-reading-line>My father doesn’t like films: he likes sport.</cosy-reading-line>
+      <cosy-reading-line>On Sunday we all like pizza. Pizza is our favourite food.</cosy-reading-line>
+      <cosy-reading-line>My friend Lea likes sport and music, but she doesn’t like pizza.</cosy-reading-line>
+      <cosy-reading-line>We all like Marie’s café.</cosy-reading-line>
+      <cosy-reading-line>And you? What do you like?</cosy-reading-line>
+    </cosy-reading>
+    <cosy-instruction>🤫 Read alone. No dictionary.</cosy-instruction>
+    <cosy-record time="90"/>
+    <cosy-instruction>✅ True or false?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>I like tea.</cosy-test-question-text>
+            <cosy-test-item>True</cosy-test-item>
+            <cosy-test-item correct="true">False</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>My father likes sport.</cosy-test-question-text>
+            <cosy-test-item correct="true">True</cosy-test-item>
+            <cosy-test-item>False</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>My mother likes music.</cosy-test-question-text>
+            <cosy-test-item correct="true">True</cosy-test-item>
+            <cosy-test-item>False</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔎 Find it in the text.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Who likes chocolate?</cosy-test-question-text>
+            <cosy-test-item correct="true">my brother</cosy-test-item>
+            <cosy-test-item>my mother</cosy-test-item>
+            <cosy-test-item>my father</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>What does my father not like?</cosy-test-question-text>
+            <cosy-test-item correct="true">films</cosy-test-item>
+            <cosy-test-item>sport</cosy-test-item>
+            <cosy-test-item>pizza</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔊 Now read it out loud. Slowly.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w1-l6-i-like-coffee-s9" title="9. The dialogue: what do you like?" stage="input" banner="lessons/_media/banners/en-dialogue.jpg">
     <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
     <cosy-blockquote>A: What do you like?
     B: I like coffee and I like films.
@@ -261,7 +312,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="en-a1-w1-l6-i-like-coffee-s9" title="9. Ask three people" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+  <cosy-slide id="en-a1-w1-l6-i-like-coffee-s10" title="10. Ask three people" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
     <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
     <cosy-blockquote>A: Do you like coffee?
     B: Yes, I do. I like coffee very much.
@@ -275,7 +326,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="en-a1-w1-l6-i-like-coffee-s10" title="10. Me and my family" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+  <cosy-slide id="en-a1-w1-l6-i-like-coffee-s11" title="11. Me and my family" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
     <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
     <cosy-blockquote>I like coffee and I like films.
     I don’t like cold tea.
@@ -287,7 +338,7 @@
     <cosy-record time="120"/>
   </cosy-slide>
 
-  <cosy-slide id="en-a1-w1-l6-i-like-coffee-s11" title="11. The end" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+  <cosy-slide id="en-a1-w1-l6-i-like-coffee-s12" title="12. The end" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
     <cosy-instruction>✅ Today you know:</cosy-instruction>
     <ul>
           <li>six words: coffee, tea, food, film, music, family;</li>

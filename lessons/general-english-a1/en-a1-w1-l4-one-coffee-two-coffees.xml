@@ -227,7 +227,56 @@
       </cosy-sort>
   </cosy-slide>
 
-  <cosy-slide id="en-a1-w1-l4-one-coffee-two-coffees-s8" title="8. The dialogue: how much is it?" stage="input" banner="lessons/_media/banners/en-dialogue.jpg">
+  <cosy-slide id="en-a1-w1-l4-one-coffee-two-coffees-s8" title="8. Read: the price list" stage="reading">
+    <cosy-instruction>👀 Look at the title. Who is in the text?</cosy-instruction>
+    <cosy-reading id="en-w1l4-reading" title="At the café" words="57">
+      <cosy-reading-line>At the café in my street, a coffee is two euros.</cosy-reading-line>
+      <cosy-reading-line>A tea is three euros. A sandwich is five euros.</cosy-reading-line>
+      <cosy-reading-line>Water is one euro. A cake is four euros.</cosy-reading-line>
+      <cosy-reading-line>Today is Monday: on Monday the coffee is one euro!</cosy-reading-line>
+      <cosy-reading-line>My friend takes a coffee and a cake. That is five euros.</cosy-reading-line>
+      <cosy-reading-line>Two coffees is four euros.</cosy-reading-line>
+    </cosy-reading>
+    <cosy-instruction>🤫 Read alone. No dictionary.</cosy-instruction>
+    <cosy-record time="90"/>
+    <cosy-instruction>✅ True or false?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>A sandwich is five euros.</cosy-test-question-text>
+            <cosy-test-item correct="true">True</cosy-test-item>
+            <cosy-test-item>False</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>A tea is two euros.</cosy-test-question-text>
+            <cosy-test-item>True</cosy-test-item>
+            <cosy-test-item correct="true">False</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>On Monday the coffee is one euro.</cosy-test-question-text>
+            <cosy-test-item correct="true">True</cosy-test-item>
+            <cosy-test-item>False</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔎 Find it in the text.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>How much is water?</cosy-test-question-text>
+            <cosy-test-item correct="true">one euro</cosy-test-item>
+            <cosy-test-item>two euros</cosy-test-item>
+            <cosy-test-item>three euros</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>What day is it today?</cosy-test-question-text>
+            <cosy-test-item correct="true">Monday</cosy-test-item>
+            <cosy-test-item>Tuesday</cosy-test-item>
+            <cosy-test-item>Sunday</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔊 Now read it out loud. Slowly.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w1-l4-one-coffee-two-coffees-s9" title="9. The dialogue: how much is it?" stage="input" banner="lessons/_media/banners/en-dialogue.jpg">
     <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
     <cosy-blockquote>A: Good morning! One coffee and one tea, please.
     B: One coffee, one tea. Anything else?
@@ -267,7 +316,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="en-a1-w1-l4-one-coffee-two-coffees-s9" title="9. Ask the price" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+  <cosy-slide id="en-a1-w1-l4-one-coffee-two-coffees-s10" title="10. Ask the price" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
     <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
     <cosy-blockquote>A: How much is a coffee?
     B: Two euros.
@@ -281,7 +330,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="en-a1-w1-l4-one-coffee-two-coffees-s10" title="10. My numbers" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+  <cosy-slide id="en-a1-w1-l4-one-coffee-two-coffees-s11" title="11. My numbers" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
     <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
     <cosy-blockquote>My phone number is … .
     One coffee is … euros.
@@ -293,7 +342,7 @@
     <cosy-record time="120"/>
   </cosy-slide>
 
-  <cosy-slide id="en-a1-w1-l4-one-coffee-two-coffees-s11" title="11. The end" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+  <cosy-slide id="en-a1-w1-l4-one-coffee-two-coffees-s12" title="12. The end" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
     <cosy-instruction>✅ Today you know:</cosy-instruction>
     <ul>
           <li>the numbers 0–9: zero, one, two, three, four, five, six, seven, eight, nine;</li>

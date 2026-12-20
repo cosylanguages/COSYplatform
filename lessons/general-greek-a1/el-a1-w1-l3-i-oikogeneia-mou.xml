@@ -237,7 +237,56 @@
       </cosy-sort>
   </cosy-slide>
 
-  <cosy-slide id="el-a1-w1-l3-i-oikogeneia-mou-s8" title="8. Ο διάλογος: μια οικογενειακή φωτογραφία" stage="input" banner="lessons/_media/banners/el-dialogue.jpg">
+  <cosy-slide id="el-a1-w1-l3-i-oikogeneia-mou-s8" title="8. Διάβασε: η οικογένειά μου" stage="reading">
+    <cosy-instruction>👀 Κοίτα τον τίτλο. Ποιοι είναι στο κείμενο;</cosy-instruction>
+    <cosy-reading id="el-w1l3-reading" title="Η οικογένειά μου" words="60">
+      <cosy-reading-line>Με λένε Λέα. Αυτή είναι η οικογένειά μου.</cosy-reading-line>
+      <cosy-reading-line>Είμαστε τέσσερις στο σπίτι: ο πατέρας μου, η μητέρα μου, ο αδερφός μου και εγώ.</cosy-reading-line>
+      <cosy-reading-line>Τον πατέρα μου τον λένε Μαρκ. Είναι σαράντα χρονών.</cosy-reading-line>
+      <cosy-reading-line>Τη μητέρα μου τη λένε Σοφί. Είναι τριάντα οκτώ χρονών.</cosy-reading-line>
+      <cosy-reading-line>Ο αδερφός μου είναι δώδεκα χρονών. Έχει έναν σκύλο: τον σκύλο τον λένε Νουαζέτ.</cosy-reading-line>
+      <cosy-reading-line>Και εσύ; Έχεις αδέρφια;</cosy-reading-line>
+    </cosy-reading>
+    <cosy-instruction>🤫 Διάβασε μόνος. Χωρίς λεξικό.</cosy-instruction>
+    <cosy-record time="90"/>
+    <cosy-instruction>✅ Σωστό ή λάθος;</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Η Λέα έχει δύο αδέρφια.</cosy-test-question-text>
+            <cosy-test-item>Σωστό</cosy-test-item>
+            <cosy-test-item correct="true">Λάθος</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Ο σκύλος λέγεται Νουαζέτ.</cosy-test-question-text>
+            <cosy-test-item correct="true">Σωστό</cosy-test-item>
+            <cosy-test-item>Λάθος</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Ο Μαρκ είναι δώδεκα χρονών.</cosy-test-question-text>
+            <cosy-test-item>Σωστό</cosy-test-item>
+            <cosy-test-item correct="true">Λάθος</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔎 Βρες το στο κείμενο.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Πόσοι είναι στο σπίτι;</cosy-test-question-text>
+            <cosy-test-item>τρεις</cosy-test-item>
+            <cosy-test-item correct="true">τέσσερις</cosy-test-item>
+            <cosy-test-item>πέντε</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Πόσο χρονών είναι ο αδερφός;</cosy-test-question-text>
+            <cosy-test-item correct="true">δώδεκα</cosy-test-item>
+            <cosy-test-item>σαράντα</cosy-test-item>
+            <cosy-test-item>τριάντα οκτώ</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔊 Τώρα διάβασέ το δυνατά. Αργά.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w1-l3-i-oikogeneia-mou-s9" title="9. Ο διάλογος: μια οικογενειακή φωτογραφία" stage="input" banner="lessons/_media/banners/el-dialogue.jpg">
     <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
     <cosy-blockquote>A: Είναι η οικογένειά σου;
     B: Ναι. Αυτός είναι ο άντρας μου, και αυτός είναι ο γιος μου.
@@ -278,7 +327,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="el-a1-w1-l3-i-oikogeneia-mou-s9" title="9. Ρώτα και απάντησε" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+  <cosy-slide id="el-a1-w1-l3-i-oikogeneia-mou-s10" title="10. Ρώτα και απάντησε" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
     <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
     <cosy-blockquote>A: Έχεις αδερφό;
     B: Ναι, έχω έναν αδερφό.
@@ -292,7 +341,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="el-a1-w1-l3-i-oikogeneia-mou-s10" title="10. Η οικογένειά μου" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+  <cosy-slide id="el-a1-w1-l3-i-oikogeneia-mou-s11" title="11. Η οικογένειά μου" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
     <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
     <cosy-blockquote>Αυτή είναι η οικογένειά μου.
     Αυτή είναι η μητέρα μου. Τη λένε …
@@ -304,7 +353,7 @@
     <cosy-record time="120"/>
   </cosy-slide>
 
-  <cosy-slide id="el-a1-w1-l3-i-oikogeneia-mou-s11" title="11. Το τέλος" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+  <cosy-slide id="el-a1-w1-l3-i-oikogeneia-mou-s12" title="12. Το τέλος" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
     <cosy-instruction>✅ Σήμερα ξέρεις:</cosy-instruction>
     <ul>
           <li>έντεκα λέξεις: σκύλος, γάτα, οικογένεια, σύζυγος, γυναίκα, αδερφός, αδερφή, κόρη, γιος, πατέρας, μητέρα·</li>

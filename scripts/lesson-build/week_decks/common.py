@@ -33,6 +33,8 @@ S = {
         write='✍️ Write.', speak='🗣️ Say it out loud.', sort='📦 Put each word in its box.',
         listen='🔊 Listen. Say it with me.', end='✅ Today you know:',
         homework='🏠 Home: {task}', readswap='👥 Read: A + B. Then swap.',
+        preread='👀 Look at the title. Who is in the text?', readsilent='🤫 Read alone. No dictionary.',
+        comprehension='✅ True or false?', find='🔎 Find it in the text.', readagain='🔊 Now read it out loud. Slowly.',
     ),
     'fr': dict(
         look='👀 Regarde. 🎧 Écoute.', say='🙋 Dis-le.', again='🔁 Encore une fois. Doucement.',
@@ -42,6 +44,8 @@ S = {
         write='✍️ Écris.', speak='🗣️ Dis-le à voix haute.', sort='📦 Mets chaque mot dans sa case.',
         listen='🔊 Écoute. Répète avec moi.', end='✅ Aujourd’hui, tu sais :',
         homework='🏠 À la maison : {task}', readswap='👥 Lis : A + B. Puis changez.',
+        preread='👀 Regarde le titre. Qui est dans le texte ?', readsilent='🤫 Lis seul. Sans dictionnaire.',
+        comprehension='✅ Vrai ou faux ?', find='🔎 Trouve dans le texte.', readagain='🔊 Maintenant, lis à voix haute. Doucement.',
     ),
     'it': dict(
         look='👀 Guarda. 🎧 Ascolta.', say='🙋 Dillo.', again='🔁 Ancora una volta. Piano.',
@@ -51,6 +55,8 @@ S = {
         write='✍️ Scrivi.', speak='🗣️ Dillo ad alta voce.', sort='📦 Metti ogni parola nella sua casella.',
         listen='🔊 Ascolta. Ripeti con me.', end='✅ Oggi sai:',
         homework='🏠 A casa: {task}', readswap='👥 Leggi: A + B. Poi scambiatevi.',
+        preread='👀 Guarda il titolo. Chi c’è nel testo?', readsilent='🤫 Leggi da solo. Senza dizionario.',
+        comprehension='✅ Vero o falso?', find='🔎 Trovalo nel testo.', readagain='🔊 Ora leggi ad alta voce. Piano.',
     ),
     'ru': dict(
         look='👀 Смотри. 🎧 Слушай.', say='🙋 Скажи.', again='🔁 Ещё раз. Медленно.',
@@ -60,6 +66,8 @@ S = {
         write='✍️ Напиши.', speak='🗣️ Скажи вслух.', sort='📦 Положи каждое слово в свою коробку.',
         listen='🔊 Слушай. Повторяй за мной.', end='✅ Сегодня ты знаешь:',
         homework='🏠 Дома: {task}', readswap='👥 Читай: A + B. Потом поменяйтесь.',
+        preread='👀 Посмотри на название. Кто в тексте?', readsilent='🤫 Читай один. Без словаря.',
+        comprehension='✅ Верно или неверно?', find='🔎 Найди в тексте.', readagain='🔊 Теперь прочитай вслух. Медленно.',
     ),
     'el': dict(
         look='👀 Κοίτα. 🎧 Άκου.', say='🙋 Πες το.', again='🔁 Άλλη μία φορά. Αργά.',
@@ -69,6 +77,8 @@ S = {
         write='✍️ Γράψε.', speak='🗣️ Πες το δυνατά.', sort='📦 Βάλε κάθε λέξη στο κουτί της.',
         listen='🔊 Άκου. Επανάλαβε μαζί μου.', end='✅ Σήμερα ξέρεις:',
         homework='🏠 Στο σπίτι: {task}', readswap='👥 Διάβασε: A + B. Μετά αλλάξτε.',
+        preread='👀 Κοίτα τον τίτλο. Ποιοι είναι στο κείμενο;', readsilent='🤫 Διάβασε μόνος. Χωρίς λεξικό.',
+        comprehension='✅ Σωστό ή λάθος;', find='🔎 Βρες το στο κείμενο.', readagain='🔊 Τώρα διάβασέ το δυνατά. Αργά.',
     ),
 }
 
@@ -100,6 +110,18 @@ def inp(placeholder, answer=None):
 
 def rec(seconds):
     return f'<cosy-record time="{seconds}"/>'
+
+
+def reading(ident, title, lines, source=None):
+    """A reading passage. Lines are paragraphs, not sentences: the renderer keeps them apart.
+
+    Deliberately not a blockquote — a blockquote is guessed into bubbles, bullets or a wordlist by
+    its shape, and a passage is none of those.
+    """
+    rows = '\n'.join(f'  <cosy-reading-line>{e(line)}</cosy-reading-line>' for line in lines)
+    words = len(' '.join(lines).split())
+    src = f' source="{e(source)}"' if source else ''
+    return (f'<cosy-reading id="{ident}" title="{e(title)}" words="{words}"{src}>\n{rows}\n</cosy-reading>')
 
 
 def match(ident, items):

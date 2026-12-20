@@ -221,7 +221,58 @@
       </cosy-sort>
   </cosy-slide>
 
-  <cosy-slide id="fr-a1-w1-l6-jaime-le-cafe-s8" title="8. Le dialogue : qu’est-ce que tu aimes ?" stage="input" banner="lessons/_media/banners/fr-dialogue.jpg">
+  <cosy-slide id="fr-a1-w1-l6-jaime-le-cafe-s8" title="8. Lis : ce que nous aimons" stage="reading">
+    <cosy-instruction>👀 Regarde le titre. Qui est dans le texte ?</cosy-instruction>
+    <cosy-reading id="fr-w1l6-reading" title="Ma famille et moi" words="89">
+      <cosy-reading-line>J’aime le café, mais je n’aime pas le thé.</cosy-reading-line>
+      <cosy-reading-line>Mon frère aime le thé et le chocolat. Il n’aime pas le café.</cosy-reading-line>
+      <cosy-reading-line>Ma mère aime la musique et les films. Elle adore les films italiens.</cosy-reading-line>
+      <cosy-reading-line>Mon père n’aime pas les films : il aime le sport.</cosy-reading-line>
+      <cosy-reading-line>Le dimanche, nous aimons tous la pizza. La pizza est notre plat préféré.</cosy-reading-line>
+      <cosy-reading-line>Mon amie Léa aime le sport et la musique, mais elle n’aime pas la pizza.</cosy-reading-line>
+      <cosy-reading-line>Nous aimons tous le café de Marie.</cosy-reading-line>
+      <cosy-reading-line>Et toi ? Qu’est-ce que tu aimes ?</cosy-reading-line>
+    </cosy-reading>
+    <cosy-instruction>🤫 Lis seul. Sans dictionnaire.</cosy-instruction>
+    <cosy-record time="90"/>
+    <cosy-instruction>✅ Vrai ou faux ?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>J’aime le thé.</cosy-test-question-text>
+            <cosy-test-item>Vrai</cosy-test-item>
+            <cosy-test-item correct="true">Faux</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Mon père aime le sport.</cosy-test-question-text>
+            <cosy-test-item correct="true">Vrai</cosy-test-item>
+            <cosy-test-item>Faux</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Ma mère aime la musique.</cosy-test-question-text>
+            <cosy-test-item correct="true">Vrai</cosy-test-item>
+            <cosy-test-item>Faux</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔎 Trouve dans le texte.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Qui aime le chocolat ?</cosy-test-question-text>
+            <cosy-test-item correct="true">mon frère</cosy-test-item>
+            <cosy-test-item>ma mère</cosy-test-item>
+            <cosy-test-item>mon père</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Qu’est-ce que mon père n’aime pas ?</cosy-test-question-text>
+            <cosy-test-item correct="true">les films</cosy-test-item>
+            <cosy-test-item>le sport</cosy-test-item>
+            <cosy-test-item>la pizza</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔊 Maintenant, lis à voix haute. Doucement.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-l6-jaime-le-cafe-s9" title="9. Le dialogue : qu’est-ce que tu aimes ?" stage="input" banner="lessons/_media/banners/fr-dialogue.jpg">
     <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
     <cosy-blockquote>A : Qu’est-ce que tu aimes ?
     B : J’aime le café et j’aime les films.
@@ -261,7 +312,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="fr-a1-w1-l6-jaime-le-cafe-s9" title="9. Demande à trois personnes" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+  <cosy-slide id="fr-a1-w1-l6-jaime-le-cafe-s10" title="10. Demande à trois personnes" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
     <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
     <cosy-blockquote>A : Tu aimes le café ?
     B : Oui, j’aime beaucoup le café.
@@ -275,7 +326,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="fr-a1-w1-l6-jaime-le-cafe-s10" title="10. Moi et ma famille" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+  <cosy-slide id="fr-a1-w1-l6-jaime-le-cafe-s11" title="11. Moi et ma famille" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
     <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
     <cosy-blockquote>J’aime le café et j’aime les films.
     Je n’aime pas le thé froid.
@@ -287,7 +338,7 @@
     <cosy-record time="120"/>
   </cosy-slide>
 
-  <cosy-slide id="fr-a1-w1-l6-jaime-le-cafe-s11" title="11. La fin" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+  <cosy-slide id="fr-a1-w1-l6-jaime-le-cafe-s12" title="12. La fin" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
     <cosy-instruction>✅ Aujourd’hui, tu sais :</cosy-instruction>
     <ul>
           <li>six mots : café, thé, nourriture, film, musique, famille ;</li>

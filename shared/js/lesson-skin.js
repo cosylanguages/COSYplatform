@@ -309,11 +309,35 @@
     return '<aside class="ls-say"><div class="ls-say__label">\uD83C\uDF99 ' + esc(L('voiceTask', 'Voice task \u00b7 {seconds} s', { seconds: secs })) + '</div></aside>';
   }
 
+
+  /**
+   * A reading passage. el = { title, lines: [string], words, source, tag }.
+   * Deliberately not a blockquote: a passage is one text, so it is drawn as a single paper card with
+   * a measured line length, not as the note/bullet/wordlist shapes a blockquote guesses between.
+   */
+  function reading(el) {
+    el = el || {};
+    var ls = Array.isArray(el.lines) ? el.lines.filter(function (l) { return String(l || '').trim(); })
+      : lines(el.text || '');
+    if (!ls.length) return '';
+    var words = Number(el.words) || ls.join(' ').split(/\s+/).filter(Boolean).length;
+    return '<article class="ls-reading" data-ls="reading">' +
+      '<div class="ls-reading__head">' +
+        '<span class="ls-reading__tag">' + esc(el.tag || L('reading', 'Reading')) + '</span>' +
+        (el.title ? '<h3 class="ls-reading__title">' + esc(el.title) + '</h3>' : '') +
+        (words ? '<span class="ls-reading__meta">' + esc(L('approxWords', '\u2248 {n} words', { n: words })) + '</span>' : '') +
+      '</div>' +
+      '<div class="ls-reading__body">' + ls.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>' +
+      (el.source ? '<p class="ls-reading__source">' + esc(el.source) + '</p>' : '') +
+      '</article>';
+  }
+
   var BLOCKS = {
     'record': recordTask,
     'lead-in': leadIn, 'reading-insight': readingInsight, 'vocab-cards': vocabCards, 'discussion-prompts': discussionPrompts,
     'error-correction': errorCorrection, 'headline-builder': headlineBuilder, 'grammar-spotlight': grammarSpotlight,
-    'choose-card': choiceCards, 'wheel': wheel
+    'choose-card': choiceCards, 'wheel': wheel,
+    'reading': reading
   };
 
   /**
@@ -452,7 +476,7 @@
 
   return {
     stageInfo: stageInfo, cleanTitle: cleanTitle, classify: classify,
-    slideHeader: slideHeader, instruction: instruction, blockquote: blockquote,
+    slideHeader: slideHeader, instruction: instruction, blockquote: blockquote, reading: reading,
     slideShell: slideShell, label: L, block: block, hasBlock: hasBlock, cardList: cardList, lessonOverview: lessonOverview, teacherNotes: teacherNotes, choiceCards: choiceCards, wheel: wheel, hydrate: hydrate, escapeHtml: esc,
     safeMediaSrc: safeMediaSrc, imageFigure: imageFigure, slideBanner: slideBanner
   };

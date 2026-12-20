@@ -227,7 +227,56 @@
       </cosy-sort>
   </cosy-slide>
 
-  <cosy-slide id="el-a1-w1-l4-enan-kafe-dyo-kafedes-s8" title="8. Ο διάλογος: πόσο κάνει;" stage="input" banner="lessons/_media/banners/el-dialogue.jpg">
+  <cosy-slide id="el-a1-w1-l4-enan-kafe-dyo-kafedes-s8" title="8. Διάβασε: ο τιμοκατάλογος" stage="reading">
+    <cosy-instruction>👀 Κοίτα τον τίτλο. Ποιοι είναι στο κείμενο;</cosy-instruction>
+    <cosy-reading id="el-w1l4-reading" title="Στο καφέ" words="57">
+      <cosy-reading-line>Στο καφέ του δρόμου μου, ο καφές κάνει δύο ευρώ.</cosy-reading-line>
+      <cosy-reading-line>Το τσάι κάνει τρία ευρώ. Το σάντουιτς κάνει πέντε ευρώ.</cosy-reading-line>
+      <cosy-reading-line>Το νερό κάνει ένα ευρώ. Η τούρτα κάνει τέσσερα ευρώ.</cosy-reading-line>
+      <cosy-reading-line>Σήμερα είναι Δευτέρα: τη Δευτέρα ο καφές κάνει ένα ευρώ!</cosy-reading-line>
+      <cosy-reading-line>Ο φίλος μου παίρνει έναν καφέ και μια τούρτα. Είναι πέντε ευρώ.</cosy-reading-line>
+      <cosy-reading-line>Δύο καφέδες κάνουν τέσσερα ευρώ.</cosy-reading-line>
+    </cosy-reading>
+    <cosy-instruction>🤫 Διάβασε μόνος. Χωρίς λεξικό.</cosy-instruction>
+    <cosy-record time="90"/>
+    <cosy-instruction>✅ Σωστό ή λάθος;</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Το σάντουιτς κάνει πέντε ευρώ.</cosy-test-question-text>
+            <cosy-test-item correct="true">Σωστό</cosy-test-item>
+            <cosy-test-item>Λάθος</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Το τσάι κάνει δύο ευρώ.</cosy-test-question-text>
+            <cosy-test-item>Σωστό</cosy-test-item>
+            <cosy-test-item correct="true">Λάθος</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Τη Δευτέρα ο καφές κάνει ένα ευρώ.</cosy-test-question-text>
+            <cosy-test-item correct="true">Σωστό</cosy-test-item>
+            <cosy-test-item>Λάθος</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔎 Βρες το στο κείμενο.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Πόσο κάνει το νερό;</cosy-test-question-text>
+            <cosy-test-item correct="true">ένα ευρώ</cosy-test-item>
+            <cosy-test-item>δύο ευρώ</cosy-test-item>
+            <cosy-test-item>τρία ευρώ</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Τι μέρα είναι σήμερα;</cosy-test-question-text>
+            <cosy-test-item correct="true">Δευτέρα</cosy-test-item>
+            <cosy-test-item>Τρίτη</cosy-test-item>
+            <cosy-test-item>Κυριακή</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔊 Τώρα διάβασέ το δυνατά. Αργά.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w1-l4-enan-kafe-dyo-kafedes-s9" title="9. Ο διάλογος: πόσο κάνει;" stage="input" banner="lessons/_media/banners/el-dialogue.jpg">
     <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
     <cosy-blockquote>A: Καλημέρα! Έναν καφέ και ένα τσάι, παρακαλώ.
     B: Έναν καφέ, ένα τσάι. Τίποτα άλλο;
@@ -267,7 +316,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="el-a1-w1-l4-enan-kafe-dyo-kafedes-s9" title="9. Ρώτα την τιμή" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+  <cosy-slide id="el-a1-w1-l4-enan-kafe-dyo-kafedes-s10" title="10. Ρώτα την τιμή" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
     <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
     <cosy-blockquote>A: Πόσο κάνει ένας καφές;
     B: Δύο ευρώ.
@@ -281,7 +330,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="el-a1-w1-l4-enan-kafe-dyo-kafedes-s10" title="10. Οι αριθμοί μου" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+  <cosy-slide id="el-a1-w1-l4-enan-kafe-dyo-kafedes-s11" title="11. Οι αριθμοί μου" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
     <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
     <cosy-blockquote>Το τηλέφωνό μου είναι … .
     Ένας καφές κάνει … ευρώ.
@@ -293,7 +342,7 @@
     <cosy-record time="120"/>
   </cosy-slide>
 
-  <cosy-slide id="el-a1-w1-l4-enan-kafe-dyo-kafedes-s11" title="11. Το τέλος" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+  <cosy-slide id="el-a1-w1-l4-enan-kafe-dyo-kafedes-s12" title="12. Το τέλος" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
     <cosy-instruction>✅ Σήμερα ξέρεις:</cosy-instruction>
     <ul>
           <li>οι αριθμοί 0–9: μηδέν, ένα, δύο, τρία, τέσσερα, πέντε, έξι, επτά, οκτώ, εννέα·</li>

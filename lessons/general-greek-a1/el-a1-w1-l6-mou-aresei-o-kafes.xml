@@ -221,7 +221,58 @@
       </cosy-sort>
   </cosy-slide>
 
-  <cosy-slide id="el-a1-w1-l6-mou-aresei-o-kafes-s8" title="8. Ο διάλογος: τι σου αρέσει;" stage="input" banner="lessons/_media/banners/el-dialogue.jpg">
+  <cosy-slide id="el-a1-w1-l6-mou-aresei-o-kafes-s8" title="8. Διάβασε: τι μας αρέσει" stage="reading">
+    <cosy-instruction>👀 Κοίτα τον τίτλο. Ποιοι είναι στο κείμενο;</cosy-instruction>
+    <cosy-reading id="el-w1l6-reading" title="Η οικογένειά μου και εγώ" words="91">
+      <cosy-reading-line>Μου αρέσει ο καφές, αλλά δεν μου αρέσει το τσάι.</cosy-reading-line>
+      <cosy-reading-line>Στον αδερφό μου αρέσουν το τσάι και η σοκολάτα. Δεν του αρέσει ο καφές.</cosy-reading-line>
+      <cosy-reading-line>Στη μητέρα μου αρέσουν η μουσική και οι ταινίες. Λατρεύει τις ιταλικές ταινίες.</cosy-reading-line>
+      <cosy-reading-line>Στον πατέρα μου δεν αρέσουν οι ταινίες: του αρέσει ο αθλητισμός.</cosy-reading-line>
+      <cosy-reading-line>Την Κυριακή μας αρέσει η πίτσα. Η πίτσα είναι το αγαπημένο μας φαγητό.</cosy-reading-line>
+      <cosy-reading-line>Η φίλη μου η Λέα αγαπάει τον αθλητισμό και τη μουσική, αλλά δεν της αρέσει η πίτσα.</cosy-reading-line>
+      <cosy-reading-line>Μας αρέσει σε όλους το καφέ της Μαρίας.</cosy-reading-line>
+      <cosy-reading-line>Και εσένα; Τι σου αρέσει;</cosy-reading-line>
+    </cosy-reading>
+    <cosy-instruction>🤫 Διάβασε μόνος. Χωρίς λεξικό.</cosy-instruction>
+    <cosy-record time="90"/>
+    <cosy-instruction>✅ Σωστό ή λάθος;</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Μου αρέσει το τσάι.</cosy-test-question-text>
+            <cosy-test-item>Σωστό</cosy-test-item>
+            <cosy-test-item correct="true">Λάθος</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Στον πατέρα μου αρέσει ο αθλητισμός.</cosy-test-question-text>
+            <cosy-test-item correct="true">Σωστό</cosy-test-item>
+            <cosy-test-item>Λάθος</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Στη μητέρα μου αρέσει η μουσική.</cosy-test-question-text>
+            <cosy-test-item correct="true">Σωστό</cosy-test-item>
+            <cosy-test-item>Λάθος</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔎 Βρες το στο κείμενο.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Ποιος αγαπάει τη σοκολάτα;</cosy-test-question-text>
+            <cosy-test-item correct="true">ο αδερφός μου</cosy-test-item>
+            <cosy-test-item>η μητέρα μου</cosy-test-item>
+            <cosy-test-item>ο πατέρας μου</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Τι δεν αρέσει στον πατέρα μου;</cosy-test-question-text>
+            <cosy-test-item correct="true">οι ταινίες</cosy-test-item>
+            <cosy-test-item>ο αθλητισμός</cosy-test-item>
+            <cosy-test-item>η πίτσα</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔊 Τώρα διάβασέ το δυνατά. Αργά.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w1-l6-mou-aresei-o-kafes-s9" title="9. Ο διάλογος: τι σου αρέσει;" stage="input" banner="lessons/_media/banners/el-dialogue.jpg">
     <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
     <cosy-blockquote>A: Τι σου αρέσει;
     B: Μου αρέσει ο καφές και μου αρέσουν οι ταινίες.
@@ -261,7 +312,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="el-a1-w1-l6-mou-aresei-o-kafes-s9" title="9. Ρώτα τρία πρόσωπα" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+  <cosy-slide id="el-a1-w1-l6-mou-aresei-o-kafes-s10" title="10. Ρώτα τρία πρόσωπα" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
     <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
     <cosy-blockquote>A: Σου αρέσει ο καφές;
     B: Ναι, μου αρέσει πολύ ο καφές.
@@ -275,7 +326,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="el-a1-w1-l6-mou-aresei-o-kafes-s10" title="10. Εγώ και η οικογένειά μου" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+  <cosy-slide id="el-a1-w1-l6-mou-aresei-o-kafes-s11" title="11. Εγώ και η οικογένειά μου" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
     <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
     <cosy-blockquote>Μου αρέσει ο καφές και μου αρέσουν οι ταινίες.
     Δεν μου αρέσει το κρύο τσάι.
@@ -287,7 +338,7 @@
     <cosy-record time="120"/>
   </cosy-slide>
 
-  <cosy-slide id="el-a1-w1-l6-mou-aresei-o-kafes-s11" title="11. Το τέλος" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+  <cosy-slide id="el-a1-w1-l6-mou-aresei-o-kafes-s12" title="12. Το τέλος" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
     <cosy-instruction>✅ Σήμερα ξέρεις:</cosy-instruction>
     <ul>
           <li>έξι λέξεις: καφές, τσάι, φαγητό, ταινία, μουσική, οικογένεια·</li>

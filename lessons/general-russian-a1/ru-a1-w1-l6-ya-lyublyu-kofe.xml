@@ -221,7 +221,58 @@
       </cosy-sort>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l6-ya-lyublyu-kofe-s8" title="8. Диалог: что ты любишь?" stage="input" banner="lessons/_media/banners/ru-dialogue.jpg">
+  <cosy-slide id="ru-a1-w1-l6-ya-lyublyu-kofe-s8" title="8. Читай: что мы любим" stage="reading">
+    <cosy-instruction>👀 Посмотри на название. Кто в тексте?</cosy-instruction>
+    <cosy-reading id="ru-w1l6-reading" title="Моя семья и я" words="67">
+      <cosy-reading-line>Я люблю кофе, но не люблю чай.</cosy-reading-line>
+      <cosy-reading-line>Мой брат любит чай и шоколад. Он не любит кофе.</cosy-reading-line>
+      <cosy-reading-line>Моя мама любит музыку и фильмы. Она обожает итальянские фильмы.</cosy-reading-line>
+      <cosy-reading-line>Мой папа не любит фильмы: он любит спорт.</cosy-reading-line>
+      <cosy-reading-line>В воскресенье мы все любим пиццу. Пицца — наша любимая еда.</cosy-reading-line>
+      <cosy-reading-line>Моя подруга Леа любит спорт и музыку, но не любит пиццу.</cosy-reading-line>
+      <cosy-reading-line>Мы все любим кафе Марии.</cosy-reading-line>
+      <cosy-reading-line>А ты? Что ты любишь?</cosy-reading-line>
+    </cosy-reading>
+    <cosy-instruction>🤫 Читай один. Без словаря.</cosy-instruction>
+    <cosy-record time="90"/>
+    <cosy-instruction>✅ Верно или неверно?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Я люблю чай.</cosy-test-question-text>
+            <cosy-test-item>Верно</cosy-test-item>
+            <cosy-test-item correct="true">Неверно</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Мой папа любит спорт.</cosy-test-question-text>
+            <cosy-test-item correct="true">Верно</cosy-test-item>
+            <cosy-test-item>Неверно</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Моя мама любит музыку.</cosy-test-question-text>
+            <cosy-test-item correct="true">Верно</cosy-test-item>
+            <cosy-test-item>Неверно</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔎 Найди в тексте.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Кто любит шоколад?</cosy-test-question-text>
+            <cosy-test-item correct="true">мой брат</cosy-test-item>
+            <cosy-test-item>моя мама</cosy-test-item>
+            <cosy-test-item>мой папа</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Что не любит мой папа?</cosy-test-question-text>
+            <cosy-test-item correct="true">фильмы</cosy-test-item>
+            <cosy-test-item>спорт</cosy-test-item>
+            <cosy-test-item>пиццу</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔊 Теперь прочитай вслух. Медленно.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w1-l6-ya-lyublyu-kofe-s9" title="9. Диалог: что ты любишь?" stage="input" banner="lessons/_media/banners/ru-dialogue.jpg">
     <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
     <cosy-blockquote>A: Что ты любишь?
     B: Я люблю кофе и люблю фильмы.
@@ -261,7 +312,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l6-ya-lyublyu-kofe-s9" title="9. Спроси трёх человек" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+  <cosy-slide id="ru-a1-w1-l6-ya-lyublyu-kofe-s10" title="10. Спроси трёх человек" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
     <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
     <cosy-blockquote>A: Ты любишь кофе?
     B: Да, я очень люблю кофе.
@@ -275,7 +326,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l6-ya-lyublyu-kofe-s10" title="10. Я и моя семья" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+  <cosy-slide id="ru-a1-w1-l6-ya-lyublyu-kofe-s11" title="11. Я и моя семья" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
     <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
     <cosy-blockquote>Я люблю кофе и люблю фильмы.
     Я не люблю холодный чай.
@@ -287,7 +338,7 @@
     <cosy-record time="120"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l6-ya-lyublyu-kofe-s11" title="11. Конец" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+  <cosy-slide id="ru-a1-w1-l6-ya-lyublyu-kofe-s12" title="12. Конец" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
     <cosy-instruction>✅ Сегодня ты знаешь:</cosy-instruction>
     <ul>
           <li>шесть слов: кофе, чай, еда, фильм, музыка, семья;</li>

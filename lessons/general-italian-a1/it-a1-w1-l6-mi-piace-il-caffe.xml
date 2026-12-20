@@ -221,7 +221,58 @@
       </cosy-sort>
   </cosy-slide>
 
-  <cosy-slide id="it-a1-w1-l6-mi-piace-il-caffe-s8" title="8. Il dialogo: cosa ti piace?" stage="input" banner="lessons/_media/banners/it-dialogue.jpg">
+  <cosy-slide id="it-a1-w1-l6-mi-piace-il-caffe-s8" title="8. Leggi: quello che ci piace" stage="reading">
+    <cosy-instruction>👀 Guarda il titolo. Chi c’è nel testo?</cosy-instruction>
+    <cosy-reading id="it-w1l6-reading" title="La mia famiglia e io" words="90">
+      <cosy-reading-line>Mi piace il caffè, ma non mi piace il tè.</cosy-reading-line>
+      <cosy-reading-line>A mio fratello piacciono il tè e il cioccolato. Non gli piace il caffè.</cosy-reading-line>
+      <cosy-reading-line>A mia madre piacciono la musica e i film. Adora i film italiani.</cosy-reading-line>
+      <cosy-reading-line>A mio padre non piacciono i film: gli piace lo sport.</cosy-reading-line>
+      <cosy-reading-line>La domenica ci piace la pizza. La pizza è il nostro piatto preferito.</cosy-reading-line>
+      <cosy-reading-line>La mia amica Lea ama lo sport e la musica, ma non le piace la pizza.</cosy-reading-line>
+      <cosy-reading-line>Ci piace a tutti il bar di Maria.</cosy-reading-line>
+      <cosy-reading-line>E tu? Cosa ti piace?</cosy-reading-line>
+    </cosy-reading>
+    <cosy-instruction>🤫 Leggi da solo. Senza dizionario.</cosy-instruction>
+    <cosy-record time="90"/>
+    <cosy-instruction>✅ Vero o falso?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Mi piace il tè.</cosy-test-question-text>
+            <cosy-test-item>Vero</cosy-test-item>
+            <cosy-test-item correct="true">Falso</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>A mio padre piace lo sport.</cosy-test-question-text>
+            <cosy-test-item correct="true">Vero</cosy-test-item>
+            <cosy-test-item>Falso</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>A mia madre piace la musica.</cosy-test-question-text>
+            <cosy-test-item correct="true">Vero</cosy-test-item>
+            <cosy-test-item>Falso</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔎 Trovalo nel testo.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>A chi piace il cioccolato?</cosy-test-question-text>
+            <cosy-test-item correct="true">a mio fratello</cosy-test-item>
+            <cosy-test-item>a mia madre</cosy-test-item>
+            <cosy-test-item>a mio padre</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Cosa non piace a mio padre?</cosy-test-question-text>
+            <cosy-test-item correct="true">i film</cosy-test-item>
+            <cosy-test-item>lo sport</cosy-test-item>
+            <cosy-test-item>la pizza</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔊 Ora leggi ad alta voce. Piano.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w1-l6-mi-piace-il-caffe-s9" title="9. Il dialogo: cosa ti piace?" stage="input" banner="lessons/_media/banners/it-dialogue.jpg">
     <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
     <cosy-blockquote>A: Cosa ti piace?
     B: Mi piace il caffè e mi piacciono i film.
@@ -261,7 +312,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="it-a1-w1-l6-mi-piace-il-caffe-s9" title="9. Chiedi a tre persone" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+  <cosy-slide id="it-a1-w1-l6-mi-piace-il-caffe-s10" title="10. Chiedi a tre persone" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
     <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
     <cosy-blockquote>A: Ti piace il caffè?
     B: Sì, mi piace molto il caffè.
@@ -275,7 +326,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="it-a1-w1-l6-mi-piace-il-caffe-s10" title="10. Io e la mia famiglia" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+  <cosy-slide id="it-a1-w1-l6-mi-piace-il-caffe-s11" title="11. Io e la mia famiglia" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
     <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
     <cosy-blockquote>Mi piace il caffè e mi piacciono i film.
     Non mi piace il tè freddo.
@@ -287,7 +338,7 @@
     <cosy-record time="120"/>
   </cosy-slide>
 
-  <cosy-slide id="it-a1-w1-l6-mi-piace-il-caffe-s11" title="11. La fine" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+  <cosy-slide id="it-a1-w1-l6-mi-piace-il-caffe-s12" title="12. La fine" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
     <cosy-instruction>✅ Oggi sai:</cosy-instruction>
     <ul>
           <li>sei parole: caffè, tè, cibo, film, musica, famiglia;</li>

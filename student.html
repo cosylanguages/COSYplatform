@@ -2431,6 +2431,17 @@
           output += `<${tagName}${plainClass ? ` class="${escapeHtml(plainClass)}"` : ""}>${renderXmlNodeToStudentHtml(child, fieldKey)}</${tagName}>`;
         } else if (tagName === "cosy-instruction") {
           output += `<cosy-instruction>${renderXmlNodeToStudentHtml(child, fieldKey)}</cosy-instruction>`;
+        } else if (tagName === "cosy-reading") {
+          const lines = Array.from(child.querySelectorAll("cosy-reading-line"))
+            .map((n) => (n.textContent || "").trim()).filter(Boolean);
+          if (window.CosyLessonSkin && lines.length) {
+            output += window.CosyLessonSkin.reading({
+              title: child.getAttribute("title") || "",
+              words: Number(child.getAttribute("words")) || 0,
+              source: child.getAttribute("source") || "",
+              lines: lines,
+            });
+          }
         } else if (tagName === "cosy-blockquote") {
           // Plain text: let the skin draw bubbles, wordlists and overviews. Markup keeps the raw box.
           if (window.CosyLessonSkin && child.children.length === 0) {
@@ -3022,6 +3033,9 @@
           } else if (el.type === "instruction") {
             flushVocabBatch();
             output += window.CosyLessonSkin ? window.CosyLessonSkin.instruction(el.content) : `<cosy-instruction>${escapeHtml(el.content)}</cosy-instruction>`;
+          } else if (el.type === "reading" && window.CosyLessonSkin) {
+            flushVocabBatch();
+            output += window.CosyLessonSkin.reading(el);
           } else if (el.type === "blockquote") {
             const trimmed = (el.content || "").trim();
             if (trimmed.startsWith("•") && (trimmed.includes(":") || trimmed.includes("Example:"))) {

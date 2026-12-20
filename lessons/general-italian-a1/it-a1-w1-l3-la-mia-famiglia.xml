@@ -237,7 +237,56 @@
       </cosy-sort>
   </cosy-slide>
 
-  <cosy-slide id="it-a1-w1-l3-la-mia-famiglia-s8" title="8. Il dialogo: una foto di famiglia" stage="input" banner="lessons/_media/banners/it-dialogue.jpg">
+  <cosy-slide id="it-a1-w1-l3-la-mia-famiglia-s8" title="8. Leggi: la mia famiglia" stage="reading">
+    <cosy-instruction>👀 Guarda il titolo. Chi c’è nel testo?</cosy-instruction>
+    <cosy-reading id="it-w1l3-reading" title="La mia famiglia" words="55">
+      <cosy-reading-line>Mi chiamo Lea. Questa è la mia famiglia.</cosy-reading-line>
+      <cosy-reading-line>Siamo in quattro a casa: mio padre, mia madre, mio fratello e io.</cosy-reading-line>
+      <cosy-reading-line>Mio padre si chiama Marc. Ha quarant’anni.</cosy-reading-line>
+      <cosy-reading-line>Mia madre si chiama Sophie. Ha trentotto anni.</cosy-reading-line>
+      <cosy-reading-line>Mio fratello ha dodici anni. Ha un cane: il cane si chiama Noisette.</cosy-reading-line>
+      <cosy-reading-line>E tu? Hai fratelli e sorelle?</cosy-reading-line>
+    </cosy-reading>
+    <cosy-instruction>🤫 Leggi da solo. Senza dizionario.</cosy-instruction>
+    <cosy-record time="90"/>
+    <cosy-instruction>✅ Vero o falso?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Lea ha due fratelli.</cosy-test-question-text>
+            <cosy-test-item>Vero</cosy-test-item>
+            <cosy-test-item correct="true">Falso</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Il cane si chiama Noisette.</cosy-test-question-text>
+            <cosy-test-item correct="true">Vero</cosy-test-item>
+            <cosy-test-item>Falso</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Marc ha dodici anni.</cosy-test-question-text>
+            <cosy-test-item>Vero</cosy-test-item>
+            <cosy-test-item correct="true">Falso</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔎 Trovalo nel testo.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Quante persone ci sono a casa?</cosy-test-question-text>
+            <cosy-test-item>tre</cosy-test-item>
+            <cosy-test-item correct="true">quattro</cosy-test-item>
+            <cosy-test-item>cinque</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Quanti anni ha il fratello?</cosy-test-question-text>
+            <cosy-test-item correct="true">dodici</cosy-test-item>
+            <cosy-test-item>quaranta</cosy-test-item>
+            <cosy-test-item>trentotto</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔊 Ora leggi ad alta voce. Piano.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w1-l3-la-mia-famiglia-s9" title="9. Il dialogo: una foto di famiglia" stage="input" banner="lessons/_media/banners/it-dialogue.jpg">
     <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
     <cosy-blockquote>A: È la tua famiglia?
     B: Sì. Questo è mio marito, e questo è mio figlio.
@@ -278,7 +327,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="it-a1-w1-l3-la-mia-famiglia-s9" title="9. Chiedi e rispondi" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+  <cosy-slide id="it-a1-w1-l3-la-mia-famiglia-s10" title="10. Chiedi e rispondi" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
     <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
     <cosy-blockquote>A: Hai un fratello?
     B: Sì, ho un fratello.
@@ -292,7 +341,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="it-a1-w1-l3-la-mia-famiglia-s10" title="10. La mia famiglia" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+  <cosy-slide id="it-a1-w1-l3-la-mia-famiglia-s11" title="11. La mia famiglia" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
     <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
     <cosy-blockquote>Questa è la mia famiglia.
     Questa è mia madre. Si chiama …
@@ -304,7 +353,7 @@
     <cosy-record time="120"/>
   </cosy-slide>
 
-  <cosy-slide id="it-a1-w1-l3-la-mia-famiglia-s11" title="11. La fine" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+  <cosy-slide id="it-a1-w1-l3-la-mia-famiglia-s12" title="12. La fine" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
     <cosy-instruction>✅ Oggi sai:</cosy-instruction>
     <ul>
           <li>undici parole della famiglia: cane, gatto, famiglia, marito, moglie, fratello, sorella, figlia, figlio, padre, madre;</li>

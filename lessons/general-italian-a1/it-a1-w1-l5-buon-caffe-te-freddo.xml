@@ -206,7 +206,57 @@
       </cosy-sort>
   </cosy-slide>
 
-  <cosy-slide id="it-a1-w1-l5-buon-caffe-te-freddo-s8" title="8. Il dialogo: un bar nuovo" stage="input" banner="lessons/_media/banners/it-dialogue.jpg">
+  <cosy-slide id="it-a1-w1-l5-buon-caffe-te-freddo-s8" title="8. Leggi: il bar di Maria" stage="reading">
+    <cosy-instruction>👀 Guarda il titolo. Chi c’è nel testo?</cosy-instruction>
+    <cosy-reading id="it-w1l5-reading" title="Il bar di Maria" words="67">
+      <cosy-reading-line>Il bar di Maria è piccolo ma molto buono.</cosy-reading-line>
+      <cosy-reading-line>Il caffè è caldo e il tè è freddo.</cosy-reading-line>
+      <cosy-reading-line>I tavoli sono bianchi e le sedie sono vecchie.</cosy-reading-line>
+      <cosy-reading-line>Maria è gentile: parla molto, e il bar non è mai tranquillo.</cosy-reading-line>
+      <cosy-reading-line>La sera il bar è tranquillo e la musica è dolce.</cosy-reading-line>
+      <cosy-reading-line>Il mio tavolo preferito è vicino alla finestra.</cosy-reading-line>
+      <cosy-reading-line>Le finestre sono grandi e la luce è bella.</cosy-reading-line>
+    </cosy-reading>
+    <cosy-instruction>🤫 Leggi da solo. Senza dizionario.</cosy-instruction>
+    <cosy-record time="90"/>
+    <cosy-instruction>✅ Vero o falso?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Il bar di Maria è grande.</cosy-test-question-text>
+            <cosy-test-item>Vero</cosy-test-item>
+            <cosy-test-item correct="true">Falso</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Le sedie sono vecchie.</cosy-test-question-text>
+            <cosy-test-item correct="true">Vero</cosy-test-item>
+            <cosy-test-item>Falso</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Maria è gentile.</cosy-test-question-text>
+            <cosy-test-item correct="true">Vero</cosy-test-item>
+            <cosy-test-item>Falso</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔎 Trovalo nel testo.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Com’è il bar la sera?</cosy-test-question-text>
+            <cosy-test-item correct="true">tranquillo</cosy-test-item>
+            <cosy-test-item>rumoroso</cosy-test-item>
+            <cosy-test-item>freddo</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Di che colore sono i tavoli?</cosy-test-question-text>
+            <cosy-test-item correct="true">bianchi</cosy-test-item>
+            <cosy-test-item>neri</cosy-test-item>
+            <cosy-test-item>vecchi</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔊 Ora leggi ad alta voce. Piano.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w1-l5-buon-caffe-te-freddo-s9" title="9. Il dialogo: un bar nuovo" stage="input" banner="lessons/_media/banners/it-dialogue.jpg">
     <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
     <cosy-blockquote>A: Questo bar è nuovo.
     B: È buono?
@@ -246,7 +296,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="it-a1-w1-l5-buon-caffe-te-freddo-s9" title="9. Descrivi tre cose" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+  <cosy-slide id="it-a1-w1-l5-buon-caffe-te-freddo-s10" title="10. Descrivi tre cose" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
     <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
     <cosy-blockquote>A: Com’è il caffè?
     B: È caldo e molto buono.
@@ -260,7 +310,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="it-a1-w1-l5-buon-caffe-te-freddo-s10" title="10. Le mie cose preferite" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+  <cosy-slide id="it-a1-w1-l5-buon-caffe-te-freddo-s11" title="11. Le mie cose preferite" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
     <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
     <cosy-blockquote>Il mio caffè è caldo e buono.
     Il mio film preferito è … . È molto … .
@@ -272,7 +322,7 @@
     <cosy-record time="120"/>
   </cosy-slide>
 
-  <cosy-slide id="it-a1-w1-l5-buon-caffe-te-freddo-s11" title="11. La fine" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+  <cosy-slide id="it-a1-w1-l5-buon-caffe-te-freddo-s12" title="12. La fine" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
     <cosy-instruction>✅ Oggi sai:</cosy-instruction>
     <ul>
           <li>quattordici aggettivi: buono, cattivo, grande, piccolo, caldo, freddo, facile, difficile, interessante, noioso, importante, caro, economico;</li>

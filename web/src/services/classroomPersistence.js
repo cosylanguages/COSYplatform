@@ -104,6 +104,17 @@ function normaliseCosyXmlLesson(text, path, DOMParserImpl) {
         if (tag === 'cosy-instruction' || tag === 'cosy-text' || tag === 'cosy-title') {
           const content = xmlText(child);
           if (content) elements.push({ type: 'instruction', content });
+        } else if (tag === 'cosy-reading') {
+          const lines = Array.from(child.querySelectorAll('cosy-reading-line'))
+            .map(xmlText).filter(Boolean);
+          if (lines.length) {
+            elements.push({
+              type: 'reading',
+              title: child.getAttribute('title') || '',
+              words: Number(child.getAttribute('words')) || 0,
+              lines
+            });
+          }
         } else if (tag === 'cosy-blockquote') {
           const content = xmlText(child);
           if (content) elements.push({ type: 'blockquote', content });

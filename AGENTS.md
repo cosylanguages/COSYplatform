@@ -715,6 +715,35 @@ practice, `What is it? It is …` with `but`/`or`, gender, sounds, the menu + fr
 - Only English carries `vocabularyIds` on the lesson; the id map for the other four needs COSYdata,
   which is not checked out here.
 
+## Reading passages (`cosy-reading`)
+
+The reading strand starts at **Lesson 3 (the family)** and grows a line per lesson, because the user
+asked for reading to be introduced gradually rather than bolted on at the end of the week.
+
+| Lesson | Passage | Lines | Words (fr / ru) |
+| --- | --- | --- | --- |
+| 3 — family | `Ma famille` | 6 | 62 / 45 |
+| 4 — numbers | `Au café` (price list) | 6 | 58 / 48 |
+| 5 — adjectives | `Le café de Marie` | 7 | 68 / 45 |
+| 6 — likes | `Ma famille et moi` | 8 | 89 / 67 |
+
+- Card **8**, between the sort task and the dialogue: the learner has the words and both rules by
+  then, so the passage recycles only what the deck has already taught. Inserting it earlier made the
+  beginner read words they had not met.
+- Shape: `ins(preread)` → `reading(...)` → `ins(readsilent)` + `rec(90)` → `ins(comprehension)` +
+  `test(rd_q)` → `ins(find)` + `test(rd_find)` → `ins(readagain)` + `rec(90)`. Five checks per
+  passage: three true/false and two whose answer is a number or a name in the text.
+- `<cosy-reading id title words>` holds one `<cosy-reading-line>` per paragraph. `common.reading()`
+  computes `words` from the text, so the count on the card is never hand-typed.
+- It is **not** a `cosy-blockquote`: `blockquote()` guesses between dialogue, bullets, wordlist and
+  note from the shape of the text, and a passage is none of those. `CosyLessonSkin.reading()` draws
+  a single paper card (serif, 62ch measure, `.ls-reading` in `lesson-skin.css`).
+- Three renderers know the tag: the XML path and the JSON path in `student.html` and
+  `teacher.html`, plus `classroomPersistence.js` for homework decks. Add a fourth consumer and it
+  must learn `type: 'reading'` too.
+- `tests/week1-reading.test.js` pins the ladder (line counts, card 8, five checks, one right answer
+  each, word count = real count). Change a passage's line count and update `LADDER` there.
+
 ## The new-words page (the standard shape from Lesson 2 on)
 
 Every page that introduces new words carries the same three tasks, in this order, on one slide:

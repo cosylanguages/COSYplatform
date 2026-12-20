@@ -516,3 +516,33 @@ body:has([data-ecosystem-strip]) .cosy-teach { bottom: 84px; }
 
 /* In the room the column is 697px tall, so a 460px picture fills the first screen on its own. */
 #slide-container .cosy-img img { max-height: min(34vh, 300px); }
+
+/* Reading passage — one text on paper, not a note card. Serif and a measured line length, because
+   the point of the component is that a beginner can follow a whole text without losing the line. */
+.ls-reading {
+  background: #fffdf7;
+  border: 1px solid #e7e0cd;
+  border-left: 4px solid var(--ls-sage);
+  border-radius: var(--ls-radius);
+  padding: 16px 22px 18px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .03);
+}
+.ls-reading__head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 10px; }
+.ls-reading__tag {
+  font-size: .68rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+  color: #5c6b57; background: #eef1e6; border-radius: 999px; padding: 3px 9px;
+}
+.ls-reading__title { margin: 0; font-size: 1.1rem; font-weight: 650; color: #2c332e; }
+.ls-reading__meta { margin-left: auto; font-size: .78rem; color: #7d857b; }
+.ls-reading__body {
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  font-size: 1.06rem; line-height: 1.72; color: #2b2f2c; max-width: 62ch;
+}
+.ls-reading__body p { margin: 0 0 10px; }
+.ls-reading__body p:last-child { margin-bottom: 0; }
+.ls-reading__source { margin: 12px 0 0; font-size: .8rem; color: #7d857b; font-style: italic; }
+@media (max-width: 480px) {
+  .ls-reading { padding: 14px 16px 16px; }
+  .ls-reading__body { font-size: 1rem; line-height: 1.65; }
+  .ls-reading__meta { margin-left: 0; }
+}
