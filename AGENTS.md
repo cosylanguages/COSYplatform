@@ -2175,21 +2175,25 @@ hide holds there; the decks stay readable by URL, which is the point of hiding r
 `renderXmlNodeToClassroomHtml`, `renderXmlNodeToStudentHtml` and
 `renderXmlNodeToTeacherHtml` are three separate 230-330 line implementations of the same deck
 format, and nothing kept them in step. Measured against the tags the 4 153 XML decks actually use,
-all three handle the same eighteen parent tags, with one exception that is a real gap rather than a
-choice: **`cosy-record` (613 uses) renders nothing in the classroom or the teacher view** — the
-student page owns the MediaRecorder widget — so closing it means porting recorders and submissions,
-and it is recorded here rather than half-built.
+all three now handle the same eighteen parent tags. The two gaps that comparison found are closed:
 
-`cosy-essay` (111 uses) used to be the second gap and is closed. The teacher view had no branch at
-all, and the classroom's branch dropped the task: it printed a hardcoded `Open Text Practice` and
-never read `cosy-essay-topic`, so a learner in a live class saw a blank box where the student page
-shows "Parle de ta famille". Both now render the topic, fall back to `lesson.essayTopicFallback`,
-use `lesson.essayPlaceholder`, and escape the topic; the teacher box is disabled, because a teacher
-reads the submitted essay on the review surface, not in the deck.
-`tests/renderer-essay-branch.test.js` runs the **real renderer functions** out of the two pages in
-jsdom with only the page helpers stubbed, so it fails on a branch that drops the topic, on a missing
-fallback label and on an unescaped topic — verified by restoring the old classroom branch and by
-renaming the teacher branch, each of which fails all three cases for that page.
+- **`cosy-record` (613 uses)** rendered nothing in the classroom or the teacher view. It is
+  self-closing (`<cosy-record time="90"/>`, with the prompt in the instruction above), so both views
+  now draw a speaking card: the task name, the limit as `m:ss`, and one line telling the learner to
+  say it aloud and record it in their own view. It does **not** fake a recorder. The MediaRecorder
+  widget stays on `student.html`, where the submission path lives; putting recording into the live
+  room is a product decision (what happens to a recording made in class), not a renderer branch.
+- **`cosy-essay` (111 uses)** had no teacher branch, and the classroom branch dropped the task: it
+  printed a hardcoded `Open Text Practice` and never read `cosy-essay-topic`, so a learner in a live
+  class saw a blank box where the student page shows "Parle de ta famille". Both views now render the
+  topic, fall back to `lesson.essayTopicFallback`, use `lesson.essayPlaceholder` and escape the topic.
+  The teacher box is disabled, because a teacher reads the submitted essay on the review surface.
+
+`tests/renderer-essay-branch.test.js` and `tests/renderer-record-branch.test.js` run the **real
+renderer functions** out of the two pages in jsdom (`tests/helpers/page-renderer.js` stubs only the
+page helpers), so they fail on a branch that drops the topic, on a missing fallback label, on an
+unescaped topic, on an unformatted time limit and on a hardcoded English label. Verified by restoring
+the old classroom essay branch and by renaming each new branch, which fails every case for that page.
 
 What the comparison did find was escaping. Two guards now hold the line:
 

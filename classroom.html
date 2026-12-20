@@ -2708,6 +2708,15 @@
             if (questionExplanation) explanationsMap[qKey] = questionExplanation;
             output += `</div><div id="feedback-${qKey}" class="text-xs font-medium mt-2"></div></div>`;
           });
+        } else if (tag === "cosy-record") {
+          const seconds = Number(child.getAttribute("time")) || 60;
+          const limit = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+          output += `
+            <div class="bg-white border border-gray-200 rounded-xl p-4 my-3">
+              <div class="font-bold text-gray-800 text-sm">🎙 ${escapeHtml(lessonText('lesson.speakingTask', 'Speaking task'))} · ${limit}</div>
+              <div class="text-xs text-gray-500 mt-1">${escapeHtml(lessonText('lesson.speakingTaskHint', 'Say it aloud. Record it in your lesson view.'))}</div>
+            </div>
+          `;
         } else if (tag === "cosy-essay") {
           const essayTopic = child.querySelector("cosy-essay-topic")?.textContent
             || lessonText("lesson.essayTopicFallback", "Writing Assignment");

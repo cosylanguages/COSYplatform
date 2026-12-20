@@ -4102,6 +4102,14 @@
             });
             output += `</div>`;
           });
+        } else if (tagName === "cosy-record") {
+          const seconds = Number(child.getAttribute("time")) || 60;
+          const limit = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+          output += `
+            <div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:12px;margin:12px 0;">
+              <strong style="font-size:.9rem;">🎙 ${escapeHtml(lessonText('lesson.speakingTask', 'Speaking task'))} · ${limit}</strong>
+              <div style="font-size:.78rem;color:#64748b;margin-top:4px;">${escapeHtml(lessonText('lesson.speakingTaskHint', 'Say it aloud. Record it in your lesson view.'))}</div>
+            </div>`;
         } else if (tagName === "cosy-essay") {
           const essayTopic = child.querySelector("cosy-essay-topic")?.textContent
             || lessonText("lesson.essayTopicFallback", "Writing Assignment");
