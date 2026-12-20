@@ -1,8 +1,8 @@
 'use strict';
 
 /**
- * Week 1, lesson 1: the café page carries the ten-word matching, and the menu page checks that the
- * learner can read the menu before ordering from it.
+ * The week 1 vocabulary boards: the ten-word matching on lesson 1's café page, the menu checks, the
+ * eight people on lesson 2's page, and the eleven family definitions on lesson 3's.
  *
  * The matching is word ↔ what it does, in the lesson's own language: a beginner can read
  * « quand on nous aide » long before they could read a translation column, and pairing it keeps the
@@ -91,5 +91,35 @@ for (const [lang, deck] of Object.entries(DECKS)) {
     // Greek writes its question mark as «;», so both are a question here.
     const asked = turns.filter((turn) => /^B: .*[?;\u037e]$/.test(turn));
     assert.ok(asked.length >= 2, 'the waiter never repeats the order back');
+  });
+}
+
+// Lesson 3 has eleven family words, so the board is eleven pairs. The glosses are the definitions the
+// word list already prints on the same page: the board rehearses the sentence the learner just read,
+// and « frère » against « sœur » can only be matched by reading it.
+const FAMILY = {
+  en: 'lessons/general-english-a1/en-a1-w1-l3-my-family.xml',
+  fr: 'lessons/general-french-a1/fr-a1-w1-l3-ma-famille.xml',
+  it: 'lessons/general-italian-a1/it-a1-w1-l3-la-mia-famiglia.xml',
+  ru: 'lessons/general-russian-a1/ru-a1-w1-l3-moya-semya.xml',
+  el: 'lessons/general-greek-a1/el-a1-w1-l3-i-oikogeneia-mou.xml'
+};
+
+for (const [lang, file] of Object.entries(FAMILY)) {
+  test(`${lang}: lesson 3 matches the eleven family words to their own definitions`, () => {
+    const xml = read(file);
+    const board = new RegExp(`<cosy-pairs id="${lang}-w1l3-definitions">([\\s\\S]*?)</cosy-pairs>`)
+      .exec(xml);
+    assert.ok(board, 'no definition board on the family page');
+    const pairs = [...board[1].matchAll(/<cosy-pair left="([^"]*)" right="([^"]*)"\/>/g)]
+      .map((m) => [m[1], m[2]]);
+    assert.equal(pairs.length, 11);
+    assert.equal(new Set(pairs.map((pair) => pair[0])).size, 11, 'no word twice');
+    assert.equal(new Set(pairs.map((pair) => pair[1])).size, 11, 'no gloss twice');
+    const vocab = [...xml.matchAll(/<cosy-vocabulary-item\b[^>]*word="([^"]*)"[^>]*>/g)]
+      .map((m) => m[1]);
+    for (const [word] of pairs) {
+      assert.ok(vocab.includes(word), `${word} is not a word of the lesson`);
+    }
   });
 }

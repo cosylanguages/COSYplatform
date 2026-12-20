@@ -1886,7 +1886,14 @@ Homework decks sort by `homework-order` on the `<cosy-lesson>` root, not by file
 Set `deck.homework_order` in the module. The week 1 pair is the phonetics deck (order 1, lesson 1)
 and `fr-a1-w1-hw-elision-e-muet.xml` (order 2, lesson 2: `le / la → l'` before a vowel or mute h,
 the silent final `e`, and the trap that `femme` is [fam]). Both use only words the lesson already
-taught, and both are French first because French is where the contrast is audible.
+taught, and both are French first because French is where the contrast is audible. The third is
+`fr-a1-w1-hw-possessifs-mon-ma-mes.xml` (order 3, lesson 3): mon / ma / mes on the eleven family
+words, plus the trap that a feminine noun starting with a vowel still takes `mon` (*mon amie*).
+
+The week 1 vocabulary pages each end with a word ↔ gloss matching (`cosy-pairs`), and the glosses are
+authored, not taken from COSYdata: the export's definitions are dictionary prose («Mammifère
+domestique fidèle ami de l'homme») and too hard for A1. Lessons 4 to 7 do not need the board — their
+vocabulary pages already pair digits with words, opposites, and countries with nationalities.
 
 ## Homework pages
 

@@ -146,6 +146,45 @@ test('the roadmap hands out the week 1 homework in lesson order', () => {
   const roadmap = JSON.parse(readFileSync(join(ROOT, 'roadmaps', 'general-fr-a1.json'), 'utf8'));
   const homework = roadmap.sequence.filter((item) => /-hw-/.test(item.id));
   assert.deepEqual(homework.map((item) => item.id),
-    ['fr-a1-w1-hw-phonetique-ou-u', 'fr-a1-w1-hw-elision-e-muet']);
+    ['fr-a1-w1-hw-phonetique-ou-u', 'fr-a1-w1-hw-elision-e-muet',
+     'fr-a1-w1-hw-possessifs-mon-ma-mes']);
   for (const entry of homework) assert.match(entry.unit, /Devoirs — Semaine 1/);
+});
+
+// Homework 3 follows lesson 3 and drills the possessives on the lesson's own family words. The trap
+// is « mon amie »: a feminine noun starting with a vowel still takes « mon », and the n is heard.
+const POSS = join(ROOT, 'lessons', 'general-french-a1', 'fr-a1-w1-hw-possessifs-mon-ma-mes.xml');
+const possSource = readFileSync(POSS, 'utf8');
+const possDoc = parse(possSource);
+
+test('the possessive deck is a homework deck that follows lesson 3', () => {
+  assert.equal(possDoc.documentElement.getAttribute('id'), 'fr-a1-w1-hw-possessifs-mon-ma-mes');
+  assert.equal(possDoc.documentElement.getAttribute('homework-order'), '3');
+  const list = [...possDoc.querySelectorAll('cosy-slide')];
+  assert.ok(list.length >= 6, `${list.length} slides`);
+  for (const slide of list) assert.equal(slide.getAttribute('homework'), 'true');
+});
+
+test('the possessive deck sorts nine nouns into mon, ma and mes', () => {
+  const boxes = [...possDoc.querySelectorAll('cosy-sort-box')];
+  assert.deepEqual(boxes.map((box) => box.getAttribute('label')), ['mon', 'ma', 'mes']);
+  const items = [...possDoc.querySelectorAll('cosy-sort-item')];
+  assert.equal(items.length, 9);
+  const masculine = ['père', 'frère', 'fils', 'chien'];
+  const plural = ['parents'];
+  for (const item of items) {
+    const word = item.textContent.trim();
+    const expected = plural.includes(word) ? '2' : masculine.includes(word) ? '0' : '1';
+    assert.equal(item.getAttribute('box'), expected, `${word} goes to box ${expected}`);
+  }
+});
+
+test('the possessive deck transcribes seven phrases and warns about mon amie', () => {
+  const rows = [...possDoc.querySelectorAll('cosy-table-row')];
+  assert.equal(rows.length, 7);
+  const gaps = rows.map((row) => row.querySelector('cosy-table-cell[gap]').getAttribute('gap'));
+  assert.deepEqual(gaps, ['[mɔ̃ pɛʁ]', '[ma mɛʁ]', '[mɔ̃ fʁɛʁ]', '[ma sœʁ]', '[ma famij]',
+                          '[mɛ paʁɑ̃]', '[mɔ̃n ami]']);
+  assert.match(possSource, /mon amie/);
+  assert.match(possSource, /ma amie/);
 });

@@ -564,6 +564,49 @@ T['el'] = dict(
 )
 
 
+# Eleven short glosses, in the order of WORDS. The word list's definitions come from COSYdata, which
+# is dictionary prose («Mammifère domestique fidèle ami de l'homme») — too hard for A1 and too alike
+# to match. These are what a beginner can read: the pet barks, the sibling shares the parents.
+GLOSS = {
+    'en': ['a pet that barks', 'a pet that says meow', 'parents and their children',
+           'the man in a marriage', 'the woman in a marriage', 'a boy with the same parents',
+           'a girl with the same parents', 'a girl in the family', 'a boy in the family',
+           'a male parent', 'a female parent'],
+    'fr': ['il aboie', 'il miaule', 'les parents et les enfants', 'l’homme marié',
+           'la femme mariée', 'le garçon des mêmes parents', 'la fille des mêmes parents',
+           'l’enfant fille', 'l’enfant garçon', 'le parent homme', 'le parent femme'],
+    'it': ['abbaia', 'miagola', 'genitori e figli', 'l’uomo sposato', 'la donna sposata',
+           'il figlio degli stessi genitori', 'la figlia degli stessi genitori',
+           'la bambina di famiglia', 'il bambino di famiglia', 'il genitore uomo',
+           'il genitore donna'],
+    'ru': ['она лает', 'она мяукает', 'родители и дети', 'женатый мужчина', 'замужняя женщина',
+           'сын тех же родителей', 'дочь тех же родителей', 'девочка в семье', 'мальчик в семье',
+           'родитель-мужчина', 'родитель-женщина'],
+    'el': ['γαβγίζει', 'νιαουρίζει', 'γονείς και παιδιά', 'ο παντρεμένος άντρας',
+           'η παντρεμένη γυναίκα', 'γιος των ίδιων γονιών', 'κόρη των ίδιων γονιών',
+           'κορίτσι στην οικογένεια', 'αγόρι στην οικογένεια', 'ο γονιός άντρας',
+           'η γονιός γυναίκα'],
+}
+
+REVIEW = {
+    'en': '↔️ Eleven words: join each person with what they are.',
+    'fr': '↔️ Onze mots : relie chaque personne à ce qu’elle est.',
+    'it': '↔️ Undici parole: unisci ogni persona a ciò che è.',
+    'ru': '↔️ Одиннадцать слов: соедини человека с тем, кто он.',
+    'el': '↔️ Έντεκα λέξεις: ένωσε κάθε πρόσωπο μ’ αυτό που είναι.',
+}
+
+
+def _with_definition_review(slides, lang, words):
+    glosses = GLOSS[lang]
+    assert len(glosses) == len(words), f'{lang}: {len(glosses)} glosses for {len(words)} words'
+    title, stage, elements = slides[1]
+    extra = [ins(REVIEW[lang]),
+             pairs(f'{lang}-w1l3-definitions',
+                   [(row['word'], gloss) for row, gloss in zip(words, glosses)])]
+    return slides[:1] + [(title, stage, list(elements) + extra)] + slides[2:]
+
+
 def build(lang):
     t = T[lang]
     s = S[lang]
@@ -665,6 +708,7 @@ def build(lang):
         ]),
     ]
     slides = with_table(slides, table(f'{lang}-w1l3-table', hint=TABLE_HINTS[lang], **TABLE[lang]), 1)
+    slides = _with_definition_review(slides, lang, words)
     deck = Deck(lang, 'w1-l3', SLUGS[lang], t['title'], t['unit'], slides)
     deck.banners = {0: f'{MEDIA}banners/{lang}-a1-w1-l3.jpg'}
     return deck
