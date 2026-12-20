@@ -2933,9 +2933,16 @@ roadmaps: `node scripts/build-platform-stats.js`, `node scripts/audit-course-fam
   re-send an image that is already in the log.
 - **A lesson can override one kind's artwork.** `LESSON_BANNERS` in `common.py` maps a deck ident
   to `{kind: file}`, and `lesson_banner_path()` wins over `banner_path()`; the existence check still
-  applies. All five Week 1 Lesson 1 decks (en/fr/it/ru/el) open on `en-a1-w1-l1-hello.jpg` ("Hello,
-  my name is James. And you?") instead of `task-warm-up.jpg`. The artwork is English; the user asked
-  for it across the five languages on 2026-12-20, so do not "fix" it back to the generic warm-up.
+  applies. All five Week 1 Lesson 1 decks (en/fr/it/ru/el) open on `{lang}-a1-w1-l1-hello.jpg`
+  instead of `task-warm-up.jpg`: "Hello, my name is James. And you?" in English, and its translation
+  in the other four (Bonjour / Ciao / Здравствуйте / Γεια σου, with the same boy).
+- **The four localised openers are re-lettered copies of the English one.** There was no localised
+  art, so the English text was removed and replaced: the letters are found by colour (the text is
+  pure white on teal), the patch is filled with one averaged colour per row so it follows the
+  panel's shading, and only the letter shapes are repainted — a rectangular patch shows its own
+  edges. Text is Nunito (fetched to `/tmp`, never committed) on the original baselines, shrunk to
+  fit 606 px. The JPEGs are the source of truth; there is no script in the repo that regenerates
+  them, so a redraw means repeating that pass or asking the user for the art.
 - The nine task banners are `warm-up, vocabulary, dialogue, grammar, pronunciation, practice,
   speaking, writing, outro`, plus `listening`, `reading` and `homework` for the homework page. They
   ship as JPEG at 1344×756 (≈180 KB each, re-encoded from the user's PNGs with a canvas at q92):
