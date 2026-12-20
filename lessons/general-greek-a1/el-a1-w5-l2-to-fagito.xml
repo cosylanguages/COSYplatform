@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="el-a1-w5-l2-to-fagito" level="A1" language="el"
+             title="Εβδομάδα 5 · Μάθημα 2 — Το φαγητό" unit="Εβδομάδα 5 — Τα ρούχα και το φαγητό">
+  <cosy-slide id="el-a1-w5-l2-to-fagito-s1" title="1. Τι τρως για πρωινό;" stage="warm-up" banner="lessons/_media/banners/task-warm-up.jpg">
+    <cosy-instruction>👀 Κοίτα. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>A: Τι τρως για πρωινό;
+    B: Ψωμί, τυρί και καφέ.
+    A: Και για μεσημεριανό;
+    B: Ένα σάντουιτς και νερό.
+    A: Πίνεις τσάι;
+    B: Όχι, δεν πίνω τσάι.</cosy-blockquote>
+    <cosy-instruction>🙋 Πες το.</cosy-instruction>
+    <cosy-input placeholder="Για πρωινό τρώω … ."></cosy-input>
+    <cosy-instruction>🔁 Άλλη μία φορά. Αργά.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w5-l2-to-fagito-s2" title="2. Δώδεκα λέξεις φαγητού" stage="input" banner="lessons/_media/banners/el-vocabulary.jpg">
+    <cosy-instruction>🔗 Λέξη → εικόνα.</cosy-instruction>
+    <cosy-match id="el-w5l2-match">
+      <cosy-match-item src="lessons/_media/food/food-bread.svg" alt="1" answer="το ψωμί"/>
+      <cosy-match-item src="lessons/_media/food/food-cheese.svg" alt="2" answer="το τυρί"/>
+      <cosy-match-item src="lessons/_media/food/food-water.svg" alt="3" answer="το νερό"/>
+      <cosy-match-item src="lessons/_media/food/food-coffee.svg" alt="4" answer="ο καφές"/>
+      <cosy-match-item src="lessons/_media/food/food-tea.svg" alt="5" answer="το τσάι"/>
+      <cosy-match-item src="lessons/_media/food/food-apple.svg" alt="6" answer="ένα μήλο"/>
+      <cosy-match-item src="lessons/_media/food/food-sandwich.svg" alt="7" answer="ένα σάντουιτς"/>
+      <cosy-match-item src="lessons/_media/food/food-soup.svg" alt="8" answer="η σούπα"/>
+      <cosy-match-item src="lessons/_media/food/food-rice.svg" alt="9" answer="το ρύζι"/>
+      <cosy-match-item src="lessons/_media/food/food-vegetables.svg" alt="10" answer="τα λαχανικά"/>
+      <cosy-match-item src="lessons/_media/food/food-cake.svg" alt="11" answer="μια τούρτα"/>
+      <cosy-match-item src="lessons/_media/food/food-bill.svg" alt="12" answer="ο λογαριασμός"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
+    <cosy-vocabulary title="Το φαγητό" language="el">
+      <cosy-vocabulary-item word="το ψωμί" icon="lessons/_media/food/food-bread.svg" pos="noun" cosydata="el:psomi:noun" definition="βασική τροφή από αλεύρι και νερό" example="Τρώμε φρέσκο ψωμί κάθε μέρα."/>
+      <cosy-vocabulary-item word="το τυρί" icon="lessons/_media/food/food-cheese.svg" pos="noun" cosydata="el:tyri:noun" definition="γαλακτοκομικό προϊόν από πηγμένο γάλα" example="Η ελληνική φέτα είναι νόστιμο τυρί."/>
+      <cosy-vocabulary-item word="το νερό" icon="lessons/_media/food/food-water.svg" pos="noun" cosydata="el:nero:noun" definition="διαφανές υγρό απαραίτητο για τη ζωή" example="Πίνω ένα ποτήρι κρύο νερό."/>
+      <cosy-vocabulary-item word="ο καφές" icon="lessons/_media/food/food-coffee.svg" pos="noun" cosydata="el:kafes:noun" definition="ένα ζεστό σκούρο ρόφημα" example="Καφές!"/>
+      <cosy-vocabulary-item word="το τσάι" icon="lessons/_media/food/food-tea.svg" pos="noun" cosydata="el:tsai:noun" definition="ένα ζεστό ρόφημα από φύλλα" example="Τσάι!"/>
+      <cosy-vocabulary-item word="ένα μήλο" icon="lessons/_media/food/food-apple.svg" pos="noun" cosydata="el:milo:noun" definition="στρογγυλός καρπός της μηλιάς" example="Το κόκκινο μήλο είναι γλυκό."/>
+      <cosy-vocabulary-item word="ένα σάντουιτς" icon="lessons/_media/food/food-sandwich.svg" pos="noun" cosydata="el:santoyits:noun" definition="φαγητό με δύο φέτες ψωμί" example="Έφαγα ένα σάντουιτς με τυρί."/>
+      <cosy-vocabulary-item word="η σούπα" icon="lessons/_media/food/food-soup.svg" pos="noun" cosydata="el:soypa:noun" definition="υγρό φαγητό με λαχανικά ή κρέας" example="Η ζεστή σούπα κάνει καλό στο κρύο."/>
+      <cosy-vocabulary-item word="το ρύζι" icon="lessons/_media/food/food-rice.svg" pos="noun" cosydata="el:ryzi:noun" definition="σπόροι του φυτού όρυζα" example="Μαγειρεύουμε ρύζι με λαχανικά."/>
+      <cosy-vocabulary-item word="τα λαχανικά" icon="lessons/_media/food/food-vegetables.svg" pos="noun" cosydata="" definition="καρότα, ντομάτες, φασόλια"/>
+      <cosy-vocabulary-item word="μια τούρτα" icon="lessons/_media/food/food-cake.svg" pos="noun" cosydata="" definition="ένα γλυκό κομμάτι, για γενέθλια"/>
+      <cosy-vocabulary-item word="ο λογαριασμός" icon="lessons/_media/food/food-bill.svg" pos="noun" cosydata="el:logariasmos:noun" definition="Ένα έγγραφο που δείχνει πόσα χρήματα πρέπει να πληρώσεις." example="Ο λογαριασμός του ηλεκτρικού ήρθε σήμερα."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Ένωσε τα ζευγάρια.</cosy-instruction>
+    <cosy-pairs id="el-w5l2-pairs">
+      <cosy-pair left="ψωμί" right="φούρνος"/>
+      <cosy-pair left="νερό" right="ποτήρι"/>
+      <cosy-pair left="σούπα" right="κουτάλι"/>
+      <cosy-pair left="λογαριασμός" right="τιμή"/>
+      </cosy-pairs>
+    <cosy-instruction>↔️ Δώδεκα λέξεις φαγητού: ένωσε καθεμιά με το τι είναι.</cosy-instruction>
+    <cosy-pairs id="el-w5l2-definitions">
+      <cosy-pair left="το ψωμί" right="το αγοράζεις στον φούρνο, σε φραντζόλα"/>
+      <cosy-pair left="το τυρί" right="είναι κίτρινο, το βάζεις στο ψωμί"/>
+      <cosy-pair left="το νερό" right="το πίνεις κάθε μέρα, σε ένα ποτήρι"/>
+      <cosy-pair left="ο καφές" right="ζεστό μαύρο ρόφημα, το πρωί"/>
+      <cosy-pair left="το τσάι" right="ζεστό ρόφημα, μερικές φορές με γάλα"/>
+      <cosy-pair left="ένα μήλο" right="κόκκινο ή πράσινο φρούτο"/>
+      <cosy-pair left="ένα σάντουιτς" right="ψωμί με κάτι μέσα"/>
+      <cosy-pair left="η σούπα" right="τη τρως ζεστή, με κουτάλι"/>
+      <cosy-pair left="το ρύζι" right="μικροί άσπροι κόκκοι, σε ένα μπολ"/>
+      <cosy-pair left="τα λαχανικά" right="καρότα, ντομάτες, φασόλια"/>
+      <cosy-pair left="μια τούρτα" right="ένα γλυκό κομμάτι, για γενέθλια"/>
+      <cosy-pair left="ο λογαριασμός" right="το χαρτί με την τιμή, στο τέλος του φαγητού"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w5-l2-to-fagito-s3" title="3. Λίγο ψωμί, ένα ποτήρι νερό" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
+    <cosy-instruction>🔑 Διάβασε τον κανόνα.</cosy-instruction>
+    <ul>
+          <li><strong>λίγο ψωμί</strong> · <strong>ένα ποτήρι νερό</strong></li>
+          <li>Στα ελληνικά δεν υπάρχει άρθρο για την ποσότητα.</li>
+          <li>Χρησιμοποιούμε <strong>λίγο</strong> ή μια λέξη μέτρησης.</li>
+          <li><strong>Δεν πίνω τσάι.</strong> — χωρίς άρθρο.</li>
+        </ul>
+    <p>Τα ελληνικά δεν έχουν partitif. Λέμε <strong>λίγο ψωμί</strong>, <strong>ένα ποτήρι νερό</strong>, <strong>μια φέτα τυρί</strong>. Στην άρνηση μένει το ουσιαστικό σκέτο: δεν πίνω τσάι.</p>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Θέλω … ψωμί.</cosy-test-question-text>
+            <cosy-test-item correct="true">λίγο</cosy-test-item>
+            <cosy-test-item>ένα</cosy-test-item>
+            <cosy-test-item>τον</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… νερό, παρακαλώ.</cosy-test-question-text>
+            <cosy-test-item correct="true">Ένα ποτήρι</cosy-test-item>
+            <cosy-test-item>Μία</cosy-test-item>
+            <cosy-test-item>Αυτό</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Δεν πίνω … .</cosy-test-question-text>
+            <cosy-test-item correct="true">τσάι</cosy-test-item>
+            <cosy-test-item>ένα τσάι</cosy-test-item>
+            <cosy-test-item>το τσάι ένα</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/el/grammar/a1/topics/metrisima-kai-ametrita-ousiastika.html" label="Ο κανόνας: μετρήσιμα και αμέτρητα"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w5-l2-to-fagito-s4" title="4. Θα ήθελα" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
+    <cosy-instruction>🔑 Διάβασε τον κανόνα.</cosy-instruction>
+    <ul>
+          <li><strong>Θα ήθελα έναν καφέ, παρακαλώ.</strong></li>
+          <li><strong>Τον λογαριασμό, παρακαλώ.</strong></li>
+          <li><strong>Θα ήθελα</strong> είναι πιο ευγενικό από «θέλω».</li>
+          <li>Μπορούμε και : <strong>φέρτε μου</strong>, παρακαλώ.</li>
+        </ul>
+    <p>Στο καφέ λέμε <strong>θα ήθελα…</strong>, ποτέ «θέλω». Και προσθέτουμε <strong>παρακαλώ</strong> στο τέλος.</p>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… έναν καφέ, παρακαλώ.</cosy-test-question-text>
+            <cosy-test-item correct="true">Θα ήθελα</cosy-test-item>
+            <cosy-test-item>Θέλω</cosy-test-item>
+            <cosy-test-item>Μου αρέσει</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… , παρακαλώ.</cosy-test-question-text>
+            <cosy-test-item correct="true">Τον λογαριασμό</cosy-test-item>
+            <cosy-test-item>Την τιμή</cosy-test-item>
+            <cosy-test-item>Τα ρέστα</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Θα ήθελα … τσάι.</cosy-test-question-text>
+            <cosy-test-item correct="true">ένα</cosy-test-item>
+            <cosy-test-item>λίγο</cosy-test-item>
+            <cosy-test-item>τον</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/el/grammar/a1/topics/tha-ithela.html" label="Ο κανόνας: θα ήθελα"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w5-l2-to-fagito-s5" title="5. Εξάσκηση: τα γεύματά μου" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>✅ Το κατάλαβες;</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Θέλω … νερό.</cosy-test-question-text>
+            <cosy-test-item correct="true">λίγο</cosy-test-item>
+            <cosy-test-item>ένα</cosy-test-item>
+            <cosy-test-item>το</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Δεν τρώω … .</cosy-test-question-text>
+            <cosy-test-item correct="true">τυρί</cosy-test-item>
+            <cosy-test-item>ένα τυρί</cosy-test-item>
+            <cosy-test-item>το τυρί ένα</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… σούπα, παρακαλώ.</cosy-test-question-text>
+            <cosy-test-item correct="true">Μια</cosy-test-item>
+            <cosy-test-item>Ένα</cosy-test-item>
+            <cosy-test-item>Αυτό</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Θα ήθελα λίγο ψωμί.</cosy-select-item-title>
+      <cosy-select-item-title>Θα ήθελα ένα ψωμί.</cosy-select-item-title>
+      <cosy-select-item-title correct="true">Δεν πίνω τσάι.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Διάβασε: A + B. Μετά αλλάξτε.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w5-l2-to-fagito-s6" title="6. Ήχοι: ψ, τσ, γκ" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+    <cosy-instruction>🔊 Άκου. Επανάλαβε μαζί μου.</cosy-instruction>
+    <cosy-blockquote>ψωμί /psoˈmi/ — ψ = /ps/
+    τυρί /tiˈri/ — τονισμένο ι
+    νερό /neˈro/ — ένα ρ
+    τσάι /ˈtsai/ — τσ = /ts/
+    λογαριασμός /loɣarʝaˈzmos/ — γ = /ɣ/</cosy-blockquote>
+    <ul>
+          <li>Το <strong>ψ</strong> είναι /ps/ : ψωμί.</li>
+          <li>Το <strong>τσ</strong> είναι /ts/ : τσάι.</li>
+          <li>Ο τόνος αλλάζει τη σημασία : <em>νερό</em>, όχι <em>νέρο</em> με λάθος τόνο.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Το «ψ» στο «ψωμί» είναι …</cosy-test-question-text>
+            <cosy-test-item correct="true">/ps/</cosy-test-item>
+            <cosy-test-item>/p/</cosy-test-item>
+            <cosy-test-item>/s/</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Το «τσ» στο «τσάι» είναι …</cosy-test-question-text>
+            <cosy-test-item correct="true">/ts/</cosy-test-item>
+            <cosy-test-item>/tʃ/</cosy-test-item>
+            <cosy-test-item>/s/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w5-l2-to-fagito-s7" title="7. Φαγητό ή ποτό;" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
+    <cosy-instruction>📦 Βάλε κάθε λέξη στο κουτί της.</cosy-instruction>
+    <cosy-sort id="el-w5l2-sort">
+      <cosy-sort-box label="φαγητό" emoji="🍽️"/>
+      <cosy-sort-box label="ποτό" emoji="🥛"/>
+      <cosy-sort-item box="0">ψωμί</cosy-sort-item>
+      <cosy-sort-item box="0">τυρί</cosy-sort-item>
+      <cosy-sort-item box="0">σάντουιτς</cosy-sort-item>
+      <cosy-sort-item box="0">σούπα</cosy-sort-item>
+      <cosy-sort-item box="1">νερό</cosy-sort-item>
+      <cosy-sort-item box="1">καφές</cosy-sort-item>
+      <cosy-sort-item box="1">τσάι</cosy-sort-item>
+      <cosy-sort-item box="1">γάλα</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w5-l2-to-fagito-s8" title="8. Ο διάλογος: στο καφέ" stage="input" banner="lessons/_media/banners/el-dialogue.jpg">
+    <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>A: Καλημέρα. Τι θα πάρετε;
+    B: Θα ήθελα έναν καφέ, παρακαλώ.
+    A: Και κάτι να φάτε;
+    B: Ένα σάντουιτς με τυρί.
+    A: Ορίστε.
+    B: Ευχαριστώ. Τον λογαριασμό, παρακαλώ.
+    A: Οκτώ ευρώ.
+    B: Με κάρτα, παρακαλώ.</cosy-blockquote>
+    <cosy-instruction>📚 4 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
+    <cosy-vocabulary title="Νέες λέξεις" language="el">
+      <cosy-vocabulary-item word="κάτι να φάτε" pos="noun" cosydata="" definition="λίγο φαγητό" example="Και κάτι να φάτε;"/>
+      <cosy-vocabulary-item word="με κάρτα" pos="noun" cosydata="" definition="πληρωμή με κάρτα" example="Με κάρτα, παρακαλώ."/>
+      <cosy-vocabulary-item word="οκτώ ευρώ" pos="noun" cosydata="" definition="η τιμή" example="Οκτώ ευρώ."/>
+      <cosy-vocabulary-item word="ορίστε" pos="noun" cosydata="" definition="εδώ, για σένα" example="Ορίστε."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Το κατάλαβες;</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Τι θα …;</cosy-test-question-text>
+            <cosy-test-item correct="true">πάρετε</cosy-test-item>
+            <cosy-test-item>πάρει</cosy-test-item>
+            <cosy-test-item>πάρουν</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… κάρτα, παρακαλώ.</cosy-test-question-text>
+            <cosy-test-item correct="true">Με</cosy-test-item>
+            <cosy-test-item>Σε</cosy-test-item>
+            <cosy-test-item>Στη</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Σάντουιτς … τυρί.</cosy-test-question-text>
+            <cosy-test-item correct="true">με</cosy-test-item>
+            <cosy-test-item>από</cosy-test-item>
+            <cosy-test-item>στο</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Διάβασε τον διάλογο με τον δάσκαλο.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w5-l2-to-fagito-s9" title="9. Ρώτα για τα γεύματα" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>A: Τι τρώει για πρωινό;
+    B: Ψωμί και τυρί.
+    A: Πίνει τσάι;
+    B: Όχι, δεν πίνει τσάι.
+    A: Και για μεσημεριανό;
+    B: Ένα σάντουιτς και νερό.</cosy-blockquote>
+    <cosy-instruction>✍️ Γράψε.</cosy-instruction>
+    <cosy-input placeholder="Για πρωινό τρώει … . Δεν πίνει … ."></cosy-input>
+    <cosy-instruction>👥 Διάβασε: A + B. Μετά αλλάξτε.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w5-l2-to-fagito-s10" title="10. Τα γεύματά μου" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+    <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>Για πρωινό τρώω … .
+    Για μεσημεριανό τρώω … .
+    Πίνω … .
+    Δεν τρώω … .</cosy-blockquote>
+    <cosy-instruction>✍️ Γράψε.</cosy-instruction>
+    <cosy-input placeholder="Για πρωινό τρώω … και πίνω … ."></cosy-input>
+    <cosy-instruction>🗣️ Πες το δυνατά.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w5-l2-to-fagito-s11" title="11. Το τέλος" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+    <cosy-instruction>✅ Σήμερα ξέρεις:</cosy-instruction>
+    <ul>
+          <li>δώδεκα λέξεις: ψωμί, τυρί, νερό, καφές, τσάι, μήλο, σάντουιτς, σούπα, ρύζι, λαχανικά, τούρτα, λογαριασμός ;</li>
+          <li>δεν υπάρχει partitif: λίγο ψωμί, ένα ποτήρι νερό ;</li>
+          <li>Θα ήθελα έναν καφέ, παρακαλώ. · Τον λογαριασμό, παρακαλώ. ;</li>
+          <li>και ο κύκλος έκλεισε: «καφές ή τσάι;» από το μάθημα 1 είναι τώρα παραγγελία.</li>
+        </ul>
+    <cosy-instruction>✍️ Γράψε.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Για πρωινό τρώω … . Θα ήθελα … , παρακαλώ.</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Στο σπίτι: γράψε τα τρία γεύματά σου, μετά παράγγειλε στο καφέ δυνατά, και διάβασε τον διάλογο δύο φορές.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

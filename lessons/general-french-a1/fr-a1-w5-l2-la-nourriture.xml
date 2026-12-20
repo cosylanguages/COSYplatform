@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="fr-a1-w5-l2-la-nourriture" level="A1" language="fr"
+             title="Semaine 5 · Leçon 2 — La nourriture" unit="Semaine 5 — Les vêtements et la nourriture">
+  <cosy-slide id="fr-a1-w5-l2-la-nourriture-s1" title="1. Qu’est-ce que tu manges au petit déjeuner ?" stage="warm-up" banner="lessons/_media/banners/task-warm-up.jpg">
+    <cosy-instruction>👀 Regarde. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : Qu’est-ce que tu manges au petit déjeuner ?
+    B : Du pain, du fromage et du café.
+    A : Et à midi ?
+    B : Un sandwich et de l’eau.
+    A : Tu bois du thé ?
+    B : Non, je ne bois pas de thé.</cosy-blockquote>
+    <cosy-instruction>🙋 Dis-le.</cosy-instruction>
+    <cosy-input placeholder="Au petit déjeuner, je mange … ."></cosy-input>
+    <cosy-instruction>🔁 Encore une fois. Doucement.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w5-l2-la-nourriture-s2" title="2. Douze mots de nourriture" stage="input" banner="lessons/_media/banners/fr-vocabulary.jpg">
+    <cosy-instruction>🔗 Mot → image.</cosy-instruction>
+    <cosy-match id="fr-w5l2-match">
+      <cosy-match-item src="lessons/_media/food/food-bread.svg" alt="1" answer="le pain"/>
+      <cosy-match-item src="lessons/_media/food/food-cheese.svg" alt="2" answer="le fromage"/>
+      <cosy-match-item src="lessons/_media/food/food-water.svg" alt="3" answer="l’eau"/>
+      <cosy-match-item src="lessons/_media/food/food-coffee.svg" alt="4" answer="le café"/>
+      <cosy-match-item src="lessons/_media/food/food-tea.svg" alt="5" answer="le thé"/>
+      <cosy-match-item src="lessons/_media/food/food-apple.svg" alt="6" answer="une pomme"/>
+      <cosy-match-item src="lessons/_media/food/food-sandwich.svg" alt="7" answer="un sandwich"/>
+      <cosy-match-item src="lessons/_media/food/food-soup.svg" alt="8" answer="la soupe"/>
+      <cosy-match-item src="lessons/_media/food/food-rice.svg" alt="9" answer="le riz"/>
+      <cosy-match-item src="lessons/_media/food/food-vegetables.svg" alt="10" answer="les légumes"/>
+      <cosy-match-item src="lessons/_media/food/food-cake.svg" alt="11" answer="un gâteau"/>
+      <cosy-match-item src="lessons/_media/food/food-bill.svg" alt="12" answer="l’addition"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 mots. Lis ce qu’ils veulent dire.</cosy-instruction>
+    <cosy-vocabulary title="La nourriture" language="fr">
+      <cosy-vocabulary-item word="le pain" icon="lessons/_media/food/food-bread.svg" pos="noun" cosydata="fr:pain:noun" definition="Nourriture faite avec de la farine." example="J'achète une baguette de pain chaud."/>
+      <cosy-vocabulary-item word="le fromage" icon="lessons/_media/food/food-cheese.svg" pos="noun" cosydata="fr:fromage:noun" definition="Aliment préparé avec du lait fermenté." example="Le fromage français est délicieux."/>
+      <cosy-vocabulary-item word="l’eau" icon="lessons/_media/food/food-water.svg" pos="noun" cosydata="" definition="on la boit tous les jours, dans un verre"/>
+      <cosy-vocabulary-item word="le café" icon="lessons/_media/food/food-coffee.svg" pos="noun" cosydata="fr:cafe:noun" definition="une boisson chaude brune" example="Un café !"/>
+      <cosy-vocabulary-item word="le thé" icon="lessons/_media/food/food-tea.svg" pos="noun" cosydata="fr:the:noun" definition="une boisson chaude aux feuilles" example="Un thé !"/>
+      <cosy-vocabulary-item word="une pomme" icon="lessons/_media/food/food-apple.svg" pos="noun" cosydata="fr:pomme:noun" definition="Fruit rond à peau rouge, verte ou jaune." example="Elle croque dans une belle pomme rouge."/>
+      <cosy-vocabulary-item word="un sandwich" icon="lessons/_media/food/food-sandwich.svg" pos="noun" cosydata="fr:sandwich:noun" definition="Du pain avec du fromage." example="Il achète un sandwich au fromage pour le midi."/>
+      <cosy-vocabulary-item word="la soupe" icon="lessons/_media/food/food-soup.svg" pos="noun" cosydata="fr:soupe:noun" definition="Un plat avec de l'eau et des légumes." example="En hiver, je prépare une bonne soupe de légumes."/>
+      <cosy-vocabulary-item word="le riz" icon="lessons/_media/food/food-rice.svg" pos="noun" cosydata="fr:riz:noun" definition="Un aliment blanc en petits grains." example="Le riz accompagnait le poisson chaud."/>
+      <cosy-vocabulary-item word="les légumes" icon="lessons/_media/food/food-vegetables.svg" pos="noun" cosydata="" definition="des carottes, des tomates, des haricots"/>
+      <cosy-vocabulary-item word="un gâteau" icon="lessons/_media/food/food-cake.svg" pos="noun" cosydata="fr:gateau:noun" definition="Pâtisserie sucrée préparée pour les fêtes." example="Nous préparons un gâteau au chocolat pour l'anniversaire."/>
+      <cosy-vocabulary-item word="l’addition" icon="lessons/_media/food/food-bill.svg" pos="noun" cosydata="" definition="le papier avec le prix, à la fin du repas"/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Relie les paires.</cosy-instruction>
+    <cosy-pairs id="fr-w5l2-pairs">
+      <cosy-pair left="pain" right="boulangerie"/>
+      <cosy-pair left="eau" right="verre"/>
+      <cosy-pair left="soupe" right="cuillère"/>
+      <cosy-pair left="addition" right="prix"/>
+      </cosy-pairs>
+    <cosy-instruction>↔️ Douze mots de nourriture : relie chaque mot à ce qu’il est.</cosy-instruction>
+    <cosy-pairs id="fr-w5l2-definitions">
+      <cosy-pair left="le pain" right="on l’achète à la boulangerie, en baguette"/>
+      <cosy-pair left="le fromage" right="il est jaune, on le met sur le pain"/>
+      <cosy-pair left="l’eau" right="on la boit tous les jours, dans un verre"/>
+      <cosy-pair left="le café" right="une boisson chaude et noire, le matin"/>
+      <cosy-pair left="le thé" right="une boisson chaude, parfois avec du lait"/>
+      <cosy-pair left="une pomme" right="un fruit rouge ou vert"/>
+      <cosy-pair left="un sandwich" right="deux tranches de pain avec quelque chose dedans"/>
+      <cosy-pair left="la soupe" right="on la mange chaude, avec une cuillère"/>
+      <cosy-pair left="le riz" right="des petits grains blancs, dans un bol"/>
+      <cosy-pair left="les légumes" right="des carottes, des tomates, des haricots"/>
+      <cosy-pair left="un gâteau" right="une part sucrée, pour un anniversaire"/>
+      <cosy-pair left="l’addition" right="le papier avec le prix, à la fin du repas"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w5-l2-la-nourriture-s3" title="3. Du pain, de l’eau" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
+    <cosy-instruction>🔑 Lis la règle.</cosy-instruction>
+    <ul>
+          <li><strong>du</strong> pain · <strong>de la</strong> soupe · <strong>de l’</strong>eau · <strong>des</strong> légumes</li>
+          <li>du = masculin, de la = féminin, de l’ = voyelle, des = pluriel.</li>
+          <li>À la forme négative : <strong>je ne bois pas de café</strong>.</li>
+          <li>On ne dit pas « un pain » pour une quantité.</li>
+        </ul>
+    <p>Les aliments qu’on ne compte pas prennent l’article partitif : <strong>du pain</strong>, <strong>de la soupe</strong>, <strong>de l’eau</strong>, <strong>des légumes</strong>. À la forme négative, tout devient <strong>de</strong> : je ne bois pas <strong>de</strong> café.</p>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Je voudrais … pain.</cosy-test-question-text>
+            <cosy-test-item correct="true">du</cosy-test-item>
+            <cosy-test-item>un</cosy-test-item>
+            <cosy-test-item>le</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Je bois … eau.</cosy-test-question-text>
+            <cosy-test-item correct="true">de l’</cosy-test-item>
+            <cosy-test-item>du</cosy-test-item>
+            <cosy-test-item>de la</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Je ne bois pas … café.</cosy-test-question-text>
+            <cosy-test-item correct="true">de</cosy-test-item>
+            <cosy-test-item>du</cosy-test-item>
+            <cosy-test-item>le</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/articles-partitifs-du-de-la-des.html" label="La règle : les articles partitifs"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w5-l2-la-nourriture-s4" title="4. Je voudrais" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
+    <cosy-instruction>🔑 Lis la règle.</cosy-instruction>
+    <ul>
+          <li><strong>Je voudrais un café, s’il vous plaît.</strong></li>
+          <li><strong>L’addition, s’il vous plaît.</strong></li>
+          <li><strong>Je voudrais</strong> est plus poli que « je veux ».</li>
+          <li>On peut aussi dire : <strong>je prends</strong> un café.</li>
+        </ul>
+    <p>Au café, on dit <strong>je voudrais…</strong>, jamais « je veux ». Et on ajoute <strong>s’il vous plaît</strong> à la fin.</p>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… un café, s’il vous plaît.</cosy-test-question-text>
+            <cosy-test-item correct="true">Je voudrais</cosy-test-item>
+            <cosy-test-item>Je veux</cosy-test-item>
+            <cosy-test-item>J’aime</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… , s’il vous plaît.</cosy-test-question-text>
+            <cosy-test-item correct="true">L’addition</cosy-test-item>
+            <cosy-test-item>Le prix de</cosy-test-item>
+            <cosy-test-item>La monnaie de</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Je voudrais … thé.</cosy-test-question-text>
+            <cosy-test-item correct="true">un</cosy-test-item>
+            <cosy-test-item>du</cosy-test-item>
+            <cosy-test-item>de la</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/je-voudrais-sil-vous-plait.html" label="La règle : je voudrais, s’il vous plaît"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w5-l2-la-nourriture-s5" title="5. Entraînement : mes repas" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>✅ Tu as compris ?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Je voudrais … eau.</cosy-test-question-text>
+            <cosy-test-item correct="true">de l’</cosy-test-item>
+            <cosy-test-item>du</cosy-test-item>
+            <cosy-test-item>un</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Je ne mange pas … fromage.</cosy-test-question-text>
+            <cosy-test-item correct="true">de</cosy-test-item>
+            <cosy-test-item>du</cosy-test-item>
+            <cosy-test-item>le</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Je voudrais … soupe.</cosy-test-question-text>
+            <cosy-test-item correct="true">de la</cosy-test-item>
+            <cosy-test-item>du</cosy-test-item>
+            <cosy-test-item>un</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Je voudrais du pain.</cosy-select-item-title>
+      <cosy-select-item-title>Je voudrais un pain.</cosy-select-item-title>
+      <cosy-select-item-title correct="true">Je ne bois pas de thé.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Lis : A + B. Puis changez.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w5-l2-la-nourriture-s6" title="6. Les sons : « gn », « ill » et les nasales" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+    <cosy-instruction>🔊 Écoute. Répète avec moi.</cosy-instruction>
+    <cosy-blockquote>pain /pɛ̃/ — nasale
+    fromage /fʁɔ.maʒ/ — « ge » = /ʒ/
+    eau /o/ — un seul son
+    légumes /le.ɡym/ — « u » = /y/
+    addition /a.di.sjɔ̃/ — nasale finale</cosy-blockquote>
+    <ul>
+          <li><strong>pain</strong> est nasal : /pɛ̃/, comme « vin ».</li>
+          <li><strong>eau</strong> se dit /o/ : un seul son pour trois lettres.</li>
+          <li><strong>légumes</strong> : le « u » est /y/, pas /u/.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>« pain » est …</cosy-test-question-text>
+            <cosy-test-item correct="true">nasal</cosy-test-item>
+            <cosy-test-item>oral</cosy-test-item>
+            <cosy-test-item>muet</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>« eau » se dit …</cosy-test-question-text>
+            <cosy-test-item correct="true">/o/</cosy-test-item>
+            <cosy-test-item>/e.a.u/</cosy-test-item>
+            <cosy-test-item>/ɔ/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w5-l2-la-nourriture-s7" title="7. À manger ou à boire ?" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
+    <cosy-instruction>📦 Mets chaque mot dans sa case.</cosy-instruction>
+    <cosy-sort id="fr-w5l2-sort">
+      <cosy-sort-box label="à manger" emoji="🍽️"/>
+      <cosy-sort-box label="à boire" emoji="🥛"/>
+      <cosy-sort-item box="0">du pain</cosy-sort-item>
+      <cosy-sort-item box="0">du fromage</cosy-sort-item>
+      <cosy-sort-item box="0">un sandwich</cosy-sort-item>
+      <cosy-sort-item box="0">de la soupe</cosy-sort-item>
+      <cosy-sort-item box="1">de l’eau</cosy-sort-item>
+      <cosy-sort-item box="1">du café</cosy-sort-item>
+      <cosy-sort-item box="1">du thé</cosy-sort-item>
+      <cosy-sort-item box="1">du lait</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w5-l2-la-nourriture-s8" title="8. Le dialogue : au café" stage="input" banner="lessons/_media/banners/fr-dialogue.jpg">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : Bonjour. Qu’est-ce que vous prenez ?
+    B : Je voudrais un café, s’il vous plaît.
+    A : Et avec ça ?
+    B : Un sandwich au fromage.
+    A : Voilà.
+    B : Merci. L’addition, s’il vous plaît.
+    A : Huit euros.
+    B : Par carte, s’il vous plaît.</cosy-blockquote>
+    <cosy-instruction>📚 4 mots. Lis ce qu’ils veulent dire.</cosy-instruction>
+    <cosy-vocabulary title="Nouveaux mots" language="fr">
+      <cosy-vocabulary-item word="avec ça" pos="noun" cosydata="" definition="en plus" example="Et avec ça ?"/>
+      <cosy-vocabulary-item word="par carte" pos="noun" cosydata="" definition="avec la carte bancaire" example="Par carte, s’il vous plaît."/>
+      <cosy-vocabulary-item word="huit euros" pos="noun" cosydata="" definition="le prix" example="Huit euros."/>
+      <cosy-vocabulary-item word="voilà" pos="particle" cosydata="fr:voila:particle" definition="Particule présentative qui introduit un élément éloigné ou un constat." example="Voilà le bus."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Tu as compris ?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Qu’est-ce que vous … ?</cosy-test-question-text>
+            <cosy-test-item correct="true">prenez</cosy-test-item>
+            <cosy-test-item>prend</cosy-test-item>
+            <cosy-test-item>prendre</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… carte, s’il vous plaît.</cosy-test-question-text>
+            <cosy-test-item correct="true">Par</cosy-test-item>
+            <cosy-test-item>En</cosy-test-item>
+            <cosy-test-item>À</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Un sandwich … fromage.</cosy-test-question-text>
+            <cosy-test-item correct="true">au</cosy-test-item>
+            <cosy-test-item>du</cosy-test-item>
+            <cosy-test-item>de</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Lis le dialogue avec le professeur.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w5-l2-la-nourriture-s9" title="9. Pose des questions sur les repas" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : Qu’est-ce qu’elle mange au petit déjeuner ?
+    B : Du pain et du fromage.
+    A : Elle boit du thé ?
+    B : Non, elle ne boit pas de thé.
+    A : Et à midi ?
+    B : Un sandwich et de l’eau.</cosy-blockquote>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-input placeholder="Au petit déjeuner, elle mange … . Elle ne boit pas … ."></cosy-input>
+    <cosy-instruction>👥 Lis : A + B. Puis changez.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w5-l2-la-nourriture-s10" title="10. Mes repas" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>Au petit déjeuner, je mange … .
+    À midi, je mange … .
+    Je bois … .
+    Je ne mange pas … .</cosy-blockquote>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-input placeholder="Au petit déjeuner, je mange … et je bois … ."></cosy-input>
+    <cosy-instruction>🗣️ Dis-le à voix haute.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w5-l2-la-nourriture-s11" title="11. La fin" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+    <cosy-instruction>✅ Aujourd’hui, tu sais :</cosy-instruction>
+    <ul>
+          <li>douze mots : le pain, le fromage, l’eau, le café, le thé, une pomme, un sandwich, la soupe, le riz, les légumes, un gâteau, l’addition ;</li>
+          <li>du pain, de la soupe, de l’eau, des légumes ;</li>
+          <li>à la négative : je ne bois pas de café ;</li>
+          <li>et la boucle est fermée : « un café ou un thé ? » de la leçon 1 est maintenant une commande que tu sais passer.</li>
+        </ul>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Au petit déjeuner, je mange … . Je voudrais … , s’il vous plaît.</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 À la maison : écris tes trois repas, puis commande au café à voix haute, et lis le dialogue deux fois.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

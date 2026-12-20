@@ -1922,7 +1922,7 @@ eight routine verbs from lesson 9 and asks morning or evening.
 | 15 | seasons and months | `au printemps` / `en été`, dates | ordinals, months, numbers | done |
 | 16 | the weather | `il fait froid` / `il pleut`, `il y a du vent` | seasons, `il y a`, `il fait` | done |
 | 17 | clothes | `je porte`, colour agreement | weather, numbers/prices | done |
-| 18 | food | partitives `du / de la / des` | café words (lesson 1), numbers | next |
+| 18 | food | partitives `du / de la / des`, `je voudrais` | café words (lesson 1), numbers | done |
 
 Lessons 14 and 15 follow the same pattern as 13: twelve drawn pictures in `lessons/_media/days/`
 (calendar pages 1–7 from Monday, plus today/tomorrow/yesterday) and `lessons/_media/seasons/`
@@ -1941,6 +1941,14 @@ Its new rule is colour agreement — the first place a beginner meets an adjecti
 noun and copies its gender — so the English lesson takes the opposite tack and shows that English
 has nothing to agree. The glosses say where each thing is worn («on le porte sur les jambes»), which
 is the only way a line drawing of a shirt and a line drawing of a coat stay apart.
+
+Lesson 18 closes the sequence with `lessons/_media/food/`. Half the twelve words cannot be
+counted, and that is the grammar: French and Italian need a partitive («du pain», «del pane»),
+English needs nothing («some bread», never «a bread»), Russian needs the genitive («немного хлеба»),
+Greek needs a measure word («λίγο ψωμί»). The negative flips the French and Italian article to
+«de» — «je ne bois pas de café» — which is the half of the rule learners forget. «Je voudrais»
+then closes the course's own loop: the first dialogue the learner ever saw, «un café ou un thé ?»,
+becomes an order they can place.
 
 Two traps worth keeping: the day pictures are numbered from Monday, which an American learner's
 calendar does not do (the English note says so), and `time-afternoon` had to become a clock at 3:00

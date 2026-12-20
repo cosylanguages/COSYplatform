@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="it-a1-w5-l2-il-cibo" level="A1" language="it"
+             title="Settimana 5 · Lezione 2 — Il cibo" unit="Settimana 5 — I vestiti e il cibo">
+  <cosy-slide id="it-a1-w5-l2-il-cibo-s1" title="1. Cosa mangi a colazione?" stage="warm-up" banner="lessons/_media/banners/task-warm-up.jpg">
+    <cosy-instruction>👀 Guarda. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>A: Cosa mangi a colazione?
+    B: Del pane, del formaggio e del caffè.
+    A: E a pranzo?
+    B: Un panino e dell’acqua.
+    A: Bevi del tè?
+    B: No, non bevo tè.</cosy-blockquote>
+    <cosy-instruction>🙋 Dillo.</cosy-instruction>
+    <cosy-input placeholder="A colazione mangio … ."></cosy-input>
+    <cosy-instruction>🔁 Ancora una volta. Piano.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w5-l2-il-cibo-s2" title="2. Dodici parole del cibo" stage="input" banner="lessons/_media/banners/it-vocabulary.jpg">
+    <cosy-instruction>🔗 Parola → immagine.</cosy-instruction>
+    <cosy-match id="it-w5l2-match">
+      <cosy-match-item src="lessons/_media/food/food-bread.svg" alt="1" answer="il pane"/>
+      <cosy-match-item src="lessons/_media/food/food-cheese.svg" alt="2" answer="il formaggio"/>
+      <cosy-match-item src="lessons/_media/food/food-water.svg" alt="3" answer="l’acqua"/>
+      <cosy-match-item src="lessons/_media/food/food-coffee.svg" alt="4" answer="il caffè"/>
+      <cosy-match-item src="lessons/_media/food/food-tea.svg" alt="5" answer="il tè"/>
+      <cosy-match-item src="lessons/_media/food/food-apple.svg" alt="6" answer="una mela"/>
+      <cosy-match-item src="lessons/_media/food/food-sandwich.svg" alt="7" answer="un panino"/>
+      <cosy-match-item src="lessons/_media/food/food-soup.svg" alt="8" answer="la minestra"/>
+      <cosy-match-item src="lessons/_media/food/food-rice.svg" alt="9" answer="il riso"/>
+      <cosy-match-item src="lessons/_media/food/food-vegetables.svg" alt="10" answer="le verdure"/>
+      <cosy-match-item src="lessons/_media/food/food-cake.svg" alt="11" answer="una torta"/>
+      <cosy-match-item src="lessons/_media/food/food-bill.svg" alt="12" answer="il conto"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 parole. Leggi cosa significano.</cosy-instruction>
+    <cosy-vocabulary title="Il cibo" language="it">
+      <cosy-vocabulary-item word="il pane" icon="lessons/_media/food/food-bread.svg" pos="noun" cosydata="it:pane:noun" definition="Alimento base preparato con farina, acqua e lievito e cotto al forno." example="Mio padre compra il pane fresco ogni mattina."/>
+      <cosy-vocabulary-item word="il formaggio" icon="lessons/_media/food/food-cheese.svg" pos="noun" cosydata="it:formaggio:noun" definition="Alimento derivato dal latte mediante coagulazione." example="Metto un po' di formaggio grattugiato sulla pasta."/>
+      <cosy-vocabulary-item word="l’acqua" icon="lessons/_media/food/food-water.svg" pos="noun" cosydata="" definition="la bevi ogni giorno, in un bicchiere"/>
+      <cosy-vocabulary-item word="il caffè" icon="lessons/_media/food/food-coffee.svg" pos="noun" cosydata="it:caffe:noun" definition="una bevanda calda e scura" example="Caffè!"/>
+      <cosy-vocabulary-item word="il tè" icon="lessons/_media/food/food-tea.svg" pos="noun" cosydata="it:te:noun" definition="una bevanda calda di foglie" example="Tè!"/>
+      <cosy-vocabulary-item word="una mela" icon="lessons/_media/food/food-apple.svg" pos="noun" cosydata="it:mela:noun" definition="Frutto sferico del melo di colore rosso, verde o giallo." example="Mangio una mela rossa per merenda ogni pomeriggio."/>
+      <cosy-vocabulary-item word="un panino" icon="lessons/_media/food/food-sandwich.svg" pos="noun" cosydata="it:panino:noun" definition="Pane imbottito con salumi o formaggio." example="Mangio un panino al prosciutto a pranzo."/>
+      <cosy-vocabulary-item word="la minestra" icon="lessons/_media/food/food-soup.svg" pos="noun" cosydata="" definition="si mangia calda, con il cucchiaio"/>
+      <cosy-vocabulary-item word="il riso" icon="lessons/_media/food/food-rice.svg" pos="noun" cosydata="it:riso:noun" definition="Cereale in piccoli chicchi bianchi usato per primi piatti." example="Preparo un piatto di riso ai funghi per cena."/>
+      <cosy-vocabulary-item word="le verdure" icon="lessons/_media/food/food-vegetables.svg" pos="noun" cosydata="" definition="carote, pomodori, fagioli"/>
+      <cosy-vocabulary-item word="una torta" icon="lessons/_media/food/food-cake.svg" pos="noun" cosydata="it:torta:noun" definition="Dolce da forno preparato con farina, uova e zucchero." example="Soffiamo sulle candeline della torta di compleanno."/>
+      <cosy-vocabulary-item word="il conto" icon="lessons/_media/food/food-bill.svg" pos="noun" cosydata="it:conto:noun" definition="Rapporto bancario su cui si depositano i propri fondi." example="Apro un conto corrente nella banca del mio quartiere."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Unisci le coppie.</cosy-instruction>
+    <cosy-pairs id="it-w5l2-pairs">
+      <cosy-pair left="pane" right="panettiere"/>
+      <cosy-pair left="acqua" right="bicchiere"/>
+      <cosy-pair left="minestra" right="cucchiaio"/>
+      <cosy-pair left="conto" right="prezzo"/>
+      </cosy-pairs>
+    <cosy-instruction>↔️ Dodici parole del cibo: unisci ognuna a quello che è.</cosy-instruction>
+    <cosy-pairs id="it-w5l2-definitions">
+      <cosy-pair left="il pane" right="si compra dal panettiere, in filone"/>
+      <cosy-pair left="il formaggio" right="è giallo, si mette sul pane"/>
+      <cosy-pair left="l’acqua" right="la bevi ogni giorno, in un bicchiere"/>
+      <cosy-pair left="il caffè" right="una bevanda calda e nera, la mattina"/>
+      <cosy-pair left="il tè" right="una bevanda calda, a volte con il latte"/>
+      <cosy-pair left="una mela" right="un frutto rosso o verde"/>
+      <cosy-pair left="un panino" right="due fette di pane con qualcosa dentro"/>
+      <cosy-pair left="la minestra" right="si mangia calda, con il cucchiaio"/>
+      <cosy-pair left="il riso" right="piccoli chicchi bianchi, in una scodella"/>
+      <cosy-pair left="le verdure" right="carote, pomodori, fagioli"/>
+      <cosy-pair left="una torta" right="una fetta dolce, per un compleanno"/>
+      <cosy-pair left="il conto" right="il foglio con il prezzo, alla fine del pasto"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w5-l2-il-cibo-s3" title="3. Del pane, dell’acqua" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">
+    <cosy-instruction>🔑 Leggi la regola.</cosy-instruction>
+    <ul>
+          <li><strong>del</strong> pane · <strong>della</strong> minestra · <strong>dell’</strong>acqua · <strong>dei</strong> legumi</li>
+          <li>del = maschile, della = femminile, dell’ = vocale, dei = plurale.</li>
+          <li>Al negativo : <strong>non bevo caffè</strong>.</li>
+          <li>Non si dice «un pane» per una quantità.</li>
+        </ul>
+    <p>I cibi che non si contano prendono l’articolo partitivo : <strong>del pane</strong>, <strong>della minestra</strong>, <strong>dell’acqua</strong>. Al negativo l’articolo sparisce : non bevo <strong>caffè</strong>.</p>
+    <cosy-instruction>✍️ Scegli.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Vorrei … pane.</cosy-test-question-text>
+            <cosy-test-item correct="true">del</cosy-test-item>
+            <cosy-test-item>un</cosy-test-item>
+            <cosy-test-item>il</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Bevo … acqua.</cosy-test-question-text>
+            <cosy-test-item correct="true">dell’</cosy-test-item>
+            <cosy-test-item>del</cosy-test-item>
+            <cosy-test-item>della</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Non bevo … .</cosy-test-question-text>
+            <cosy-test-item correct="true">caffè</cosy-test-item>
+            <cosy-test-item>del caffè</cosy-test-item>
+            <cosy-test-item>un caffè</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/it/grammar/a1/topics/l-articolo-partitivo.html" label="La regola: l’articolo partitivo"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w5-l2-il-cibo-s4" title="4. Vorrei" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">
+    <cosy-instruction>🔑 Leggi la regola.</cosy-instruction>
+    <ul>
+          <li><strong>Vorrei un caffè, per favore.</strong></li>
+          <li><strong>Il conto, per favore.</strong></li>
+          <li><strong>Vorrei</strong> è più gentile di «voglio».</li>
+          <li>Si può dire anche : <strong>prendo</strong> un caffè.</li>
+        </ul>
+    <p>Al bar si dice <strong>vorrei…</strong>, mai «voglio». E si aggiunge <strong>per favore</strong> alla fine.</p>
+    <cosy-instruction>✍️ Scegli.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… un caffè, per favore.</cosy-test-question-text>
+            <cosy-test-item correct="true">Vorrei</cosy-test-item>
+            <cosy-test-item>Voglio</cosy-test-item>
+            <cosy-test-item>Mi piace</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… , per favore.</cosy-test-question-text>
+            <cosy-test-item correct="true">Il conto</cosy-test-item>
+            <cosy-test-item>Il prezzo di</cosy-test-item>
+            <cosy-test-item>Il resto di</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Vorrei … tè.</cosy-test-question-text>
+            <cosy-test-item correct="true">un</cosy-test-item>
+            <cosy-test-item>del</cosy-test-item>
+            <cosy-test-item>della</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/it/grammar/a1/topics/il-condizionale-presente.html" label="La regola: il condizionale presente"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w5-l2-il-cibo-s5" title="5. Esercizio: i miei pasti" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>✅ Hai capito?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Vorrei … acqua.</cosy-test-question-text>
+            <cosy-test-item correct="true">dell’</cosy-test-item>
+            <cosy-test-item>del</cosy-test-item>
+            <cosy-test-item>un</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Non mangio … formaggio.</cosy-test-question-text>
+            <cosy-test-item correct="true">formaggio</cosy-test-item>
+            <cosy-test-item>del formaggio</cosy-test-item>
+            <cosy-test-item>il formaggio</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Vorrei … minestra.</cosy-test-question-text>
+            <cosy-test-item correct="true">della</cosy-test-item>
+            <cosy-test-item>del</cosy-test-item>
+            <cosy-test-item>un</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Scegli.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Vorrei del pane.</cosy-select-item-title>
+      <cosy-select-item-title>Vorrei un pane.</cosy-select-item-title>
+      <cosy-select-item-title correct="true">Non bevo tè.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Leggi: A + B. Poi scambiatevi.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w5-l2-il-cibo-s6" title="6. I suoni: «gl», «gn» e le doppie" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+    <cosy-instruction>🔊 Ascolta. Ripeti con me.</cosy-instruction>
+    <cosy-blockquote>pane /ˈpa.ne/ — a aperta
+    formaggio /forˈmad.dʒo/ — «ggio» = /ddʒ/
+    acqua /ˈak.kwa/ — «cq» = /kk/
+    riso /ˈri.zo/ — s sonora
+    conto /ˈkon.to/ — o chiusa</cosy-blockquote>
+    <ul>
+          <li><strong>acqua</strong> ha «cq» = /kk/, come «acqua» in «acqua minerale».</li>
+          <li><strong>formaggio</strong> : «ggio» = /ddʒ/, con due d.</li>
+          <li><strong>riso</strong> ha la <strong>s</strong> sonora /z/.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>« acqua » : « cq » = …</cosy-test-question-text>
+            <cosy-test-item correct="true">/kk/</cosy-test-item>
+            <cosy-test-item>/k/</cosy-test-item>
+            <cosy-test-item>/tʃ/</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>« riso » : « s » = …</cosy-test-question-text>
+            <cosy-test-item correct="true">/z/</cosy-test-item>
+            <cosy-test-item>/s/</cosy-test-item>
+            <cosy-test-item>/ʃ/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w5-l2-il-cibo-s7" title="7. Da mangiare o da bere?" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">
+    <cosy-instruction>📦 Metti ogni parola nella sua casella.</cosy-instruction>
+    <cosy-sort id="it-w5l2-sort">
+      <cosy-sort-box label="da mangiare" emoji="🍽️"/>
+      <cosy-sort-box label="da bere" emoji="🥛"/>
+      <cosy-sort-item box="0">pane</cosy-sort-item>
+      <cosy-sort-item box="0">formaggio</cosy-sort-item>
+      <cosy-sort-item box="0">un panino</cosy-sort-item>
+      <cosy-sort-item box="0">minestra</cosy-sort-item>
+      <cosy-sort-item box="1">acqua</cosy-sort-item>
+      <cosy-sort-item box="1">caffè</cosy-sort-item>
+      <cosy-sort-item box="1">tè</cosy-sort-item>
+      <cosy-sort-item box="1">latte</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w5-l2-il-cibo-s8" title="8. Il dialogo: al bar" stage="input" banner="lessons/_media/banners/it-dialogue.jpg">
+    <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>A: Buongiorno. Cosa prende?
+    B: Vorrei un caffè, per favore.
+    A: E da mangiare?
+    B: Un panino al formaggio.
+    A: Ecco.
+    B: Grazie. Il conto, per favore.
+    A: Otto euro.
+    B: Con la carta, per favore.</cosy-blockquote>
+    <cosy-instruction>📚 4 parole. Leggi cosa significano.</cosy-instruction>
+    <cosy-vocabulary title="Parole nuove" language="it">
+      <cosy-vocabulary-item word="da mangiare" pos="noun" cosydata="" definition="qualcosa da mangiare" example="E da mangiare?"/>
+      <cosy-vocabulary-item word="con la carta" pos="noun" cosydata="" definition="con la carta di credito" example="Con la carta, per favore."/>
+      <cosy-vocabulary-item word="otto euro" pos="noun" cosydata="" definition="il prezzo" example="Otto euro."/>
+      <cosy-vocabulary-item word="ecco" pos="particle" cosydata="it:ecco:particle" definition="Particella presentativa che introduce o indica qualcosa." example="Ecco il libro."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Hai capito?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Cosa …?</cosy-test-question-text>
+            <cosy-test-item correct="true">prende</cosy-test-item>
+            <cosy-test-item>prendi</cosy-test-item>
+            <cosy-test-item>prendere</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… la carta, per favore.</cosy-test-question-text>
+            <cosy-test-item correct="true">Con</cosy-test-item>
+            <cosy-test-item>In</cosy-test-item>
+            <cosy-test-item>A</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Un panino … formaggio.</cosy-test-question-text>
+            <cosy-test-item correct="true">al</cosy-test-item>
+            <cosy-test-item>del</cosy-test-item>
+            <cosy-test-item>di</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Leggi il dialogo con l’insegnante.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w5-l2-il-cibo-s9" title="9. Chiedi dei pasti" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>A: Cosa mangia a colazione?
+    B: Pane e formaggio.
+    A: Beve tè?
+    B: No, non beve tè.
+    A: E a pranzo?
+    B: Un panino e dell’acqua.</cosy-blockquote>
+    <cosy-instruction>✍️ Scrivi.</cosy-instruction>
+    <cosy-input placeholder="A colazione mangia … . Non beve … ."></cosy-input>
+    <cosy-instruction>👥 Leggi: A + B. Poi scambiatevi.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w5-l2-il-cibo-s10" title="10. I miei pasti" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+    <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>A colazione mangio … .
+    A pranzo mangio … .
+    Bevo … .
+    Non mangio … .</cosy-blockquote>
+    <cosy-instruction>✍️ Scrivi.</cosy-instruction>
+    <cosy-input placeholder="A colazione mangio … e bevo … ."></cosy-input>
+    <cosy-instruction>🗣️ Dillo ad alta voce.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w5-l2-il-cibo-s11" title="11. La fine" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+    <cosy-instruction>✅ Oggi sai:</cosy-instruction>
+    <ul>
+          <li>dodici parole: pane, formaggio, acqua, caffè, tè, una mela, un panino, minestra, riso, verdure, una torta, il conto ;</li>
+          <li>del pane, della minestra, dell’acqua, dei legumi ;</li>
+          <li>al negativo l’articolo sparisce: non bevo caffè ;</li>
+          <li>e il cerchio si chiude: «un caffè o un tè?» della lezione 1 è ora un ordine che sai fare.</li>
+        </ul>
+    <cosy-instruction>✍️ Scrivi.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>A colazione mangio … . Vorrei … , per favore.</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 A casa: scrivi i tuoi tre pasti, poi ordina al bar a voce alta, e leggi il dialogo due volte.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

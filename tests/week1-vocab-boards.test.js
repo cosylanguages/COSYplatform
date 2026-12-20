@@ -382,3 +382,30 @@ for (const [lang, [file, first, last]] of Object.entries(CLOTHES_WORDS)) {
     for (const [, src] of items) assert.ok(fs.existsSync(path.join(root, 'lessons/_media', src)), src);
   });
 }
+
+// Week 5 lesson 2 is food: six of the twelve cannot be counted, which is the grammar of the lesson,
+// so the glosses have to say what the thing is rather than translate it.
+const FOOD_WORDS = {
+  en: ['lessons/general-english-a1/en-a1-w5-l2-food.xml', 'bread', 'the bill'],
+  fr: ['lessons/general-french-a1/fr-a1-w5-l2-la-nourriture.xml', 'le pain', 'l’addition'],
+  it: ['lessons/general-italian-a1/it-a1-w5-l2-il-cibo.xml', 'il pane', 'il conto'],
+  ru: ['lessons/general-russian-a1/ru-a1-w5-l2-eda.xml', 'хлеб', 'счёт'],
+  el: ['lessons/general-greek-a1/el-a1-w5-l2-to-fagito.xml', 'το ψωμί', 'ο λογαριασμός']
+};
+
+for (const [lang, [file, first, last]] of Object.entries(FOOD_WORDS)) {
+  test(`${lang}: the food board names twelve things to eat and drink`, () => {
+    const xml = read(file);
+    const block = new RegExp(`<cosy-pairs id="${lang}-w5l2-definitions">([\\s\\S]*?)</cosy-pairs>`).exec(xml);
+    assert.ok(block, 'no food board');
+    const pairs = [...block[1].matchAll(/<cosy-pair left="([^"]*)" right="([^"]*)"\/>/g)]
+      .map((m) => [m[1], m[2]]);
+    assert.equal(pairs.length, 12);
+    assert.equal(pairs[0][0], first);
+    assert.equal(pairs[11][0], last);
+    assert.equal(new Set(pairs.map((pair) => pair[1])).size, 12, 'no gloss twice');
+    const items = [...xml.matchAll(/<cosy-match-item src="lessons\/_media\/(food\/[^"]+)"/g)];
+    assert.equal(items.length, 12);
+    for (const [, src] of items) assert.ok(fs.existsSync(path.join(root, 'lessons/_media', src)), src);
+  });
+}

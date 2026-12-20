@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="ru-a1-w5-l2-eda" level="A1" language="ru"
+             title="Неделя 5 · Урок 2 — Еда" unit="Неделя 5 — Одежда и еда">
+  <cosy-slide id="ru-a1-w5-l2-eda-s1" title="1. Что ты ешь на завтрак?" stage="warm-up" banner="lessons/_media/banners/task-warm-up.jpg">
+    <cosy-instruction>👀 Смотри. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Что ты ешь на завтрак?
+    B: Хлеб, сыр и кофе.
+    A: А на обед?
+    B: Бутерброд и воду.
+    A: Ты пьёшь чай?
+    B: Нет, я не пью чай.</cosy-blockquote>
+    <cosy-instruction>🙋 Скажи.</cosy-instruction>
+    <cosy-input placeholder="На завтрак я ем … ."></cosy-input>
+    <cosy-instruction>🔁 Ещё раз. Медленно.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w5-l2-eda-s2" title="2. Двенадцать слов еды" stage="input" banner="lessons/_media/banners/ru-vocabulary.jpg">
+    <cosy-instruction>🔗 Слово → картинка.</cosy-instruction>
+    <cosy-match id="ru-w5l2-match">
+      <cosy-match-item src="lessons/_media/food/food-bread.svg" alt="1" answer="хлеб"/>
+      <cosy-match-item src="lessons/_media/food/food-cheese.svg" alt="2" answer="сыр"/>
+      <cosy-match-item src="lessons/_media/food/food-water.svg" alt="3" answer="вода"/>
+      <cosy-match-item src="lessons/_media/food/food-coffee.svg" alt="4" answer="кофе"/>
+      <cosy-match-item src="lessons/_media/food/food-tea.svg" alt="5" answer="чай"/>
+      <cosy-match-item src="lessons/_media/food/food-apple.svg" alt="6" answer="яблоко"/>
+      <cosy-match-item src="lessons/_media/food/food-sandwich.svg" alt="7" answer="бутерброд"/>
+      <cosy-match-item src="lessons/_media/food/food-soup.svg" alt="8" answer="суп"/>
+      <cosy-match-item src="lessons/_media/food/food-rice.svg" alt="9" answer="рис"/>
+      <cosy-match-item src="lessons/_media/food/food-vegetables.svg" alt="10" answer="овощи"/>
+      <cosy-match-item src="lessons/_media/food/food-cake.svg" alt="11" answer="торт"/>
+      <cosy-match-item src="lessons/_media/food/food-bill.svg" alt="12" answer="счёт"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 слов. Прочитай, что они значат.</cosy-instruction>
+    <cosy-vocabulary title="Еда" language="ru">
+      <cosy-vocabulary-item word="хлеб" icon="lessons/_media/food/food-bread.svg" pos="noun" cosydata="ru:khleb:noun" definition="Пищевой продукт из муки, выпекаемый в печи." example="Каждое утро мы покупаем свежий белый хлеб."/>
+      <cosy-vocabulary-item word="сыр" icon="lessons/_media/food/food-cheese.svg" pos="noun" cosydata="ru:syr:noun" definition="Пищевой продукт, получаемый из молока." example="Я ем вкусный бутерброд с сыром."/>
+      <cosy-vocabulary-item word="вода" icon="lessons/_media/food/food-water.svg" pos="noun" cosydata="ru:voda:noun" definition="Прозрачная жидкость без цвета и запаха." example="Я пью чистую холодную воду с лимоном."/>
+      <cosy-vocabulary-item word="кофе" icon="lessons/_media/food/food-coffee.svg" pos="noun" cosydata="ru:kofe:noun" definition="горячий коричневый напиток" example="Кофе!"/>
+      <cosy-vocabulary-item word="чай" icon="lessons/_media/food/food-tea.svg" pos="noun" cosydata="ru:chai:noun" definition="горячий напиток из листьев" example="Чай!"/>
+      <cosy-vocabulary-item word="яблоко" icon="lessons/_media/food/food-apple.svg" pos="noun" cosydata="ru:yabloko:noun" definition="Сочный круглый плод яблони." example="Мальчик съел красное сочное яблоко."/>
+      <cosy-vocabulary-item word="бутерброд" icon="lessons/_media/food/food-sandwich.svg" pos="noun" cosydata="ru:buterbrod:noun" definition="Ломтик хлеба с маслом, сыром или колбасой." example="Он съел вкусный бутерброд с сыром."/>
+      <cosy-vocabulary-item word="суп" icon="lessons/_media/food/food-soup.svg" pos="noun" cosydata="ru:sup:noun" definition="Жидкое горячее блюдо из овощей и мяса." example="На обед мы всегда едим горячий суп."/>
+      <cosy-vocabulary-item word="рис" icon="lessons/_media/food/food-rice.svg" pos="noun" cosydata="ru:ris:noun" definition="Крупа из злакового растения для каши." example="К мясу мы приготовили белый рис."/>
+      <cosy-vocabulary-item word="овощи" icon="lessons/_media/food/food-vegetables.svg" pos="noun" cosydata="" definition="морковь, помидоры, фасоль"/>
+      <cosy-vocabulary-item word="торт" icon="lessons/_media/food/food-cake.svg" pos="noun" cosydata="ru:tort:noun" definition="Большое кондитерское сладкое изделие с кремом." example="Мама испекла красивый праздничный торт."/>
+      <cosy-vocabulary-item word="счёт" icon="lessons/_media/food/food-bill.svg" pos="noun" cosydata="ru:schet:noun" definition="Документ, в котором указано, сколько денег вы должны заплатить." example="Официант принёс счёт."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Соедини пары.</cosy-instruction>
+    <cosy-pairs id="ru-w5l2-pairs">
+      <cosy-pair left="хлеб" right="булочная"/>
+      <cosy-pair left="вода" right="стакан"/>
+      <cosy-pair left="суп" right="ложка"/>
+      <cosy-pair left="счёт" right="цена"/>
+      </cosy-pairs>
+    <cosy-instruction>↔️ Двенадцать слов еды: соедини слово с тем, что это.</cosy-instruction>
+    <cosy-pairs id="ru-w5l2-definitions">
+      <cosy-pair left="хлеб" right="его покупают в булочной, батоном"/>
+      <cosy-pair left="сыр" right="он жёлтый, его кладут на хлеб"/>
+      <cosy-pair left="вода" right="её пьют каждый день, из стакана"/>
+      <cosy-pair left="кофе" right="горячий чёрный напиток, утром"/>
+      <cosy-pair left="чай" right="горячий напиток, иногда с молоком"/>
+      <cosy-pair left="яблоко" right="красный или зелёный фрукт"/>
+      <cosy-pair left="бутерброд" right="хлеб с чем-то внутри"/>
+      <cosy-pair left="суп" right="его едят горячим, ложкой"/>
+      <cosy-pair left="рис" right="маленькие белые зёрна, в чашке"/>
+      <cosy-pair left="овощи" right="морковь, помидоры, фасоль"/>
+      <cosy-pair left="торт" right="сладкий кусок, на день рождения"/>
+      <cosy-pair left="счёт" right="бумага с ценой, в конце обеда"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w5-l2-eda-s3" title="3. Немного хлеба, стакан воды" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
+    <cosy-instruction>🔑 Прочитай правило.</cosy-instruction>
+    <ul>
+          <li><strong>немного хлеба</strong> · <strong>стакан воды</strong></li>
+          <li>После «нет» и количества — <strong>родительный падеж</strong>.</li>
+          <li><strong>Я не пью кофе.</strong> — без артикля.</li>
+          <li>Не говорят «один хлеб»: хлеб не считают.</li>
+        </ul>
+    <p>В русском нет артикля. Вместо него — <strong>немного</strong> или мера: немного хлеба, стакан воды, чашка чая. После отрицания тоже родительный: нет хлеба, не пью кофе.</p>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Я хочу … хлеба.</cosy-test-question-text>
+            <cosy-test-item correct="true">немного</cosy-test-item>
+            <cosy-test-item>один</cosy-test-item>
+            <cosy-test-item>этот</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… воды, пожалуйста.</cosy-test-question-text>
+            <cosy-test-item correct="true">Стакан</cosy-test-item>
+            <cosy-test-item>Одна</cosy-test-item>
+            <cosy-test-item>Это</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Я не пью … .</cosy-test-question-text>
+            <cosy-test-item correct="true">кофе</cosy-test-item>
+            <cosy-test-item>кофея</cosy-test-item>
+            <cosy-test-item>один кофе</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/roditelnyy-padezh.html" label="Полное правило: родительный падеж"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w5-l2-eda-s4" title="4. Я хотел бы" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
+    <cosy-instruction>🔑 Прочитай правило.</cosy-instruction>
+    <ul>
+          <li><strong>Я хотел бы кофе, пожалуйста.</strong></li>
+          <li><strong>Счёт, пожалуйста.</strong></li>
+          <li><strong>Я хотел бы</strong> — вежливее, чем «я хочу».</li>
+          <li>Можно и так : <strong>дайте, пожалуйста</strong>.</li>
+        </ul>
+    <p>В кафе говорят <strong>я хотел бы…</strong> или <strong>дайте, пожалуйста…</strong>. «Я хочу» звучит резко.</p>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… кофе, пожалуйста.</cosy-test-question-text>
+            <cosy-test-item correct="true">Я хотел бы</cosy-test-item>
+            <cosy-test-item>Я хочу</cosy-test-item>
+            <cosy-test-item>Мне нравится</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… , пожалуйста.</cosy-test-question-text>
+            <cosy-test-item correct="true">Счёт</cosy-test-item>
+            <cosy-test-item>Цена</cosy-test-item>
+            <cosy-test-item>Сдача</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Я хотел бы … чая.</cosy-test-question-text>
+            <cosy-test-item correct="true">чашку</cosy-test-item>
+            <cosy-test-item>один</cosy-test-item>
+            <cosy-test-item>это</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/povelitelnoe-naklonenie.html" label="Полное правило: повелительное наклонение"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w5-l2-eda-s5" title="5. Практика: моя еда" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>✅ Понятно?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Я хочу … воды.</cosy-test-question-text>
+            <cosy-test-item correct="true">немного</cosy-test-item>
+            <cosy-test-item>один</cosy-test-item>
+            <cosy-test-item>этот</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Я не ем … .</cosy-test-question-text>
+            <cosy-test-item correct="true">сыр</cosy-test-item>
+            <cosy-test-item>сыра один</cosy-test-item>
+            <cosy-test-item>один сыр</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… супа, пожалуйста.</cosy-test-question-text>
+            <cosy-test-item correct="true">Тарелку</cosy-test-item>
+            <cosy-test-item>Одна</cosy-test-item>
+            <cosy-test-item>Это</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Я хотел бы хлеба.</cosy-select-item-title>
+      <cosy-select-item-title>Я хотел бы один хлеб.</cosy-select-item-title>
+      <cosy-select-item-title correct="true">Я не пью чай.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Читай: A + B. Потом поменяйтесь.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w5-l2-eda-s6" title="6. Звуки: щ, ж и ударение" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+    <cosy-instruction>🔊 Слушай. Повторяй за мной.</cosy-instruction>
+    <cosy-blockquote>хлеб /xlʲep/ — х и л мягкие
+    сыр /sɨr/ — ы
+    вода /vɐˈda/ — ударение на а
+    кофе /ˈkofʲɪ/ — о как /o/
+    счёт /ɕːɵt/ — щ = /ɕː/</cosy-blockquote>
+    <ul>
+          <li>В слове <strong>вода</strong> ударение на второй слог: вода́.</li>
+          <li><strong>счёт</strong> начинается с долгого мягкого /ɕː/.</li>
+          <li>В <strong>хлеб</strong> «х» и «л» мягкие: /xlʲep/.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>« вода » — ударение на …</cosy-test-question-text>
+            <cosy-test-item correct="true">второй слог</cosy-test-item>
+            <cosy-test-item>первый слог</cosy-test-item>
+            <cosy-test-item>нет ударения</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>« счёт » начинается с …</cosy-test-question-text>
+            <cosy-test-item correct="true">/ɕː/</cosy-test-item>
+            <cosy-test-item>/ʃ/</cosy-test-item>
+            <cosy-test-item>/s/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w5-l2-eda-s7" title="7. Еда или питьё?" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
+    <cosy-instruction>📦 Положи каждое слово в свою коробку.</cosy-instruction>
+    <cosy-sort id="ru-w5l2-sort">
+      <cosy-sort-box label="еда" emoji="🍽️"/>
+      <cosy-sort-box label="питьё" emoji="🥛"/>
+      <cosy-sort-item box="0">хлеб</cosy-sort-item>
+      <cosy-sort-item box="0">сыр</cosy-sort-item>
+      <cosy-sort-item box="0">бутерброд</cosy-sort-item>
+      <cosy-sort-item box="0">суп</cosy-sort-item>
+      <cosy-sort-item box="1">вода</cosy-sort-item>
+      <cosy-sort-item box="1">кофе</cosy-sort-item>
+      <cosy-sort-item box="1">чай</cosy-sort-item>
+      <cosy-sort-item box="1">молоко</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w5-l2-eda-s8" title="8. Диалог: в кафе" stage="input" banner="lessons/_media/banners/ru-dialogue.jpg">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Здравствуйте. Что вы будете?
+    B: Я хотел бы кофе, пожалуйста.
+    A: А что-нибудь поесть?
+    B: Бутерброд с сыром.
+    A: Вот, пожалуйста.
+    B: Спасибо. Счёт, пожалуйста.
+    A: Восемь евро.
+    B: Картой, пожалуйста.</cosy-blockquote>
+    <cosy-instruction>📚 4 слов. Прочитай, что они значат.</cosy-instruction>
+    <cosy-vocabulary title="Новые слова" language="ru">
+      <cosy-vocabulary-item word="что-нибудь поесть" pos="noun" cosydata="" definition="немного еды" example="Что-нибудь поесть?"/>
+      <cosy-vocabulary-item word="картой" pos="noun" cosydata="" definition="оплата картой" example="Картой, пожалуйста."/>
+      <cosy-vocabulary-item word="восемь евро" pos="noun" cosydata="" definition="цена" example="Восемь евро."/>
+      <cosy-vocabulary-item word="вот" pos="particle" cosydata="ru:vot:particle" definition="Указательная частица, выделяющая предмет или момент." example="Вот мой дом."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Понятно?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Что вы …?</cosy-test-question-text>
+            <cosy-test-item correct="true">будете</cosy-test-item>
+            <cosy-test-item>будет</cosy-test-item>
+            <cosy-test-item>быть</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… , пожалуйста.</cosy-test-question-text>
+            <cosy-test-item correct="true">Картой</cosy-test-item>
+            <cosy-test-item>Карта</cosy-test-item>
+            <cosy-test-item>Карту есть</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Бутерброд … сыром.</cosy-test-question-text>
+            <cosy-test-item correct="true">с</cosy-test-item>
+            <cosy-test-item>из</cosy-test-item>
+            <cosy-test-item>на</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Читай диалог вместе с учителем.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w5-l2-eda-s9" title="9. Спроси о еде" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Что она ест на завтрак?
+    B: Хлеб и сыр.
+    A: Она пьёт чай?
+    B: Нет, она не пьёт чай.
+    A: А на обед?
+    B: Бутерброд и воду.</cosy-blockquote>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-input placeholder="На завтрак она ест … . Она не пьёт … ."></cosy-input>
+    <cosy-instruction>👥 Читай: A + B. Потом поменяйтесь.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w5-l2-eda-s10" title="10. Моя еда" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>На завтрак я ем … .
+    На обед я ем … .
+    Я пью … .
+    Я не ем … .</cosy-blockquote>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-input placeholder="На завтрак я ем … и пью … ."></cosy-input>
+    <cosy-instruction>🗣️ Скажи вслух.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w5-l2-eda-s11" title="11. Конец" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+    <cosy-instruction>✅ Сегодня ты знаешь:</cosy-instruction>
+    <ul>
+          <li>двенадцать слов: хлеб, сыр, вода, кофе, чай, яблоко, бутерброд, суп, рис, овощи, торт, счёт ;</li>
+          <li>количество и отрицание — родительный: немного хлеба, стакан воды, не пью кофе ;</li>
+          <li>Я хотел бы кофе, пожалуйста. · Счёт, пожалуйста. ;</li>
+          <li>и круг закрыт: «кофе или чай?» из урока 1 теперь заказ, который ты умеешь сделать.</li>
+        </ul>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>На завтрак я ем … . Я хотел бы … , пожалуйста.</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Дома: напиши свои три приёма пищи, потом закажи в кафе вслух, и прочитай диалог два раза.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

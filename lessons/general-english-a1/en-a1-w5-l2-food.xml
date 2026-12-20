@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="en-a1-w5-l2-food" level="A1" language="en"
+             title="Week 5 · Lesson 2 — Food" unit="Week 5 — Clothes and food">
+  <cosy-slide id="en-a1-w5-l2-food-s1" title="1. What do you have for breakfast?" stage="warm-up" banner="lessons/_media/banners/task-warm-up.jpg">
+    <cosy-instruction>👀 Look. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>A: What do you have for breakfast?
+    B: Bread, cheese and coffee.
+    A: And for lunch?
+    B: A sandwich and some water.
+    A: Do you drink tea?
+    B: No, I don’t drink tea.</cosy-blockquote>
+    <cosy-instruction>🙋 Say it.</cosy-instruction>
+    <cosy-input placeholder="For breakfast I have … ."></cosy-input>
+    <cosy-instruction>🔁 Once more. Slowly.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w5-l2-food-s2" title="2. Twelve words of food" stage="input" banner="lessons/_media/banners/en-vocabulary.jpg">
+    <cosy-instruction>🔗 Word → picture.</cosy-instruction>
+    <cosy-match id="en-w5l2-match">
+      <cosy-match-item src="lessons/_media/food/food-bread.svg" alt="1" answer="bread"/>
+      <cosy-match-item src="lessons/_media/food/food-cheese.svg" alt="2" answer="cheese"/>
+      <cosy-match-item src="lessons/_media/food/food-water.svg" alt="3" answer="water"/>
+      <cosy-match-item src="lessons/_media/food/food-coffee.svg" alt="4" answer="coffee"/>
+      <cosy-match-item src="lessons/_media/food/food-tea.svg" alt="5" answer="tea"/>
+      <cosy-match-item src="lessons/_media/food/food-apple.svg" alt="6" answer="an apple"/>
+      <cosy-match-item src="lessons/_media/food/food-sandwich.svg" alt="7" answer="a sandwich"/>
+      <cosy-match-item src="lessons/_media/food/food-soup.svg" alt="8" answer="soup"/>
+      <cosy-match-item src="lessons/_media/food/food-rice.svg" alt="9" answer="rice"/>
+      <cosy-match-item src="lessons/_media/food/food-vegetables.svg" alt="10" answer="vegetables"/>
+      <cosy-match-item src="lessons/_media/food/food-cake.svg" alt="11" answer="a cake"/>
+      <cosy-match-item src="lessons/_media/food/food-bill.svg" alt="12" answer="the bill"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 words. Read what they mean.</cosy-instruction>
+    <cosy-vocabulary title="Food" language="en">
+      <cosy-vocabulary-item word="bread" icon="lessons/_media/food/food-bread.svg" pos="noun" cosydata="en:bread:noun" definition="a baked food made from flour" example="She bought fresh bread at the bakery."/>
+      <cosy-vocabulary-item word="cheese" icon="lessons/_media/food/food-cheese.svg" pos="noun" cosydata="en:cheese:noun" definition="a solid food made from milk" example="I ate bread and cheese for lunch."/>
+      <cosy-vocabulary-item word="water" icon="lessons/_media/food/food-water.svg" pos="verb" cosydata="en:water:verb" definition="to pour liquid on plants" example="Water the plants every morning."/>
+      <cosy-vocabulary-item word="coffee" icon="lessons/_media/food/food-coffee.svg" pos="noun" cosydata="en:coffee:noun" definition="a hot brown drink" example="Coffee!"/>
+      <cosy-vocabulary-item word="tea" icon="lessons/_media/food/food-tea.svg" pos="noun" cosydata="en:tea:noun" definition="a hot drink from leaves" example="Tea!"/>
+      <cosy-vocabulary-item word="an apple" icon="lessons/_media/food/food-apple.svg" pos="noun" cosydata="en:apple:noun" definition="a round firm fruit with red skin" example="She ate a sweet red apple."/>
+      <cosy-vocabulary-item word="a sandwich" icon="lessons/_media/food/food-sandwich.svg" pos="noun" cosydata="en:sandwich:noun" definition="two bread slices with filling" example="She made a cheese sandwich."/>
+      <cosy-vocabulary-item word="soup" icon="lessons/_media/food/food-soup.svg" pos="noun" cosydata="en:soup:noun" definition="hot liquid food cooked with vegetables" example="Drink hot vegetable soup today."/>
+      <cosy-vocabulary-item word="rice" icon="lessons/_media/food/food-rice.svg" pos="noun" cosydata="en:rice:noun" definition="small grains from a plant that are cooked and eaten" example="We eat rice with dinner."/>
+      <cosy-vocabulary-item word="vegetables" icon="lessons/_media/food/food-vegetables.svg" pos="noun" cosydata="" definition="carrots, tomatoes, beans"/>
+      <cosy-vocabulary-item word="a cake" icon="lessons/_media/food/food-cake.svg" pos="noun" cosydata="en:cake:noun" definition="a sweet food often eaten at parties" example="We ate chocolate cake at the party."/>
+      <cosy-vocabulary-item word="the bill" icon="lessons/_media/food/food-bill.svg" pos="noun" cosydata="en:bill:noun" definition="A document that shows how much you need to pay for something." example="Pay the restaurant bill now."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Join the pairs.</cosy-instruction>
+    <cosy-pairs id="en-w5l2-pairs">
+      <cosy-pair left="bread" right="baker"/>
+      <cosy-pair left="water" right="glass"/>
+      <cosy-pair left="soup" right="spoon"/>
+      <cosy-pair left="bill" right="price"/>
+      </cosy-pairs>
+    <cosy-instruction>↔️ Twelve words of food: join each with what it is or when you eat it.</cosy-instruction>
+    <cosy-pairs id="en-w5l2-definitions">
+      <cosy-pair left="bread" right="you buy it at the baker’s, in a long loaf"/>
+      <cosy-pair left="cheese" right="it is yellow, you put it on bread"/>
+      <cosy-pair left="water" right="you drink it every day, from a glass"/>
+      <cosy-pair left="coffee" right="a hot black drink, in the morning"/>
+      <cosy-pair left="tea" right="a hot drink, sometimes with milk"/>
+      <cosy-pair left="an apple" right="a red or green fruit"/>
+      <cosy-pair left="a sandwich" right="two slices of bread with something inside"/>
+      <cosy-pair left="soup" right="you eat it hot, with a spoon"/>
+      <cosy-pair left="rice" right="small white grains, in a bowl"/>
+      <cosy-pair left="vegetables" right="carrots, tomatoes, beans"/>
+      <cosy-pair left="a cake" right="a sweet slice, for a birthday"/>
+      <cosy-pair left="the bill" right="the paper with the price, at the end of the meal"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w5-l2-food-s3" title="3. Some bread, no tea" stage="grammar" banner="lessons/_media/banners/en-grammar.jpg">
+    <cosy-instruction>🔑 Read the rule.</cosy-instruction>
+    <ul>
+          <li><strong>some bread</strong> · <strong>some water</strong> — you cannot count them.</li>
+          <li><strong>I drink coffee.</strong> — no article at all.</li>
+          <li><strong>I don’t drink tea.</strong> — no article in the negative either.</li>
+          <li>Not «a bread»: bread, cheese, rice, soup have no plural here.</li>
+        </ul>
+    <p>Bread, cheese, water, coffee, tea, rice and soup cannot be counted, so they take no «a» and no plural: <strong>some bread</strong>, <strong>bread</strong>, never «a bread». An apple and a sandwich can be counted, so they keep their article.</p>
+    <cosy-instruction>✍️ Choose.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>I’d like … bread.</cosy-test-question-text>
+            <cosy-test-item correct="true">some</cosy-test-item>
+            <cosy-test-item>a</cosy-test-item>
+            <cosy-test-item>an</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>I don’t drink … .</cosy-test-question-text>
+            <cosy-test-item correct="true">tea</cosy-test-item>
+            <cosy-test-item>a tea</cosy-test-item>
+            <cosy-test-item>teas</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… are on the table.</cosy-test-question-text>
+            <cosy-test-item correct="true">Two apples</cosy-test-item>
+            <cosy-test-item>Two breads</cosy-test-item>
+            <cosy-test-item>Two rices</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/en/grammar/a1/topics/countable-uncountable.html" label="The full rule: countable and uncountable"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w5-l2-food-s4" title="4. I’d like …" stage="grammar" banner="lessons/_media/banners/en-grammar.jpg">
+    <cosy-instruction>🔑 Read the rule.</cosy-instruction>
+    <ul>
+          <li><strong>I’d like a coffee, please.</strong></li>
+          <li><strong>Can I have the bill, please?</strong></li>
+          <li><strong>I’d like</strong> = I would like — politer than «I want».</li>
+          <li>«Please» goes at the end, after a comma.</li>
+        </ul>
+    <p>In a café you say <strong>I’d like…</strong> or <strong>Can I have…?</strong>, never «I want». Both take <strong>please</strong> at the end.</p>
+    <cosy-instruction>✍️ Choose.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… a coffee, please.</cosy-test-question-text>
+            <cosy-test-item correct="true">I’d like</cosy-test-item>
+            <cosy-test-item>I want</cosy-test-item>
+            <cosy-test-item>I like</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Can I … the bill, please?</cosy-test-question-text>
+            <cosy-test-item correct="true">have</cosy-test-item>
+            <cosy-test-item>has</cosy-test-item>
+            <cosy-test-item>having</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>I’d like a tea, … .</cosy-test-question-text>
+            <cosy-test-item correct="true">please</cosy-test-item>
+            <cosy-test-item>thanks you</cosy-test-item>
+            <cosy-test-item>please you</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/en/grammar/a1/topics/id-like.html" label="The full rule: I’d like"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w5-l2-food-s5" title="5. Practice: my meals" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>✅ Did you get it?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>I’d like … water.</cosy-test-question-text>
+            <cosy-test-item correct="true">some</cosy-test-item>
+            <cosy-test-item>a</cosy-test-item>
+            <cosy-test-item>an</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>I don’t eat … .</cosy-test-question-text>
+            <cosy-test-item correct="true">cheese</cosy-test-item>
+            <cosy-test-item>a cheese</cosy-test-item>
+            <cosy-test-item>cheeses</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… the bill, please.</cosy-test-question-text>
+            <cosy-test-item correct="true">Can I have</cosy-test-item>
+            <cosy-test-item>Can I has</cosy-test-item>
+            <cosy-test-item>I can have</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Choose.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">I’d like some bread.</cosy-select-item-title>
+      <cosy-select-item-title>I’d like a bread.</cosy-select-item-title>
+      <cosy-select-item-title correct="true">I don’t drink tea.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Read: A + B. Then swap.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w5-l2-food-s6" title="6. Sounds: the food words" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+    <cosy-instruction>🔊 Listen. Say it with me.</cosy-instruction>
+    <cosy-blockquote>bread /bred/ — «ea» = /e/
+    cheese /tʃiːz/ — «ee» = /iː/
+    water /ˈwɔː.tə/ — the t is soft
+    soup /suːp/ — long u
+    vegetables /ˈvedʒ.tə.bəlz/ — three syllables</cosy-blockquote>
+    <ul>
+          <li><strong>bread</strong> does not rhyme with «bead»: /bred/.</li>
+          <li><strong>vegetables</strong> is said in three syllables: /ˈvedʒtəbəlz/.</li>
+          <li><strong>soup</strong> rhymes with «group», not with «up».</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>«bread» rhymes with …</cosy-test-question-text>
+            <cosy-test-item correct="true">red</cosy-test-item>
+            <cosy-test-item>bead</cosy-test-item>
+            <cosy-test-item>braid</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>«vegetables» has … syllables</cosy-test-question-text>
+            <cosy-test-item correct="true">three</cosy-test-item>
+            <cosy-test-item>four</cosy-test-item>
+            <cosy-test-item>five</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w5-l2-food-s7" title="7. Food or drink?" stage="grammar" banner="lessons/_media/banners/en-grammar.jpg">
+    <cosy-instruction>📦 Put each word in its box.</cosy-instruction>
+    <cosy-sort id="en-w5l2-sort">
+      <cosy-sort-box label="food" emoji="🍽️"/>
+      <cosy-sort-box label="drink" emoji="🥛"/>
+      <cosy-sort-item box="0">bread</cosy-sort-item>
+      <cosy-sort-item box="0">cheese</cosy-sort-item>
+      <cosy-sort-item box="0">a sandwich</cosy-sort-item>
+      <cosy-sort-item box="0">soup</cosy-sort-item>
+      <cosy-sort-item box="1">water</cosy-sort-item>
+      <cosy-sort-item box="1">coffee</cosy-sort-item>
+      <cosy-sort-item box="1">tea</cosy-sort-item>
+      <cosy-sort-item box="1">a glass of milk</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w5-l2-food-s8" title="8. The dialogue: in a café" stage="input" banner="lessons/_media/banners/en-dialogue.jpg">
+    <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>A: Good morning. What would you like?
+    B: I’d like a coffee, please.
+    A: Anything to eat?
+    B: Yes, a sandwich with cheese.
+    A: Here you are.
+    B: Thank you. Can I have the bill, please?
+    A: Of course. That’s eight euros.
+    B: Card, please.</cosy-blockquote>
+    <cosy-instruction>📚 4 words. Read what they mean.</cosy-instruction>
+    <cosy-vocabulary title="New words" language="en">
+      <cosy-vocabulary-item word="anything to eat" pos="noun" cosydata="" definition="something to eat" example="Anything to eat?"/>
+      <cosy-vocabulary-item word="of course" pos="noun" cosydata="" definition="yes, certainly" example="Of course."/>
+      <cosy-vocabulary-item word="That’s eight euros" pos="noun" cosydata="" definition="the price is eight euros" example="That’s eight euros."/>
+      <cosy-vocabulary-item word="card" pos="noun" cosydata="en:card:noun" definition="a plastic thing for paying" example="Card!"/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Did you get it?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>What would you …?</cosy-test-question-text>
+            <cosy-test-item correct="true">like</cosy-test-item>
+            <cosy-test-item>want like</cosy-test-item>
+            <cosy-test-item>liking</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Anything … eat?</cosy-test-question-text>
+            <cosy-test-item correct="true">to</cosy-test-item>
+            <cosy-test-item>for</cosy-test-item>
+            <cosy-test-item>at</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… eight euros.</cosy-test-question-text>
+            <cosy-test-item correct="true">That’s</cosy-test-item>
+            <cosy-test-item>This are</cosy-test-item>
+            <cosy-test-item>That are</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Read the dialogue with the teacher.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w5-l2-food-s9" title="9. Ask what someone eats" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>A: What does she have for breakfast?
+    B: Bread and coffee.
+    A: Does she drink tea?
+    B: No, she doesn’t drink tea.
+    A: And for lunch?
+    B: A sandwich and some water.</cosy-blockquote>
+    <cosy-instruction>✍️ Write.</cosy-instruction>
+    <cosy-input placeholder="For breakfast she has … . She doesn’t drink … ."></cosy-input>
+    <cosy-instruction>👥 Read: A + B. Then swap.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w5-l2-food-s10" title="10. My meals" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+    <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>For breakfast I have … .
+    For lunch I have … .
+    I drink … .
+    I don’t eat … .</cosy-blockquote>
+    <cosy-instruction>✍️ Write.</cosy-instruction>
+    <cosy-input placeholder="For breakfast I have … and I drink … ."></cosy-input>
+    <cosy-instruction>🗣️ Say it out loud.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w5-l2-food-s11" title="11. The end" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+    <cosy-instruction>✅ Today you know:</cosy-instruction>
+    <ul>
+          <li>twelve words: bread, cheese, water, coffee, tea, an apple, a sandwich, soup, rice, vegetables, a cake, the bill;</li>
+          <li>uncountable nouns take no «a»: some bread, some water;</li>
+          <li>I’d like a coffee, please. · Can I have the bill, please?;</li>
+          <li>and you close the circle: «a coffee or a tea?» from lesson 1 is now an order you can place.</li>
+        </ul>
+    <cosy-instruction>✍️ Write.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>For breakfast I have … . I’d like … , please.</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Home: write your three meals, then order in a café out loud, and read the dialogue twice.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>
