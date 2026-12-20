@@ -2924,6 +2924,15 @@ roadmaps: `node scripts/build-platform-stats.js`, `node scripts/audit-course-fam
   hero takes `task-homework.png`; the Speaking, Writing and Listening sections take their own. Both
   renderers drop an image whose file 404s (`data-task-banner` in `homework-page.js`,
   `data-slide-banner` in `lesson-skin.js`), so a slot without artwork leaves a clean page.
-- **Images pasted into an OpenHands chat do not land on disk.** There is no file to copy: a request to
-  "upload the banner I sent" needs the bytes saved in the repo or a URL to fetch. Verified 2026-12-20
-  by scanning the filesystem for recently written PNG/JPEG signatures.
+- **A pasted image is not on disk, but it is in the conversation event log.** `ls` of the repo and a
+  filesystem scan for image signatures find nothing, which is why "upload the banner I sent" looked
+  impossible; the bytes are base64 data URLs in the `image_urls` of the user's `MessageEvent`, under
+  `/var/openhands/conversations/<id>/events/event-*.json`. Read them in timestamp order, match the
+  message text ("1st is for listening, 2nd for pronunciation"), and decode `image_urls` in order —
+  that is how the nine `task-*.jpg` banners were recovered on 2026-12-20. Do not ask the user to
+  re-send an image that is already in the log.
+- The nine task banners are `warm-up, vocabulary, dialogue, grammar, pronunciation, practice,
+  speaking, writing, outro`, plus `listening`, `reading` and `homework` for the homework page. They
+  ship as JPEG at 1344×756 (≈180 KB each, re-encoded from the user's PNGs with a canvas at q92):
+  the PNG originals were 930 KB, and a deck holds seven banners, so PNG would have put ~6 MB on every
+  lesson page.

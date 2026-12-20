@@ -137,7 +137,7 @@
     return global.COSY_BASE_PATH || '';
   }
 
-  const SECTION_BANNERS = { speaking: 'task-speaking.png', writing: 'task-writing.png', listening: 'task-listening.png' };
+  const SECTION_BANNERS = { speaking: 'task-speaking.jpg', writing: 'task-writing.jpg', listening: 'task-listening.jpg' };
 
   // The banner is decoration: if the file is not deployed the image is dropped on error, so the
   // heading never renders as a broken-image icon.
@@ -484,7 +484,7 @@
 
         <main class="hw-main">
           <section class="hw-hero">
-            ${bannerImg('task-homework.png', 'hw-hero__banner')}
+            ${bannerImg('task-homework.jpg', 'hw-hero__banner')}
             <div class="hw-hero__copy">
               <p class="hw-eyebrow">${escapeHtml(t('homework.kicker'))} · ${escapeHtml(lesson.level || '')}</p>
               <h1>${escapeHtml(lesson.title)}</h1>

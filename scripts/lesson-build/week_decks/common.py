@@ -298,7 +298,7 @@ def apply_section_banners(deck):
 def banner_path(lang, kind):
     if kind in LANGUAGE_BANNERS:
         return f'{MEDIA}banners/{lang}-{kind}.jpg'
-    return f'{MEDIA}banners/task-{kind}.png'
+    return f'{MEDIA}banners/task-{kind}.jpg'
 
 
 def _load_cosydata():
