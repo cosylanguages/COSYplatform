@@ -7,8 +7,6 @@ says it.
 """
 from .common import Deck, S, CREDIT, ins, image, quote, inp, rec, match, vocab, pairs, test, select, sort, link, essay, bullets, para, word
 
-SCENES = 'family-scenes/'
-BUSTS = 'people/'
 FAMILY = 'family/'
 
 WORDS = {
@@ -97,10 +95,6 @@ POS = {
            'ουσιαστικό (θηλυκό)', 'ουσιαστικό (θηλυκό)', 'ουσιαστικό (αρσενικό)',
            'ουσιαστικό (αρσενικό)', 'ουσιαστικό (θηλυκό)'],
 }
-
-
-def icon_path(name):
-    return (SCENES if name.startswith('icon-') else BUSTS) + name + '.svg'
 
 
 SLUGS = {
@@ -570,7 +564,7 @@ T['el'] = dict(
 def build(lang):
     t = T[lang]
     s = S[lang]
-    words = [word(lang, text, icon_path(paths[1]), definition, example, pos=POS[lang][i])
+    words = [word(lang, text, FAMILY + paths[0] + '.png', definition, example, pos=POS[lang][i])
              for i, (text, paths, definition, example) in enumerate(WORDS[lang])]
     scenes = [FAMILY + paths[0] + '.png' for _, paths, _, _ in WORDS[lang]]
     n = len(words)

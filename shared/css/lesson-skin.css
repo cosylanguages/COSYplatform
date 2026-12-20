@@ -343,7 +343,7 @@
 .cosy-vocab__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 4px 0 8px; }
 .cosy-vocab__title { font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ls-sage-dark, #4f6b57); font-weight: 700; }
 .cosy-vocab-item { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; padding: 9px 0; border-top: 1px solid color-mix(in srgb, var(--ls-teal, #2a8f8f) 16%, transparent); }
-.cosy-vocab-item__icon { flex: 0 0 auto; width: 40px; height: 40px; object-fit: contain; padding: 4px; border-radius: 12px; background: var(--ls-paper, #fffdf7); }
+.cosy-vocab-item__icon { flex: 0 0 auto; width: 56px; height: 42px; object-fit: contain; padding: 2px; border-radius: 10px; background: var(--ls-paper, #fffdf7); }
 
 /* Multiple-choice questions (cosy-test) — shared by every renderer */
 .cosy-test-question { background: #f7f9fc; border: 1px solid #e7eaf3; border-radius: 14px; padding: 16px 18px; margin: 12px 0; }
