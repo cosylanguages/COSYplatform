@@ -572,6 +572,14 @@ practice, `What is it? It is …` with `but`/`or`, gender, sounds, the menu + fr
   with `lessons/`. Only the opening slide carries one. Deck modules set it with `deck.banners = {0: …}`
   in `Deck.xml()`. Banners live in `lessons/_media/banners/` and ship as JPEG q88: the same artwork as
   PNG is 1.1 MB against 190 KB.
+- **One slide of a lesson can take its own art.** `LESSON_SLIDE_BANNERS` in `week_decks/common.py` maps
+  `{lesson id: {slide index: file}}` and wins over the kind rule. Lesson 1 needs it because both word
+  slides are `input` + `cosy-match`, so the kind alone gave the café picture to the greetings slide as
+  well; the café art is on index 2 only (`Al bar: sei parole nuove` / `Στο καφέ: έξι νέες λέξεις`).
+- **The café banners are localised the same way as the openers.** `it-a1-w1-l1-cafe.jpg` says `Al
+  caffè`, `el-a1-w1-l1-cafe.jpg` says `Στο καφέ`; the English words were painted out of the teal
+  panel and replaced in Nunito on the original baselines (cap 117 px, baselines 361 and 513). The
+  user supplies these as PNG pairs; only the q90 JPEG goes in the tree.
 - **Section banners are assigned, not hand-written.** `apply_section_banners()` in
   `week_decks/common.py` puts `{lang}-vocabulary.jpg` on an `input` slide carrying `cosy-match` or
   `cosy-pairs`, `{lang}-dialogue.jpg` on an `input` slide carrying `cosy-blockquote`, and

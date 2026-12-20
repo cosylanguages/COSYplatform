@@ -242,6 +242,12 @@ LESSON_BANNERS = {
     'ru-a1-w1-l1-zdravstvuyte-kofe-ili-chay': {'warm-up': 'ru-a1-w1-l1-hello.jpg'},
     'el-a1-w1-l1-geia-sou-kafes-i-tsai': {'warm-up': 'el-a1-w1-l1-hello.jpg'},
 }
+# One slide of one lesson, by 0-based index, when its kind is shared with a neighbour: lesson 1 has two
+# `input` word slides (greetings, then the café words) and only the second is about the café.
+LESSON_SLIDE_BANNERS = {
+    'it-a1-w1-l1-ciao-caffe-o-te': {2: 'it-a1-w1-l1-cafe.jpg'},
+    'el-a1-w1-l1-geia-sou-kafes-i-tsai': {2: 'el-a1-w1-l1-cafe.jpg'},
+}
 # Stage -> banner kind, for the stages whose name is already the whole story.
 STAGE_KINDS = {
     'grammar': 'grammar',
@@ -296,11 +302,15 @@ def apply_section_banners(deck):
     are rebuilt.
     """
     for index, (_title, stage, elements) in enumerate(deck.slides):
+        if index in deck.banners:
+            continue
+        slide_art = LESSON_SLIDE_BANNERS.get(deck.ident, {}).get(index)
         kind = section_kind(stage, elements)
-        if kind and index not in deck.banners:
-            path = lesson_banner_path(deck.ident, kind) or banner_path(deck.lang, kind)
-            if os.path.exists(os.path.join(REPO, path)):
-                deck.banners[index] = path
+        if not (slide_art or kind):
+            continue
+        path = f'{MEDIA}banners/{slide_art}' if slide_art else (lesson_banner_path(deck.ident, kind) or banner_path(deck.lang, kind))
+        if os.path.exists(os.path.join(REPO, path)):
+            deck.banners[index] = path
     return deck
 
 
