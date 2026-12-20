@@ -275,6 +275,22 @@ class Deck:
         return os.path.join(REPO, 'lessons', FOLDERS[self.lang], self.ident + '.xml')
 
 
+def add_board(slides, index, board_id, label, board_pairs, words):
+    """Append a matching board to the end of one slide, keeping its title and stage.
+
+    ``words`` is the slide's own word list: a board that introduces a word the lesson did not teach
+    is a vocabulary page the learner cannot do, so the build fails instead.
+    """
+    taught = {row['word'] for row in words}
+    missing = [left for left, _ in board_pairs if left not in taught]
+    assert not missing, f'{board_id}: not on the word list: {missing}'
+    glosses = [right for _, right in board_pairs]
+    assert len(set(glosses)) == len(glosses), f'{board_id}: two words share a gloss'
+    title, stage, elements = slides[index]
+    extra = [ins(label), pairs(board_id, board_pairs)]
+    return slides[:index] + [(title, stage, list(elements) + extra)] + slides[index + 1:]
+
+
 # --- COSYdata ---------------------------------------------------------------------------------
 
 _COSYDATA = None

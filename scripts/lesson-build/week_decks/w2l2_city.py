@@ -4,7 +4,7 @@ This closes the unit by putting the jobs from lesson 1 into the places: «the do
 hospital». The place words come with the preposition each language needs — in a / dans une / in una
 / в школе / σε σχολείο — because «where» is where beginners stop speaking.
 """
-from .common import Deck, S, CREDIT, ins, quote, inp, rec, match, vocab, pairs, test, select, sort, link, essay, bullets, para, word
+from .common import Deck, add_board, S, CREDIT, ins, quote, inp, rec, match, vocab, pairs, test, select, sort, link, essay, bullets, para, word
 
 CITY = 'city/'
 WORDS = {
@@ -471,6 +471,40 @@ T['el'] = dict(
 )
 
 
+# Twelve glosses in the order of WORDS: what you do in the place, in the second person, because that
+# is the sentence the learner will say. « on y emprunte des livres » can only be the library.
+GLOSS = {
+    'en': ['children learn there', 'ill people are treated there', 'you take money out there',
+           'you buy medicine there', 'you do your shopping there', 'you walk there, there are trees',
+           'trains leave from here', 'you watch films there', 'you eat there',
+           'you borrow books there', 'you do sport there', 'you drink coffee there'],
+    'fr': ['les enfants y apprennent', 'on y soigne les malades', 'on y retire de l’argent',
+           'on y achète des médicaments', 'on y fait les courses', 'on y marche, il y a des arbres',
+           'les trains partent d’ici', 'on y regarde des films', 'on y mange',
+           'on y emprunte des livres', 'on y fait du sport', 'on y boit un café'],
+    'it': ['i bambini imparano', 'si curano i malati', 'si prendono i soldi',
+           'si comprano le medicine', 'si fa la spesa', 'si cammina, ci sono gli alberi',
+           'i treni partono da qui', 'si guardano i film', 'si mangia',
+           'si prendono in prestito i libri', 'si fa sport', 'si beve un caffè'],
+    'ru': ['там учатся дети', 'там лечат больных', 'там берут деньги', 'там покупают лекарства',
+           'там делают покупки', 'там гуляют, есть деревья', 'отсюда уходят поезда',
+           'там смотрят фильмы', 'там едят', 'там берут книги', 'там занимаются спортом',
+           'там пьют кофе'],
+    'el': ['εκεί μαθαίνουν τα παιδιά', 'εκεί γιατρεύουν τους άρρωστους', 'εκεί παίρνεις λεφτά',
+           'εκεί αγοράζεις φάρμακα', 'εκεί κάνεις τα ψώνια', 'εκεί περπατάς, έχει δέντρα',
+           'από εδώ φεύγουν τα τρένα', 'εκεί βλέπεις ταινίες', 'εκεί τρως',
+           'εκεί δανείζεσαι βιβλία', 'εκεί κάνεις γυμναστική', 'εκεί πίνεις καφέ'],
+}
+
+REVIEW = {
+    'en': '↔️ Twelve places: join each place with what you do there.',
+    'fr': '↔️ Douze lieux : relie chaque lieu à ce qu’on y fait.',
+    'it': '↔️ Dodici luoghi: unisci ogni luogo a ciò che si fa lì.',
+    'ru': '↔️ Двенадцать мест: соедини место с тем, что там делают.',
+    'el': '↔️ Δώδεκα μέρη: ένωσε κάθε μέρος μ’ αυτό που κάνεις εκεί.',
+}
+
+
 def build(lang):
     t = T[lang]
     s = S[lang]
@@ -567,4 +601,7 @@ def build(lang):
             CREDIT,
         ]),
     ]
+    board = [(row['word'], gloss) for row, gloss in zip(words, GLOSS[lang])]
+    assert len(board) == len(words), f'{lang}: {len(board)} glosses for {len(words)} words'
+    slides = add_board(slides, 1, f'{lang}-w2l2-definitions', REVIEW[lang], board, words)
     return Deck(lang, 'w2-l2', SLUGS[lang], t['title'], t['unit'], slides)

@@ -5,7 +5,7 @@ before they can say whose brother is whose. The Russian deck teaches «У мен
 иметь, and the Greek deck puts the possessive after the noun, because that is how the language
 says it.
 """
-from .common import MEDIA, Deck, S, CREDIT, ins, image, quote, inp, rec, match, vocab, pairs, test, select, sort, link, essay, bullets, para, word, table, with_table, TABLE_HINTS
+from .common import MEDIA, Deck, S, CREDIT, add_board, ins, image, quote, inp, rec, match, vocab, pairs, test, select, sort, link, essay, bullets, para, word, table, with_table, TABLE_HINTS
 
 FAMILY = 'family/'
 
@@ -600,11 +600,8 @@ REVIEW = {
 def _with_definition_review(slides, lang, words):
     glosses = GLOSS[lang]
     assert len(glosses) == len(words), f'{lang}: {len(glosses)} glosses for {len(words)} words'
-    title, stage, elements = slides[1]
-    extra = [ins(REVIEW[lang]),
-             pairs(f'{lang}-w1l3-definitions',
-                   [(row['word'], gloss) for row, gloss in zip(words, glosses)])]
-    return slides[:1] + [(title, stage, list(elements) + extra)] + slides[2:]
+    board = [(row['word'], gloss) for row, gloss in zip(words, glosses)]
+    return add_board(slides, 1, f'{lang}-w1l3-definitions', REVIEW[lang], board, words)
 
 
 def build(lang):

@@ -149,3 +149,38 @@ for (const [lang, [file, first, last]] of Object.entries(NUMBERS)) {
     for (const [sum] of pairs) assert.ok(!/\d/.test(sum), `${sum} is written in digits`);
   });
 }
+
+// Week 2 has two more twelve-word pages. Jobs gloss what the person does; places gloss what you do
+// there. Both boards must cover the whole word list, so a word added to the lesson cannot silently
+// fall off the review.
+const WEEK2 = {
+  en: ['lessons/general-english-a1/en-a1-w2-l1-what-do-you-do.xml',
+       'lessons/general-english-a1/en-a1-w2-l2-where-is-the-bank.xml'],
+  fr: ['lessons/general-french-a1/fr-a1-w2-l1-quest-ce-que-tu-fais.xml',
+       'lessons/general-french-a1/fr-a1-w2-l2-ou-est-la-banque.xml'],
+  it: ['lessons/general-italian-a1/it-a1-w2-l1-che-cosa-fai.xml',
+       'lessons/general-italian-a1/it-a1-w2-l2-dove-e-la-banca.xml'],
+  ru: ['lessons/general-russian-a1/ru-a1-w2-l1-kto-ty-po-professii.xml',
+       'lessons/general-russian-a1/ru-a1-w2-l2-gde-bank.xml'],
+  el: ['lessons/general-greek-a1/el-a1-w2-l1-ti-douleia-kaneis.xml',
+       'lessons/general-greek-a1/el-a1-w2-l2-pou-einai-i-trapeza.xml']
+};
+
+for (const [lang, files] of Object.entries(WEEK2)) {
+  for (const [index, file] of files.entries()) {
+    const board = `${lang}-w2l${index + 1}-definitions`;
+    test(`${lang}: week 2 lesson ${index + 1} matches twelve words to twelve glosses`, () => {
+      const xml = read(file);
+      const block = new RegExp(`<cosy-pairs id="${board}">([\\s\\S]*?)</cosy-pairs>`).exec(xml);
+      assert.ok(block, `no ${board} board`);
+      const pairs = [...block[1].matchAll(/<cosy-pair left="([^"]*)" right="([^"]*)"\/>/g)]
+        .map((m) => [m[1], m[2]]);
+      assert.equal(pairs.length, 12);
+      assert.equal(new Set(pairs.map((pair) => pair[0])).size, 12, 'no word twice');
+      assert.equal(new Set(pairs.map((pair) => pair[1])).size, 12, 'no gloss twice');
+      const vocab = [...xml.matchAll(/<cosy-vocabulary-item\b[^>]*word="([^"]*)"[^>]*>/g)]
+        .map((m) => m[1]);
+      for (const [word] of pairs) assert.ok(vocab.includes(word), `${word} is not a word of the lesson`);
+    });
+  }
+}

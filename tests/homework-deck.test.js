@@ -147,8 +147,9 @@ test('the roadmap hands out the week 1 homework in lesson order', () => {
   const homework = roadmap.sequence.filter((item) => /-hw-/.test(item.id));
   assert.deepEqual(homework.map((item) => item.id),
     ['fr-a1-w1-hw-phonetique-ou-u', 'fr-a1-w1-hw-elision-e-muet',
-     'fr-a1-w1-hw-possessifs-mon-ma-mes', 'fr-a1-w1-hw-nombres-prix-age']);
-  for (const entry of homework) assert.match(entry.unit, /Devoirs — Semaine 1/);
+     'fr-a1-w1-hw-possessifs-mon-ma-mes', 'fr-a1-w1-hw-nombres-prix-age',
+     'fr-a1-w2-hw-metiers-feminin', 'fr-a1-w2-hw-ville-il-y-a']);
+  for (const entry of homework) assert.match(entry.unit, /Devoirs — Semaine \d/);
 });
 
 // Homework 3 follows lesson 3 and drills the possessives on the lesson's own family words. The trap
@@ -223,4 +224,61 @@ test('the numbers deck pronounces the four traps', () => {
   const pron = [...numbersDoc.querySelectorAll('cosy-table')][1];
   const gaps = [...pron.querySelectorAll('cosy-table-cell[gap]')].map((cell) => cell.getAttribute('gap'));
   assert.deepEqual(gaps, ['[dø]', '[tʁwa]', '[sis]', '[ɥit]']);
+});
+
+// Week 2 homework follows the two week 2 lessons. The jobs deck carries the two French rules an
+// English speaker does not expect: no article after « être », and four feminine endings rather than
+// one. The city deck separates « il y a » (the place exists) from « est » (the place is known).
+const METIERS = join(ROOT, 'lessons', 'general-french-a1', 'fr-a1-w2-hw-metiers-feminin.xml');
+const VILLE = join(ROOT, 'lessons', 'general-french-a1', 'fr-a1-w2-hw-ville-il-y-a.xml');
+const metiersDoc = parse(readFileSync(METIERS, 'utf8'));
+const villeDoc = parse(readFileSync(VILLE, 'utf8'));
+
+test('the week 2 decks are homework, ordered after the week 1 decks', () => {
+  assert.equal(metiersDoc.documentElement.getAttribute('homework-order'), '1');
+  assert.equal(villeDoc.documentElement.getAttribute('homework-order'), '2');
+  for (const doc of [metiersDoc, villeDoc]) {
+    const list = [...doc.querySelectorAll('cosy-slide')];
+    assert.ok(list.length >= 5);
+    for (const slide of list) assert.equal(slide.getAttribute('homework'), 'true');
+  }
+});
+
+test('the jobs deck sorts the feminines by ending, not by job', () => {
+  const boxes = [...metiersDoc.querySelectorAll('cosy-sort-box')];
+  assert.deepEqual(boxes.map((box) => box.getAttribute('label')), ['-euse', '-ière', '-rice']);
+  const items = [...metiersDoc.querySelectorAll('cosy-sort-item')];
+  assert.equal(items.length, 6);
+  const expected = { chanteuse: '0', vendeuse: '0', serveuse: '0', 'cuisinière': '1', 'infirmière': '1', actrice: '2' };
+  for (const item of items) {
+    const word = item.textContent.trim();
+    assert.equal(item.getAttribute('box'), expected[word], `${word} goes to box ${expected[word]}`);
+  }
+});
+
+test('the jobs deck pairs all eight trades with their feminine', () => {
+  const table = metiersDoc.querySelector('cosy-table');
+  const rows = [...table.querySelectorAll('cosy-table-row')];
+  assert.equal(rows.length, 8);
+  const gaps = rows.map((row) => row.querySelector('cosy-table-cell[gap]').getAttribute('gap'));
+  assert.deepEqual(gaps, ['chanteuse', 'vendeuse', 'serveuse', 'cuisinière', 'infirmière',
+                          'actrice', 'professeure', 'médecin']);
+});
+
+test('the city deck separates existence from position', () => {
+  const boxes = [...villeDoc.querySelectorAll('cosy-sort-box')];
+  assert.deepEqual(boxes.map((box) => box.getAttribute('label')), ['il y a', 'est / sont']);
+  const items = [...villeDoc.querySelectorAll('cosy-sort-item')];
+  assert.equal(items.length, 6);
+  for (const item of items) {
+    const text = item.textContent.trim();
+    const expected = text.startsWith('Il y a') ? '0' : '1';
+    assert.equal(item.getAttribute('box'), expected, text);
+  }
+});
+
+test('the city deck asks for the five prepositions', () => {
+  const tables = [...villeDoc.querySelectorAll('cosy-table')];
+  const gaps = [...tables[0].querySelectorAll('cosy-table-cell[gap]')].map((cell) => cell.getAttribute('gap'));
+  assert.deepEqual(gaps, ['à côté de', 'en face de', 'près de', 'dans', 'loin']);
 });

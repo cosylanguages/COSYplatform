@@ -4,7 +4,7 @@ The lesson turns the family possessives into a job question: «what do you do?»
 «she works with people». The article with a job is the trap — English needs «a doctor», French,
 Italian and Greek do not use one, Russian puts the job in the instrumental after «работать».
 """
-from .common import Deck, S, CREDIT, ins, quote, inp, rec, match, vocab, pairs, test, select, sort, link, essay, bullets, para, word
+from .common import Deck, add_board, S, CREDIT, ins, quote, inp, rec, match, vocab, pairs, test, select, sort, link, essay, bullets, para, word
 
 JOBS = 'jobs/'
 WORDS = {
@@ -467,6 +467,40 @@ T['el'] = dict(
 )
 
 
+# Twelve glosses in the order of WORDS: what the person does, not what the job is called. The word
+# list's definitions come from COSYdata and read like a dictionary; these are what a beginner can act
+# out, and « il chante sur scène » can only be the singer.
+GLOSS = {
+    'en': ['teaches pupils', 'puts out fires', 'makes the food', 'plays in a film',
+           'the work you do for a living', 'sings on a stage', 'starts a business',
+           'treats ill people', 'brings the food to the table', 'writes computer programs',
+           'sells in a shop', 'protects people'],
+    'fr': ['il enseigne aux élèves', 'il éteint les incendies', 'il prépare les plats',
+           'il joue dans un film', 'le travail que tu fais pour vivre', 'il chante sur scène',
+           'il crée son entreprise', 'il soigne les malades', 'il apporte les plats',
+           'il écrit des programmes', 'il vend dans un magasin', 'il protège les gens'],
+    'it': ['insegna agli alunni', 'spegne gli incendi', 'prepara i piatti', 'recita in un film',
+           'il lavoro che fai per vivere', 'canta sul palco', 'crea un’impresa', 'cura i malati',
+           'porta i piatti al tavolo', 'scrive programmi', 'vende in un negozio',
+           'protegge le persone'],
+    'ru': ['учит детей', 'тушит пожары', 'готовит еду', 'играет в фильме',
+           'работа, за которую платят', 'поёт на сцене', 'создаёт своё дело', 'лечит больных',
+           'приносит еду к столу', 'пишет программы', 'продаёт в магазине', 'защищает людей'],
+    'el': ['μαθαίνει στα παιδιά', 'σβήνει τις φωτιές', 'φτιάχνει το φαγητό', 'παίζει σε ταινία',
+           'η δουλειά που κάνεις για να ζήσεις', 'τραγουδά στη σκηνή', 'φτιάχνει τη δική του δουλειά',
+           'γιατρεύει τους άρρωστους', 'φέρνει το φαγητό στο τραπέζι', 'γράφει προγράμματα',
+           'πουλάει σ’ ένα μαγαζί', 'προστατεύει τους ανθρώπους'],
+}
+
+REVIEW = {
+    'en': '↔️ Twelve jobs: join each person with what they do.',
+    'fr': '↔️ Douze métiers : relie chaque personne à ce qu’elle fait.',
+    'it': '↔️ Dodici mestieri: unisci ogni persona a ciò che fa.',
+    'ru': '↔️ Двенадцать профессий: соедини человека с тем, что он делает.',
+    'el': '↔️ Δώδεκα επαγγέλματα: ένωσε κάθε πρόσωπο μ’ αυτό που κάνει.',
+}
+
+
 def build(lang):
     t = T[lang]
     s = S[lang]
@@ -563,4 +597,7 @@ def build(lang):
             CREDIT,
         ]),
     ]
+    board = [(row['word'], gloss) for row, gloss in zip(words, GLOSS[lang])]
+    assert len(board) == len(words), f'{lang}: {len(board)} glosses for {len(words)} words'
+    slides = add_board(slides, 1, f'{lang}-w2l1-definitions', REVIEW[lang], board, words)
     return Deck(lang, 'w2-l1', SLUGS[lang], t['title'], t['unit'], slides)

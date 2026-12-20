@@ -23,6 +23,8 @@ DECKS = {
     'hw-fr-elision': 'week_decks.hw_fr_elision',
     'hw-fr-possessifs': 'week_decks.hw_fr_possessifs',
     'hw-fr-nombres': 'week_decks.hw_fr_nombres',
+    'hw-fr-metiers': 'week_decks.hw_fr_metiers',
+    'hw-fr-ville': 'week_decks.hw_fr_ville',
 }
 
 

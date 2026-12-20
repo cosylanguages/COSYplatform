@@ -1893,12 +1893,18 @@ words, plus the trap that a feminine noun starting with a vowel still takes `mon
 The fourth is `fr-a1-w1-hw-nombres-prix-age.xml` (order 4, lesson 4): the ten numbers on a price,
 an age and a phone number, with the eight additions written in words.
 
-The week 1 vocabulary pages each end with a word ↔ gloss matching (`cosy-pairs`), and the glosses are
-authored, not taken from COSYdata: the export's definitions are dictionary prose («Mammifère
-domestique fidèle ami de l'homme») and too hard for A1. Lesson 4 cannot use a gloss board — its words
+Week 2 adds two more: `fr-a1-w2-hw-metiers-feminin.xml` (the trade takes no article after « être »,
+and the feminine has four endings, not one) and `fr-a1-w2-hw-ville-il-y-a.xml` (« il y a » presents a
+place, « est » locates a known one, plus the five prepositions and « de + le = du »).
+
+Every vocabulary page ends with a word ↔ gloss matching built by `add_board()` in
+`week_decks/common.py`; it fails the build if a board uses a word the slide does not teach or two
+words share a gloss. The glosses are authored, not taken from COSYdata: the export's definitions are
+dictionary prose («Mammifère domestique fidèle ami de l'homme») and too hard for A1. Lesson 4 cannot use a gloss board — its words
 are the ten digits — so it carries eight sums in words instead (`xx-w1l4-sums`), each with a different
-result so the board cannot be solved by elimination. Lessons 5 to 7 keep their existing boards:
-opposites, and countries against nationalities.
+result so the board cannot be solved by elimination. Lessons 5 and 6 (week 2) gloss what the person
+does and what you do in the place, twelve pairs each. Lesson 7 keeps its country ↔ nationality board:
+that pairing already is the lesson's rule.
 
 ## Homework pages
 
