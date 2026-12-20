@@ -52,6 +52,7 @@ DECLARE
   v_block_index INTEGER := 0;
   v_slug TEXT;
   v_pending JSONB := '[]'::JSONB;
+  v_grouped BOOLEAN;
   v_notes JSONB := '[]'::JSONB;
 BEGIN
   IF v_user_id IS NULL OR NOT public.can_author_lessons_for_user(v_user_id) THEN
@@ -389,6 +390,16 @@ BEGIN
   v_slug := trim(both '-' from regexp_replace(lower(v_draft.title), '[^a-z0-9]+', '-', 'g'));
   IF v_slug = '' THEN v_slug := 'studio-lesson'; END IF;
 
+  -- A document written before slides existed carries none of the slide keys, and it must
+  -- keep publishing one slide per block. Reading the flag once, before the loop, is what
+  -- keeps that true: keying off each block alone made every legacy draft collapse to a
+  -- single slide (found by studio_publish_blocks STUDIO-3 and studio_teacher_notes NOTES-6).
+  SELECT EXISTS (
+    SELECT 1 FROM jsonb_array_elements(v_draft.document->'blocks') AS g(block_doc)
+     WHERE g.block_doc ? 'slideId' OR g.block_doc ? 'slideStart'
+        OR g.block_doc ? 'slideTitle' OR g.block_doc ? 'slideStage'
+  ) INTO v_grouped;
+
   FOR v_block IN SELECT value FROM jsonb_array_elements(v_draft.document->'blocks')
   LOOP
     -- A teacher note is not a slide: it is shown to the teacher on the next slide.
@@ -513,10 +524,12 @@ BEGIN
     ELSE RAISE EXCEPTION 'Unsupported lesson block type: %', v_block->>'type'; END IF;
     -- A block either opens a slide or continues the one the author put it on. A document
     -- written before slides existed carries neither key, so it keeps one slide per block.
-    IF v_block->>'slideStart' = 'true' OR jsonb_array_length(v_slides) = 0 THEN
+    IF NOT v_grouped OR v_block->>'slideStart' = 'true' OR jsonb_array_length(v_slides) = 0 THEN
       v_slides := v_slides || jsonb_build_array(jsonb_build_object(
         'id', COALESCE(NULLIF(v_block->>'slideId',''), 'slide-' || v_block_index),
-        'title', COALESCE(NULLIF(trim(v_block->>'slideTitle'), ''), 'Part ' || v_block_index),
+        'title', COALESCE(NULLIF(trim(v_block->>'slideTitle'), ''),
+                          CASE WHEN v_grouped THEN 'Part ' || (jsonb_array_length(v_slides) + 1)
+                               ELSE 'Part ' || v_block_index END),
         'stage', COALESCE(v_block->>'slideStage',''),
         'elements', v_elements));
     ELSE
