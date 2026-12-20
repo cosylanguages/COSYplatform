@@ -8,7 +8,7 @@ This report follows the content: a course is **complete** only when every roadma
 
 | Family | Active | Complete | Partial | Announced | Hidden | Lessons available | Lessons planned | Median course speaking share |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| General | 27 | 27 | 0 | 0 | 47 | 2354 | 0 | 50% |
+| General | 27 | 27 | 0 | 0 | 47 | 2360 | 0 | 50% |
 | Spoken | 13 | 12 | 1 | 0 | 5 | 805 | 30 | 85% |
 | Relocation | 0 | 0 | 0 | 0 | 4 | 0 | 0 | — |
 | Exam | 8 | 8 | 0 | 0 | 1 | 200 | 0 | 20% |
@@ -59,27 +59,27 @@ The bands below come from available lesson files, not from the declared plan. A 
 | Language | Level | Course | State | Lessons | Curriculum | Speaking | Duration |
 | --- | --- | --- | --- | ---: | --- | --- | --- |
 | DE | a1 | general-de-a1 | complete | 65/65 | curriculums/de/general/A1.json | 55–55 (med 55) | 60 |
-| EL | a1 | general-el-a1 | complete | 78/78 | curriculums/el/general/A1.json | 50–60 (med 50) | 60 |
+| EL | a1 | general-el-a1 | complete | 79/79 | curriculums/el/general/A1.json | 50–60 (med 50) | 60 |
 | EL | a2 | general-el-a2 | complete | 65/65 | curriculums/el/general/A2.json | 50–50 (med 50) | 60 |
 | EL | b1 | general-el-b1 | complete | 65/65 | curriculums/el/general/B1.json | 50–50 (med 50) | 60 |
-| EN | a1 | general-en-a1 | complete | 193/193 | curriculums/en/general/A1.json | 60–60 (med 60) | 45, 50, 60 |
+| EN | a1 | general-en-a1 | complete | 194/194 | curriculums/en/general/A1.json | 60–60 (med 60) | 45, 50, 60 |
 | EN | a2 | general-en-a2-curriculum | complete | 141/141 | curriculums/en/general/A2.json | 45–70 (med 55) | 50, 60, 90 |
 | EN | b1 | general-en-b1 | complete | 120/120 | curriculums/en/general/B1.json | 45–70 (med 60) | 55, 60, 90 |
 | EN | b2 | general-en-b2 | complete | 160/160 | curriculums/en/general/B2.json | 45–75 (med 60) | 60, 90 |
 | EN | c1 | general-en-c1 | complete | 94/94 | curriculums/en/general/C1.json | 40–80 (med 65) | 60, 65, 90 |
 | EN | c2 | general-en-c2 | complete | 65/65 | curriculums/en/general/C2.json | 45–80 (med 50) | 60, 90 |
 | ES | a1 | general-es-a1 | complete | 65/65 | curriculums/es/general/A1.json | 55–55 (med 55) | 60 |
-| FR | a1 | general-fr-a1 | complete | 165/165 | curriculums/fr/general/A1.json | 60–60 (med 60) | 60 |
+| FR | a1 | general-fr-a1 | complete | 167/167 | curriculums/fr/general/A1.json | 60–60 (med 60) | 60 |
 | FR | a2 | general-fr-a2 | complete | 65/65 | curriculums/fr/general/A2.json | 45–70 (med 50) | 60, 90 |
 | FR | b1 | general-fr-b1 | complete | 65/65 | curriculums/fr/general/B1.json | 45–70 (med 50) | 60, 90 |
 | FR | b2 | general-fr-b2 | complete | 65/65 | curriculums/fr/general/B2.json | 45–75 (med 50) | 60, 90 |
 | FR | c1 | general-fr-c1 | complete | 65/65 | curriculums/fr/general/C1.json | 55–55 (med 55) | 60 |
 | FR | c2 | general-fr-c2 | complete | 65/65 | curriculums/fr/general/C2.json | 45–80 (med 50) | 60, 90 |
-| IT | a1 | general-it-a1 | complete | 78/78 | curriculums/it/general/A1.json | 60–60 (med 60) | 50, 60 |
+| IT | a1 | general-it-a1 | complete | 79/79 | curriculums/it/general/A1.json | 60–60 (med 60) | 50, 60 |
 | IT | a2 | general-it-a2 | complete | 65/65 | curriculums/it/general/A2.json | 50–50 (med 50) | 60 |
 | IT | b1 | general-it-b1 | complete | 65/65 | curriculums/it/general/B1.json | 50–50 (med 50) | 60 |
 | PT | a1 | general-pt-a1 | complete | 65/65 | curriculums/pt/general/A1.json | 55–55 (med 55) | 60 |
-| RU | a1 | general-ru-a1 | complete | 155/155 | curriculums/ru/general/A1.json | 60–60 (med 60) | 60 |
+| RU | a1 | general-ru-a1 | complete | 156/156 | curriculums/ru/general/A1.json | 60–60 (med 60) | 60 |
 | RU | a2 | general-ru-a2 | complete | 65/65 | curriculums/ru/general/A2.json | 45–70 (med 50) | 60, 90 |
 | RU | b1 | general-ru-b1 | complete | 65/65 | curriculums/ru/general/B1.json | 45–75 (med 50) | 60, 90 |
 | RU | b2 | general-ru-b2 | complete | 65/65 | curriculums/ru/general/B2.json | 45–75 (med 50) | 60, 90 |

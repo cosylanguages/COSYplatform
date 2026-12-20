@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="it-a1-w4-l1-che-ore-sono" level="A1" language="it"
+             title="Settimana 4 · Lezione 1 — Che ore sono?" unit="Settimana 4 — Il tempo e le stagioni">
+  <cosy-slide id="it-a1-w4-l1-che-ore-sono-s1" title="1. Che ore sono?" stage="warm-up" banner="lessons/_media/banners/task-warm-up.jpg">
+    <cosy-instruction>👀 Guarda. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>A: Scusi, che ore sono?
+    B: Sono le nove e mezza.
+    A: Le nove e mezza? Sono in ritardo!
+    B: Il treno è alle dieci.
+    A: Un caffè, veloce, per favore!</cosy-blockquote>
+    <cosy-instruction>🙋 Dillo.</cosy-instruction>
+    <cosy-input placeholder="Sono le … ."></cosy-input>
+    <cosy-instruction>🔁 Ancora una volta. Piano.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w4-l1-che-ore-sono-s2" title="2. Dodici parole del tempo" stage="input" banner="lessons/_media/banners/it-vocabulary.jpg">
+    <cosy-instruction>🔗 Parola → immagine.</cosy-instruction>
+    <cosy-match id="it-w4l1-match">
+      <cosy-match-item src="lessons/_media/time/time-clock.svg" alt="1" answer="orologio"/>
+      <cosy-match-item src="lessons/_media/time/time-alarm-clock.svg" alt="2" answer="sveglia"/>
+      <cosy-match-item src="lessons/_media/time/time-watch.svg" alt="3" answer="orologio da polso"/>
+      <cosy-match-item src="lessons/_media/time/time-hour.svg" alt="4" answer="ora"/>
+      <cosy-match-item src="lessons/_media/time/time-minute.svg" alt="5" answer="minuto"/>
+      <cosy-match-item src="lessons/_media/time/time-midday.svg" alt="6" answer="mezzogiorno"/>
+      <cosy-match-item src="lessons/_media/time/time-midnight.svg" alt="7" answer="mezzanotte"/>
+      <cosy-match-item src="lessons/_media/time/time-morning.svg" alt="8" answer="mattina"/>
+      <cosy-match-item src="lessons/_media/time/time-afternoon.svg" alt="9" answer="pomeriggio"/>
+      <cosy-match-item src="lessons/_media/time/time-evening.svg" alt="10" answer="sera"/>
+      <cosy-match-item src="lessons/_media/time/time-night.svg" alt="11" answer="notte"/>
+      <cosy-match-item src="lessons/_media/time/time-late.svg" alt="12" answer="in ritardo"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 parole. Leggi cosa significano.</cosy-instruction>
+    <cosy-vocabulary title="Il tempo" language="it">
+      <cosy-vocabulary-item word="orologio" icon="lessons/_media/time/time-clock.svg" pos="noun" cosydata="it:orologio:noun" definition="Strumento che indica l'ora." example="L'orologio sul muro segna le tre."/>
+      <cosy-vocabulary-item word="sveglia" icon="lessons/_media/time/time-alarm-clock.svg" pos="noun" cosydata="it:sveglia:noun" definition="Orologio impostato per suonare all'ora desiderata al mattino." example="La sveglia suona puntuale alle sei e mezza ogni mattina."/>
+      <cosy-vocabulary-item word="orologio da polso" icon="lessons/_media/time/time-watch.svg" pos="noun" cosydata="it:orologio-da-polso:noun" definition="Strumento indossato sul braccio per leggere l'ora" example="Guardo l'ora sull'orologio da polso."/>
+      <cosy-vocabulary-item word="ora" icon="lessons/_media/time/time-hour.svg" pos="noun" cosydata="it:ora:noun" definition="Unità di tempo pari a sessanta minuti." example="Aspetto il treno da un'ora."/>
+      <cosy-vocabulary-item word="minuto" icon="lessons/_media/time/time-minute.svg" pos="noun" cosydata="it:minuto:noun" definition="Unità di tempo pari a sessanta secondi." example="Arrivo tra un minuto."/>
+      <cosy-vocabulary-item word="mezzogiorno" icon="lessons/_media/time/time-midday.svg" pos="noun" cosydata="it:mezzogiorno:noun" definition="Le dodici del giorno." example="È mezzogiorno."/>
+      <cosy-vocabulary-item word="mezzanotte" icon="lessons/_media/time/time-midnight.svg" pos="noun" cosydata="it:mezzanotte:noun" definition="Le dodici di notte." example="È mezzanotte."/>
+      <cosy-vocabulary-item word="mattina" icon="lessons/_media/time/time-morning.svg" pos="noun" cosydata="it:mattina:noun" definition="La prima parte del giorno, dall'alba a mezzogiorno." example="Mio padre beve il caffè ogni mattina."/>
+      <cosy-vocabulary-item word="pomeriggio" icon="lessons/_media/time/time-afternoon.svg" pos="noun" cosydata="it:pomeriggio:noun" definition="La parte del giorno tra mezzogiorno e la sera." example="Nel pomeriggio studio in biblioteca."/>
+      <cosy-vocabulary-item word="sera" icon="lessons/_media/time/time-evening.svg" pos="noun" cosydata="it:sera:noun" definition="La parte del giorno tra il tramonto e la notte." example="La sera mangiamo insieme in famiglia."/>
+      <cosy-vocabulary-item word="notte" icon="lessons/_media/time/time-night.svg" pos="noun" cosydata="it:notte:noun" definition="Il periodo di oscurità tra il tramonto e l'alba." example="Di notte le strade della città sono silenziose."/>
+      <cosy-vocabulary-item word="in ritardo" icon="lessons/_media/time/time-late.svg" pos="noun" cosydata="" definition="dopo l’ora"/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Unisci le coppie.</cosy-instruction>
+    <cosy-pairs id="it-w4l1-pairs">
+      <cosy-pair left="orologio" right="muro"/>
+      <cosy-pair left="sveglia" right="mattina"/>
+      <cosy-pair left="mezzogiorno" right="sole"/>
+      <cosy-pair left="notte" right="stelle"/>
+      </cosy-pairs>
+    <cosy-instruction>↔️ Dodici parole del tempo: unisci ognuna a ciò che fa o copre.</cosy-instruction>
+    <cosy-pairs id="it-w4l1-definitions">
+      <cosy-pair left="orologio" right="è sul muro e dà l’ora"/>
+      <cosy-pair left="sveglia" right="suona la mattina"/>
+      <cosy-pair left="orologio da polso" right="si porta al braccio"/>
+      <cosy-pair left="ora" right="sessanta minuti"/>
+      <cosy-pair left="minuto" right="sessanta secondi"/>
+      <cosy-pair left="mezzogiorno" right="dodici, di giorno"/>
+      <cosy-pair left="mezzanotte" right="dodici, di notte"/>
+      <cosy-pair left="mattina" right="dalle sei a mezzogiorno"/>
+      <cosy-pair left="pomeriggio" right="da mezzogiorno alle sei"/>
+      <cosy-pair left="sera" right="dalle sei alle dieci"/>
+      <cosy-pair left="notte" right="è buio, si dorme"/>
+      <cosy-pair left="in ritardo" right="dopo l’ora"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w4-l1-che-ore-sono-s3" title="3. Sono le sette" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">
+    <cosy-instruction>🔑 Leggi la regola.</cosy-instruction>
+    <ul>
+          <li><strong>Che ore sono?</strong> · <strong>Sono le sette.</strong></li>
+          <li><strong>Alle</strong> sette — per dire quando.</li>
+          <li>È <strong>mezzogiorno</strong>. · È <strong>mezzanotte</strong>.</li>
+        </ul>
+    <p><strong>Sono le</strong> + il numero. Ma al singolare e a mezzogiorno: <em>È l’una</em>, <em>È mezzogiorno</em>, <em>È mezzanotte</em>. Per dire quando: <strong>alle</strong>.</p>
+    <cosy-instruction>✍️ Scegli.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… sono?</cosy-test-question-text>
+            <cosy-test-item correct="true">Che ore</cosy-test-item>
+            <cosy-test-item>Che ora</cosy-test-item>
+            <cosy-test-item>Quale ore</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… le sette.</cosy-test-question-text>
+            <cosy-test-item correct="true">Sono</cosy-test-item>
+            <cosy-test-item>È</cosy-test-item>
+            <cosy-test-item>Sei</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Mi alzo … sette.</cosy-test-question-text>
+            <cosy-test-item correct="true">alle</cosy-test-item>
+            <cosy-test-item>a le</cosy-test-item>
+            <cosy-test-item>in</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/it/grammar/a1/topics/numeri-ora-tempo.html" label="La regola: i numeri e l’ora"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w4-l1-che-ore-sono-s4" title="4. E mezza, e un quarto, meno un quarto" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">
+    <cosy-instruction>🔑 Leggi la regola.</cosy-instruction>
+    <ul>
+          <li>7:30 — <strong>sette e mezza</strong>.</li>
+          <li>7:15 — <strong>sette e un quarto</strong>.</li>
+          <li>7:45 — <strong>otto meno un quarto</strong>.</li>
+          <li><strong>di</strong> mattina · <strong>di</strong> pomeriggio · <strong>di</strong> sera · <strong>di</strong> notte.</li>
+        </ul>
+    <p>Dopo la mezz’ora, l’italiano conta verso l’ora seguente: 7:45 è «otto meno un quarto». La mezz’ora è femminile: <em>sette e mezza</em>.</p>
+    <cosy-instruction>✍️ Scegli.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>7:30 = …</cosy-test-question-text>
+            <cosy-test-item correct="true">sette e mezza</cosy-test-item>
+            <cosy-test-item>sette e mezzo</cosy-test-item>
+            <cosy-test-item>sette e trenta ore</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>7:45 = …</cosy-test-question-text>
+            <cosy-test-item correct="true">otto meno un quarto</cosy-test-item>
+            <cosy-test-item>sette meno un quarto</cosy-test-item>
+            <cosy-test-item>otto e un quarto</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Dormo la …</cosy-test-question-text>
+            <cosy-test-item correct="true">notte</cosy-test-item>
+            <cosy-test-item>sera</cosy-test-item>
+            <cosy-test-item>mattina</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/it/grammar/a1/topics/preposizioni-tempo.html" label="La regola: le preposizioni di tempo"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w4-l1-che-ore-sono-s5" title="5. Esercizio: la mia giornata, con l’ora" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>✅ Hai capito?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… sono? — Sono le otto.</cosy-test-question-text>
+            <cosy-test-item correct="true">Che ore</cosy-test-item>
+            <cosy-test-item>Che ora</cosy-test-item>
+            <cosy-test-item>Quale ora</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Faccio colazione … otto.</cosy-test-question-text>
+            <cosy-test-item correct="true">alle</cosy-test-item>
+            <cosy-test-item>a le</cosy-test-item>
+            <cosy-test-item>in</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>8:45 = …</cosy-test-question-text>
+            <cosy-test-item correct="true">nove meno un quarto</cosy-test-item>
+            <cosy-test-item>otto e un quarto</cosy-test-item>
+            <cosy-test-item>nove e un quarto</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Scegli.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Sono le sette.</cosy-select-item-title>
+      <cosy-select-item-title>Sono le sette ore.</cosy-select-item-title>
+      <cosy-select-item-title correct="true">Mi alzo alle sette.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Leggi: A + B. Poi scambiatevi.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w4-l1-che-ore-sono-s6" title="6. I suoni: «gi», «zz», «gl»" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+    <cosy-instruction>🔊 Ascolta. Ripeti con me.</cosy-instruction>
+    <cosy-blockquote>orologio /o.roˈlɔ.dʒo/ — «gi» = /dʒ/
+    mezzogiorno /med.dzoˈdʒor.no/ — «zz» = /ddz/
+    mezzanotte /med.dzaˈnɔt.te/
+    sveglia /ˈzvɛʎ.ʎa/ — «gl» = /ʎ/
+    ora /ˈo.ra/ — o aperta</cosy-blockquote>
+    <ul>
+          <li><strong>gi</strong> = /dʒ/ : orologio, giorno.</li>
+          <li><strong>zz</strong> = /ddz/ : mezzogiorno, mezzanotte.</li>
+          <li><strong>gl</strong> + i = /ʎ/ : sveglia, famiglia.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>«gi» in «orologio» = …</cosy-test-question-text>
+            <cosy-test-item correct="true">/dʒ/</cosy-test-item>
+            <cosy-test-item>/ɡ/</cosy-test-item>
+            <cosy-test-item>/ʒ/</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>«gl» in «sveglia» = …</cosy-test-question-text>
+            <cosy-test-item correct="true">/ʎ/</cosy-test-item>
+            <cosy-test-item>/ɡl/</cosy-test-item>
+            <cosy-test-item>/lj/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w4-l1-che-ore-sono-s7" title="7. Mattina o sera?" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">
+    <cosy-instruction>📦 Metti ogni parola nella sua casella.</cosy-instruction>
+    <cosy-sort id="it-w4l1-sort">
+      <cosy-sort-box label="mattina" emoji="🌅"/>
+      <cosy-sort-box label="sera" emoji="🌙"/>
+      <cosy-sort-item box="0">mi sveglio</cosy-sort-item>
+      <cosy-sort-item box="0">faccio colazione</cosy-sort-item>
+      <cosy-sort-item box="0">vado al lavoro</cosy-sort-item>
+      <cosy-sort-item box="0">pranzo</cosy-sort-item>
+      <cosy-sort-item box="1">torno a casa</cosy-sort-item>
+      <cosy-sort-item box="1">cucino</cosy-sort-item>
+      <cosy-sort-item box="1">guardo la TV</cosy-sort-item>
+      <cosy-sort-item box="1">vado a letto</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w4-l1-che-ore-sono-s8" title="8. Il dialogo: al bar" stage="input" banner="lessons/_media/banners/it-dialogue.jpg">
+    <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>A: Scusi, che ore sono?
+    B: Sono le nove e mezza.
+    A: Le nove e mezza? Sono in ritardo!
+    B: Il treno è alle dieci.
+    A: Un caffè, veloce, per favore!
+    B: Un caffè? Adesso?
+    A: Sì. Sono in ritardo, ma ho bisogno di un caffè.
+    B: Ecco. Buona giornata!</cosy-blockquote>
+    <cosy-instruction>📚 4 parole. Leggi cosa significano.</cosy-instruction>
+    <cosy-vocabulary title="Parole nuove" language="it">
+      <cosy-vocabulary-item word="treno" pos="noun" cosydata="it:treno:noun" definition="Mezzo di trasporto su rotaie composto da locomotiva e vagoni." example="Il treno regionale arriva al binario tre in orario."/>
+      <cosy-vocabulary-item word="veloce" pos="adjective" cosydata="it:veloce:adjective" definition="Che si muove con molta rapidità." example="Il treno ad alta velocità è molto veloce."/>
+      <cosy-vocabulary-item word="adesso" pos="adverb" cosydata="it:adesso:adverb" definition="In questo momento preciso." example="Adesso dobbiamo uscire di casa subito."/>
+      <cosy-vocabulary-item word="avere bisogno di" pos="phrase" cosydata="it:avere-bisogno-di:phrase" definition="Necessitare di qualcosa o qualcuno." example="Ho bisogno di un bicchiere d'acqua adesso."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Hai capito?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Il treno è … dieci.</cosy-test-question-text>
+            <cosy-test-item correct="true">alle</cosy-test-item>
+            <cosy-test-item>a le</cosy-test-item>
+            <cosy-test-item>in</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Un caffè, … !</cosy-test-question-text>
+            <cosy-test-item correct="true">veloce</cosy-test-item>
+            <cosy-test-item>velocemente</cosy-test-item>
+            <cosy-test-item>velocità</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Ho … di un caffè.</cosy-test-question-text>
+            <cosy-test-item correct="true">bisogno</cosy-test-item>
+            <cosy-test-item>fame</cosy-test-item>
+            <cosy-test-item>paura</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Leggi il dialogo con l’insegnante.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w4-l1-che-ore-sono-s9" title="9. Chiedi della giornata di un amico" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>A: A che ora si alza tuo fratello?
+    B: Si alza alle sei e mezza.
+    A: E a che ora lavora?
+    B: Alle otto. Torna a casa alle sei di sera.
+    A: Va a letto tardi?
+    B: Sì — a mezzanotte!</cosy-blockquote>
+    <cosy-instruction>✍️ Scrivi.</cosy-instruction>
+    <cosy-input placeholder="Si alza alle … . Lavora alle … ."></cosy-input>
+    <cosy-instruction>👥 Leggi: A + B. Poi scambiatevi.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w4-l1-che-ore-sono-s10" title="10. La mia giornata, con l’ora" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+    <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>Mi alzo alle … .
+    Faccio colazione alle … .
+    Vado al lavoro alle … .
+    Torno a casa alle … .
+    Vado a letto alle … .</cosy-blockquote>
+    <cosy-instruction>✍️ Scrivi.</cosy-instruction>
+    <cosy-input placeholder="Mi alzo alle … e vado a letto alle … ."></cosy-input>
+    <cosy-instruction>🗣️ Dillo ad alta voce.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w4-l1-che-ore-sono-s11" title="11. La fine" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+    <cosy-instruction>✅ Oggi sai:</cosy-instruction>
+    <ul>
+          <li>dodici parole del tempo: orologio, sveglia, orologio da polso, ora, minuto, mezzogiorno, mezzanotte, mattina, pomeriggio, sera, notte, in ritardo;</li>
+          <li>Che ore sono? — Sono le sette. Alle sette;</li>
+          <li>7:30 sette e mezza, 7:15 e un quarto, 7:45 meno un quarto;</li>
+          <li>e riusi i numeri e la routine: mi alzo alle sette.</li>
+        </ul>
+    <cosy-instruction>✍️ Scrivi.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Mi alzo alle … . Faccio colazione alle … . Vado a letto alle … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 A casa: scrivi la tua giornata con cinque orari, e leggi il dialogo due volte.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

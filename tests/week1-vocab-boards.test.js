@@ -228,3 +228,41 @@ for (const [lang, files] of Object.entries(WEEK3)) {
     });
   }
 }
+
+// Week 4 lesson 1 is the time page: twelve words, glossed by what the thing does or which hours it
+// covers. The deck also reuses the numbers and the routine, so it is the first page whose board must
+// stay readable next to a clock rather than a picture.
+const TIME_WORDS = {
+  en: ['lessons/general-english-a1/en-a1-w4-l1-what-time-is-it.xml', 'clock', 'late'],
+  fr: ['lessons/general-french-a1/fr-a1-w4-l1-quelle-heure-est-il.xml', 'une horloge', 'en retard'],
+  it: ['lessons/general-italian-a1/it-a1-w4-l1-che-ore-sono.xml', 'orologio', 'in ritardo'],
+  ru: ['lessons/general-russian-a1/ru-a1-w4-l1-kotoryy-chas.xml', 'часы', 'опаздывать'],
+  el: ['lessons/general-greek-a1/el-a1-w4-l1-ti-ora-einai.xml', 'ρολόι', 'αργά']
+};
+
+for (const [lang, [file, first, last]] of Object.entries(TIME_WORDS)) {
+  test(`${lang}: the time lesson matches twelve words to twelve glosses`, () => {
+    const xml = read(file);
+    const block = new RegExp(`<cosy-pairs id="${lang}-w4l1-definitions">([\\s\\S]*?)</cosy-pairs>`).exec(xml);
+    assert.ok(block, 'no time board');
+    const pairs = [...block[1].matchAll(/<cosy-pair left="([^"]*)" right="([^"]*)"\/>/g)]
+      .map((m) => [m[1], m[2]]);
+    assert.equal(pairs.length, 12);
+    assert.equal(pairs[0][0], first);
+    assert.equal(pairs[11][0], last);
+    assert.equal(new Set(pairs.map((pair) => pair[1])).size, 12, 'no gloss twice');
+    for (const [, gloss] of pairs) assert.ok(gloss.length > 6, `gloss too short: ${gloss}`);
+  });
+
+  test(`${lang}: the time lesson draws twelve pictures and no emoji`, () => {
+    const xml = read(file);
+    const items = [...xml.matchAll(/<cosy-match-item src="([^"]+)" alt="([^"]*)" answer="([^"]*)"/g)];
+    assert.equal(items.length, 12);
+    for (const [, src] of items) {
+      assert.match(src, /^lessons\/_media\/time\/time-[a-z-]+\.svg$/);
+      assert.ok(fs.existsSync(path.join(root, src)), `${src} exists`);
+    }
+    const match = xml.slice(xml.indexOf('<cosy-match '), xml.indexOf('</cosy-match>'));
+    assert.ok(!/\p{Extended_Pictographic}/u.test(match), 'the match board carries an emoji');
+  });
+}

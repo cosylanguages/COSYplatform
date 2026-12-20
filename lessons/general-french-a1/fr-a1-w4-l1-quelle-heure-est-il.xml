@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="fr-a1-w4-l1-quelle-heure-est-il" level="A1" language="fr"
+             title="Semaine 4 · Leçon 1 — Quelle heure est-il ?" unit="Semaine 4 — Le temps et les saisons">
+  <cosy-slide id="fr-a1-w4-l1-quelle-heure-est-il-s1" title="1. Quelle heure est-il ?" stage="warm-up" banner="lessons/_media/banners/task-warm-up.jpg">
+    <cosy-instruction>👀 Regarde. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : Excusez-moi, quelle heure est-il ?
+    B : Il est neuf heures et demie.
+    A : Neuf heures et demie ? Je suis en retard !
+    B : Le train est à dix heures.
+    A : Un café, vite, s’il vous plaît !</cosy-blockquote>
+    <cosy-instruction>🙋 Dis-le.</cosy-instruction>
+    <cosy-input placeholder="Il est … heures."></cosy-input>
+    <cosy-instruction>🔁 Encore une fois. Doucement.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l1-quelle-heure-est-il-s2" title="2. Douze mots du temps" stage="input" banner="lessons/_media/banners/fr-vocabulary.jpg">
+    <cosy-instruction>🔗 Mot → image.</cosy-instruction>
+    <cosy-match id="fr-w4l1-match">
+      <cosy-match-item src="lessons/_media/time/time-clock.svg" alt="1" answer="une horloge"/>
+      <cosy-match-item src="lessons/_media/time/time-alarm-clock.svg" alt="2" answer="un réveil"/>
+      <cosy-match-item src="lessons/_media/time/time-watch.svg" alt="3" answer="une montre"/>
+      <cosy-match-item src="lessons/_media/time/time-hour.svg" alt="4" answer="une heure"/>
+      <cosy-match-item src="lessons/_media/time/time-minute.svg" alt="5" answer="une minute"/>
+      <cosy-match-item src="lessons/_media/time/time-midday.svg" alt="6" answer="midi"/>
+      <cosy-match-item src="lessons/_media/time/time-midnight.svg" alt="7" answer="minuit"/>
+      <cosy-match-item src="lessons/_media/time/time-morning.svg" alt="8" answer="le matin"/>
+      <cosy-match-item src="lessons/_media/time/time-afternoon.svg" alt="9" answer="l’après-midi"/>
+      <cosy-match-item src="lessons/_media/time/time-evening.svg" alt="10" answer="le soir"/>
+      <cosy-match-item src="lessons/_media/time/time-night.svg" alt="11" answer="la nuit"/>
+      <cosy-match-item src="lessons/_media/time/time-late.svg" alt="12" answer="en retard"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 mots. Lis ce qu’ils veulent dire.</cosy-instruction>
+    <cosy-vocabulary title="Le temps" language="fr">
+      <cosy-vocabulary-item word="une horloge" icon="lessons/_media/time/time-clock.svg" pos="noun" cosydata="fr:horloge:noun" definition="Appareil indiquant l'heure au mur." example="L'horloge du salon indique midi."/>
+      <cosy-vocabulary-item word="un réveil" icon="lessons/_media/time/time-alarm-clock.svg" pos="noun" cosydata="fr:reveil:noun" definition="Appareil qui sonne à l'heure choisie." example="Le réveil sonne à sept heures."/>
+      <cosy-vocabulary-item word="une montre" icon="lessons/_media/time/time-watch.svg" pos="noun" cosydata="fr:montre:noun" definition="Petite horloge que l'on porte au bras." example="Ma montre indique exactement midi."/>
+      <cosy-vocabulary-item word="une heure" icon="lessons/_media/time/time-hour.svg" pos="noun" cosydata="fr:heure:noun" definition="Une unité de temps de soixante minutes." example="Le cours de français dure une heure."/>
+      <cosy-vocabulary-item word="une minute" icon="lessons/_media/time/time-minute.svg" pos="noun" cosydata="fr:minute:noun" definition="Une unité de temps de soixante secondes." example="Attendez une minute."/>
+      <cosy-vocabulary-item word="midi" icon="lessons/_media/time/time-midday.svg" pos="noun" cosydata="fr:midi:noun" definition="Douze heures du jour." example="Il est midi."/>
+      <cosy-vocabulary-item word="minuit" icon="lessons/_media/time/time-midnight.svg" pos="noun" cosydata="fr:minuit:noun" definition="Douze heures de la nuit." example="Il est minuit."/>
+      <cosy-vocabulary-item word="le matin" icon="lessons/_media/time/time-morning.svg" pos="noun" cosydata="fr:matin:noun" definition="Le début de la journée." example="Le matin, je bois un grand verre d'eau."/>
+      <cosy-vocabulary-item word="l’après-midi" icon="lessons/_media/time/time-afternoon.svg" pos="noun" cosydata="" definition="de midi à six heures"/>
+      <cosy-vocabulary-item word="le soir" icon="lessons/_media/time/time-evening.svg" pos="noun" cosydata="fr:soir:noun" definition="La fin de la journée avant la nuit." example="Le soir, toute la famille regarde un film."/>
+      <cosy-vocabulary-item word="la nuit" icon="lessons/_media/time/time-night.svg" pos="noun" cosydata="fr:nuit:noun" definition="La période où il fait sombre et où l'on dort." example="La nuit, le silence règne dans la maison."/>
+      <cosy-vocabulary-item word="en retard" icon="lessons/_media/time/time-late.svg" pos="noun" cosydata="" definition="après l’heure"/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Relie les paires.</cosy-instruction>
+    <cosy-pairs id="fr-w4l1-pairs">
+      <cosy-pair left="horloge" right="mur"/>
+      <cosy-pair left="montre" right="poignet"/>
+      <cosy-pair left="midi" right="soleil"/>
+      <cosy-pair left="nuit" right="étoiles"/>
+      </cosy-pairs>
+    <cosy-instruction>↔️ Douze mots du temps : relie chaque mot à ce qu’il fait ou couvre.</cosy-instruction>
+    <cosy-pairs id="fr-w4l1-definitions">
+      <cosy-pair left="une horloge" right="elle est au mur et donne l’heure"/>
+      <cosy-pair left="un réveil" right="il sonne le matin"/>
+      <cosy-pair left="une montre" right="on la porte au poignet"/>
+      <cosy-pair left="une heure" right="soixante minutes"/>
+      <cosy-pair left="une minute" right="soixante secondes"/>
+      <cosy-pair left="midi" right="douze heures, le jour"/>
+      <cosy-pair left="minuit" right="douze heures, la nuit"/>
+      <cosy-pair left="le matin" right="de six heures à midi"/>
+      <cosy-pair left="l’après-midi" right="de midi à six heures"/>
+      <cosy-pair left="le soir" right="de six heures à dix heures"/>
+      <cosy-pair left="la nuit" right="il fait noir, on dort"/>
+      <cosy-pair left="en retard" right="après l’heure"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l1-quelle-heure-est-il-s3" title="3. Il est sept heures" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
+    <cosy-instruction>🔑 Lis la règle.</cosy-instruction>
+    <ul>
+          <li><strong>Quelle heure est-il ?</strong> · <strong>Il est sept heures.</strong></li>
+          <li><strong>À</strong> sept heures — pour dire quand.</li>
+          <li>Il est <strong>midi</strong>. · Il est <strong>minuit</strong>.</li>
+        </ul>
+    <p><strong>Il est</strong> + le nombre + <strong>heure(s)</strong>. « Une heure » au singulier, « deux heures » au pluriel. Pour dire quand : <strong>à</strong>. La question est « Quelle heure est-il ? ».</p>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… est-il ?</cosy-test-question-text>
+            <cosy-test-item correct="true">Quelle heure</cosy-test-item>
+            <cosy-test-item>Quel heure</cosy-test-item>
+            <cosy-test-item>Combien heure</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Il est sept … .</cosy-test-question-text>
+            <cosy-test-item correct="true">heures</cosy-test-item>
+            <cosy-test-item>heure</cosy-test-item>
+            <cosy-test-item>h</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Je me lève … sept heures.</cosy-test-question-text>
+            <cosy-test-item correct="true">à</cosy-test-item>
+            <cosy-test-item>en</cosy-test-item>
+            <cosy-test-item>dans</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/quelle-heure-est-il-a-heure-fixe.html" label="La règle : quelle heure est-il ?"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l1-quelle-heure-est-il-s4" title="4. Et demie, et quart, moins le quart" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
+    <cosy-instruction>🔑 Lis la règle.</cosy-instruction>
+    <ul>
+          <li>7 h 30 — <strong>sept heures et demie</strong>.</li>
+          <li>7 h 15 — <strong>sept heures et quart</strong>.</li>
+          <li>7 h 45 — <strong>huit heures moins le quart</strong>.</li>
+          <li><strong>le</strong> matin · <strong>l’</strong>après-midi · <strong>le</strong> soir · <strong>la</strong> nuit.</li>
+        </ul>
+    <p>Après la demi-heure, le français compte vers l’heure suivante : 7 h 45 est « huit heures moins le quart ». Les parties du jour : le matin, l’après-midi, le soir, la nuit.</p>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>7 h 30 = …</cosy-test-question-text>
+            <cosy-test-item correct="true">sept heures et demie</cosy-test-item>
+            <cosy-test-item>sept heures et trente</cosy-test-item>
+            <cosy-test-item>sept et demie heures</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>7 h 45 = …</cosy-test-question-text>
+            <cosy-test-item correct="true">huit heures moins le quart</cosy-test-item>
+            <cosy-test-item>sept heures moins le quart</cosy-test-item>
+            <cosy-test-item>huit heures et quart</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Je dors la …</cosy-test-question-text>
+            <cosy-test-item correct="true">nuit</cosy-test-item>
+            <cosy-test-item>soir</cosy-test-item>
+            <cosy-test-item>matin</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/prepositions-de-temps-a-9-heures-dans-10-minutes.html" label="La règle : les prépositions de temps"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l1-quelle-heure-est-il-s5" title="5. Entraînement : ma journée, avec l’heure" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>✅ Tu as compris ?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… est-il ? — Il est huit heures.</cosy-test-question-text>
+            <cosy-test-item correct="true">Quelle heure</cosy-test-item>
+            <cosy-test-item>Quel heure</cosy-test-item>
+            <cosy-test-item>Combien heure</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Je prends le petit-déjeuner … huit heures.</cosy-test-question-text>
+            <cosy-test-item correct="true">à</cosy-test-item>
+            <cosy-test-item>en</cosy-test-item>
+            <cosy-test-item>dans</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>8 h 45 = …</cosy-test-question-text>
+            <cosy-test-item correct="true">neuf heures moins le quart</cosy-test-item>
+            <cosy-test-item>huit heures et quart</cosy-test-item>
+            <cosy-test-item>neuf heures et quart</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Il est sept heures.</cosy-select-item-title>
+      <cosy-select-item-title>Il est sept heure.</cosy-select-item-title>
+      <cosy-select-item-title correct="true">Je me lève à sept heures.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Lis : A + B. Puis changez.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l1-quelle-heure-est-il-s6" title="6. Les sons : le h muet et la liaison" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+    <cosy-instruction>🔊 Écoute. Répète avec moi.</cosy-instruction>
+    <cosy-blockquote>heure /œʁ/ — le h ne s’entend pas
+    sept heures /sɛt‿œʁ/ — la liaison
+    neuf heures /nœv‿œʁ/ — f devient v
+    midi /mi.di/ — deux i clairs
+    minuit /mi.nɥi/ — « ui » = /ɥi/</cosy-blockquote>
+    <ul>
+          <li>Le <strong>h</strong> de « heure » est muet : on dit /œʁ/, pas /hœʁ/.</li>
+          <li>Devant « heures », <em>sept</em> dit son t et <em>neuf</em> dit un v.</li>
+          <li>« qu » = /k/ : quelle /kɛl/.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>« heure » se prononce …</cosy-test-question-text>
+            <cosy-test-item correct="true">/œʁ/</cosy-test-item>
+            <cosy-test-item>/œʁə/</cosy-test-item>
+            <cosy-test-item>/hœʁ/</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Dans « neuf heures », le f devient …</cosy-test-question-text>
+            <cosy-test-item correct="true">v</cosy-test-item>
+            <cosy-test-item>f</cosy-test-item>
+            <cosy-test-item>rien</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l1-quelle-heure-est-il-s7" title="7. Le matin ou le soir ?" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
+    <cosy-instruction>📦 Mets chaque mot dans sa case.</cosy-instruction>
+    <cosy-sort id="fr-w4l1-sort">
+      <cosy-sort-box label="le matin" emoji="🌅"/>
+      <cosy-sort-box label="le soir" emoji="🌙"/>
+      <cosy-sort-item box="0">je me réveille</cosy-sort-item>
+      <cosy-sort-item box="0">je prends le petit-déjeuner</cosy-sort-item>
+      <cosy-sort-item box="0">je vais au travail</cosy-sort-item>
+      <cosy-sort-item box="0">je déjeune</cosy-sort-item>
+      <cosy-sort-item box="1">je rentre à la maison</cosy-sort-item>
+      <cosy-sort-item box="1">je cuisine</cosy-sort-item>
+      <cosy-sort-item box="1">je regarde la télé</cosy-sort-item>
+      <cosy-sort-item box="1">je me couche</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l1-quelle-heure-est-il-s8" title="8. Le dialogue : au café" stage="input" banner="lessons/_media/banners/fr-dialogue.jpg">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : Excusez-moi, quelle heure est-il ?
+    B : Il est neuf heures et demie.
+    A : Neuf heures et demie ? Je suis en retard !
+    B : Le train est à dix heures.
+    A : Un café, vite, s’il vous plaît !
+    B : Un café ? Maintenant ?
+    A : Oui. Je suis en retard, mais j’ai besoin d’un café.
+    B : Voilà. Bonne journée !</cosy-blockquote>
+    <cosy-instruction>📚 4 mots. Lis ce qu’ils veulent dire.</cosy-instruction>
+    <cosy-vocabulary title="Nouveaux mots" language="fr">
+      <cosy-vocabulary-item word="le train" pos="noun" cosydata="fr:train:noun" definition="Des voitures qui vont ensemble." example="Le train rapide arrive en gare à l'heure."/>
+      <cosy-vocabulary-item word="vite" pos="adverb" cosydata="fr:vite:adverb" definition="De façon rapide." example="Il court vite."/>
+      <cosy-vocabulary-item word="maintenant" pos="adverb" cosydata="fr:maintenant:adverb" definition="Au moment présent." example="Maintenant, nous pouvons commencer la leçon."/>
+      <cosy-vocabulary-item word="avoir besoin de" pos="verb" cosydata="fr:avoir-besoin-de:verb" definition="Manquer de quelque chose d'essentiel." example="J'ai besoin d'eau."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Tu as compris ?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Le train est … dix heures.</cosy-test-question-text>
+            <cosy-test-item correct="true">à</cosy-test-item>
+            <cosy-test-item>en</cosy-test-item>
+            <cosy-test-item>dans</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Un café, … !</cosy-test-question-text>
+            <cosy-test-item correct="true">vite</cosy-test-item>
+            <cosy-test-item>vitesse</cosy-test-item>
+            <cosy-test-item>vite-ment</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>J’ai … d’un café.</cosy-test-question-text>
+            <cosy-test-item correct="true">besoin</cosy-test-item>
+            <cosy-test-item>faim</cosy-test-item>
+            <cosy-test-item>peur</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Lis le dialogue avec le professeur.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l1-quelle-heure-est-il-s9" title="9. Pose des questions sur la journée" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : À quelle heure est-ce que ton frère se lève ?
+    B : Il se lève à six heures et demie.
+    A : Et il travaille à quelle heure ?
+    B : À huit heures. Il rentre à six heures du soir.
+    A : Il se couche tard ?
+    B : Oui — à minuit !</cosy-blockquote>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-input placeholder="Il se lève à … . Il travaille à … ."></cosy-input>
+    <cosy-instruction>👥 Lis : A + B. Puis changez.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l1-quelle-heure-est-il-s10" title="10. Ma journée, avec l’heure" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>Je me lève à … .
+    Je prends le petit-déjeuner à … .
+    Je vais au travail à … .
+    Je rentre à … .
+    Je me couche à … .</cosy-blockquote>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-input placeholder="Je me lève à … et je me couche à … ."></cosy-input>
+    <cosy-instruction>🗣️ Dis-le à voix haute.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l1-quelle-heure-est-il-s11" title="11. La fin" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+    <cosy-instruction>✅ Aujourd’hui, tu sais :</cosy-instruction>
+    <ul>
+          <li>douze mots du temps : horloge, réveil, montre, heure, minute, midi, minuit, matin, après-midi, soir, nuit, en retard ;</li>
+          <li>Quelle heure est-il ? — Il est sept heures. À sept heures ;</li>
+          <li>7 h 30 sept heures et demie, 7 h 15 et quart, 7 h 45 moins le quart ;</li>
+          <li>et tu réutilises les nombres et la routine : je me lève à sept heures.</li>
+        </ul>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Je me lève à … . Je prends le petit-déjeuner à … . Je me couche à … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 À la maison : écris ta journée avec cinq heures, et lis le dialogue deux fois.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

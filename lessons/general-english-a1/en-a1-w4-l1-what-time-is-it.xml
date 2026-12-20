@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="en-a1-w4-l1-what-time-is-it" level="A1" language="en"
+             title="Week 4 · Lesson 1 — What time is it?" unit="Week 4 — Time and seasons">
+  <cosy-slide id="en-a1-w4-l1-what-time-is-it-s1" title="1. What time is it?" stage="warm-up" banner="lessons/_media/banners/task-warm-up.jpg">
+    <cosy-instruction>👀 Look. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>A: Excuse me, what time is it?
+    B: It’s nine thirty.
+    A: Nine thirty? I’m late!
+    B: The train is at ten o’clock.
+    A: A coffee, quickly, please!</cosy-blockquote>
+    <cosy-instruction>🙋 Say it.</cosy-instruction>
+    <cosy-input placeholder="It’s … o’clock."></cosy-input>
+    <cosy-instruction>🔁 Once more. Slowly.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l1-what-time-is-it-s2" title="2. Twelve time words" stage="input" banner="lessons/_media/banners/en-vocabulary.jpg">
+    <cosy-instruction>🔗 Word → picture.</cosy-instruction>
+    <cosy-match id="en-w4l1-match">
+      <cosy-match-item src="lessons/_media/time/time-clock.svg" alt="1" answer="clock"/>
+      <cosy-match-item src="lessons/_media/time/time-alarm-clock.svg" alt="2" answer="alarm clock"/>
+      <cosy-match-item src="lessons/_media/time/time-watch.svg" alt="3" answer="watch"/>
+      <cosy-match-item src="lessons/_media/time/time-hour.svg" alt="4" answer="hour"/>
+      <cosy-match-item src="lessons/_media/time/time-minute.svg" alt="5" answer="minute"/>
+      <cosy-match-item src="lessons/_media/time/time-midday.svg" alt="6" answer="midday"/>
+      <cosy-match-item src="lessons/_media/time/time-midnight.svg" alt="7" answer="midnight"/>
+      <cosy-match-item src="lessons/_media/time/time-morning.svg" alt="8" answer="morning"/>
+      <cosy-match-item src="lessons/_media/time/time-afternoon.svg" alt="9" answer="afternoon"/>
+      <cosy-match-item src="lessons/_media/time/time-evening.svg" alt="10" answer="evening"/>
+      <cosy-match-item src="lessons/_media/time/time-night.svg" alt="11" answer="night"/>
+      <cosy-match-item src="lessons/_media/time/time-late.svg" alt="12" answer="late"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 words. Read what they mean.</cosy-instruction>
+    <cosy-vocabulary title="Time" language="en">
+      <cosy-vocabulary-item word="clock" icon="lessons/_media/time/time-clock.svg" pos="noun" cosydata="en:clock:noun" definition="a device on a wall or table that shows the time" example="The wall clock says noon."/>
+      <cosy-vocabulary-item word="alarm clock" icon="lessons/_media/time/time-alarm-clock.svg" pos="noun" cosydata="en:alarm-clock:noun" definition="a clock that rings at a set time to wake someone" example="Set your alarm clock for six tomorrow morning."/>
+      <cosy-vocabulary-item word="watch" icon="lessons/_media/time/time-watch.svg" pos="verb" cosydata="en:watch:verb" definition="to look at for time" example="Watch TV program after dinner."/>
+      <cosy-vocabulary-item word="hour" icon="lessons/_media/time/time-hour.svg" pos="noun" cosydata="en:hour:noun" definition="a unit of time sixty minutes" example="I sleep eight hours every night."/>
+      <cosy-vocabulary-item word="minute" icon="lessons/_media/time/time-minute.svg" pos="noun" cosydata="en:minute:noun" definition="a unit of time sixty seconds" example="Class starts in ten minutes."/>
+      <cosy-vocabulary-item word="midday" icon="lessons/_media/time/time-midday.svg" pos="noun" cosydata="en:midday:noun" definition="twelve o'clock in the middle of the day" example="We ate lunch at midday."/>
+      <cosy-vocabulary-item word="midnight" icon="lessons/_media/time/time-midnight.svg" pos="noun" cosydata="en:midnight:noun" definition="twelve o clock in middle of night" example="He slept before midnight came."/>
+      <cosy-vocabulary-item word="morning" icon="lessons/_media/time/time-morning.svg" pos="noun" cosydata="en:morning:noun" definition="the early part of day before noon" example="The sun rises in the morning."/>
+      <cosy-vocabulary-item word="afternoon" icon="lessons/_media/time/time-afternoon.svg" pos="noun" cosydata="en:afternoon:noun" definition="the part of day between noon and evening" example="We study English this afternoon."/>
+      <cosy-vocabulary-item word="evening" icon="lessons/_media/time/time-evening.svg" pos="noun" cosydata="en:evening:noun" definition="the end part of day before night" example="We eat dinner in the evening."/>
+      <cosy-vocabulary-item word="night" icon="lessons/_media/time/time-night.svg" pos="noun" cosydata="en:night:noun" definition="the dark time when sun is gone" example="Stars shine bright at night."/>
+      <cosy-vocabulary-item word="late" icon="lessons/_media/time/time-late.svg" pos="adjective" cosydata="en:late:adjective" definition="happening after the usual time" example="Do not arrive late class."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Join the pairs.</cosy-instruction>
+    <cosy-pairs id="en-w4l1-pairs">
+      <cosy-pair left="clock" right="wall"/>
+      <cosy-pair left="watch" right="wrist"/>
+      <cosy-pair left="midday" right="sun"/>
+      <cosy-pair left="night" right="stars"/>
+      </cosy-pairs>
+    <cosy-instruction>↔️ Twelve time words: join each with what it does or covers.</cosy-instruction>
+    <cosy-pairs id="en-w4l1-definitions">
+      <cosy-pair left="clock" right="it is on the wall and shows the time"/>
+      <cosy-pair left="alarm clock" right="it rings in the morning"/>
+      <cosy-pair left="watch" right="you wear it on your wrist"/>
+      <cosy-pair left="hour" right="sixty minutes"/>
+      <cosy-pair left="minute" right="sixty seconds"/>
+      <cosy-pair left="midday" right="twelve o’clock in the day"/>
+      <cosy-pair left="midnight" right="twelve o’clock at night"/>
+      <cosy-pair left="morning" right="from six to twelve"/>
+      <cosy-pair left="afternoon" right="from twelve to six"/>
+      <cosy-pair left="evening" right="from six to ten"/>
+      <cosy-pair left="night" right="it is dark and you sleep"/>
+      <cosy-pair left="late" right="after the right time"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l1-what-time-is-it-s3" title="3. It’s seven o’clock" stage="grammar" banner="lessons/_media/banners/en-grammar.jpg">
+    <cosy-instruction>🔑 Read the rule.</cosy-instruction>
+    <ul>
+          <li><strong>What time is it?</strong> · <strong>It’s seven o’clock.</strong></li>
+          <li><strong>At</strong> seven o’clock — at + time.</li>
+          <li>It’s <strong>nine thirty</strong>. · It’s <strong>ten o’clock</strong>.</li>
+        </ul>
+    <p><strong>It’s</strong> + the number + <strong>o’clock</strong>. To say when, use <strong>at</strong>: at seven o’clock. The question is «What time is it?», never «How time is it?».</p>
+    <cosy-instruction>✍️ Choose.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… is it?</cosy-test-question-text>
+            <cosy-test-item correct="true">What time</cosy-test-item>
+            <cosy-test-item>How time</cosy-test-item>
+            <cosy-test-item>Which hour</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>It’s seven … .</cosy-test-question-text>
+            <cosy-test-item correct="true">o’clock</cosy-test-item>
+            <cosy-test-item>hour</cosy-test-item>
+            <cosy-test-item>of clock</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>I get up … seven o’clock.</cosy-test-question-text>
+            <cosy-test-item correct="true">at</cosy-test-item>
+            <cosy-test-item>in</cosy-test-item>
+            <cosy-test-item>on</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/en/grammar/a1/topics/telling-time.html" label="The full rule: telling the time"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l1-what-time-is-it-s4" title="4. Half past, a quarter past, a quarter to" stage="grammar" banner="lessons/_media/banners/en-grammar.jpg">
+    <cosy-instruction>🔑 Read the rule.</cosy-instruction>
+    <ul>
+          <li>7:30 — <strong>seven thirty</strong> / <strong>half past seven</strong>.</li>
+          <li>7:15 — <strong>a quarter past seven</strong>.</li>
+          <li>7:45 — <strong>a quarter to eight</strong>.</li>
+          <li><strong>in</strong> the morning · <strong>in</strong> the afternoon · <strong>at</strong> night.</li>
+        </ul>
+    <p>After the half hour, English counts <strong>to</strong> the next hour: 7:45 is «a quarter to eight». For the parts of the day: in the morning, in the afternoon, in the evening, but at night.</p>
+    <cosy-instruction>✍️ Choose.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>7:30 = …</cosy-test-question-text>
+            <cosy-test-item correct="true">half past seven</cosy-test-item>
+            <cosy-test-item>half to seven</cosy-test-item>
+            <cosy-test-item>seven past half</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>7:45 = …</cosy-test-question-text>
+            <cosy-test-item correct="true">a quarter to eight</cosy-test-item>
+            <cosy-test-item>a quarter past eight</cosy-test-item>
+            <cosy-test-item>eight to quarter</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>I sleep … night.</cosy-test-question-text>
+            <cosy-test-item correct="true">at</cosy-test-item>
+            <cosy-test-item>in</cosy-test-item>
+            <cosy-test-item>on</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/en/grammar/a1/topics/prepositions-time.html" label="The full rule: in, at, on with time"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l1-what-time-is-it-s5" title="5. Practice: my day, with times" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>✅ Did you get it?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… is it? — It’s eight o’clock.</cosy-test-question-text>
+            <cosy-test-item correct="true">What time</cosy-test-item>
+            <cosy-test-item>How time</cosy-test-item>
+            <cosy-test-item>What hour</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>I have breakfast … eight o’clock.</cosy-test-question-text>
+            <cosy-test-item correct="true">at</cosy-test-item>
+            <cosy-test-item>in</cosy-test-item>
+            <cosy-test-item>on</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>8:45 = …</cosy-test-question-text>
+            <cosy-test-item correct="true">a quarter to nine</cosy-test-item>
+            <cosy-test-item>a quarter past eight</cosy-test-item>
+            <cosy-test-item>nine to quarter</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Choose.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">It’s seven o’clock.</cosy-select-item-title>
+      <cosy-select-item-title>It’s seven hour.</cosy-select-item-title>
+      <cosy-select-item-title correct="true">I get up at seven o’clock.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Read: A + B. Then swap.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l1-what-time-is-it-s6" title="6. Sounds: the silent h and the qu" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+    <cosy-instruction>🔊 Listen. Say it with me.</cosy-instruction>
+    <cosy-blockquote>hour /ˈaʊə/ — the h is silent
+    clock /klɒk/ — short o
+    quarter /ˈkwɔː.tə/ — «qu» = /kw/
+    minute /ˈmɪn.ɪt/ — two syllables
+    half /hɑːf/ — silent l</cosy-blockquote>
+    <ul>
+          <li><strong>hour</strong> starts with a vowel sound: an hour.</li>
+          <li><strong>qu</strong> = /kw/ : quarter, quickly.</li>
+          <li><strong>minute</strong> is /ˈmɪn.ɪt/, not «my-noot».</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>The h of «hour» is …</cosy-test-question-text>
+            <cosy-test-item correct="true">silent</cosy-test-item>
+            <cosy-test-item>strong</cosy-test-item>
+            <cosy-test-item>like in «hat»</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>«qu» in «quarter» = …</cosy-test-question-text>
+            <cosy-test-item correct="true">/kw/</cosy-test-item>
+            <cosy-test-item>/k/</cosy-test-item>
+            <cosy-test-item>/tʃ/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l1-what-time-is-it-s7" title="7. Morning or evening?" stage="grammar" banner="lessons/_media/banners/en-grammar.jpg">
+    <cosy-instruction>📦 Put each word in its box.</cosy-instruction>
+    <cosy-sort id="en-w4l1-sort">
+      <cosy-sort-box label="morning" emoji="🌅"/>
+      <cosy-sort-box label="evening" emoji="🌙"/>
+      <cosy-sort-item box="0">I wake up</cosy-sort-item>
+      <cosy-sort-item box="0">I have breakfast</cosy-sort-item>
+      <cosy-sort-item box="0">I go to work</cosy-sort-item>
+      <cosy-sort-item box="0">I have lunch</cosy-sort-item>
+      <cosy-sort-item box="1">I come home</cosy-sort-item>
+      <cosy-sort-item box="1">I cook</cosy-sort-item>
+      <cosy-sort-item box="1">I watch TV</cosy-sort-item>
+      <cosy-sort-item box="1">I go to bed</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l1-what-time-is-it-s8" title="8. The dialogue: at the café" stage="input" banner="lessons/_media/banners/en-dialogue.jpg">
+    <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>A: Excuse me, what time is it?
+    B: It’s nine thirty.
+    A: Nine thirty? I’m late!
+    B: The train is at ten o’clock.
+    A: A coffee, quickly, please!
+    B: A coffee? Now?
+    A: Yes. I’m late, but I need a coffee.
+    B: Here you are. Have a good day!</cosy-blockquote>
+    <cosy-instruction>📚 4 words. Read what they mean.</cosy-instruction>
+    <cosy-vocabulary title="New words" language="en">
+      <cosy-vocabulary-item word="train" pos="noun" cosydata="en:train:noun" definition="connected cars moving on track" example="The train arrived on track."/>
+      <cosy-vocabulary-item word="quickly" pos="adverb" cosydata="en:quickly:adverb" definition="in a short time" example="Finish your homework quickly now."/>
+      <cosy-vocabulary-item word="now" pos="noun" cosydata="en:now:noun" definition="the present moment or current time" example="Do your homework right now."/>
+      <cosy-vocabulary-item word="need" pos="verb" cosydata="en:need:verb" definition="to require something important" example="We need food every day."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Did you get it?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>The train is … ten o’clock.</cosy-test-question-text>
+            <cosy-test-item correct="true">at</cosy-test-item>
+            <cosy-test-item>in</cosy-test-item>
+            <cosy-test-item>on</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>A coffee, … !</cosy-test-question-text>
+            <cosy-test-item correct="true">quickly</cosy-test-item>
+            <cosy-test-item>quick</cosy-test-item>
+            <cosy-test-item>quicker</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>I … a coffee.</cosy-test-question-text>
+            <cosy-test-item correct="true">need</cosy-test-item>
+            <cosy-test-item>needs</cosy-test-item>
+            <cosy-test-item>am need</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Read the dialogue with the teacher.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l1-what-time-is-it-s9" title="9. Ask about a friend’s day" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>A: What time does your brother get up?
+    B: He gets up at six thirty.
+    A: And what time does he work?
+    B: At eight. He comes home at six in the evening.
+    A: Does he go to bed late?
+    B: Yes — at midnight!</cosy-blockquote>
+    <cosy-instruction>✍️ Write.</cosy-instruction>
+    <cosy-input placeholder="He gets up at … . He works at … ."></cosy-input>
+    <cosy-instruction>👥 Read: A + B. Then swap.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l1-what-time-is-it-s10" title="10. My day, with times" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+    <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>I get up at … .
+    I have breakfast at … .
+    I go to work at … .
+    I come home at … .
+    I go to bed at … .</cosy-blockquote>
+    <cosy-instruction>✍️ Write.</cosy-instruction>
+    <cosy-input placeholder="I get up at … and I go to bed at … ."></cosy-input>
+    <cosy-instruction>🗣️ Say it out loud.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l1-what-time-is-it-s11" title="11. The end" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+    <cosy-instruction>✅ Today you know:</cosy-instruction>
+    <ul>
+          <li>twelve time words: clock, alarm clock, watch, hour, minute, midday, midnight, morning, afternoon, evening, night, late;</li>
+          <li>What time is it? — It’s seven o’clock. At seven o’clock;</li>
+          <li>7:30 half past seven, 7:15 a quarter past seven, 7:45 a quarter to eight;</li>
+          <li>and you reuse the numbers and the routine: I get up at seven o’clock.</li>
+        </ul>
+    <cosy-instruction>✍️ Write.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>I get up at … . I have breakfast at … . I go to bed at … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Home: write your day with five times, and read the dialogue twice.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

@@ -1893,6 +1893,37 @@ words, plus the trap that a feminine noun starting with a vowel still takes `mon
 The fourth is `fr-a1-w1-hw-nombres-prix-age.xml` (order 4, lesson 4): the ten numbers on a price,
 an age and a phone number, with the eight additions written in words.
 
+## Week 4 and the spiral rule (2026-12-18)
+
+**Every new lesson reuses what the learner already has.** The user's instruction: «each new lesson
+utilises as much as possible the vocabulary and grammar». Practically, a new lesson may introduce at
+most one new structure; everything else must be a sentence the learner can already build. The closing
+slide names the reuse explicitly («and you reuse the numbers and the routine: I get up at seven
+o'clock»), and the homework drills the new structure on the old words.
+
+Week 4 lesson 1 (`w4l1_time`, `xx-a1-w4-l1-*`) is the model: the numbers came in lesson 4, «at +
+time» came with the routine in lesson 9, «it is» came in lesson 1 — the only new things are the clock
+(«et demie», «et quart», «moins le quart») and the four parts of the day. Its sort slide takes the
+eight routine verbs from lesson 9 and asks morning or evening.
+
+- Russian and Greek need the warning the others do not: Russian counts to the **next** hour (7:30 is
+`половина восьмого`), Greek keeps the feminine (`επτά και μισή`).
+- Twelve new pictures live in `lessons/_media/time/` (`time-*.svg`), drawn in the same black-line
+  style as the rest. `time-afternoon` is a clock at 3:00 with a sun beside it, because a sun over a
+  horizon read as sunrise and duplicated `time-morning`.
+- The deck test asserts the match board carries twelve SVGs, that each file exists, and that no emoji
+  appears in the board — the user asked for black-line art, not emoji.
+
+**Planned lessons, in this order** (each reuses the previous ones):
+
+| # | lesson | new structure | reuses |
+|---|---|---|---|
+| 14 | days of the week | `le lundi` / `tous les lundis` | routine verbs, time |
+| 15 | seasons and months | `en été`, `au printemps`, dates | numbers, `il y a` |
+| 16 | the weather | `il fait froid`, `il pleut`, `il y a du vent` | seasons, `il y a` |
+| 17 | clothes | `je porte`, colour agreement | weather, numbers/prices |
+| 18 | food | partitives `du / de la / des` | café words (lesson 1), numbers |
+
 Week 3 adds four, one per lesson: `fr-a1-w3-hw-routine-pronominaux-heure.xml` (the reflexive pronoun
 that must sit before the verb, « se lever » at six persons, the clock), `fr-a1-w3-hw-logement-il-y-a-accord.xml`
 (*il y a un/une/des*, *pas de*, and adjective agreement), `fr-a1-w3-hw-meubles-sur-sous-a-cote.xml`

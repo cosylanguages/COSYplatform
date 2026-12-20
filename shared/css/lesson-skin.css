@@ -276,7 +276,7 @@
 }
 .cosy-match__answer { margin: 0; font-size: .8rem; color: #0CA2B0; font-weight: 600; }
 .cosy-match__slot {
-  width: 100%; padding: 9px 10px; border: 1.5px solid #dedbd0; border-radius: 10px;
+  width: 100%; box-sizing: border-box; padding: 9px 10px; border: 1.5px solid #dedbd0; border-radius: 10px;
   background: #fff; font: inherit; font-size: .9rem; text-align: center; color: var(--ls-ink, #16323a);
 }
 .cosy-match__slot.is-filled { font-weight: 650; }

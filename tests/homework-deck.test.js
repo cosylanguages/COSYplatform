@@ -150,7 +150,8 @@ test('the roadmap hands out the week 1 homework in lesson order', () => {
      'fr-a1-w1-hw-possessifs-mon-ma-mes', 'fr-a1-w1-hw-nombres-prix-age',
      'fr-a1-w2-hw-metiers-feminin', 'fr-a1-w2-hw-ville-il-y-a',
      'fr-a1-w3-hw-routine-pronominaux-heure', 'fr-a1-w3-hw-logement-il-y-a-accord',
-     'fr-a1-w3-hw-meubles-sur-sous-a-cote', 'fr-a1-w3-hw-loisirs-aimer-jouer-faire']);
+     'fr-a1-w3-hw-meubles-sur-sous-a-cote', 'fr-a1-w3-hw-loisirs-aimer-jouer-faire',
+     'fr-a1-w4-hw-heure-lire-et-dire']);
   for (const entry of homework) assert.match(entry.unit, /Devoirs — Semaine \d/);
 });
 
@@ -357,7 +358,8 @@ test('no quiz in any homework deck repeats an option', () => {
                  'fr-a1-w1-hw-possessifs-mon-ma-mes', 'fr-a1-w1-hw-nombres-prix-age',
                  'fr-a1-w2-hw-metiers-feminin', 'fr-a1-w2-hw-ville-il-y-a',
                  'fr-a1-w3-hw-routine-pronominaux-heure', 'fr-a1-w3-hw-logement-il-y-a-accord',
-                 'fr-a1-w3-hw-meubles-sur-sous-a-cote', 'fr-a1-w3-hw-loisirs-aimer-jouer-faire'];
+                 'fr-a1-w3-hw-meubles-sur-sous-a-cote', 'fr-a1-w3-hw-loisirs-aimer-jouer-faire',
+                 'fr-a1-w4-hw-heure-lire-et-dire'];
   for (const name of decks) {
     const doc = parse(readFileSync(join(ROOT, 'lessons', 'general-french-a1', `${name}.xml`), 'utf8'));
     const tests = [...doc.querySelectorAll('cosy-test')];
@@ -369,4 +371,36 @@ test('no quiz in any homework deck repeats an option', () => {
                    `${name}: repeated option in « ${prompt} » — ${options.join(' / ')}`);
     }
   }
+});
+
+// Week 4 homework reads the clock. The two directions matter: before the half hour French adds
+// (« sept heures et quart »), after it French subtracts from the next hour (« huit heures moins le
+// quart »), and the sort makes the learner choose before they see the table.
+const HEURE = join(ROOT, 'lessons', 'general-french-a1', 'fr-a1-w4-hw-heure-lire-et-dire.xml');
+const heureDoc = parse(readFileSync(HEURE, 'utf8'));
+
+test('the clock deck sorts the times before and after the half hour', () => {
+  const boxes = [...heureDoc.querySelectorAll('cosy-sort-box')];
+  assert.deepEqual(boxes.map((box) => box.getAttribute('label')), ['avant la demie', 'après la demie']);
+  const items = [...heureDoc.querySelectorAll('cosy-sort-item')].map((node) => node.textContent.trim());
+  assert.deepEqual(items, ['7 h 10', '7 h 20', '7 h 30', '7 h 40', '7 h 50', '8 h 55']);
+  const boxesOf = [...heureDoc.querySelectorAll('cosy-sort-item')].map((node) => node.getAttribute('box'));
+  assert.deepEqual(boxesOf, ['0', '0', '0', '1', '1', '1']);
+});
+
+test('the clock deck reads seven times in words', () => {
+  const table = heureDoc.querySelector('cosy-table');
+  const gaps = [...table.querySelectorAll('cosy-table-cell[gap]')].map((cell) => cell.getAttribute('gap'));
+  assert.deepEqual(gaps, ['sept heures', 'sept heures et quart', 'sept heures et demie',
+                          'huit heures moins le quart', 'huit heures', 'midi', 'minuit']);
+  for (const gap of gaps) assert.ok(!/^\d/.test(gap), `${gap} is written in digits`);
+});
+
+test('the clock deck puts each hour next to a routine verb', () => {
+  const tables = [...heureDoc.querySelectorAll('cosy-table')];
+  const rows = [...tables[1].querySelectorAll('cosy-table-row')];
+  assert.equal(rows.length, 6);
+  const verbs = rows.map((row) => row.querySelector('cosy-table-cell').textContent.trim());
+  assert.deepEqual(verbs, ['je me réveille', 'je prends le petit-déjeuner', 'je vais au travail',
+                           'je déjeune', 'je rentre à la maison', 'je me couche']);
 });

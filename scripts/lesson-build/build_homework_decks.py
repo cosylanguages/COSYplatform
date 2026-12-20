@@ -29,6 +29,7 @@ DECKS = {
     'hw-fr-loisirs': 'week_decks.hw_fr_loisirs',
     'hw-fr-logement': 'week_decks.hw_fr_logement',
     'hw-fr-meubles': 'week_decks.hw_fr_meubles',
+    'hw-fr-heure': 'week_decks.hw_fr_heure',
 }
 
 

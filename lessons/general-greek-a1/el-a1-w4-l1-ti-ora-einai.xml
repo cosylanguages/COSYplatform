@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="el-a1-w4-l1-ti-ora-einai" level="A1" language="el"
+             title="Εβδομάδα 4 · Μάθημα 1 — Τι ώρα είναι;" unit="Εβδομάδα 4 — Ο χρόνος και οι εποχές">
+  <cosy-slide id="el-a1-w4-l1-ti-ora-einai-s1" title="1. Τι ώρα είναι;" stage="warm-up" banner="lessons/_media/banners/task-warm-up.jpg">
+    <cosy-instruction>👀 Κοίτα. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>A: Συγγνώμη, τι ώρα είναι;
+    B: Είναι εννέα και μισή.
+    A: Εννέα και μισή; Άργησα!
+    B: Το τρένο είναι στις δέκα.
+    A: Έναν καφέ, γρήγορα, παρακαλώ!</cosy-blockquote>
+    <cosy-instruction>🙋 Πες το.</cosy-instruction>
+    <cosy-input placeholder="Είναι … η ώρα."></cosy-input>
+    <cosy-instruction>🔁 Άλλη μία φορά. Αργά.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l1-ti-ora-einai-s2" title="2. Δώδεκα λέξεις για τον χρόνο" stage="input" banner="lessons/_media/banners/el-vocabulary.jpg">
+    <cosy-instruction>🔗 Λέξη → εικόνα.</cosy-instruction>
+    <cosy-match id="el-w4l1-match">
+      <cosy-match-item src="lessons/_media/time/time-clock.svg" alt="1" answer="ρολόι"/>
+      <cosy-match-item src="lessons/_media/time/time-alarm-clock.svg" alt="2" answer="ξυπνητήρι"/>
+      <cosy-match-item src="lessons/_media/time/time-watch.svg" alt="3" answer="ρολόι χεριού"/>
+      <cosy-match-item src="lessons/_media/time/time-hour.svg" alt="4" answer="ώρα"/>
+      <cosy-match-item src="lessons/_media/time/time-minute.svg" alt="5" answer="λεπτό"/>
+      <cosy-match-item src="lessons/_media/time/time-midday.svg" alt="6" answer="μεσημέρι"/>
+      <cosy-match-item src="lessons/_media/time/time-midnight.svg" alt="7" answer="μεσάνυχτα"/>
+      <cosy-match-item src="lessons/_media/time/time-morning.svg" alt="8" answer="πρωί"/>
+      <cosy-match-item src="lessons/_media/time/time-afternoon.svg" alt="9" answer="απόγευμα"/>
+      <cosy-match-item src="lessons/_media/time/time-evening.svg" alt="10" answer="βράδυ"/>
+      <cosy-match-item src="lessons/_media/time/time-night.svg" alt="11" answer="νύχτα"/>
+      <cosy-match-item src="lessons/_media/time/time-late.svg" alt="12" answer="αργά"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
+    <cosy-vocabulary title="Ο χρόνος" language="el">
+      <cosy-vocabulary-item word="ρολόι" icon="lessons/_media/time/time-clock.svg" pos="noun" cosydata="el:roloi:noun" definition="Συσκευή που δείχνει την ώρα." example="Το ρολόι δείχνει οκτώ."/>
+      <cosy-vocabulary-item word="ξυπνητήρι" icon="lessons/_media/time/time-alarm-clock.svg" pos="noun" cosydata="el:xypnitiri:noun" definition="Ρολόι που χτυπά για ξύπνημα." example="Το ξυπνητήρι χτυπά στις επτά."/>
+      <cosy-vocabulary-item word="ρολόι χεριού" icon="lessons/_media/time/time-watch.svg" pos="noun" cosydata="el:roloi-cheriou:noun" definition="μικρό ρολόι που φοράμε στο χέρι" example="Κοιτάζω την ώρα στο ρολόι χεριού."/>
+      <cosy-vocabulary-item word="ώρα" icon="lessons/_media/time/time-hour.svg" pos="noun" cosydata="el:ora:noun" definition="μονάδα χρόνου εξήντα λεπτών" example="Το μάθημα διαρκεί μία ώρα."/>
+      <cosy-vocabulary-item word="λεπτό" icon="lessons/_media/time/time-minute.svg" pos="noun" cosydata="el:lepto:noun" definition="μονάδα χρόνου εξήντα δευτερολέπτων" example="Περίμενε ένα λεπτό παρακαλώ."/>
+      <cosy-vocabulary-item word="μεσημέρι" icon="lessons/_media/time/time-midday.svg" pos="noun" cosydata="el:mesimeri:noun" definition="Η μέση της ημέρας." example="Τρώμε το μεσημέρι."/>
+      <cosy-vocabulary-item word="μεσάνυχτα" icon="lessons/_media/time/time-midnight.svg" pos="noun" cosydata="el:mesanychta:noun" definition="Οι δώδεκα η ώρα τη νύχτα." example="Το τρένο φεύγει τα μεσάνυχτα."/>
+      <cosy-vocabulary-item word="πρωί" icon="lessons/_media/time/time-morning.svg" pos="noun" cosydata="el:proi:noun" definition="το πρώτο μέρος της ημέρας" example="Πίνω καφέ το πρωί."/>
+      <cosy-vocabulary-item word="απόγευμα" icon="lessons/_media/time/time-afternoon.svg" pos="noun" cosydata="el:apogeyma:noun" definition="το μέρος της ημέρας μετά το μεσημέρι" example="Το απόγευμα πηγαίνουμε βόλτα."/>
+      <cosy-vocabulary-item word="βράδυ" icon="lessons/_media/time/time-evening.svg" pos="noun" cosydata="el:vready:noun" definition="το μέρος της ημέρας μετά τη δύση" example="Το βράδυ βλέπουμε τηλεόραση."/>
+      <cosy-vocabulary-item word="νύχτα" icon="lessons/_media/time/time-night.svg" pos="noun" cosydata="el:nychta:noun" definition="η σκοτεινή περίοδος του εικοσιτετραώρου" example="Η νύχτα είναι ήσυχη στην πόλη."/>
+      <cosy-vocabulary-item word="αργά" icon="lessons/_media/time/time-late.svg" pos="adverb" cosydata="el:arga:adverb" definition="μετά την καθορισμένη ώρα" example="Έφτασα αργά στο σπίτι."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Ένωσε τα ζευγάρια.</cosy-instruction>
+    <cosy-pairs id="el-w4l1-pairs">
+      <cosy-pair left="ρολόι" right="τοίχος"/>
+      <cosy-pair left="ξυπνητήρι" right="πρωί"/>
+      <cosy-pair left="μεσημέρι" right="ήλιος"/>
+      <cosy-pair left="νύχτα" right="αστέρια"/>
+      </cosy-pairs>
+    <cosy-instruction>↔️ Δώδεκα λέξεις για τον χρόνο: ένωσε καθεμιά μ’ αυτό που κάνει ή καλύπτει.</cosy-instruction>
+    <cosy-pairs id="el-w4l1-definitions">
+      <cosy-pair left="ρολόι" right="είναι στον τοίχο και δείχνει την ώρα"/>
+      <cosy-pair left="ξυπνητήρι" right="χτυπάει το πρωί"/>
+      <cosy-pair left="ρολόι χεριού" right="το φοράς στο χέρι"/>
+      <cosy-pair left="ώρα" right="εξήντα λεπτά"/>
+      <cosy-pair left="λεπτό" right="εξήντα δευτερόλεπτα"/>
+      <cosy-pair left="μεσημέρι" right="δώδεκα η ώρα, μέρα"/>
+      <cosy-pair left="μεσάνυχτα" right="δώδεκα η ώρα, νύχτα"/>
+      <cosy-pair left="πρωί" right="από τις έξι ως το μεσημέρι"/>
+      <cosy-pair left="απόγευμα" right="από το μεσημέρι ως τις έξι"/>
+      <cosy-pair left="βράδυ" right="από τις έξι ως τις δέκα"/>
+      <cosy-pair left="νύχτα" right="έχει σκοτάδι, κοιμόμαστε"/>
+      <cosy-pair left="αργά" right="μετά την ώρα"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l1-ti-ora-einai-s3" title="3. Είναι επτά η ώρα" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
+    <cosy-instruction>🔑 Διάβασε τον κανόνα.</cosy-instruction>
+    <ul>
+          <li><strong>Τι ώρα είναι;</strong> · <strong>Είναι επτά η ώρα.</strong></li>
+          <li><strong>Στις</strong> επτά — για να πεις πότε.</li>
+          <li>Είναι <strong>μεσημέρι</strong>. · Είναι <strong>μεσάνυχτα</strong>.</li>
+        </ul>
+    <p><strong>Είναι</strong> + ο αριθμός + <strong>η ώρα</strong>. Για να πεις πότε: <strong>στις</strong>. Η ερώτηση είναι «Τι ώρα είναι;».</p>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… είναι;</cosy-test-question-text>
+            <cosy-test-item correct="true">Τι ώρα</cosy-test-item>
+            <cosy-test-item>Πόση ώρα</cosy-test-item>
+            <cosy-test-item>Πότε ώρα</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Είναι επτά … .</cosy-test-question-text>
+            <cosy-test-item correct="true">η ώρα</cosy-test-item>
+            <cosy-test-item>ώρα</cosy-test-item>
+            <cosy-test-item>την ώρα</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Ξυπνάω … επτά.</cosy-test-question-text>
+            <cosy-test-item correct="true">στις</cosy-test-item>
+            <cosy-test-item>σε</cosy-test-item>
+            <cosy-test-item>στη</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/el/grammar/a1/topics/i-ora.html" label="Ο κανόνας: η ώρα"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l1-ti-ora-einai-s4" title="4. Και μισή, και τέταρτο, παρά τέταρτο" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
+    <cosy-instruction>🔑 Διάβασε τον κανόνα.</cosy-instruction>
+    <ul>
+          <li>7:30 — <strong>επτά και μισή</strong>.</li>
+          <li>7:15 — <strong>επτά και τέταρτο</strong>.</li>
+          <li>7:45 — <strong>οκτώ παρά τέταρτο</strong>.</li>
+          <li><strong>το</strong> πρωί · <strong>το</strong> απόγευμα · <strong>το</strong> βράδυ · <strong>τη</strong> νύχτα.</li>
+        </ul>
+    <p>Μετά τη μισή ώρα, τα ελληνικά μετρούν προς την επόμενη ώρα: 7:45 είναι «οκτώ παρά τέταρτο». Η μισή ώρα είναι θηλυκό: <em>επτά και μισή</em>.</p>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>7:30 = …</cosy-test-question-text>
+            <cosy-test-item correct="true">επτά και μισή</cosy-test-item>
+            <cosy-test-item>επτά και μισό</cosy-test-item>
+            <cosy-test-item>μισή επτά</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>7:45 = …</cosy-test-question-text>
+            <cosy-test-item correct="true">οκτώ παρά τέταρτο</cosy-test-item>
+            <cosy-test-item>επτά παρά τέταρτο</cosy-test-item>
+            <cosy-test-item>οκτώ και τέταρτο</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Κοιμάμαι τη …</cosy-test-question-text>
+            <cosy-test-item correct="true">νύχτα</cosy-test-item>
+            <cosy-test-item>βράδυ</cosy-test-item>
+            <cosy-test-item>πρωί</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/el/grammar/a1/topics/protheseis-chronou.html" label="Ο κανόνας: προθέσεις χρόνου"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l1-ti-ora-einai-s5" title="5. Εξάσκηση: η μέρα μου, με ώρες" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>✅ Το κατάλαβες;</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… είναι; — Είναι οκτώ η ώρα.</cosy-test-question-text>
+            <cosy-test-item correct="true">Τι ώρα</cosy-test-item>
+            <cosy-test-item>Πόση ώρα</cosy-test-item>
+            <cosy-test-item>Πότε ώρα</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Τρώω πρωινό … οκτώ.</cosy-test-question-text>
+            <cosy-test-item correct="true">στις</cosy-test-item>
+            <cosy-test-item>σε</cosy-test-item>
+            <cosy-test-item>στη</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>8:45 = …</cosy-test-question-text>
+            <cosy-test-item correct="true">εννέα παρά τέταρτο</cosy-test-item>
+            <cosy-test-item>οκτώ και τέταρτο</cosy-test-item>
+            <cosy-test-item>εννέα και τέταρτο</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Είναι επτά η ώρα.</cosy-select-item-title>
+      <cosy-select-item-title>Είναι επτά ώρα.</cosy-select-item-title>
+      <cosy-select-item-title correct="true">Ξυπνάω στις επτά.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Διάβασε: A + B. Μετά αλλάξτε.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l1-ti-ora-einai-s6" title="6. Ήχοι: χ, ω, το τελικό ι" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+    <cosy-instruction>🔊 Άκου. Επανάλαβε μαζί μου.</cosy-instruction>
+    <cosy-blockquote>ρολόι /roˈloi/ — το ι ακούγεται λίγο
+    ώρα /ˈo.ra/ — το ώ τονισμένο
+    μεσημέρι /mesiˈmeri/ — ένα μ
+    μεσάνυχτα /meˈsanixta/ — χ = /x/
+    νύχτα /ˈnixta/ — χ = /x/</cosy-blockquote>
+    <ul>
+          <li>Το <strong>χ</strong> είναι /x/, όπως στα ισπανικά «jota».</li>
+          <li>Ο τόνος δείχνει τη δυνατή συλλαβή: <em>ώ</em>ρα.</li>
+          <li>Το τελικό <strong>ι</strong> του «ρολόι» ακούγεται ελάχιστα.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Το «χ» στο «νύχτα» είναι …</cosy-test-question-text>
+            <cosy-test-item correct="true">/x/</cosy-test-item>
+            <cosy-test-item>/k/</cosy-test-item>
+            <cosy-test-item>/ç/</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Στο «ώρα» η δυνατή συλλαβή είναι …</cosy-test-question-text>
+            <cosy-test-item correct="true">η πρώτη</cosy-test-item>
+            <cosy-test-item>η δεύτερη</cosy-test-item>
+            <cosy-test-item>καμία</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l1-ti-ora-einai-s7" title="7. Πρωί ή βράδυ;" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
+    <cosy-instruction>📦 Βάλε κάθε λέξη στο κουτί της.</cosy-instruction>
+    <cosy-sort id="el-w4l1-sort">
+      <cosy-sort-box label="πρωί" emoji="🌅"/>
+      <cosy-sort-box label="βράδυ" emoji="🌙"/>
+      <cosy-sort-item box="0">ξυπνάω</cosy-sort-item>
+      <cosy-sort-item box="0">τρώω πρωινό</cosy-sort-item>
+      <cosy-sort-item box="0">πηγαίνω στη δουλειά</cosy-sort-item>
+      <cosy-sort-item box="0">τρώω μεσημεριανό</cosy-sort-item>
+      <cosy-sort-item box="1">γυρίζω σπίτι</cosy-sort-item>
+      <cosy-sort-item box="1">μαγειρεύω</cosy-sort-item>
+      <cosy-sort-item box="1">βλέπω τηλεόραση</cosy-sort-item>
+      <cosy-sort-item box="1">πηγαίνω για ύπνο</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l1-ti-ora-einai-s8" title="8. Ο διάλογος: στο καφέ" stage="input" banner="lessons/_media/banners/el-dialogue.jpg">
+    <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>A: Συγγνώμη, τι ώρα είναι;
+    B: Είναι εννέα και μισή.
+    A: Εννέα και μισή; Άργησα!
+    B: Το τρένο είναι στις δέκα.
+    A: Έναν καφέ, γρήγορα, παρακαλώ!
+    B: Καφέ; Τώρα;
+    A: Ναι. Άργησα, αλλά χρειάζομαι έναν καφέ.
+    B: Ορίστε. Καλή μέρα!</cosy-blockquote>
+    <cosy-instruction>📚 4 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
+    <cosy-vocabulary title="Νέες λέξεις" language="el">
+      <cosy-vocabulary-item word="τρένο" pos="noun" cosydata="el:treno:noun" definition="σιδηροδρομικό όχημα μεταφοράς" example="Το τρένο φτάνει στον σταθμό."/>
+      <cosy-vocabulary-item word="γρήγορα" pos="adverb" cosydata="el:grigora:adverb" definition="Με ταχύτητα." example="Μιλάει πολύ γρήγορα."/>
+      <cosy-vocabulary-item word="τώρα" pos="adverb" cosydata="el:tora:adverb" definition="αυτή την ακριβώς τη στιγμή" example="Τώρα διαβάζω το βιβλίο μου."/>
+      <cosy-vocabulary-item word="χρειάζομαι" pos="verb" cosydata="el:chreiazomai:verb" definition="έχω ανάγκη από κάτι" example="Χρειάζομαι βοήθεια με τις ασκήσεις."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Το κατάλαβες;</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Το τρένο είναι … δέκα.</cosy-test-question-text>
+            <cosy-test-item correct="true">στις</cosy-test-item>
+            <cosy-test-item>σε</cosy-test-item>
+            <cosy-test-item>στη</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Έναν καφέ, … !</cosy-test-question-text>
+            <cosy-test-item correct="true">γρήγορα</cosy-test-item>
+            <cosy-test-item>γρήγορος</cosy-test-item>
+            <cosy-test-item>γρηγοράδα</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… έναν καφέ.</cosy-test-question-text>
+            <cosy-test-item correct="true">Χρειάζομαι</cosy-test-item>
+            <cosy-test-item>Χρειάζεται</cosy-test-item>
+            <cosy-test-item>Χρειάζονται</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Διάβασε τον διάλογο με τον δάσκαλο.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l1-ti-ora-einai-s9" title="9. Ρώτα για τη μέρα ενός φίλου" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>A: Τι ώρα ξυπνάει ο αδερφός σου;
+    B: Ξυπνάει στις έξι και μισή.
+    A: Και τι ώρα δουλεύει;
+    B: Στις οκτώ. Γυρίζει σπίτι στις έξι το βράδυ.
+    A: Κοιμάται αργά;
+    B: Ναι — στα μεσάνυχτα!</cosy-blockquote>
+    <cosy-instruction>✍️ Γράψε.</cosy-instruction>
+    <cosy-input placeholder="Ξυπνάει στις … . Δουλεύει στις … ."></cosy-input>
+    <cosy-instruction>👥 Διάβασε: A + B. Μετά αλλάξτε.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l1-ti-ora-einai-s10" title="10. Η μέρα μου, με ώρες" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+    <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>Ξυπνάω στις … .
+    Τρώω πρωινό στις … .
+    Πηγαίνω στη δουλειά στις … .
+    Γυρίζω σπίτι στις … .
+    Πηγαίνω για ύπνο στις … .</cosy-blockquote>
+    <cosy-instruction>✍️ Γράψε.</cosy-instruction>
+    <cosy-input placeholder="Ξυπνάω στις … και κοιμάμαι στις … ."></cosy-input>
+    <cosy-instruction>🗣️ Πες το δυνατά.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l1-ti-ora-einai-s11" title="11. Το τέλος" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+    <cosy-instruction>✅ Σήμερα ξέρεις:</cosy-instruction>
+    <ul>
+          <li>δώδεκα λέξεις για τον χρόνο: ρολόι, ξυπνητήρι, ρολόι χεριού, ώρα, λεπτό, μεσημέρι, μεσάνυχτα, πρωί, απόγευμα, βράδυ, νύχτα, αργά ;</li>
+          <li>Τι ώρα είναι; — Είναι επτά η ώρα. Στις επτά ;</li>
+          <li>7:30 επτά και μισή, 7:15 και τέταρτο, 7:45 παρά τέταρτο ;</li>
+          <li>και χρησιμοποιείς τους αριθμούς και τη ρουτίνα: ξυπνάω στις επτά.</li>
+        </ul>
+    <cosy-instruction>✍️ Γράψε.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Ξυπνάω στις … . Τρώω πρωινό στις … . Κοιμάμαι στις … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Στο σπίτι: γράψε τη μέρα σου με πέντε ώρες και διάβασε τον διάλογο δύο φορές.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

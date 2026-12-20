@@ -8,15 +8,15 @@ English only, six core families. Add-ons, practice tracks and the introductory d
 
 - English core courses: **29** (23 active, 6 hidden).
 - Complete: **23**; partial: **0**; announced: **0**.
-- Available lessons: **1669**; planned lessons: **0**.
+- Available lessons: **1670**; planned lessons: **0**.
 - Aligned roadmap/curriculum pairs: **22**; needing alignment: **1**.
-- Available files that do not match the curriculum: **12**.
+- Available files that do not match the curriculum: **13**.
 
 ## English core courses
 
 | Course | Family | Level | State | Lessons | Curriculum | Title match | Alignment | Action |
 | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- |
-| general-en-a1 | general | a1 | complete | 193/193 | 181 | 181/193 | partial | complete |
+| general-en-a1 | general | a1 | complete | 194/194 | 181 | 181/194 | partial | complete |
 | general-en-a1-entry | general | a1 | hidden | 48/48 | 181 | 6/48 | partial | hidden |
 | general-en-a2 | general | a2 | hidden | 93/93 | 141 | 58/93 | partial | hidden |
 | general-en-a2-curriculum | general | a2 | complete | 141/141 | 141 | 141/141 | aligned | complete |
@@ -52,7 +52,7 @@ A title match is a normalised title that appears in both the roadmap and the cur
 
 | Course | Roadmap only | Curriculum only | Available unmatched | Planned matched | Planned unmatched |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| general-en-a1 | 12 | 0 | 12 | 0 | 0 |
+| general-en-a1 | 13 | 0 | 13 | 0 | 0 |
 | general-en-a1-entry | 42 | 175 | 42 | 0 | 0 |
 | general-en-a2 | 35 | 83 | 35 | 0 | 0 |
 
@@ -69,7 +69,7 @@ A title match is a normalised title that appears in both the roadmap and the cur
 
 ### Recommended order
 
-1. Align the remaining spoken roadmaps: none. 12 available files do not match the current curricula.
+1. Align the remaining spoken roadmaps: none. 13 available files do not match the current curricula.
 3. Resolve the duplicate English A2 general courses before publishing another A2 build.
 4. Publish English relocation only after at least one full level is built.
 

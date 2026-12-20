@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="ru-a1-w4-l1-kotoryy-chas" level="A1" language="ru"
+             title="Неделя 4 · Урок 1 — Который час?" unit="Неделя 4 — Время и времена года">
+  <cosy-slide id="ru-a1-w4-l1-kotoryy-chas-s1" title="1. Который час?" stage="warm-up" banner="lessons/_media/banners/task-warm-up.jpg">
+    <cosy-instruction>👀 Смотри. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Извините, который час?
+    B: Половина десятого.
+    A: Половина десятого? Я опаздываю!
+    B: Поезд в десять часов.
+    A: Кофе, быстро, пожалуйста!</cosy-blockquote>
+    <cosy-instruction>🙋 Скажи.</cosy-instruction>
+    <cosy-input placeholder="Сейчас … часов."></cosy-input>
+    <cosy-instruction>🔁 Ещё раз. Медленно.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l1-kotoryy-chas-s2" title="2. Двенадцать слов о времени" stage="input" banner="lessons/_media/banners/ru-vocabulary.jpg">
+    <cosy-instruction>🔗 Слово → картинка.</cosy-instruction>
+    <cosy-match id="ru-w4l1-match">
+      <cosy-match-item src="lessons/_media/time/time-clock.svg" alt="1" answer="часы"/>
+      <cosy-match-item src="lessons/_media/time/time-alarm-clock.svg" alt="2" answer="будильник"/>
+      <cosy-match-item src="lessons/_media/time/time-watch.svg" alt="3" answer="наручные часы"/>
+      <cosy-match-item src="lessons/_media/time/time-hour.svg" alt="4" answer="час"/>
+      <cosy-match-item src="lessons/_media/time/time-minute.svg" alt="5" answer="минута"/>
+      <cosy-match-item src="lessons/_media/time/time-midday.svg" alt="6" answer="полдень"/>
+      <cosy-match-item src="lessons/_media/time/time-midnight.svg" alt="7" answer="полночь"/>
+      <cosy-match-item src="lessons/_media/time/time-morning.svg" alt="8" answer="утро"/>
+      <cosy-match-item src="lessons/_media/time/time-afternoon.svg" alt="9" answer="день"/>
+      <cosy-match-item src="lessons/_media/time/time-evening.svg" alt="10" answer="вечер"/>
+      <cosy-match-item src="lessons/_media/time/time-night.svg" alt="11" answer="ночь"/>
+      <cosy-match-item src="lessons/_media/time/time-late.svg" alt="12" answer="опаздывать"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 слов. Прочитай, что они значат.</cosy-instruction>
+    <cosy-vocabulary title="Время" language="ru">
+      <cosy-vocabulary-item word="часы" icon="lessons/_media/time/time-clock.svg" pos="noun" cosydata="ru:chasy:noun" definition="Прибор для измерения времени." example="На стене висят часы."/>
+      <cosy-vocabulary-item word="будильник" icon="lessons/_media/time/time-alarm-clock.svg" pos="noun" cosydata="ru:budilnik:noun" definition="Часы со звонком для пробуждения утром." example="Громкий будильник зазвенел ровно в шесть часов утра."/>
+      <cosy-vocabulary-item word="наручные часы" icon="lessons/_media/time/time-watch.svg" pos="noun" cosydata="" definition="носят на руке"/>
+      <cosy-vocabulary-item word="час" icon="lessons/_media/time/time-hour.svg" pos="noun" cosydata="ru:chas:noun" definition="Единица времени, которая равна шестидесяти минутам." example="Урок продолжается один час в школе."/>
+      <cosy-vocabulary-item word="минута" icon="lessons/_media/time/time-minute.svg" pos="noun" cosydata="ru:minuta:noun" definition="Единица времени, равная шестидесяти секундам." example="Подожди меня одну минуту возле дома."/>
+      <cosy-vocabulary-item word="полдень" icon="lessons/_media/time/time-midday.svg" pos="noun" cosydata="" definition="двенадцать часов дня"/>
+      <cosy-vocabulary-item word="полночь" icon="lessons/_media/time/time-midnight.svg" pos="noun" cosydata="" definition="двенадцать часов ночи"/>
+      <cosy-vocabulary-item word="утро" icon="lessons/_media/time/time-morning.svg" pos="noun" cosydata="ru:utro:noun" definition="Начальная часть дня после восхода солнца." example="Каждое утро я пью горячий чай."/>
+      <cosy-vocabulary-item word="день" icon="lessons/_media/time/time-afternoon.svg" pos="noun" cosydata="ru:den:noun" definition="Светлое время суток от утра до вечера." example="Сегодня был очень тёплый солнечный день."/>
+      <cosy-vocabulary-item word="вечер" icon="lessons/_media/time/time-evening.svg" pos="noun" cosydata="ru:vecher:noun" definition="Время суток перед наступлением ночи." example="Каждый вечер семья ужинает вместе дома."/>
+      <cosy-vocabulary-item word="ночь" icon="lessons/_media/time/time-night.svg" pos="noun" cosydata="ru:noch:noun" definition="Тёмное время суток от заката до восхода солнца." example="Ночью на тёмном небе светят луна и звёзды."/>
+      <cosy-vocabulary-item word="опаздывать" icon="lessons/_media/time/time-late.svg" pos="verb" cosydata="ru:opazdyvat:verb" definition="Приходить позже назначенного срока на встречу." example="Нельзя опаздывать на важный первый урок в школу."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Соедини пары.</cosy-instruction>
+    <cosy-pairs id="ru-w4l1-pairs">
+      <cosy-pair left="часы" right="стена"/>
+      <cosy-pair left="будильник" right="утро"/>
+      <cosy-pair left="полдень" right="солнце"/>
+      <cosy-pair left="ночь" right="звёзды"/>
+      </cosy-pairs>
+    <cosy-instruction>↔️ Двенадцать слов о времени: соедини слово с тем, что оно делает или охватывает.</cosy-instruction>
+    <cosy-pairs id="ru-w4l1-definitions">
+      <cosy-pair left="часы" right="висят на стене и показывают время"/>
+      <cosy-pair left="будильник" right="звонит утром"/>
+      <cosy-pair left="наручные часы" right="носят на руке"/>
+      <cosy-pair left="час" right="шестьдесят минут"/>
+      <cosy-pair left="минута" right="шестьдесят секунд"/>
+      <cosy-pair left="полдень" right="двенадцать часов дня"/>
+      <cosy-pair left="полночь" right="двенадцать часов ночи"/>
+      <cosy-pair left="утро" right="от шести до двенадцати"/>
+      <cosy-pair left="день" right="от двенадцати до шести"/>
+      <cosy-pair left="вечер" right="от шести до десяти"/>
+      <cosy-pair left="ночь" right="темно, все спят"/>
+      <cosy-pair left="опаздывать" right="приходить после нужного времени"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l1-kotoryy-chas-s3" title="3. Сейчас семь часов" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
+    <cosy-instruction>🔑 Прочитай правило.</cosy-instruction>
+    <ul>
+          <li><strong>Который час?</strong> · <strong>Сейчас семь часов.</strong></li>
+          <li><strong>В</strong> семь часов — чтобы сказать когда.</li>
+          <li>Сейчас <strong>полдень</strong>. · Сейчас <strong>полночь</strong>.</li>
+        </ul>
+    <p><strong>Сейчас</strong> + число + <strong>час / часа / часов</strong>. Один: час. Два, три, четыре: часа. Пять и больше: часов. Чтобы сказать когда: <strong>в</strong>.</p>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… час?</cosy-test-question-text>
+            <cosy-test-item correct="true">Который</cosy-test-item>
+            <cosy-test-item>Какой</cosy-test-item>
+            <cosy-test-item>Сколько</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Сейчас семь … .</cosy-test-question-text>
+            <cosy-test-item correct="true">часов</cosy-test-item>
+            <cosy-test-item>час</cosy-test-item>
+            <cosy-test-item>часа</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Я встаю … семь часов.</cosy-test-question-text>
+            <cosy-test-item correct="true">в</cosy-test-item>
+            <cosy-test-item>на</cosy-test-item>
+            <cosy-test-item>с</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/kotoryy-chas.html" label="Полное правило: который час"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l1-kotoryy-chas-s4" title="4. Половина, четверть" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
+    <cosy-instruction>🔑 Прочитай правило.</cosy-instruction>
+    <ul>
+          <li>7:30 — <strong>половина восьмого</strong>.</li>
+          <li>7:15 — <strong>четверть восьмого</strong>.</li>
+          <li>7:45 — <strong>без четверти восемь</strong>.</li>
+          <li><strong>утром</strong> · <strong>днём</strong> · <strong>вечером</strong> · <strong>ночью</strong>.</li>
+        </ul>
+    <p>Русский считает к <strong>следующему</strong> часу: 7:30 — это половина восьмого, 7:45 — без четверти восемь. Это не ошибка: так говорит весь язык.</p>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>7:30 = …</cosy-test-question-text>
+            <cosy-test-item correct="true">половина восьмого</cosy-test-item>
+            <cosy-test-item>половина седьмого</cosy-test-item>
+            <cosy-test-item>семь тридцать часов</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>7:45 = …</cosy-test-question-text>
+            <cosy-test-item correct="true">без четверти восемь</cosy-test-item>
+            <cosy-test-item>без четверти семь</cosy-test-item>
+            <cosy-test-item>четверть восьмого</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Я сплю …</cosy-test-question-text>
+            <cosy-test-item correct="true">ночью</cosy-test-item>
+            <cosy-test-item>вечером</cosy-test-item>
+            <cosy-test-item>утром</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/predlogi-vremeni.html" label="Полное правило: предлоги времени"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l1-kotoryy-chas-s5" title="5. Практика: мой день, с часами" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>✅ Понятно?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… час? — Сейчас восемь часов.</cosy-test-question-text>
+            <cosy-test-item correct="true">Который</cosy-test-item>
+            <cosy-test-item>Какой</cosy-test-item>
+            <cosy-test-item>Сколько</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Я завтракаю … восемь часов.</cosy-test-question-text>
+            <cosy-test-item correct="true">в</cosy-test-item>
+            <cosy-test-item>на</cosy-test-item>
+            <cosy-test-item>по</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>8:45 = …</cosy-test-question-text>
+            <cosy-test-item correct="true">без четверти девять</cosy-test-item>
+            <cosy-test-item>восемь сорок пять часов</cosy-test-item>
+            <cosy-test-item>четверть девятого</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Сейчас семь часов.</cosy-select-item-title>
+      <cosy-select-item-title>Сейчас семь час.</cosy-select-item-title>
+      <cosy-select-item-title correct="true">Я встаю в семь часов.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Читай: A + B. Потом поменяйтесь.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l1-kotoryy-chas-s6" title="6. Звуки: ч, ы, мягкий знак" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+    <cosy-instruction>🔊 Слушай. Повторяй за мной.</cosy-instruction>
+    <cosy-blockquote>час /t͡ɕas/ — ч мягкое
+    часы /t͡ɕɪˈsɨ/ — ы глубокое
+    полдень /ˈpoldʲɪnʲ/ — ь на конце
+    полночь /ˈpolnət͡ɕ/ — ч на конце
+    сейчас /sʲɪjˈt͡ɕas/ — ударение на а</cosy-blockquote>
+    <ul>
+          <li><strong>ч</strong> всегда мягкое: час, часы, полночь.</li>
+          <li>« час » — это час времени, « часы » — предмет на стене.</li>
+          <li>Ударение меняет форму: <em>у́тро</em>, но <em>до утра́</em>.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>« часы » — это …</cosy-test-question-text>
+            <cosy-test-item correct="true">предмет</cosy-test-item>
+            <cosy-test-item>время</cosy-test-item>
+            <cosy-test-item>число</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>« полночь » — это …</cosy-test-question-text>
+            <cosy-test-item correct="true">двенадцать ночи</cosy-test-item>
+            <cosy-test-item>двенадцать дня</cosy-test-item>
+            <cosy-test-item>шесть вечера</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l1-kotoryy-chas-s7" title="7. Утро или вечер?" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
+    <cosy-instruction>📦 Положи каждое слово в свою коробку.</cosy-instruction>
+    <cosy-sort id="ru-w4l1-sort">
+      <cosy-sort-box label="утро" emoji="🌅"/>
+      <cosy-sort-box label="вечер" emoji="🌙"/>
+      <cosy-sort-item box="0">я просыпаюсь</cosy-sort-item>
+      <cosy-sort-item box="0">я завтракаю</cosy-sort-item>
+      <cosy-sort-item box="0">я иду на работу</cosy-sort-item>
+      <cosy-sort-item box="0">я обедаю</cosy-sort-item>
+      <cosy-sort-item box="1">я прихожу домой</cosy-sort-item>
+      <cosy-sort-item box="1">я готовлю</cosy-sort-item>
+      <cosy-sort-item box="1">я смотрю телевизор</cosy-sort-item>
+      <cosy-sort-item box="1">я ложусь спать</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l1-kotoryy-chas-s8" title="8. Диалог: в кафе" stage="input" banner="lessons/_media/banners/ru-dialogue.jpg">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Извините, который час?
+    B: Половина десятого.
+    A: Половина десятого? Я опаздываю!
+    B: Поезд в десять часов.
+    A: Кофе, быстро, пожалуйста!
+    B: Кофе? Сейчас?
+    A: Да. Я опаздываю, но мне нужен кофе.
+    B: Пожалуйста. Хорошего дня!</cosy-blockquote>
+    <cosy-instruction>📚 4 слов. Прочитай, что они значат.</cosy-instruction>
+    <cosy-vocabulary title="Новые слова" language="ru">
+      <cosy-vocabulary-item word="поезд" pos="noun" cosydata="ru:poezd:noun" definition="Состав вагонов, движущийся по рельсам." example="Быстрый поезд едет в столицу вечером."/>
+      <cosy-vocabulary-item word="быстро" pos="noun" cosydata="" definition="очень скоро" example="Кофе, быстро!"/>
+      <cosy-vocabulary-item word="сейчас" pos="adverb" cosydata="ru:seychas:adverb" definition="В настоящее время, в этот момент." example="Сейчас дети слушают учителя в классе."/>
+      <cosy-vocabulary-item word="нужен" pos="noun" cosydata="" definition="без него нельзя" example="Мне нужен кофе."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Понятно?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Поезд … десять часов.</cosy-test-question-text>
+            <cosy-test-item correct="true">в</cosy-test-item>
+            <cosy-test-item>на</cosy-test-item>
+            <cosy-test-item>по</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Кофе, … !</cosy-test-question-text>
+            <cosy-test-item correct="true">быстро</cosy-test-item>
+            <cosy-test-item>быстрый</cosy-test-item>
+            <cosy-test-item>быстрота</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Мне … кофе.</cosy-test-question-text>
+            <cosy-test-item correct="true">нужен</cosy-test-item>
+            <cosy-test-item>нужна</cosy-test-item>
+            <cosy-test-item>нужно</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Читай диалог вместе с учителем.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l1-kotoryy-chas-s9" title="9. Спроси о дне друга" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Во сколько встаёт твой брат?
+    B: Он встаёт в половине седьмого.
+    A: А во сколько он работает?
+    B: В восемь. Он приходит домой в шесть вечера.
+    A: Он поздно ложится?
+    B: Да — в полночь!</cosy-blockquote>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-input placeholder="Он встаёт в … . Он работает в … ."></cosy-input>
+    <cosy-instruction>👥 Читай: A + B. Потом поменяйтесь.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l1-kotoryy-chas-s10" title="10. Мой день, с часами" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>Я встаю в … .
+    Я завтракаю в … .
+    Я иду на работу в … .
+    Я прихожу домой в … .
+    Я ложусь спать в … .</cosy-blockquote>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-input placeholder="Я встаю в … и ложусь спать в … ."></cosy-input>
+    <cosy-instruction>🗣️ Скажи вслух.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l1-kotoryy-chas-s11" title="11. Конец" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+    <cosy-instruction>✅ Сегодня ты знаешь:</cosy-instruction>
+    <ul>
+          <li>двенадцать слов о времени: часы, будильник, наручные часы, час, минута, полдень, полночь, утро, день, вечер, ночь, опаздывать ;</li>
+          <li>Который час? — Сейчас семь часов. В семь часов ;</li>
+          <li>7:30 половина восьмого, 7:15 четверть восьмого, 7:45 без четверти восемь ;</li>
+          <li>и ты используешь числа и режим дня: я встаю в семь часов.</li>
+        </ul>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Я встаю в … . Я завтракаю в … . Я ложусь спать в … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Дома: напиши свой день с пятью часами и прочитай диалог два раза.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

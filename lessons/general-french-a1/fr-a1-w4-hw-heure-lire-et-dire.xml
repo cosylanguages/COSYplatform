@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="fr-a1-w4-hw-heure-lire-et-dire" level="A1" language="fr" homework-order="1"
+             title="Semaine 4 · Devoir 1 — l’heure : sept heures et demie" unit="Semaine 4 — Le temps et les saisons">
+  <cosy-slide id="fr-a1-w4-hw-heure-lire-et-dire-s1" title="Devoir 1 : lire l’heure" stage="warm-up" homework="true">
+    <cosy-instruction>🏠 Devoir — tu travailles seul, sans professeur. Compte 20 minutes.</cosy-instruction>
+    <p>Tu connais déjà les nombres et les verbes de la routine. Ce devoir les relie : <strong>il est sept heures</strong>, et <strong>je me lève à sept heures</strong>.</p>
+    <cosy-instruction>📋 Ce que tu vas faire</cosy-instruction>
+    <ul>
+          <li>1. Les trois formes : heures, et quart, et demie, moins le quart.</li>
+          <li>2. Un tri : avant ou après la demi-heure ?</li>
+          <li>3. Le tableau à trous : sept heures à lire.</li>
+          <li>4. L’heure dans ta journée.</li>
+          <li>5. Tu t’enregistres — c’est ce que tu envoies au professeur.</li>
+          <li>6. Tu vérifies ce que tu sais.</li>
+        </ul>
+    <cosy-instruction>🔁 Tu peux répéter chaque étape autant de fois que tu veux. Rien n’est chronométré.</cosy-instruction>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-hw-heure-lire-et-dire-s2" title="1. Trois formes, deux directions" stage="grammar" homework="true">
+    <p>Jusqu’à la demi-heure, on <strong>ajoute</strong> : <em>sept heures et quart</em>, <em>sept heures et demie</em>.</p>
+    <p>Après la demi-heure, on <strong>retire</strong> de l’heure suivante : <em>huit heures moins le quart</em>, <em>huit heures moins dix</em>.</p>
+    <p><strong>Midi</strong> et <strong>minuit</strong> ne prennent pas de nombre : on ne dit pas « douze heures » pour midi.</p>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>7 h 45 = …</cosy-test-question-text>
+            <cosy-test-item correct="true">huit heures moins le quart</cosy-test-item>
+            <cosy-test-item>sept heures moins le quart</cosy-test-item>
+            <cosy-test-item>huit heures et quart</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>12 h 00 = …</cosy-test-question-text>
+            <cosy-test-item correct="true">midi</cosy-test-item>
+            <cosy-test-item>douze heures</cosy-test-item>
+            <cosy-test-item>zéro heure</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>8 h 50 = …</cosy-test-question-text>
+            <cosy-test-item correct="true">neuf heures moins dix</cosy-test-item>
+            <cosy-test-item>huit heures moins dix</cosy-test-item>
+            <cosy-test-item>neuf heures et dix</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-hw-heure-lire-et-dire-s3" title="2. Un tri : avant ou après la demi-heure ?" stage="practice" homework="true">
+    <cosy-instruction>📦 Deux cases. Lis l’heure écrite, puis choisis.</cosy-instruction>
+    <cosy-sort id="fr-hw11-sort">
+      <cosy-sort-box label="avant la demie" emoji="🔵"/>
+      <cosy-sort-box label="après la demie" emoji="🟠"/>
+      <cosy-sort-item box="0">7 h 10</cosy-sort-item>
+      <cosy-sort-item box="0">7 h 20</cosy-sort-item>
+      <cosy-sort-item box="0">7 h 30</cosy-sort-item>
+      <cosy-sort-item box="1">7 h 40</cosy-sort-item>
+      <cosy-sort-item box="1">7 h 50</cosy-sort-item>
+      <cosy-sort-item box="1">8 h 55</cosy-sort-item>
+      </cosy-sort>
+    <cosy-instruction>👀 Maintenant le tableau : remets chaque heure en mots.</cosy-instruction>
+    <cosy-table id="fr-hw11-table" caption="Sept heures à lire" hint="👆 Choisis les mots, puis pose-les dans le trou.">
+      <cosy-table-head>
+        <cosy-table-cell>Écrite</cosy-table-cell>
+        <cosy-table-cell>En mots</cosy-table-cell>
+        <cosy-table-cell>Pourquoi</cosy-table-cell>
+      </cosy-table-head>
+      <cosy-table-row>
+        <cosy-table-cell>7 h 00</cosy-table-cell>
+        <cosy-table-cell gap="sept heures"/>
+        <cosy-table-cell>la forme simple</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>7 h 15</cosy-table-cell>
+        <cosy-table-cell gap="sept heures et quart"/>
+        <cosy-table-cell>un quart d’heure après</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>7 h 30</cosy-table-cell>
+        <cosy-table-cell gap="sept heures et demie"/>
+        <cosy-table-cell>une demi-heure après</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>7 h 45</cosy-table-cell>
+        <cosy-table-cell gap="huit heures moins le quart"/>
+        <cosy-table-cell>un quart avant l’heure suivante</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>8 h 00</cosy-table-cell>
+        <cosy-table-cell gap="huit heures"/>
+        <cosy-table-cell>l’heure suivante</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>12 h 00</cosy-table-cell>
+        <cosy-table-cell gap="midi"/>
+        <cosy-table-cell>pas « douze heures »</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>00 h 00</cosy-table-cell>
+        <cosy-table-cell gap="minuit"/>
+        <cosy-table-cell>pas « zéro heure »</cosy-table-cell>
+      </cosy-table-row>
+    </cosy-table>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-hw-heure-lire-et-dire-s4" title="3. L’heure dans ta journée" stage="practice" homework="true">
+    <cosy-instruction>🗣️ Lis à voix haute. Chaque phrase réutilise un verbe de la routine.</cosy-instruction>
+    <cosy-blockquote>Je me réveille à sept heures.
+    Je prends le petit-déjeuner à sept heures et demie.
+    Je vais au travail à huit heures.
+    Je déjeune à midi.
+    Je rentre à la maison à six heures du soir.
+    Je me couche à onze heures.</cosy-blockquote>
+    <cosy-table id="fr-hw11-day" caption="Ma journée, avec l’heure" hint="👆 Choisis l’heure, puis pose-la dans le trou.">
+      <cosy-table-head>
+        <cosy-table-cell>Action</cosy-table-cell>
+        <cosy-table-cell>Heure</cosy-table-cell>
+        <cosy-table-cell>Quand</cosy-table-cell>
+      </cosy-table-head>
+      <cosy-table-row>
+        <cosy-table-cell>je me réveille</cosy-table-cell>
+        <cosy-table-cell gap="sept heures"/>
+        <cosy-table-cell>le réveil sonne</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>je prends le petit-déjeuner</cosy-table-cell>
+        <cosy-table-cell gap="sept heures et demie"/>
+        <cosy-table-cell>avant de partir</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>je vais au travail</cosy-table-cell>
+        <cosy-table-cell gap="huit heures"/>
+        <cosy-table-cell>le matin</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>je déjeune</cosy-table-cell>
+        <cosy-table-cell gap="midi"/>
+        <cosy-table-cell>à midi pile</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>je rentre à la maison</cosy-table-cell>
+        <cosy-table-cell gap="six heures"/>
+        <cosy-table-cell>du soir</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>je me couche</cosy-table-cell>
+        <cosy-table-cell gap="onze heures"/>
+        <cosy-table-cell>le soir</cosy-table-cell>
+      </cosy-table-row>
+    </cosy-table>
+    <p>Devant une heure, on dit <strong>à</strong> : <em>à sept heures</em>. Pour préciser : <em>du matin</em>, <em>de l’après-midi</em>, <em>du soir</em>.</p>
+    <cosy-record time="75"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-hw-heure-lire-et-dire-s5" title="4. Vérifie" stage="freer-practice" homework="true">
+    <cosy-instruction>✅ Quatre questions, puis ta journée avec trois heures.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>On dit …</cosy-test-question-text>
+            <cosy-test-item correct="true">Il est sept heures et demie.</cosy-test-item>
+            <cosy-test-item>Il est sept heures et demi.</cosy-test-item>
+            <cosy-test-item>Il est sept et demie heures.</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>« 12 h 00 » se dit …</cosy-test-question-text>
+            <cosy-test-item correct="true">midi</cosy-test-item>
+            <cosy-test-item>douze heures</cosy-test-item>
+            <cosy-test-item>midi heures</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Je me lève … sept heures.</cosy-test-question-text>
+            <cosy-test-item correct="true">à</cosy-test-item>
+            <cosy-test-item>en</cosy-test-item>
+            <cosy-test-item>dans</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>« 9 h 45 » se dit …</cosy-test-question-text>
+            <cosy-test-item correct="true">dix heures moins le quart</cosy-test-item>
+            <cosy-test-item>neuf heures et quart</cosy-test-item>
+            <cosy-test-item>neuf heures moins le quart</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-essay>
+          <cosy-essay-topic>Écris trois phrases avec trois heures différentes : une le matin, une à midi, une le soir. Exemple : « Je me lève à sept heures. Je déjeune à midi. Je me couche à onze heures. »</cosy-essay-topic>
+        </cosy-essay>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-hw-heure-lire-et-dire-s6" title="5. La fin" stage="wrap-up" homework="true">
+    <cosy-instruction>✅ Maintenant tu sais :</cosy-instruction>
+    <ul>
+          <li>lire l’heure : <em>sept heures</em>, <em>et quart</em>, <em>et demie</em>, <em>moins le quart</em> ;</li>
+          <li>après la demie, on retire de l’heure suivante : <em>huit heures moins le quart</em> ;</li>
+          <li><strong>midi</strong> et <strong>minuit</strong> n’ont pas de nombre ;</li>
+          <li>dire quand : <strong>à</strong> sept heures, <strong>du</strong> matin, <strong>du</strong> soir.</li>
+        </ul>
+    <p>Prochaine étape : les jours de la semaine — et « je travaille le lundi ».</p>
+    <cosy-instruction>🏠 Devoir terminé. Envoie ton enregistrement au professeur.</cosy-instruction>
+  </cosy-slide>
+</cosy-lesson>
