@@ -160,8 +160,13 @@ test('the Studio keeps slides and sends the flattened document', () => {
 
 test('the publish migration groups by slide and keeps the legacy fallback', () => {
   const sql = fs.readFileSync(path.join(ROOT, 'supabase/migrations/20261221000000_publish_studio_slides.sql'), 'utf8');
-  assert.match(sql, /v_block->>'slideStart' = 'true' OR jsonb_array_length\(v_slides\) = 0/);
-  assert.match(sql, /'title', COALESCE\(NULLIF\(trim\(v_block->>'slideTitle'\), ''\), 'Part ' \|\| v_block_index\)/);
+  // The legacy rule is a property of the whole document, not of one block: a draft that
+  // carries no slide key at all must still publish one slide per block. Keying off the
+  // block alone collapsed every legacy draft to a single slide (STUDIO-3 in CI).
+  assert.match(sql, /WHERE g\.block_doc \? 'slideId' OR g\.block_doc \? 'slideStart'/, 'the publish never asks whether the draft uses slides');
+  assert.match(sql, /INTO v_grouped/);
+  assert.match(sql, /IF NOT v_grouped OR v_block->>'slideStart' = 'true' OR jsonb_array_length\(v_slides\) = 0/, 'a legacy draft must open a slide per block');
+  assert.match(sql, /ELSE 'Part ' \|\| v_block_index END/, 'a legacy slide must keep its old title');
   assert.match(sql, /'stage', COALESCE\(v_block->>'slideStage',''\)/);
   assert.match(sql, /jsonb_set\(v_slides,/);
   assert.match(sql, /RAISE EXCEPTION 'Unsupported lesson block type: %'/, 'an unknown block must still fail the publish');
