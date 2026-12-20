@@ -77,6 +77,19 @@
             <cosy-test-item>carte</cosy-test-item>
           </cosy-test-question>
         </cosy-test>
+    <cosy-instruction>↔️ Dix mots : relie chaque mot à ce qu’il fait.</cosy-instruction>
+    <cosy-pairs id="fr-w1l1-s3-pairs">
+      <cosy-pair left="bonjour" right="quand on arrive"/>
+      <cosy-pair left="au revoir" right="quand on part"/>
+      <cosy-pair left="merci" right="quand on nous aide"/>
+      <cosy-pair left="s’il vous plaît" right="quand on demande"/>
+      <cosy-pair left="oui" right="on est d’accord"/>
+      <cosy-pair left="non" right="on refuse"/>
+      <cosy-pair left="des espèces" right="pièces et billets"/>
+      <cosy-pair left="une carte" right="on paie avec"/>
+      <cosy-pair left="un café" right="chaud, brun, des grains"/>
+      <cosy-pair left="un thé" right="chaud, des feuilles"/>
+      </cosy-pairs>
   </cosy-slide>
 
   <cosy-slide id="fr-w1l1-s4" title="4. Le dialogue" stage="reading-listening" banner="lessons/_media/banners/fr-dialogue.jpg">
@@ -276,6 +289,27 @@
     B: Merci. D'accord !
     A: Au revoir !
     B: Au revoir !</cosy-blockquote>
+    <cosy-instruction>👥 Relis le dialogue : A commande, B répond. Puis changez.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Tu veux un café petit et fort. Tu commandes …</cosy-test-question-text>
+            <cosy-test-item correct="true">un expresso</cosy-test-item>
+            <cosy-test-item>un latte</cosy-test-item>
+            <cosy-test-item>un thé vert</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Un cappuccino, c’est un café avec …</cosy-test-question-text>
+            <cosy-test-item correct="true">de la mousse de lait</cosy-test-item>
+            <cosy-test-item>de l’eau froide</cosy-test-item>
+            <cosy-test-item>du sucre seulement</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Lequel est un thé ?</cosy-test-question-text>
+            <cosy-test-item correct="true">le thé vert</cosy-test-item>
+            <cosy-test-item>l’expresso</cosy-test-item>
+            <cosy-test-item>le latte</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
     <cosy-record time="120"/>
   </cosy-slide>
 

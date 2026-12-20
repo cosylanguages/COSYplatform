@@ -77,6 +77,19 @@
             <cosy-test-item>card</cosy-test-item>
           </cosy-test-question>
         </cosy-test>
+    <cosy-instruction>↔️ Ten words: join each word with what it does.</cosy-instruction>
+    <cosy-pairs id="en-w1l1-s3-pairs">
+      <cosy-pair left="hello" right="when you arrive"/>
+      <cosy-pair left="goodbye" right="when you leave"/>
+      <cosy-pair left="thank you" right="when someone helps you"/>
+      <cosy-pair left="please" right="when you ask for something"/>
+      <cosy-pair left="yes" right="you agree"/>
+      <cosy-pair left="no" right="you disagree"/>
+      <cosy-pair left="cash" right="coins and notes"/>
+      <cosy-pair left="card" right="you pay with it"/>
+      <cosy-pair left="coffee" right="hot, brown, from beans"/>
+      <cosy-pair left="tea" right="hot, from leaves"/>
+      </cosy-pairs>
   </cosy-slide>
 
   <cosy-slide id="w1l1-s4" title="4. The dialogue" stage="reading-listening" banner="lessons/_media/banners/en-dialogue.jpg">
@@ -245,6 +258,27 @@
     B: Thank you. Alright!
     A: Goodbye!
     B: Goodbye!</cosy-blockquote>
+    <cosy-instruction>👥 Read the dialogue again: A orders, B answers. Then swap.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>You want a small, strong coffee. You order …</cosy-test-question-text>
+            <cosy-test-item correct="true">an espresso</cosy-test-item>
+            <cosy-test-item>a latte</cosy-test-item>
+            <cosy-test-item>a green tea</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>A cappuccino is coffee with …</cosy-test-question-text>
+            <cosy-test-item correct="true">hot milk on top</cosy-test-item>
+            <cosy-test-item>cold water</cosy-test-item>
+            <cosy-test-item>sugar only</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Which one is tea?</cosy-test-question-text>
+            <cosy-test-item correct="true">green tea</cosy-test-item>
+            <cosy-test-item>espresso</cosy-test-item>
+            <cosy-test-item>latte</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
     <cosy-record time="120"/>
   </cosy-slide>
 

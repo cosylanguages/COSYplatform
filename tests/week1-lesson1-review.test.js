@@ -1,0 +1,95 @@
+'use strict';
+
+/**
+ * Week 1, lesson 1: the café page carries the ten-word matching, and the menu page checks that the
+ * learner can read the menu before ordering from it.
+ *
+ * The matching is word ↔ what it does, in the lesson's own language: a beginner can read
+ * « quand on nous aide » long before they could read a translation column, and pairing it keeps the
+ * definition in the deck.
+ */
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.join(__dirname, '..');
+
+const DECKS = {
+  en: {
+    file: 'lessons/general-english-a1/en-a1-w1-l1-hello-coffee-or-tea.xml',
+    words: ['hello', 'goodbye', 'thank you', 'please', 'yes', 'no', 'cash', 'card', 'coffee', 'tea']
+  },
+  fr: {
+    file: 'lessons/general-french-a1/fr-a1-w1-l1-bonjour-cafe-ou-the.xml',
+    words: ['bonjour', 'au revoir', 'merci', 's’il vous plaît', 'oui', 'non', 'des espèces',
+            'une carte', 'un café', 'un thé']
+  },
+  it: {
+    file: 'lessons/general-italian-a1/it-a1-w1-l1-ciao-caffe-o-te.xml',
+    words: ['ciao', 'arrivederci', 'grazie', 'per favore', 'sì', 'no', 'dei contanti', 'una carta',
+            'un caffè', 'un tè']
+  },
+  ru: {
+    file: 'lessons/general-russian-a1/ru-a1-w1-l1-zdravstvuyte-kofe-ili-chay.xml',
+    words: ['здравствуйте', 'до свидания', 'спасибо', 'пожалуйста', 'да', 'нет', 'наличные',
+            'карта', 'кофе', 'чай']
+  },
+  el: {
+    file: 'lessons/general-greek-a1/el-a1-w1-l1-geia-sou-kafes-i-tsai.xml',
+    words: ['γεια σου', 'αντίο', 'ευχαριστώ', 'παρακαλώ', 'ναι', 'όχι', 'μετρητά', 'μια κάρτα',
+            'έναν καφέ', 'ένα τσάι']
+  }
+};
+
+function read(file) {
+  return fs.readFileSync(path.join(root, file), 'utf8');
+}
+
+function slides(xml) {
+  return [...xml.matchAll(/<cosy-slide\b[^>]*>[\s\S]*?<\/cosy-slide>/g)].map((m) => m[0]);
+}
+
+for (const [lang, deck] of Object.entries(DECKS)) {
+  const xml = read(deck.file);
+  const list = slides(xml);
+
+  test(`${lang}: the café page ends with the ten-word matching`, () => {
+    const cafe = list.find((slide) => slide.includes(`id="${lang}-w1l1-s3-pairs"`));
+    assert.ok(cafe, 'no café slide with a matching task');
+    const pairs = [...cafe.matchAll(/<cosy-pair left="([^"]*)" right="([^"]*)"\/>/g)]
+      .map((m) => [m[1], m[2]]);
+    assert.equal(pairs.length, 10, `${pairs.length} pairs`);
+    assert.deepEqual(pairs.map((pair) => pair[0]), deck.words);
+    for (const [, right] of pairs) assert.ok(right.length > 2, 'every word has a gloss');
+    assert.equal(new Set(pairs.map((pair) => pair[1])).size, 10, 'no two glosses are the same');
+  });
+
+  test(`${lang}: the menu page asks three questions before the recording`, () => {
+    const menu = list.find((slide) => /stage="freer-practice"/.test(slide));
+    assert.ok(menu, 'no menu slide');
+    assert.ok(menu.includes('menu-'), 'the menu picture is missing');
+    const questions = [...menu.matchAll(/<cosy-test-question>[\s\S]*?<\/cosy-test-question>/g)];
+    assert.equal(questions.length, 3);
+    for (const question of questions) {
+      const correct = [...question[0].matchAll(/<cosy-test-item correct="true">/g)];
+      assert.equal(correct.length, 1, question[0].slice(0, 80));
+    }
+    const testIndex = menu.indexOf('<cosy-test>');
+    const recordIndex = menu.indexOf('<cosy-record');
+    assert.ok(testIndex < recordIndex, 'the checks come before the recording');
+  });
+
+  test(`${lang}: the dialogue asks the customer to confirm the order`, () => {
+    const dialogue = list.find((slide) => /stage="reading-listening"/.test(slide));
+    assert.ok(dialogue, 'no dialogue slide');
+    const turns = [...dialogue.matchAll(/<cosy-blockquote>([\s\S]*?)<\/cosy-blockquote>/g)][0][1]
+      .split('\n')
+      .map((turn) => turn.trim());
+    assert.ok(turns.length >= 14, `${turns.length} turns`);
+    // Greek writes its question mark as «;», so both are a question here.
+    const asked = turns.filter((turn) => /^B: .*[?;\u037e]$/.test(turn));
+    assert.ok(asked.length >= 2, 'the waiter never repeats the order back');
+  });
+}

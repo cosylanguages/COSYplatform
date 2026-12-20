@@ -9,7 +9,7 @@ existed and its order is its own: the menu picture comes before the word list, a
 quiz comes before the rule it checks. `SLIDES` keeps that order; `LINKS` carries the COSYdata
 record for every word the export files with the sense taught here.
 """
-from .common import Deck, block_element, check_links, vocab, table, with_table, TABLE_HINTS
+from .common import Deck, block_element, check_links, ins, pairs, test, vocab, table, with_table, TABLE_HINTS
 
 TABLE = {'en': {'caption': 'What is it? — It is …', 'head': ['Question', 'Verb', 'Rest'], 'rows': [['What is it?', ('gap', 'It is'), 'coffee.'], ['Is it tea?', ('gap', 'It is not'), 'tea.'], ['Coffee or tea?', ('gap', 'It is'), 'coffee.']]}, 'fr': {'caption': 'Qu’est-ce que c’est ? — C’est …', 'head': ['Question', 'Verbe', 'Suite'], 'rows': [['Qu’est-ce que c’est ?', ('gap', 'C’est'), 'un café.'], ['C’est du thé ?', ('gap', 'Ce n’est pas'), 'du thé.'], ['Un café ou un thé ?', ('gap', 'C’est'), 'un café.']]}, 'it': {'caption': 'Che cos’è? — È …', 'head': ['Domanda', 'Verbo', 'Resto'], 'rows': [['Che cos’è?', ('gap', 'È'), 'un caffè.'], ['È tè?', ('gap', 'Non è'), 'tè.'], ['Caffè o tè?', ('gap', 'È'), 'un caffè.']]}, 'ru': {'caption': 'Что это? — Это …', 'head': ['Вопрос', 'Глагол', 'Дальше'], 'rows': [['Что это?', ('gap', 'Это'), 'кофе.'], ['Это чай?', ('gap', 'Это не'), 'чай.'], ['Кофе или чай?', ('gap', 'Это'), 'кофе.']]}, 'el': {'caption': 'Τι είναι; — Είναι …', 'head': ['Ερώτηση', 'Ρήμα', 'Συνέχεια'], 'rows': [['Τι είναι;', ('gap', 'Είναι'), 'ένας καφές.'], ['Είναι τσάι;', ('gap', 'Δεν είναι'), 'τσάι.'], ['Καφές ή τσάι;', ('gap', 'Είναι'), 'καφές.']]}}
 
@@ -1015,6 +1015,94 @@ LINKS = {
   },
 }
 
+# The ten-word matching on the café page: every word of the week against what it does, in the
+# lesson's own language. A beginner who has just met « merci » can still read « quand on nous aide »,
+# and the pairing rehearses the definition without putting a translation in front of them.
+REVIEW = {
+    'en': [('hello', 'when you arrive'), ('goodbye', 'when you leave'),
+           ('thank you', 'when someone helps you'), ('please', 'when you ask for something'),
+           ('yes', 'you agree'), ('no', 'you disagree'),
+           ('cash', 'coins and notes'), ('card', 'you pay with it'),
+           ('coffee', 'hot, brown, from beans'), ('tea', 'hot, from leaves')],
+    'fr': [('bonjour', 'quand on arrive'), ('au revoir', 'quand on part'),
+           ('merci', 'quand on nous aide'), ('s’il vous plaît', 'quand on demande'),
+           ('oui', 'on est d’accord'), ('non', 'on refuse'),
+           ('des espèces', 'pièces et billets'), ('une carte', 'on paie avec'),
+           ('un café', 'chaud, brun, des grains'), ('un thé', 'chaud, des feuilles')],
+    'it': [('ciao', 'quando arrivi'), ('arrivederci', 'quando parti'),
+           ('grazie', 'quando ti aiutano'), ('per favore', 'quando chiedi'),
+           ('sì', 'sei d’accordo'), ('no', 'rifiuti'),
+           ('dei contanti', 'monete e banconote'), ('una carta', 'paghi con questa'),
+           ('un caffè', 'caldo, scuro, dai chicchi'), ('un tè', 'caldo, dalle foglie')],
+    'ru': [('здравствуйте', 'когда приходите'), ('до свидания', 'когда уходите'),
+           ('спасибо', 'когда вам помогают'), ('пожалуйста', 'когда просите'),
+           ('да', 'вы соглашаетесь'), ('нет', 'вы отказываетесь'),
+           ('наличные', 'монеты и купюры'), ('карта', 'ею платят'),
+           ('кофе', 'горячий, тёмный, из зёрен'), ('чай', 'горячий, из листьев')],
+    'el': [('γεια σου', 'όταν έρχεσαι'), ('αντίο', 'όταν φεύγεις'),
+           ('ευχαριστώ', 'όταν σε βοηθούν'), ('παρακαλώ', 'όταν ζητάς'),
+           ('ναι', 'συμφωνείς'), ('όχι', 'αρνείσαι'),
+           ('μετρητά', 'κέρματα και χαρτονομίσματα'), ('μια κάρτα', 'πληρώνεις μ’ αυτήν'),
+           ('έναν καφέ', 'ζεστό, σκούρο, από κόκκους'), ('ένα τσάι', 'ζεστό, από φύλλα')],
+}
+
+REVIEW_LABEL = {
+    'en': '↔️ Ten words: join each word with what it does.',
+    'fr': '↔️ Dix mots : relie chaque mot à ce qu’il fait.',
+    'it': '↔️ Dieci parole: unisci ogni parola a ciò che fa.',
+    'ru': '↔️ Десять слов: соедини слово с тем, что оно делает.',
+    'el': '↔️ Δέκα λέξεις: ένωσε κάθε λέξη μ’ αυτό που κάνει.',
+}
+
+# Three checks on the menu page, then the dialogue read in pairs before the recording.
+MENU = {
+    'en': [('You want a small, strong coffee. You order …', ['an espresso', 'a latte', 'a green tea'], 0),
+           ('A cappuccino is coffee with …', ['hot milk on top', 'cold water', 'sugar only'], 0),
+           ('Which one is tea?', ['green tea', 'espresso', 'latte'], 0)],
+    'fr': [('Tu veux un café petit et fort. Tu commandes …', ['un expresso', 'un latte', 'un thé vert'], 0),
+           ('Un cappuccino, c’est un café avec …', ['de la mousse de lait', 'de l’eau froide', 'du sucre seulement'], 0),
+           ('Lequel est un thé ?', ['le thé vert', 'l’expresso', 'le latte'], 0)],
+    'it': [('Vuoi un caffè piccolo e forte. Ordini …', ['un espresso', 'un latte', 'un tè verde'], 0),
+           ('Un cappuccino è un caffè con …', ['latte caldo sopra', 'acqua fredda', 'solo zucchero'], 0),
+           ('Quale è un tè?', ['il tè verde', 'l’espresso', 'il latte'], 0)],
+    'ru': [('Вы хотите маленький крепкий кофе. Вы заказываете …', ['эспрессо', 'латте', 'зелёный чай'], 0),
+           ('Капучино — это кофе с …', ['горячим молоком', 'холодной водой', 'только сахаром'], 0),
+           ('Что из этого — чай?', ['зелёный чай', 'эспрессо', 'латте'], 0)],
+    'el': [('Θέλεις έναν μικρό, δυνατό καφέ. Παραγγέλνεις …', ['έναν εσπρέσο', 'ένα λάτε', 'ένα πράσινο τσάι'], 0),
+           ('Ο καπουτσίνο είναι καφές με …', ['ζεστό γάλα από πάνω', 'κρύο νερό', 'μόνο ζάχαρη'], 0),
+           ('Ποιο είναι τσάι;', ['το πράσινο τσάι', 'ο εσπρέσο', 'το λάτε'], 0)],
+}
+
+MENU_ASK = {
+    'en': '👥 Read the dialogue again: A orders, B answers. Then swap.',
+    'fr': '👥 Relis le dialogue : A commande, B répond. Puis changez.',
+    'it': '👥 Rileggi il dialogo: A ordina, B risponde. Poi cambiate.',
+    'ru': '👥 Прочитай диалог ещё раз: A заказывает, B отвечает. Потом поменяйтесь.',
+    'el': '👥 Διάβασε ξανά τον διάλογο: ο A παραγγέλνει, ο B απαντά. Μετά αλλάξτε.',
+}
+
+
+def _with_cafe_review(slides, lang):
+    title, stage, elements = slides[2]
+    extra = [ins(REVIEW_LABEL[lang]), pairs(f'{lang}-w1l1-s3-pairs', REVIEW[lang])]
+    return slides[:2] + [(title, stage, list(elements) + extra)] + slides[3:]
+
+
+def _with_menu_practice(slides, lang):
+    out = []
+    for title, stage, elements in slides:
+        if stage != 'freer-practice':
+            out.append((title, stage, elements))
+            continue
+        before = []
+        for element in elements:
+            if element.startswith('<cosy-record'):
+                before += [ins(MENU_ASK[lang]), test(MENU[lang])]
+            before.append(element)
+        out.append((title, stage, before))
+    return out
+
+
 def build(lang):
     links = LINKS[lang]
     check_links(lang, links)
@@ -1031,4 +1119,6 @@ def build(lang):
                 elements.append(block_element(block, lang))
         slides.append((title, stage, elements))
     slides = with_table(slides, table(f'{lang}-w1l1-table', hint=TABLE_HINTS[lang], **TABLE[lang]), 0)
+    slides = _with_cafe_review(slides, lang)
+    slides = _with_menu_practice(slides, lang)
     return Deck(lang, 'w1-l1', SLUGS[lang], TITLES[lang], UNITS[lang], slides, SLIDE_IDS[lang])

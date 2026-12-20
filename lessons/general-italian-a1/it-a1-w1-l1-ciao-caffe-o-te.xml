@@ -78,6 +78,19 @@
             <cosy-test-item>carta</cosy-test-item>
           </cosy-test-question>
         </cosy-test>
+    <cosy-instruction>↔️ Dieci parole: unisci ogni parola a ciò che fa.</cosy-instruction>
+    <cosy-pairs id="it-w1l1-s3-pairs">
+      <cosy-pair left="ciao" right="quando arrivi"/>
+      <cosy-pair left="arrivederci" right="quando parti"/>
+      <cosy-pair left="grazie" right="quando ti aiutano"/>
+      <cosy-pair left="per favore" right="quando chiedi"/>
+      <cosy-pair left="sì" right="sei d’accordo"/>
+      <cosy-pair left="no" right="rifiuti"/>
+      <cosy-pair left="dei contanti" right="monete e banconote"/>
+      <cosy-pair left="una carta" right="paghi con questa"/>
+      <cosy-pair left="un caffè" right="caldo, scuro, dai chicchi"/>
+      <cosy-pair left="un tè" right="caldo, dalle foglie"/>
+      </cosy-pairs>
   </cosy-slide>
 
   <cosy-slide id="it-w1l1-s4" title="4. Il dialogo" stage="reading-listening" banner="lessons/_media/banners/it-dialogue.jpg">
@@ -278,6 +291,27 @@
     B: Grazie. Va bene!
     A: Arrivederci!
     B: Arrivederci!</cosy-blockquote>
+    <cosy-instruction>👥 Rileggi il dialogo: A ordina, B risponde. Poi cambiate.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Vuoi un caffè piccolo e forte. Ordini …</cosy-test-question-text>
+            <cosy-test-item correct="true">un espresso</cosy-test-item>
+            <cosy-test-item>un latte</cosy-test-item>
+            <cosy-test-item>un tè verde</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Un cappuccino è un caffè con …</cosy-test-question-text>
+            <cosy-test-item correct="true">latte caldo sopra</cosy-test-item>
+            <cosy-test-item>acqua fredda</cosy-test-item>
+            <cosy-test-item>solo zucchero</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Quale è un tè?</cosy-test-question-text>
+            <cosy-test-item correct="true">il tè verde</cosy-test-item>
+            <cosy-test-item>l’espresso</cosy-test-item>
+            <cosy-test-item>il latte</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
     <cosy-record time="120"/>
   </cosy-slide>
 

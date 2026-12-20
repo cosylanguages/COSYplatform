@@ -76,6 +76,19 @@
             <cosy-test-item>карту</cosy-test-item>
           </cosy-test-question>
         </cosy-test>
+    <cosy-instruction>↔️ Десять слов: соедини слово с тем, что оно делает.</cosy-instruction>
+    <cosy-pairs id="ru-w1l1-s3-pairs">
+      <cosy-pair left="здравствуйте" right="когда приходите"/>
+      <cosy-pair left="до свидания" right="когда уходите"/>
+      <cosy-pair left="спасибо" right="когда вам помогают"/>
+      <cosy-pair left="пожалуйста" right="когда просите"/>
+      <cosy-pair left="да" right="вы соглашаетесь"/>
+      <cosy-pair left="нет" right="вы отказываетесь"/>
+      <cosy-pair left="наличные" right="монеты и купюры"/>
+      <cosy-pair left="карта" right="ею платят"/>
+      <cosy-pair left="кофе" right="горячий, тёмный, из зёрен"/>
+      <cosy-pair left="чай" right="горячий, из листьев"/>
+      </cosy-pairs>
   </cosy-slide>
 
   <cosy-slide id="ru-w1l1-s4" title="4. Диалог" stage="reading-listening" banner="lessons/_media/banners/ru-dialogue.jpg">
@@ -275,6 +288,27 @@
     B: Спасибо. Хорошо!
     A: До свидания!
     B: До свидания!</cosy-blockquote>
+    <cosy-instruction>👥 Прочитай диалог ещё раз: A заказывает, B отвечает. Потом поменяйтесь.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Вы хотите маленький крепкий кофе. Вы заказываете …</cosy-test-question-text>
+            <cosy-test-item correct="true">эспрессо</cosy-test-item>
+            <cosy-test-item>латте</cosy-test-item>
+            <cosy-test-item>зелёный чай</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Капучино — это кофе с …</cosy-test-question-text>
+            <cosy-test-item correct="true">горячим молоком</cosy-test-item>
+            <cosy-test-item>холодной водой</cosy-test-item>
+            <cosy-test-item>только сахаром</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Что из этого — чай?</cosy-test-question-text>
+            <cosy-test-item correct="true">зелёный чай</cosy-test-item>
+            <cosy-test-item>эспрессо</cosy-test-item>
+            <cosy-test-item>латте</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
     <cosy-record time="120"/>
   </cosy-slide>
 
