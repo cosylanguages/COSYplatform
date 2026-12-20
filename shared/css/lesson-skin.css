@@ -525,6 +525,7 @@ body:has([data-ecosystem-strip]) .cosy-teach { bottom: 84px; }
   border-left: 4px solid var(--ls-sage);
   border-radius: var(--ls-radius);
   padding: 16px 22px 18px;
+  max-width: 44rem;
   box-shadow: 0 1px 0 rgba(0, 0, 0, .03);
 }
 .ls-reading__head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 10px; }
