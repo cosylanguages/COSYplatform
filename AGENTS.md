@@ -2097,6 +2097,41 @@ Hiding closes discovery and the deep link (`canAccessCourseId` refuses it) but d
 existing grant (`isCourseAccessible` still says yes), because the hidden legacy `general-en-a2` course
 still has learners on it. `tests/course-access-auth.test.js` pins both halves.
 
+## The Studio is a second material pipeline
+
+`lesson-studio.html` + `shared/js/lesson-studio.js` (1 686 lines) edit a document that is neither
+deck format: `{ schemaVersion: 1, title, language, level, blocks: [ { id, type, … } ] }` — **flat
+blocks, no slides**. `publish_lesson_studio_draft` converts each block into its own slide
+(`id: 'slide-N'`, `title: 'Part N'`, `stage: ''`) and writes three rows: the student body into
+`lesson_student_content`, the answer key into `lesson_protected`, and a `course_lessons` placement
+of `studio:<draft id>`. That placement id is namespaced, so `scripts/ingest_roadmaps.js` (which
+conflicts on `course_id,placement_id`) cannot overwrite a Studio lesson.
+
+The chain is consistent today, and that is worth stating because it crosses three files that nothing
+kept in step: **25 block types are whitelisted, all 25 have a conversion branch, and the 15 element
+types those branches emit are all rendered** on the classroom, student and teacher pages — through
+`el.type` branches, `CosyLessonSkin.BLOCKS`, `CosyStudioGames` and `CosyStudioMedia`.
+`tests/studio-block-coverage.test.js` pins it: a block type added to a migration whitelist with no
+branch fails with its name, and an emitted element no renderer handles fails with the type and the
+three files to edit.
+
+Three consequences shape what the Studio can be:
+
+- **A Studio lesson is never a file.** It exists in `lesson_student_content` and `course_lessons`
+  only, so it is outside `data/lesson-index.json`, outside `check:lesson-xml` and `check:content`,
+  outside git review, and invisible to the can-do, monolingual, manual-link, vocabulary and chunk
+  audits. The repo files stay the source of truth for every course in the catalog; the Studio is a
+  parallel store that no audit reads.
+- **It cannot express the house frame.** One block becomes one slide with an empty `stage`, no
+  duration and no grammar link, so a Studio lesson is a linear list rather than a ten-slide staged
+  deck. That is the distance to the Edvibe/ProgressMe constructor the brief asks for: the constructor
+  there produces the same slide shape the player renders.
+- **Answers never reach the browser.** They live in `lesson_protected`, so a `studio-input` cannot be
+  graded in the classroom. The deck path is the same: **0 of 4 042 JSON decks carry `answers` on an
+  `input` or `test` element**, so the graded exercises are the widgets (`cosy-test`, `cosy-match`,
+  `cosy-pairs`, `cosy-table`), not the plain gap-fill. Only the 111 XML decks carry a key in the file
+  (`correct="true"`), which is why the student page can mark those quizzes client-side.
+
 ## Materials inventory (measured 2026-12-20)
 
 4 153 deck files: **4 042 JSON and 111 XML**, so the "everything in XML" direction is about 3%
