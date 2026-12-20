@@ -2132,6 +2132,25 @@ Three consequences shape what the Studio can be:
   `cosy-pairs`, `cosy-table`), not the plain gap-fill. Only the 111 XML decks carry a key in the file
   (`correct="true"`), which is why the student page can mark those quizzes client-side.
 
+## Dead CSS is only dead when nothing builds it
+
+Twenty-two rules in `teacher.html` named classes that appear nowhere else in the repo — the old
+`schedule-*` timeline, `event-*` colours, `slide-nav-bar`, `teacher-catalog-*` chrome, the
+category-card list. Twenty were genuinely dead and are gone (157 lines). Two were not:
+`'teacher-event teacher-event--' + event.tone` builds the modifier at runtime, so
+`.teacher-event--green` and `.teacher-event--amber` had no literal use and were live. They were
+restored the moment the schedule code was read.
+
+`tests/dynamic-class-css.test.js` is the guard: for every page it takes each `class="…' + expr`
+prefix and fails when no rule starts with it. It caught the mistake on the second attempt (the first
+scanner assumed the attribute closed with `"`, and this markup closes it with `'"'`). Element ids
+such as `getElementById('sidebar-tab-' + tab)` are not classes and are excluded.
+
+The same pass found the toasts: `CosyUI.toast(message, type)` accepts four types and 65 call sites
+pass one, but only the base `.cosy-toast` had a rule, so `error` and `success` looked identical. The
+four variants now use `--cosy-semantic-*`, and `tests/toast-variants.test.js` fails when a used type
+has no rule.
+
 ## Reports must say what a learner can reach
 
 `docs/COVERAGE_STATUS.md` measured 126 courses against the theme grid and never said which of
