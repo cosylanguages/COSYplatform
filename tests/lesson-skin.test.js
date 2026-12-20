@@ -37,7 +37,7 @@ test('a slide banner renders only for an allowed media path', () => {
   const html = Skin.slideBanner({ banner: 'lessons/_media/banners/en-a1-w1-l3.jpg' });
   assert.match(html, /<figure class="ls-banner"><img src="lessons\/_media\/banners\/en-a1-w1-l3\.jpg"/);
   const shell = Skin.slideShell({ title: 'Hi', stage: 'warm-up', banner: 'lessons/_media/banners/en-a1-w1-l3.jpg' }, 0, 3, '<p>x</p>');
-  assert.ok(shell.indexOf('ls-banner') < shell.indexOf('ls-hero'), 'the banner sits above the header');
+  assert.ok(shell.indexOf('ls-hero') < shell.indexOf('ls-banner'), 'the header sits above the banner');
 });
 
 test('every spoken-en-b2 blockquote renders to something non-empty', () => {

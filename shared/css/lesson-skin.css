@@ -22,6 +22,7 @@
 
 /* ── Hero: paper card with a tinted edge, oversized serif numeral ─────── */
 .ls-banner { margin: 0 0 14px; border-radius: 18px; overflow: hidden; background: var(--ls-paper, #fffdf7); }
+.ls-hero + .ls-banner { margin-top: 14px; }
 /* The art is 16:9 and the word sits on the left, so a centre crop keeps it while leaving room for
    the task under it. Uncapped, the picture pushed the exercise below the fold on a laptop. */
 .ls-banner img { display: block; width: 100%; height: auto; max-height: 34vh; object-fit: cover; object-position: center; }

@@ -389,7 +389,7 @@
 
   /** Wrap a card's body so the stylesheet can scope itself. */
   function slideShell(slide, index, total, bodyHtml, opts) {
-    return '<article class="ls-slide">' + slideBanner(slide) + slideHeader(slide, index, total, opts) +
+    return '<article class="ls-slide">' + slideHeader(slide, index, total, opts) + slideBanner(slide) +
       '<div class="ls-body">' + bodyHtml + '</div></article>';
   }
 
