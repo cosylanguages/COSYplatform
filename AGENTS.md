@@ -2097,6 +2097,44 @@ Hiding closes discovery and the deep link (`canAccessCourseId` refuses it) but d
 existing grant (`isCourseAccessible` still says yes), because the hidden legacy `general-en-a2` course
 still has learners on it. `tests/course-access-auth.test.js` pins both halves.
 
+## Materials inventory (measured 2026-12-20)
+
+4 153 deck files: **4 042 JSON and 111 XML**, so the "everything in XML" direction is about 3%
+done — the 111 are the five A1 week-deck sets. 4 196 roadmap entries name a file, 380 announce a
+slot with no file yet, and the rest of the shape is clean: **0 broken references, 0 byte-identical
+duplicate files, 0 decks whose `level` or `language` disagrees with its folder** (the French A2
+"Niveau : A1" class of bug is gone).
+
+Slide shape is not uniform and is not meant to be: 3 417 decks carry the ten-slide house frame,
+517 carry eight (`spoken-en` 440, `science-en` 57, `general-english-a2` 11, `spoken-fr` 5,
+`spoken-ru` 4), 105 carry three (the hidden pronunciation decks), and three are one-offs
+(`introductory-b1` 7, `english-b2` 9, `english-c1` 4). **126 decks carry no `canDo`** — `spoken-en`
+112, `spoken-fr` 5, `science-en` 4, `spoken-ru` 3, the two legacy one-offs — which is why the
+can-do and function audits skip them.
+
+Two checks now hold the inventory, both in `scripts/check-content-integrity.js` so CI runs them:
+
+- **Check 2 resolves every `lessonFile`.** It used to check only that the field was non-empty, so a
+  roadmap entry naming a deleted deck passed CI and sent the learner to "This lesson could not be
+  loaded". Pointing one entry at a missing file now fails with the file name.
+- **Check 6 fails on a deck no roadmap lists**, because material nobody lists is material no learner
+  can reach. Nine decks are declared in `scripts/data/orphan-lessons.json` with a reason each: the
+  two legacy single-deck folders (`english-b2`, `english-c1`, still indexed so the picker can open
+  them by path) and seven spoken club/song decks dropped when those roadmaps were rebuilt from the
+  curriculum. Adding an undeclared deck now fails with its path.
+
+Unit labels drift in one place and it is worth knowing before rewriting either side:
+`general-en-a1-entry` prefixes its roadmap units with `A1 ` ("A1 Unit 1. Hello there!") while the
+decks say "Unit 1. Hello there!" — 48 decks — and seven legacy `general-en-a1` decks say
+"Unit N. …" under roadmaps whose units are "MODULE N. …". Nothing reads the deck's `unit` to group
+lessons (the roadmap does the grouping), so this is display drift on slide 1, not a routing bug.
+
+English A2 is **not** two live syllabi any more: `general-en-a2-curriculum` (141 decks) is the
+visible "General English A2", and the 93-deck coursebook course is `not_yet_available` as
+"General English A2 (legacy)". 55 lesson titles are shared, 86 curriculum lessons have no
+coursebook counterpart. The picker hides `not_yet_available` rows for everyone but a founder, so the
+hide holds there; the decks stay readable by URL, which is the point of hiding rather than deleting.
+
 ## Three slide renderers, one parity rule
 
 `renderXmlNodeToClassroomHtml`, `renderXmlNodeToStudentHtml` and
