@@ -147,10 +147,10 @@ test('published <cosy-lesson> XML homework is readable and keeps its cool-down s
 
   assert.equal(lesson.kind, 'json');
   assert.equal(lesson.id, 'en-a1-w1-l1-hello-coffee-or-tea');
-  assert.equal(lesson.slides.length, 10);
-  assert.deepEqual(homeworkSlideIds(lesson), ['w1l1-s10']);
-  assert.equal(lesson.slides[9].elements.some((element) => element.type === 'essay'), true);
-  assert.deepEqual(filterHomeworkSlides(lesson, ['w1l1-s10']).map((slide) => slide.id), ['w1l1-s10']);
+  assert.equal(lesson.slides.length, 9);
+  assert.deepEqual(homeworkSlideIds(lesson), ['w1l1-s9']);
+  assert.equal(lesson.slides[8].elements.some((element) => element.type === 'essay'), true);
+  assert.deepEqual(filterHomeworkSlides(lesson, ['w1l1-s9']).map((slide) => slide.id), ['w1l1-s9']);
 });
 
 test('ending a classroom sends the actual lesson path, saved words and homework ids to the RPC', async () => {

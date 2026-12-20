@@ -37,7 +37,7 @@ UNITS = {
 
 SLIDE_IDS = {
     'en': [
-        'w1l1-s1', 'w1l1-s2', 'w1l1-s3', 'w1l1-s4', 'w1l1-s5', 'w1l1-s6', 'w1l1-s7', 'w1l1-s8', 'w1l1-s9', 'w1l1-s10',
+        'w1l1-s1', 'w1l1-s2', 'w1l1-s3', 'w1l1-s4', 'w1l1-s5', 'w1l1-s6', 'w1l1-s7', 'w1l1-s8', 'w1l1-s9',
     ],
     'fr': [
         'fr-w1l1-s1', 'fr-w1l1-s2', 'fr-w1l1-s3', 'fr-w1l1-s4', 'fr-w1l1-s5', 'fr-w1l1-s6', 'fr-w1l1-s7', 'fr-w1l1-s8',
@@ -170,23 +170,16 @@ SLIDES = {
           ('ins', '✍️ Complete.'),
           ('test', [('… is it? — It is a coffee.', ['What', 'Who', 'Where'], 0), ('It is not tea, … it is coffee.', ['but', 'or', 'and'], 0), ('Is it coffee … tea?', ['or', 'but', 'no'], 0)]),
           ('inp', 'Ask about the picture: … is it?', 'What is it?'),
+          ('link', 'question-words', 'Full rule: question words — What is it?'),
         ]),
-        ('7. Articles: a / an / the', 'grammar', [
-          ('ins', '🔑 consonant sound → a · vowel sound → an · known thing → the'),
-          ('ul', ['<strong>a</strong> card, <strong>a</strong> coffee — a consonant sound.', '<strong>an</strong> espresso — a vowel sound.', '<strong>the</strong> coffee — the coffee on our table, a known thing.']),
-          ('p', 'English has no gender for things: a cup is <em>it</em>. The only choice is the article: <em>a</em> or <em>an</em> the first time, <em>the</em> once it is known.'),
-          ('ins', '✍️ a, an or the?'),
-          ('test', [('… coffee, please.', ['A', 'An', 'The'], 0), ('… espresso, please.', ['An', 'A', 'The'], 0), ('… coffee on our table is cold.', ['The', 'A', 'An'], 0)]),
-          ('link', 'articles', 'Full rule: Articles — a / an / the'),
-        ]),
-        ('8. Sounds: /h/, /θ/, /ð/', 'pronunciation', [
+        ('7. Sounds: /h/, /θ/, /ð/', 'pronunciation', [
           ('ins', '🔊 26 letters. Read aloud.'),
           ('quote', ['hello — the /h/ is a soft breath', 'thank you — /θ/: tongue between the teeth', 'this — /ð/: the same, with your voice', 'a cup of tea — the small words are /ə/']),
           ('ins', '🎧 Listen. 🔁 Repeat.'), ('quote', ['A cup of tea, please.']),
           ('test', [('Which word starts with /θ/?', ['thank you', 'hello', 'yes'], 0), ('Which word starts with /h/?', ['hello', 'this', 'sorry'], 0)]),
           ('rec', 60),
         ]),
-        ('9. At the café: the menu', 'freer-practice', [
+        ('8. At the café: the menu', 'freer-practice', [
           ('ins', '📋 The menu.'),
           ('img', 'week1/menu-en.svg', 'A café menu with black tea, green tea, espresso, cappuccino and latte', 'The menu'),
                     ('vocab', 'On the menu', [{
@@ -219,7 +212,7 @@ SLIDES = {
           ('quote', ['A: Hello!', 'B: Hello! Coffee or tea?', 'A: A cappuccino, please.', 'B: Cash or card?', 'A: Card, please.', 'B: Thank you. Alright!', 'A: Goodbye!', 'B: Goodbye!']),
           ('rec', 120),
         ]),
-        ('10. The end', 'cool-down', [
+        ('9. The end', 'cool-down', [
           ('ins', '✅ Today you know:'),
           ('ul', ['say hello and goodbye;', "say thank you and you're welcome;", 'say yes, no, please, sorry;', 'ask “What is it?” and answer “It is …”;', 'order a coffee or a tea, with cash or card.']),
           ('ins', '✍️ 3 lines about you.'), ('essay', 'Hello, I am … . It is … . … or … ?'),
