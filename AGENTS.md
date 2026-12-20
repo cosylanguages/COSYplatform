@@ -1869,6 +1869,18 @@ a1/work.json, actually in a2/communication.json filed as a greeting). `general-f
 platform total 88 to 89. The lesson: a unit that disagrees with its words is a question, and the answer may be the
 dictionary's filing rather than the unit's tag - read the entries before retagging the unit.
 
+## Homework decks (`xx-a1-wN-hw-*.xml`)
+
+A homework deck is a lesson the learner does alone: `build_homework_decks.py` writes it, every slide
+carries `homework="true"`, and `Deck.homework = True` in `week_decks/common.py` is what emits that
+attribute. `sync_week_roadmaps.py` picks up `xx-a1-wN-hw-<slug>.xml` automatically and files it under
+a `Homework — Week N` / `Devoirs — Semaine N` unit, so a new homework page needs no manual roadmap
+edit. Because nobody is in the room, a homework deck must carry its own answers (every
+`cosy-test-item` with `correct="true"`, every table gap with its answer), a recording as the hand-in,
+and instructions that say what to do rather than what to ask. The first one is
+`lessons/general-french-a1/fr-a1-w1-hw-phonetique-ou-u.xml` (ou [u] against u [y];
+`tests/homework-deck.test.js` guards its shape).
+
 ## Homework pages
 
 `homework.html` is the learner-facing homework surface; `shared/js/homework-model.js` derives the

@@ -217,26 +217,40 @@
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/grammaticheskiy-rod.html" label="Полное правило: грамматический род"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-w1l1-s8" title="8. Звуки: ударение и редукция" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
-    <cosy-instruction>🔊 33 буквы. Читай вслух.</cosy-instruction>
-    <cosy-blockquote>здравствуйте — [здраствуйтэ], «в» не слышно
-    хорошо — без ударения «о» звучит как [а]
-    молоко — три слога, ударение на последнем
-    чай — один слог, ясно и коротко</cosy-blockquote>
-    <cosy-instruction>🎧 Слушай. 🔁 Повторяй.</cosy-instruction>
-    <cosy-blockquote>Кофе, пожалуйста.</cosy-blockquote>
+  <cosy-slide id="ru-w1l1-s8" title="8. Звуки сегодняшних слов" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+    <cosy-instruction>🔊 Одно правило на каждое слово, которое вы уже знаете.</cosy-instruction>
+    <ul>
+          <li><strong>здравствуйте</strong> [ˈzdrastvʊjtʲe] — «в» в «-вств-» слышно; «те» мягкое.</li>
+          <li><strong>спасибо</strong> [spɐˈsibə] — без ударения «о» звучит как [ə] или [ɐ].</li>
+          <li><strong>пожалуйста</strong> [pɐˈʐalʊstə] — в беглой речи «й» исчезает.</li>
+          <li><strong>привет</strong> [prʲɪˈvʲet] — «е» после мягкой согласной = [ʲe]; без ударения → [ɪ].</li>
+          <li><strong>кофе</strong> [ˈkofʲɪ] — конечное «е» звучит как [ɪ].</li>
+          <li><strong>чай</strong> [tɕaj] — «ч» всегда мягкое [tɕ].</li>
+        </ul>
+    <cosy-instruction>🎧 Слушай. 🔁 Повторяй. Все слова — из урока.</cosy-instruction>
+    <cosy-blockquote>здравствуйте — [ˈzdrastvʊjtʲe]
+    спасибо — [spɐˈsibə]
+    пожалуйста — [pɐˈʐalʊstə]
+    привет — [prʲɪˈvʲet]
+    кофе, чай — [ˈkofʲɪ, tɕaj]</cosy-blockquote>
     <cosy-test>
           <cosy-test-question>
-            <cosy-test-question-text>В слове «хорошо» первая «о» звучит как …</cosy-test-question-text>
-            <cosy-test-item correct="true">[а]</cosy-test-item>
+            <cosy-test-question-text>В «спасибо» первая «о» звучит как …</cosy-test-question-text>
+            <cosy-test-item correct="true">[ɐ]</cosy-test-item>
             <cosy-test-item>[о]</cosy-test-item>
             <cosy-test-item>[у]</cosy-test-item>
           </cosy-test-question>
           <cosy-test-question>
-            <cosy-test-question-text>В слове «здравствуйте» мы не слышим …</cosy-test-question-text>
-            <cosy-test-item correct="true">первую «в»</cosy-test-item>
-            <cosy-test-item>«з»</cosy-test-item>
-            <cosy-test-item>«т»</cosy-test-item>
+            <cosy-test-question-text>«ч» в «чай» — это …</cosy-test-question-text>
+            <cosy-test-item correct="true">мягкий [tɕ]</cosy-test-item>
+            <cosy-test-item>твёрдый [tʃ]</cosy-test-item>
+            <cosy-test-item>[k]</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Конечное «е» в «кофе» звучит как …</cosy-test-question-text>
+            <cosy-test-item correct="true">[ɪ]</cosy-test-item>
+            <cosy-test-item>[e]</cosy-test-item>
+            <cosy-test-item>не звучит</cosy-test-item>
           </cosy-test-question>
         </cosy-test>
     <cosy-record time="60"/>

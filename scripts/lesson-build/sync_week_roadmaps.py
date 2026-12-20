@@ -36,6 +36,16 @@ WEEK_LABELS = {
 }
 
 WEEK_FILE = re.compile(r'^[a-z]{2}-a1-w(\d)-l(\d)-([a-z0-9-]+)\.xml$')
+# Homework decks are built by build_homework_decks.py and sit after the lessons of their week.
+HW_FILE = re.compile(r'^[a-z]{2}-a1-w(\d)-hw-([a-z0-9-]+)\.xml$')
+
+HW_LABELS = {
+    'en': 'Homework — Week {n}',
+    'fr': 'Devoirs — Semaine {n}',
+    'it': 'Compiti — Settimana {n}',
+    'ru': 'Домашнее задание — Неделя {n}',
+    'el': 'Εργασία για το σπίτι — Εβδομάδα {n}',
+}
 
 
 def lesson_title(path):
@@ -75,12 +85,37 @@ def week_entries(lang, directory, keep_titles):
     return [item['entry'] for item in entries]
 
 
+def homework_entries(lang, directory, keep_titles):
+    entries = []
+    for path in sorted(glob.glob(os.path.join(ROOT, 'lessons', directory, '*.xml'))):
+        match = HW_FILE.match(os.path.basename(path))
+        if not match:
+            continue
+        week, stem = int(match.group(1)), os.path.basename(path)[:-4]
+        entries.append({
+            'week': week,
+            'lesson': 99,
+            'entry': {
+                'lessonNumber': 0,
+                'id': stem,
+                'title': keep_titles.get(stem) or f'{week}. Devoir — {lesson_title(path)}',
+                'section': 0,
+                'unit': HW_LABELS[lang].format(n=week),
+                'isOptional': False,
+                'status': 'drafted',
+                'lessonFile': f'lessons/{directory}/{stem}.xml',
+            },
+        })
+    entries.sort(key=lambda item: (item['week'], item['lesson']))
+    return [item['entry'] for item in entries]
+
+
 def build(course, directory, lang):
     path = os.path.join(ROOT, 'roadmaps', f'{course}.json')
     roadmap = json.load(open(path, encoding='utf-8'))
     sequence = roadmap.get('sequence') or []
     keep_titles = {entry.get('id'): entry.get('title') for entry in sequence}
-    weeks = week_entries(lang, directory, keep_titles)
+    weeks = week_entries(lang, directory, keep_titles) + homework_entries(lang, directory, keep_titles)
     week_ids = {entry['id'] for entry in weeks}
     rest = [entry for entry in sequence if entry.get('id') not in week_ids]
 

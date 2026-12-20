@@ -241,6 +241,9 @@ class Deck:
         self.ids = ids
         # {slide index: media path} for the wide artwork a lesson shows above its first slide.
         self.banners = {}
+        # A homework deck is assigned to the learner instead of being taught: every slide carries
+        # `homework="true"`, which is what the classroom's "End lesson & assign homework" collects.
+        self.homework = False
 
     @property
     def ident(self):
@@ -255,7 +258,9 @@ class Deck:
             ident = self.ids[index - 1] if self.ids else f'{self.ident}-s{index}'
             banner = self.banners.get(index - 1)
             banner_attr = f' banner="{e(banner)}"' if banner else ''
-            body.append(f'  <cosy-slide id="{ident}" title="{e(title)}" stage="{stage}"{banner_attr}>')
+            homework_attr = ' homework="true"' if self.homework else ''
+            body.append(f'  <cosy-slide id="{ident}" title="{e(title)}" stage="{stage}"'
+                        f'{banner_attr}{homework_attr}>')
             for element in elements:
                 body.append('    ' + element.replace('\n', '\n    '))
             body.append('  </cosy-slide>\n')

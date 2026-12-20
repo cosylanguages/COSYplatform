@@ -218,30 +218,40 @@
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/el/grammar/a1/topics/arthra-oristiko-kai-aoristo.html" label="Ολόκληρος ο κανόνας: το οριστικό και το αόριστο άρθρο"/>
   </cosy-slide>
 
-  <cosy-slide id="el-w1l1-s8" title="8. Το ελληνικό αλφάβητο και οι ήχοι" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
-    <cosy-instruction>🔊 24 γράμματα. Διάβασε δυνατά.</cosy-instruction>
+  <cosy-slide id="el-w1l1-s8" title="8. Οι ήχοι των σημερινών λέξεων" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+    <cosy-instruction>🔊 Ένας κανόνας για κάθε λέξη που ξέρετε ήδη.</cosy-instruction>
     <ul>
-          <li>Α α, Β β, Γ γ, Δ δ, Ε ε, Ζ ζ, Η η, Θ θ</li>
-          <li>Ι ι, Κ κ, Λ λ, Μ μ, Ν ν, Ξ ξ, Ο ο, Π π</li>
-          <li>Ρ ρ, Σ σ/ς, Τ τ, Υ υ, Φ φ, Χ χ, Ψ ψ, Ω ω</li>
+          <li><strong>γεια σου</strong> [ˈʝa su] — το <strong>γ</strong> πριν από ε = [ʝ], όχι [g].</li>
+          <li><strong>ευχαριστώ</strong> [efxariˈsto] — <strong>ευ</strong> = [ef] πριν από άηχο σύμφωνο.</li>
+          <li><strong>παρακαλώ</strong> [parakaˈlo] — ο τόνος δείχνει πού δυναμώνει η φωνή.</li>
+          <li><strong>ναι</strong> [ne] — <strong>αι</strong> = [e].</li>
+          <li><strong>όχι</strong> [ˈoçi] — το <strong>χ</strong> πριν από ι = [ç], όχι [x].</li>
+          <li><strong>τσάι</strong> [ˈtsai] — <strong>τσ</strong> = [ts] · <strong>καφές</strong> [kaˈfes] — τελικό <strong>ς</strong> = [s].</li>
         </ul>
-    <cosy-instruction>🎧 Άκου. 🔁 Επανάλαβε.</cosy-instruction>
-    <cosy-blockquote>γεια σου — το γ είναι απαλό, σαν «y»
-    χαρά — το χ είναι σαν «ch» του γερμανικού «Bach»
-    δεν — το δ είναι σαν το «th» του «this»
-    ευχαριστώ — το θ είναι σαν το «th» του «think»</cosy-blockquote>
+    <cosy-instruction>🎧 Άκου. 🔁 Επανάλαβε. Όλες οι λέξεις είναι από το μάθημα.</cosy-instruction>
+    <cosy-blockquote>γεια σου — [ˈʝa su]
+    ευχαριστώ — [efxariˈsto]
+    παρακαλώ — [parakaˈlo]
+    ναι, όχι — [ne, ˈoçi]
+    έναν καφέ, ένα τσάι — [ˈkaˈfe, ˈtsai]</cosy-blockquote>
     <cosy-test>
           <cosy-test-question>
-            <cosy-test-question-text>Ποιο γράμμα διαβάζεται [θ];</cosy-test-question-text>
-            <cosy-test-item correct="true">Θ θ</cosy-test-item>
-            <cosy-test-item>Δ δ</cosy-test-item>
-            <cosy-test-item>Τ τ</cosy-test-item>
+            <cosy-test-question-text>Το «γ» στο «γεια» ακούγεται σαν …</cosy-test-question-text>
+            <cosy-test-item correct="true">[ʝ]</cosy-test-item>
+            <cosy-test-item>[g]</cosy-test-item>
+            <cosy-test-item>[j] του «joue»</cosy-test-item>
           </cosy-test-question>
           <cosy-test-question>
-            <cosy-test-question-text>Ποιο γράμμα διαβάζεται [ð];</cosy-test-question-text>
-            <cosy-test-item correct="true">Δ δ</cosy-test-item>
-            <cosy-test-item>Θ θ</cosy-test-item>
-            <cosy-test-item>Γ γ</cosy-test-item>
+            <cosy-test-question-text>Το «χ» στο «όχι» είναι …</cosy-test-question-text>
+            <cosy-test-item correct="true">απαλό [ç]</cosy-test-item>
+            <cosy-test-item>σκληρό [x]</cosy-test-item>
+            <cosy-test-item>[k]</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Το «τσ» στο «τσάι» είναι …</cosy-test-question-text>
+            <cosy-test-item correct="true">[ts]</cosy-test-item>
+            <cosy-test-item>[tʃ]</cosy-test-item>
+            <cosy-test-item>[s]</cosy-test-item>
           </cosy-test-question>
         </cosy-test>
     <cosy-record time="60"/>

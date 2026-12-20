@@ -187,14 +187,22 @@
     </cosy-table>
   </cosy-slide>
 
-  <cosy-slide id="w1l1-s7" title="7. Sounds: /h/, /θ/, /ð/" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
-    <cosy-instruction>🔊 26 letters. Read aloud.</cosy-instruction>
-    <cosy-blockquote>hello — the /h/ is a soft breath
-    thank you — /θ/: tongue between the teeth
-    this — /ð/: the same, with your voice
-    a cup of tea — the small words are /ə/</cosy-blockquote>
-    <cosy-instruction>🎧 Listen. 🔁 Repeat.</cosy-instruction>
-    <cosy-blockquote>A cup of tea, please.</cosy-blockquote>
+  <cosy-slide id="w1l1-s7" title="7. Sounds: the words of today" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+    <cosy-instruction>🔊 One rule per word you already know.</cosy-instruction>
+    <ul>
+          <li><strong>hello</strong> [həˈləʊ] — the <strong>h</strong> is a real breath of air. Drop it and you say «’ello».</li>
+          <li><strong>thank you</strong> [ˈθæŋk juː] — <strong>th</strong>: tongue tip between the teeth, no voice.</li>
+          <li><strong>this</strong> · <strong>the</strong> [ð] — same tongue, voice on. Two th sounds, one mouth position.</li>
+          <li><strong>coffee</strong> [ˈkɒfi] — <strong>o</strong> is short and round; <strong>ee</strong> is [iː].</li>
+          <li><strong>tea</strong> [tiː] — <strong>ea</strong> is long [iː]. <strong>please</strong> ends in [z], not [s].</li>
+          <li><strong>sorry</strong> [ˈsɒri] — <strong>rr</strong> is one [r]; final <strong>-y</strong> is [i].</li>
+        </ul>
+    <cosy-instruction>🎧 Listen. 🔁 Repeat. Every word is from today.</cosy-instruction>
+    <cosy-blockquote>hello — [həˈləʊ]
+    thank you — [ˈθæŋk juː]
+    yes, please — [jes pliːz]
+    a coffee, a tea — [ə ˈkɒfi, ə tiː]
+    sorry — [ˈsɒri]</cosy-blockquote>
     <cosy-test>
           <cosy-test-question>
             <cosy-test-question-text>Which word starts with /θ/?</cosy-test-question-text>
@@ -203,10 +211,16 @@
             <cosy-test-item>yes</cosy-test-item>
           </cosy-test-question>
           <cosy-test-question>
-            <cosy-test-question-text>Which word starts with /h/?</cosy-test-question-text>
-            <cosy-test-item correct="true">hello</cosy-test-item>
-            <cosy-test-item>this</cosy-test-item>
-            <cosy-test-item>sorry</cosy-test-item>
+            <cosy-test-question-text>The h in “hello” is …</cosy-test-question-text>
+            <cosy-test-item correct="true">a breath you can hear</cosy-test-item>
+            <cosy-test-item>silent, like French</cosy-test-item>
+            <cosy-test-item>a [k] sound</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>The end of “please” sounds like …</cosy-test-question-text>
+            <cosy-test-item correct="true">[z]</cosy-test-item>
+            <cosy-test-item>[s]</cosy-test-item>
+            <cosy-test-item>[e]</cosy-test-item>
           </cosy-test-question>
         </cosy-test>
     <cosy-record time="60"/>

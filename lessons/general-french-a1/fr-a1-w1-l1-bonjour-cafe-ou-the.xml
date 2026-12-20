@@ -218,47 +218,40 @@
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/articles.html" label="Règle complète : les articles définis et indéfinis"/>
   </cosy-slide>
 
-  <cosy-slide id="fr-w1l1-s8" title="8. Lire le français : lettres muettes et combinaisons" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
-    <cosy-instruction>🔇 Lettres qu’on ne prononce pas</cosy-instruction>
+  <cosy-slide id="fr-w1l1-s8" title="8. Les sons des mots d’aujourd’hui" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+    <cosy-instruction>🔊 Une règle par mot que vous connaissez déjà.</cosy-instruction>
     <ul>
-          <li><strong>-e</strong> final : une carte → « cart », une tasse → « tass ».</li>
-          <li><strong>-s</strong> final : vous, des espèces ; le <strong>-x</strong> aussi : deux.</li>
-          <li><strong>-t</strong> final : s’il vous plaît, et.</li>
-          <li><strong>h</strong> muet : une heure, l’hôtel.</li>
+          <li><strong>bonjour</strong> [bɔ̃ʒuʁ] — <strong>on</strong> est nasal [ɔ̃] ; <strong>ou</strong> = [u] ; le <strong>r</strong> final s’entend.</li>
+          <li><strong>au revoir</strong> [o ʁəvwaʁ] — <strong>au</strong> = [o] ; <strong>oi</strong> = [wa].</li>
+          <li><strong>merci</strong> [mɛʁsi] — <strong>c</strong> devant <strong>i</strong> = [s], jamais [k].</li>
+          <li><strong>oui</strong> [wi] — <strong>ou</strong> devant une voyelle = [w], pas [u].</li>
+          <li><strong>s’il vous plaît</strong> [sil vu plɛ] — <strong>ai</strong> = [ɛ] ; le <strong>t</strong> final est muet.</li>
+          <li><strong>un café</strong> [kafe] — <strong>é</strong> = [e], toujours prononcé, même à la fin. <strong>un thé</strong> [te] — <strong>th</strong> = [t] seulement.</li>
         </ul>
-    <cosy-instruction>🔗 Combinaisons spéciales</cosy-instruction>
-    <ul>
-          <li><strong>ou</strong> → [u] : bonjour, vous.</li>
-          <li><strong>oi</strong> → [wa] : un thé noir, trois.</li>
-          <li><strong>eau</strong> → [o] : de l’eau, beau.</li>
-          <li><strong>ai</strong> → [ɛ] : s’il vous plaît, lait.</li>
-          <li><strong>on / an</strong> → nasal : bonjour, enfant.</li>
-          <li><strong>ch</strong> → [ʃ] : chaud, chocolat.</li>
-        </ul>
-    <cosy-instruction>🎧 Lis à voix haute.</cosy-instruction>
-    <cosy-blockquote>bonjour — « on » nasal, « our » = [ur]
-    une carte — le « e » final ne s’entend pas
-    un thé noir — « oi » = [wa]
-    s’il vous plaît — « ai » = [ɛ], le « t » final est muet
-    deux cafés — le « x » final ne s’entend pas</cosy-blockquote>
+    <cosy-instruction>🎧 Écoute. 🔁 Répète. Tous les mots viennent de la leçon.</cosy-instruction>
+    <cosy-blockquote>bonjour — [bɔ̃ʒuʁ]
+    au revoir — [o ʁəvwaʁ]
+    merci — [mɛʁsi]
+    oui, s’il vous plaît — [wi, sil vu plɛ]
+    un café, un thé — [kafe, te]</cosy-blockquote>
     <cosy-test>
           <cosy-test-question>
-            <cosy-test-question-text>Quelle lettre ne se prononce pas dans « une carte » ?</cosy-test-question-text>
-            <cosy-test-item correct="true">le e final</cosy-test-item>
-            <cosy-test-item>le c</cosy-test-item>
-            <cosy-test-item>le a</cosy-test-item>
-          </cosy-test-question>
-          <cosy-test-question>
-            <cosy-test-question-text>Comment se lit « oi » dans « un thé noir » ?</cosy-test-question-text>
-            <cosy-test-item correct="true">[wa]</cosy-test-item>
-            <cosy-test-item>[oj]</cosy-test-item>
-            <cosy-test-item>[u]</cosy-test-item>
-          </cosy-test-question>
-          <cosy-test-question>
-            <cosy-test-question-text>Comment se lit « ou » dans « bonjour » ?</cosy-test-question-text>
+            <cosy-test-question-text>Dans « bonjour », « ou » se lit …</cosy-test-question-text>
             <cosy-test-item correct="true">[u]</cosy-test-item>
             <cosy-test-item>[wa]</cosy-test-item>
             <cosy-test-item>[o]</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Dans « s’il vous plaît », le « t » final …</cosy-test-question-text>
+            <cosy-test-item correct="true">ne s’entend pas</cosy-test-item>
+            <cosy-test-item>s’entend [t]</cosy-test-item>
+            <cosy-test-item>s’entend [s]</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Dans « un thé », « th » se lit …</cosy-test-question-text>
+            <cosy-test-item correct="true">[t]</cosy-test-item>
+            <cosy-test-item>[θ]</cosy-test-item>
+            <cosy-test-item>[s]</cosy-test-item>
           </cosy-test-question>
         </cosy-test>
     <cosy-record time="60"/>
