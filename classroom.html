@@ -21,7 +21,7 @@
   <script src="vendor/supabase-js-2.49.1/supabase.js"></script>
   <!-- Config & Auth Guard -->
   <script src="shared/js/config.js?v=20261207-3"></script>
-  <script src="shared/js/auth-guard.js?v=20261218-1"></script>
+  <script src="shared/js/auth-guard.js?v=20261218-2"></script>
   <script src="shared/js/student-taught-lessons.js?v=20261209-2"></script>
   <script src="shared/js/turn.js?v=20261207-3"></script>
   <script src="shared/js/progress.js?v=20261207-3"></script>
@@ -50,8 +50,8 @@
   </script>
   <script src="shared/js/grammar-focus.js?v=20261207-3"></script>
   <script src="shared/js/lesson-skin.js?v=20261220-2"></script>
-  <script src="shared/js/studio-media.js?v=20261207-3"></script>
-  <script src="shared/js/studio-games.js?v=20261207-3"></script>
+  <script src="shared/js/studio-media.js?v=20261207-4"></script>
+  <script src="shared/js/studio-games.js?v=20261207-4"></script>
   <script src="shared/js/whiteboard-core.js?v=20261207-3"></script>
   <script src="shared/js/whiteboard-view.js?v=20261207-3"></script>
   <script src="shared/js/classroom-journey.js?v=20261207-3"></script>
@@ -1225,8 +1225,9 @@
     let selectedMicDeviceId = '';
 
     function escapeHtml(str) {
-      if (typeof str !== 'string') return '';
-      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      return String(str == null ? '' : str).replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
     }
 
     function isSafeLessonPath(p) {

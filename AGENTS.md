@@ -2097,6 +2097,25 @@ Hiding closes discovery and the deep link (`canAccessCourseId` refuses it) but d
 existing grant (`isCourseAccessible` still says yes), because the hidden legacy `general-en-a2` course
 still has learners on it. `tests/course-access-auth.test.js` pins both halves.
 
+## One escaping contract, thirty-five copies
+
+The repository carries 35 copies of `escapeHtml`/`esc`/`escapeAttr` across `shared/js/`, the root
+pages and `web/`. They used to implement ten different behaviours; six were wrong: `classroom.html`,
+`lesson-studio.js`, `studio-games.js` and `studio-media.js` did not escape `'` (so a name typed into a
+single-quoted attribute could break out), and `student.html`/`teacher.html` returned `''` for `0`
+while writing `&#039;` where everyone else wrote `&#39;`. All 35 now escape the same five characters,
+read `null`/`undefined` as empty, and stringify numbers and objects.
+
+`tests/escape-html-consistency.test.js` is the guard: it extracts every helper body from the tree,
+evaluates it, and compares it with the contract over fourteen fixtures, so a new copy that drifts
+fails CI. It fails if it finds fewer than thirty copies, because a scan that silently matches nothing
+would pass for the wrong reason.
+
+The copies are still copies. Collapsing them needs `shared/js/html.js` included by all 16 pages
+before the modules that would call it (56 module/page include pairs), and no test executes a page's
+`<script src>` — the page tests run with `runScripts: 'outside-only'`. Do that as its own change,
+with a static guard that a page loading a migrated module also loads `html.js` earlier.
+
 ## public/data is a projection, and now checked
 
 `scripts/sync-public-data.mjs` exports `projectOutputs()`, which builds every projected file in
