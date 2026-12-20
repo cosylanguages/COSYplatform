@@ -2871,3 +2871,13 @@ a scoped manifest. A teacher is scoped by `language_access` only, so an English 
 English level; a founder sees every language and hidden entries; a student sees grants, enrollments and
 taught courses. `CosyAuth.isCourseAccessible` applies the same teacher rule, while students keep the
 CEFR check. `prototypes/course-explorer-preview.html` is the visual harness.
+
+### A course click must not be read as a filter click (2026-12-18)
+`CosyCourseCatalog` renders each course as `<button data-course-id>` inside
+`<section class="cosy-explorer__family">`. The section used to carry `data-family`, and the root
+click listener tested `closest('[data-family]')` before `closest('[data-course-id]')`, so **every
+course click re-applied the family filter and re-rendered the same list** — the course never
+opened, on hub, teacher, student, founder and classroom alike. The section now carries
+`data-family-key` and all four handlers match `button[data-…]` only. When adding a control inside
+the explorer, give the wrapper a different attribute name and scope `closest` to `button[…]`;
+`tests/course-catalog.click.test.js` mounts the explorer in jsdom and fails if a click is swallowed.
