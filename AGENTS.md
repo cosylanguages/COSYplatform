@@ -2175,11 +2175,21 @@ hide holds there; the decks stay readable by URL, which is the point of hiding r
 `renderXmlNodeToClassroomHtml`, `renderXmlNodeToStudentHtml` and
 `renderXmlNodeToTeacherHtml` are three separate 230-330 line implementations of the same deck
 format, and nothing kept them in step. Measured against the tags the 4 153 XML decks actually use,
-all three handle the same eighteen parent tags, with two exceptions that are real gaps rather than
-choices: **`cosy-record` (613 uses) renders nothing in the classroom or the teacher view** — the
-student page owns the MediaRecorder widget — and **`cosy-essay` (111 uses) renders nothing in the
-teacher view**, though the classroom has it. Closing either means porting machinery (recorders and
-submissions), so they are recorded here rather than half-built.
+all three handle the same eighteen parent tags, with one exception that is a real gap rather than a
+choice: **`cosy-record` (613 uses) renders nothing in the classroom or the teacher view** — the
+student page owns the MediaRecorder widget — so closing it means porting recorders and submissions,
+and it is recorded here rather than half-built.
+
+`cosy-essay` (111 uses) used to be the second gap and is closed. The teacher view had no branch at
+all, and the classroom's branch dropped the task: it printed a hardcoded `Open Text Practice` and
+never read `cosy-essay-topic`, so a learner in a live class saw a blank box where the student page
+shows "Parle de ta famille". Both now render the topic, fall back to `lesson.essayTopicFallback`,
+use `lesson.essayPlaceholder`, and escape the topic; the teacher box is disabled, because a teacher
+reads the submitted essay on the review surface, not in the deck.
+`tests/renderer-essay-branch.test.js` runs the **real renderer functions** out of the two pages in
+jsdom with only the page helpers stubbed, so it fails on a branch that drops the topic, on a missing
+fallback label and on an unescaped topic — verified by restoring the old classroom branch and by
+renaming the teacher branch, each of which fails all three cases for that page.
 
 What the comparison did find was escaping. Two guards now hold the line:
 
