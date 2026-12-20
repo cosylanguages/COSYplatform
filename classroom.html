@@ -2337,6 +2337,7 @@
           id: s.getAttribute("id") || `slide-${idx+1}`,
           title: s.getAttribute("title") || `Slide ${idx+1}`,
           stage: s.getAttribute("stage") || "",
+          banner: s.getAttribute("banner") || "",
           homework: s.getAttribute("homework") === "true",
           xmlNode: s
         });
@@ -2366,6 +2367,7 @@
           id: s.id || `slide-${idx+1}`,
           title: s.title || `Slide ${idx+1}`,
           stage: s.stage || "",
+          banner: s.banner || "",
           homework: s.homework === true,
           jsonData: s
         });
@@ -2398,7 +2400,7 @@
 
         if (window.CosyLessonSkin) {
           slideDiv.innerHTML = `<div class="bg-white rounded-3xl p-4 md:p-6 shadow-sm border border-cosy-200">${window.CosyLessonSkin.slideShell(
-            { title: slide.title, stage: slide.stage }, idx, dynamicSlides.length,
+            { title: slide.title, stage: slide.stage, banner: slide.banner }, idx, dynamicSlides.length,
             (idx === 0 ? window.CosyLessonSkin.lessonOverview(currentLessonMeta, { teacher: currentRole === 'teacher' }) : '') + innerContent)}</div>`;
         } else {
           slideDiv.innerHTML = `

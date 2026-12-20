@@ -2047,6 +2047,7 @@
               id: s.getAttribute("id") || `slide-${sIdx+1}`,
               title: s.getAttribute("title") || "Slide",
               stage: s.getAttribute("stage") || "",
+              banner: s.getAttribute("banner") || "",
               htmlContent: renderXmlNodeToStudentHtml(s, `slide_${sIdx}`)
             });
           });
@@ -2059,6 +2060,7 @@
               id: s.id || `slide-${sIdx+1}`,
               title: s.title,
               stage: s.stage || "",
+              banner: s.banner || "",
               htmlContent: renderJsonSlideToStudentHtml(s, `slide_${sIdx}`)
             });
           });
@@ -2255,6 +2257,7 @@
         <div class="slide-card" data-slide-idx="${idx}">
           ${window.CosyLessonSkin ? `
           <div class="ls-slide">
+            ${window.CosyLessonSkin.slideBanner(slide)}
             ${window.CosyLessonSkin.slideHeader(slide, idx, (window.currentStudentSlides || []).length)}
             <div class="slide-body ls-body">${idx === 0 ? window.CosyLessonSkin.lessonOverview(window.currentStudentLessonMeta, { teacher: false }) : ''}${slide.htmlContent}</div>
           </div>` : `

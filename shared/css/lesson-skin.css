@@ -21,6 +21,9 @@
 }
 
 /* ── Hero: paper card with a tinted edge, oversized serif numeral ─────── */
+.ls-banner { margin: 0 0 14px; border-radius: 18px; overflow: hidden; background: var(--ls-paper, #fffdf7); }
+.ls-banner img { display: block; width: 100%; height: auto; }
+
 .ls-hero {
   display: flex; align-items: center; gap: 16px; padding: 18px 20px;
   border-radius: 16px; background: #fff; border: 1px solid #e7eaf3;

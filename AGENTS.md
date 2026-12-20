@@ -565,8 +565,15 @@ practice, `What is it? It is …` with `but`/`or`, gender, sounds, the menu + fr
   the widget (`cosy-match__hint`, `👆 Tap a word, then the picture.`) because an A1 learner cannot
   read a long target-language sentence at the start of a lesson. Do not reintroduce multi-clause
   instructions; put the explanation on a teacher-facing line instead.
+- **A lesson banner is a slide attribute, not a slide element.** `<cosy-slide banner="lessons/_media/banners/en-a1-w1-l3.jpg">`
+  renders a full-width picture above the slide header in all three viewers (classroom, student,
+  teacher) through `CosyLessonSkin.slideBanner`, which reuses `safeMediaSrc` — so the path must start
+  with `lessons/`. Only the opening slide carries one. Deck modules set it with `deck.banners = {0: …}`
+  in `Deck.xml()`. Banners live in `lessons/_media/banners/` and ship as JPEG q88: the same artwork as
+  PNG is 1.1 MB against 190 KB.
 - **Wordlist rows carry a picture.** `cosy-vocabulary-item` accepts `icon="lessons/_media/week1/…"`;
-  the student renderer prints a 40 px icon before the term. The icons are the same OpenMoji files
+  the student renderer prints a 56 × 42 icon before the term (a landscape box, because the A1
+  commissioned cards are 4:3). The icons are the same OpenMoji files
   used in the matching task, so `γεια σου` and the picture on slide 2 are the same object. Two
   labels may share an icon (`γεια σου` / `γεια σας`, the three teas) — the icon marks the concept.
 - `.cosy-test-question` / `.cosy-test-option` moved into `lesson-skin.css`; `student.html` used to be

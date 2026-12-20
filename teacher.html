@@ -3719,6 +3719,7 @@
               id: s.getAttribute("id"),
               title: s.getAttribute("title") || "Slide",
               stage: s.getAttribute("stage") || "",
+              banner: s.getAttribute("banner") || "",
               duration: s.getAttribute("duration") || "50",
               mode: s.getAttribute("mode") || "all",
               htmlContent: renderXmlNodeToTeacherHtml(s)
@@ -3734,6 +3735,7 @@
               id: s.id,
               title: s.title,
               stage: s.stage || "",
+              banner: s.banner || "",
               duration: s.duration || "50",
               mode: s.mode || "all",
               htmlContent: renderJsonSlideToTeacherHtml(s)
@@ -3917,6 +3919,7 @@
         <div class="slide-card" data-duration="${slide.duration}" data-mode="${slide.mode}">
           ${window.CosyLessonSkin ? `
           <div class="ls-slide">
+            ${window.CosyLessonSkin.slideBanner(slide)}
             ${window.CosyLessonSkin.slideHeader(slide, idx, (window.currentTeacherSlides || []).length)}
             <div class="slide-body ls-body">${idx === 0 ? window.CosyLessonSkin.lessonOverview(window.currentTeacherLessonMeta, { teacher: true }) : ''}${slide.htmlContent}</div>
           </div>` : `

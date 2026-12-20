@@ -251,7 +251,7 @@ Lessons support structured cross-curriculum metadata linking vocabulary target i
     </cosy-link-communication>
     <cosy-link-phonetics>/h/ sound &amp; rising intonation in questions</cosy-link-phonetics>
   </cosy-links>
-  <cosy-slide id="slide-1" title="Warm-up">
+  <cosy-slide id="slide-1" title="Warm-up" banner="lessons/_media/banners/en-a1-w1-l3.jpg">
     <!-- Slide content -->
   </cosy-slide>
 </cosy-lesson>

@@ -188,6 +188,8 @@ class Deck:
         # Lessons 1 and 2 shipped with short slide ids (`w1l1-s3`); homework assignments and saved
         # answers store those strings, so a rebuild must not renumber them.
         self.ids = ids
+        # {slide index: media path} for the wide artwork a lesson shows above its first slide.
+        self.banners = {}
 
     @property
     def ident(self):
@@ -200,7 +202,9 @@ class Deck:
         body = []
         for index, (title, stage, elements) in enumerate(self.slides, start=1):
             ident = self.ids[index - 1] if self.ids else f'{self.ident}-s{index}'
-            body.append(f'  <cosy-slide id="{ident}" title="{e(title)}" stage="{stage}">')
+            banner = self.banners.get(index - 1)
+            banner_attr = f' banner="{e(banner)}"' if banner else ''
+            body.append(f'  <cosy-slide id="{ident}" title="{e(title)}" stage="{stage}"{banner_attr}>')
             for element in elements:
                 body.append('    ' + element.replace('\n', '\n    '))
             body.append('  </cosy-slide>\n')

@@ -389,7 +389,15 @@
 
   /** Wrap a card's body so the stylesheet can scope itself. */
   function slideShell(slide, index, total, bodyHtml, opts) {
-    return '<article class="ls-slide">' + slideHeader(slide, index, total, opts) + '<div class="ls-body">' + bodyHtml + '</div></article>';
+    return '<article class="ls-slide">' + slideBanner(slide) + slideHeader(slide, index, total, opts) +
+      '<div class="ls-body">' + bodyHtml + '</div></article>';
+  }
+
+  /** Wide artwork across the top of a slide; the deck sets it with `banner="lessons/_media/..."`. */
+  function slideBanner(slide) {
+    var src = safeMediaSrc(slide && slide.banner);
+    if (!src) return '';
+    return '<figure class="ls-banner"><img src="' + esc(src) + '" alt="' + esc((slide && slide.bannerAlt) || '') + '"></figure>';
   }
 
   /**
@@ -444,6 +452,6 @@
     stageInfo: stageInfo, cleanTitle: cleanTitle, classify: classify,
     slideHeader: slideHeader, instruction: instruction, blockquote: blockquote,
     slideShell: slideShell, label: L, block: block, hasBlock: hasBlock, cardList: cardList, lessonOverview: lessonOverview, teacherNotes: teacherNotes, choiceCards: choiceCards, wheel: wheel, hydrate: hydrate, escapeHtml: esc,
-    safeMediaSrc: safeMediaSrc, imageFigure: imageFigure
+    safeMediaSrc: safeMediaSrc, imageFigure: imageFigure, slideBanner: slideBanner
   };
 }));

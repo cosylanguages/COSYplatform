@@ -91,12 +91,12 @@ for (const deck of DECKS) {
 
 test('the lesson 3 builder draws the scenes it names', () => {
   const builder = fs.readFileSync(path.join(root, 'scripts/lesson-build/week_decks/l3_family.py'), 'utf8');
-  assert.ok(builder.includes("SCENES = 'family-scenes/'"));
+  assert.ok(builder.includes("FAMILY = 'family/'"));
   const scenes = ['dog', 'cat', 'family', 'husband', 'wife', 'brother', 'sister', 'daughter', 'son',
     'father', 'mother'];
   for (const scene of scenes) {
-    assert.ok(fs.existsSync(path.join(root, 'lessons/_media/family-scenes', `${scene}.svg`)),
-      `missing ${scene}.svg`);
+    assert.ok(fs.existsSync(path.join(root, 'lessons/_media/family', `${scene}.png`)),
+      `missing ${scene}.png`);
   }
 });
 
