@@ -13,7 +13,8 @@
 (function (global) {
   'use strict';
 
-  var DATA = 'https://raw.githubusercontent.com/cosylanguages/COSYdata/main/vocabulary/';
+  var REPO = 'https://raw.githubusercontent.com/cosylanguages/COSYdata/main';
+  var DATA = REPO + '/vocabulary';
   var SITE = 'https://cosylanguages.github.io/COSYdata/?q=';
   var files = {};
 
@@ -78,7 +79,7 @@
   function fetchEntry(lang, file, id) {
     var key = lang + '/' + file;
     if (!files[key]) {
-      files[key] = fetch(DATA + key).then(function (r) {
+      files[key] = fetch(DATA + '/' + key).then(function (r) {
         if (!r.ok) throw new Error('COSYdata ' + r.status);
         return r.json();
       }).catch(function (error) {
