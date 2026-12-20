@@ -3453,6 +3453,17 @@ Still duplicated, and the next candidates: `renderJsonSlideToStudentHtml` (297 l
 because the live room skins the same content with its own classes and live-answer hooks. The classroom
 reads `tag` from a declared local, so it does not share the teacher's bug.
 
+## The Studio's preview is a block check (2026-12-20)
+
+`renderPreview` in `shared/js/lesson-studio.js` draws the author's own blocks with its own branches; it
+never calls `CosyLessonSkin` or the student renderer, and publishing converts each block into a
+different element server-side. The panel used to be titled **"Student preview — Exactly what students
+will see"**, so an author checked a lesson against a shape it would never have. It is now a **Block
+check** ("The blocks as you typed them. A learner sees the converted lesson."), the toggle reads
+**Blocks / Blocks + keys**, and the only real student view is the link **Open the published lesson**,
+revealed when `publish_lesson_studio_draft` returns an id (`student.html?lesson=studio:<draft>`).
+`tests/studio-preview-label.test.js` holds all three facts.
+
 ## A select may have two right answers (2026-12-20)
 
 `cosy-select` is graded from the item marked `correct="true"`, and **31 decks mark two** — weeks 4-5

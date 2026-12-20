@@ -209,12 +209,15 @@ player.
 thousand duplicated lines. It works and it is not worth rewriting history; a future migration that
 consolidates it should be the only one to touch it.
 
-**What is misleading.** The Studio's preview is a fourth renderer: `renderPreview` draws
-`state.doc.blocks` with its own branches and never calls `CosyLessonSkin` or the student renderer
-(zero references). An author therefore previews the studio vocabulary, while a learner sees the
-*converted* elements — a shape produced server-side. The honest fix is not a client-side copy of the
-conversion; it is to label the in-page view a block check and let "Preview as a student" open the
-published lesson, which the publish panel already links to. This needs a product decision.
+**What was misleading, and is now labelled honestly.** The Studio's preview was a fourth renderer:
+`renderPreview` draws `state.doc.blocks` with its own branches and never calls `CosyLessonSkin` or the
+student renderer (zero references). It was titled **"Student preview — Exactly what students will
+see"**, which was false: publishing converts every block into a different element server-side. The fix
+is not a client-side copy of the conversion. The panel is now a **Block check** ("The blocks as you
+typed them. A learner sees the converted lesson."), the toggle reads **Blocks / Blocks + keys**, and
+the panel carries **Open the published lesson**, which appears once a publish returns an id and points
+at `student.html?lesson=studio:<draft>`. `tests/studio-preview-label.test.js`; restoring the old
+subtitle fails it.
 
 **Slides and stages — done, and the first version was wrong.** The document keeps
 `slides: [{ id, title, stage }]`, each block carries its `slideId`, and `shared/js/studio-deck.js`

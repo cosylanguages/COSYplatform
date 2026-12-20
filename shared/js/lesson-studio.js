@@ -1092,7 +1092,8 @@
     });
   }
 
-  // 'student' shows exactly what students get. 'teacher' adds the teacher's notes and answer keys.
+  // This panel draws the author's own blocks, not the converted lesson: publishing turns each block
+  // into a different element, so calling it a student preview promised a shape it never showed.
   let previewMode = 'student';
 
   function setPreviewMode(mode) {
@@ -1102,10 +1103,27 @@
       if (b) b.setAttribute('aria-pressed', String(previewMode === m));
     });
     const title = $('preview-title');
-    if (title) title.textContent = previewMode === 'teacher' ? 'Teacher preview' : 'Student preview';
+    if (title) title.textContent = previewMode === 'teacher' ? 'Block check with keys' : 'Block check';
     const sub = $('preview-subtitle');
-    if (sub) sub.textContent = previewMode === 'teacher' ? 'Adds teacher notes and answer keys. Students never see these.' : 'Exactly what students will see';
+    if (sub) sub.textContent = previewMode === 'teacher'
+      ? 'Adds teacher notes and answer keys. A learner sees the converted lesson.'
+      : 'The blocks as you typed them. A learner sees the converted lesson.';
     renderPreview();
+  }
+
+  /** The only view that shows what a learner sees is the published lesson itself. */
+  function updateStudentPreviewLink() {
+    const link = $('preview-as-student');
+    const hint = $('preview-as-student-hint');
+    if (!link) return;
+    if (state.publishedLessonId) {
+      link.href = 'student.html?lesson=' + encodeURIComponent(state.publishedLessonId);
+      link.hidden = false;
+      if (hint) hint.hidden = true;
+    } else {
+      link.hidden = true;
+      if (hint) hint.hidden = false;
+    }
   }
 
   function teacherKeyBox(text) {
@@ -1663,6 +1681,7 @@ function normalizeLanguage(value) {
       const publishedId = typeof data === 'string' ? data : (data && data.lesson_id);
       if (!publishedId) throw new Error('The server did not return a published lesson identifier.');
       state.publishedLessonId = publishedId;
+      updateStudentPreviewLink();
       $('published-link').href = 'student.html?lesson=' + encodeURIComponent(publishedId);
       var rl = $('results-link'); if (rl) rl.href = 'studio-results.html?lesson=' + encodeURIComponent(publishedId);
       $('published-link-row').hidden = false;
@@ -1819,6 +1838,7 @@ function normalizeLanguage(value) {
           $('publish-lesson-number').value = String(data && data.length ? Number(data[0].lesson_number) + 1 : 1);
         });
     });
+    updateStudentPreviewLink();
     $('preview-button').addEventListener('click', () => {
       renderPreview();
       $('lesson-preview').scrollIntoView({ behavior: 'smooth', block: 'start' });
