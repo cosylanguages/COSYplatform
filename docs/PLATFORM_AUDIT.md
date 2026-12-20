@@ -170,3 +170,33 @@ coverage report.
 Test suite: **1 172 tests, 1 169 pass, 2 fail, 1 skipped**. The two failures are `course-daily` and
 `student-daily.render`, which read the sibling `/workspace/COSYpractice` checkout; CI clones it, so
 they pass there. That is an environment gap, not a regression.
+
+## Studio
+
+`lesson-studio.html` is a 189-line shell; the editor is `shared/js/lesson-studio.js` (1,686 lines)
+with `grammar-picker.js` (460), `studio-games.js` (889), `studio-media.js` (152) and
+`grammar-focus.js` (109).
+
+**The chain closes.** Every block the palette can add has a converter in
+`publish_lesson_studio_draft`, and a block with no converter raises
+`Unsupported lesson block type: %` rather than disappearing, so an author cannot publish a lesson
+that silently loses a block. The draft is `lesson_studio_drafts`, publishing writes
+`course_lessons`, and `lesson-resolver.js` reads it, so a published lesson reaches the student
+player.
+
+**What is noisy.** That function is redefined **eleven times** across the migration chain
+(`20261102` … `20261123`), each a full copy with one or two more `ELSIF` branches — roughly two
+thousand duplicated lines. It works and it is not worth rewriting history; a future migration that
+consolidates it should be the only one to touch it.
+
+**What is misleading.** The Studio's preview is a fourth renderer: `renderPreview` draws
+`state.doc.blocks` with its own branches and never calls `CosyLessonSkin` or the student renderer
+(zero references). An author therefore previews the studio vocabulary, while a learner sees the
+*converted* elements — a shape produced server-side. The honest fix is not a client-side copy of the
+conversion; it is to label the in-page view a block check and let "Preview as a student" open the
+published lesson, which the publish panel already links to. This needs a product decision.
+
+**What is missing for the method the decks use.** The document is a flat `blocks[]` list: no slides,
+no stages, and no ordering beyond array position. Every XML deck the platform ships is built as
+slides with stages (warm-up → cool-down), and the classroom's journey rail reads those stages, so a
+Studio lesson cannot produce the shape the rest of the catalogue has.
