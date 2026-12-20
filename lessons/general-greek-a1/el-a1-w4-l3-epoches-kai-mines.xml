@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="el-a1-w4-l3-epoches-kai-mines" level="A1" language="el"
+             title="Εβδομάδα 4 · Μάθημα 3 — Οι εποχές και οι μήνες" unit="Εβδομάδα 4 — Ο χρόνος και οι εποχές">
+  <cosy-slide id="el-a1-w4-l3-epoches-kai-mines-s1" title="1. Ποια είναι η αγαπημένη σου εποχή;" stage="warm-up" banner="lessons/_media/banners/task-warm-up.jpg">
+    <cosy-instruction>👀 Κοίτα. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>A: Ποια είναι η αγαπημένη σου εποχή;
+    B: Το καλοκαίρι. Κολυμπάω κάθε μέρα.
+    A: Και πότε έχεις γενέθλια;
+    B: Τον Μάιο. Στις τρεις Μαΐου.
+    A: Οι τρεις Μαΐου είναι άνοιξη!
+    B: Ναι, αλλά κάνει ζέστη.</cosy-blockquote>
+    <cosy-instruction>🙋 Πες το.</cosy-instruction>
+    <cosy-input placeholder="Η αγαπημένη μου εποχή είναι … ."></cosy-input>
+    <cosy-instruction>🔁 Άλλη μία φορά. Αργά.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l3-epoches-kai-mines-s2" title="2. Δώδεκα λέξεις του χρόνου" stage="input" banner="lessons/_media/banners/el-vocabulary.jpg">
+    <cosy-instruction>🔗 Λέξη → εικόνα.</cosy-instruction>
+    <cosy-match id="el-w4l3-match">
+      <cosy-match-item src="lessons/_media/seasons/seasons-spring.svg" alt="1" answer="η άνοιξη"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-summer.svg" alt="2" answer="το καλοκαίρι"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-autumn.svg" alt="3" answer="το φθινόπωρο"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-winter.svg" alt="4" answer="ο χειμώνας"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-month.svg" alt="5" answer="ο μήνας"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-year.svg" alt="6" answer="ο χρόνος"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-birthday.svg" alt="7" answer="τα γενέθλια"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-party.svg" alt="8" answer="η γιορτή"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-jan.svg" alt="9" answer="Ιανουάριος"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-jun.svg" alt="10" answer="Ιούνιος"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-sep.svg" alt="11" answer="Σεπτέμβριος"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-dec.svg" alt="12" answer="Δεκέμβριος"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
+    <cosy-vocabulary title="Ο χρόνος" language="el">
+      <cosy-vocabulary-item word="η άνοιξη" icon="lessons/_media/seasons/seasons-spring.svg" pos="noun" cosydata="el:anoixi:noun" definition="η εποχή μετά τον χειμώνα και πριν το καλοκαίρι" example="Την άνοιξη τα λουλούδια μεγαλώνουν."/>
+      <cosy-vocabulary-item word="το καλοκαίρι" icon="lessons/_media/seasons/seasons-summer.svg" pos="noun" cosydata="el:kalokairi:noun" definition="η εποχή μετά την άνοιξη και πριν το φθινόπωρο" example="Το καλοκαίρι κάνει ζέστη."/>
+      <cosy-vocabulary-item word="το φθινόπωρο" icon="lessons/_media/seasons/seasons-autumn.svg" pos="noun" cosydata="el:fthinoporo:noun" definition="η εποχή μετά το καλοκαίρι και πριν τον χειμώνα" example="Το φθινόπωρο πέφτουν τα φύλλα."/>
+      <cosy-vocabulary-item word="ο χειμώνας" icon="lessons/_media/seasons/seasons-winter.svg" pos="noun" cosydata="el:cheimonas:noun" definition="η εποχή μετά το φθινόπωρο και πριν την άνοιξη" example="Τον χειμώνα κάνει κρύο."/>
+      <cosy-vocabulary-item word="ο μήνας" icon="lessons/_media/seasons/seasons-month.svg" pos="noun" cosydata="el:minas:noun" definition="χρονικό διάστημα περίπου τριάντα ημερών" example="Αυτός ο μήνας έχει τριάντα ημέρες."/>
+      <cosy-vocabulary-item word="ο χρόνος" icon="lessons/_media/seasons/seasons-year.svg" pos="noun" cosydata="el:chronos:noun" definition="περίοδος δώδεκα μηνών" example="Ένας χρόνος έχει δώδεκα μήνες."/>
+      <cosy-vocabulary-item word="τα γενέθλια" icon="lessons/_media/seasons/seasons-birthday.svg" pos="noun" cosydata="el:genethlia:noun" definition="Η ετήσια επέτειος της ημέρας γέννησης ενός ατόμου." example="Γιορτάζουμε τα γενέθλιά της το Σάββατο."/>
+      <cosy-vocabulary-item word="η γιορτή" icon="lessons/_media/seasons/seasons-party.svg" pos="noun" cosydata="el:giorti:noun" definition="Εκδήλωση μεγάλης χαράς και ενθουσιασμού." example="Κάθε μέρα μαζί σου μοιάζει με αληθινή γιορτή."/>
+      <cosy-vocabulary-item word="Ιανουάριος" icon="lessons/_media/seasons/seasons-jan.svg" pos="noun" cosydata="el:ianouarios:noun" definition="ο μήνας μετά τον Δεκέμβριο και πριν τον Φεβρουάριο" example="Τον Ιανουάριο κάνει πολύ κρύο."/>
+      <cosy-vocabulary-item word="Ιούνιος" icon="lessons/_media/seasons/seasons-jun.svg" pos="noun" cosydata="el:iounios:noun" definition="ο μήνας μετά τον Μάιο και πριν τον Ιούλιο" example="Τον Ιούνιο αρχίζει το καλοκαίρι."/>
+      <cosy-vocabulary-item word="Σεπτέμβριος" icon="lessons/_media/seasons/seasons-sep.svg" pos="noun" cosydata="el:septembrios:noun" definition="ο μήνας μετά τον Αύγουστο και πριν τον Οκτώβριο" example="Τον Σεπτέμβριο αρχίζει το σχολείο."/>
+      <cosy-vocabulary-item word="Δεκέμβριος" icon="lessons/_media/seasons/seasons-dec.svg" pos="noun" cosydata="el:dekembrios:noun" definition="ο μήνας μετά τον Νοέμβριο και πριν τον Ιανουάριο" example="Τον Δεκέμβριο χιονίζει."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Ένωσε τα ζευγάρια.</cosy-instruction>
+    <cosy-pairs id="el-w4l3-pairs">
+      <cosy-pair left="άνοιξη" right="λουλούδια"/>
+      <cosy-pair left="καλοκαίρι" right="ήλιος"/>
+      <cosy-pair left="φθινόπωρο" right="φύλλα"/>
+      <cosy-pair left="χειμώνας" right="χιόνι"/>
+      </cosy-pairs>
+    <cosy-instruction>↔️ Δώδεκα λέξεις του χρόνου: ένωσε καθεμιά με τους μήνες που καλύπτει.</cosy-instruction>
+    <cosy-pairs id="el-w4l3-definitions">
+      <cosy-pair left="η άνοιξη" right="Μάρτιος, Απρίλιος, Μάιος"/>
+      <cosy-pair left="το καλοκαίρι" right="Ιούνιος, Ιούλιος, Αύγουστος"/>
+      <cosy-pair left="το φθινόπωρο" right="Σεπτέμβριος, Οκτώβριος, Νοέμβριος"/>
+      <cosy-pair left="ο χειμώνας" right="Δεκέμβριος, Ιανουάριος, Φεβρουάριος"/>
+      <cosy-pair left="ο μήνας" right="τριάντα ή τριάντα μία μέρες"/>
+      <cosy-pair left="ο χρόνος" right="δώδεκα μήνες"/>
+      <cosy-pair left="τα γενέθλια" right="η μέρα που γεννήθηκες"/>
+      <cosy-pair left="η γιορτή" right="καλείς φίλους και τρως μαζί"/>
+      <cosy-pair left="Ιανουάριος" right="ο πρώτος μήνας"/>
+      <cosy-pair left="Ιούνιος" right="ο έκτος μήνας, αρχίζει το καλοκαίρι"/>
+      <cosy-pair left="Σεπτέμβριος" right="ο ένατος μήνας, αρχίζει το σχολείο"/>
+      <cosy-pair left="Δεκέμβριος" right="ο δωδέκατος μήνας"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l3-epoches-kai-mines-s3" title="3. Την άνοιξη, το καλοκαίρι" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
+    <cosy-instruction>🔑 Διάβασε τον κανόνα.</cosy-instruction>
+    <ul>
+          <li><strong>την άνοιξη</strong> · <strong>το καλοκαίρι</strong> · <strong>το φθινόπωρο</strong> · <strong>τον χειμώνα</strong></li>
+          <li>Το καλοκαίρι κολυμπάω. · Τον χειμώνα μένω σπίτι.</li>
+          <li>Ο μήνας: <strong>τον</strong> Μάιο, <strong>τον</strong> Δεκέμβριο.</li>
+        </ul>
+    <p>Οι εποχές θέλουν <strong>αιτιατική</strong> με άρθρο: την άνοιξη, το καλοκαίρι, το φθινόπωρο, τον χειμώνα. Οι μήνες επίσης: τον Μάιο.</p>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… άνοιξη έχει λουλούδια.</cosy-test-question-text>
+            <cosy-test-item correct="true">Την</cosy-test-item>
+            <cosy-test-item>Η</cosy-test-item>
+            <cosy-test-item>Στην</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… καλοκαίρι κολυμπάω.</cosy-test-question-text>
+            <cosy-test-item correct="true">Το</cosy-test-item>
+            <cosy-test-item>Τον</cosy-test-item>
+            <cosy-test-item>Η</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Έχω γενέθλια … Μάιο.</cosy-test-question-text>
+            <cosy-test-item correct="true">τον</cosy-test-item>
+            <cosy-test-item>το</cosy-test-item>
+            <cosy-test-item>τη</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/el/grammar/a1/topics/arithmoi-meres-kai-mines.html" label="Ο κανόνας: αριθμοί, μέρες και μήνες"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l3-epoches-kai-mines-s4" title="4. Τα γενέθλιά μου είναι τον Μάιο" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
+    <cosy-instruction>🔑 Διάβασε τον κανόνα.</cosy-instruction>
+    <ul>
+          <li><strong>Πότε έχεις γενέθλια;</strong> — <strong>Τον Μάιο.</strong></li>
+          <li><strong>Στις τρεις Μαΐου.</strong></li>
+          <li>Ο μήνας: <strong>τον</strong> Μάιο. Η ημερομηνία: <strong>στις</strong> τρεις.</li>
+        </ul>
+    <p>Δύο απαντήσεις: ο μήνας (<strong>τον Μάιο</strong>) ή η ημερομηνία (<strong>στις τρεις Μαΐου</strong>). Στα ελληνικά πρώτα η μέρα: στις τρεις Μαΐου.</p>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… έχεις γενέθλια;</cosy-test-question-text>
+            <cosy-test-item correct="true">Πότε</cosy-test-item>
+            <cosy-test-item>Πού</cosy-test-item>
+            <cosy-test-item>Πώς</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Έχω γενέθλια … Μάιο.</cosy-test-question-text>
+            <cosy-test-item correct="true">τον</cosy-test-item>
+            <cosy-test-item>το</cosy-test-item>
+            <cosy-test-item>στη</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Έχω γενέθλια … τρεις Μαΐου.</cosy-test-question-text>
+            <cosy-test-item correct="true">στις</cosy-test-item>
+            <cosy-test-item>στον</cosy-test-item>
+            <cosy-test-item>σε</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/el/grammar/a1/topics/protheseis-chronou.html" label="Ο κανόνας: προθέσεις χρόνου"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l3-epoches-kai-mines-s5" title="5. Εξάσκηση: η χρονιά μου" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>✅ Το κατάλαβες;</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… χειμώνα μένω σπίτι.</cosy-test-question-text>
+            <cosy-test-item correct="true">Τον</cosy-test-item>
+            <cosy-test-item>Το</cosy-test-item>
+            <cosy-test-item>Η</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Ιούνιος, Ιούλιος και Αύγουστος είναι … .</cosy-test-question-text>
+            <cosy-test-item correct="true">καλοκαίρι</cosy-test-item>
+            <cosy-test-item>χειμώνας</cosy-test-item>
+            <cosy-test-item>φθινόπωρο</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Έχω γενέθλια … δώδεκα Ιουνίου.</cosy-test-question-text>
+            <cosy-test-item correct="true">στις</cosy-test-item>
+            <cosy-test-item>στον</cosy-test-item>
+            <cosy-test-item>σε</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Το καλοκαίρι κολυμπάω.</cosy-select-item-title>
+      <cosy-select-item-title>Στο καλοκαίρι κολυμπάω.</cosy-select-item-title>
+      <cosy-select-item-title correct="true">Έχω γενέθλια τον Μάιο.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Διάβασε: A + B. Μετά αλλάξτε.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l3-epoches-kai-mines-s6" title="6. Ήχοι: οι μήνες" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+    <cosy-instruction>🔊 Άκου. Επανάλαβε μαζί μου.</cosy-instruction>
+    <cosy-blockquote>Ιανουάριος /ianuˈarios/
+    Ιούνιος /iˈunios/ — ένα ν
+    Μάιος /ˈmaios/
+    Σεπτέμβριος /sepˈtembrios/ — μπ = /b/
+    Δεκέμβριος /ðeˈkembrios/ — δ = /ð/</cosy-blockquote>
+    <ul>
+          <li>Το <strong>μπ</strong> είναι /b/ : Σεπτέμβριος, Δεκέμβριος.</li>
+          <li>Το <strong>δ</strong> είναι /ð/ : Δεκέμβριος.</li>
+          <li>Οι μήνες γράφονται με <strong>κεφαλαίο</strong>: Μάιος, Ιούνιος.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Το «μπ» στον «Σεπτέμβριο» είναι …</cosy-test-question-text>
+            <cosy-test-item correct="true">/b/</cosy-test-item>
+            <cosy-test-item>/mp/</cosy-test-item>
+            <cosy-test-item>/p/</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Ο «Μάιος» έχει …</cosy-test-question-text>
+            <cosy-test-item correct="true">δύο συλλαβές</cosy-test-item>
+            <cosy-test-item>τρεις συλλαβές</cosy-test-item>
+            <cosy-test-item>τέσσερις συλλαβές</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l3-epoches-kai-mines-s7" title="7. Ποια εποχή;" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
+    <cosy-instruction>📦 Βάλε κάθε λέξη στο κουτί της.</cosy-instruction>
+    <cosy-sort id="el-w4l3-sort">
+      <cosy-sort-box label="άνοιξη" emoji="🌱"/>
+      <cosy-sort-box label="καλοκαίρι" emoji="☀️"/>
+      <cosy-sort-box label="φθινόπωρο" emoji="🍂"/>
+      <cosy-sort-box label="χειμώνας" emoji="❄️"/>
+      <cosy-sort-item box="0">λουλούδια</cosy-sort-item>
+      <cosy-sort-item box="1">παραλία</cosy-sort-item>
+      <cosy-sort-item box="2">πέφτουν τα φύλλα</cosy-sort-item>
+      <cosy-sort-item box="3">χιόνι</cosy-sort-item>
+      <cosy-sort-item box="0">τραγουδούν τα πουλιά</cosy-sort-item>
+      <cosy-sort-item box="1">διακοπές</cosy-sort-item>
+      <cosy-sort-item box="2">αρχίζει το σχολείο</cosy-sort-item>
+      <cosy-sort-item box="3">Πρωτοχρονιά</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l3-epoches-kai-mines-s8" title="8. Ο διάλογος: γενέθλια" stage="input" banner="lessons/_media/banners/el-dialogue.jpg">
+    <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>A: Πότε έχεις γενέθλια;
+    B: Τον Μάιο. Στις τρεις Μαΐου.
+    A: Οι τρεις Μαΐου είναι άνοιξη!
+    B: Ναι. Κάνουμε γιορτή. Έρχεσαι;
+    A: Ναι! Στο σπίτι σου;
+    B: Ναι, στις επτά.
+    A: Φέρνω μια τούρτα.
+    B: Ευχαριστώ! Τα λέμε το Σάββατο!</cosy-blockquote>
+    <cosy-instruction>📚 4 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
+    <cosy-vocabulary title="Νέες λέξεις" language="el">
+      <cosy-vocabulary-item word="πότε" pos="adverb" cosydata="el:pote:adverb" definition="ερωτηματικό επίρρημα για χρόνο" example="Πότε φτάνει το τρένο;"/>
+      <cosy-vocabulary-item word="στο σπίτι σου" pos="noun" cosydata="" definition="μέσα στο σπίτι σου" example="Στο σπίτι σου;"/>
+      <cosy-vocabulary-item word="φέρνω" pos="verb" cosydata="el:ferno:verb" definition="μεταφέρω κάτι προς κάποιον" example="Φέρνω το νερό στο τραπέζι."/>
+      <cosy-vocabulary-item word="τούρτα" pos="noun" cosydata="" definition="τη τρώμε στα γενέθλια" example="Φέρνω μια τούρτα."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Το κατάλαβες;</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… έχεις γενέθλια;</cosy-test-question-text>
+            <cosy-test-item correct="true">Πότε</cosy-test-item>
+            <cosy-test-item>Πού</cosy-test-item>
+            <cosy-test-item>Πώς</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… σπίτι σου;</cosy-test-question-text>
+            <cosy-test-item correct="true">Στο</cosy-test-item>
+            <cosy-test-item>Στον</cosy-test-item>
+            <cosy-test-item>Στη</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… μια τούρτα.</cosy-test-question-text>
+            <cosy-test-item correct="true">Φέρνω</cosy-test-item>
+            <cosy-test-item>Φέρνεις</cosy-test-item>
+            <cosy-test-item>Φέρνω να</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Διάβασε τον διάλογο με τον δάσκαλο.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l3-epoches-kai-mines-s9" title="9. Ρώτα για τη χρονιά ενός φίλου" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>A: Ποια είναι η αγαπημένη του εποχή;
+    B: Το φθινόπωρο. Δεν κάνει ζέστη.
+    A: Πότε έχει γενέθλια;
+    B: Τον Δεκέμβριο, στις είκοσι Δεκεμβρίου.
+    A: Ο Δεκέμβριος είναι χειμώνας!
+    B: Ναι, και κάνει κρύο.</cosy-blockquote>
+    <cosy-instruction>✍️ Γράψε.</cosy-instruction>
+    <cosy-input placeholder="Η αγαπημένη του εποχή είναι … . Έχει γενέθλια τον … ."></cosy-input>
+    <cosy-instruction>👥 Διάβασε: A + B. Μετά αλλάξτε.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l3-epoches-kai-mines-s10" title="10. Η χρονιά μου" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+    <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>Η αγαπημένη μου εποχή είναι … γιατί … .
+    Το καλοκαίρι … .
+    Τον χειμώνα … .
+    Έχω γενέθλια τον … .</cosy-blockquote>
+    <cosy-instruction>✍️ Γράψε.</cosy-instruction>
+    <cosy-input placeholder="Η αγαπημένη μου εποχή είναι … και έχω γενέθλια τον … ."></cosy-input>
+    <cosy-instruction>🗣️ Πες το δυνατά.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w4-l3-epoches-kai-mines-s11" title="11. Το τέλος" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+    <cosy-instruction>✅ Σήμερα ξέρεις:</cosy-instruction>
+    <ul>
+          <li>δώδεκα λέξεις: άνοιξη, καλοκαίρι, φθινόπωρο, χειμώνας, μήνας, χρόνος, γενέθλια, γιορτή, Ιανουάριος, Ιούνιος, Σεπτέμβριος, Δεκέμβριος ;</li>
+          <li>την άνοιξη, το καλοκαίρι, το φθινόπωρο, τον χειμώνα ;</li>
+          <li>Τα γενέθλιά μου είναι τον Μάιο. · Στις τρεις Μαΐου. ;</li>
+          <li>και χρησιμοποιείς τους αριθμούς: ο Ιούνιος είναι ο έκτος μήνας.</li>
+        </ul>
+    <cosy-instruction>✍️ Γράψε.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Η αγαπημένη μου εποχή είναι … . Έχω γενέθλια τον … . Το καλοκαίρι … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Στο σπίτι: γράψε πέντε προτάσεις για τη χρονιά σου και διάβασε τον διάλογο δύο φορές.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

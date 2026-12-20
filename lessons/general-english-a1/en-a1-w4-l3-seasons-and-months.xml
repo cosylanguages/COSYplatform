@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="en-a1-w4-l3-seasons-and-months" level="A1" language="en"
+             title="Week 4 · Lesson 3 — Seasons and months" unit="Week 4 — Time and seasons">
+  <cosy-slide id="en-a1-w4-l3-seasons-and-months-s1" title="1. What is your favourite season?" stage="warm-up" banner="lessons/_media/banners/task-warm-up.jpg">
+    <cosy-instruction>👀 Look. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>A: What is your favourite season?
+    B: Summer. I swim every day.
+    A: And when is your birthday?
+    B: In May. On 3 May.
+    A: May is spring!
+    B: Yes, but it is warm.</cosy-blockquote>
+    <cosy-instruction>🙋 Say it.</cosy-instruction>
+    <cosy-input placeholder="My favourite season is … ."></cosy-input>
+    <cosy-instruction>🔁 Once more. Slowly.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l3-seasons-and-months-s2" title="2. Twelve words of the year" stage="input" banner="lessons/_media/banners/en-vocabulary.jpg">
+    <cosy-instruction>🔗 Word → picture.</cosy-instruction>
+    <cosy-match id="en-w4l3-match">
+      <cosy-match-item src="lessons/_media/seasons/seasons-spring.svg" alt="1" answer="spring"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-summer.svg" alt="2" answer="summer"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-autumn.svg" alt="3" answer="autumn"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-winter.svg" alt="4" answer="winter"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-month.svg" alt="5" answer="a month"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-year.svg" alt="6" answer="a year"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-birthday.svg" alt="7" answer="a birthday"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-party.svg" alt="8" answer="a party"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-jan.svg" alt="9" answer="January"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-jun.svg" alt="10" answer="June"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-sep.svg" alt="11" answer="September"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-dec.svg" alt="12" answer="December"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 words. Read what they mean.</cosy-instruction>
+    <cosy-vocabulary title="The year" language="en">
+      <cosy-vocabulary-item word="spring" icon="lessons/_media/seasons/seasons-spring.svg" pos="verb" cosydata="en:spring:verb" definition="To leap, jump, or arise suddenly." example="Grass springs up after warm rain."/>
+      <cosy-vocabulary-item word="summer" icon="lessons/_media/seasons/seasons-summer.svg" pos="noun" cosydata="en:summer:noun" definition="the season after spring and before autumn" example="It is hot in summer."/>
+      <cosy-vocabulary-item word="autumn" icon="lessons/_media/seasons/seasons-autumn.svg" pos="noun" cosydata="en:autumn:noun" definition="the season after summer and before winter" example="The leaves fall in autumn."/>
+      <cosy-vocabulary-item word="winter" icon="lessons/_media/seasons/seasons-winter.svg" pos="noun" cosydata="en:winter:noun" definition="the season after autumn and before spring" example="It is cold in winter."/>
+      <cosy-vocabulary-item word="a month" icon="lessons/_media/seasons/seasons-month.svg" pos="noun" cosydata="en:month:noun" definition="one of the twelve periods in a year" example="May is a warm month."/>
+      <cosy-vocabulary-item word="a year" icon="lessons/_media/seasons/seasons-year.svg" pos="noun" cosydata="en:year:noun" definition="a period of twelve months" example="They moved here last year."/>
+      <cosy-vocabulary-item word="a birthday" icon="lessons/_media/seasons/seasons-birthday.svg" pos="noun" cosydata="en:birthday:noun" definition="the anniversary of your birth" example="We celebrated her birthday today."/>
+      <cosy-vocabulary-item word="a party" icon="lessons/_media/seasons/seasons-party.svg" pos="noun" cosydata="en:party:noun" definition="a social gathering with food games" example="We enjoyed the birthday party."/>
+      <cosy-vocabulary-item word="January" icon="lessons/_media/seasons/seasons-jan.svg" pos="noun" cosydata="en:january:noun" definition="the month after December and before February" example="It is very cold in January."/>
+      <cosy-vocabulary-item word="June" icon="lessons/_media/seasons/seasons-jun.svg" pos="noun" cosydata="en:june:noun" definition="the month after May and before July" example="Summer begins in June."/>
+      <cosy-vocabulary-item word="September" icon="lessons/_media/seasons/seasons-sep.svg" pos="noun" cosydata="en:september:noun" definition="the month after August and before October" example="School starts in September."/>
+      <cosy-vocabulary-item word="December" icon="lessons/_media/seasons/seasons-dec.svg" pos="noun" cosydata="en:december:noun" definition="the month after November and before January" example="It snows in December."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Join the pairs.</cosy-instruction>
+    <cosy-pairs id="en-w4l3-pairs">
+      <cosy-pair left="spring" right="flowers"/>
+      <cosy-pair left="summer" right="sun"/>
+      <cosy-pair left="autumn" right="leaves"/>
+      <cosy-pair left="winter" right="snow"/>
+      </cosy-pairs>
+    <cosy-instruction>↔️ Twelve words of the year: join each with the months it covers or the day it names.</cosy-instruction>
+    <cosy-pairs id="en-w4l3-definitions">
+      <cosy-pair left="spring" right="March, April and May"/>
+      <cosy-pair left="summer" right="June, July and August"/>
+      <cosy-pair left="autumn" right="September, October and November"/>
+      <cosy-pair left="winter" right="December, January and February"/>
+      <cosy-pair left="a month" right="thirty or thirty-one days"/>
+      <cosy-pair left="a year" right="twelve months"/>
+      <cosy-pair left="a birthday" right="the day you were born"/>
+      <cosy-pair left="a party" right="you invite friends and eat together"/>
+      <cosy-pair left="January" right="the first month"/>
+      <cosy-pair left="June" right="the sixth month, summer starts"/>
+      <cosy-pair left="September" right="the ninth month, school starts"/>
+      <cosy-pair left="December" right="the twelfth month"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l3-seasons-and-months-s3" title="3. In spring, in summer" stage="grammar" banner="lessons/_media/banners/en-grammar.jpg">
+    <cosy-instruction>🔑 Read the rule.</cosy-instruction>
+    <ul>
+          <li><strong>in</strong> spring · <strong>in</strong> summer · <strong>in</strong> autumn · <strong>in</strong> winter</li>
+          <li>No article: «in the spring» is also correct, but «in spring» is more common.</li>
+          <li>In summer I swim. · In winter I stay at home.</li>
+        </ul>
+    <p>The season takes <strong>in</strong> and usually no article: in spring, in summer. The month also takes <strong>in</strong>: in May. But a date takes <strong>on</strong>: on 3 May.</p>
+    <cosy-instruction>✍️ Choose.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… summer I swim.</cosy-test-question-text>
+            <cosy-test-item correct="true">In</cosy-test-item>
+            <cosy-test-item>On</cosy-test-item>
+            <cosy-test-item>At</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>My birthday is … May.</cosy-test-question-text>
+            <cosy-test-item correct="true">in</cosy-test-item>
+            <cosy-test-item>on</cosy-test-item>
+            <cosy-test-item>at</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>It is … 3 May.</cosy-test-question-text>
+            <cosy-test-item correct="true">on</cosy-test-item>
+            <cosy-test-item>in</cosy-test-item>
+            <cosy-test-item>at</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/en/grammar/a1/topics/numbers-dates.html" label="The full rule: months and dates"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l3-seasons-and-months-s4" title="4. My birthday is in May" stage="grammar" banner="lessons/_media/banners/en-grammar.jpg">
+    <cosy-instruction>🔑 Read the rule.</cosy-instruction>
+    <ul>
+          <li><strong>When is your birthday?</strong> — <strong>In May.</strong></li>
+          <li><strong>On 3 May.</strong> · <strong>On the third of May.</strong></li>
+          <li>The month takes <strong>in</strong>, the date takes <strong>on</strong>.</li>
+        </ul>
+    <p>Two answers to «When is your birthday?»: the month (<strong>in May</strong>) or the day (<strong>on 3 May</strong>). English writes the day first: 3 May, not May 3, in British English.</p>
+    <cosy-instruction>✍️ Choose.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>When is your … ?</cosy-test-question-text>
+            <cosy-test-item correct="true">birthday</cosy-test-item>
+            <cosy-test-item>born day</cosy-test-item>
+            <cosy-test-item>birth</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>My birthday is … May.</cosy-test-question-text>
+            <cosy-test-item correct="true">in</cosy-test-item>
+            <cosy-test-item>on</cosy-test-item>
+            <cosy-test-item>at</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>My birthday is … 3 May.</cosy-test-question-text>
+            <cosy-test-item correct="true">on</cosy-test-item>
+            <cosy-test-item>in</cosy-test-item>
+            <cosy-test-item>at</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/en/grammar/a1/topics/prepositions-time.html" label="The full rule: in, on, at"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l3-seasons-and-months-s5" title="5. Practice: my year" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>✅ Did you get it?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… winter I stay at home.</cosy-test-question-text>
+            <cosy-test-item correct="true">In</cosy-test-item>
+            <cosy-test-item>On</cosy-test-item>
+            <cosy-test-item>At</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>June, July and August are … .</cosy-test-question-text>
+            <cosy-test-item correct="true">summer</cosy-test-item>
+            <cosy-test-item>winter</cosy-test-item>
+            <cosy-test-item>autumn</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>My birthday is … 12 June.</cosy-test-question-text>
+            <cosy-test-item correct="true">on</cosy-test-item>
+            <cosy-test-item>in</cosy-test-item>
+            <cosy-test-item>at</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Choose.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">In summer I swim.</cosy-select-item-title>
+      <cosy-select-item-title>On summer I swim.</cosy-select-item-title>
+      <cosy-select-item-title correct="true">My birthday is in May.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Read: A + B. Then swap.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l3-seasons-and-months-s6" title="6. Sounds: the silent letters of the months" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+    <cosy-instruction>🔊 Listen. Say it with me.</cosy-instruction>
+    <cosy-blockquote>January /ˈdʒæn.ju.ə.ri/
+    February /ˈfeb.ru.ə.ri/ — both r’s
+    June /dʒuːn/ — long u
+    autumn /ˈɔː.təm/ — the n is silent
+    Wednesday /ˈwenz.deɪ/ — the d is silent</cosy-blockquote>
+    <ul>
+          <li><strong>autumn</strong> ends in a silent <strong>n</strong>: /ˈɔːtəm/.</li>
+          <li>Say both <strong>r</strong>’s in February: /ˈfebruəri/.</li>
+          <li>The months take a capital letter: May, June, December.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>The n of «autumn» is …</cosy-test-question-text>
+            <cosy-test-item correct="true">silent</cosy-test-item>
+            <cosy-test-item>strong</cosy-test-item>
+            <cosy-test-item>like «nine»</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>«June» has … vowel</cosy-test-question-text>
+            <cosy-test-item correct="true">a long</cosy-test-item>
+            <cosy-test-item>a short</cosy-test-item>
+            <cosy-test-item>no</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l3-seasons-and-months-s7" title="7. Which season?" stage="grammar" banner="lessons/_media/banners/en-grammar.jpg">
+    <cosy-instruction>📦 Put each word in its box.</cosy-instruction>
+    <cosy-sort id="en-w4l3-sort">
+      <cosy-sort-box label="spring" emoji="🌱"/>
+      <cosy-sort-box label="summer" emoji="☀️"/>
+      <cosy-sort-box label="autumn" emoji="🍂"/>
+      <cosy-sort-box label="winter" emoji="❄️"/>
+      <cosy-sort-item box="0">flowers</cosy-sort-item>
+      <cosy-sort-item box="1">the beach</cosy-sort-item>
+      <cosy-sort-item box="2">leaves fall</cosy-sort-item>
+      <cosy-sort-item box="3">snow</cosy-sort-item>
+      <cosy-sort-item box="0">birds sing</cosy-sort-item>
+      <cosy-sort-item box="1">holidays</cosy-sort-item>
+      <cosy-sort-item box="2">school starts</cosy-sort-item>
+      <cosy-sort-item box="3">Christmas</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l3-seasons-and-months-s8" title="8. The dialogue: a birthday party" stage="input" banner="lessons/_media/banners/en-dialogue.jpg">
+    <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>A: When is your birthday?
+    B: In May. On 3 May.
+    A: 3 May — that is spring!
+    B: Yes. We have a party. Do you want to come?
+    A: Yes! At your house?
+    B: Yes, at seven o’clock.
+    A: I bring a cake.
+    B: Thank you! See you on Saturday!</cosy-blockquote>
+    <cosy-instruction>📚 4 words. Read what they mean.</cosy-instruction>
+    <cosy-vocabulary title="New words" language="en">
+      <cosy-vocabulary-item word="when" pos="pronoun" cosydata="en:when:pronoun" definition="asks about time or date" example="When does train arrive?"/>
+      <cosy-vocabulary-item word="at your house" pos="noun" cosydata="" definition="in your home" example="At your house?"/>
+      <cosy-vocabulary-item word="to bring" pos="noun" cosydata="" definition="to carry something for someone" example="I bring a cake."/>
+      <cosy-vocabulary-item word="a cake" pos="noun" cosydata="en:cake:noun" definition="a sweet food often eaten at parties" example="We ate chocolate cake at the party."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Did you get it?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… is your birthday?</cosy-test-question-text>
+            <cosy-test-item correct="true">When</cosy-test-item>
+            <cosy-test-item>How</cosy-test-item>
+            <cosy-test-item>Which</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… your house?</cosy-test-question-text>
+            <cosy-test-item correct="true">At</cosy-test-item>
+            <cosy-test-item>In</cosy-test-item>
+            <cosy-test-item>On</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>I … a cake.</cosy-test-question-text>
+            <cosy-test-item correct="true">bring</cosy-test-item>
+            <cosy-test-item>brings</cosy-test-item>
+            <cosy-test-item>am bring</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Read the dialogue with the teacher.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l3-seasons-and-months-s9" title="9. Ask about the year" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>A: What is your favourite season?
+    B: Autumn. It is not hot.
+    A: When is your birthday?
+    B: In December, on 20 December.
+    A: December is winter!
+    B: Yes, and it is cold.</cosy-blockquote>
+    <cosy-instruction>✍️ Write.</cosy-instruction>
+    <cosy-input placeholder="His favourite season is … . His birthday is in … ."></cosy-input>
+    <cosy-instruction>👥 Read: A + B. Then swap.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l3-seasons-and-months-s10" title="10. My year" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+    <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>My favourite season is … because … .
+    In summer I … .
+    In winter I … .
+    My birthday is in … .</cosy-blockquote>
+    <cosy-instruction>✍️ Write.</cosy-instruction>
+    <cosy-input placeholder="My favourite season is … and my birthday is in … ."></cosy-input>
+    <cosy-instruction>🗣️ Say it out loud.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w4-l3-seasons-and-months-s11" title="11. The end" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+    <cosy-instruction>✅ Today you know:</cosy-instruction>
+    <ul>
+          <li>twelve words: spring, summer, autumn, winter, a month, a year, a birthday, a party, January, June, September, December;</li>
+          <li>in spring, in summer, in autumn, in winter — in + season, no article;</li>
+          <li>My birthday is in May. · On 3 May. — in + month, on + date;</li>
+          <li>and you reuse the numbers: June is the sixth month, September the ninth.</li>
+        </ul>
+    <cosy-instruction>✍️ Write.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>My favourite season is … . My birthday is in … . In summer I … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Home: write five sentences about your year, and read the dialogue twice.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

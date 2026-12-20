@@ -303,3 +303,28 @@ for (const [lang, [file, first, last]] of Object.entries(DAY_WORDS)) {
     assert.match(svg, />1</, 'Monday is the first page');
   });
 }
+
+// Week 4 lesson 3 is the year: four seasons, four calendar nouns, and the month that opens each
+// season. The glosses are the months each season covers, so the board teaches the year as a ring.
+const SEASON_WORDS = {
+  en: ['lessons/general-english-a1/en-a1-w4-l3-seasons-and-months.xml', 'spring', 'December'],
+  fr: ['lessons/general-french-a1/fr-a1-w4-l3-les-saisons-et-les-mois.xml', 'le printemps', 'décembre'],
+  it: ['lessons/general-italian-a1/it-a1-w4-l3-le-stagioni-e-i-mesi.xml', 'la primavera', 'dicembre'],
+  ru: ['lessons/general-russian-a1/ru-a1-w4-l3-sezony-i-mesyatsy.xml', 'весна', 'декабрь'],
+  el: ['lessons/general-greek-a1/el-a1-w4-l3-epoches-kai-mines.xml', 'η άνοιξη', 'Δεκέμβριος']
+};
+
+for (const [lang, [file, first, last]] of Object.entries(SEASON_WORDS)) {
+  test(`${lang}: the year board covers four seasons and four months`, () => {
+    const xml = read(file);
+    const block = new RegExp(`<cosy-pairs id="${lang}-w4l3-definitions">([\\s\\S]*?)</cosy-pairs>`).exec(xml);
+    assert.ok(block, 'no year board');
+    const pairs = [...block[1].matchAll(/<cosy-pair left="([^"]*)" right="([^"]*)"\/>/g)]
+      .map((m) => [m[1], m[2]]);
+    assert.equal(pairs.length, 12);
+    assert.equal(pairs[0][0], first);
+    assert.equal(pairs[11][0], last);
+    assert.equal(new Set(pairs.map((pair) => pair[1])).size, 12, 'no gloss twice');
+    for (const [, gloss] of pairs) assert.ok(gloss.length > 5, `gloss too short: ${gloss}`);
+  });
+}

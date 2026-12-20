@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="ru-a1-w4-l3-sezony-i-mesyatsy" level="A1" language="ru"
+             title="Неделя 4 · Урок 3 — Времена года и месяцы" unit="Неделя 4 — Время и времена года">
+  <cosy-slide id="ru-a1-w4-l3-sezony-i-mesyatsy-s1" title="1. Какое твоё любимое время года?" stage="warm-up" banner="lessons/_media/banners/task-warm-up.jpg">
+    <cosy-instruction>👀 Смотри. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Какое твоё любимое время года?
+    B: Лето. Я плаваю каждый день.
+    A: А когда у тебя день рождения?
+    B: В мае. Третьего мая.
+    A: Третье мая — это весна!
+    B: Да, но уже тепло.</cosy-blockquote>
+    <cosy-instruction>🙋 Скажи.</cosy-instruction>
+    <cosy-input placeholder="Моё любимое время года — … ."></cosy-input>
+    <cosy-instruction>🔁 Ещё раз. Медленно.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l3-sezony-i-mesyatsy-s2" title="2. Двенадцать слов года" stage="input" banner="lessons/_media/banners/ru-vocabulary.jpg">
+    <cosy-instruction>🔗 Слово → картинка.</cosy-instruction>
+    <cosy-match id="ru-w4l3-match">
+      <cosy-match-item src="lessons/_media/seasons/seasons-spring.svg" alt="1" answer="весна"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-summer.svg" alt="2" answer="лето"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-autumn.svg" alt="3" answer="осень"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-winter.svg" alt="4" answer="зима"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-month.svg" alt="5" answer="месяц"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-year.svg" alt="6" answer="год"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-birthday.svg" alt="7" answer="день рождения"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-party.svg" alt="8" answer="праздник"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-jan.svg" alt="9" answer="январь"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-jun.svg" alt="10" answer="июнь"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-sep.svg" alt="11" answer="сентябрь"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-dec.svg" alt="12" answer="декабрь"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 слов. Прочитай, что они значат.</cosy-instruction>
+    <cosy-vocabulary title="Год" language="ru">
+      <cosy-vocabulary-item word="весна" icon="lessons/_media/seasons/seasons-spring.svg" pos="noun" cosydata="ru:vesna:noun" definition="время года после зимы и перед летом" example="Весна — тёплое время года."/>
+      <cosy-vocabulary-item word="лето" icon="lessons/_media/seasons/seasons-summer.svg" pos="noun" cosydata="ru:leto:noun" definition="время года после весны и перед осенью" example="Лето — самое жаркое время года."/>
+      <cosy-vocabulary-item word="осень" icon="lessons/_media/seasons/seasons-autumn.svg" pos="noun" cosydata="ru:osen:noun" definition="время года после лета и перед зимой" example="Осень — дождливое время года."/>
+      <cosy-vocabulary-item word="зима" icon="lessons/_media/seasons/seasons-winter.svg" pos="noun" cosydata="ru:zima:noun" definition="время года после осени и перед весной" example="Зима — самое холодное время года."/>
+      <cosy-vocabulary-item word="месяц" icon="lessons/_media/seasons/seasons-month.svg" pos="noun" cosydata="ru:mesyats:noun" definition="Период времени, который равен примерно четырём неделям." example="В одном году есть двенадцать месяцев."/>
+      <cosy-vocabulary-item word="год" icon="lessons/_media/seasons/seasons-year.svg" pos="noun" cosydata="ru:god:noun" definition="Период времени, равный двенадцати месяцам." example="Новый год — это весёлый праздник."/>
+      <cosy-vocabulary-item word="день рождения" icon="lessons/_media/seasons/seasons-birthday.svg" pos="noun" cosydata="ru:den-rozhdeniya:noun" definition="Дата, когда человек родился." example="Мой день рождения в мае."/>
+      <cosy-vocabulary-item word="праздник" icon="lessons/_media/seasons/seasons-party.svg" pos="noun" cosydata="ru:prazdnik:noun" definition="День торжества в честь радостного события." example="Новый год — это весёлый зимний праздник."/>
+      <cosy-vocabulary-item word="январь" icon="lessons/_media/seasons/seasons-jan.svg" pos="noun" cosydata="ru:yanvar:noun" definition="месяц после декабря и перед февралём" example="Январь — первый месяц года."/>
+      <cosy-vocabulary-item word="июнь" icon="lessons/_media/seasons/seasons-jun.svg" pos="noun" cosydata="ru:iyun:noun" definition="месяц после мая и перед июлем" example="Июнь — первый летний месяц."/>
+      <cosy-vocabulary-item word="сентябрь" icon="lessons/_media/seasons/seasons-sep.svg" pos="noun" cosydata="ru:sentyabr:noun" definition="месяц после августа и перед октябрём" example="Сентябрь — первый осенний месяц."/>
+      <cosy-vocabulary-item word="декабрь" icon="lessons/_media/seasons/seasons-dec.svg" pos="noun" cosydata="ru:dekabr:noun" definition="месяц после ноября и перед январём" example="Декабрь — первый зимний месяц."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Соедини пары.</cosy-instruction>
+    <cosy-pairs id="ru-w4l3-pairs">
+      <cosy-pair left="весна" right="цветы"/>
+      <cosy-pair left="лето" right="солнце"/>
+      <cosy-pair left="осень" right="листья"/>
+      <cosy-pair left="зима" right="снег"/>
+      </cosy-pairs>
+    <cosy-instruction>↔️ Двенадцать слов года: соедини слово с месяцами, которые оно охватывает.</cosy-instruction>
+    <cosy-pairs id="ru-w4l3-definitions">
+      <cosy-pair left="весна" right="с марта по май"/>
+      <cosy-pair left="лето" right="с июня по август"/>
+      <cosy-pair left="осень" right="с сентября по ноябрь"/>
+      <cosy-pair left="зима" right="с декабря по февраль"/>
+      <cosy-pair left="месяц" right="тридцать или тридцать один день"/>
+      <cosy-pair left="год" right="двенадцать месяцев"/>
+      <cosy-pair left="день рождения" right="день, когда ты родился"/>
+      <cosy-pair left="праздник" right="гости, еда и музыка"/>
+      <cosy-pair left="январь" right="первый месяц"/>
+      <cosy-pair left="июнь" right="шестой месяц, начало лета"/>
+      <cosy-pair left="сентябрь" right="девятый месяц, начало школы"/>
+      <cosy-pair left="декабрь" right="двенадцатый месяц"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l3-sezony-i-mesyatsy-s3" title="3. Весной, летом" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
+    <cosy-instruction>🔑 Прочитай правило.</cosy-instruction>
+    <ul>
+          <li><strong>весной</strong> · <strong>летом</strong> · <strong>осенью</strong> · <strong>зимой</strong></li>
+          <li>Летом я плаваю. · Зимой я дома.</li>
+          <li>Месяц: <strong>в</strong> мае, <strong>в</strong> декабре.</li>
+        </ul>
+    <p>Времена года стоят <strong>без предлога</strong>, в творительном падеже: весной, летом, осенью, зимой. А месяц — с предлогом <strong>в</strong>: в мае.</p>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… цветут цветы.</cosy-test-question-text>
+            <cosy-test-item correct="true">Весной</cosy-test-item>
+            <cosy-test-item>Весна</cosy-test-item>
+            <cosy-test-item>На весне</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… я плаваю.</cosy-test-question-text>
+            <cosy-test-item correct="true">Летом</cosy-test-item>
+            <cosy-test-item>Лето</cosy-test-item>
+            <cosy-test-item>В лете</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Мой день рождения … мае.</cosy-test-question-text>
+            <cosy-test-item correct="true">в</cosy-test-item>
+            <cosy-test-item>на</cosy-test-item>
+            <cosy-test-item>с</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/chisla-dni-mesyatsy.html" label="Полное правило: числа, дни и месяцы"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l3-sezony-i-mesyatsy-s4" title="4. Мой день рождения в мае" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
+    <cosy-instruction>🔑 Прочитай правило.</cosy-instruction>
+    <ul>
+          <li><strong>Когда у тебя день рождения?</strong> — <strong>В мае.</strong></li>
+          <li><strong>Третьего мая.</strong> · <strong>Третье мая.</strong></li>
+          <li>Месяц: <strong>в</strong> мае. Дата: <strong>третьего</strong> мая.</li>
+        </ul>
+    <p>Две формы ответа: месяц — <strong>в мае</strong>; дата — <strong>третьего мая</strong> (родительный падеж порядкового числа).</p>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… у тебя день рождения?</cosy-test-question-text>
+            <cosy-test-item correct="true">Когда</cosy-test-item>
+            <cosy-test-item>Где</cosy-test-item>
+            <cosy-test-item>Как</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Мой день рождения … мае.</cosy-test-question-text>
+            <cosy-test-item correct="true">в</cosy-test-item>
+            <cosy-test-item>на</cosy-test-item>
+            <cosy-test-item>о</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Мой день рождения … мая.</cosy-test-question-text>
+            <cosy-test-item correct="true">третьего</cosy-test-item>
+            <cosy-test-item>третий</cosy-test-item>
+            <cosy-test-item>три</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/predlogi-vremeni.html" label="Полное правило: предлоги времени"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l3-sezony-i-mesyatsy-s5" title="5. Практика: мой год" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>✅ Понятно?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… я дома.</cosy-test-question-text>
+            <cosy-test-item correct="true">Зимой</cosy-test-item>
+            <cosy-test-item>Зима</cosy-test-item>
+            <cosy-test-item>В зиме</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Июнь, июль и август — это … .</cosy-test-question-text>
+            <cosy-test-item correct="true">лето</cosy-test-item>
+            <cosy-test-item>зима</cosy-test-item>
+            <cosy-test-item>осень</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Мой день рождения … 12 июня.</cosy-test-question-text>
+            <cosy-test-item correct="true">двенадцатого</cosy-test-item>
+            <cosy-test-item>двенадцать</cosy-test-item>
+            <cosy-test-item>двенадцатый</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Летом я плаваю.</cosy-select-item-title>
+      <cosy-select-item-title>В летом я плаваю.</cosy-select-item-title>
+      <cosy-select-item-title correct="true">Мой день рождения в мае.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Читай: A + B. Потом поменяйтесь.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l3-sezony-i-mesyatsy-s6" title="6. Звуки: мягкий знак и окончания месяцев" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+    <cosy-instruction>🔊 Слушай. Повторяй за мной.</cosy-instruction>
+    <cosy-blockquote>январь /jɪnˈvarʲ/ — ь на конце
+    июнь /ɪˈjunʲ/ — ь на конце
+    сентябрь /sʲɪnʲˈtʲabrʲ/
+    декабрь /dʲɪˈkabrʲ/
+    май /maj/ — без ь</cosy-blockquote>
+    <ul>
+          <li>Мягкий знак на конце: январь, июнь, сентябрь, декабрь — но <strong>май</strong> без него.</li>
+          <li>Ударение в месяце меняет форму: <em>янва́рь</em>, но <em>в январе́</em>.</li>
+          <li>Названия месяцев пишутся с <strong>маленькой</strong> буквы.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>« май » пишется …</cosy-test-question-text>
+            <cosy-test-item correct="true">без мягкого знака</cosy-test-item>
+            <cosy-test-item>с мягким знаком</cosy-test-item>
+            <cosy-test-item>с ь в середине</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>« январь » на конце …</cosy-test-question-text>
+            <cosy-test-item correct="true">ь</cosy-test-item>
+            <cosy-test-item>ъ</cosy-test-item>
+            <cosy-test-item>нет знака</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l3-sezony-i-mesyatsy-s7" title="7. Какое время года?" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
+    <cosy-instruction>📦 Положи каждое слово в свою коробку.</cosy-instruction>
+    <cosy-sort id="ru-w4l3-sort">
+      <cosy-sort-box label="весна" emoji="🌱"/>
+      <cosy-sort-box label="лето" emoji="☀️"/>
+      <cosy-sort-box label="осень" emoji="🍂"/>
+      <cosy-sort-box label="зима" emoji="❄️"/>
+      <cosy-sort-item box="0">цветы</cosy-sort-item>
+      <cosy-sort-item box="1">пляж</cosy-sort-item>
+      <cosy-sort-item box="2">листья падают</cosy-sort-item>
+      <cosy-sort-item box="3">снег</cosy-sort-item>
+      <cosy-sort-item box="0">птицы поют</cosy-sort-item>
+      <cosy-sort-item box="1">каникулы</cosy-sort-item>
+      <cosy-sort-item box="2">школа начинается</cosy-sort-item>
+      <cosy-sort-item box="3">Новый год</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l3-sezony-i-mesyatsy-s8" title="8. Диалог: день рождения" stage="input" banner="lessons/_media/banners/ru-dialogue.jpg">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Когда у тебя день рождения?
+    B: В мае. Третьего мая.
+    A: Третье мая — это весна!
+    B: Да. Мы делаем праздник. Ты придёшь?
+    A: Да! У тебя дома?
+    B: Да, в семь часов.
+    A: Я принесу торт.
+    B: Спасибо! До субботы!</cosy-blockquote>
+    <cosy-instruction>📚 4 слов. Прочитай, что они значат.</cosy-instruction>
+    <cosy-vocabulary title="Новые слова" language="ru">
+      <cosy-vocabulary-item word="когда" pos="pronoun" cosydata="ru:kogda:pronoun" definition="Вопросительное слово о времени события." example="Когда начинаются наши школьные уроки сегодня?"/>
+      <cosy-vocabulary-item word="у тебя дома" pos="noun" cosydata="" definition="в твоём доме" example="У тебя дома?"/>
+      <cosy-vocabulary-item word="принести" pos="noun" cosydata="" definition="взять и дать" example="Я принесу торт."/>
+      <cosy-vocabulary-item word="торт" pos="noun" cosydata="ru:tort:noun" definition="Большое кондитерское сладкое изделие с кремом." example="Мама испекла красивый праздничный торт."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Понятно?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… у тебя день рождения?</cosy-test-question-text>
+            <cosy-test-item correct="true">Когда</cosy-test-item>
+            <cosy-test-item>Где</cosy-test-item>
+            <cosy-test-item>Как</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… тебя дома?</cosy-test-question-text>
+            <cosy-test-item correct="true">У</cosy-test-item>
+            <cosy-test-item>В</cosy-test-item>
+            <cosy-test-item>На</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Я … торт.</cosy-test-question-text>
+            <cosy-test-item correct="true">принесу</cosy-test-item>
+            <cosy-test-item>принесёшь</cosy-test-item>
+            <cosy-test-item>принести</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Читай диалог вместе с учителем.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l3-sezony-i-mesyatsy-s9" title="9. Спроси о годе друга" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Какое его любимое время года?
+    B: Осень. Не жарко.
+    A: Когда у него день рождения?
+    B: В декабре, двадцатого декабря.
+    A: Декабрь — это зима!
+    B: Да, и холодно.</cosy-blockquote>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-input placeholder="Его любимое время года — … . Его день рождения в … ."></cosy-input>
+    <cosy-instruction>👥 Читай: A + B. Потом поменяйтесь.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l3-sezony-i-mesyatsy-s10" title="10. Мой год" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>Моё любимое время года — … , потому что … .
+    Летом я … .
+    Зимой я … .
+    Мой день рождения в … .</cosy-blockquote>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-input placeholder="Моё любимое время года — … , а день рождения в … ."></cosy-input>
+    <cosy-instruction>🗣️ Скажи вслух.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w4-l3-sezony-i-mesyatsy-s11" title="11. Конец" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+    <cosy-instruction>✅ Сегодня ты знаешь:</cosy-instruction>
+    <ul>
+          <li>двенадцать слов: весна, лето, осень, зима, месяц, год, день рождения, праздник, январь, июнь, сентябрь, декабрь ;</li>
+          <li>весной, летом, осенью, зимой — без предлога ;</li>
+          <li>Мой день рождения в мае. · Третьего мая. ;</li>
+          <li>и ты используешь числа: июнь — шестой месяц, сентябрь — девятый.</li>
+        </ul>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Моё любимое время года — … . Мой день рождения в … . Летом я … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Дома: напиши пять предложений о своём годе и прочитай диалог два раза.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

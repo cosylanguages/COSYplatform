@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="fr-a1-w4-l3-les-saisons-et-les-mois" level="A1" language="fr"
+             title="Semaine 4 · Leçon 3 — Les saisons et les mois" unit="Semaine 4 — Le temps et les saisons">
+  <cosy-slide id="fr-a1-w4-l3-les-saisons-et-les-mois-s1" title="1. Quelle est ta saison préférée ?" stage="warm-up" banner="lessons/_media/banners/task-warm-up.jpg">
+    <cosy-instruction>👀 Regarde. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : Quelle est ta saison préférée ?
+    B : L’été. Je nage tous les jours.
+    A : Et ton anniversaire, c’est quand ?
+    B : En mai. Le 3 mai.
+    A : Le 3 mai, c’est le printemps !
+    B : Oui, mais il fait chaud.</cosy-blockquote>
+    <cosy-instruction>🙋 Dis-le.</cosy-instruction>
+    <cosy-input placeholder="Ma saison préférée, c’est … ."></cosy-input>
+    <cosy-instruction>🔁 Encore une fois. Doucement.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l3-les-saisons-et-les-mois-s2" title="2. Douze mots de l’année" stage="input" banner="lessons/_media/banners/fr-vocabulary.jpg">
+    <cosy-instruction>🔗 Mot → image.</cosy-instruction>
+    <cosy-match id="fr-w4l3-match">
+      <cosy-match-item src="lessons/_media/seasons/seasons-spring.svg" alt="1" answer="le printemps"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-summer.svg" alt="2" answer="l’été"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-autumn.svg" alt="3" answer="l’automne"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-winter.svg" alt="4" answer="l’hiver"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-month.svg" alt="5" answer="un mois"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-year.svg" alt="6" answer="une année"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-birthday.svg" alt="7" answer="un anniversaire"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-party.svg" alt="8" answer="une fête"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-jan.svg" alt="9" answer="janvier"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-jun.svg" alt="10" answer="juin"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-sep.svg" alt="11" answer="septembre"/>
+      <cosy-match-item src="lessons/_media/seasons/seasons-dec.svg" alt="12" answer="décembre"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 mots. Lis ce qu’ils veulent dire.</cosy-instruction>
+    <cosy-vocabulary title="L’année" language="fr">
+      <cosy-vocabulary-item word="le printemps" icon="lessons/_media/seasons/seasons-spring.svg" pos="noun" cosydata="fr:printemps:noun" definition="la saison après l'hiver et avant l'été" example="Les fleurs poussent au printemps."/>
+      <cosy-vocabulary-item word="l’été" icon="lessons/_media/seasons/seasons-summer.svg" pos="noun" cosydata="" definition="de juin à août"/>
+      <cosy-vocabulary-item word="l’automne" icon="lessons/_media/seasons/seasons-autumn.svg" pos="noun" cosydata="" definition="de septembre à novembre"/>
+      <cosy-vocabulary-item word="l’hiver" icon="lessons/_media/seasons/seasons-winter.svg" pos="noun" cosydata="" definition="de décembre à février"/>
+      <cosy-vocabulary-item word="un mois" icon="lessons/_media/seasons/seasons-month.svg" pos="noun" cosydata="fr:mois:noun" definition="Une des douze divisions de l'année." example="Ce mois-ci, nous apprenons le français."/>
+      <cosy-vocabulary-item word="une année" icon="lessons/_media/seasons/seasons-year.svg" pos="noun" cosydata="fr:annee:noun" definition="Une période de douze mois." example="Bonne année à toute la famille !"/>
+      <cosy-vocabulary-item word="un anniversaire" icon="lessons/_media/seasons/seasons-birthday.svg" pos="noun" cosydata="fr:anniversaire:noun" definition="Jour où l'on fête sa naissance." example="Mon anniversaire est en mai."/>
+      <cosy-vocabulary-item word="une fête" icon="lessons/_media/seasons/seasons-party.svg" pos="noun" cosydata="fr:fete:noun" definition="Une rencontre pour un jour heureux." example="Toute la famille est réunie pour la fête."/>
+      <cosy-vocabulary-item word="janvier" icon="lessons/_media/seasons/seasons-jan.svg" pos="noun" cosydata="fr:janvier:noun" definition="le mois après décembre et avant février" example="Il fait très froid en janvier."/>
+      <cosy-vocabulary-item word="juin" icon="lessons/_media/seasons/seasons-jun.svg" pos="noun" cosydata="fr:juin:noun" definition="le mois après mai et avant juillet" example="L'été commence en juin."/>
+      <cosy-vocabulary-item word="septembre" icon="lessons/_media/seasons/seasons-sep.svg" pos="noun" cosydata="fr:septembre:noun" definition="le mois après août et avant octobre" example="L'école commence en septembre."/>
+      <cosy-vocabulary-item word="décembre" icon="lessons/_media/seasons/seasons-dec.svg" pos="noun" cosydata="fr:decembre:noun" definition="le mois après novembre et avant janvier" example="Il neige en décembre."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Relie les paires.</cosy-instruction>
+    <cosy-pairs id="fr-w4l3-pairs">
+      <cosy-pair left="printemps" right="fleurs"/>
+      <cosy-pair left="été" right="soleil"/>
+      <cosy-pair left="automne" right="feuilles"/>
+      <cosy-pair left="hiver" right="neige"/>
+      </cosy-pairs>
+    <cosy-instruction>↔️ Douze mots de l’année : relie chaque mot aux mois qu’il couvre.</cosy-instruction>
+    <cosy-pairs id="fr-w4l3-definitions">
+      <cosy-pair left="le printemps" right="de mars à mai"/>
+      <cosy-pair left="l’été" right="de juin à août"/>
+      <cosy-pair left="l’automne" right="de septembre à novembre"/>
+      <cosy-pair left="l’hiver" right="de décembre à février"/>
+      <cosy-pair left="un mois" right="trente ou trente et un jours"/>
+      <cosy-pair left="une année" right="douze mois"/>
+      <cosy-pair left="un anniversaire" right="le jour de ta naissance"/>
+      <cosy-pair left="une fête" right="on invite les amis et on mange"/>
+      <cosy-pair left="janvier" right="le premier mois"/>
+      <cosy-pair left="juin" right="le sixième mois, l’été commence"/>
+      <cosy-pair left="septembre" right="le neuvième mois, l’école commence"/>
+      <cosy-pair left="décembre" right="le douzième mois"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l3-les-saisons-et-les-mois-s3" title="3. Au printemps, en été" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
+    <cosy-instruction>🔑 Lis la règle.</cosy-instruction>
+    <ul>
+          <li><strong>au</strong> printemps · <strong>en</strong> été · <strong>en</strong> automne · <strong>en</strong> hiver</li>
+          <li>En été, je nage. · En hiver, je reste à la maison.</li>
+          <li>Le mois prend <strong>en</strong> : en mai, en décembre.</li>
+        </ul>
+    <p>Attention : <strong>au printemps</strong> avec l’article, mais <strong>en été</strong>, <strong>en automne</strong>, <strong>en hiver</strong> sans article. Les mois prennent <strong>en</strong> : en mai.</p>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… printemps, il y a des fleurs.</cosy-test-question-text>
+            <cosy-test-item correct="true">Au</cosy-test-item>
+            <cosy-test-item>En</cosy-test-item>
+            <cosy-test-item>À</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… été, je nage.</cosy-test-question-text>
+            <cosy-test-item correct="true">En</cosy-test-item>
+            <cosy-test-item>Au</cosy-test-item>
+            <cosy-test-item>À</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Mon anniversaire est … mai.</cosy-test-question-text>
+            <cosy-test-item correct="true">en</cosy-test-item>
+            <cosy-test-item>au</cosy-test-item>
+            <cosy-test-item>à</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/nombres-jours-mois.html" label="La règle : les nombres, les jours, les mois"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l3-les-saisons-et-les-mois-s4" title="4. Mon anniversaire est en mai" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
+    <cosy-instruction>🔑 Lis la règle.</cosy-instruction>
+    <ul>
+          <li><strong>C’est quand, ton anniversaire ?</strong> — <strong>En mai.</strong></li>
+          <li><strong>Le 3 mai.</strong> · <strong>Le trois mai.</strong></li>
+          <li>Le mois prend <strong>en</strong>, la date prend <strong>le</strong>.</li>
+        </ul>
+    <p>Deux réponses : le mois (<strong>en mai</strong>) ou le jour (<strong>le 3 mai</strong>). En français, on met le jour avant le mois : le 3 mai, pas « mai 3 ».</p>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>C’est … , ton anniversaire ?</cosy-test-question-text>
+            <cosy-test-item correct="true">quand</cosy-test-item>
+            <cosy-test-item>où</cosy-test-item>
+            <cosy-test-item>comment</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Mon anniversaire est … mai.</cosy-test-question-text>
+            <cosy-test-item correct="true">en</cosy-test-item>
+            <cosy-test-item>au</cosy-test-item>
+            <cosy-test-item>le</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Mon anniversaire est … 3 mai.</cosy-test-question-text>
+            <cosy-test-item correct="true">le</cosy-test-item>
+            <cosy-test-item>en</cosy-test-item>
+            <cosy-test-item>au</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/prepositions-de-temps-a-9-heures-dans-10-minutes.html" label="La règle : les prépositions de temps"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l3-les-saisons-et-les-mois-s5" title="5. Entraînement : mon année" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>✅ Tu as compris ?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… hiver, je reste à la maison.</cosy-test-question-text>
+            <cosy-test-item correct="true">En</cosy-test-item>
+            <cosy-test-item>Au</cosy-test-item>
+            <cosy-test-item>À</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Juin, juillet et août, c’est … .</cosy-test-question-text>
+            <cosy-test-item correct="true">l’été</cosy-test-item>
+            <cosy-test-item>l’hiver</cosy-test-item>
+            <cosy-test-item>l’automne</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Mon anniversaire est … 12 juin.</cosy-test-question-text>
+            <cosy-test-item correct="true">le</cosy-test-item>
+            <cosy-test-item>en</cosy-test-item>
+            <cosy-test-item>au</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">En été, je nage.</cosy-select-item-title>
+      <cosy-select-item-title>Au été, je nage.</cosy-select-item-title>
+      <cosy-select-item-title correct="true">Mon anniversaire est en mai.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Lis : A + B. Puis changez.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l3-les-saisons-et-les-mois-s6" title="6. Les sons : les mois et le h muet" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+    <cosy-instruction>🔊 Écoute. Répète avec moi.</cosy-instruction>
+    <cosy-blockquote>janvier /ʒɑ̃.vje/
+    février /fe.vʁi.je/
+    juin /ʒɥɛ̃/ — nasale
+    août /u(t)/ — très court
+    décembre /de.sɑ̃bʁ/</cosy-blockquote>
+    <ul>
+          <li><strong>juin</strong> est nasal : /ʒɥɛ̃/.</li>
+          <li><strong>août</strong> se dit /u/ : le mois le plus court à prononcer.</li>
+          <li>Les mois ne prennent <strong>pas</strong> de majuscule en français.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>« juin » est …</cosy-test-question-text>
+            <cosy-test-item correct="true">nasal</cosy-test-item>
+            <cosy-test-item>oral</cosy-test-item>
+            <cosy-test-item>muet</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>« août » se prononce …</cosy-test-question-text>
+            <cosy-test-item correct="true">/u/</cosy-test-item>
+            <cosy-test-item>/a.u/</cosy-test-item>
+            <cosy-test-item>/ɔt/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l3-les-saisons-et-les-mois-s7" title="7. Quelle saison ?" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
+    <cosy-instruction>📦 Mets chaque mot dans sa case.</cosy-instruction>
+    <cosy-sort id="fr-w4l3-sort">
+      <cosy-sort-box label="le printemps" emoji="🌱"/>
+      <cosy-sort-box label="l’été" emoji="☀️"/>
+      <cosy-sort-box label="l’automne" emoji="🍂"/>
+      <cosy-sort-box label="l’hiver" emoji="❄️"/>
+      <cosy-sort-item box="0">les fleurs</cosy-sort-item>
+      <cosy-sort-item box="1">la plage</cosy-sort-item>
+      <cosy-sort-item box="2">les feuilles tombent</cosy-sort-item>
+      <cosy-sort-item box="3">la neige</cosy-sort-item>
+      <cosy-sort-item box="0">les oiseaux chantent</cosy-sort-item>
+      <cosy-sort-item box="1">les vacances</cosy-sort-item>
+      <cosy-sort-item box="2">la rentrée</cosy-sort-item>
+      <cosy-sort-item box="3">Noël</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l3-les-saisons-et-les-mois-s8" title="8. Le dialogue : une fête d’anniversaire" stage="input" banner="lessons/_media/banners/fr-dialogue.jpg">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : C’est quand, ton anniversaire ?
+    B : En mai. Le 3 mai.
+    A : Le 3 mai, c’est le printemps !
+    B : Oui. On fait une fête. Tu viens ?
+    A : Oui ! Chez toi ?
+    B : Oui, à sept heures.
+    A : J’apporte un gâteau.
+    B : Merci ! À samedi !</cosy-blockquote>
+    <cosy-instruction>📚 4 mots. Lis ce qu’ils veulent dire.</cosy-instruction>
+    <cosy-vocabulary title="Nouveaux mots" language="fr">
+      <cosy-vocabulary-item word="quand" pos="adverb" cosydata="fr:quand:adverb" definition="Un mot pour demander le moment." example="Quand commence le cours de français ?"/>
+      <cosy-vocabulary-item word="chez toi" pos="noun" cosydata="" definition="dans ta maison" example="Chez toi ?"/>
+      <cosy-vocabulary-item word="apporter" pos="verb" cosydata="fr:apporter:verb" definition="Porter un objet vers un endroit ou une personne." example="Apportez-moi un verre d'eau s'il vous plaît."/>
+      <cosy-vocabulary-item word="un gâteau" pos="noun" cosydata="fr:gateau:noun" definition="Pâtisserie sucrée préparée pour les fêtes." example="Nous préparons un gâteau au chocolat pour l'anniversaire."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Tu as compris ?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>C’est … , ton anniversaire ?</cosy-test-question-text>
+            <cosy-test-item correct="true">quand</cosy-test-item>
+            <cosy-test-item>où</cosy-test-item>
+            <cosy-test-item>comment</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… toi ?</cosy-test-question-text>
+            <cosy-test-item correct="true">Chez</cosy-test-item>
+            <cosy-test-item>Dans</cosy-test-item>
+            <cosy-test-item>À</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>J’… un gâteau.</cosy-test-question-text>
+            <cosy-test-item correct="true">apporte</cosy-test-item>
+            <cosy-test-item>apportes</cosy-test-item>
+            <cosy-test-item>apporter</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Lis le dialogue avec le professeur.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l3-les-saisons-et-les-mois-s9" title="9. Pose des questions sur l’année" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : Quelle est sa saison préférée ?
+    B : L’automne. Il ne fait pas chaud.
+    A : Son anniversaire, c’est quand ?
+    B : En décembre, le 20 décembre.
+    A : Décembre, c’est l’hiver !
+    B : Oui, et il fait froid.</cosy-blockquote>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-input placeholder="Sa saison préférée, c’est … . Son anniversaire est en … ."></cosy-input>
+    <cosy-instruction>👥 Lis : A + B. Puis changez.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l3-les-saisons-et-les-mois-s10" title="10. Mon année" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>Ma saison préférée, c’est … parce que … .
+    En été, je … .
+    En hiver, je … .
+    Mon anniversaire est en … .</cosy-blockquote>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-input placeholder="Ma saison préférée, c’est … et mon anniversaire est en … ."></cosy-input>
+    <cosy-instruction>🗣️ Dis-le à voix haute.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w4-l3-les-saisons-et-les-mois-s11" title="11. La fin" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+    <cosy-instruction>✅ Aujourd’hui, tu sais :</cosy-instruction>
+    <ul>
+          <li>douze mots : printemps, été, automne, hiver, un mois, une année, un anniversaire, une fête, janvier, juin, septembre, décembre ;</li>
+          <li>au printemps, mais en été, en automne, en hiver ;</li>
+          <li>Mon anniversaire est en mai. · Le 3 mai. ;</li>
+          <li>et tu réutilises les nombres : juin est le sixième mois, septembre le neuvième.</li>
+        </ul>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Ma saison préférée, c’est … . Mon anniversaire est en … . En été, je … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 À la maison : écris cinq phrases sur ton année, et lis le dialogue deux fois.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>
