@@ -60,14 +60,14 @@ SLIDE_IDS = {
 SLIDES = {
     'en': [
         ('1. How are you? Who is it?', 'warm-up', [
-          ('ins', '👀 Look. 🎧 Listen.'), ('img', 'people/woman.svg', 'A woman waving', "It's Anna."),
+          ('ins', '👀 Look. 🎧 Listen.'), ('img', 'people/woman.png', 'A woman waving', "It's Anna."),
           ('quote', ['A: Hello! How are you?', "B: I'm fine, thank you. And you?", "A: I'm fine, thank you.", 'A: Who is it?', "B: It's Anna. She's a teacher.", 'A: And who is he?', "B: He's Nico. He's a student.", 'A: Nice to meet you!', 'B: Nice to meet you!']),
           ('ins', '🙋 Ask and answer.'), ('inp', "How are you? I'm fine, thank you. · Who is it? It's …"),
           ('ins', '🔁 Once more. Slowly.'), ('rec', 60),
         ]),
         ('2. People: eight new words', 'input', [
           ('ins', '🔗 Word → picture.'),
-          ('match', 'en-w1l2-s2-match', [('people/girl.svg', '1', 'girl'), ('people/boy.svg', '2', 'boy'), ('people/woman.svg', '3', 'woman'), ('people/man.svg', '4', 'man'), ('people/student-m.svg', '5', 'student'), ('people/teacher-f.svg', '6', 'teacher')]),
+          ('match', 'en-w1l2-s2-match', [('people/girl.png', '1', 'girl'), ('people/boy.png', '2', 'boy'), ('people/woman.png', '3', 'woman'), ('people/man.png', '4', 'man'), ('people/student-m.png', '5', 'student'), ('people/teacher-f.png', '6', 'teacher')]),
           ('ins', '📚 8 words. Read what they mean.'),
                     ('vocab', 'People around us', [{
                                  'word': 'girl',
@@ -225,14 +225,14 @@ SLIDES = {
     ],
     'fr': [
         ('1. Comment vas-tu ? Qui est-ce ?', 'warm-up', [
-          ('ins', '👀 Regarde. 🎧 Écoute.'), ('img', 'people/woman.svg', 'Une femme qui salue', "C'est Anna."),
+          ('ins', '👀 Regarde. 🎧 Écoute.'), ('img', 'people/woman.png', 'Une femme qui salue', "C'est Anna."),
           ('quote', ['A : Bonjour ! Comment vas-tu ?', 'B : Je vais bien, merci. Et toi ?', 'A : Je vais bien, merci.', 'A : Qui est-ce ?', "B : C'est Anna. Elle est professeure.", 'A : Et lui, qui est-ce ?', "B : C'est Nico. Il est étudiant.", 'A : Enchanté !', 'B : Enchanté !']),
           ('ins', '🙋 Demande et réponds.'), ('inp', "Comment vas-tu ? Je vais bien, merci. · Qui est-ce ? C'est …"),
           ('ins', '🔁 Encore une fois. Doucement.'), ('rec', 60),
         ]),
         ('2. Les personnes : huit nouveaux mots', 'input', [
           ('ins', '🔗 Mot → image.'),
-          ('match', 'fr-w1l2-s2-match', [('people/girl.svg', '1', 'la fille'), ('people/boy.svg', '2', 'le garçon'), ('people/woman.svg', '3', 'la femme'), ('people/man.svg', '4', "l'homme"), ('people/student-m.svg', '5', "l'étudiant"), ('people/teacher-f.svg', '6', 'la professeure'), ('people/student-f.svg', '7', "l'étudiante"), ('people/teacher-m.svg', '8', 'le professeur')]),
+          ('match', 'fr-w1l2-s2-match', [('people/girl.png', '1', 'la fille'), ('people/boy.png', '2', 'le garçon'), ('people/woman.png', '3', 'la femme'), ('people/man.png', '4', "l'homme"), ('people/student-m.png', '5', "l'étudiant"), ('people/teacher-f.png', '6', 'la professeure'), ('people/student-f.png', '7', "l'étudiante"), ('people/teacher-m.png', '8', 'le professeur')]),
           ('ins', "📚 8 mots. Lis ce qu'ils veulent dire."),
                     ('vocab', 'Les personnes autour de nous', [{
                                  'word': 'la fille',
@@ -392,14 +392,14 @@ SLIDES = {
     ],
     'it': [
         ('1. Come stai? Chi è?', 'warm-up', [
-          ('ins', '👀 Guarda. 🎧 Ascolta.'), ('img', 'people/woman.svg', 'Una donna che saluta', 'È Anna.'),
+          ('ins', '👀 Guarda. 🎧 Ascolta.'), ('img', 'people/woman.png', 'Una donna che saluta', 'È Anna.'),
           ('quote', ['A: Ciao! Come stai?', 'B: Sto bene, grazie. E tu?', 'A: Sto bene, grazie.', 'A: Chi è?', 'B: È Anna. È professoressa.', 'A: E lui, chi è?', 'B: È Nico. È studente.', 'A: Piacere!', 'B: Piacere!']),
           ('ins', '🙋 Chiedi e rispondi.'), ('inp', 'Come stai? Sto bene, grazie. · Chi è? È …'),
           ('ins', '🔁 Ancora una volta. Piano.'), ('rec', 60),
         ]),
         ('2. Le persone: otto parole nuove', 'input', [
           ('ins', '🔗 Parola → immagine.'),
-          ('match', 'it-w1l2-s2-match', [('people/girl.svg', '1', 'la ragazza'), ('people/boy.svg', '2', 'il ragazzo'), ('people/woman.svg', '3', 'la donna'), ('people/man.svg', '4', "l'uomo"), ('people/student-m.svg', '5', 'lo studente'), ('people/teacher-f.svg', '6', 'la professoressa'), ('people/student-f.svg', '7', 'la studentessa'), ('people/teacher-m.svg', '8', 'il professore')]),
+          ('match', 'it-w1l2-s2-match', [('people/girl.png', '1', 'la ragazza'), ('people/boy.png', '2', 'il ragazzo'), ('people/woman.png', '3', 'la donna'), ('people/man.png', '4', "l'uomo"), ('people/student-m.png', '5', 'lo studente'), ('people/teacher-f.png', '6', 'la professoressa'), ('people/student-f.png', '7', 'la studentessa'), ('people/teacher-m.png', '8', 'il professore')]),
           ('ins', '📚 8 parole. Leggi che cosa significano.'),
                     ('vocab', 'Le persone intorno a noi', [{
                                  'word': 'la ragazza',
@@ -557,14 +557,14 @@ SLIDES = {
     ],
     'ru': [
         ('1. Как дела? Кто это?', 'warm-up', [
-          ('ins', '👀 Смотри. 🎧 Слушай.'), ('img', 'people/woman.svg', 'Женщина здоровается', 'Это Анна.'),
+          ('ins', '👀 Смотри. 🎧 Слушай.'), ('img', 'people/woman.png', 'Женщина здоровается', 'Это Анна.'),
           ('quote', ['A: Привет! Как дела?', 'B: Хорошо, спасибо. А у тебя?', 'A: Хорошо, спасибо.', 'A: Кто это?', 'B: Это Анна. Она учительница.', 'A: А это кто?', 'B: Это Нико. Он студент.', 'A: Очень приятно!', 'B: Очень приятно!']),
           ('ins', '🙋 Спроси и ответь.'), ('inp', 'Как дела? Хорошо, спасибо. · Кто это? Это …'),
           ('ins', '🔁 Ещё раз. Медленно.'), ('rec', 60),
         ]),
         ('2. Люди: восемь новых слов', 'input', [
           ('ins', '🔗 Слово → картинка.'),
-          ('match', 'ru-w1l2-s2-match', [('people/girl.svg', '1', 'девочка'), ('people/boy.svg', '2', 'мальчик'), ('people/woman.svg', '3', 'женщина'), ('people/man.svg', '4', 'мужчина'), ('people/student-m.svg', '5', 'студент'), ('people/teacher-f.svg', '6', 'учительница'), ('people/student-f.svg', '7', 'студентка'), ('people/teacher-m.svg', '8', 'учитель')]),
+          ('match', 'ru-w1l2-s2-match', [('people/girl.png', '1', 'девочка'), ('people/boy.png', '2', 'мальчик'), ('people/woman.png', '3', 'женщина'), ('people/man.png', '4', 'мужчина'), ('people/student-m.png', '5', 'студент'), ('people/teacher-f.png', '6', 'учительница'), ('people/student-f.png', '7', 'студентка'), ('people/teacher-m.png', '8', 'учитель')]),
           ('ins', '📚 8 слов. Прочитай, что они значат.'),
                     ('vocab', 'Люди вокруг нас', [{
                                  'word': 'девочка',
@@ -722,14 +722,14 @@ SLIDES = {
     ],
     'el': [
         ('1. Τι κάνεις; Ποιος είναι;', 'warm-up', [
-          ('ins', '👀 Κοίτα. 🎧 Άκου.'), ('img', 'people/woman.svg', 'Μια γυναίκα χαιρετά', 'Αυτή είναι η Άννα.'),
+          ('ins', '👀 Κοίτα. 🎧 Άκου.'), ('img', 'people/woman.png', 'Μια γυναίκα χαιρετά', 'Αυτή είναι η Άννα.'),
           ('quote', ['A: Γεια σου! Τι κάνεις;', 'B: Καλά, ευχαριστώ. Εσύ;', 'A: Καλά, ευχαριστώ.', 'A: Ποια είναι;', 'B: Είναι η Άννα. Είναι δασκάλα.', 'A: Ποιος είναι;', 'B: Είναι ο Νίκος. Είναι μαθητής.', 'A: Χάρηκα!', 'B: Χάρηκα!']),
           ('ins', '🙋 Ρώτα και απάντησε.'), ('inp', 'Τι κάνεις; Καλά, ευχαριστώ. · Ποιος / Ποια είναι; Είναι …'),
           ('ins', '🔁 Άλλη μια φορά. Αργά.'), ('rec', 60),
         ]),
         ('2. Τα πρόσωπα: οκτώ νέες λέξεις', 'input', [
           ('ins', '🔗 Λέξη → εικόνα.'),
-          ('match', 'el-w1l2-s2-match', [('people/girl.svg', '1', 'το κορίτσι'), ('people/boy.svg', '2', 'το αγόρι'), ('people/woman.svg', '3', 'η γυναίκα'), ('people/man.svg', '4', 'ο άντρας'), ('people/student-m.svg', '5', 'ο μαθητής'), ('people/teacher-f.svg', '6', 'η δασκάλα'), ('people/student-f.svg', '7', 'η μαθήτρια'), ('people/teacher-m.svg', '8', 'ο δάσκαλος')]),
+          ('match', 'el-w1l2-s2-match', [('people/girl.png', '1', 'το κορίτσι'), ('people/boy.png', '2', 'το αγόρι'), ('people/woman.png', '3', 'η γυναίκα'), ('people/man.png', '4', 'ο άντρας'), ('people/student-m.png', '5', 'ο μαθητής'), ('people/teacher-f.png', '6', 'η δασκάλα'), ('people/student-f.png', '7', 'η μαθήτρια'), ('people/teacher-m.png', '8', 'ο δάσκαλος')]),
           ('ins', '📚 8 λέξεις. Διάβασε τι σημαίνουν.'),
                     ('vocab', 'Πρόσωπα γύρω μας', [{
                                  'word': 'το κορίτσι',
