@@ -2881,3 +2881,14 @@ opened, on hub, teacher, student, founder and classroom alike. The section now c
 `data-family-key` and all four handlers match `button[data-…]` only. When adding a control inside
 the explorer, give the wrapper a different attribute name and scope `closest` to `button[…]`;
 `tests/course-catalog.click.test.js` mounts the explorer in jsdom and fails if a click is swallowed.
+
+### The founder is a teacher of every language (2026-12-18)
+`profiles.language_access` is a **teacher** column: it names the one or two languages a teacher
+teaches. The founder runs the school and teaches all fourteen, so a founder path must never read
+that column — and a founder account often has it empty. The rule is implemented as an early
+`role === 'founder'` return in `CosyAuth.isCourseAccessible`, `CosyAuth.canAccessCourseId`,
+`CosyCourseCatalog.scopeCourses` and `canOpenCourse`, plus `CosyAccess.isStaff`. A founder also
+sees `not_yet_available` courses and may open a course id the static `FULL_MANIFEST` lacks.
+`tests/founder-teaches-all-languages.test.js` pins it; the teacher case in the same file proves the
+scope did not leak. When adding a role check, write `role === 'teacher' || role === 'founder'`
+(or use `isStaff`), not `role === 'teacher'`.
