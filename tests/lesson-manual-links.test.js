@@ -22,9 +22,10 @@ test('the grammar slide cites the COSYmanuals page it was extracted from', () =>
 });
 
 test('every deck renderer can draw a cosy-link', () => {
-  for (const page of ['student.html', 'teacher.html', 'classroom.html']) {
-    const html = fs.readFileSync(path.join(__dirname, '..', page), 'utf8');
-    assert.ok(html.includes('"cosy-link"'), `${page} renders cosy-link`);
-    assert.ok(html.includes('rel="noopener"'), `${page} opens the manual safely`);
+  // The student and teacher views share one renderer; the classroom keeps its own skin.
+  for (const file of ['shared/js/lesson-render-xml.js', 'classroom.html']) {
+    const html = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+    assert.ok(html.includes('"cosy-link"'), `${file} renders cosy-link`);
+    assert.ok(html.includes('rel="noopener"'), `${file} opens the manual safely`);
   }
 });

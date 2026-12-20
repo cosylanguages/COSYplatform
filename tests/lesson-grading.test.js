@@ -84,10 +84,15 @@ test('the student page keeps the answer and the feedback line for both task type
   const source = fs.readFileSync(path.join(ROOT, 'student.html'), 'utf8');
   assert.match(source, /lesson-grading\.js\?v=/, 'the grader is not loaded');
   assert.match(source, /CosyLessonGrading\.mount\(/, 'the grader is never mounted');
-  assert.match(source, /data-correct-value="\$\{escapeHtml\(correctValue\)\}"/, 'cosy-select does not carry its right option');
+  assert.match(source, /lesson-render-xml\.js\?v=/, 'the student page does not load the renderer');
+
+  const renderer = fs.readFileSync(path.join(ROOT, 'shared/js/lesson-render-xml.js'), 'utf8');
+  assert.match(renderer, /data-correct-value="\$\{escapeHtml\(correctValue\)\}"/, 'cosy-select does not carry its right option');
+  assert.match(renderer, /data-answer="\$\{escapeHtml\(gapAnswer\)\}"/, 'a gap does not carry its answer');
+  assert.equal((renderer.match(/class="cosy-feedback"/g) || []).length >= 2, true, 'a graded control has no feedback line');
+
   assert.match(source, /const inputAnswers = Array\.isArray\(el\.answers\)/, 'a JSON gap does not keep its answers');
   assert.match(source, /data-answer="\$\{escapeHtml\(inputAnswers\)\}"/, 'a JSON gap does not reach the grader');
-  assert.equal((source.match(/class="cosy-feedback"/g) || []).length >= 3, true, 'a graded control has no feedback line');
 });
 
 test('the labels exist in all five locales', () => {

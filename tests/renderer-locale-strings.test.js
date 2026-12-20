@@ -10,16 +10,18 @@ const ROOT = path.join(__dirname, '..');
 // The renderers used to hardcode these English strings, so every Russian, French,
 // Italian and Greek deck showed "Type here..." and "Question". The translations
 // existed in all five locales and nothing referenced them.
+// The student and teacher views are one renderer (shared/js/lesson-render-xml.js), so the
+// copy they ask for lives there; the classroom keeps its own skin.
+const RENDERER = 'shared/js/lesson-render-xml.js';
 const WIRED = [
   { page: 'classroom.html', key: 'lesson.typeHere', literal: '"Type here..."' },
   { page: 'classroom.html', key: 'lesson.questionFallback', literal: '"Question"' },
-  { page: 'student.html', key: 'lesson.typeHere', literal: '"Type here..."' },
-  { page: 'student.html', key: 'lesson.questionFallback', literal: '"Question"' },
-  { page: 'student.html', key: 'lesson.selectPlaceholder', literal: '-- Select option --' },
-  { page: 'student.html', key: 'lesson.essayTopicFallback', literal: '"Writing Assignment"' },
-  { page: 'teacher.html', key: 'lesson.questionFallback', literal: '"Question"' },
-  { page: 'teacher.html', key: 'lesson.studentInputPlaceholder', literal: '"Student input..."' },
-  { page: 'teacher.html', key: 'lesson.correctAnswer', literal: "'Correct Answer'" }
+  { page: RENDERER, key: 'lesson.typeHere', literal: '"Type here..."' },
+  { page: RENDERER, key: 'lesson.questionFallback', literal: '"Question"' },
+  { page: RENDERER, key: 'lesson.selectPlaceholder', literal: '-- Select option --' },
+  { page: RENDERER, key: 'lesson.essayTopicFallback', literal: '"Writing Assignment"' },
+  { page: RENDERER, key: 'lesson.studentInputPlaceholder', literal: '"Student input..."' },
+  { page: RENDERER, key: 'lesson.correctAnswer', literal: "'Correct Answer'" }
 ];
 
 test('renderer UI strings come from the locale dictionaries', () => {
@@ -33,7 +35,7 @@ test('renderer UI strings come from the locale dictionaries', () => {
 });
 
 test('every lesson.* key the renderers ask for exists in all five locales', () => {
-  const pages = ['classroom.html', 'student.html', 'teacher.html'];
+  const pages = ['classroom.html', 'shared/js/lesson-render-xml.js'];
   const keys = new Set();
   for (const page of pages) {
     const source = fs.readFileSync(path.join(ROOT, page), 'utf8');

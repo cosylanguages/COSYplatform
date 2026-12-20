@@ -47,6 +47,9 @@ function loadRenderer(page, name, translations = {}) {
     handleBlankInput: () => {},
     currentRole: 'teacher'
   });
+  // A page's renderer delegates to the shared module; load it first so the page function
+  // is exercised on its real path rather than on a stub.
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'shared/js/lesson-render-xml.js'), 'utf8'), context);
   vm.runInContext(`${functionSource(page, name)}\n;globalThis.__renderer = ${name};`, context);
   return { render: context.__renderer, window, document: window.document };
 }

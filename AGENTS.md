@@ -3413,6 +3413,45 @@ runs the check. After any deck build, run `--write`, then regenerate the artefac
 roadmaps: `node scripts/build-platform-stats.js`, `node scripts/audit-course-families.js`,
 `node scripts/audit-english-courses.js` — their tests fail otherwise.
 
+## One lesson renderer, two views (2026-12-20)
+
+A lesson has two views, the student's and the teacher's, and they are the same content. They used to be
+two hand-copied renderers — `renderXmlNodeToStudentHtml` (326 lines in `student.html`) and
+`renderXmlNodeToTeacherHtml` (245 lines in `teacher.html`) — and the copy had drifted in a way that broke
+the page: the teacher version tested `tag === "cosy-table"` where it meant `tagName`, `tag` is declared
+nowhere, so **every slide carrying a table, sort, image, link or image grid threw a `ReferenceError`** and
+the teacher saw "This lesson could not be loaded". Measured on ten A1 decks: 68 of 94 slides threw.
+
+Both pages now call `shared/js/lesson-render-xml.js`:
+
+```js
+window.CosyLessonRenderXml.render(node, { mode: "student" | "teacher", escapeHtml, lessonText,
+                                          getSavedInput, recordWidget }, pathPrefix)
+```
+
+- `mode: 'student'` keeps every answer in the markup (`data-answer`, `data-correct-value`,
+  `data-correct="1"`) and renders controls, which is what `lesson-grading.js` grades and
+  `lesson-teach.js` reveals. `mode: 'teacher'` renders the answer key in place of the control, plus
+  `<cosy-teacher-notes>` (a student never receives a note).
+- The page supplies `escapeHtml`, `lessonText`, `getSavedInput`, `recordWidget`; the module reads the
+  widgets from the page's globals (`root.CosyLessonSkin`, `root.CosyLessonMatch`, …) so it stays
+  dependency-free and testable in Node.
+- Proof of the extraction: the module's student output is **byte-identical** to the old function on 149
+  real slides across five languages plus a synthetic slide covering all 24 element types; teacher output
+  is byte-identical on the 26 slides the old teacher renderer could survive.
+- `tests/lesson-render-xml.test.js` guards the two views, the note rule, the table/sort/image fix and that
+  each page is a delegation (≤14 lines), not a second renderer. Negative control: restoring the `tag`
+  typo fails 3 of its 7 tests.
+- `tests/helpers/page-renderer.js` now loads the module before the page function, so every existing
+  page-renderer test exercises the real path. Source-grep tests (`renderer-locale-strings`,
+  `lesson-grading`, `lesson-manual-links`) point at the module for the copy it now owns.
+
+Still duplicated, and the next candidates: `renderJsonSlideToStudentHtml` (297 lines) and
+`renderJsonSlideToTeacherHtml` (289 lines) are the same pair for the JSON deck format, and
+`classroom.html` keeps `renderXmlNodeToClassroomHtml` (291) plus `renderJsonSlideToClassroomHtml` (101)
+because the live room skins the same content with its own classes and live-answer hooks. The classroom
+reads `tag` from a declared local, so it does not share the teacher's bug.
+
 ## Slide and task banners (2026-12-20)
 - `section_kind()` in `scripts/lesson-build/week_decks/common.py` classifies a slide as `warm-up`,
   `vocabulary`, `dialogue`, `grammar`, `pronunciation`, `practice`, `outro`, `reading`, `writing` or
