@@ -137,12 +137,12 @@
     return global.COSY_BASE_PATH || '';
   }
 
-  const SECTION_BANNERS = { speaking: 'task-speaking.png', writing: 'task-writing.png' };
+  const SECTION_BANNERS = { speaking: 'task-speaking.png', writing: 'task-writing.png', listening: 'task-listening.png' };
 
   // The banner is decoration: if the file is not deployed the image is dropped on error, so the
   // heading never renders as a broken-image icon.
   function bannerImg(file, className) {
-    return `<img class="${className}" data-task-banner src="${basePath()}shared/img/banners/${file}" alt="" loading="lazy" decoding="async" />`;
+    return `<img class="${className}" data-task-banner src="${basePath()}lessons/_media/banners/${file}" alt="" loading="lazy" decoding="async" />`;
   }
 
   function promptFor(task) {

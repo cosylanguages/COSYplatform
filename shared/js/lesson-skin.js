@@ -397,7 +397,18 @@
   function slideBanner(slide) {
     var src = safeMediaSrc(slide && slide.banner);
     if (!src) return '';
-    return '<figure class="ls-banner"><img src="' + esc(src) + '" alt="' + esc((slide && slide.bannerAlt) || '') + '"></figure>';
+    return '<figure class="ls-banner"><img src="' + esc(src) + '" alt="' + esc((slide && slide.bannerAlt) || '') + '" data-slide-banner></figure>';
+  }
+
+  // A banner is decoration. If the artwork is not deployed the figure is dropped, so a deck that
+  // names a banner the site does not have still renders as a clean slide.
+  if (typeof document !== 'undefined' && document.addEventListener) {
+    document.addEventListener('error', function (event) {
+      var img = event.target;
+      if (img && img.tagName === 'IMG' && img.hasAttribute('data-slide-banner') && img.parentNode) {
+        img.parentNode.remove();
+      }
+    }, true);
   }
 
   /**

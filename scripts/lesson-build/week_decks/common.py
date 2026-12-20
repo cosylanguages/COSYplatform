@@ -231,15 +231,20 @@ _SENSE = {
 # writes its script. A pronunciation blockquote has no turns, so it stays unmarked.
 _SPEAKER_TURN = re.compile(r'^\s*[^\W\d_]\s*:', re.M)
 DIALOGUE_STAGES = ('input', 'reading-listening')
+SPEAKING_STAGES = ('practice', 'freer-practice')
+LANGUAGE_BANNERS = ('vocabulary', 'dialogue', 'grammar')
 
 
 def section_kind(stage, elements):
-    """vocabulary / dialogue / grammar for a section-opening slide, else ''.
+    """vocabulary / dialogue / grammar / reading / pronunciation / speaking / writing, else ''.
 
     The stage says what the slide is for and the widgets say what it holds, so the rule reads both:
     a dialogue is the slide that introduces the script, a word slide carries the picture match, and
-    grammar is a stage of its own. Warm-up, practice, pronunciation and cool-down slides carry no
-    banner.
+    grammar is a stage of its own. Warm-up and cool-down slides carry no banner: the cool-down holds
+    the writing task and the homework note at once, and one slide can only show one banner.
+
+    The first three kinds have per-language artwork ({lang}-grammar.jpg); the task kinds are
+    language-neutral (task-writing.png) because the artwork carries an English word.
     """
     body = ' '.join(elements)
     if stage in DIALOGUE_STAGES:
@@ -250,16 +255,37 @@ def section_kind(stage, elements):
         return 'vocabulary'
     if stage == 'grammar':
         return 'grammar'
+    if stage == 'reading-listening':
+        return 'reading'
+    if stage == 'pronunciation':
+        return 'pronunciation'
+    if '<cosy-essay' in body:
+        return 'writing'
+    if stage in SPEAKING_STAGES and '<cosy-record' in body:
+        return 'speaking'
     return ''
 
 
 def apply_section_banners(deck):
-    """Set a banner on every vocabulary, dialogue and grammar slide that has no banner yet."""
+    """Set a banner on every vocabulary, dialogue, grammar and task slide that has no banner yet.
+
+    Only artwork that is actually in the tree is named: `week1-lesson-content.test.js` fails a deck
+    that points at a missing file, so a task banner goes live the moment its PNG is added and the
+    decks are rebuilt.
+    """
     for index, (_title, stage, elements) in enumerate(deck.slides):
         kind = section_kind(stage, elements)
         if kind and index not in deck.banners:
-            deck.banners[index] = f'{MEDIA}banners/{deck.lang}-{kind}.jpg'
+            path = banner_path(deck.lang, kind)
+            if os.path.exists(os.path.join(REPO, path)):
+                deck.banners[index] = path
     return deck
+
+
+def banner_path(lang, kind):
+    if kind in LANGUAGE_BANNERS:
+        return f'{MEDIA}banners/{lang}-{kind}.jpg'
+    return f'{MEDIA}banners/task-{kind}.png'
 
 
 def _load_cosydata():
