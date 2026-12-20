@@ -2132,6 +2132,20 @@ Three consequences shape what the Studio can be:
   `cosy-pairs`, `cosy-table`), not the plain gap-fill. Only the 111 XML decks carry a key in the file
   (`correct="true"`), which is why the student page can mark those quizzes client-side.
 
+## Reports must say what a learner can reach
+
+`docs/COVERAGE_STATUS.md` measured 126 courses against the theme grid and never said which of
+them a learner can open, so after the hide it presented 61 `not_yet_available` courses (the
+pronunciation decks, the legacy A2 coursebook, the unwritten languages) as ordinary rows next to
+the live ones. `scripts/coverage-status.py` now carries a `status` column read from
+`public/data/course-manifest.json` — `visible`, `hidden` or `unlisted` — and the summary counts
+them (65 visible, 61 hidden, 0 unlisted). A hidden course is still measured, because its syllabus
+exists; the column only says the catalog does not offer it.
+
+That is the rule for every generated report: measure the thing, then say whether it is reachable.
+`docs/ENGLISH_COMPLETION_PLAN.md` already did it (`general-en-a2` hidden, `general-en-a2-curriculum`
+complete), which is why the prose in this file was the stale part, not the report.
+
 ## Materials inventory (measured 2026-12-20)
 
 4 153 deck files: **4 042 JSON and 111 XML**, so the "everything in XML" direction is about 3%

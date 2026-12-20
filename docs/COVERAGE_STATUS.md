@@ -7,139 +7,144 @@ A1 and A2 are measured against their own grids (`unit-slots-a1.json`, `unit-slot
 which include the topics the B1 grid leaves out (family, home, routine, food, clothes, weather,
 places). B1, C1 and C2 share `unit-slots.json`: C-level reuses the B1 themes with a new
 macro-function. An empty slot means no unit carries that theme, not that the course is bad.
+`status` is what the manifest says about reach: `visible` courses are in the catalog,
+`hidden` ones carry `not_yet_available` (the 105 pronunciation decks, the legacy A2
+coursebook, and the unwritten languages), and `unlisted` has a curriculum but no manifest
+entry. A hidden course can still be measured here; a learner cannot open it.
 
-| course | level | lessons | units | themed | grammar-only | slots | missing |
-|---|---|---|---|---|---|---|---|
-| general-fr-a1 | A1 | 143 | 24 | 16 | 0 | 13/13 | - |
-| general-ru-a1 | A1 | 143 | 24 | 16 | 0 | 13/13 | - |
-| general-en-a1 | A1 | 181 | 24 | 16 | 0 | 12/13 | t04 |
-| general-it-a1 | A1 | 66 | 14 | 10 | 3 | 9/13 | t06, t07, t09, t11 |
-| general-el-a1 | A1 | 66 | 14 | 3 | 10 | 1/13 | t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
-| discussion-en-a1 | A1 | 0 | 1 | 0 | 1 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
-| general-ba-a1 | A1 | 40 | 6 | 0 | 6 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
-| general-br-a1 | A1 | 65 | 13 | 0 | 13 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
-| general-de-a1 | A1 | 65 | 13 | 0 | 13 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
-| general-es-a1 | A1 | 65 | 13 | 0 | 13 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
-| general-hy-a1 | A1 | 40 | 6 | 0 | 6 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
-| general-ka-a1 | A1 | 40 | 6 | 0 | 6 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
-| general-pt-a1 | A1 | 65 | 13 | 0 | 13 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
-| general-tt-a1 | A1 | 40 | 6 | 0 | 6 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
-| pronunciation-en-a1 | A1 | 8 | 3 | 0 | 3 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
-| pronunciation-fr-a1 | A1 | 18 | 4 | 0 | 4 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
-| pronunciation-ru-a1 | A1 | 5 | 2 | 0 | 2 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
-| spoken-en-a1 | A1 | 49 | 8 | 0 | 8 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
-| spoken-fr-a1 | A1 | 30 | 6 | 0 | 6 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
-| spoken-ru-a1 | A1 | 30 | 6 | 0 | 6 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
-| travelling-en-a1 | A1 | 20 | 5 | 0 | 5 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
-| travelling-fr-a1 | A1 | 20 | 5 | 0 | 5 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
-| travelling-ru-a1 | A1 | 20 | 5 | 0 | 5 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
-| general-fr-a2 | A2 | 65 | 13 | 12 | 0 | 11/13 | t09, t11 |
-| general-ru-a2 | A2 | 65 | 13 | 12 | 0 | 10/13 | t09, t11, t15 |
-| general-en-a2 | A2 | 141 | 11 | 11 | 0 | 9/13 | t02, t09, t11, t17 |
-| general-el-a2 | A2 | 65 | 13 | 6 | 7 | 4/13 | t02, t06, t09, t10, t11, t12, t14, t15, t17 |
-| general-it-a2 | A2 | 65 | 13 | 5 | 8 | 4/13 | t01, t02, t03, t06, t09, t11, t12, t14, t15 |
-| discussion-en-a2 | A2 | 8 | 1 | 0 | 1 | 0/13 | t01, t02, t03, t06, t08, t09, t10, t11, t12, t13, t14, t15, t17 |
-| general-br-a2 | A2 | 65 | 13 | 0 | 13 | 0/13 | t01, t02, t03, t06, t08, t09, t10, t11, t12, t13, t14, t15, t17 |
-| general-de-a2 | A2 | 65 | 13 | 0 | 13 | 0/13 | t01, t02, t03, t06, t08, t09, t10, t11, t12, t13, t14, t15, t17 |
-| general-es-a2 | A2 | 65 | 13 | 0 | 13 | 0/13 | t01, t02, t03, t06, t08, t09, t10, t11, t12, t13, t14, t15, t17 |
-| general-pt-a2 | A2 | 65 | 13 | 0 | 13 | 0/13 | t01, t02, t03, t06, t08, t09, t10, t11, t12, t13, t14, t15, t17 |
-| pronunciation-en-a2 | A2 | 6 | 2 | 0 | 2 | 0/13 | t01, t02, t03, t06, t08, t09, t10, t11, t12, t13, t14, t15, t17 |
-| pronunciation-fr-a2 | A2 | 10 | 3 | 0 | 3 | 0/13 | t01, t02, t03, t06, t08, t09, t10, t11, t12, t13, t14, t15, t17 |
-| pronunciation-ru-a2 | A2 | 5 | 2 | 0 | 2 | 0/13 | t01, t02, t03, t06, t08, t09, t10, t11, t12, t13, t14, t15, t17 |
-| relocation-en-a2 | A2 | 2 | 1 | 0 | 1 | 0/13 | t01, t02, t03, t06, t08, t09, t10, t11, t12, t13, t14, t15, t17 |
-| spoken-en-a2 | A2 | 98 | 7 | 0 | 7 | 0/13 | t01, t02, t03, t06, t08, t09, t10, t11, t12, t13, t14, t15, t17 |
-| spoken-fr-a2 | A2 | 30 | 6 | 0 | 6 | 0/13 | t01, t02, t03, t06, t08, t09, t10, t11, t12, t13, t14, t15, t17 |
-| spoken-ru-a2 | A2 | 30 | 6 | 0 | 6 | 0/13 | t01, t02, t03, t06, t08, t09, t10, t11, t12, t13, t14, t15, t17 |
-| travelling-en-a2 | A2 | 20 | 5 | 0 | 5 | 0/13 | t01, t02, t03, t06, t08, t09, t10, t11, t12, t13, t14, t15, t17 |
-| travelling-fr-a2 | A2 | 20 | 5 | 0 | 5 | 0/13 | t01, t02, t03, t06, t08, t09, t10, t11, t12, t13, t14, t15, t17 |
-| travelling-ru-a2 | A2 | 20 | 5 | 0 | 5 | 0/13 | t01, t02, t03, t06, t08, t09, t10, t11, t12, t13, t14, t15, t17 |
-| general-fr-b1 | B1 | 65 | 13 | 13 | 0 | 13/13 | - |
-| general-en-b1 | B1 | 120 | 11 | 11 | 0 | 11/13 | t17, t18 |
-| general-ru-b1 | B1 | 65 | 13 | 11 | 0 | 11/13 | t10, t06 |
-| general-it-b1 | B1 | 65 | 13 | 6 | 7 | 5/13 | t01, t08, t10, t06, t20, t21, t17, t18 |
-| discussion-en-b1 | B1 | 28 | 1 | 0 | 1 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| exam-en-b1 | B1 | 25 | 5 | 0 | 5 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| exam-fr-b1 | B1 | 25 | 5 | 0 | 5 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| general-br-b1 | B1 | 65 | 13 | 0 | 13 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| general-de-b1 | B1 | 65 | 13 | 0 | 13 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| general-el-b1 | B1 | 65 | 13 | 0 | 13 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| general-es-b1 | B1 | 65 | 13 | 0 | 13 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| general-pt-b1 | B1 | 65 | 13 | 0 | 13 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| professional-en-b1 | B1 | 32 | 8 | 0 | 8 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| professional-fr-b1 | B1 | 24 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| professional-ru-b1 | B1 | 24 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| pronunciation-en-b1 | B1 | 6 | 2 | 0 | 2 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| pronunciation-fr-b1 | B1 | 10 | 3 | 0 | 3 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| pronunciation-ru-b1 | B1 | 3 | 1 | 0 | 1 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| relocation-en-b1 | B1 | 2 | 1 | 0 | 1 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| spoken-en-b1 | B1 | 303 | 24 | 0 | 24 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| spoken-fr-b1 | B1 | 30 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| spoken-ru-b1 | B1 | 30 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| travelling-en-b1 | B1 | 20 | 5 | 0 | 5 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| travelling-fr-b1 | B1 | 20 | 5 | 0 | 5 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| travelling-ru-b1 | B1 | 20 | 5 | 0 | 5 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| general-en-b2 | B2 | 160 | 22 | 14 | 3 | 13/13 | - |
-| general-fr-b2 | B2 | 65 | 13 | 10 | 0 | 9/13 | t13, t08, t10, t06 |
-| general-ru-b2 | B2 | 65 | 13 | 9 | 0 | 9/13 | t13, t08, t10, t06 |
-| discussion-en-b2 | B2 | 15 | 1 | 0 | 1 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| exam-en-b2 | B2 | 25 | 5 | 0 | 5 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| exam-fr-b2 | B2 | 25 | 5 | 0 | 5 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| general-ba-b2 | B2 | 21 | 7 | 0 | 7 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| general-br-b2 | B2 | 65 | 13 | 0 | 13 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| general-de-b2 | B2 | 65 | 13 | 0 | 13 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| general-es-b2 | B2 | 65 | 13 | 0 | 13 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| general-pt-b2 | B2 | 65 | 13 | 0 | 13 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| general-tt-b2 | B2 | 21 | 7 | 0 | 7 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| professional-en-b2 | B2 | 32 | 8 | 0 | 8 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| professional-fr-b2 | B2 | 24 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| professional-ru-b2 | B2 | 24 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| pronunciation-en-b2 | B2 | 5 | 2 | 0 | 2 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| pronunciation-fr-b2 | B2 | 10 | 3 | 0 | 3 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| pronunciation-ru-b2 | B2 | 3 | 1 | 0 | 1 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| relocation-en-b2 | B2 | 2 | 1 | 0 | 1 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| spoken-en-b2 | B2 | 69 | 9 | 0 | 9 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| spoken-fr-b2 | B2 | 30 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| spoken-ru-b2 | B2 | 30 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| general-fr-c1 | C1 | 65 | 13 | 8 | 0 | 8/13 | t13, t19, t08, t10, t06 |
-| general-ru-c1 | C1 | 65 | 13 | 8 | 0 | 8/13 | t13, t19, t08, t10, t06 |
-| general-en-c1 | C1 | 94 | 8 | 5 | 0 | 5/13 | t01, t13, t15, t19, t08, t10, t06, t21 |
-| discussion-en-c1 | C1 | 7 | 1 | 0 | 1 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| exam-en-c1 | C1 | 25 | 5 | 0 | 5 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| exam-fr-c1 | C1 | 25 | 5 | 0 | 5 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| general-de-c1 | C1 | 65 | 13 | 0 | 13 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| general-es-c1 | C1 | 65 | 13 | 0 | 13 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| general-hy-c1 | C1 | 21 | 7 | 0 | 7 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| general-ka-c1 | C1 | 21 | 7 | 0 | 7 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| general-pt-c1 | C1 | 65 | 13 | 0 | 13 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| professional-en-c1 | C1 | 24 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| professional-fr-c1 | C1 | 24 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| professional-ru-c1 | C1 | 24 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| pronunciation-en-c1 | C1 | 3 | 1 | 0 | 1 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| pronunciation-fr-c1 | C1 | 5 | 2 | 0 | 2 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| pronunciation-ru-c1 | C1 | 2 | 1 | 0 | 1 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| relocation-en-c1 | C1 | 1 | 1 | 0 | 1 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| spoken-en-c1 | C1 | 75 | 23 | 0 | 23 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| spoken-fr-c1 | C1 | 30 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| spoken-ru-c1 | C1 | 30 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| general-en-c2 | C2 | 65 | 13 | 7 | 0 | 7/13 | t01, t19, t08, t10, t06, t21 |
-| general-fr-c2 | C2 | 65 | 13 | 7 | 0 | 7/13 | t01, t19, t08, t10, t06, t21 |
-| general-ru-c2 | C2 | 65 | 13 | 7 | 0 | 7/13 | t01, t19, t08, t10, t06, t21 |
-| discussion-en-c2 | C2 | 0 | 1 | 0 | 1 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| exam-en-c2 | C2 | 25 | 5 | 0 | 5 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| exam-fr-c2 | C2 | 25 | 5 | 0 | 5 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| professional-en-c2 | C2 | 24 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| professional-fr-c2 | C2 | 24 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| professional-ru-c2 | C2 | 24 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| pronunciation-en-c2 | C2 | 2 | 1 | 0 | 1 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| pronunciation-fr-c2 | C2 | 6 | 1 | 0 | 1 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| pronunciation-ru-c2 | C2 | 2 | 1 | 0 | 1 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| spoken-en-c2 | C2 | 30 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| spoken-fr-c2 | C2 | 30 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
-| spoken-ru-c2 | C2 | 30 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| course | level | status | lessons | units | themed | grammar-only | slots | missing |
+|---|---|---|---|---|---|---|---|---|
+| general-fr-a1 | A1 | visible | 143 | 24 | 16 | 0 | 13/13 | - |
+| general-ru-a1 | A1 | visible | 143 | 24 | 16 | 0 | 13/13 | - |
+| general-en-a1 | A1 | visible | 181 | 24 | 16 | 0 | 12/13 | t04 |
+| general-it-a1 | A1 | visible | 66 | 14 | 10 | 3 | 9/13 | t06, t07, t09, t11 |
+| general-el-a1 | A1 | visible | 66 | 14 | 3 | 10 | 1/13 | t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
+| discussion-en-a1 | A1 | hidden | 0 | 1 | 0 | 1 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
+| general-ba-a1 | A1 | hidden | 40 | 6 | 0 | 6 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
+| general-br-a1 | A1 | hidden | 65 | 13 | 0 | 13 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
+| general-de-a1 | A1 | visible | 65 | 13 | 0 | 13 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
+| general-es-a1 | A1 | visible | 65 | 13 | 0 | 13 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
+| general-hy-a1 | A1 | hidden | 40 | 6 | 0 | 6 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
+| general-ka-a1 | A1 | hidden | 40 | 6 | 0 | 6 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
+| general-pt-a1 | A1 | visible | 65 | 13 | 0 | 13 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
+| general-tt-a1 | A1 | hidden | 40 | 6 | 0 | 6 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
+| pronunciation-en-a1 | A1 | hidden | 8 | 3 | 0 | 3 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
+| pronunciation-fr-a1 | A1 | hidden | 18 | 4 | 0 | 4 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
+| pronunciation-ru-a1 | A1 | hidden | 5 | 2 | 0 | 2 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
+| spoken-en-a1 | A1 | visible | 49 | 8 | 0 | 8 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
+| spoken-fr-a1 | A1 | visible | 30 | 6 | 0 | 6 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
+| spoken-ru-a1 | A1 | hidden | 30 | 6 | 0 | 6 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
+| travelling-en-a1 | A1 | visible | 20 | 5 | 0 | 5 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
+| travelling-fr-a1 | A1 | visible | 20 | 5 | 0 | 5 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
+| travelling-ru-a1 | A1 | hidden | 20 | 5 | 0 | 5 | 0/13 | t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t13, t14 |
+| general-fr-a2 | A2 | visible | 65 | 13 | 12 | 0 | 11/13 | t09, t11 |
+| general-ru-a2 | A2 | visible | 65 | 13 | 12 | 0 | 10/13 | t09, t11, t15 |
+| general-en-a2 | A2 | hidden | 141 | 11 | 11 | 0 | 9/13 | t02, t09, t11, t17 |
+| general-el-a2 | A2 | visible | 65 | 13 | 6 | 7 | 4/13 | t02, t06, t09, t10, t11, t12, t14, t15, t17 |
+| general-it-a2 | A2 | visible | 65 | 13 | 5 | 8 | 4/13 | t01, t02, t03, t06, t09, t11, t12, t14, t15 |
+| discussion-en-a2 | A2 | visible | 8 | 1 | 0 | 1 | 0/13 | t01, t02, t03, t06, t08, t09, t10, t11, t12, t13, t14, t15, t17 |
+| general-br-a2 | A2 | hidden | 65 | 13 | 0 | 13 | 0/13 | t01, t02, t03, t06, t08, t09, t10, t11, t12, t13, t14, t15, t17 |
+| general-de-a2 | A2 | hidden | 65 | 13 | 0 | 13 | 0/13 | t01, t02, t03, t06, t08, t09, t10, t11, t12, t13, t14, t15, t17 |
+| general-es-a2 | A2 | hidden | 65 | 13 | 0 | 13 | 0/13 | t01, t02, t03, t06, t08, t09, t10, t11, t12, t13, t14, t15, t17 |
+| general-pt-a2 | A2 | hidden | 65 | 13 | 0 | 13 | 0/13 | t01, t02, t03, t06, t08, t09, t10, t11, t12, t13, t14, t15, t17 |
+| pronunciation-en-a2 | A2 | hidden | 6 | 2 | 0 | 2 | 0/13 | t01, t02, t03, t06, t08, t09, t10, t11, t12, t13, t14, t15, t17 |
+| pronunciation-fr-a2 | A2 | hidden | 10 | 3 | 0 | 3 | 0/13 | t01, t02, t03, t06, t08, t09, t10, t11, t12, t13, t14, t15, t17 |
+| pronunciation-ru-a2 | A2 | hidden | 5 | 2 | 0 | 2 | 0/13 | t01, t02, t03, t06, t08, t09, t10, t11, t12, t13, t14, t15, t17 |
+| relocation-en-a2 | A2 | hidden | 2 | 1 | 0 | 1 | 0/13 | t01, t02, t03, t06, t08, t09, t10, t11, t12, t13, t14, t15, t17 |
+| spoken-en-a2 | A2 | visible | 98 | 7 | 0 | 7 | 0/13 | t01, t02, t03, t06, t08, t09, t10, t11, t12, t13, t14, t15, t17 |
+| spoken-fr-a2 | A2 | visible | 30 | 6 | 0 | 6 | 0/13 | t01, t02, t03, t06, t08, t09, t10, t11, t12, t13, t14, t15, t17 |
+| spoken-ru-a2 | A2 | hidden | 30 | 6 | 0 | 6 | 0/13 | t01, t02, t03, t06, t08, t09, t10, t11, t12, t13, t14, t15, t17 |
+| travelling-en-a2 | A2 | visible | 20 | 5 | 0 | 5 | 0/13 | t01, t02, t03, t06, t08, t09, t10, t11, t12, t13, t14, t15, t17 |
+| travelling-fr-a2 | A2 | visible | 20 | 5 | 0 | 5 | 0/13 | t01, t02, t03, t06, t08, t09, t10, t11, t12, t13, t14, t15, t17 |
+| travelling-ru-a2 | A2 | hidden | 20 | 5 | 0 | 5 | 0/13 | t01, t02, t03, t06, t08, t09, t10, t11, t12, t13, t14, t15, t17 |
+| general-fr-b1 | B1 | visible | 65 | 13 | 13 | 0 | 13/13 | - |
+| general-en-b1 | B1 | visible | 120 | 11 | 11 | 0 | 11/13 | t17, t18 |
+| general-ru-b1 | B1 | visible | 65 | 13 | 11 | 0 | 11/13 | t10, t06 |
+| general-it-b1 | B1 | visible | 65 | 13 | 6 | 7 | 5/13 | t01, t08, t10, t06, t20, t21, t17, t18 |
+| discussion-en-b1 | B1 | visible | 28 | 1 | 0 | 1 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| exam-en-b1 | B1 | visible | 25 | 5 | 0 | 5 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| exam-fr-b1 | B1 | visible | 25 | 5 | 0 | 5 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| general-br-b1 | B1 | hidden | 65 | 13 | 0 | 13 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| general-de-b1 | B1 | hidden | 65 | 13 | 0 | 13 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| general-el-b1 | B1 | visible | 65 | 13 | 0 | 13 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| general-es-b1 | B1 | hidden | 65 | 13 | 0 | 13 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| general-pt-b1 | B1 | hidden | 65 | 13 | 0 | 13 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| professional-en-b1 | B1 | visible | 32 | 8 | 0 | 8 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| professional-fr-b1 | B1 | visible | 24 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| professional-ru-b1 | B1 | hidden | 24 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| pronunciation-en-b1 | B1 | hidden | 6 | 2 | 0 | 2 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| pronunciation-fr-b1 | B1 | hidden | 10 | 3 | 0 | 3 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| pronunciation-ru-b1 | B1 | hidden | 3 | 1 | 0 | 1 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| relocation-en-b1 | B1 | hidden | 2 | 1 | 0 | 1 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| spoken-en-b1 | B1 | visible | 303 | 24 | 0 | 24 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| spoken-fr-b1 | B1 | visible | 30 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| spoken-ru-b1 | B1 | visible | 30 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| travelling-en-b1 | B1 | visible | 20 | 5 | 0 | 5 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| travelling-fr-b1 | B1 | visible | 20 | 5 | 0 | 5 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| travelling-ru-b1 | B1 | hidden | 20 | 5 | 0 | 5 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| general-en-b2 | B2 | visible | 160 | 22 | 14 | 3 | 13/13 | - |
+| general-fr-b2 | B2 | visible | 65 | 13 | 10 | 0 | 9/13 | t13, t08, t10, t06 |
+| general-ru-b2 | B2 | visible | 65 | 13 | 9 | 0 | 9/13 | t13, t08, t10, t06 |
+| discussion-en-b2 | B2 | visible | 15 | 1 | 0 | 1 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| exam-en-b2 | B2 | visible | 25 | 5 | 0 | 5 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| exam-fr-b2 | B2 | visible | 25 | 5 | 0 | 5 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| general-ba-b2 | B2 | hidden | 21 | 7 | 0 | 7 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| general-br-b2 | B2 | hidden | 65 | 13 | 0 | 13 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| general-de-b2 | B2 | hidden | 65 | 13 | 0 | 13 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| general-es-b2 | B2 | hidden | 65 | 13 | 0 | 13 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| general-pt-b2 | B2 | hidden | 65 | 13 | 0 | 13 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| general-tt-b2 | B2 | hidden | 21 | 7 | 0 | 7 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| professional-en-b2 | B2 | visible | 32 | 8 | 0 | 8 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| professional-fr-b2 | B2 | visible | 24 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| professional-ru-b2 | B2 | hidden | 24 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| pronunciation-en-b2 | B2 | hidden | 5 | 2 | 0 | 2 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| pronunciation-fr-b2 | B2 | hidden | 10 | 3 | 0 | 3 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| pronunciation-ru-b2 | B2 | hidden | 3 | 1 | 0 | 1 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| relocation-en-b2 | B2 | hidden | 2 | 1 | 0 | 1 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| spoken-en-b2 | B2 | visible | 69 | 9 | 0 | 9 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| spoken-fr-b2 | B2 | visible | 30 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| spoken-ru-b2 | B2 | hidden | 30 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| general-fr-c1 | C1 | visible | 65 | 13 | 8 | 0 | 8/13 | t13, t19, t08, t10, t06 |
+| general-ru-c1 | C1 | visible | 65 | 13 | 8 | 0 | 8/13 | t13, t19, t08, t10, t06 |
+| general-en-c1 | C1 | visible | 94 | 8 | 5 | 0 | 5/13 | t01, t13, t15, t19, t08, t10, t06, t21 |
+| discussion-en-c1 | C1 | visible | 7 | 1 | 0 | 1 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| exam-en-c1 | C1 | visible | 25 | 5 | 0 | 5 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| exam-fr-c1 | C1 | visible | 25 | 5 | 0 | 5 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| general-de-c1 | C1 | hidden | 65 | 13 | 0 | 13 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| general-es-c1 | C1 | hidden | 65 | 13 | 0 | 13 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| general-hy-c1 | C1 | hidden | 21 | 7 | 0 | 7 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| general-ka-c1 | C1 | hidden | 21 | 7 | 0 | 7 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| general-pt-c1 | C1 | hidden | 65 | 13 | 0 | 13 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| professional-en-c1 | C1 | visible | 24 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| professional-fr-c1 | C1 | visible | 24 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| professional-ru-c1 | C1 | hidden | 24 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| pronunciation-en-c1 | C1 | hidden | 3 | 1 | 0 | 1 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| pronunciation-fr-c1 | C1 | hidden | 5 | 2 | 0 | 2 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| pronunciation-ru-c1 | C1 | hidden | 2 | 1 | 0 | 1 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| relocation-en-c1 | C1 | hidden | 1 | 1 | 0 | 1 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| spoken-en-c1 | C1 | visible | 75 | 23 | 0 | 23 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| spoken-fr-c1 | C1 | visible | 30 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| spoken-ru-c1 | C1 | hidden | 30 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| general-en-c2 | C2 | visible | 65 | 13 | 7 | 0 | 7/13 | t01, t19, t08, t10, t06, t21 |
+| general-fr-c2 | C2 | visible | 65 | 13 | 7 | 0 | 7/13 | t01, t19, t08, t10, t06, t21 |
+| general-ru-c2 | C2 | visible | 65 | 13 | 7 | 0 | 7/13 | t01, t19, t08, t10, t06, t21 |
+| discussion-en-c2 | C2 | hidden | 0 | 1 | 0 | 1 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| exam-en-c2 | C2 | visible | 25 | 5 | 0 | 5 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| exam-fr-c2 | C2 | visible | 25 | 5 | 0 | 5 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| professional-en-c2 | C2 | visible | 24 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| professional-fr-c2 | C2 | visible | 24 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| professional-ru-c2 | C2 | hidden | 24 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| pronunciation-en-c2 | C2 | hidden | 2 | 1 | 0 | 1 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| pronunciation-fr-c2 | C2 | hidden | 6 | 1 | 0 | 1 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| pronunciation-ru-c2 | C2 | hidden | 2 | 1 | 0 | 1 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| spoken-en-c2 | C2 | visible | 30 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| spoken-fr-c2 | C2 | visible | 30 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
+| spoken-ru-c2 | C2 | hidden | 30 | 6 | 0 | 6 | 0/13 | t01, t13, t15, t19, t08, t10, t06, t20, t16, t21, t17, t18, t22 |
 
 ## What the table says
 
 - 126 courses measured: 51 subject courses (`general-*`) and 75 single-strand courses (pronunciation, spoken, discussion, travelling, professional, exam, relocation). The latter are not expected to carry the 13-theme grid, so they are measured but excluded from the summary.
+- of the 126 measured courses, 65 are visible in the catalog, 61 hidden and 0 unlisted.
 - 4 subject course(s) cover all 13 slots: general-fr-a1, general-ru-a1, general-fr-b1, general-en-b2.
 - 27 further subject courses (ba, br, de, es, hy, ka, pt, tt) are outside the current publishing plan and are not summarised.
 - listing courses (en, fr, ru, it, el) - median slots covered per level: A1 12/13, A2 9/13, B1 11/13, B2 9/13, C1 8/13, C2 7/13.
