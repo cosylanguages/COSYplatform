@@ -175,6 +175,7 @@ def convert(path: str, unit: str | None = None) -> dict:
             "id": f"{root.get('id')}-slide-{index}",
             "title": slide.get("title") or f"{index}. {slide.get('stage', 'stage').title()}",
             "stage": STAGE_MAP.get(slide.get("stage") or "", slide.get("stage") or "input"),
+            "banner": slide.get("banner") or "",
             "duration": int(slide.get("duration") or 0) or 10,
             "mode": slide.get("mode") or root.get("default-mode") or "all",
             "elements": elements,

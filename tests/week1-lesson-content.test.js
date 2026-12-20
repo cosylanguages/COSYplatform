@@ -157,3 +157,37 @@ for (const deck of DECKS) {
     });
   }
 }
+
+test('every banner a deck names is a file that exists', () => {
+  const dirs = fs.readdirSync(path.join(root, 'lessons'))
+    .filter((name) => /^general-.*-a1$/.test(name));
+  assert.ok(dirs.length >= 5, 'the five A1 course folders are missing');
+  const missing = [];
+  let banners = 0;
+  for (const dir of dirs) {
+    const full = path.join(root, 'lessons', dir);
+    for (const file of fs.readdirSync(full).filter((n) => n.endsWith('.xml'))) {
+      const xml = read(path.join('lessons', dir, file));
+      for (const [, src] of xml.matchAll(/\bbanner="([^"]*)"/g)) {
+        banners += 1;
+        if (!fs.existsSync(path.join(root, src))) missing.push(`${file}: ${src}`);
+      }
+    }
+  }
+  assert.ok(banners > 0, 'no deck carries a banner');
+  assert.deepEqual(missing, []);
+});
+
+test('each language has its three section banners, and lesson 3 keeps its cover', () => {
+  for (const lang of ['en', 'fr', 'it', 'ru', 'el']) {
+    for (const section of ['vocabulary', 'dialogue', 'grammar']) {
+      const file = path.join(root, 'lessons/_media/banners', `${lang}-${section}.jpg`);
+      assert.ok(fs.existsSync(file), `missing ${lang}-${section}.jpg`);
+    }
+    assert.ok(fs.existsSync(path.join(root, 'lessons/_media/banners', `${lang}-a1-w1-l3.jpg`)),
+      `missing the ${lang} lesson 3 cover`);
+  }
+  const l3 = read(path.join('lessons/general-english-a1/en-a1-w1-l3-my-family.xml'));
+  const first = /<cosy-slide\b[^>]*>/.exec(l3)[0];
+  assert.match(first, /banner="lessons\/_media\/banners\/en-a1-w1-l3\.jpg"/);
+});

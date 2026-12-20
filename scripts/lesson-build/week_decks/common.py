@@ -8,6 +8,7 @@ sentences.
     python3 scripts/lesson-build/build_week_decks.py --lesson l3 [--lang el] [--write]
 """
 import os
+import re
 import xml.sax.saxutils as sx
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
@@ -224,6 +225,41 @@ _COSYDATA = None
 _SENSE = {
     ('en', 'cold'): 'adjective',
 }
+
+
+# A dialogue is a blockquote with speaker turns in it (`A: Hello!`), which is how every language
+# writes its script. A pronunciation blockquote has no turns, so it stays unmarked.
+_SPEAKER_TURN = re.compile(r'^\s*[^\W\d_]\s*:', re.M)
+DIALOGUE_STAGES = ('input', 'reading-listening')
+
+
+def section_kind(stage, elements):
+    """vocabulary / dialogue / grammar for a section-opening slide, else ''.
+
+    The stage says what the slide is for and the widgets say what it holds, so the rule reads both:
+    a dialogue is the slide that introduces the script, a word slide carries the picture match, and
+    grammar is a stage of its own. Warm-up, practice, pronunciation and cool-down slides carry no
+    banner.
+    """
+    body = ' '.join(elements)
+    if stage in DIALOGUE_STAGES:
+        quotes = re.findall(r'<cosy-blockquote>(.*?)</cosy-blockquote>', body, re.S)
+        if any(len(_SPEAKER_TURN.findall(q)) >= 2 for q in quotes):
+            return 'dialogue'
+    if stage == 'input' and ('cosy-match' in body or 'cosy-pairs' in body):
+        return 'vocabulary'
+    if stage == 'grammar':
+        return 'grammar'
+    return ''
+
+
+def apply_section_banners(deck):
+    """Set a banner on every vocabulary, dialogue and grammar slide that has no banner yet."""
+    for index, (_title, stage, elements) in enumerate(deck.slides):
+        kind = section_kind(stage, elements)
+        if kind and index not in deck.banners:
+            deck.banners[index] = f'{MEDIA}banners/{deck.lang}-{kind}.jpg'
+    return deck
 
 
 def _load_cosydata():

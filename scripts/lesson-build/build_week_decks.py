@@ -14,7 +14,7 @@ import os
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from week_decks.common import Deck, LANGUAGES  # noqa: E402
+from week_decks.common import Deck, LANGUAGES, apply_section_banners  # noqa: E402
 
 LESSONS = {
     'l1': 'week_decks.l1_hello',
@@ -50,7 +50,7 @@ def main():
     for lesson in lessons:
         module = importlib.import_module(LESSONS[lesson])
         for lang in langs:
-            deck = module.build(lang)
+            deck = apply_section_banners(module.build(lang))
             assert isinstance(deck, Deck), lesson
             xml = deck.xml()
             if args.write:

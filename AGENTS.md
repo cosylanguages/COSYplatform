@@ -571,6 +571,14 @@ practice, `What is it? It is …` with `but`/`or`, gender, sounds, the menu + fr
   with `lessons/`. Only the opening slide carries one. Deck modules set it with `deck.banners = {0: …}`
   in `Deck.xml()`. Banners live in `lessons/_media/banners/` and ship as JPEG q88: the same artwork as
   PNG is 1.1 MB against 190 KB.
+- **Section banners are assigned, not hand-written.** `apply_section_banners()` in
+  `week_decks/common.py` puts `{lang}-vocabulary.jpg` on an `input` slide carrying `cosy-match` or
+  `cosy-pairs`, `{lang}-dialogue.jpg` on an `input` slide carrying `cosy-blockquote`, and
+  `{lang}-grammar.jpg` on every `grammar` stage slide. The three drawings are the same in all five
+  languages; only the word changes, so a new language needs three images and nothing else. The cover
+  banner on lesson 3's first slide is set by the module and wins over the rule.
+- **The banner is capped at 34vh with a centre crop.** Uncapped, a 16:9 picture pushed the exercise
+  under the fold on a 1000 px laptop; the word sits left of centre, so the crop keeps it.
 - **Wordlist rows carry a picture.** `cosy-vocabulary-item` accepts `icon="lessons/_media/week1/…"`;
   the student renderer prints a 56 × 42 icon before the term (a landscape box, because the A1
   commissioned cards are 4:3). The icons are the same OpenMoji files

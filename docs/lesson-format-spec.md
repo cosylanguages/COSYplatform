@@ -21,6 +21,27 @@ A lesson consists of ordered slides/stages with mode and duration tags.
 
 ---
 
+## Slide banners
+
+`banner` puts a picture across the top of a slide, above the numbered header. The path must start
+with `lessons/` — it goes through the same `safeMediaSrc` gate as every other picture — and a
+missing file simply renders nothing. Only the slide that needs it carries one.
+
+Two kinds are in use:
+
+- **A cover** on the opening slide of a lesson (`en-a1-w1-l3.jpg`: "It's my family"). One per deck,
+  set by the lesson module.
+- **A section banner** on every vocabulary, dialogue and grammar slide (`{lang}-vocabulary.jpg`,
+  `{lang}-dialogue.jpg`, `{lang}-grammar.jpg`). The word is in the language of the deck. The deck
+  builder assigns these itself — `apply_section_banners()` in `week_decks/common.py` reads the stage
+  and the widgets the module already wrote: a `grammar` stage is grammar, an `input` slide with a
+  `cosy-match` or `cosy-pairs` is vocabulary, an `input` slide with a `cosy-blockquote` is dialogue.
+  Warm-up, practice, pronunciation and cool-down slides carry none. A module can override any
+  assignment by setting `deck.banners` before the builder runs.
+
+The picture is capped at `34vh` and centre-cropped, so the task under it stays above the fold on a
+laptop.
+
 ## Lesson Stages & Taxonomy
 
 Slides use the standard `stage` attribute to designate lesson progression. See [Lesson Stage Taxonomy](lesson-stage-taxonomy.md) for full CELTA 6-stage alignment.
