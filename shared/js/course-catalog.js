@@ -361,7 +361,7 @@
             '<span class="cosy-explorer__arrow" aria-hidden="true">' + (open ? '→' : '·') + '</span></button>' +
             '<div class="cosy-explorer__slot" hidden></div></div>';
         }).join('');
-        return '<section class="cosy-explorer__family" data-family="' + esc(family.key) + '">' +
+        return '<section class="cosy-explorer__family" data-family-key="' + esc(family.key) + '">' +
           '<header class="cosy-explorer__family-head"><div><h3>' + esc(familyLabel) + '</h3><p>' + esc(family.blurb) + '</p></div>' +
           '<span>' + esc(plural(labels, rows.length)) + '</span></header>' +
           '<div class="cosy-explorer__rows">' + body + '</div></section>';
@@ -389,7 +389,7 @@
     }
 
     rootEl.addEventListener('click', function (event) {
-      var langButton = event.target.closest('[data-lang]');
+      var langButton = event.target.closest('button[data-lang]');
       if (langButton) {
         state.lang = langButton.getAttribute('data-lang');
         state.query = '';
@@ -400,20 +400,20 @@
         if (onLanguageChange) onLanguageChange(state.lang);
         return;
       }
-      var familyButton = event.target.closest('[data-family]');
+      var familyButton = event.target.closest('button[data-family]');
       if (familyButton) {
         state.family = familyButton.getAttribute('data-family');
         state.level = '';
         render();
         return;
       }
-      var levelButton = event.target.closest('[data-level]');
+      var levelButton = event.target.closest('button[data-level]');
       if (levelButton) {
         state.level = levelButton.getAttribute('data-level');
         render();
         return;
       }
-      var courseButton = event.target.closest('[data-course-id]');
+      var courseButton = event.target.closest('button[data-course-id]');
       if (courseButton && !courseButton.disabled) {
         pick(courseButton.getAttribute('data-course-id'), courseButton.parentElement.querySelector('.cosy-explorer__slot'));
       }
