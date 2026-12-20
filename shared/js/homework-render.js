@@ -137,6 +137,14 @@
     return global.COSY_BASE_PATH || '';
   }
 
+  const SECTION_BANNERS = { speaking: 'task-speaking.png', writing: 'task-writing.png' };
+
+  // The banner is decoration: if the file is not deployed the image is dropped on error, so the
+  // heading never renders as a broken-image icon.
+  function bannerImg(file, className) {
+    return `<img class="${className}" data-task-banner src="${basePath()}shared/img/banners/${file}" alt="" loading="lazy" decoding="async" />`;
+  }
+
   function promptFor(task) {
     if (!task) return '';
     return task.promptKey ? t(task.promptKey, task.promptParams || {}) : (task.prompt || '');
@@ -435,6 +443,7 @@
 
   function renderSectionHeader(section, state) {
     const done = sectionDone({ sections: [section] }, state, section.id);
+    const banner = SECTION_BANNERS[section.id];
     return `
       <div class="hw-section__head">
         <div>
@@ -443,6 +452,7 @@
         </div>
         <span class="hw-section__state ${done ? 'is-done' : ''}">${done ? 'Done' : 'To do'}</span>
       </div>
+      ${banner ? bannerImg(banner, 'hw-task-banner') : ''}
     `;
   }
 
@@ -474,6 +484,7 @@
 
         <main class="hw-main">
           <section class="hw-hero">
+            ${bannerImg('task-homework.png', 'hw-hero__banner')}
             <div class="hw-hero__copy">
               <p class="hw-eyebrow">${escapeHtml(t('homework.kicker'))} · ${escapeHtml(lesson.level || '')}</p>
               <h1>${escapeHtml(lesson.title)}</h1>

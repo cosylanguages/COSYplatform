@@ -364,6 +364,12 @@
   }
 
   function bindEvents(authData, state) {
+    // Task banners are decoration; a missing file must not leave a broken-image icon behind.
+    document.addEventListener('error', (event) => {
+      const img = event.target;
+      if (img && img.tagName === 'IMG' && img.hasAttribute('data-task-banner')) img.remove();
+    }, true);
+
     document.addEventListener('input', (event) => {
       const field = event.target.getAttribute('data-hw-field');
       if (field && field !== 'correction') {

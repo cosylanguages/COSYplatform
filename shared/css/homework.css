@@ -90,6 +90,26 @@ body.hw-body {
 
 .hw-hero--inbox { grid-template-columns: 1fr; }
 
+.hw-hero__banner {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: clamp(96px, 16vw, 148px);
+  object-fit: cover;
+  object-position: center;
+  border-radius: 18px;
+  background: var(--hw-cream);
+}
+
+.hw-task-banner {
+  width: 100%;
+  height: clamp(74px, 12vw, 112px);
+  object-fit: cover;
+  object-position: center;
+  border-radius: 14px;
+  margin: 0 0 16px;
+  background: var(--hw-cream);
+}
+
 .hw-eyebrow {
   margin: 0 0 8px;
   color: var(--hw-blue);
