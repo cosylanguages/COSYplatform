@@ -67,7 +67,11 @@ for (const [asset, versions] of [...refs].sort()) {
   const hash = sha(asset);
   next.assets[asset] = { version, sha: hash };
   const was = previous.assets[asset];
-  if (was && was.sha !== hash && was.version === version) {
+  if (!was) {
+    // A new asset used to be recorded on the next --update and never checked in between, so the
+    // one file nobody had a hash for was the one that could drift. Record it in the same commit.
+    failures.push(`${asset}: referenced with ?v=${version} but not recorded — run --update`);
+  } else if (was.sha !== hash && was.version === version) {
     failures.push(`${asset}: content changed, ?v= is still ${version} — bump it to ${bump(version)}`);
   }
 }
