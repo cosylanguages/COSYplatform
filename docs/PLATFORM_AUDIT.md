@@ -196,7 +196,13 @@ consolidates it should be the only one to touch it.
 conversion; it is to label the in-page view a block check and let "Preview as a student" open the
 published lesson, which the publish panel already links to. This needs a product decision.
 
-**What is missing for the method the decks use.** The document is a flat `blocks[]` list: no slides,
-no stages, and no ordering beyond array position. Every XML deck the platform ships is built as
-slides with stages (warm-up → cool-down), and the classroom's journey rail reads those stages, so a
-Studio lesson cannot produce the shape the rest of the catalogue has.
+**Slides and stages — done.** The document keeps `slides: [{ id, title, stage }]`, each block
+carries its `slideId`, and `shared/js/studio-deck.js` flattens that into the `blocks` array the
+publish function reads (`slideId`, `slideStart`, `slideTitle`, `slideStage`).
+`20261221000000_publish_studio_slides.sql` opens a slide on `slideStart` and appends elements to the
+last slide otherwise, so a lesson now publishes the author's slides and the journey rail's own
+stage names. An untouched old draft is turned into one *derived* slide per block and sends no
+grouping, so it republishes exactly as it did — `slide-<n>`, `Part N`, empty stage. The migration is
+a mechanical copy of the previous one with two hunks (the slide append and the teacher-note index);
+`supabase/tests/studio_slides.test.sql` covers both paths for CI, and there is no Postgres here, so
+that test has not been run in this sandbox.

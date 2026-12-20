@@ -2132,6 +2132,35 @@ Three consequences shape what the Studio can be:
   `cosy-pairs`, `cosy-table`), not the plain gap-fill. Only the 111 XML decks carry a key in the file
   (`correct="true"`), which is why the student page can mark those quizzes client-side.
 
+## Studio lessons are slides with stages
+
+`shared/js/studio-deck.js` (`CosyStudioDeck`) owns the shape. The authoring document keeps
+`slides: [{ id, title, stage }]` and every block carries `slideId`; `flatten()` rewrites `blocks`
+for the publish function, which reads `blocks`, not `slides`. The grouping travels on each block as
+`slideId`, `slideStart` (first block of its slide), `slideTitle` and `slideStage`, and
+`publish_lesson_studio_draft` (`20261221000000_publish_studio_slides.sql`) opens a slide when
+`slideStart` is true and appends elements to the last slide otherwise.
+
+Stages come from `CosyStudioDeck.STAGES`, which is the classroom journey rail's own vocabulary
+(`warm-up`, `recycling`, `input`, `pronunciation`, `grammar`, `reading-listening`, `practice`,
+`freer-practice`, `production`, `cool-down`), so a Studio lesson shows the same stage labels as a
+built deck.
+
+**An untouched old draft must republish byte-identically.** `ensureSlides` therefore turns a
+`blocks`-only document into **one derived slide per block**, and `flatten` sends no slide id, title
+or stage for a derived slide — the publish function then builds `slide-<n>` / `Part N` / `''`
+exactly as before. The first edit on the rail (add, rename, stage, move, remove, or moving a block
+to another slide) calls `markAuthored`, and the slides become the author's own.
+
+The Studio preview groups by slide and names the stage, so an author sees the shape the learner
+will get. The preview is still its own renderer (see the audit document); the published lesson is
+what a student actually loads.
+
+The migration is a **mechanical copy** of `20261123000000` with two hunks: the slide append and the
+teacher-note index (a note now attaches to the slide, not the block number). It was generated from
+that file rather than retyped, and `supabase/tests/studio_slides.test.sql` exercises both paths for
+`supabase test db`; there is no Postgres in this sandbox, so that test has not been run here.
+
 ## Every answer is graded the moment it is given
 
 No task ships a Check button. `shared/js/lesson-grading.js` (`CosyLessonGrading`) owns the rule for

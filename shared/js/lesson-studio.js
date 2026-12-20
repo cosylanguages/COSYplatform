@@ -312,6 +312,8 @@
   function renderVisual() {
     const host = $('block-list');
     host.innerHTML = '';
+    if (window.CosyStudioDeck) window.CosyStudioDeck.ensureSlides(state.doc);
+    renderSlideRail(host);
     if (!state.doc.blocks.length) {
       const empty = document.createElement('p');
       empty.className = 'studio-empty';
@@ -347,7 +349,18 @@
       teacher_note: 'Teacher Note (not shown to students)'
     };
 
+    let renderedSlide = null;
     state.doc.blocks.forEach((block, index) => {
+      if (block.slideId !== renderedSlide) {
+        renderedSlide = block.slideId;
+        const slide = (state.doc.slides || []).find((sl) => sl.id === block.slideId);
+        if (slide) {
+          const band = document.createElement('div');
+          band.className = 'studio-slide-band';
+          band.textContent = 'Slide ' + ((state.doc.slides || []).indexOf(slide) + 1) + (slide.title ? ' · ' + slide.title : '') + (slide.stage ? ' — ' + window.CosyStudioDeck.stageLabel(slide.stage) : '');
+          host.appendChild(band);
+        }
+      }
       const card = document.createElement('article');
       card.className = 'studio-block-card';
       card.setAttribute('data-type', block.type);
@@ -366,7 +379,22 @@
       const remove = document.createElement('button');
       remove.type = 'button'; remove.textContent = '×'; remove.title = 'Remove block';
       remove.addEventListener('click', () => { state.doc.blocks.splice(index, 1); changed(); });
-      controls.append(up, down, remove);
+      const slidePick = document.createElement('select');
+      slidePick.title = 'Slide this block belongs to';
+      slidePick.setAttribute('aria-label', 'Slide for block ' + (index + 1));
+      (state.doc.slides || []).forEach((slide, sIdx) => {
+        const opt = document.createElement('option');
+        opt.value = slide.id;
+        opt.textContent = 'Slide ' + (sIdx + 1) + (slide.title ? ' · ' + slide.title : '');
+        if (slide.id === block.slideId) opt.selected = true;
+        slidePick.appendChild(opt);
+      });
+      slidePick.addEventListener('change', () => {
+        if (window.CosyStudioDeck) window.CosyStudioDeck.markAuthored(state.doc);
+        block.slideId = slidePick.value;
+        changed();
+      });
+      controls.append(slidePick, up, down, remove);
       head.append(name, controls);
       card.appendChild(head);
 
@@ -1099,7 +1127,20 @@
     host.appendChild(meta);
 
     let shown = 0;
+    let previewSlide = null;
     state.doc.blocks.forEach((block, index) => {
+      // The preview shows the same slide grouping the published lesson will have.
+      if (window.CosyStudioDeck && block.slideId !== previewSlide) {
+        previewSlide = block.slideId;
+        const slide = (state.doc.slides || []).find((sl) => sl.id === block.slideId);
+        if (slide) {
+          const band = document.createElement('h4');
+          band.className = 'preview-slide-title';
+          const stage = slide.stage ? window.CosyStudioDeck.stageLabel(slide.stage) : '';
+          band.textContent = 'Slide ' + ((state.doc.slides || []).indexOf(slide) + 1) + (slide.title ? ' · ' + slide.title : '') + (stage ? ' — ' + stage : '');
+          host.appendChild(band);
+        }
+      }
       // A teacher note is not a slide: students never get it, so it is skipped in the student view.
       if (block.type === 'teacher_note' && previewMode !== 'teacher') return;
       const item = document.createElement('section');
@@ -1361,12 +1402,115 @@
     $('save-status').textContent = 'Unsaved changes';
   }
 
+  /** A block moves inside its own slide: swapping with a block from another slide
+   *  would silently reassign it, which is not what the arrow promises. */
   function moveBlock(index, delta) {
-    const next = index + delta;
-    if (next < 0 || next >= state.doc.blocks.length) return;
-    const [block] = state.doc.blocks.splice(index, 1);
-    state.doc.blocks.splice(next, 0, block);
+    const block = state.doc.blocks[index];
+    if (!block) return;
+    let target = -1;
+    for (let i = index + delta; i >= 0 && i < state.doc.blocks.length; i += delta) {
+      if (state.doc.blocks[i].slideId === block.slideId) { target = i; break; }
+    }
+    if (target === -1) return;
+    state.doc.blocks.splice(index, 1);
+    state.doc.blocks.splice(target, 0, block);
     changed();
+  }
+
+  /** Rebuild the block order from the slide order, so a slide move keeps its blocks together. */
+  function syncBlockOrderToSlides() {
+    const deck = window.CosyStudioDeck;
+    if (!deck) return;
+    const grouped = deck.groupBlocks(state.doc).map((group) => group.blocks);
+    state.doc.blocks = grouped.reduce((all, blocks) => all.concat(blocks), []);
+  }
+
+  function moveSlide(index, delta) {
+    const slides = state.doc.slides || [];
+    const next = index + delta;
+    if (next < 0 || next >= slides.length) return;
+    if (window.CosyStudioDeck) window.CosyStudioDeck.markAuthored(state.doc);
+    const [slide] = slides.splice(index, 1);
+    slides.splice(next, 0, slide);
+    syncBlockOrderToSlides();
+    changed();
+  }
+
+  /** Removing a slide keeps its blocks: they move to the neighbouring slide. */
+  function removeSlide(index) {
+    const slides = state.doc.slides || [];
+    if (slides.length < 2) return;
+    if (window.CosyStudioDeck) window.CosyStudioDeck.markAuthored(state.doc);
+    const [gone] = slides.splice(index, 1);
+    const survivor = slides[Math.min(index, slides.length - 1)];
+    state.doc.blocks.forEach((block) => { if (block.slideId === gone.id) block.slideId = survivor.id; });
+    syncBlockOrderToSlides();
+    changed();
+  }
+
+  function renderSlideRail(host) {
+    const deck = window.CosyStudioDeck;
+    if (!deck) return;
+    const rail = document.createElement('section');
+    rail.className = 'studio-slide-rail';
+    const head = document.createElement('div');
+    head.className = 'studio-slide-rail-head';
+    const title = document.createElement('strong');
+    title.textContent = 'Slides';
+    const add = document.createElement('button');
+    add.type = 'button';
+    add.className = 'studio-button studio-button-secondary';
+    add.textContent = '+ Slide';
+    add.addEventListener('click', () => {
+      deck.markAuthored(state.doc);
+      state.doc.slides.push(deck.newSlide(state.doc.slides.length));
+      changed();
+    });
+    head.append(title, add);
+    rail.appendChild(head);
+
+    state.doc.slides.forEach((slide, index) => {
+      const row = document.createElement('div');
+      row.className = 'studio-slide-row';
+      const num = document.createElement('span');
+      num.className = 'studio-slide-num';
+      num.textContent = String(index + 1);
+
+      const name = document.createElement('input');
+      name.value = slide.title || '';
+      name.placeholder = 'Slide title';
+      name.setAttribute('aria-label', 'Title for slide ' + (index + 1));
+      name.addEventListener('input', () => { deck.markAuthored(state.doc); slide.title = name.value; changed(false); });
+
+      const stage = document.createElement('select');
+      stage.setAttribute('aria-label', 'Stage for slide ' + (index + 1));
+      const none = document.createElement('option');
+      none.value = '';
+      none.textContent = 'No stage';
+      stage.appendChild(none);
+      deck.STAGES.forEach((entry) => {
+        const opt = document.createElement('option');
+        opt.value = entry.id;
+        opt.textContent = entry.label;
+        if (slide.stage === entry.id) opt.selected = true;
+        stage.appendChild(opt);
+      });
+      stage.addEventListener('change', () => { deck.markAuthored(state.doc); slide.stage = stage.value; changed(); });
+
+      const up = document.createElement('button');
+      up.type = 'button'; up.textContent = '↑'; up.title = 'Move slide up'; up.disabled = index === 0;
+      up.addEventListener('click', () => moveSlide(index, -1));
+      const down = document.createElement('button');
+      down.type = 'button'; down.textContent = '↓'; down.title = 'Move slide down'; down.disabled = index === state.doc.slides.length - 1;
+      down.addEventListener('click', () => moveSlide(index, 1));
+      const remove = document.createElement('button');
+      remove.type = 'button'; remove.textContent = '×'; remove.title = 'Remove slide (its blocks move to the next slide)'; remove.disabled = state.doc.slides.length < 2;
+      remove.addEventListener('click', () => removeSlide(index));
+
+      row.append(num, name, stage, up, down, remove);
+      rail.appendChild(row);
+    });
+    host.appendChild(rail);
   }
 
   function setMode(mode) {
@@ -1397,6 +1541,7 @@
   }
 
   async function loadDraft(id) {
+    // a draft written before slides existed carries only `blocks`
     state.lessonId = id;
     let saved = null;
     try {
@@ -1439,6 +1584,11 @@
       $('save-status').textContent = error;
       return false;
     }
+    const slideProblem = window.CosyStudioDeck ? window.CosyStudioDeck.validateSlides(doc) : '';
+    if (slideProblem) {
+      $('save-status').textContent = slideProblem;
+      return false;
+    }
     state.doc = doc;
     const serialized = JSON.stringify(doc);
     try { localStorage.setItem(storageKey(), serialized); } catch (e) { /* browser storage may be disabled */ }
@@ -1456,7 +1606,7 @@
         title: doc.title,
         language: doc.language,
         level: doc.level,
-        document: doc,
+        document: window.CosyStudioDeck ? window.CosyStudioDeck.flatten(doc) : doc,
         updated_at: new Date().toISOString()
       }, { onConflict: 'id' });
       if (saveError) throw saveError;
@@ -1547,11 +1697,11 @@ function normalizeLanguage(value) {
       }
     });
     $('add-text').addEventListener('click', () => {
-      state.doc.blocks.push({ id: makeId(), type: 'text', content: 'Write your lesson text here.' });
+      state.doc.blocks.push({ id: makeId(), slideId: currentSlideId(), type: 'text', content: 'Write your lesson text here.' });
       changed();
     });
     $('add-blank').addEventListener('click', () => {
-      state.doc.blocks.push({ id: makeId(), type: 'fill_blank', prompt: 'Complete the sentence: ___', answers: ['answer'] });
+      state.doc.blocks.push({ id: makeId(), slideId: currentSlideId(), type: 'fill_blank', prompt: 'Complete the sentence: ___', answers: ['answer'] });
       changed();
     });
     const addVocabBtn = $('add-vocab');
@@ -1559,6 +1709,7 @@ function normalizeLanguage(value) {
       addVocabBtn.addEventListener('click', () => {
         state.doc.blocks.push({
           id: makeId(),
+          slideId: currentSlideId(),
           type: 'vocab_list',
           items: [{ word: 'Discovery', definition: 'The act of finding or learning something for the first time.', example: 'The discovery of the new particle amazed scientists.' }]
         });
@@ -1616,9 +1767,14 @@ function normalizeLanguage(value) {
         changed();
       });
     }
-    const addBlockButton = (id, make) => {
+    function currentSlideId() {
+    const slides = state.doc.slides || [];
+    return slides.length ? slides[slides.length - 1].id : null;
+  }
+
+  const addBlockButton = (id, make) => {
       const el = $(id);
-      if (el) el.addEventListener('click', () => { state.doc.blocks.push(Object.assign({ id: makeId() }, make())); changed(); });
+      if (el) el.addEventListener('click', () => { state.doc.blocks.push(Object.assign({ id: makeId(), slideId: currentSlideId() }, make())); changed(); });
     };
     addBlockButton('add-truefalse', () => ({ type: 'true_false', statements: [{ text: 'The sun is a star.', answer: true }, { text: 'Paris is in Spain.', answer: false }] }));
     addBlockButton('add-wordorder', () => ({ type: 'word_order', sentences: ['I would like a coffee'] }));
@@ -1642,6 +1798,7 @@ function normalizeLanguage(value) {
       addCorrectionBtn.addEventListener('click', () => {
         state.doc.blocks.push({
           id: makeId(),
+          slideId: currentSlideId(),
           type: 'correction',
           pairs: [{ incorrect: 'The AI is more better than human.', correct: 'The AI is much better than a human.' }]
         });
