@@ -1921,8 +1921,8 @@ eight routine verbs from lesson 9 and asks morning or evening.
 | 14 | days of the week | `le lundi` / `lundi` | routine verbs, ordinals, time | done |
 | 15 | seasons and months | `au printemps` / `en été`, dates | ordinals, months, numbers | done |
 | 16 | the weather | `il fait froid` / `il pleut`, `il y a du vent` | seasons, `il y a`, `il fait` | done |
-| 17 | clothes | `je porte`, colour agreement | weather, numbers/prices | next |
-| 18 | food | partitives `du / de la / des` | café words (lesson 1), numbers | todo |
+| 17 | clothes | `je porte`, colour agreement | weather, numbers/prices | done |
+| 18 | food | partitives `du / de la / des` | café words (lesson 1), numbers | next |
 
 Lessons 14 and 15 follow the same pattern as 13: twelve drawn pictures in `lessons/_media/days/`
 (calendar pages 1–7 from Monday, plus today/tomorrow/yesterday) and `lessons/_media/seasons/`
@@ -1935,6 +1935,12 @@ Lesson 16 adds `lessons/_media/weather/` — sun, cloud, rain, snow, wind, storm
 thermometers, umbrella, rainbow, a television. Its trap is «il fait froid» against «il pleut»: an
 adjective takes «il fait», a rain or snow verb takes nothing, and no language agrees on the
 impersonal — Russian drops the verb entirely («холодно»), Greek uses a noun («κάνει κρύο»).
+
+Lesson 17 opens week 5 (`WEEK_LABELS` gained a fifth entry) and adds `lessons/_media/clothes/`.
+Its new rule is colour agreement — the first place a beginner meets an adjective that follows the
+noun and copies its gender — so the English lesson takes the opposite tack and shows that English
+has nothing to agree. The glosses say where each thing is worn («on le porte sur les jambes»), which
+is the only way a line drawing of a shirt and a line drawing of a coat stay apart.
 
 Two traps worth keeping: the day pictures are numbered from Monday, which an American learner's
 calendar does not do (the English note says so), and `time-afternoon` had to become a clock at 3:00

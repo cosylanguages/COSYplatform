@@ -29,15 +29,19 @@ COURSES = [
 
 WEEK_LABELS = {
     'en': ['Week 1 — First contact', 'Week 2 — Work and the city', 'Week 3 — Everyday life',
-           'Week 4 — Time and seasons'],
+           'Week 4 — Time and seasons', 'Week 5 — Clothes and food'],
     'fr': ['Semaine 1 — Premier contact', 'Semaine 2 — Le travail et la ville',
-           'Semaine 3 — La vie quotidienne', 'Semaine 4 — Le temps et les saisons'],
+           'Semaine 3 — La vie quotidienne', 'Semaine 4 — Le temps et les saisons',
+           'Semaine 5 — Les vêtements et la nourriture'],
     'it': ['Settimana 1 — Primo contatto', 'Settimana 2 — Il lavoro e la città',
-           'Settimana 3 — La vita quotidiana', 'Settimana 4 — Il tempo e le stagioni'],
+           'Settimana 3 — La vita quotidiana', 'Settimana 4 — Il tempo e le stagioni',
+           'Settimana 5 — I vestiti e il cibo'],
     'ru': ['Неделя 1 — Первый контакт', 'Неделя 2 — Работа и город',
-           'Неделя 3 — Повседневная жизнь', 'Неделя 4 — Время и времена года'],
+           'Неделя 3 — Повседневная жизнь', 'Неделя 4 — Время и времена года',
+           'Неделя 5 — Одежда и еда'],
     'el': ['Εβδομάδα 1 — Πρώτη επαφή', 'Εβδομάδα 2 — Η δουλειά και η πόλη',
-           'Εβδομάδα 3 — Η καθημερινή ζωή', 'Εβδομάδα 4 — Ο χρόνος και οι εποχές'],
+           'Εβδομάδα 3 — Η καθημερινή ζωή', 'Εβδομάδα 4 — Ο χρόνος και οι εποχές',
+           'Εβδομάδα 5 — Τα ρούχα και το φαγητό'],
 }
 
 WEEK_FILE = re.compile(r'^[a-z]{2}-a1-w(\d)-l(\d)-([a-z0-9-]+)\.xml$')

@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="fr-a1-w5-l1-les-vetements" level="A1" language="fr"
+             title="Semaine 5 · Leçon 1 — Les vêtements" unit="Semaine 5 — Les vêtements et la nourriture">
+  <cosy-slide id="fr-a1-w5-l1-les-vetements-s1" title="1. Qu’est-ce que tu portes ?" stage="warm-up" banner="lessons/_media/banners/task-warm-up.jpg">
+    <cosy-instruction>👀 Regarde. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : Qu’est-ce que tu portes aujourd’hui ?
+    B : Une chemise noire et un pantalon bleu.
+    A : Il fait froid dehors ?
+    B : Oui, je porte un manteau.
+    A : Et en été ?
+    B : Un t-shirt et une jupe.</cosy-blockquote>
+    <cosy-instruction>🙋 Dis-le.</cosy-instruction>
+    <cosy-input placeholder="Aujourd’hui, je porte … ."></cosy-input>
+    <cosy-instruction>🔁 Encore une fois. Doucement.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w5-l1-les-vetements-s2" title="2. Douze vêtements" stage="input" banner="lessons/_media/banners/fr-vocabulary.jpg">
+    <cosy-instruction>🔗 Mot → image.</cosy-instruction>
+    <cosy-match id="fr-w5l1-match">
+      <cosy-match-item src="lessons/_media/clothes/clothes-shirt.svg" alt="1" answer="une chemise"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-trousers.svg" alt="2" answer="un pantalon"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-dress.svg" alt="3" answer="une robe"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-coat.svg" alt="4" answer="un manteau"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-shoe.svg" alt="5" answer="des chaussures"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-hat.svg" alt="6" answer="un chapeau"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-scarf.svg" alt="7" answer="une écharpe"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-socks.svg" alt="8" answer="des chaussettes"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-tshirt.svg" alt="9" answer="un t-shirt"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-skirt.svg" alt="10" answer="une jupe"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-gloves.svg" alt="11" answer="des gants"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-bag.svg" alt="12" answer="un sac"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 mots. Lis ce qu’ils veulent dire.</cosy-instruction>
+    <cosy-vocabulary title="Les vêtements" language="fr">
+      <cosy-vocabulary-item word="une chemise" icon="lessons/_media/clothes/clothes-shirt.svg" pos="noun" cosydata="fr:chemise:noun" definition="Vêtement à boutons pour le haut du corps." example="Il porte une chemise blanche très élégante."/>
+      <cosy-vocabulary-item word="un pantalon" icon="lessons/_media/clothes/clothes-trousers.svg" pos="noun" cosydata="fr:pantalon:noun" definition="Vêtement recouvrant les deux jambes séparément." example="Mon nouveau pantalon bleu est très confortable."/>
+      <cosy-vocabulary-item word="une robe" icon="lessons/_media/clothes/clothes-dress.svg" pos="noun" cosydata="fr:robe:noun" definition="Vêtement de femme d'une seule pièce." example="Elle a acheté une belle robe rouge."/>
+      <cosy-vocabulary-item word="un manteau" icon="lessons/_media/clothes/clothes-coat.svg" pos="noun" cosydata="fr:manteau:noun" definition="Vêtement chaud porté par-dessus les autres en hiver." example="Son grand manteau le protège du vent."/>
+      <cosy-vocabulary-item word="des chaussures" icon="lessons/_media/clothes/clothes-shoe.svg" pos="noun" cosydata="fr:chaussures:noun" definition="Objets servant à se chausser les pieds." example="J'enlève mes chaussures en entrant à la maison."/>
+      <cosy-vocabulary-item word="un chapeau" icon="lessons/_media/clothes/clothes-hat.svg" pos="noun" cosydata="fr:chapeau:noun" definition="Un objet pour la tête." example="Il met un chapeau de paille sous le soleil."/>
+      <cosy-vocabulary-item word="une écharpe" icon="lessons/_media/clothes/clothes-scarf.svg" pos="noun" cosydata="fr:echarpe:noun" definition="Vêtement chaud autour du cou." example="Elle met une écharpe rouge en hiver."/>
+      <cosy-vocabulary-item word="des chaussettes" icon="lessons/_media/clothes/clothes-socks.svg" pos="noun" cosydata="fr:chaussettes:noun" definition="Vêtements de tricot couvrant le pied et le bas de la jambe." example="Il met des chaussettes chaudes en hiver."/>
+      <cosy-vocabulary-item word="un t-shirt" icon="lessons/_media/clothes/clothes-tshirt.svg" pos="noun" cosydata="fr:t-shirt:noun" definition="Vêtement léger avec des manches courtes." example="Ce t-shirt blanc est très confortable."/>
+      <cosy-vocabulary-item word="une jupe" icon="lessons/_media/clothes/clothes-skirt.svg" pos="noun" cosydata="fr:jupe:noun" definition="Vêtement de femme qui descend du corps." example="Cette jupe courte est parfaite pour l'été."/>
+      <cosy-vocabulary-item word="des gants" icon="lessons/_media/clothes/clothes-gloves.svg" pos="noun" cosydata="fr:gants:noun" definition="Accessoires couvrant la main pour la protéger du froid." example="Mes gants en cuir me tiennent bien chaud."/>
+      <cosy-vocabulary-item word="un sac" icon="lessons/_media/clothes/clothes-bag.svg" pos="noun" cosydata="fr:sac:noun" definition="Un objet pour porter des choses." example="Elle met ses livres dans son sac d'école."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Relie les paires.</cosy-instruction>
+    <cosy-pairs id="fr-w5l1-pairs">
+      <cosy-pair left="chemise" right="boutons"/>
+      <cosy-pair left="chaussures" right="pieds"/>
+      <cosy-pair left="chapeau" right="tête"/>
+      <cosy-pair left="gants" right="mains"/>
+      </cosy-pairs>
+    <cosy-instruction>↔️ Douze vêtements : relie chaque vêtement à l’endroit où on le porte.</cosy-instruction>
+    <cosy-pairs id="fr-w5l1-definitions">
+      <cosy-pair left="une chemise" right="on la porte au travail, avec des boutons"/>
+      <cosy-pair left="un pantalon" right="on le porte sur les jambes"/>
+      <cosy-pair left="une robe" right="une seule pièce, pour une femme"/>
+      <cosy-pair left="un manteau" right="on le porte quand il fait froid"/>
+      <cosy-pair left="des chaussures" right="on les porte aux pieds"/>
+      <cosy-pair left="un chapeau" right="on le porte sur la tête"/>
+      <cosy-pair left="une écharpe" right="on la porte autour du cou"/>
+      <cosy-pair left="des chaussettes" right="on les porte sous les chaussures"/>
+      <cosy-pair left="un t-shirt" right="à manches courtes, sans boutons"/>
+      <cosy-pair left="une jupe" right="une seule pièce, courte, pour une femme"/>
+      <cosy-pair left="des gants" right="on les porte aux mains en hiver"/>
+      <cosy-pair left="un sac" right="on met ses affaires dedans"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w5-l1-les-vetements-s3" title="3. Je porte" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
+    <cosy-instruction>🔑 Lis la règle.</cosy-instruction>
+    <ul>
+          <li><strong>Je porte</strong> un manteau en hiver.</li>
+          <li>je porte · tu portes · il porte · nous portons · vous portez · ils portent</li>
+          <li><strong>porter</strong> = avoir sur soi : un vêtement, des lunettes, un sac.</li>
+          <li>On ne dit pas « je mets un manteau » pour l’habitude : « je mets » = l’action.</li>
+        </ul>
+    <p><strong>Porter</strong> décrit ce qu’on a sur soi : je porte un manteau. <strong>Mettre</strong> décrit l’action de s’habiller : je mets mon manteau. Pour décrire, on utilise toujours <strong>porter</strong>.</p>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Je … un manteau en hiver.</cosy-test-question-text>
+            <cosy-test-item correct="true">porte</cosy-test-item>
+            <cosy-test-item>portes</cosy-test-item>
+            <cosy-test-item>porter</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Nous … des chaussures noires.</cosy-test-question-text>
+            <cosy-test-item correct="true">portons</cosy-test-item>
+            <cosy-test-item>portez</cosy-test-item>
+            <cosy-test-item>portent</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Il … une chemise blanche.</cosy-test-question-text>
+            <cosy-test-item correct="true">porte</cosy-test-item>
+            <cosy-test-item>portes</cosy-test-item>
+            <cosy-test-item>portent</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/presente-verbes-er.html" label="La règle : les verbes en -er"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w5-l1-les-vetements-s4" title="4. Une chemise blanche" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
+    <cosy-instruction>🔑 Lis la règle.</cosy-instruction>
+    <ul>
+          <li><strong>une chemise blanche</strong> · <strong>un pantalon noir</strong></li>
+          <li><strong>des chaussures noires</strong></li>
+          <li>La couleur vient <strong>après</strong> le nom et s’accorde.</li>
+          <li>blanc → blanche, blancs, blanches · noir → noire, noirs, noires</li>
+        </ul>
+    <p>En français, l’adjectif de couleur suit le nom et copie son genre : <strong>une chemise blanche</strong> (féminin), <strong>un pantalon noir</strong> (masculin), <strong>des chaussures noires</strong> (pluriel).</p>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>une chemise …</cosy-test-question-text>
+            <cosy-test-item correct="true">blanche</cosy-test-item>
+            <cosy-test-item>blanc</cosy-test-item>
+            <cosy-test-item>blancs</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>un pantalon …</cosy-test-question-text>
+            <cosy-test-item correct="true">noir</cosy-test-item>
+            <cosy-test-item>noire</cosy-test-item>
+            <cosy-test-item>noirs</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>des chaussures …</cosy-test-question-text>
+            <cosy-test-item correct="true">noires</cosy-test-item>
+            <cosy-test-item>noir</cosy-test-item>
+            <cosy-test-item>noire</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/adjectifs-accord.html" label="La règle : l’accord des adjectifs"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w5-l1-les-vetements-s5" title="5. Entraînement : ce que je porte" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>✅ Tu as compris ?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Je … des lunettes.</cosy-test-question-text>
+            <cosy-test-item correct="true">porte</cosy-test-item>
+            <cosy-test-item>portes</cosy-test-item>
+            <cosy-test-item>porter</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>une jupe …</cosy-test-question-text>
+            <cosy-test-item correct="true">rouge</cosy-test-item>
+            <cosy-test-item>rouges</cosy-test-item>
+            <cosy-test-item>rouge de</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>des gants …</cosy-test-question-text>
+            <cosy-test-item correct="true">noirs</cosy-test-item>
+            <cosy-test-item>noir</cosy-test-item>
+            <cosy-test-item>noires</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Je porte un manteau en hiver.</cosy-select-item-title>
+      <cosy-select-item-title>Je porte un manteaux en hiver.</cosy-select-item-title>
+      <cosy-select-item-title correct="true">une chemise blanche</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Lis : A + B. Puis changez.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w5-l1-les-vetements-s6" title="6. Les sons : ch, ou et les nasales" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+    <cosy-instruction>🔊 Écoute. Répète avec moi.</cosy-instruction>
+    <cosy-blockquote>chemise /ʃə.miz/ — ch = /ʃ/
+    chaussures /ʃo.syʁ/ — « au » = /o/
+    manteau /mɑ̃.to/ — nasale + eau muet
+    écharpe /e.ʃaʁp/ — le r
+    gants /ɡɑ̃/ — le t est muet</cosy-blockquote>
+    <ul>
+          <li><strong>gants</strong> : le <strong>t</strong> ne s’entend pas.</li>
+          <li><strong>manteau</strong> : « an » est nasal, « eau » se dit /o/.</li>
+          <li><strong>chemise</strong> et <strong>chaussures</strong> commencent par /ʃ/.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Dans « gants », le t …</cosy-test-question-text>
+            <cosy-test-item correct="true">est muet</cosy-test-item>
+            <cosy-test-item>s’entend</cosy-test-item>
+            <cosy-test-item>devient s</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>« manteau » a …</cosy-test-question-text>
+            <cosy-test-item correct="true">une nasale</cosy-test-item>
+            <cosy-test-item>deux nasales</cosy-test-item>
+            <cosy-test-item>aucune nasale</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w5-l1-les-vetements-s7" title="7. Été ou hiver ?" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
+    <cosy-instruction>📦 Mets chaque mot dans sa case.</cosy-instruction>
+    <cosy-sort id="fr-w5l1-sort">
+      <cosy-sort-box label="été" emoji="☀️"/>
+      <cosy-sort-box label="hiver" emoji="❄️"/>
+      <cosy-sort-item box="0">un t-shirt</cosy-sort-item>
+      <cosy-sort-item box="0">une jupe</cosy-sort-item>
+      <cosy-sort-item box="0">des sandales</cosy-sort-item>
+      <cosy-sort-item box="0">une robe</cosy-sort-item>
+      <cosy-sort-item box="1">un manteau</cosy-sort-item>
+      <cosy-sort-item box="1">une écharpe</cosy-sort-item>
+      <cosy-sort-item box="1">des gants</cosy-sort-item>
+      <cosy-sort-item box="1">un chapeau</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w5-l1-les-vetements-s8" title="8. Le dialogue : dans un magasin" stage="input" banner="lessons/_media/banners/fr-dialogue.jpg">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : Je peux vous aider ?
+    B : Oui, je cherche une chemise.
+    A : De quelle couleur ?
+    B : Blanche, s’il vous plaît.
+    A : Voilà. Quelle taille ?
+    B : M.
+    A : Elle coûte vingt euros.
+    B : Je la prends.</cosy-blockquote>
+    <cosy-instruction>📚 4 mots. Lis ce qu’ils veulent dire.</cosy-instruction>
+    <cosy-vocabulary title="Nouveaux mots" language="fr">
+      <cosy-vocabulary-item word="chercher" pos="verb" cosydata="fr:chercher:verb" definition="Faire des efforts pour trouver quelqu'un ou quelque chose." example="Je cherche mes clés dans mon sac."/>
+      <cosy-vocabulary-item word="Quelle taille ?" pos="noun" cosydata="" definition="S, M ou L" example="Quelle taille ?"/>
+      <cosy-vocabulary-item word="voilà" pos="particle" cosydata="fr:voila:particle" definition="Particule présentative qui introduit un élément éloigné ou un constat." example="Voilà le bus."/>
+      <cosy-vocabulary-item word="je la prends" pos="noun" cosydata="" definition="je l’achète" example="Je la prends."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Tu as compris ?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Je … une chemise.</cosy-test-question-text>
+            <cosy-test-item correct="true">cherche</cosy-test-item>
+            <cosy-test-item>cherches</cosy-test-item>
+            <cosy-test-item>chercher</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Quelle … ?</cosy-test-question-text>
+            <cosy-test-item correct="true">taille</cosy-test-item>
+            <cosy-test-item>tailles</cosy-test-item>
+            <cosy-test-item>grand</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Je la … .</cosy-test-question-text>
+            <cosy-test-item correct="true">prends</cosy-test-item>
+            <cosy-test-item>prend</cosy-test-item>
+            <cosy-test-item>prendre</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Lis le dialogue avec le professeur.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w5-l1-les-vetements-s9" title="9. Pose des questions sur les vêtements" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>A : Qu’est-ce qu’il porte au travail ?
+    B : Une chemise blanche et un pantalon noir.
+    A : Et le week-end ?
+    B : Un t-shirt et un jean.
+    A : Il porte un manteau en hiver ?
+    B : Oui, un long manteau gris.</cosy-blockquote>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-input placeholder="Au travail, il porte … . Le week-end, il porte … ."></cosy-input>
+    <cosy-instruction>👥 Lis : A + B. Puis changez.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w5-l1-les-vetements-s10" title="10. Mes vêtements" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+    <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
+    <cosy-blockquote>Aujourd’hui, je porte … .
+    En hiver, je porte … .
+    En été, je porte … .
+    Ma couleur préférée, c’est … .</cosy-blockquote>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-input placeholder="Aujourd’hui, je porte … et en hiver, je porte … ."></cosy-input>
+    <cosy-instruction>🗣️ Dis-le à voix haute.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w5-l1-les-vetements-s11" title="11. La fin" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+    <cosy-instruction>✅ Aujourd’hui, tu sais :</cosy-instruction>
+    <ul>
+          <li>douze mots : une chemise, un pantalon, une robe, un manteau, des chaussures, un chapeau, une écharpe, des chaussettes, un t-shirt, une jupe, des gants, un sac ;</li>
+          <li>je porte · porter = avoir sur soi, mettre = l’action ;</li>
+          <li>la couleur après le nom : une chemise blanche, des chaussures noires ;</li>
+          <li>et tu réutilises le temps : en hiver, je porte un manteau parce qu’il fait froid.</li>
+        </ul>
+    <cosy-instruction>✍️ Écris.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Aujourd’hui, je porte … . En hiver, je porte … parce qu’il fait froid.</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 À la maison : écris cinq phrases sur tes vêtements, et lis le dialogue deux fois.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

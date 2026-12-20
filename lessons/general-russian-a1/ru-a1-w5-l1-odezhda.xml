@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="ru-a1-w5-l1-odezhda" level="A1" language="ru"
+             title="Неделя 5 · Урок 1 — Одежда" unit="Неделя 5 — Одежда и еда">
+  <cosy-slide id="ru-a1-w5-l1-odezhda-s1" title="1. Что ты носишь?" stage="warm-up" banner="lessons/_media/banners/task-warm-up.jpg">
+    <cosy-instruction>👀 Смотри. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Что ты носишь сегодня?
+    B: Чёрную рубашку и синие брюки.
+    A: На улице холодно?
+    B: Да, я ношу пальто.
+    A: А летом?
+    B: Футболку и юбку.</cosy-blockquote>
+    <cosy-instruction>🙋 Скажи.</cosy-instruction>
+    <cosy-input placeholder="Сегодня я ношу … ."></cosy-input>
+    <cosy-instruction>🔁 Ещё раз. Медленно.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w5-l1-odezhda-s2" title="2. Двенадцать вещей" stage="input" banner="lessons/_media/banners/ru-vocabulary.jpg">
+    <cosy-instruction>🔗 Слово → картинка.</cosy-instruction>
+    <cosy-match id="ru-w5l1-match">
+      <cosy-match-item src="lessons/_media/clothes/clothes-shirt.svg" alt="1" answer="рубашка"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-trousers.svg" alt="2" answer="брюки"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-dress.svg" alt="3" answer="платье"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-coat.svg" alt="4" answer="пальто"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-shoe.svg" alt="5" answer="обувь"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-hat.svg" alt="6" answer="шляпа"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-scarf.svg" alt="7" answer="шарф"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-socks.svg" alt="8" answer="носки"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-tshirt.svg" alt="9" answer="футболка"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-skirt.svg" alt="10" answer="юбка"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-gloves.svg" alt="11" answer="перчатки"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-bag.svg" alt="12" answer="сумка"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 слов. Прочитай, что они значат.</cosy-instruction>
+    <cosy-vocabulary title="Одежда" language="ru">
+      <cosy-vocabulary-item word="рубашка" icon="lessons/_media/clothes/clothes-shirt.svg" pos="noun" cosydata="ru:rubashka:noun" definition="Одежда для верхнего тела с пуговицами." example="Мужчина надел белую красивую рубашку."/>
+      <cosy-vocabulary-item word="брюки" icon="lessons/_media/clothes/clothes-trousers.svg" pos="noun" cosydata="ru:bryuki:noun" definition="Одежда для нижней части тела с штанинами." example="Мальчик носит чёрные брюки в школу."/>
+      <cosy-vocabulary-item word="платье" icon="lessons/_media/clothes/clothes-dress.svg" pos="noun" cosydata="ru:platye:noun" definition="Женская одежда, объединяющая кофту и юбку." example="Девочка надела красивое красное платье."/>
+      <cosy-vocabulary-item word="пальто" icon="lessons/_media/clothes/clothes-coat.svg" pos="noun" cosydata="ru:palto:noun" definition="Длинная тёплая верхняя одежда для холода." example="Бабушка надевает зимнее пальто перед выходом."/>
+      <cosy-vocabulary-item word="обувь" icon="lessons/_media/clothes/clothes-shoe.svg" pos="noun" cosydata="ru:obuv:noun" definition="Изделия из кожи и резины для ног." example="Перед входом в дом мы снимаем обувь."/>
+      <cosy-vocabulary-item word="шляпа" icon="lessons/_media/clothes/clothes-hat.svg" pos="noun" cosydata="ru:shlyapa:noun" definition="Головной убор с полями от солнца." example="На его голове сидит красивая чёрная шляпа."/>
+      <cosy-vocabulary-item word="шарф" icon="lessons/_media/clothes/clothes-scarf.svg" pos="noun" cosydata="ru:sharf:noun" definition="Полоса ткани, обматываемая вокруг шеи." example="Она завязала тёплый красный шарф на шее."/>
+      <cosy-vocabulary-item word="носки" icon="lessons/_media/clothes/clothes-socks.svg" pos="noun" cosydata="" definition="их носят под обувью"/>
+      <cosy-vocabulary-item word="футболка" icon="lessons/_media/clothes/clothes-tshirt.svg" pos="noun" cosydata="ru:futbolka:noun" definition="Лёгкая трикотажная рубашка с короткими рукавами." example="Летом мальчик носит зелёную футболку."/>
+      <cosy-vocabulary-item word="юбка" icon="lessons/_media/clothes/clothes-skirt.svg" pos="noun" cosydata="ru:yubka:noun" definition="Женская одежда, закрывающая нижнюю часть тела." example="Моя сестра купила синюю юбку вчера."/>
+      <cosy-vocabulary-item word="перчатки" icon="lessons/_media/clothes/clothes-gloves.svg" pos="noun" cosydata="" definition="их носят на руках зимой"/>
+      <cosy-vocabulary-item word="сумка" icon="lessons/_media/clothes/clothes-bag.svg" pos="noun" cosydata="ru:sumka:noun" definition="Предмет для переноски учебных вещей." example="Девочка несёт красивую сумку в школу."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Соедини пары.</cosy-instruction>
+    <cosy-pairs id="ru-w5l1-pairs">
+      <cosy-pair left="рубашка" right="пуговицы"/>
+      <cosy-pair left="обувь" right="ноги"/>
+      <cosy-pair left="шляпа" right="голова"/>
+      <cosy-pair left="перчатки" right="руки"/>
+      </cosy-pairs>
+    <cosy-instruction>↔️ Двенадцать вещей: соедини вещь с тем, где её носят.</cosy-instruction>
+    <cosy-pairs id="ru-w5l1-definitions">
+      <cosy-pair left="рубашка" right="её носят на работу, с пуговицами"/>
+      <cosy-pair left="брюки" right="их носят на ногах"/>
+      <cosy-pair left="платье" right="одна вещь, для женщины"/>
+      <cosy-pair left="пальто" right="его носят, когда холодно"/>
+      <cosy-pair left="обувь" right="её носят на ногах"/>
+      <cosy-pair left="шляпа" right="её носят на голове"/>
+      <cosy-pair left="шарф" right="его носят на шее"/>
+      <cosy-pair left="носки" right="их носят под обувью"/>
+      <cosy-pair left="футболка" right="короткие рукава, без пуговиц"/>
+      <cosy-pair left="юбка" right="одна вещь, короткая, для женщины"/>
+      <cosy-pair left="перчатки" right="их носят на руках зимой"/>
+      <cosy-pair left="сумка" right="в неё кладут вещи"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w5-l1-odezhda-s3" title="3. Носить и надеть" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
+    <cosy-instruction>🔑 Прочитай правило.</cosy-instruction>
+    <ul>
+          <li><strong>Я ношу</strong> пальто зимой. — всегда, привычка.</li>
+          <li><strong>Я надеваю</strong> пальто. — сейчас, действие.</li>
+          <li>носить : ношу, носишь, носит, носим, носите, носят.</li>
+          <li>надеть : надеваю, надеваешь, надевает.</li>
+        </ul>
+    <p><strong>Носить</strong> — это про привычку: «зимой я ношу пальто». <strong>Надевать</strong> — про действие: «я надеваю пальто и выхожу». По-русски важно различать эти два глагола.</p>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Зимой я … пальто.</cosy-test-question-text>
+            <cosy-test-item correct="true">ношу</cosy-test-item>
+            <cosy-test-item>надеваю</cosy-test-item>
+            <cosy-test-item>ношу на</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Сейчас я … куртку.</cosy-test-question-text>
+            <cosy-test-item correct="true">надеваю</cosy-test-item>
+            <cosy-test-item>ношу</cosy-test-item>
+            <cosy-test-item>надеть</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Он … очки.</cosy-test-question-text>
+            <cosy-test-item correct="true">носит</cosy-test-item>
+            <cosy-test-item>носишь</cosy-test-item>
+            <cosy-test-item>ношу</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/glagoly-dvizheniya.html" label="Полное правило: глаголы движения и действия"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w5-l1-odezhda-s4" title="4. Белая рубашка" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
+    <cosy-instruction>🔑 Прочитай правило.</cosy-instruction>
+    <ul>
+          <li><strong>белая рубашка</strong> · <strong>чёрные брюки</strong></li>
+          <li>Прилагательное стоит <strong>перед</strong> существительным.</li>
+          <li>Оно согласуется : белый → белая, белые.</li>
+          <li>брюки, носки, перчатки — только множественное число.</li>
+        </ul>
+    <p>В русском прилагательное-цвет стоит перед существительным и согласуется в роде и числе: <strong>белая рубашка</strong>, <strong>чёрные брюки</strong>.</p>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… рубашка</cosy-test-question-text>
+            <cosy-test-item correct="true">белая</cosy-test-item>
+            <cosy-test-item>белый</cosy-test-item>
+            <cosy-test-item>белые</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… брюки</cosy-test-question-text>
+            <cosy-test-item correct="true">чёрные</cosy-test-item>
+            <cosy-test-item>чёрный</cosy-test-item>
+            <cosy-test-item>чёрная</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… пальто</cosy-test-question-text>
+            <cosy-test-item correct="true">серое</cosy-test-item>
+            <cosy-test-item>серый</cosy-test-item>
+            <cosy-test-item>серые</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/prilagatelnye-soglasovanie.html" label="Полное правило: согласование прилагательных"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w5-l1-odezhda-s5" title="5. Практика: что я ношу" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>✅ Понятно?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Я … очки.</cosy-test-question-text>
+            <cosy-test-item correct="true">ношу</cosy-test-item>
+            <cosy-test-item>надеваю</cosy-test-item>
+            <cosy-test-item>носить</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… юбка</cosy-test-question-text>
+            <cosy-test-item correct="true">красная</cosy-test-item>
+            <cosy-test-item>красный</cosy-test-item>
+            <cosy-test-item>красные</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… перчатки</cosy-test-question-text>
+            <cosy-test-item correct="true">чёрные</cosy-test-item>
+            <cosy-test-item>чёрный</cosy-test-item>
+            <cosy-test-item>чёрная</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Зимой я ношу пальто.</cosy-select-item-title>
+      <cosy-select-item-title>Зимой я надеваю пальто всегда.</cosy-select-item-title>
+      <cosy-select-item-title correct="true">белая рубашка</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Читай: A + B. Потом поменяйтесь.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w5-l1-odezhda-s6" title="6. Звуки: ш, щ и мягкий знак" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+    <cosy-instruction>🔊 Слушай. Повторяй за мной.</cosy-instruction>
+    <cosy-blockquote>рубашка /rʊˈbaʃkə/ — ш твёрдая
+    брюки /ˈbrʲʉkʲɪ/ — б и р мягкие
+    пальто /pɐlʲˈto/ — ь не слышен
+    шарф /ʃarf/ — ш и ф
+    перчатки /pʲɪrˈtɕatkɪ/ — ч = /tɕ/</cosy-blockquote>
+    <ul>
+          <li>Мягкий знак в <strong>пальто</strong> не произносится, но смягчает «л».</li>
+          <li><strong>ч</strong> в «перчатки» — это /tɕ/, мягкий звук.</li>
+          <li>В <strong>брюки</strong> «б» и «р» мягкие: /brʲ/.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>В «пальто» мягкий знак …</cosy-test-question-text>
+            <cosy-test-item correct="true">не слышен</cosy-test-item>
+            <cosy-test-item>слышен</cosy-test-item>
+            <cosy-test-item>становится й</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>«ч» в «перчатки» …</cosy-test-question-text>
+            <cosy-test-item correct="true">/tɕ/</cosy-test-item>
+            <cosy-test-item>/k/</cosy-test-item>
+            <cosy-test-item>/ʃ/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w5-l1-odezhda-s7" title="7. Лето или зима?" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
+    <cosy-instruction>📦 Положи каждое слово в свою коробку.</cosy-instruction>
+    <cosy-sort id="ru-w5l1-sort">
+      <cosy-sort-box label="лето" emoji="☀️"/>
+      <cosy-sort-box label="зима" emoji="❄️"/>
+      <cosy-sort-item box="0">футболка</cosy-sort-item>
+      <cosy-sort-item box="0">юбка</cosy-sort-item>
+      <cosy-sort-item box="0">сандалии</cosy-sort-item>
+      <cosy-sort-item box="0">платье</cosy-sort-item>
+      <cosy-sort-item box="1">пальто</cosy-sort-item>
+      <cosy-sort-item box="1">шарф</cosy-sort-item>
+      <cosy-sort-item box="1">перчатки</cosy-sort-item>
+      <cosy-sort-item box="1">шляпа</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w5-l1-odezhda-s8" title="8. Диалог: в магазине" stage="input" banner="lessons/_media/banners/ru-dialogue.jpg">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Вам помочь?
+    B: Да, я ищу рубашку.
+    A: Какого цвета?
+    B: Белую, пожалуйста.
+    A: Вот. Какой размер?
+    B: M.
+    A: Двадцать евро.
+    B: Я беру.</cosy-blockquote>
+    <cosy-instruction>📚 4 слов. Прочитай, что они значат.</cosy-instruction>
+    <cosy-vocabulary title="Новые слова" language="ru">
+      <cosy-vocabulary-item word="искать" pos="verb" cosydata="ru:iskat:verb" definition="Пытаться найти потерянный предмет." example="Я ищу свой синий карандаш везде."/>
+      <cosy-vocabulary-item word="Какой размер?" pos="noun" cosydata="" definition="S, M или L" example="Какой размер?"/>
+      <cosy-vocabulary-item word="вот" pos="particle" cosydata="ru:vot:particle" definition="Указательная частица, выделяющая предмет или момент." example="Вот мой дом."/>
+      <cosy-vocabulary-item word="я беру" pos="noun" cosydata="" definition="я покупаю" example="Я беру."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Понятно?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Я … рубашку.</cosy-test-question-text>
+            <cosy-test-item correct="true">ищу</cosy-test-item>
+            <cosy-test-item>ищешь</cosy-test-item>
+            <cosy-test-item>искать</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Какой …?</cosy-test-question-text>
+            <cosy-test-item correct="true">размер</cosy-test-item>
+            <cosy-test-item>размера</cosy-test-item>
+            <cosy-test-item>большой</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Я … .</cosy-test-question-text>
+            <cosy-test-item correct="true">беру</cosy-test-item>
+            <cosy-test-item>берёт</cosy-test-item>
+            <cosy-test-item>брать</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Читай диалог вместе с учителем.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w5-l1-odezhda-s9" title="9. Спроси об одежде" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Что он носит на работе?
+    B: Белую рубашку и чёрные брюки.
+    A: А в выходные?
+    B: Футболку и джинсы.
+    A: Он носит пальто зимой?
+    B: Да, длинное серое пальто.</cosy-blockquote>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-input placeholder="На работе он носит … . В выходные он носит … ."></cosy-input>
+    <cosy-instruction>👥 Читай: A + B. Потом поменяйтесь.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w5-l1-odezhda-s10" title="10. Моя одежда" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>Сегодня я ношу … .
+    Зимой я ношу … .
+    Летом я ношу … .
+    Мой любимый цвет — … .</cosy-blockquote>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-input placeholder="Сегодня я ношу … , а зимой ношу … ."></cosy-input>
+    <cosy-instruction>🗣️ Скажи вслух.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w5-l1-odezhda-s11" title="11. Конец" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+    <cosy-instruction>✅ Сегодня ты знаешь:</cosy-instruction>
+    <ul>
+          <li>двенадцать слов: рубашка, брюки, платье, пальто, обувь, шляпа, шарф, носки, футболка, юбка, перчатки, сумка ;</li>
+          <li>носить = привычка, надевать = действие ;</li>
+          <li>прилагательное перед существительным: белая рубашка, чёрные брюки ;</li>
+          <li>и ты используешь погоду: зимой я ношу пальто, потому что холодно.</li>
+        </ul>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Сегодня я ношу … . Зимой я ношу … , потому что холодно.</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Дома: напиши пять предложений о своей одежде и прочитай диалог два раза.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

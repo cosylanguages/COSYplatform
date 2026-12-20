@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="en-a1-w5-l1-clothes" level="A1" language="en"
+             title="Week 5 · Lesson 1 — Clothes" unit="Week 5 — Clothes and food">
+  <cosy-slide id="en-a1-w5-l1-clothes-s1" title="1. What are you wearing?" stage="warm-up" banner="lessons/_media/banners/task-warm-up.jpg">
+    <cosy-instruction>👀 Look. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>A: What are you wearing today?
+    B: A black shirt and blue trousers.
+    A: Is it cold outside?
+    B: Yes, I’m wearing a coat.
+    A: And in summer?
+    B: A T-shirt and shorts.</cosy-blockquote>
+    <cosy-instruction>🙋 Say it.</cosy-instruction>
+    <cosy-input placeholder="Today I’m wearing … ."></cosy-input>
+    <cosy-instruction>🔁 Once more. Slowly.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w5-l1-clothes-s2" title="2. Twelve clothes" stage="input" banner="lessons/_media/banners/en-vocabulary.jpg">
+    <cosy-instruction>🔗 Word → picture.</cosy-instruction>
+    <cosy-match id="en-w5l1-match">
+      <cosy-match-item src="lessons/_media/clothes/clothes-shirt.svg" alt="1" answer="a shirt"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-trousers.svg" alt="2" answer="trousers"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-dress.svg" alt="3" answer="a dress"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-coat.svg" alt="4" answer="a coat"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-shoe.svg" alt="5" answer="shoes"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-hat.svg" alt="6" answer="a hat"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-scarf.svg" alt="7" answer="a scarf"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-socks.svg" alt="8" answer="socks"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-tshirt.svg" alt="9" answer="a T-shirt"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-skirt.svg" alt="10" answer="a skirt"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-gloves.svg" alt="11" answer="gloves"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-bag.svg" alt="12" answer="a bag"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 words. Read what they mean.</cosy-instruction>
+    <cosy-vocabulary title="Clothes" language="en">
+      <cosy-vocabulary-item word="a shirt" icon="lessons/_media/clothes/clothes-shirt.svg" pos="noun" cosydata="en:shirt:noun" definition="clothing worn on upper body buttons" example="He wore a clean white shirt."/>
+      <cosy-vocabulary-item word="trousers" icon="lessons/_media/clothes/clothes-trousers.svg" pos="noun" cosydata="en:trousers:noun" definition="a piece of clothing that covers the legs (British word)" example="He bought new dark trousers yesterday."/>
+      <cosy-vocabulary-item word="a dress" icon="lessons/_media/clothes/clothes-dress.svg" pos="verb" cosydata="en:dress:verb" definition="to put on clothes on body" example="Dress warmly before going outside."/>
+      <cosy-vocabulary-item word="a coat" icon="lessons/_media/clothes/clothes-coat.svg" pos="noun" cosydata="en:coat:noun" definition="a heavy clothing item worn over clothes" example="A warm coat keeps you dry."/>
+      <cosy-vocabulary-item word="shoes" icon="lessons/_media/clothes/clothes-shoe.svg" pos="noun" cosydata="" definition="you wear them on your feet"/>
+      <cosy-vocabulary-item word="a hat" icon="lessons/_media/clothes/clothes-hat.svg" pos="noun" cosydata="en:hat:noun" definition="a covering item worn on head" example="Wear a warm hat outside."/>
+      <cosy-vocabulary-item word="a scarf" icon="lessons/_media/clothes/clothes-scarf.svg" pos="noun" cosydata="en:scarf:noun" definition="a piece of cloth you wear around your neck" example="She wrapped a scarf around neck."/>
+      <cosy-vocabulary-item word="socks" icon="lessons/_media/clothes/clothes-socks.svg" pos="noun" cosydata="" definition="you wear them under your shoes"/>
+      <cosy-vocabulary-item word="a T-shirt" icon="lessons/_media/clothes/clothes-tshirt.svg" pos="noun" cosydata="" definition="short sleeves, no buttons"/>
+      <cosy-vocabulary-item word="a skirt" icon="lessons/_media/clothes/clothes-skirt.svg" pos="noun" cosydata="en:skirt:noun" definition="clothing hanging from waist women" example="She wore a red short skirt."/>
+      <cosy-vocabulary-item word="gloves" icon="lessons/_media/clothes/clothes-gloves.svg" pos="noun" cosydata="" definition="you wear them on your hands in winter"/>
+      <cosy-vocabulary-item word="a bag" icon="lessons/_media/clothes/clothes-bag.svg" pos="noun" cosydata="en:bag:noun" definition="a container used carrying items" example="Carry your school bag now."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Join the pairs.</cosy-instruction>
+    <cosy-pairs id="en-w5l1-pairs">
+      <cosy-pair left="shirt" right="buttons"/>
+      <cosy-pair left="shoes" right="feet"/>
+      <cosy-pair left="hat" right="head"/>
+      <cosy-pair left="gloves" right="hands"/>
+      </cosy-pairs>
+    <cosy-instruction>↔️ Twelve clothes: join each with where it is worn.</cosy-instruction>
+    <cosy-pairs id="en-w5l1-definitions">
+      <cosy-pair left="a shirt" right="you wear it to work, with buttons"/>
+      <cosy-pair left="trousers" right="you wear them on your legs"/>
+      <cosy-pair left="a dress" right="one piece, for a woman"/>
+      <cosy-pair left="a coat" right="you wear it when it is cold"/>
+      <cosy-pair left="shoes" right="you wear them on your feet"/>
+      <cosy-pair left="a hat" right="you wear it on your head"/>
+      <cosy-pair left="a scarf" right="you wear it round your neck"/>
+      <cosy-pair left="socks" right="you wear them under your shoes"/>
+      <cosy-pair left="a T-shirt" right="short sleeves, no buttons"/>
+      <cosy-pair left="a skirt" right="one piece, short, for a woman"/>
+      <cosy-pair left="gloves" right="you wear them on your hands in winter"/>
+      <cosy-pair left="a bag" right="you carry your things in it"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w5-l1-clothes-s3" title="3. I wear, I’m wearing" stage="grammar" banner="lessons/_media/banners/en-grammar.jpg">
+    <cosy-instruction>🔑 Read the rule.</cosy-instruction>
+    <ul>
+          <li><strong>I wear</strong> a coat in winter. — every winter, a habit.</li>
+          <li><strong>I’m wearing</strong> a coat today. — now, this moment.</li>
+          <li>Same difference as «I work» and «I’m working».</li>
+        </ul>
+    <p>Use the simple present for what you usually wear (<strong>I wear</strong> a coat in winter) and the continuous for today (<strong>I’m wearing</strong> a coat today). The clothes themselves never take an article in the plural: trousers, shoes, socks.</p>
+    <cosy-instruction>✍️ Choose.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>In winter I … a coat.</cosy-test-question-text>
+            <cosy-test-item correct="true">wear</cosy-test-item>
+            <cosy-test-item>wearing</cosy-test-item>
+            <cosy-test-item>am wear</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Today I … a T-shirt.</cosy-test-question-text>
+            <cosy-test-item correct="true">’m wearing</cosy-test-item>
+            <cosy-test-item>wear</cosy-test-item>
+            <cosy-test-item>wears</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… are new.</cosy-test-question-text>
+            <cosy-test-item correct="true">My shoes</cosy-test-item>
+            <cosy-test-item>My shoe</cosy-test-item>
+            <cosy-test-item>My shoes is</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/en/grammar/a1/topics/present-simple.html" label="The full rule: present simple"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w5-l1-clothes-s4" title="4. A black shirt" stage="grammar" banner="lessons/_media/banners/en-grammar.jpg">
+    <cosy-instruction>🔑 Read the rule.</cosy-instruction>
+    <ul>
+          <li><strong>a black shirt</strong> · <strong>black shoes</strong></li>
+          <li>The colour goes <strong>before</strong> the noun.</li>
+          <li>The colour never changes: a black shirt, black shirts, black trousers.</li>
+          <li>The clothes are plural, the colour is not: <strong>blue trousers</strong>.</li>
+        </ul>
+    <p>English is the easy language here: the adjective sits before the noun and never agrees. French, Italian, Russian and Greek all put the colour <em>after</em> the noun and make it agree — «une chemise blanche».</p>
+    <cosy-instruction>✍️ Choose.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… shirt.</cosy-test-question-text>
+            <cosy-test-item correct="true">a black</cosy-test-item>
+            <cosy-test-item>a blacker</cosy-test-item>
+            <cosy-test-item>black a</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… trousers.</cosy-test-question-text>
+            <cosy-test-item correct="true">blue</cosy-test-item>
+            <cosy-test-item>blues</cosy-test-item>
+            <cosy-test-item>a blue</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>The colour comes … the noun.</cosy-test-question-text>
+            <cosy-test-item correct="true">before</cosy-test-item>
+            <cosy-test-item>after</cosy-test-item>
+            <cosy-test-item>inside</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/en/grammar/a1/topics/adjectives.html" label="The full rule: adjectives"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w5-l1-clothes-s5" title="5. Practice: what I wear" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>✅ Did you get it?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Today I … jeans.</cosy-test-question-text>
+            <cosy-test-item correct="true">’m wearing</cosy-test-item>
+            <cosy-test-item>wear</cosy-test-item>
+            <cosy-test-item>wears</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… shoes are old.</cosy-test-question-text>
+            <cosy-test-item correct="true">My</cosy-test-item>
+            <cosy-test-item>Mine</cosy-test-item>
+            <cosy-test-item>Me</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>a … dress</cosy-test-question-text>
+            <cosy-test-item correct="true">white</cosy-test-item>
+            <cosy-test-item>whites</cosy-test-item>
+            <cosy-test-item>white a</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Choose.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">I wear a coat in winter.</cosy-select-item-title>
+      <cosy-select-item-title>I wearing a coat in winter.</cosy-select-item-title>
+      <cosy-select-item-title correct="true">a black shirt</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Read: A + B. Then swap.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w5-l1-clothes-s6" title="6. Sounds: the clothes words" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+    <cosy-instruction>🔊 Listen. Say it with me.</cosy-instruction>
+    <cosy-blockquote>shirt /ʃɜːt/ — sh = /ʃ/
+    shoes /ʃuːz/ — long u
+    trousers /ˈtraʊ.zəz/ — «ou» = /aʊ/
+    clothes /kləʊðz/ — the th is voiced
+    scarf /skɑːf/ — long a</cosy-blockquote>
+    <ul>
+          <li><strong>clothes</strong> has the voiced <strong>th</strong> /ð/ and a final /z/.</li>
+          <li><strong>trousers</strong> is always plural: a pair of trousers.</li>
+          <li><strong>shirt</strong> and <strong>shoes</strong> both start with /ʃ/.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>«clothes» ends with …</cosy-test-question-text>
+            <cosy-test-item correct="true">/z/</cosy-test-item>
+            <cosy-test-item>/s/</cosy-test-item>
+            <cosy-test-item>/θ/</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>«trousers» is …</cosy-test-question-text>
+            <cosy-test-item correct="true">always plural</cosy-test-item>
+            <cosy-test-item>singular</cosy-test-item>
+            <cosy-test-item>both</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w5-l1-clothes-s7" title="7. Summer or winter?" stage="grammar" banner="lessons/_media/banners/en-grammar.jpg">
+    <cosy-instruction>📦 Put each word in its box.</cosy-instruction>
+    <cosy-sort id="en-w5l1-sort">
+      <cosy-sort-box label="summer" emoji="☀️"/>
+      <cosy-sort-box label="winter" emoji="❄️"/>
+      <cosy-sort-item box="0">a T-shirt</cosy-sort-item>
+      <cosy-sort-item box="0">shorts</cosy-sort-item>
+      <cosy-sort-item box="0">a skirt</cosy-sort-item>
+      <cosy-sort-item box="0">sandals</cosy-sort-item>
+      <cosy-sort-item box="1">a coat</cosy-sort-item>
+      <cosy-sort-item box="1">a scarf</cosy-sort-item>
+      <cosy-sort-item box="1">gloves</cosy-sort-item>
+      <cosy-sort-item box="1">a hat</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w5-l1-clothes-s8" title="8. The dialogue: in a shop" stage="input" banner="lessons/_media/banners/en-dialogue.jpg">
+    <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>A: Can I help you?
+    B: Yes, I’m looking for a shirt.
+    A: What colour?
+    B: White, please.
+    A: Here you are. What size?
+    B: Medium.
+    A: It’s twenty euros.
+    B: I’ll take it.</cosy-blockquote>
+    <cosy-instruction>📚 4 words. Read what they mean.</cosy-instruction>
+    <cosy-vocabulary title="New words" language="en">
+      <cosy-vocabulary-item word="to look for" pos="noun" cosydata="" definition="to try to find" example="I’m looking for a shirt."/>
+      <cosy-vocabulary-item word="What size?" pos="noun" cosydata="" definition="small, medium or large" example="What size?"/>
+      <cosy-vocabulary-item word="Here you are" pos="noun" cosydata="" definition="this is for you" example="Here you are."/>
+      <cosy-vocabulary-item word="I’ll take it" pos="noun" cosydata="" definition="I want to buy it" example="I’ll take it."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Did you get it?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>I’m looking … a shirt.</cosy-test-question-text>
+            <cosy-test-item correct="true">for</cosy-test-item>
+            <cosy-test-item>at</cosy-test-item>
+            <cosy-test-item>to</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>What …?</cosy-test-question-text>
+            <cosy-test-item correct="true">size</cosy-test-item>
+            <cosy-test-item>sizes</cosy-test-item>
+            <cosy-test-item>a size</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>I’ll … it.</cosy-test-question-text>
+            <cosy-test-item correct="true">take</cosy-test-item>
+            <cosy-test-item>takes</cosy-test-item>
+            <cosy-test-item>taking</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Read the dialogue with the teacher.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w5-l1-clothes-s9" title="9. Ask about clothes" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>A: What does he wear to work?
+    B: A white shirt and black trousers.
+    A: And at the weekend?
+    B: A T-shirt and jeans.
+    A: Does he wear a coat in winter?
+    B: Yes, a long grey coat.</cosy-blockquote>
+    <cosy-instruction>✍️ Write.</cosy-instruction>
+    <cosy-input placeholder="He wears … to work. At the weekend he wears … ."></cosy-input>
+    <cosy-instruction>👥 Read: A + B. Then swap.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w5-l1-clothes-s10" title="10. My clothes" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+    <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
+    <cosy-blockquote>Today I’m wearing … .
+    In winter I wear … .
+    In summer I wear … .
+    My favourite colour is … .</cosy-blockquote>
+    <cosy-instruction>✍️ Write.</cosy-instruction>
+    <cosy-input placeholder="Today I’m wearing … and in winter I wear … ."></cosy-input>
+    <cosy-instruction>🗣️ Say it out loud.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w5-l1-clothes-s11" title="11. The end" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+    <cosy-instruction>✅ Today you know:</cosy-instruction>
+    <ul>
+          <li>twelve words: a shirt, trousers, a dress, a coat, shoes, a hat, a scarf, socks, a T-shirt, a skirt, gloves, a bag;</li>
+          <li>I wear (habit) · I’m wearing (now);</li>
+          <li>a black shirt — colour before the noun, never agreeing;</li>
+          <li>and you reuse the weather: in winter I wear a coat because it’s cold.</li>
+        </ul>
+    <cosy-instruction>✍️ Write.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Today I’m wearing … . In winter I wear … because … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Home: write five sentences about your clothes, and read the dialogue twice.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

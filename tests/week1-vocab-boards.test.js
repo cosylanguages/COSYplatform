@@ -355,3 +355,30 @@ for (const [lang, [file, first, last]] of Object.entries(WEATHER_WORDS)) {
     for (const [, src] of items) assert.ok(fs.existsSync(path.join(root, 'lessons/_media', src)), src);
   });
 }
+
+// Week 5 lesson 1 is clothes. The glosses say where each thing is worn, which is what separates a
+// shirt from a coat when both are line drawings.
+const CLOTHES_WORDS = {
+  en: ['lessons/general-english-a1/en-a1-w5-l1-clothes.xml', 'a shirt', 'a bag'],
+  fr: ['lessons/general-french-a1/fr-a1-w5-l1-les-vetements.xml', 'une chemise', 'un sac'],
+  it: ['lessons/general-italian-a1/it-a1-w5-l1-i-vestiti.xml', 'una camicia', 'una borsa'],
+  ru: ['lessons/general-russian-a1/ru-a1-w5-l1-odezhda.xml', 'рубашка', 'сумка'],
+  el: ['lessons/general-greek-a1/el-a1-w5-l1-ta-roucha.xml', 'ένα πουκάμισο', 'μια τσάντα']
+};
+
+for (const [lang, [file, first, last]] of Object.entries(CLOTHES_WORDS)) {
+  test(`${lang}: the clothes board says where each thing is worn`, () => {
+    const xml = read(file);
+    const block = new RegExp(`<cosy-pairs id="${lang}-w5l1-definitions">([\\s\\S]*?)</cosy-pairs>`).exec(xml);
+    assert.ok(block, 'no clothes board');
+    const pairs = [...block[1].matchAll(/<cosy-pair left="([^"]*)" right="([^"]*)"\/>/g)]
+      .map((m) => [m[1], m[2]]);
+    assert.equal(pairs.length, 12);
+    assert.equal(pairs[0][0], first);
+    assert.equal(pairs[11][0], last);
+    assert.equal(new Set(pairs.map((pair) => pair[1])).size, 12, 'no gloss twice');
+    const items = [...xml.matchAll(/<cosy-match-item src="lessons\/_media\/(clothes\/[^"]+)"/g)];
+    assert.equal(items.length, 12);
+    for (const [, src] of items) assert.ok(fs.existsSync(path.join(root, 'lessons/_media', src)), src);
+  });
+}

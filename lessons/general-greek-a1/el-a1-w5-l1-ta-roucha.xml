@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="el-a1-w5-l1-ta-roucha" level="A1" language="el"
+             title="Εβδομάδα 5 · Μάθημα 1 — Τα ρούχα" unit="Εβδομάδα 5 — Τα ρούχα και το φαγητό">
+  <cosy-slide id="el-a1-w5-l1-ta-roucha-s1" title="1. Τι φοράς;" stage="warm-up" banner="lessons/_media/banners/task-warm-up.jpg">
+    <cosy-instruction>👀 Κοίτα. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>A: Τι φοράς σήμερα;
+    B: Ένα μαύρο πουκάμισο και μπλε παντελόνι.
+    A: Κάνει κρύο έξω;
+    B: Ναι, φοράω παλτό.
+    A: Και το καλοκαίρι;
+    B: Ένα μπλουζάκι και μια φούστα.</cosy-blockquote>
+    <cosy-instruction>🙋 Πες το.</cosy-instruction>
+    <cosy-input placeholder="Σήμερα φοράω … ."></cosy-input>
+    <cosy-instruction>🔁 Άλλη μία φορά. Αργά.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w5-l1-ta-roucha-s2" title="2. Δώδεκα ρούχα" stage="input" banner="lessons/_media/banners/el-vocabulary.jpg">
+    <cosy-instruction>🔗 Λέξη → εικόνα.</cosy-instruction>
+    <cosy-match id="el-w5l1-match">
+      <cosy-match-item src="lessons/_media/clothes/clothes-shirt.svg" alt="1" answer="ένα πουκάμισο"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-trousers.svg" alt="2" answer="ένα παντελόνι"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-dress.svg" alt="3" answer="ένα φόρεμα"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-coat.svg" alt="4" answer="ένα παλτό"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-shoe.svg" alt="5" answer="παπούτσια"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-hat.svg" alt="6" answer="ένα καπέλο"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-scarf.svg" alt="7" answer="ένα κασκόλ"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-socks.svg" alt="8" answer="κάλτσες"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-tshirt.svg" alt="9" answer="ένα μπλουζάκι"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-skirt.svg" alt="10" answer="μια φούστα"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-gloves.svg" alt="11" answer="γάντια"/>
+      <cosy-match-item src="lessons/_media/clothes/clothes-bag.svg" alt="12" answer="μια τσάντα"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
+    <cosy-vocabulary title="Τα ρούχα" language="el">
+      <cosy-vocabulary-item word="ένα πουκάμισο" icon="lessons/_media/clothes/clothes-shirt.svg" pos="noun" cosydata="el:poykamiso:noun" definition="ένδυμα για το πάνω μέρος του σώματος" example="Φοράει ένα λευκό πουκάμισο."/>
+      <cosy-vocabulary-item word="ένα παντελόνι" icon="lessons/_media/clothes/clothes-trousers.svg" pos="noun" cosydata="el:panteloni:noun" definition="ένδυμα για τα πόδια" example="Αγόρασε ένα μαύρο παντελόνι."/>
+      <cosy-vocabulary-item word="ένα φόρεμα" icon="lessons/_media/clothes/clothes-dress.svg" pos="noun" cosydata="el:forema:noun" definition="γυναικείο μονοκόμματο ένδυμα" example="Η Μαρία φοράει κόκκινο φόρεμα."/>
+      <cosy-vocabulary-item word="ένα παλτό" icon="lessons/_media/clothes/clothes-coat.svg" pos="noun" cosydata="el:palto:noun" definition="μακρύ ζεστό πανωφόρι" example="Το παλτό είναι απαραίτητο τον χειμώνα."/>
+      <cosy-vocabulary-item word="παπούτσια" icon="lessons/_media/clothes/clothes-shoe.svg" pos="noun" cosydata="el:papoytsia:noun" definition="υποδήματα για τα πόδια" example="Φοράει άνετα αθλητικά παπούτσια."/>
+      <cosy-vocabulary-item word="ένα καπέλο" icon="lessons/_media/clothes/clothes-hat.svg" pos="noun" cosydata="el:kapelo:noun" definition="κάλυμμα για το κεφάλι" example="Φοράει καπέλο στον ήλιο."/>
+      <cosy-vocabulary-item word="ένα κασκόλ" icon="lessons/_media/clothes/clothes-scarf.svg" pos="noun" cosydata="el:kaskol:noun" definition="υφασμάτινη λωρίδα για τον λαιμό" example="Φοράει κόκκινο κασκόλ."/>
+      <cosy-vocabulary-item word="κάλτσες" icon="lessons/_media/clothes/clothes-socks.svg" pos="noun" cosydata="el:kaltses:noun" definition="υφασμάτινη κάλυψη των ποδιών" example="Οι κάλτσες είναι ζεστές."/>
+      <cosy-vocabulary-item word="ένα μπλουζάκι" icon="lessons/_media/clothes/clothes-tshirt.svg" pos="noun" cosydata="el:mployzaki:noun" definition="ελαφρύ κοντομάνικο ένδυμα" example="Φοράει λευκό μπλουζάκι."/>
+      <cosy-vocabulary-item word="μια φούστα" icon="lessons/_media/clothes/clothes-skirt.svg" pos="noun" cosydata="el:foysta:noun" definition="γυναικείο ένδυμα από τη μέση και κάτω" example="Η φούστα είναι μπλε."/>
+      <cosy-vocabulary-item word="γάντια" icon="lessons/_media/clothes/clothes-gloves.svg" pos="noun" cosydata="el:gantia:noun" definition="καλύμματα για τα χέρια" example="Φοράει γάντια στο κρύο."/>
+      <cosy-vocabulary-item word="μια τσάντα" icon="lessons/_media/clothes/clothes-bag.svg" pos="noun" cosydata="el:tsanta:noun" definition="θήκη για μεταφορά πραγμάτων" example="Η σχολική τσάντα είναι βαριά."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Ένωσε τα ζευγάρια.</cosy-instruction>
+    <cosy-pairs id="el-w5l1-pairs">
+      <cosy-pair left="πουκάμισο" right="κουμπιά"/>
+      <cosy-pair left="παπούτσια" right="πόδια"/>
+      <cosy-pair left="καπέλο" right="κεφάλι"/>
+      <cosy-pair left="γάντια" right="χέρια"/>
+      </cosy-pairs>
+    <cosy-instruction>↔️ Δώδεκα ρούχα: ένωσε καθένα με το σημείο που το φοράς.</cosy-instruction>
+    <cosy-pairs id="el-w5l1-definitions">
+      <cosy-pair left="ένα πουκάμισο" right="το φοράς στη δουλειά, με κουμπιά"/>
+      <cosy-pair left="ένα παντελόνι" right="το φοράς στα πόδια"/>
+      <cosy-pair left="ένα φόρεμα" right="ένα κομμάτι, για γυναίκα"/>
+      <cosy-pair left="ένα παλτό" right="το φοράς όταν κάνει κρύο"/>
+      <cosy-pair left="παπούτσια" right="τα φοράς στα πόδια"/>
+      <cosy-pair left="ένα καπέλο" right="το φοράς στο κεφάλι"/>
+      <cosy-pair left="ένα κασκόλ" right="το φοράς στον λαιμό"/>
+      <cosy-pair left="κάλτσες" right="τις φοράς κάτω από τα παπούτσια"/>
+      <cosy-pair left="ένα μπλουζάκι" right="κοντό μανίκι, χωρίς κουμπιά"/>
+      <cosy-pair left="μια φούστα" right="ένα κομμάτι, κοντή, για γυναίκα"/>
+      <cosy-pair left="γάντια" right="τα φοράς στα χέρια το χειμώνα"/>
+      <cosy-pair left="μια τσάντα" right="βάζεις μέσα τα πράγματά σου"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w5-l1-ta-roucha-s3" title="3. Φοράω" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
+    <cosy-instruction>🔑 Διάβασε τον κανόνα.</cosy-instruction>
+    <ul>
+          <li><strong>Φοράω</strong> παλτό το χειμώνα.</li>
+          <li>φοράω · φοράς · φοράει · φοράμε · φοράτε · φοράνε</li>
+          <li><strong>φοράω</strong> = έχω πάνω μου.</li>
+          <li><strong>βάζω</strong> = η κίνηση του ντυσίματος.</li>
+        </ul>
+    <p><strong>Φοράω</strong> περιγράφει αυτό που έχεις πάνω σου: φοράω παλτό. <strong>Βάζω</strong> περιγράφει την κίνηση: βάζω το παλτό μου. Για περιγραφή χρησιμοποιούμε πάντα <strong>φοράω</strong>.</p>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… παλτό το χειμώνα.</cosy-test-question-text>
+            <cosy-test-item correct="true">Φοράω</cosy-test-item>
+            <cosy-test-item>Φοράς</cosy-test-item>
+            <cosy-test-item>Φοράει να</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Εμείς … μαύρα παπούτσια.</cosy-test-question-text>
+            <cosy-test-item correct="true">φοράμε</cosy-test-item>
+            <cosy-test-item>φοράτε</cosy-test-item>
+            <cosy-test-item>φοράνε</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Αυτός … άσπρο πουκάμισο.</cosy-test-question-text>
+            <cosy-test-item correct="true">φοράει</cosy-test-item>
+            <cosy-test-item>φοράς</cosy-test-item>
+            <cosy-test-item>φοράμε</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/el/grammar/a1/topics/enestotas-omada-a.html" label="Ο κανόνας: ο ενεστώτας"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w5-l1-ta-roucha-s4" title="4. Ένα άσπρο πουκάμισο" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
+    <cosy-instruction>🔑 Διάβασε τον κανόνα.</cosy-instruction>
+    <ul>
+          <li><strong>ένα άσπρο πουκάμισο</strong> · <strong>μαύρα παπούτσια</strong></li>
+          <li>Το χρώμα είναι <strong>επίθετο</strong> και συμφωνεί.</li>
+          <li>άσπρος → άσπρη, άσπρο, άσπρα</li>
+          <li>Το άρθρο συμφωνεί επίσης : μια φούστα, ένα παλτό.</li>
+        </ul>
+    <p>Το χρώμα είναι επίθετο και συμφωνεί με το ουσιαστικό σε γένος, αριθμό και πτώση: <strong>ένα άσπρο πουκάμισο</strong>, <strong>μαύρα παπούτσια</strong>.</p>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… πουκάμισο</cosy-test-question-text>
+            <cosy-test-item correct="true">άσπρο</cosy-test-item>
+            <cosy-test-item>άσπρη</cosy-test-item>
+            <cosy-test-item>άσπρα</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… παπούτσια</cosy-test-question-text>
+            <cosy-test-item correct="true">μαύρα</cosy-test-item>
+            <cosy-test-item>μαύρο</cosy-test-item>
+            <cosy-test-item>μαύρη</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… φούστα</cosy-test-question-text>
+            <cosy-test-item correct="true">κόκκινη</cosy-test-item>
+            <cosy-test-item>κόκκινο</cosy-test-item>
+            <cosy-test-item>κόκκινα</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/el/grammar/a1/topics/epitheta-kai-symfonia.html" label="Ο κανόνας: τα επίθετα και η συμφωνία"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w5-l1-ta-roucha-s5" title="5. Εξάσκηση: τι φοράω" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>✅ Το κατάλαβες;</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… γυαλιά.</cosy-test-question-text>
+            <cosy-test-item correct="true">Φοράω</cosy-test-item>
+            <cosy-test-item>Φοράς</cosy-test-item>
+            <cosy-test-item>Φοράει</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… φούστα</cosy-test-question-text>
+            <cosy-test-item correct="true">κόκκινη</cosy-test-item>
+            <cosy-test-item>κόκκινο</cosy-test-item>
+            <cosy-test-item>κόκκινα</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>… γάντια</cosy-test-question-text>
+            <cosy-test-item correct="true">μαύρα</cosy-test-item>
+            <cosy-test-item>μαύρο</cosy-test-item>
+            <cosy-test-item>μαύρη</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Φοράω παλτό το χειμώνα.</cosy-select-item-title>
+      <cosy-select-item-title>Φοράω ένα παλτό πάντα.</cosy-select-item-title>
+      <cosy-select-item-title correct="true">ένα άσπρο πουκάμισο</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Διάβασε: A + B. Μετά αλλάξτε.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w5-l1-ta-roucha-s6" title="6. Ήχοι: μπ, ντ, γκ" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+    <cosy-instruction>🔊 Άκου. Επανάλαβε μαζί μου.</cosy-instruction>
+    <cosy-blockquote>πουκάμισο /puˈkamiso/ — άτονο ο
+    παπούτσια /paˈputsça/ — τσ = /ts/
+    παλτό /palˈto/ — τονισμένο ο
+    φούστα /ˈfusta/ — ου = /u/
+    γάντια /ˈɣa(n)dʲa/ — ντ = /d/</cosy-blockquote>
+    <ul>
+          <li><strong>ντ</strong> είναι /d/ : γάντια, παντελόνι.</li>
+          <li><strong>τσ</strong> είναι /ts/ : παπούτσια.</li>
+          <li>Ο τόνος αλλάζει τη σημασία : πάλτο / παλτό — εδώ είναι παλτό.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Το «ντ» στο «γάντια» είναι …</cosy-test-question-text>
+            <cosy-test-item correct="true">/d/</cosy-test-item>
+            <cosy-test-item>/nd/</cosy-test-item>
+            <cosy-test-item>/t/</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Το «τσ» στο «παπούτσια» είναι …</cosy-test-question-text>
+            <cosy-test-item correct="true">/ts/</cosy-test-item>
+            <cosy-test-item>/tʃ/</cosy-test-item>
+            <cosy-test-item>/s/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w5-l1-ta-roucha-s7" title="7. Καλοκαίρι ή χειμώνας;" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
+    <cosy-instruction>📦 Βάλε κάθε λέξη στο κουτί της.</cosy-instruction>
+    <cosy-sort id="el-w5l1-sort">
+      <cosy-sort-box label="καλοκαίρι" emoji="☀️"/>
+      <cosy-sort-box label="χειμώνας" emoji="❄️"/>
+      <cosy-sort-item box="0">μπλουζάκι</cosy-sort-item>
+      <cosy-sort-item box="0">φούστα</cosy-sort-item>
+      <cosy-sort-item box="0">σανδάλια</cosy-sort-item>
+      <cosy-sort-item box="0">φόρεμα</cosy-sort-item>
+      <cosy-sort-item box="1">παλτό</cosy-sort-item>
+      <cosy-sort-item box="1">κασκόλ</cosy-sort-item>
+      <cosy-sort-item box="1">γάντια</cosy-sort-item>
+      <cosy-sort-item box="1">καπέλο</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w5-l1-ta-roucha-s8" title="8. Ο διάλογος: σε ένα μαγαζί" stage="input" banner="lessons/_media/banners/el-dialogue.jpg">
+    <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>A: Μπορώ να σας βοηθήσω;
+    B: Ναι, ψάχνω ένα πουκάμισο.
+    A: Τι χρώμα;
+    B: Άσπρο, παρακαλώ.
+    A: Ορίστε. Τι νούμερο;
+    B: M.
+    A: Κάνει είκοσι ευρώ.
+    B: Το παίρνω.</cosy-blockquote>
+    <cosy-instruction>📚 4 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
+    <cosy-vocabulary title="Νέες λέξεις" language="el">
+      <cosy-vocabulary-item word="ψάχνω" pos="verb" cosydata="el:psachno:verb" definition="αναζητώ κάτι που χάθηκε" example="Ψάχνω τα κλειδιά μου."/>
+      <cosy-vocabulary-item word="Τι νούμερο;" pos="noun" cosydata="" definition="S, M ή L" example="Τι νούμερο;"/>
+      <cosy-vocabulary-item word="ορίστε" pos="noun" cosydata="" definition="εδώ, για σένα" example="Ορίστε."/>
+      <cosy-vocabulary-item word="το παίρνω" pos="verb" cosydata="el:pairno:verb" definition="λαμβάνω κάτι στα χέρια μου" example="Παίρνω το βιβλίο από το τραπέζι."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Το κατάλαβες;</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… ένα πουκάμισο.</cosy-test-question-text>
+            <cosy-test-item correct="true">Ψάχνω</cosy-test-item>
+            <cosy-test-item>Ψάχνεις</cosy-test-item>
+            <cosy-test-item>Ψάχνω να</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Τι …;</cosy-test-question-text>
+            <cosy-test-item correct="true">νούμερο</cosy-test-item>
+            <cosy-test-item>νούμερα</cosy-test-item>
+            <cosy-test-item>μεγάλο</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Το … .</cosy-test-question-text>
+            <cosy-test-item correct="true">παίρνω</cosy-test-item>
+            <cosy-test-item>παίρνει</cosy-test-item>
+            <cosy-test-item>παίρνω να</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Διάβασε τον διάλογο με τον δάσκαλο.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w5-l1-ta-roucha-s9" title="9. Ρώτα για τα ρούχα" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+    <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>A: Τι φοράει στη δουλειά;
+    B: Ένα άσπρο πουκάμισο και μαύρο παντελόνι.
+    A: Και το σαββατοκύριακο;
+    B: Ένα μπλουζάκι και τζιν.
+    A: Φοράει παλτό το χειμώνα;
+    B: Ναι, ένα μακρύ γκρι παλτό.</cosy-blockquote>
+    <cosy-instruction>✍️ Γράψε.</cosy-instruction>
+    <cosy-input placeholder="Στη δουλειά φοράει … . Το σαββατοκύριακο φοράει … ."></cosy-input>
+    <cosy-instruction>👥 Διάβασε: A + B. Μετά αλλάξτε.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w5-l1-ta-roucha-s10" title="10. Τα ρούχα μου" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+    <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>Σήμερα φοράω … .
+    Το χειμώνα φοράω … .
+    Το καλοκαίρι φοράω … .
+    Το αγαπημένο μου χρώμα είναι … .</cosy-blockquote>
+    <cosy-instruction>✍️ Γράψε.</cosy-instruction>
+    <cosy-input placeholder="Σήμερα φοράω … και το χειμώνα φοράω … ."></cosy-input>
+    <cosy-instruction>🗣️ Πες το δυνατά.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w5-l1-ta-roucha-s11" title="11. Το τέλος" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+    <cosy-instruction>✅ Σήμερα ξέρεις:</cosy-instruction>
+    <ul>
+          <li>δώδεκα λέξεις: πουκάμισο, παντελόνι, φόρεμα, παλτό, παπούτσια, καπέλο, κασκόλ, κάλτσες, μπλουζάκι, φούστα, γάντια, τσάντα ;</li>
+          <li>φοράω = έχω πάνω μου, βάζω = η κίνηση ;</li>
+          <li>το χρώμα συμφωνεί: ένα άσπρο πουκάμισο, μαύρα παπούτσια ;</li>
+          <li>και χρησιμοποιείς τον καιρό: το χειμώνα φοράω παλτό επειδή κάνει κρύο.</li>
+        </ul>
+    <cosy-instruction>✍️ Γράψε.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Σήμερα φοράω … . Το χειμώνα φοράω … επειδή κάνει κρύο.</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Στο σπίτι: γράψε πέντε προτάσεις για τα ρούχα σου και διάβασε τον διάλογο δύο φορές.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

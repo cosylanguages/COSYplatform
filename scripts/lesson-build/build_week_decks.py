@@ -34,6 +34,7 @@ LESSONS = {
     'w4l2': 'week_decks.w4l2_days',
     'w4l3': 'week_decks.w4l3_seasons',
     'w4l4': 'week_decks.w4l4_weather',
+    'w5l1': 'week_decks.w5l1_clothes',
 }
 
 

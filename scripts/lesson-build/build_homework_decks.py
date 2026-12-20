@@ -33,6 +33,7 @@ DECKS = {
     'hw-fr-jours': 'week_decks.hw_fr_jours',
     'hw-fr-saisons': 'week_decks.hw_fr_saisons',
     'hw-fr-meteo': 'week_decks.hw_fr_meteo',
+    'hw-fr-vetements': 'week_decks.hw_fr_vetements',
 }
 
 

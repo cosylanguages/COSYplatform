@@ -153,7 +153,8 @@ test('the roadmap hands out the week 1 homework in lesson order', () => {
      'fr-a1-w3-hw-meubles-sur-sous-a-cote', 'fr-a1-w3-hw-loisirs-aimer-jouer-faire',
      'fr-a1-w4-hw-heure-lire-et-dire', 'fr-a1-w4-hw-jours-le-lundi-ou-lundi',
      'fr-a1-w4-hw-saisons-mois-et-date',
-     'fr-a1-w4-hw-meteo-il-fait-ou-il-pleut']);
+     'fr-a1-w4-hw-meteo-il-fait-ou-il-pleut',
+     'fr-a1-w5-hw-vetements-couleurs-et-porter']);
   for (const entry of homework) assert.match(entry.unit, /Devoirs — Semaine \d/);
 });
 
@@ -363,7 +364,8 @@ test('no quiz in any homework deck repeats an option', () => {
                  'fr-a1-w3-hw-meubles-sur-sous-a-cote', 'fr-a1-w3-hw-loisirs-aimer-jouer-faire',
                  'fr-a1-w4-hw-heure-lire-et-dire', 'fr-a1-w4-hw-jours-le-lundi-ou-lundi',
                  'fr-a1-w4-hw-saisons-mois-et-date',
-     'fr-a1-w4-hw-meteo-il-fait-ou-il-pleut'];
+     'fr-a1-w4-hw-meteo-il-fait-ou-il-pleut',
+     'fr-a1-w5-hw-vetements-couleurs-et-porter'];
   for (const name of decks) {
     const doc = parse(readFileSync(join(ROOT, 'lessons', 'general-french-a1', `${name}.xml`), 'utf8'));
     const tests = [...doc.querySelectorAll('cosy-test')];
