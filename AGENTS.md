@@ -2931,6 +2931,11 @@ roadmaps: `node scripts/build-platform-stats.js`, `node scripts/audit-course-fam
   message text ("1st is for listening, 2nd for pronunciation"), and decode `image_urls` in order —
   that is how the nine `task-*.jpg` banners were recovered on 2026-12-20. Do not ask the user to
   re-send an image that is already in the log.
+- **A lesson can override one kind's artwork.** `LESSON_BANNERS` in `common.py` maps a deck ident
+  to `{kind: file}`, and `lesson_banner_path()` wins over `banner_path()`; the existence check still
+  applies. English Week 1 Lesson 1 opens on `en-a1-w1-l1-hello.jpg` ("Hello, my name is James. And
+  you?") instead of `task-warm-up.jpg`. The other four languages keep the generic warm-up because
+  that artwork carries English text.
 - The nine task banners are `warm-up, vocabulary, dialogue, grammar, pronunciation, practice,
   speaking, writing, outro`, plus `listening`, `reading` and `homework` for the homework page. They
   ship as JPEG at 1344×756 (≈180 KB each, re-encoded from the user's PNGs with a canvas at q92):

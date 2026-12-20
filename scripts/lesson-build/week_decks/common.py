@@ -233,6 +233,11 @@ _SPEAKER_TURN = re.compile(r'^\s*[^\W\d_]\s*:', re.M)
 DIALOGUE_STAGES = ('input', 'reading-listening')
 SPEAKING_STAGES = ('practice', 'freer-practice')
 LANGUAGE_BANNERS = ('vocabulary', 'dialogue', 'grammar')
+# One lesson can open on its own artwork instead of the generic banner for the kind. Keyed by the
+# deck ident, because the same slide kind appears in every lesson.
+LESSON_BANNERS = {
+    'en-a1-w1-l1-hello-coffee-or-tea': {'warm-up': 'en-a1-w1-l1-hello.jpg'},
+}
 # Stage -> banner kind, for the stages whose name is already the whole story.
 STAGE_KINDS = {
     'grammar': 'grammar',
@@ -283,13 +288,13 @@ def apply_section_banners(deck):
     """Set a banner on every vocabulary, dialogue, grammar and task slide that has no banner yet.
 
     Only artwork that is actually in the tree is named: `week1-lesson-content.test.js` fails a deck
-    that points at a missing file, so a task banner goes live the moment its PNG is added and the
-    decks are rebuilt.
+    that points at a missing file, so a banner goes live the moment its file is added and the decks
+    are rebuilt.
     """
     for index, (_title, stage, elements) in enumerate(deck.slides):
         kind = section_kind(stage, elements)
         if kind and index not in deck.banners:
-            path = banner_path(deck.lang, kind)
+            path = lesson_banner_path(deck.ident, kind) or banner_path(deck.lang, kind)
             if os.path.exists(os.path.join(REPO, path)):
                 deck.banners[index] = path
     return deck
@@ -299,6 +304,12 @@ def banner_path(lang, kind):
     if kind in LANGUAGE_BANNERS:
         return f'{MEDIA}banners/{lang}-{kind}.jpg'
     return f'{MEDIA}banners/task-{kind}.jpg'
+
+
+def lesson_banner_path(ident, kind):
+    """Artwork that replaces a kind's default on one lesson, or '' to keep the default."""
+    name = LESSON_BANNERS.get(ident, {}).get(kind)
+    return f'{MEDIA}banners/{name}' if name else ''
 
 
 def _load_cosydata():
