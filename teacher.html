@@ -4010,7 +4010,7 @@
 
           output += `
             <div class="teacher-note-box ${noteClass}">
-              <div class="teacher-note-header">${icon} ${title}</div>
+              <div class="teacher-note-header">${icon} ${escapeHtml(title)}</div>
               <div>${renderXmlNodeToTeacherHtml(child)}</div>
             </div>
           `;
@@ -4079,7 +4079,7 @@
 
           output += `
             <div style="margin: 12px 0;">
-              <input type="text" disabled placeholder="${child.getAttribute("placeholder") || "Student input..."}" style="padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px;" />
+              <input type="text" disabled placeholder="${escapeHtml(child.getAttribute("placeholder") || "Student input...")}" style="padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px;" />
               <div class="answer-key-box">
                 <div class="answer-key-title">Answer Key:</div>
                 <div>${ansList.join(" / ") || "Free response"}</div>
@@ -4102,11 +4102,11 @@
           const questions = child.querySelectorAll("cosy-test-question");
           questions.forEach(q => {
             const qText = q.querySelector("cosy-test-question-text")?.textContent || "Question";
-            output += `<div style="background: var(--subtle-surface, #f8fafc); padding: 12px; border-radius: 8px; margin: 12px 0; border: 1px solid #e2e8f0;"><strong>${qText}</strong>`;
+            output += `<div style="background: var(--subtle-surface, #f8fafc); padding: 12px; border-radius: 8px; margin: 12px 0; border: 1px solid #e2e8f0;"><strong>${escapeHtml(qText)}</strong>`;
             const answers = q.querySelectorAll("cosy-test-item");
             answers.forEach(a => {
               const isCorrect = a.getAttribute("correct") === "true";
-              output += `<div style="padding: 4px 8px; margin: 4px 0; ${isCorrect ? 'background: #dcfce7; font-weight: 600; color: #15803d;' : ''}">${a.textContent} ${isCorrect ? '(Correct Answer)' : ''}</div>`;
+              output += `<div style="padding: 4px 8px; margin: 4px 0; ${isCorrect ? 'background: #dcfce7; font-weight: 600; color: #15803d;' : ''}">${escapeHtml(a.textContent)} ${isCorrect ? '(Correct Answer)' : ''}</div>`;
             });
             output += `</div>`;
           });
@@ -4116,7 +4116,7 @@
           items.forEach(v => {
             const example = v.getAttribute("example") || "";
             const pos = v.getAttribute("pos") || "";
-            output += `<div style="padding: 6px 0; border-bottom: 1px solid #e2e8f0;"><strong>${v.getAttribute("word")}</strong>${pos ? ` <span style="font-size:.7rem;text-transform:uppercase;color:#64748b;">${pos}</span>` : ""}: ${v.getAttribute("definition")}${example ? `<div style="font-style:italic;color:#64748b;font-size:.85rem;">“${example}”</div>` : ""}</div>`;
+            output += `<div style="padding: 6px 0; border-bottom: 1px solid #e2e8f0;"><strong>${escapeHtml(v.getAttribute("word"))}</strong>${pos ? ` <span style="font-size:.7rem;text-transform:uppercase;color:#64748b;">${escapeHtml(pos)}</span>` : ""}: ${escapeHtml(v.getAttribute("definition"))}${example ? `<div style="font-style:italic;color:#64748b;font-size:.85rem;">“${escapeHtml(example)}”</div>` : ""}</div>`;
           });
           output += `</div>`;
         } else if (tagName === "cosy-choice" || tagName === "cosy-choice-image") {
@@ -4197,8 +4197,8 @@
           if (src) {
             const alt = child.getAttribute("alt") || "";
             const caption = child.getAttribute("caption") || "";
-            output += `<figure class="cosy-img"><img src="${src}" loading="lazy" alt="${alt}" />` +
-              (caption ? `<figcaption>${caption}</figcaption>` : "") + `</figure>`;
+            output += `<figure class="cosy-img"><img src="${escapeHtml(src)}" loading="lazy" alt="${escapeHtml(alt)}" />` +
+              (caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "") + `</figure>`;
           }
         } else if (tagName === "cosy-link") {
           const href = child.getAttribute("href") || "";

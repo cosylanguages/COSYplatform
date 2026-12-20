@@ -2501,7 +2501,7 @@
           const gapAnswer = child.getAttribute("answer");
           output += `
             <div class="cosy-input-box" style="display: inline-block;">
-              <input type="text" placeholder="${placeholder}" value="${saved.replace(/"/g, '&quot;')}"${gapAnswer ? ` data-answer="${escapeHtml(gapAnswer)}"` : ''} oninput="saveStudentInput('${fieldKey}', this.value)" />
+              <input type="text" placeholder="${escapeHtml(placeholder)}" value="${saved.replace(/"/g, '&quot;')}"${gapAnswer ? ` data-answer="${escapeHtml(gapAnswer)}"` : ''} oninput="saveStudentInput('${fieldKey}', this.value)" />
             </div>
           `;
         } else if (tagName === "cosy-select") {
@@ -2510,7 +2510,7 @@
           output += `<select onchange="saveStudentInput('${fieldKey}', this.value)" style="padding: 6px 12px; border-radius: 6px; border: 1px solid #cbd5e1; margin: 6px 0; font-size: 0.9rem;"><option value="">-- Select option --</option>`;
           items.forEach(it => {
             const txt = it.textContent.trim();
-            output += `<option value="${txt.replace(/"/g, '&quot;')}" ${saved === txt ? 'selected' : ''}>${txt}</option>`;
+            output += `<option value="${escapeHtml(txt)}" ${saved === txt ? 'selected' : ''}>${escapeHtml(txt)}</option>`;
           });
           output += `</select>`;
         } else if (tagName === "cosy-test") {
@@ -2520,13 +2520,13 @@
               const qKey = `${fieldKey}_q${qIdx}`;
               const savedAns = getSavedStudentInput(qKey);
               const qText = q.querySelector("cosy-test-question-text")?.textContent || "Question";
-              output += `<div class="cosy-test-question"><strong>${qText}</strong>`;
+              output += `<div class="cosy-test-question"><strong>${escapeHtml(qText)}</strong>`;
               const answers = q.querySelectorAll("cosy-test-item");
               answers.forEach((a, aIdx) => {
                 const optVal = a.textContent.trim();
                 const isChecked = savedAns === optVal ? 'checked' : '';
                 const isCorrect = a.getAttribute("correct") === "true" ? ' data-correct="1"' : '';
-                output += `<label class="cosy-test-option"${isCorrect}><input type="radio" name="${qKey}" value="${optVal.replace(/"/g, '&quot;')}" ${isChecked} onchange="saveStudentInput('${qKey}', this.value)" /> ${optVal}</label>`;
+                output += `<label class="cosy-test-option"${isCorrect}><input type="radio" name="${qKey}" value="${escapeHtml(optVal)}" ${isChecked} onchange="saveStudentInput('${qKey}', this.value)" /> ${escapeHtml(optVal)}</label>`;
               });
               output += `</div>`;
             });

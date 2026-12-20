@@ -2097,6 +2097,34 @@ Hiding closes discovery and the deep link (`canAccessCourseId` refuses it) but d
 existing grant (`isCourseAccessible` still says yes), because the hidden legacy `general-en-a2` course
 still has learners on it. `tests/course-access-auth.test.js` pins both halves.
 
+## Three slide renderers, one parity rule
+
+`renderXmlNodeToClassroomHtml`, `renderXmlNodeToStudentHtml` and
+`renderXmlNodeToTeacherHtml` are three separate 230-330 line implementations of the same deck
+format, and nothing kept them in step. Measured against the tags the 4 153 XML decks actually use,
+all three handle the same eighteen parent tags, with two exceptions that are real gaps rather than
+choices: **`cosy-record` (613 uses) renders nothing in the classroom or the teacher view** — the
+student page owns the MediaRecorder widget — and **`cosy-essay` (111 uses) renders nothing in the
+teacher view**, though the classroom has it. Closing either means porting machinery (recorders and
+submissions), so they are recorded here rather than half-built.
+
+What the comparison did find was escaping. Two guards now hold the line:
+
+- `tests/deck-attribute-escaping.test.js` scans each renderer body for a deck attribute or
+  `textContent` that reaches markup without `escapeHtml`. It tracks locals assigned from
+  `getAttribute`/`textContent` and treats a local assigned through `escapeHtml` as safe (the
+  classroom escapes at assignment, the student page mostly does not). It found fourteen: nine
+  attributes and five text nodes, all in `student.html` and `teacher.html` — image `alt` and
+  caption, the gap-fill `placeholder`, the vocabulary `word`/`pos`/`definition`/`example`, the
+  teacher-note `title`, and the quiz question and option text. All are escaped now.
+- `tests/page-scripts-parse.test.js` parses every inline script in the thirteen root pages with
+  `new Function`, without running it. Those pages carry no build step, so a broken template literal
+  is otherwise only found by opening the page. Verified against a deliberately broken
+  `classroom.html`: it reports `classroom.html:5604 SyntaxError`.
+
+Keep both when editing a renderer: the class of bug they catch is invisible in a diff and in the
+unit suite, which is exactly how `cosy-reading` stayed missing from the classroom for a while.
+
 ## One escaping contract, thirty-five copies
 
 The repository carries 35 copies of `escapeHtml`/`esc`/`escapeAttr` across `shared/js/`, the root
