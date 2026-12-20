@@ -2903,3 +2903,22 @@ five A1 roadmaps, so twelve decks per language were invisible while sitting in `
 runs the check. After any deck build, run `--write`, then regenerate the artefacts that read the
 roadmaps: `node scripts/build-platform-stats.js`, `node scripts/audit-course-families.js`,
 `node scripts/audit-english-courses.js` — their tests fail otherwise.
+
+## Slide and task banners (2026-12-20)
+- `section_kind()` in `scripts/lesson-build/week_decks/common.py` classifies a slide as `vocabulary`,
+  `dialogue`, `grammar`, `reading`, `pronunciation`, `writing` or `speaking`, and
+  `banner_path()` sends the first three to the per-language `lessons/_media/banners/{lang}-*.jpg` set
+  and the task kinds to language-neutral `task-<kind>.png`. `reading` needs a `reading-listening`
+  slide with prose and no speaker turns; every such slide in the 65 week decks is a script, so it
+  counts as `dialogue` and no deck names `task-reading.png` yet.
+- **`apply_section_banners()` names a banner only when the file exists.** `week1-lesson-content.test.js`
+  fails a deck that points at missing artwork, so the builder checks `os.path.exists` first: the decks
+  stay valid, and dropping the PNGs in plus `build_week_decks.py --all --write` activates them with no
+  code change.
+- The homework page reuses the same files from `lessons/_media/banners/` (one copy, one source): the
+  hero takes `task-homework.png`; the Speaking, Writing and Listening sections take their own. Both
+  renderers drop an image whose file 404s (`data-task-banner` in `homework-page.js`,
+  `data-slide-banner` in `lesson-skin.js`), so a slot without artwork leaves a clean page.
+- **Images pasted into an OpenHands chat do not land on disk.** There is no file to copy: a request to
+  "upload the banner I sent" needs the bytes saved in the repo or a URL to fetch. Verified 2026-12-20
+  by scanning the filesystem for recently written PNG/JPEG signatures.
