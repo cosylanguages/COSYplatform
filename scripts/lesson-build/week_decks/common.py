@@ -448,6 +448,11 @@ STAGE_KINDS = {
     'pronunciation': 'pronunciation',
     'practice': 'practice',
     'cool-down': 'outro',
+    # The passage slide (lesson 3 onward) and a homework deck's last page were the only two stages
+    # with no kind, so they were the only slides in the week decks with no banner, though
+    # task-reading.jpg and task-outro.jpg were already in the tree.
+    'reading': 'reading',
+    'wrap-up': 'outro',
 }
 
 
