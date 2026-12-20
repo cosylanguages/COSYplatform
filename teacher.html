@@ -1824,14 +1824,6 @@
     window.refreshTeacherDashboardMetrics = refreshTeacherDashboardMetrics;
     window.refreshTeacherNext = refreshTeacherNext;
     // Sidebar text: the page's translation when it exists, English otherwise. data-i18n lets applyDom() keep it in sync.
-    function sidebarText(key, fallback) {
-      let text = fallback;
-      try {
-        const translated = window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key) : key;
-        if (translated && translated !== key) text = translated;
-      } catch (error) { /* keep the English fallback */ }
-      return `<span data-i18n="${key}">${escapeHtml(text)}</span>`;
-    }
     function sidebarRaw(key, fallback) {
       try {
         const translated = window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key) : key;
@@ -4079,7 +4071,7 @@
 
           output += `
             <div style="margin: 12px 0;">
-              <input type="text" disabled placeholder="${escapeHtml(child.getAttribute("placeholder") || "Student input...")}" style="padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px;" />
+              <input type="text" disabled placeholder="${escapeHtml(child.getAttribute("placeholder") || lessonText("lesson.studentInputPlaceholder", "Student input..."))}" style="padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px;" />
               <div class="answer-key-box">
                 <div class="answer-key-title">Answer Key:</div>
                 <div>${ansList.join(" / ") || "Free response"}</div>
@@ -4101,12 +4093,12 @@
         } else if (tagName === "cosy-test") {
           const questions = child.querySelectorAll("cosy-test-question");
           questions.forEach(q => {
-            const qText = q.querySelector("cosy-test-question-text")?.textContent || "Question";
+            const qText = q.querySelector("cosy-test-question-text")?.textContent || lessonText("lesson.questionFallback", "Question");
             output += `<div style="background: var(--subtle-surface, #f8fafc); padding: 12px; border-radius: 8px; margin: 12px 0; border: 1px solid #e2e8f0;"><strong>${escapeHtml(qText)}</strong>`;
             const answers = q.querySelectorAll("cosy-test-item");
             answers.forEach(a => {
               const isCorrect = a.getAttribute("correct") === "true";
-              output += `<div style="padding: 4px 8px; margin: 4px 0; ${isCorrect ? 'background: #dcfce7; font-weight: 600; color: #15803d;' : ''}">${escapeHtml(a.textContent)} ${isCorrect ? '(Correct Answer)' : ''}</div>`;
+              output += `<div style="padding: 4px 8px; margin: 4px 0; ${isCorrect ? 'background: #dcfce7; font-weight: 600; color: #15803d;' : ''}">${escapeHtml(a.textContent)} ${isCorrect ? `(${escapeHtml(lessonText('lesson.correctAnswer', 'Correct Answer'))})` : ''}</div>`;
             });
             output += `</div>`;
           });
@@ -4566,7 +4558,7 @@
             if (el.options) {
               el.options.forEach(opt => {
                 const isCorrect = (el.answers && el.answers.includes(opt)) || el.answer === opt || (Array.isArray(el.teacherKey) && el.teacherKey.includes(opt));
-                output += `<div style="padding: 4px 8px; margin: 4px 0; ${isCorrect ? 'background: #dcfce7; font-weight: 600; color: #15803d;' : ''}">${escapeHtml(opt)} ${isCorrect ? '(Correct Answer)' : ''}</div>`;
+                output += `<div style="padding: 4px 8px; margin: 4px 0; ${isCorrect ? 'background: #dcfce7; font-weight: 600; color: #15803d;' : ''}">${escapeHtml(opt)} ${isCorrect ? `(${escapeHtml(lessonText('lesson.correctAnswer', 'Correct Answer'))})` : ''}</div>`;
               });
             }
             output += `</div>`;
@@ -4737,6 +4729,15 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+    }
+
+    function lessonText(key, fallback) {
+      try {
+        const translated = window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key) : null;
+        return translated && translated !== key ? translated : fallback;
+      } catch (error) {
+        return fallback;
+      }
     }
 
     window.allTeacherSubmissions = [];

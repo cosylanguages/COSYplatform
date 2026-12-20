@@ -1230,6 +1230,15 @@
       }[ch]));
     }
 
+    function lessonText(key, fallback) {
+      try {
+        const translated = window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key) : null;
+        return translated && translated !== key ? translated : fallback;
+      } catch (error) {
+        return fallback;
+      }
+    }
+
     function isSafeLessonPath(p) {
       if (typeof p !== 'string') return false;
       if (p.split('/').some(seg => seg === '..' || seg === '.') || p.includes('//')) return false;
@@ -2652,7 +2661,7 @@
           const inputExplanation = child.getAttribute("explanation");
           if (inputExplanation) explanationsMap[fKey] = inputExplanation;
 
-          const safePlaceholder = escapeHtml(child.getAttribute("placeholder") || "Type here...");
+          const safePlaceholder = escapeHtml(child.getAttribute("placeholder") || lessonText("lesson.typeHere", "Type here..."));
           const safeAnsKey = escapeHtml(ansList.join(' / '));
 
           output += `
@@ -2684,7 +2693,7 @@
           const questions = child.querySelectorAll("cosy-test-question");
           questions.forEach((q, qIdx) => {
             const qKey = `${fKey}_q${qIdx}`;
-            const qText = escapeHtml(q.querySelector("cosy-test-question-text")?.textContent || "Question");
+            const qText = escapeHtml(q.querySelector("cosy-test-question-text")?.textContent || lessonText("lesson.questionFallback", "Question"));
             output += `<div class="bg-gray-50 border border-gray-200 rounded-xl p-4 my-3"><strong class="text-sm text-gray-800">${qText}</strong><div class="space-y-1.5 mt-2">`;
             const options = q.querySelectorAll("cosy-test-item");
             let correctOpts = [];
@@ -5563,40 +5572,6 @@
         tile.classList.remove('floating-video-tile');
         tile.classList.add('fixed', 'inset-4', 'z-50', 'w-auto', 'h-auto');
       }
-    }
-
-    function makeElementDraggable(el) {
-      if (!el) return;
-      let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
-
-      el.onmousedown = (e) => {
-        e.preventDefault();
-        pos3 = e.clientX;
-        pos4 = e.clientY;
-        document.onmouseup = () => { document.onmouseup = null; document.onmousemove = null; };
-        document.onmousemove = (e2) => {
-          e2.preventDefault();
-          pos1 = pos3 - e2.clientX; pos2 = pos4 - e2.clientY;
-          pos3 = e2.clientX; pos4 = e2.clientY;
-          el.style.top = (el.offsetTop - pos2) + "px";
-          el.style.left = (el.offsetLeft - pos1) + "px";
-        };
-      };
-
-      el.ontouchstart = (e) => {
-        if (e.touches.length === 1) {
-          pos3 = e.touches[0].clientX; pos4 = e.touches[0].clientY;
-          document.ontouchend = () => { document.ontouchend = null; document.ontouchmove = null; };
-          document.ontouchmove = (e2) => {
-            if (e2.touches.length === 1) {
-              pos1 = pos3 - e2.touches[0].clientX; pos2 = pos4 - e2.touches[0].clientY;
-              pos3 = e2.touches[0].clientX; pos4 = e2.touches[0].clientY;
-              el.style.top = (el.offsetTop - pos2) + "px";
-              el.style.left = (el.offsetLeft - pos1) + "px";
-            }
-          };
-        }
-      };
     }
 
 </script>

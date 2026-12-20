@@ -2496,7 +2496,7 @@
           else if (type === "em") output += `<em>${renderXmlNodeToStudentHtml(child, fieldKey)}</em>`;
           else output += renderXmlNodeToStudentHtml(child, fieldKey);
         } else if (tagName === "cosy-input") {
-          const placeholder = child.getAttribute("placeholder") || "Type here...";
+          const placeholder = child.getAttribute("placeholder") || lessonText("lesson.typeHere", "Type here...");
           const saved = getSavedStudentInput(fieldKey);
           const gapAnswer = child.getAttribute("answer");
           output += `
@@ -2507,7 +2507,7 @@
         } else if (tagName === "cosy-select") {
           const items = child.querySelectorAll("cosy-select-item-title");
           const saved = getSavedStudentInput(fieldKey);
-          output += `<select onchange="saveStudentInput('${fieldKey}', this.value)" style="padding: 6px 12px; border-radius: 6px; border: 1px solid #cbd5e1; margin: 6px 0; font-size: 0.9rem;"><option value="">-- Select option --</option>`;
+          output += `<select onchange="saveStudentInput('${fieldKey}', this.value)" style="padding: 6px 12px; border-radius: 6px; border: 1px solid #cbd5e1; margin: 6px 0; font-size: 0.9rem;"><option value="">${escapeHtml(lessonText("lesson.selectPlaceholder", "-- Select option --"))}</option>`;
           items.forEach(it => {
             const txt = it.textContent.trim();
             output += `<option value="${escapeHtml(txt)}" ${saved === txt ? 'selected' : ''}>${escapeHtml(txt)}</option>`;
@@ -2519,7 +2519,7 @@
             questions.forEach((q, qIdx) => {
               const qKey = `${fieldKey}_q${qIdx}`;
               const savedAns = getSavedStudentInput(qKey);
-              const qText = q.querySelector("cosy-test-question-text")?.textContent || "Question";
+              const qText = q.querySelector("cosy-test-question-text")?.textContent || lessonText("lesson.questionFallback", "Question");
               output += `<div class="cosy-test-question"><strong>${escapeHtml(qText)}</strong>`;
               const answers = q.querySelectorAll("cosy-test-item");
               answers.forEach((a, aIdx) => {
@@ -2601,7 +2601,7 @@
           const widgetId = `rec_${fieldKey}`;
           output += getCosyRecordWidgetHtml(widgetId, maxTime);
         } else if (tagName === "cosy-essay") {
-          const topic = child.querySelector("cosy-essay-topic")?.textContent || "Writing Assignment";
+          const topic = child.querySelector("cosy-essay-topic")?.textContent || lessonText("lesson.essayTopicFallback", "Writing Assignment");
           const savedText = getSavedStudentInput(`${fieldKey}_essay`);
           const statusId = `${fieldKey}_essay_status`;
           const subKey = `${fieldKey}_essay`;
@@ -3444,6 +3444,15 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+    }
+
+    function lessonText(key, fallback) {
+      try {
+        const translated = window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key) : null;
+        return translated && translated !== key ? translated : fallback;
+      } catch (error) {
+        return fallback;
+      }
     }
 
 

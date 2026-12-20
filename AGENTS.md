@@ -2125,6 +2125,22 @@ What the comparison did find was escaping. Two guards now hold the line:
 Keep both when editing a renderer: the class of bug they catch is invisible in a diff and in the
 unit suite, which is exactly how `cosy-reading` stayed missing from the classroom for a while.
 
+The renderers also hardcoded English interface text — `Type here...`, `Question`,
+`-- Select option --`, `Writing Assignment`, `Student input...`, `(Correct Answer)` — so every
+Russian, French, Italian and Greek deck showed it in English. Four of those strings already had
+translations in all five locales (`lesson.typeHere`, `lesson.questionFallback`,
+`lesson.selectPlaceholder`, `lesson.essayTopicFallback`) that **nothing referenced**; the other two
+are new (`lesson.studentInputPlaceholder`, `lesson.correctAnswer`). Each page now has
+`lessonText(key, fallback)` beside `escapeHtml`, which asks `CosyI18n` and falls back to English.
+`tests/renderer-locale-strings.test.js` pins the wiring and fails when a renderer asks for a key a
+locale lacks.
+
+Two functions were dead and are gone: `makeElementDraggable` (34 lines in `classroom.html`, left
+behind when the floating video tile moved to CSS) and `sidebarText` (8 lines in `teacher.html`).
+The check that found them is worth repeating after a refactor: list every `function name(` and count
+`name(` uses — but confirm by hand, because `window.onload = initStudentApp` and
+`const original = initTeacherApp` are uses a call-count misses.
+
 ## One escaping contract, thirty-five copies
 
 The repository carries 35 copies of `escapeHtml`/`esc`/`escapeAttr` across `shared/js/`, the root
