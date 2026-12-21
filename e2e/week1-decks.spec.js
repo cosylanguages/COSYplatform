@@ -8,12 +8,14 @@ const fs = require('node:fs');
 const { test, expect } = require('@playwright/test');
 const { SupabaseMock } = require('./support/supabase-mock');
 
+// The family lesson is week 1 lesson 4: the plural lesson moved into slot 3 when the week was
+// reshaped, and this list kept the old names, so every run opened a file that does not exist.
 const DECKS = [
-  'lessons/general-english-a1/en-a1-w1-l3-my-family.xml',
-  'lessons/general-french-a1/fr-a1-w1-l3-ma-famille.xml',
-  'lessons/general-italian-a1/it-a1-w1-l3-la-mia-famiglia.xml',
-  'lessons/general-russian-a1/ru-a1-w1-l3-moya-semya.xml',
-  'lessons/general-greek-a1/el-a1-w1-l3-i-oikogeneia-mou.xml',
+  'lessons/general-english-a1/en-a1-w1-l4-my-family.xml',
+  'lessons/general-french-a1/fr-a1-w1-l4-ma-famille.xml',
+  'lessons/general-italian-a1/it-a1-w1-l4-la-mia-famiglia.xml',
+  'lessons/general-russian-a1/ru-a1-w1-l4-moya-semya.xml',
+  'lessons/general-greek-a1/el-a1-w1-l4-i-oikogeneia-mou.xml',
 ];
 
 test('each language opens its week-1 lesson in the student player', async ({ browser }) => {
@@ -61,7 +63,7 @@ delete window.CosyLessonSkin.sources;`,
   await page.click('#submit-btn');
   await page.waitForSelector('.cosy-shell__nav a[data-view]');
 
-  await page.goto('/student.html?lesson=lessons%2Fgeneral-french-a1%2Ffr-a1-w1-l3-ma-famille.xml');
+  await page.goto('/student.html?lesson=lessons%2Fgeneral-french-a1%2Ffr-a1-w1-l4-ma-famille.xml');
   await expect(page.locator('#app-root')).not.toContainText('This lesson could not be loaded');
   await expect(page.locator('.slide-card').first()).toBeVisible();
   await page.getByRole('button', { name: 'Scroll All' }).click();

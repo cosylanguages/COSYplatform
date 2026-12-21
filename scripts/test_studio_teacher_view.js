@@ -47,12 +47,18 @@ const view = () => ({
     assert.strictEqual(JSON.stringify(v), copy);
   });
 
-  await t('teachers load Studio lessons through the server function; students read the student body', async () => {
+  const studentClient = (calls, published) => ({
+    rpc: async (name, args) => {
+      calls.push(['rpc', name, args.p_lesson_id]);
+      if (name === 'get_published_lesson') return { data: published, error: null };
+      return { data: view(), error: null };
+    },
+    from: (table) => ({ select: () => ({ eq: () => ({ maybeSingle: async () => { calls.push(['from', table]); return { data: { body: '{"slides":[]}' }, error: null }; } }) }) })
+  });
+
+  await t('teachers load Studio lessons through the server function; students never call it', async () => {
     const calls = [];
-    const client = {
-      rpc: async (name, args) => { calls.push(['rpc', name, args.p_lesson_id]); return { data: view(), error: null }; },
-      from: (table) => ({ select: () => ({ eq: () => ({ maybeSingle: async () => { calls.push(['from', table]); return { data: { body: '{"slides":[]}' }, error: null }; } }) }) })
-    };
+    const client = studentClient(calls, null);
     const teacher = JSON.parse(await loadLessonContent(client, 'studio:abc', 'teacher'));
     assert.ok(teacher.slides[1].teacherNotes);
     assert.deepStrictEqual(calls[0], ['rpc', 'get_studio_lesson_teacher_view', 'studio:abc']);
@@ -61,7 +67,17 @@ const view = () => ({
     calls.length = 0;
     const student = await loadLessonContent(client, 'studio:abc', 'student');
     assert.strictEqual(student, '{"slides":[]}');
-    assert.deepStrictEqual(calls, [['from', 'lesson_student_content']], 'a student never calls the teacher function');
+    // Nothing published: the published function answers empty and the student body is the fallback.
+    assert.deepStrictEqual(calls, [['rpc', 'get_published_lesson', 'studio:abc'], ['from', 'lesson_student_content']],
+      'a student asks the published function first, and never the teacher one');
+  });
+
+  await t('a published deck is what the student reads', async () => {
+    const calls = [];
+    const published = '{"slides":[{"id":"slide-1","elements":[{"type":"studio-heading","content":"Published"}]}]}';
+    const student = await loadLessonContent(studentClient(calls, published), 'studio:abc', 'student');
+    assert.strictEqual(student, published);
+    assert.deepStrictEqual(calls, [['rpc', 'get_published_lesson', 'studio:abc']], 'the table is not read when a deck is published');
   });
 
   await t('a refused teacher view is an error, not a silent fallback', async () => {
