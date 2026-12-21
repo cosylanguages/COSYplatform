@@ -27,6 +27,8 @@ function fixture() {
       { id: 'en:watch:verb', word: 'watch', pos: 'verb', definition: 'to look at a film',
         image: 'images/words/old-watch.png' },
       { id: 'en:sing:verb', word: 'sing', pos: 'verb', definition: 'to make music with the voice' },
+      // «watch» is also a wristwatch: the picture belongs to the action, so the noun must not take it.
+      { id: 'en:watch:noun', word: 'watch', form: 'noun', definition: 'a small clock you wear' },
     ],
   }, null, 2) + '\n');
   return dir;
@@ -41,7 +43,7 @@ test('the drawing is stamped on the entry that has the headword', { skip: !pytho
   try {
     const dry = run(['--cosydata', dir]);
     assert.equal(dry.status, 0, dry.stderr);
-    assert.match(dry.stdout, /actions\.json: read -> images\/words\/like-read\.png/);
+    assert.match(dry.stdout, /actions\.json: en:read:verb -> images\/words\/like-read\.png/);
     assert.match(dry.stdout, /run with --write to apply/);
     const before = JSON.parse(readFileSync(join(dir, 'vocabulary', 'en', 'a1', 'actions.json'), 'utf8'));
     assert.equal(before.entries[0].image, undefined, 'a dry run writes nothing');
@@ -53,6 +55,8 @@ test('the drawing is stamped on the entry that has the headword', { skip: !pytho
     assert.equal(after.entries[0].image, 'images/words/like-read.png');
     assert.equal(after.entries[1].image, 'images/words/like-watch.png', 'an old drawing is replaced');
     assert.equal(after.entries[2].image, undefined, 'an unrelated verb is left alone');
+    assert.equal(after.entries[3].image, undefined, 'the noun sense of watch keeps its emoji');
+    assert.match(write.stdout, /skipped \(not a verb\): en:watch:noun/);
     assert.equal(after.entries[0].definition, 'to look at words', 'nothing else in the entry moves');
     assert.ok(existsSync(join(dir, 'images', 'words', 'like-read.png')), 'the drawing is copied');
   } finally {
