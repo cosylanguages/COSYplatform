@@ -3580,3 +3580,117 @@ which is the check that would have caught the English word on a French lesson.
 
 The one artwork the script cannot touch: `{lang}-vocabulary.jpg`, `{lang}-grammar.jpg`,
 `{lang}-dialogue.jpg` and the `{lang}-a1-w1-*` covers, which the owner supplied already lettered.
+
+## One name per lesson, homework that opens, and two layout shifts (2026-12-20)
+
+**A lesson had two names.** The catalog, the teacher roadmap and the student roadmap list a lesson by its
+`roadmaps/*.json` title (`1.1 Bonjour ! Je m'appelle … Un café ou un thé ?`); the lesson page printed the deck's
+own `<cosy-lesson title>` (`Semaine 1 · Leçon 1 — Bonjour ! Un café ou un thé ?`). Measured over every roadmap:
+**185 of 4 196 scheduled lessons disagree**, concentrated in the week decks of the five A1 courses and the spoken
+courses (`general-en-a1` 36, `general-fr-a1` 35, `general-ru-a1`/`general-it-a1`/`general-el-a1` 19 each). The two
+strings come from two generators — the week builder composes `Week 1 · Lesson 1 — X`, the roadmap keeps the
+curriculum's `1.N X` — and the deck titles cannot be rebuilt here (that needs COSYdata).
+
+`shared/js/lesson-title.js` (`CosyLessonTitle.forLesson(courseId, lessonPath)`) is the lookup: it fetches the
+course roadmap once, caches it, and returns the roadmap title for a lesson path, or null for a deck the roadmap
+does not list. `teacher.html`, `student.html` and `classroom.html` print that title when the lesson was opened with
+`?course=`, so the catalog and the page agree; a lesson opened by URL keeps the deck's own title. The classroom's
+material selector (`lessonTitleFor`) prefers it too, and so does the journey rail — **`classroom.html` had three
+`getElementById("lesson-title")` calls and no such element**, so the room never printed a lesson name at all
+outside the recap panel; the rail is where it goes, and the dead lookups are gone. The deck title is still what `data/lesson-index.json` indexes,
+which is the right fallback for the 19 decks the two English A1 roadmaps share but do not list.
+
+**A student could not open their homework.** `CosyTaughtLessons.isOpen` gates every lesson on
+`list_my_taught_lessons()`, so on a granted course a student saw 177 rows and **0 links** — including the 16
+homework decks under `Devoirs — Semaine N`. Homework is done alone, so `isOpen` now always opens a path whose file
+name carries the `hw` token (`xx-a1-wN-hw-<slug>.xml`, the naming `sync_week_roadmaps.py` writes). Verified in the
+browser: 16 homework rows open, the other 161 stay locked.
+
+**The layout moved after the first paint, and it was measurable.** `layout-shift` entries with `sources` name the
+node that moved, so the complaint ("the size changes a few seconds after I enter") became four numbers:
+
+| page | before | cause | after |
+| --- | --- | --- | --- |
+| teacher course roadmap | 0.238 | 177 `taught-marker` boxes painted after the rows, ~63 px each | 0.004 |
+| teacher dashboard | 0.116 | the "Needs you" queue appearing pushed every card down | 0.049 |
+| student dashboard | 0.055 | `student-session-card` filling after paint | 0.055 |
+| teacher catalog | 0.018 | language chips re-rendered | 0.018 |
+
+`CosyTeacherTaughtLessons.load()` reads the students and marks, `renderCourseRoadmap` awaits it **before** writing
+the rows, paints each marker inline (`taughtMarker()`) and hands the same data to `mount({ data })` for the wiring
+only. `renderTeacherOverview` awaits `loadMyStudentsProgress`, `loadTeacherBlocks` and `loadTeacherSubmissions`
+before `mountTeacherShell`, so the queue is in place when the shell is painted. Both orders are guarded by
+`tests/teacher-page-layout.test.js`, because they are what regressed and a diff does not show them.
+
+**The teacher lesson page's utility rail was unreadable.** Three 40 px buttons sat in the left rail: the
+dictionary one had no label at all, and `V1` / `Timer` were 1.2 rem text inside a 40 px circle, so `Timer`
+spilled out of its button. They now read `Aa`, `V1` and the house `clock` icon from `shared/js/ui-icons.js`
+(`CosyIcons.svg`), each with a `title` and an `aria-label`; the emoji versions were rejected because the
+container that renders the screenshots has no emoji font and drew tofu boxes.
+
+## Hidden decks: inventoried, never offered (2026-12-20)
+
+The 105 pronunciation decks (`lessons/{english,french,russian}-pronunciation/<level>/`, 3 languages × 6
+levels) stay in the repository but must not be surfaced. The 18 `pronunciation-*` manifest entries were
+already `not_yet_available`, so the courses were hidden; the decks were not — `data/lesson-index.json`
+listed all 105 and the classroom's "any lesson" search offered them, which is the one place a learner or
+teacher could still walk into a deck whose course says "Soon".
+
+`data/hidden-lessons.json` is the list: `folders` (the three pronunciation folders) and `paths` (empty,
+for a one-off). `scripts/build-lesson-index.js` reads it and writes `hidden: true` on those courses; the
+lessons stay listed, because the roadmaps name them and `tests/lesson-index.test.js` asserts every roadmap
+lesson is selectable. `classroom.html`'s `loadLessonIndex` filters `!c.hidden`, so the search cannot reach
+them. The files, the roadmaps and a direct URL all still work — hiding is a routing decision, not a
+deletion. `tests/hidden-lessons.test.js` holds the four facts (the list is exactly those folders, the 105
+files exist, the index marks them, the picker filters) and fails when the list is emptied.
+
+`npm run index:build` prints `4153 lessons (105 in hidden folders)`; the visible set is 4048, which is the
+number the catalogue counts. One visible path still contains the word — `general-english-a1` lesson *10.4
+Translation, Spelling & Pronunciation* — and it is a real lesson of a visible course.
+
+### Two dead decorations on the student home (2026-12-20)
+
+`course-daily-core.js` carried an `icon` field on every recipe slot and every professional vertical —
+`icon: 'Write'`, `icon: 'Law'`, `icon: 'Sprint'`, `icon: '▸'`, and `''` for the rest. It was not an icon
+but a word, and `student-daily.js` drew it in a 34 px plate beside the skill label: the writing card read
+"Write WRITE" and the speaking card showed an empty pink box. `cardIcon()` and `verticalIcon()` existed only
+to read that field. All 30 fields, both helpers, the plate and its CSS rule are gone; the skill label is the
+one place the card says what it is. `tests/daily-card-no-placeholder-icon.test.js` holds it.
+
+The student home also carried a static `student-session-card` — "Live classroom · Ready when your lesson
+starts · Join with the room code your teacher shares" — under the daily two. Nothing in the product asks for
+a room code, the sidebar already links `classroom.html`, and the next-lesson hero carries the real entry, so
+the card was duplication with misleading copy; it also opened with an empty 40 px plate div and painted an
+`Enter Classroom` button in the sage accent on an otherwise orange page. Removed with its stylesheet block.
+Measured effect on the student dashboard's CLS (layout-shift entries, `teachingHistory` fixture): **0.104 →
+0.039**, because the 108 px card was one of the blocks the unhiding bands pushed down. The remaining 0.039
+is `#student-last-lesson` and `#student-continue` unhiding after their reads; that is under the 0.1 "good"
+line and would need the same await-before-paint treatment the teacher dashboard got, which means passing
+four modules' data in from the page.
+
+### The studio was untested, and its game defaults were Spanish (2026-12-20)
+
+The Lesson Studio had no e2e coverage because the mock gave its teacher no `lesson_authors` row, so
+`CosyAuthoring.canAuthor` refused the page before any test could reach the constructor. The first
+migration backfilled that table with the teachers that already existed, so the mock now carries the
+grant (`notAnAuthor: true` switches it off) and `e2e/lesson-studio.spec.js` opens the studio as a
+teacher, adds blocks, runs the block check, saves a draft, and checks both refusals — a teacher
+without the grant reads "Lesson Studio unavailable", a student is stopped by the page guard with
+"Access Restricted" before the studio script runs.
+
+Reading the constructor's defaults turned up one real defect: **a new Flashcard or Memory block
+arrived with Spanish words whatever language the lesson was in** (`hola/hello`, `cat/gato`), so an
+English A2 lesson silently shipped Spanish flashcards. Both now take their words from
+`DEFAULT_PAIRS` keyed on the `#lesson-language` select, one pair per language the select offers, and
+the second side is a meaning in that language rather than a translation. `tests/studio-block-defaults.test.js`
+fails if a language is added to the select without its pair.
+
+The rest of the studio measured clean: 25 block buttons, the block check renders slides, and
+`Save draft` writes to `lesson_studio_drafts` ("Draft saved to COSY"). The two console errors are
+the ecosystem strip fetched from `cosylanguages.github.io/COSYlanguages/…`, which answers 200 — the
+sandbox browser has no network, so they are not a defect.
+
+The studio still has no path to open a **published** deck (`lessons/**` XML or a new-format
+`<lesson>`) for editing: `?lesson=` accepts only `studio:` draft ids. So "modification and editing"
+works for drafts, not for the 4 048 lessons in the tree. That is a product boundary to decide, not a
+bug to patch.

@@ -59,6 +59,11 @@ class SupabaseMock {
     // Opt-in fixtures: the default mock keeps an empty floor and no past lessons,
     // so specs that assert "nothing needs you" stay true.
     this.liveRoom = options.liveRoom === true;
+    // lesson_authors was backfilled with the teachers that already existed, so the mock teacher
+    // authors lessons the way the first migration left them able to.
+    this.lessonAuthors = options.notAnAuthor === true
+      ? []
+      : [{ user_id: '22222222-2222-4222-8222-222222222222', granted_by: '33333333-3333-4333-8333-333333333333', created_at: new Date().toISOString() }];
     this.teachingHistory = options.teachingHistory === true;
     this.awaitingStatus = options.awaitingStatus === true;
     this.rescheduled = options.rescheduled === true;
@@ -392,6 +397,7 @@ class SupabaseMock {
       case 'lesson_answers': return this.answers;
       case 'teaching_sessions': return this.teachingSessions;
       case 'lesson_credits': return this.credits;
+      case 'lesson_authors': return this.lessonAuthors;
       default: return null;
     }
   }

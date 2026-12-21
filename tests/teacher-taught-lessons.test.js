@@ -222,9 +222,14 @@ test('teacher.html puts the button on each available lesson of the course roadma
   assert.match(html, /shared\/js\/teacher-taught-lessons\.js/);
   assert.match(html, /shared\/css\/teacher-taught-lessons\.css/);
   assert.match(html, /CosyTeacherTaughtLessons\.hintHtml\(taughtTranslate\)/);
-  const card = html.indexOf('placeholderHtml(lessonPath, item.lessonNumber)');
+  const card = html.indexOf('taughtMarker(lessonPath, item.lessonNumber)');
   assert.ok(card > html.indexOf('teacher.html?lesson=${encodeURIComponent(lessonPath)}'), 'the box sits under the open-lesson button');
-  assert.match(html, /appRoot\.innerHTML = html;[\s\S]{0,700}CosyTeacherTaughtLessons\.mount\(\{[\s\S]{0,300}courseId/);
+  // The marker is painted with the row (a marker added afterwards moved 177 rows), so the data is
+  // read before the html is written and handed to mount instead of being fetched by it.
+  const loadAt = html.indexOf('CosyTeacherTaughtLessons.load(taughtOptions)');
+  const writeAt = html.indexOf('appRoot.innerHTML = html', loadAt > -1 ? loadAt : 0);
+  assert.ok(loadAt > -1 && writeAt > loadAt, 'the taught-lesson data is read before the rows are written');
+  assert.match(html, /appRoot\.innerHTML = html;[\s\S]{0,700}CosyTeacherTaughtLessons\.mount\(\{[\s\S]{0,400}courseId/);
 });
 
 test('every translation key the button uses exists in all five languages', () => {
@@ -401,5 +406,6 @@ test('the bulk panel escapes student names and falls back to numbers when a less
 test('teacher.html puts the bulk panel under the hint and tells each lesson its number', () => {
   const html = read('teacher.html');
   assert.match(html, /hintHtml\(taughtTranslate\) \+ window\.CosyTeacherTaughtLessons\.bulkPlaceholderHtml\(\)/);
-  assert.match(html, /placeholderHtml\(lessonPath, item\.lessonNumber\)/);
+  // The row names its number through taughtMarker(), which carries data-number on the marker.
+  assert.match(html, /taughtMarker\(lessonPath, item\.lessonNumber\)/);
 });

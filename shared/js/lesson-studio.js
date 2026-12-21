@@ -20,6 +20,16 @@
   'use strict';
 
   const DRAFT_PREFIX = 'cosy-lesson-studio:';
+  const DEFAULT_PAIRS = {
+    English: [['hello', 'a greeting'], ['goodbye', 'a farewell']],
+    French: [['bonjour', 'une salutation'], ['au revoir', 'un adieu']],
+    Italian: [['ciao', 'un saluto'], ['arrivederci', 'un commiato']],
+    Russian: [['привет', 'приветствие'], ['до свидания', 'прощание']],
+    Greek: [['γεια σου', 'χαιρετισμός'], ['αντίο', 'αποχαιρετισμός']],
+    Spanish: [['hola', 'un saludo'], ['adiós', 'una despedida']],
+    German: [['hallo', 'ein Gruß'], ['auf Wiedersehen', 'ein Abschied']]
+  };
+
   const LESSON_PREFIX = 'studio:';
   const $ = (id) => document.getElementById(id);
   const state = {
@@ -1791,6 +1801,15 @@ function normalizeLanguage(value) {
     return slides.length ? slides[slides.length - 1].id : null;
   }
 
+  // A new flashcard or memory block used to arrive with Spanish words whatever language the lesson
+  // was in. The pair now follows the lesson's own language, and the second side is a meaning in that
+  // language rather than a translation.
+  const defaultPairs = () => {
+    const select = $('lesson-language');
+    const language = select ? select.value : 'English';
+    return DEFAULT_PAIRS[language] || DEFAULT_PAIRS.English;
+  };
+
   const addBlockButton = (id, make) => {
       const el = $(id);
       if (el) el.addEventListener('click', () => { state.doc.blocks.push(Object.assign({ id: makeId(), slideId: currentSlideId() }, make())); changed(); });
@@ -1803,7 +1822,7 @@ function normalizeLanguage(value) {
     addBlockButton('add-audio', () => ({ type: 'audio' }));
     addBlockButton('add-video', () => ({ type: 'video' }));
     addBlockButton('add-pdf', () => ({ type: 'pdf' }));
-    addBlockButton('add-flashcards', () => ({ type: 'flashcards', cards: [{ front: 'hola', back: 'hello' }, { front: 'adiós', back: 'goodbye' }] }));
+    addBlockButton('add-flashcards', () => ({ type: 'flashcards', cards: defaultPairs().map(pair => ({ front: pair[0], back: pair[1] })) }));
     addBlockButton('add-hangman', () => ({ type: 'hangman', words: [{ word: 'house', hint: 'where you live' }, { word: 'garden' }] }));
     addBlockButton('add-anagram', () => ({ type: 'anagram', words: [{ word: 'teacher', hint: 'works at a school' }, { word: 'window' }] }));
     addBlockButton('add-wordsearch', () => ({ type: 'word_search', directions: 'basic', words: ['apple', 'bread', 'cheese', 'water'] }));
@@ -1811,7 +1830,7 @@ function normalizeLanguage(value) {
     addBlockButton('add-heading', () => ({ type: 'heading', text: 'New section', subtitle: '' }));
     addBlockButton('add-grammarfocus', () => ({ type: 'grammar_focus', grammarId: '' }));
     addBlockButton('add-crossword', () => ({ type: 'crossword', entries: [{ word: 'teacher', clue: 'works at a school' }, { word: 'student', clue: 'learns at a school' }, { word: 'lesson', clue: 'a class' }, { word: 'homework', clue: 'work to do at home' }] }));
-    addBlockButton('add-memory', () => ({ type: 'memory_match', pairs: [{ a: 'cat', b: 'gato' }, { a: 'dog', b: 'perro' }, { a: 'house', b: 'casa' }] }));
+    addBlockButton('add-memory', () => ({ type: 'memory_match', pairs: defaultPairs().map(pair => ({ a: pair[0], b: pair[1] })) }));
     const addCorrectionBtn = $('add-correction');
     if (addCorrectionBtn) {
       addCorrectionBtn.addEventListener('click', () => {

@@ -114,7 +114,8 @@ test('the roadmap is grouped into unit sections with their lessons', () => {
   assert.ok(teacher.includes('const units = [];'));
   assert.ok(teacher.includes('units.forEach(group => {'));
   assert.ok(teacher.includes('class="roadmap-unit"'));
-  assert.ok(teacher.includes('CosyTeacherTaughtLessons.placeholderHtml(lessonPath'));
+  assert.ok(teacher.includes('taughtMarker(lessonPath, item.lessonNumber)'));
+  assert.ok(teacher.includes('CosyTeacherTaughtLessons.placeholderHtml(lessonPath, lessonNumber)'), 'a row without data keeps the empty marker');
 });
 
 // Lessons 1 and 2 were hand-written XML until they moved into week_decks/; the move is only worth

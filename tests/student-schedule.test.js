@@ -264,7 +264,7 @@ test('the timetable lists every session, because it lives on its own view', asyn
 
 test('the student page puts the timetable on Schedule, not under the hero', () => {
   const html = fs.readFileSync(path.join(ROOT, 'student.html'), 'utf8');
-  assert.match(html, /home: \[\.\.\.byId\('student-next', 'student-last-lesson', 'student-credits', 'student-continue', 'student-today'\)/);
+  assert.match(html, /home: byId\('student-next', 'student-last-lesson', 'student-credits', 'student-continue', 'student-today'\)/);
   assert.match(html, /schedule: byId\('student-upcoming', 'student-weekly'\)/);
 });
 

@@ -177,6 +177,20 @@
       <p class="taught-bulk__hint">${escapeHtml(say('teacher.taught.bulkHint'))}</p>${row}${tail}`;
   }
 
+  // The two reads the markers need, before the roadmap is written. A caller that has them can pass
+  // them to mount() as `data`, so the markers are painted with the page instead of a moment later:
+  // each marker adds ~63 px to a lesson row, and 177 rows of that is the jump the roadmap used to make.
+  async function load({ client, profile, courseId }) {
+    if (!client || !profile || !courseId) return null;
+    try {
+      const [students, marks] = await Promise.all([loadStudents(client, profile), loadMarks(client, courseId)]);
+      return { students, marks };
+    } catch (error) {
+      console.warn('[TeacherTaughtLessons] Marking is unavailable:', error && error.message ? error.message : error);
+      return null;
+    }
+  }
+
   async function mount(options) {
     const root = options && options.root;
     const client = options && options.client;
@@ -189,13 +203,19 @@
 
     let students;
     let marks;
-    try {
-      [students, marks] = await Promise.all([loadStudents(client, profile), loadMarks(client, courseId)]);
-    } catch (error) {
-      // Before the database change is applied, or if the read fails, the roadmap simply has no such button.
-      console.warn('[TeacherTaughtLessons] Marking is unavailable:', error && error.message ? error.message : error);
-      markers.forEach(marker => { marker.remove(); });
-      return;
+    const preloaded = options && options.data;
+    if (preloaded) {
+      students = preloaded.students;
+      marks = preloaded.marks;
+    } else {
+      try {
+        [students, marks] = await Promise.all([loadStudents(client, profile), loadMarks(client, courseId)]);
+      } catch (error) {
+        // Before the database change is applied, or if the read fails, the roadmap simply has no such button.
+        console.warn('[TeacherTaughtLessons] Marking is unavailable:', error && error.message ? error.message : error);
+        markers.forEach(marker => { marker.remove(); });
+        return;
+      }
     }
 
     const paint = (marker, message) => {
@@ -368,6 +388,7 @@
     placeholderHtml,
     bulkPlaceholderHtml,
     bulkInnerHtml,
+    load,
     loadStudents,
     loadMarks,
     markerInnerHtml,

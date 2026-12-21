@@ -320,7 +320,10 @@
       border-radius: 10px;
       border: 1px solid #cbd5e1;
       background: var(--subtle-surface, #f8fafc);
-      font-size: 1.2rem;
+      /* "Timer" at 1.2rem spilled out of a 40 px button; the label is the title, the face is a glyph. */
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -1084,6 +1087,7 @@
   <script src="shared/js/lesson-skin.js?v=20261220-2"></script>
   <script src="shared/js/lesson-render-xml.js?v=20261220-3"></script>
   <script src="shared/js/lesson-resolver.js?v=20261211-2"></script>
+  <script src="shared/js/lesson-title.js?v=20261220-1"></script>
   <script src="shared/js/lesson-vocab.js?v=20261218-3"></script>
   <script src="shared/js/lesson-sound.js?v=20261218-1"></script>
   <script src="shared/js/lesson-word-card.js?v=20261220-2"></script>
@@ -1105,7 +1109,7 @@
   <script src="shared/js/wallet.js?v=20261214-1"></script>
   <script src="shared/js/teacher-next.js?v=20261207-3"></script>
   <script src="shared/js/teacher-session-status.js?v=20261214-2"></script>
-  <script src="shared/js/teacher-taught-lessons.js?v=20261209-1"></script>
+  <script src="shared/js/teacher-taught-lessons.js?v=20261220-1"></script>
   <script src="shared/js/teacher-recap.js?v=20261214-1"></script>
   <script src="shared/js/teacher-homework.js?v=20261207-3"></script>
   <script src="shared/js/lang-switcher.js?v=20261207-3"></script>
@@ -2144,9 +2148,10 @@
       }
 
       renderTeacherSchedule();
-      loadMyStudentsProgress();
-      loadTeacherBlocks();
-      loadTeacherSubmissions();
+      // The attention queue is built from these three reads. Awaiting them before the shell is painted
+      // means the dashboard is laid out once, with the queue in place, instead of every card below the
+      // queue jumping down a moment after the page appears.
+      await Promise.all([loadMyStudentsProgress(), loadTeacherBlocks(), loadTeacherSubmissions()]);
       mountTeacherSessionStatus();
       mountTeacherShell({ teacherName, isFounder });
       mountTeacherCredits();
@@ -3123,6 +3128,28 @@
         if (!roadmapRes || !roadmapRes.ok) throw new Error(`Roadmap for ${courseId} not found`);
         const roadmap = await roadmapRes.json();
 
+        // "Mark as taught" needs the teacher's students and their marks. Reading them here, before the
+        // rows are written, keeps every lesson row its final height: a marker adds ~63 px, and painting
+        // 177 of them after the first paint moved the whole page.
+        const teacherId = (profile && profile.id) || (window.currentTeacherAuthData && window.currentTeacherAuthData.user && window.currentTeacherAuthData.user.id);
+        const taughtProfile = Object.assign({}, profile, { id: teacherId });
+        const taughtOptions = (window.CosyTeacherTaughtLessons && window.CosyAuth && window.CosyAuth.client)
+          ? { client: window.CosyAuth.client, profile: taughtProfile, courseId }
+          : null;
+        const taughtData = taughtOptions ? await window.CosyTeacherTaughtLessons.load(taughtOptions) : null;
+        const taughtMarker = (lessonPath, lessonNumber) => {
+          if (!window.CosyTeacherTaughtLessons) return '';
+          if (!taughtData) return window.CosyTeacherTaughtLessons.placeholderHtml(lessonPath, lessonNumber);
+          const number = lessonNumber == null || lessonNumber === '' ? '' : ` data-number="${window.cosyEscapeHtml(String(lessonNumber))}"`;
+          const inner = window.CosyTeacherTaughtLessons.markerInnerHtml({
+            students: taughtData.students,
+            marks: taughtData.marks.get(lessonPath) || [],
+            message: null,
+            say: taughtTranslate
+          });
+          return `<div class="taught-marker" data-lesson="${window.cosyEscapeHtml(lessonPath)}"${number}>${inner}</div>`;
+        };
+
         const role = (profile && profile.role) || 'teacher';
         const totalLessons = roadmap.sequence.length;
         const availableCount = roadmap.sequence.filter(item => window.CosyLessons.getLessonState(item, role) === 'available').length;
@@ -3182,7 +3209,7 @@
                       <span style="font-size: 0.98rem; font-weight: 600; color: var(--cosy-color-ink, #0f172a);">${item.title}</span>
                       <a href="teacher.html?lesson=${encodeURIComponent(lessonPath)}&course=${encodeURIComponent(courseId)}" style="font-size: 0.78rem; font-weight: 700; color: var(--teacher-primary, #047857); text-decoration: none; white-space: nowrap;">Open lesson →</a>
                     </div>
-                    ${window.CosyTeacherTaughtLessons ? window.CosyTeacherTaughtLessons.placeholderHtml(lessonPath, item.lessonNumber) : ''}
+                    ${taughtMarker(lessonPath, item.lessonNumber)}
                   </div>
                 </div>
               `;
@@ -3205,16 +3232,16 @@
         html += `</div></div></div>`;
         appRoot.innerHTML = html;
 
-        // "Mark as taught": opens a lesson for a student. Nothing appears until the teacher's students and marks have loaded.
-        if (window.CosyTeacherTaughtLessons && window.CosyAuth && window.CosyAuth.client) {
-          const teacherId = (profile && profile.id) || (window.currentTeacherAuthData && window.currentTeacherAuthData.user && window.currentTeacherAuthData.user.id);
+        // The markers are already painted; mount() only wires their buttons and the bulk box.
+        if (window.CosyTeacherTaughtLessons && taughtOptions) {
           window.CosyTeacherTaughtLessons.mount({
             root: appRoot,
-            client: window.CosyAuth.client,
-            profile: Object.assign({}, profile, { id: teacherId }),
+            client: taughtOptions.client,
+            profile: taughtProfile,
             courseId,
-            translate: taughtTranslate
-          });
+            translate: taughtTranslate,
+            data: taughtData || undefined
+          }).catch(() => {});
         }
 
       } catch (err) {
@@ -3587,6 +3614,7 @@
         }
         window.currentTeacherLessonTitle = lessonTitle;
         renderTeacherLessonUI();
+        applyRoadmapLessonTitle(urlParams.get('course'), lessonPath);
 
         window.onkeydown = function(e) {
           const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : "";
@@ -3617,6 +3645,18 @@
       }
     }
 
+    // The catalog names a lesson with its roadmap title; the deck carries its own. Print the
+    // catalog's name here too, so one lesson does not read as two.
+    function applyRoadmapLessonTitle(courseId, lessonPath) {
+      if (!courseId || !window.CosyLessonTitle) return;
+      window.CosyLessonTitle.forLesson(courseId, lessonPath).then(title => {
+        if (!title) return;
+        window.currentTeacherLessonTitle = title;
+        const el = document.getElementById('lesson-page-title');
+        if (el) el.textContent = title;
+      }).catch(() => {});
+    }
+
     function renderTeacherLessonUI() {
       const appRoot = document.getElementById('app-root');
       const lessonTitle = window.currentTeacherLessonTitle;
@@ -3631,7 +3671,7 @@
         <div style="max-width: 1440px; margin: 10px auto; padding: 0 16px;">
           <div class="teacher-controls-bar">
             <a href="${backHref}" class="back-btn" style="color: var(--cosy-color-ink-muted, #64748b); font-weight: 500;">← Back to Course</a>
-            <span style="font-weight: 700; color: var(--cosy-color-ink, #0f172a); font-size: 1.1rem;">${lessonTitle}</span>
+            <span id="lesson-page-title" style="font-weight: 700; color: var(--cosy-color-ink, #0f172a); font-size: 1.1rem;">${lessonTitle}</span>
             <div style="display: flex; gap: 8px; align-items: center;">
               <button class="slide-nav-btn" onclick="toggleTeacherViewMode()">${window.teacherViewModeAll ? 'Single Slide' : 'Scroll All'}</button>
               <button class="slide-nav-btn" onclick="toggleProjectorMode()" title="Classroom Projector"> Projector</button>
@@ -3645,9 +3685,9 @@
         <div class="edvibe-workspace">
           <!-- Left Utility Rail -->
           <div class="left-utility-rail">
-            <button class="rail-btn ${window.activeDrawer==='dict'?'active':''}" onclick="toggleUtilityDrawer('dict')" title="COSYdata Dictionary"></button>
-            <button class="rail-btn ${window.activeDrawer==='verbs'?'active':''}" onclick="toggleUtilityDrawer('verbs')" title="Irregular Verbs">V1</button>
-            <button class="rail-btn ${window.activeDrawer==='timer'?'active':''}" onclick="toggleUtilityDrawer('timer')" title="Lesson Timer">Timer</button>
+            <button class="rail-btn ${window.activeDrawer==='dict'?'active':''}" onclick="toggleUtilityDrawer('dict')" title="COSYdata Dictionary" aria-label="COSYdata Dictionary">Aa</button>
+            <button class="rail-btn ${window.activeDrawer==='verbs'?'active':''}" onclick="toggleUtilityDrawer('verbs')" title="Irregular Verbs" aria-label="Irregular Verbs">V1</button>
+            <button class="rail-btn ${window.activeDrawer==='timer'?'active':''}" onclick="toggleUtilityDrawer('timer')" title="Lesson Timer" aria-label="Lesson Timer">${window.CosyIcons ? window.CosyIcons.svg('clock') : 'T'}</button>
           </div>
 
           <!-- Main Slide Content Area -->
