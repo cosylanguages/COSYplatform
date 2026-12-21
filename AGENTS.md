@@ -3876,8 +3876,17 @@ language (`read/lire/leggere/читать/διαβάζω`, and the same five ver
 Dry run is the default, it rewrites only a file it matched, reuses that file's own indentation, and
 leaves an entry alone when the drawing is not in the source — `tests/publish-word-images.test.js`
 runs it against a fixture COSYdata tree for the stamp, the copy, the dry run, the idempotent second
-run and the missing-drawing report. **COSYdata is not checked out in this sandbox**, so the
-dictionary side has not been run for real: run it where the sibling repo exists.
+run and the missing-drawing report. It skips the generated indexes
+(`search-index.json` and friends — the next `npm run build` would overwrite a stamp written there)
+and it refuses a headword that is not a verb, which is what keeps `en:watch:noun` (a wristwatch)
+and `en:read:noun` (a reading) on their emoji; those matches are printed as `skipped (not a verb)`
+rather than dropped silently.
+
+**Run and published (COSYdata f9189b1):** 25 entries — five verbs × five languages — now carry
+`images/words/like-<verb>.png`, with `npm run build` regenerating the search indexes, the PWA
+service workers, `stats.json` and the exports. The dictionary's own `npm run validate` passes.
+`emoji` stays on the entry as the fallback, which is how the greeting and café words are filed, so
+"replaces the emoji" means the card shows the drawing, not that the emoji field is gone.
 
 **The twelve workplace pictures are drawn, not downloaded** (`scripts/lesson-build/make_work_media.py`
 → `lessons/_media/work/`, twelve files on the 72 px grid, black line + teal accent). The five places
