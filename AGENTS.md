@@ -3647,3 +3647,23 @@ files exist, the index marks them, the picker filters) and fails when the list i
 `npm run index:build` prints `4153 lessons (105 in hidden folders)`; the visible set is 4048, which is the
 number the catalogue counts. One visible path still contains the word — `general-english-a1` lesson *10.4
 Translation, Spelling & Pronunciation* — and it is a real lesson of a visible course.
+
+### Two dead decorations on the student home (2026-12-20)
+
+`course-daily-core.js` carried an `icon` field on every recipe slot and every professional vertical —
+`icon: 'Write'`, `icon: 'Law'`, `icon: 'Sprint'`, `icon: '▸'`, and `''` for the rest. It was not an icon
+but a word, and `student-daily.js` drew it in a 34 px plate beside the skill label: the writing card read
+"Write WRITE" and the speaking card showed an empty pink box. `cardIcon()` and `verticalIcon()` existed only
+to read that field. All 30 fields, both helpers, the plate and its CSS rule are gone; the skill label is the
+one place the card says what it is. `tests/daily-card-no-placeholder-icon.test.js` holds it.
+
+The student home also carried a static `student-session-card` — "Live classroom · Ready when your lesson
+starts · Join with the room code your teacher shares" — under the daily two. Nothing in the product asks for
+a room code, the sidebar already links `classroom.html`, and the next-lesson hero carries the real entry, so
+the card was duplication with misleading copy; it also opened with an empty 40 px plate div and painted an
+`Enter Classroom` button in the sage accent on an otherwise orange page. Removed with its stylesheet block.
+Measured effect on the student dashboard's CLS (layout-shift entries, `teachingHistory` fixture): **0.104 →
+0.039**, because the 108 px card was one of the blocks the unhiding bands pushed down. The remaining 0.039
+is `#student-last-lesson` and `#student-continue` unhiding after their reads; that is under the 0.1 "good"
+line and would need the same await-before-paint treatment the teacher dashboard got, which means passing
+four modules' data in from the page.

@@ -1470,10 +1470,6 @@ html[data-mode="founder"] {
   pointer-events: none;
 }
 
-.student-session-card {
-  position: relative;
-}
-
 .manual-header .btn,
 .founder-header .btn {
   background: var(--cosy-paper-card) !important;
@@ -1886,29 +1882,6 @@ html[data-mode="founder"] {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-/* ── Student session actions ─────────────────────────────────────────── */
-.student-session-card .btn {
-  border-radius: 999px !important;
-}
-
-.student-session-card .btn-outline {
-  background: transparent !important;
-  border-color: var(--editorial-rule) !important;
-  color: var(--cosy-color-ink) !important;
-}
-
-.student-session-card .btn[onclick*="cancel"] {
-  background: var(--cosy-platform-student-light) !important;
-  border-color: var(--cosy-platform-student-border) !important;
-  color: var(--cosy-platform-student-hover) !important;
-}
-
-.student-session-card .btn[href*="classroom"] {
-  background: var(--editorial-sage) !important;
-  border-color: var(--editorial-sage) !important;
-  color: var(--editorial-on-accent) !important;
 }
 
 /* ── Teacher workspace chrome ────────────────────────────────────────── */

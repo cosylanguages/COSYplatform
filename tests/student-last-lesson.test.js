@@ -183,6 +183,6 @@ test('the student page loads the module and the card sits on Home', () => {
   assert.match(html, /shared\/js\/student-last-lesson\.js/);
   assert.match(html, /shared\/css\/student-last-lesson\.css/);
   assert.match(html, /id="student-last-lesson"/);
-  assert.match(html, /home: \[\.\.\.byId\('student-next', 'student-last-lesson'/);
+  assert.match(html, /home: byId\('student-next', 'student-last-lesson'/);
   assert.match(html, /refreshStudentLastLesson\(\)/);
 });

@@ -316,13 +316,6 @@
     return 'Open challenge';
   }
 
-  function cardIcon(card, slot) {
-    if (slot && slot.icon) return slot.icon;
-    if (card.skill === 'writing') return 'Write';
-    if (card.skill === 'issue') return '';
-    return '';
-  }
-
   function cardLabel(card, slot) {
     if (slot && slot.label) return slot.label;
     if (card.skill === 'writing') return 'Write';
@@ -356,7 +349,7 @@
       ? `<div class="student-today__verticals" role="group" aria-label="Professional track">
           ${core.VERTICALS.map((item) => `
             <button type="button" class="student-today__vertical ${item.id === vertical ? 'is-active' : ''}" data-vertical="${escapeHtml(item.id)}" aria-pressed="${item.id === vertical ? 'true' : 'false'}">
-              <span aria-hidden="true">${item.icon}</span> ${escapeHtml(item.label)}
+              ${escapeHtml(item.label)}
             </button>`).join('')}
         </div>`
       : '';
@@ -367,7 +360,6 @@
       return `
         <article class="daily-challenge-card ${complete ? 'is-done' : ''}">
           <div class="daily-challenge-card__top">
-            <span class="daily-challenge-card__icon" aria-hidden="true">${cardIcon(card, slot)}</span>
             <span class="daily-challenge-card__skill">${escapeHtml(cardLabel(card, slot))}</span>
             ${complete ? '<span class="daily-challenge-card__done">✓ Done</span>' : ''}
           </div>

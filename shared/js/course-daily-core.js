@@ -39,62 +39,62 @@
   };
 
   const VERTICALS = [
-    { id: 'academic', label: 'Academic & Research', icon: '' },
-    { id: 'it', label: 'IT', icon: '' },
-    { id: 'hospitality', label: 'Hospitality & Tourism', icon: '' },
-    { id: 'legal', label: 'Legal & Translation', icon: 'Law' },
-    { id: 'marketing', label: 'Marketing & Content', icon: '' },
-    { id: 'career', label: 'Career & Interviews', icon: '' }
+    { id: 'academic', label: 'Academic & Research' },
+    { id: 'it', label: 'IT' },
+    { id: 'hospitality', label: 'Hospitality & Tourism' },
+    { id: 'legal', label: 'Legal & Translation' },
+    { id: 'marketing', label: 'Marketing & Content' },
+    { id: 'career', label: 'Career & Interviews' }
   ];
 
   const RECIPES = {
     general: [
-      { skill: 'speaking', label: 'Speak', icon: '' },
-      { skill: 'writing', label: 'Write', icon: 'Write' }
+      { skill: 'speaking', label: 'Speak' },
+      { skill: 'writing', label: 'Write' }
     ],
     exam: [
-      { skill: 'speaking', label: 'Exam speaking', icon: '' },
-      { skill: 'writing', label: 'Exam writing', icon: 'Write' }
+      { skill: 'speaking', label: 'Exam speaking' },
+      { skill: 'writing', label: 'Exam writing' }
     ],
     spoken: [
-      { skill: 'speaking', focus: 'fluency', label: 'Fluency sprint', icon: 'Sprint' },
-      { skill: 'speaking', focus: 'interaction', label: 'Interaction drill', icon: '' }
+      { skill: 'speaking', focus: 'fluency', label: 'Fluency sprint' },
+      { skill: 'speaking', focus: 'interaction', label: 'Interaction drill' }
     ],
     travelling: [
-      { skill: 'speaking', label: 'Travel role-play', icon: '' },
-      { skill: 'issue', label: 'Fix it', icon: '' }
+      { skill: 'speaking', label: 'Travel role-play' },
+      { skill: 'issue', label: 'Fix it' }
     ],
     relocation: [
-      { skill: 'speaking', label: 'Relocation role-play', icon: '' },
-      { skill: 'issue', label: 'Fix it', icon: '' }
+      { skill: 'speaking', label: 'Relocation role-play' },
+      { skill: 'issue', label: 'Fix it' }
     ],
     professional: [
-      { skill: 'speaking', label: 'Workplace speaking', icon: '' },
-      { skill: 'writing', label: 'Workplace writing', icon: 'Write' }
+      { skill: 'speaking', label: 'Workplace speaking' },
+      { skill: 'writing', label: 'Workplace writing' }
     ],
     cinema: [
-      { skill: 'speaking', label: 'Scene talk', icon: '' },
-      { skill: 'writing', label: 'Film review', icon: 'Write' }
+      { skill: 'speaking', label: 'Scene talk' },
+      { skill: 'writing', label: 'Film review' }
     ],
     discussion: [
-      { skill: 'speaking', label: 'Open the debate', icon: '' },
-      { skill: 'speaking', label: 'Respond and rebut', icon: '' }
+      { skill: 'speaking', label: 'Open the debate' },
+      { skill: 'speaking', label: 'Respond and rebut' }
     ],
     pronunciation: [
-      { skill: 'speaking', focus: 'sound', label: 'Sound drill', icon: '▸' },
-      { skill: 'speaking', focus: 'shadowing', label: 'Shadowing', icon: '' }
+      { skill: 'speaking', focus: 'sound', label: 'Sound drill' },
+      { skill: 'speaking', focus: 'shadowing', label: 'Shadowing' }
     ],
     grammar: [
-      { skill: 'writing', label: 'Grammar in context', icon: 'Write' },
-      { skill: 'speaking', label: 'Use it aloud', icon: '' }
+      { skill: 'writing', label: 'Grammar in context' },
+      { skill: 'speaking', label: 'Use it aloud' }
     ],
     vocabulary: [
-      { skill: 'speaking', label: 'Use the new words', icon: '' },
-      { skill: 'writing', label: 'Write with them', icon: 'Write' }
+      { skill: 'speaking', label: 'Use the new words' },
+      { skill: 'writing', label: 'Write with them' }
     ],
     'phrasal-verbs': [
-      { skill: 'speaking', label: 'Phrasal verb drill', icon: '' },
-      { skill: 'writing', label: 'Put them in a scene', icon: 'Write' }
+      { skill: 'speaking', label: 'Phrasal verb drill' },
+      { skill: 'writing', label: 'Put them in a scene' }
     ]
   };
 
@@ -141,11 +141,6 @@
   function verticalLabel(id) {
     const found = VERTICALS.find((item) => item.id === id);
     return found ? found.label : String(id || '');
-  }
-
-  function verticalIcon(id) {
-    const found = VERTICALS.find((item) => item.id === id);
-    return found ? found.icon : '';
   }
 
   function getRecipe(course) {
@@ -371,7 +366,6 @@
     bandLabel,
     courseLabel,
     verticalLabel,
-    verticalIcon,
     getRecipe,
     hashString,
     normalizeExistingCard,
