@@ -3667,3 +3667,30 @@ Measured effect on the student dashboard's CLS (layout-shift entries, `teachingH
 is `#student-last-lesson` and `#student-continue` unhiding after their reads; that is under the 0.1 "good"
 line and would need the same await-before-paint treatment the teacher dashboard got, which means passing
 four modules' data in from the page.
+
+### The studio was untested, and its game defaults were Spanish (2026-12-20)
+
+The Lesson Studio had no e2e coverage because the mock gave its teacher no `lesson_authors` row, so
+`CosyAuthoring.canAuthor` refused the page before any test could reach the constructor. The first
+migration backfilled that table with the teachers that already existed, so the mock now carries the
+grant (`notAnAuthor: true` switches it off) and `e2e/lesson-studio.spec.js` opens the studio as a
+teacher, adds blocks, runs the block check, saves a draft, and checks both refusals — a teacher
+without the grant reads "Lesson Studio unavailable", a student is stopped by the page guard with
+"Access Restricted" before the studio script runs.
+
+Reading the constructor's defaults turned up one real defect: **a new Flashcard or Memory block
+arrived with Spanish words whatever language the lesson was in** (`hola/hello`, `cat/gato`), so an
+English A2 lesson silently shipped Spanish flashcards. Both now take their words from
+`DEFAULT_PAIRS` keyed on the `#lesson-language` select, one pair per language the select offers, and
+the second side is a meaning in that language rather than a translation. `tests/studio-block-defaults.test.js`
+fails if a language is added to the select without its pair.
+
+The rest of the studio measured clean: 25 block buttons, the block check renders slides, and
+`Save draft` writes to `lesson_studio_drafts` ("Draft saved to COSY"). The two console errors are
+the ecosystem strip fetched from `cosylanguages.github.io/COSYlanguages/…`, which answers 200 — the
+sandbox browser has no network, so they are not a defect.
+
+The studio still has no path to open a **published** deck (`lessons/**` XML or a new-format
+`<lesson>`) for editing: `?lesson=` accepts only `studio:` draft ids. So "modification and editing"
+works for drafts, not for the 4 048 lessons in the tree. That is a product boundary to decide, not a
+bug to patch.
