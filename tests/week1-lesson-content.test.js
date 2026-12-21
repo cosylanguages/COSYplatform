@@ -11,16 +11,16 @@ const DECKS = [
   {
     lang: 'en',
     lesson2: 'lessons/general-english-a1/en-a1-w1-l2-who-is-it.xml',
-    lesson3: 'lessons/general-english-a1/en-a1-w1-l3-my-family.xml',
+    lesson4: 'lessons/general-english-a1/en-a1-w1-l4-my-family.xml',
     question: 'How are you?',
-    answer: "I'm fine, thank you.",
+    answer: "I'm alright, thank you.",
     words: ['dog', 'cat', 'family', 'husband', 'wife', 'brother', 'sister', 'daughter', 'son',
             'father', 'mother']
   },
   {
     lang: 'fr',
     lesson2: 'lessons/general-french-a1/fr-a1-w1-l2-qui-est-ce.xml',
-    lesson3: 'lessons/general-french-a1/fr-a1-w1-l3-ma-famille.xml',
+    lesson4: 'lessons/general-french-a1/fr-a1-w1-l4-ma-famille.xml',
     question: 'Comment vas-tu ?',
     answer: 'Je vais bien, merci.',
     words: ['chien', 'chat', 'famille', 'mari', 'femme', 'frère', 'sœur', 'fille', 'fils',
@@ -29,7 +29,7 @@ const DECKS = [
   {
     lang: 'it',
     lesson2: 'lessons/general-italian-a1/it-a1-w1-l2-chi-e.xml',
-    lesson3: 'lessons/general-italian-a1/it-a1-w1-l3-la-mia-famiglia.xml',
+    lesson4: 'lessons/general-italian-a1/it-a1-w1-l4-la-mia-famiglia.xml',
     question: 'Come stai?',
     answer: 'Sto bene, grazie.',
     words: ['cane', 'gatto', 'famiglia', 'marito', 'moglie', 'fratello', 'sorella', 'figlia',
@@ -38,18 +38,18 @@ const DECKS = [
   {
     lang: 'ru',
     lesson2: 'lessons/general-russian-a1/ru-a1-w1-l2-kto-eto.xml',
-    lesson3: 'lessons/general-russian-a1/ru-a1-w1-l3-moya-semya.xml',
+    lesson4: 'lessons/general-russian-a1/ru-a1-w1-l4-moya-semya.xml',
     question: 'Как дела?',
-    answer: 'Хорошо, спасибо.',
+    answer: 'Нормально, спасибо.',
     words: ['собака', 'кошка', 'семья', 'муж', 'жена', 'брат', 'сестра', 'дочь', 'сын', 'отец',
             'мать']
   },
   {
     lang: 'el',
     lesson2: 'lessons/general-greek-a1/el-a1-w1-l2-poios-einai.xml',
-    lesson3: 'lessons/general-greek-a1/el-a1-w1-l3-i-oikogeneia-mou.xml',
+    lesson4: 'lessons/general-greek-a1/el-a1-w1-l4-i-oikogeneia-mou.xml',
     question: 'Τι κάνεις;',
-    answer: 'Καλά, ευχαριστώ.',
+    answer: 'Μια χαρά, ευχαριστώ.',
     words: ['σκύλος', 'γάτα', 'οικογένεια', 'σύζυγος', 'γυναίκα', 'αδερφός', 'αδερφή', 'κόρη',
             'γιος', 'πατέρας', 'μητέρα']
   }
@@ -72,14 +72,14 @@ for (const deck of DECKS) {
     assert.ok(first.includes(deck.answer), `missing answer in ${deck.lesson2}`);
   });
 
-  test(`${deck.lang}: lesson 3 teaches eleven words in the agreed order`, () => {
-    const words = slide(read(deck.lesson3), 's2');
+  test(`${deck.lang}: lesson 4 teaches eleven words in the agreed order`, () => {
+    const words = slide(read(deck.lesson4), 's2');
     const listed = [...words.matchAll(/<cosy-vocabulary-item\b[^>]*\bword="([^"]*)"/g)].map((m) => m[1]);
     assert.deepEqual(listed, deck.words);
   });
 
-  test(`${deck.lang}: lesson 3 shows one picture per word, in the same order`, () => {
-    const s2 = slide(read(deck.lesson3), 's2');
+  test(`${deck.lang}: lesson 4 shows one picture per word, in the same order`, () => {
+    const s2 = slide(read(deck.lesson4), 's2');
     const pictures = [...s2.matchAll(/<cosy-match-item\b[^>]*\bsrc="([^"]*)"[^>]*\banswer="([^"]*)"/g)]
       .map((m) => m[2]);
     assert.deepEqual(pictures, deck.words);
@@ -89,8 +89,8 @@ for (const deck of DECKS) {
   });
 }
 
-test('the lesson 3 builder draws the scenes it names', () => {
-  const builder = fs.readFileSync(path.join(root, 'scripts/lesson-build/week_decks/l3_family.py'), 'utf8');
+test('the lesson 4 builder draws the scenes it names', () => {
+  const builder = fs.readFileSync(path.join(root, 'scripts/lesson-build/week_decks/l4_family.py'), 'utf8');
   assert.ok(builder.includes("FAMILY = 'family/'"));
   const scenes = ['dog', 'cat', 'family', 'husband', 'wife', 'brother', 'sister', 'daughter', 'son',
     'father', 'mother'];
@@ -178,16 +178,50 @@ test('every banner a deck names is a file that exists', () => {
   assert.deepEqual(missing, []);
 });
 
-test('each language has its three section banners, and lesson 3 keeps its cover', () => {
+test('each language has its three section banners', () => {
   for (const lang of ['en', 'fr', 'it', 'ru', 'el']) {
     for (const section of ['vocabulary', 'dialogue', 'grammar']) {
       const file = path.join(root, 'lessons/_media/banners', `${lang}-${section}.jpg`);
       assert.ok(fs.existsSync(file), `missing ${lang}-${section}.jpg`);
     }
-    assert.ok(fs.existsSync(path.join(root, 'lessons/_media/banners', `${lang}-a1-w1-l3.jpg`)),
-      `missing the ${lang} lesson 3 cover`);
   }
-  const l3 = read(path.join('lessons/general-english-a1/en-a1-w1-l3-my-family.xml'));
-  const first = /<cosy-slide\b[^>]*>/.exec(l3)[0];
-  assert.match(first, /banner="lessons\/_media\/banners\/en-a1-w1-l3\.jpg"/);
+});
+
+// The owner's shape for an opening slide: the cover picture, one exchange whose second turn the
+// learner completes about themselves, and the box to type it in. Nothing else - no second picture,
+// no stage instruction, no recording task, because the banner is the picture.
+const OPENINGS = [
+  { lesson: 'w1-l4', cover: 'a1-w1-l4-big-family' },
+  { lesson: 'w1-l6', cover: 'a1-w1-l6-i-love-these-things' },
+  { lesson: 'w1-l7', cover: 'a1-w1-l7-where-are-you-from' },
+  { lesson: 'w2-l1', cover: 'a1-w2-l1-i-love-my-job' },
+  { lesson: 'w2-l2', cover: 'a1-w2-l2-i-work-at-a-university' },
+];
+const LANGS = { en: 'english', fr: 'french', it: 'italian', ru: 'russian', el: 'greek' };
+
+test('every banner lesson opens on its cover and one read-and-fill exchange', () => {
+  for (const { lesson, cover } of OPENINGS) {
+    for (const [lang, folder] of Object.entries(LANGS)) {
+      const banner = path.join(root, 'lessons/_media/banners', `${lang}-${cover}.jpg`);
+      assert.ok(fs.existsSync(banner), `missing the ${lang} ${lesson} cover`);
+
+      const dir = path.join(root, 'lessons', `general-${folder}-a1`);
+      const decks = fs.readdirSync(dir).filter((f) => f.includes(`-a1-${lesson}-`));
+      assert.equal(decks.length, 1, `expected one ${lang} ${lesson} deck, found ${decks.join(', ')}`);
+
+      const xml = read(path.join('lessons', `general-${folder}-a1`, decks[0]));
+      const open = /<cosy-slide\b[^>]*>/.exec(xml)[0];
+      assert.match(open, new RegExp(`banner="lessons/_media/banners/${lang}-${cover}\\.jpg"`),
+        `${decks[0]} does not open on its cover`);
+
+      const body = /<cosy-slide\b[^>]*>([\s\S]*?)<\/cosy-slide>/.exec(xml)[1];
+      const quote = /<cosy-blockquote>([\s\S]*?)<\/cosy-blockquote>/.exec(body);
+      assert.ok(quote, `${decks[0]} has no opening exchange`);
+      assert.equal((body.match(/<cosy-input/g) || []).length, 1, `${decks[0]} needs one answer box`);
+      assert.equal((body.match(/<cosy-record/g) || []).length, 0, `${decks[0]} should not record on slide 1`);
+      assert.ok(quote[1].includes('______'), `${decks[0]} exchange has no blank for the learner`);
+      assert.equal((quote[1].match(/\bA:|\bB\s*:|\bA\s*:/g) || []).length >= 2, true,
+        `${decks[0]} exchange is not two turns`);
+    }
+  }
 });

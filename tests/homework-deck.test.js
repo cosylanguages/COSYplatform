@@ -147,8 +147,9 @@ test('the roadmap hands out the week 1 homework in lesson order', () => {
   const homework = roadmap.sequence.filter((item) => /-hw-/.test(item.id));
   assert.deepEqual(homework.map((item) => item.id),
     ['fr-a1-w1-hw-mots-de-la-classe', 'fr-a1-w1-hw-phonetique-ou-u', 'fr-a1-w1-hw-elision-e-muet',
-     'fr-a1-w1-hw-possessifs-mon-ma-mes', 'fr-a1-w1-hw-nombres-prix-age',
-     'fr-a1-w2-hw-metiers-feminin', 'fr-a1-w2-hw-ville-il-y-a',
+     'fr-a1-w1-hw-nombres-prix-age', 'fr-a1-w1-hw-possessifs-mon-ma-mes',
+     'fr-a1-w2-hw-metiers-feminin', 'fr-a1-w2-hw-travail-a-dans-en-ligne',
+     'fr-a1-w2-hw-ville-il-y-a',
      'fr-a1-w3-hw-routine-pronominaux-heure', 'fr-a1-w3-hw-logement-il-y-a-accord',
      'fr-a1-w3-hw-meubles-sur-sous-a-cote', 'fr-a1-w3-hw-loisirs-aimer-jouer-faire',
      'fr-a1-w4-hw-heure-lire-et-dire', 'fr-a1-w4-hw-jours-le-lundi-ou-lundi',
@@ -223,15 +224,15 @@ test('every self-check in the classroom-verbs deck carries its answer', () => {
   }
 });
 
-// Homework 3 follows lesson 3 and drills the possessives on the lesson's own family words. The trap
+// Homework 4 follows lesson 4 and drills the possessives on the lesson's own family words. The trap
 // is « mon amie »: a feminine noun starting with a vowel still takes « mon », and the n is heard.
 const POSS = join(ROOT, 'lessons', 'general-french-a1', 'fr-a1-w1-hw-possessifs-mon-ma-mes.xml');
 const possSource = readFileSync(POSS, 'utf8');
 const possDoc = parse(possSource);
 
-test('the possessive deck is a homework deck that follows lesson 3', () => {
+test('the possessive deck is a homework deck that follows lesson 4', () => {
   assert.equal(possDoc.documentElement.getAttribute('id'), 'fr-a1-w1-hw-possessifs-mon-ma-mes');
-  assert.equal(possDoc.documentElement.getAttribute('homework-order'), '3');
+  assert.equal(possDoc.documentElement.getAttribute('homework-order'), '4');
   const list = [...possDoc.querySelectorAll('cosy-slide')];
   assert.ok(list.length >= 6, `${list.length} slides`);
   for (const slide of list) assert.equal(slide.getAttribute('homework'), 'true');
@@ -261,13 +262,13 @@ test('the possessive deck transcribes seven phrases and warns about mon amie', (
   assert.match(possSource, /ma amie/);
 });
 
-// Homework 4 follows lesson 4 and puts the ten numbers to work: the additions are written in words,
+// Homework 3 follows lesson 3 and puts the ten numbers to work: the additions are written in words,
 // so the learner has to read « trois + quatre » before answering « sept ».
 const NUMBERS = join(ROOT, 'lessons', 'general-french-a1', 'fr-a1-w1-hw-nombres-prix-age.xml');
 const numbersDoc = parse(readFileSync(NUMBERS, 'utf8'));
 
-test('the numbers deck is a homework deck that follows lesson 4', () => {
-  assert.equal(numbersDoc.documentElement.getAttribute('homework-order'), '4');
+test('the numbers deck is a homework deck that follows lesson 3', () => {
+  assert.equal(numbersDoc.documentElement.getAttribute('homework-order'), '3');
   const list = [...numbersDoc.querySelectorAll('cosy-slide')];
   assert.ok(list.length >= 5, `${list.length} slides`);
   for (const slide of list) assert.equal(slide.getAttribute('homework'), 'true');
@@ -299,16 +300,17 @@ test('the numbers deck pronounces the four traps', () => {
 
 // Week 2 homework follows the two week 2 lessons. The jobs deck carries the two French rules an
 // English speaker does not expect: no article after « être », and four feminine endings rather than
-// one. The city deck separates « il y a » (the place exists) from « est » (the place is known).
+// one. The workplace deck separates « à » (the place you go to) from « dans » (inside the building)
+// and « en ligne », which takes no article and no preposition at all.
 const METIERS = join(ROOT, 'lessons', 'general-french-a1', 'fr-a1-w2-hw-metiers-feminin.xml');
-const VILLE = join(ROOT, 'lessons', 'general-french-a1', 'fr-a1-w2-hw-ville-il-y-a.xml');
+const TRAVAIL = join(ROOT, 'lessons', 'general-french-a1', 'fr-a1-w2-hw-travail-a-dans-en-ligne.xml');
 const metiersDoc = parse(readFileSync(METIERS, 'utf8'));
-const villeDoc = parse(readFileSync(VILLE, 'utf8'));
+const travailDoc = parse(readFileSync(TRAVAIL, 'utf8'));
 
 test('the week 2 decks are homework, ordered after the week 1 decks', () => {
   assert.equal(metiersDoc.documentElement.getAttribute('homework-order'), '1');
-  assert.equal(villeDoc.documentElement.getAttribute('homework-order'), '2');
-  for (const doc of [metiersDoc, villeDoc]) {
+  assert.equal(travailDoc.documentElement.getAttribute('homework-order'), '2');
+  for (const doc of [metiersDoc, travailDoc]) {
     const list = [...doc.querySelectorAll('cosy-slide')];
     assert.ok(list.length >= 5);
     for (const slide of list) assert.equal(slide.getAttribute('homework'), 'true');
@@ -336,22 +338,23 @@ test('the jobs deck pairs all eight trades with their feminine', () => {
                           'actrice', 'professeure', 'médecin']);
 });
 
-test('the city deck separates existence from position', () => {
-  const boxes = [...villeDoc.querySelectorAll('cosy-sort-box')];
-  assert.deepEqual(boxes.map((box) => box.getAttribute('label')), ['il y a', 'est / sont']);
-  const items = [...villeDoc.querySelectorAll('cosy-sort-item')];
-  assert.equal(items.length, 6);
+test('the workplace deck sorts the three frames', () => {
+  const boxes = [...travailDoc.querySelectorAll('cosy-sort-box')];
+  assert.deepEqual(boxes.map((box) => box.getAttribute('label')), ['à …', 'dans un …', 'en ligne']);
+  const items = [...travailDoc.querySelectorAll('cosy-sort-item')];
+  assert.equal(items.length, 7);
+  const expected = { 'l’université': '0', 'le café': '0', 'la caserne': '0',
+                     'l’hôpital': '1', 'le bureau': '1', 'le magasin': '1', 'en ligne': '2' };
   for (const item of items) {
-    const text = item.textContent.trim();
-    const expected = text.startsWith('Il y a') ? '0' : '1';
-    assert.equal(item.getAttribute('box'), expected, text);
+    const word = item.textContent.trim();
+    assert.equal(item.getAttribute('box'), expected[word], `${word} goes to box ${expected[word]}`);
   }
 });
 
-test('the city deck asks for the five prepositions', () => {
-  const tables = [...villeDoc.querySelectorAll('cosy-table')];
+test('the workplace deck asks for the frame of six sentences', () => {
+  const tables = [...travailDoc.querySelectorAll('cosy-table')];
   const gaps = [...tables[0].querySelectorAll('cosy-table-cell[gap]')].map((cell) => cell.getAttribute('gap'));
-  assert.deepEqual(gaps, ['à côté de', 'en face de', 'près de', 'dans', 'loin']);
+  assert.deepEqual(gaps, ['à', 'dans', 'en', 'dans', 'dans', 'à']);
 });
 
 // Week 3 homework: the reflexive pronoun and the clock, then the three verbs of leisure. Both decks
@@ -423,8 +426,8 @@ test('the furniture deck asks for the five prepositions', () => {
 
 test('no quiz in any homework deck repeats an option', () => {
   const decks = ['fr-a1-w1-hw-phonetique-ou-u', 'fr-a1-w1-hw-elision-e-muet',
-                 'fr-a1-w1-hw-possessifs-mon-ma-mes', 'fr-a1-w1-hw-nombres-prix-age',
-                 'fr-a1-w2-hw-metiers-feminin', 'fr-a1-w2-hw-ville-il-y-a',
+                 'fr-a1-w1-hw-nombres-prix-age', 'fr-a1-w1-hw-possessifs-mon-ma-mes',
+                 'fr-a1-w2-hw-metiers-feminin', 'fr-a1-w2-hw-travail-a-dans-en-ligne',
                  'fr-a1-w3-hw-routine-pronominaux-heure', 'fr-a1-w3-hw-logement-il-y-a-accord',
                  'fr-a1-w3-hw-meubles-sur-sous-a-cote', 'fr-a1-w3-hw-loisirs-aimer-jouer-faire',
                  'fr-a1-w4-hw-heure-lire-et-dire', 'fr-a1-w4-hw-jours-le-lundi-ou-lundi',

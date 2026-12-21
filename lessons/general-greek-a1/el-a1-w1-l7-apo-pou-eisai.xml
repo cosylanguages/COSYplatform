@@ -1,18 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <cosy-lesson id="el-a1-w1-l7-apo-pou-eisai" level="A1" language="el"
-             title="Εβδομάδα 1 · Μάθημα 7 — Από πού είσαι;" unit="Εβδομάδα 1 — Από πού είσαι;">
-  <cosy-slide id="el-a1-w1-l7-apo-pou-eisai-s1" title="1. Από πού είσαι;" stage="warm-up" banner="lessons/_media/banners/el-warm-up.jpg">
-    <cosy-instruction>👀 Κοίτα. 🎧 Άκου.</cosy-instruction>
-    <cosy-blockquote>A: Από πού είσαι;
-    B: Είμαι από την Ελλάδα. Κι εσύ;
-    A: Είμαι από την Αγγλία.
-    B: Μιλάς ελληνικά;
-    A: Λίγο.
-    B: Τα ελληνικά σου είναι καλά!</cosy-blockquote>
-    <cosy-instruction>🙋 Πες το.</cosy-instruction>
-    <cosy-input placeholder="Είμαι από … ."></cosy-input>
-    <cosy-instruction>🔁 Άλλη μία φορά. Αργά.</cosy-instruction>
-    <cosy-record time="60"/>
+             title="Εβδομάδα 1 · Μάθημα 7 — Χώρες, εθνικότητες και γλώσσες" unit="Εβδομάδα 1 — Χώρες, εθνικότητες και γλώσσες">
+  <cosy-slide id="el-a1-w1-l7-apo-pou-eisai-s1" title="1. Είμαι από τη Γαλλία και μιλάω γαλλικά" stage="warm-up" banner="lessons/_media/banners/el-a1-w1-l7-where-are-you-from.jpg">
+    <cosy-blockquote>A: Γεια σου! Είμαι από τη Γαλλία και μιλάω γαλλικά.
+    B: Γεια σου! Είμαι από ______ και μιλάω ______.</cosy-blockquote>
+    <cosy-input placeholder="Είμαι από … και μιλάω … ."></cosy-input>
   </cosy-slide>
 
   <cosy-slide id="el-a1-w1-l7-apo-pou-eisai-s2" title="2. Οκτώ χώρες" stage="input" banner="lessons/_media/banners/el-vocabulary.jpg">
@@ -29,14 +21,14 @@
       </cosy-match>
     <cosy-instruction>📚 8 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
     <cosy-vocabulary title="Οι χώρες" language="el">
-      <cosy-vocabulary-item word="η Ελλάδα" icon="lessons/_media/countries/flag-greece.svg" pos="noun" cosydata="el:ellada:noun" definition="χώρα της νοτιοανατολικής Ευρώπης" example="Η Ελλάδα έχει πολλά νησιά."/>
-      <cosy-vocabulary-item word="η Γαλλία" icon="lessons/_media/countries/flag-france.svg" pos="noun" cosydata="el:gallia:noun" definition="χώρα της δυτικής Ευρώπης" example="Η Γαλλία είναι όμορφη χώρα."/>
-      <cosy-vocabulary-item word="η Ιταλία" icon="lessons/_media/countries/flag-italy.svg" pos="noun" cosydata="el:italia:noun" definition="χώρα της νότιας Ευρώπης" example="Η Ιταλία έχει νόστιμη κουζίνα."/>
-      <cosy-vocabulary-item word="η Ρωσία" icon="lessons/_media/countries/flag-russia.svg" pos="noun" cosydata="el:rosia:noun" definition="μεγάλη χώρα στην ανατολική Ευρώπη" example="Η Ρωσία είναι πολύ μεγάλη χώρα."/>
-      <cosy-vocabulary-item word="η Ισπανία" icon="lessons/_media/countries/flag-spain.svg" pos="noun" cosydata="el:ispania:noun" definition="χώρα της νοτιοδυτικής Ευρώπης" example="Η Ισπανία είναι στη Νότια Ευρώπη."/>
-      <cosy-vocabulary-item word="η Γερμανία" icon="lessons/_media/countries/flag-germany.svg" pos="noun" cosydata="el:germania:noun" definition="χώρα της κεντρικής Ευρώπης" example="Το Βερολίνο είναι στη Γερμανία."/>
-      <cosy-vocabulary-item word="η Πορτογαλία" icon="lessons/_media/countries/flag-portugal.svg" pos="noun" cosydata="el:portogalia:noun" definition="Χώρα της νοτιοδυτικής Ευρώπης." example="Η Πορτογαλία είναι μια παραθαλάσσια χώρα της Ευρώπης."/>
-      <cosy-vocabulary-item word="η Αγγλία" icon="lessons/_media/countries/flag-uk.svg" pos="noun" cosydata="el:agglia:noun" definition="χώρα του Ηνωμένου Βασιλείου" example="Το Λονδίνο είναι στην Αγγλία."/>
+      <cosy-vocabulary-item word="η Ελλάδα" icon="lessons/_media/countries/flag-greece.svg" pos="noun" cosydata="" definition="χώρα στο νότο της Ευρώπης"/>
+      <cosy-vocabulary-item word="η Γαλλία" icon="lessons/_media/countries/flag-france.svg" pos="noun" cosydata="" definition="χώρα στη δύση της Ευρώπης"/>
+      <cosy-vocabulary-item word="η Ιταλία" icon="lessons/_media/countries/flag-italy.svg" pos="noun" cosydata="" definition="χώρα στο νότο της Ευρώπης"/>
+      <cosy-vocabulary-item word="η Ρωσία" icon="lessons/_media/countries/flag-russia.svg" pos="noun" cosydata="" definition="η μεγαλύτερη χώρα του κόσμου"/>
+      <cosy-vocabulary-item word="η Ισπανία" icon="lessons/_media/countries/flag-spain.svg" pos="noun" cosydata="" definition="χώρα στα νοτιοδυτικά της Ευρώπης"/>
+      <cosy-vocabulary-item word="η Γερμανία" icon="lessons/_media/countries/flag-germany.svg" pos="noun" cosydata="" definition="χώρα στο κέντρο της Ευρώπης"/>
+      <cosy-vocabulary-item word="η Πορτογαλία" icon="lessons/_media/countries/flag-portugal.svg" pos="noun" cosydata="" definition="χώρα δίπλα στην Ισπανία"/>
+      <cosy-vocabulary-item word="η Αγγλία" icon="lessons/_media/countries/flag-uk.svg" pos="noun" cosydata="" definition="η χώρα του Λονδίνου"/>
       </cosy-vocabulary>
     <cosy-instruction>↔️ Ένωσε τα ζευγάρια.</cosy-instruction>
     <cosy-pairs id="el-w1l7-pairs">
@@ -226,10 +218,10 @@
     A: Χα! Αλήθεια.</cosy-blockquote>
     <cosy-instruction>📚 4 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
     <cosy-vocabulary title="Νέες λέξεις" language="el">
-      <cosy-vocabulary-item word="παράδοση" pos="noun" cosydata="el:paradosi:noun" definition="Κάτι που κάνουμε από πολύ παλιά." example="Η γιορτή είναι παράδοση του χωριού."/>
-      <cosy-vocabulary-item word="δυνατός" pos="adjective" cosydata="el:dynatos:adjective" definition="που έχει μεγάλη ισχύ" example="Ο αθλητής είναι πολύ δυνατός."/>
-      <cosy-vocabulary-item word="αλήθεια" pos="noun" cosydata="el:alitheia:noun" definition="Η γνησιότητα και ειλικρίνεια των συναισθημάτων." example="Η αλήθεια της καρδιάς είναι πιο δυνατή από τους κανόνες."/>
-      <cosy-vocabulary-item word="λίγο" pos="determiner" cosydata="el:ligo:determiner" definition="Ποσοτικός προσδιορισμός ουδέτερου γένους για μικρή ποσότητα." example="Λίγο νερό έμεινε."/>
+      <cosy-vocabulary-item word="παράδοση" pos="noun" cosydata="" definition="αυτό που κάνει μια χώρα από παλιά" example="Το τσάι είναι αγγλική παράδοση."/>
+      <cosy-vocabulary-item word="δυνατός" pos="noun" cosydata="" definition="ισχυρός — για καφέ" example="Ο ελληνικός καφές είναι δυνατός."/>
+      <cosy-vocabulary-item word="αλήθεια" pos="noun" cosydata="" definition="σωστό" example="Είναι αλήθεια."/>
+      <cosy-vocabulary-item word="λίγο" pos="noun" cosydata="" definition="όχι πολύ" example="Μιλάω λίγο ελληνικά."/>
       </cosy-vocabulary>
     <cosy-instruction>✅ Το κατάλαβες;</cosy-instruction>
     <cosy-test>

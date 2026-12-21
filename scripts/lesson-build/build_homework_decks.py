@@ -25,6 +25,7 @@ DECKS = {
     'hw-fr-possessifs': 'week_decks.hw_fr_possessifs',
     'hw-fr-nombres': 'week_decks.hw_fr_nombres',
     'hw-fr-metiers': 'week_decks.hw_fr_metiers',
+    'hw-fr-travail': 'week_decks.hw_fr_travail',
     'hw-fr-ville': 'week_decks.hw_fr_ville',
     'hw-fr-routine': 'week_decks.hw_fr_routine',
     'hw-fr-loisirs': 'week_decks.hw_fr_loisirs',

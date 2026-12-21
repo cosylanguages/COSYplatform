@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="el-a1-w2-l3-pou-einai-i-trapeza" level="A1" language="el"
+             title="Εβδομάδα 2 · Μάθημα 3 — Πού είναι η τράπεζα;" unit="Εβδομάδα 2 — Η πόλη">
+  <cosy-slide id="el-a1-w2-l3-pou-einai-i-trapeza-s1" title="1. Πού είναι η τράπεζα;" stage="warm-up" banner="lessons/_media/banners/el-warm-up.jpg">
+    <cosy-instruction>👀 Κοίτα. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>A: Συγγνώμη, πού είναι η τράπεζα;
+    B: Είναι δίπλα στο φαρμακείο.
+    A: Και ο σταθμός;
+    B: Ο σταθμός είναι στο κέντρο.
+    A: Ευχαριστώ!
+    B: Παρακαλώ.</cosy-blockquote>
+    <cosy-instruction>🙋 Πες το.</cosy-instruction>
+    <cosy-input placeholder="Πού είναι …; Είναι δίπλα στο … ."></cosy-input>
+    <cosy-instruction>🔁 Άλλη μία φορά. Αργά.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w2-l3-pou-einai-i-trapeza-s2" title="2. Δώδεκα μέρη στην πόλη" stage="input" banner="lessons/_media/banners/el-vocabulary.jpg">
+    <cosy-instruction>🔗 Λέξη → εικόνα.</cosy-instruction>
+    <cosy-match id="el-w2l3-match">
+      <cosy-match-item src="lessons/_media/city/city-school.svg" alt="1" answer="σχολείο"/>
+      <cosy-match-item src="lessons/_media/city/city-hospital.svg" alt="2" answer="νοσοκομείο"/>
+      <cosy-match-item src="lessons/_media/city/city-bank.svg" alt="3" answer="τράπεζα"/>
+      <cosy-match-item src="lessons/_media/city/city-pharmacy.svg" alt="4" answer="φαρμακείο"/>
+      <cosy-match-item src="lessons/_media/city/city-supermarket.svg" alt="5" answer="σούπερ μάρκετ"/>
+      <cosy-match-item src="lessons/_media/city/city-park.svg" alt="6" answer="πάρκο"/>
+      <cosy-match-item src="lessons/_media/city/city-station.svg" alt="7" answer="σταθμός"/>
+      <cosy-match-item src="lessons/_media/city/city-cinema.svg" alt="8" answer="κινηματογράφος"/>
+      <cosy-match-item src="lessons/_media/city/city-restaurant.svg" alt="9" answer="εστιατόριο"/>
+      <cosy-match-item src="lessons/_media/city/city-library.svg" alt="10" answer="βιβλιοθήκη"/>
+      <cosy-match-item src="lessons/_media/city/city-gym.svg" alt="11" answer="γυμναστήριο"/>
+      <cosy-match-item src="lessons/_media/city/city-cafe.svg" alt="12" answer="καφετέρια"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
+    <cosy-vocabulary title="Τα μέρη" language="el">
+      <cosy-vocabulary-item word="σχολείο" icon="lessons/_media/city/city-school.svg" pos="noun" cosydata="" definition="ο χώρος όπου μαθαίνουν τα παιδιά"/>
+      <cosy-vocabulary-item word="νοσοκομείο" icon="lessons/_media/city/city-hospital.svg" pos="noun" cosydata="" definition="ο χώρος για τους αρρώστους"/>
+      <cosy-vocabulary-item word="τράπεζα" icon="lessons/_media/city/city-bank.svg" pos="noun" cosydata="" definition="ο χώρος για τα χρήματα"/>
+      <cosy-vocabulary-item word="φαρμακείο" icon="lessons/_media/city/city-pharmacy.svg" pos="noun" cosydata="" definition="ο χώρος για τα φάρμακα"/>
+      <cosy-vocabulary-item word="σούπερ μάρκετ" icon="lessons/_media/city/city-supermarket.svg" pos="noun" cosydata="" definition="μεγάλο μαγαζί για φαγητό"/>
+      <cosy-vocabulary-item word="πάρκο" icon="lessons/_media/city/city-park.svg" pos="noun" cosydata="" definition="χώρος με δέντρα"/>
+      <cosy-vocabulary-item word="σταθμός" icon="lessons/_media/city/city-station.svg" pos="noun" cosydata="" definition="ο χώρος για τα τρένα"/>
+      <cosy-vocabulary-item word="κινηματογράφος" icon="lessons/_media/city/city-cinema.svg" pos="noun" cosydata="" definition="ο χώρος για ταινίες"/>
+      <cosy-vocabulary-item word="εστιατόριο" icon="lessons/_media/city/city-restaurant.svg" pos="noun" cosydata="" definition="χώρος για φαγητό"/>
+      <cosy-vocabulary-item word="βιβλιοθήκη" icon="lessons/_media/city/city-library.svg" pos="noun" cosydata="" definition="ο χώρος για βιβλία"/>
+      <cosy-vocabulary-item word="γυμναστήριο" icon="lessons/_media/city/city-gym.svg" pos="noun" cosydata="" definition="ο χώρος για αθλητισμό"/>
+      <cosy-vocabulary-item word="καφετέρια" icon="lessons/_media/city/city-cafe.svg" pos="noun" cosydata="" definition="χώρος για καφέ"/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Ένωσε τα ζευγάρια.</cosy-instruction>
+    <cosy-pairs id="el-w2l3-pairs">
+      <cosy-pair left="σχολείο" right="παιδιά"/>
+      <cosy-pair left="νοσοκομείο" right="γιατρός"/>
+      <cosy-pair left="τράπεζα" right="χρήματα"/>
+      <cosy-pair left="βιβλιοθήκη" right="βιβλία"/>
+      </cosy-pairs>
+    <cosy-instruction>↔️ Δώδεκα μέρη: ένωσε κάθε μέρος μ’ αυτό που κάνεις εκεί.</cosy-instruction>
+    <cosy-pairs id="el-w2l3-definitions">
+      <cosy-pair left="σχολείο" right="εκεί μαθαίνουν τα παιδιά"/>
+      <cosy-pair left="νοσοκομείο" right="εκεί γιατρεύουν τους άρρωστους"/>
+      <cosy-pair left="τράπεζα" right="εκεί παίρνεις λεφτά"/>
+      <cosy-pair left="φαρμακείο" right="εκεί αγοράζεις φάρμακα"/>
+      <cosy-pair left="σούπερ μάρκετ" right="εκεί κάνεις τα ψώνια"/>
+      <cosy-pair left="πάρκο" right="εκεί περπατάς, έχει δέντρα"/>
+      <cosy-pair left="σταθμός" right="από εδώ φεύγουν τα τρένα"/>
+      <cosy-pair left="κινηματογράφος" right="εκεί βλέπεις ταινίες"/>
+      <cosy-pair left="εστιατόριο" right="εκεί τρως"/>
+      <cosy-pair left="βιβλιοθήκη" right="εκεί δανείζεσαι βιβλία"/>
+      <cosy-pair left="γυμναστήριο" right="εκεί κάνεις γυμναστική"/>
+      <cosy-pair left="καφετέρια" right="εκεί πίνεις καφέ"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w2-l3-pou-einai-i-trapeza-s3" title="3. σε, στο, δίπλα σε" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
+    <cosy-instruction>🔑 Διάβασε τον κανόνα.</cosy-instruction>
+    <ul>
+          <li>Δουλεύω <strong>σε ένα</strong> σχολείο. · Δουλεύει <strong>σε ένα</strong> νοσοκομείο.</li>
+          <li>Πηγαίνω <strong>στην</strong> τράπεζα. · Πηγαίνουμε <strong>στο</strong> πάρκο.</li>
+          <li>Το καφέ είναι <strong>δίπλα στον</strong> σταθμό.</li>
+        </ul>
+    <p><strong>σε</strong> + άρθρο: σε + τη = στη, σε + το = στο, σε + τον = στον. «Πηγαίνω στην τράπεζα», «δουλεύω σε σχολείο».</p>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Δουλεύω … σχολείο.</cosy-test-question-text>
+            <cosy-test-item correct="true">σε</cosy-test-item>
+            <cosy-test-item>στη</cosy-test-item>
+            <cosy-test-item>στο</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Πηγαίνω … τράπεζα.</cosy-test-question-text>
+            <cosy-test-item correct="true">στην</cosy-test-item>
+            <cosy-test-item>στη</cosy-test-item>
+            <cosy-test-item>στο</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Το καφέ είναι δίπλα … σταθμό.</cosy-test-question-text>
+            <cosy-test-item correct="true">στον</cosy-test-item>
+            <cosy-test-item>στο</cosy-test-item>
+            <cosy-test-item>στη</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/el/grammar/a1/topics/protheseis-topou.html" label="Ο κανόνας: οι προθέσεις τόπου"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w2-l3-pou-einai-i-trapeza-s4" title="4. Πού δουλεύουν;" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
+    <cosy-instruction>🔑 Διάβασε τον κανόνα.</cosy-instruction>
+    <ul>
+          <li>Ο γιατρός δουλεύει <strong>σε νοσοκομείο</strong>.</li>
+          <li>Ο μάγειρας δουλεύει <strong>σε εστιατόριο</strong>.</li>
+          <li>Ο δάσκαλος δουλεύει <strong>σε σχολείο</strong>. · Ο σερβιτόρος δουλεύει <strong>σε καφετέρια</strong>.</li>
+        </ul>
+    <p>Επάγγελμα + μέρος: «ο γιατρός δουλεύει σε νοσοκομείο». Χωρίς άρθρο όταν μιλάμε γενικά· με άρθρο για συγκεκριμένο μέρος: «στο νοσοκομείο της γειτονιάς».</p>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Ο μάγειρας δουλεύει σε … .</cosy-test-question-text>
+            <cosy-test-item correct="true">εστιατόριο</cosy-test-item>
+            <cosy-test-item>νοσοκομείο</cosy-test-item>
+            <cosy-test-item>βιβλιοθήκη</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Ο δάσκαλος δουλεύει σε … .</cosy-test-question-text>
+            <cosy-test-item correct="true">σχολείο</cosy-test-item>
+            <cosy-test-item>τράπεζα</cosy-test-item>
+            <cosy-test-item>γυμναστήριο</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Ο γιατρός δουλεύει σε … .</cosy-test-question-text>
+            <cosy-test-item correct="true">νοσοκομείο</cosy-test-item>
+            <cosy-test-item>κινηματογράφο</cosy-test-item>
+            <cosy-test-item>πάρκο</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/el/grammar/a1/topics/protheseis-topou.html" label="Ο κανόνας: σε + άρθρο"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w2-l3-pou-einai-i-trapeza-s5" title="5. Εξάσκηση: η πόλη μου" stage="practice" banner="lessons/_media/banners/el-practice.jpg">
+    <cosy-instruction>✅ Το κατάλαβες;</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Το … είναι δίπλα στην τράπεζα.</cosy-test-question-text>
+            <cosy-test-item correct="true">φαρμακείο</cosy-test-item>
+            <cosy-test-item>φαρμακεία</cosy-test-item>
+            <cosy-test-item>φάρμακο</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Πηγαίνω … σούπερ μάρκετ.</cosy-test-question-text>
+            <cosy-test-item correct="true">στο</cosy-test-item>
+            <cosy-test-item>στη</cosy-test-item>
+            <cosy-test-item>σε</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Ο σερβιτόρος δουλεύει σε … .</cosy-test-question-text>
+            <cosy-test-item correct="true">καφετέρια</cosy-test-item>
+            <cosy-test-item>βιβλιοθήκη</cosy-test-item>
+            <cosy-test-item>σταθμό</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Η τράπεζα είναι δίπλα στο πάρκο.</cosy-select-item-title>
+      <cosy-select-item-title>Η τράπεζα είναι δίπλα το πάρκο.</cosy-select-item-title>
+      <cosy-select-item-title>Η τράπεζα είναι δίπλα σε πάρκο το.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Διάβασε: A + B. Μετά αλλάξτε.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w2-l3-pou-einai-i-trapeza-s6" title="6. Οι ήχοι: «στ», «σκ», «τζ»" stage="pronunciation" banner="lessons/_media/banners/el-pronunciation.jpg">
+    <cosy-instruction>🔊 Άκου. Επανάλαβε μαζί μου.</cosy-instruction>
+    <cosy-blockquote>σταθμός /staθˈmos/ — «θ» = /θ/
+    σχολείο /sxoˈli.o/ — «χ» = /x/
+    τράπεζα /ˈtra.pe.za/ — «ζ» = /z/
+    κέντρο /ˈcen.dro/ — «ντ» = /d/
+    νοσοκομείο /noso.koˈmi.o/ — καθαρό /s/</cosy-blockquote>
+    <ul>
+          <li><strong>χ</strong> = /x/, όπως το «ch» στο γερμανικό «Bach».</li>
+          <li><strong>ζ</strong> = /z/ : τράπεζα.</li>
+          <li><strong>ντ</strong> = /d/ : κέντρο.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Πώς ακούγεται το «χ» στο «σχολείο»;</cosy-test-question-text>
+            <cosy-test-item correct="true">/x/</cosy-test-item>
+            <cosy-test-item>/k/</cosy-test-item>
+            <cosy-test-item>/h/</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Το «ζ» στο «τράπεζα» ακούγεται:</cosy-test-question-text>
+            <cosy-test-item correct="true">/z/</cosy-test-item>
+            <cosy-test-item>/s/</cosy-test-item>
+            <cosy-test-item>/ts/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w2-l3-pou-einai-i-trapeza-s7" title="7. Εκεί δουλεύουν ή εκεί πάνε;" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
+    <cosy-instruction>📦 Βάλε κάθε λέξη στο κουτί της.</cosy-instruction>
+    <cosy-sort id="el-w2l3-sort">
+      <cosy-sort-box label="εκεί δουλεύουν" emoji="💼"/>
+      <cosy-sort-box label="εκεί πάνε" emoji="🚶"/>
+      <cosy-sort-item box="0">νοσοκομείο</cosy-sort-item>
+      <cosy-sort-item box="1">κινηματογράφος</cosy-sort-item>
+      <cosy-sort-item box="0">σχολείο</cosy-sort-item>
+      <cosy-sort-item box="1">πάρκο</cosy-sort-item>
+      <cosy-sort-item box="0">τράπεζα</cosy-sort-item>
+      <cosy-sort-item box="1">εστιατόριο</cosy-sort-item>
+      <cosy-sort-item box="0">φαρμακείο</cosy-sort-item>
+      <cosy-sort-item box="1">γυμναστήριο</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w2-l3-pou-einai-i-trapeza-s8" title="8. Ο διάλογος: μια νέα πόλη" stage="input" banner="lessons/_media/banners/el-dialogue.jpg">
+    <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>A: Υπάρχει ένα καλό καφέ εδώ κοντά;
+    B: Ναι, δίπλα στον κινηματογράφο.
+    A: Και ένα σούπερ μάρκετ;
+    B: Απέναντι από τον σταθμό.
+    A: Ο σταθμός είναι μακριά;
+    B: Όχι, πέντε λεπτά.</cosy-blockquote>
+    <cosy-instruction>📚 4 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
+    <cosy-vocabulary title="Νέες λέξεις" language="el">
+      <cosy-vocabulary-item word="κέντρο" pos="noun" cosydata="" definition="η μέση της πόλης" example="Ο σταθμός είναι στο κέντρο."/>
+      <cosy-vocabulary-item word="κοντά" pos="noun" cosydata="" definition="όχι μακριά" example="Υπάρχει καφέ εδώ κοντά;"/>
+      <cosy-vocabulary-item word="μακριά" pos="noun" cosydata="" definition="όχι κοντά" example="Ο σταθμός δεν είναι μακριά."/>
+      <cosy-vocabulary-item word="απέναντι" pos="noun" cosydata="" definition="από την άλλη πλευρά" example="Απέναντι από τον σταθμό."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Το κατάλαβες;</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Υπάρχει καφέ εδώ … ;</cosy-test-question-text>
+            <cosy-test-item correct="true">κοντά</cosy-test-item>
+            <cosy-test-item>δίπλα</cosy-test-item>
+            <cosy-test-item>μακριά από</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Το σούπερ μάρκετ είναι … από τον σταθμό.</cosy-test-question-text>
+            <cosy-test-item correct="true">απέναντι</cosy-test-item>
+            <cosy-test-item>δίπλα</cosy-test-item>
+            <cosy-test-item>κοντά</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Ο σταθμός δεν είναι … .</cosy-test-question-text>
+            <cosy-test-item correct="true">μακριά</cosy-test-item>
+            <cosy-test-item>κοντά</cosy-test-item>
+            <cosy-test-item>δίπλα</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Διάβασε τον διάλογο με τον δάσκαλο.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w2-l3-pou-einai-i-trapeza-s9" title="9. Ρώτα για μέρη" stage="practice" banner="lessons/_media/banners/el-practice.jpg">
+    <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>A: Πού είναι το φαρμακείο;
+    B: Δίπλα στο σούπερ μάρκετ.
+    A: Υπάρχει βιβλιοθήκη;
+    B: Ναι, πίσω από το σχολείο.
+    A: Ευχαριστώ!
+    B: Παρακαλώ.</cosy-blockquote>
+    <cosy-instruction>✍️ Γράψε.</cosy-instruction>
+    <cosy-input placeholder="Πού είναι …; Είναι δίπλα στο … ."></cosy-input>
+    <cosy-instruction>👥 Διάβασε: A + B. Μετά αλλάξτε.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w2-l3-pou-einai-i-trapeza-s10" title="10. Η πόλη μου" stage="freer-practice" banner="lessons/_media/banners/el-speaking.jpg">
+    <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
+    <cosy-blockquote>Στην πόλη μου υπάρχει … .
+    Το … είναι δίπλα στο … .
+    Πηγαίνω στο … κάθε εβδομάδα.
+    Το αγαπημένο μου μέρος είναι … .</cosy-blockquote>
+    <cosy-instruction>✍️ Γράψε.</cosy-instruction>
+    <cosy-input placeholder="Στην πόλη μου υπάρχει … ."></cosy-input>
+    <cosy-instruction>🗣️ Πες το δυνατά.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w2-l3-pou-einai-i-trapeza-s11" title="11. Το τέλος" stage="cool-down" banner="lessons/_media/banners/el-outro.jpg">
+    <cosy-instruction>✅ Σήμερα ξέρεις:</cosy-instruction>
+    <ul>
+          <li>δώδεκα μέρη: σχολείο, νοσοκομείο, τράπεζα, φαρμακείο, σούπερ μάρκετ, πάρκο, σταθμός, κινηματογράφος, εστιατόριο, βιβλιοθήκη, γυμναστήριο, καφετέρια·</li>
+          <li>σε σχολείο, στην τράπεζα, δίπλα στον, απέναντι από·</li>
+          <li>ο γιατρός δουλεύει σε νοσοκομείο·</li>
+          <li>«Πού είναι …;», «Υπάρχει …;», «κοντά», «μακριά».</li>
+        </ul>
+    <cosy-instruction>✍️ Γράψε.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Στην πόλη μου υπάρχει … . Είναι δίπλα στο … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Στο σπίτι: γράψε τα δώδεκα μέρη και πού πηγαίνεις κάθε εβδομάδα. Δύο φορές.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

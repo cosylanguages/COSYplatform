@@ -1,25 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <cosy-lesson id="ru-a1-w1-l2-kto-eto" level="A1" language="ru"
              title="Неделя 1 · Урок 2 — Как дела? Кто это?" unit="Неделя 1 — Кто это?">
-  <cosy-slide id="ru-w1l2-s1" title="1. Как дела? Кто это?" stage="warm-up" banner="lessons/_media/banners/ru-warm-up.jpg">
+  <cosy-slide id="ru-w1l2-s1" title="1. Как дела?" stage="warm-up" banner="lessons/_media/banners/ru-a1-w1-l2-how-are-you.jpg">
     <cosy-instruction>👀 Смотри. 🎧 Слушай.</cosy-instruction>
-    <cosy-image src="lessons/_media/people/woman.png" alt="Женщина здоровается" caption="Это Анна."/>
-    <cosy-blockquote>A: Привет! Как дела?
-    B: Хорошо, спасибо. А у тебя?
-    A: Хорошо, спасибо.
-    A: Кто это?
-    B: Это Анна. Она учительница.
-    A: А это кто?
-    B: Это Нико. Он студент.
-    A: Очень приятно!
-    B: Очень приятно!</cosy-blockquote>
-    <cosy-instruction>🙋 Спроси и ответь.</cosy-instruction>
-    <cosy-input placeholder="Как дела? Хорошо, спасибо. · Кто это? Это …"></cosy-input>
-    <cosy-instruction>🔁 Ещё раз. Медленно.</cosy-instruction>
-    <cosy-record time="60"/>
+    <p><strong>Как дела?</strong></p>
+    <ul>
+          <li>Хорошо.</li>
+          <li>Нормально.</li>
+          <li>Всё хорошо.</li>
+        </ul>
+    <cosy-instruction>🔁 Теперь диалог.</cosy-instruction>
+    <cosy-blockquote>A: Здравствуйте, Анна! Как дела?
+    B: Нормально, спасибо. А у вас?
+    A: Хорошо, спасибо!
+    B: До свидания!
+    A: До свидания!</cosy-blockquote>
+    <cosy-instruction>🙋 Ответь. Потом спроси.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Анна спрашивает: «Как дела?» Вы отвечаете:</cosy-test-question-text>
+            <cosy-test-item correct="true">Хорошо.</cosy-test-item>
+            <cosy-test-item>Меня зовут Анна.</cosy-test-item>
+            <cosy-test-item>До свидания.</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Вы хотите спросить Анну. Вы говорите:</cosy-test-question-text>
+            <cosy-test-item correct="true">Как дела?</cosy-test-item>
+            <cosy-test-item>Нормально.</cosy-test-item>
+            <cosy-test-item>Спасибо.</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-input placeholder="Хорошо. / Нормально. / Всё хорошо."></cosy-input>
+    <cosy-instruction>🎧 Скажи это.</cosy-instruction>
+    <cosy-record time="30"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-w1l2-s2" title="2. Люди: восемь новых слов" stage="input" banner="lessons/_media/banners/ru-vocabulary.jpg">
+  <cosy-slide id="ru-w1l2-menu" title="2. Повторение: меню" stage="recycling" banner="lessons/_media/banners/ru-warm-up.jpg">
+    <cosy-instruction>👀 Посмотри на меню.</cosy-instruction>
+    <cosy-image src="lessons/_media/menus/ru-menu.png" alt="Меню кафе"/>
+    <cosy-instruction>🔁 Четыре слова из урока 1.</cosy-instruction>
+    <cosy-pairs id="ru-w1l2-menu-pairs">
+      <cosy-pair left="кофе" right="горячий напиток"/>
+      <cosy-pair left="чай" right="горячий напиток из листьев"/>
+      <cosy-pair left="карта" right="ею платят"/>
+      <cosy-pair left="наличные" right="монеты и купюры"/>
+      </cosy-pairs>
+    <cosy-instruction>🎧 Слушай. Закажи кофе.</cosy-instruction>
+    <cosy-blockquote>A: Здравствуйте! Кофе, пожалуйста.
+    B: Вот, пожалуйста.
+    A: Спасибо! Картой.
+    B: Спасибо, до свидания!</cosy-blockquote>
+    <cosy-record time="30"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-w1l2-s2" title="3. Люди: восемь новых слов" stage="input" banner="lessons/_media/banners/ru-vocabulary.jpg">
     <cosy-instruction>🔗 Слово → картинка.</cosy-instruction>
     <cosy-match id="ru-w1l2-s2-match">
       <cosy-match-item src="lessons/_media/people/girl.png" alt="1" answer="девочка"/>
@@ -62,7 +96,7 @@
       </cosy-pairs>
   </cosy-slide>
 
-  <cosy-slide id="ru-w1l2-s3" title="3. Род: он, она, оно" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
+  <cosy-slide id="ru-w1l2-s3" title="4. Род: он, она, оно" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
     <cosy-instruction>🔵 мужской · 🟠 женский · ⚪ средний</cosy-instruction>
     <ul>
           <li>Мужской род: <strong>он</strong> — учитель, студент, мальчик.</li>
@@ -116,7 +150,7 @@
     </cosy-table>
   </cosy-slide>
 
-  <cosy-slide id="ru-w1l2-s4" title="4. Практика: кто, это, он, она" stage="practice" banner="lessons/_media/banners/ru-practice.jpg">
+  <cosy-slide id="ru-w1l2-s4" title="5. Практика: кто, это, он, она" stage="practice" banner="lessons/_media/banners/ru-practice.jpg">
     <cosy-instruction>✅ Ты понял?</cosy-instruction>
     <cosy-test>
           <cosy-test-question>
@@ -148,7 +182,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-w1l2-s5" title="5. Это … · Он … · Она …" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
+  <cosy-slide id="ru-w1l2-s5" title="6. Это … · Он … · Она …" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
     <cosy-instruction>🔑 Это … · Он … · Она …</cosy-instruction>
     <p><strong>Это</strong> Нико. <strong>Он</strong> студент.</p>
     <p><strong>Это</strong> Анна. <strong>Она</strong> учительница.</p>
@@ -178,7 +212,7 @@
     <cosy-input placeholder="Напиши: Это … . Он …"></cosy-input>
   </cosy-slide>
 
-  <cosy-slide id="ru-w1l2-s6" title="6. Ударение и суффиксы" stage="pronunciation" banner="lessons/_media/banners/ru-pronunciation.jpg">
+  <cosy-slide id="ru-w1l2-s6" title="7. Ударение и суффиксы" stage="pronunciation" banner="lessons/_media/banners/ru-pronunciation.jpg">
     <cosy-instruction>🔊 Ударение меняет слово. Читай вслух.</cosy-instruction>
     <cosy-blockquote>у-чи́-тель — ударение на «и»
     у-чи́-тель-ни-ца — тот же корень, дальше -ница
@@ -207,7 +241,7 @@
     <cosy-record time="60"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-w1l2-s7" title="7. Кто или что? Человек или предмет" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
+  <cosy-slide id="ru-w1l2-s7" title="8. Кто или что? Человек или предмет" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
     <cosy-instruction>🔑 Два вопроса, две работы.</cosy-instruction>
     <ul>
           <li><strong>Кто?</strong> → о людях. «Кто это?» — «Это Ник.»</li>
@@ -240,7 +274,7 @@
       </cosy-sort>
   </cosy-slide>
 
-  <cosy-slide id="ru-w1l2-s8" title="8. Я, ты, он, она, оно" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
+  <cosy-slide id="ru-w1l2-s8" title="9. Я, ты, он, она, оно" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
     <cosy-instruction>🔑 В настоящем времени «быть» не говорят.</cosy-instruction>
     <ul>
           <li><strong>я</strong> — Я Анна.</li>
@@ -272,7 +306,7 @@
     <cosy-input placeholder="Напиши: Я … . Он … ."></cosy-input>
   </cosy-slide>
 
-  <cosy-slide id="ru-w1l2-s9" title="9. Диалог: два напитка" stage="input" banner="lessons/_media/banners/ru-dialogue.jpg">
+  <cosy-slide id="ru-w1l2-s9" title="10. Диалог: два напитка" stage="input" banner="lessons/_media/banners/ru-dialogue.jpg">
     <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
     <cosy-blockquote>A: Здравствуйте!
     B: Здравствуйте! Я Анна. Вы Ник?
@@ -316,7 +350,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-w1l2-s10" title="10. Представляю двух человек" stage="freer-practice" banner="lessons/_media/banners/ru-speaking.jpg">
+  <cosy-slide id="ru-w1l2-s10" title="11. Представляю двух человек" stage="freer-practice" banner="lessons/_media/banners/ru-speaking.jpg">
     <cosy-instruction>🗣️ Представь двух человек.</cosy-instruction>
     <cosy-blockquote>A: Привет!
     B: Привет! Кто это?
@@ -330,9 +364,10 @@
     <cosy-record time="120"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-w1l2-s11" title="11. Конец урока" stage="cool-down" banner="lessons/_media/banners/ru-outro.jpg">
+  <cosy-slide id="ru-w1l2-s11" title="12. Конец урока" stage="cool-down" banner="lessons/_media/banners/ru-outro.jpg">
     <cosy-instruction>✅ Сегодня ты знаешь:</cosy-instruction>
     <ul>
+          <li>спрашивать «Как дела?» и отвечать «Хорошо», «Нормально», «Всё хорошо»;</li>
           <li>восемь слов о людях: мальчик, девочка, мужчина, женщина, учитель, учительница, студент, студентка;</li>
           <li>род: он, она, оно;</li>
           <li>как спросить «Кто это?» и ответить «Это …»;</li>

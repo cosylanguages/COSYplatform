@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="shared/css/teacher-taught-lessons.css?v=20261209-1">
   <link rel="stylesheet" href="shared/css/teacher-recap.css?v=20261214-1">
   <link rel="stylesheet" href="shared/css/course-catalog.css?v=20261219-2">
+  <link rel="stylesheet" href="shared/css/lesson-outline.css?v=20261221-1">
   <style>
     /* Teacher Page Specific Styles */
     :root {
@@ -1159,6 +1160,9 @@
   <script src="shared/js/lazy-script.js?v=20261207-3"></script>
   <script src="shared/js/grammar-focus.js?v=20261207-3"></script>
   <script src="shared/js/lesson-skin.js?v=20261221-2"></script>
+  <script src="shared/js/lesson-xml-deck.js?v=20261221-1"></script>
+  <script src="shared/js/homework-model.js?v=20261221-1"></script>
+  <script src="shared/js/lesson-outline.js?v=20261221-1"></script>
   <script src="shared/js/lesson-render-xml.js?v=20261220-3"></script>
   <script src="shared/js/lesson-resolver.js?v=20261211-2"></script>
   <script src="shared/js/lesson-vocab.js?v=20261218-3"></script>
@@ -3622,12 +3626,25 @@
         window.currentTeacherSlides = [];
         window.currentTeacherLessonMeta = null;
         window.currentTeacherSlideIdx = 0;
+        // The rail's Homework and Materials tabs read the deck itself, not the rendered slides.
+        window.currentTeacherLessonPath = lessonPath;
+        window.currentTeacherDeckSource = null;
+        window.teacherOutlineTab = 'lesson';
 
         if (window.CosyLessons.isXmlContent(text)) {
           const parser = new DOMParser();
           const xmlDoc = parser.parseFromString(text, "text/xml");
           const cosyLesson = xmlDoc.querySelector("cosy-lesson");
           if (cosyLesson) lessonTitle = cosyLesson.getAttribute("title") || lessonTitle;
+
+          try {
+            window.currentTeacherDeckSource = window.CosyXmlDeck
+              ? { deck: window.CosyXmlDeck.fromXml(text) }
+              : null;
+          } catch (deckErr) {
+            console.warn('[Lesson] the rail cannot read this deck', deckErr);
+            window.currentTeacherDeckSource = null;
+          }
 
           const slideElements = xmlDoc.querySelectorAll("cosy-slide");
           slideElements.forEach(s => {
@@ -3645,6 +3662,7 @@
         } else {
           const jsonData = JSON.parse(text);
           window.currentTeacherLessonMeta = jsonData;
+          window.currentTeacherDeckSource = { deck: jsonData };
           await mergeTeacherEditionNotes(jsonData, lessonPath);
           lessonTitle = jsonData.title || lessonTitle;
           jsonData.slides.forEach(s => {
@@ -3793,44 +3811,15 @@
       html += `
           </div>
 
-          <!-- Lesson outline: the deck's cards, the way a lesson player lists them -->
+          <!-- The lesson rail: Lesson / Homework / Materials (shared/js/lesson-outline.js) -->
           <div class="right-sections-sidebar">
-            <div class="sections-header">
-              <span class="sections-title">${t('teacher.outline.title')} <span class="sections-count">· ${t('teacher.outline.cards', { n: totalSlides })}</span></span>
-              <div style="display: flex; gap: 4px;">
-                <button class="slide-nav-btn" style="padding: 2px 8px;" onclick="navigateTeacherSlide(-1)" ${currentIdx === 0 ? 'disabled' : ''} aria-label="Previous card">←</button>
-                <button class="slide-nav-btn" style="padding: 2px 8px;" onclick="navigateTeacherSlide(1)" ${currentIdx === totalSlides - 1 ? 'disabled' : ''} aria-label="Next card">→</button>
-              </div>
-            </div>
-            <ol class="section-list">
-      `;
-
-      slides.forEach((s, idx) => {
-        const info = window.CosyLessonSkin && window.CosyLessonSkin.stageInfo
-          ? window.CosyLessonSkin.stageInfo(s.stage)
-          : { icon: '•', label: s.stage || '' };
-        const name = window.CosyLessonSkin && window.CosyLessonSkin.cleanTitle
-          ? window.CosyLessonSkin.cleanTitle(s.title)
-          : s.title;
-        const minutes = Math.max(1, Math.round((Number(s.durationLabel) || 0) / 60));
-        html += `
-          <li class="section-row ${idx === currentIdx ? 'is-active' : ''}" onclick="goToTeacherSlide(${idx})" tabindex="0"
-              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goToTeacherSlide(${idx});}">
-            <span class="section-index">${idx + 1}</span>
-            <span class="section-icon" aria-hidden="true">${info.icon}</span>
-            <span class="section-name" title="${escapeHtml(info.label)}">${escapeHtml(name || s.title)}</span>
-            ${s.durationLabel ? `<span class="section-time">${t('teacher.outline.minutes', { n: minutes })}</span>` : ''}
-          </li>
-        `;
-      });
-
-      html += `
-            </ol>
+            ${renderTeacherOutlineRail(currentIdx, totalSlides, t)}
           </div>
         </div>
       `;
 
       appRoot.innerHTML = html;
+      bindTeacherOutline(appRoot);
       if (window.CosyStudioMedia) window.CosyStudioMedia.hydrate(appRoot, window.CosyAuth && window.CosyAuth.client);
       if (window.CosyStudioGames) window.CosyStudioGames.init(appRoot);
       // grammar-focus elements show a COSYmanuals grammar point by id.
@@ -3899,6 +3888,124 @@
     function revealTeacherSlide(idx) {
       const card = document.querySelector(`.slide-card[data-slide-idx="${idx}"]`);
       if (card && typeof card.scrollIntoView === 'function') card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+        /* --- The lesson rail: Lesson / Homework / Materials --------------------------------------
+       The rail is one module (shared/js/lesson-outline.js) so the three panels, the list/grid
+       toggle and the card rows are the same everywhere it is mounted. The page owns the state
+       and the actions; the module owns the markup. */
+
+    // The module's translator signature is (key, params, fallback); lessonText has no params.
+    function outlineText(key, params, fallback) {
+      try {
+        const translated = window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key, params || {}) : null;
+        if (translated && translated !== key) return translated;
+      } catch (error) {
+        // A missing locale falls back to the English string below.
+      }
+      return fallback || key;
+    }
+
+    function teacherHomeworkHref() {
+      const lesson = window.currentTeacherLessonPath || '';
+      if (!lesson) return '';
+      const course = urlParams.get('course') || '';
+      return `homework.html?course=${encodeURIComponent(course)}&lesson=${encodeURIComponent(lesson)}`;
+    }
+
+    function teacherOutlineModel() {
+      const outline = window.CosyLessonOutline;
+      const source = window.currentTeacherDeckSource;
+      if (!outline || typeof outline.model !== 'function' || !source) return null;
+      try {
+        return outline.model({
+          deck: source.deck,
+          text: source.text,
+          meta: {
+            lessonPath: window.currentTeacherLessonPath || '',
+            courseId: urlParams.get('course') || '',
+            title: window.currentTeacherLessonTitle || ''
+          }
+        });
+      } catch (error) {
+        console.warn('[Lesson] the rail could not read this deck', error);
+        return null;
+      }
+    }
+
+    function renderTeacherOutlineRail(currentIdx, totalSlides, t) {
+      const outline = window.CosyLessonOutline;
+      const model = teacherOutlineModel();
+      if (outline && typeof outline.renderRail === 'function' && model && model.cards.length) {
+        return outline.renderRail({
+          model: model,
+          tab: window.teacherOutlineTab || 'lesson',
+          grid: Boolean(window.teacherOutlineGrid),
+          currentIdx: currentIdx,
+          t: outlineText,
+          homeworkHref: teacherHomeworkHref()
+        });
+      }
+      // A stale cached copy of the module (or a deck it cannot read) keeps the outline the page
+      // shipped before the tabs, instead of leaving the rail empty.
+      return legacyTeacherOutline(currentIdx, totalSlides, t);
+    }
+
+    function legacyTeacherOutline(currentIdx, totalSlides, t) {
+      const slides = window.currentTeacherSlides || [];
+      let html = `
+        <div class="sections-header">
+          <span class="sections-title">${t('teacher.outline.title')} <span class="sections-count">· ${t('teacher.outline.cards', { n: totalSlides })}</span></span>
+          <div style="display: flex; gap: 4px;">
+            <button class="slide-nav-btn" style="padding: 2px 8px;" onclick="navigateTeacherSlide(-1)" ${currentIdx === 0 ? 'disabled' : ''} aria-label="Previous card">←</button>
+            <button class="slide-nav-btn" style="padding: 2px 8px;" onclick="navigateTeacherSlide(1)" ${currentIdx === totalSlides - 1 ? 'disabled' : ''} aria-label="Next card">→</button>
+          </div>
+        </div>
+        <ol class="section-list">`;
+      slides.forEach((s, idx) => {
+        const info = window.CosyLessonSkin && window.CosyLessonSkin.stageInfo
+          ? window.CosyLessonSkin.stageInfo(s.stage)
+          : { icon: '•', label: s.stage || '' };
+        const name = window.CosyLessonSkin && window.CosyLessonSkin.cleanTitle
+          ? window.CosyLessonSkin.cleanTitle(s.title)
+          : s.title;
+        const minutes = Math.max(1, Math.round((Number(s.durationLabel) || 0) / 60));
+        html += `
+          <li class="section-row ${idx === currentIdx ? 'is-active' : ''}" onclick="goToTeacherSlide(${idx})" tabindex="0"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goToTeacherSlide(${idx});}">
+            <span class="section-index">${idx + 1}</span>
+            <span class="section-icon" aria-hidden="true">${info.icon}</span>
+            <span class="section-name" title="${escapeHtml(info.label)}">${escapeHtml(name || s.title)}</span>
+            ${s.durationLabel ? `<span class="section-time">${t('teacher.outline.minutes', { n: minutes })}</span>` : ''}
+          </li>`;
+      });
+      return html + '</ol>';
+    }
+
+    function setTeacherOutlineTab(tab) {
+      window.teacherOutlineTab = ['lesson', 'homework', 'materials'].indexOf(tab) >= 0 ? tab : 'lesson';
+      renderTeacherLessonUI();
+    }
+
+    function toggleTeacherOutlineGrid() {
+      window.teacherOutlineGrid = !window.teacherOutlineGrid;
+      renderTeacherLessonUI();
+    }
+
+    function bindTeacherOutline(appRoot) {
+      const rail = appRoot.querySelector('.right-sections-sidebar');
+      if (!rail || rail.dataset.loBound === '1') return;
+      rail.dataset.loBound = '1';
+      rail.addEventListener('click', (event) => {
+        const target = event.target;
+        const tab = target.closest('[data-lo-tab]');
+        if (tab) { setTeacherOutlineTab(tab.getAttribute('data-lo-tab')); return; }
+        if (target.closest('[data-lo-grid]')) { toggleTeacherOutlineGrid(); return; }
+        const card = target.closest('[data-lo-card]');
+        if (card) { goToTeacherSlide(Number(card.getAttribute('data-lo-card'))); return; }
+        if (target.closest('[data-lo-prev]')) { navigateTeacherSlide(-1); return; }
+        if (target.closest('[data-lo-next]')) navigateTeacherSlide(1);
+      });
     }
 
     function toggleTeacherViewMode() {
