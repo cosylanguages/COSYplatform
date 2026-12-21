@@ -3627,3 +3627,23 @@ dictionary one had no label at all, and `V1` / `Timer` were 1.2 rem text inside 
 spilled out of its button. They now read `Aa`, `V1` and the house `clock` icon from `shared/js/ui-icons.js`
 (`CosyIcons.svg`), each with a `title` and an `aria-label`; the emoji versions were rejected because the
 container that renders the screenshots has no emoji font and drew tofu boxes.
+
+## Hidden decks: inventoried, never offered (2026-12-20)
+
+The 105 pronunciation decks (`lessons/{english,french,russian}-pronunciation/<level>/`, 3 languages × 6
+levels) stay in the repository but must not be surfaced. The 18 `pronunciation-*` manifest entries were
+already `not_yet_available`, so the courses were hidden; the decks were not — `data/lesson-index.json`
+listed all 105 and the classroom's "any lesson" search offered them, which is the one place a learner or
+teacher could still walk into a deck whose course says "Soon".
+
+`data/hidden-lessons.json` is the list: `folders` (the three pronunciation folders) and `paths` (empty,
+for a one-off). `scripts/build-lesson-index.js` reads it and writes `hidden: true` on those courses; the
+lessons stay listed, because the roadmaps name them and `tests/lesson-index.test.js` asserts every roadmap
+lesson is selectable. `classroom.html`'s `loadLessonIndex` filters `!c.hidden`, so the search cannot reach
+them. The files, the roadmaps and a direct URL all still work — hiding is a routing decision, not a
+deletion. `tests/hidden-lessons.test.js` holds the four facts (the list is exactly those folders, the 105
+files exist, the index marks them, the picker filters) and fails when the list is emptied.
+
+`npm run index:build` prints `4153 lessons (105 in hidden folders)`; the visible set is 4048, which is the
+number the catalogue counts. One visible path still contains the word — `general-english-a1` lesson *10.4
+Translation, Spelling & Pronunciation* — and it is a real lesson of a visible course.

@@ -1,0 +1,9 @@
+{
+  "note": "Folders of decks that stay in the repository but are not offered by any lesson picker. The files are still on disk, their roadmaps still list them, and a lesson opened by URL still renders; data/lesson-index.json marks the folder hidden so the classroom's lesson search skips it. Pronunciation is hidden on purpose: the courses are not_yet_available in the manifest, so nothing should route a learner to the decks.",
+  "folders": [
+    "english-pronunciation",
+    "french-pronunciation",
+    "russian-pronunciation"
+  ],
+  "paths": []
+}

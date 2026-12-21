@@ -2028,7 +2028,9 @@
       if (!lessonIndexPromise) {
         lessonIndexPromise = fetch('data/lesson-index.json')
           .then(r => { if (!r.ok) throw new Error('lesson index not found'); return r.json(); })
-          .then(idx => idx.courses.flatMap(c => c.lessons.map(l => ({
+          // A folder marked hidden in the index (data/hidden-lessons.json) is inventoried but never
+          // offered: the deck files stay, the picker does not route anyone to them.
+          .then(idx => idx.courses.filter(c => !c.hidden).flatMap(c => c.lessons.map(l => ({
             path: l[0], title: l[1], level: l[2], language: l[3], folder: c.folder,
             hay: (l[1] + ' ' + c.folder + ' ' + l[2] + ' ' + l[3] + ' ' + l[0].split('/').pop()).toLowerCase()
           }))))
