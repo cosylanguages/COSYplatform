@@ -6,8 +6,9 @@
  * slides through the same renderer the lesson pages use, so what is previewed is what is taught.
  *
  * Editing is deliberately a *draft*: the deck a learner loads is a file in the repository, and a
- * browser cannot write it. Save writes `lesson_content` (the override table the resolver reads for
- * staff) and Download hands back the edited XML so the change can be committed.
+ * browser cannot write it. Publish calls `publish_lesson_draft`, which writes the staff copy and the
+ * learner body in one transaction, so an edit reaches everyone who opens the lesson; Save draft writes
+ * the staff copy alone, and Download hands back the XML to commit.
  */
 (function (global) {
   'use strict';
@@ -69,6 +70,14 @@
   var INLINE = { strong: 'strong', b: 'strong', em: 'em', i: 'em' };
   var LIST = { li: true };
 
+  function normaliseLines(text) {
+    return String(text == null ? '' : text)
+      .split('\n')
+      .map(function (line) { return line.replace(/[^\S\n]+/g, ' ').trim(); })
+      .filter(Boolean)
+      .join('\n');
+  }
+
   /** The blocks of a slide: its direct element children, the units a learner reads. */
   function blocksOf(slide) {
     return Array.prototype.filter.call(slide.childNodes, function (node) { return node.nodeType === 1; });
@@ -100,11 +109,7 @@
   function blockFields(slide) {
     return blocksOf(slide).map(function (block) {
       var state = { lossy: false };
-      var value = inlineMark(block, state)
-        .split('\n')
-        .map(function (line) { return line.replace(/[^\S\n]+/g, ' ').trim(); })
-        .filter(Boolean)
-        .join('\n');
+      var value = normaliseLines(inlineMark(block, state));
       return {
         block: block,
         tag: String(block.tagName || '').toLowerCase(),
@@ -145,8 +150,7 @@
       });
       return;
     }
-    var lines = text.split('\n').map(function (line) { return line.replace(/[^\S\n]+/g, ' ').trim(); }).filter(Boolean);
-    lines.forEach(function (line, index) {
+    normaliseLines(text).split('\n').filter(Boolean).forEach(function (line, index) {
       if (index) block.appendChild(doc.createTextNode('\n'));
       inlineChildren(doc, block, line);
     });
@@ -311,12 +315,13 @@
         '<input data-slide-title type="text" value="' + esc(slideMeta(slide).title) + '"></label>' +
         rows +
         '<div class="clv-actions">' +
-        '<button type="button" class="clv-primary" data-save>' + esc(t('catalog.lesson.save', 'Save draft')) + '</button>' +
+        '<button type="button" class="clv-primary" data-publish>' + esc(t('catalog.lesson.publish', 'Publish')) + '</button>' +
+        '<button type="button" class="clv-secondary" data-save>' + esc(t('catalog.lesson.save', 'Save draft')) + '</button>' +
         '<button type="button" class="clv-secondary" data-download>' + esc(t('catalog.lesson.download', 'Download XML')) + '</button>' +
         '<button type="button" class="clv-secondary" data-add-paragraph>' + esc(t('catalog.lesson.addParagraph', 'Add a paragraph')) + '</button>' +
         '</div>' +
-        '<p class="clv-note">' + esc(t('catalog.lesson.draftNote',
-          'A draft: teachers and founders load it from the database. Learners still get the repository file — download the XML and commit it to publish.')) + '</p>' +
+        '<p class="clv-note">' + esc(t('catalog.lesson.publishNote',
+          'Publish replaces the deck for everyone who opens this lesson. Save draft keeps the change for staff only; Download gives you the file to commit.')) + '</p>' +
         (state.status ? '<p class="clv-status" role="status">' + esc(state.status) + '</p>' : '');
     }
 
@@ -326,7 +331,7 @@
       Array.prototype.forEach.call(box.querySelectorAll('[data-block]'), function (input) {
         var field = fields[Number(input.getAttribute('data-block'))];
         if (!field) return;
-        var next = String(input.value || '').replace(/\s+/g, ' ').trim();
+        var next = normaliseLines(input.value);
         if (next && next !== field.value) writeBlock(state.doc, field.block, next);
       });
       var titleInput = box.querySelector('[data-slide-title]');
@@ -364,6 +369,32 @@
           paragraph.textContent = t('catalog.lesson.newParagraph', 'New line');
           slide.appendChild(paragraph);
           state.status = '';
+          render();
+        });
+      }
+      var publish = box.querySelector('[data-publish]');
+      if (publish) {
+        publish.addEventListener('click', async function () {
+          collectEdits();
+          var xml = serialize(state.doc);
+          var root = state.doc.documentElement || {};
+          publish.disabled = true;
+          try {
+            if (typeof lessons.publishLesson !== 'function') {
+              throw new Error(t('catalog.lesson.publishUnavailable', 'Publishing needs a page reload.'));
+            }
+            await lessons.publishLesson({
+              lesson_id: state.path,
+              body: xml,
+              language: root.getAttribute ? root.getAttribute('language') : null,
+              level: root.getAttribute ? root.getAttribute('level') : null
+            });
+            state.status = t('catalog.lesson.published', 'Published. This is now the lesson everyone opens.');
+            state.published = true;
+          } catch (error) {
+            state.status = t('catalog.lesson.publishFailed', 'Could not publish: ') + (error && error.message ? error.message : String(error));
+          }
+          publish.disabled = false;
           render();
         });
       }

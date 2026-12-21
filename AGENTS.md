@@ -3993,12 +3993,24 @@ Two rules the editor learned the hard way:
   those `lossy`, the panel shows them in `.clv-readonly` and offers no field. Nested emphasis
   (`<em>` inside `<strong>`) is reported the same way rather than guessed at.
 
-Saving is a **draft**: `CosyLessons.saveLessonToSupabase` writes `lesson_content.xml_content`, the
-override the resolver reads for staff, and the panel says so. The deck a learner loads is still the
-repository file, so **Download XML** is the path to publishing — a browser cannot write git. Making a
-catalog edit learner-visible needs a `SECURITY DEFINER` function that also writes
-`lesson_student_content`, the way the Studio's publish does; that is the next step, not something this
-panel pretends to do.
+**Publish** is the primary action, and it publishes: `CosyLessons.publishLesson` calls
+`public.publish_lesson_draft`, which writes the staff copy (`lesson_content.xml_content`) and the
+learner body (`student_lesson_content.content`) in one transaction. `get_published_lesson` is how a
+learner's page reads it back — `loadLessonContent` asks that RPC **before** the legacy table and
+before `fetch(lessonPath)`, so one publish is the same deck for the classroom, the student page and
+the homework page. Who may publish is `can_author_lessons_for_user`: a founder always, a teacher only
+with a `lesson_authors` grant. The function takes nothing from the request but the body and its two
+labels, refuses a path outside `lessons/`, a body that is not lesson XML, a body over 2 MB, and a body
+carrying `<cosy-teacher-notes>` (a deck must never ship teacher notes, and the learner copy is the same
+text). `student_lesson_content` itself stays read-only for every browser role.
+
+Two limits worth knowing. A published body is readable by any signed-in profile, which is not a new
+exposure — a deck file is already readable by URL (see `docs/ACCESS_TIERS.md`) — and publishing does
+not grant access to a course. And the repository file is still the source of truth for a fresh clone:
+**Download XML** is how a catalog edit gets committed, so a publish made in production survives in the
+database but not in git. `supabase/tests/publish_lesson_draft.test.sql` covers who may publish, the
+refusals, the second publish replacing the row, and the learner read; it runs in `supabase test db` in
+CI, and there is no Postgres in this sandbox, so it has not been run here.
 
 Visual harness: `prototypes/catalog-lesson-view-preview.html` (real module and stylesheet, a real deck,
 both calls stubbed so nothing is written).

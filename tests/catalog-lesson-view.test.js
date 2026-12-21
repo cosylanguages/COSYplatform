@@ -22,10 +22,15 @@ function boot(options) {
   delete require.cache[require.resolve('../shared/js/catalog-lesson-view.js')];
   require('../shared/js/catalog-lesson-view.js');
   const module = dom.window.CosyCatalogLessonView;
-  const calls = { saved: [] };
+  const calls = { saved: [], published: [] };
   const lessons = {
     loadLessonContent: async (lessonPath) => (lessonPath === 'broken.xml' ? '<cosy-slide>' : XML),
-    saveLessonToSupabase: async (payload) => { calls.saved.push(payload); return {}; }
+    saveLessonToSupabase: async (payload) => { calls.saved.push(payload); return {}; },
+    publishLesson: async (payload) => {
+      calls.published.push(payload);
+      if (options && options.publishFails) throw new Error('You are not authorized to publish lessons.');
+      return { lesson_id: payload.lesson_id };
+    }
   };
   const view = module.mount(Object.assign({ root: dom.window.document.body, lessons, role: 'founder' }, options || {}));
   return { dom, module, view, calls };
@@ -177,6 +182,63 @@ test('the edit tab lists the slide words, and saving writes the edited deck', as
   assert.match(calls.saved[0].xml_content, /Buna ziua/);
   assert.match(calls.saved[0].xml_content, /title="Hello, my name is James"/);
   assert.match(dom.window.document.querySelector('.clv-panel').textContent, /draft/i);
+});
+
+test('publishing sends the edited deck for everyone, with its language and level', async () => {
+  const { dom, view, calls } = boot({ roadmap });
+  await view.open('lessons/general-english-a1/en-a1-w1-l1-hello-coffee-or-tea.xml', 'Hello');
+
+  Array.from(dom.window.document.querySelectorAll('[data-tab]'))
+    .find((button) => button.getAttribute('data-tab') === 'edit')
+    .click();
+  const field = dom.window.document.querySelector('[data-block]');
+  field.value = 'Hello, my name is Maria.';
+
+  dom.window.document.querySelector('[data-publish]').click();
+  await new Promise((resolve) => setTimeout(resolve, 20));
+
+  assert.equal(calls.published.length, 1, 'one publish per click');
+  assert.equal(calls.published[0].lesson_id, 'lessons/general-english-a1/en-a1-w1-l1-hello-coffee-or-tea.xml');
+  assert.match(calls.published[0].body, /Hello, my name is Maria\./);
+  assert.equal(calls.published[0].language, 'en');
+  assert.equal(calls.published[0].level, 'A1');
+  assert.deepEqual(calls.saved, [], 'publishing is not the staff draft');
+  assert.match(dom.window.document.querySelector('.clv-panel').textContent, /Published\. This is now the lesson everyone opens\./);
+});
+
+test('a dialogue keeps its two lines through an edit and a publish', async () => {
+  const { dom, view, calls } = boot({ roadmap });
+  await view.open('lessons/general-english-a1/en-a1-w1-l1-hello-coffee-or-tea.xml', 'Hello');
+  Array.from(dom.window.document.querySelectorAll('[data-tab]'))
+    .find((button) => button.getAttribute('data-tab') === 'edit')
+    .click();
+
+  const field = dom.window.document.querySelector('[data-block]');
+  assert.match(field.value, /\n/, 'the two speaker turns are two lines');
+  field.value = 'A: Hello, my name is James.\nB: Hello, my name is Maria.';
+  dom.window.document.querySelector('[data-publish]').click();
+  await new Promise((resolve) => setTimeout(resolve, 20));
+
+  const body = calls.published[0].body;
+  assert.match(body, /A: Hello, my name is James\.\n\s*B: Hello, my name is Maria\./, 'the published deck keeps the turn on its own line');
+  assert.doesNotMatch(body, /James\. B:/, 'the two turns are not run together');
+});
+
+test('a refused publish says why, and keeps the words on screen', async () => {
+  const { dom, view } = boot({ roadmap, publishFails: true });
+  await view.open('lessons/general-english-a1/en-a1-w1-l1-hello-coffee-or-tea.xml', 'Hello');
+  Array.from(dom.window.document.querySelectorAll('[data-tab]'))
+    .find((button) => button.getAttribute('data-tab') === 'edit')
+    .click();
+  const field = dom.window.document.querySelector('[data-block]');
+  field.value = 'Hello, my name is Maria.';
+
+  dom.window.document.querySelector('[data-publish]').click();
+  await new Promise((resolve) => setTimeout(resolve, 20));
+
+  const text = dom.window.document.querySelector('.clv-panel').textContent;
+  assert.match(text, /Could not publish: You are not authorized to publish lessons\./);
+  assert.equal(dom.window.document.querySelector('[data-block]').value, 'Hello, my name is Maria.');
 });
 
 test('an exercise is shown in the editor but not offered as a text field', async () => {

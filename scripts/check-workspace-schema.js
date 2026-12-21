@@ -58,6 +58,8 @@ const REQUIRED_FUNCTIONS = [
   'student_owns_enrollment',
   'list_my_teaching_sessions',
   'next_teaching_session',
+  'publish_lesson_draft',
+  'get_published_lesson',
   'list_my_scheduled_sessions'
 ];
 

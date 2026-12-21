@@ -24,8 +24,9 @@
   <h1>Catalog lesson view</h1>
   <p class="lead">
     The panel the catalog opens: the deck's slides through the same renderer the lesson pages use,
-    the week's homework in a second tab, and — as a founder — an editor for the words of a slide.
-    This harness stubs the two calls the panel makes, so nothing is written anywhere.
+    the week's homework in a second tab, and — as a founder — an editor for the words of a slide,
+    with Publish, Save draft and Download. This harness stubs the three calls the panel makes, so
+    nothing is written anywhere.
   </p>
   <div class="demo">
     <button type="button" data-open="lessons/general-english-a1/en-a1-w1-l1-hello-coffee-or-tea.xml" data-title="Week 1 · Lesson 1 — Hello! Coffee or tea?">English · lesson 1</button>
@@ -56,9 +57,15 @@
         return res.text();
       },
       saveLessonToSupabase: async (payload) => {
-        log.textContent = 'Would save ' + payload.xml_content.length + ' characters for ' + payload.lesson_id + '\n\n' +
+        log.textContent = 'Would save a staff draft of ' + payload.xml_content.length + ' characters for ' + payload.lesson_id + '\n\n' +
           payload.xml_content.slice(0, 600) + '…';
         return {};
+      },
+      publishLesson: async (payload) => {
+        log.textContent = 'Would publish ' + payload.body.length + ' characters for ' + payload.lesson_id +
+          ' (' + (payload.language || '?') + ' · ' + (payload.level || '?') + ')\n\n' +
+          payload.body.slice(0, 600) + '…';
+        return { lesson_id: payload.lesson_id };
       }
     };
 
