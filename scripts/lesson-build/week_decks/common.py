@@ -99,8 +99,25 @@ def image(src, alt, caption=None):
     return f'<cosy-image src="{MEDIA}{src}" alt="{e(alt)}"{cap}/>'
 
 
-def quote(lines):
+# Who speaks, in pictures. A1 does not need a label to decode: a face on the bubble says it.
+CLIENT, WAITER = '🤵', '👨🏻‍💼'
+JAMES, YOU = '🧑', '🙋'
+
+
+def quote(lines, speakers=None):
+    """A dialogue is a blockquote of turns. `speakers` swaps the authored `A:`/`B:` labels for the
+    two pictures that name the people, so the learner sees who is talking instead of reading a letter.
+    """
+    if speakers:
+        lines = [_speaker_turn(line, speakers) for line in lines]
     return '<cosy-blockquote>' + e('\n'.join(lines)) + '</cosy-blockquote>'
+
+
+def _speaker_turn(line, speakers):
+    match = re.match(r'^\s*([AB])\s*:\s*', line)
+    if not match:
+        return line
+    return speakers[0 if match.group(1) == 'A' else 1] + ' ' + line[match.end():]
 
 
 def inp(placeholder, answer=None):
@@ -424,8 +441,10 @@ _SENSE = {
 
 
 # A dialogue is a blockquote with speaker turns in it (`A: Hello!`), which is how every language
-# writes its script. A pronunciation blockquote has no turns, so it stays unmarked.
+# writes its script, or with a picture speaker (`🤵 Un café, s'il vous plaît.`), which is how lesson 1
+# writes its two. A pronunciation blockquote has no turns, so it stays unmarked.
 _SPEAKER_TURN = re.compile(r'^\s*[^\W\d_]\s*:', re.M)
+_PICTURE_TURN = re.compile(r'^\s*[\U0001F000-\U0001FAFF]', re.M)
 DIALOGUE_STAGES = ('input', 'reading-listening')
 SPEAKING_STAGES = ('practice', 'freer-practice')
 LANGUAGE_BANNERS = ('vocabulary', 'dialogue', 'grammar')
@@ -482,7 +501,7 @@ def section_kind(stage, elements):
         return 'warm-up'
     if stage in DIALOGUE_STAGES:
         quotes = re.findall(r'<cosy-blockquote>(.*?)</cosy-blockquote>', body, re.S)
-        if any(len(_SPEAKER_TURN.findall(q)) >= 2 for q in quotes):
+        if any(len(_SPEAKER_TURN.findall(q)) >= 2 or len(_PICTURE_TURN.findall(q)) >= 2 for q in quotes):
             return 'dialogue'
     if stage == 'input' and ('cosy-match' in body or 'cosy-pairs' in body):
         return 'vocabulary'
@@ -641,7 +660,7 @@ def block_element(block, lang):
     if kind == 'img':
         return image(block[1], block[2], block[3] if len(block) > 3 else None)
     if kind == 'quote':
-        return quote(block[1])
+        return quote(block[1], block[2] if len(block) > 2 else None)
     if kind == 'inp':
         return inp(block[1], block[2] if len(block) > 2 else None)
     if kind == 'rec':

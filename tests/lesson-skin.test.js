@@ -13,6 +13,23 @@ test('classify recognises dialogue, questions, overview, wordlist and notes', ()
   assert.equal(Skin.classify('   ').kind, 'empty');
 });
 
+test('a picture can name the speaker, and it is drawn as the bubble label', () => {
+  const turns = '🤵 Un café, s\'il vous plaît.\n👨🏻‍💼 Un thé ?\n🤵 Non, un café.';
+  assert.equal(Skin.classify(turns).kind, 'dialogue');
+  const html = Skin.blockquote(turns);
+  assert.match(html, /ls-bubble--a"><span class="ls-bubble__who ls-bubble__who--picture">🤵<\/span><p>Un café, s&#39;il vous plaît\.<\/p>/);
+  assert.match(html, /ls-bubble--b"><span class="ls-bubble__who ls-bubble__who--picture">👨🏻‍💼<\/span><p>Un thé \?<\/p>/);
+  assert.match(html, /ls-bubble--a"><span class="ls-bubble__who ls-bubble__who--picture">🤵<\/span><p>Non, un café\.<\/p>/);
+  // The face is drawn as a face: no coloured disc behind it (see lesson-skin.css).
+  assert.match(html, /ls-bubble__who--picture/);
+  // One marker is a note: an emoji at the start of every line does not make two people talk.
+  assert.equal(Skin.classify('🤵 Un café.\n🤵 Et un thé.').kind, 'note');
+  // A letter dialogue is untouched by the picture rule.
+  assert.equal(Skin.classify('A: Hi\nB: Hello').kind, 'dialogue');
+  assert.match(Skin.blockquote('A: Hi\nB: Hello'), /ls-bubble__who">A<\/span>/);
+  assert.ok(!Skin.blockquote('A: Hi\nB: Hello').includes('ls-bubble__who--picture'), 'a letter keeps its badge');
+});
+
 test('everything user-supplied is escaped', () => {
   const evil = '<img src=x onerror=alert(1)>';
   assert.ok(!Skin.instruction(evil).includes('<img'));

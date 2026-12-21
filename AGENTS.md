@@ -636,6 +636,22 @@ practice, `What is it? It is …` with `but`/`or`, gender, sounds, the menu + fr
 - **French reading rules are two blocks, not a phoneme list.** "Lettres qu'on ne prononce pas"
   (final -e, -s/-x, -t, mute h) then "Combinaisons spéciales" (ou [u], oi [wa], eau [o], ai [ɛ],
   on/an nasal, ch [ʃ]), each with a word from the lesson, then a read-aloud list and three checks.
+- **A dialogue names its speakers with a picture, not a letter.** Lesson 1's three exchanges read
+  `🤵 Hello!` / `👨🏻‍💼 Hello! Coffee or tea?`: the client and the waiter, so an A1 learner sees who talks
+  instead of decoding `A:`/`B:`. The deck modules still author `A:`/`B:` (readable, and what every other
+  lesson uses) and pass the pair to `quote(lines, speakers=(CLIENT, WAITER))` in `week_decks/common.py`,
+  which swaps the label at build time; `JAMES, YOU = '🧑', '🙋'` is the opening exchange, where the second
+  turn is the learner's own name. The skin draws either kind: `lesson-skin.js` has `PICTURE_LINE`
+  (`🤵 words`, one emoji cluster including skin tone and ZWJ joins) beside `DIALOGUE_LINE`, and a picture
+  speaker takes `.ls-bubble__who--picture` — no coloured disc, ink colour, 1.6rem — because a face behind a
+  badge is unreadable and a white glyph on white is invisible. **Two markers are required**: a quote whose
+  every line starts with the same emoji is still a note, so a pronunciation block cannot turn into a
+  dialogue. `section_kind()` in the builder grew `_PICTURE_TURN` for the same reason — without it the café
+  pages would lose their `{lang}-dialogue.jpg` banner. Lessons 2-18 still write `A:`/`B:`; giving one of
+  them pictures is a data change in its module, nothing else.
+  The sandbox has **no colour emoji font** (`fc-list | grep -ci emoji` is 0), so a rehearsal screenshot shows
+  the glyph in ink or as tofu boxes and cannot judge the look — check it on a real device.
+
 - **Picture/word matching is `cosy-match`, not a grid plus a multiple-choice test.**
   `<cosy-match id="…"><cosy-match-item src="…" alt="1" answer="…"/>…</cosy-match>` renders a word
   bank, a picture grid and one answer box under each picture, with per-language Check/Clear labels

@@ -9,7 +9,8 @@ existed and its order is its own: the menu picture comes before the word list, a
 quiz comes before the rule it checks. `SLIDES` keeps that order; `LINKS` carries the COSYdata
 record for every word the export files with the sense taught here.
 """
-from .common import Deck, block_element, check_links, ins, pairs, test, vocab, table, with_table, TABLE_HINTS
+from .common import (Deck, block_element, check_links, ins, pairs, test, vocab, table, with_table, TABLE_HINTS,
+                    CLIENT, WAITER, JAMES, YOU)
 
 TABLE = {'en': {'caption': 'What is it? — It is …', 'head': ['Question', 'Verb', 'Rest'], 'rows': [['What is it?', ('gap', 'It is'), 'coffee.'], ['Is it tea?', ('gap', 'It is not'), 'tea.'], ['Coffee or tea?', ('gap', 'It is'), 'coffee.']]}, 'fr': {'caption': 'Qu’est-ce que c’est ? — C’est …', 'head': ['Question', 'Verbe', 'Suite'], 'rows': [['Qu’est-ce que c’est ?', ('gap', 'C’est'), 'un café.'], ['C’est du thé ?', ('gap', 'Ce n’est pas'), 'du thé.'], ['Un café ou un thé ?', ('gap', 'C’est'), 'un café.']]}, 'it': {'caption': 'Che cos’è? — È …', 'head': ['Domanda', 'Verbo', 'Resto'], 'rows': [['Che cos’è?', ('gap', 'È'), 'un caffè.'], ['È tè?', ('gap', 'Non è'), 'tè.'], ['Caffè o tè?', ('gap', 'È'), 'un caffè.']]}, 'ru': {'caption': 'Что это? — Это …', 'head': ['Вопрос', 'Глагол', 'Дальше'], 'rows': [['Что это?', ('gap', 'Это'), 'кофе.'], ['Это чай?', ('gap', 'Это не'), 'чай.'], ['Кофе или чай?', ('gap', 'Это'), 'кофе.']]}, 'el': {'caption': 'Τι είναι; — Είναι …', 'head': ['Ερώτηση', 'Ρήμα', 'Συνέχεια'], 'rows': [['Τι είναι;', ('gap', 'Είναι'), 'ένας καφές.'], ['Είναι τσάι;', ('gap', 'Δεν είναι'), 'τσάι.'], ['Καφές ή τσάι;', ('gap', 'Είναι'), 'καφές.']]}}
 
@@ -76,7 +77,7 @@ HELLO = {
 SLIDES = {
     'en': [
         ('1. Hello! I am …', 'warm-up', [
-          ('quote', [HELLO['en'][0], HELLO['en'][1]]), ('inp', HELLO['en'][2]),
+          ('quote', [HELLO['en'][0], HELLO['en'][1]], (JAMES, YOU)), ('inp', HELLO['en'][2]),
         ]),
         ('2. First words', 'input', [
           ('ins', '🔗 Word → picture.'),
@@ -163,7 +164,7 @@ SLIDES = {
         ]),
         ('4. The dialogue', 'reading-listening', [
           ('ins', '💬 Read. 🎧 Listen.'),
-          ('quote', ['A: Hello!', 'B: Hello! Coffee or tea?', 'A: A coffee, please.', 'B: A tea?', 'A: No, a coffee, please.', 'B: Sorry, a coffee?', 'A: Yes, please.', 'B: Alright!', 'A: Thank you.', "B: You're welcome. Cash or card?", 'A: Card, please.', 'B: Sorry, card?', 'A: Yes, please.', 'B: Alright.', 'A: Thank you!', "B: You're welcome. Goodbye!", 'A: Goodbye!']),
+          ('quote', ['A: Hello!', 'B: Hello! Coffee or tea?', 'A: A coffee, please.', 'B: A tea?', 'A: No, a coffee, please.', 'B: Sorry, a coffee?', 'A: Yes, please.', 'B: Alright!', 'A: Thank you.', "B: You're welcome. Cash or card?", 'A: Card, please.', 'B: Sorry, card?', 'A: Yes, please.', 'B: Alright.', 'A: Thank you!', "B: You're welcome. Goodbye!", 'A: Goodbye!'], (CLIENT, WAITER)),
           ('ins', '❓ Who says “thank you”? Who says “you’re welcome”?'),
         ]),
         ('5. Practice: the dialogue', 'practice', [
@@ -227,7 +228,7 @@ SLIDES = {
                                  'definition': 'coffee with a lot of hot milk',
                                  'example': 'A latte, please.'}]),
           ('ins', '🗣️ You = customer. Order.'),
-          ('quote', ['A: Hello!', 'B: Hello! Coffee or tea?', 'A: A cappuccino, please.', 'B: Cash or card?', 'A: Card, please.', 'B: Thank you. Alright!', 'A: Goodbye!', 'B: Goodbye!']),
+          ('quote', ['A: Hello!', 'B: Hello! Coffee or tea?', 'A: A cappuccino, please.', 'B: Cash or card?', 'A: Card, please.', 'B: Thank you. Alright!', 'A: Goodbye!', 'B: Goodbye!'], (CLIENT, WAITER)),
           ('rec', 120),
         ]),
         ('9. The end', 'cool-down', [
@@ -240,7 +241,7 @@ SLIDES = {
     ],
     'fr': [
         ("1. Bonjour ! Je m'appelle …", 'warm-up', [
-          ('quote', [HELLO['fr'][0], HELLO['fr'][1]]), ('inp', HELLO['fr'][2]),
+          ('quote', [HELLO['fr'][0], HELLO['fr'][1]], (JAMES, YOU)), ('inp', HELLO['fr'][2]),
         ]),
         ('2. Les premiers mots', 'input', [
           ('ins', '🔗 Mot → image.'),
@@ -327,7 +328,7 @@ SLIDES = {
         ]),
         ('4. Le dialogue', 'reading-listening', [
           ('ins', '💬 Lis. 🎧 Écoute.'),
-          ('quote', ['A: Bonjour !', 'B: Bonjour ! Un café ou un thé ?', "A: Un café, s'il vous plaît.", 'B: Un thé ?', "A: Non, un café, s'il vous plaît.", 'B: Pardon, un café ?', "A: Oui, s'il vous plaît.", "B: D'accord !", 'A: Merci.', 'B: De rien. En espèces ou par carte ?', "A: Par carte, s'il vous plaît.", 'B: Pardon, par carte ?', "A: Oui, s'il vous plaît.", "B: D'accord.", 'A: Merci !', 'B: De rien. Au revoir !', 'A: Au revoir !']),
+          ('quote', ['A: Bonjour !', 'B: Bonjour ! Un café ou un thé ?', "A: Un café, s'il vous plaît.", 'B: Un thé ?', "A: Non, un café, s'il vous plaît.", 'B: Pardon, un café ?', "A: Oui, s'il vous plaît.", "B: D'accord !", 'A: Merci.', 'B: De rien. En espèces ou par carte ?', "A: Par carte, s'il vous plaît.", 'B: Pardon, par carte ?', "A: Oui, s'il vous plaît.", "B: D'accord.", 'A: Merci !', 'B: De rien. Au revoir !', 'A: Au revoir !'], (CLIENT, WAITER)),
           ('ins', '❓ Qui dit « merci » ? Qui dit « de rien » ?'),
         ]),
         ('5. Pratique : le dialogue', 'practice', [
@@ -399,7 +400,7 @@ SLIDES = {
                                  'definition': 'un café avec beaucoup de lait',
                                  'example': "Un latte, s'il vous plaît."}]),
           ('ins', '🗣️ Toi = client. Commande.'),
-          ('quote', ['A: Bonjour !', 'B: Bonjour ! Un café ou un thé ?', "A: Un cappuccino, s'il vous plaît.", 'B: En espèces ou par carte ?', "A: Par carte, s'il vous plaît.", "B: Merci. D'accord !", 'A: Au revoir !', 'B: Au revoir !']),
+          ('quote', ['A: Bonjour !', 'B: Bonjour ! Un café ou un thé ?', "A: Un cappuccino, s'il vous plaît.", 'B: En espèces ou par carte ?', "A: Par carte, s'il vous plaît.", "B: Merci. D'accord !", 'A: Au revoir !', 'B: Au revoir !'], (CLIENT, WAITER)),
           ('rec', 120),
         ]),
         ('10. La fin', 'cool-down', [
@@ -412,7 +413,7 @@ SLIDES = {
     ],
     'it': [
         ('1. Ciao! Mi chiamo …', 'warm-up', [
-          ('quote', [HELLO['it'][0], HELLO['it'][1]]), ('inp', HELLO['it'][2]),
+          ('quote', [HELLO['it'][0], HELLO['it'][1]], (JAMES, YOU)), ('inp', HELLO['it'][2]),
         ]),
         ('2. Le prime parole', 'input', [
           ('ins', '🔗 Parola → immagine.'),
@@ -504,7 +505,7 @@ SLIDES = {
         ]),
         ('4. Il dialogo', 'reading-listening', [
           ('ins', '💬 Leggi. 🎧 Ascolta.'),
-          ('quote', ['A: Ciao!', 'B: Buongiorno! Un caffè o un tè?', 'A: Un caffè, per favore.', 'B: Un tè?', 'A: No, un caffè, per favore.', 'B: Scusi, un caffè?', 'A: Sì, per favore.', 'B: Va bene!', 'A: Grazie.', 'B: Prego. In contanti o con la carta?', 'A: Con la carta, per favore.', 'B: Scusi, con la carta?', 'A: Sì, per favore.', 'B: Va bene.', 'A: Grazie!', 'B: Prego. Arrivederci!', 'A: Arrivederci!']),
+          ('quote', ['A: Ciao!', 'B: Buongiorno! Un caffè o un tè?', 'A: Un caffè, per favore.', 'B: Un tè?', 'A: No, un caffè, per favore.', 'B: Scusi, un caffè?', 'A: Sì, per favore.', 'B: Va bene!', 'A: Grazie.', 'B: Prego. In contanti o con la carta?', 'A: Con la carta, per favore.', 'B: Scusi, con la carta?', 'A: Sì, per favore.', 'B: Va bene.', 'A: Grazie!', 'B: Prego. Arrivederci!', 'A: Arrivederci!'], (CLIENT, WAITER)),
           ('ins', '❓ Chi dice «grazie»? Chi dice «prego»?'),
         ]),
         ('5. Pratica: il dialogo', 'practice', [
@@ -575,7 +576,7 @@ SLIDES = {
                                  'definition': 'caffè con molto latte caldo',
                                  'example': 'Un latte, per favore.'}]),
           ('ins', '🗣️ Tu = cliente. Ordina.'),
-          ('quote', ['A: Ciao!', 'B: Buongiorno! Un caffè o un tè?', 'A: Un cappuccino, per favore.', 'B: In contanti o con la carta?', 'A: Con la carta, per favore.', 'B: Grazie. Va bene!', 'A: Arrivederci!', 'B: Arrivederci!']),
+          ('quote', ['A: Ciao!', 'B: Buongiorno! Un caffè o un tè?', 'A: Un cappuccino, per favore.', 'B: In contanti o con la carta?', 'A: Con la carta, per favore.', 'B: Grazie. Va bene!', 'A: Arrivederci!', 'B: Arrivederci!'], (CLIENT, WAITER)),
           ('rec', 120),
         ]),
         ('10. La fine', 'cool-down', [
@@ -588,7 +589,7 @@ SLIDES = {
     ],
     'ru': [
         ('1. Здравствуйте! Меня зовут …', 'warm-up', [
-          ('quote', [HELLO['ru'][0], HELLO['ru'][1]]), ('inp', HELLO['ru'][2]),
+          ('quote', [HELLO['ru'][0], HELLO['ru'][1]], (JAMES, YOU)), ('inp', HELLO['ru'][2]),
         ]),
         ('2. Первые слова', 'input', [
           ('ins', '🔗 Слово → картинка.'),
@@ -676,7 +677,7 @@ SLIDES = {
         ]),
         ('4. Диалог', 'reading-listening', [
           ('ins', '💬 Читай. 🎧 Слушай.'),
-          ('quote', ['A: Здравствуйте!', 'B: Здравствуйте! Кофе или чай?', 'A: Кофе, пожалуйста.', 'B: Чай?', 'A: Нет, кофе, пожалуйста.', 'B: Извините, кофе?', 'A: Да, пожалуйста.', 'B: Хорошо!', 'A: Спасибо.', 'B: Пожалуйста. Наличные или карта?', 'A: Карта, пожалуйста.', 'B: Извините, карта?', 'A: Да, пожалуйста.', 'B: Хорошо.', 'A: Спасибо!', 'B: Пожалуйста. До свидания!', 'A: До свидания!']),
+          ('quote', ['A: Здравствуйте!', 'B: Здравствуйте! Кофе или чай?', 'A: Кофе, пожалуйста.', 'B: Чай?', 'A: Нет, кофе, пожалуйста.', 'B: Извините, кофе?', 'A: Да, пожалуйста.', 'B: Хорошо!', 'A: Спасибо.', 'B: Пожалуйста. Наличные или карта?', 'A: Карта, пожалуйста.', 'B: Извините, карта?', 'A: Да, пожалуйста.', 'B: Хорошо.', 'A: Спасибо!', 'B: Пожалуйста. До свидания!', 'A: До свидания!'], (CLIENT, WAITER)),
           ('ins', '❓ Кто говорит «спасибо»? Кто «пожалуйста»?'),
         ]),
         ('5. Практика: диалог', 'practice', [
@@ -747,7 +748,7 @@ SLIDES = {
                                  'definition': 'кофе с большим количеством молока',
                                  'example': 'Латте, пожалуйста.'}]),
           ('ins', '🗣️ Ты = клиент. Закажи.'),
-          ('quote', ['A: Здравствуйте!', 'B: Здравствуйте! Кофе или чай?', 'A: Капучино, пожалуйста.', 'B: Наличные или карта?', 'A: Карта, пожалуйста.', 'B: Спасибо. Хорошо!', 'A: До свидания!', 'B: До свидания!']),
+          ('quote', ['A: Здравствуйте!', 'B: Здравствуйте! Кофе или чай?', 'A: Капучино, пожалуйста.', 'B: Наличные или карта?', 'A: Карта, пожалуйста.', 'B: Спасибо. Хорошо!', 'A: До свидания!', 'B: До свидания!'], (CLIENT, WAITER)),
           ('rec', 120),
         ]),
         ('10. Конец урока', 'cool-down', [
@@ -760,7 +761,7 @@ SLIDES = {
     ],
     'el': [
         ('1. Γεια σου! Με λένε …', 'warm-up', [
-          ('quote', [HELLO['el'][0], HELLO['el'][1]]), ('inp', HELLO['el'][2]),
+          ('quote', [HELLO['el'][0], HELLO['el'][1]], (JAMES, YOU)), ('inp', HELLO['el'][2]),
         ]),
         ('2. Οι πρώτες λέξεις', 'input', [
           ('ins', '🔗 Λέξη → εικόνα.'),
@@ -847,7 +848,7 @@ SLIDES = {
         ]),
         ('4. Ο διάλογος', 'reading-listening', [
           ('ins', '💬 Διάβασε. 🎧 Άκου.'),
-          ('quote', ['A: Γεια σου!', 'B: Γεια σας, καφές ή τσάι;', 'A: Έναν καφέ, παρακαλώ.', 'B: Ένα τσάι;', 'A: Όχι, έναν καφέ, παρακαλώ.', 'B: Συγνώμη, έναν καφέ;', 'A: Ναι, παρακαλώ.', 'B: Εντάξει!', 'A: Ευχαριστώ.', 'B: Παρακαλώ. Μετρητά ή κάρτα;', 'A: Κάρτα, παρακαλώ.', 'B: Συγνώμη, κάρτα;', 'A: Ναι, παρακαλώ.', 'B: Εντάξει.', 'A: Ευχαριστώ!', 'B: Παρακαλώ. Αντίο!', 'A: Αντίο!']),
+          ('quote', ['A: Γεια σου!', 'B: Γεια σας, καφές ή τσάι;', 'A: Έναν καφέ, παρακαλώ.', 'B: Ένα τσάι;', 'A: Όχι, έναν καφέ, παρακαλώ.', 'B: Συγνώμη, έναν καφέ;', 'A: Ναι, παρακαλώ.', 'B: Εντάξει!', 'A: Ευχαριστώ.', 'B: Παρακαλώ. Μετρητά ή κάρτα;', 'A: Κάρτα, παρακαλώ.', 'B: Συγνώμη, κάρτα;', 'A: Ναι, παρακαλώ.', 'B: Εντάξει.', 'A: Ευχαριστώ!', 'B: Παρακαλώ. Αντίο!', 'A: Αντίο!'], (CLIENT, WAITER)),
           ('ins', '❓ Ποιος λέει «ευχαριστώ»; Ποιος «παρακαλώ»;'),
         ]),
         ('5. Πρακτική: ο διάλογος', 'practice', [
@@ -918,7 +919,7 @@ SLIDES = {
                                  'definition': 'καφές με πολύ ζεστό γάλα',
                                  'example': 'Ένα λάτε, παρακαλώ.'}]),
           ('ins', '🗣️ Εσύ = πελάτης. Παραγγείλε.'),
-          ('quote', ['A: Γεια σου!', 'B: Γεια σας! Καφές ή τσάι;', 'A: Έναν καπουτσίνο, παρακαλώ.', 'B: Μετρητά ή κάρτα;', 'A: Κάρτα, παρακαλώ.', 'B: Ευχαριστώ. Εντάξει!', 'A: Αντίο!', 'B: Αντίο!']),
+          ('quote', ['A: Γεια σου!', 'B: Γεια σας! Καφές ή τσάι;', 'A: Έναν καπουτσίνο, παρακαλώ.', 'B: Μετρητά ή κάρτα;', 'A: Κάρτα, παρακαλώ.', 'B: Ευχαριστώ. Εντάξει!', 'A: Αντίο!', 'B: Αντίο!'], (CLIENT, WAITER)),
           ('rec', 120),
         ]),
         ('10. Το τέλος', 'cool-down', [

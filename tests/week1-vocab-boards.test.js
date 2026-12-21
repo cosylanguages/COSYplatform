@@ -16,6 +16,10 @@ const path = require('node:path');
 
 const root = path.join(__dirname, '..');
 
+// Who speaks, in pictures: the client orders and the waiter answers.
+const CLIENT = '🤵';
+const WAITER = '👨🏻‍💼';
+
 const DECKS = {
   en: {
     file: 'lessons/general-english-a1/en-a1-w1-l1-hello-coffee-or-tea.xml',
@@ -88,8 +92,12 @@ for (const [lang, deck] of Object.entries(DECKS)) {
       .split('\n')
       .map((turn) => turn.trim());
     assert.ok(turns.length >= 14, `${turns.length} turns`);
+    // Each turn opens with the picture of who speaks, so a beginner does not have to decode a label.
+    const speakers = turns.map((turn) => turn.split(' ')[0]);
+    assert.ok(speakers.every((who) => who === CLIENT || who === WAITER), `a turn has no speaker: ${turns.find((turn) => ![CLIENT, WAITER].includes(turn.split(' ')[0]))}`);
+    assert.equal(new Set(speakers).size, 2, 'two people speak');
     // Greek writes its question mark as «;», so both are a question here.
-    const asked = turns.filter((turn) => /^B: .*[?;\u037e]$/.test(turn));
+    const asked = turns.filter((turn) => turn.startsWith(WAITER + ' ') && /[?;\u037e]$/.test(turn));
     assert.ok(asked.length >= 2, 'the waiter never repeats the order back');
   });
 }

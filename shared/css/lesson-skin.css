@@ -67,6 +67,8 @@
 .ls-bubble--b { align-self: flex-end; flex-direction: row-reverse; }
 .ls-bubble--b p { background: #f9e6df; border-radius: 16px 16px 4px 16px; }
 .ls-bubble--b .ls-bubble__who { background: #c4623f; }
+/* A picture speaker is the picture, not a badge: no disc behind it, and big enough to read as a face. */
+.ls-bubble .ls-bubble__who--picture { background: none; width: 34px; height: 34px; font-size: 1.6rem; color: var(--ls-ink, #2b2b2b); }
 
 /* ── Overview & note ──────────────────────────────────── */
 .ls-overview { background: var(--ls-cream); border: 1px solid var(--ls-rule); border-radius: var(--ls-radius); padding: 14px 20px; }

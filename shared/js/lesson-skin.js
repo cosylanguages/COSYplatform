@@ -104,9 +104,29 @@
   }
 
   var DIALOGUE_LINE = /^\s*([A-Z])\s*:\s*(.+)$/;
+  // A deck may name a speaker with a picture instead of a letter (`🤵 Un café, s'il vous plaît.`),
+  // which is how lesson 1's dialogues are written: at A1 a letter is a label to decode and a face is
+  // not. One marker is a base pictograph plus any skin tone, variation selector or ZWJ join.
+  var PICTURE_LINE = /^\s*((?:\p{Extended_Pictographic}|\p{Emoji_Modifier}|\uFE0F|\u200D)+)\s+(.+)$/u;
   var NUMBERED_LINE = /^\s*(\d+)\s*[.)]\s*(.+)$/;
   var BULLET_LINE = /^\s*[-•*]\s+(.+)$/;
   var CHUNK_LINE = /(\.\.\.|…)\s*$/;
+
+  /** One turn: who speaks and what they say, from either kind of marker. */
+  function turn(line) {
+    var letter = DIALOGUE_LINE.exec(line);
+    if (letter) return { who: letter[1], text: letter[2] };
+    var picture = PICTURE_LINE.exec(line);
+    if (picture) return { who: picture[1], text: picture[2], picture: true };
+    return null;
+  }
+
+  /** Every line is a turn and at least two people speak. One emoji marker is a note, not a dialogue. */
+  function pictureDialogue(turns) {
+    if (!turns.length || turns.some(function (t) { return !t; })) return false;
+    var who = turns.map(function (t) { return t.who; }).filter(function (w, i, all) { return all.indexOf(w) === i; });
+    return who.length >= 2;
+  }
 
   function lines(text) {
     return String(text || '').split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
@@ -117,6 +137,7 @@
     var ls = lines(text);
     if (!ls.length) return { kind: 'empty', lines: ls };
     if (ls.length >= 2 && ls.every(function (l) { return DIALOGUE_LINE.test(l); })) return { kind: 'dialogue', lines: ls };
+    if (ls.length >= 2 && pictureDialogue(ls.map(turn))) return { kind: 'dialogue', lines: ls };
     if (ls.length >= 2 && ls.every(function (l) { return NUMBERED_LINE.test(l); })) return { kind: 'questions', lines: ls };
     var withHead = /^[^:\n]{2,40}:\s*$/.test(ls[0]) && ls.slice(1).every(function (l) { return BULLET_LINE.test(l); });
     if (withHead) return { kind: 'overview', lines: ls };
@@ -129,12 +150,13 @@
   function dialogue(ls) {
     var speakers = [];
     var out = ls.map(function (l) {
-      var m = DIALOGUE_LINE.exec(l);
-      var who = m[1];
+      var m = turn(l);
+      var who = m.who;
       if (speakers.indexOf(who) === -1) speakers.push(who);
       var side = speakers.indexOf(who) % 2 === 0 ? 'a' : 'b';
-      return '<div class="ls-bubble ls-bubble--' + side + '"><span class="ls-bubble__who">' + esc(who) + '</span>' +
-        '<p>' + esc(m[2]) + '</p></div>';
+      var face = m.picture ? ' ls-bubble__who--picture' : '';
+      return '<div class="ls-bubble ls-bubble--' + side + '"><span class="ls-bubble__who' + face + '">' + esc(who) + '</span>' +
+        '<p>' + esc(m.text) + '</p></div>';
     });
     return '<div class="ls-dialogue" role="list">' + out.join('') + '</div>';
   }
