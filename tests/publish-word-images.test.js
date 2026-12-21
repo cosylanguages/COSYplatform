@@ -56,7 +56,7 @@ test('the drawing is stamped on the entry that has the headword', { skip: !pytho
     assert.equal(after.entries[1].image, 'images/words/like-watch.png', 'an old drawing is replaced');
     assert.equal(after.entries[2].image, undefined, 'an unrelated verb is left alone');
     assert.equal(after.entries[3].image, undefined, 'the noun sense of watch keeps its emoji');
-    assert.match(write.stdout, /skipped \(not a verb\): en:watch:noun/);
+    assert.match(write.stdout, /skipped \(wrong form\): en:watch:noun/);
     assert.equal(after.entries[0].definition, 'to look at words', 'nothing else in the entry moves');
     assert.ok(existsSync(join(dir, 'images', 'words', 'like-read.png')), 'the drawing is copied');
   } finally {

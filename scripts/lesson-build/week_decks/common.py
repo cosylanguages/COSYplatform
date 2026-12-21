@@ -416,6 +416,10 @@ _COSYDATA = None
 # the sense names it here rather than guessing from the default `pos`.
 _SENSE = {
     ('en', 'cold'): 'adjective',
+    # lesson 6 teaches the things, and COSYdata files the verb after the noun: without these two the
+    # deck reads «film — to record moving pictures with a camera» and «book — to reserve a seat».
+    ('en', 'film'): 'noun',
+    ('en', 'book'): 'noun',
 }
 
 

@@ -12,11 +12,11 @@
     <cosy-match id="fr-w1l6-match">
       <cosy-match-item src="lessons/_media/likes/like-coffee.svg" alt="1" answer="café"/>
       <cosy-match-item src="lessons/_media/likes/like-tea.svg" alt="2" answer="thé"/>
-      <cosy-match-item src="lessons/_media/likes/like-food.svg" alt="3" answer="nourriture"/>
-      <cosy-match-item src="lessons/_media/likes/like-film.svg" alt="4" answer="film"/>
-      <cosy-match-item src="lessons/_media/likes/like-music.svg" alt="5" answer="musique"/>
+      <cosy-match-item src="lessons/_media/likes/like-food.png" alt="3" answer="nourriture"/>
+      <cosy-match-item src="lessons/_media/likes/like-film.png" alt="4" answer="film"/>
+      <cosy-match-item src="lessons/_media/likes/like-music.png" alt="5" answer="musique"/>
       <cosy-match-item src="lessons/_media/likes/like-family.svg" alt="6" answer="famille"/>
-      <cosy-match-item src="lessons/_media/likes/like-book.svg" alt="7" answer="livre"/>
+      <cosy-match-item src="lessons/_media/likes/like-book.png" alt="7" answer="livre"/>
       <cosy-match-item src="lessons/_media/likes/like-read.png" alt="8" answer="lire"/>
       <cosy-match-item src="lessons/_media/likes/like-listen.png" alt="9" answer="écouter"/>
       <cosy-match-item src="lessons/_media/likes/like-watch.png" alt="10" answer="regarder"/>
@@ -25,18 +25,18 @@
       </cosy-match>
     <cosy-instruction>📚 12 mots. Lis ce qu’ils veulent dire.</cosy-instruction>
     <cosy-vocabulary title="Ce que j’adore et ce que je fais" language="fr">
-      <cosy-vocabulary-item word="café" icon="lessons/_media/likes/like-coffee.svg" pos="noun" cosydata="" definition="une boisson chaude et brune"/>
-      <cosy-vocabulary-item word="thé" icon="lessons/_media/likes/like-tea.svg" pos="noun" cosydata="" definition="une boisson chaude de feuilles"/>
-      <cosy-vocabulary-item word="nourriture" icon="lessons/_media/likes/like-food.svg" pos="noun" cosydata="" definition="ce que l’on mange"/>
-      <cosy-vocabulary-item word="film" icon="lessons/_media/likes/like-film.svg" pos="noun" cosydata="" definition="une histoire que l’on regarde"/>
-      <cosy-vocabulary-item word="musique" icon="lessons/_media/likes/like-music.svg" pos="noun" cosydata="" definition="ce que l’on écoute"/>
-      <cosy-vocabulary-item word="famille" icon="lessons/_media/likes/like-family.svg" pos="noun" cosydata="" definition="les personnes avec qui on vit"/>
-      <cosy-vocabulary-item word="livre" icon="lessons/_media/likes/like-book.svg" pos="noun" cosydata="" definition="des pages avec une histoire"/>
-      <cosy-vocabulary-item word="lire" icon="lessons/_media/likes/like-read-icon.png" pos="verb" cosydata="" definition="regarder des mots et comprendre"/>
-      <cosy-vocabulary-item word="écouter" icon="lessons/_media/likes/like-listen-icon.png" pos="verb" cosydata="" definition="entendre de la musique avec attention"/>
-      <cosy-vocabulary-item word="regarder" icon="lessons/_media/likes/like-watch-icon.png" pos="verb" cosydata="" definition="voir un film avec les yeux"/>
-      <cosy-vocabulary-item word="boire" icon="lessons/_media/likes/like-drink-icon.png" pos="verb" cosydata="" definition="prendre du café ou du thé"/>
-      <cosy-vocabulary-item word="manger" icon="lessons/_media/likes/like-eat-icon.png" pos="verb" cosydata="" definition="prendre de la nourriture"/>
+      <cosy-vocabulary-item word="café" icon="lessons/_media/likes/like-coffee.svg" pos="noun" cosydata="fr:cafe:noun" definition="une boisson chaude brune" example="Un café !"/>
+      <cosy-vocabulary-item word="thé" icon="lessons/_media/likes/like-tea.svg" pos="noun" cosydata="fr:the:noun" definition="une boisson chaude aux feuilles" example="Un thé !"/>
+      <cosy-vocabulary-item word="nourriture" icon="lessons/_media/likes/like-food-icon.png" pos="noun" cosydata="fr:nourriture:noun" definition="Choses que les gens mangent." example="La nourriture est bonne ici."/>
+      <cosy-vocabulary-item word="film" icon="lessons/_media/likes/like-film-icon.png" pos="noun" cosydata="fr:film:noun" definition="Œuvre cinématographique." example="Nous regardons un bon film le vendredi soir."/>
+      <cosy-vocabulary-item word="musique" icon="lessons/_media/likes/like-music-icon.png" pos="noun" cosydata="fr:musique:noun" definition="Art de combiner des sons harmonieux." example="J'écoute de la musique douce pour me détendre."/>
+      <cosy-vocabulary-item word="famille" icon="lessons/_media/likes/like-family.svg" pos="noun" cosydata="fr:famille:noun" definition="Ensemble des personnes unies par des liens de parenté." example="J'aime passer du temps en famille."/>
+      <cosy-vocabulary-item word="livre" icon="lessons/_media/likes/like-book-icon.png" pos="noun" cosydata="fr:livre:noun" definition="Un ensemble de pages avec du texte." example="Je lis un livre passionnant le soir."/>
+      <cosy-vocabulary-item word="lire" icon="lessons/_media/likes/like-read-icon.png" pos="verb" cosydata="fr:lire:verb" definition="Déchiffrer un texte écrit." example="J'aime lire un journal le matin."/>
+      <cosy-vocabulary-item word="écouter" icon="lessons/_media/likes/like-listen-icon.png" pos="verb" cosydata="fr:ecouter:verb" definition="Prêter l'oreille pour entendre un son." example="J'écoute de la musique douce le soir."/>
+      <cosy-vocabulary-item word="regarder" icon="lessons/_media/likes/like-watch-icon.png" pos="verb" cosydata="fr:regarder:verb" definition="Porter ses yeux sur quelque chose." example="Nous regardons un film à la télévision."/>
+      <cosy-vocabulary-item word="boire" icon="lessons/_media/likes/like-drink-icon.png" pos="verb" cosydata="fr:boire:verb" definition="Avaler un liquide." example="Il faut boire beaucoup d'eau en été."/>
+      <cosy-vocabulary-item word="manger" icon="lessons/_media/likes/like-eat-icon.png" pos="verb" cosydata="fr:manger:verb" definition="Mâcher et avaler un aliment." example="Nous mangeons une bonne salade à midi."/>
       </cosy-vocabulary>
     <cosy-instruction>↔️ Relie les paires.</cosy-instruction>
     <cosy-pairs id="fr-w1l6-pairs">
@@ -48,7 +48,98 @@
       </cosy-pairs>
   </cosy-slide>
 
-  <cosy-slide id="fr-a1-w1-l6-jadore-ces-choses-s3" title="3. J’adore / Je n’adore pas" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
+  <cosy-slide id="fr-a1-w1-l6-jadore-ces-choses-s3" title="3. Livres et genres littéraires" stage="input">
+    <cosy-image src="lessons/_media/likes/like-book.png" alt="Livres et genres"/>
+    <cosy-instruction>📚 5 mots. Lis ce qu’ils veulent dire.</cosy-instruction>
+    <cosy-vocabulary title="Livres et genres" language="fr">
+      <cosy-vocabulary-item word="roman" pos="noun" cosydata="" definition="une longue histoire dans un livre"/>
+      <cosy-vocabulary-item word="bande dessinée" pos="noun" cosydata="" definition="une histoire en images"/>
+      <cosy-vocabulary-item word="poème" pos="noun" cosydata="" definition="un texte court avec du rythme"/>
+      <cosy-vocabulary-item word="roman policier" pos="noun" cosydata="" definition="une histoire avec un crime"/>
+      <cosy-vocabulary-item word="conte" pos="noun" cosydata="" definition="une histoire pour enfants avec de la magie"/>
+      </cosy-vocabulary>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Une longue histoire dans un livre : …</cosy-test-question-text>
+            <cosy-test-item correct="true">un roman</cosy-test-item>
+            <cosy-test-item>une bande dessinée</cosy-test-item>
+            <cosy-test-item>un poème</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Une histoire en images : …</cosy-test-question-text>
+            <cosy-test-item correct="true">une bande dessinée</cosy-test-item>
+            <cosy-test-item>un conte</cosy-test-item>
+            <cosy-test-item>un poème</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🗣️ Dis-le à voix haute.</cosy-instruction>
+    <p>J’adore … . Je lis … .</p>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-l6-jadore-ces-choses-s4" title="4. Musique et genres musicaux" stage="input">
+    <cosy-image src="lessons/_media/likes/like-music.png" alt="Musique et genres"/>
+    <cosy-instruction>📚 5 mots. Lis ce qu’ils veulent dire.</cosy-instruction>
+    <cosy-vocabulary title="Musique et genres" language="fr">
+      <cosy-vocabulary-item word="pop" pos="noun" cosydata="" definition="musique populaire avec une mélodie forte"/>
+      <cosy-vocabulary-item word="rock" pos="noun" cosydata="" definition="musique forte avec guitares et batterie"/>
+      <cosy-vocabulary-item word="classique" pos="noun" cosydata="" definition="musique ancienne pour un orchestre"/>
+      <cosy-vocabulary-item word="jazz" pos="noun" cosydata="" definition="musique avec un rythme libre"/>
+      <cosy-vocabulary-item word="rap" pos="noun" cosydata="" definition="musique où le chanteur parle vite"/>
+      </cosy-vocabulary>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Une musique forte avec guitares et batterie : …</cosy-test-question-text>
+            <cosy-test-item correct="true">le rock</cosy-test-item>
+            <cosy-test-item>le jazz</cosy-test-item>
+            <cosy-test-item>la pop</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Une musique où le chanteur parle vite : …</cosy-test-question-text>
+            <cosy-test-item correct="true">le rap</cosy-test-item>
+            <cosy-test-item>la classique</cosy-test-item>
+            <cosy-test-item>la pop</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🗣️ Dis-le à voix haute.</cosy-instruction>
+    <p>J’adore … . J’écoute … .</p>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-l6-jadore-ces-choses-s5" title="5. Films et séries" stage="input">
+    <cosy-image src="lessons/_media/likes/like-film.png" alt="Films et séries"/>
+    <cosy-instruction>📚 6 mots. Lis ce qu’ils veulent dire.</cosy-instruction>
+    <cosy-vocabulary title="Films et séries" language="fr">
+      <cosy-vocabulary-item word="comédie" pos="noun" cosydata="" definition="un film drôle"/>
+      <cosy-vocabulary-item word="drame" pos="noun" cosydata="" definition="une histoire sérieuse"/>
+      <cosy-vocabulary-item word="action" pos="noun" cosydata="" definition="un film avec des combats"/>
+      <cosy-vocabulary-item word="horreur" pos="noun" cosydata="" definition="un film qui fait peur"/>
+      <cosy-vocabulary-item word="dessin animé" pos="noun" cosydata="" definition="un film avec des dessins"/>
+      <cosy-vocabulary-item word="série" pos="noun" cosydata="" definition="une histoire en plusieurs parties"/>
+      </cosy-vocabulary>
+    <cosy-instruction>✍️ Choisis.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Un film qui fait peur : …</cosy-test-question-text>
+            <cosy-test-item correct="true">l’horreur</cosy-test-item>
+            <cosy-test-item>une comédie</cosy-test-item>
+            <cosy-test-item>un drame</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Une histoire en plusieurs parties : …</cosy-test-question-text>
+            <cosy-test-item correct="true">une série</cosy-test-item>
+            <cosy-test-item>un dessin animé</cosy-test-item>
+            <cosy-test-item>un film d’action</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🗣️ Dis-le à voix haute.</cosy-instruction>
+    <p>J’adore … . Je regarde … .</p>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-l6-jadore-ces-choses-s6" title="6. J’adore / Je n’adore pas" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
     <cosy-instruction>🔑 Lis la règle.</cosy-instruction>
     <ul>
           <li><strong>J’adore le</strong> café. · <strong>Je n’adore pas le</strong> thé.</li>
@@ -103,7 +194,7 @@
     </cosy-table>
   </cosy-slide>
 
-  <cosy-slide id="fr-a1-w1-l6-jadore-ces-choses-s4" title="4. Il adore, elle adore, ma famille adore" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
+  <cosy-slide id="fr-a1-w1-l6-jadore-ces-choses-s7" title="7. Il adore, elle adore, ma famille adore" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
     <cosy-instruction>🔑 Lis la règle.</cosy-instruction>
     <ul>
           <li><strong>Il adore le</strong> café. · <strong>Elle adore le</strong> thé.</li>
@@ -135,7 +226,7 @@
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/aimer-adorer-detester.html" label="La règle : aimer, adorer, détester"/>
   </cosy-slide>
 
-  <cosy-slide id="fr-a1-w1-l6-jadore-ces-choses-s5" title="5. Le test" stage="practice" banner="lessons/_media/banners/fr-practice.jpg">
+  <cosy-slide id="fr-a1-w1-l6-jadore-ces-choses-s8" title="8. Le test" stage="practice" banner="lessons/_media/banners/fr-practice.jpg">
     <cosy-instruction>✅ Tu as compris ?</cosy-instruction>
     <cosy-test>
           <cosy-test-question>
@@ -184,7 +275,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="fr-a1-w1-l6-jadore-ces-choses-s6" title="6. Les sons : le « o » de adorer" stage="pronunciation" banner="lessons/_media/banners/fr-pronunciation.jpg">
+  <cosy-slide id="fr-a1-w1-l6-jadore-ces-choses-s9" title="9. Les sons : le « o » de adorer" stage="pronunciation" banner="lessons/_media/banners/fr-pronunciation.jpg">
     <cosy-instruction>🔊 Écoute. Répète avec moi.</cosy-instruction>
     <cosy-blockquote>adorer /a.dɔ.ʁe/ — « o » ouvert
     aimer /ɛ.me/ — « ai » = /ɛ/
@@ -213,7 +304,7 @@
     <cosy-record time="60"/>
   </cosy-slide>
 
-  <cosy-slide id="fr-a1-w1-l6-jadore-ces-choses-s7" title="7. Boissons, nourriture, musique et films" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
+  <cosy-slide id="fr-a1-w1-l6-jadore-ces-choses-s10" title="10. Boissons, nourriture, musique et films" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
     <cosy-instruction>📦 Mets chaque mot dans sa case.</cosy-instruction>
     <cosy-sort id="fr-w1l6-sort">
       <cosy-sort-box label="boissons" emoji="🥤"/>
@@ -228,7 +319,7 @@
       </cosy-sort>
   </cosy-slide>
 
-  <cosy-slide id="fr-a1-w1-l6-jadore-ces-choses-s8" title="8. Lis : ce que nous adorons" stage="reading" banner="lessons/_media/banners/fr-reading.jpg">
+  <cosy-slide id="fr-a1-w1-l6-jadore-ces-choses-s11" title="11. Lis : ce que nous adorons" stage="reading" banner="lessons/_media/banners/fr-reading.jpg">
     <cosy-instruction>👀 Regarde le titre. Qui est dans le texte ?</cosy-instruction>
     <cosy-reading id="fr-w1l6-reading" title="Ma famille et moi" words="90">
       <cosy-reading-line>J’adore le café, mais je n’adore pas le thé.</cosy-reading-line>
@@ -279,7 +370,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="fr-a1-w1-l6-jadore-ces-choses-s9" title="9. Le dialogue : qu’est-ce que tu adores ?" stage="input" banner="lessons/_media/banners/fr-dialogue.jpg">
+  <cosy-slide id="fr-a1-w1-l6-jadore-ces-choses-s12" title="12. Le dialogue : qu’est-ce que tu adores ?" stage="input" banner="lessons/_media/banners/fr-dialogue.jpg">
     <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
     <cosy-blockquote>A : Qu’est-ce que tu adores ?
     B : J’adore le café et j’adore les films.
@@ -289,9 +380,9 @@
     B : Personne n’est parfait !</cosy-blockquote>
     <cosy-instruction>📚 4 mots. Lis ce qu’ils veulent dire.</cosy-instruction>
     <cosy-vocabulary title="Nouveaux mots" language="fr">
-      <cosy-vocabulary-item word="beaucoup" pos="noun" cosydata="" definition="très fort" example="J’adore beaucoup la musique."/>
-      <cosy-vocabulary-item word="aussi" pos="noun" cosydata="" definition="également" example="Ma famille adore la musique aussi."/>
-      <cosy-vocabulary-item word="personne" pos="noun" cosydata="" definition="aucune personne" example="Personne n’est parfait."/>
+      <cosy-vocabulary-item word="beaucoup" pos="adverb" cosydata="fr:beaucoup:adverb" definition="Une grande quantité ou un grand nombre." example="Il y a beaucoup d'étudiants dans la salle."/>
+      <cosy-vocabulary-item word="aussi" pos="particle" cosydata="fr:aussi:particle" definition="Particule additive qui ajoute un élément." example="Moi aussi, je viens."/>
+      <cosy-vocabulary-item word="personne" pos="pronoun" cosydata="fr:personne:pronoun" definition="Aucun être humain." example="Personne ne répond au téléphone."/>
       <cosy-vocabulary-item word="qu’est-ce que" pos="noun" cosydata="" definition="la question pour une chose" example="Qu’est-ce que tu adores ?"/>
       </cosy-vocabulary>
     <cosy-instruction>✅ Tu as compris ?</cosy-instruction>
@@ -319,7 +410,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="fr-a1-w1-l6-jadore-ces-choses-s10" title="10. Demande à trois personnes" stage="practice" banner="lessons/_media/banners/fr-practice.jpg">
+  <cosy-slide id="fr-a1-w1-l6-jadore-ces-choses-s13" title="13. Demande à trois personnes" stage="practice" banner="lessons/_media/banners/fr-practice.jpg">
     <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
     <cosy-blockquote>A : Tu adores le café ?
     B : Oui, j’adore le café.
@@ -333,7 +424,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="fr-a1-w1-l6-jadore-ces-choses-s11" title="11. Moi et ma famille" stage="freer-practice" banner="lessons/_media/banners/fr-speaking.jpg">
+  <cosy-slide id="fr-a1-w1-l6-jadore-ces-choses-s14" title="14. Moi et ma famille" stage="freer-practice" banner="lessons/_media/banners/fr-speaking.jpg">
     <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
     <cosy-blockquote>J’adore le café et j’adore les films.
     Je n’adore pas le thé froid.
@@ -345,13 +436,14 @@
     <cosy-record time="120"/>
   </cosy-slide>
 
-  <cosy-slide id="fr-a1-w1-l6-jadore-ces-choses-s12" title="12. La fin" stage="cool-down" banner="lessons/_media/banners/fr-outro.jpg">
+  <cosy-slide id="fr-a1-w1-l6-jadore-ces-choses-s15" title="15. La fin" stage="cool-down" banner="lessons/_media/banners/fr-outro.jpg">
     <cosy-instruction>✅ Aujourd’hui, tu sais :</cosy-instruction>
     <ul>
           <li>six mots : café, thé, nourriture, film, musique, famille ;</li>
           <li>j’adore / je n’adore pas / tu adores ? ;</li>
           <li>il adore, elle adore, ma famille adore ;</li>
           <li>adorer est plus fort qu’aimer ; « beaucoup », « aussi », « Qu’est-ce que tu adores ? ».</li>
+          <li>les genres : un roman, une bande dessinée, un poème — le rock, le jazz — une comédie, une série ;</li>
         </ul>
     <cosy-instruction>✍️ Écris.</cosy-instruction>
     <cosy-essay>

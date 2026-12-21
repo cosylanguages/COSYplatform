@@ -23,16 +23,23 @@ function weekDecks() {
 // The reading page (lesson 3 onward) and a homework deck's last page were the only stages with no
 // banner kind, so they were the only slides in the week decks with no picture, though task-reading
 // and task-outro were already in the tree.
-test('every slide of a week deck carries a banner, and the file exists', () => {
+//
+// The rule is «every slide shows a picture», not «every slide has a banner». A page whose own
+// subject is the picture — the three genre pages of lesson 6, which open on the drawing of the book,
+// the notes or the film frame — shows it as an image at the size the subject deserves instead of
+// repeating it in a band at the top.
+test('every slide of a week deck shows a picture, and the file exists', () => {
   const missing = [];
   for (const file of weekDecks()) {
     const xml = fs.readFileSync(file, 'utf8');
-    for (const m of xml.matchAll(/<cosy-slide\b([^>]*)>/g)) {
+    for (const m of xml.matchAll(/<cosy-slide\b([^>]*)>([\s\S]*?)<\/cosy-slide>/g)) {
       const attrs = m[1];
       const title = (attrs.match(/title="([^"]*)"/) || [])[1] || '';
       const banner = (attrs.match(/banner="([^"]*)"/) || [])[1];
-      if (!banner) { missing.push(`${path.basename(file)}: "${title}" has no banner`); continue; }
-      if (!fs.existsSync(path.join(ROOT, banner))) missing.push(`${path.basename(file)}: ${banner} does not exist`);
+      const image = (m[2].match(/<cosy-image\b[^>]*src="([^"]*)"/) || [])[1];
+      if (!banner && !image) { missing.push(`${path.basename(file)}: "${title}" shows no picture`); continue; }
+      const src = banner || image;
+      if (!fs.existsSync(path.join(ROOT, src))) missing.push(`${path.basename(file)}: ${src} does not exist`);
     }
   }
   assert.deepEqual(missing, [], `week decks with a slide that shows no picture:\n  ${missing.join('\n  ')}`);

@@ -12,11 +12,11 @@
     <cosy-match id="en-w1l6-match">
       <cosy-match-item src="lessons/_media/likes/like-coffee.svg" alt="1" answer="coffee"/>
       <cosy-match-item src="lessons/_media/likes/like-tea.svg" alt="2" answer="tea"/>
-      <cosy-match-item src="lessons/_media/likes/like-food.svg" alt="3" answer="food"/>
-      <cosy-match-item src="lessons/_media/likes/like-film.svg" alt="4" answer="film"/>
-      <cosy-match-item src="lessons/_media/likes/like-music.svg" alt="5" answer="music"/>
+      <cosy-match-item src="lessons/_media/likes/like-food.png" alt="3" answer="food"/>
+      <cosy-match-item src="lessons/_media/likes/like-film.png" alt="4" answer="film"/>
+      <cosy-match-item src="lessons/_media/likes/like-music.png" alt="5" answer="music"/>
       <cosy-match-item src="lessons/_media/likes/like-family.svg" alt="6" answer="family"/>
-      <cosy-match-item src="lessons/_media/likes/like-book.svg" alt="7" answer="book"/>
+      <cosy-match-item src="lessons/_media/likes/like-book.png" alt="7" answer="book"/>
       <cosy-match-item src="lessons/_media/likes/like-read.png" alt="8" answer="read"/>
       <cosy-match-item src="lessons/_media/likes/like-listen.png" alt="9" answer="listen to"/>
       <cosy-match-item src="lessons/_media/likes/like-watch.png" alt="10" answer="watch"/>
@@ -25,18 +25,18 @@
       </cosy-match>
     <cosy-instruction>📚 12 words. Read what they mean.</cosy-instruction>
     <cosy-vocabulary title="Things I love and what I do" language="en">
-      <cosy-vocabulary-item word="coffee" icon="lessons/_media/likes/like-coffee.svg" pos="noun" cosydata="" definition="a hot brown drink"/>
-      <cosy-vocabulary-item word="tea" icon="lessons/_media/likes/like-tea.svg" pos="noun" cosydata="" definition="a hot drink from leaves"/>
-      <cosy-vocabulary-item word="food" icon="lessons/_media/likes/like-food.svg" pos="noun" cosydata="" definition="what you eat"/>
-      <cosy-vocabulary-item word="film" icon="lessons/_media/likes/like-film.svg" pos="noun" cosydata="" definition="a story you watch"/>
-      <cosy-vocabulary-item word="music" icon="lessons/_media/likes/like-music.svg" pos="noun" cosydata="" definition="what you listen to"/>
-      <cosy-vocabulary-item word="family" icon="lessons/_media/likes/like-family.svg" pos="noun" cosydata="" definition="the people you live with"/>
-      <cosy-vocabulary-item word="book" icon="lessons/_media/likes/like-book.svg" pos="noun" cosydata="" definition="pages with a story"/>
-      <cosy-vocabulary-item word="read" icon="lessons/_media/likes/like-read-icon.png" pos="verb" cosydata="" definition="to look at words and understand them"/>
-      <cosy-vocabulary-item word="listen to" icon="lessons/_media/likes/like-listen-icon.png" pos="verb" cosydata="" definition="to hear music with attention"/>
-      <cosy-vocabulary-item word="watch" icon="lessons/_media/likes/like-watch-icon.png" pos="verb" cosydata="" definition="to look at a film"/>
-      <cosy-vocabulary-item word="drink" icon="lessons/_media/likes/like-drink-icon.png" pos="verb" cosydata="" definition="to take coffee or tea"/>
-      <cosy-vocabulary-item word="eat" icon="lessons/_media/likes/like-eat-icon.png" pos="verb" cosydata="" definition="to take food"/>
+      <cosy-vocabulary-item word="coffee" icon="lessons/_media/likes/like-coffee.svg" pos="noun" cosydata="en:coffee:noun" definition="a hot brown drink" example="Coffee!"/>
+      <cosy-vocabulary-item word="tea" icon="lessons/_media/likes/like-tea.svg" pos="noun" cosydata="en:tea:noun" definition="a hot drink from leaves" example="Tea!"/>
+      <cosy-vocabulary-item word="food" icon="lessons/_media/likes/like-food-icon.png" pos="noun" cosydata="en:food:noun" definition="things that people and animals eat" example="Fresh food keeps you healthy."/>
+      <cosy-vocabulary-item word="film" icon="lessons/_media/likes/like-film-icon.png" pos="noun" cosydata="en:film:noun" definition="a moving picture story on a screen" example="They saw a new film."/>
+      <cosy-vocabulary-item word="music" icon="lessons/_media/likes/like-music-icon.png" pos="noun" cosydata="en:music:noun" definition="sounds made with voices or instruments that people listen to" example="I listen to music in the car."/>
+      <cosy-vocabulary-item word="family" icon="lessons/_media/likes/like-family.svg" pos="noun" cosydata="en:family:noun" definition="a group of related people living together" example="I love my family very much."/>
+      <cosy-vocabulary-item word="book" icon="lessons/_media/likes/like-book-icon.png" pos="noun" cosydata="en:book:noun" definition="printed pages with a story or information" example="Open your book to page ten."/>
+      <cosy-vocabulary-item word="read" icon="lessons/_media/likes/like-read-icon.png" pos="verb" cosydata="en:read:verb" definition="to look at written words and understand them" example="I read a book every evening in bed."/>
+      <cosy-vocabulary-item word="listen to" icon="lessons/_media/likes/like-listen-icon.png" pos="phrasal_verb" cosydata="en:listen-to:phrasal_verb" definition="to pay attention to a sound" example="Listen to the teacher carefully."/>
+      <cosy-vocabulary-item word="watch" icon="lessons/_media/likes/like-watch-icon.png" pos="verb" cosydata="en:watch:verb" definition="to look at something for a period of time" example="We watch a film after dinner."/>
+      <cosy-vocabulary-item word="drink" icon="lessons/_media/likes/like-drink-icon.png" pos="verb" cosydata="en:drink:verb" definition="to take liquid into your body" example="I drink a glass of water with lunch."/>
+      <cosy-vocabulary-item word="eat" icon="lessons/_media/likes/like-eat-icon.png" pos="verb" cosydata="en:eat:verb" definition="to put food in your mouth and swallow it" example="We eat bread with butter for breakfast."/>
       </cosy-vocabulary>
     <cosy-instruction>↔️ Join the pairs.</cosy-instruction>
     <cosy-pairs id="en-w1l6-pairs">
@@ -48,7 +48,98 @@
       </cosy-pairs>
   </cosy-slide>
 
-  <cosy-slide id="en-a1-w1-l6-i-love-these-things-s3" title="3. I love / I don’t love" stage="grammar" banner="lessons/_media/banners/en-grammar.jpg">
+  <cosy-slide id="en-a1-w1-l6-i-love-these-things-s3" title="3. Books and book genres" stage="input">
+    <cosy-image src="lessons/_media/likes/like-book.png" alt="Books and genres"/>
+    <cosy-instruction>📚 5 words. Read what they mean.</cosy-instruction>
+    <cosy-vocabulary title="Books and genres" language="en">
+      <cosy-vocabulary-item word="novel" pos="noun" cosydata="" definition="a long story in a book"/>
+      <cosy-vocabulary-item word="comic" pos="noun" cosydata="" definition="a story in pictures"/>
+      <cosy-vocabulary-item word="poem" pos="noun" cosydata="" definition="a short text with rhythm"/>
+      <cosy-vocabulary-item word="detective story" pos="noun" cosydata="" definition="a story about a crime"/>
+      <cosy-vocabulary-item word="fairy tale" pos="noun" cosydata="" definition="a story for children with magic"/>
+      </cosy-vocabulary>
+    <cosy-instruction>✍️ Choose.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>A long story in a book: …</cosy-test-question-text>
+            <cosy-test-item correct="true">a novel</cosy-test-item>
+            <cosy-test-item>a comic</cosy-test-item>
+            <cosy-test-item>a poem</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>A story in pictures: …</cosy-test-question-text>
+            <cosy-test-item correct="true">a comic</cosy-test-item>
+            <cosy-test-item>a fairy tale</cosy-test-item>
+            <cosy-test-item>a poem</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🗣️ Say it out loud.</cosy-instruction>
+    <p>I love … . I read … .</p>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w1-l6-i-love-these-things-s4" title="4. Music and music genres" stage="input">
+    <cosy-image src="lessons/_media/likes/like-music.png" alt="Music and genres"/>
+    <cosy-instruction>📚 5 words. Read what they mean.</cosy-instruction>
+    <cosy-vocabulary title="Music and genres" language="en">
+      <cosy-vocabulary-item word="pop" pos="noun" cosydata="" definition="popular music with a strong melody"/>
+      <cosy-vocabulary-item word="rock" pos="noun" cosydata="" definition="loud music with guitars and drums"/>
+      <cosy-vocabulary-item word="classical" pos="noun" cosydata="" definition="old music for an orchestra"/>
+      <cosy-vocabulary-item word="jazz" pos="noun" cosydata="" definition="music with a free rhythm"/>
+      <cosy-vocabulary-item word="rap" pos="noun" cosydata="" definition="music where the singer speaks fast"/>
+      </cosy-vocabulary>
+    <cosy-instruction>✍️ Choose.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Loud music with guitars and drums: …</cosy-test-question-text>
+            <cosy-test-item correct="true">rock</cosy-test-item>
+            <cosy-test-item>jazz</cosy-test-item>
+            <cosy-test-item>pop</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Music where the singer speaks fast: …</cosy-test-question-text>
+            <cosy-test-item correct="true">rap</cosy-test-item>
+            <cosy-test-item>classical</cosy-test-item>
+            <cosy-test-item>pop</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🗣️ Say it out loud.</cosy-instruction>
+    <p>I love … . I listen to … .</p>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w1-l6-i-love-these-things-s5" title="5. Films and series" stage="input">
+    <cosy-image src="lessons/_media/likes/like-film.png" alt="Films and series"/>
+    <cosy-instruction>📚 6 words. Read what they mean.</cosy-instruction>
+    <cosy-vocabulary title="Films and series" language="en">
+      <cosy-vocabulary-item word="comedy" pos="noun" cosydata="" definition="a funny film"/>
+      <cosy-vocabulary-item word="drama" pos="noun" cosydata="" definition="a serious story"/>
+      <cosy-vocabulary-item word="action" pos="noun" cosydata="" definition="a film with fights and fast scenes"/>
+      <cosy-vocabulary-item word="horror" pos="noun" cosydata="" definition="a film that makes you afraid"/>
+      <cosy-vocabulary-item word="cartoon" pos="noun" cosydata="" definition="a film with drawings"/>
+      <cosy-vocabulary-item word="series" pos="noun" cosydata="" definition="a story in many parts"/>
+      </cosy-vocabulary>
+    <cosy-instruction>✍️ Choose.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>A film that makes you afraid: …</cosy-test-question-text>
+            <cosy-test-item correct="true">horror</cosy-test-item>
+            <cosy-test-item>a comedy</cosy-test-item>
+            <cosy-test-item>a drama</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>A story in many parts: …</cosy-test-question-text>
+            <cosy-test-item correct="true">a series</cosy-test-item>
+            <cosy-test-item>a cartoon</cosy-test-item>
+            <cosy-test-item>an action film</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🗣️ Say it out loud.</cosy-instruction>
+    <p>I love … . I watch … .</p>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="en-a1-w1-l6-i-love-these-things-s6" title="6. I love / I don’t love" stage="grammar" banner="lessons/_media/banners/en-grammar.jpg">
     <cosy-instruction>🔑 Read the rule.</cosy-instruction>
     <ul>
           <li><strong>I love</strong> coffee. · <strong>I don’t love</strong> tea.</li>
@@ -103,7 +194,7 @@
     </cosy-table>
   </cosy-slide>
 
-  <cosy-slide id="en-a1-w1-l6-i-love-these-things-s4" title="4. He loves, she loves, my family loves" stage="grammar" banner="lessons/_media/banners/en-grammar.jpg">
+  <cosy-slide id="en-a1-w1-l6-i-love-these-things-s7" title="7. He loves, she loves, my family loves" stage="grammar" banner="lessons/_media/banners/en-grammar.jpg">
     <cosy-instruction>🔑 Read the rule.</cosy-instruction>
     <ul>
           <li><strong>He loves</strong> coffee. · <strong>She loves</strong> tea.</li>
@@ -135,7 +226,7 @@
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/en/grammar/a1/topics/present-simple.html" label="The full rule: he loves, she loves"/>
   </cosy-slide>
 
-  <cosy-slide id="en-a1-w1-l6-i-love-these-things-s5" title="5. The test" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+  <cosy-slide id="en-a1-w1-l6-i-love-these-things-s8" title="8. The test" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
     <cosy-instruction>✅ Did you get it?</cosy-instruction>
     <cosy-test>
           <cosy-test-question>
@@ -190,7 +281,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="en-a1-w1-l6-i-love-these-things-s6" title="6. Sounds: the «o» in love" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+  <cosy-slide id="en-a1-w1-l6-i-love-these-things-s9" title="9. Sounds: the «o» in love" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
     <cosy-instruction>🔊 Listen. Say it with me.</cosy-instruction>
     <cosy-blockquote>love /lʌv/ — «o» = /ʌ/
     like /laɪk/ — «i» = /aɪ/
@@ -219,7 +310,7 @@
     <cosy-record time="60"/>
   </cosy-slide>
 
-  <cosy-slide id="en-a1-w1-l6-i-love-these-things-s7" title="7. Drinks, food, music and film" stage="grammar" banner="lessons/_media/banners/en-grammar.jpg">
+  <cosy-slide id="en-a1-w1-l6-i-love-these-things-s10" title="10. Drinks, food, music and film" stage="grammar" banner="lessons/_media/banners/en-grammar.jpg">
     <cosy-instruction>📦 Put each word in its box.</cosy-instruction>
     <cosy-sort id="en-w1l6-sort">
       <cosy-sort-box label="drinks" emoji="🥤"/>
@@ -234,7 +325,7 @@
       </cosy-sort>
   </cosy-slide>
 
-  <cosy-slide id="en-a1-w1-l6-i-love-these-things-s8" title="8. Read: what we love" stage="reading" banner="lessons/_media/banners/task-reading.jpg">
+  <cosy-slide id="en-a1-w1-l6-i-love-these-things-s11" title="11. Read: what we love" stage="reading" banner="lessons/_media/banners/task-reading.jpg">
     <cosy-instruction>👀 Look at the title. Who is in the text?</cosy-instruction>
     <cosy-reading id="en-w1l6-reading" title="My family and I" words="72">
       <cosy-reading-line>I love coffee, but I don’t love tea.</cosy-reading-line>
@@ -285,7 +376,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="en-a1-w1-l6-i-love-these-things-s9" title="9. The dialogue: what do you love?" stage="input" banner="lessons/_media/banners/en-dialogue.jpg">
+  <cosy-slide id="en-a1-w1-l6-i-love-these-things-s12" title="12. The dialogue: what do you love?" stage="input" banner="lessons/_media/banners/en-dialogue.jpg">
     <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
     <cosy-blockquote>A: What do you love?
     B: I love coffee and I love films.
@@ -296,9 +387,9 @@
     <cosy-instruction>📚 4 words. Read what they mean.</cosy-instruction>
     <cosy-vocabulary title="New words" language="en">
       <cosy-vocabulary-item word="very much" pos="noun" cosydata="" definition="a lot" example="I love music very much."/>
-      <cosy-vocabulary-item word="too" pos="noun" cosydata="" definition="also" example="My family loves music too."/>
-      <cosy-vocabulary-item word="nobody" pos="noun" cosydata="" definition="no person" example="Nobody is perfect."/>
-      <cosy-vocabulary-item word="what" pos="noun" cosydata="" definition="the question for a thing" example="What do you love?"/>
+      <cosy-vocabulary-item word="too" pos="adverb" cosydata="en:too:adverb" definition="more than is good or also" example="The hot soup is too spicy."/>
+      <cosy-vocabulary-item word="nobody" pos="pronoun" cosydata="en:nobody:pronoun" definition="no person at all, used as a pronoun" example="Nobody came to party early."/>
+      <cosy-vocabulary-item word="what" pos="pronoun" cosydata="en:what:pronoun" definition="asks for information about thing" example="What is in your bag?"/>
       </cosy-vocabulary>
     <cosy-instruction>✅ Did you get it?</cosy-instruction>
     <cosy-test>
@@ -325,7 +416,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="en-a1-w1-l6-i-love-these-things-s10" title="10. Ask three people" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+  <cosy-slide id="en-a1-w1-l6-i-love-these-things-s13" title="13. Ask three people" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
     <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
     <cosy-blockquote>A: Do you love coffee?
     B: Yes, I do. I love coffee very much.
@@ -339,7 +430,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="en-a1-w1-l6-i-love-these-things-s11" title="11. Me and my family" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+  <cosy-slide id="en-a1-w1-l6-i-love-these-things-s14" title="14. Me and my family" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
     <cosy-instruction>👀 Read. 🎧 Listen.</cosy-instruction>
     <cosy-blockquote>I love coffee and I love films.
     I don’t love cold tea.
@@ -351,13 +442,14 @@
     <cosy-record time="120"/>
   </cosy-slide>
 
-  <cosy-slide id="en-a1-w1-l6-i-love-these-things-s12" title="12. The end" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+  <cosy-slide id="en-a1-w1-l6-i-love-these-things-s15" title="15. The end" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
     <cosy-instruction>✅ Today you know:</cosy-instruction>
     <ul>
           <li>twelve words: coffee, tea, food, film, music, family, book — and the verbs read, listen to, watch, drink, eat;</li>
           <li>I love / I don’t love / Do you love?;</li>
           <li>he loves, she loves, my family loves — the -s;</li>
           <li>love is stronger than like; «very much», «too», «What do you love?».</li>
+          <li>the kinds: a novel, a comic, a poem — rock, jazz — a comedy, a series;</li>
         </ul>
     <cosy-instruction>✍️ Write.</cosy-instruction>
     <cosy-essay>

@@ -57,11 +57,17 @@ for (const step of LADDER) {
         'the word count is the real count');
       assert.ok(lines.every((l) => l.length > 8), 'no stray line');
 
+      // The passage sits between the sort task and the dialogue, and the card number is its own
+      // position: lesson 6 grew three genre pages in front of it, so the number is not a constant.
       const slide = rd.closest('cosy-slide');
-      assert.match(slide.getAttribute('title'), /^8\./, 'the passage is card 8');
-      const titles = [...doc.querySelectorAll('cosy-slide')].map((s) => s.getAttribute('title'));
-      assert.match(titles[titles.indexOf(slide.getAttribute('title')) + 1], /^9\./,
-        'the dialogue follows the passage');
+      const slides = [...doc.querySelectorAll('cosy-slide')];
+      const position = slides.indexOf(slide) + 1;
+      assert.match(slide.getAttribute('title'), new RegExp(`^${position}\\.`),
+        'the card is numbered by its position in the deck');
+      const sortAt = slides.findIndex((s) => s.querySelector('cosy-sort'));
+      assert.ok(sortAt >= 0 && sortAt < position - 1, 'the passage comes after the sort task');
+      assert.match(slides[position].getAttribute('title'), new RegExp(`^${position + 1}\\.`),
+        'the dialogue follows the passage, numbered after it');
 
       assert.equal(slide.querySelectorAll('cosy-test').length, 2, 'true/false plus find-in-the-text');
       const questions = [...slide.querySelectorAll('cosy-test-question')];

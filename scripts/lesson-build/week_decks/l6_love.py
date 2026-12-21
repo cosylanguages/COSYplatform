@@ -7,13 +7,19 @@ English adds -s, French uses adorer + the definite article, Italian makes adoro 
 the accusative where it taught μου αρέσει. Each deck states that contrast on its rule slide.
 """
 
-from .common import MEDIA, Deck, S, CREDIT, ins, quote, inp, rec, match, vocab, pairs, test, select, sort, link, essay, bullets, para, word, table, with_table, TABLE_HINTS, reading
+from .common import MEDIA, Deck, S, CREDIT, ins, quote, inp, rec, match, vocab, pairs, test, select, sort, link, essay, bullets, para, word, image, table, with_table, TABLE_HINTS, reading
 
 LIKES = 'likes/'
 # A full figure reads on the 260 px match card and is a sliver in the 56 x 42 word-list row, so the
 # five commissioned verbs carry a square crop of the same drawing for the row — the same split the
 # people set uses (figure on the board, bust in the list).
 ICON_SMALL = {
+    # the four nouns the owner drew are square-ish but a book at 56 x 42 is a sliver of a page, so
+    # they carry a square crop too
+    'like-book.png': 'like-book-icon.png',
+    'like-music.png': 'like-music-icon.png',
+    'like-film.png': 'like-film-icon.png',
+    'like-food.png': 'like-food-icon.png',
     'like-read.png': 'like-read-icon.png',
     'like-listen.png': 'like-listen-icon.png',
     'like-watch.png': 'like-watch-icon.png',
@@ -24,11 +30,11 @@ ICON_SMALL = {
 WORDS = {
     'en': [('coffee', 'like-coffee.svg', 'a hot brown drink'),
            ('tea', 'like-tea.svg', 'a hot drink from leaves'),
-           ('food', 'like-food.svg', 'what you eat'),
-           ('film', 'like-film.svg', 'a story you watch'),
-           ('music', 'like-music.svg', 'what you listen to'),
+           ('food', 'like-food.png', 'what you eat'),
+           ('film', 'like-film.png', 'a story you watch'),
+           ('music', 'like-music.png', 'what you listen to'),
            ('family', 'like-family.svg', 'the people you live with'),
-           ('book', 'like-book.svg', 'pages with a story', 'noun'),
+           ('book', 'like-book.png', 'pages with a story', 'noun'),
            ('read', 'like-read.png', 'to look at words and understand them', 'verb'),
            ('listen to', 'like-listen.png', 'to hear music with attention', 'verb'),
            ('watch', 'like-watch.png', 'to look at a film', 'verb'),
@@ -36,11 +42,11 @@ WORDS = {
            ('eat', 'like-eat.png', 'to take food', 'verb')],
     'fr': [('café', 'like-coffee.svg', 'une boisson chaude et brune'),
            ('thé', 'like-tea.svg', 'une boisson chaude de feuilles'),
-           ('nourriture', 'like-food.svg', 'ce que l’on mange'),
-           ('film', 'like-film.svg', 'une histoire que l’on regarde'),
-           ('musique', 'like-music.svg', 'ce que l’on écoute'),
+           ('nourriture', 'like-food.png', 'ce que l’on mange'),
+           ('film', 'like-film.png', 'une histoire que l’on regarde'),
+           ('musique', 'like-music.png', 'ce que l’on écoute'),
            ('famille', 'like-family.svg', 'les personnes avec qui on vit'),
-           ('livre', 'like-book.svg', 'des pages avec une histoire', 'noun'),
+           ('livre', 'like-book.png', 'des pages avec une histoire', 'noun'),
            ('lire', 'like-read.png', 'regarder des mots et comprendre', 'verb'),
            ('écouter', 'like-listen.png', 'entendre de la musique avec attention', 'verb'),
            ('regarder', 'like-watch.png', 'voir un film avec les yeux', 'verb'),
@@ -48,11 +54,11 @@ WORDS = {
            ('manger', 'like-eat.png', 'prendre de la nourriture', 'verb')],
     'it': [('caffè', 'like-coffee.svg', 'una bevanda calda e scura'),
            ('tè', 'like-tea.svg', 'una bevanda calda di foglie'),
-           ('cibo', 'like-food.svg', 'quello che mangi'),
-           ('film', 'like-film.svg', 'una storia che guardi'),
-           ('musica', 'like-music.svg', 'quello che ascolti'),
+           ('cibo', 'like-food.png', 'quello che mangi'),
+           ('film', 'like-film.png', 'una storia che guardi'),
+           ('musica', 'like-music.png', 'quello che ascolti'),
            ('famiglia', 'like-family.svg', 'le persone con cui vivi'),
-           ('libro', 'like-book.svg', 'pagine con una storia', 'noun'),
+           ('libro', 'like-book.png', 'pagine con una storia', 'noun'),
            ('leggere', 'like-read.png', 'guardare le parole e capire', 'verb'),
            ('ascoltare', 'like-listen.png', 'sentire la musica con attenzione', 'verb'),
            ('guardare', 'like-watch.png', 'vedere un film con gli occhi', 'verb'),
@@ -60,11 +66,11 @@ WORDS = {
            ('mangiare', 'like-eat.png', 'prendere del cibo', 'verb')],
     'ru': [('кофе', 'like-coffee.svg', 'горячий коричневый напиток'),
            ('чай', 'like-tea.svg', 'горячий напиток из листьев'),
-           ('еда', 'like-food.svg', 'то, что едят'),
-           ('фильм', 'like-film.svg', 'история, которую смотрят'),
-           ('музыка', 'like-music.svg', 'то, что слушают'),
+           ('еда', 'like-food.png', 'то, что едят'),
+           ('фильм', 'like-film.png', 'история, которую смотрят'),
+           ('музыка', 'like-music.png', 'то, что слушают'),
            ('семья', 'like-family.svg', 'люди, с которыми ты живёшь'),
-           ('книга', 'like-book.svg', 'страницы с историей', 'noun'),
+           ('книга', 'like-book.png', 'страницы с историей', 'noun'),
            ('читать', 'like-read.png', 'смотреть на слова и понимать', 'verb'),
            ('слушать', 'like-listen.png', 'слышать музыку внимательно', 'verb'),
            ('смотреть', 'like-watch.png', 'видеть фильм глазами', 'verb'),
@@ -72,11 +78,11 @@ WORDS = {
            ('есть', 'like-eat.png', 'брать еду', 'verb')],
     'el': [('καφές', 'like-coffee.svg', 'ζεστό καφέ ποτό'),
            ('τσάι', 'like-tea.svg', 'ζεστό ρόφημα από φύλλα'),
-           ('φαγητό', 'like-food.svg', 'αυτό που τρως'),
-           ('ταινία', 'like-film.svg', 'μια ιστορία που βλέπεις'),
-           ('μουσική', 'like-music.svg', 'αυτό που ακούς'),
+           ('φαγητό', 'like-food.png', 'αυτό που τρως'),
+           ('ταινία', 'like-film.png', 'μια ιστορία που βλέπεις'),
+           ('μουσική', 'like-music.png', 'αυτό που ακούς'),
            ('οικογένεια', 'like-family.svg', 'οι άνθρωποι με τους οποίους ζεις'),
-           ('βιβλίο', 'like-book.svg', 'σελίδες με μια ιστορία', 'noun'),
+           ('βιβλίο', 'like-book.png', 'σελίδες με μια ιστορία', 'noun'),
            ('διαβάζω', 'like-read.png', 'κοιτάζω λέξεις και καταλαβαίνω', 'verb'),
            ('ακούω', 'like-listen.png', 'ακούω ήχο με τα αυτιά', 'verb'),
            ('βλέπω', 'like-watch.png', 'κοιτάζω μια ταινία', 'verb'),
@@ -85,6 +91,180 @@ WORDS = {
 }
 
 TABLE = {'en': {'caption': 'I love / he loves', 'head': ['Person', 'Form', 'Example'], 'rows': [['I', ('gap', 'love'), 'coffee.'], ['he', ('gap', 'loves'), 'tea.'], ['they', ('gap', 'love'), 'music.']]}, 'fr': {'caption': 'J’adore / tu adores', 'head': ['Personne', 'Forme', 'Exemple'], 'rows': [['j’', ('gap', 'adore'), 'le café.'], ['tu', ('gap', 'adores'), 'le thé.'], ['il', ('gap', 'adore'), 'la musique.']]}, 'it': {'caption': 'Adoro / adori', 'head': ['Persona', 'Forma', 'Esempio'], 'rows': [['io', ('gap', 'adoro'), 'il caffè.'], ['tu', ('gap', 'adori'), 'il tè.'], ['lei', ('gap', 'adora'), 'la musica.']]}, 'ru': {'caption': 'Я люблю / он любит', 'head': ['Кто', 'Форма', 'Пример'], 'rows': [['я', ('gap', 'люблю'), 'кофе.'], ['ты', ('gap', 'любишь'), 'чай.'], ['он', ('gap', 'любит'), 'музыку.']]}, 'el': {'caption': 'Αγαπώ / αγαπάς', 'head': ['Πρόσωπο', 'Ρήμα', 'Παράδειγμα'], 'rows': [['εγώ', ('gap', 'αγαπώ'), 'τον καφέ.'], ['εσύ', ('gap', 'αγαπάς'), 'το τσάι.'], ['αυτή', ('gap', 'αγαπά'), 'τη μουσική.']]}}
+
+
+# Three pages between the words and the grammar: the thing, then the kinds of it. Every genre is
+# taught inside a frame the deck already owns («I love …», «I read …», «I listen to …», «I watch …»),
+# because a genre word on its own is a label a learner cannot use.
+GENRES = {
+    'en': [
+        dict(key='bk', art=LIKES + 'like-book.png', title='Books and book genres', list='Books and genres',
+             words=[('novel', 'a long story in a book'), ('comic', 'a story in pictures'),
+                    ('poem', 'a short text with rhythm'),
+                    ('detective story', 'a story about a crime'),
+                    ('fairy tale', 'a story for children with magic')],
+             test=[('A long story in a book: …', ['a novel', 'a comic', 'a poem'], 0),
+                   ('A story in pictures: …', ['a comic', 'a fairy tale', 'a poem'], 0)],
+             say='I love … . I read … .'),
+        dict(key='mu', art=LIKES + 'like-music.png', title='Music and music genres', list='Music and genres',
+             words=[('pop', 'popular music with a strong melody'),
+                    ('rock', 'loud music with guitars and drums'),
+                    ('classical', 'old music for an orchestra'),
+                    ('jazz', 'music with a free rhythm'),
+                    ('rap', 'music where the singer speaks fast')],
+             test=[('Loud music with guitars and drums: …', ['rock', 'jazz', 'pop'], 0),
+                   ('Music where the singer speaks fast: …', ['rap', 'classical', 'pop'], 0)],
+             say='I love … . I listen to … .'),
+        dict(key='fl', art=LIKES + 'like-film.png', title='Films and series', list='Films and series',
+             words=[('comedy', 'a funny film'), ('drama', 'a serious story'),
+                    ('action', 'a film with fights and fast scenes'),
+                    ('horror', 'a film that makes you afraid'),
+                    ('cartoon', 'a film with drawings'),
+                    ('series', 'a story in many parts')],
+             test=[('A film that makes you afraid: …', ['horror', 'a comedy', 'a drama'], 0),
+                   ('A story in many parts: …', ['a series', 'a cartoon', 'an action film'], 0)],
+             say='I love … . I watch … .'),
+    ],
+    'fr': [
+        dict(key='bk', art=LIKES + 'like-book.png', title='Livres et genres littéraires', list='Livres et genres',
+             words=[('roman', 'une longue histoire dans un livre'),
+                    ('bande dessinée', 'une histoire en images'),
+                    ('poème', 'un texte court avec du rythme'),
+                    ('roman policier', 'une histoire avec un crime'),
+                    ('conte', 'une histoire pour enfants avec de la magie')],
+             test=[('Une longue histoire dans un livre : …', ['un roman', 'une bande dessinée', 'un poème'], 0),
+                   ('Une histoire en images : …', ['une bande dessinée', 'un conte', 'un poème'], 0)],
+             say='J’adore … . Je lis … .'),
+        dict(key='mu', art=LIKES + 'like-music.png', title='Musique et genres musicaux', list='Musique et genres',
+             words=[('pop', 'musique populaire avec une mélodie forte'),
+                    ('rock', 'musique forte avec guitares et batterie'),
+                    ('classique', 'musique ancienne pour un orchestre'),
+                    ('jazz', 'musique avec un rythme libre'),
+                    ('rap', 'musique où le chanteur parle vite')],
+             test=[('Une musique forte avec guitares et batterie : …', ['le rock', 'le jazz', 'la pop'], 0),
+                   ('Une musique où le chanteur parle vite : …', ['le rap', 'la classique', 'la pop'], 0)],
+             say='J’adore … . J’écoute … .'),
+        dict(key='fl', art=LIKES + 'like-film.png', title='Films et séries', list='Films et séries',
+             words=[('comédie', 'un film drôle'), ('drame', 'une histoire sérieuse'),
+                    ('action', 'un film avec des combats'),
+                    ('horreur', 'un film qui fait peur'),
+                    ('dessin animé', 'un film avec des dessins'),
+                    ('série', 'une histoire en plusieurs parties')],
+             test=[('Un film qui fait peur : …', ['l’horreur', 'une comédie', 'un drame'], 0),
+                   ('Une histoire en plusieurs parties : …', ['une série', 'un dessin animé', 'un film d’action'], 0)],
+             say='J’adore … . Je regarde … .'),
+    ],
+    'it': [
+        dict(key='bk', art=LIKES + 'like-book.png', title='Libri e generi letterari', list='Libri e generi',
+             words=[('romanzo', 'una storia lunga in un libro'),
+                    ('fumetto', 'una storia a immagini'),
+                    ('poesia', 'un testo breve con ritmo'),
+                    ('giallo', 'una storia con un delitto'),
+                    ('fiaba', 'una storia per bambini con la magia')],
+             test=[('Una storia lunga in un libro: …', ['un romanzo', 'un fumetto', 'una poesia'], 0),
+                   ('Una storia a immagini: …', ['un fumetto', 'una fiaba', 'una poesia'], 0)],
+             say='Adoro … . Leggo … .'),
+        dict(key='mu', art=LIKES + 'like-music.png', title='Musica e generi musicali', list='Musica e generi',
+             words=[('pop', 'musica popolare con una melodia forte'),
+                    ('rock', 'musica forte con chitarre e batteria'),
+                    ('classica', 'musica antica per un’orchestra'),
+                    ('jazz', 'musica con un ritmo libero'),
+                    ('rap', 'musica dove il cantante parla veloce')],
+             test=[('Musica forte con chitarre e batteria: …', ['il rock', 'il jazz', 'la pop'], 0),
+                   ('Musica dove il cantante parla veloce: …', ['il rap', 'la classica', 'la pop'], 0)],
+             say='Adoro … . Ascolto … .'),
+        dict(key='fl', art=LIKES + 'like-film.png', title='Film e serie', list='Film e serie',
+             words=[('commedia', 'un film divertente'), ('dramma', 'una storia seria'),
+                    ('azione', 'un film con combattimenti'),
+                    ('horror', 'un film che fa paura'),
+                    ('cartone animato', 'un film con disegni'),
+                    ('serie', 'una storia in più parti')],
+             test=[('Un film che fa paura: …', ['l’horror', 'una commedia', 'un dramma'], 0),
+                   ('Una storia in più parti: …', ['una serie', 'un cartone animato', 'un film d’azione'], 0)],
+             say='Adoro … . Guardo … .'),
+    ],
+    'ru': [
+        dict(key='bk', art=LIKES + 'like-book.png', title='Книги и жанры', list='Книги и жанры',
+             words=[('роман', 'длинная история в книге'),
+                    ('комикс', 'история в картинках'),
+                    ('стихотворение', 'короткий текст с ритмом'),
+                    ('детектив', 'история про преступление'),
+                    ('сказка', 'история для детей с волшебством')],
+             test=[('Длинная история в книге: …', ['роман', 'комикс', 'стихотворение'], 0),
+                   ('История в картинках: …', ['комикс', 'сказка', 'стихотворение'], 0)],
+             say='Я люблю … . Я читаю … .'),
+        dict(key='mu', art=LIKES + 'like-music.png', title='Музыка и жанры', list='Музыка и жанры',
+             words=[('поп', 'популярная музыка с сильной мелодией'),
+                    ('рок', 'громкая музыка с гитарами и барабанами'),
+                    ('классическая', 'старая музыка для оркестра'),
+                    ('джаз', 'музыка со свободным ритмом'),
+                    ('рэп', 'музыка, где певец быстро говорит')],
+             test=[('Громкая музыка с гитарами и барабанами: …', ['рок', 'джаз', 'поп'], 0),
+                   ('Музыка, где певец быстро говорит: …', ['рэп', 'классическая', 'поп'], 0)],
+             say='Я люблю … . Я слушаю … .'),
+        dict(key='fl', art=LIKES + 'like-film.png', title='Фильмы и сериалы', list='Фильмы и сериалы',
+             words=[('комедия', 'смешной фильм'), ('драма', 'серьёзная история'),
+                    ('боевик', 'фильм с драками и быстрыми сценами'),
+                    ('ужасы', 'фильм, который пугает'),
+                    ('мультфильм', 'фильм с рисунками'),
+                    ('сериал', 'история из нескольких частей')],
+             test=[('Фильм, который пугает: …', ['ужасы', 'комедия', 'драма'], 0),
+                   ('История из нескольких частей: …', ['сериал', 'мультфильм', 'боевик'], 0)],
+             say='Я люблю … . Я смотрю … .'),
+    ],
+    'el': [
+        dict(key='bk', art=LIKES + 'like-book.png', title='Βιβλία και λογοτεχνικά είδη', list='Βιβλία και είδη',
+             words=[('μυθιστόρημα', 'μια μεγάλη ιστορία σε βιβλίο'),
+                    ('κόμικ', 'μια ιστορία με εικόνες'),
+                    ('ποίημα', 'ένα σύντομο κείμενο με ρυθμό'),
+                    ('αστυνομικό', 'μια ιστορία με έγκλημα'),
+                    ('παραμύθι', 'μια ιστορία για παιδιά με μαγεία')],
+             test=[('Μια μεγάλη ιστορία σε βιβλίο: …', ['μυθιστόρημα', 'κόμικ', 'ποίημα'], 0),
+                   ('Μια ιστορία με εικόνες: …', ['κόμικ', 'παραμύθι', 'ποίημα'], 0)],
+             say='Αγαπώ … . Διαβάζω … .'),
+        dict(key='mu', art=LIKES + 'like-music.png', title='Μουσική και είδη μουσικής', list='Μουσική και είδη',
+             words=[('ποπ', 'δημοφιλής μουσική με δυνατή μελωδία'),
+                    ('ροκ', 'δυνατή μουσική με κιθάρες και τύμπανα'),
+                    ('κλασική', 'παλιά μουσική για ορχήστρα'),
+                    ('τζαζ', 'μουσική με ελεύθερο ρυθμό'),
+                    ('ραπ', 'μουσική όπου ο τραγουδιστής μιλάει γρήγορα')],
+             test=[('Δυνατή μουσική με κιθάρες και τύμπανα: …', ['ροκ', 'τζαζ', 'ποπ'], 0),
+                   ('Μουσική όπου ο τραγουδιστής μιλάει γρήγορα: …', ['ραπ', 'κλασική', 'ποπ'], 0)],
+             say='Αγαπώ … . Ακούω … .'),
+        dict(key='fl', art=LIKES + 'like-film.png', title='Ταινίες και σειρές', list='Ταινίες και σειρές',
+             words=[('κωμωδία', 'μια αστεία ταινία'), ('δράμα', 'μια σοβαρή ιστορία'),
+                    ('περιπέτεια', 'ταινία με μάχες και γρήγορες σκηνές'),
+                    ('τρόμου', 'ταινία που σε τρομάζει'),
+                    ('κινούμενα σχέδια', 'ταινία με ζωγραφιές'),
+                    ('σειρά', 'ιστορία σε πολλά μέρη')],
+             test=[('Ταινία που σε τρομάζει: …', ['τρόμου', 'κωμωδία', 'δράμα'], 0),
+                   ('Ιστορία σε πολλά μέρη: …', ['σειρά', 'κινούμενα σχέδια', 'περιπέτεια'], 0)],
+             say='Αγαπώ … . Βλέπω … .'),
+    ],
+}
+
+# The closing line of every language names the new kinds beside the twelve words.
+GENRE_TAIL = {
+    'en': 'the kinds: a novel, a comic, a poem — rock, jazz — a comedy, a series;',
+    'fr': 'les genres : un roman, une bande dessinée, un poème — le rock, le jazz — une comédie, une série ;',
+    'it': 'i generi: un romanzo, un fumetto, una poesia — il rock, il jazz — una commedia, una serie;',
+    'ru': 'жанры: роман, комикс, стихотворение — рок, джаз — комедия, сериал;',
+    'el': 'τα είδη: μυθιστόρημα, κόμικ, ποίημα — ροκ, τζαζ — κωμωδία, σειρά·',
+}
+
+# Slide order, and therefore the number printed on each card. The three genre pages sit right after
+# the words page; everything below them moved down by three, so the number is computed here once
+# instead of being hand-edited in five languages.
+ORDER = ['s1', 's2', 'bk', 'mu', 'fl', 'g1', 'g2', 'pr', 'snd', 'srt', 'rd', 'd', 'f', 'w', 'e']
+
+
+def number_titles(t, lang):
+    import re
+    for index, key in enumerate(ORDER, start=1):
+        if t.get(key):
+            t[key] = re.sub(r'^\d+\.\s*', f'{index}. ', t[key])
+    for page in GENRES[lang]:
+        t[page['key']] = f'{ORDER.index(page["key"]) + 1}. {page["title"]}'
 
 
 SLUGS = {
@@ -378,8 +558,34 @@ T['el'] = dict(
 def build(lang):
     t = T[lang]
     s = S[lang]
+    number_titles(t, lang)
+    closing = list(t['e_bullets'])
+    if GENRE_TAIL[lang] not in closing:
+        closing.append(GENRE_TAIL[lang])
     words = [word(lang, row[0], LIKES + ICON_SMALL.get(row[1], row[1]), row[2],
                  pos=(row[3] if len(row) > 3 else 'noun')) for row in WORDS[lang]]
+
+    # The thing, then the kinds of it: five genres of book, five of music, six of film, each list
+    # practised in the frame the deck already owns and then said out loud.
+    genre_slides = [
+        (t[page['key']], 'input', [
+            # The page opens on the drawing of the thing, so a genre is never an abstract label: the
+            # book, the notes, the film frame are the picture the word row already uses.
+            image(page['art'], page['list']),
+            ins(s['words'].format(n=len(page['words']))),
+            # No COSYdata id on a genre row: the dictionary files «rock» as a piece of stone and
+            # «action» as something you do, and a genre page that says «rock — a hard piece of stone»
+            # is worse than one with no link at all. The genre senses have to be authored in
+            # COSYdata before these rows can point at them.
+            vocab(page['list'], lang, [dict(word=w, icon='', pos='noun', definition=d, cosydata='')
+                                       for w, d in page['words']]),
+            ins(s['choose']),
+            test(page['test']),
+            ins(s['speak']),
+            para(page['say']),
+            rec(60),
+        ]) for page in GENRES[lang]
+    ]
 
     slides = [
         # The banner is the picture, the exchange is the task: the learner says what they love in
@@ -398,6 +604,7 @@ def build(lang):
             ins(s['pairs']),
             pairs(f'{lang}-w1l6-pairs', t['pairs']),
         ]),
+    ] + genre_slides + [
         (t['g1'], 'grammar', [
             ins(s['rule']),
             bullets(t['g1_bullets']),
@@ -474,7 +681,7 @@ def build(lang):
         ]),
         (t['e'], 'cool-down', [
             ins(s['end']),
-            bullets(t['e_bullets']),
+            bullets(closing),
             ins(s['write']),
             essay(t['e_essay']),
             ins(s['homework'].format(task=t['e_home'])),

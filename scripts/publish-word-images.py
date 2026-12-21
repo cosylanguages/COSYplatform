@@ -19,23 +19,31 @@ import os
 import shutil
 import sys
 
-# The five verbs of lesson 6 (week 1, « I love these things »): the picture and the headword it
-# belongs to in each language the platform ships.
+# The words of lesson 6 (week 1, « I love these things »): the picture and the headword it belongs
+# to in each language the platform ships. The second field is the form the entry must have, because
+# the same headword is often filed twice («book» the thing and «book» the verb).
 WORDS = [
-    ('like-read', {'en': 'read', 'fr': 'lire', 'it': 'leggere', 'ru': 'читать', 'el': 'διαβάζω'}),
-    ('like-listen', {'en': 'listen to', 'fr': 'écouter', 'it': 'ascoltare', 'ru': 'слушать', 'el': 'ακούω'}),
-    ('like-watch', {'en': 'watch', 'fr': 'regarder', 'it': 'guardare', 'ru': 'смотреть', 'el': 'βλέπω'}),
-    ('like-drink', {'en': 'drink', 'fr': 'boire', 'it': 'bere', 'ru': 'пить', 'el': 'πίνω'}),
-    ('like-eat', {'en': 'eat', 'fr': 'manger', 'it': 'mangiare', 'ru': 'есть', 'el': 'τρώω'}),
+    ('like-read', 'verb', {'en': 'read', 'fr': 'lire', 'it': 'leggere', 'ru': 'читать', 'el': 'διαβάζω'}),
+    ('like-listen', 'verb', {'en': 'listen to', 'fr': 'écouter', 'it': 'ascoltare', 'ru': 'слушать', 'el': 'ακούω'}),
+    ('like-watch', 'verb', {'en': 'watch', 'fr': 'regarder', 'it': 'guardare', 'ru': 'смотреть', 'el': 'βλέπω'}),
+    ('like-drink', 'verb', {'en': 'drink', 'fr': 'boire', 'it': 'bere', 'ru': 'пить', 'el': 'πίνω'}),
+    ('like-eat', 'verb', {'en': 'eat', 'fr': 'manger', 'it': 'mangiare', 'ru': 'есть', 'el': 'τρώω'}),
+    ('like-book', 'noun', {'en': 'book', 'fr': 'livre', 'it': 'libro', 'ru': 'книга', 'el': 'βιβλίο'}),
+    ('like-music', 'noun', {'en': 'music', 'fr': 'musique', 'it': 'musica', 'ru': 'музыка', 'el': 'μουσική'}),
+    ('like-film', 'noun', {'en': 'film', 'fr': 'film', 'it': 'film', 'ru': 'фильм', 'el': 'ταινία'}),
+    ('like-food', 'noun', {'en': 'food', 'fr': 'nourriture', 'it': 'cibo', 'ru': 'еда', 'el': 'φαγητό'}),
 ]
 
 SOURCE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                       'lessons', '_media', 'likes')
 
 
-# «watch» is also a wristwatch and «drink» also a noun, so a headword alone would stamp the wrong
-# entry: the picture belongs to the action, and only a verb entry gets it.
-VERB_FORMS = {'verb', 'phrasal_verb', 'verb_phrase'}
+# «watch» is also a wristwatch and «book» is also a verb, so a headword alone would stamp the wrong
+# entry: the picture belongs to the sense the deck teaches.
+FORMS = {
+    'verb': {'verb', 'phrasal_verb', 'verb_phrase'},
+    'noun': {'noun'},
+}
 
 
 def headword(entry):
@@ -43,6 +51,19 @@ def headword(entry):
         value = entry.get(key)
         if isinstance(value, str):
             return value.strip().lower()
+    return ''
+
+
+def level_of(path, entry):
+    """The band an entry is filed at: its own field, else the folder it sits in."""
+    value = entry.get('level')
+    if isinstance(value, str) and value.strip():
+        return value.strip().lower()
+    parts = path.replace('\\', '/').split('/')
+    if 'vocabulary' in parts:
+        index = parts.index('vocabulary')
+        if index + 2 < len(parts):
+            return parts[index + 2].lower()
     return ''
 
 
@@ -90,19 +111,24 @@ def scan(cosydata):
 def plan(cosydata, source):
     """Every (path, index, entry, image) the run would stamp."""
     wanted = {}
-    for stem, by_language in WORDS:
+    for stem, kind, by_language in WORDS:
         for language, word in by_language.items():
-            wanted.setdefault((language, word), []).append(f'images/words/{stem}.png')
+            wanted.setdefault((language, word), []).append((f'images/words/{stem}.png', kind))
     found, missing, skipped = [], {}, []
     for path, language, index, entry in scan(cosydata):
         word = headword(entry)
         images = wanted.get((language, word))
         if not images:
             continue
-        if form(entry) not in VERB_FORMS:
+        # The drawings belong to the A1 lesson that teaches them. A noun's sense changes with the
+        # level - «book» at B1 is the accounts, not the story - so a noun is stamped at A1 only.
+        if level_of(path, entry) != 'a1':
+            continue
+        if not any(form(entry) in FORMS[kind] for _, kind in images):
             skipped.append((path, entry))
             continue
-        for image in images:
+        images = [(image, kind) for image, kind in images if form(entry) in FORMS[kind]]
+        for image, _ in images:
             if not os.path.exists(os.path.join(source, os.path.basename(image))):
                 missing.setdefault(image, 0)
                 missing[image] += 1
@@ -158,7 +184,7 @@ def main(argv=None):
     for path, _, entry, image in rows:
         print(f'{os.path.relpath(path, args.cosydata)}: {entry.get("id")} -> {image}')
     for path, entry in skipped:
-        print(f'skipped (not a verb): {entry.get("id")} in {os.path.relpath(path, args.cosydata)}')
+        print(f'skipped (wrong form): {entry.get("id")} in {os.path.relpath(path, args.cosydata)}')
     for image, count in sorted(missing.items()):
         print(f'missing drawing: {image} ({count} entries left alone)')
 

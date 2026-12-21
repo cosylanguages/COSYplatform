@@ -12,11 +12,11 @@
     <cosy-match id="el-w1l6-match">
       <cosy-match-item src="lessons/_media/likes/like-coffee.svg" alt="1" answer="καφές"/>
       <cosy-match-item src="lessons/_media/likes/like-tea.svg" alt="2" answer="τσάι"/>
-      <cosy-match-item src="lessons/_media/likes/like-food.svg" alt="3" answer="φαγητό"/>
-      <cosy-match-item src="lessons/_media/likes/like-film.svg" alt="4" answer="ταινία"/>
-      <cosy-match-item src="lessons/_media/likes/like-music.svg" alt="5" answer="μουσική"/>
+      <cosy-match-item src="lessons/_media/likes/like-food.png" alt="3" answer="φαγητό"/>
+      <cosy-match-item src="lessons/_media/likes/like-film.png" alt="4" answer="ταινία"/>
+      <cosy-match-item src="lessons/_media/likes/like-music.png" alt="5" answer="μουσική"/>
       <cosy-match-item src="lessons/_media/likes/like-family.svg" alt="6" answer="οικογένεια"/>
-      <cosy-match-item src="lessons/_media/likes/like-book.svg" alt="7" answer="βιβλίο"/>
+      <cosy-match-item src="lessons/_media/likes/like-book.png" alt="7" answer="βιβλίο"/>
       <cosy-match-item src="lessons/_media/likes/like-read.png" alt="8" answer="διαβάζω"/>
       <cosy-match-item src="lessons/_media/likes/like-listen.png" alt="9" answer="ακούω"/>
       <cosy-match-item src="lessons/_media/likes/like-watch.png" alt="10" answer="βλέπω"/>
@@ -25,18 +25,18 @@
       </cosy-match>
     <cosy-instruction>📚 12 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
     <cosy-vocabulary title="Τι αγαπώ και τι κάνω" language="el">
-      <cosy-vocabulary-item word="καφές" icon="lessons/_media/likes/like-coffee.svg" pos="noun" cosydata="" definition="ζεστό καφέ ποτό"/>
-      <cosy-vocabulary-item word="τσάι" icon="lessons/_media/likes/like-tea.svg" pos="noun" cosydata="" definition="ζεστό ρόφημα από φύλλα"/>
-      <cosy-vocabulary-item word="φαγητό" icon="lessons/_media/likes/like-food.svg" pos="noun" cosydata="" definition="αυτό που τρως"/>
-      <cosy-vocabulary-item word="ταινία" icon="lessons/_media/likes/like-film.svg" pos="noun" cosydata="" definition="μια ιστορία που βλέπεις"/>
-      <cosy-vocabulary-item word="μουσική" icon="lessons/_media/likes/like-music.svg" pos="noun" cosydata="" definition="αυτό που ακούς"/>
-      <cosy-vocabulary-item word="οικογένεια" icon="lessons/_media/likes/like-family.svg" pos="noun" cosydata="" definition="οι άνθρωποι με τους οποίους ζεις"/>
-      <cosy-vocabulary-item word="βιβλίο" icon="lessons/_media/likes/like-book.svg" pos="noun" cosydata="" definition="σελίδες με μια ιστορία"/>
-      <cosy-vocabulary-item word="διαβάζω" icon="lessons/_media/likes/like-read-icon.png" pos="verb" cosydata="" definition="κοιτάζω λέξεις και καταλαβαίνω"/>
-      <cosy-vocabulary-item word="ακούω" icon="lessons/_media/likes/like-listen-icon.png" pos="verb" cosydata="" definition="ακούω ήχο με τα αυτιά"/>
-      <cosy-vocabulary-item word="βλέπω" icon="lessons/_media/likes/like-watch-icon.png" pos="verb" cosydata="" definition="κοιτάζω μια ταινία"/>
-      <cosy-vocabulary-item word="πίνω" icon="lessons/_media/likes/like-drink-icon.png" pos="verb" cosydata="" definition="παίρνω καφέ ή τσάι"/>
-      <cosy-vocabulary-item word="τρώω" icon="lessons/_media/likes/like-eat-icon.png" pos="verb" cosydata="" definition="παίρνω φαγητό"/>
+      <cosy-vocabulary-item word="καφές" icon="lessons/_media/likes/like-coffee.svg" pos="noun" cosydata="el:kafes:noun" definition="ένα ζεστό σκούρο ρόφημα" example="Καφές!"/>
+      <cosy-vocabulary-item word="τσάι" icon="lessons/_media/likes/like-tea.svg" pos="noun" cosydata="el:tsai:noun" definition="ένα ζεστό ρόφημα από φύλλα" example="Τσάι!"/>
+      <cosy-vocabulary-item word="φαγητό" icon="lessons/_media/likes/like-food-icon.png" pos="noun" cosydata="el:fagito:noun" definition="τροφή που τρώμε" example="Το φαγητό είναι έτοιμο στις οκτώ."/>
+      <cosy-vocabulary-item word="ταινία" icon="lessons/_media/likes/like-film-icon.png" pos="noun" cosydata="el:tainia:noun" definition="κινηματογραφικό έργο" example="Βλέπουμε μια ωραία ταινία."/>
+      <cosy-vocabulary-item word="μουσική" icon="lessons/_media/likes/like-music-icon.png" pos="noun" cosydata="el:mousiki:noun" definition="τέχνη των ήχων" example="Η μουσική με βοηθά να χαλαρώσω."/>
+      <cosy-vocabulary-item word="οικογένεια" icon="lessons/_media/likes/like-family.svg" pos="noun" cosydata="el:oikogeneia:noun" definition="σύνολο ανθρώπων που συνδέονται με συγγένεια" example="Έχουμε μεγάλη και αγαπημένη οικογένεια."/>
+      <cosy-vocabulary-item word="βιβλίο" icon="lessons/_media/likes/like-book-icon.png" pos="noun" cosydata="el:vivlio:noun" definition="έντυπο με γραμμένες σελίδες" example="Διαβάζω ένα ενδιαφέρον βιβλίο."/>
+      <cosy-vocabulary-item word="διαβάζω" icon="lessons/_media/likes/like-read-icon.png" pos="verb" cosydata="el:diavazo:verb" definition="κατανοώ γραπτό κείμενο" example="Διαβάζω ένα βιβλίο το βράδυ."/>
+      <cosy-vocabulary-item word="ακούω" icon="lessons/_media/likes/like-listen-icon.png" pos="verb" cosydata="el:akoyo:verb" definition="αντιλαμβάνομαι ήχους" example="Ακούω προσεκτικά τι μου λες."/>
+      <cosy-vocabulary-item word="βλέπω" icon="lessons/_media/likes/like-watch-icon.png" pos="verb" cosydata="el:vlepo:verb" definition="αντιλαμβάνομαι με τα μάτια" example="Βλέπω μια όμορφη εικόνα."/>
+      <cosy-vocabulary-item word="πίνω" icon="lessons/_media/likes/like-drink-icon.png" pos="verb" cosydata="el:pino:verb" definition="καταπίνω υγρό" example="Πίνω πολύ νερό το καλοκαίρι."/>
+      <cosy-vocabulary-item word="τρώω" icon="lessons/_media/likes/like-eat-icon.png" pos="verb" cosydata="el:troo:verb" definition="καταναλώνω τροφή" example="Τρώω μήλο για δεκατιανό."/>
       </cosy-vocabulary>
     <cosy-instruction>↔️ Ένωσε τα ζευγάρια.</cosy-instruction>
     <cosy-pairs id="el-w1l6-pairs">
@@ -48,7 +48,98 @@
       </cosy-pairs>
   </cosy-slide>
 
-  <cosy-slide id="el-a1-w1-l6-agapo-afta-s3" title="3. Αγαπώ / Δεν αγαπώ" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
+  <cosy-slide id="el-a1-w1-l6-agapo-afta-s3" title="3. Βιβλία και λογοτεχνικά είδη" stage="input">
+    <cosy-image src="lessons/_media/likes/like-book.png" alt="Βιβλία και είδη"/>
+    <cosy-instruction>📚 5 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
+    <cosy-vocabulary title="Βιβλία και είδη" language="el">
+      <cosy-vocabulary-item word="μυθιστόρημα" pos="noun" cosydata="" definition="μια μεγάλη ιστορία σε βιβλίο"/>
+      <cosy-vocabulary-item word="κόμικ" pos="noun" cosydata="" definition="μια ιστορία με εικόνες"/>
+      <cosy-vocabulary-item word="ποίημα" pos="noun" cosydata="" definition="ένα σύντομο κείμενο με ρυθμό"/>
+      <cosy-vocabulary-item word="αστυνομικό" pos="noun" cosydata="" definition="μια ιστορία με έγκλημα"/>
+      <cosy-vocabulary-item word="παραμύθι" pos="noun" cosydata="" definition="μια ιστορία για παιδιά με μαγεία"/>
+      </cosy-vocabulary>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Μια μεγάλη ιστορία σε βιβλίο: …</cosy-test-question-text>
+            <cosy-test-item correct="true">μυθιστόρημα</cosy-test-item>
+            <cosy-test-item>κόμικ</cosy-test-item>
+            <cosy-test-item>ποίημα</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Μια ιστορία με εικόνες: …</cosy-test-question-text>
+            <cosy-test-item correct="true">κόμικ</cosy-test-item>
+            <cosy-test-item>παραμύθι</cosy-test-item>
+            <cosy-test-item>ποίημα</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🗣️ Πες το δυνατά.</cosy-instruction>
+    <p>Αγαπώ … . Διαβάζω … .</p>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w1-l6-agapo-afta-s4" title="4. Μουσική και είδη μουσικής" stage="input">
+    <cosy-image src="lessons/_media/likes/like-music.png" alt="Μουσική και είδη"/>
+    <cosy-instruction>📚 5 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
+    <cosy-vocabulary title="Μουσική και είδη" language="el">
+      <cosy-vocabulary-item word="ποπ" pos="noun" cosydata="" definition="δημοφιλής μουσική με δυνατή μελωδία"/>
+      <cosy-vocabulary-item word="ροκ" pos="noun" cosydata="" definition="δυνατή μουσική με κιθάρες και τύμπανα"/>
+      <cosy-vocabulary-item word="κλασική" pos="noun" cosydata="" definition="παλιά μουσική για ορχήστρα"/>
+      <cosy-vocabulary-item word="τζαζ" pos="noun" cosydata="" definition="μουσική με ελεύθερο ρυθμό"/>
+      <cosy-vocabulary-item word="ραπ" pos="noun" cosydata="" definition="μουσική όπου ο τραγουδιστής μιλάει γρήγορα"/>
+      </cosy-vocabulary>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Δυνατή μουσική με κιθάρες και τύμπανα: …</cosy-test-question-text>
+            <cosy-test-item correct="true">ροκ</cosy-test-item>
+            <cosy-test-item>τζαζ</cosy-test-item>
+            <cosy-test-item>ποπ</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Μουσική όπου ο τραγουδιστής μιλάει γρήγορα: …</cosy-test-question-text>
+            <cosy-test-item correct="true">ραπ</cosy-test-item>
+            <cosy-test-item>κλασική</cosy-test-item>
+            <cosy-test-item>ποπ</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🗣️ Πες το δυνατά.</cosy-instruction>
+    <p>Αγαπώ … . Ακούω … .</p>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w1-l6-agapo-afta-s5" title="5. Ταινίες και σειρές" stage="input">
+    <cosy-image src="lessons/_media/likes/like-film.png" alt="Ταινίες και σειρές"/>
+    <cosy-instruction>📚 6 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
+    <cosy-vocabulary title="Ταινίες και σειρές" language="el">
+      <cosy-vocabulary-item word="κωμωδία" pos="noun" cosydata="" definition="μια αστεία ταινία"/>
+      <cosy-vocabulary-item word="δράμα" pos="noun" cosydata="" definition="μια σοβαρή ιστορία"/>
+      <cosy-vocabulary-item word="περιπέτεια" pos="noun" cosydata="" definition="ταινία με μάχες και γρήγορες σκηνές"/>
+      <cosy-vocabulary-item word="τρόμου" pos="noun" cosydata="" definition="ταινία που σε τρομάζει"/>
+      <cosy-vocabulary-item word="κινούμενα σχέδια" pos="noun" cosydata="" definition="ταινία με ζωγραφιές"/>
+      <cosy-vocabulary-item word="σειρά" pos="noun" cosydata="" definition="ιστορία σε πολλά μέρη"/>
+      </cosy-vocabulary>
+    <cosy-instruction>✍️ Διάλεξε.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Ταινία που σε τρομάζει: …</cosy-test-question-text>
+            <cosy-test-item correct="true">τρόμου</cosy-test-item>
+            <cosy-test-item>κωμωδία</cosy-test-item>
+            <cosy-test-item>δράμα</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Ιστορία σε πολλά μέρη: …</cosy-test-question-text>
+            <cosy-test-item correct="true">σειρά</cosy-test-item>
+            <cosy-test-item>κινούμενα σχέδια</cosy-test-item>
+            <cosy-test-item>περιπέτεια</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🗣️ Πες το δυνατά.</cosy-instruction>
+    <p>Αγαπώ … . Βλέπω … .</p>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-a1-w1-l6-agapo-afta-s6" title="6. Αγαπώ / Δεν αγαπώ" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
     <cosy-instruction>🔑 Διάβασε τον κανόνα.</cosy-instruction>
     <ul>
           <li><strong>Αγαπώ τον</strong> καφέ. · <strong>Δεν αγαπώ το</strong> τσάι.</li>
@@ -103,7 +194,7 @@
     </cosy-table>
   </cosy-slide>
 
-  <cosy-slide id="el-a1-w1-l6-agapo-afta-s4" title="4. Αυτός αγαπά, αυτή αγαπά, η οικογένειά μου αγαπά" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
+  <cosy-slide id="el-a1-w1-l6-agapo-afta-s7" title="7. Αυτός αγαπά, αυτή αγαπά, η οικογένειά μου αγαπά" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
     <cosy-instruction>🔑 Διάβασε τον κανόνα.</cosy-instruction>
     <ul>
           <li><strong>Αυτός αγαπά τον</strong> καφέ. · <strong>Αυτή αγαπά το</strong> τσάι.</li>
@@ -135,7 +226,7 @@
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/el/grammar/a1/topics/tinos-i-ktitiki-ptosi.html" label="Ο κανόνας: οι αντωνυμίες"/>
   </cosy-slide>
 
-  <cosy-slide id="el-a1-w1-l6-agapo-afta-s5" title="5. Το τεστ" stage="practice" banner="lessons/_media/banners/el-practice.jpg">
+  <cosy-slide id="el-a1-w1-l6-agapo-afta-s8" title="8. Το τεστ" stage="practice" banner="lessons/_media/banners/el-practice.jpg">
     <cosy-instruction>✅ Το κατάλαβες;</cosy-instruction>
     <cosy-test>
           <cosy-test-question>
@@ -184,7 +275,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="el-a1-w1-l6-agapo-afta-s6" title="6. Οι ήχοι: το «γ» του αγαπώ" stage="pronunciation" banner="lessons/_media/banners/el-pronunciation.jpg">
+  <cosy-slide id="el-a1-w1-l6-agapo-afta-s9" title="9. Οι ήχοι: το «γ» του αγαπώ" stage="pronunciation" banner="lessons/_media/banners/el-pronunciation.jpg">
     <cosy-instruction>🔊 Άκου. Επανάλαβε μαζί μου.</cosy-instruction>
     <cosy-blockquote>αγαπώ /aɣaˈpo/ — «γ» = /ɣ/
     αρέσει /aˈre.si/ — «σ» = /s/
@@ -213,7 +304,7 @@
     <cosy-record time="60"/>
   </cosy-slide>
 
-  <cosy-slide id="el-a1-w1-l6-agapo-afta-s7" title="7. Ποτά, φαγητό, μουσική και ταινίες" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
+  <cosy-slide id="el-a1-w1-l6-agapo-afta-s10" title="10. Ποτά, φαγητό, μουσική και ταινίες" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
     <cosy-instruction>📦 Βάλε κάθε λέξη στο κουτί της.</cosy-instruction>
     <cosy-sort id="el-w1l6-sort">
       <cosy-sort-box label="ποτά" emoji="🥤"/>
@@ -228,7 +319,7 @@
       </cosy-sort>
   </cosy-slide>
 
-  <cosy-slide id="el-a1-w1-l6-agapo-afta-s8" title="8. Διάβασε: τι αγαπάμε" stage="reading" banner="lessons/_media/banners/el-reading.jpg">
+  <cosy-slide id="el-a1-w1-l6-agapo-afta-s11" title="11. Διάβασε: τι αγαπάμε" stage="reading" banner="lessons/_media/banners/el-reading.jpg">
     <cosy-instruction>👀 Κοίτα τον τίτλο. Ποιοι είναι στο κείμενο;</cosy-instruction>
     <cosy-reading id="el-w1l6-reading" title="Η οικογένειά μου και εγώ" words="85">
       <cosy-reading-line>Αγαπώ τον καφέ, αλλά δεν αγαπώ το τσάι.</cosy-reading-line>
@@ -279,7 +370,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="el-a1-w1-l6-agapo-afta-s9" title="9. Ο διάλογος: τι αγαπάς;" stage="input" banner="lessons/_media/banners/el-dialogue.jpg">
+  <cosy-slide id="el-a1-w1-l6-agapo-afta-s12" title="12. Ο διάλογος: τι αγαπάς;" stage="input" banner="lessons/_media/banners/el-dialogue.jpg">
     <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
     <cosy-blockquote>A: Τι αγαπάς;
     B: Αγαπώ τον καφέ και αγαπώ τις ταινίες.
@@ -289,10 +380,10 @@
     B: Κανείς δεν είναι τέλειος!</cosy-blockquote>
     <cosy-instruction>📚 4 λέξεις. Διάβασε τι σημαίνουν.</cosy-instruction>
     <cosy-vocabulary title="Νέες λέξεις" language="el">
-      <cosy-vocabulary-item word="πολύ" pos="noun" cosydata="" definition="πάρα πολύ" example="Αγαπώ πολύ τη μουσική."/>
-      <cosy-vocabulary-item word="επίσης" pos="noun" cosydata="" definition="και αυτό" example="Η οικογένειά μου αγαπά επίσης τη μουσική."/>
+      <cosy-vocabulary-item word="πολύ" pos="determiner" cosydata="el:poly:determiner" definition="Ποσοτικός προσδιορισμός ουδέτερου γένους για μεγάλη ποσότητα." example="Πολύ νερό χρειάζεται."/>
+      <cosy-vocabulary-item word="επίσης" pos="adverb" cosydata="el:episis:adverb" definition="ακόμη, επιπλέον" example="Θέλω επίσης ένα ποτήρι νερό."/>
       <cosy-vocabulary-item word="κανείς" pos="noun" cosydata="" definition="ούτε ένας" example="Κανείς δεν είναι τέλειος."/>
-      <cosy-vocabulary-item word="τι" pos="noun" cosydata="" definition="η ερώτηση για πράγμα" example="Τι αγαπάς;"/>
+      <cosy-vocabulary-item word="τι" pos="pronoun" cosydata="el:ti:pronoun" definition="ερωτηματική λέξη για πράγματα" example="Τι κάνεις αυτή τη στιγμή;"/>
       </cosy-vocabulary>
     <cosy-instruction>✅ Το κατάλαβες;</cosy-instruction>
     <cosy-test>
@@ -319,7 +410,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="el-a1-w1-l6-agapo-afta-s10" title="10. Ρώτα τρία πρόσωπα" stage="practice" banner="lessons/_media/banners/el-practice.jpg">
+  <cosy-slide id="el-a1-w1-l6-agapo-afta-s13" title="13. Ρώτα τρία πρόσωπα" stage="practice" banner="lessons/_media/banners/el-practice.jpg">
     <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
     <cosy-blockquote>A: Αγαπάς τον καφέ;
     B: Ναι, αγαπώ τον καφέ.
@@ -333,7 +424,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="el-a1-w1-l6-agapo-afta-s11" title="11. Εγώ και η οικογένειά μου" stage="freer-practice" banner="lessons/_media/banners/el-speaking.jpg">
+  <cosy-slide id="el-a1-w1-l6-agapo-afta-s14" title="14. Εγώ και η οικογένειά μου" stage="freer-practice" banner="lessons/_media/banners/el-speaking.jpg">
     <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
     <cosy-blockquote>Αγαπώ τον καφέ και αγαπώ τις ταινίες.
     Δεν αγαπώ το κρύο τσάι.
@@ -345,13 +436,14 @@
     <cosy-record time="120"/>
   </cosy-slide>
 
-  <cosy-slide id="el-a1-w1-l6-agapo-afta-s12" title="12. Το τέλος" stage="cool-down" banner="lessons/_media/banners/el-outro.jpg">
+  <cosy-slide id="el-a1-w1-l6-agapo-afta-s15" title="15. Το τέλος" stage="cool-down" banner="lessons/_media/banners/el-outro.jpg">
     <cosy-instruction>✅ Σήμερα ξέρεις:</cosy-instruction>
     <ul>
           <li>δώδεκα λέξεις: καφές, τσάι, φαγητό, ταινία, μουσική, οικογένεια, βιβλίο — και τα ρήματα διαβάζω, ακούω, βλέπω, πίνω, τρώω·</li>
           <li>αγαπώ / δεν αγαπώ / αγαπάς;</li>
           <li>αυτός αγαπά, αυτή αγαπά, η οικογένειά μου αγαπά·</li>
           <li>το αγαπώ είναι πιο δυνατό από το μου αρέσει· «πολύ», «επίσης», «Τι αγαπάς;».</li>
+          <li>τα είδη: μυθιστόρημα, κόμικ, ποίημα — ροκ, τζαζ — κωμωδία, σειρά·</li>
         </ul>
     <cosy-instruction>✍️ Γράψε.</cosy-instruction>
     <cosy-essay>

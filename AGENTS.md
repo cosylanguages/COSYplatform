@@ -3859,6 +3859,33 @@ are `lessons/_media/likes/like-{read,listen,watch,drink,eat}.png`, prepared by
 128-colour palette, 32-55 KB each). Only `like-book.svg` and the six nouns are still OpenMoji, so
 the board is two styles until the rest arrive — expected, not a bug, exactly as the people set was.
 
+**The four nouns are commissioned drawings too, and each one has a page of its kinds.** `book`,
+`music`, `film` and `food` replaced their OpenMoji SVGs (`like-book.svg` and friends are deleted;
+`like-<noun>.png` is the figure, `like-<noun>-icon.png` the 300 px square for the row). Lesson 6
+then grew three pages between the twelve words and the first rule — *3. Books and book genres*
+(5), *4. Music and music genres* (5), *5. Films and series* (6) — each opening on the drawing of
+its thing, then a `cosy-vocabulary` of the genres, two `cosy-test` questions that define a genre
+(`A long story in a book: …`), a speaking frame that reuses the deck's own verb (`I love … . I read
+… .`) and a recording. The deck is fifteen cards; `number_titles()` renumbers every card from the
+`ORDER` list, because the number is printed on the card and hand-editing it in five languages is
+how a deck ends up with two card 9s. `tests/week1-genres.test.js` holds the shape (three pages,
+5/5/6, one right answer per question, a recording, no dictionary id on a genre row).
+
+**A genre row carries no COSYdata id, on purpose.** The dictionary files «rock» as *a hard piece of
+stone* and «action» as *something that you do*, so linking the row would put the wrong sense on the
+page; the row keeps its authored definition until COSYdata has the genre senses. Two words the
+deck *does* teach needed the opposite fix: COSYdata files the verb after the noun, so `_SENSE` in
+`common.py` pins `('en', 'film')` and `('en', 'book')` to `noun` — without them the rebuilt deck
+read «film — to record moving pictures with a camera» and «book — to reserve a seat».
+
+**A slide whose subject is its picture shows the picture, not a banner.** `section_kind()` gives an
+`input` slide a banner only when it carries `cosy-match`/`cosy-pairs`, so the three genre pages had
+none, and the banner test said every slide must have one. Widening the classifier put the *book*
+banner on the music and film pages and touched 64 other decks, so the rule changed instead: a slide
+shows a **picture**, a banner or an inline `cosy-image` (`tests/week-deck-banners.test.js`). The
+`task-*.png` set has no cinema art at all — `task-listening.jpg` is the only musical one — which is
+the other reason a drawing is the right answer here.
+
 **A full figure is a sliver in a word-list row, so the five carry a second, square crop.**
 `prepare-word-image.py` grew `--square --side N --focus x,y`, which crops a square around the
 gesture (`0.55,0.40` for read, `0.50,0.22` for listen, `0.79,0.45` for watch — the television, not
@@ -3882,9 +3909,14 @@ and it refuses a headword that is not a verb, which is what keeps `en:watch:noun
 and `en:read:noun` (a reading) on their emoji; those matches are printed as `skipped (not a verb)`
 rather than dropped silently.
 
-**Run and published (COSYdata f9189b1):** 25 entries — five verbs × five languages — now carry
-`images/words/like-<verb>.png`, with `npm run build` regenerating the search indexes, the PWA
-service workers, `stats.json` and the exports. The dictionary's own `npm run validate` passes.
+**Run and published (COSYdata f9189b1, e35b12f):** 45 entries — five verbs and four nouns × five
+languages — now carry `images/words/like-*.png`, with `npm run build` regenerating the search
+indexes, the PWA service workers, `stats.json` and the exports. The dictionary's own
+`npm run validate` passes. The script now takes the form each drawing belongs to
+(`('like-book', 'noun', …)`) and stamps at **A1 only**: the first run put the story book on
+`en:book:noun` at B1, which is the accounts. Eight English A1 definitions the deck had been
+showing were rewritten in the same pass because they were not sentences («to look at comprehend
+words», «Read book every evening in bed.», «to look at for time»).
 `emoji` stays on the entry as the fallback, which is how the greeting and café words are filed, so
 "replaces the emoji" means the card shows the drawing, not that the emoji field is gone.
 

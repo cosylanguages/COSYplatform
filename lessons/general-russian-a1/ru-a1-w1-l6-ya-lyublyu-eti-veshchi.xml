@@ -12,11 +12,11 @@
     <cosy-match id="ru-w1l6-match">
       <cosy-match-item src="lessons/_media/likes/like-coffee.svg" alt="1" answer="кофе"/>
       <cosy-match-item src="lessons/_media/likes/like-tea.svg" alt="2" answer="чай"/>
-      <cosy-match-item src="lessons/_media/likes/like-food.svg" alt="3" answer="еда"/>
-      <cosy-match-item src="lessons/_media/likes/like-film.svg" alt="4" answer="фильм"/>
-      <cosy-match-item src="lessons/_media/likes/like-music.svg" alt="5" answer="музыка"/>
+      <cosy-match-item src="lessons/_media/likes/like-food.png" alt="3" answer="еда"/>
+      <cosy-match-item src="lessons/_media/likes/like-film.png" alt="4" answer="фильм"/>
+      <cosy-match-item src="lessons/_media/likes/like-music.png" alt="5" answer="музыка"/>
       <cosy-match-item src="lessons/_media/likes/like-family.svg" alt="6" answer="семья"/>
-      <cosy-match-item src="lessons/_media/likes/like-book.svg" alt="7" answer="книга"/>
+      <cosy-match-item src="lessons/_media/likes/like-book.png" alt="7" answer="книга"/>
       <cosy-match-item src="lessons/_media/likes/like-read.png" alt="8" answer="читать"/>
       <cosy-match-item src="lessons/_media/likes/like-listen.png" alt="9" answer="слушать"/>
       <cosy-match-item src="lessons/_media/likes/like-watch.png" alt="10" answer="смотреть"/>
@@ -25,18 +25,18 @@
       </cosy-match>
     <cosy-instruction>📚 12 слов. Прочитай, что они значат.</cosy-instruction>
     <cosy-vocabulary title="Что я люблю и что делаю" language="ru">
-      <cosy-vocabulary-item word="кофе" icon="lessons/_media/likes/like-coffee.svg" pos="noun" cosydata="" definition="горячий коричневый напиток"/>
-      <cosy-vocabulary-item word="чай" icon="lessons/_media/likes/like-tea.svg" pos="noun" cosydata="" definition="горячий напиток из листьев"/>
-      <cosy-vocabulary-item word="еда" icon="lessons/_media/likes/like-food.svg" pos="noun" cosydata="" definition="то, что едят"/>
-      <cosy-vocabulary-item word="фильм" icon="lessons/_media/likes/like-film.svg" pos="noun" cosydata="" definition="история, которую смотрят"/>
-      <cosy-vocabulary-item word="музыка" icon="lessons/_media/likes/like-music.svg" pos="noun" cosydata="" definition="то, что слушают"/>
-      <cosy-vocabulary-item word="семья" icon="lessons/_media/likes/like-family.svg" pos="noun" cosydata="" definition="люди, с которыми ты живёшь"/>
-      <cosy-vocabulary-item word="книга" icon="lessons/_media/likes/like-book.svg" pos="noun" cosydata="" definition="страницы с историей"/>
-      <cosy-vocabulary-item word="читать" icon="lessons/_media/likes/like-read-icon.png" pos="verb" cosydata="" definition="смотреть на слова и понимать"/>
-      <cosy-vocabulary-item word="слушать" icon="lessons/_media/likes/like-listen-icon.png" pos="verb" cosydata="" definition="слышать музыку внимательно"/>
-      <cosy-vocabulary-item word="смотреть" icon="lessons/_media/likes/like-watch-icon.png" pos="verb" cosydata="" definition="видеть фильм глазами"/>
-      <cosy-vocabulary-item word="пить" icon="lessons/_media/likes/like-drink-icon.png" pos="verb" cosydata="" definition="брать кофе или чай"/>
-      <cosy-vocabulary-item word="есть" icon="lessons/_media/likes/like-eat-icon.png" pos="verb" cosydata="" definition="брать еду"/>
+      <cosy-vocabulary-item word="кофе" icon="lessons/_media/likes/like-coffee.svg" pos="noun" cosydata="ru:kofe:noun" definition="горячий коричневый напиток" example="Кофе!"/>
+      <cosy-vocabulary-item word="чай" icon="lessons/_media/likes/like-tea.svg" pos="noun" cosydata="ru:chai:noun" definition="горячий напиток из листьев" example="Чай!"/>
+      <cosy-vocabulary-item word="еда" icon="lessons/_media/likes/like-food-icon.png" pos="noun" cosydata="ru:eda:noun" definition="Всё, что человек ест." example="В холодильнике нет еды."/>
+      <cosy-vocabulary-item word="фильм" icon="lessons/_media/likes/like-film-icon.png" pos="noun" cosydata="ru:film:noun" definition="Кинокартина с движущимся видеорядом." example="Вчера мы смотрели весёлый новый фильм."/>
+      <cosy-vocabulary-item word="музыка" icon="lessons/_media/likes/like-music-icon.png" pos="noun" cosydata="ru:muzyka:noun" definition="Искусство гармоничного сочетания звуков." example="Мы слушаем красивую классическую музыку вечером."/>
+      <cosy-vocabulary-item word="семья" icon="lessons/_media/likes/like-family.svg" pos="noun" cosydata="ru:semya:noun" definition="Группа близких родственников, живущих вместе." example="Наша большая семья часто ужинает вместе."/>
+      <cosy-vocabulary-item word="книга" icon="lessons/_media/likes/like-book-icon.png" pos="noun" cosydata="ru:kniga:noun" definition="Печатное издание в виде сшитых листов." example="Я читаю новую интересную книгу вечером."/>
+      <cosy-vocabulary-item word="читать" icon="lessons/_media/likes/like-read-icon.png" pos="verb" cosydata="ru:chitat:verb" definition="Воспринимать написанный текст и понимание его." example="Бабушка читает интересную книгу каждый вечер."/>
+      <cosy-vocabulary-item word="слушать" icon="lessons/_media/likes/like-listen-icon.png" pos="verb" cosydata="ru:slushat:verb" definition="Направлять слух на восприятие звуков." example="Дети любят слушать красивую музыку."/>
+      <cosy-vocabulary-item word="смотреть" icon="lessons/_media/likes/like-watch-icon.png" pos="verb" cosydata="ru:smotret:verb" definition="Направлять взгляд для разглядывания чего-либо." example="Вечером мы смотрим интересный фильм вместе."/>
+      <cosy-vocabulary-item word="пить" icon="lessons/_media/likes/like-drink-icon.png" pos="verb" cosydata="ru:pit:verb" definition="Проглатывать жидкость для утоления жажды." example="Дети пьют чистую воду после игры."/>
+      <cosy-vocabulary-item word="есть" icon="lessons/_media/likes/like-eat-icon.png" pos="verb" cosydata="ru:est:verb" definition="Принимать пищу, питаться едой." example="Мы едим свежие фрукты каждый день."/>
       </cosy-vocabulary>
     <cosy-instruction>↔️ Соедини пары.</cosy-instruction>
     <cosy-pairs id="ru-w1l6-pairs">
@@ -48,7 +48,98 @@
       </cosy-pairs>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l6-ya-lyublyu-eti-veshchi-s3" title="3. Я люблю / Я не люблю" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
+  <cosy-slide id="ru-a1-w1-l6-ya-lyublyu-eti-veshchi-s3" title="3. Книги и жанры" stage="input">
+    <cosy-image src="lessons/_media/likes/like-book.png" alt="Книги и жанры"/>
+    <cosy-instruction>📚 5 слов. Прочитай, что они значат.</cosy-instruction>
+    <cosy-vocabulary title="Книги и жанры" language="ru">
+      <cosy-vocabulary-item word="роман" pos="noun" cosydata="" definition="длинная история в книге"/>
+      <cosy-vocabulary-item word="комикс" pos="noun" cosydata="" definition="история в картинках"/>
+      <cosy-vocabulary-item word="стихотворение" pos="noun" cosydata="" definition="короткий текст с ритмом"/>
+      <cosy-vocabulary-item word="детектив" pos="noun" cosydata="" definition="история про преступление"/>
+      <cosy-vocabulary-item word="сказка" pos="noun" cosydata="" definition="история для детей с волшебством"/>
+      </cosy-vocabulary>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Длинная история в книге: …</cosy-test-question-text>
+            <cosy-test-item correct="true">роман</cosy-test-item>
+            <cosy-test-item>комикс</cosy-test-item>
+            <cosy-test-item>стихотворение</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>История в картинках: …</cosy-test-question-text>
+            <cosy-test-item correct="true">комикс</cosy-test-item>
+            <cosy-test-item>сказка</cosy-test-item>
+            <cosy-test-item>стихотворение</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🗣️ Скажи вслух.</cosy-instruction>
+    <p>Я люблю … . Я читаю … .</p>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w1-l6-ya-lyublyu-eti-veshchi-s4" title="4. Музыка и жанры" stage="input">
+    <cosy-image src="lessons/_media/likes/like-music.png" alt="Музыка и жанры"/>
+    <cosy-instruction>📚 5 слов. Прочитай, что они значат.</cosy-instruction>
+    <cosy-vocabulary title="Музыка и жанры" language="ru">
+      <cosy-vocabulary-item word="поп" pos="noun" cosydata="" definition="популярная музыка с сильной мелодией"/>
+      <cosy-vocabulary-item word="рок" pos="noun" cosydata="" definition="громкая музыка с гитарами и барабанами"/>
+      <cosy-vocabulary-item word="классическая" pos="noun" cosydata="" definition="старая музыка для оркестра"/>
+      <cosy-vocabulary-item word="джаз" pos="noun" cosydata="" definition="музыка со свободным ритмом"/>
+      <cosy-vocabulary-item word="рэп" pos="noun" cosydata="" definition="музыка, где певец быстро говорит"/>
+      </cosy-vocabulary>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Громкая музыка с гитарами и барабанами: …</cosy-test-question-text>
+            <cosy-test-item correct="true">рок</cosy-test-item>
+            <cosy-test-item>джаз</cosy-test-item>
+            <cosy-test-item>поп</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Музыка, где певец быстро говорит: …</cosy-test-question-text>
+            <cosy-test-item correct="true">рэп</cosy-test-item>
+            <cosy-test-item>классическая</cosy-test-item>
+            <cosy-test-item>поп</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🗣️ Скажи вслух.</cosy-instruction>
+    <p>Я люблю … . Я слушаю … .</p>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w1-l6-ya-lyublyu-eti-veshchi-s5" title="5. Фильмы и сериалы" stage="input">
+    <cosy-image src="lessons/_media/likes/like-film.png" alt="Фильмы и сериалы"/>
+    <cosy-instruction>📚 6 слов. Прочитай, что они значат.</cosy-instruction>
+    <cosy-vocabulary title="Фильмы и сериалы" language="ru">
+      <cosy-vocabulary-item word="комедия" pos="noun" cosydata="" definition="смешной фильм"/>
+      <cosy-vocabulary-item word="драма" pos="noun" cosydata="" definition="серьёзная история"/>
+      <cosy-vocabulary-item word="боевик" pos="noun" cosydata="" definition="фильм с драками и быстрыми сценами"/>
+      <cosy-vocabulary-item word="ужасы" pos="noun" cosydata="" definition="фильм, который пугает"/>
+      <cosy-vocabulary-item word="мультфильм" pos="noun" cosydata="" definition="фильм с рисунками"/>
+      <cosy-vocabulary-item word="сериал" pos="noun" cosydata="" definition="история из нескольких частей"/>
+      </cosy-vocabulary>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Фильм, который пугает: …</cosy-test-question-text>
+            <cosy-test-item correct="true">ужасы</cosy-test-item>
+            <cosy-test-item>комедия</cosy-test-item>
+            <cosy-test-item>драма</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>История из нескольких частей: …</cosy-test-question-text>
+            <cosy-test-item correct="true">сериал</cosy-test-item>
+            <cosy-test-item>мультфильм</cosy-test-item>
+            <cosy-test-item>боевик</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🗣️ Скажи вслух.</cosy-instruction>
+    <p>Я люблю … . Я смотрю … .</p>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w1-l6-ya-lyublyu-eti-veshchi-s6" title="6. Я люблю / Я не люблю" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
     <cosy-instruction>🔑 Прочитай правило.</cosy-instruction>
     <ul>
           <li><strong>Я люблю</strong> кофе. · <strong>Я не люблю</strong> чай.</li>
@@ -103,7 +194,7 @@
     </cosy-table>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l6-ya-lyublyu-eti-veshchi-s4" title="4. Он любит, она любит, моя семья любит" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
+  <cosy-slide id="ru-a1-w1-l6-ya-lyublyu-eti-veshchi-s7" title="7. Он любит, она любит, моя семья любит" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
     <cosy-instruction>🔑 Прочитай правило.</cosy-instruction>
     <ul>
           <li><strong>Он любит</strong> кофе. · <strong>Она любит</strong> чай.</li>
@@ -135,7 +226,7 @@
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/prityazhatelnye-mestoimeniya.html" label="Правило: мой, моя, моё"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l6-ya-lyublyu-eti-veshchi-s5" title="5. Тест" stage="practice" banner="lessons/_media/banners/ru-practice.jpg">
+  <cosy-slide id="ru-a1-w1-l6-ya-lyublyu-eti-veshchi-s8" title="8. Тест" stage="practice" banner="lessons/_media/banners/ru-practice.jpg">
     <cosy-instruction>✅ Понятно?</cosy-instruction>
     <cosy-test>
           <cosy-test-question>
@@ -184,7 +275,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l6-ya-lyublyu-eti-veshchi-s6" title="6. Звуки: «л» и «ю»" stage="pronunciation" banner="lessons/_media/banners/ru-pronunciation.jpg">
+  <cosy-slide id="ru-a1-w1-l6-ya-lyublyu-eti-veshchi-s9" title="9. Звуки: «л» и «ю»" stage="pronunciation" banner="lessons/_media/banners/ru-pronunciation.jpg">
     <cosy-instruction>🔊 Слушай. Повторяй за мной.</cosy-instruction>
     <cosy-blockquote>люблю /lʲʊˈblʲu/ — мягкие «л»
     нравиться /ˈnravʲɪtsə/ — «ть» = /ts/
@@ -213,7 +304,7 @@
     <cosy-record time="60"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l6-ya-lyublyu-eti-veshchi-s7" title="7. Напитки, еда, музыка и фильмы" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
+  <cosy-slide id="ru-a1-w1-l6-ya-lyublyu-eti-veshchi-s10" title="10. Напитки, еда, музыка и фильмы" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
     <cosy-instruction>📦 Положи каждое слово в свою коробку.</cosy-instruction>
     <cosy-sort id="ru-w1l6-sort">
       <cosy-sort-box label="напитки" emoji="🥤"/>
@@ -228,7 +319,7 @@
       </cosy-sort>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l6-ya-lyublyu-eti-veshchi-s8" title="8. Читай: что мы любим" stage="reading" banner="lessons/_media/banners/ru-reading.jpg">
+  <cosy-slide id="ru-a1-w1-l6-ya-lyublyu-eti-veshchi-s11" title="11. Читай: что мы любим" stage="reading" banner="lessons/_media/banners/ru-reading.jpg">
     <cosy-instruction>👀 Посмотри на название. Кто в тексте?</cosy-instruction>
     <cosy-reading id="ru-w1l6-reading" title="Моя семья и я" words="68">
       <cosy-reading-line>Я люблю кофе, но не люблю чай.</cosy-reading-line>
@@ -279,7 +370,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l6-ya-lyublyu-eti-veshchi-s9" title="9. Диалог: что ты любишь?" stage="input" banner="lessons/_media/banners/ru-dialogue.jpg">
+  <cosy-slide id="ru-a1-w1-l6-ya-lyublyu-eti-veshchi-s12" title="12. Диалог: что ты любишь?" stage="input" banner="lessons/_media/banners/ru-dialogue.jpg">
     <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
     <cosy-blockquote>A: Что ты любишь?
     B: Я люблю кофе и люблю фильмы.
@@ -289,10 +380,10 @@
     B: Идеальных нет!</cosy-blockquote>
     <cosy-instruction>📚 4 слов. Прочитай, что они значат.</cosy-instruction>
     <cosy-vocabulary title="Новые слова" language="ru">
-      <cosy-vocabulary-item word="очень" pos="noun" cosydata="" definition="сильно" example="Я очень люблю музыку."/>
-      <cosy-vocabulary-item word="тоже" pos="noun" cosydata="" definition="и ещё" example="Моя семья тоже любит музыку."/>
-      <cosy-vocabulary-item word="идеальный" pos="noun" cosydata="" definition="без ошибок" example="Идеальных нет."/>
-      <cosy-vocabulary-item word="что" pos="noun" cosydata="" definition="вопрос о вещи" example="Что ты любишь?"/>
+      <cosy-vocabulary-item word="очень" pos="adverb" cosydata="ru:ochen:adverb" definition="В высокой степени, в сильной мере." example="Сегодня на улице очень тёплая погода."/>
+      <cosy-vocabulary-item word="тоже" pos="adverb" cosydata="ru:tozhe:adverb" definition="Также, равным образом, аналогично." example="Я тоже хочу пойти в кино."/>
+      <cosy-vocabulary-item word="идеальный" pos="adjective" cosydata="ru:idealnyy:adjective" definition="Без каких-либо ошибок." example="Это был совершенно идеальный день для прогулки."/>
+      <cosy-vocabulary-item word="что" pos="pronoun" cosydata="ru:chto:pronoun" definition="Вопросительное слово о предметах и явлениях." example="Что лежит на твоём письменном столе?"/>
       </cosy-vocabulary>
     <cosy-instruction>✅ Понятно?</cosy-instruction>
     <cosy-test>
@@ -319,7 +410,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l6-ya-lyublyu-eti-veshchi-s10" title="10. Спроси трёх человек" stage="practice" banner="lessons/_media/banners/ru-practice.jpg">
+  <cosy-slide id="ru-a1-w1-l6-ya-lyublyu-eti-veshchi-s13" title="13. Спроси трёх человек" stage="practice" banner="lessons/_media/banners/ru-practice.jpg">
     <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
     <cosy-blockquote>A: Ты любишь кофе?
     B: Да, я очень люблю кофе.
@@ -333,7 +424,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l6-ya-lyublyu-eti-veshchi-s11" title="11. Я и моя семья" stage="freer-practice" banner="lessons/_media/banners/ru-speaking.jpg">
+  <cosy-slide id="ru-a1-w1-l6-ya-lyublyu-eti-veshchi-s14" title="14. Я и моя семья" stage="freer-practice" banner="lessons/_media/banners/ru-speaking.jpg">
     <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
     <cosy-blockquote>Я люблю кофе и люблю фильмы.
     Я не люблю холодный чай.
@@ -345,13 +436,14 @@
     <cosy-record time="120"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l6-ya-lyublyu-eti-veshchi-s12" title="12. Конец" stage="cool-down" banner="lessons/_media/banners/ru-outro.jpg">
+  <cosy-slide id="ru-a1-w1-l6-ya-lyublyu-eti-veshchi-s15" title="15. Конец" stage="cool-down" banner="lessons/_media/banners/ru-outro.jpg">
     <cosy-instruction>✅ Сегодня ты знаешь:</cosy-instruction>
     <ul>
           <li>двенадцать слов: кофе, чай, еда, фильм, музыка, семья, книга — и глаголы читать, слушать, смотреть, пить, есть;</li>
           <li>я люблю / я не люблю / ты любишь?;</li>
           <li>он любит, она любит, моя семья любит;</li>
           <li>любить сильнее, чем нравиться; «очень», «тоже», «Что ты любишь?».</li>
+          <li>жанры: роман, комикс, стихотворение — рок, джаз — комедия, сериал;</li>
         </ul>
     <cosy-instruction>✍️ Напиши.</cosy-instruction>
     <cosy-essay>
