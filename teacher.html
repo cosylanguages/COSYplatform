@@ -10,6 +10,7 @@
   <title>Teacher Workspace · COSYlanguages</title>
   <link rel="stylesheet" href="shared/css/tokens.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/lesson-skin.css?v=20261221-1">
+  <link rel="stylesheet" href="shared/css/catalog-lesson-view.css?v=20261221-1">
   <link rel="stylesheet" href="shared/styles/style.css?v=20261207-2">
   <link rel="stylesheet" href="shared/css/dashboard-shell.css?v=20261208-1">
   <link rel="stylesheet" href="shared/css/teacher-attention.css?v=20261214-1">
@@ -1164,6 +1165,7 @@
   <script src="shared/js/homework-model.js?v=20261221-1"></script>
   <script src="shared/js/lesson-outline.js?v=20261221-1"></script>
   <script src="shared/js/lesson-render-xml.js?v=20261220-3"></script>
+  <script src="shared/js/catalog-lesson-view.js?v=20261221-1"></script>
   <script src="shared/js/lesson-resolver.js?v=20261211-2"></script>
   <script src="shared/js/lesson-vocab.js?v=20261218-3"></script>
   <script src="shared/js/lesson-sound.js?v=20261218-1"></script>
@@ -3261,7 +3263,10 @@
                   <div>
                     <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
                       <span style="font-size: 0.98rem; font-weight: 600; color: var(--cosy-color-ink, #0f172a);">${item.title}</span>
-                      <a href="teacher.html?lesson=${encodeURIComponent(lessonPath)}&course=${encodeURIComponent(courseId)}" style="font-size: 0.78rem; font-weight: 700; color: var(--teacher-primary, #047857); text-decoration: none; white-space: nowrap;">Open lesson →</a>
+                      <span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                        <button type="button" class="roadmap-slides-btn" data-slides="${window.cosyEscapeHtml(lessonPath)}" data-slides-title="${window.cosyEscapeHtml(item.title)}">Slides</button>
+                        <a href="teacher.html?lesson=${encodeURIComponent(lessonPath)}&course=${encodeURIComponent(courseId)}" style="font-size: 0.78rem; font-weight: 700; color: var(--teacher-primary, #047857); text-decoration: none; white-space: nowrap;">Open lesson →</a>
+                      </span>
                     </div>
                     ${window.CosyTeacherTaughtLessons ? window.CosyTeacherTaughtLessons.placeholderHtml(lessonPath, item.lessonNumber) : ''}
                   </div>
@@ -3295,6 +3300,27 @@
             profile: Object.assign({}, profile, { id: teacherId }),
             courseId,
             translate: taughtTranslate
+          });
+        }
+
+        // The catalog reads the deck here: one panel for the lesson, its week's homework and (for a
+        // founder) a draft of the words. Mounted once per roadmap render.
+        if (window.CosyCatalogLessonView) {
+          // One panel per page: a re-render of the roadmap must not stack a second overlay.
+          if (window.cosyCatalogLessonView) window.cosyCatalogLessonView.element.remove();
+          const lessonView = window.cosyCatalogLessonView = window.CosyCatalogLessonView.mount({
+            root: document.body,
+            role,
+            roadmap,
+            translate: (key, fallback) => (window.CosyI18n && typeof window.CosyI18n.t === 'function'
+              ? window.CosyI18n.t(key, fallback) : fallback),
+            escapeHtml: window.cosyEscapeHtml
+          });
+          appRoot.addEventListener('click', (event) => {
+            const button = event.target && event.target.closest ? event.target.closest('[data-slides]') : null;
+            if (!button) return;
+            event.preventDefault();
+            lessonView.open(button.getAttribute('data-slides'), button.getAttribute('data-slides-title'));
           });
         }
 

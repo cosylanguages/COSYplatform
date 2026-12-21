@@ -3952,3 +3952,53 @@ slots (50 where the truth was 35). `rest` now also drops any entry whose `lesson
 generated week pattern (`WEEK_PATH` / `HW_PATH`), because that block is rebuilt on every run and an
 entry in it that the scan did not produce is stale by definition. English hid the bug: its week block
 was clean, so only the four courses with curriculum entries after it showed the damage.
+
+## The café cards, and the drawing table's third field
+
+`lessons/_media/week1/cafe-{1-cash,2-card,3-coffee,4-tea}.png` are the owner's four café drawings,
+in the same 128-colour palette as the greeting set; lesson 1 of all five languages shows them in the
+match board and in the wordlist rows (`icon=`), and the dictionary shows the same file through
+`images/words/`. `scripts/publish-word-images.py` now carries a **folder** per drawing (`likes`,
+`week1`) because the café art does not live in `lessons/_media/likes/`, and a **band** per word,
+because the right entry is not always at A1: the Italian and Russian entries for the deck's word
+(«carta», «карта») mean paper and map, so the drawing goes on `it:carta-di-credito` (A2) and
+`ru:bankovskaya-karta`. Greek needed `el:metrita`'s dangling `antonym_ids: ["el:karta:noun"]` — the
+entry existed all along in `vocabulary/el/a1/shopping/transactions_pricing.json`, and a flat glob over
+`vocabulary/el/a1/*.json` does not see the per-theme subfolders. Read the tree with `**` before
+concluding a word is missing.
+
+## The catalog reads the lesson, and a founder edits its words there
+
+`shared/js/catalog-lesson-view.js` (`CosyCatalogLessonView`) is the panel behind the **Slides** button
+on every available row of `teacher.html?course=…` — the page a founder lands on from the founder
+portal's catalog. It loads the deck through `CosyLessons.loadLessonContent(path, role)`, renders each
+slide through `CosyLessonSkin.slideShell` + `CosyLessonRenderXml` (the same two the lesson pages use),
+and has three tabs:
+
+- **Slides** — prev/next, one slide at a time, with the stage and the picture credit.
+- **Homework** — the week's `-hw-` decks from the roadmap (`homeworkLessons` matches the `w\d` of the
+  lesson's own file, and falls back to the course's set), each opening in the same panel. That is the
+  "read homework without leaving the catalog" path.
+- **Edit** (founder or teacher) — one field per **block**, not per text node: a sentence with a bold
+  word inside is one field, with `**bold**` and `*italic*` marking the emphasis, and one line per
+  `<li>`. `blockFields`/`writeBlock` are the pair; `tests/catalog-lesson-view.test.js` walks all 65
+  week decks and asserts that reading and writing every block back changes no word.
+
+Two rules the editor learned the hard way:
+
+- **Italic is `*x*`, never `_x_`.** These decks write a blank as `______`, so `_[^_]+_` matched across
+  a gap and turned `______ brothers and ______ sisters` into an `<em>` with the underscores eaten.
+- **A task block is read-only.** A `cosy-match`, `cosy-test`, `cosy-table` or `cosy-link` keeps its
+  answers in attributes, so writing a text field back over it would delete them; `blockFields` marks
+  those `lossy`, the panel shows them in `.clv-readonly` and offers no field. Nested emphasis
+  (`<em>` inside `<strong>`) is reported the same way rather than guessed at.
+
+Saving is a **draft**: `CosyLessons.saveLessonToSupabase` writes `lesson_content.xml_content`, the
+override the resolver reads for staff, and the panel says so. The deck a learner loads is still the
+repository file, so **Download XML** is the path to publishing — a browser cannot write git. Making a
+catalog edit learner-visible needs a `SECURITY DEFINER` function that also writes
+`lesson_student_content`, the way the Studio's publish does; that is the next step, not something this
+panel pretends to do.
+
+Visual harness: `prototypes/catalog-lesson-view-preview.html` (real module and stylesheet, a real deck,
+both calls stubbed so nothing is written).

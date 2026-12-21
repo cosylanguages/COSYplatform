@@ -19,23 +19,35 @@ import os
 import shutil
 import sys
 
-# The words of lesson 6 (week 1, « I love these things »): the picture and the headword it belongs
-# to in each language the platform ships. The second field is the form the entry must have, because
-# the same headword is often filed twice («book» the thing and «book» the verb).
+# The drawings a lesson shows, and the headword each belongs to in the five languages the platform
+# ships: (file stem, form, folder under lessons/_media, {language: word or (word, level)}). The form
+# is required because the same headword is often filed twice («book» the thing and «book» the verb);
+# the level defaults to A1 and is named where the right entry sits elsewhere.
 WORDS = [
-    ('like-read', 'verb', {'en': 'read', 'fr': 'lire', 'it': 'leggere', 'ru': 'читать', 'el': 'διαβάζω'}),
-    ('like-listen', 'verb', {'en': 'listen to', 'fr': 'écouter', 'it': 'ascoltare', 'ru': 'слушать', 'el': 'ακούω'}),
-    ('like-watch', 'verb', {'en': 'watch', 'fr': 'regarder', 'it': 'guardare', 'ru': 'смотреть', 'el': 'βλέπω'}),
-    ('like-drink', 'verb', {'en': 'drink', 'fr': 'boire', 'it': 'bere', 'ru': 'пить', 'el': 'πίνω'}),
-    ('like-eat', 'verb', {'en': 'eat', 'fr': 'manger', 'it': 'mangiare', 'ru': 'есть', 'el': 'τρώω'}),
-    ('like-book', 'noun', {'en': 'book', 'fr': 'livre', 'it': 'libro', 'ru': 'книга', 'el': 'βιβλίο'}),
-    ('like-music', 'noun', {'en': 'music', 'fr': 'musique', 'it': 'musica', 'ru': 'музыка', 'el': 'μουσική'}),
-    ('like-film', 'noun', {'en': 'film', 'fr': 'film', 'it': 'film', 'ru': 'фильм', 'el': 'ταινία'}),
-    ('like-food', 'noun', {'en': 'food', 'fr': 'nourriture', 'it': 'cibo', 'ru': 'еда', 'el': 'φαγητό'}),
+    ('like-read', 'verb', 'likes', {'en': 'read', 'fr': 'lire', 'it': 'leggere', 'ru': 'читать', 'el': 'διαβάζω'}),
+    ('like-listen', 'verb', 'likes', {'en': 'listen to', 'fr': 'écouter', 'it': 'ascoltare', 'ru': 'слушать', 'el': 'ακούω'}),
+    ('like-watch', 'verb', 'likes', {'en': 'watch', 'fr': 'regarder', 'it': 'guardare', 'ru': 'смотреть', 'el': 'βλέπω'}),
+    ('like-drink', 'verb', 'likes', {'en': 'drink', 'fr': 'boire', 'it': 'bere', 'ru': 'пить', 'el': 'πίνω'}),
+    ('like-eat', 'verb', 'likes', {'en': 'eat', 'fr': 'manger', 'it': 'mangiare', 'ru': 'есть', 'el': 'τρώω'}),
+    ('like-book', 'noun', 'likes', {'en': 'book', 'fr': 'livre', 'it': 'libro', 'ru': 'книга', 'el': 'βιβλίο'}),
+    ('like-music', 'noun', 'likes', {'en': 'music', 'fr': 'musique', 'it': 'musica', 'ru': 'музыка', 'el': 'μουσική'}),
+    ('like-film', 'noun', 'likes', {'en': 'film', 'fr': 'film', 'it': 'film', 'ru': 'фильм', 'el': 'ταινία'}),
+    ('like-food', 'noun', 'likes', {'en': 'food', 'fr': 'nourriture', 'it': 'cibo', 'ru': 'еда', 'el': 'φαγητό'}),
+    # The café cards of lesson 1. The drawing is a payment card, so a bank or credit card entry takes
+    # it where that is the only entry the language files; the words the deck teaches are «carte»,
+    # «carta» and «карта», and those are a map, paper and a map.
+    ('cafe-1-cash', 'noun', 'week1', {'en': 'cash', 'fr': 'espèces', 'it': 'contanti',
+                                      'ru': 'наличные', 'el': 'μετρητά'}),
+    ('cafe-2-card', 'noun', 'week1', {'en': 'card', 'fr': 'carte bancaire',
+                                      'it': ('carta di credito', 'a2'),
+                                      'ru': ('банковская карта', 'a1'), 'el': 'κάρτα'}),
+    ('cafe-3-coffee', 'noun', 'week1', {'en': 'coffee', 'fr': 'café', 'it': 'caffè',
+                                        'ru': 'кофе', 'el': 'καφές'}),
+    ('cafe-4-tea', 'noun', 'week1', {'en': 'tea', 'fr': 'thé', 'it': 'tè', 'ru': 'чай', 'el': 'τσάι'}),
 ]
 
 SOURCE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                      'lessons', '_media', 'likes')
+                      'lessons', '_media')
 
 
 # «watch» is also a wristwatch and «book» is also a verb, so a headword alone would stamp the wrong
@@ -108,32 +120,42 @@ def scan(cosydata):
                         yield path, language, index, entry
 
 
+def drawing_path(source, folder, image):
+    """The file in the platform tree: lessons/_media/<folder>/<name>, or flat when a caller passes one."""
+    name = os.path.basename(image)
+    nested = os.path.join(source, folder, name)
+    if os.path.exists(nested):
+        return nested
+    flat = os.path.join(source, name)
+    return flat if os.path.exists(flat) else ''
+
+
 def plan(cosydata, source):
     """Every (path, index, entry, image) the run would stamp."""
     wanted = {}
-    for stem, kind, by_language in WORDS:
-        for language, word in by_language.items():
-            wanted.setdefault((language, word), []).append((f'images/words/{stem}.png', kind))
+    for stem, kind, folder, by_language in WORDS:
+        for language, spec in by_language.items():
+            word, level = spec if isinstance(spec, tuple) else (spec, 'a1')
+            wanted.setdefault((language, word), []).append(
+                (f'images/words/{stem}.png', kind, level, folder))
     found, missing, skipped = [], {}, []
     for path, language, index, entry in scan(cosydata):
         word = headword(entry)
         images = wanted.get((language, word))
         if not images:
             continue
-        # The drawings belong to the A1 lesson that teaches them. A noun's sense changes with the
-        # level - «book» at B1 is the accounts, not the story - so a noun is stamped at A1 only.
-        if level_of(path, entry) != 'a1':
-            continue
-        if not any(form(entry) in FORMS[kind] for _, kind in images):
+        # The drawings belong to the lesson that teaches them. A noun's sense changes with the level
+        # - «book» at B1 is the accounts, not the story - so a noun is stamped at its own band only.
+        images = [row for row in images if form(entry) in FORMS[row[1]] and level_of(path, entry) == row[2]]
+        if not images:
             skipped.append((path, entry))
             continue
-        images = [(image, kind) for image, kind in images if form(entry) in FORMS[kind]]
-        for image, _ in images:
-            if not os.path.exists(os.path.join(source, os.path.basename(image))):
+        for image, _, _, folder in images:
+            if not drawing_path(source, folder, image):
                 missing.setdefault(image, 0)
                 missing[image] += 1
                 continue
-            found.append((path, index, entry, image))
+            found.append((path, index, entry, image, folder))
     return found, missing, skipped
 
 
@@ -150,13 +172,13 @@ def apply(cosydata, source, rows):
     targets = os.path.join(cosydata, 'images', 'words')
     os.makedirs(targets, exist_ok=True)
     copied = set()
-    for _, _, _, image in rows:
+    for _, _, _, image, folder in rows:
         name = os.path.basename(image)
         if name not in copied:
-            shutil.copyfile(os.path.join(source, name), os.path.join(targets, name))
+            shutil.copyfile(drawing_path(source, folder, image), os.path.join(targets, name))
             copied.add(name)
     by_file = {}
-    for path, index, entry, image in rows:
+    for path, index, entry, image, _folder in rows:
         by_file.setdefault(path, []).append((index, entry, image))
     written = 0
     for path, updates in by_file.items():
@@ -181,7 +203,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
 
     rows, missing, skipped = plan(args.cosydata, args.source)
-    for path, _, entry, image in rows:
+    for path, _, entry, image, _folder in rows:
         print(f'{os.path.relpath(path, args.cosydata)}: {entry.get("id")} -> {image}')
     for path, entry in skipped:
         print(f'skipped (wrong form): {entry.get("id")} in {os.path.relpath(path, args.cosydata)}')
