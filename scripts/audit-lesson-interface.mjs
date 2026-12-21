@@ -120,7 +120,7 @@ const CHILD_TAG = /-(item|cell|row|line|box|head|option|question-text|content|dr
 
 const TASK_TYPES = new Set(['test', 'input', 'select', 'match', 'pairs', 'sort', 'table', 'quiz',
   'flashcards', 'memory-match', 'anagram', 'hangman', 'crossword', 'word-search']);
-const TASK_TAGS = new Set(['cosy-test', 'cosy-input', 'cosy-select', 'cosy-match', 'cosy-pairs', 'cosy-sort', 'cosy-table']);
+const TASK_TAGS = new Set(['cosy-test', 'cosy-input', 'cosy-select', 'cosy-match', 'cosy-pairs', 'cosy-sort', 'cosy-table', 'cosy-order']);
 const PICTURE_TYPES = new Set(['image', 'media', 'video-embed']);
 const PICTURE_TAGS = new Set(['cosy-image', 'cosy-image-grid', 'cosy-embed']);
 

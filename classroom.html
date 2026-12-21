@@ -32,7 +32,8 @@
   <script src="shared/js/lesson-sound.js?v=20261218-1"></script>
   <script src="shared/js/lesson-word-card.js?v=20261220-2"></script>
   <script src="shared/js/lesson-match.js?v=20261218-2"></script>
-  <script src="shared/js/lesson-table.js?v=20261218-2"></script>
+  <script src="shared/js/lesson-table.js?v=20261218-3"></script>
+  <script src="shared/js/lesson-order.js?v=20261221-6"></script>
   <script src="shared/js/grammar-spotlight.js?v=20261220-1"></script>
   <script src="shared/js/course-catalog.js?v=20261218-1"></script>
   <script src="shared/js/lesson-quiz.js?v=20261218-1"></script>
@@ -66,7 +67,7 @@
   <script src="shared/js/classroom-help-log.js?v=20261214-1"></script>
   <!-- Design Tokens -->
   <link rel="stylesheet" href="shared/css/tokens.css?v=20261207-1">
-  <link rel="stylesheet" href="shared/css/lesson-skin.css?v=20261221-4">
+  <link rel="stylesheet" href="shared/css/lesson-skin.css?v=20261221-6">
   <link rel="stylesheet" href="shared/css/classroom-journey.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/classroom-media-check.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/classroom-session-clock.css?v=20261207-1">
@@ -2646,6 +2647,22 @@
               bank: child.getAttribute("bank") !== "none"
             }, {
               id: tableId,
+              language: window.currentStudentLessonLanguage,
+              showAnswers: currentRole === 'teacher'
+            });
+          }
+        } else if (tag === "cosy-order") {
+          const orderItems = Array.from(child.querySelectorAll("cosy-order-item")).map(item => ({
+            answer: item.getAttribute("answer") || "",
+            words: (item.getAttribute("words") || "").split("|").map(w => w.trim()).filter(Boolean)
+          })).filter(item => item.answer);
+          const orderId = child.getAttribute("id") || `${fKey}_order`;
+          if (window.CosyLessonOrder && orderItems.length) {
+            output += window.CosyLessonOrder.render({
+              id: orderId,
+              items: orderItems,
+              hint: child.getAttribute("hint") || ""
+            }, {
               language: window.currentStudentLessonLanguage,
               showAnswers: currentRole === 'teacher'
             });

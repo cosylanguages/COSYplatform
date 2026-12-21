@@ -224,7 +224,7 @@
 .cosy-table__cell.is-head { font-weight: 700; color: var(--ls-sage-dark, #375742); }
 .cosy-table__cell.is-gap { width: 1%; white-space: nowrap; background: rgba(12, 162, 176, .06); }
 .cosy-table__slot {
-  width: 7.5em; max-width: 100%; padding: 5px 8px; border: 0; border-bottom: 2px dashed rgba(12, 162, 176, .55);
+  width: auto; min-width: 7.5em; max-width: 100%; padding: 5px 8px; border: 0; border-bottom: 2px dashed rgba(12, 162, 176, .55);
   border-radius: 4px 4px 0 0; background: transparent; font: inherit; font-weight: 650; text-align: center;
   color: var(--ls-ink, #16323a);
 }
@@ -250,6 +250,40 @@
 .cosy-table__btn.is-ghost { background: transparent; color: var(--ls-soft, #6b6b6b); font-weight: 600; }
 .cosy-table__score { font-size: .9rem; font-weight: 700; color: var(--ls-sage-dark, #375742); }
 .cosy-table__score.is-full { color: #2f9e57; }
+
+/* Put the words in order (cosy-order) — the line is the sentence, the bank is the word box.
+   The line only colours when the last word lands, so a half-built sentence is never marked. */
+.cosy-order { margin: 18px 0 6px; }
+.cosy-order__hint { margin: 0 0 12px; font-size: .88rem; color: var(--ls-soft, #6b6b6b); }
+.cosy-order__item { margin: 0 0 12px; padding: 10px 12px 8px; border-radius: var(--ls-radius, 14px);
+  background: var(--ls-paper, #fffdf7); border: 1px solid var(--ls-rule, rgba(65, 107, 73, .14)); }
+.cosy-order__line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  min-height: 46px; margin: 0 0 10px; padding: 4px 6px 8px;
+  border-bottom: 2px dashed rgba(12, 162, 176, .45); }
+.cosy-order__line:empty::before { content: '…'; color: rgba(12, 162, 176, .45); font-weight: 700; }
+.cosy-order__line.is-ok { border-bottom-color: #2f9e57; background: #f1faf4; border-radius: 10px 10px 0 0; }
+.cosy-order__line.is-bad { border-bottom-color: #d9534f; background: #fdf2f2; border-radius: 10px 10px 0 0; }
+.cosy-order__bank { display: flex; flex-wrap: wrap; gap: 8px; }
+.cosy-order__chip {
+  padding: 7px 14px; border-radius: 10px; border: 1px solid #e2dfd4; background: #fff;
+  color: var(--ls-ink, #16323a); font: inherit; font-size: .95rem; cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.cosy-order__chip:hover { border-color: #b7e3e8; }
+.cosy-order__chip.is-placed { background: #e6f4f5; border-color: #b7e3e8; }
+.cosy-order__chip:focus-visible { outline: 2px solid #0CA2B0; outline-offset: 1px; }
+.cosy-order__feedback { margin: 8px 0 0; min-height: 1.1em; font-size: .88rem; font-weight: 600; }
+.cosy-order__feedback.is-ok { color: #2f9e57; }
+.cosy-order__feedback.is-bad { color: #c0504d; }
+.cosy-order__answer { margin: 6px 0 0; font-size: .9rem; font-weight: 700; color: var(--ls-sage-dark, #375742); }
+.cosy-order__foot { display: flex; align-items: center; gap: 12px; }
+.cosy-order__clear {
+  padding: 6px 16px; border-radius: 999px; border: 0; background: transparent;
+  color: var(--ls-soft, #6b6b6b); font: inherit; font-weight: 600; font-size: .88rem; cursor: pointer;
+}
+.cosy-order__clear:hover { background: rgba(65, 107, 73, .08); }
+.cosy-order__score { font-size: .9rem; font-weight: 700; color: var(--ls-sage-dark, #375742); }
+.cosy-order__score.is-full { color: #2f9e57; }
 
 /* Match the pictures (cosy-match) */
 .cosy-match { margin: 18px 0 6px; }

@@ -496,7 +496,27 @@
             });
           }
         
-          }} else if (tagName === "cosy-sort") {
+          }} else if (tagName === "cosy-order") {
+          // One branch for both views: the widget itself knows how to show the answer.
+          const orderItems = Array.from(child.querySelectorAll("cosy-order-item")).map(item => ({
+            answer: item.getAttribute("answer") || "",
+            words: (item.getAttribute("words") || "").split("|").map(w => w.trim()).filter(Boolean)
+          })).filter(item => item.answer);
+          const orderId = child.getAttribute("id") || `${fieldKey}_order`;
+          if (root.CosyLessonOrder && orderItems.length) {
+            const saved = orderItems.map((_, i) => getSavedInput(`${orderId}_item_${i}`) || "");
+            output += root.CosyLessonOrder.render({
+              id: orderId,
+              items: orderItems,
+              hint: child.getAttribute("hint") || ""
+            }, {
+              language: root.currentStudentLessonLanguage,
+              saved: mode === "teacher" ? [] : saved,
+              showAnswers: mode === "teacher"
+            });
+          }
+
+          } else if (tagName === "cosy-sort") {
           if (mode === "teacher") {
           const sortBoxes = Array.from(child.querySelectorAll("cosy-sort-box")).map(node => ({
             label: node.getAttribute("label") || "",

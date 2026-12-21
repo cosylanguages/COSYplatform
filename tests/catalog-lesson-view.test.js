@@ -69,9 +69,9 @@ test('a slide edits as blocks, one field each, and the emphasis survives the rou
   const slides = module.slideNodes(doc);
   assert.ok(slides.length >= 8, 'the deck parses into slides');
 
-  // The opening slide is a dialogue and a name field: two blocks, not five fragments.
+  // The opening slide is the cover and one dialogue: one block, not five fragments.
   const fields = module.blockFields(slides[0]);
-  assert.deepEqual(fields.map((field) => field.tag), ['cosy-blockquote', 'cosy-input']);
+  assert.deepEqual(fields.map((field) => field.tag), ['cosy-blockquote']);
   assert.match(fields[0].value, /Hello, my name is James/);
 
   // A sentence with a bold word inside is one field, and the bold is written as **…**.

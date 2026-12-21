@@ -237,6 +237,21 @@ def with_table(slides, xml, which=0):
     return out
 
 
+def order(ident, items, hint=None):
+    """A word-order task: tap the words of a sentence in order. `items` is [(answer, words)].
+
+    `words` is the chip list, not the answer split on spaces: a French chip is «café ?» with its
+    space and a Russian one can be a whole noun, so a split would put a lone «?» in the bank.
+    """
+    rows = ''.join(
+        f'  <cosy-order-item answer="{e(answer)}" words="{e(" | ".join(words))}"/>\n'
+        for answer, words in items)
+    attrs = f'id="{ident}"'
+    if hint:
+        attrs += f' hint="{e(hint)}"'
+    return f'<cosy-order {attrs}>\n{rows}</cosy-order>'
+
+
 def table(ident, caption, head, rows, hint=None, bank=True):
     """A grammar table with holes (`('gap', answer)` cells) the learner fills from a chip bank.
 

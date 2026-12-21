@@ -4,7 +4,6 @@
   <cosy-slide id="it-w1l1-s1" title="1. Ciao! Mi chiamo …" stage="warm-up" banner="lessons/_media/banners/it-a1-w1-l1-hello.jpg">
     <cosy-blockquote>🧑 Ciao, mi chiamo James. E tu?
     🙋 Ciao, mi chiamo ______.</cosy-blockquote>
-    <cosy-input placeholder="il tuo nome"></cosy-input>
   </cosy-slide>
 
   <cosy-slide id="it-w1l1-s2" title="2. Le prime parole" stage="input" banner="lessons/_media/banners/it-vocabulary.jpg">
@@ -138,57 +137,42 @@
     <cosy-record time="120"/>
   </cosy-slide>
 
-  <cosy-slide id="it-w1l1-s6" title="6. Che cos'è? — È …" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">
-    <cosy-instruction>🔑 Che cos’è? — È …</cosy-instruction>
+  <cosy-slide id="it-w1l1-s6" title="6. L’ordine delle parole" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">
+    <cosy-instruction>🔑 L’ordine delle parole</cosy-instruction>
     <p><strong>Che cos'è?</strong> — <em>È un caffè.</em></p>
-    <p><strong>Che cos'è?</strong> — <em>È del tè.</em></p>
-    <p><strong>Non è tè.</strong> <strong>Non è tè, ma è caffè.</strong></p>
-    <p><strong>Caffè o tè?</strong> — <em>È caffè o tè?</em></p>
-    <p>Diciamo <strong>un caffè</strong> (una tazzina) e <strong>del tè</strong> (la bevanda in generale).</p>
-    <cosy-instruction>✍️ Completa.</cosy-instruction>
-    <cosy-test>
-          <cosy-test-question>
-            <cosy-test-question-text>… è? — È un caffè.</cosy-test-question-text>
-            <cosy-test-item correct="true">Che cos'</cosy-test-item>
-            <cosy-test-item>Chi</cosy-test-item>
-            <cosy-test-item>Dove</cosy-test-item>
-          </cosy-test-question>
-          <cosy-test-question>
-            <cosy-test-question-text>Non è tè, … è caffè.</cosy-test-question-text>
-            <cosy-test-item correct="true">ma</cosy-test-item>
-            <cosy-test-item>o</cosy-test-item>
-            <cosy-test-item>e</cosy-test-item>
-          </cosy-test-question>
-          <cosy-test-question>
-            <cosy-test-question-text>È caffè … tè?</cosy-test-question-text>
-            <cosy-test-item correct="true">o</cosy-test-item>
-            <cosy-test-item>ma</cosy-test-item>
-            <cosy-test-item>no</cosy-test-item>
-          </cosy-test-question>
-        </cosy-test>
-    <cosy-input placeholder="Fai la domanda: … è?"></cosy-input>
-    <cosy-table id="it-w1l1-table" caption="Che cos’è? — È …" hint="👆 Trascina la parola nello spazio.">
+    <cosy-table id="it-w1l1-table" caption="Ordine delle parole" hint="👆 Trascina la parola nello spazio.">
       <cosy-table-head>
-        <cosy-table-cell>Domanda</cosy-table-cell>
+        <cosy-table-cell></cosy-table-cell>
         <cosy-table-cell>Verbo</cosy-table-cell>
         <cosy-table-cell>Resto</cosy-table-cell>
       </cosy-table-head>
       <cosy-table-row>
-        <cosy-table-cell>Che cos’è?</cosy-table-cell>
-        <cosy-table-cell gap="È"/>
+        <cosy-table-cell>?</cosy-table-cell>
+        <cosy-table-cell>È</cosy-table-cell>
+        <cosy-table-cell>un caffè?</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>sì</cosy-table-cell>
+        <cosy-table-cell gap="è"/>
         <cosy-table-cell>un caffè.</cosy-table-cell>
       </cosy-table-row>
       <cosy-table-row>
-        <cosy-table-cell>È tè?</cosy-table-cell>
-        <cosy-table-cell gap="Non è"/>
+        <cosy-table-cell>no</cosy-table-cell>
+        <cosy-table-cell gap="non è"/>
         <cosy-table-cell>tè.</cosy-table-cell>
       </cosy-table-row>
       <cosy-table-row>
-        <cosy-table-cell>Caffè o tè?</cosy-table-cell>
-        <cosy-table-cell gap="È"/>
-        <cosy-table-cell>un caffè.</cosy-table-cell>
+        <cosy-table-cell>no</cosy-table-cell>
+        <cosy-table-cell gap="non è"/>
+        <cosy-table-cell>caffè.</cosy-table-cell>
       </cosy-table-row>
     </cosy-table>
+    <cosy-instruction>🔗 Metti le parole in ordine.</cosy-instruction>
+    <cosy-order id="it-w1l1-order">
+      <cosy-order-item answer="È un caffè?" words="È | un | caffè?"/>
+      <cosy-order-item answer="Sì, è un caffè." words="Sì, | è | un | caffè."/>
+      <cosy-order-item answer="No, non è tè, ma è un caffè." words="No, | non | è | tè, | ma | è | un | caffè."/>
+    </cosy-order>
   </cosy-slide>
 
   <cosy-slide id="it-w1l1-s7" title="7. Gli articoli indeterminativi" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">

@@ -1007,6 +1007,66 @@ answer in the placeholder.
 - The styling follows the COSY paper look, not the reference Google Doc: the doc's saturated teal
   and black grid were the *idea* (a banded paradigm), not the target.
 
+## Word-order practice (`cosy-order`) and lesson 1's rule slide
+
+`<cosy-order id="…">` holds one `cosy-order-item` per sentence, each with `answer` (the whole
+sentence) and `words` (the chips, `|`-separated). `shared/js/lesson-order.js` (`CosyLessonOrder`)
+draws one card per item: a sentence line and the chip bank under it. Tap a chip and it joins the
+line; tap a placed chip and it goes back; the sentence is graded the moment its last chip lands
+(`.is-ok` / `.is-bad`), and `showAnswers` prints the answer under the task in teacher mode only.
+Grading reuses `CosyLessonMatch.normalize`, so case, accents, punctuation, Greek final sigma and
+Russian ё fold the same way they do in the match and table widgets — do not add a second folding
+function.
+
+Three things the deck found and the widget now depends on:
+
+- **`words` is authored, never split from the answer.** A French chip is «café ?» with its space
+  and a Russian one can be a whole noun; splitting put a lone «?» in the bank.
+- **The bank is shuffled from the widget id and never reproduces the answer's order.** A
+  deterministic shuffle keeps a re-render from reshuffling under the learner's fingers; forcing it
+  away from the answer's order keeps the task a task.
+- **`cosy-order` needs three renderer branches**, and they are the usual three: the XML path in
+  `shared/js/lesson-render-xml.js` (student + teacher, one branch, `mode` decides the key),
+  `classroom.html`'s own `renderXmlNodeToClassroomHtml` (which shows the key only for
+  `currentRole === 'teacher'`), and nothing else. `shared/js/lesson-xml-deck.js` (the React /
+  homework converter) drops a tag it does not know, so a homework deck that wants the practice
+  needs a branch there first. `scripts/audit-lesson-interface.mjs` counts it in `TASK_TAGS`, or a
+  deck whose only task is the order exercise reads as taskless.
+
+Tests: `tests/lesson-order.test.js` drives the real widget in jsdom (grading, unplacing, the half
+sentence that is never marked, saved answers, escaping, the deterministic bank) and
+`tests/week1-word-order.test.js` holds the deck contract for all five languages (the practice
+follows the table on the grammar slide, every chip spells its own answer, no two gap answers
+differ only in case). `tests/lesson-render-xml.test.js` has the student/teacher case.
+
+**Lesson 1's grammar slide is now a table plus this practice, in all five languages.** The old
+table had columns `Question | Verb | Rest` and rows like `What is it? | [It is] | coffee.` — the
+question sat in the "Question" column and its own answer in the "Verb" column, so nothing in it
+showed what was being ordered. The table now has the sentence type on the left (the lesson's own
+`yes`/`no`, not ✅/❌, which read as right/wrong answers in a platform that uses them that way),
+the phrase that changes in the middle as the gap, and the rest on the right. The prose, the
+`cosy-test` and the typed question moved off the slide: a grammar slide that says four things
+teaches none of them, and the quiz survives on slides 3 and 5.
+
+Two rules came out of writing it in five languages:
+
+- **A bank where two chips both fit a hole marks a wrong placement right.** English `Is it` /
+  `it is` differ by order, French `Est-ce que c'est` / `c'est` by length, but Italian `È` / `è`
+  fold to the same string, and so do Russian `Это` / `это`. Italian and Russian therefore put the
+  question row in as a complete model and leave only the yes/no rows to fill, and every language's
+  gap list is checked by the test above.
+- **The table slot is as wide as its answer.** `.cosy-table__slot` was a fixed `7.5em`, which was
+  fine for `It is` and clipped «Est-ce que c'est»; the widget now sets `size` from the gap and the
+  CSS keeps `min-width: 7.5em`.
+
+**Lesson 1's first slide is the cover and the exchange, and nothing else (user decision, 2026-12-21).**
+It carried a `cosy-input` under the dialogue asking for the learner's name, which repeated the blank
+that is already in the second turn; slide 1 is a warm-up, so the name is said, not typed. The words
+are the ones lettered into `{lang}-a1-w1-l1-hello.jpg` («Hello, my name is James. And you?» and its
+four translations), so the page and its picture agree — change one and the other needs re-lettering,
+and `tests/week1-lesson-content.test.js` holds the shape: a banner, one `cosy-blockquote`, two turns,
+a `______` in the second, and no other element.
+
 ## Exercise types
 
 `docs/EXERCISE_CATALOGUE.md` is the menu: which of the eleven reference templates (Edvibe screenshots,

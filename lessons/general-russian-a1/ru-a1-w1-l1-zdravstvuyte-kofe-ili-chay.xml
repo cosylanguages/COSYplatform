@@ -4,7 +4,6 @@
   <cosy-slide id="ru-w1l1-s1" title="1. Здравствуйте! Меня зовут …" stage="warm-up" banner="lessons/_media/banners/ru-a1-w1-l1-hello.jpg">
     <cosy-blockquote>🧑 Здравствуйте! Меня зовут Джеймс. А вас?
     🙋 Здравствуйте! Меня зовут ______.</cosy-blockquote>
-    <cosy-input placeholder="ваше имя"></cosy-input>
   </cosy-slide>
 
   <cosy-slide id="ru-w1l1-s2" title="2. Первые слова" stage="input" banner="lessons/_media/banners/ru-vocabulary.jpg">
@@ -136,57 +135,42 @@
     <cosy-record time="120"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-w1l1-s6" title="6. Что это? — Это …" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
-    <cosy-instruction>🔑 Что это? — Это …</cosy-instruction>
+  <cosy-slide id="ru-w1l1-s6" title="6. Порядок слов" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
+    <cosy-instruction>🔑 Порядок слов</cosy-instruction>
     <p><strong>Что это?</strong> — <em>Это кофе.</em></p>
-    <p><strong>Что это?</strong> — <em>Это чай.</em></p>
-    <p><strong>Это не чай.</strong> <strong>Это не чай, а кофе.</strong></p>
-    <p><strong>Кофе или чай?</strong> — <em>Это кофе или чай?</em></p>
-    <p>В русском нет слова «is»: <strong>Это кофе.</strong> — два слова. После «не» ставим <strong>а</strong>, а не «но».</p>
-    <cosy-instruction>✍️ Заполни.</cosy-instruction>
-    <cosy-test>
-          <cosy-test-question>
-            <cosy-test-question-text>… это? — Это кофе.</cosy-test-question-text>
-            <cosy-test-item correct="true">Что</cosy-test-item>
-            <cosy-test-item>Кто</cosy-test-item>
-            <cosy-test-item>Где</cosy-test-item>
-          </cosy-test-question>
-          <cosy-test-question>
-            <cosy-test-question-text>Это не чай, … кофе.</cosy-test-question-text>
-            <cosy-test-item correct="true">а</cosy-test-item>
-            <cosy-test-item>или</cosy-test-item>
-            <cosy-test-item>и</cosy-test-item>
-          </cosy-test-question>
-          <cosy-test-question>
-            <cosy-test-question-text>Это кофе … чай?</cosy-test-question-text>
-            <cosy-test-item correct="true">или</cosy-test-item>
-            <cosy-test-item>а</cosy-test-item>
-            <cosy-test-item>нет</cosy-test-item>
-          </cosy-test-question>
-        </cosy-test>
-    <cosy-input placeholder="Задайте вопрос: … это?"></cosy-input>
-    <cosy-table id="ru-w1l1-table" caption="Что это? — Это …" hint="👆 Перетащите слово в пропуск.">
+    <cosy-table id="ru-w1l1-table" caption="Порядок слов" hint="👆 Перетащите слово в пропуск.">
       <cosy-table-head>
-        <cosy-table-cell>Вопрос</cosy-table-cell>
-        <cosy-table-cell>Глагол</cosy-table-cell>
+        <cosy-table-cell></cosy-table-cell>
+        <cosy-table-cell>Слово</cosy-table-cell>
         <cosy-table-cell>Дальше</cosy-table-cell>
       </cosy-table-head>
       <cosy-table-row>
-        <cosy-table-cell>Что это?</cosy-table-cell>
-        <cosy-table-cell gap="Это"/>
+        <cosy-table-cell>?</cosy-table-cell>
+        <cosy-table-cell>Это</cosy-table-cell>
+        <cosy-table-cell>кофе?</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>да</cosy-table-cell>
+        <cosy-table-cell gap="это"/>
         <cosy-table-cell>кофе.</cosy-table-cell>
       </cosy-table-row>
       <cosy-table-row>
-        <cosy-table-cell>Это чай?</cosy-table-cell>
-        <cosy-table-cell gap="Это не"/>
+        <cosy-table-cell>нет</cosy-table-cell>
+        <cosy-table-cell gap="не"/>
         <cosy-table-cell>чай.</cosy-table-cell>
       </cosy-table-row>
       <cosy-table-row>
-        <cosy-table-cell>Кофе или чай?</cosy-table-cell>
-        <cosy-table-cell gap="Это"/>
+        <cosy-table-cell>нет</cosy-table-cell>
+        <cosy-table-cell gap="не"/>
         <cosy-table-cell>кофе.</cosy-table-cell>
       </cosy-table-row>
     </cosy-table>
+    <cosy-instruction>🔗 Поставьте слова по порядку.</cosy-instruction>
+    <cosy-order id="ru-w1l1-order">
+      <cosy-order-item answer="Это кофе или чай?" words="Это | кофе | или | чай?"/>
+      <cosy-order-item answer="Да, это кофе." words="Да, | это | кофе."/>
+      <cosy-order-item answer="Нет, это не чай, а кофе." words="Нет, | это | не | чай, | а | кофе."/>
+    </cosy-order>
   </cosy-slide>
 
   <cosy-slide id="ru-w1l1-s7" title="7. Грамматический род" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">

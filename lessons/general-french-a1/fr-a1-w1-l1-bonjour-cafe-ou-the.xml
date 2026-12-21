@@ -4,7 +4,6 @@
   <cosy-slide id="fr-w1l1-s1" title="1. Bonjour ! Je m'appelle …" stage="warm-up" banner="lessons/_media/banners/fr-a1-w1-l1-hello.jpg">
     <cosy-blockquote>🧑 Bonjour, je m’appelle James. Et toi ?
     🙋 Bonjour, je m’appelle ______.</cosy-blockquote>
-    <cosy-input placeholder="ton nom"></cosy-input>
   </cosy-slide>
 
   <cosy-slide id="fr-w1l1-s2" title="2. Les premiers mots" stage="input" banner="lessons/_media/banners/fr-vocabulary.jpg">
@@ -137,57 +136,37 @@
     <cosy-record time="120"/>
   </cosy-slide>
 
-  <cosy-slide id="fr-w1l1-s6" title="6. Qu'est-ce que c'est ? — C'est …" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
-    <cosy-instruction>🔑 Qu’est-ce que c’est ? — C’est …</cosy-instruction>
+  <cosy-slide id="fr-w1l1-s6" title="6. L’ordre des mots" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
+    <cosy-instruction>🔑 L’ordre des mots</cosy-instruction>
     <p><strong>Qu'est-ce que c'est ?</strong> — <em>C'est un café.</em></p>
-    <p><strong>Qu'est-ce que c'est ?</strong> — <em>C'est du thé.</em></p>
-    <p><strong>Ce n'est pas du thé.</strong> <strong>Ce n'est pas du thé, mais c'est du café.</strong></p>
-    <p><strong>Un café ou un thé ?</strong> — <em>C'est un café ou un thé ?</em></p>
-    <p>On dit <strong>un café</strong> (une tasse) et <strong>du thé</strong> (la boisson en général).</p>
-    <cosy-instruction>✍️ Complète.</cosy-instruction>
-    <cosy-test>
-          <cosy-test-question>
-            <cosy-test-question-text>… que c'est ? — C'est un café.</cosy-test-question-text>
-            <cosy-test-item correct="true">Qu'est-ce</cosy-test-item>
-            <cosy-test-item>Qui est-ce</cosy-test-item>
-            <cosy-test-item>Où est-ce</cosy-test-item>
-          </cosy-test-question>
-          <cosy-test-question>
-            <cosy-test-question-text>Ce n'est pas du thé, … c'est du café.</cosy-test-question-text>
-            <cosy-test-item correct="true">mais</cosy-test-item>
-            <cosy-test-item>ou</cosy-test-item>
-            <cosy-test-item>et</cosy-test-item>
-          </cosy-test-question>
-          <cosy-test-question>
-            <cosy-test-question-text>C'est du café … du thé ?</cosy-test-question-text>
-            <cosy-test-item correct="true">ou</cosy-test-item>
-            <cosy-test-item>mais</cosy-test-item>
-            <cosy-test-item>non</cosy-test-item>
-          </cosy-test-question>
-        </cosy-test>
-    <cosy-input placeholder="Posez la question : … que c'est ?"></cosy-input>
-    <cosy-table id="fr-w1l1-table" caption="Qu’est-ce que c’est ? — C’est …" hint="👆 Fais glisser le mot dans le trou.">
+    <cosy-table id="fr-w1l1-table" caption="Ordre des mots" hint="👆 Fais glisser le mot dans le trou.">
       <cosy-table-head>
-        <cosy-table-cell>Question</cosy-table-cell>
+        <cosy-table-cell></cosy-table-cell>
         <cosy-table-cell>Verbe</cosy-table-cell>
         <cosy-table-cell>Suite</cosy-table-cell>
       </cosy-table-head>
       <cosy-table-row>
-        <cosy-table-cell>Qu’est-ce que c’est ?</cosy-table-cell>
-        <cosy-table-cell gap="C’est"/>
+        <cosy-table-cell>?</cosy-table-cell>
+        <cosy-table-cell gap="Est-ce que c’est"/>
+        <cosy-table-cell>un café ?</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>oui</cosy-table-cell>
+        <cosy-table-cell gap="c’est"/>
         <cosy-table-cell>un café.</cosy-table-cell>
       </cosy-table-row>
       <cosy-table-row>
-        <cosy-table-cell>C’est du thé ?</cosy-table-cell>
-        <cosy-table-cell gap="Ce n’est pas"/>
+        <cosy-table-cell>non</cosy-table-cell>
+        <cosy-table-cell gap="ce n’est pas"/>
         <cosy-table-cell>du thé.</cosy-table-cell>
       </cosy-table-row>
-      <cosy-table-row>
-        <cosy-table-cell>Un café ou un thé ?</cosy-table-cell>
-        <cosy-table-cell gap="C’est"/>
-        <cosy-table-cell>un café.</cosy-table-cell>
-      </cosy-table-row>
     </cosy-table>
+    <cosy-instruction>🔗 Remets les mots dans l’ordre.</cosy-instruction>
+    <cosy-order id="fr-w1l1-order">
+      <cosy-order-item answer="Est-ce que c’est un café ?" words="Est-ce | que | c’est | un | café ?"/>
+      <cosy-order-item answer="Oui, c’est un café." words="Oui, | c’est | un | café."/>
+      <cosy-order-item answer="Ce n’est pas du thé, mais c’est un café." words="Ce | n’est | pas | du | thé, | mais | c’est | un | café."/>
+    </cosy-order>
   </cosy-slide>
 
   <cosy-slide id="fr-w1l1-s7" title="7. Les articles : défini et indéfini" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">

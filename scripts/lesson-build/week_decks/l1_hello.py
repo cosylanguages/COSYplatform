@@ -9,10 +9,66 @@ existed and its order is its own: the menu picture comes before the word list, a
 quiz comes before the rule it checks. `SLIDES` keeps that order; `LINKS` carries the COSYdata
 record for every word the export files with the sense taught here.
 """
-from .common import (Deck, block_element, check_links, ins, pairs, test, vocab, table, with_table, TABLE_HINTS,
+from .common import (Deck, block_element, check_links, ins, pairs, test, vocab, table, order, TABLE_HINTS,
                     CLIENT, WAITER, JAMES, YOU)
 
-TABLE = {'en': {'caption': 'What is it? — It is …', 'head': ['Question', 'Verb', 'Rest'], 'rows': [['What is it?', ('gap', 'It is'), 'coffee.'], ['Is it tea?', ('gap', 'It is not'), 'tea.'], ['Coffee or tea?', ('gap', 'It is'), 'coffee.']]}, 'fr': {'caption': 'Qu’est-ce que c’est ? — C’est …', 'head': ['Question', 'Verbe', 'Suite'], 'rows': [['Qu’est-ce que c’est ?', ('gap', 'C’est'), 'un café.'], ['C’est du thé ?', ('gap', 'Ce n’est pas'), 'du thé.'], ['Un café ou un thé ?', ('gap', 'C’est'), 'un café.']]}, 'it': {'caption': 'Che cos’è? — È …', 'head': ['Domanda', 'Verbo', 'Resto'], 'rows': [['Che cos’è?', ('gap', 'È'), 'un caffè.'], ['È tè?', ('gap', 'Non è'), 'tè.'], ['Caffè o tè?', ('gap', 'È'), 'un caffè.']]}, 'ru': {'caption': 'Что это? — Это …', 'head': ['Вопрос', 'Глагол', 'Дальше'], 'rows': [['Что это?', ('gap', 'Это'), 'кофе.'], ['Это чай?', ('gap', 'Это не'), 'чай.'], ['Кофе или чай?', ('gap', 'Это'), 'кофе.']]}, 'el': {'caption': 'Τι είναι; — Είναι …', 'head': ['Ερώτηση', 'Ρήμα', 'Συνέχεια'], 'rows': [['Τι είναι;', ('gap', 'Είναι'), 'ένας καφές.'], ['Είναι τσάι;', ('gap', 'Δεν είναι'), 'τσάι.'], ['Καφές ή τσάι;', ('gap', 'Είναι'), 'καφές.']]}}
+TABLE = {
+    'en': {'caption': 'Word order', 'head': ['', 'Verb', 'Rest'], 'rows': [
+        ['?', ('gap', 'Is it'), 'coffee?'],
+        ['yes', ('gap', 'it is'), 'coffee.'],
+        ['no', ('gap', 'it is not'), 'tea.']]},
+    'fr': {'caption': 'Ordre des mots', 'head': ['', 'Verbe', 'Suite'], 'rows': [
+        ['?', ('gap', 'Est-ce que c’est'), 'un café ?'],
+        ['oui', ('gap', 'c’est'), 'un café.'],
+        ['non', ('gap', 'ce n’est pas'), 'du thé.']]},
+    'it': {'caption': 'Ordine delle parole', 'head': ['', 'Verbo', 'Resto'], 'rows': [
+        ['?', 'È', 'un caffè?'],
+        ['sì', ('gap', 'è'), 'un caffè.'],
+        ['no', ('gap', 'non è'), 'tè.'],
+        ['no', ('gap', 'non è'), 'caffè.']]},
+    'ru': {'caption': 'Порядок слов', 'head': ['', 'Слово', 'Дальше'], 'rows': [
+        ['?', 'Это', 'кофе?'],
+        ['да', ('gap', 'это'), 'кофе.'],
+        ['нет', ('gap', 'не'), 'чай.'],
+        ['нет', ('gap', 'не'), 'кофе.']]},
+    'el': {'caption': 'Σειρά των λέξεων', 'head': ['', 'Ρήμα', 'Συνέχεια'], 'rows': [
+        ['?', 'Είναι', 'καφές;'],
+        ['ναι', ('gap', 'είναι'), 'καφές.'],
+        ['όχι', ('gap', 'δεν είναι'), 'τσάι.'],
+        ['όχι', ('gap', 'δεν είναι'), 'καφές.']]},
+}
+
+# The practice under the table: three sentences from the lesson's own words, one per sentence type.
+# `words` is the chip list, because a French chip is «café ?» with its space and a Russian one is a
+# whole noun — splitting the answer on spaces would put a lone «?» in the bank.
+ORDER = {
+    'en': [
+        ('Is it coffee?', ['Is', 'it', 'coffee?']),
+        ('Yes, it is coffee.', ['Yes,', 'it', 'is', 'coffee.']),
+        ('It is not tea, but it is coffee.', ['It', 'is', 'not', 'tea,', 'but', 'it', 'is', 'coffee.']),
+    ],
+    'fr': [
+        ('Est-ce que c’est un café ?', ['Est-ce', 'que', 'c’est', 'un', 'café ?']),
+        ('Oui, c’est un café.', ['Oui,', 'c’est', 'un', 'café.']),
+        ('Ce n’est pas du thé, mais c’est un café.',
+         ['Ce', 'n’est', 'pas', 'du', 'thé,', 'mais', 'c’est', 'un', 'café.']),
+    ],
+    'it': [
+        ('È un caffè?', ['È', 'un', 'caffè?']),
+        ('Sì, è un caffè.', ['Sì,', 'è', 'un', 'caffè.']),
+        ('No, non è tè, ma è un caffè.', ['No,', 'non', 'è', 'tè,', 'ma', 'è', 'un', 'caffè.']),
+    ],
+    'ru': [
+        ('Это кофе или чай?', ['Это', 'кофе', 'или', 'чай?']),
+        ('Да, это кофе.', ['Да,', 'это', 'кофе.']),
+        ('Нет, это не чай, а кофе.', ['Нет,', 'это', 'не', 'чай,', 'а', 'кофе.']),
+    ],
+    'el': [
+        ('Είναι καφές ή τσάι;', ['Είναι', 'καφές', 'ή', 'τσάι;']),
+        ('Ναι, είναι καφές.', ['Ναι,', 'είναι', 'καφές.']),
+        ('Όχι, δεν είναι τσάι, αλλά καφές.', ['Όχι,', 'δεν', 'είναι', 'τσάι,', 'αλλά', 'καφές.']),
+    ],
+}
 
 
 SLUGS = {
@@ -66,18 +122,21 @@ SLIDE_IDS = {
 # boy by name, so the dialogue continues it: he says hello, and the learner answers with their own
 # name in the second turn. `name` is the input's placeholder, not a sentence — the turn above it
 # already carries the frame the learner is completing.
+# The opening exchange, and nothing else on slide 1: the learner says their name into the blank.
+# The words match the cover art, which is lettered in all five languages, so a wording change here
+# means re-lettering the banner. The `A:`/`B:` prefix is what `quote()` swaps for the two pictures.
 HELLO = {
-    'en': ('A: Hello, my name is James. And you?', 'B: Hello, my name is ______.', 'your name'),
-    'fr': ('A: Bonjour, je m’appelle James. Et toi ?', 'B: Bonjour, je m’appelle ______.', 'ton nom'),
-    'it': ('A: Ciao, mi chiamo James. E tu?', 'B: Ciao, mi chiamo ______.', 'il tuo nome'),
-    'ru': ('A: Здравствуйте! Меня зовут Джеймс. А вас?', 'B: Здравствуйте! Меня зовут ______.', 'ваше имя'),
-    'el': ('A: Γεια σου! Με λένε Τζέιμς. Εσύ;', 'B: Γεια σου! Με λένε ______.', 'το όνομά σου'),
+    'en': ('A: Hello, my name is James. And you?', 'B: Hello, my name is ______.'),
+    'fr': ('A: Bonjour, je m’appelle James. Et toi ?', 'B: Bonjour, je m’appelle ______.'),
+    'it': ('A: Ciao, mi chiamo James. E tu?', 'B: Ciao, mi chiamo ______.'),
+    'ru': ('A: Здравствуйте! Меня зовут Джеймс. А вас?', 'B: Здравствуйте! Меня зовут ______.'),
+    'el': ('A: Γεια σου! Με λένε Τζέιμς. Εσύ;', 'B: Γεια σου! Με λένε ______.'),
 }
 
 SLIDES = {
     'en': [
         ('1. Hello! I am …', 'warm-up', [
-          ('quote', [HELLO['en'][0], HELLO['en'][1]], (JAMES, YOU)), ('inp', HELLO['en'][2]),
+          ('quote', [HELLO['en'][0], HELLO['en'][1]], (JAMES, YOU)),
         ]),
         ('2. First words', 'input', [
           ('ins', '🔗 Word → picture.'),
@@ -174,15 +233,12 @@ SLIDES = {
           ('select', [('A coffee, please.', True), ('Yes, please.', False), ('Thank you.', False)]),
           ('ins', '👥 Read in pairs: A + B. Then swap.'), ('rec', 120),
         ]),
-        ('6. What is it? — It is …', 'grammar', [
-          ('ins', '🔑 What is it? — It is …'), ('p', '<strong>What is it?</strong> — <em>It is a coffee.</em>'),
-          ('p', '<strong>What is it?</strong> — <em>It is tea.</em>'),
-          ('p', '<strong>It is not tea.</strong> <strong>It is not tea, but it is coffee.</strong>'),
-          ('p', '<strong>Coffee or tea?</strong> — <em>Is it coffee or tea?</em>'),
-          ('p', 'We use <strong>a</strong> with one cup: a coffee, a tea, a card. We do not use <strong>a</strong> with tea or coffee in general.'),
-          ('ins', '✍️ Complete.'),
-          ('test', [('… is it? — It is a coffee.', ['What', 'Who', 'Where'], 0), ('It is not tea, … it is coffee.', ['but', 'or', 'and'], 0), ('Is it coffee … tea?', ['or', 'but', 'no'], 0)]),
-          ('inp', 'Ask about the picture: … is it?', 'What is it?'),
+        ('6. Word order', 'grammar', [
+          ('ins', '🔑 Word order'),
+          ('p', '<strong>What is it?</strong> — <em>It is a coffee.</em>'),
+          ('rule_table', None),
+          ('ins', '🔗 Put the words in order.'),
+          ('rule_order', None),
           ('link', 'question-words', 'Full rule: question words — What is it?'),
         ]),
         ('7. Sounds: the words of today', 'pronunciation', [
@@ -241,7 +297,7 @@ SLIDES = {
     ],
     'fr': [
         ("1. Bonjour ! Je m'appelle …", 'warm-up', [
-          ('quote', [HELLO['fr'][0], HELLO['fr'][1]], (JAMES, YOU)), ('inp', HELLO['fr'][2]),
+          ('quote', [HELLO['fr'][0], HELLO['fr'][1]], (JAMES, YOU)),
         ]),
         ('2. Les premiers mots', 'input', [
           ('ins', '🔗 Mot → image.'),
@@ -338,16 +394,12 @@ SLIDES = {
           ('select', [("Un café, s'il vous plaît.", True), ("Oui, s'il vous plaît.", False), ('Merci.', False)]),
           ('ins', '👥 Lisez : A + B. Puis changez.'), ('rec', 120),
         ]),
-        ("6. Qu'est-ce que c'est ? — C'est …", 'grammar', [
-          ('ins', '🔑 Qu’est-ce que c’est ? — C’est …'),
+        ('6. L’ordre des mots', 'grammar', [
+          ('ins', '🔑 L’ordre des mots'),
           ('p', "<strong>Qu'est-ce que c'est ?</strong> — <em>C'est un café.</em>"),
-          ('p', "<strong>Qu'est-ce que c'est ?</strong> — <em>C'est du thé.</em>"),
-          ('p', "<strong>Ce n'est pas du thé.</strong> <strong>Ce n'est pas du thé, mais c'est du café.</strong>"),
-          ('p', "<strong>Un café ou un thé ?</strong> — <em>C'est un café ou un thé ?</em>"),
-          ('p', 'On dit <strong>un café</strong> (une tasse) et <strong>du thé</strong> (la boisson en général).'),
-          ('ins', '✍️ Complète.'),
-          ('test', [("… que c'est ? — C'est un café.", ["Qu'est-ce", 'Qui est-ce', 'Où est-ce'], 0), ("Ce n'est pas du thé, … c'est du café.", ['mais', 'ou', 'et'], 0), ("C'est du café … du thé ?", ['ou', 'mais', 'non'], 0)]),
-          ('inp', "Posez la question : … que c'est ?"),
+          ('rule_table', None),
+          ('ins', '🔗 Remets les mots dans l’ordre.'),
+          ('rule_order', None),
         ]),
         ('7. Les articles : défini et indéfini', 'grammar', [
           ('ins', '🔵 masculin · 🟠 féminin · ⚪ pluriel'),
@@ -413,7 +465,7 @@ SLIDES = {
     ],
     'it': [
         ('1. Ciao! Mi chiamo …', 'warm-up', [
-          ('quote', [HELLO['it'][0], HELLO['it'][1]], (JAMES, YOU)), ('inp', HELLO['it'][2]),
+          ('quote', [HELLO['it'][0], HELLO['it'][1]], (JAMES, YOU)),
         ]),
         ('2. Le prime parole', 'input', [
           ('ins', '🔗 Parola → immagine.'),
@@ -515,15 +567,12 @@ SLIDES = {
           ('select', [('Un caffè, per favore.', True), ('Sì, per favore.', False), ('Grazie.', False)]),
           ('ins', '👥 Leggete: A + B. Poi cambiate.'), ('rec', 120),
         ]),
-        ("6. Che cos'è? — È …", 'grammar', [
-          ('ins', '🔑 Che cos’è? — È …'), ('p', "<strong>Che cos'è?</strong> — <em>È un caffè.</em>"),
-          ('p', "<strong>Che cos'è?</strong> — <em>È del tè.</em>"),
-          ('p', '<strong>Non è tè.</strong> <strong>Non è tè, ma è caffè.</strong>'),
-          ('p', '<strong>Caffè o tè?</strong> — <em>È caffè o tè?</em>'),
-          ('p', 'Diciamo <strong>un caffè</strong> (una tazzina) e <strong>del tè</strong> (la bevanda in generale).'),
-          ('ins', '✍️ Completa.'),
-          ('test', [('… è? — È un caffè.', ["Che cos'", 'Chi', 'Dove'], 0), ('Non è tè, … è caffè.', ['ma', 'o', 'e'], 0), ('È caffè … tè?', ['o', 'ma', 'no'], 0)]),
-          ('inp', 'Fai la domanda: … è?'),
+        ('6. L’ordine delle parole', 'grammar', [
+          ('ins', '🔑 L’ordine delle parole'),
+          ('p', "<strong>Che cos'è?</strong> — <em>È un caffè.</em>"),
+          ('rule_table', None),
+          ('ins', '🔗 Metti le parole in ordine.'),
+          ('rule_order', None),
         ]),
         ('7. Gli articoli indeterminativi', 'grammar', [
           ('ins', '🔵 maschile · 🟠 femminile · ⚪ plurale'),
@@ -589,7 +638,7 @@ SLIDES = {
     ],
     'ru': [
         ('1. Здравствуйте! Меня зовут …', 'warm-up', [
-          ('quote', [HELLO['ru'][0], HELLO['ru'][1]], (JAMES, YOU)), ('inp', HELLO['ru'][2]),
+          ('quote', [HELLO['ru'][0], HELLO['ru'][1]], (JAMES, YOU)),
         ]),
         ('2. Первые слова', 'input', [
           ('ins', '🔗 Слово → картинка.'),
@@ -687,15 +736,12 @@ SLIDES = {
           ('select', [('Кофе, пожалуйста.', True), ('Да, пожалуйста.', False), ('Спасибо.', False)]),
           ('ins', '👥 Читайте: А + Б. Потом поменяйтесь.'), ('rec', 120),
         ]),
-        ('6. Что это? — Это …', 'grammar', [
-          ('ins', '🔑 Что это? — Это …'), ('p', '<strong>Что это?</strong> — <em>Это кофе.</em>'),
-          ('p', '<strong>Что это?</strong> — <em>Это чай.</em>'),
-          ('p', '<strong>Это не чай.</strong> <strong>Это не чай, а кофе.</strong>'),
-          ('p', '<strong>Кофе или чай?</strong> — <em>Это кофе или чай?</em>'),
-          ('p', 'В русском нет слова «is»: <strong>Это кофе.</strong> — два слова. После «не» ставим <strong>а</strong>, а не «но».'),
-          ('ins', '✍️ Заполни.'),
-          ('test', [('… это? — Это кофе.', ['Что', 'Кто', 'Где'], 0), ('Это не чай, … кофе.', ['а', 'или', 'и'], 0), ('Это кофе … чай?', ['или', 'а', 'нет'], 0)]),
-          ('inp', 'Задайте вопрос: … это?'),
+        ('6. Порядок слов', 'grammar', [
+          ('ins', '🔑 Порядок слов'),
+          ('p', '<strong>Что это?</strong> — <em>Это кофе.</em>'),
+          ('rule_table', None),
+          ('ins', '🔗 Поставьте слова по порядку.'),
+          ('rule_order', None),
         ]),
         ('7. Грамматический род', 'grammar', [
           ('ins', '🔵 мужской · 🟠 женский · ⚪ средний'),
@@ -761,7 +807,7 @@ SLIDES = {
     ],
     'el': [
         ('1. Γεια σου! Με λένε …', 'warm-up', [
-          ('quote', [HELLO['el'][0], HELLO['el'][1]], (JAMES, YOU)), ('inp', HELLO['el'][2]),
+          ('quote', [HELLO['el'][0], HELLO['el'][1]], (JAMES, YOU)),
         ]),
         ('2. Οι πρώτες λέξεις', 'input', [
           ('ins', '🔗 Λέξη → εικόνα.'),
@@ -858,15 +904,12 @@ SLIDES = {
           ('select', [('Έναν καφέ, παρακαλώ.', True), ('Ναι, παρακαλώ.', False), ('Ευχαριστώ.', False)]),
           ('ins', '👥 Διαβάστε: A + B. Μετά αλλάξτε.'), ('rec', 120),
         ]),
-        ('6. Τι είναι; — Είναι …', 'grammar', [
-          ('ins', '🔑 Τι είναι; — Είναι …'), ('p', '<strong>Τι είναι;</strong> — <em>Είναι καφές.</em>'),
-          ('p', '<strong>Τι είναι;</strong> — <em>Είναι τσάι.</em>'),
-          ('p', '<strong>Δεν είναι τσάι.</strong> <strong>Δεν είναι τσάι, αλλά είναι καφές.</strong>'),
-          ('p', '<strong>Καφές ή τσάι;</strong> — <em>Είναι καφές ή τσάι;</em>'),
-          ('p', 'Το <strong>δεν</strong> μπαίνει πριν από το ρήμα: δεν είναι. Το <strong>αλλά</strong> φέρνει την αντίθεση, το <strong>ή</strong> την επιλογή.'),
-          ('ins', '✍️ Συμπλήρωσε.'),
-          ('test', [('… είναι; — Είναι καφές.', ['Τι', 'Ποιος', 'Πού'], 0), ('Δεν είναι τσάι, … είναι καφές.', ['αλλά', 'ή', 'και'], 0), ('Είναι καφές … τσάι;', ['ή', 'αλλά', 'όχι'], 0)]),
-          ('inp', 'Κάνε την ερώτηση: … είναι;'),
+        ('6. Η σειρά των λέξεων', 'grammar', [
+          ('ins', '🔑 Η σειρά των λέξεων'),
+          ('p', '<strong>Τι είναι;</strong> — <em>Είναι καφές.</em>'),
+          ('rule_table', None),
+          ('ins', '🔗 Βάλε τις λέξεις στη σειρά.'),
+          ('rule_order', None),
         ]),
         ('7. Το άρθρο: ο, η, το · ένας, μια, ένα', 'grammar', [
           ('ins', '🔵 αρσενικό · 🟠 θηλυκό · ⚪ ουδέτερο'),
@@ -1109,10 +1152,13 @@ def build(lang):
                 rows = [dict(row, cosydata=links[row['word']]) if row['word'] in links else row
                         for row in rows]
                 elements.append(vocab(name, lang, rows))
+            elif block[0] == 'rule_table':
+                elements.append(table(f'{lang}-w1l1-table', hint=TABLE_HINTS[lang], **TABLE[lang]))
+            elif block[0] == 'rule_order':
+                elements.append(order(f'{lang}-w1l1-order', ORDER[lang]))
             else:
                 elements.append(block_element(block, lang))
         slides.append((title, stage, elements))
-    slides = with_table(slides, table(f'{lang}-w1l1-table', hint=TABLE_HINTS[lang], **TABLE[lang]), 0)
     slides = _with_cafe_review(slides, lang)
     slides = _with_menu_practice(slides, lang)
     return Deck(lang, 'w1-l1', SLUGS[lang], TITLES[lang], UNITS[lang], slides, SLIDE_IDS[lang])

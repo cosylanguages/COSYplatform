@@ -67,13 +67,13 @@ Status as of 2026-12-19, read from the renderer, not from the spec.
 | 4 | Drag the word to the image | meaning recall, picture cue | **exists** | `cosy-match` |
 | 5 | Enter the word to the image | spelling + meaning | **exists** (typed slot) | `cosy-match` |
 | 6 | Select the word for the image | recognition, picture cue | **missing** (variant) | `cosy-match mode="select"` |
-| 7 | Sentence from words | word order, chunking | **missing** | `cosy-word-order` |
+| 7 | Sentence from words | word order, chunking | **exists** | `cosy-order` |
 | 8 | Sort words into columns | category, gender, function | **exists** | `cosy-sort` |
 | 9 | Put text in order | discourse, dialogue logic | **missing** | `cosy-order-lines` |
 | 10 | Unscramble | spelling, script | **missing** | `cosy-unscramble` |
 | 11 | Match words (two columns) | pairing, opposites, collocation | **exists** | `cosy-pairs` |
 
-Six of eleven already run. The five gaps are the cheap half of the work, because four of them
+Seven of eleven already run. The four gaps are the cheap half of the work, because three of them
 are small widgets over the pattern `lesson-match.js` already establishes: a bank, a set of
 targets, a check button, a score line, five language labels.
 
@@ -86,7 +86,7 @@ Two things the reference does that we should not copy:
 
 ---
 
-## 3. The five missing reference types
+## 3. The four missing reference types
 
 Each entry gives the tag, the authoring shape, and the acceptance test. All of them reuse the
 `lesson-match.js` chrome: bank, hint, check, clear, score, `showAnswers` for the teacher view.
@@ -125,25 +125,37 @@ The bank becomes a `<select>` per tile instead of chips plus a text field. Cheap
 different control. This is the A1-safe version of the picture task, for the first time a
 learner meets the words.
 
-### 3.3 `cosy-word-order` — build a sentence from chips
+### 3.3 `cosy-order` — build a sentence from chips (built 2026-12-21)
+
+Shipped in `shared/js/lesson-order.js` and first used on lesson 1's grammar slide, under the
+word-order table, in all five languages.
 
 ```xml
-<cosy-word-order answer="It is not tea, but it is coffee." distractors="is, a">
-  <cosy-word-order-item>It</cosy-word-order-item>
-  <cosy-word-order-item>is</cosy-word-order-item>
-  <cosy-word-order-item>not</cosy-word-order-item>
-  <cosy-word-order-item>tea</cosy-word-order-item>
-  <cosy-word-order-item>but</cosy-word-order-item>
-  <cosy-word-order-item>it</cosy-word-order-item>
-  <cosy-word-order-item>is</cosy-word-order-item>
-  <cosy-word-order-item>coffee</cosy-word-order-item>
-</cosy-word-order>
+<cosy-order id="en-w1l1-order">
+  <cosy-order-item answer="Is it coffee?" words="Is | it | coffee?"/>
+  <cosy-order-item answer="It is not tea, but it is coffee."
+                   words="It | is | not | tea, | but | it | is | coffee."/>
+</cosy-order>
 ```
 
-Learner taps chips into a line; check compares the joined string, case- and
-punctuation-insensitive, against `answer`. Distractors are chips that stay in the bank.
-This is the one type that directly teaches our target frame *"It is not X but it is Y"*, and
-the only one that makes word order visible.
+Three decisions differ from the first draft of this spec, each for a reason the deck found:
+
+- **One widget, several sentences.** The spec had one block per sentence. A slide then carries
+  three blocks with three banks and three check buttons; one block holding three items gives one
+  score line and one clear button, and reads as one task.
+- **`words` is authored, not split from the answer.** A French chip is «café ?» with its space,
+  a Russian one can be a whole noun. Splitting `answer` on spaces put a lone «?» in the bank.
+- **No distractors.** The chip set is exactly the sentence. A distractor is easy to add later as
+  an extra word in `words`, but the first use is A1 word order, not vocabulary recall.
+
+Grading: the sentence is marked when the last chip lands, compared case-, accent- and
+punctuation-insensitively (the same `CosyLessonMatch.normalize` the match and table widgets use,
+so Greek final sigma and Russian ё fold). Tapping a placed chip returns it to the bank and clears
+the verdict. `showAnswers` prints the sentence under the task, for the teacher view only.
+
+The bank is shuffled deterministically from the widget `id`, so a re-render does not reshuffle
+under the learner's fingers — and the shuffle never reproduces the answer's order, because a task
+that is already done is not a task.
 
 ### 3.4 `cosy-order-lines` — put a dialogue back in order
 

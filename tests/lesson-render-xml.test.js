@@ -20,6 +20,7 @@ global.document = dom.window.document;
 dom.window.CosyLessonSkin = require('../shared/js/lesson-skin.js');
 dom.window.CosyLessonMatch = require('../shared/js/lesson-match.js');
 dom.window.CosyLessonTable = require('../shared/js/lesson-table.js');
+dom.window.CosyLessonOrder = require('../shared/js/lesson-order.js');
 const renderXml = require('../shared/js/lesson-render-xml.js');
 
 function parse(xml) {
@@ -37,6 +38,17 @@ test('the student view keeps every answer in the markup', () => {
   const quiz = student('<cosy-test><cosy-test-question><cosy-test-question-text>Q</cosy-test-question-text><cosy-test-item correct="true">right</cosy-test-item><cosy-test-item>wrong</cosy-test-item></cosy-test-question></cosy-test>');
   assert.match(quiz, /data-correct="1"/, 'a quiz option without the flag cannot be marked');
   assert.equal((quiz.match(/type="radio"/g) || []).length, 2, 'the student gets controls');
+});
+
+test('the word-order practice renders in both views and only the teacher sees the sentence', () => {
+  const xml = '<cosy-order id="en-w1l1-order"><cosy-order-item answer="Is it coffee?" words="Is | it | coffee?"/></cosy-order>';
+  const pupil = student(xml);
+  assert.match(pupil, /data-order-item/, 'the widget is mounted, not dropped as an unknown tag');
+  assert.match(pupil, /data-word="coffee\?"/, 'the chips are the sentence');
+  assert.doesNotMatch(pupil, /cosy-order__answer/, 'a student never receives the answer');
+  assert.match(pupil, /data-answer="Is it coffee\?"/, 'teacher mode reads [data-answer] off the item');
+  const tutor = teacher(xml);
+  assert.match(tutor, /cosy-order__answer/, 'the teacher gets the sentence under the task');
 });
 
 test('the teacher view shows the answer key instead of a control', () => {

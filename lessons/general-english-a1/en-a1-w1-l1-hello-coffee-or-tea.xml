@@ -4,7 +4,6 @@
   <cosy-slide id="w1l1-s1" title="1. Hello! I am …" stage="warm-up" banner="lessons/_media/banners/en-a1-w1-l1-hello.jpg">
     <cosy-blockquote>🧑 Hello, my name is James. And you?
     🙋 Hello, my name is ______.</cosy-blockquote>
-    <cosy-input placeholder="your name"></cosy-input>
   </cosy-slide>
 
   <cosy-slide id="w1l1-s2" title="2. First words" stage="input" banner="lessons/_media/banners/en-vocabulary.jpg">
@@ -137,58 +136,38 @@
     <cosy-record time="120"/>
   </cosy-slide>
 
-  <cosy-slide id="w1l1-s6" title="6. What is it? — It is …" stage="grammar" banner="lessons/_media/banners/en-grammar.jpg">
-    <cosy-instruction>🔑 What is it? — It is …</cosy-instruction>
+  <cosy-slide id="w1l1-s6" title="6. Word order" stage="grammar" banner="lessons/_media/banners/en-grammar.jpg">
+    <cosy-instruction>🔑 Word order</cosy-instruction>
     <p><strong>What is it?</strong> — <em>It is a coffee.</em></p>
-    <p><strong>What is it?</strong> — <em>It is tea.</em></p>
-    <p><strong>It is not tea.</strong> <strong>It is not tea, but it is coffee.</strong></p>
-    <p><strong>Coffee or tea?</strong> — <em>Is it coffee or tea?</em></p>
-    <p>We use <strong>a</strong> with one cup: a coffee, a tea, a card. We do not use <strong>a</strong> with tea or coffee in general.</p>
-    <cosy-instruction>✍️ Complete.</cosy-instruction>
-    <cosy-test>
-          <cosy-test-question>
-            <cosy-test-question-text>… is it? — It is a coffee.</cosy-test-question-text>
-            <cosy-test-item correct="true">What</cosy-test-item>
-            <cosy-test-item>Who</cosy-test-item>
-            <cosy-test-item>Where</cosy-test-item>
-          </cosy-test-question>
-          <cosy-test-question>
-            <cosy-test-question-text>It is not tea, … it is coffee.</cosy-test-question-text>
-            <cosy-test-item correct="true">but</cosy-test-item>
-            <cosy-test-item>or</cosy-test-item>
-            <cosy-test-item>and</cosy-test-item>
-          </cosy-test-question>
-          <cosy-test-question>
-            <cosy-test-question-text>Is it coffee … tea?</cosy-test-question-text>
-            <cosy-test-item correct="true">or</cosy-test-item>
-            <cosy-test-item>but</cosy-test-item>
-            <cosy-test-item>no</cosy-test-item>
-          </cosy-test-question>
-        </cosy-test>
-    <cosy-input placeholder="Ask about the picture: … is it?"><cosy-input-item>What is it?</cosy-input-item></cosy-input>
-    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/en/grammar/a1/topics/question-words.html" label="Full rule: question words — What is it?"/>
-    <cosy-table id="en-w1l1-table" caption="What is it? — It is …" hint="👆 Drag the word into the gap.">
+    <cosy-table id="en-w1l1-table" caption="Word order" hint="👆 Drag the word into the gap.">
       <cosy-table-head>
-        <cosy-table-cell>Question</cosy-table-cell>
+        <cosy-table-cell></cosy-table-cell>
         <cosy-table-cell>Verb</cosy-table-cell>
         <cosy-table-cell>Rest</cosy-table-cell>
       </cosy-table-head>
       <cosy-table-row>
-        <cosy-table-cell>What is it?</cosy-table-cell>
-        <cosy-table-cell gap="It is"/>
+        <cosy-table-cell>?</cosy-table-cell>
+        <cosy-table-cell gap="Is it"/>
+        <cosy-table-cell>coffee?</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>yes</cosy-table-cell>
+        <cosy-table-cell gap="it is"/>
         <cosy-table-cell>coffee.</cosy-table-cell>
       </cosy-table-row>
       <cosy-table-row>
-        <cosy-table-cell>Is it tea?</cosy-table-cell>
-        <cosy-table-cell gap="It is not"/>
+        <cosy-table-cell>no</cosy-table-cell>
+        <cosy-table-cell gap="it is not"/>
         <cosy-table-cell>tea.</cosy-table-cell>
       </cosy-table-row>
-      <cosy-table-row>
-        <cosy-table-cell>Coffee or tea?</cosy-table-cell>
-        <cosy-table-cell gap="It is"/>
-        <cosy-table-cell>coffee.</cosy-table-cell>
-      </cosy-table-row>
     </cosy-table>
+    <cosy-instruction>🔗 Put the words in order.</cosy-instruction>
+    <cosy-order id="en-w1l1-order">
+      <cosy-order-item answer="Is it coffee?" words="Is | it | coffee?"/>
+      <cosy-order-item answer="Yes, it is coffee." words="Yes, | it | is | coffee."/>
+      <cosy-order-item answer="It is not tea, but it is coffee." words="It | is | not | tea, | but | it | is | coffee."/>
+    </cosy-order>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/en/grammar/a1/topics/question-words.html" label="Full rule: question words — What is it?"/>
   </cosy-slide>
 
   <cosy-slide id="w1l1-s7" title="7. Sounds: the words of today" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">

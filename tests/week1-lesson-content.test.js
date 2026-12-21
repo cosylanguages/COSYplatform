@@ -199,6 +199,22 @@ const OPENINGS = [
 ];
 const LANGS = { en: 'english', fr: 'french', it: 'italian', ru: 'russian', el: 'greek' };
 
+test('lesson 1 opens on its cover and the exchange, and nothing else', () => {
+  // The user asked for the cover and the two turns only: a separate answer box under the dialogue
+  // repeated the blank that is already in it, and a warm-up is spoken, not typed.
+  for (const [lang, folder] of Object.entries(LANGS)) {
+    const dir = path.join(root, 'lessons', `general-${folder}-a1`);
+    const deck = fs.readdirSync(dir).find((f) => f.includes('-a1-w1-l1-'));
+    const xml = read(path.join('lessons', `general-${folder}-a1`, deck));
+    const body = /<cosy-slide\b[^>]*>([\s\S]*?)<\/cosy-slide>/.exec(xml)[1];
+    const elements = body.match(/<cosy-[a-z-]+/g) || [];
+    assert.deepEqual(elements, ['<cosy-blockquote'], `${deck} carries more than the exchange`);
+    const turns = /<cosy-blockquote>([\s\S]*?)<\/cosy-blockquote>/.exec(body)[1].split('\n');
+    assert.equal(turns.length, 2, `${deck} is not two turns`);
+    assert.match(turns[1], /______/, `${deck} gives the learner no blank to say their name into`);
+  }
+});
+
 test('every banner lesson opens on its cover and one read-and-fill exchange', () => {
   for (const { lesson, cover } of OPENINGS) {
     for (const [lang, folder] of Object.entries(LANGS)) {
