@@ -1,0 +1,142 @@
+# COSY lesson XML v1: one dialect for materials and Studio
+
+Status: **draft for decision**. Everything marked *proven* was run; everything marked *proposal* was not.
+
+## 1. Why this exists
+
+Today the repo has four content vocabularies that cannot talk to each other.
+
+| Vocabulary | Where | Count |
+|---|---|---|
+| JSON slide elements | `lessons/**/*.json` | 4,043 lessons |
+| `<cosy-*>` XML | `lessons/**/*.xml` | 111 decks |
+| `<lesson>` XML | `public/data/lessons/demo-en-b1.xml` | 1 file |
+| Studio blocks (JSON, Supabase) | `lesson-studio.js` | n/a |
+
+v1 is a single XML format that is a **superset** of all four, so that the curriculum, the classroom and the
+Studio read and write the same thing.
+
+## 2. What was proven
+
+| Claim | How | Result |
+|---|---|---|
+| Every legacy deck fits v1 | `scripts/xml-v1/convert_legacy_deck.py` on all 111 decks | 111/111 convert, validate, and keep identical text and attribute payload |
+| Every Studio block fits v1 | `scripts/xml-v1/studio_to_xml.py`, all block types except media | valid |
+| The schema is not vacuous | `scripts/xml-v1/test_schema.py` | 10/10 invalid mutations rejected |
+| Authoring rules XSD 1.0 can't express | `scripts/xml-v1/lint_lesson.py authoring` | 0 errors on all 111 |
+| The student-safe profile is not met today | `scripts/xml-v1/lint_lesson.py student` | **111/111 fail** |
+
+Not done: the 4,043 JSON lessons were not converted. I inventoried their 17 element types and each has a
+target in section 4, but I did not run it.
+
+## 3. Root, slide, stages
+
+```xml
+<lesson format="cosy-lesson/1" id="en-a1-w1-l3-my-family" lang="en" level="A1" track="general"
+        title="..." kind="lesson|homework" order="2">
+  <meta unit="Week 1"> <can-do/> <objective/> <links>...</links> </meta>
+  <slide id="..." title="..." stage="warm-up" duration="300" mode="pair" homework="false"> blocks... </slide>
+</lesson>
+```
+
+- `lang` is the language product; `ui-lang` (optional) is the instruction language.
+- Blocks sit directly in the slide, **in author order** (legacy decks interleave instruction and task).
+- `stage` is the repo's own canonical list (25 values, `docs/lesson-stage-taxonomy.md` section 3), enforced by the XSD.
+  The XSD mirrors that document; it does not define a second list.
+- Every id in a lesson is unique (enforced by the XSD).
+- `meta` is where the metadata that the earlier XML to JSON migration dropped (can-do, unit, grammar links)
+  now has a home.
+
+Legacy XML stage mapping, applied by the converter: practice to controlled-practice, reading to reading-listening,
+wrap-up to cool-down. In the JSON lessons 98.6% of the 38,641 slides already use a canonical stage; the remainder is
+21 display-name values such as "Warm-up & Context" (about 57 lessons), mapped in step 2.
+
+## 4. Block mapping
+
+| v1 block | Replaces |
+|---|---|
+| `instruction`, `p`, `ul`/`ol`, `heading`, `credit` | cosy-instruction, `<p>`, `<ul>`, Studio text/heading, `<p class="lesson-credit">` |
+| `dialogue` with `turn@speaker` | cosy-blockquote (JSON `blockquote`) |
+| `reading`, `image`, `audio`, `video`, `pdf`, `embed`, `link` | cosy-reading, cosy-image, cosy-link, JSON image/iframe, Studio media |
+| `vocab-list`, `grammar`, `table` | cosy-vocabulary / JSON vocab-cards / Studio vocab_list; cosy-table; JSON grammar-focus / Studio grammar_focus |
+| `input`, `essay`, `record`, `speaking`, `discussion` | cosy-input/essay/record; `<speaking>`; JSON discussion-prompts / Studio discussion |
+| `quiz` | cosy-test, cosy-select, Studio quiz (three representations of one thing) |
+| `gap-fill` with inline `gap` | `<gap-fill>`; Studio fill_blank; cosy-table `gap=` |
+| `matching`, `memory` | cosy-match (picture), cosy-pairs (text), Studio matching / memory_match |
+| `sort`, `order`, `word-order`, `true-false`, `correction` | cosy-sort, Studio sort_columns / put_in_order / word_order / true_false, JSON error-correction |
+| `flashcards`, `hangman`, `anagram`, `word-search`, `crossword` | Studio games (no curriculum equivalent) |
+| `teacher-note` | JSON `teacher_notes`, Studio teacher_note, `<teacher-note>` |
+
+Differences from the existing `<lesson>` demo dialect (the React parser must follow): `<warmup>` is dropped
+(the slide `stage` already says it); `<FollowUp>` becomes `<follow-up>`; `<matching>` and `<gap-fill>` keep their
+shape; `<teacher-note>` is a slide-level block next to the task it explains instead of nesting inside blocks.
+
+## 5. The answer-key problem is structural
+
+The guard today only looks for three literal keys. In v1 form, the legacy decks contain, per lesson corpus:
+
+| Leak | Count | Why it leaks |
+|---|---|---|
+| `option@correct` | 1,749 | marks the answer |
+| `item@box` (sort) | 831 | the key is the structure |
+| `gap@answer` | 270 | marks the answer |
+| matching blocks | 270 | the pair adjacency is the answer |
+| sort blocks | 106 | item to box |
+
+So stripping attributes is **not enough**: in matching, sort, order, word-order and memory the structure itself is
+the key. A student file therefore has to be *compiled* (shuffled, keys removed, key stored separately), not
+just filtered. `lint_lesson.py student` flags both kinds and refuses a block that lacks `compiled="true"`.
+The compile step is **not built**; it is step 3.
+
+## 6. Where files live (proposal, not validated)
+
+```
+materials/
+  <lang>/                       one product per language (en, fr, ru, it, el, de, es, pt, ...)
+    product.xml                 levels, tracks, status, language-level settings
+    <track>/<level>/
+      course.xml                replaces curriculums/ + roadmaps/ + data/lesson-index entries for this course
+      lessons/NNN-<slug>.xml
+      homework/NNN-<slug>.xml
+    media/                      owned by the language
+  _shared/{media,schemas}/
+```
+
+Folder = product, so a language can be shipped, hidden, or sold on its own. `course.xml` and `product.xml` need
+their own XSDs (next step). The author-time source should be **private**; the public tree receives only
+compiled student files.
+
+## 7. What XSD 1.0 cannot enforce (done in `lint_lesson.py`)
+
+one of `left | image` per pair; at least one correct option per question; non-empty gap answers; gaps only in
+gap-fill/table; grammar needs `ref` or `explanation`; duplicate matching answers; the student profile.
+
+## 8. Open decisions (need you)
+
+1. **Private source of truth.** Answers cannot be both editable in the repo and hidden if the repo is public.
+   Recommended: authoring XML in a private location, compiled student XML plus key published separately.
+2. **Stable ids.** The migration generated positional ids for blocks that had none. That is fine once; for
+   authored content ids must be assigned by the Studio and never renumbered, or saved student answers break.
+3. **Teacher notes adjacent, not nested.** Simpler schema and simpler stripping; it changes the demo dialect.
+4. **`format` attribute vs XML namespace.** I used the attribute (no namespace) because the browser parser and
+   CSS selectors stay simple. A namespace is more standard but costs author convenience.
+5. **Stage taxonomy cleanup.** The canonical list itself has overlaps (`lead-in` vs `warm-up`, `grammar` vs
+   `grammar-practice`, `input` vs `listening` vs `reading-listening`) and `docs/lesson-stage-taxonomy.md` refers to a
+   `schemas/lesson.schema.json` that does not exist. This XSD can serve as that missing XML half. Merging the overlapping
+   values is a content decision for you; v1 does not change them.
+6. **The Studio needs a stage per slide.** It has none today, and the schema requires one.
+
+## 9. Commands
+
+Needs Python 3 with `lxml` (`pip install lxml`) and `xmllint` (libxml2-utils).
+
+```bash
+xmllint --noout --schema schemas/xml/cosy-lesson.xsd path/to/lesson.xml
+python3 scripts/xml-v1/lint_lesson.py authoring path/to/lesson.xml
+python3 scripts/xml-v1/lint_lesson.py student   path/to/lesson.xml   # fails today for every legacy deck
+python3 scripts/xml-v1/test_schema.py                                 # 10 negative tests
+python3 scripts/xml-v1/convert_legacy_deck.py lessons /tmp/cosy-xml-converted   # 111/111 expected
+python3 scripts/xml-v1/studio_demo.py /tmp/studio-demo.json && python3 scripts/xml-v1/studio_to_xml.py /tmp/studio-demo.json /tmp/out.xml
+```
+
+The 111 converted decks are generated output and deliberately **not** committed; regenerate them with the converter.

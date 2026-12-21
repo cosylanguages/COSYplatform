@@ -1,0 +1,626 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  COSY lesson, format "cosy-lesson/1"  (AUTHORING profile)
+
+  One dialect for every language product, for curriculum lessons and for Lesson Studio output.
+  XSD 1.0 so that xmllint with a schema and any CI can enforce it.
+
+  What XSD 1.0 cannot say is enforced by tools/lint_lesson.py (see LESSON_XML_V1.md, section 7):
+    - one of (left | image) on <pair>
+    - at least one <option correct="true"> per <question>
+    - gap ids appearing only inside gap-fill / table
+    - the student-safe profile (no answers, no keys)
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="unqualified">
+
+  <!-- ========================= simple types ========================= -->
+
+  <xs:simpleType name="IdType">
+    <xs:restriction base="xs:string"><xs:pattern value="[A-Za-z0-9][A-Za-z0-9._-]*"/></xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="LangType">
+    <xs:restriction base="xs:string"><xs:pattern value="[a-z]{2,3}"/></xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="LevelType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="A1"/><xs:enumeration value="A2"/>
+      <xs:enumeration value="B1"/><xs:enumeration value="B2"/>
+      <xs:enumeration value="C1"/><xs:enumeration value="C2"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TrackType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="general"/><xs:enumeration value="spoken"/>
+      <xs:enumeration value="exam"/><xs:enumeration value="travelling"/>
+      <xs:enumeration value="relocation"/><xs:enumeration value="professional"/>
+      <xs:enumeration value="grammar"/><xs:enumeration value="pronunciation"/>
+      <xs:enumeration value="discussion"/><xs:enumeration value="science"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="KindType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="lesson"/><xs:enumeration value="homework"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Mirrors docs/lesson-stage-taxonomy.md section 3 (the repo's canonical slide stages).
+       Do not add values here without updating that document. -->
+  <xs:simpleType name="StageType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="lead-in"/>
+      <xs:enumeration value="warm-up"/>
+      <xs:enumeration value="recycling"/>
+      <xs:enumeration value="input"/>
+      <xs:enumeration value="listening"/>
+      <xs:enumeration value="reading-listening"/>
+      <xs:enumeration value="ccq-check"/>
+      <xs:enumeration value="grammar"/>
+      <xs:enumeration value="grammar-practice"/>
+      <xs:enumeration value="pronunciation"/>
+      <xs:enumeration value="controlled-practice"/>
+      <xs:enumeration value="freer-practice"/>
+      <xs:enumeration value="adaptation"/>
+      <xs:enumeration value="cool-down"/>
+      <xs:enumeration value="intro-greeting"/>
+      <xs:enumeration value="intro-icebreaker"/>
+      <xs:enumeration value="intro-goals"/>
+      <xs:enumeration value="intro-learning-style"/>
+      <xs:enumeration value="intro-diagnostic-speaking"/>
+      <xs:enumeration value="intro-course-recommendation"/>
+      <xs:enumeration value="intro-summary"/>
+      <xs:enumeration value="aloha-intro"/>
+      <xs:enumeration value="homework"/>
+      <xs:enumeration value="teacher-guide"/>
+      <xs:enumeration value="gabarit-core"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ModeType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="all"/><xs:enumeration value="pair"/>
+      <xs:enumeration value="group"/><xs:enumeration value="individual"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="SecondsType">
+    <xs:restriction base="xs:positiveInteger"/>
+  </xs:simpleType>
+
+  <xs:simpleType name="QuizKindType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="single"/><xs:enumeration value="multiple"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="SearchDirType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="basic"/><xs:enumeration value="all"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- ========================= inline content ========================= -->
+
+  <!-- Text with emphasis and a dictionary trigger. No gaps. -->
+  <xs:complexType name="RichType" mixed="true">
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="strong" type="RichType"/>
+      <xs:element name="em" type="RichType"/>
+      <xs:element name="small" type="RichType"/>
+      <xs:element name="br"><xs:complexType/></xs:element>
+      <xs:element name="term">
+        <xs:complexType mixed="true">
+          <xs:attribute name="lookup" type="xs:string"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:choice>
+  </xs:complexType>
+
+  <!-- A gap: an answer slot sitting inside the sentence it belongs to. -->
+  <xs:complexType name="GapRichType" mixed="true">
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="strong" type="GapRichType"/>
+      <xs:element name="em" type="GapRichType"/>
+      <xs:element name="small" type="GapRichType"/>
+      <xs:element name="br"><xs:complexType/></xs:element>
+      <xs:element name="term">
+        <xs:complexType mixed="true">
+          <xs:attribute name="lookup" type="xs:string"/>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="gap">
+        <xs:complexType>
+          <xs:attribute name="id" type="IdType" use="required"/>
+          <!-- KEY. Accepted answers separated by "|". Absent from the student-safe profile. -->
+          <xs:attribute name="answer" type="xs:string"/>
+          <xs:attribute name="hint" type="xs:string"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:choice>
+  </xs:complexType>
+
+  <!-- ========================= text blocks ========================= -->
+
+  <xs:element name="instruction" type="RichType"/>
+  <xs:element name="p" type="RichType"/>
+  <xs:element name="credit" type="RichType"/>
+
+  <xs:element name="heading">
+    <xs:complexType mixed="true">
+      <xs:complexContent mixed="true">
+        <xs:extension base="RichType"><xs:attribute name="subtitle" type="xs:string"/></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:complexType name="ListType">
+    <xs:sequence><xs:element name="li" type="RichType" maxOccurs="unbounded"/></xs:sequence>
+  </xs:complexType>
+  <xs:element name="ul" type="ListType"/>
+  <xs:element name="ol" type="ListType"/>
+
+  <xs:element name="teacher-note" type="RichType"/>
+
+  <xs:element name="dialogue">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="turn" maxOccurs="unbounded">
+          <xs:complexType mixed="true">
+            <xs:complexContent mixed="true">
+              <xs:extension base="RichType"><xs:attribute name="speaker" type="xs:string"/></xs:extension>
+            </xs:complexContent>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="id" type="IdType"/>
+      <xs:attribute name="audio" type="xs:string"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="reading">
+    <xs:complexType>
+      <xs:sequence><xs:element name="line" type="RichType" maxOccurs="unbounded"/></xs:sequence>
+      <xs:attribute name="id" type="IdType" use="required"/>
+      <xs:attribute name="title" type="xs:string"/>
+      <xs:attribute name="words" type="xs:positiveInteger"/>
+      <xs:attribute name="audio" type="xs:string"/>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- ========================= media ========================= -->
+
+  <xs:element name="image">
+    <xs:complexType>
+      <xs:attribute name="src" type="xs:string" use="required"/>
+      <xs:attribute name="alt" type="xs:string" use="required"/>
+      <xs:attribute name="caption" type="xs:string"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="audio">
+    <xs:complexType>
+      <xs:attribute name="src" type="xs:string" use="required"/>
+      <xs:attribute name="title" type="xs:string"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="video">
+    <xs:complexType>
+      <xs:attribute name="src" type="xs:string" use="required"/>
+      <xs:attribute name="title" type="xs:string"/>
+      <xs:attribute name="poster" type="xs:string"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="pdf">
+    <xs:complexType>
+      <xs:attribute name="src" type="xs:string" use="required"/>
+      <xs:attribute name="title" type="xs:string"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="embed">
+    <xs:complexType>
+      <xs:attribute name="src" type="xs:anyURI" use="required"/>
+      <xs:attribute name="title" type="xs:string" use="required"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="link">
+    <xs:complexType>
+      <xs:attribute name="href" type="xs:anyURI" use="required"/>
+      <xs:attribute name="label" type="xs:string" use="required"/>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- ========================= language content ========================= -->
+
+  <xs:element name="vocab-list">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="item" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:attribute name="word" type="xs:string" use="required"/>
+            <xs:attribute name="pos" type="xs:string"/>
+            <xs:attribute name="definition" type="xs:string"/>
+            <xs:attribute name="example" type="xs:string"/>
+            <xs:attribute name="synonyms" type="xs:string"/>
+            <xs:attribute name="icon" type="xs:string"/>
+            <!-- Stable dictionary key, e.g. "en:dog:noun" (COSYdata). -->
+            <xs:attribute name="ref" type="xs:string"/>
+            <xs:attribute name="lookup" type="xs:string"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="id" type="IdType"/>
+      <xs:attribute name="title" type="xs:string"/>
+      <xs:attribute name="lang" type="LangType"/>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- Either inline explanation + examples, or just a reference to the shared grammar id. -->
+  <xs:element name="grammar">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="explanation" type="RichType" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element name="example" type="RichType" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attribute name="id" type="IdType"/>
+      <xs:attribute name="title" type="xs:string"/>
+      <xs:attribute name="ref" type="xs:string"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="table">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="head" minOccurs="0">
+          <xs:complexType><xs:sequence><xs:element name="cell" type="RichType" maxOccurs="unbounded"/></xs:sequence></xs:complexType>
+        </xs:element>
+        <xs:element name="row" maxOccurs="unbounded">
+          <xs:complexType><xs:sequence><xs:element name="cell" type="GapRichType" maxOccurs="unbounded"/></xs:sequence></xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="id" type="IdType" use="required"/>
+      <xs:attribute name="caption" type="xs:string"/>
+      <xs:attribute name="hint" type="xs:string"/>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- ========================= student input ========================= -->
+
+  <xs:element name="input">
+    <xs:complexType>
+      <xs:attribute name="id" type="IdType" use="required"/>
+      <xs:attribute name="placeholder" type="xs:string"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="essay">
+    <xs:complexType>
+      <xs:sequence><xs:element name="topic" type="RichType"/></xs:sequence>
+      <xs:attribute name="id" type="IdType" use="required"/>
+      <xs:attribute name="placeholder" type="xs:string"/>
+      <xs:attribute name="min-words" type="xs:positiveInteger"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="record">
+    <xs:complexType>
+      <xs:attribute name="id" type="IdType" use="required"/>
+      <xs:attribute name="time" type="SecondsType" use="required"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="speaking">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="prompt" type="RichType"/>
+        <xs:element name="follow-up" type="RichType" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attribute name="id" type="IdType"/>
+      <xs:attribute name="timer" type="SecondsType"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="discussion">
+    <xs:complexType>
+      <xs:sequence><xs:element name="prompt" type="RichType" maxOccurs="unbounded"/></xs:sequence>
+      <xs:attribute name="id" type="IdType"/>
+      <xs:attribute name="timer" type="SecondsType"/>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- ========================= checked tasks ========================= -->
+
+  <!-- Replaces cosy-test, cosy-select, Studio "quiz". -->
+  <xs:element name="quiz">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="question" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="prompt" type="RichType" minOccurs="0"/>
+              <xs:element name="option" maxOccurs="unbounded">
+                <xs:complexType mixed="true">
+                  <xs:complexContent mixed="true">
+                    <!-- KEY: correct -->
+                    <xs:extension base="RichType"><xs:attribute name="correct" type="xs:boolean"/></xs:extension>
+                  </xs:complexContent>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+            <xs:attribute name="id" type="IdType" use="required"/>
+            <xs:attribute name="kind" type="QuizKindType"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="id" type="IdType" use="required"/>
+      <xs:attribute name="title" type="xs:string"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="true-false">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="statement" maxOccurs="unbounded">
+          <xs:complexType mixed="true">
+            <xs:complexContent mixed="true">
+              <!-- KEY: correct -->
+              <xs:extension base="RichType">
+                <xs:attribute name="id" type="IdType" use="required"/>
+                <xs:attribute name="correct" type="xs:boolean"/>
+              </xs:extension>
+            </xs:complexContent>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="id" type="IdType" use="required"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="gap-fill">
+    <xs:complexType>
+      <xs:sequence><xs:element name="p" type="GapRichType" maxOccurs="unbounded"/></xs:sequence>
+      <xs:attribute name="id" type="IdType" use="required"/>
+      <xs:attribute name="title" type="xs:string"/>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- Text pairs (left+right) and picture pairs (image+right). Same element for Memory. -->
+  <xs:complexType name="MatchingType">
+    <xs:sequence>
+      <xs:element name="pair" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:attribute name="left" type="xs:string"/>
+          <xs:attribute name="image" type="xs:string"/>
+          <xs:attribute name="alt" type="xs:string"/>
+          <xs:attribute name="right" type="xs:string" use="required"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="id" type="IdType" use="required"/>
+    <xs:attribute name="title" type="xs:string"/>
+  </xs:complexType>
+  <xs:element name="matching" type="MatchingType"/>
+  <xs:element name="memory" type="MatchingType"/>
+
+  <xs:element name="sort">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="box" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:attribute name="id" type="IdType" use="required"/>
+            <xs:attribute name="label" type="xs:string" use="required"/>
+            <xs:attribute name="emoji" type="xs:string"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="item" maxOccurs="unbounded">
+          <xs:complexType mixed="true">
+            <xs:complexContent mixed="true">
+              <!-- KEY: box -->
+              <xs:extension base="RichType"><xs:attribute name="box" type="IdType" use="required"/></xs:extension>
+            </xs:complexContent>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="id" type="IdType" use="required"/>
+      <xs:attribute name="title" type="xs:string"/>
+    </xs:complexType>
+    <xs:key name="sortBoxKey">
+      <xs:selector xpath="box"/><xs:field xpath="@id"/>
+    </xs:key>
+    <xs:keyref name="sortItemBox" refer="sortBoxKey">
+      <xs:selector xpath="item"/><xs:field xpath="@box"/>
+    </xs:keyref>
+  </xs:element>
+
+  <!-- KEY: the document order of <item> IS the correct order. -->
+  <xs:element name="order">
+    <xs:complexType>
+      <xs:sequence><xs:element name="item" type="RichType" minOccurs="2" maxOccurs="unbounded"/></xs:sequence>
+      <xs:attribute name="id" type="IdType" use="required"/>
+      <xs:attribute name="title" type="xs:string"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="word-order">
+    <xs:complexType>
+      <xs:sequence><xs:element name="sentence" type="xs:string" maxOccurs="unbounded"/></xs:sequence>
+      <xs:attribute name="id" type="IdType" use="required"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="correction">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="item" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:attribute name="incorrect" type="xs:string" use="required"/>
+            <!-- KEY: correct -->
+            <xs:attribute name="correct" type="xs:string"/>
+            <xs:attribute name="note" type="xs:string"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="id" type="IdType" use="required"/>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- ========================= games (Studio) ========================= -->
+
+  <xs:element name="flashcards">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="card" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:attribute name="front" type="xs:string" use="required"/>
+            <xs:attribute name="back" type="xs:string" use="required"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="id" type="IdType" use="required"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:complexType name="WordGameType">
+    <xs:sequence>
+      <xs:element name="word" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:simpleContent>
+            <xs:extension base="xs:string"><xs:attribute name="hint" type="xs:string"/></xs:extension>
+          </xs:simpleContent>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="id" type="IdType" use="required"/>
+    <xs:attribute name="directions" type="SearchDirType"/>
+  </xs:complexType>
+  <xs:element name="hangman" type="WordGameType"/>
+  <xs:element name="anagram" type="WordGameType"/>
+  <xs:element name="word-search" type="WordGameType"/>
+
+  <xs:element name="crossword">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="entry" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:attribute name="word" type="xs:string" use="required"/>
+            <xs:attribute name="clue" type="xs:string" use="required"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="id" type="IdType" use="required"/>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- ========================= slide ========================= -->
+
+  <xs:group name="BlockGroup">
+    <xs:choice>
+      <!-- text and media -->
+      <xs:element ref="instruction"/><xs:element ref="heading"/><xs:element ref="p"/>
+      <xs:element ref="ul"/><xs:element ref="ol"/><xs:element ref="dialogue"/>
+      <xs:element ref="reading"/><xs:element ref="credit"/>
+      <xs:element ref="image"/><xs:element ref="audio"/><xs:element ref="video"/>
+      <xs:element ref="pdf"/><xs:element ref="embed"/><xs:element ref="link"/>
+      <!-- language content -->
+      <xs:element ref="vocab-list"/><xs:element ref="grammar"/><xs:element ref="table"/>
+      <!-- student input -->
+      <xs:element ref="input"/><xs:element ref="essay"/><xs:element ref="record"/>
+      <xs:element ref="speaking"/><xs:element ref="discussion"/>
+      <!-- checked tasks -->
+      <xs:element ref="quiz"/><xs:element ref="true-false"/><xs:element ref="gap-fill"/>
+      <xs:element ref="matching"/><xs:element ref="sort"/><xs:element ref="order"/>
+      <xs:element ref="word-order"/><xs:element ref="correction"/>
+      <!-- games -->
+      <xs:element ref="flashcards"/><xs:element ref="memory"/><xs:element ref="hangman"/>
+      <xs:element ref="anagram"/><xs:element ref="word-search"/><xs:element ref="crossword"/>
+      <!-- private -->
+      <xs:element ref="teacher-note"/>
+    </xs:choice>
+  </xs:group>
+
+  <xs:element name="slide">
+    <xs:complexType>
+      <xs:group ref="BlockGroup" minOccurs="1" maxOccurs="unbounded"/>
+      <xs:attribute name="id" type="IdType" use="required"/>
+      <xs:attribute name="title" type="xs:string" use="required"/>
+      <xs:attribute name="stage" type="StageType" use="required"/>
+      <xs:attribute name="duration" type="SecondsType"/>
+      <xs:attribute name="mode" type="ModeType"/>
+      <xs:attribute name="homework" type="xs:boolean" default="false"/>
+      <xs:attribute name="banner" type="xs:string"/>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- ========================= lesson ========================= -->
+
+  <xs:element name="lesson">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="meta" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="can-do" type="xs:string" minOccurs="0"/>
+              <xs:element name="objective" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+              <xs:element name="materials" type="xs:string" minOccurs="0"/>
+              <xs:element name="assessment" type="xs:string" minOccurs="0"/>
+              <xs:element name="homework-brief" type="xs:string" minOccurs="0"/>
+              <xs:element name="recycling" minOccurs="0">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="prior" type="xs:string" minOccurs="0"/>
+                    <xs:element name="next" type="xs:string" minOccurs="0"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="differentiation" minOccurs="0">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="individual" type="xs:string" minOccurs="0"/>
+                    <xs:element name="group" type="xs:string" minOccurs="0"/>
+                    <xs:element name="adults" type="xs:string" minOccurs="0"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="links" minOccurs="0">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="vocab-ref" minOccurs="0" maxOccurs="unbounded">
+                      <xs:complexType><xs:attribute name="word" type="xs:string" use="required"/><xs:attribute name="ref" type="xs:string"/></xs:complexType>
+                    </xs:element>
+                    <xs:element name="grammar-ref" minOccurs="0" maxOccurs="unbounded">
+                      <xs:complexType><xs:attribute name="id" type="xs:string" use="required"/><xs:attribute name="manual-url" type="xs:anyURI"/></xs:complexType>
+                    </xs:element>
+                    <xs:element name="phonetics" type="xs:string" minOccurs="0"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+            <xs:attribute name="unit" type="xs:string"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element ref="teacher-note" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element ref="slide" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attribute name="format" use="required">
+        <xs:simpleType><xs:restriction base="xs:string"><xs:enumeration value="cosy-lesson/1"/></xs:restriction></xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="id" type="IdType" use="required"/>
+      <xs:attribute name="lang" type="LangType" use="required"/>
+      <xs:attribute name="ui-lang" type="LangType"/>
+      <xs:attribute name="level" type="LevelType" use="required"/>
+      <xs:attribute name="track" type="TrackType"/>
+      <xs:attribute name="kind" type="KindType" default="lesson"/>
+      <xs:attribute name="order" type="xs:positiveInteger"/>
+      <xs:attribute name="title" type="xs:string" use="required"/>
+      <xs:attribute name="duration" type="SecondsType"/>
+      <xs:attribute name="mode" type="ModeType"/>
+    </xs:complexType>
+
+    <!-- Every id in a lesson (slides, blocks, questions, gaps, boxes) is unique. -->
+    <xs:unique name="uniqueIdInLesson">
+      <xs:selector xpath=".//*"/><xs:field xpath="@id"/>
+    </xs:unique>
+  </xs:element>
+
+</xs:schema>

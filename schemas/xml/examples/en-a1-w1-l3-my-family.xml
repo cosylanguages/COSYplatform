@@ -1,0 +1,381 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<lesson format="cosy-lesson/1" id="en-a1-w1-l3-my-family" lang="en" level="A1" track="general" title="Week 1 · Lesson 3 — My family">
+  <meta unit="Week 1 — My family"/>
+  <slide id="en-a1-w1-l3-my-family-s1" title="1. This is my family" stage="warm-up" banner="lessons/_media/banners/en-a1-w1-l3.jpg">
+    <instruction>👀 Look. 🎧 Listen.</instruction>
+    <image src="lessons/_media/family/family.png" alt="My family" caption="My family"/>
+    <dialogue>
+      <turn speaker="A">Look! This is my family.</turn>
+      <turn speaker="B">Who is this?</turn>
+      <turn speaker="A">This is my father. His name is Tom.</turn>
+      <turn speaker="B">And this woman?</turn>
+      <turn speaker="A">That is my mother. Her name is Lisa.</turn>
+      <turn speaker="B">You have a brother!</turn>
+      <turn speaker="A">Yes. And one sister.</turn>
+    </dialogue>
+    <instruction>🙋 Say it.</instruction>
+    <input id="en-a1-w1-l3-my-family-s1-in-1" placeholder="This is my … . His name is … ."/>
+    <instruction>🔁 Once more. Slowly.</instruction>
+    <record id="en-a1-w1-l3-my-family-s1-rec-1" time="60"/>
+  </slide>
+  <slide id="en-a1-w1-l3-my-family-s2" title="2. Family words: eleven new words" stage="input" banner="lessons/_media/banners/en-vocabulary.jpg">
+    <instruction>🔗 Word → picture.</instruction>
+    <matching id="en-w1l3-match">
+      <pair image="lessons/_media/family/dog.png" alt="1" right="dog"/>
+      <pair image="lessons/_media/family/cat.png" alt="2" right="cat"/>
+      <pair image="lessons/_media/family/family.png" alt="3" right="family"/>
+      <pair image="lessons/_media/family/husband.png" alt="4" right="husband"/>
+      <pair image="lessons/_media/family/wife.png" alt="5" right="wife"/>
+      <pair image="lessons/_media/family/brother.png" alt="6" right="brother"/>
+      <pair image="lessons/_media/family/sister.png" alt="7" right="sister"/>
+      <pair image="lessons/_media/family/daughter.png" alt="8" right="daughter"/>
+      <pair image="lessons/_media/family/son.png" alt="9" right="son"/>
+      <pair image="lessons/_media/family/father.png" alt="10" right="father"/>
+      <pair image="lessons/_media/family/mother.png" alt="11" right="mother"/>
+    </matching>
+    <instruction>📚 11 words. Read what they mean.</instruction>
+    <vocab-list id="en-a1-w1-l3-my-family-s2-vocab-1" title="Family words" lang="en">
+      <item word="dog" pos="noun" definition="a loyal pet animal that barks" example="The dog runs in a green park." icon="lessons/_media/family/dog.png" ref="en:dog:noun"/>
+      <item word="cat" pos="noun" definition="a small animal that people often keep as a pet" example="The cat sleeps on a sofa." icon="lessons/_media/family/cat.png" ref="en:cat:noun"/>
+      <item word="family" pos="noun" definition="a group of related people living together" example="I love my family very much." icon="lessons/_media/family/family.png" ref="en:family:noun"/>
+      <item word="husband" pos="noun" definition="the man that a woman is married to" example="Her husband works as a doctor." icon="lessons/_media/family/husband.png" ref="en:husband:noun"/>
+      <item word="wife" pos="noun" definition="the woman that a man is married to" example="His wife cooks fresh vegetable soup." icon="lessons/_media/family/wife.png" ref="en:wife:noun"/>
+      <item word="brother" pos="noun" definition="a boy or man with same parents" example="My brother plays soccer with me." icon="lessons/_media/family/brother.png" ref="en:brother:noun"/>
+      <item word="sister" pos="noun" definition="a girl or woman with same parents" example="My sister reads books at home." icon="lessons/_media/family/sister.png" ref="en:sister:noun"/>
+      <item word="daughter" pos="noun" definition="a female child of parents" example="Our daughter plays piano very well." icon="lessons/_media/family/daughter.png" ref="en:daughter:noun"/>
+      <item word="son" pos="noun" definition="a male child of parents" example="Their son goes to primary school." icon="lessons/_media/family/son.png" ref="en:son:noun"/>
+      <item word="father" pos="noun" definition="a male parent of a child" example="My father works in an office." icon="lessons/_media/family/father.png" ref="en:father:noun"/>
+      <item word="mother" pos="noun" definition="a female parent of a child" example="My mother cooks delicious food." icon="lessons/_media/family/mother.png" ref="en:mother:noun"/>
+    </vocab-list>
+    <instruction>↔️ Join the pairs.</instruction>
+    <matching id="en-w1l3-pairs">
+      <pair left="father" right="mother"/>
+      <pair left="son" right="daughter"/>
+      <pair left="brother" right="sister"/>
+      <pair left="husband" right="wife"/>
+    </matching>
+    <instruction>↔️ Eleven words: join each person with what they are.</instruction>
+    <matching id="en-w1l3-definitions">
+      <pair left="dog" right="a pet that barks"/>
+      <pair left="cat" right="a pet that says meow"/>
+      <pair left="family" right="parents and their children"/>
+      <pair left="husband" right="the man in a marriage"/>
+      <pair left="wife" right="the woman in a marriage"/>
+      <pair left="brother" right="a boy with the same parents"/>
+      <pair left="sister" right="a girl with the same parents"/>
+      <pair left="daughter" right="a girl in the family"/>
+      <pair left="son" right="a boy in the family"/>
+      <pair left="father" right="a male parent"/>
+      <pair left="mother" right="a female parent"/>
+    </matching>
+  </slide>
+  <slide id="en-a1-w1-l3-my-family-s3" title="3. I have, you have, he has" stage="grammar" banner="lessons/_media/banners/en-grammar.jpg">
+    <instruction>🔑 Read the rule.</instruction>
+    <ul>
+      <li><strong>I have</strong> one brother. · <strong>You have</strong> one sister.</li>
+      <li><strong>He has</strong> two sons. · <strong>She has</strong> one daughter.</li>
+      <li><strong>We have</strong> a big family. · <strong>They have</strong> two children.</li>
+    </ul>
+    <p>«Have» becomes <strong>has</strong> for he, she and it. The negative is «I don't have a sister», the question is «Do you have a brother?».</p>
+    <instruction>✍️ Choose.</instruction>
+    <quiz id="en-a1-w1-l3-my-family-s3-quiz-1">
+      <question id="en-a1-w1-l3-my-family-s3-quiz-1-q-1">
+        <prompt>She … one brother.</prompt>
+        <option>have</option>
+        <option correct="true">has</option>
+        <option>haves</option>
+      </question>
+      <question id="en-a1-w1-l3-my-family-s3-quiz-1-q-2">
+        <prompt>I … two sisters.</prompt>
+        <option>has</option>
+        <option correct="true">have</option>
+        <option>am</option>
+      </question>
+      <question id="en-a1-w1-l3-my-family-s3-quiz-1-q-3">
+        <prompt>… you have a brother?</prompt>
+        <option correct="true">Do</option>
+        <option>Does</option>
+        <option>Are</option>
+      </question>
+    </quiz>
+    <link href="https://cosylanguages.github.io/COSYmanuals/manuals/en/grammar/a1/topics/en-have.html" label="The full rule: have and has"/>
+  </slide>
+  <slide id="en-a1-w1-l3-my-family-s4" title="4. my, your, his, her, our" stage="grammar" banner="lessons/_media/banners/en-grammar.jpg">
+    <instruction>🔑 Read the rule.</instruction>
+    <ul>
+      <li><strong>my</strong> father · <strong>your</strong> mother</li>
+      <li><strong>his</strong> wife · <strong>her</strong> husband</li>
+      <li><strong>our</strong> family · <strong>their</strong> son</li>
+    </ul>
+    <p>The possessive comes first: «my father», not «father my». <strong>His</strong> is for a man, <strong>her</strong> for a woman: Tom and <strong>his</strong> wife, Lisa and <strong>her</strong> husband.</p>
+    <instruction>✍️ Choose.</instruction>
+    <quiz id="en-a1-w1-l3-my-family-s4-quiz-1">
+      <question id="en-a1-w1-l3-my-family-s4-quiz-1-q-1">
+        <prompt>Tom is my father. … wife is Lisa.</prompt>
+        <option correct="true">His</option>
+        <option>Her</option>
+        <option>Their</option>
+      </question>
+      <question id="en-a1-w1-l3-my-family-s4-quiz-1-q-2">
+        <prompt>Lisa is my mother. … husband is Tom.</prompt>
+        <option>His</option>
+        <option correct="true">Her</option>
+        <option>Their</option>
+      </question>
+      <question id="en-a1-w1-l3-my-family-s4-quiz-1-q-3">
+        <prompt>Anna and I have a brother. … brother is Nico.</prompt>
+        <option>His</option>
+        <option>Her</option>
+        <option correct="true">Our</option>
+      </question>
+    </quiz>
+    <link href="https://cosylanguages.github.io/COSYmanuals/manuals/en/grammar/a1/topics/possessive-adjectives.html" label="The full rule: my, your, his, her"/>
+    <table id="en-w1l3-table" caption="my, your, his, her" hint="👆 Drag the word into the gap.">
+      <head>
+        <cell>Person</cell>
+        <cell>Possessive</cell>
+        <cell>Noun</cell>
+      </head>
+      <row>
+        <cell>I</cell>
+        <cell>
+          <gap id="en-w1l3-table-g-1" answer="my"/>
+        </cell>
+        <cell>father</cell>
+      </row>
+      <row>
+        <cell>you</cell>
+        <cell>
+          <gap id="en-w1l3-table-g-2" answer="your"/>
+        </cell>
+        <cell>mother</cell>
+      </row>
+      <row>
+        <cell>he</cell>
+        <cell>
+          <gap id="en-w1l3-table-g-3" answer="his"/>
+        </cell>
+        <cell>wife</cell>
+      </row>
+      <row>
+        <cell>she</cell>
+        <cell>
+          <gap id="en-w1l3-table-g-4" answer="her"/>
+        </cell>
+        <cell>husband</cell>
+      </row>
+    </table>
+  </slide>
+  <slide id="en-a1-w1-l3-my-family-s5" title="5. Practice: family and have" stage="controlled-practice" banner="lessons/_media/banners/task-practice.jpg">
+    <instruction>✅ Did you get it?</instruction>
+    <quiz id="en-a1-w1-l3-my-family-s5-quiz-1">
+      <question id="en-a1-w1-l3-my-family-s5-quiz-1-q-1">
+        <prompt>— Do you have a sister? — No, I … .</prompt>
+        <option correct="true">don't</option>
+        <option>doesn't</option>
+        <option>not</option>
+      </question>
+      <question id="en-a1-w1-l3-my-family-s5-quiz-1-q-2">
+        <prompt>My brother … two children.</prompt>
+        <option>have</option>
+        <option correct="true">has</option>
+        <option>haves</option>
+      </question>
+      <question id="en-a1-w1-l3-my-family-s5-quiz-1-q-3">
+        <prompt>This is my sister. … name is Eva.</prompt>
+        <option>His</option>
+        <option correct="true">Her</option>
+        <option>Hers</option>
+      </question>
+    </quiz>
+    <instruction>✍️ Choose.</instruction>
+    <quiz id="en-a1-w1-l3-my-family-s5-select-1">
+      <question id="en-a1-w1-l3-my-family-s5-select-1-q-1" kind="single">
+        <option correct="true">She has a son.</option>
+        <option>She have a son.</option>
+        <option>She haves a son.</option>
+      </question>
+    </quiz>
+    <instruction>👥 Read: A + B. Then swap.</instruction>
+    <record id="en-a1-w1-l3-my-family-s5-rec-1" time="90"/>
+  </slide>
+  <slide id="en-a1-w1-l3-my-family-s6" title="6. Sounds: two kinds of «th»" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+    <instruction>🔊 Listen. Say it with me.</instruction>
+    <dialogue>
+      <turn>father /ˈfɑː.ðə/ — the «th» is soft and voiced</turn>
+      <turn>mother, brother — the same /ð/</turn>
+      <turn>think, three — this «th» is /θ/, no voice</turn>
+      <turn>daughter /ˈdɔː.tə/ — the «gh» is silent</turn>
+    </dialogue>
+    <ul>
+      <li><strong>th</strong> in father, mother, brother is voiced /ð/: tongue between the teeth, voice on.</li>
+      <li><strong>th</strong> in three, think is voiceless /θ/: no voice.</li>
+      <li><strong>gh</strong> in daughter is silent.</li>
+    </ul>
+    <quiz id="en-a1-w1-l3-my-family-s6-quiz-1">
+      <question id="en-a1-w1-l3-my-family-s6-quiz-1-q-1">
+        <prompt>Which word has /ð/?</prompt>
+        <option correct="true">father</option>
+        <option>three</option>
+        <option>think</option>
+      </question>
+      <question id="en-a1-w1-l3-my-family-s6-quiz-1-q-2">
+        <prompt>Which letters are silent in «daughter»?</prompt>
+        <option correct="true">gh</option>
+        <option>au</option>
+        <option>er</option>
+      </question>
+    </quiz>
+    <record id="en-a1-w1-l3-my-family-s6-rec-1" time="60"/>
+  </slide>
+  <slide id="en-a1-w1-l3-my-family-s7" title="7. He or she? His or her?" stage="grammar" banner="lessons/_media/banners/en-grammar.jpg">
+    <instruction>📦 Put each word in its box.</instruction>
+    <sort id="en-w1l3-sort">
+      <box id="en-w1l3-sort-box-1" label="he · his" emoji="🧑"/>
+      <box id="en-w1l3-sort-box-2" label="she · her" emoji="👩"/>
+      <item box="en-w1l3-sort-box-1">father</item>
+      <item box="en-w1l3-sort-box-2">mother</item>
+      <item box="en-w1l3-sort-box-1">son</item>
+      <item box="en-w1l3-sort-box-2">daughter</item>
+      <item box="en-w1l3-sort-box-1">brother</item>
+      <item box="en-w1l3-sort-box-2">sister</item>
+      <item box="en-w1l3-sort-box-1">husband</item>
+      <item box="en-w1l3-sort-box-2">wife</item>
+    </sort>
+  </slide>
+  <slide id="en-a1-w1-l3-my-family-s8" title="8. Read: my family" stage="reading-listening">
+    <instruction>👀 Look at the title. Who is in the text?</instruction>
+    <reading id="en-w1l3-reading" title="My family" words="58">
+      <line>My name is Lea. This is my family.</line>
+      <line>We are four at home: my father, my mother, my brother and me.</line>
+      <line>My father is called Marc. He is forty.</line>
+      <line>My mother is called Sophie. She is thirty-eight.</line>
+      <line>My brother is twelve. He has a dog: the dog is called Noisette.</line>
+      <line>And you? Do you have brothers and sisters?</line>
+    </reading>
+    <instruction>🤫 Read alone. No dictionary.</instruction>
+    <record id="en-a1-w1-l3-my-family-s8-rec-1" time="90"/>
+    <instruction>✅ True or false?</instruction>
+    <quiz id="en-a1-w1-l3-my-family-s8-quiz-1">
+      <question id="en-a1-w1-l3-my-family-s8-quiz-1-q-1">
+        <prompt>Lea has two brothers.</prompt>
+        <option>True</option>
+        <option correct="true">False</option>
+      </question>
+      <question id="en-a1-w1-l3-my-family-s8-quiz-1-q-2">
+        <prompt>The dog is called Noisette.</prompt>
+        <option correct="true">True</option>
+        <option>False</option>
+      </question>
+      <question id="en-a1-w1-l3-my-family-s8-quiz-1-q-3">
+        <prompt>Marc is twelve.</prompt>
+        <option>True</option>
+        <option correct="true">False</option>
+      </question>
+    </quiz>
+    <instruction>🔎 Find it in the text.</instruction>
+    <quiz id="en-a1-w1-l3-my-family-s8-quiz-2">
+      <question id="en-a1-w1-l3-my-family-s8-quiz-2-q-1">
+        <prompt>How many people are at home?</prompt>
+        <option>three</option>
+        <option correct="true">four</option>
+        <option>five</option>
+      </question>
+      <question id="en-a1-w1-l3-my-family-s8-quiz-2-q-2">
+        <prompt>How old is the brother?</prompt>
+        <option correct="true">twelve</option>
+        <option>forty</option>
+        <option>thirty-eight</option>
+      </question>
+    </quiz>
+    <instruction>🔊 Now read it out loud. Slowly.</instruction>
+    <record id="en-a1-w1-l3-my-family-s8-rec-2" time="90"/>
+  </slide>
+  <slide id="en-a1-w1-l3-my-family-s9" title="9. The dialogue: a family photo" stage="input" banner="lessons/_media/banners/en-dialogue.jpg">
+    <instruction>👀 Read. 🎧 Listen.</instruction>
+    <dialogue>
+      <turn speaker="A">Is this your family?</turn>
+      <turn speaker="B">Yes. This is my husband, and this is my son.</turn>
+      <turn speaker="A">He has your eyes!</turn>
+      <turn speaker="B">Thank you. And this is my daughter.</turn>
+      <turn speaker="A">Do you have a big family?</turn>
+      <turn speaker="B">Not very big. Two children, one husband, one dog.</turn>
+      <turn speaker="A">That is a family!</turn>
+    </dialogue>
+    <instruction>📚 4 words. Read what they mean.</instruction>
+    <vocab-list id="en-a1-w1-l3-my-family-s9-vocab-1" title="New words" lang="en">
+      <item word="child" pos="noun" definition="a young human boy or girl" example="The child ran into the garden." ref="en:child:noun"/>
+      <item word="eyes" pos="noun" definition="the two parts of the face you see with" example="He has your eyes!" ref=""/>
+      <item word="name" pos="verb" definition="To give a word to a person or thing." example="They will name the baby after her grandmother." ref="en:name:verb"/>
+      <item word="photo" pos="noun" definition="a photograph taken with a camera" example="Take a photo of the family." ref="en:photo:noun"/>
+    </vocab-list>
+    <instruction>✅ Did you get it?</instruction>
+    <quiz id="en-a1-w1-l3-my-family-s9-quiz-1">
+      <question id="en-a1-w1-l3-my-family-s9-quiz-1-q-1">
+        <prompt>— Is this your family? — Yes, this is … family.</prompt>
+        <option correct="true">my</option>
+        <option>me</option>
+        <option>I</option>
+      </question>
+      <question id="en-a1-w1-l3-my-family-s9-quiz-1-q-2">
+        <prompt>He has … eyes!</prompt>
+        <option correct="true">your</option>
+        <option>you</option>
+        <option>yours</option>
+      </question>
+      <question id="en-a1-w1-l3-my-family-s9-quiz-1-q-3">
+        <prompt>My husband and I … two children.</prompt>
+        <option>has</option>
+        <option correct="true">have</option>
+        <option>are</option>
+      </question>
+    </quiz>
+    <instruction>🔁 Read the dialogue with the teacher.</instruction>
+    <record id="en-a1-w1-l3-my-family-s9-rec-1" time="90"/>
+  </slide>
+  <slide id="en-a1-w1-l3-my-family-s10" title="10. Ask and answer" stage="controlled-practice" banner="lessons/_media/banners/task-practice.jpg">
+    <instruction>👀 Read. 🎧 Listen.</instruction>
+    <dialogue>
+      <turn speaker="A">Do you have a brother?</turn>
+      <turn speaker="B">Yes, I have one brother.</turn>
+      <turn speaker="A">What is his name?</turn>
+      <turn speaker="B">His name is Nico.</turn>
+      <turn speaker="A">And do you have a sister?</turn>
+      <turn speaker="B">No, I don't have a sister.</turn>
+    </dialogue>
+    <instruction>✍️ Write.</instruction>
+    <input id="en-a1-w1-l3-my-family-s10-in-1" placeholder="Do you have a …? Yes, I have … . His / Her name is … ."/>
+    <instruction>👥 Read: A + B. Then swap.</instruction>
+    <record id="en-a1-w1-l3-my-family-s10-rec-1" time="90"/>
+  </slide>
+  <slide id="en-a1-w1-l3-my-family-s11" title="11. My family" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+    <instruction>👀 Read. 🎧 Listen.</instruction>
+    <dialogue>
+      <turn>This is my family.</turn>
+      <turn>This is my mother. Her name is …</turn>
+      <turn>I have one brother. His name is …</turn>
+      <turn>We are four: my mother, my father, my brother and I.</turn>
+    </dialogue>
+    <instruction>✍️ Write.</instruction>
+    <input id="en-a1-w1-l3-my-family-s11-in-1" placeholder="This is my family. …"/>
+    <instruction>🗣️ Say it out loud.</instruction>
+    <record id="en-a1-w1-l3-my-family-s11-rec-1" time="120"/>
+  </slide>
+  <slide id="en-a1-w1-l3-my-family-s12" title="12. The end" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+    <instruction>✅ Today you know:</instruction>
+    <ul>
+      <li>eleven family words: dog, cat, family, husband, wife, brother, sister, daughter, son, father, mother;</li>
+      <li>have and has: I have, you have, he has, she has, we have, they have;</li>
+      <li>my, your, his, her, our, their;</li>
+      <li>«This is …», «Who is this?», «Do you have a brother?».</li>
+    </ul>
+    <instruction>✍️ Write.</instruction>
+    <essay id="en-a1-w1-l3-my-family-s12-essay-1">
+      <topic>This is my family. This is my … . His / Her name is … . I have … .</topic>
+    </essay>
+    <instruction>🏠 Home: the eleven family words with my and his/her. Twice.</instruction>
+    <credit>
+      <small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small>
+    </credit>
+  </slide>
+</lesson>

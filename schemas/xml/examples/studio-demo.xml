@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<lesson format="cosy-lesson/1" id="studio-demo-1" lang="en" level="A2" title="At the restaurant">
+  <slide id="s1" title="At the restaurant" stage="input">
+    <instruction>Warm-up</instruction>
+    <p>Today we will practise ordering food.</p>
+    <gap-fill id="b2">
+      <p><gap id="b2-g1" answer="I'd like"/> a coffee, please.</p>
+    </gap-fill>
+    <vocab-list id="b3">
+      <item word="Discovery" definition="The act of finding something." example="The discovery amazed us."/>
+    </vocab-list>
+    <quiz id="b4">
+      <question id="b4-q1">
+        <prompt>Main hypothesis?</prompt>
+        <option correct="true">Option A</option>
+        <option>Option B</option>
+        <option>Option C</option>
+      </question>
+    </quiz>
+    <discussion id="b5">
+      <prompt>How does this affect daily life?</prompt>
+      <prompt>What should researchers prioritise?</prompt>
+    </discussion>
+    <essay id="b6">
+      <topic>Write your reflection.</topic>
+    </essay>
+  </slide>
+  <slide id="s2" title="Practice" stage="input">
+    <instruction>Match each country to its capital.</instruction>
+    <matching id="b7">
+      <pair left="France" right="Paris"/>
+      <pair left="Italy" right="Rome"/>
+    </matching>
+    <true-false id="b8">
+      <statement id="b8-s1" correct="true">The sun is a star.</statement>
+      <statement id="b8-s2" correct="false">Paris is in Spain.</statement>
+    </true-false>
+    <word-order id="b9">
+      <sentence>I would like a coffee</sentence>
+    </word-order>
+    <instruction>Past or present?</instruction>
+    <sort id="b10">
+      <box id="b10-box1" label="Past"/>
+      <box id="b10-box2" label="Present"/>
+      <item box="b10-box1">went</item>
+      <item box="b10-box2">goes</item>
+    </sort>
+    <instruction>Morning routine.</instruction>
+    <order id="b11">
+      <item>Wake up</item>
+      <item>Have breakfast</item>
+      <item>Go to work</item>
+    </order>
+    <flashcards id="b12">
+      <card front="hola" back="hello"/>
+    </flashcards>
+    <hangman id="b13">
+      <word hint="where you live">house</word>
+      <word>garden</word>
+    </hangman>
+    <anagram id="b14">
+      <word hint="works at a school">teacher</word>
+    </anagram>
+    <word-search id="b15" directions="basic">
+      <word>apple</word>
+      <word>bread</word>
+    </word-search>
+    <crossword id="b16">
+      <entry word="teacher" clue="works at a school"/>
+      <entry word="lesson" clue="a class"/>
+    </crossword>
+    <memory id="b17">
+      <pair left="cat" right="gato"/>
+      <pair left="dog" right="perro"/>
+    </memory>
+    <correction id="b18">
+      <item incorrect="more better" correct="much better"/>
+    </correction>
+    <grammar id="b19" ref="en-present-perfect"/>
+    <teacher-note>Aim: 5 minutes.</teacher-note>
+  </slide>
+</lesson>
