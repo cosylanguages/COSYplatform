@@ -123,7 +123,6 @@ T['en'] = dict(
     s1='1. I teach at a university and online',
     s1_quote=['A: Hello! I teach at a university and online too.',
               'B: Hello! I work ______ and ______ too.'],
-    s1_in='I work … and … too.',
     s2='2. Twelve workplaces', list1='Workplaces',
     pairs=[('university', 'students'), ('hospital', 'doctors'), ('café', 'coffee'),
            ('studio', 'films')],
@@ -205,7 +204,6 @@ T['fr'] = dict(
     s1='1. J’enseigne à l’université et en ligne',
     s1_quote=['A : Bonjour ! J’enseigne à l’université et en ligne aussi.',
               'B : Bonjour ! Je travaille ______ et ______ aussi.'],
-    s1_in='Je travaille … et … aussi.',
     s2='2. Douze lieux de travail', list1='Les lieux de travail',
     pairs=[('université', 'étudiants'), ('hôpital', 'médecins'), ('café', 'café'),
            ('studio', 'films')],
@@ -290,7 +288,6 @@ T['it'] = dict(
     s1='1. Insegno all’università e online',
     s1_quote=['A: Ciao! Insegno all’università e anche online.',
               'B: Ciao! Io lavoro ______ e ______ anch’io.'],
-    s1_in='Lavoro … e … anch’io.',
     s2='2. Dodici luoghi di lavoro', list1='I luoghi di lavoro',
     pairs=[('università', 'studenti'), ('ospedale', 'medici'), ('bar', 'caffè'),
            ('studio', 'film')],
@@ -375,7 +372,6 @@ T['ru'] = dict(
     s1='1. Я преподаю в университете и онлайн',
     s1_quote=['A: Здравствуйте! Я преподаю в университете и ещё онлайн.',
               'B: Здравствуйте! Я работаю ______ и ______ тоже.'],
-    s1_in='Я работаю … и … тоже.',
     s2='2. Двенадцать мест работы', list1='Где работают',
     pairs=[('университет', 'студенты'), ('больница', 'врачи'), ('кафе', 'кофе'),
            ('студия', 'фильмы')],
@@ -458,7 +454,6 @@ T['el'] = dict(
     s1='1. Διδάσκω στο πανεπιστήμιο και online',
     s1_quote=['A: Γεια σου! Διδάσκω στο πανεπιστήμιο και online επίσης.',
               'B: Γεια σου! Εγώ δουλεύω ______ και ______ επίσης.'],
-    s1_in='Δουλεύω … και … επίσης.',
     s2='2. Δώδεκα χώροι εργασίας', list1='Χώροι εργασίας',
     pairs=[('πανεπιστήμιο', 'φοιτητές'), ('νοσοκομείο', 'γιατροί'), ('καφετέρια', 'καφές'),
            ('στούντιο', 'ταινίες')],
@@ -549,7 +544,6 @@ def build(lang):
         # and says whether they work online too. Same opening shape as lesson 1.
         (t['s1'], 'warm-up', [
             quote(t['s1_quote']),
-            inp(t['s1_in']),
         ]),
         (t['s2'], 'input', [
             ins(s['match']),

@@ -282,7 +282,6 @@ T['en'] = dict(
     unit='Week 1 — I love these things',
     s1='1. I love these things',
     s1_quote=['A: Hello! I love music. And you? What do you love?', 'B: I love ______.'],
-    s1_in='I love … .',
     s2='2. Twelve words: the things and what you do with them',
     list1='Things I love and what I do',
     pairs=[('read', 'a book'), ('listen to', 'music'), ('watch', 'a film'),
@@ -339,7 +338,6 @@ T['fr'] = dict(
     unit='Semaine 1 — J’adore ces choses',
     s1='1. J’adore ces choses',
     s1_quote=['A : Bonjour ! J’adore la musique. Et toi ? Qu’est-ce que tu adores ?', 'B : J’adore ______.'],
-    s1_in='J’adore … .',
     s2='2. Douze mots : les choses et ce qu’on fait avec',
     list1='Ce que j’adore et ce que je fais',
     pairs=[('lire', 'un livre'), ('écouter', 'de la musique'), ('regarder', 'un film'),
@@ -394,7 +392,6 @@ T['it'] = dict(
     unit='Settimana 1 — Adoro queste cose',
     s1='1. Adoro queste cose',
     s1_quote=['A: Ciao! Adoro la musica. E tu? Cosa adori?', 'B: Adoro ______.'],
-    s1_in='Adoro … .',
     s2='2. Dodici parole: le cose e ciò che si fa con loro',
     list1='Cose che adoro e cosa faccio',
     pairs=[('leggere', 'un libro'), ('ascoltare', 'la musica'), ('guardare', 'un film'),
@@ -449,7 +446,6 @@ T['ru'] = dict(
     unit='Неделя 1 — Я люблю эти вещи',
     s1='1. Я люблю эти вещи',
     s1_quote=['A: Здравствуйте! Я люблю музыку. А вы? Что вы любите?', 'B: Я люблю ______.'],
-    s1_in='Я люблю … .',
     s2='2. Двенадцать слов: вещи и что с ними делают',
     list1='Что я люблю и что делаю',
     pairs=[('читать', 'книгу'), ('слушать', 'музыку'), ('смотреть', 'фильм'),
@@ -504,7 +500,6 @@ T['el'] = dict(
     unit='Εβδομάδα 1 — Αγαπώ αυτά',
     s1='1. Αγαπώ αυτά',
     s1_quote=['A: Γεια σου! Αγαπώ τη μουσική. Κι εσύ; Τι αγαπάς;', 'B: Αγαπώ ______.'],
-    s1_in='Αγαπώ … .',
     s2='2. Δώδεκα λέξεις: τα πράγματα και τι κάνουμε με αυτά',
     list1='Τι αγαπώ και τι κάνω',
     pairs=[('διαβάζω', 'ένα βιβλίο'), ('ακούω', 'μουσική'), ('βλέπω', 'μια ταινία'),
@@ -592,7 +587,6 @@ def build(lang):
         # the second turn. Same opening shape as lesson 1.
         (t['s1'], 'warm-up', [
             quote(t['s1_quote']),
-            inp(t['s1_in']),
         ]),
         (t['s2'], 'input', [
             ins(s['match']),

@@ -69,7 +69,6 @@ T['en'] = dict(
     s1='1. I’m from France and I speak French',
     s1_quote=['A: Hello! I’m from France and I speak French.',
               'B: Hello! I’m from ______ and I speak ______.'],
-    s1_in='I’m from … and I speak … .',
     s2='2. Eight countries', list1='Countries',
     pairs=[('Greece', 'Greek'), ('France', 'French'), ('Italy', 'Italian'), ('Russia', 'Russian')],
     g1='3. I am from …',
@@ -145,7 +144,6 @@ T['fr'] = dict(
     s1='1. Je viens de France et je parle français',
     s1_quote=['A : Bonjour ! Je viens de France et je parle français.',
               'B : Bonjour ! Je viens de ______ et je parle ______.'],
-    s1_in='Je viens de … et je parle … .',
     s2='2. Huit pays', list1='Les pays',
     pairs=[('la Grèce', 'grec'), ('la France', 'français'), ('l’Italie', 'italien'), ('la Russie', 'russe')],
     g1='3. Je viens de …',
@@ -222,7 +220,6 @@ T['it'] = dict(
     s1='1. Sono della Francia e parlo francese',
     s1_quote=['A: Ciao! Sono della Francia e parlo francese.',
               'B: Ciao! Sono di ______ e parlo ______.'],
-    s1_in='Sono di … e parlo … .',
     s2='2. Otto paesi', list1='I paesi',
     pairs=[('la Grecia', 'greco'), ('la Francia', 'francese'), ('l’Italia', 'italiano'), ('la Russia', 'russo')],
     g1='3. Sono di … / Vengo da …',
@@ -299,7 +296,6 @@ T['ru'] = dict(
     s1='1. Я из Франции и говорю по-французски',
     s1_quote=['A: Здравствуйте! Я из Франции и говорю по-французски.',
               'B: Здравствуйте! Я из ______ и говорю ______.'],
-    s1_in='Я из … и говорю … .',
     s2='2. Восемь стран', list1='Страны',
     pairs=[('Греция', 'грек'), ('Франция', 'француз'), ('Италия', 'итальянец'), ('Россия', 'русский')],
     g1='3. Я из …',
@@ -375,7 +371,6 @@ T['el'] = dict(
     s1='1. Είμαι από τη Γαλλία και μιλάω γαλλικά',
     s1_quote=['A: Γεια σου! Είμαι από τη Γαλλία και μιλάω γαλλικά.',
               'B: Γεια σου! Είμαι από ______ και μιλάω ______.'],
-    s1_in='Είμαι από … και μιλάω … .',
     s2='2. Οκτώ χώρες', list1='Οι χώρες',
     pairs=[('η Ελλάδα', 'Έλληνας'), ('η Γαλλία', 'Γάλλος'), ('η Ιταλία', 'Ιταλός'), ('η Ρωσία', 'Ρώσος')],
     g1='3. Είμαι από …',
@@ -457,7 +452,6 @@ def build(lang):
         # and what they speak in the second turn. Same opening shape as lesson 1.
         (t['s1'], 'warm-up', [
             quote(t['s1_quote']),
-            inp(t['s1_in']),
         ]),
         (t['s2'], 'input', [
             ins(s['match']),

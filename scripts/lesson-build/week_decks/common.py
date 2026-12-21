@@ -104,13 +104,35 @@ CLIENT, WAITER = '🤵', '👨🏻‍💼'
 JAMES, YOU = '🧑', '🙋'
 
 
+# A run of underscores is a blank the learner fills in, and it ships as a box in the sentence
+# (`<cosy-gap/>`) rather than as an underscore: at A1 the point of the opening exchange is that the
+# learner says their own name, job or town in the line, not that they read a gap.
+BLANK = re.compile(r'_{4,}')
+
+
+def gap(answer=None, size=None):
+    """An explicit blank, for the rare case where the answer is fixed."""
+    attrs = ''
+    if answer:
+        attrs += f' answer="{e(answer)}"'
+    if size:
+        attrs += f' size="{int(size)}"'
+    return f'<cosy-gap{attrs}/>'
+
+
+def _with_gaps(line):
+    """Escape a line, then put a box where each authored `______` was."""
+    return BLANK.sub('<cosy-gap/>', e(line))
+
+
 def quote(lines, speakers=None):
     """A dialogue is a blockquote of turns. `speakers` swaps the authored `A:`/`B:` labels for the
     two pictures that name the people, so the learner sees who is talking instead of reading a letter.
+    Every `______` becomes a box the learner types into.
     """
     if speakers:
         lines = [_speaker_turn(line, speakers) for line in lines]
-    return '<cosy-blockquote>' + e('\n'.join(lines)) + '</cosy-blockquote>'
+    return '<cosy-blockquote>' + '\n'.join(_with_gaps(line) for line in lines) + '</cosy-blockquote>'
 
 
 def _speaker_turn(line, speakers):

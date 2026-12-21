@@ -971,6 +971,39 @@ teacher-f`, then `student-f, teacher-m` for the gendered languages. The match ta
 the word list uses `bust-*.svg`. Re-run the script after any change; `--check` lists what is missing.
 The old `lessons/_media/week2/people-*.svg` OpenMoji set is no longer referenced by any lesson.
 
+## A blank in a sentence is a box (`cosy-gap`)
+
+A dialogue line asked the learner to fill a blank that was only text (`J’ai ______ frères et ______
+sœurs.`), and a writing box under the dialogue repeated the sentence they had just read. The blank is
+now `<cosy-gap/>`, an inline element, and the duplicate box is gone: the learner types into the line.
+
+- **Authoring**: `quote()` in `week_decks/common.py` writes the tag for every `______` (four or more
+  underscores) in an authored line, so a module keeps writing the sentence it always wrote. An
+  optional `answer="deux|2"` makes the blank checkable; without it the box only saves. The opening
+  exchange of every lesson 1 is `Hello, my name is <cosy-gap/>.` — a name is personal, so no key.
+- **Rendering**: `shared/js/lesson-render-xml.js` (student and teacher) and
+  `renderXmlNodeToClassroomHtml` + `classroomGapLine` in `classroom.html` draw it; the skin's
+  `blockquote(text, {inline})` hands each line to that renderer. Student: a text input that saves
+  through `saveStudentInput` (student page) or `handleBlankInput` (classroom, which also fills
+  `answersMap` so `checkAnswerForField` can mark it). Teacher: the answer in a disabled box, plus the
+  key. Keys are `<slide key>_gap_<n>`, stable across renders, so a saved answer comes back.
+- **Style**: `.cosy-gap` / `.cosy-gap__input` in `shared/css/lesson-skin.css` — a dashed underline in
+  the sentence's own colour, so it reads as a gap and not as a form field.
+- **Decks built before the builder learned it** were patched by
+  `scripts/content/gap_boxes_in_dialogues.py --write` (idempotent, 30 decks): it converts the
+  underscores and removes the unkeyed `cosy-input` whose placeholder repeated the same sentence.
+  Do not rebuild the week decks to fix a blank: `build_week_decks.py` pulls definitions and examples
+  from the COSYdata checkout, so a full rebuild also rewrites vocabulary lines (and can change a
+  sense — `name` comes back as the verb). Land that as its own change, with the diff read.
+- **The founder's lesson editor carries it both ways**: `catalog-lesson-view.js` shows a gap as
+  `______` in the edit field and writes `<cosy-gap/>` back, so an edit cannot turn the box into
+  underscores or drop the dialogue from the panel. `tests/catalog-lesson-view.test.js` holds the
+  round trip; `tests/lesson-gap-render.test.js` holds the three renderers, and
+  `tests/week1-lesson-content.test.js` fails any deck that prints `______` in a dialogue or a
+  paragraph (a quiz prompt may keep `___`, because there the options are the input).
+- The fixture in a renderer test must be parsed with `DOMParser` in `text/xml`: an HTML parse treats
+  `<cosy-gap/>` as an opening tag and swallows the rest of the line, which reads like a renderer bug.
+
 ## The sort task (`cosy-sort`)
 
 `<cosy-sort id="…">` holds `cosy-sort-box` (label + emoji) and `cosy-sort-item box="<index>"` children.

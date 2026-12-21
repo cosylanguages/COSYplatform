@@ -195,3 +195,16 @@ test('card list has a list/grid toggle and the pages render the overview on card
     assert.match(html, new RegExp('lessonOverview\\(.*' + meta), page);
   }
 });
+
+// A dialogue line can carry something to draw (a blank is a box), so the skin takes an inline
+// renderer. It must be used for the words and the speaker label must stay escaped.
+test('a dialogue can hand each line to an inline renderer', () => {
+  const html = Skin.blockquote('A: J’ai \u00010\u0001 frères.\nB: Bien !', {
+    inline: (text) => text.replace(/\u0001(\d+)\u0001/g, '<input data-gap="$1">'),
+  });
+  assert.match(html, /<p>J’ai <input data-gap="0"> frères\.<\/p>/);
+  assert.match(html, /<span class="ls-bubble__who">A<\/span>/);
+  // The renderer owns the words, so it must escape them itself.
+  const escaped = Skin.blockquote('A: <b>hi</b>\nB: ok', { inline: (t) => t });
+  assert.match(escaped, /<p><b>hi<\/b><\/p>/, 'the inline renderer was not used');
+});

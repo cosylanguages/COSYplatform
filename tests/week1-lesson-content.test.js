@@ -207,11 +207,12 @@ test('lesson 1 opens on its cover and the exchange, and nothing else', () => {
     const deck = fs.readdirSync(dir).find((f) => f.includes('-a1-w1-l1-'));
     const xml = read(path.join('lessons', `general-${folder}-a1`, deck));
     const body = /<cosy-slide\b[^>]*>([\s\S]*?)<\/cosy-slide>/.exec(xml)[1];
-    const elements = body.match(/<cosy-[a-z-]+/g) || [];
+    // The exchange and the blank inside it: a box is part of the sentence, not a second element.
+    const elements = (body.match(/<cosy-[a-z-]+/g) || []).filter((tag) => tag !== '<cosy-gap');
     assert.deepEqual(elements, ['<cosy-blockquote'], `${deck} carries more than the exchange`);
     const turns = /<cosy-blockquote>([\s\S]*?)<\/cosy-blockquote>/.exec(body)[1].split('\n');
     assert.equal(turns.length, 2, `${deck} is not two turns`);
-    assert.match(turns[1], /______/, `${deck} gives the learner no blank to say their name into`);
+    assert.match(turns[1], /<cosy-gap\/>/, `${deck} gives the learner no box to say their name into`);
   }
 });
 
@@ -233,11 +234,42 @@ test('every banner lesson opens on its cover and one read-and-fill exchange', ()
       const body = /<cosy-slide\b[^>]*>([\s\S]*?)<\/cosy-slide>/.exec(xml)[1];
       const quote = /<cosy-blockquote>([\s\S]*?)<\/cosy-blockquote>/.exec(body);
       assert.ok(quote, `${decks[0]} has no opening exchange`);
-      assert.equal((body.match(/<cosy-input/g) || []).length, 1, `${decks[0]} needs one answer box`);
+      assert.equal((body.match(/<cosy-input/g) || []).length, 0,
+        `${decks[0]} repeats the blank in a box under the exchange`);
       assert.equal((body.match(/<cosy-record/g) || []).length, 0, `${decks[0]} should not record on slide 1`);
-      assert.ok(quote[1].includes('______'), `${decks[0]} exchange has no blank for the learner`);
+      assert.match(quote[1], /<cosy-gap\/>/, `${decks[0]} exchange has no box for the learner`);
+      assert.ok(!quote[1].includes('______'), `${decks[0]} still prints an underscore`);
       assert.equal((quote[1].match(/\bA:|\bB\s*:|\bA\s*:/g) || []).length >= 2, true,
         `${decks[0]} exchange is not two turns`);
     }
   }
+});
+
+// A blank in a dialogue is a box, not an underscore. The deck used to print `______` and the learner
+// had nothing to type into; `quote()` now writes `<cosy-gap/>` and the renderers draw an input where
+// the word goes. Nothing may ship the underscore again, in any language.
+test('no deck ships an underscore where the learner should type', () => {
+  const decksRoot = path.join(root, 'lessons');
+  const decks = fs.readdirSync(decksRoot).flatMap((folder) => {
+    const dir = path.join(decksRoot, folder);
+    if (!fs.statSync(dir).isDirectory()) return [];
+    return fs.readdirSync(dir).filter((f) => f.endsWith('.xml')).map((f) => path.join(dir, f));
+  });
+  // A quiz prompt may keep `___` as a marker (the options are the input); a dialogue or a paragraph
+  // may not, because there the learner types the word into the sentence.
+  const offenders = decks.filter((file) => {
+    const xml = fs.readFileSync(file, 'utf8');
+    const prose = [...xml.matchAll(/<(cosy-blockquote|p|li)>([\s\S]*?)<\/\1>/g)].map((m) => m[2]).join('\n');
+    return /_{3,}/.test(prose);
+  });
+  assert.deepEqual(offenders, [], 'these decks still print a blank instead of a box');
+});
+
+test('every week-1 and week-2 opening carries its blanks as boxes', () => {
+  const decksRoot = path.join(root, 'lessons');
+  const openings = fs.readdirSync(decksRoot, { recursive: true })
+    .filter((f) => typeof f === 'string' && /-w[12]-l[1-9].*\.xml$/.test(f))
+    .map((f) => path.join(decksRoot, f));
+  const withGaps = openings.filter((file) => /<cosy-gap/.test(fs.readFileSync(file, 'utf8')));
+  assert.ok(withGaps.length >= 30, `expected the openings to carry boxes, found ${withGaps.length}`);
 });

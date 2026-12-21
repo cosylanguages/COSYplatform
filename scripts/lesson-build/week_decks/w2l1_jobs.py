@@ -87,7 +87,6 @@ T['en'] = dict(
         'A: Hello! I’m a teacher and I love my job! And you?',
                'B: Hello! I’m a ______ and I love my job too.',
     ],
-    s1_in='I’m a … and I love my job.',
     s2='2. Twelve jobs', list1='Jobs',
     pairs=[('teacher', 'school'), ('doctor', 'hospital'), ('cook', 'café'), ('singer', 'music')],
     g1='3. I am a teacher',
@@ -170,7 +169,6 @@ T['fr'] = dict(
         'A : Bonjour ! Je suis professeur et j’adore mon métier ! Et toi ?',
                'B : Bonjour ! Je suis ______ et j’adore mon métier aussi.',
     ],
-    s1_in='Je suis … et j’adore mon métier.',
     s2='2. Douze métiers', list1='Les métiers',
     pairs=[('professeur', 'école'), ('médecin', 'hôpital'), ('cuisinier', 'café'), ('chanteur', 'musique')],
     g1='3. Je suis professeur',
@@ -255,7 +253,6 @@ T['it'] = dict(
         'A: Ciao! Sono insegnante e adoro il mio lavoro! E tu?',
                'B: Ciao! Sono ______ e adoro il mio lavoro anch’io.',
     ],
-    s1_in='Sono … e adoro il mio lavoro.',
     s2='2. Dodici mestieri', list1='I mestieri',
     pairs=[('insegnante', 'scuola'), ('medico', 'ospedale'), ('cuoco', 'bar'), ('cantante', 'musica')],
     g1='3. Sono insegnante',
@@ -337,7 +334,6 @@ T['ru'] = dict(
         'A: Здравствуйте! Я учитель и люблю свою работу! А вы?',
                'B: Здравствуйте! Я ______ и тоже люблю свою работу.',
     ],
-    s1_in='Я … и люблю свою работу.',
     s2='2. Двенадцать профессий', list1='Профессии',
     pairs=[('учитель', 'школа'), ('врач', 'больница'), ('повар', 'кафе'), ('певец', 'музыка')],
     g1='3. Я учитель',
@@ -420,7 +416,6 @@ T['el'] = dict(
         'A: Γεια σου! Είμαι δάσκαλος και αγαπώ τη δουλειά μου! Κι εσύ;',
                'B: Γεια σου! Είμαι ______ και αγαπώ κι εγώ τη δουλειά μου.',
     ],
-    s1_in='Είμαι … και αγαπώ τη δουλειά μου.',
     s2='2. Δώδεκα επαγγέλματα', list1='Τα επαγγέλματα',
     pairs=[('δάσκαλος', 'σχολείο'), ('γιατρός', 'νοσοκομείο'), ('μάγειρας', 'καφέ'), ('τραγουδιστής', 'μουσική')],
     g1='3. Είμαι δάσκαλος',
@@ -541,7 +536,6 @@ def build(lang):
         # says they love it in the second turn. Same opening shape as lesson 1.
         (t['s1'], 'warm-up', [
             quote(t['s1_quote']),
-            inp(t['s1_in']),
         ]),
         (t['s2'], 'input', [
             ins(s['match']),

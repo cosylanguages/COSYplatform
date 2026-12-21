@@ -312,3 +312,29 @@ test('the catalog row and the page carry the button that opens the panel', () =>
   assert.match(page, /CosyCatalogLessonView\.mount\(/);
   assert.match(page, /closest\('\[data-slides\]'\)/);
 });
+
+// The blank in the opening exchange is a `<cosy-gap/>` in the deck and `______` in the editor field.
+// If the panel did not carry both, the first save would quietly turn the learner's box back into
+// underscores, or drop the dialogue from the editor altogether.
+test('the edit tab carries the dialogue blank in both directions', async () => {
+  const { dom, view } = boot({ roadmap });
+  await view.open('lessons/general-english-a1/en-a1-w1-l1-hello-coffee-or-tea.xml', 'Hello');
+  Array.from(dom.window.document.querySelectorAll('[data-tab]'))
+    .find((button) => button.getAttribute('data-tab') === 'edit')
+    .click();
+
+  const field = dom.window.document.querySelector('[data-block]');
+  assert.ok(field, 'the exchange is editable, not read-only');
+  assert.match(field.value, /______/, 'the blank is not shown as a blank');
+  assert.ok(!/cosy-gap/.test(field.value), 'the field shows markup instead of the blank');
+
+  // The same round trip through the module: the field reads as a blank and writes back as the tag.
+  const module = dom.window.CosyCatalogLessonView;
+  const doc = module.parseDeck(XML);
+  const slide = module.slideNodes(doc).find((s) => s.querySelector('cosy-blockquote'));
+  const field2 = module.blockFields(slide).find((f) => f.tag === 'cosy-blockquote');
+  assert.match(field2.value, /______/);
+  module.writeBlock(doc, field2.block, field2.value);
+  assert.match(new dom.window.XMLSerializer().serializeToString(doc), /<cosy-gap\/>/,
+    'saving the untouched field lost the blank');
+});
