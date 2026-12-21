@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="it-a1-w2-l2-insegno-alluniversita" level="A1" language="it"
+             title="Settimana 2 · Lezione 2 — Insegno all’università" unit="Settimana 2 — I luoghi di lavoro">
+  <cosy-slide id="it-a1-w2-l2-insegno-alluniversita-s1" title="1. Insegno all’università e online" stage="warm-up" banner="lessons/_media/banners/it-a1-w2-l2-i-work-at-a-university.jpg">
+    <cosy-blockquote>A: Ciao! Insegno all’università e anche online.
+    B: Ciao! Io lavoro ______ e ______ anch’io.</cosy-blockquote>
+    <cosy-input placeholder="Lavoro … e … anch’io."></cosy-input>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w2-l2-insegno-alluniversita-s2" title="2. Dodici luoghi di lavoro" stage="input" banner="lessons/_media/banners/it-vocabulary.jpg">
+    <cosy-instruction>🔗 Parola → immagine.</cosy-instruction>
+    <cosy-match id="it-w2l2-match">
+      <cosy-match-item src="lessons/_media/work/work-university.svg" alt="1" answer="università"/>
+      <cosy-match-item src="lessons/_media/work/work-school.svg" alt="2" answer="scuola"/>
+      <cosy-match-item src="lessons/_media/work/work-hospital.svg" alt="3" answer="ospedale"/>
+      <cosy-match-item src="lessons/_media/work/work-cafe.svg" alt="4" answer="bar"/>
+      <cosy-match-item src="lessons/_media/work/work-restaurant.svg" alt="5" answer="ristorante"/>
+      <cosy-match-item src="lessons/_media/work/work-shop.svg" alt="6" answer="negozio"/>
+      <cosy-match-item src="lessons/_media/work/work-office.svg" alt="7" answer="ufficio"/>
+      <cosy-match-item src="lessons/_media/work/work-studio.svg" alt="8" answer="studio"/>
+      <cosy-match-item src="lessons/_media/work/work-theatre.svg" alt="9" answer="teatro"/>
+      <cosy-match-item src="lessons/_media/work/work-police.svg" alt="10" answer="commissariato"/>
+      <cosy-match-item src="lessons/_media/work/work-fire.svg" alt="11" answer="caserma"/>
+      <cosy-match-item src="lessons/_media/work/work-online.svg" alt="12" answer="online"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 parole. Leggi cosa significano.</cosy-instruction>
+    <cosy-vocabulary title="I luoghi di lavoro" language="it">
+      <cosy-vocabulary-item word="università" icon="lessons/_media/work/work-university.svg" pos="noun" cosydata="" definition="il posto dove studiano gli studenti"/>
+      <cosy-vocabulary-item word="scuola" icon="lessons/_media/work/work-school.svg" pos="noun" cosydata="" definition="il posto dove i bambini imparano"/>
+      <cosy-vocabulary-item word="ospedale" icon="lessons/_media/work/work-hospital.svg" pos="noun" cosydata="" definition="il posto per i malati"/>
+      <cosy-vocabulary-item word="bar" icon="lessons/_media/work/work-cafe.svg" pos="noun" cosydata="" definition="un posto per il caffè"/>
+      <cosy-vocabulary-item word="ristorante" icon="lessons/_media/work/work-restaurant.svg" pos="noun" cosydata="" definition="un posto per mangiare"/>
+      <cosy-vocabulary-item word="negozio" icon="lessons/_media/work/work-shop.svg" pos="noun" cosydata="" definition="un posto per comprare cose"/>
+      <cosy-vocabulary-item word="ufficio" icon="lessons/_media/work/work-office.svg" pos="noun" cosydata="" definition="un posto con scrivanie e computer"/>
+      <cosy-vocabulary-item word="studio" icon="lessons/_media/work/work-studio.svg" pos="noun" cosydata="" definition="un posto dove si fanno film e musica"/>
+      <cosy-vocabulary-item word="teatro" icon="lessons/_media/work/work-theatre.svg" pos="noun" cosydata="" definition="un posto per gli spettacoli"/>
+      <cosy-vocabulary-item word="commissariato" icon="lessons/_media/work/work-police.svg" pos="noun" cosydata="" definition="il posto dove lavorano i poliziotti"/>
+      <cosy-vocabulary-item word="caserma" icon="lessons/_media/work/work-fire.svg" pos="noun" cosydata="" definition="il posto dove i pompieri tengono i camion"/>
+      <cosy-vocabulary-item word="online" icon="lessons/_media/work/work-online.svg" pos="noun" cosydata="" definition="su internet, non in un edificio"/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Unisci le coppie.</cosy-instruction>
+    <cosy-pairs id="it-w2l2-pairs">
+      <cosy-pair left="università" right="studenti"/>
+      <cosy-pair left="ospedale" right="medici"/>
+      <cosy-pair left="bar" right="caffè"/>
+      <cosy-pair left="studio" right="film"/>
+      </cosy-pairs>
+    <cosy-instruction>↔️ Dodici luoghi di lavoro: unisci ogni luogo a ciò che si fa lì.</cosy-instruction>
+    <cosy-pairs id="it-w2l2-definitions">
+      <cosy-pair left="università" right="gli studenti studiano"/>
+      <cosy-pair left="scuola" right="i bambini imparano"/>
+      <cosy-pair left="ospedale" right="si curano i malati"/>
+      <cosy-pair left="bar" right="si beve un caffè"/>
+      <cosy-pair left="ristorante" right="si mangia"/>
+      <cosy-pair left="negozio" right="si comprano cose"/>
+      <cosy-pair left="ufficio" right="si lavora al computer"/>
+      <cosy-pair left="studio" right="si fanno film e musica"/>
+      <cosy-pair left="teatro" right="si vede uno spettacolo"/>
+      <cosy-pair left="commissariato" right="i poliziotti lavorano"/>
+      <cosy-pair left="caserma" right="i pompieri tengono i camion"/>
+      <cosy-pair left="online" right="su internet, non in un edificio"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w2-l2-insegno-alluniversita-s3" title="3. a, in, online" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">
+    <cosy-instruction>🔑 Leggi la regola.</cosy-instruction>
+    <ul>
+          <li>Insegno <strong>all’università</strong>. · Lei lavora <strong>al bar</strong>.</li>
+          <li>Lui lavora <strong>in un ospedale</strong>. · Noi lavoriamo <strong>in un ufficio</strong>.</li>
+          <li>Lavoro <strong>online</strong>. · Lavoro <strong>da casa</strong> il venerdì.</li>
+        </ul>
+    <p><strong>a</strong> + il luogo dove si va: all’università, al bar. <strong>in</strong> + dentro l’edificio: in un ospedale, in un ufficio. <strong>online</strong> non ha articolo: «lavoro online», mai «in online».</p>
+    <cosy-instruction>✍️ Scegli.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Insegno … università.</cosy-test-question-text>
+            <cosy-test-item correct="true">all’</cosy-test-item>
+            <cosy-test-item>in</cosy-test-item>
+            <cosy-test-item>online</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Lei lavora … un ospedale.</cosy-test-question-text>
+            <cosy-test-item correct="true">in</cosy-test-item>
+            <cosy-test-item>a</cosy-test-item>
+            <cosy-test-item>online</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Lavoro … .</cosy-test-question-text>
+            <cosy-test-item correct="true">online</cosy-test-item>
+            <cosy-test-item>in online</cosy-test-item>
+            <cosy-test-item>a online</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/it/grammar/a1/topics/prepositions-place.html" label="La regola completa: a, in, online"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w2-l2-insegno-alluniversita-s4" title="4. Dove lavori?" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">
+    <cosy-instruction>🔑 Leggi la regola.</cosy-instruction>
+    <ul>
+          <li><strong>Dove</strong> lavori? — Lavoro all’università.</li>
+          <li><strong>Dove</strong> lavora lei? — Lavora in un ospedale.</li>
+          <li>Lui <strong>lavora</strong> alla caserma. · Loro <strong>lavorano</strong> online.</li>
+        </ul>
+    <p>La domanda: «dove» + il verbo. «lavorare»: lavoro, lavori, lavora, lavoriamo, lavorate, lavorano.</p>
+    <cosy-instruction>✍️ Scegli.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… lavori?</cosy-test-question-text>
+            <cosy-test-item correct="true">Dove</cosy-test-item>
+            <cosy-test-item>Chi</cosy-test-item>
+            <cosy-test-item>Quando</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Lei … in un ospedale.</cosy-test-question-text>
+            <cosy-test-item correct="true">lavora</cosy-test-item>
+            <cosy-test-item>lavori</cosy-test-item>
+            <cosy-test-item>lavorare</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Loro lavorano … .</cosy-test-question-text>
+            <cosy-test-item correct="true">online</cosy-test-item>
+            <cosy-test-item>in online</cosy-test-item>
+            <cosy-test-item>a online</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/it/grammar/a1/topics/work-collocations.html" label="La regola completa: lavorare + un luogo"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w2-l2-insegno-alluniversita-s5" title="5. Esercizio: il mio lavoro" stage="practice" banner="lessons/_media/banners/it-practice.jpg">
+    <cosy-instruction>✅ Hai capito?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Mia madre … a scuola.</cosy-test-question-text>
+            <cosy-test-item correct="true">lavora</cosy-test-item>
+            <cosy-test-item>lavori</cosy-test-item>
+            <cosy-test-item>lavorare</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Il cuoco lavora in un … .</cosy-test-question-text>
+            <cosy-test-item correct="true">ristorante</cosy-test-item>
+            <cosy-test-item>ospedale</cosy-test-item>
+            <cosy-test-item>teatro</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Lavoro … un bar.</cosy-test-question-text>
+            <cosy-test-item correct="true">in</cosy-test-item>
+            <cosy-test-item>di</cosy-test-item>
+            <cosy-test-item>online</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Scegli.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Lei lavora in un ospedale.</cosy-select-item-title>
+      <cosy-select-item-title>Lei lavora in una ospedale.</cosy-select-item-title>
+      <cosy-select-item-title>Lei lavora a online.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Leggi: A + B. Poi scambiatevi.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w2-l2-insegno-alluniversita-s6" title="6. I suoni: le parole del lavoro" stage="pronunciation" banner="lessons/_media/banners/it-pronunciation.jpg">
+    <cosy-instruction>🔊 Ascolta. Ripeti con me.</cosy-instruction>
+    <cosy-blockquote>università /u.ni.ver.siˈta/ — accento finale
+    online /onˈlain/ — accento su «lain»
+    ufficio /ufˈfi.tʃo/ — «ff» doppia
+    teatro /teˈa.tro/ — due vocali
+    studio /ˈstu.djo/ — «st» insieme</cosy-blockquote>
+    <ul>
+          <li><strong>ff</strong> in ufficio è doppia: /ff/.</li>
+          <li><strong>gl</strong> in maglia è /ʎ/ — non c’è qui, ma «lavoro» ha una /l/ chiara.</li>
+          <li>Accento: universi<strong>TÀ</strong>, uf<strong>FI</strong>cio, <strong>STU</strong>dio.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Come si pronuncia « ff » in « ufficio »?</cosy-test-question-text>
+            <cosy-test-item correct="true">doppia</cosy-test-item>
+            <cosy-test-item>semplice</cosy-test-item>
+            <cosy-test-item>/v/</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Dove cade l’accento in « università »?</cosy-test-question-text>
+            <cosy-test-item correct="true">sull’ultima</cosy-test-item>
+            <cosy-test-item>sulla prima</cosy-test-item>
+            <cosy-test-item>sulla seconda</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w2-l2-insegno-alluniversita-s7" title="7. a, in o online?" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">
+    <cosy-instruction>📦 Metti ogni parola nella sua casella.</cosy-instruction>
+    <cosy-sort id="it-w2l2-sort">
+      <cosy-sort-box label="a …" emoji="📍"/>
+      <cosy-sort-box label="in un …" emoji="🏢"/>
+      <cosy-sort-box label="online" emoji="💻"/>
+      <cosy-sort-item box="0">università</cosy-sort-item>
+      <cosy-sort-item box="0">bar</cosy-sort-item>
+      <cosy-sort-item box="0">commissariato</cosy-sort-item>
+      <cosy-sort-item box="0">caserma</cosy-sort-item>
+      <cosy-sort-item box="1">ospedale</cosy-sort-item>
+      <cosy-sort-item box="1">ufficio</cosy-sort-item>
+      <cosy-sort-item box="1">ristorante</cosy-sort-item>
+      <cosy-sort-item box="1">studio</cosy-sort-item>
+      <cosy-sort-item box="2">online</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w2-l2-insegno-alluniversita-s8" title="8. Il dialogo: un nuovo collega" stage="input" banner="lessons/_media/banners/it-dialogue.jpg">
+    <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>A: Dove lavori?
+    B: Lavoro all’università. E tu?
+    A: Lavoro in un ospedale, e insegno anche online.
+    B: Online! Che bello.
+    A: Sì, adoro il mio lavoro.</cosy-blockquote>
+    <cosy-instruction>📚 4 parole. Leggi cosa significano.</cosy-instruction>
+    <cosy-vocabulary title="Parole nuove" language="it">
+      <cosy-vocabulary-item word="collega" pos="noun" cosydata="" definition="una persona con cui lavori" example="Lei è la mia collega."/>
+      <cosy-vocabulary-item word="azienda" pos="noun" cosydata="" definition="una società" example="Lavoro in una piccola azienda."/>
+      <cosy-vocabulary-item word="da casa" pos="noun" cosydata="" definition="a casa tua, non in ufficio" example="Lavoro da casa il venerdì."/>
+      <cosy-vocabulary-item word="internet" pos="noun" cosydata="" definition="la rete del computer" example="Insegno su internet."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Hai capito?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… lavori?</cosy-test-question-text>
+            <cosy-test-item correct="true">Dove</cosy-test-item>
+            <cosy-test-item>Chi</cosy-test-item>
+            <cosy-test-item>Quando</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Lei … online.</cosy-test-question-text>
+            <cosy-test-item correct="true">lavora</cosy-test-item>
+            <cosy-test-item>lavori</cosy-test-item>
+            <cosy-test-item>lavorare</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Lavoro … casa il venerdì.</cosy-test-question-text>
+            <cosy-test-item correct="true">da</cosy-test-item>
+            <cosy-test-item>di</cosy-test-item>
+            <cosy-test-item>in</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Leggi il dialogo con l’insegnante.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w2-l2-insegno-alluniversita-s9" title="9. Chiedi del lavoro" stage="practice" banner="lessons/_media/banners/it-practice.jpg">
+    <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>A: Tua madre dove lavora?
+    B: Lavora in un ospedale.
+    A: E tuo padre?
+    B: Lavora in banca, e anche online.
+    A: Che bello!
+    B: Sì, adora il suo lavoro.</cosy-blockquote>
+    <cosy-instruction>✍️ Scrivi.</cosy-instruction>
+    <cosy-input placeholder="Mia madre lavora … . Mio padre lavora … ."></cosy-input>
+    <cosy-instruction>👥 Leggi: A + B. Poi scambiatevi.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w2-l2-insegno-alluniversita-s10" title="10. Il lavoro nella mia famiglia" stage="freer-practice" banner="lessons/_media/banners/it-speaking.jpg">
+    <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>Mia madre lavora in un … .
+    Mio padre lavora a … .
+    Voglio lavorare … .
+    Adoro il mio lavoro.</cosy-blockquote>
+    <cosy-instruction>✍️ Scrivi.</cosy-instruction>
+    <cosy-input placeholder="Mia madre lavora in un … ."></cosy-input>
+    <cosy-instruction>🗣️ Dillo ad alta voce.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w2-l2-insegno-alluniversita-s11" title="11. La fine" stage="cool-down" banner="lessons/_media/banners/it-outro.jpg">
+    <cosy-instruction>✅ Oggi sai:</cosy-instruction>
+    <ul>
+          <li>dodici parole: università, scuola, ospedale, bar, ristorante, negozio, ufficio, studio, teatro, commissariato, caserma, online;</li>
+          <li>all’università, al bar — il luogo dove si va;</li>
+          <li>in un ospedale, in un ufficio — dentro l’edificio;</li>
+          <li>lavoro online — senza articolo; «dove lavori?»</li>
+        </ul>
+    <cosy-instruction>✍️ Scrivi.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Lavoro a … . Lavoro anche online. Mia madre lavora in un … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 A casa: scrivere i dodici luoghi di lavoro e dove lavora la tua famiglia. Due volte.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

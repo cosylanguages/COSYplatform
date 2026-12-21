@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="it-a1-w2-l3-dove-e-la-banca" level="A1" language="it"
+             title="Settimana 2 · Lezione 3 — Dov’è la banca?" unit="Settimana 2 — La città">
+  <cosy-slide id="it-a1-w2-l3-dove-e-la-banca-s1" title="1. Dov’è la banca?" stage="warm-up" banner="lessons/_media/banners/it-warm-up.jpg">
+    <cosy-instruction>👀 Guarda. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>A: Scusi, dov’è la banca?
+    B: È accanto alla farmacia.
+    A: E la stazione?
+    B: La stazione è in centro.
+    A: Grazie!
+    B: Prego.</cosy-blockquote>
+    <cosy-instruction>🙋 Dillo.</cosy-instruction>
+    <cosy-input placeholder="Dov’è …? È accanto a … ."></cosy-input>
+    <cosy-instruction>🔁 Ancora una volta. Piano.</cosy-instruction>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w2-l3-dove-e-la-banca-s2" title="2. Dodici posti in città" stage="input" banner="lessons/_media/banners/it-vocabulary.jpg">
+    <cosy-instruction>🔗 Parola → immagine.</cosy-instruction>
+    <cosy-match id="it-w2l3-match">
+      <cosy-match-item src="lessons/_media/city/city-school.svg" alt="1" answer="scuola"/>
+      <cosy-match-item src="lessons/_media/city/city-hospital.svg" alt="2" answer="ospedale"/>
+      <cosy-match-item src="lessons/_media/city/city-bank.svg" alt="3" answer="banca"/>
+      <cosy-match-item src="lessons/_media/city/city-pharmacy.svg" alt="4" answer="farmacia"/>
+      <cosy-match-item src="lessons/_media/city/city-supermarket.svg" alt="5" answer="supermercato"/>
+      <cosy-match-item src="lessons/_media/city/city-park.svg" alt="6" answer="parco"/>
+      <cosy-match-item src="lessons/_media/city/city-station.svg" alt="7" answer="stazione"/>
+      <cosy-match-item src="lessons/_media/city/city-cinema.svg" alt="8" answer="cinema"/>
+      <cosy-match-item src="lessons/_media/city/city-restaurant.svg" alt="9" answer="ristorante"/>
+      <cosy-match-item src="lessons/_media/city/city-library.svg" alt="10" answer="biblioteca"/>
+      <cosy-match-item src="lessons/_media/city/city-gym.svg" alt="11" answer="palestra"/>
+      <cosy-match-item src="lessons/_media/city/city-cafe.svg" alt="12" answer="bar"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 parole. Leggi cosa significano.</cosy-instruction>
+    <cosy-vocabulary title="I posti" language="it">
+      <cosy-vocabulary-item word="scuola" icon="lessons/_media/city/city-school.svg" pos="noun" cosydata="" definition="il posto dove i bambini imparano"/>
+      <cosy-vocabulary-item word="ospedale" icon="lessons/_media/city/city-hospital.svg" pos="noun" cosydata="" definition="il posto per i malati"/>
+      <cosy-vocabulary-item word="banca" icon="lessons/_media/city/city-bank.svg" pos="noun" cosydata="" definition="il posto dei soldi"/>
+      <cosy-vocabulary-item word="farmacia" icon="lessons/_media/city/city-pharmacy.svg" pos="noun" cosydata="" definition="il posto delle medicine"/>
+      <cosy-vocabulary-item word="supermercato" icon="lessons/_media/city/city-supermarket.svg" pos="noun" cosydata="" definition="un grande negozio di cibo"/>
+      <cosy-vocabulary-item word="parco" icon="lessons/_media/city/city-park.svg" pos="noun" cosydata="" definition="un posto con gli alberi"/>
+      <cosy-vocabulary-item word="stazione" icon="lessons/_media/city/city-station.svg" pos="noun" cosydata="" definition="il posto dei treni"/>
+      <cosy-vocabulary-item word="cinema" icon="lessons/_media/city/city-cinema.svg" pos="noun" cosydata="" definition="il posto dei film"/>
+      <cosy-vocabulary-item word="ristorante" icon="lessons/_media/city/city-restaurant.svg" pos="noun" cosydata="" definition="un posto per mangiare"/>
+      <cosy-vocabulary-item word="biblioteca" icon="lessons/_media/city/city-library.svg" pos="noun" cosydata="" definition="il posto dei libri"/>
+      <cosy-vocabulary-item word="palestra" icon="lessons/_media/city/city-gym.svg" pos="noun" cosydata="" definition="il posto dello sport"/>
+      <cosy-vocabulary-item word="bar" icon="lessons/_media/city/city-cafe.svg" pos="noun" cosydata="" definition="un posto per il caffè"/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Unisci le coppie.</cosy-instruction>
+    <cosy-pairs id="it-w2l3-pairs">
+      <cosy-pair left="scuola" right="bambini"/>
+      <cosy-pair left="ospedale" right="medico"/>
+      <cosy-pair left="banca" right="soldi"/>
+      <cosy-pair left="biblioteca" right="libri"/>
+      </cosy-pairs>
+    <cosy-instruction>↔️ Dodici luoghi: unisci ogni luogo a ciò che si fa lì.</cosy-instruction>
+    <cosy-pairs id="it-w2l3-definitions">
+      <cosy-pair left="scuola" right="i bambini imparano"/>
+      <cosy-pair left="ospedale" right="si curano i malati"/>
+      <cosy-pair left="banca" right="si prendono i soldi"/>
+      <cosy-pair left="farmacia" right="si comprano le medicine"/>
+      <cosy-pair left="supermercato" right="si fa la spesa"/>
+      <cosy-pair left="parco" right="si cammina, ci sono gli alberi"/>
+      <cosy-pair left="stazione" right="i treni partono da qui"/>
+      <cosy-pair left="cinema" right="si guardano i film"/>
+      <cosy-pair left="ristorante" right="si mangia"/>
+      <cosy-pair left="biblioteca" right="si prendono in prestito i libri"/>
+      <cosy-pair left="palestra" right="si fa sport"/>
+      <cosy-pair left="bar" right="si beve un caffè"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w2-l3-dove-e-la-banca-s3" title="3. in, a, accanto a" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">
+    <cosy-instruction>🔑 Leggi la regola.</cosy-instruction>
+    <ul>
+          <li>Lavoro <strong>in una</strong> scuola. · Lei lavora <strong>in un</strong> ospedale.</li>
+          <li>Vado <strong>in</strong> banca. · Andiamo <strong>al</strong> parco.</li>
+          <li>Il bar è <strong>accanto alla</strong> stazione.</li>
+        </ul>
+    <p><strong>in</strong> = inside. <strong>a</strong> + il = al, a + la = alla, a + le = alle. « Vado in banca », « vado al cinema ».</p>
+    <cosy-instruction>✍️ Scegli.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Lavoro … una scuola.</cosy-test-question-text>
+            <cosy-test-item correct="true">in</cosy-test-item>
+            <cosy-test-item>a</cosy-test-item>
+            <cosy-test-item>su</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Vado … banca.</cosy-test-question-text>
+            <cosy-test-item correct="true">in</cosy-test-item>
+            <cosy-test-item>al</cosy-test-item>
+            <cosy-test-item>a la</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Il bar è … alla stazione.</cosy-test-question-text>
+            <cosy-test-item correct="true">accanto</cosy-test-item>
+            <cosy-test-item>vicino</cosy-test-item>
+            <cosy-test-item>davanti di</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/it/grammar/a1/topics/preposizioni-luogo.html" label="La regola: le preposizioni di luogo"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w2-l3-dove-e-la-banca-s4" title="4. Dove lavorano?" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">
+    <cosy-instruction>🔑 Leggi la regola.</cosy-instruction>
+    <ul>
+          <li>Il medico lavora <strong>in un ospedale</strong>.</li>
+          <li>Il cuoco lavora <strong>in un ristorante</strong>.</li>
+          <li>L’insegnante lavora <strong>in una scuola</strong>. · Il cameriere lavora <strong>in un bar</strong>.</li>
+        </ul>
+    <p>Mestiere + posto: « il medico lavora in un ospedale ». <strong>un / una</strong> per un posto tra tanti, <strong>il / la</strong> per un posto conosciuto.</p>
+    <cosy-instruction>✍️ Scegli.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Il cuoco lavora in un … .</cosy-test-question-text>
+            <cosy-test-item correct="true">ristorante</cosy-test-item>
+            <cosy-test-item>ospedale</cosy-test-item>
+            <cosy-test-item>biblioteca</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>L’insegnante lavora in una … .</cosy-test-question-text>
+            <cosy-test-item correct="true">scuola</cosy-test-item>
+            <cosy-test-item>banca</cosy-test-item>
+            <cosy-test-item>palestra</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Il medico lavora in un … .</cosy-test-question-text>
+            <cosy-test-item correct="true">ospedale</cosy-test-item>
+            <cosy-test-item>cinema</cosy-test-item>
+            <cosy-test-item>parco</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/it/grammar/a1/topics/preposizioni-articolate.html" label="La regola: preposizioni articolate"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w2-l3-dove-e-la-banca-s5" title="5. Esercizio: la mia città" stage="practice" banner="lessons/_media/banners/it-practice.jpg">
+    <cosy-instruction>✅ Hai capito?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>La … è accanto alla banca.</cosy-test-question-text>
+            <cosy-test-item correct="true">farmacia</cosy-test-item>
+            <cosy-test-item>farmacie</cosy-test-item>
+            <cosy-test-item>farmaci</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Vado … supermercato.</cosy-test-question-text>
+            <cosy-test-item correct="true">al</cosy-test-item>
+            <cosy-test-item>a il</cosy-test-item>
+            <cosy-test-item>in il</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Il cameriere lavora in un … .</cosy-test-question-text>
+            <cosy-test-item correct="true">bar</cosy-test-item>
+            <cosy-test-item>biblioteca</cosy-test-item>
+            <cosy-test-item>stazione</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Scegli.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">La banca è accanto al parco.</cosy-select-item-title>
+      <cosy-select-item-title>La banca è accanto il parco.</cosy-select-item-title>
+      <cosy-select-item-title>La banca è accanto del parco.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Leggi: A + B. Poi scambiatevi.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w2-l3-dove-e-la-banca-s6" title="6. I suoni: « sc », « gn », le doppie" stage="pronunciation" banner="lessons/_media/banners/it-pronunciation.jpg">
+    <cosy-instruction>🔊 Ascolta. Ripeti con me.</cosy-instruction>
+    <cosy-blockquote>scuola /ˈskwɔ.la/ — « sc » + u = /sk/
+    banca /ˈbaŋ.ka/ — « n » = /ŋ/
+    stazione /statˈtsjo.ne/ — « z » = /ts/
+    biblioteca /bi.bljoˈtɛ.ka/ — « biblio »
+    ospedale /o.speˈda.le/ — « s » = /s/</cosy-blockquote>
+    <ul>
+          <li><strong>sc</strong> + a, o, u = /sk/ : scuola.</li>
+          <li><strong>z</strong> in stazione è /ts/.</li>
+          <li>L’accento: bi-blio-<strong>TÈ</strong>-ca.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Come si pronuncia « sc » in « scuola » ?</cosy-test-question-text>
+            <cosy-test-item correct="true">/sk/</cosy-test-item>
+            <cosy-test-item>/ʃ/</cosy-test-item>
+            <cosy-test-item>/stʃ/</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>La « z » di « stazione » è:</cosy-test-question-text>
+            <cosy-test-item correct="true">/ts/</cosy-test-item>
+            <cosy-test-item>/dz/</cosy-test-item>
+            <cosy-test-item>/z/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w2-l3-dove-e-la-banca-s7" title="7. Ci si lavora o ci si va?" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">
+    <cosy-instruction>📦 Metti ogni parola nella sua casella.</cosy-instruction>
+    <cosy-sort id="it-w2l3-sort">
+      <cosy-sort-box label="ci si lavora" emoji="💼"/>
+      <cosy-sort-box label="ci si va" emoji="🚶"/>
+      <cosy-sort-item box="0">ospedale</cosy-sort-item>
+      <cosy-sort-item box="1">cinema</cosy-sort-item>
+      <cosy-sort-item box="0">scuola</cosy-sort-item>
+      <cosy-sort-item box="1">parco</cosy-sort-item>
+      <cosy-sort-item box="0">banca</cosy-sort-item>
+      <cosy-sort-item box="1">ristorante</cosy-sort-item>
+      <cosy-sort-item box="0">farmacia</cosy-sort-item>
+      <cosy-sort-item box="1">palestra</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w2-l3-dove-e-la-banca-s8" title="8. Il dialogo: una città nuova" stage="input" banner="lessons/_media/banners/it-dialogue.jpg">
+    <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>A: C’è un buon bar qui vicino?
+    B: Sì, accanto al cinema.
+    A: E un supermercato?
+    B: Davanti alla stazione.
+    A: La stazione è lontana?
+    B: No, cinque minuti.</cosy-blockquote>
+    <cosy-instruction>📚 4 parole. Leggi cosa significano.</cosy-instruction>
+    <cosy-vocabulary title="Parole nuove" language="it">
+      <cosy-vocabulary-item word="centro" pos="noun" cosydata="" definition="il mezzo della città" example="La stazione è in centro."/>
+      <cosy-vocabulary-item word="vicino" pos="noun" cosydata="" definition="non lontano" example="C’è un bar qui vicino?"/>
+      <cosy-vocabulary-item word="lontano" pos="noun" cosydata="" definition="non vicino" example="La stazione non è lontana."/>
+      <cosy-vocabulary-item word="davanti a" pos="noun" cosydata="" definition="dall’altra parte" example="Davanti alla stazione."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Hai capito?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>C’è un bar qui … ?</cosy-test-question-text>
+            <cosy-test-item correct="true">vicino</cosy-test-item>
+            <cosy-test-item>accanto</cosy-test-item>
+            <cosy-test-item>lontano di</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Il supermercato è … alla stazione.</cosy-test-question-text>
+            <cosy-test-item correct="true">davanti</cosy-test-item>
+            <cosy-test-item>accanto di</cosy-test-item>
+            <cosy-test-item>vicino di</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>La stazione non è … .</cosy-test-question-text>
+            <cosy-test-item correct="true">lontana</cosy-test-item>
+            <cosy-test-item>vicina</cosy-test-item>
+            <cosy-test-item>accanto</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Leggi il dialogo con l’insegnante.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w2-l3-dove-e-la-banca-s9" title="9. Chiedi dei posti" stage="practice" banner="lessons/_media/banners/it-practice.jpg">
+    <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>A: Dov’è la farmacia?
+    B: Accanto al supermercato.
+    A: C’è una biblioteca?
+    B: Sì, dietro la scuola.
+    A: Grazie!
+    B: Prego.</cosy-blockquote>
+    <cosy-instruction>✍️ Scrivi.</cosy-instruction>
+    <cosy-input placeholder="Dov’è …? È accanto a … ."></cosy-input>
+    <cosy-instruction>👥 Leggi: A + B. Poi scambiatevi.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w2-l3-dove-e-la-banca-s10" title="10. La mia città" stage="freer-practice" banner="lessons/_media/banners/it-speaking.jpg">
+    <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>Nella mia città c’è un … .
+    Il … è accanto al … .
+    Vado al … ogni settimana.
+    Il mio posto preferito è … .</cosy-blockquote>
+    <cosy-instruction>✍️ Scrivi.</cosy-instruction>
+    <cosy-input placeholder="Nella mia città c’è un … ."></cosy-input>
+    <cosy-instruction>🗣️ Dillo ad alta voce.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w2-l3-dove-e-la-banca-s11" title="11. La fine" stage="cool-down" banner="lessons/_media/banners/it-outro.jpg">
+    <cosy-instruction>✅ Oggi sai:</cosy-instruction>
+    <ul>
+          <li>dodici posti: scuola, ospedale, banca, farmacia, supermercato, parco, stazione, cinema, ristorante, biblioteca, palestra, bar;</li>
+          <li>in una scuola, in banca, accanto a, davanti a;</li>
+          <li>il medico lavora in un ospedale;</li>
+          <li>« Dov’è …? », « C’è …? », « vicino », « lontano ».</li>
+        </ul>
+    <cosy-instruction>✍️ Scrivi.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Nella mia città c’è un … . È accanto al … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 A casa: scrivere i dodici posti e dove vai ogni settimana. Due volte.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

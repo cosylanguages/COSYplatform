@@ -45,6 +45,10 @@ WEEK_LABELS = {
 }
 
 WEEK_FILE = re.compile(r'^[a-z]{2}-a1-w(\d)-l(\d)-([a-z0-9-]+)\.xml$')
+# A roadmap entry that points into the generated week block is rebuilt from the folder on every run.
+# Without this, a renamed deck leaves its old id behind as a "rest" entry pointing at a deleted file.
+WEEK_PATH = re.compile(r'^lessons/[^/]+/[a-z]{2}-a1-w\d-l\d+-[a-z0-9-]+\.xml$')
+HW_PATH = re.compile(r'^lessons/[^/]+/[a-z]{2}-a1-w\d-hw-[a-z0-9-]+\.xml$')
 # Homework decks are built by build_homework_decks.py and sit after the lessons of their week.
 HW_FILE = re.compile(r'^[a-z]{2}-a1-w(\d)-hw-([a-z0-9-]+)\.xml$')
 
@@ -134,7 +138,11 @@ def build(course, directory, lang):
     keep_titles = {entry.get('id'): entry.get('title') for entry in sequence}
     weeks = week_entries(lang, directory, keep_titles) + homework_entries(lang, directory, keep_titles)
     week_ids = {entry['id'] for entry in weeks}
-    rest = [entry for entry in sequence if entry.get('id') not in week_ids]
+    def generated(entry):
+        path = entry.get('lessonFile') or ''
+        return bool(WEEK_PATH.match(path) or HW_PATH.match(path))
+    rest = [entry for entry in sequence
+            if entry.get('id') not in week_ids and not generated(entry)]
 
     ordered = weeks + rest
     sections = {}

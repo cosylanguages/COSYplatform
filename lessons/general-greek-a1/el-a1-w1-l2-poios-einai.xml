@@ -1,25 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <cosy-lesson id="el-a1-w1-l2-poios-einai" level="A1" language="el"
              title="Εβδομάδα 1 · Μάθημα 2 — Τι κάνεις; Ποιος είναι;" unit="Εβδομάδα 1 — Ποιος είναι; Ποια είναι;">
-  <cosy-slide id="el-w1l2-s1" title="1. Τι κάνεις; Ποιος είναι;" stage="warm-up" banner="lessons/_media/banners/el-warm-up.jpg">
+  <cosy-slide id="el-w1l2-s1" title="1. Τι κάνεις;" stage="warm-up" banner="lessons/_media/banners/el-a1-w1-l2-how-are-you.jpg">
     <cosy-instruction>👀 Κοίτα. 🎧 Άκου.</cosy-instruction>
-    <cosy-image src="lessons/_media/people/woman.png" alt="Μια γυναίκα χαιρετά" caption="Αυτή είναι η Άννα."/>
-    <cosy-blockquote>A: Γεια σου! Τι κάνεις;
-    B: Καλά, ευχαριστώ. Εσύ;
-    A: Καλά, ευχαριστώ.
-    A: Ποια είναι;
-    B: Είναι η Άννα. Είναι δασκάλα.
-    A: Ποιος είναι;
-    B: Είναι ο Νίκος. Είναι μαθητής.
-    A: Χάρηκα!
-    B: Χάρηκα!</cosy-blockquote>
-    <cosy-instruction>🙋 Ρώτα και απάντησε.</cosy-instruction>
-    <cosy-input placeholder="Τι κάνεις; Καλά, ευχαριστώ. · Ποιος / Ποια είναι; Είναι …"></cosy-input>
-    <cosy-instruction>🔁 Άλλη μια φορά. Αργά.</cosy-instruction>
-    <cosy-record time="60"/>
+    <p><strong>Τι κάνεις;</strong></p>
+    <ul>
+          <li>Καλά.</li>
+          <li>Μια χαρά.</li>
+          <li>Εντάξει.</li>
+        </ul>
+    <cosy-instruction>🔁 Τώρα ο διάλογος.</cosy-instruction>
+    <cosy-blockquote>A: Γεια σου, Άννα! Τι κάνεις;
+    B: Μια χαρά, ευχαριστώ. Εσύ;
+    A: Καλά, ευχαριστώ!
+    B: Γεια σου!
+    A: Γεια σου!</cosy-blockquote>
+    <cosy-instruction>🙋 Απάντησε. Μετά ρώτα.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Η Άννα ρωτά: «Τι κάνεις;» Απαντάς:</cosy-test-question-text>
+            <cosy-test-item correct="true">Καλά.</cosy-test-item>
+            <cosy-test-item>Με λένε Άννα.</cosy-test-item>
+            <cosy-test-item>Γεια σου.</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Θέλεις να ρωτήσεις την Άννα. Λες:</cosy-test-question-text>
+            <cosy-test-item correct="true">Τι κάνεις;</cosy-test-item>
+            <cosy-test-item>Καλά.</cosy-test-item>
+            <cosy-test-item>Ευχαριστώ.</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-input placeholder="Καλά. / Μια χαρά. / Εντάξει."></cosy-input>
+    <cosy-instruction>🎧 Πες το.</cosy-instruction>
+    <cosy-record time="30"/>
   </cosy-slide>
 
-  <cosy-slide id="el-w1l2-s2" title="2. Τα πρόσωπα: οκτώ νέες λέξεις" stage="input" banner="lessons/_media/banners/el-vocabulary.jpg">
+  <cosy-slide id="el-w1l2-menu" title="2. Επανάληψη: το μενού" stage="recycling" banner="lessons/_media/banners/el-warm-up.jpg">
+    <cosy-instruction>👀 Κοίτα το μενού.</cosy-instruction>
+    <cosy-image src="lessons/_media/menus/el-menu.png" alt="Ο κατάλογος του καφενείου"/>
+    <cosy-instruction>🔁 Τέσσερις λέξεις από το μάθημα 1.</cosy-instruction>
+    <cosy-pairs id="el-w1l2-menu-pairs">
+      <cosy-pair left="έναν καφέ" right="ζεστό ρόφημα"/>
+      <cosy-pair left="ένα τσάι" right="ζεστό ρόφημα από φύλλα"/>
+      <cosy-pair left="μια κάρτα" right="πληρώνεις μ’ αυτήν"/>
+      <cosy-pair left="μετρητά" right="κέρματα και χαρτονομίσματα"/>
+      </cosy-pairs>
+    <cosy-instruction>🎧 Άκου. Παράγγειλε έναν καφέ.</cosy-instruction>
+    <cosy-blockquote>A: Καλημέρα! Έναν καφέ, παρακαλώ.
+    B: Ορίστε.
+    A: Ευχαριστώ! Με κάρτα.
+    B: Ευχαριστώ, γεια σας!</cosy-blockquote>
+    <cosy-record time="30"/>
+  </cosy-slide>
+
+  <cosy-slide id="el-w1l2-s2" title="3. Τα πρόσωπα: οκτώ νέες λέξεις" stage="input" banner="lessons/_media/banners/el-vocabulary.jpg">
     <cosy-instruction>🔗 Λέξη → εικόνα.</cosy-instruction>
     <cosy-match id="el-w1l2-s2-match">
       <cosy-match-item src="lessons/_media/people/girl.png" alt="1" answer="το κορίτσι"/>
@@ -62,7 +96,7 @@
       </cosy-pairs>
   </cosy-slide>
 
-  <cosy-slide id="el-w1l2-s3" title="3. Το γένος: ο, η, το · ένας, μια, ένα" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
+  <cosy-slide id="el-w1l2-s3" title="4. Το γένος: ο, η, το · ένας, μια, ένα" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
     <cosy-instruction>🔵 αρσενικό · 🟠 θηλυκό · ⚪ ουδέτερο</cosy-instruction>
     <ul>
           <li>Αρσενικό: <strong>ο</strong> δάσκαλος, <strong>ο</strong> μαθητής, <strong>ο</strong> άντρας.</li>
@@ -117,7 +151,7 @@
     </cosy-table>
   </cosy-slide>
 
-  <cosy-slide id="el-w1l2-s4" title="4. Πρακτική: ποιος, ποια, τι" stage="practice" banner="lessons/_media/banners/el-practice.jpg">
+  <cosy-slide id="el-w1l2-s4" title="5. Πρακτική: ποιος, ποια, τι" stage="practice" banner="lessons/_media/banners/el-practice.jpg">
     <cosy-instruction>✅ Κατάλαβες;</cosy-instruction>
     <cosy-test>
           <cosy-test-question>
@@ -149,7 +183,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="el-w1l2-s5" title="5. Αυτός είναι … · Αυτή είναι …" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
+  <cosy-slide id="el-w1l2-s5" title="6. Αυτός είναι … · Αυτή είναι …" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
     <cosy-instruction>🔑 Αυτός είναι … · Αυτή είναι …</cosy-instruction>
     <p><strong>Αυτός είναι</strong> ο Νίκος. <em>Είναι μαθητής.</em></p>
     <p><strong>Αυτή είναι</strong> η Άννα. <em>Είναι δασκάλα.</em></p>
@@ -179,7 +213,7 @@
     <cosy-input placeholder="Γράψε: Αυτός είναι …"></cosy-input>
   </cosy-slide>
 
-  <cosy-slide id="el-w1l2-s6" title="6. Ο τόνος και οι καταλήξεις" stage="pronunciation" banner="lessons/_media/banners/el-pronunciation.jpg">
+  <cosy-slide id="el-w1l2-s6" title="7. Ο τόνος και οι καταλήξεις" stage="pronunciation" banner="lessons/_media/banners/el-pronunciation.jpg">
     <cosy-instruction>🔊 Ο τόνος αλλάζει τη λέξη. Διάβασε δυνατά.</cosy-instruction>
     <cosy-blockquote>δά-σκα-λος — ο τόνος στην πρώτη συλλαβή
     δα-σκά-λα — ο τόνος στη δεύτερη, και θηλυκό
@@ -209,7 +243,7 @@
     <cosy-record time="60"/>
   </cosy-slide>
 
-  <cosy-slide id="el-w1l2-s7" title="7. Ποιος ή τι; Πρόσωπο ή πράγμα" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
+  <cosy-slide id="el-w1l2-s7" title="8. Ποιος ή τι; Πρόσωπο ή πράγμα" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
     <cosy-instruction>🔑 Δύο ερωτήσεις, δύο δουλειές.</cosy-instruction>
     <ul>
           <li><strong>Ποιος; Ποια; Ποιο;</strong> → για πρόσωπα. «Ποιος είναι;» — «Είναι ο Νίκος.»</li>
@@ -244,7 +278,7 @@
       </cosy-sort>
   </cosy-slide>
 
-  <cosy-slide id="el-w1l2-s8" title="8. Είμαι, είσαι, είναι" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
+  <cosy-slide id="el-w1l2-s8" title="9. Είμαι, είσαι, είναι" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
     <cosy-instruction>🔑 Το ρήμα «είμαι» έχει τρία πρόσωπα.</cosy-instruction>
     <ul>
           <li><strong>εγώ είμαι</strong> — Είμαι η Άννα.</li>
@@ -276,7 +310,7 @@
     <cosy-input placeholder="Γράψε: Είμαι … . Είσαι … ."></cosy-input>
   </cosy-slide>
 
-  <cosy-slide id="el-w1l2-s9" title="9. Ο διάλογος: δύο ποτά" stage="input" banner="lessons/_media/banners/el-dialogue.jpg">
+  <cosy-slide id="el-w1l2-s9" title="10. Ο διάλογος: δύο ποτά" stage="input" banner="lessons/_media/banners/el-dialogue.jpg">
     <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
     <cosy-blockquote>A: Γεια σου!
     B: Γεια σας! Είμαι η Άννα. Είσαι ο Νίκος;
@@ -320,7 +354,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="el-w1l2-s10" title="10. Γνωρίζω δύο πρόσωπα" stage="freer-practice" banner="lessons/_media/banners/el-speaking.jpg">
+  <cosy-slide id="el-w1l2-s10" title="11. Γνωρίζω δύο πρόσωπα" stage="freer-practice" banner="lessons/_media/banners/el-speaking.jpg">
     <cosy-instruction>🗣️ Παρουσίασε δύο πρόσωπα.</cosy-instruction>
     <cosy-blockquote>A: Γεια σου!
     B: Γεια σου! Ποιος είναι;
@@ -334,9 +368,10 @@
     <cosy-record time="120"/>
   </cosy-slide>
 
-  <cosy-slide id="el-w1l2-s11" title="11. Το τέλος" stage="cool-down" banner="lessons/_media/banners/el-outro.jpg">
+  <cosy-slide id="el-w1l2-s11" title="12. Το τέλος" stage="cool-down" banner="lessons/_media/banners/el-outro.jpg">
     <cosy-instruction>✅ Σήμερα ξέρεις:</cosy-instruction>
     <ul>
+          <li>να ρωτάς «Τι κάνεις;» και να απαντάς «Καλά», «Μια χαρά», «Εντάξει»·</li>
           <li>οκτώ λέξεις για πρόσωπα: αγόρι, κορίτσι, άντρας, γυναίκα, δάσκαλος, δασκάλα, μαθητής, μαθήτρια·</li>
           <li>το γένος: ο, η, το · ένας, μια, ένα·</li>
           <li>να ρωτάς «Ποιος είναι;» και «Ποια είναι;»·</li>

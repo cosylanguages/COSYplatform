@@ -4,7 +4,7 @@ The lesson turns the family possessives into a job question: «what do you do?»
 «she works with people». The article with a job is the trap — English needs «a doctor», French,
 Italian and Greek do not use one, Russian puts the job in the instrumental after «работать».
 """
-from .common import Deck, add_board, S, CREDIT, ins, quote, inp, rec, match, vocab, pairs, test, select, sort, link, essay, bullets, para, word
+from .common import MEDIA, Deck, add_board, S, CREDIT, ins, quote, inp, rec, match, vocab, pairs, test, select, sort, link, essay, bullets, para, word
 
 JOBS = 'jobs/'
 WORDS = {
@@ -71,21 +71,23 @@ WORDS = {
 }
 
 SLUGS = {
-    'en': 'what-do-you-do',
-    'fr': 'quest-ce-que-tu-fais',
-    'it': 'che-cosa-fai',
-    'ru': 'kto-ty-po-professii',
-    'el': 'ti-douleia-kaneis',
+    'en': 'i-love-my-job',
+    'fr': 'jadore-mon-metier',
+    'it': 'adoro-il-mio-lavoro',
+    'ru': 'ya-lyublyu-svoyu-rabotu',
+    'el': 'agapo-ti-douleia-mou',
 }
 
 T = {}
 
 T['en'] = dict(
-    title='Week 2 · Lesson 1 — What do you do?', unit='Week 2 — Jobs',
-    s1='1. What do you do?',
-    s1_quote=['A: What do you do?', 'B: I’m a teacher. And you?', 'A: I’m a cook. I work in a café.',
-              'B: Do you like your job?', 'A: Yes, I do. I like people.', 'B: That is good!'],
-    s1_in='I’m a … .',
+    title='Week 2 · Lesson 1 — I love my job', unit='Week 2 — Jobs',
+    s1='1. I’m a teacher and I love my job',
+    s1_quote=[
+        'A: Hello! I’m a teacher and I love my job! And you?',
+               'B: Hello! I’m a ______ and I love my job too.',
+    ],
+    s1_in='I’m a … and I love my job.',
     s2='2. Twelve jobs', list1='Jobs',
     pairs=[('teacher', 'school'), ('doctor', 'hospital'), ('cook', 'café'), ('singer', 'music')],
     g1='3. I am a teacher',
@@ -127,9 +129,12 @@ T['en'] = dict(
     srt_items=[('teacher', 0), ('programmer', 1), ('doctor', 0), ('cook', 1),
                ('waiter', 0), ('actor', 0), ('police officer', 0), ('firefighter', 1)],
     d='8. The dialogue: at a party',
-    d_quote=['A: What do you do?', 'B: I’m a nurse. I work in a hospital.',
-             'A: Do you like it?', 'B: Yes, I like people. And you?',
-             'A: I’m a programmer. I work with computers, not with people!', 'B: Ha! But you are here with people.'],
+    d_quote=[
+        'A: What do you do?', 'B: I’m a nurse. I work in a hospital.', 'A: Do you love it?',
+               'B: Yes, I love my job. I love people. And you?',
+               'A: I’m a programmer. I work with computers, not with people!',
+               'B: Ha! But you are here with people.',
+    ],
     list2='New words',
     d_words=[('nurse', 'a person who helps ill people in a hospital', 'She is a nurse.'),
              ('job', 'the work you do', 'I like my job.'),
@@ -139,30 +144,33 @@ T['en'] = dict(
             ('She works in a … .', ['hospital', 'hospitaly', 'hospitals'], 0),
             ('I work … computers.', ['with', 'on', 'of'], 0)],
     f='9. Ask about jobs',
-    f_quote=['A: What does your mother do?', 'B: She’s a doctor.', 'A: And your father?',
-             'B: He’s a firefighter.', 'A: Do they like their jobs?', 'B: Yes, they do.'],
+    f_quote=[
+        'A: What does your mother do?', 'B: She’s a doctor.', 'A: And your father?',
+               'B: He’s a firefighter.', 'A: Do they love their jobs?', 'B: Yes, they do.',
+    ],
     f_in='My mother is a … . My father is a … .',
     w='10. Jobs in my family',
     w_quote=['My mother is a … . She works in … .', 'My father is a … . He works with … .',
              'I want to be a … .', 'A … works with people.'],
     w_in='My mother is a … .',
     e='11. The end',
-    e_bullets=['twelve words: teacher, firefighter, cook, actor, profession, singer, entrepreneur, '
-               'doctor, waiter, programmer, shop assistant, police officer;',
-               'I’m a teacher / she’s an actor — a or an;',
-               'he works, she works — the -s;',
-               '«What do you do?», «with people», «with things».'],
-    e_essay='I’m a … . I work with … . My mother is a … .',
+    e_bullets=[
+        'twelve words: teacher, firefighter, cook, actor, profession, singer, entrepreneur, doctor, waiter, programmer, shop assistant, police officer;',
+               'I’m a teacher / she’s an actor — a or an;', 'he works, she works — the -s;',
+               '«What do you do?», «with people», «with things», «I love my job».',
+    ],
+    e_essay='I’m a … . I love my job. My mother is a … .',
     e_home='write the twelve jobs with a or an. Twice.',
 )
 
 T['fr'] = dict(
-    title='Semaine 2 · Leçon 1 — Qu’est-ce que tu fais ?', unit='Semaine 2 — Les métiers',
-    s1='1. Qu’est-ce que tu fais ?',
-    s1_quote=['A : Qu’est-ce que tu fais ?', 'B : Je suis professeur. Et toi ?',
-              'A : Je suis cuisinier. Je travaille dans un café.',
-              'B : Tu aimes ton métier ?', 'A : Oui. J’aime les gens.', 'B : C’est bien !'],
-    s1_in='Je suis … .',
+    title='Semaine 2 · Leçon 1 — J’adore mon métier', unit='Semaine 2 — Les métiers',
+    s1='1. Je suis professeur et j’adore mon métier',
+    s1_quote=[
+        'A : Bonjour ! Je suis professeur et j’adore mon métier ! Et toi ?',
+               'B : Bonjour ! Je suis ______ et j’adore mon métier aussi.',
+    ],
+    s1_in='Je suis … et j’adore mon métier.',
     s2='2. Douze métiers', list1='Les métiers',
     pairs=[('professeur', 'école'), ('médecin', 'hôpital'), ('cuisinier', 'café'), ('chanteur', 'musique')],
     g1='3. Je suis professeur',
@@ -206,10 +214,12 @@ T['fr'] = dict(
     srt_items=[('professeur', 0), ('programmeur', 1), ('médecin', 0), ('cuisinier', 1),
                ('serveur', 0), ('acteur', 0), ('policier', 0), ('pompier', 1)],
     d='8. Le dialogue : à une fête',
-    d_quote=['A : Qu’est-ce que tu fais ?', 'B : Je suis infirmière. Je travaille dans un hôpital.',
-             'A : Tu aimes ?', 'B : Oui, j’aime les gens. Et toi ?',
-             'A : Je suis programmeur. Je travaille avec des ordinateurs, pas avec des gens !',
-             'B : Ha ! Mais tu es là, avec des gens.'],
+    d_quote=[
+        'A : Qu’est-ce que tu fais ?', 'B : Je suis infirmière. Je travaille dans un hôpital.',
+               'A : Tu adores ?', 'B : Oui, j’adore mon métier. J’aime les gens. Et toi ?',
+               'A : Je suis programmeur. Je travaille avec des ordinateurs, pas avec des gens !',
+               'B : Ha ! Mais tu es là, avec des gens.',
+    ],
     list2='Nouveaux mots',
     d_words=[('infirmier', 'la personne qui soigne à l’hôpital', 'Elle est infirmière.'),
              ('métier', 'le travail que tu fais', 'J’aime mon métier.'),
@@ -219,29 +229,33 @@ T['fr'] = dict(
             ('Elle travaille dans un … .', ['hôpital', 'hôpital de', 'hôpitaux'], 0),
             ('Je travaille … des ordinateurs.', ['avec', 'sur', 'de'], 0)],
     f='9. Pose des questions sur les métiers',
-    f_quote=['A : Qu’est-ce que fait ta mère ?', 'B : Elle est médecin.', 'A : Et ton père ?',
-             'B : Il est pompier.', 'A : Ils aiment leur métier ?', 'B : Oui.'],
+    f_quote=[
+        'A : Qu’est-ce que fait ta mère ?', 'B : Elle est médecin.', 'A : Et ton père ?',
+               'B : Il est pompier.', 'A : Ils adorent leur métier ?', 'B : Oui.',
+    ],
     f_in='Ma mère est … . Mon père est … .',
     w='10. Les métiers dans ma famille',
     w_quote=['Ma mère est … . Elle travaille dans … .', 'Mon père est … . Il travaille avec … .',
              'Je veux être … .', 'Un … travaille avec des gens.'],
     w_in='Ma mère est … .',
     e='11. La fin',
-    e_bullets=['douze mots : professeur, pompier, cuisinier, acteur, métier, chanteur, entrepreneur, '
-               'médecin, serveur, programmeur, vendeur, policier ;',
-               'je suis professeur — pas d’article ;',
-               'il travaille, elle travaille ;',
-               '« Qu’est-ce que tu fais ? », « avec des gens », « avec des choses ».'],
-    e_essay='Je suis … . Je travaille avec … . Ma mère est … .',
+    e_bullets=[
+        'douze mots : professeur, pompier, cuisinier, acteur, métier, chanteur, entrepreneur, médecin, serveur, programmeur, vendeur, policier ;',
+               'je suis professeur — pas d’article ;', 'il travaille, elle travaille ;',
+               '« Qu’est-ce que tu fais ? », « avec des gens », « avec des choses », « j’adore mon métier ».',
+    ],
+    e_essay='Je suis … . J’adore mon métier. Ma mère est … .',
     e_home='écrire les douze métiers. Deux fois.',
 )
 
 T['it'] = dict(
-    title='Settimana 2 · Lezione 1 — Che cosa fai?', unit='Settimana 2 — I mestieri',
-    s1='1. Che cosa fai?',
-    s1_quote=['A: Che cosa fai?', 'B: Sono insegnante. E tu?', 'A: Sono cuoco. Lavoro in un bar.',
-              'B: Ti piace il tuo lavoro?', 'A: Sì. Mi piacciono le persone.', 'B: Bene!'],
-    s1_in='Sono … .',
+    title='Settimana 2 · Lezione 1 — Adoro il mio lavoro', unit='Settimana 2 — I mestieri',
+    s1='1. Sono insegnante e adoro il mio lavoro',
+    s1_quote=[
+        'A: Ciao! Sono insegnante e adoro il mio lavoro! E tu?',
+               'B: Ciao! Sono ______ e adoro il mio lavoro anch’io.',
+    ],
+    s1_in='Sono … e adoro il mio lavoro.',
     s2='2. Dodici mestieri', list1='I mestieri',
     pairs=[('insegnante', 'scuola'), ('medico', 'ospedale'), ('cuoco', 'bar'), ('cantante', 'musica')],
     g1='3. Sono insegnante',
@@ -282,10 +296,12 @@ T['it'] = dict(
     srt_items=[('insegnante', 0), ('programmatore', 1), ('medico', 0), ('cuoco', 1),
                ('cameriere', 0), ('attore', 0), ('poliziotto', 0), ('pompiere', 1)],
     d='8. Il dialogo: a una festa',
-    d_quote=['A: Che cosa fai?', 'B: Sono infermiera. Lavoro in un ospedale.',
-             'A: Ti piace?', 'B: Sì, mi piacciono le persone. E tu?',
-             'A: Sono programmatore. Lavoro con i computer, non con le persone!',
-             'B: Ah! Ma sei qui, con le persone.'],
+    d_quote=[
+        'A: Che cosa fai?', 'B: Sono infermiera. Lavoro in un ospedale.', 'A: Ti piace?',
+               'B: Sì, adoro il mio lavoro. Mi piacciono le persone. E tu?',
+               'A: Sono programmatore. Lavoro con i computer, non con le persone!',
+               'B: Ah! Ma sei qui, con le persone.',
+    ],
     list2='Parole nuove',
     d_words=[('infermiere', 'la persona che cura in ospedale', 'È infermiera.'),
              ('lavoro', 'quello che fai', 'Mi piace il mio lavoro.'),
@@ -295,29 +311,33 @@ T['it'] = dict(
             ('Lei lavora in un … .', ['ospedale', 'ospedali', 'ospedalo'], 0),
             ('Lavoro … i computer.', ['con', 'su', 'di'], 0)],
     f='9. Chiedi dei mestieri',
-    f_quote=['A: Che cosa fa tua madre?', 'B: È medico.', 'A: E tuo padre?',
-             'B: È pompiere.', 'A: Gli piace il lavoro?', 'B: Sì.'],
+    f_quote=[
+        'A: Che cosa fa tua madre?', 'B: È medico.', 'A: E tuo padre?', 'B: È pompiere.',
+               'A: Adorano il loro lavoro?', 'B: Sì.',
+    ],
     f_in='Mia madre è … . Mio padre è … .',
     w='10. I mestieri nella mia famiglia',
     w_quote=['Mia madre è … . Lavora in … .', 'Mio padre è … . Lavora con … .',
              'Voglio fare … .', 'Un … lavora con le persone.'],
     w_in='Mia madre è … .',
     e='11. La fine',
-    e_bullets=['dodici parole: insegnante, pompiere, cuoco, attore, professione, cantante, imprenditore, '
-               'medico, cameriere, programmatore, commesso, poliziotto;',
-               'sono insegnante — senza articolo;',
-               'lui lavora, lei lavora;',
-               '« Che cosa fai? », « con le persone », « con le cose ».'],
-    e_essay='Sono … . Lavoro con … . Mia madre è … .',
+    e_bullets=[
+        'dodici parole: insegnante, pompiere, cuoco, attore, professione, cantante, imprenditore, medico, cameriere, programmatore, commesso, poliziotto;',
+               'sono insegnante — senza articolo;', 'lui lavora, lei lavora;',
+               '« Che cosa fai? », « con le persone », « con le cose », « adoro il mio lavoro ».',
+    ],
+    e_essay='Sono … . Adoro il mio lavoro. Mia madre è … .',
     e_home='scrivere i dodici mestieri. Due volte.',
 )
 
 T['ru'] = dict(
-    title='Неделя 2 · Урок 1 — Кто ты по профессии?', unit='Неделя 2 — Профессии',
-    s1='1. Кто ты по профессии?',
-    s1_quote=['A: Кто ты по профессии?', 'B: Я учитель. А ты?', 'A: Я повар. Я работаю в кафе.',
-              'B: Тебе нравится твоя работа?', 'A: Да. Я люблю людей.', 'B: Это хорошо!'],
-    s1_in='Я … .',
+    title='Неделя 2 · Урок 1 — Я люблю свою работу', unit='Неделя 2 — Профессии',
+    s1='1. Я учитель и люблю свою работу',
+    s1_quote=[
+        'A: Здравствуйте! Я учитель и люблю свою работу! А вы?',
+               'B: Здравствуйте! Я ______ и тоже люблю свою работу.',
+    ],
+    s1_in='Я … и люблю свою работу.',
     s2='2. Двенадцать профессий', list1='Профессии',
     pairs=[('учитель', 'школа'), ('врач', 'больница'), ('повар', 'кафе'), ('певец', 'музыка')],
     g1='3. Я учитель',
@@ -359,10 +379,12 @@ T['ru'] = dict(
     srt_items=[('учитель', 0), ('программист', 1), ('врач', 0), ('повар', 1),
                ('официант', 0), ('актёр', 0), ('полицейский', 0), ('пожарный', 1)],
     d='8. Диалог: на празднике',
-    d_quote=['A: Кто ты по профессии?', 'B: Я медсестра. Я работаю в больнице.',
-             'A: Тебе нравится?', 'B: Да, я люблю людей. А ты?',
-             'A: Я программист. Я работаю с компьютером, а не с людьми!',
-             'B: Ха! Но ты здесь, с людьми.'],
+    d_quote=[
+        'A: Кто ты по профессии?', 'B: Я медсестра. Я работаю в больнице.', 'A: Тебе нравится?',
+               'B: Да, я люблю свою работу. Я люблю людей. А ты?',
+               'A: Я программист. Я работаю с компьютером, а не с людьми!',
+               'B: Ха! Но ты здесь, с людьми.',
+    ],
     list2='Новые слова',
     d_words=[('медсестра', 'человек, который помогает в больнице', 'Она медсестра.'),
              ('работа', 'то, что ты делаешь', 'Мне нравится моя работа.'),
@@ -372,29 +394,33 @@ T['ru'] = dict(
             ('Она работает в … .', ['больнице', 'больница', 'больницу'], 0),
             ('Я работаю … компьютером.', ['с', 'на', 'о'], 0)],
     f='9. Спроси о профессиях',
-    f_quote=['A: Кто твоя мама по профессии?', 'B: Она врач.', 'A: А папа?',
-             'B: Он пожарный.', 'A: Им нравится работа?', 'B: Да.'],
+    f_quote=[
+        'A: Кто твоя мама по профессии?', 'B: Она врач.', 'A: А папа?', 'B: Он пожарный.',
+               'A: Они любят свою работу?', 'B: Да.',
+    ],
     f_in='Моя мама … . Мой папа … .',
     w='10. Профессии в моей семье',
     w_quote=['Моя мама … . Она работает в … .', 'Мой папа … . Он работает с … .',
              'Я хочу быть … .', '… работает с людьми.'],
     w_in='Моя мама … .',
     e='11. Конец',
-    e_bullets=['двенадцать слов: учитель, пожарный, повар, актёр, профессия, певец, предприниматель, '
-               'врач, официант, программист, продавец, полицейский;',
-               'я учитель — без артикля и без «есть»;',
-               'он работает, она работает;',
-               '«Кто ты по профессии?», «с людьми», «с вещами».'],
-    e_essay='Я … . Я работаю с … . Моя мама … .',
+    e_bullets=[
+        'двенадцать слов: учитель, пожарный, повар, актёр, профессия, певец, предприниматель, врач, официант, программист, продавец, полицейский;',
+               'я учитель — без артикля и без «есть»;', 'он работает, она работает;',
+               '«Кто ты по профессии?», «с людьми», «с вещами», «я люблю свою работу».',
+    ],
+    e_essay='Я … . Я люблю свою работу. Моя мама … .',
     e_home='написать двенадцать профессий. Два раза.',
 )
 
 T['el'] = dict(
-    title='Εβδομάδα 2 · Μάθημα 1 — Τι δουλειά κάνεις;', unit='Εβδομάδα 2 — Τα επαγγέλματα',
-    s1='1. Τι δουλειά κάνεις;',
-    s1_quote=['A: Τι δουλειά κάνεις;', 'B: Είμαι δασκάλα. Κι εσύ;', 'A: Είμαι μάγειρας. Δουλεύω σε καφέ.',
-              'B: Σου αρέσει η δουλειά σου;', 'A: Ναι. Μου αρέσουν οι άνθρωποι.', 'B: Πολύ ωραία!'],
-    s1_in='Είμαι … .',
+    title='Εβδομάδα 2 · Μάθημα 1 — Αγαπώ τη δουλειά μου', unit='Εβδομάδα 2 — Τα επαγγέλματα',
+    s1='1. Είμαι δάσκαλος και αγαπώ τη δουλειά μου',
+    s1_quote=[
+        'A: Γεια σου! Είμαι δάσκαλος και αγαπώ τη δουλειά μου! Κι εσύ;',
+               'B: Γεια σου! Είμαι ______ και αγαπώ κι εγώ τη δουλειά μου.',
+    ],
+    s1_in='Είμαι … και αγαπώ τη δουλειά μου.',
     s2='2. Δώδεκα επαγγέλματα', list1='Τα επαγγέλματα',
     pairs=[('δάσκαλος', 'σχολείο'), ('γιατρός', 'νοσοκομείο'), ('μάγειρας', 'καφέ'), ('τραγουδιστής', 'μουσική')],
     g1='3. Είμαι δάσκαλος',
@@ -436,10 +462,12 @@ T['el'] = dict(
     srt_items=[('δάσκαλος', 0), ('προγραμματιστής', 1), ('γιατρός', 0), ('μάγειρας', 1),
                ('σερβιτόρος', 0), ('ηθοποιός', 0), ('αστυνομικός', 0), ('πυροσβέστης', 1)],
     d='8. Ο διάλογος: σε ένα πάρτι',
-    d_quote=['A: Τι δουλειά κάνεις;', 'B: Είμαι νοσοκόμα. Δουλεύω σε νοσοκομείο.',
-             'A: Σου αρέσει;', 'B: Ναι, μου αρέσουν οι άνθρωποι. Κι εσύ;',
-             'A: Είμαι προγραμματιστής. Δουλεύω με υπολογιστές, όχι με ανθρώπους!',
-             'B: Χα! Αλλά είσαι εδώ, με ανθρώπους.'],
+    d_quote=[
+        'A: Τι δουλειά κάνεις;', 'B: Είμαι νοσοκόμα. Δουλεύω σε νοσοκομείο.', 'A: Σου αρέσει;',
+               'B: Ναι, αγαπώ τη δουλειά μου. Μου αρέσουν οι άνθρωποι. Κι εσύ;',
+               'A: Είμαι προγραμματιστής. Δουλεύω με υπολογιστές, όχι με ανθρώπους!',
+               'B: Χα! Αλλά είσαι εδώ, με ανθρώπους.',
+    ],
     list2='Νέες λέξεις',
     d_words=[('νοσοκόμα', 'η γυναίκα που βοηθά στο νοσοκομείο', 'Είναι νοσοκόμα.'),
              ('δουλειά', 'αυτό που κάνεις', 'Μου αρέσει η δουλειά μου.'),
@@ -449,20 +477,22 @@ T['el'] = dict(
             ('Δουλεύει σε … .', ['νοσοκομείο', 'νοσοκομείου', 'νοσοκομεία'], 0),
             ('Δουλεύω … υπολογιστή.', ['με', 'σε', 'από'], 0)],
     f='9. Ρώτα για επαγγέλματα',
-    f_quote=['A: Τι δουλειά κάνει η μαμά σου;', 'B: Είναι γιατρός.', 'A: Και ο μπαμπάς σου;',
-             'B: Είναι πυροσβέστης.', 'A: Τους αρέσει η δουλειά;', 'B: Ναι.'],
+    f_quote=[
+        'A: Τι δουλειά κάνει η μαμά σου;', 'B: Είναι γιατρός.', 'A: Και ο μπαμπάς σου;',
+               'B: Είναι πυροσβέστης.', 'A: Αγαπούν τη δουλειά τους;', 'B: Ναι.',
+    ],
     f_in='Η μαμά μου είναι … . Ο μπαμπάς μου είναι … .',
     w='10. Τα επαγγέλματα στην οικογένειά μου',
     w_quote=['Η μαμά μου είναι … . Δουλεύει σε … .', 'Ο μπαμπάς μου είναι … . Δουλεύει με … .',
              'Θέλω να γίνω … .', 'Ένας … δουλεύει με ανθρώπους.'],
     w_in='Η μαμά μου είναι … .',
     e='11. Το τέλος',
-    e_bullets=['δώδεκα λέξεις: δάσκαλος, πυροσβέστης, μάγειρας, ηθοποιός, επάγγελμα, τραγουδιστής, '
-               'επιχειρηματίας, γιατρός, σερβιτόρος, προγραμματιστής, πωλητής, αστυνομικός·',
-               'είμαι δάσκαλος — χωρίς άρθρο·',
-               'δουλεύει, δουλεύω — ενεστώτας·',
-               '«Τι δουλειά κάνεις;», «με ανθρώπους», «με πράγματα».'],
-    e_essay='Είμαι … . Δουλεύω με … . Η μαμά μου είναι … .',
+    e_bullets=[
+        'δώδεκα λέξεις: δάσκαλος, πυροσβέστης, μάγειρας, ηθοποιός, επάγγελμα, τραγουδιστής, επιχειρηματίας, γιατρός, σερβιτόρος, προγραμματιστής, πωλητής, αστυνομικός·',
+               'είμαι δάσκαλος — χωρίς άρθρο·', 'δουλεύει, δουλεύω — ενεστώτας·',
+               '«Τι δουλειά κάνεις;», «με ανθρώπους», «με πράγματα», «αγαπώ τη δουλειά μου».',
+    ],
+    e_essay='Είμαι … . Αγαπώ τη δουλειά μου. Η μαμά μου είναι … .',
     e_home='γράψε τα δώδεκα επαγγέλματα. Δύο φορές.',
 )
 
@@ -507,13 +537,11 @@ def build(lang):
     words = [word(lang, text, JOBS + icon, fallback) for text, icon, fallback in WORDS[lang]]
 
     slides = [
+        # The banner is the picture, the exchange is the task: the learner names their own job and
+        # says they love it in the second turn. Same opening shape as lesson 1.
         (t['s1'], 'warm-up', [
-            ins(s['look']),
             quote(t['s1_quote']),
-            ins(s['say']),
             inp(t['s1_in']),
-            ins(s['again']),
-            rec(60),
         ]),
         (t['s2'], 'input', [
             ins(s['match']),
@@ -600,4 +628,6 @@ def build(lang):
     board = [(row['word'], gloss) for row, gloss in zip(words, GLOSS[lang])]
     assert len(board) == len(words), f'{lang}: {len(board)} glosses for {len(words)} words'
     slides = add_board(slides, 1, f'{lang}-w2l1-definitions', REVIEW[lang], board, words)
-    return Deck(lang, 'w2-l1', SLUGS[lang], t['title'], t['unit'], slides)
+    deck = Deck(lang, 'w2-l1', SLUGS[lang], t['title'], t['unit'], slides)
+    deck.banners = {0: f'{MEDIA}banners/{lang}-a1-w2-l1-i-love-my-job.jpg'}
+    return deck

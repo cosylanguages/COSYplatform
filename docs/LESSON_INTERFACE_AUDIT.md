@@ -13,7 +13,7 @@ each page that draws it. The handled-type sets are read out of the page sources 
 | `teacher.html` | yes | JSON + XML | yes |
 | `classroom.html` | yes | JSON + XML | yes |
 
-Every slide carries a title (39498 slides, 0 without one)
+Every slide carries a title (39503 slides, 0 without one)
 and a stage (0 without one), so the header, the stage rail
 and the "Sections" list have something to show on every page of every deck. The banner, the
 header, the credits and the first-slide overview are the same four calls on all three pages,
@@ -22,7 +22,7 @@ and both formats go through them.
 ## The material is not
 
 - **4049 decks**: 3937 JSON, 112 XML (`<cosy-lesson>`).
-- Slide counts: 10 → 3421 decks, 8 → 518 decks, 11 → 70 decks, 12 → 20 decks, 7 → 10 decks, 6 → 7 decks, 9 → 2 decks, 4 → 1 decks.
+- Slide counts: 10 → 3421 decks, 8 → 518 decks, 11 → 65 decks, 12 → 25 decks, 7 → 10 decks, 6 → 7 decks, 9 → 2 decks, 4 → 1 decks.
 - Decks with a banner: **95**, all of them XML.
 - Decks whose words are a widget (`cosy-vocabulary` / `vocabulary`): **96**.
 - Decks with an interactive task: **3562**; decks with a picture element: **21**.
