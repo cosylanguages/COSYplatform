@@ -19,6 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from week_decks.common import Deck  # noqa: E402
 
 DECKS = {
+    'hw-fr-mots-de-la-classe': 'week_decks.hw_fr_mots_de_la_classe',
     'hw-fr-phonetics-ou-u': 'week_decks.hw_fr_phonetics',
     'hw-fr-elision': 'week_decks.hw_fr_elision',
     'hw-fr-possessifs': 'week_decks.hw_fr_possessifs',

@@ -38,6 +38,7 @@
     "audit:shelf": "python3 scripts/shelf-parity.py --write",
     "audit:recycling": "python3 scripts/audit-recycling.py --write",
     "audit:coverage": "python3 scripts/audit-coverage.py --write",
+    "audit:interface": "node scripts/audit-lesson-interface.mjs",
     "audit:monolingual": "python3 scripts/audit-monolingual.py --write",
     "audit:language-identity": "python3 scripts/audit-language-identity.py",
     "check:language-identity": "python3 scripts/audit-language-identity.py --check",

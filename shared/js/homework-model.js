@@ -358,7 +358,7 @@
             targetWords,
             grammarTitles: grammar.map((item) => item.title),
             checklist: [
-              targetWords.length ? { key: 'homework.checklistTarget', params: { words: targetWords.join(', ') } } : null,
+              targetWords.length ? { key: 'homework.checklistTarget', params: { count: Math.min(5, targetWords.length), words: targetWords.join(', ') } } : null,
               grammar.length ? { key: 'homework.checklistGrammar', params: { grammar: grammar.map((item) => item.title).join('; ') } } : null,
               { key: 'homework.checklistCheck', params: {} }
             ].filter(Boolean)

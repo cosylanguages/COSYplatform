@@ -9,7 +9,7 @@
   <link rel="icon" href="shared/img/favicon.svg" type="image/svg+xml">
   <title>Student Workspace · COSYlanguages</title>
   <link rel="stylesheet" href="shared/css/tokens.css?v=20261207-1">
-  <link rel="stylesheet" href="shared/css/lesson-skin.css?v=20261220-4">
+  <link rel="stylesheet" href="shared/css/lesson-skin.css?v=20261221-1">
   <link rel="stylesheet" href="shared/styles/style.css?v=20261207-2">
   <link rel="stylesheet" href="shared/css/dashboard-shell.css?v=20261208-1">
   <link rel="stylesheet" href="shared/css/student-continue.css?v=20261207-1">
@@ -271,10 +271,17 @@
       background: var(--card-bg, white);
       border-radius: var(--cosy-radius-md, 14px);
       border: 1px solid var(--cosy-paper-rule);
-      padding: 32px;
+      padding: 0;
       margin-bottom: 24px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      overflow: hidden;
     }
+
+    /* The card's own padding moved to the parts, so a slide's banner reaches both edges. */
+    .slide-card .ls-body { padding: 18px 32px 26px; }
+    .slide-card .ls-credit { margin: 0 32px; padding: 12px 0 26px; }
+    .slide-card > .slide-title { padding: 22px 32px 12px; }
+    .slide-card > .slide-body { padding: 0 32px 24px; }
 
     .slide-title {
       font-size: 1.4rem;
@@ -441,7 +448,7 @@
   <script src="shared/js/auth-sso.js?v=20261207-2"></script>
   <script src="shared/js/lazy-script.js?v=20261207-3"></script>
   <script src="shared/js/grammar-focus.js?v=20261207-3"></script>
-  <script src="shared/js/lesson-skin.js?v=20261220-2"></script>
+  <script src="shared/js/lesson-skin.js?v=20261221-2"></script>
   <script src="shared/js/lesson-resolver.js?v=20261211-2"></script>
   <script src="shared/js/lesson-vocab.js?v=20261218-3"></script>
   <script src="shared/js/lesson-sound.js?v=20261218-1"></script>
@@ -2303,6 +2310,7 @@
             ${window.CosyLessonSkin.slideBanner(slide)}
             ${window.CosyLessonSkin.slideHeader(slide, idx, (window.currentStudentSlides || []).length)}
             <div class="slide-body ls-body">${idx === 0 ? window.CosyLessonSkin.lessonOverview(window.currentStudentLessonMeta, { teacher: false }) : ''}${slide.htmlContent}</div>
+            ${window.CosyLessonSkin.slideCredits(slide, slide.htmlContent)}
           </div>` : `
           <div class="slide-title">
             <span>Slide ${idx + 1}: ${slide.title}</span>
