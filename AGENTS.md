@@ -588,8 +588,14 @@ practice, `What is it? It is …` with `but`/`or`, gender, sounds, the menu + fr
   `{lang}-grammar.jpg` on every `grammar` stage slide. The three drawings are the same in all five
   languages; only the word changes, so a new language needs three images and nothing else. The cover
   banner on lesson 3's first slide is set by the module and wins over the rule.
-- **The banner is capped at 34vh with a centre crop.** Uncapped, a 16:9 picture pushed the exercise
-  under the fold on a 1000 px laptop; the word sits left of centre, so the crop keeps it.
+- **The banner shows whole, edge to edge.** `.ls-banner` had no rule at all, so a 1344 x 756 picture
+  rendered at natural size, inset by the `<figure>`'s 40 px margin and clipped by the card — the word
+  panel only looked complete because the text sits on the left. It is now `width: 100%; height: auto`
+  in `lesson-skin.css`, and the teacher and student slide cards carry `padding: 0; overflow: hidden`
+  with the padding moved to `.ls-body` / `.ls-credit`, so the picture meets both edges of the card.
+  An earlier note here described a 34vh cap with a centre crop; no CSS ever implemented it, and a
+  fixed-height crop cuts the sentence the artwork carries ("Hello," sits at the top of the panel).
+  If a shorter banner is wanted later, change the artwork, not the box.
 - **Wordlist rows carry a picture.** `cosy-vocabulary-item` accepts `icon="lessons/_media/week1/…"`;
   the student renderer prints a 56 × 42 icon before the term (a landscape box, because the A1
   commissioned cards are 4:3). The icons are the same OpenMoji files
@@ -1969,6 +1975,18 @@ taught, and both are French first because French is where the contrast is audibl
 `fr-a1-w1-hw-possessifs-mon-ma-mes.xml` (order 3, lesson 3): mon / ma / mes on the eleven family
 words, plus the trap that a feminine noun starting with a vowel still takes `mon` (*mon amie*).
 
+Lesson 1 has two pages, and the first is the vocabulary the classroom itself is run in:
+`fr-a1-w1-hw-mots-de-la-classe.xml` (order 1, `week_decks/hw_fr_mots_de_la_classe.py`) teaches
+`écouter, lire, écrire, parler` with four commissioned drawings in `lessons/_media/skills/`
+(`listen.png`, `read.png`, `write.png`, `speak.png`, in the order the owner gave them). One figure per
+verb, black line art with the teal accent; the same four files are copied into COSYdata
+`images/words/`, and the four entries carry `"image"` so the word card shows the same picture. The
+page is the standard homework shape: match board → four rows with `cosydata` ids → verb ↔ body-part
+pairs → the `vous` imperative table (`Écoutez, Lisez, Écrivez, Parlez`, the form every later page uses)
+→ pairs of the four instructions → a listening check → seven self-checks → the essay (four sentences,
+one per verb). `lesson-skin.js` credits `lessons/_media/skills/` to Gemini like the other commissioned
+art, so the closing slide names it.
+
 The fourth is `fr-a1-w1-hw-nombres-prix-age.xml` (order 4, lesson 4): the ten numbers on a price,
 an age and a phone number, with the eight additions written in words.
 
@@ -2083,6 +2101,21 @@ and formats the homework sections and hides `homework:progress` from the review 
 the data flow and the follow-ups (native copy review, a teacher assignment form, real listening
 audio). Tests: `tests/homework-model.test.js` (model and render) and
 `tests/homework-page.init.test.js` (routing, page init and submission persistence).
+
+**The page reads XML now, and before that it read nothing.** `homework-page.js` loaded a lesson body
+only when the path ended in `.json`, and **every homework deck is `<cosy-lesson>` XML**, so the model
+was handed a stub deck with no slides: the page said "Talk for 60–90 seconds about <title>" and
+offered no words, no questions, no passage. The deck existed, the roadmap listed it, and the learner
+saw an empty page — the phonetics homework that shipped months earlier was in that state.
+`shared/js/lesson-xml-deck.js` (`CosyXmlDeck.fromXml`) is the bridge: it maps every tag the week decks
+use onto the typed elements the model reads (`cosy-test` becomes one `test` element per question,
+`cosy-reading` a `blockquote` because that is where `extractReading` looks, `cosy-vocabulary` fills
+`links.vocabulary`), and the page now decides by the body, not the extension. A homework deck's essay
+topic becomes `deck.homework`, so the writing section asks for the deck's own hand-in instead of "write
+about <title>". The speaking fallback still names the title, because an XML deck carries no can-do.
+`homework.checklistTarget` takes `{count}`, clamped with `Math.min(5, words)`, so a four-word lesson
+reads "Use at least 4 of", not "five". Tests: `tests/lesson-xml-deck.test.js` runs the real French
+decks through the bridge and then through the real model.
 
 ## The pronunciation family is hidden on purpose
 
@@ -2339,6 +2372,38 @@ behind when the floating video tile moved to CSS) and `sidebarText` (8 lines in 
 The check that found them is worth repeating after a refactor: list every `function name(` and count
 `name(` uses — but confirm by hand, because `window.onload = initStudentApp` and
 `const original = initTeacherApp` are uses a call-count misses.
+
+## Is the lesson interface the same in every lesson and course?
+
+`npm run audit:interface` -> `docs/LESSON_INTERFACE_AUDIT.md` measures it over the whole catalogue
+(4 049 decks). The answer has two halves and they are different answers.
+
+**The frame is identical.** `student.html` and `teacher.html` wrap every slide in `.ls-slide`
+(`slideBanner` + `slideHeader` + `lessonOverview` + `slideCredits`), the classroom wraps it in
+`slideShell`, and both deck formats go through those calls. Every one of the 39 498 slides carries a
+title and a stage, so the header, the stage rail and the Sections list have something to show
+everywhere. The audit checks this in the source, so a page that stops drawing the shell fails
+`tests/lesson-interface.test.js`.
+
+**The material is not.** 96 decks carry the commissioned banner, a `cosy-vocabulary` word list with
+dictionary cards and the match / pairs / sort / table widgets; 3 937 carry none of it, because a JSON
+deck has no `banner` field and its words are a `blockquote`. Measured on the rendered page, the week
+deck gives 10 banners, 3 vocabulary widgets, 2 match boards, 1 table and 17 quiz panels; a JSON deck
+gives 0 / 0 / 0 / 0 and 6 quiz panels, 12 inputs and 18 radios. Inside a family the JSON decks are
+exactly uniform — all 65 French A2 decks render 12 inputs, 18 radios and 6 quiz panels — so the
+difference is between the week decks and the generators, not between one lesson and the next.
+
+Two holes the audit found, both one deck wide and both fixed: `lessons/english-b2/relaxation-and-hygge.json`
+carried `{"type":"iframe"}` with a raw YouTube address, which no page drew (and which the embedding
+policy forbids), and it is now `video-embed` with `provider`/`id`; and `classroom.html` had no
+`image` branch, so a picture element rendered on the two lesson pages and not in the live room.
+
+Two false positives worth knowing before trusting a census like this. A **child tag is drawn by its
+parent**: `cosy-table-row` walks `row.children` and never names `cosy-table-cell`, and a select reads
+its items through `querySelectorAll("cosy-select-item-title, cosy-select-item")`, so a grep for the
+tag reports 52 decks with a dropped table. And the classroom branches on fewer JSON types than the
+lesson pages only because it routes seven block types through `CosyLessonSkin.hasBlock` — count
+`hasBlock` before reporting a parity gap.
 
 ## One escaping contract, thirty-five copies
 
@@ -3368,6 +3433,14 @@ resume from `classroom_homework.responses`; answers save after a short debounce 
 
 
 ## Week 1 content and the catalog roadmap (2026-12-19)
+- Week 1 Lesson 1 opens on the banner and **one exchange, nothing else** (owner decision, 2026-12-21):
+  the boy introduces himself and the learner answers with their own name. The banner already says
+  « Hello, my name is James. And you? », so the dialogue continues it in the same words and register
+  (`HELLO` in `week_decks/l1_hello.py` holds the three strings per language) and the name is a
+  `cosy-input` whose placeholder is just the field (« your name »), because the turn above it carries
+  the frame. The greeting picture, the say-it prompt and the 60-second recording that used to share
+  this slide are gone; the picture is still the first match card on slide 2. Five decks, five
+  languages, one blockquote + one input each — a rebuild of the other nine slides is byte-identical.
 - Week 1 Lesson 2 opens with the greeting exchange on slide 1 (`How are you?` / `I'm fine, thank you.`) in all five languages.
 - Week 1 Lesson 3 teaches thirteen words: the nine family words plus `family, cat, dog, pet` (localised). `scripts/lesson-build/week_decks/l3_family.py` keeps the four in `EXTRA_WORDS`; the five XML decks are generated, not hand-edited.
 - The catalog roadmap is grouped by `sequence[].unit`: `index.html` (`renderPublicRoadmap`), `hub.html` (`renderRoadmapViewer`) and `teacher.html` (`renderCourseRoadmap`) all render `.roadmap-units` / `.roadmap-unit`, one unit heading followed by its lessons, instead of the old flat card grid. The teacher version keeps the `CosyTeacherTaughtLessons` marker under each open lesson.
@@ -3452,6 +3525,62 @@ Still duplicated, and the next candidates: `renderJsonSlideToStudentHtml` (297 l
 `classroom.html` keeps `renderXmlNodeToClassroomHtml` (291) plus `renderJsonSlideToClassroomHtml` (101)
 because the live room skins the same content with its own classes and live-answer hooks. The classroom
 reads `tag` from a declared local, so it does not share the teacher's bug.
+
+## The teacher's lesson view is a lesson player (2026-12-21)
+
+The page a teacher opens from the catalog is `teacher.html?lesson=<path>&course=<id>`, built by
+`renderTeacherLessonUI` + `renderTeacherSlideCard`. It now has the shape of the reference player
+(Edvibe/Skyeng) the owner pointed at:
+
+- **A right-hand outline of the deck's cards**, not a list of "Sections". Header `Lesson · 10 cards`
+  (`teacher.outline.title` / `teacher.outline.cards`), one row per slide with the number, the stage
+  icon from `CosyLessonSkin.stageInfo`, the title with its own `1. ` prefix stripped by
+  `cleanTitle` (the number is a column), and the declared duration in minutes
+  (`durationLabel`, printed only when the slide names one — the loader's `duration` field defaults
+  to `"50"` for the duration filter and must not be read as a time). The current card is
+  `.is-active`, keyboard-reachable, and clicking it calls the existing `goToTeacherSlide`.
+- **A position pill under the card** — `‹ 3 of 10 ›` (`teacher.outline.position`) — in single-card
+  mode only; the scroll-all view puts every card on the page and needs no pager.
+- **The slide card is padding-free**, so the banner reaches both edges, and `.ls-body` / `.ls-credit`
+  carry the inset. `student.html` was given the same rule so a teacher previews what a learner sees.
+- **The utility rail uses the shared icon set** (`CosyIcons.svg('book'|'clock')`; `book` is a new
+  path). It used to be an empty button, and an emoji glyph depends on the reader's font — this
+  sandbox renders 📖 and ⏱ as tofu boxes while ☀️ and 🎓 render, which is exactly the class of bug
+  that only appears on someone else's machine.
+
+`tests/teacher-lesson-view.test.js` runs the two real page functions in jsdom (stubbing only
+`urlParams`, `applyTeacherFilters`, `CosyI18n` and the skin) and asserts the outline rows, the
+single active card, the minute label, the pager in single mode and its absence in scroll-all, the
+banner and the credit.
+
+## Picture credits on every slide that shows a picture
+
+`CosyLessonSkin.slideCredits(slide, html)` reads the banner and every `src="…"` in the rendered body,
+classifies each against `PICTURE_SOURCES`, and closes the slide with a quiet two-line footnote —
+`Sources` then the credit — the way the reference page lists its photographs:
+
+| path | credit |
+| --- | --- |
+| `lessons/_media/banners/*` | Images generated with Gemini |
+| `lessons/_media/week1/greeting-1…7-*`, `cafe-*` | Images generated with Gemini |
+| `lessons/_media/week2/*`, `week1/greeting-8-*`, `greeting-9-*` | OpenMoji (CC BY-SA 4.0) |
+| any other `lessons/_media/*` | Drawn for COSY |
+
+The owner's artwork is generated with Gemini; OpenMoji is the CC BY-SA set documented in
+`lessons/_media/CREDITS.md`; the people, family, time, days, seasons, weather, clothes, food, homes
+and furniture sets are drawn by `scripts/lesson-build/make_*_media.py`. **A deck that points at a
+picture we did not make gets no line** — naming a source we cannot verify is worse than silence, and
+the 4 000 JSON decks reference images in their own folders that no rule can classify.
+
+- The credit is a skin function, so the classroom (`slideShell`), `student.html` and
+  `teacher.html` all render the same line; the two pages call it beside the body div.
+- The closing slide already carries the deck's own `lesson-credit` paragraph, so there the line is
+  filtered to `gemini` — that page names OpenMoji and COSY itself.
+- It reads the *rendered* body, which is why the match board's pictures count: `CosyLessonMatch.render`
+  runs at slide-build time and its `<img src>` are in `htmlContent` before the credit is computed.
+- Labels live in `lesson.skin.sources` / `srcGemini` / `srcOpenMoji` / `srcCosy` in all five locales.
+  `lesson.skin.sources` also localises the embed Sources block, which had been falling back to
+  English.
 
 ## The Studio's preview is a block check (2026-12-20)
 

@@ -9,7 +9,7 @@
   <link rel="icon" href="shared/img/favicon.svg" type="image/svg+xml">
   <title>Teacher Workspace · COSYlanguages</title>
   <link rel="stylesheet" href="shared/css/tokens.css?v=20261207-1">
-  <link rel="stylesheet" href="shared/css/lesson-skin.css?v=20261220-4">
+  <link rel="stylesheet" href="shared/css/lesson-skin.css?v=20261221-1">
   <link rel="stylesheet" href="shared/styles/style.css?v=20261207-2">
   <link rel="stylesheet" href="shared/css/dashboard-shell.css?v=20261208-1">
   <link rel="stylesheet" href="shared/css/teacher-attention.css?v=20261214-1">
@@ -339,7 +339,7 @@
       background: var(--card-bg, white);
       border: 1px solid #e2e8f0;
       border-radius: var(--cosy-radius-md, 14px);
-      padding: 20px;
+      padding: 18px 14px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.03);
       position: sticky;
       top: 20px;
@@ -349,55 +349,125 @@
       font-size: 1rem;
       font-weight: 700;
       color: var(--cosy-color-ink, #0f172a);
-      margin-bottom: 14px;
-      padding-bottom: 8px;
-      border-bottom: 2px solid #f1f5f9;
+      margin-bottom: 12px;
+      padding: 0 6px 10px;
+      border-bottom: 1px solid #f1f5f9;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
-    .section-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 12px;
-      border-radius: 8px;
-      margin-bottom: 6px;
-      font-size: 0.88rem;
+    .sections-count {
       font-weight: 500;
+      color: var(--cosy-color-ink-muted, #64748b);
+    }
+
+    /* The deck's cards, listed the way a player shows a lesson: number, stage icon, title, time,
+       with the card you are on marked. */
+    .section-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 2px;
+      max-height: 62vh;
+      overflow-y: auto;
+    }
+
+    .section-row {
+      display: grid;
+      grid-template-columns: 18px 22px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.88rem;
       color: var(--cosy-color-ink-muted, #475569);
       cursor: pointer;
-      transition: all 0.15s ease;
-      background: var(--subtle-surface, #f8fafc);
-      border: 1px solid transparent;
+      transition: background 0.15s ease, color 0.15s ease;
     }
 
-    .section-item:hover {
+    .section-row:hover {
       background: var(--subtle-surface, #f1f5f9);
       color: var(--cosy-color-ink, #0f172a);
     }
 
-    .section-item.active {
-      background: var(--accent-tint, #e0f2fe);
-      color: var(--accent-ink, #0369a1);
-      border-color: #bae6fd;
+    .section-row.is-active {
+      background: var(--accent-tint, #e6f4fb);
+      color: #0b6fa4;
       font-weight: 600;
     }
 
-    .section-num {
-      font-size: 0.75rem;
-      font-weight: 700;
-      background: #cbd5e1;
-      color: var(--cosy-color-ink-soft, #334155);
-      padding: 2px 6px;
-      border-radius: 4px;
-      margin-right: 8px;
+    .section-index {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.8rem;
     }
 
-    .section-item.active .section-num {
-      background: var(--teacher-primary);
-      color: white;
+    .section-icon {
+      display: grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: #eef2f7;
+      font-size: 0.8rem;
+    }
+
+    .section-row.is-active .section-icon {
+      background: #d3eaf8;
+    }
+
+    .section-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .section-time {
+      font-size: 0.74rem;
+      color: #94a3b8;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .section-row.is-active .section-time {
+      color: #5b9dc4;
+    }
+
+    /* Position in the deck, centred under the card: "4 of 20" with the arrows beside it. */
+    .lesson-pager {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: max-content;
+      margin: 4px auto 40px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--card-bg, #fff);
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .pager-arrow {
+      width: 30px;
+      height: 30px;
+      border: 0;
+      border-radius: 50%;
+      background: none;
+      font-size: 1.05rem;
+      line-height: 1;
+      color: #475569;
+      cursor: pointer;
+    }
+
+    .pager-arrow:hover:not(:disabled) { background: var(--subtle-surface, #f1f5f9); }
+    .pager-arrow:disabled { opacity: 0.35; cursor: default; }
+
+    .pager-count {
+      font-size: 0.85rem;
+      color: var(--cosy-color-ink-muted, #64748b);
+      font-variant-numeric: tabular-nums;
     }
 
     /* Lesson Viewer */
@@ -405,10 +475,17 @@
       background: var(--card-bg, white);
       border-radius: var(--cosy-radius-md, 14px);
       border: 1px solid #e2e8f0;
-      padding: 32px;
+      padding: 0;
       margin-bottom: 24px;
       box-shadow: var(--cosy-shadow-sm);
+      overflow: hidden;
     }
+
+    /* The card's own padding moved to the parts, so a slide's banner reaches both edges. */
+    .slide-card .ls-body { padding: 18px 32px 26px; }
+    .slide-card .ls-credit { margin: 0 32px; padding: 12px 0 26px; }
+    .slide-card > .slide-title { padding: 22px 32px 12px; }
+    .slide-card > .slide-body { padding: 0 32px 24px; }
 
     .slide-title {
       font-size: 1.4rem;
@@ -1081,7 +1158,7 @@
   <script src="shared/js/auth-sso.js?v=20261207-2"></script>
   <script src="shared/js/lazy-script.js?v=20261207-3"></script>
   <script src="shared/js/grammar-focus.js?v=20261207-3"></script>
-  <script src="shared/js/lesson-skin.js?v=20261220-2"></script>
+  <script src="shared/js/lesson-skin.js?v=20261221-2"></script>
   <script src="shared/js/lesson-render-xml.js?v=20261220-3"></script>
   <script src="shared/js/lesson-resolver.js?v=20261211-2"></script>
   <script src="shared/js/lesson-vocab.js?v=20261218-3"></script>
@@ -1098,7 +1175,7 @@
   <script src="shared/js/dashboard-shell.js?v=20261208-1"></script>
   <script src="shared/js/i18n.js?v=20261207-3"></script>
   <script src="shared/js/course-catalog.js?v=20261218-1"></script>
-  <script src="shared/js/ui-icons.js?v=20261214-1"></script>
+  <script src="shared/js/ui-icons.js?v=20261221-1"></script>
   <script src="shared/js/bell-items.js?v=20261214-1"></script>
   <script src="shared/js/help-queue.js?v=20261214-1"></script>
   <script src="shared/js/teacher-attention.js?v=20261214-2"></script>
@@ -3560,6 +3637,7 @@
               stage: s.getAttribute("stage") || "",
               banner: s.getAttribute("banner") || "",
               duration: s.getAttribute("duration") || "50",
+              durationLabel: s.getAttribute("duration") || "",
               mode: s.getAttribute("mode") || "all",
               htmlContent: renderXmlNodeToTeacherHtml(s)
             });
@@ -3576,6 +3654,7 @@
               stage: s.stage || "",
               banner: s.banner || "",
               duration: s.duration || "50",
+              durationLabel: s.duration || "",
               mode: s.mode || "all",
               htmlContent: renderJsonSlideToTeacherHtml(s)
             });
@@ -3619,6 +3698,9 @@
 
     function renderTeacherLessonUI() {
       const appRoot = document.getElementById('app-root');
+      const t = (key, params) => (window.CosyI18n && window.CosyI18n.t ? window.CosyI18n.t(key, params) : key);
+      // The utility rail uses the shared icon set: an emoji glyph depends on the reader's font.
+      const icon = (name) => (window.CosyIcons && window.CosyIcons.svg ? window.CosyIcons.svg(name) : '');
       const lessonTitle = window.currentTeacherLessonTitle;
       const slides = window.currentTeacherSlides;
       const totalSlides = slides.length;
@@ -3645,9 +3727,9 @@
         <div class="edvibe-workspace">
           <!-- Left Utility Rail -->
           <div class="left-utility-rail">
-            <button class="rail-btn ${window.activeDrawer==='dict'?'active':''}" onclick="toggleUtilityDrawer('dict')" title="COSYdata Dictionary"></button>
-            <button class="rail-btn ${window.activeDrawer==='verbs'?'active':''}" onclick="toggleUtilityDrawer('verbs')" title="Irregular Verbs">V1</button>
-            <button class="rail-btn ${window.activeDrawer==='timer'?'active':''}" onclick="toggleUtilityDrawer('timer')" title="Lesson Timer">Timer</button>
+            <button class="rail-btn ${window.activeDrawer==='dict'?'active':''}" onclick="toggleUtilityDrawer('dict')" title="COSYdata Dictionary" aria-label="COSYdata Dictionary">${icon('book')}</button>
+            <button class="rail-btn ${window.activeDrawer==='verbs'?'active':''}" onclick="toggleUtilityDrawer('verbs')" title="Irregular Verbs" aria-label="Irregular verbs">V1</button>
+            <button class="rail-btn ${window.activeDrawer==='timer'?'active':''}" onclick="toggleUtilityDrawer('timer')" title="Lesson Timer" aria-label="Lesson timer">${icon('clock')}</button>
           </div>
 
           <!-- Main Slide Content Area -->
@@ -3699,37 +3781,51 @@
         });
       } else if (totalSlides > 0) {
         html += renderTeacherSlideCard(slides[currentIdx], currentIdx);
+        html += `
+            <div class="lesson-pager">
+              <button class="pager-arrow" onclick="navigateTeacherSlide(-1)" ${currentIdx === 0 ? 'disabled' : ''} aria-label="Previous card">‹</button>
+              <span class="pager-count">${t('teacher.outline.position', { n: currentIdx + 1, total: totalSlides })}</span>
+              <button class="pager-arrow" onclick="navigateTeacherSlide(1)" ${currentIdx === totalSlides - 1 ? 'disabled' : ''} aria-label="Next card">›</button>
+            </div>
+        `;
       }
 
       html += `
           </div>
 
-          <!-- Right Sections Sidebar -->
+          <!-- Lesson outline: the deck's cards, the way a lesson player lists them -->
           <div class="right-sections-sidebar">
             <div class="sections-header">
-              <span>Sections (${totalSlides})</span>
+              <span class="sections-title">${t('teacher.outline.title')} <span class="sections-count">· ${t('teacher.outline.cards', { n: totalSlides })}</span></span>
               <div style="display: flex; gap: 4px;">
-                <button class="slide-nav-btn" style="padding: 2px 8px;" onclick="navigateTeacherSlide(-1)" ${currentIdx === 0 ? 'disabled' : ''}>←</button>
-                <button class="slide-nav-btn" style="padding: 2px 8px;" onclick="navigateTeacherSlide(1)" ${currentIdx === totalSlides - 1 ? 'disabled' : ''}>→</button>
+                <button class="slide-nav-btn" style="padding: 2px 8px;" onclick="navigateTeacherSlide(-1)" ${currentIdx === 0 ? 'disabled' : ''} aria-label="Previous card">←</button>
+                <button class="slide-nav-btn" style="padding: 2px 8px;" onclick="navigateTeacherSlide(1)" ${currentIdx === totalSlides - 1 ? 'disabled' : ''} aria-label="Next card">→</button>
               </div>
             </div>
-            <div style="max-height: 500px; overflow-y: auto;">
+            <ol class="section-list">
       `;
 
       slides.forEach((s, idx) => {
+        const info = window.CosyLessonSkin && window.CosyLessonSkin.stageInfo
+          ? window.CosyLessonSkin.stageInfo(s.stage)
+          : { icon: '•', label: s.stage || '' };
+        const name = window.CosyLessonSkin && window.CosyLessonSkin.cleanTitle
+          ? window.CosyLessonSkin.cleanTitle(s.title)
+          : s.title;
+        const minutes = Math.max(1, Math.round((Number(s.durationLabel) || 0) / 60));
         html += `
-          <div class="section-item ${idx === currentIdx ? 'active' : ''}" onclick="goToTeacherSlide(${idx})">
-            <div>
-              <span class="section-num">${idx + 1}</span>
-              <span>${s.title}</span>
-            </div>
-            ${s.stage ? `<span style="font-size: 0.7rem; color: var(--cosy-color-ink-muted, #64748b);">${s.stage}</span>` : ''}
-          </div>
+          <li class="section-row ${idx === currentIdx ? 'is-active' : ''}" onclick="goToTeacherSlide(${idx})" tabindex="0"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goToTeacherSlide(${idx});}">
+            <span class="section-index">${idx + 1}</span>
+            <span class="section-icon" aria-hidden="true">${info.icon}</span>
+            <span class="section-name" title="${escapeHtml(info.label)}">${escapeHtml(name || s.title)}</span>
+            ${s.durationLabel ? `<span class="section-time">${t('teacher.outline.minutes', { n: minutes })}</span>` : ''}
+          </li>
         `;
       });
 
       html += `
-            </div>
+            </ol>
           </div>
         </div>
       `;
@@ -3765,12 +3861,13 @@
 
     function renderTeacherSlideCard(slide, idx) {
       return `
-        <div class="slide-card" data-duration="${slide.duration}" data-mode="${slide.mode}">
+        <div class="slide-card" data-slide-idx="${idx}" data-duration="${slide.duration}" data-mode="${slide.mode}">
           ${window.CosyLessonSkin ? `
           <div class="ls-slide">
             ${window.CosyLessonSkin.slideBanner(slide)}
             ${window.CosyLessonSkin.slideHeader(slide, idx, (window.currentTeacherSlides || []).length)}
             <div class="slide-body ls-body">${idx === 0 ? window.CosyLessonSkin.lessonOverview(window.currentTeacherLessonMeta, { teacher: true }) : ''}${slide.htmlContent}</div>
+            ${window.CosyLessonSkin.slideCredits(slide, slide.htmlContent)}
           </div>` : `
           <div class="slide-title">
             <span>Slide ${idx + 1}: ${slide.title}</span>
@@ -3786,6 +3883,7 @@
     function goToTeacherSlide(idx) {
       window.currentTeacherSlideIdx = idx;
       renderTeacherLessonUI();
+      revealTeacherSlide(idx);
     }
 
     function navigateTeacherSlide(direction) {
@@ -3793,7 +3891,14 @@
       if (nextIdx >= 0 && nextIdx < window.currentTeacherSlides.length) {
         window.currentTeacherSlideIdx = nextIdx;
         renderTeacherLessonUI();
+        revealTeacherSlide(nextIdx);
       }
+    }
+
+    /** Put the chosen card at the top of the window, so a card change is not a scroll hunt. */
+    function revealTeacherSlide(idx) {
+      const card = document.querySelector(`.slide-card[data-slide-idx="${idx}"]`);
+      if (card && typeof card.scrollIntoView === 'function') card.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function toggleTeacherViewMode() {

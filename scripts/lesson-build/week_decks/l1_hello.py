@@ -61,13 +61,22 @@ SLIDE_IDS = {
 }
 
 
+# The opening page is the banner and one exchange, nothing else. The banner already introduces the
+# boy by name, so the dialogue continues it: he says hello, and the learner answers with their own
+# name in the second turn. `name` is the input's placeholder, not a sentence — the turn above it
+# already carries the frame the learner is completing.
+HELLO = {
+    'en': ('A: Hello, my name is James. And you?', 'B: Hello, my name is ______.', 'your name'),
+    'fr': ('A: Bonjour, je m’appelle James. Et toi ?', 'B: Bonjour, je m’appelle ______.', 'ton nom'),
+    'it': ('A: Ciao, mi chiamo James. E tu?', 'B: Ciao, mi chiamo ______.', 'il tuo nome'),
+    'ru': ('A: Здравствуйте! Меня зовут Джеймс. А вас?', 'B: Здравствуйте! Меня зовут ______.', 'ваше имя'),
+    'el': ('A: Γεια σου! Με λένε Τζέιμς. Εσύ;', 'B: Γεια σου! Με λένε ______.', 'το όνομά σου'),
+}
+
 SLIDES = {
     'en': [
         ('1. Hello! I am …', 'warm-up', [
-          ('ins', '👀 Look. 🎧 Listen.'),
-          ('img', 'week1/greeting-1-hello.png', 'Two people greet each other with a raised hand', 'Hello!'),
-          ('quote', ['A: Hello!', 'B: Hello!', 'A: I am Anna. And you?', 'B: I am Nico.', 'A: Nice to meet you.', 'B: Nice to meet you too.']),
-          ('ins', '🙋 Say hello. Say your name.'), ('inp', 'Hello, I am …'), ('ins', '🔁 Once more. Slowly.'), ('rec', 60),
+          ('quote', [HELLO['en'][0], HELLO['en'][1]]), ('inp', HELLO['en'][2]),
         ]),
         ('2. First words', 'input', [
           ('ins', '🔗 Word → picture.'),
@@ -231,11 +240,7 @@ SLIDES = {
     ],
     'fr': [
         ("1. Bonjour ! Je m'appelle …", 'warm-up', [
-          ('ins', '👀 Regarde. 🎧 Écoute.'),
-          ('img', 'week1/greeting-1-hello.png', 'Deux personnes se saluent de la main', 'Bonjour !'),
-          ('quote', ['A: Bonjour !', 'B: Bonjour !', "A: Je m'appelle Anna. Et vous ?", "B: Je m'appelle Nico.", 'A: Enchantée.', 'B: Enchanté.']),
-          ('ins', '🙋 Salue. Dis ton nom.'), ('inp', "Bonjour, je m'appelle …"), ('ins', '🔁 Encore une fois. Doucement.'),
-          ('rec', 60),
+          ('quote', [HELLO['fr'][0], HELLO['fr'][1]]), ('inp', HELLO['fr'][2]),
         ]),
         ('2. Les premiers mots', 'input', [
           ('ins', '🔗 Mot → image.'),
@@ -407,11 +412,7 @@ SLIDES = {
     ],
     'it': [
         ('1. Ciao! Mi chiamo …', 'warm-up', [
-          ('ins', '👀 Guarda. 🎧 Ascolta.'),
-          ('img', 'week1/greeting-1-hello.png', 'Due persone si salutano con la mano', 'Ciao!'),
-          ('quote', ['A: Ciao!', 'B: Ciao!', 'A: Mi chiamo Anna. E tu?', 'B: Mi chiamo Nico.', 'A: Piacere!', 'B: Piacere!']),
-          ('ins', '🙋 Saluta. Di’ il tuo nome.'), ('inp', 'Ciao, mi chiamo …'), ('ins', '🔁 Ancora una volta. Piano.'),
-          ('rec', 60),
+          ('quote', [HELLO['it'][0], HELLO['it'][1]]), ('inp', HELLO['it'][2]),
         ]),
         ('2. Le prime parole', 'input', [
           ('ins', '🔗 Parola → immagine.'),
@@ -587,11 +588,7 @@ SLIDES = {
     ],
     'ru': [
         ('1. Здравствуйте! Меня зовут …', 'warm-up', [
-          ('ins', '👀 Смотри. 🎧 Слушай.'),
-          ('img', 'week1/greeting-1-hello.png', 'Два человека приветствуют друг друга', 'Здравствуйте!'),
-          ('quote', ['A: Здравствуйте!', 'B: Здравствуйте!', 'A: Меня зовут Анна. А вас?', 'B: Меня зовут Нико.', 'A: Очень приятно.', 'B: Очень приятно.']),
-          ('ins', '🙋 Поздоровайся. Скажи имя.'), ('inp', 'Здравствуйте, меня зовут …'), ('ins', '🔁 Ещё раз. Медленно.'),
-          ('rec', 60),
+          ('quote', [HELLO['ru'][0], HELLO['ru'][1]]), ('inp', HELLO['ru'][2]),
         ]),
         ('2. Первые слова', 'input', [
           ('ins', '🔗 Слово → картинка.'),
@@ -763,11 +760,7 @@ SLIDES = {
     ],
     'el': [
         ('1. Γεια σου! Με λένε …', 'warm-up', [
-          ('ins', '👀 Κοίτα. 🎧 Άκου.'),
-          ('img', 'week1/greeting-1-hello.png', 'Δύο άνθρωποι χαιρετούν ο ένας τον άλλο', 'Γεια σου!'),
-          ('quote', ['A: Γεια σου!', 'B: Γεια σου!', 'A: Με λένε Άννα. Εσύ;', 'B: Με λένε Νίκο.', 'A: Χάρηκα!', 'B: Χάρηκα!']),
-          ('ins', '🙋 Χαιρέτα. Πες το όνομά σου.'), ('inp', 'Γεια σου, με λένε …'), ('ins', '🔁 Άλλη μια φορά. Αργά.'),
-          ('rec', 60),
+          ('quote', [HELLO['el'][0], HELLO['el'][1]]), ('inp', HELLO['el'][2]),
         ]),
         ('2. Οι πρώτες λέξεις', 'input', [
           ('ins', '🔗 Λέξη → εικόνα.'),

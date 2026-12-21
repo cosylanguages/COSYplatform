@@ -586,6 +586,18 @@ body:has([data-ecosystem-strip]) .cosy-teach { bottom: 84px; }
 .ls-sources__m { display: block; color: #7d857b; font-size: .78rem; }
 .ls-sources__note { margin: 8px 0 0; font-size: .74rem; color: #8a9187; font-style: italic; }
 
+/* Wide artwork across the top of a slide. The deck names a 1344 x 756 picture and the slide shows
+   it whole: the artwork carries a sentence, so a fixed-height crop would cut the words the lesson
+   is about. A card that wants it edge to edge sets `overflow: hidden` and no padding. */
+.ls-banner { margin: 0; }
+.ls-banner img { display: block; width: 100%; height: auto; }
+
+/* Picture credit under a slide that shows pictures: quiet, two lines, the shape a published page
+   uses ("Sources:" then the credit). Never a box — it is a footnote, not a task. */
+.ls-credit { margin: 22px 0 0; padding-top: 10px; border-top: 1px solid var(--ls-rule); color: #8a8577; font-size: .76rem; line-height: 1.45; }
+.ls-credit__h { display: block; font-weight: 600; }
+.ls-credit__v { display: block; }
+
 /* Instant grading: an answer is marked the moment it is given, never by a Check button. */
 .cosy-feedback { display: block; margin-top: 4px; font-size: .78rem; font-weight: 600; min-height: 1em; }
 .cosy-feedback.is-correct { color: var(--cosy-semantic-success); }

@@ -23,6 +23,13 @@ so a deck does not change when its picture arrives; only the extension moves fro
 | `week1/cafe-4-tea.png` | tea | new illustration (2026-12-18) |
 | `week1/greeting-8-sorry.svg`, `week1/greeting-9-ok.svg` | sorry, alright | still OpenMoji, waiting for their drawings |
 
+## Week 1 · Homework · the four classroom verbs
+
+`skills/listen.png`, `skills/read.png`, `skills/write.png`, `skills/speak.png` are the same kind of
+commissioned drawing: one standing figure per verb, black line art with the brand teal, white
+background. They illustrate `écouter`, `lire`, `écrire`, `parler` on the lesson-1 homework page, and
+the dictionary carries the identical files in `images/words/` so the word card shows the same picture.
+
 The illustrations are palette PNGs up to 880 px on the long side (128 colours, white flood-filled to
 transparent, cropped to the ink) so a lesson picture costs 17–50 KB instead of 260 KB. Run
 `python3 scripts/prepare-word-image.py <raw.png> <week1/word.png>` on a new drawing: it does the

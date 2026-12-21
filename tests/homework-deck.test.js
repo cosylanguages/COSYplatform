@@ -6,7 +6,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { JSDOM, VirtualConsole } from 'jsdom';
@@ -146,7 +146,7 @@ test('the roadmap hands out the week 1 homework in lesson order', () => {
   const roadmap = JSON.parse(readFileSync(join(ROOT, 'roadmaps', 'general-fr-a1.json'), 'utf8'));
   const homework = roadmap.sequence.filter((item) => /-hw-/.test(item.id));
   assert.deepEqual(homework.map((item) => item.id),
-    ['fr-a1-w1-hw-phonetique-ou-u', 'fr-a1-w1-hw-elision-e-muet',
+    ['fr-a1-w1-hw-mots-de-la-classe', 'fr-a1-w1-hw-phonetique-ou-u', 'fr-a1-w1-hw-elision-e-muet',
      'fr-a1-w1-hw-possessifs-mon-ma-mes', 'fr-a1-w1-hw-nombres-prix-age',
      'fr-a1-w2-hw-metiers-feminin', 'fr-a1-w2-hw-ville-il-y-a',
      'fr-a1-w3-hw-routine-pronominaux-heure', 'fr-a1-w3-hw-logement-il-y-a-accord',
@@ -157,6 +157,70 @@ test('the roadmap hands out the week 1 homework in lesson order', () => {
      'fr-a1-w5-hw-vetements-couleurs-et-porter',
      'fr-a1-w5-hw-nourriture-partitifs-et-negation']);
   for (const entry of homework) assert.match(entry.unit, /Devoirs — Semaine \d/);
+});
+
+// Lesson 1's other page is the vocabulary of the classroom itself: écouter, lire, écrire, parler are the
+// four instructions every later page is written in. The four drawings are one set and the dictionary
+// holds the same four words, so the deck links each row to its COSYdata id.
+const CLASSE = join(ROOT, 'lessons', 'general-french-a1', 'fr-a1-w1-hw-mots-de-la-classe.xml');
+const classeSource = readFileSync(CLASSE, 'utf8');
+const classeDoc = parse(classeSource);
+const classeSlides = [...classeDoc.querySelectorAll('cosy-slide')];
+
+test('the classroom-verbs deck is lesson 1 homework, sorted before the phonetics page', () => {
+  assert.equal(classeDoc.documentElement.getAttribute('id'), 'fr-a1-w1-hw-mots-de-la-classe');
+  assert.equal(classeDoc.documentElement.getAttribute('homework-order'), '1');
+  assert.ok(classeSlides.length >= 6, `${classeSlides.length} slides`);
+  for (const slide of classeSlides) {
+    assert.equal(slide.getAttribute('homework'), 'true', `${slide.getAttribute('id')} is homework`);
+  }
+});
+
+test('the classroom-verbs deck matches four pictures to the four verbs', () => {
+  const items = [...classeDoc.querySelectorAll('cosy-match-item')];
+  assert.deepEqual(items.map((item) => item.getAttribute('answer')),
+    ['écouter', 'lire', 'écrire', 'parler']);
+  const expected = ['listen.png', 'read.png', 'write.png', 'speak.png'];
+  assert.deepEqual(items.map((item) => item.getAttribute('src').split('/').pop()), expected);
+  for (const item of items) {
+    const src = item.getAttribute('src');
+    assert.match(src, /^lessons\/_media\/skills\//, `${src} stays inside lessons/`);
+    assert.ok(existsSync(join(ROOT, src)), `${src} exists`);
+  }
+});
+
+test('the classroom-verbs deck links every row to the dictionary', () => {
+  const rows = [...classeDoc.querySelectorAll('cosy-vocabulary-item')];
+  assert.deepEqual(rows.map((row) => row.getAttribute('word')),
+    ['écouter', 'lire', 'écrire', 'parler']);
+  assert.deepEqual(rows.map((row) => row.getAttribute('cosydata')),
+    ['fr:ecouter:verb', 'fr:lire:verb', 'fr:ecrire:verb', 'fr:parler:verb']);
+  for (const row of rows) {
+    assert.equal(row.getAttribute('pos'), 'verbe');
+    assert.ok(row.getAttribute('definition'), 'a definition, not a translation');
+    assert.ok(row.getAttribute('example'), 'an example');
+  }
+});
+
+test('the classroom-verbs deck asks for the imperative the course itself uses', () => {
+  const table = classeDoc.querySelector('cosy-table');
+  const rows = [...table.querySelectorAll('cosy-table-row')];
+  assert.equal(rows.length, 4);
+  assert.deepEqual(rows.map((row) => row.querySelector('cosy-table-cell').textContent.trim()),
+    ['écouter', 'lire', 'écrire', 'parler']);
+  assert.deepEqual(rows.map((row) => row.querySelector('cosy-table-cell[gap]').getAttribute('gap')),
+    ['Écoutez', 'Lisez', 'Écrivez', 'Parlez']);
+  assert.notEqual(table.getAttribute('bank'), 'none', 'the chips help a learner alone at home');
+});
+
+test('every self-check in the classroom-verbs deck carries its answer', () => {
+  const questions = [...classeDoc.querySelectorAll('cosy-test-question')];
+  assert.equal(questions.length, 7);
+  for (const question of questions) {
+    const correct = [...question.querySelectorAll('cosy-test-item')]
+      .filter((item) => item.getAttribute('correct') === 'true');
+    assert.equal(correct.length, 1, question.querySelector('cosy-test-question-text').textContent);
+  }
 });
 
 // Homework 3 follows lesson 3 and drills the possessives on the lesson's own family words. The trap

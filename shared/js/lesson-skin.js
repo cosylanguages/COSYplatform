@@ -541,7 +541,7 @@
   /** Wrap a card's body so the stylesheet can scope itself. */
   function slideShell(slide, index, total, bodyHtml, opts) {
     return '<article class="ls-slide">' + slideHeader(slide, index, total, opts) + slideBanner(slide) +
-      '<div class="ls-body">' + bodyHtml + '</div></article>';
+      '<div class="ls-body">' + bodyHtml + '</div>' + slideCredits(slide, bodyHtml) + '</article>';
   }
 
   /** Wide artwork across the top of a slide; the deck sets it with `banner="lessons/_media/..."`. */
@@ -549,6 +549,67 @@
     var src = safeMediaSrc(slide && slide.banner);
     if (!src) return '';
     return '<figure class="ls-banner"><img src="' + esc(src) + '" alt="' + esc((slide && slide.bannerAlt) || '') + '" data-slide-banner></figure>';
+  }
+
+  // ── Picture credits ────────────────────────────────────────────────────────────
+  // Where the pictures in a lesson come from. A slide states the sources it actually shows, the way
+  // a published page lists its photographs, so the line is a fact about this slide rather than a
+  // licence block pasted on every page. Only our own media is classified: a deck that points at a
+  // stock photo gets no line, because naming a source we cannot verify would be worse than silence.
+  var PICTURE_SOURCES = [
+    // The owner's artwork: the slide banners and the commissioned week-1 word pictures.
+    { key: 'gemini', test: /^lessons\/_media\/banners\// },
+    { key: 'gemini', test: /^lessons\/_media\/week1\/(?:greeting-[1-7]-|cafe-)/ },
+    // The four classroom verbs of the week-1 homework: listen, read, write, speak.
+    { key: 'gemini', test: /^lessons\/_media\/skills\// },
+    // OpenMoji, unmodified, CC BY-SA 4.0 — see lessons/_media/CREDITS.md.
+    { key: 'openmoji', test: /^lessons\/_media\/week2\// },
+    { key: 'openmoji', test: /^lessons\/_media\/week1\/greeting-(?:8|9)-/ },
+    // Everything else under lessons/_media is drawn by scripts/lesson-build/make_*_media.py.
+    { key: 'cosy', test: /^lessons\/_media\// }
+  ];
+  var SOURCE_LABELS = {
+    gemini: ['srcGemini', 'Images generated with Gemini'],
+    openmoji: ['srcOpenMoji', 'OpenMoji (CC BY-SA 4.0)'],
+    cosy: ['srcCosy', 'Drawn for COSY']
+  };
+
+  /** Source keys used by one slide, in a stable order, once each. */
+  function pictureSources(slide, html) {
+    var srcs = [];
+    if (slide && slide.banner) srcs.push(String(slide.banner));
+    var body = String(html || '');
+    var re = /\bsrc\s*=\s*"([^"]+)"/g, m;
+    while ((m = re.exec(body))) srcs.push(m[1]);
+    var seen = {}, out = [];
+    for (var i = 0; i < srcs.length; i += 1) {
+      var path = srcs[i].split(/[?#]/)[0];
+      for (var j = 0; j < PICTURE_SOURCES.length; j += 1) {
+        if (!PICTURE_SOURCES[j].test.test(path)) continue;
+        if (!seen[PICTURE_SOURCES[j].key]) { seen[PICTURE_SOURCES[j].key] = true; out.push(PICTURE_SOURCES[j].key); }
+        break;
+      }
+    }
+    return out;
+  }
+
+  /**
+   * The closing slide of a deck already carries its own `lesson-credit` paragraph naming the
+   * pictures, so that page only adds what it does not already say: the banner.
+   */
+  function slideCredits(slide, html) {
+    var body = String(html || '');
+    var keys = pictureSources(slide, body);
+    if (/lesson-credit/.test(body)) {
+      keys = keys.filter(function (k) { return k === 'gemini'; });
+    }
+    if (!keys.length) return '';
+    var labels = keys.map(function (k) {
+      var pair = SOURCE_LABELS[k];
+      return esc(L(pair[0], pair[1]));
+    }).join(' · ');
+    return '<footer class="ls-credit"><span class="ls-credit__h">' + esc(L('sources', 'Sources')) +
+      '</span><span class="ls-credit__v">' + labels + '</span></footer>';
   }
 
   // A banner is decoration. If the artwork is not deployed the figure is dropped, so a deck that
@@ -614,6 +675,7 @@
     stageInfo: stageInfo, cleanTitle: cleanTitle, classify: classify,
     slideHeader: slideHeader, instruction: instruction, blockquote: blockquote, reading: reading, embed: embed, sources: sources, embedSrc: embedSrc, embedWatch: embedWatch,
     slideShell: slideShell, label: L, block: block, hasBlock: hasBlock, cardList: cardList, lessonOverview: lessonOverview, teacherNotes: teacherNotes, choiceCards: choiceCards, wheel: wheel, hydrate: hydrate, escapeHtml: esc,
-    safeMediaSrc: safeMediaSrc, imageFigure: imageFigure, slideBanner: slideBanner
+    safeMediaSrc: safeMediaSrc, imageFigure: imageFigure, slideBanner: slideBanner,
+    slideCredits: slideCredits, pictureSources: pictureSources
   };
 }));
