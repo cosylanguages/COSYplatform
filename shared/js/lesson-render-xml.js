@@ -26,6 +26,26 @@
     });
   }
 
+  // A dialogue blank is a box, not an underscore: the deck writes `<cosy-gap/>` inside the line and
+  // the learner types into it where the sentence says it. The skin escapes every line, so a line
+  // travels to it with \u0001<n>\u0001 standing in for each blank and `inline()` swaps them back.
+  const GAP_MARK = /\u0001(\d+)\u0001/g;
+
+  function blockquoteSource(node) {
+    const gaps = [];
+    const walk = (parent) => {
+      let text = '';
+      for (const child of parent.childNodes) {
+        if (child.nodeType === 3) { text += child.nodeValue; continue; }
+        const tag = child.tagName ? child.tagName.toLowerCase() : '';
+        if (tag === 'cosy-gap') { gaps.push(child); text += `\u0001${gaps.length - 1}\u0001`; continue; }
+        text += walk(child);
+      }
+      return text;
+    };
+    return { text: walk(node), gaps };
+  }
+
   function render(node, ctx, pathPrefix) {
     ctx = ctx || {};
     var mode = ctx.mode === 'teacher' ? 'teacher' : 'student';
@@ -34,6 +54,44 @@
     var getSavedInput = ctx.getSavedInput || function () { return ''; };
     var recordWidget = ctx.recordWidget || function () { return ''; };
     if (pathPrefix == null) pathPrefix = 'n';
+
+      // A blank is a box the learner types into, wherever the sentence says it: inside a dialogue
+      // bubble, a paragraph or a cell. It keeps its own key so the answer survives a reload, and it
+      // carries `data-answer` only when the deck authored one, because most dialogue blanks are
+      // personal ("my name is ___") and marking a name wrong teaches nothing.
+      const gapBox = (gap, key) => {
+        const answer = gap.getAttribute ? gap.getAttribute('answer') : null;
+        const size = Math.max(4, Number(gap.getAttribute && gap.getAttribute('size')) || 8);
+        const label = lessonText('lesson.gapLabel', 'Your answer');
+        const saved = String(getSavedInput(key) || '');
+        if (mode === 'teacher') {
+          // A keyed blank shows the answer a teacher would reveal. A personal blank has no key, so it
+          // stays typeable: a teacher typing a name into it is demonstrating the task, not answering it.
+          if (!answer) {
+            return `<span class="cosy-gap"><input class="cosy-gap__input" type="text" size="${size}" value="${escapeHtml(saved)}" aria-label="${escapeHtml(label)}" /></span>`;
+          }
+          return `<span class="cosy-gap cosy-gap--teacher"><input class="cosy-gap__input" type="text" size="${size}" value="${escapeHtml(answer)}" disabled aria-label="${escapeHtml(label)}" />` +
+            `<span class="cosy-gap__key">${escapeHtml(answer)}</span></span>`;
+        }
+        return `<span class="cosy-gap"><input class="cosy-gap__input" type="text" size="${size}" value="${escapeHtml(saved)}"` +
+          `${answer ? ` data-answer="${escapeHtml(answer)}"` : ''} aria-label="${escapeHtml(label)}"` +
+          ` oninput="saveStudentInput('${escapeHtml(key)}', this.value)" /></span>`;
+      };
+
+      const gapLine = (line, gaps, keyPrefix) => {
+        const text = String(line == null ? '' : line);
+        const re = new RegExp(GAP_MARK.source, 'g');
+        let out = '';
+        let last = 0;
+        let m;
+        while ((m = re.exec(text)) !== null) {
+          out += escapeHtml(text.slice(last, m.index));
+          const gap = gaps[Number(m[1])];
+          if (gap) out += gapBox(gap, `${keyPrefix}_gap_${m[1]}`);
+          last = m.index + m[0].length;
+        }
+        return out + escapeHtml(text.slice(last));
+      };
 
       let output = "";
       let elementIdx = 0;
@@ -104,22 +162,24 @@
             output += `<div class="ls-reading"><h4>${escapeHtml(child.getAttribute("title") || "Reading")}</h4>${lines.map((l) => `<p>${escapeHtml(l)}</p>`).join("")}</div>`;
           }
         } else if (tagName === "cosy-blockquote") {
-          if (mode === "teacher") {
-          if (root.CosyLessonSkin && child.children.length === 0) {
-            output += `<div class="cosy-quote">${root.CosyLessonSkin.blockquote(child.textContent || '')}</div>`;
+          // Plain text: let the skin draw bubbles, wordlists and overviews. A quote that carries
+          // blanks is still a dialogue: the skin draws it and each blank becomes a box. Anything
+          // else keeps the raw box.
+          const source = blockquoteSource(child);
+          const onlyGaps = Array.from(child.childNodes).every(
+            (n) => n.nodeType === 3 || (n.tagName && n.tagName.toLowerCase() === "cosy-gap")
+          );
+          if (root.CosyLessonSkin && onlyGaps) {
+            output += `<div class="cosy-quote">${root.CosyLessonSkin.blockquote(source.text, {
+              inline: (line) => gapLine(line, source.gaps, fieldKey)
+            })}</div>`;
           } else {
             output += `<cosy-blockquote>${render(child, ctx, fieldKey)}</cosy-blockquote>`;
           }
-        
-          } else {
-          // Plain text: let the skin draw bubbles, wordlists and overviews. Markup keeps the raw box.
-          if (root.CosyLessonSkin && child.children.length === 0) {
-            output += `<div class="cosy-quote">${root.CosyLessonSkin.blockquote(child.textContent || '')}</div>`;
-          } else {
-            output += `<cosy-blockquote>${render(child, ctx, fieldKey)}</cosy-blockquote>`;
-          }
-        
-          }} else if (tagName === "cosy-text") {
+        } else if (tagName === "cosy-gap") {
+          // A blank outside a quote (a paragraph, a cell) is the same box.
+          output += gapLine(`\u0001${0}\u0001`, [child], fieldKey);
+        } else if (tagName === "cosy-text") {
           const type = child.getAttribute("type");
           if (type === "strong") output += `<strong>${render(child, ctx, fieldKey)}</strong>`;
           else if (type === "em") output += `<em>${render(child, ctx, fieldKey)}</em>`;

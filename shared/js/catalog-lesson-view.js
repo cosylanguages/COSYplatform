@@ -89,6 +89,7 @@
       if (child.nodeType === 3) { out += String(child.nodeValue || '').replace(/[^\S\n]+/g, ' '); return; }
       if (child.nodeType !== 1) return;
       var tag = String(child.tagName || '').toLowerCase();
+      if (tag === 'cosy-gap') { out += '______'; return; }
       var kind = INLINE[tag];
       var inner = inlineMark(child, state, insideInline || Boolean(kind));
       if (LIST[tag]) { out += '\n' + inner.trim(); return; }
@@ -119,12 +120,21 @@
     });
   }
 
+  // A blank is written `______` in a field and is a `<cosy-gap/>` in the deck: the editor has to
+  // carry it in both directions or the first save would turn the learner's box into underscores.
+  var GAP_TOKEN = /_{4,}/;
+
   function inlineChildren(doc, target, text) {
-    var pattern = /(\*\*[^*]+\*\*|\*[^*]+\*)/g;
+    var pattern = /(\*\*[^*]+\*\*|\*[^*]+\*|_{4,})/g;
     var last = 0, match;
     while ((match = pattern.exec(text))) {
       if (match.index > last) target.appendChild(doc.createTextNode(text.slice(last, match.index)));
       var token = match[0];
+      if (GAP_TOKEN.test(token)) {
+        target.appendChild(doc.createElement('cosy-gap'));
+        last = match.index + token.length;
+        continue;
+      }
       var strongToken = token.slice(0, 2) === '**';
       var element = doc.createElement(strongToken ? 'strong' : 'em');
       element.textContent = strongToken ? token.slice(2, -2) : token.slice(1, -1);

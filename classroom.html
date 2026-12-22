@@ -52,7 +52,7 @@
     });
   </script>
   <script src="shared/js/grammar-focus.js?v=20261207-3"></script>
-  <script src="shared/js/lesson-skin.js?v=20261221-4"></script>
+  <script src="shared/js/lesson-skin.js?v=20261221-7"></script>
   <script src="shared/js/studio-media.js?v=20261207-4"></script>
   <script src="shared/js/studio-games.js?v=20261207-4"></script>
   <script src="shared/js/whiteboard-core.js?v=20261207-3"></script>
@@ -67,7 +67,7 @@
   <script src="shared/js/classroom-help-log.js?v=20261214-1"></script>
   <!-- Design Tokens -->
   <link rel="stylesheet" href="shared/css/tokens.css?v=20261207-1">
-  <link rel="stylesheet" href="shared/css/lesson-skin.css?v=20261221-6">
+  <link rel="stylesheet" href="shared/css/lesson-skin.css?v=20261221-7">
   <link rel="stylesheet" href="shared/css/classroom-journey.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/classroom-media-check.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/classroom-session-clock.css?v=20261207-1">
@@ -2482,6 +2482,57 @@
       }
     }
 
+    // A dialogue blank is a box: the learner types into the sentence where the missing word goes.
+    // The skin escapes each line, so the line arrives with \u0001<n>\u0001 in place of every blank
+    // and `classroomGapLine` swaps them back. A blank with an authored answer is graded like any
+    // other blank in the room (`answersMap` + `handleBlankInput`); a personal one just saves.
+    function classroomQuoteSource(node) {
+      const gaps = [];
+      const walk = (parent) => {
+        let text = '';
+        for (const child of parent.childNodes) {
+          if (child.nodeType === 3) { text += child.nodeValue; continue; }
+          const tag = child.tagName ? child.tagName.toLowerCase() : '';
+          if (tag === 'cosy-gap') { gaps.push(child); text += '\u0001' + (gaps.length - 1) + '\u0001'; continue; }
+          text += walk(child);
+        }
+        return text;
+      };
+      return { text: walk(node), gaps };
+    }
+
+    function classroomGapLine(line, gaps, keyPrefix) {
+      const text = String(line == null ? '' : line);
+      const re = /\u0001(\d+)\u0001/g;
+      let out = '';
+      let last = 0;
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        out += escapeHtml(text.slice(last, m.index));
+        const gap = gaps[Number(m[1])];
+        if (gap) {
+          const key = keyPrefix + '_gap_' + m[1];
+          const answer = gap.getAttribute('answer');
+          const size = Math.max(4, Number(gap.getAttribute('size')) || 8);
+          if (answer) answersMap[key] = answer;
+          const label = lessonText('lesson.gapLabel', 'Your answer');
+          if (currentRole === 'teacher') {
+            // A keyed blank shows its answer. A personal one stays typeable so the teacher can
+            // demonstrate it on the board; it saves nothing and sends nothing.
+            out += '<span class="cosy-gap"><input type="text" class="cosy-gap__input" size="' + size + '" value="' + escapeHtml(answer || '') + '"' +
+              (answer ? ' disabled' : '') + ' aria-label="' + escapeHtml(label) + '" />' +
+              (answer ? '<span class="cosy-gap__key">' + escapeHtml(answer) + '</span>' : '') + '</span>';
+          } else {
+            out += '<span class="cosy-gap"><input id="' + escapeHtml(key) + '" type="text" class="cosy-gap__input" size="' + size + '"' +
+              (answer ? ' data-answer="' + escapeHtml(answer) + '"' : '') +
+              ' aria-label="' + escapeHtml(label) + '" oninput="handleBlankInput(\'' + escapeHtml(key) + '\', this.value)" /></span>';
+          }
+        }
+        last = m.index + m[0].length;
+      }
+      return out + escapeHtml(text.slice(last));
+    }
+
     function renderXmlNodeToClassroomHtml(node, prefix = "n") {
       let output = "";
       let elIdx = 0;
@@ -2523,15 +2574,24 @@
             : `<div class="font-semibold text-cosy-600 my-2">${renderXmlNodeToClassroomHtml(child, fKey)}</div>`;
         } else if (tag === "cosy-blockquote") {
           // Plain-text blockquotes go through the skin so dialogues become bubbles and short
-          // lines become wordlists; markup inside the quote keeps the rich rendering.
-          const plain = child.children.length === 0;
-          if (window.CosyLessonSkin && plain) {
-            output += window.CosyLessonSkin.blockquote(child.textContent || '');
+          // lines become wordlists; markup inside the quote keeps the rich rendering. A quote that
+          // carries blanks is still a dialogue: each blank becomes a box in the sentence.
+          const source = classroomQuoteSource(child);
+          const onlyGaps = Array.from(child.childNodes).every(
+            (n) => n.nodeType === 3 || (n.tagName && n.tagName.toLowerCase() === 'cosy-gap')
+          );
+          if (window.CosyLessonSkin && onlyGaps) {
+            output += window.CosyLessonSkin.blockquote(source.text, {
+              inline: (line) => classroomGapLine(line, source.gaps, fKey)
+            });
           } else if (window.CosyLessonSkin) {
             output += `<div class="ls-note ls-note--rich">${renderXmlNodeToClassroomHtml(child, fKey)}</div>`;
           } else {
             output += `<blockquote class="bg-gray-50 border-l-4 border-cosy-500 p-3 my-2 rounded-r-lg text-sm">${renderXmlNodeToClassroomHtml(child, fKey)}</blockquote>`;
           }
+        } else if (tag === "cosy-gap") {
+          // A blank outside a quote is the same box.
+          output += classroomGapLine('\u0001' + 0 + '\u0001', [child], fKey);
         } else if (tag === "cosy-text") {
           // Bold and emphasis inside a paragraph: student.html and teacher.html already do this,
           // the classroom used to drop the tag and print the words flat.

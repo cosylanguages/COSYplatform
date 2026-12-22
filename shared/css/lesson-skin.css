@@ -70,6 +70,23 @@
 /* A picture speaker is the picture, not a badge: no disc behind it, and big enough to read as a face. */
 .ls-bubble .ls-bubble__who--picture { background: none; width: 34px; height: 34px; font-size: 1.6rem; color: var(--ls-ink, #2b2b2b); }
 
+/* A blank in a sentence is a box: the learner types the missing word where it belongs, so the box
+   sits on the line's baseline and grows with its content rather than pushing the text down. */
+.cosy-gap { display: inline-flex; align-items: baseline; gap: 4px; vertical-align: baseline; }
+.cosy-gap__input {
+  font: inherit; line-height: 1.3; color: inherit;
+  background: rgba(0, 0, 0, 0.04);
+  border: 0; border-bottom: 2px dashed var(--ls-sage, #4c7c6b);
+  border-radius: 4px 4px 0 0;
+  padding: 0 6px; margin: 0 2px; min-width: 4.5em; max-width: 14em;
+  text-align: center; vertical-align: baseline;
+}
+.cosy-gap__input:focus { outline: none; background: #fff; border-bottom-style: solid; box-shadow: 0 0 0 3px rgba(76, 124, 107, 0.18); }
+.cosy-gap__input:disabled { opacity: 0.9; color: var(--ls-ink, #2b2b2b); background: rgba(76, 124, 107, 0.08); border-bottom-style: solid; }
+.cosy-gap__input.is-correct { background: #e8f5ec; border-bottom-color: #2f7a4f; }
+.cosy-gap__input.is-wrong { background: #fdecec; border-bottom-color: #b4453c; }
+.cosy-gap__key { font-size: 0.78em; font-weight: 700; color: var(--ls-sage, #4c7c6b); }
+
 /* ── Overview & note ──────────────────────────────────── */
 .ls-overview { background: var(--ls-cream); border: 1px solid var(--ls-rule); border-radius: var(--ls-radius); padding: 14px 20px; }
 .ls-overview__title { font-family: var(--cosy-font-serif, Georgia, serif); font-weight: 600; margin-bottom: 8px; }

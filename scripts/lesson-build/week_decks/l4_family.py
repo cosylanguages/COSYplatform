@@ -117,7 +117,6 @@ T['en'] = dict(
               'B: Wow! How many brothers and sisters do you have?',
               'A: I have two brothers and three sisters. And two cats!',
               'B: I have ______ brothers and ______ sisters.'],
-    s1_in='I have … brothers and … sisters.',
     s2='2. Family words: eleven new words', list1='Family words', cover='My family',
     pairs=[('father', 'mother'), ('son', 'daughter'), ('brother', 'sister'), ('husband', 'wife')],
     g1='3. I have, you have, he has',
@@ -217,7 +216,6 @@ T['fr'] = dict(
               'B : Waouh ! Tu as combien de frères et de sœurs ?',
               'A : J’ai deux frères et trois sœurs. Et deux chats !',
               'B : J’ai ______ frères et ______ sœurs.'],
-    s1_in='J’ai … frères et … sœurs.',
     s2='2. Les mots de la famille : onze mots', list1='Les mots de la famille', cover='Ma famille',
     pairs=[('père', 'mère'), ('fils', 'fille'), ('frère', 'sœur'), ('mari', 'femme')],
     g1='3. j’ai, tu as, il a',
@@ -318,7 +316,6 @@ T['it'] = dict(
               'B: Wow! Quanti fratelli e sorelle hai?',
               'A: Ho due fratelli e tre sorelle. E due gatti!',
               'B: Io ho ______ fratelli e ______ sorelle.'],
-    s1_in='Ho … fratelli e … sorelle.',
     s2='2. Le parole della famiglia: undici parole', list1='Le parole della famiglia', cover='La mia famiglia',
     pairs=[('padre', 'madre'), ('figlio', 'figlia'), ('fratello', 'sorella'), ('marito', 'moglie')],
     g1='3. ho, hai, ha',
@@ -419,7 +416,6 @@ T['ru'] = dict(
               'B: Ого! Сколько у тебя братьев и сестёр?',
               'A: У меня два брата и три сестры. И две кошки!',
               'B: У меня ______ брата и ______ сестры.'],
-    s1_in='У меня … брата и … сестры.',
     s2='2. Слова семьи: одиннадцать слов', list1='Слова семьи', cover='Моя семья',
     pairs=[('отец', 'мать'), ('сын', 'дочь'), ('брат', 'сестра'), ('муж', 'жена')],
     g1='3. У меня есть …',
@@ -519,7 +515,6 @@ T['el'] = dict(
               'B: Ουάου! Πόσους αδερφούς και πόσες αδερφές έχεις;',
               'A: Έχω δύο αδερφούς και τρεις αδερφές. Και δύο γάτες!',
               'B: Έχω ______ αδερφούς και ______ αδερφές.'],
-    s1_in='Έχω … αδερφούς και … αδερφές.',
     s2='2. Οι λέξεις της οικογένειας: έντεκα λέξεις', list1='Οι λέξεις της οικογένειας', cover='Η οικογένειά μου',
     pairs=[('πατέρας', 'μητέρα'), ('γιος', 'κόρη'), ('αδερφός', 'αδερφή'), ('άντρας', 'γυναίκα')],
     g1='3. έχω, έχεις, έχει',
@@ -667,7 +662,6 @@ def build(lang):
         # fills in their own family in the last turn. Same shape as lesson 1.
         (t['s1'], 'warm-up', [
             quote(t['s1_quote']),
-            inp(t['s1_in']),
         ]),
         (t['s2'], 'input', [
             ins(s['match']),

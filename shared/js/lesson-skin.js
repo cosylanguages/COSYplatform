@@ -147,7 +147,12 @@
     return { kind: 'note', lines: ls };
   }
 
-  function dialogue(ls) {
+  /**
+   * `inline(text)` turns a line's text into HTML, and defaults to escaping it. A caller passes one
+   * when the line carries something to draw: a dialogue blank is a box the learner types into, so
+   * the text arrives with `\u0001<n>\u0001` placeholders and the caller swaps them for controls.
+   */
+  function dialogue(ls, inline) {
     var speakers = [];
     var out = ls.map(function (l) {
       var m = turn(l);
@@ -156,14 +161,14 @@
       var side = speakers.indexOf(who) % 2 === 0 ? 'a' : 'b';
       var face = m.picture ? ' ls-bubble__who--picture' : '';
       return '<div class="ls-bubble ls-bubble--' + side + '"><span class="ls-bubble__who' + face + '">' + esc(who) + '</span>' +
-        '<p>' + esc(m.text) + '</p></div>';
+        '<p>' + inline(m.text) + '</p></div>';
     });
     return '<div class="ls-dialogue" role="list">' + out.join('') + '</div>';
   }
 
-  function questions(ls) {
+  function questions(ls, inline) {
     return '<ol class="ls-questions">' + ls.map(function (l) {
-      return '<li>' + esc(NUMBERED_LINE.exec(l)[2]) + '</li>';
+      return '<li>' + inline(NUMBERED_LINE.exec(l)[2]) + '</li>';
     }).join('') + '</ol>';
   }
 
@@ -189,15 +194,16 @@
   /** Blockquote element -> the best-fitting component. */
   function blockquote(text, opts) {
     opts = opts || {};
+    var inline = typeof opts.inline === 'function' ? opts.inline : esc;
     var c = classify(text);
     switch (c.kind) {
       case 'empty': return '';
-      case 'dialogue': return dialogue(c.lines);
-      case 'questions': return questions(c.lines);
+      case 'dialogue': return dialogue(c.lines, inline);
+      case 'questions': return questions(c.lines, inline);
       case 'overview': return overview(c.lines);
       case 'bullets': return '<ul class="ls-bullets">' + c.lines.map(function (l) { return '<li>' + esc(BULLET_LINE.exec(l)[1]) + '</li>'; }).join('') + '</ul>';
       case 'wordlist': return wordlist(c.lines, opts.title || (c.lines.some(function (l) { return CHUNK_LINE.test(l); }) ? L('chunks', 'Useful chunks') : ''));
-      default: return '<div class="ls-note">' + c.lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>';
+      default: return '<div class="ls-note">' + c.lines.map(function (l) { return '<p>' + inline(l) + '</p>'; }).join('') + '</div>';
     }
   }
 

@@ -84,6 +84,14 @@ Two things the reference does that we should not copy:
   `<cosy-input-item>` (`answersMap[fKey] = ansList[0]`), so "I'm / I am" cannot both pass.
   Fix that before authoring many gap-fills: accept a list.
 
+**A gap inside a sentence is `cosy-gap`, not `cosy-input`.** The reference's "enter the word in the
+gap" is a sentence with one blank; `cosy-input` is a box *under* a sentence. A dialogue line carries
+its own blanks (`J’ai <cosy-gap/> frères et <cosy-gap/> sœurs.`), so the learner types into the line
+rather than retyping it below. The tag is inline: it is a child of `cosy-blockquote` or `<p>`, one
+element per blank, optional `answer="a|b"` when the blank is checkable, and it saves per box the way
+every other input does (`lesson-gap-render.test.js`, `tests/lesson-render-xml.test.js`). A blank the
+learner fills with their own name has no `answer`, so it is saved and not marked.
+
 ---
 
 ## 3. The four missing reference types

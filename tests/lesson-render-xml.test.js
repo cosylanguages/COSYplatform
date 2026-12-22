@@ -116,3 +116,34 @@ test('the renderer carries no page-specific helper of its own', () => {
   assert.match(source, /ctx\.escapeHtml/);
   assert.match(source, /ctx\.getSavedInput/);
 });
+
+// A dialogue blank is a box, not an underscore: the learner types the missing words into the line.
+test('a blank inside a dialogue is a box the learner types into', () => {
+  const xml = '<cosy-blockquote>🧑 Hello, my name is James. And you?\n🙋 Hello, my name is <cosy-gap/>.</cosy-blockquote>';
+  const html = student(xml);
+  assert.equal((html.match(/class="cosy-gap__input"/g) || []).length, 1, 'the blank did not become a box');
+  assert.match(html, /Hello, my name is <span class="cosy-gap"><input/, 'the box is not inside the sentence');
+  assert.ok(!html.includes('______'), 'an underscore survived');
+  assert.match(html, /oninput="saveStudentInput\('s_cosy-blockquote_0_gap_0', this\.value\)"/, 'the box does not save');
+});
+
+test('a blank with an authored answer is graded, a personal one is not', () => {
+  const xml = '<cosy-blockquote>A: J’ai <cosy-gap/> frères.\nB: J’en ai <cosy-gap answer="deux|2"/>.</cosy-blockquote>';
+  const html = student(xml);
+  assert.equal((html.match(/data-answer=/g) || []).length, 1, 'only the keyed blank may carry an answer');
+  assert.match(html, /data-answer="deux\|2"/, 'a keyed blank lost its answer');
+});
+
+test('a personal blank stays typeable for the teacher, a keyed one shows its key', () => {
+  const html = teacher('<cosy-blockquote>A: Bonjour, je m’appelle James.\nB: Bonjour, je m’appelle <cosy-gap/>.</cosy-blockquote>');
+  assert.match(html, /class="cosy-gap__input"[^>]*aria-label/, 'the teacher got no box to demonstrate with');
+  assert.ok(!/disabled/.test(html), 'a blank with no key cannot be answered, so a teacher must be able to type in it');
+  assert.ok(!/saveStudentInput/.test(html), 'the teacher view must never save an answer');
+});
+
+test('the teacher sees the answer in the box and cannot type in it', () => {
+  const xml = '<cosy-blockquote>A: J’ai <cosy-gap answer="deux"/> frères.\nB: Bien !</cosy-blockquote>';
+  const html = teacher(xml);
+  assert.match(html, /class="cosy-gap__input"[^>]*value="deux"[^>]*disabled/);
+  assert.ok(!/oninput="saveStudentInput/.test(html), 'the teacher view asked the teacher to save an answer');
+});

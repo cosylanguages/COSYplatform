@@ -33,8 +33,10 @@ function escapeHtml(value) {
   }[ch]));
 }
 
-// Only the page's helpers are stubbed; the renderer itself is the real code.
-function loadRenderer(page, name, translations = {}) {
+// Only the page's helpers are stubbed; the renderer itself is the real code. `extras` names the
+// page functions the renderer calls, so a renderer that delegates to a local helper is still
+// exercised as the page runs it.
+function loadRenderer(page, name, translations = {}, extras = [], globals = {}) {
   const dom = new JSDOM('<!doctype html><html><body></body></html>');
   const { window } = dom;
   const context = vm.createContext({
@@ -45,13 +47,18 @@ function loadRenderer(page, name, translations = {}) {
     escapeHtml,
     lessonText: (key, fallback) => (key in translations ? translations[key] : fallback),
     handleBlankInput: () => {},
-    currentRole: 'teacher'
+    answersMap: {},
+    currentRole: 'teacher',
+    ...globals
   });
   // A page's renderer delegates to the shared module; load it first so the page function
   // is exercised on its real path rather than on a stub.
   vm.runInContext(fs.readFileSync(path.join(ROOT, 'shared/js/lesson-render-xml.js'), 'utf8'), context);
-  vm.runInContext(`${functionSource(page, name)}\n;globalThis.__renderer = ${name};`, context);
-  return { render: context.__renderer, window, document: window.document };
+  const sources = extras.map((extra) => functionSource(page, extra)).join('\n');
+  vm.runInContext(`${sources}\n${functionSource(page, name)}\n;globalThis.__renderer = ${name};`, context);
+  // `context` lets a test read the page globals the renderer writes to, such as the classroom's
+  // answer key (`answersMap`), which is the only place a graded blank's answer is recorded.
+  return { render: context.__renderer, window, document: window.document, context };
 }
 
 function nodeFrom(document, html) {

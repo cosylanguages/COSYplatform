@@ -113,3 +113,41 @@ test('lesson 1 shows the word-order practice under its table, and it grades', as
   }
   await context.close();
 });
+
+// A blank in the opening exchange is a box, not an underscore: the learner types their own name,
+// family or town into the line. It has to appear where the blank was, hold what was typed, and
+// still hold it after a reload, because that box is the lesson's first act of production.
+const OPENING_GAPS = [
+  { deck: 'lessons/general-english-a1/en-a1-w1-l1-hello-coffee-or-tea.xml', gaps: 1, sentence: 'Hello, my name is' },
+  { deck: 'lessons/general-french-a1/fr-a1-w1-l4-ma-famille.xml', gaps: 2, sentence: 'frères et' },
+  { deck: 'lessons/general-russian-a1/ru-a1-w1-l4-moya-semya.xml', gaps: 2, sentence: 'брата и' },
+  { deck: 'lessons/general-greek-a1/el-a1-w1-l4-i-oikogeneia-mou.xml', gaps: 2, sentence: 'αδερφούς και' },
+];
+
+test('a blank in the opening dialogue is a box the learner types into', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await context.newPage();
+  await new SupabaseMock().install(page);
+  await page.goto('/login.html');
+  await page.fill('#email', 'founder@cosy.test');
+  await page.fill('#password', 'cosy-test');
+  await page.click('#submit-btn');
+  await page.waitForSelector('.cosy-shell__nav a[data-view]');
+
+  for (const { deck, gaps, sentence } of OPENING_GAPS) {
+    await page.goto(`/student.html?lesson=${encodeURIComponent(deck)}`);
+    const boxes = page.locator('.slide-card').first().locator('.cosy-gap__input');
+    await expect(boxes, deck).toHaveCount(gaps);
+    // The sentence around the box is untouched: only the underscore became a control.
+    await expect(page.locator('.ls-bubble').last()).toContainText(sentence);
+    await expect(page.locator('.ls-dialogue')).not.toContainText('______');
+
+    await boxes.first().fill('Maria');
+    await boxes.first().blur();
+    await page.reload();
+    await expect(page.locator('.slide-card').first().locator('.cosy-gap__input').first(), deck)
+      .toHaveValue('Maria');
+  }
+  await context.close();
+});
+
