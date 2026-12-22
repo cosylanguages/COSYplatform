@@ -2,6 +2,7 @@
 """
 Rules XSD 1.0 cannot express, plus the student-safe profile.
 
+  python3 scripts/xml-v1/lint_lesson.py auto      <file.xml>...   # profile taken from <lesson audience=...> (default authoring)
   python3 scripts/xml-v1/lint_lesson.py authoring <file.xml>...   # semantic checks on an authoring file
   python3 scripts/xml-v1/lint_lesson.py student   <file.xml>...   # additionally: NO answers, NO notes, NO structural keys
 
@@ -22,8 +23,11 @@ def lint(path, profile):
     errs, warns = [], []
     root = etree.parse(path).getroot()
     if root.tag != 'lesson': return [f'root is <{root.tag}>, expected <lesson>'], []
+    if profile == 'auto': profile = root.get('audience', 'authoring')
     def at(el): return f'line {el.sourceline} <{el.tag}>'
 
+    for im in root.iter('image'):
+        if not (im.get('alt') or '').strip(): warns.append(f'{at(im)} has empty alt text (accessibility)')
     for q in root.iter('question'):
         opts = q.findall('option')
         n = sum(1 for o in opts if o.get('correct') == 'true')

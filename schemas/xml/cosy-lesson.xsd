@@ -86,8 +86,20 @@
     </xs:restriction>
   </xs:simpleType>
 
+  <!-- Seconds: speaking/discussion @timer, record @time. -->
   <xs:simpleType name="SecondsType">
     <xs:restriction base="xs:positiveInteger"/>
+  </xs:simpleType>
+
+  <!-- Minutes: lesson and slide @duration (this is the unit the existing JSON lessons use). -->
+  <xs:simpleType name="MinutesType">
+    <xs:restriction base="xs:positiveInteger"/>
+  </xs:simpleType>
+
+  <xs:simpleType name="AudienceType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="authoring"/><xs:enumeration value="student"/>
+    </xs:restriction>
   </xs:simpleType>
 
   <xs:simpleType name="QuizKindType">
@@ -162,7 +174,21 @@
   <xs:element name="ul" type="ListType"/>
   <xs:element name="ol" type="ListType"/>
 
-  <xs:element name="teacher-note" type="RichType"/>
+  <xs:element name="teacher-note">
+    <xs:complexType mixed="true">
+      <xs:complexContent mixed="true">
+        <xs:extension base="RichType">
+          <xs:attribute name="title" type="xs:string"/>
+          <!-- instruction: what to do. speech: what to say. additional: extension / fast finisher. -->
+          <xs:attribute name="kind">
+            <xs:simpleType><xs:restriction base="xs:string">
+              <xs:enumeration value="instruction"/><xs:enumeration value="speech"/><xs:enumeration value="additional"/>
+            </xs:restriction></xs:simpleType>
+          </xs:attribute>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
 
   <xs:element name="dialogue">
     <xs:complexType>
@@ -182,9 +208,13 @@
 
   <xs:element name="reading">
     <xs:complexType>
-      <xs:sequence><xs:element name="line" type="RichType" maxOccurs="unbounded"/></xs:sequence>
+      <xs:sequence>
+        <xs:element name="line" type="RichType" maxOccurs="unbounded"/>
+        <xs:element name="takeaway" type="RichType" minOccurs="0"/>
+      </xs:sequence>
       <xs:attribute name="id" type="IdType" use="required"/>
       <xs:attribute name="title" type="xs:string"/>
+      <xs:attribute name="source" type="xs:string"/>
       <xs:attribute name="words" type="xs:positiveInteger"/>
       <xs:attribute name="audio" type="xs:string"/>
     </xs:complexType>
@@ -221,7 +251,7 @@
   <xs:element name="embed">
     <xs:complexType>
       <xs:attribute name="src" type="xs:anyURI" use="required"/>
-      <xs:attribute name="title" type="xs:string" use="required"/>
+      <xs:attribute name="title" type="xs:string"/>
     </xs:complexType>
   </xs:element>
   <xs:element name="link">
@@ -296,7 +326,7 @@
 
   <xs:element name="essay">
     <xs:complexType>
-      <xs:sequence><xs:element name="topic" type="RichType"/></xs:sequence>
+      <xs:sequence><xs:element name="topic" type="RichType" minOccurs="0"/></xs:sequence>
       <xs:attribute name="id" type="IdType" use="required"/>
       <xs:attribute name="placeholder" type="xs:string"/>
       <xs:attribute name="min-words" type="xs:positiveInteger"/>
@@ -307,6 +337,7 @@
     <xs:complexType>
       <xs:attribute name="id" type="IdType" use="required"/>
       <xs:attribute name="time" type="SecondsType" use="required"/>
+      <xs:attribute name="takes" type="xs:positiveInteger"/>
     </xs:complexType>
   </xs:element>
 
@@ -399,6 +430,7 @@
     </xs:sequence>
     <xs:attribute name="id" type="IdType" use="required"/>
     <xs:attribute name="title" type="xs:string"/>
+    <xs:attribute name="compiled" type="xs:boolean"/>
   </xs:complexType>
   <xs:element name="matching" type="MatchingType"/>
   <xs:element name="memory" type="MatchingType"/>
@@ -424,6 +456,7 @@
       </xs:sequence>
       <xs:attribute name="id" type="IdType" use="required"/>
       <xs:attribute name="title" type="xs:string"/>
+      <xs:attribute name="compiled" type="xs:boolean"/>
     </xs:complexType>
     <xs:key name="sortBoxKey">
       <xs:selector xpath="box"/><xs:field xpath="@id"/>
@@ -439,6 +472,7 @@
       <xs:sequence><xs:element name="item" type="RichType" minOccurs="2" maxOccurs="unbounded"/></xs:sequence>
       <xs:attribute name="id" type="IdType" use="required"/>
       <xs:attribute name="title" type="xs:string"/>
+      <xs:attribute name="compiled" type="xs:boolean"/>
     </xs:complexType>
   </xs:element>
 
@@ -446,6 +480,7 @@
     <xs:complexType>
       <xs:sequence><xs:element name="sentence" type="xs:string" maxOccurs="unbounded"/></xs:sequence>
       <xs:attribute name="id" type="IdType" use="required"/>
+      <xs:attribute name="compiled" type="xs:boolean"/>
     </xs:complexType>
   </xs:element>
 
@@ -493,6 +528,7 @@
     </xs:sequence>
     <xs:attribute name="id" type="IdType" use="required"/>
     <xs:attribute name="directions" type="SearchDirType"/>
+    <xs:attribute name="compiled" type="xs:boolean"/>
   </xs:complexType>
   <xs:element name="hangman" type="WordGameType"/>
   <xs:element name="anagram" type="WordGameType"/>
@@ -509,6 +545,7 @@
         </xs:element>
       </xs:sequence>
       <xs:attribute name="id" type="IdType" use="required"/>
+      <xs:attribute name="compiled" type="xs:boolean"/>
     </xs:complexType>
   </xs:element>
 
@@ -545,10 +582,12 @@
       <xs:attribute name="id" type="IdType" use="required"/>
       <xs:attribute name="title" type="xs:string" use="required"/>
       <xs:attribute name="stage" type="StageType" use="required"/>
-      <xs:attribute name="duration" type="SecondsType"/>
+      <xs:attribute name="duration" type="MinutesType"/>
       <xs:attribute name="mode" type="ModeType"/>
       <xs:attribute name="homework" type="xs:boolean" default="false"/>
       <xs:attribute name="banner" type="xs:string"/>
+      <!-- Migration trace only: the original non-canonical stage value this slide had. Delete after review. -->
+      <xs:attribute name="legacy-stage" type="xs:string"/>
     </xs:complexType>
   </xs:element>
 
@@ -570,6 +609,9 @@
                   <xs:sequence>
                     <xs:element name="prior" type="xs:string" minOccurs="0"/>
                     <xs:element name="next" type="xs:string" minOccurs="0"/>
+                    <xs:element name="prior-block" minOccurs="0" maxOccurs="unbounded">
+                      <xs:complexType><xs:attribute name="ref" type="xs:string" use="required"/></xs:complexType>
+                    </xs:element>
                   </xs:sequence>
                 </xs:complexType>
               </xs:element>
@@ -590,6 +632,13 @@
                     </xs:element>
                     <xs:element name="grammar-ref" minOccurs="0" maxOccurs="unbounded">
                       <xs:complexType><xs:attribute name="id" type="xs:string" use="required"/><xs:attribute name="manual-url" type="xs:anyURI"/></xs:complexType>
+                    </xs:element>
+                    <xs:element name="communication-ref" minOccurs="0" maxOccurs="unbounded">
+                      <xs:complexType><xs:attribute name="id" type="xs:string" use="required"/><xs:attribute name="manual-url" type="xs:anyURI"/></xs:complexType>
+                    </xs:element>
+                    <!-- Chunks the lesson text draws on (JSON "usesChunk"); position within the lesson is not kept. -->
+                    <xs:element name="uses" minOccurs="0" maxOccurs="unbounded">
+                      <xs:complexType><xs:attribute name="ref" type="xs:string" use="required"/></xs:complexType>
                     </xs:element>
                     <xs:element name="phonetics" type="xs:string" minOccurs="0"/>
                   </xs:sequence>
@@ -613,8 +662,11 @@
       <xs:attribute name="kind" type="KindType" default="lesson"/>
       <xs:attribute name="order" type="xs:positiveInteger"/>
       <xs:attribute name="title" type="xs:string" use="required"/>
-      <xs:attribute name="duration" type="SecondsType"/>
+      <xs:attribute name="duration" type="MinutesType"/>
       <xs:attribute name="mode" type="ModeType"/>
+      <!-- authoring: carries answer keys and teacher notes. student: carries none (answers live elsewhere). -->
+      <xs:attribute name="audience" type="AudienceType" default="authoring"/>
+      <xs:attribute name="template" type="xs:string"/>
     </xs:complexType>
 
     <!-- Every id in a lesson (slides, blocks, questions, gaps, boxes) is unique. -->
