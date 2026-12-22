@@ -129,7 +129,7 @@ HELLO = {
     'en': ('A: Hello, my name is James. And you?', 'B: Hello, my name is ______.',
            'A: Nice to meet you!', 'B: Nice to meet you too!'),
     'fr': ('A: Bonjour, je m’appelle James. Et toi ?', 'B: Bonjour, je m’appelle ______.',
-           'A: Enchanté !', 'B: Moi aussi, enchanté !'),
+           'A: Enchanté !', 'B: Enchanté aussi !'),
     'it': ('A: Ciao, mi chiamo James. E tu?', 'B: Ciao, mi chiamo ______.',
            'A: Piacere!', 'B: Piacere mio!'),
     'ru': ('A: Здравствуйте! Меня зовут Джеймс. А вас?', 'B: Здравствуйте! Меня зовут ______.',
