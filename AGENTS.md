@@ -1101,7 +1101,7 @@ other needs re-lettering.
 
 The exchange is **four turns**, added on the user's request the same day: the two names, then
 «Nice to meet you!» and «Nice to meet you too!» — Enchanté ! / Enchanté aussi !, Piacere! /
-Piacere mio!, Рад знакомству! / Взаимно!, Χάρηκα! / Κι εγώ χάρηκα!. Turns three and four are not on
+Piacere mio!, Рад знакомству! / Рад знакомству тоже!, Χάρηκα! / Κι εγώ χάρηκα!. Turns three and four are not on
 the banner, so localising them needs no artwork; they are the phrase the lesson's listening and the
 café dialogue reuse, which is why they belong in the first thing the learner reads.
 `tests/week1-lesson-content.test.js` holds the shape: a banner, one `cosy-blockquote`, four pinned
