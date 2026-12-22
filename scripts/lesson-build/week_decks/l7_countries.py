@@ -4,7 +4,7 @@ The flags are drawn for this lesson in the same line-art style. «From» is the 
 needs de/du/d', Italian dalla/dall', Russian the genitive, Greek από την. Each deck shows its own
 preposition with the country it needs.
 """
-from .common import Deck, S, CREDIT, ins, quote, inp, rec, match, vocab, pairs, test, select, sort, link, essay, bullets, para, word, table, with_table, TABLE_HINTS
+from .common import MEDIA, Deck, S, CREDIT, ins, quote, inp, rec, match, vocab, pairs, test, select, sort, link, essay, bullets, para, word, table, with_table, TABLE_HINTS
 
 FLAGS = 'countries/'
 COUNTRIES = {
@@ -64,11 +64,11 @@ SLUGS = {
 T = {}
 
 T['en'] = dict(
-    title='Week 1 · Lesson 7 — Where are you from?', unit='Week 1 — Where are you from?',
-    s1='1. Where are you from?',
-    s1_quote=['A: Where are you from?', 'B: I’m from Greece. And you?', 'A: I’m from England.',
-              'B: Do you speak Greek?', 'A: A little.', 'B: Your Greek is good!'],
-    s1_in='I’m from … .',
+    title='Week 1 · Lesson 7 — Countries, nationalities and languages',
+    unit='Week 1 — Countries, nationalities and languages',
+    s1='1. I’m from France and I speak French',
+    s1_quote=['A: Hello! I’m from France and I speak French.',
+              'B: Hello! I’m from ______ and I speak ______.'],
     s2='2. Eight countries', list1='Countries',
     pairs=[('Greece', 'Greek'), ('France', 'French'), ('Italy', 'Italian'), ('Russia', 'Russian')],
     g1='3. I am from …',
@@ -139,11 +139,11 @@ T['en'] = dict(
 )
 
 T['fr'] = dict(
-    title='Semaine 1 · Leçon 7 — Tu viens d’où ?', unit='Semaine 1 — Tu viens d’où ?',
-    s1='1. Tu viens d’où ?',
-    s1_quote=['A : Tu viens d’où ?', 'B : Je viens de Grèce. Et toi ?', 'A : Je viens d’Angleterre.',
-              'B : Tu parles grec ?', 'A : Un peu.', 'B : Ton grec est bon !'],
-    s1_in='Je viens de … .',
+    title='Semaine 1 · Leçon 7 — Pays, nationalités et langues',
+    unit='Semaine 1 — Pays, nationalités et langues',
+    s1='1. Je viens de France et je parle français',
+    s1_quote=['A : Bonjour ! Je viens de France et je parle français.',
+              'B : Bonjour ! Je viens de ______ et je parle ______.'],
     s2='2. Huit pays', list1='Les pays',
     pairs=[('la Grèce', 'grec'), ('la France', 'français'), ('l’Italie', 'italien'), ('la Russie', 'russe')],
     g1='3. Je viens de …',
@@ -215,11 +215,11 @@ T['fr'] = dict(
 )
 
 T['it'] = dict(
-    title='Settimana 1 · Lezione 7 — Di dove sei?', unit='Settimana 1 — Di dove sei?',
-    s1='1. Di dove sei?',
-    s1_quote=['A: Di dove sei?', 'B: Sono della Grecia. E tu?', 'A: Sono dell’Inghilterra.',
-              'B: Parli greco?', 'A: Un po’.', 'B: Il tuo greco è buono!'],
-    s1_in='Sono di … .',
+    title='Settimana 1 · Lezione 7 — Paesi, nazionalità e lingue',
+    unit='Settimana 1 — Paesi, nazionalità e lingue',
+    s1='1. Sono della Francia e parlo francese',
+    s1_quote=['A: Ciao! Sono della Francia e parlo francese.',
+              'B: Ciao! Sono di ______ e parlo ______.'],
     s2='2. Otto paesi', list1='I paesi',
     pairs=[('la Grecia', 'greco'), ('la Francia', 'francese'), ('l’Italia', 'italiano'), ('la Russia', 'russo')],
     g1='3. Sono di … / Vengo da …',
@@ -291,11 +291,11 @@ T['it'] = dict(
 )
 
 T['ru'] = dict(
-    title='Неделя 1 · Урок 7 — Откуда ты?', unit='Неделя 1 — Откуда ты?',
-    s1='1. Откуда ты?',
-    s1_quote=['A: Откуда ты?', 'B: Я из Греции. А ты?', 'A: Я из Англии.',
-              'B: Ты говоришь по-гречески?', 'A: Немного.', 'B: Твой греческий хороший!'],
-    s1_in='Я из … .',
+    title='Неделя 1 · Урок 7 — Страны, национальности и языки',
+    unit='Неделя 1 — Страны, национальности и языки',
+    s1='1. Я из Франции и говорю по-французски',
+    s1_quote=['A: Здравствуйте! Я из Франции и говорю по-французски.',
+              'B: Здравствуйте! Я из ______ и говорю ______.'],
     s2='2. Восемь стран', list1='Страны',
     pairs=[('Греция', 'грек'), ('Франция', 'француз'), ('Италия', 'итальянец'), ('Россия', 'русский')],
     g1='3. Я из …',
@@ -366,11 +366,11 @@ T['ru'] = dict(
 )
 
 T['el'] = dict(
-    title='Εβδομάδα 1 · Μάθημα 7 — Από πού είσαι;', unit='Εβδομάδα 1 — Από πού είσαι;',
-    s1='1. Από πού είσαι;',
-    s1_quote=['A: Από πού είσαι;', 'B: Είμαι από την Ελλάδα. Κι εσύ;', 'A: Είμαι από την Αγγλία.',
-              'B: Μιλάς ελληνικά;', 'A: Λίγο.', 'B: Τα ελληνικά σου είναι καλά!'],
-    s1_in='Είμαι από … .',
+    title='Εβδομάδα 1 · Μάθημα 7 — Χώρες, εθνικότητες και γλώσσες',
+    unit='Εβδομάδα 1 — Χώρες, εθνικότητες και γλώσσες',
+    s1='1. Είμαι από τη Γαλλία και μιλάω γαλλικά',
+    s1_quote=['A: Γεια σου! Είμαι από τη Γαλλία και μιλάω γαλλικά.',
+              'B: Γεια σου! Είμαι από ______ και μιλάω ______.'],
     s2='2. Οκτώ χώρες', list1='Οι χώρες',
     pairs=[('η Ελλάδα', 'Έλληνας'), ('η Γαλλία', 'Γάλλος'), ('η Ιταλία', 'Ιταλός'), ('η Ρωσία', 'Ρώσος')],
     g1='3. Είμαι από …',
@@ -448,13 +448,10 @@ def build(lang):
     words = [word(lang, text, FLAGS + icon, fallback) for text, icon, fallback in COUNTRIES[lang]]
 
     slides = [
+        # The banner is the picture, the exchange is the task: the learner says where they are from
+        # and what they speak in the second turn. Same opening shape as lesson 1.
         (t['s1'], 'warm-up', [
-            ins(s['look']),
             quote(t['s1_quote']),
-            ins(s['say']),
-            inp(t['s1_in']),
-            ins(s['again']),
-            rec(60),
         ]),
         (t['s2'], 'input', [
             ins(s['match']),
@@ -539,4 +536,6 @@ def build(lang):
         ]),
     ]
     slides = with_table(slides, table(f'{lang}-w1l7-table', hint=TABLE_HINTS[lang], **TABLE[lang]), 0)
-    return Deck(lang, 'w1-l7', SLUGS[lang], t['title'], t['unit'], slides)
+    deck = Deck(lang, 'w1-l7', SLUGS[lang], t['title'], t['unit'], slides)
+    deck.banners = {0: f'{MEDIA}banners/{lang}-a1-w1-l7-where-are-you-from.jpg'}
+    return deck

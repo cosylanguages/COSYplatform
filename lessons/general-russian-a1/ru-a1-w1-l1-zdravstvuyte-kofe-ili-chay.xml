@@ -2,18 +2,8 @@
 <cosy-lesson id="ru-a1-w1-l1-zdravstvuyte-kofe-ili-chay" level="A1" language="ru"
              title="Неделя 1 · Урок 1 — Здравствуйте! Кофе или чай?" unit="Неделя 1 — Здравствуйте! Кофе или чай?">
   <cosy-slide id="ru-w1l1-s1" title="1. Здравствуйте! Меня зовут …" stage="warm-up" banner="lessons/_media/banners/ru-a1-w1-l1-hello.jpg">
-    <cosy-instruction>👀 Смотри. 🎧 Слушай.</cosy-instruction>
-    <cosy-image src="lessons/_media/week1/greeting-1-hello.png" alt="Два человека приветствуют друг друга" caption="Здравствуйте!"/>
-    <cosy-blockquote>A: Здравствуйте!
-    B: Здравствуйте!
-    A: Меня зовут Анна. А вас?
-    B: Меня зовут Нико.
-    A: Очень приятно.
-    B: Очень приятно.</cosy-blockquote>
-    <cosy-instruction>🙋 Поздоровайся. Скажи имя.</cosy-instruction>
-    <cosy-input placeholder="Здравствуйте, меня зовут …"></cosy-input>
-    <cosy-instruction>🔁 Ещё раз. Медленно.</cosy-instruction>
-    <cosy-record time="60"/>
+    <cosy-blockquote>🧑 Здравствуйте! Меня зовут Джеймс. А вас?
+    🙋 Здравствуйте! Меня зовут <cosy-gap/>.</cosy-blockquote>
   </cosy-slide>
 
   <cosy-slide id="ru-w1l1-s2" title="2. Первые слова" stage="input" banner="lessons/_media/banners/ru-vocabulary.jpg">
@@ -93,27 +83,27 @@
 
   <cosy-slide id="ru-w1l1-s4" title="4. Диалог" stage="reading-listening" banner="lessons/_media/banners/ru-dialogue.jpg">
     <cosy-instruction>💬 Читай. 🎧 Слушай.</cosy-instruction>
-    <cosy-blockquote>A: Здравствуйте!
-    B: Здравствуйте! Кофе или чай?
-    A: Кофе, пожалуйста.
-    B: Чай?
-    A: Нет, кофе, пожалуйста.
-    B: Извините, кофе?
-    A: Да, пожалуйста.
-    B: Хорошо!
-    A: Спасибо.
-    B: Пожалуйста. Наличные или карта?
-    A: Карта, пожалуйста.
-    B: Извините, карта?
-    A: Да, пожалуйста.
-    B: Хорошо.
-    A: Спасибо!
-    B: Пожалуйста. До свидания!
-    A: До свидания!</cosy-blockquote>
+    <cosy-blockquote>🤵 Здравствуйте!
+    👨🏻‍💼 Здравствуйте! Кофе или чай?
+    🤵 Кофе, пожалуйста.
+    👨🏻‍💼 Чай?
+    🤵 Нет, кофе, пожалуйста.
+    👨🏻‍💼 Извините, кофе?
+    🤵 Да, пожалуйста.
+    👨🏻‍💼 Хорошо!
+    🤵 Спасибо.
+    👨🏻‍💼 Пожалуйста. Наличные или карта?
+    🤵 Карта, пожалуйста.
+    👨🏻‍💼 Извините, карта?
+    🤵 Да, пожалуйста.
+    👨🏻‍💼 Хорошо.
+    🤵 Спасибо!
+    👨🏻‍💼 Пожалуйста. До свидания!
+    🤵 До свидания!</cosy-blockquote>
     <cosy-instruction>❓ Кто говорит «спасибо»? Кто «пожалуйста»?</cosy-instruction>
   </cosy-slide>
 
-  <cosy-slide id="ru-w1l1-s5" title="5. Практика: диалог" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+  <cosy-slide id="ru-w1l1-s5" title="5. Практика: диалог" stage="practice" banner="lessons/_media/banners/ru-practice.jpg">
     <cosy-instruction>✅ Ты понимаешь?</cosy-instruction>
     <cosy-test>
           <cosy-test-question>
@@ -145,57 +135,42 @@
     <cosy-record time="120"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-w1l1-s6" title="6. Что это? — Это …" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
-    <cosy-instruction>🔑 Что это? — Это …</cosy-instruction>
+  <cosy-slide id="ru-w1l1-s6" title="6. Порядок слов" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
+    <cosy-instruction>🔑 Порядок слов</cosy-instruction>
     <p><strong>Что это?</strong> — <em>Это кофе.</em></p>
-    <p><strong>Что это?</strong> — <em>Это чай.</em></p>
-    <p><strong>Это не чай.</strong> <strong>Это не чай, а кофе.</strong></p>
-    <p><strong>Кофе или чай?</strong> — <em>Это кофе или чай?</em></p>
-    <p>В русском нет слова «is»: <strong>Это кофе.</strong> — два слова. После «не» ставим <strong>а</strong>, а не «но».</p>
-    <cosy-instruction>✍️ Заполни.</cosy-instruction>
-    <cosy-test>
-          <cosy-test-question>
-            <cosy-test-question-text>… это? — Это кофе.</cosy-test-question-text>
-            <cosy-test-item correct="true">Что</cosy-test-item>
-            <cosy-test-item>Кто</cosy-test-item>
-            <cosy-test-item>Где</cosy-test-item>
-          </cosy-test-question>
-          <cosy-test-question>
-            <cosy-test-question-text>Это не чай, … кофе.</cosy-test-question-text>
-            <cosy-test-item correct="true">а</cosy-test-item>
-            <cosy-test-item>или</cosy-test-item>
-            <cosy-test-item>и</cosy-test-item>
-          </cosy-test-question>
-          <cosy-test-question>
-            <cosy-test-question-text>Это кофе … чай?</cosy-test-question-text>
-            <cosy-test-item correct="true">или</cosy-test-item>
-            <cosy-test-item>а</cosy-test-item>
-            <cosy-test-item>нет</cosy-test-item>
-          </cosy-test-question>
-        </cosy-test>
-    <cosy-input placeholder="Задайте вопрос: … это?"></cosy-input>
-    <cosy-table id="ru-w1l1-table" caption="Что это? — Это …" hint="👆 Перетащите слово в пропуск.">
+    <cosy-table id="ru-w1l1-table" caption="Порядок слов" hint="👆 Перетащите слово в пропуск.">
       <cosy-table-head>
-        <cosy-table-cell>Вопрос</cosy-table-cell>
-        <cosy-table-cell>Глагол</cosy-table-cell>
+        <cosy-table-cell></cosy-table-cell>
+        <cosy-table-cell>Слово</cosy-table-cell>
         <cosy-table-cell>Дальше</cosy-table-cell>
       </cosy-table-head>
       <cosy-table-row>
-        <cosy-table-cell>Что это?</cosy-table-cell>
-        <cosy-table-cell gap="Это"/>
+        <cosy-table-cell>?</cosy-table-cell>
+        <cosy-table-cell>Это</cosy-table-cell>
+        <cosy-table-cell>кофе?</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>да</cosy-table-cell>
+        <cosy-table-cell gap="это"/>
         <cosy-table-cell>кофе.</cosy-table-cell>
       </cosy-table-row>
       <cosy-table-row>
-        <cosy-table-cell>Это чай?</cosy-table-cell>
-        <cosy-table-cell gap="Это не"/>
+        <cosy-table-cell>нет</cosy-table-cell>
+        <cosy-table-cell gap="не"/>
         <cosy-table-cell>чай.</cosy-table-cell>
       </cosy-table-row>
       <cosy-table-row>
-        <cosy-table-cell>Кофе или чай?</cosy-table-cell>
-        <cosy-table-cell gap="Это"/>
+        <cosy-table-cell>нет</cosy-table-cell>
+        <cosy-table-cell gap="не"/>
         <cosy-table-cell>кофе.</cosy-table-cell>
       </cosy-table-row>
     </cosy-table>
+    <cosy-instruction>🔗 Поставьте слова по порядку.</cosy-instruction>
+    <cosy-order id="ru-w1l1-order">
+      <cosy-order-item answer="Это кофе или чай?" words="Это | кофе | или | чай?"/>
+      <cosy-order-item answer="Да, это кофе." words="Да, | это | кофе."/>
+      <cosy-order-item answer="Нет, это не чай, а кофе." words="Нет, | это | не | чай, | а | кофе."/>
+    </cosy-order>
   </cosy-slide>
 
   <cosy-slide id="ru-w1l1-s7" title="7. Грамматический род" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
@@ -230,7 +205,7 @@
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/grammaticheskiy-rod.html" label="Полное правило: грамматический род"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-w1l1-s8" title="8. Звуки сегодняшних слов" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+  <cosy-slide id="ru-w1l1-s8" title="8. Звуки сегодняшних слов" stage="pronunciation" banner="lessons/_media/banners/ru-pronunciation.jpg">
     <cosy-instruction>🔊 Одно правило на каждое слово, которое вы уже знаете.</cosy-instruction>
     <ul>
           <li><strong>здравствуйте</strong> [ˈzdrastvʊjtʲe] — «в» в «-вств-» слышно; «те» мягкое.</li>
@@ -269,7 +244,7 @@
     <cosy-record time="60"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-w1l1-s9" title="9. В кафе: меню" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+  <cosy-slide id="ru-w1l1-s9" title="9. В кафе: меню" stage="freer-practice" banner="lessons/_media/banners/ru-speaking.jpg">
     <cosy-instruction>📋 Меню.</cosy-instruction>
     <cosy-image src="lessons/_media/week1/menu-ru.svg" alt="Меню кафе: чёрный чай, зелёный чай, эспрессо, капучино, латте" caption="Меню"/>
     <cosy-vocabulary title="В меню" language="ru">
@@ -280,14 +255,14 @@
       <cosy-vocabulary-item word="латте" icon="lessons/_media/week1/cafe-3-coffee.png" pos="существительное (ср. р.)" cosydata="" definition="кофе с большим количеством молока" example="Латте, пожалуйста."/>
       </cosy-vocabulary>
     <cosy-instruction>🗣️ Ты = клиент. Закажи.</cosy-instruction>
-    <cosy-blockquote>A: Здравствуйте!
-    B: Здравствуйте! Кофе или чай?
-    A: Капучино, пожалуйста.
-    B: Наличные или карта?
-    A: Карта, пожалуйста.
-    B: Спасибо. Хорошо!
-    A: До свидания!
-    B: До свидания!</cosy-blockquote>
+    <cosy-blockquote>🤵 Здравствуйте!
+    👨🏻‍💼 Здравствуйте! Кофе или чай?
+    🤵 Капучино, пожалуйста.
+    👨🏻‍💼 Наличные или карта?
+    🤵 Карта, пожалуйста.
+    👨🏻‍💼 Спасибо. Хорошо!
+    🤵 До свидания!
+    👨🏻‍💼 До свидания!</cosy-blockquote>
     <cosy-instruction>👥 Прочитай диалог ещё раз: A заказывает, B отвечает. Потом поменяйтесь.</cosy-instruction>
     <cosy-test>
           <cosy-test-question>
@@ -312,7 +287,7 @@
     <cosy-record time="120"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-w1l1-s10" title="10. Конец урока" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+  <cosy-slide id="ru-w1l1-s10" title="10. Конец урока" stage="cool-down" banner="lessons/_media/banners/ru-outro.jpg">
     <cosy-instruction>✅ Сегодня ты знаешь:</cosy-instruction>
     <ul>
           <li>здороваться и прощаться;</li>

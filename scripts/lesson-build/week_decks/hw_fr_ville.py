@@ -1,6 +1,6 @@
-"""French A1 · Week 2 homework 2 — la ville : il y a, où est.
+"""French A1 · Week 2 homework 3 — la ville : il y a, où est.
 
-Follows lesson 6 (week 2, « Où est la banque ? »). The lesson teaches twelve places and five
+Follows lesson 10 (week 2, « Où est la banque ? »). The lesson teaches twelve places and five
 prepositions; this deck drills the sentence the learner will actually say — « il y a une banque à côté
 de la gare » — and the one mistake that follows from it, « il y a » where the place is already known.
 
@@ -10,7 +10,7 @@ from week_decks.common import Deck, essay, ins, bullets, para, quote, rec, sort,
 
 LANG = 'fr'
 
-TITLE = 'Semaine 2 · Devoir 2 — la ville : il y a, où est'
+TITLE = 'Semaine 2 · Devoir 3 — la ville : il y a, où est'
 UNIT = 'Semaine 2 — Le travail et la ville'
 
 PLACES = [
@@ -31,7 +31,7 @@ POSITIONS = [
 ]
 
 SLIDES = [
-    ('Devoir 2 : dire où c’est', 'warm-up', [
+    ('Devoir 3 : dire où c’est', 'warm-up', [
         ins('🏠 Devoir — tu travailles seul, sans professeur. Compte 20 minutes.'),
         para('Deux phrases suffisent pour se repérer en ville : <strong>il y a</strong> une banque '
              '(elle existe) et <strong>la banque est à côté de la gare</strong> (elle est là). '
@@ -116,7 +116,7 @@ SLIDES = [
                  '<strong>le / la / les</strong> + <strong>est / sont</strong> — le lieu est connu, on dit où ;',
                  'les cinq prépositions : dans, à côté de, en face de, près de, loin de ;',
                  '<strong>de + le = du</strong> — <em>à côté du cinéma</em>.']),
-        para('Prochaine étape : les adjectifs de la leçon 7 — grand, petit, cher, beau.'),
+        para('Prochaine étape : la semaine 3 et la journée — « je me lève à sept heures ».'),
         ins('🏠 Devoir terminé. Envoie ton enregistrement au professeur.'),
     ]),
 ]
@@ -125,5 +125,5 @@ SLIDES = [
 def build(lang=LANG):
     deck = Deck(lang, 'w2-hw', 'ville-il-y-a', TITLE, UNIT, SLIDES)
     deck.homework = True
-    deck.homework_order = 2
+    deck.homework_order = 3
     return deck

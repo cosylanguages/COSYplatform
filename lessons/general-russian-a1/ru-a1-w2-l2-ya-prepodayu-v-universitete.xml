@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="ru-a1-w2-l2-ya-prepodayu-v-universitete" level="A1" language="ru"
+             title="Неделя 2 · Урок 2 — Я преподаю в университете" unit="Неделя 2 — Где мы работаем">
+  <cosy-slide id="ru-a1-w2-l2-ya-prepodayu-v-universitete-s1" title="1. Я преподаю в университете и онлайн" stage="warm-up" banner="lessons/_media/banners/ru-a1-w2-l2-i-work-at-a-university.jpg">
+    <cosy-blockquote>A: Здравствуйте! Я преподаю в университете и ещё онлайн.
+    B: Здравствуйте! Я работаю <cosy-gap/> и <cosy-gap/> тоже.</cosy-blockquote>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w2-l2-ya-prepodayu-v-universitete-s2" title="2. Двенадцать мест работы" stage="input" banner="lessons/_media/banners/ru-vocabulary.jpg">
+    <cosy-instruction>🔗 Слово → картинка.</cosy-instruction>
+    <cosy-match id="ru-w2l2-match">
+      <cosy-match-item src="lessons/_media/work/work-university.svg" alt="1" answer="университет"/>
+      <cosy-match-item src="lessons/_media/work/work-school.svg" alt="2" answer="школа"/>
+      <cosy-match-item src="lessons/_media/work/work-hospital.svg" alt="3" answer="больница"/>
+      <cosy-match-item src="lessons/_media/work/work-cafe.svg" alt="4" answer="кафе"/>
+      <cosy-match-item src="lessons/_media/work/work-restaurant.svg" alt="5" answer="ресторан"/>
+      <cosy-match-item src="lessons/_media/work/work-shop.svg" alt="6" answer="магазин"/>
+      <cosy-match-item src="lessons/_media/work/work-office.svg" alt="7" answer="офис"/>
+      <cosy-match-item src="lessons/_media/work/work-studio.svg" alt="8" answer="студия"/>
+      <cosy-match-item src="lessons/_media/work/work-theatre.svg" alt="9" answer="театр"/>
+      <cosy-match-item src="lessons/_media/work/work-police.svg" alt="10" answer="полиция"/>
+      <cosy-match-item src="lessons/_media/work/work-fire.svg" alt="11" answer="пожарная часть"/>
+      <cosy-match-item src="lessons/_media/work/work-online.svg" alt="12" answer="онлайн"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 слов. Прочитай, что они значат.</cosy-instruction>
+    <cosy-vocabulary title="Где работают" language="ru">
+      <cosy-vocabulary-item word="университет" icon="lessons/_media/work/work-university.svg" pos="noun" cosydata="" definition="место, где учатся студенты"/>
+      <cosy-vocabulary-item word="школа" icon="lessons/_media/work/work-school.svg" pos="noun" cosydata="" definition="место, где учатся дети"/>
+      <cosy-vocabulary-item word="больница" icon="lessons/_media/work/work-hospital.svg" pos="noun" cosydata="" definition="место для больных"/>
+      <cosy-vocabulary-item word="кафе" icon="lessons/_media/work/work-cafe.svg" pos="noun" cosydata="" definition="место для кофе"/>
+      <cosy-vocabulary-item word="ресторан" icon="lessons/_media/work/work-restaurant.svg" pos="noun" cosydata="" definition="место, где едят"/>
+      <cosy-vocabulary-item word="магазин" icon="lessons/_media/work/work-shop.svg" pos="noun" cosydata="" definition="место, где покупают вещи"/>
+      <cosy-vocabulary-item word="офис" icon="lessons/_media/work/work-office.svg" pos="noun" cosydata="" definition="место с компьютерами"/>
+      <cosy-vocabulary-item word="студия" icon="lessons/_media/work/work-studio.svg" pos="noun" cosydata="" definition="место, где делают фильмы и музыку"/>
+      <cosy-vocabulary-item word="театр" icon="lessons/_media/work/work-theatre.svg" pos="noun" cosydata="" definition="место для спектаклей"/>
+      <cosy-vocabulary-item word="полиция" icon="lessons/_media/work/work-police.svg" pos="noun" cosydata="" definition="место, где работают полицейские"/>
+      <cosy-vocabulary-item word="пожарная часть" icon="lessons/_media/work/work-fire.svg" pos="noun" cosydata="" definition="место, где стоят пожарные машины"/>
+      <cosy-vocabulary-item word="онлайн" icon="lessons/_media/work/work-online.svg" pos="noun" cosydata="" definition="в интернете, не в здании"/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Соедини пары.</cosy-instruction>
+    <cosy-pairs id="ru-w2l2-pairs">
+      <cosy-pair left="университет" right="студенты"/>
+      <cosy-pair left="больница" right="врачи"/>
+      <cosy-pair left="кафе" right="кофе"/>
+      <cosy-pair left="студия" right="фильмы"/>
+      </cosy-pairs>
+    <cosy-instruction>↔️ Двенадцать мест работы: соедини место с тем, что там делают.</cosy-instruction>
+    <cosy-pairs id="ru-w2l2-definitions">
+      <cosy-pair left="университет" right="там учатся студенты"/>
+      <cosy-pair left="школа" right="там учатся дети"/>
+      <cosy-pair left="больница" right="там лечат больных"/>
+      <cosy-pair left="кафе" right="там пьют кофе"/>
+      <cosy-pair left="ресторан" right="там едят"/>
+      <cosy-pair left="магазин" right="там покупают вещи"/>
+      <cosy-pair left="офис" right="там работают за компьютером"/>
+      <cosy-pair left="студия" right="там делают фильмы и музыку"/>
+      <cosy-pair left="театр" right="там смотрят спектакль"/>
+      <cosy-pair left="полиция" right="там работают полицейские"/>
+      <cosy-pair left="пожарная часть" right="там стоят пожарные машины"/>
+      <cosy-pair left="онлайн" right="в интернете, не в здании"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w2-l2-ya-prepodayu-v-universitete-s3" title="3. в, на, онлайн" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
+    <cosy-instruction>🔑 Прочитай правило.</cosy-instruction>
+    <ul>
+          <li>Я преподаю <strong>в университете</strong>. · Она работает <strong>в кафе</strong>.</li>
+          <li>Он работает <strong>в больнице</strong>. · Мы работаем <strong>в офисе</strong>.</li>
+          <li>Я работаю <strong>онлайн</strong>. · Я работаю <strong>дома</strong> в пятницу.</li>
+        </ul>
+    <p><strong>в</strong> + место: в университете, в больнице, в офисе. <strong>на</strong> + некоторые места: на работе, на почте. <strong>онлайн</strong> — без предлога: «я работаю онлайн».</p>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Я преподаю … университете.</cosy-test-question-text>
+            <cosy-test-item correct="true">в</cosy-test-item>
+            <cosy-test-item>на</cosy-test-item>
+            <cosy-test-item>онлайн</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Он работает … больнице.</cosy-test-question-text>
+            <cosy-test-item correct="true">в</cosy-test-item>
+            <cosy-test-item>на</cosy-test-item>
+            <cosy-test-item>онлайн</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Я работаю … .</cosy-test-question-text>
+            <cosy-test-item correct="true">онлайн</cosy-test-item>
+            <cosy-test-item>в онлайн</cosy-test-item>
+            <cosy-test-item>на онлайн</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/prepositions-place.html" label="Полное правило: в, на, онлайн"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w2-l2-ya-prepodayu-v-universitete-s4" title="4. Где ты работаешь?" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
+    <cosy-instruction>🔑 Прочитай правило.</cosy-instruction>
+    <ul>
+          <li><strong>Где</strong> ты работаешь? — Я работаю в университете.</li>
+          <li><strong>Где</strong> она работает? — Она работает в больнице.</li>
+          <li>Он <strong>работает</strong> в полиции. · Они <strong>работают</strong> онлайн.</li>
+        </ul>
+    <p>Вопрос: «где» + глагол. «работать»: я работаю, ты работаешь, он/она работает, мы работаем, вы работаете, они работают.</p>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… ты работаешь?</cosy-test-question-text>
+            <cosy-test-item correct="true">Где</cosy-test-item>
+            <cosy-test-item>Кто</cosy-test-item>
+            <cosy-test-item>Когда</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Она … в больнице.</cosy-test-question-text>
+            <cosy-test-item correct="true">работает</cosy-test-item>
+            <cosy-test-item>работаешь</cosy-test-item>
+            <cosy-test-item>работать</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Они работают … .</cosy-test-question-text>
+            <cosy-test-item correct="true">онлайн</cosy-test-item>
+            <cosy-test-item>в онлайн</cosy-test-item>
+            <cosy-test-item>на онлайн</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/work-collocations.html" label="Полное правило: работать + место"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w2-l2-ya-prepodayu-v-universitete-s5" title="5. Практика: моя работа" stage="practice" banner="lessons/_media/banners/ru-practice.jpg">
+    <cosy-instruction>✅ Понятно?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Моя мама … в школе.</cosy-test-question-text>
+            <cosy-test-item correct="true">работает</cosy-test-item>
+            <cosy-test-item>работаешь</cosy-test-item>
+            <cosy-test-item>работать</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Повар работает в … .</cosy-test-question-text>
+            <cosy-test-item correct="true">ресторане</cosy-test-item>
+            <cosy-test-item>больнице</cosy-test-item>
+            <cosy-test-item>театре</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Я работаю … кафе.</cosy-test-question-text>
+            <cosy-test-item correct="true">в</cosy-test-item>
+            <cosy-test-item>из</cosy-test-item>
+            <cosy-test-item>онлайн</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Выбери.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Она работает в больнице.</cosy-select-item-title>
+      <cosy-select-item-title>Она работают в больнице.</cosy-select-item-title>
+      <cosy-select-item-title>Она работает в онлайн.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Читай: A + B. Потом поменяйтесь.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w2-l2-ya-prepodayu-v-universitete-s6" title="6. Звуки: слова о работе" stage="pronunciation" banner="lessons/_media/banners/ru-pronunciation.jpg">
+    <cosy-instruction>🔊 Слушай. Повторяй за мной.</cosy-instruction>
+    <cosy-blockquote>университет /ʊnʲɪvʲɪrsʲɪˈtʲet/ — «т» мягкий
+    онлайн /ɐnˈlaɪn/ — ударение на «лайн»
+    офис /ˈofʲɪs/ — «ф» твёрдый
+    театр /tʲɪˈatr/ — два слога
+    студия /ˈstudʲɪjə/ — «ст» вместе</cosy-blockquote>
+    <ul>
+          <li><strong>т</strong> в «университет» мягкий: /tʲ/.</li>
+          <li><strong>онлайн</strong> — ударение на второй слог.</li>
+          <li>Ударение: универси<strong>ТЕТ</strong>, <strong>О</strong>фис, <strong>СТУ</strong>дия.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Где ударение в слове «онлайн»?</cosy-test-question-text>
+            <cosy-test-item correct="true">на «лайн»</cosy-test-item>
+            <cosy-test-item>на «он»</cosy-test-item>
+            <cosy-test-item>нигде</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Какой звук в конце слова «офис»?</cosy-test-question-text>
+            <cosy-test-item correct="true">/s/</cosy-test-item>
+            <cosy-test-item>/z/</cosy-test-item>
+            <cosy-test-item>/f/</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w2-l2-ya-prepodayu-v-universitete-s7" title="7. В здании, онлайн или дома?" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
+    <cosy-instruction>📦 Положи каждое слово в свою коробку.</cosy-instruction>
+    <cosy-sort id="ru-w2l2-sort">
+      <cosy-sort-box label="в здании" emoji="🏢"/>
+      <cosy-sort-box label="онлайн" emoji="💻"/>
+      <cosy-sort-box label="дома" emoji="🏠"/>
+      <cosy-sort-item box="0">университет</cosy-sort-item>
+      <cosy-sort-item box="0">больница</cosy-sort-item>
+      <cosy-sort-item box="0">офис</cosy-sort-item>
+      <cosy-sort-item box="0">кафе</cosy-sort-item>
+      <cosy-sort-item box="1">онлайн</cosy-sort-item>
+      <cosy-sort-item box="2">дома</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w2-l2-ya-prepodayu-v-universitete-s8" title="8. Диалог: новый коллега" stage="input" banner="lessons/_media/banners/ru-dialogue.jpg">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Где ты работаешь?
+    B: Я работаю в университете. А ты?
+    A: Я работаю в больнице и ещё преподаю онлайн.
+    B: Онлайн! Это хорошо.
+    A: Да, я люблю свою работу.</cosy-blockquote>
+    <cosy-instruction>📚 4 слов. Прочитай, что они значат.</cosy-instruction>
+    <cosy-vocabulary title="Новые слова" language="ru">
+      <cosy-vocabulary-item word="коллега" pos="noun" cosydata="" definition="человек, с которым ты работаешь" example="Она моя коллега."/>
+      <cosy-vocabulary-item word="компания" pos="noun" cosydata="" definition="фирма" example="Я работаю в маленькой компании."/>
+      <cosy-vocabulary-item word="дома" pos="noun" cosydata="" definition="у себя, не в офисе" example="В пятницу я работаю дома."/>
+      <cosy-vocabulary-item word="интернет" pos="noun" cosydata="" definition="сеть на компьютере" example="Я преподаю в интернете."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Понятно?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>… ты работаешь?</cosy-test-question-text>
+            <cosy-test-item correct="true">Где</cosy-test-item>
+            <cosy-test-item>Кто</cosy-test-item>
+            <cosy-test-item>Когда</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Она … онлайн.</cosy-test-question-text>
+            <cosy-test-item correct="true">работает</cosy-test-item>
+            <cosy-test-item>работаешь</cosy-test-item>
+            <cosy-test-item>работать</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>В пятницу я работаю … .</cosy-test-question-text>
+            <cosy-test-item correct="true">дома</cosy-test-item>
+            <cosy-test-item>из дома</cosy-test-item>
+            <cosy-test-item>в дом</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Читай диалог вместе с учителем.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w2-l2-ya-prepodayu-v-universitete-s9" title="9. Спроси о работе" stage="practice" banner="lessons/_media/banners/ru-practice.jpg">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>A: Где работает твоя мама?
+    B: Она работает в больнице.
+    A: А папа?
+    B: Он работает в банке и ещё онлайн.
+    A: Это хорошо!
+    B: Да, он любит свою работу.</cosy-blockquote>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-input placeholder="Моя мама работает … . Мой папа работает … ."></cosy-input>
+    <cosy-instruction>👥 Читай: A + B. Потом поменяйтесь.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w2-l2-ya-prepodayu-v-universitete-s10" title="10. Работа в моей семье" stage="freer-practice" banner="lessons/_media/banners/ru-speaking.jpg">
+    <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
+    <cosy-blockquote>Моя мама работает в … .
+    Мой папа работает … .
+    Я хочу работать … .
+    Я люблю свою работу.</cosy-blockquote>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-input placeholder="Моя мама работает в … ."></cosy-input>
+    <cosy-instruction>🗣️ Скажи вслух.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="ru-a1-w2-l2-ya-prepodayu-v-universitete-s11" title="11. Конец" stage="cool-down" banner="lessons/_media/banners/ru-outro.jpg">
+    <cosy-instruction>✅ Сегодня ты знаешь:</cosy-instruction>
+    <ul>
+          <li>двенадцать слов: университет, школа, больница, кафе, ресторан, магазин, офис, студия, театр, полиция, пожарная часть, онлайн;</li>
+          <li>в университете, в кафе — место;</li>
+          <li>на работе, на почте — с «на»;</li>
+          <li>я работаю онлайн — без предлога; «где ты работаешь?»</li>
+        </ul>
+    <cosy-instruction>✍️ Напиши.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Я работаю в … . Я работаю онлайн тоже. Моя мама работает в … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 Дома: написать двенадцать мест работы и где работает твоя семья. Два раза.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

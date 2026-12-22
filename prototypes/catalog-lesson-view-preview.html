@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catalog lesson view · preview</title>
+  <!-- A deck's banner and pictures are written from the repository root, so this harness reads
+       them the way a page at the root does. -->
+  <base href="../">
+  <link rel="stylesheet" href="shared/css/tokens.css">
+  <link rel="stylesheet" href="shared/css/lesson-skin.css">
+  <link rel="stylesheet" href="shared/css/catalog-lesson-view.css">
+  <style>
+    body { margin: 0; padding: 32px; font-family: "Nunito", system-ui, sans-serif; background: #f6f3ec; color: #16323a; }
+    h1 { font-size: 1.3rem; margin: 0 0 6px; }
+    p.lead { margin: 0 0 20px; color: #6b6b6b; max-width: 62ch; }
+    .demo { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .demo button { border: 1px solid rgba(65,107,73,.22); background: #fff; border-radius: 999px; padding: 8px 16px; font: inherit; font-weight: 700; cursor: pointer; }
+    .demo button:hover { border-color: #2a8f8f; }
+    pre { background: #fff; border: 1px solid rgba(65,107,73,.14); border-radius: 12px; padding: 14px; font-size: .8rem; overflow: auto; }
+  </style>
+</head>
+<body>
+  <h1>Catalog lesson view</h1>
+  <p class="lead">
+    The panel the catalog opens: the deck's slides through the same renderer the lesson pages use,
+    the week's homework in a second tab, and — as a founder — an editor for the words of a slide,
+    with Publish, Save draft and Download. This harness stubs the three calls the panel makes, so
+    nothing is written anywhere.
+  </p>
+  <div class="demo">
+    <button type="button" data-open="lessons/general-english-a1/en-a1-w1-l1-hello-coffee-or-tea.xml" data-title="Week 1 · Lesson 1 — Hello! Coffee or tea?">English · lesson 1</button>
+    <button type="button" data-open="lessons/general-french-a1/fr-a1-w1-hw-phonetique-ou-u.xml" data-title="Devoirs — Semaine 1 : ou / u">French · week 1 homework</button>
+    <button type="button" data-open="lessons/general-greek-a1/el-a1-w1-l6-agapo-afta.xml" data-title="Μάθημα 6 — Αγαπώ αυτά">Greek · lesson 6</button>
+  </div>
+  <pre id="log">Nothing saved yet.</pre>
+
+  <script src="shared/js/lesson-skin.js"></script>
+  <script src="shared/js/lesson-render-xml.js"></script>
+  <script src="shared/js/catalog-lesson-view.js"></script>
+  <script>
+    const log = document.getElementById('log');
+    const roadmap = {
+      sequence: [
+        { title: 'Week 1 · Lesson 1 — Hello! Coffee or tea?', lessonFile: 'lessons/general-english-a1/en-a1-w1-l1-hello-coffee-or-tea.xml', unit: 'Week 1' },
+        { title: 'Homework — Week 1: the sounds ou and u', lessonFile: 'lessons/general-french-a1/fr-a1-w1-hw-phonetique-ou-u.xml', unit: 'Homework — Week 1' },
+        { title: 'Devoirs — Semaine 2 : l’élision', lessonFile: 'lessons/general-french-a1/fr-a1-w1-hw-elision-e-muet.xml', unit: 'Homework — Week 1' }
+      ]
+    };
+
+    // The two calls the panel makes, stubbed: read the file from the repository, and report a save
+    // instead of writing one.
+    const lessons = {
+      loadLessonContent: async (lessonPath) => {
+        const res = await fetch(lessonPath);
+        if (!res.ok) throw new Error('The lesson file could not be read.');
+        return res.text();
+      },
+      saveLessonToSupabase: async (payload) => {
+        log.textContent = 'Would save a staff draft of ' + payload.xml_content.length + ' characters for ' + payload.lesson_id + '\n\n' +
+          payload.xml_content.slice(0, 600) + '…';
+        return {};
+      },
+      publishLesson: async (payload) => {
+        log.textContent = 'Would publish ' + payload.body.length + ' characters for ' + payload.lesson_id +
+          ' (' + (payload.language || '?') + ' · ' + (payload.level || '?') + ')\n\n' +
+          payload.body.slice(0, 600) + '…';
+        return { lesson_id: payload.lesson_id };
+      }
+    };
+
+    const view = window.CosyCatalogLessonView.mount({
+      root: document.body,
+      role: 'founder',
+      roadmap,
+      lessons,
+      escapeHtml: (value) => String(value == null ? '' : value).replace(/[&<>"']/g, (ch) => (
+        { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]))
+    });
+
+    document.querySelectorAll('[data-open]').forEach((button) => {
+      button.addEventListener('click', () => view.open(button.getAttribute('data-open'), button.getAttribute('data-title')));
+    });
+  </script>
+</body>
+</html>

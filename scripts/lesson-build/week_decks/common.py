@@ -99,8 +99,47 @@ def image(src, alt, caption=None):
     return f'<cosy-image src="{MEDIA}{src}" alt="{e(alt)}"{cap}/>'
 
 
-def quote(lines):
-    return '<cosy-blockquote>' + e('\n'.join(lines)) + '</cosy-blockquote>'
+# Who speaks, in pictures. A1 does not need a label to decode: a face on the bubble says it.
+CLIENT, WAITER = '🤵', '👨🏻‍💼'
+JAMES, YOU = '🧑', '🙋'
+
+
+# A run of underscores is a blank the learner fills in, and it ships as a box in the sentence
+# (`<cosy-gap/>`) rather than as an underscore: at A1 the point of the opening exchange is that the
+# learner says their own name, job or town in the line, not that they read a gap.
+BLANK = re.compile(r'_{4,}')
+
+
+def gap(answer=None, size=None):
+    """An explicit blank, for the rare case where the answer is fixed."""
+    attrs = ''
+    if answer:
+        attrs += f' answer="{e(answer)}"'
+    if size:
+        attrs += f' size="{int(size)}"'
+    return f'<cosy-gap{attrs}/>'
+
+
+def _with_gaps(line):
+    """Escape a line, then put a box where each authored `______` was."""
+    return BLANK.sub('<cosy-gap/>', e(line))
+
+
+def quote(lines, speakers=None):
+    """A dialogue is a blockquote of turns. `speakers` swaps the authored `A:`/`B:` labels for the
+    two pictures that name the people, so the learner sees who is talking instead of reading a letter.
+    Every `______` becomes a box the learner types into.
+    """
+    if speakers:
+        lines = [_speaker_turn(line, speakers) for line in lines]
+    return '<cosy-blockquote>' + '\n'.join(_with_gaps(line) for line in lines) + '</cosy-blockquote>'
+
+
+def _speaker_turn(line, speakers):
+    match = re.match(r'^\s*([AB])\s*:\s*', line)
+    if not match:
+        return line
+    return speakers[0 if match.group(1) == 'A' else 1] + ' ' + line[match.end():]
 
 
 def inp(placeholder, answer=None):
@@ -218,6 +257,21 @@ def with_table(slides, xml, which=0):
                 elements = list(elements) + [xml]
         out.append((title, stage, elements))
     return out
+
+
+def order(ident, items, hint=None):
+    """A word-order task: tap the words of a sentence in order. `items` is [(answer, words)].
+
+    `words` is the chip list, not the answer split on spaces: a French chip is «café ?» with its
+    space and a Russian one can be a whole noun, so a split would put a lone «?» in the bank.
+    """
+    rows = ''.join(
+        f'  <cosy-order-item answer="{e(answer)}" words="{e(" | ".join(words))}"/>\n'
+        for answer, words in items)
+    attrs = f'id="{ident}"'
+    if hint:
+        attrs += f' hint="{e(hint)}"'
+    return f'<cosy-order {attrs}>\n{rows}</cosy-order>'
 
 
 def table(ident, caption, head, rows, hint=None, bank=True):
@@ -416,12 +470,18 @@ _COSYDATA = None
 # the sense names it here rather than guessing from the default `pos`.
 _SENSE = {
     ('en', 'cold'): 'adjective',
+    # lesson 6 teaches the things, and COSYdata files the verb after the noun: without these two the
+    # deck reads «film — to record moving pictures with a camera» and «book — to reserve a seat».
+    ('en', 'film'): 'noun',
+    ('en', 'book'): 'noun',
 }
 
 
 # A dialogue is a blockquote with speaker turns in it (`A: Hello!`), which is how every language
-# writes its script. A pronunciation blockquote has no turns, so it stays unmarked.
+# writes its script, or with a picture speaker (`🤵 Un café, s'il vous plaît.`), which is how lesson 1
+# writes its two. A pronunciation blockquote has no turns, so it stays unmarked.
 _SPEAKER_TURN = re.compile(r'^\s*[^\W\d_]\s*:', re.M)
+_PICTURE_TURN = re.compile(r'^\s*[\U0001F000-\U0001FAFF]', re.M)
 DIALOGUE_STAGES = ('input', 'reading-listening')
 SPEAKING_STAGES = ('practice', 'freer-practice')
 LANGUAGE_BANNERS = ('vocabulary', 'dialogue', 'grammar')
@@ -448,6 +508,11 @@ STAGE_KINDS = {
     'pronunciation': 'pronunciation',
     'practice': 'practice',
     'cool-down': 'outro',
+    # The passage slide (lesson 3 onward) and a homework deck's last page were the only two stages
+    # with no kind, so they were the only slides in the week decks with no banner, though
+    # task-reading.jpg and task-outro.jpg were already in the tree.
+    'reading': 'reading',
+    'wrap-up': 'outro',
 }
 
 
@@ -473,7 +538,7 @@ def section_kind(stage, elements):
         return 'warm-up'
     if stage in DIALOGUE_STAGES:
         quotes = re.findall(r'<cosy-blockquote>(.*?)</cosy-blockquote>', body, re.S)
-        if any(len(_SPEAKER_TURN.findall(q)) >= 2 for q in quotes):
+        if any(len(_SPEAKER_TURN.findall(q)) >= 2 or len(_PICTURE_TURN.findall(q)) >= 2 for q in quotes):
             return 'dialogue'
     if stage == 'input' and ('cosy-match' in body or 'cosy-pairs' in body):
         return 'vocabulary'
@@ -509,8 +574,15 @@ def apply_section_banners(deck):
 
 
 def banner_path(lang, kind):
-    if kind in LANGUAGE_BANNERS:
-        return f'{MEDIA}banners/{lang}-{kind}.jpg'
+    """The language's own artwork when it exists, the English original otherwise.
+
+    Every kind is lettered in the five languages by `localise_banners.py`, so the check is on the
+    file rather than on a list: a language that has not been lettered yet keeps the English picture
+    instead of pointing at a missing file.
+    """
+    localised = f'{MEDIA}banners/{lang}-{kind}.jpg'
+    if os.path.exists(os.path.join(REPO, localised)):
+        return localised
     return f'{MEDIA}banners/task-{kind}.jpg'
 
 
@@ -625,7 +697,7 @@ def block_element(block, lang):
     if kind == 'img':
         return image(block[1], block[2], block[3] if len(block) > 3 else None)
     if kind == 'quote':
-        return quote(block[1])
+        return quote(block[1], block[2] if len(block) > 2 else None)
     if kind == 'inp':
         return inp(block[1], block[2] if len(block) > 2 else None)
     if kind == 'rec':

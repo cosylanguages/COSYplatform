@@ -47,6 +47,13 @@ def main(argv=None):
     ap.add_argument('dst')
     ap.add_argument('--max-side', type=int, default=880)
     ap.add_argument('--colors', type=int, default=128)
+    # A full figure works on a 260 px match card and is a sliver in a 56 x 42 word-list row, so a
+    # drawing that also needs a row icon is cropped a second time around its gesture: --square keeps
+    # a square of --side pixels centred on --focus (fractions of the image, default the middle).
+    ap.add_argument('--square', action='store_true',
+                    help='crop a square around the gesture, for the small word-list icon')
+    ap.add_argument('--side', type=int, default=420)
+    ap.add_argument('--focus', default='0.5,0.5', help='x,y centre of the square, 0..1')
     args = ap.parse_args(argv)
 
     im = flood_transparent(Image.open(args.src))
@@ -54,6 +61,14 @@ def main(argv=None):
     if not bbox:
         sys.exit('nothing left after removing the background')
     im = im.crop(bbox)
+
+    if args.square:
+        fx, fy = (float(part) for part in args.focus.split(','))
+        side = min(args.side, max(im.size))
+        cx, cy = im.width * fx, im.height * fy
+        left = round(min(max(cx - side / 2, 0), max(im.width - side, 0)))
+        top = round(min(max(cy - side / 2, 0), max(im.height - side, 0)))
+        im = im.crop((left, top, left + side, top + side))
 
     longest = max(im.size)
     if longest > args.max_side:

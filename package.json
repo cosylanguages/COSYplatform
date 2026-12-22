@@ -1,5 +1,6 @@
 {
   "name": "cosyplatform",
+  "license": "UNLICENSED",
   "private": true,
   "scripts": {
     "dev": "node scripts/sync-public-data.mjs && vite",
@@ -16,6 +17,7 @@
     "stats:build": "node scripts/build-platform-stats.js",
     "index:build": "node scripts/build-lesson-index.js",
     "stats:check": "node scripts/build-platform-stats.js --check",
+    "check:public-data": "node scripts/check-public-data.mjs",
     "audit:families": "node scripts/audit-course-families.js",
     "check:families": "node scripts/audit-course-families.js --check",
     "audit:english": "node scripts/audit-english-courses.js",
@@ -37,6 +39,7 @@
     "audit:shelf": "python3 scripts/shelf-parity.py --write",
     "audit:recycling": "python3 scripts/audit-recycling.py --write",
     "audit:coverage": "python3 scripts/audit-coverage.py --write",
+    "audit:interface": "node scripts/audit-lesson-interface.mjs",
     "audit:monolingual": "python3 scripts/audit-monolingual.py --write",
     "audit:language-identity": "python3 scripts/audit-language-identity.py",
     "check:language-identity": "python3 scripts/audit-language-identity.py --check",
@@ -47,7 +50,7 @@
     "chunks:build": "python3 scripts/build-chunk-registry.py",
     "chunks:plan": "python3 scripts/plan-retrieval.py",
     "seed:workbooks": "node scripts/seed-workbooks.js",
-    "validate": "npm run check:content && npm run check:lesson-xml && npm run check:languages && npm run check:language-identity && npm run check:protected && npm run check:workspace-schema && npm run stats:check && npm test",
+    "validate": "npm run check:content && npm run check:lesson-xml && npm run check:languages && npm run check:language-identity && npm run check:protected && npm run check:workspace-schema && npm run stats:check && npm run check:public-data && npm test",
     "audit:cross-level": "python3 scripts/grammar-ids/report_cross_level.py --manuals \"${COSYMANUALS:-/workspace/COSYmanuals}\" --write",
     "audit:grammar-ids": "python3 scripts/grammar-ids/check_grammar_ids.py --manuals \"${COSYMANUALS:-/workspace/COSYmanuals}\" --curricula curriculums",
     "audit:vocabulary-level": "python3 scripts/audit-vocabulary-level.py --cosydata \"${COSYDATA:-/workspace/COSYdata}\" --write",

@@ -37,6 +37,19 @@ test('an active per-course grant opens a course outside the profile language and
   assert.equal(auth.isCourseAccessible(course, profile), true);
 });
 
+test('a hidden course is refused to a student deep link and open to the founder', () => {
+  const auth = loadAuthGuard();
+  const profile = { role: 'student', language_access: ['en'], course_level: 'a1' };
+  const course = { id: 'pronunciation-en-a1', lang: 'en', level: 'a1', status: 'not_yet_available' };
+  auth.grantedCourseIds = new Set(['pronunciation-en-a1']);
+
+  // Hiding closes discovery and the deep link. It does not revoke a grant that
+  // already exists, because the hidden legacy A2 course still has learners on it.
+  assert.equal(auth.canAccessCourseId('pronunciation-en-a1', profile), false);
+  assert.equal(auth.isCourseAccessible(course, profile), true);
+  assert.equal(auth.isCourseAccessible(course, { role: 'founder' }), true);
+});
+
 test('a granted course can be opened by id even when the static manifest lacks it', () => {
   const auth = loadAuthGuard();
   const profile = { role: 'student', language_access: [], course_level: 'a1' };

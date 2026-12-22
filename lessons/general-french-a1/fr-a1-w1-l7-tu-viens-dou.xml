@@ -1,18 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <cosy-lesson id="fr-a1-w1-l7-tu-viens-dou" level="A1" language="fr"
-             title="Semaine 1 · Leçon 7 — Tu viens d’où ?" unit="Semaine 1 — Tu viens d’où ?">
-  <cosy-slide id="fr-a1-w1-l7-tu-viens-dou-s1" title="1. Tu viens d’où ?" stage="warm-up" banner="lessons/_media/banners/task-warm-up.jpg">
-    <cosy-instruction>👀 Regarde. 🎧 Écoute.</cosy-instruction>
-    <cosy-blockquote>A : Tu viens d’où ?
-    B : Je viens de Grèce. Et toi ?
-    A : Je viens d’Angleterre.
-    B : Tu parles grec ?
-    A : Un peu.
-    B : Ton grec est bon !</cosy-blockquote>
-    <cosy-instruction>🙋 Dis-le.</cosy-instruction>
-    <cosy-input placeholder="Je viens de … ."></cosy-input>
-    <cosy-instruction>🔁 Encore une fois. Doucement.</cosy-instruction>
-    <cosy-record time="60"/>
+             title="Semaine 1 · Leçon 7 — Pays, nationalités et langues" unit="Semaine 1 — Pays, nationalités et langues">
+  <cosy-slide id="fr-a1-w1-l7-tu-viens-dou-s1" title="1. Je viens de France et je parle français" stage="warm-up" banner="lessons/_media/banners/fr-a1-w1-l7-where-are-you-from.jpg">
+    <cosy-blockquote>A : Bonjour ! Je viens de France et je parle français.
+    B : Bonjour ! Je viens de <cosy-gap/> et je parle <cosy-gap/>.</cosy-blockquote>
   </cosy-slide>
 
   <cosy-slide id="fr-a1-w1-l7-tu-viens-dou-s2" title="2. Huit pays" stage="input" banner="lessons/_media/banners/fr-vocabulary.jpg">
@@ -29,13 +20,13 @@
       </cosy-match>
     <cosy-instruction>📚 8 mots. Lis ce qu’ils veulent dire.</cosy-instruction>
     <cosy-vocabulary title="Les pays" language="fr">
-      <cosy-vocabulary-item word="la Grèce" icon="lessons/_media/countries/flag-greece.svg" pos="noun" cosydata="fr:grece:noun" definition="Un pays d'Europe." example="La Grèce a de belles îles."/>
-      <cosy-vocabulary-item word="la France" icon="lessons/_media/countries/flag-france.svg" pos="noun" cosydata="fr:france:noun" definition="Un pays d’Europe." example="La France est connue pour sa culture et sa cuisine."/>
+      <cosy-vocabulary-item word="la Grèce" icon="lessons/_media/countries/flag-greece.svg" pos="noun" cosydata="" definition="un pays du sud de l’Europe"/>
+      <cosy-vocabulary-item word="la France" icon="lessons/_media/countries/flag-france.svg" pos="noun" cosydata="" definition="un pays de l’ouest de l’Europe"/>
       <cosy-vocabulary-item word="l’Italie" icon="lessons/_media/countries/flag-italy.svg" pos="noun" cosydata="" definition="un pays du sud de l’Europe"/>
-      <cosy-vocabulary-item word="la Russie" icon="lessons/_media/countries/flag-russia.svg" pos="noun" cosydata="fr:russie:noun" definition="Grand pays s'étendant sur l'Europe et l'Asie." example="La Russie est le plus grand pays du monde."/>
+      <cosy-vocabulary-item word="la Russie" icon="lessons/_media/countries/flag-russia.svg" pos="noun" cosydata="" definition="le plus grand pays du monde"/>
       <cosy-vocabulary-item word="l’Espagne" icon="lessons/_media/countries/flag-spain.svg" pos="noun" cosydata="" definition="un pays du sud-ouest de l’Europe"/>
       <cosy-vocabulary-item word="l’Allemagne" icon="lessons/_media/countries/flag-germany.svg" pos="noun" cosydata="" definition="un pays du centre de l’Europe"/>
-      <cosy-vocabulary-item word="le Portugal" icon="lessons/_media/countries/flag-portugal.svg" pos="noun" cosydata="fr:portugal:noun" definition="Pays de l'Europe." example="Le Portugal me fait rêver."/>
+      <cosy-vocabulary-item word="le Portugal" icon="lessons/_media/countries/flag-portugal.svg" pos="noun" cosydata="" definition="un pays à côté de l’Espagne"/>
       <cosy-vocabulary-item word="le Royaume-Uni" icon="lessons/_media/countries/flag-uk.svg" pos="noun" cosydata="" definition="le pays de Londres"/>
       </cosy-vocabulary>
     <cosy-instruction>↔️ Relie les paires.</cosy-instruction>
@@ -138,7 +129,7 @@
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/prepositions-pays-villes.html" label="La règle : pays et prépositions"/>
   </cosy-slide>
 
-  <cosy-slide id="fr-a1-w1-l7-tu-viens-dou-s5" title="5. Entraînement : mon pays" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+  <cosy-slide id="fr-a1-w1-l7-tu-viens-dou-s5" title="5. Entraînement : mon pays" stage="practice" banner="lessons/_media/banners/fr-practice.jpg">
     <cosy-instruction>✅ Tu as compris ?</cosy-instruction>
     <cosy-test>
           <cosy-test-question>
@@ -170,7 +161,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="fr-a1-w1-l7-tu-viens-dou-s6" title="6. Les sons : les pays" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+  <cosy-slide id="fr-a1-w1-l7-tu-viens-dou-s6" title="6. Les sons : les pays" stage="pronunciation" banner="lessons/_media/banners/fr-pronunciation.jpg">
     <cosy-instruction>🔊 Écoute. Répète avec moi.</cosy-instruction>
     <cosy-blockquote>Grèce /ɡʁɛs/ — « è » ouvert
     France /fʁɑ̃s/ — nasale
@@ -226,10 +217,10 @@
     A : Ha ! C’est vrai.</cosy-blockquote>
     <cosy-instruction>📚 4 mots. Lis ce qu’ils veulent dire.</cosy-instruction>
     <cosy-vocabulary title="Nouveaux mots" language="fr">
-      <cosy-vocabulary-item word="tradition" pos="noun" cosydata="fr:tradition:noun" definition="Ce que les personnes font depuis longtemps." example="Cette fête est une tradition."/>
-      <cosy-vocabulary-item word="fort" pos="adjective" cosydata="fr:fort:adjective" definition="Qui n'est pas faible." example="Cet athlète est très fort."/>
-      <cosy-vocabulary-item word="vrai" pos="adjective" cosydata="fr:vrai:adjective" definition="Qui est conforme à la réalité." example="C'est un objet vrai."/>
-      <cosy-vocabulary-item word="un peu" pos="adverb" cosydata="fr:un-peu:adverb" definition="Une petite quantité." example="Je parle un peu français."/>
+      <cosy-vocabulary-item word="tradition" pos="noun" cosydata="" definition="ce qu’un pays fait depuis longtemps" example="Le thé est une tradition anglaise."/>
+      <cosy-vocabulary-item word="fort" pos="noun" cosydata="" definition="puissant — pour le café" example="Le café grec est fort."/>
+      <cosy-vocabulary-item word="vrai" pos="noun" cosydata="" definition="correct" example="C’est vrai."/>
+      <cosy-vocabulary-item word="un peu" pos="noun" cosydata="" definition="pas beaucoup" example="Je parle un peu grec."/>
       </cosy-vocabulary>
     <cosy-instruction>✅ Tu as compris ?</cosy-instruction>
     <cosy-test>
@@ -256,7 +247,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="fr-a1-w1-l7-tu-viens-dou-s9" title="9. Pose des questions sur les pays" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+  <cosy-slide id="fr-a1-w1-l7-tu-viens-dou-s9" title="9. Pose des questions sur les pays" stage="practice" banner="lessons/_media/banners/fr-practice.jpg">
     <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
     <cosy-blockquote>A : Tu viens d’où ?
     B : Je viens du Portugal.
@@ -270,7 +261,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="fr-a1-w1-l7-tu-viens-dou-s10" title="10. Mon pays" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+  <cosy-slide id="fr-a1-w1-l7-tu-viens-dou-s10" title="10. Mon pays" stage="freer-practice" banner="lessons/_media/banners/fr-speaking.jpg">
     <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
     <cosy-blockquote>Je viens de … . Je parle … .
     Mon pays est … .
@@ -282,7 +273,7 @@
     <cosy-record time="120"/>
   </cosy-slide>
 
-  <cosy-slide id="fr-a1-w1-l7-tu-viens-dou-s11" title="11. La fin" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+  <cosy-slide id="fr-a1-w1-l7-tu-viens-dou-s11" title="11. La fin" stage="cool-down" banner="lessons/_media/banners/fr-outro.jpg">
     <cosy-instruction>✅ Aujourd’hui, tu sais :</cosy-instruction>
     <ul>
           <li>huit pays : la Grèce, la France, l’Italie, la Russie, l’Espagne, l’Allemagne, le Portugal, le Royaume-Uni ;</li>

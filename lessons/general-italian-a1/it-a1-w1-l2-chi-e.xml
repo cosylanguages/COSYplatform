@@ -1,25 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <cosy-lesson id="it-a1-w1-l2-chi-e" level="A1" language="it"
              title="Settimana 1 · Lezione 2 — Come stai? Chi è?" unit="Settimana 1 — Chi è?">
-  <cosy-slide id="it-w1l2-s1" title="1. Come stai? Chi è?" stage="warm-up" banner="lessons/_media/banners/task-warm-up.jpg">
+  <cosy-slide id="it-w1l2-s1" title="1. Come stai?" stage="warm-up" banner="lessons/_media/banners/it-a1-w1-l2-how-are-you.jpg">
     <cosy-instruction>👀 Guarda. 🎧 Ascolta.</cosy-instruction>
-    <cosy-image src="lessons/_media/people/woman.png" alt="Una donna che saluta" caption="È Anna."/>
-    <cosy-blockquote>A: Ciao! Come stai?
+    <p><strong>Come stai?</strong></p>
+    <ul>
+          <li>Bene.</li>
+          <li>Sto bene.</li>
+          <li>Tutto bene.</li>
+        </ul>
+    <cosy-instruction>🔁 Ora il dialogo.</cosy-instruction>
+    <cosy-blockquote>A: Ciao, Anna! Come stai?
     B: Sto bene, grazie. E tu?
-    A: Sto bene, grazie.
-    A: Chi è?
-    B: È Anna. È professoressa.
-    A: E lui, chi è?
-    B: È Nico. È studente.
-    A: Piacere!
-    B: Piacere!</cosy-blockquote>
-    <cosy-instruction>🙋 Chiedi e rispondi.</cosy-instruction>
-    <cosy-input placeholder="Come stai? Sto bene, grazie. · Chi è? È …"></cosy-input>
-    <cosy-instruction>🔁 Ancora una volta. Piano.</cosy-instruction>
-    <cosy-record time="60"/>
+    A: Bene, grazie!
+    B: Arrivederci!
+    A: Arrivederci!</cosy-blockquote>
+    <cosy-instruction>🙋 Rispondi. Poi chiedi.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Anna chiede: «Come stai?» Tu rispondi:</cosy-test-question-text>
+            <cosy-test-item correct="true">Sto bene.</cosy-test-item>
+            <cosy-test-item>Mi chiamo Anna.</cosy-test-item>
+            <cosy-test-item>Arrivederci.</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Vuoi chiedere ad Anna. Tu dici:</cosy-test-question-text>
+            <cosy-test-item correct="true">Come stai?</cosy-test-item>
+            <cosy-test-item>Sto bene.</cosy-test-item>
+            <cosy-test-item>Grazie.</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-input placeholder="Bene. / Sto bene. / Tutto bene."></cosy-input>
+    <cosy-instruction>🎧 Dillo.</cosy-instruction>
+    <cosy-record time="30"/>
   </cosy-slide>
 
-  <cosy-slide id="it-w1l2-s2" title="2. Le persone: otto parole nuove" stage="input" banner="lessons/_media/banners/it-vocabulary.jpg">
+  <cosy-slide id="it-w1l2-menu" title="2. Ripasso: il menù" stage="recycling" banner="lessons/_media/banners/it-warm-up.jpg">
+    <cosy-instruction>👀 Guarda il menù.</cosy-instruction>
+    <cosy-image src="lessons/_media/menus/it-menu.png" alt="Il menù del bar"/>
+    <cosy-instruction>🔁 Quattro parole della lezione 1.</cosy-instruction>
+    <cosy-pairs id="it-w1l2-menu-pairs">
+      <cosy-pair left="un caffè" right="una bevanda calda"/>
+      <cosy-pair left="un tè" right="una bevanda calda di foglie"/>
+      <cosy-pair left="una carta" right="si paga con lei"/>
+      <cosy-pair left="dei contanti" right="monete e banconote"/>
+      </cosy-pairs>
+    <cosy-instruction>🎧 Ascolta. Ordina un caffè.</cosy-instruction>
+    <cosy-blockquote>A: Buongiorno! Un caffè, per favore.
+    B: Ecco.
+    A: Grazie! Con la carta.
+    B: Grazie, arrivederci!</cosy-blockquote>
+    <cosy-record time="30"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-w1l2-s2" title="3. Le persone: otto parole nuove" stage="input" banner="lessons/_media/banners/it-vocabulary.jpg">
     <cosy-instruction>🔗 Parola → immagine.</cosy-instruction>
     <cosy-match id="it-w1l2-s2-match">
       <cosy-match-item src="lessons/_media/people/girl.png" alt="1" answer="la ragazza"/>
@@ -62,7 +96,7 @@
       </cosy-pairs>
   </cosy-slide>
 
-  <cosy-slide id="it-w1l2-s3" title="3. Il genere: il, lo, la, l' · un, uno, una" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">
+  <cosy-slide id="it-w1l2-s3" title="4. Il genere: il, lo, la, l' · un, uno, una" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">
     <cosy-instruction>🔵 maschile · 🟠 femminile</cosy-instruction>
     <ul>
           <li>Maschile: <strong>il</strong> ragazzo, <strong>il</strong> professore.</li>
@@ -123,7 +157,7 @@
     </cosy-table>
   </cosy-slide>
 
-  <cosy-slide id="it-w1l2-s4" title="4. Pratica: chi, è, lui, lei" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+  <cosy-slide id="it-w1l2-s4" title="5. Pratica: chi, è, lui, lei" stage="practice" banner="lessons/_media/banners/it-practice.jpg">
     <cosy-instruction>✅ Hai capito?</cosy-instruction>
     <cosy-test>
           <cosy-test-question>
@@ -155,7 +189,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="it-w1l2-s5" title="5. È … · Lui è … · Lei è …" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">
+  <cosy-slide id="it-w1l2-s5" title="6. È … · Lui è … · Lei è …" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">
     <cosy-instruction>🔑 È … · Lui è … · Lei è …</cosy-instruction>
     <p><strong>È</strong> Nico. <strong>Lui è</strong> studente.</p>
     <p><strong>È</strong> Anna. <strong>Lei è</strong> professoressa.</p>
@@ -185,7 +219,7 @@
     <cosy-input placeholder="Scrivi: È … . Lui è …"></cosy-input>
   </cosy-slide>
 
-  <cosy-slide id="it-w1l2-s6" title="6. Le doppie e gli articoli" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+  <cosy-slide id="it-w1l2-s6" title="7. Le doppie e gli articoli" stage="pronunciation" banner="lessons/_media/banners/it-pronunciation.jpg">
     <cosy-instruction>🔊 Le doppie si sentono. Leggi a voce alta.</cosy-instruction>
     <cosy-blockquote>ragazzo — doppia z: ragaz-zo
     professoressa — doppia s: profes-so-res-sa
@@ -213,7 +247,7 @@
     <cosy-record time="60"/>
   </cosy-slide>
 
-  <cosy-slide id="it-w1l2-s7" title="7. Chi o che cosa? Persona o cosa" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">
+  <cosy-slide id="it-w1l2-s7" title="8. Chi o che cosa? Persona o cosa" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">
     <cosy-instruction>🔑 Due domande, due usi.</cosy-instruction>
     <ul>
           <li><strong>Chi?</strong> → per le persone. « Chi è? » — « È Nicola. »</li>
@@ -246,7 +280,7 @@
       </cosy-sort>
   </cosy-slide>
 
-  <cosy-slide id="it-w1l2-s8" title="8. Il verbo essere: io, tu, lui, lei" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">
+  <cosy-slide id="it-w1l2-s8" title="9. Il verbo essere: io, tu, lui, lei" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">
     <cosy-instruction>🔑 Il verbo « essere » ha tre forme qui.</cosy-instruction>
     <ul>
           <li><strong>io sono</strong> — Sono Anna.</li>
@@ -278,7 +312,7 @@
     <cosy-input placeholder="Scrivi: Sono … . Sei … ."></cosy-input>
   </cosy-slide>
 
-  <cosy-slide id="it-w1l2-s9" title="9. Il dialogo: due bevande" stage="input" banner="lessons/_media/banners/it-dialogue.jpg">
+  <cosy-slide id="it-w1l2-s9" title="10. Il dialogo: due bevande" stage="input" banner="lessons/_media/banners/it-dialogue.jpg">
     <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
     <cosy-blockquote>A: Ciao!
     B: Buongiorno! Sono Anna. Tu sei Nicola?
@@ -322,7 +356,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="it-w1l2-s10" title="10. Presento due persone" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+  <cosy-slide id="it-w1l2-s10" title="11. Presento due persone" stage="freer-practice" banner="lessons/_media/banners/it-speaking.jpg">
     <cosy-instruction>🗣️ Presenta due persone.</cosy-instruction>
     <cosy-blockquote>A: Ciao!
     B: Ciao! Chi è?
@@ -336,9 +370,10 @@
     <cosy-record time="120"/>
   </cosy-slide>
 
-  <cosy-slide id="it-w1l2-s11" title="11. La fine" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+  <cosy-slide id="it-w1l2-s11" title="12. La fine" stage="cool-down" banner="lessons/_media/banners/it-outro.jpg">
     <cosy-instruction>✅ Oggi sai:</cosy-instruction>
     <ul>
+          <li>chiedere « Come stai? » e rispondere « Bene », « Sto bene », « Tutto bene »;</li>
           <li>otto parole per le persone: ragazzo, ragazza, uomo, donna, professore, professoressa, studente, studentessa;</li>
           <li>il genere: il, lo, la, l' · un, uno, una;</li>
           <li>chiedere « Chi è? » e rispondere « È … »;</li>

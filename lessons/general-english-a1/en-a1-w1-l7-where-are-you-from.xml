@@ -1,18 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <cosy-lesson id="en-a1-w1-l7-where-are-you-from" level="A1" language="en"
-             title="Week 1 · Lesson 7 — Where are you from?" unit="Week 1 — Where are you from?">
-  <cosy-slide id="en-a1-w1-l7-where-are-you-from-s1" title="1. Where are you from?" stage="warm-up" banner="lessons/_media/banners/task-warm-up.jpg">
-    <cosy-instruction>👀 Look. 🎧 Listen.</cosy-instruction>
-    <cosy-blockquote>A: Where are you from?
-    B: I’m from Greece. And you?
-    A: I’m from England.
-    B: Do you speak Greek?
-    A: A little.
-    B: Your Greek is good!</cosy-blockquote>
-    <cosy-instruction>🙋 Say it.</cosy-instruction>
-    <cosy-input placeholder="I’m from … ."></cosy-input>
-    <cosy-instruction>🔁 Once more. Slowly.</cosy-instruction>
-    <cosy-record time="60"/>
+             title="Week 1 · Lesson 7 — Countries, nationalities and languages" unit="Week 1 — Countries, nationalities and languages">
+  <cosy-slide id="en-a1-w1-l7-where-are-you-from-s1" title="1. I’m from France and I speak French" stage="warm-up" banner="lessons/_media/banners/en-a1-w1-l7-where-are-you-from.jpg">
+    <cosy-blockquote>A: Hello! I’m from France and I speak French.
+    B: Hello! I’m from <cosy-gap/> and I speak <cosy-gap/>.</cosy-blockquote>
   </cosy-slide>
 
   <cosy-slide id="en-a1-w1-l7-where-are-you-from-s2" title="2. Eight countries" stage="input" banner="lessons/_media/banners/en-vocabulary.jpg">
@@ -29,13 +20,13 @@
       </cosy-match>
     <cosy-instruction>📚 8 words. Read what they mean.</cosy-instruction>
     <cosy-vocabulary title="Countries" language="en">
-      <cosy-vocabulary-item word="Greece" icon="lessons/_media/countries/flag-greece.svg" pos="noun" cosydata="en:greece:noun" definition="A country in Southern Europe with many beautiful islands." example="I want to visit Greece."/>
-      <cosy-vocabulary-item word="France" icon="lessons/_media/countries/flag-france.svg" pos="noun" cosydata="en:france:noun" definition="a country in western Europe" example="The capital of France is a major European city."/>
-      <cosy-vocabulary-item word="Italy" icon="lessons/_media/countries/flag-italy.svg" pos="noun" cosydata="en:italy:noun" definition="a country in southern Europe" example="The capital of Italy is a historic city."/>
-      <cosy-vocabulary-item word="Russia" icon="lessons/_media/countries/flag-russia.svg" pos="noun" cosydata="en:russia:noun" definition="a very large northern country" example="Moscow is capital of Russia."/>
-      <cosy-vocabulary-item word="Spain" icon="lessons/_media/countries/flag-spain.svg" pos="noun" cosydata="en:spain:noun" definition="a sunny country in southern Europe" example="Madrid is capital of Spain."/>
-      <cosy-vocabulary-item word="Germany" icon="lessons/_media/countries/flag-germany.svg" pos="noun" cosydata="en:germany:noun" definition="a country in central Europe" example="Berlin is capital of Germany."/>
-      <cosy-vocabulary-item word="Portugal" icon="lessons/_media/countries/flag-portugal.svg" pos="noun" cosydata="en:portugal:noun" definition="a country west of Spain" example="Lisbon is capital of Portugal."/>
+      <cosy-vocabulary-item word="Greece" icon="lessons/_media/countries/flag-greece.svg" pos="noun" cosydata="" definition="a country in the south of Europe"/>
+      <cosy-vocabulary-item word="France" icon="lessons/_media/countries/flag-france.svg" pos="noun" cosydata="" definition="a country in the west of Europe"/>
+      <cosy-vocabulary-item word="Italy" icon="lessons/_media/countries/flag-italy.svg" pos="noun" cosydata="" definition="a country in the south of Europe"/>
+      <cosy-vocabulary-item word="Russia" icon="lessons/_media/countries/flag-russia.svg" pos="noun" cosydata="" definition="the biggest country in the world"/>
+      <cosy-vocabulary-item word="Spain" icon="lessons/_media/countries/flag-spain.svg" pos="noun" cosydata="" definition="a country in the south-west of Europe"/>
+      <cosy-vocabulary-item word="Germany" icon="lessons/_media/countries/flag-germany.svg" pos="noun" cosydata="" definition="a country in the middle of Europe"/>
+      <cosy-vocabulary-item word="Portugal" icon="lessons/_media/countries/flag-portugal.svg" pos="noun" cosydata="" definition="a country next to Spain"/>
       <cosy-vocabulary-item word="the UK" icon="lessons/_media/countries/flag-uk.svg" pos="noun" cosydata="" definition="the country of London"/>
       </cosy-vocabulary>
     <cosy-instruction>↔️ Join the pairs.</cosy-instruction>
@@ -221,10 +212,10 @@
     A: Ha! True.</cosy-blockquote>
     <cosy-instruction>📚 4 words. Read what they mean.</cosy-instruction>
     <cosy-vocabulary title="New words" language="en">
-      <cosy-vocabulary-item word="tradition" pos="noun" cosydata="en:tradition:noun" definition="a custom that people keep and pass on to others" example="Painting eggs is an old tradition."/>
-      <cosy-vocabulary-item word="strong" pos="adjective" cosydata="en:strong:adjective" definition="having powerful physical body or force" example="The strong horse pulled the cart."/>
-      <cosy-vocabulary-item word="true" pos="adjective" cosydata="en:true:adjective" definition="agreeing with facts; real and accurate" example="His story was true and honest."/>
-      <cosy-vocabulary-item word="a little" pos="adverb" cosydata="en:a-little:adverb" definition="To a small extent or degree." example="She speaks a little French."/>
+      <cosy-vocabulary-item word="tradition" pos="noun" cosydata="" definition="something a country does for a long time" example="Tea is an English tradition."/>
+      <cosy-vocabulary-item word="strong" pos="noun" cosydata="" definition="not weak — for coffee, very intense" example="Greek coffee is strong."/>
+      <cosy-vocabulary-item word="true" pos="noun" cosydata="" definition="correct" example="That is true."/>
+      <cosy-vocabulary-item word="a little" pos="noun" cosydata="" definition="not much" example="I speak a little Greek."/>
       </cosy-vocabulary>
     <cosy-instruction>✅ Did you get it?</cosy-instruction>
     <cosy-test>

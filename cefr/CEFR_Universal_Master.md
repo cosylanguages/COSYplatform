@@ -818,7 +818,7 @@ The repos' existing `domain` (course track), `theme` (lexical field) and `sub_th
 |---|---|
 | **cosyplatform** | **Canonical home of this file and its JSON version (`cefr/`).** Courses by language + level; lesson objectives = descriptor IDs; placement/diagnostic (7.5); student profile (7.9); access by language, course, level. |
 | **cosydata** | Read-only mirror of the CEFR JSON. Vocabulary and phrase lists tagged by level, theme, function; existing `theme` fields unchanged. |
-| **cosylanguages** | Level explainer pages, self-check ("I can" grid), practice filters by level/skill/theme, blog articles on levels; course-type catalog pages with level labels. |
+| **cosylanguages** | Level explainer pages, self-check ("I can" grid), practice filters by level/skill/theme, magazine articles on levels; course-type catalog pages with level labels. |
 | **cosytools** | Verbs, verbs + prepositions and grammar entries tagged by level of introduction; interactive practice filtered by level. |
 | **cosymanuals** | Manual skeletons per language and level: chapters organised by theme, function and can-do; grammar sequence from the language layer. |
 | **cosyevents** | Sessions tagged with level range, theme, use_domain, skill focus; converted into lessons with same tags; vocabulary duplicated to cosydata under correct level folder. |

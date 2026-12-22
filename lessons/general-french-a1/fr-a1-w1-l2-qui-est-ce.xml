@@ -1,25 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <cosy-lesson id="fr-a1-w1-l2-qui-est-ce" level="A1" language="fr"
              title="Semaine 1 · Leçon 2 — Comment vas-tu ? Qui est-ce ?" unit="Semaine 1 — Qui est-ce ?">
-  <cosy-slide id="fr-w1l2-s1" title="1. Comment vas-tu ? Qui est-ce ?" stage="warm-up" banner="lessons/_media/banners/task-warm-up.jpg">
+  <cosy-slide id="fr-w1l2-s1" title="1. Comment vas-tu ?" stage="warm-up" banner="lessons/_media/banners/fr-a1-w1-l2-how-are-you.jpg">
     <cosy-instruction>👀 Regarde. 🎧 Écoute.</cosy-instruction>
-    <cosy-image src="lessons/_media/people/woman.png" alt="Une femme qui salue" caption="C'est Anna."/>
-    <cosy-blockquote>A : Bonjour ! Comment vas-tu ?
+    <p><strong>Comment vas-tu ?</strong></p>
+    <ul>
+          <li>Bien.</li>
+          <li>Je vais bien.</li>
+          <li>Ça va.</li>
+        </ul>
+    <cosy-instruction>🔁 Maintenant le dialogue.</cosy-instruction>
+    <cosy-blockquote>A : Bonjour, Anna ! Comment vas-tu ?
     B : Je vais bien, merci. Et toi ?
-    A : Je vais bien, merci.
-    A : Qui est-ce ?
-    B : C'est Anna. Elle est professeure.
-    A : Et lui, qui est-ce ?
-    B : C'est Nico. Il est étudiant.
-    A : Enchanté !
-    B : Enchanté !</cosy-blockquote>
-    <cosy-instruction>🙋 Demande et réponds.</cosy-instruction>
-    <cosy-input placeholder="Comment vas-tu ? Je vais bien, merci. · Qui est-ce ? C'est …"></cosy-input>
-    <cosy-instruction>🔁 Encore une fois. Doucement.</cosy-instruction>
-    <cosy-record time="60"/>
+    A : Bien, merci !
+    B : Au revoir !
+    A : Au revoir !</cosy-blockquote>
+    <cosy-instruction>🙋 Réponds. Puis demande.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Anna demande : « Comment vas-tu ? » Tu réponds :</cosy-test-question-text>
+            <cosy-test-item correct="true">Je vais bien.</cosy-test-item>
+            <cosy-test-item>Je m’appelle Anna.</cosy-test-item>
+            <cosy-test-item>Au revoir.</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Tu veux demander à Anna. Tu dis :</cosy-test-question-text>
+            <cosy-test-item correct="true">Comment vas-tu ?</cosy-test-item>
+            <cosy-test-item>Ça va.</cosy-test-item>
+            <cosy-test-item>Merci.</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-input placeholder="Bien. / Je vais bien. / Ça va."></cosy-input>
+    <cosy-instruction>🎧 Dis-le.</cosy-instruction>
+    <cosy-record time="30"/>
   </cosy-slide>
 
-  <cosy-slide id="fr-w1l2-s2" title="2. Les personnes : huit nouveaux mots" stage="input" banner="lessons/_media/banners/fr-vocabulary.jpg">
+  <cosy-slide id="fr-w1l2-menu" title="2. Mise en route : la carte" stage="recycling" banner="lessons/_media/banners/fr-warm-up.jpg">
+    <cosy-instruction>👀 Regarde la carte.</cosy-instruction>
+    <cosy-image src="lessons/_media/menus/fr-menu.png" alt="Une carte de café"/>
+    <cosy-instruction>🔁 Quatre mots de la leçon 1.</cosy-instruction>
+    <cosy-pairs id="fr-w1l2-menu-pairs">
+      <cosy-pair left="un café" right="une boisson chaude"/>
+      <cosy-pair left="un thé" right="une boisson chaude de feuilles"/>
+      <cosy-pair left="une carte" right="on paie avec elle"/>
+      <cosy-pair left="des espèces" right="des pièces et des billets"/>
+      </cosy-pairs>
+    <cosy-instruction>🎧 Écoute. Commande un café.</cosy-instruction>
+    <cosy-blockquote>A : Bonjour ! Un café, s’il vous plaît.
+    B : Voilà.
+    A : Merci ! Par carte.
+    B : Merci, au revoir !</cosy-blockquote>
+    <cosy-record time="30"/>
+  </cosy-slide>
+
+  <cosy-slide id="fr-w1l2-s2" title="3. Les personnes : huit nouveaux mots" stage="input" banner="lessons/_media/banners/fr-vocabulary.jpg">
     <cosy-instruction>🔗 Mot → image.</cosy-instruction>
     <cosy-match id="fr-w1l2-s2-match">
       <cosy-match-item src="lessons/_media/people/girl.png" alt="1" answer="la fille"/>
@@ -62,7 +96,7 @@
       </cosy-pairs>
   </cosy-slide>
 
-  <cosy-slide id="fr-w1l2-s3" title="3. Le genre : le, la, l' · un, une" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
+  <cosy-slide id="fr-w1l2-s3" title="4. Le genre : le, la, l' · un, une" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
     <cosy-instruction>🔵 masculin · 🟠 féminin</cosy-instruction>
     <ul>
           <li>Masculin : <strong>le</strong> garçon, <strong>le</strong> professeur, <strong>un</strong> étudiant.</li>
@@ -116,7 +150,7 @@
     </cosy-table>
   </cosy-slide>
 
-  <cosy-slide id="fr-w1l2-s4" title="4. Pratique : qui, c'est, il est" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+  <cosy-slide id="fr-w1l2-s4" title="5. Pratique : qui, c'est, il est" stage="practice" banner="lessons/_media/banners/fr-practice.jpg">
     <cosy-instruction>✅ Tu as compris ?</cosy-instruction>
     <cosy-test>
           <cosy-test-question>
@@ -148,7 +182,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="fr-w1l2-s5" title="5. C'est … · Il est … · Elle est …" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
+  <cosy-slide id="fr-w1l2-s5" title="6. C'est … · Il est … · Elle est …" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
     <cosy-instruction>🔑 C'est … · Il est … · Elle est …</cosy-instruction>
     <p><strong>C'est</strong> Nico. <strong>Il est</strong> étudiant.</p>
     <p><strong>C'est</strong> Anna. <strong>Elle est</strong> professeure.</p>
@@ -178,7 +212,7 @@
     <cosy-input placeholder="Écris : C'est … . Il est …"></cosy-input>
   </cosy-slide>
 
-  <cosy-slide id="fr-w1l2-s6" title="6. L'élision et le -e muet" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+  <cosy-slide id="fr-w1l2-s6" title="7. L'élision et le -e muet" stage="pronunciation" banner="lessons/_media/banners/fr-pronunciation.jpg">
     <cosy-instruction>🔊 Trois règles, les mots de la leçon.</cosy-instruction>
     <p><strong>Élision.</strong> <em>le</em> et <em>la</em> perdent leur voyelle devant une voyelle ou un <em>h</em> muet : <em>l'homme</em>, <em>l'étudiant</em>, <em>l'étudiante</em>. Jamais devant une consonne : <em>le garçon</em>, <em>la fille</em>.</p>
     <p><strong>-e muet final.</strong> Il ne s'entend pas : <em>fille</em> [fij], <em>femme</em> [fam], <em>professeure</em> [pʁɔfɛsœʁ] — le féminin sonne comme le masculin <em>professeur</em>.</p>
@@ -213,7 +247,7 @@
     <cosy-record time="60"/>
   </cosy-slide>
 
-  <cosy-slide id="fr-w1l2-s7" title="7. Qui ou quoi ? Personne ou chose" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
+  <cosy-slide id="fr-w1l2-s7" title="8. Qui ou quoi ? Personne ou chose" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
     <cosy-instruction>🔑 Deux questions, deux emplois.</cosy-instruction>
     <ul>
           <li><strong>Qui ?</strong> → pour les personnes. « Qui est-ce ? » — « C'est Nicolas. »</li>
@@ -246,7 +280,7 @@
       </cosy-sort>
   </cosy-slide>
 
-  <cosy-slide id="fr-w1l2-s8" title="8. Le verbe être : je, tu, il, elle" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
+  <cosy-slide id="fr-w1l2-s8" title="9. Le verbe être : je, tu, il, elle" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
     <cosy-instruction>🔑 Le verbe « être » a trois formes ici.</cosy-instruction>
     <ul>
           <li><strong>je suis</strong> — Je suis Anna.</li>
@@ -278,7 +312,7 @@
     <cosy-input placeholder="Écris : Je suis … . Tu es … ."></cosy-input>
   </cosy-slide>
 
-  <cosy-slide id="fr-w1l2-s9" title="9. Le dialogue : deux boissons" stage="input" banner="lessons/_media/banners/fr-dialogue.jpg">
+  <cosy-slide id="fr-w1l2-s9" title="10. Le dialogue : deux boissons" stage="input" banner="lessons/_media/banners/fr-dialogue.jpg">
     <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
     <cosy-blockquote>A: Bonjour !
     B: Bonjour ! Je suis Anna. Tu es Nicolas ?
@@ -322,7 +356,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="fr-w1l2-s10" title="10. Je présente deux personnes" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+  <cosy-slide id="fr-w1l2-s10" title="11. Je présente deux personnes" stage="freer-practice" banner="lessons/_media/banners/fr-speaking.jpg">
     <cosy-instruction>🗣️ Présente deux personnes.</cosy-instruction>
     <cosy-blockquote>A: Bonjour !
     B: Bonjour ! Qui est-ce ?
@@ -336,9 +370,10 @@
     <cosy-record time="120"/>
   </cosy-slide>
 
-  <cosy-slide id="fr-w1l2-s11" title="11. La fin" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+  <cosy-slide id="fr-w1l2-s11" title="12. La fin" stage="cool-down" banner="lessons/_media/banners/fr-outro.jpg">
     <cosy-instruction>✅ Aujourd'hui tu sais :</cosy-instruction>
     <ul>
+          <li>demander « Comment vas-tu ? » et répondre « Bien », « Je vais bien », « Ça va » ;</li>
           <li>huit mots pour les personnes : garçon, fille, homme, femme, professeur, professeure, étudiant, étudiante ;</li>
           <li>le genre : le, la, l' · un, une ;</li>
           <li>demander « Qui est-ce ? » et répondre « C'est … » ;</li>

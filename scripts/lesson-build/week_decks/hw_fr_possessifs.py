@@ -113,5 +113,5 @@ SLIDES = [
 def build(lang=LANG):
     deck = Deck(lang, 'w1-hw', 'possessifs-mon-ma-mes', TITLE, UNIT, SLIDES)
     deck.homework = True
-    deck.homework_order = 3
+    deck.homework_order = 4
     return deck

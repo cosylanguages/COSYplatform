@@ -143,6 +143,17 @@ function checkRoadmapSequenceEntries() {
             );
             checkPassed = false;
           }
+
+          // A roadmap entry that names a deck which is not on disk sends the
+          // learner to "This lesson could not be loaded", and nothing else in CI
+          // resolves this path.
+          if (hasLessonFile && !fs.existsSync(path.join(ROOT_DIR, entry.lessonFile.trim()))) {
+            logError(
+              'Check 2 (Roadmap Entries)',
+              `In roadmaps/${rmFile} (entry #${idx + 1} "${entry.id || entry.title}"): lessonFile "${entry.lessonFile}" does not exist.`
+            );
+            checkPassed = false;
+          }
         });
       } catch (err) {
         logError('Check 2 (Roadmap Entries)', `Failed to parse JSON in roadmaps/${rmFile}: ${err.message}`);
@@ -305,6 +316,69 @@ function checkActiveCatalogRoadmaps() {
 }
 
 // ---------------------------------------------------------------------------
+// Check 6: Every Lesson File Is Listed By A Roadmap
+// ---------------------------------------------------------------------------
+function checkOrphanLessonFiles() {
+  console.log('\n🔍 Check 6: Lesson Files Listed By A Roadmap...');
+
+  const referenced = new Set();
+  const roadmapsDir = path.join(ROOT_DIR, 'roadmaps');
+  for (const rmFile of fs.readdirSync(roadmapsDir).filter(f => f.endsWith('.json'))) {
+    let data;
+    try {
+      data = JSON.parse(fs.readFileSync(path.join(roadmapsDir, rmFile), 'utf8'));
+    } catch (err) {
+      continue;
+    }
+    for (const entry of data.sequence || []) {
+      const lessonFile = (entry.lessonFile || '').trim();
+      if (lessonFile) referenced.add(lessonFile);
+    }
+  }
+
+  const allowedPath = path.join(ROOT_DIR, 'scripts', 'data', 'orphan-lessons.json');
+  let allowed = new Set();
+  if (fs.existsSync(allowedPath)) {
+    try {
+      allowed = new Set((JSON.parse(fs.readFileSync(allowedPath, 'utf8')).allowed || []).map(e => e.path));
+    } catch (err) {
+      logError('Check 6 (Orphan Lessons)', `scripts/data/orphan-lessons.json does not parse: ${err.message}`);
+      return;
+    }
+  }
+
+  const lessonsDir = path.join(ROOT_DIR, 'lessons');
+  const orphans = [];
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name === '_media') continue;
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(full);
+        continue;
+      }
+      if (!/\.(xml|json)$/i.test(entry.name) || entry.name === 'manifest.json') continue;
+      const relative = path.relative(ROOT_DIR, full).split(path.sep).join('/');
+      if (!referenced.has(relative) && !allowed.has(relative)) orphans.push(relative);
+    }
+  };
+  if (fs.existsSync(lessonsDir)) walk(lessonsDir);
+
+  if (orphans.length) {
+    for (const orphan of orphans.sort()) {
+      logError(
+        'Check 6 (Orphan Lessons)',
+        `${orphan} is not listed by any roadmap, so no learner can reach it. ` +
+        'List it in a roadmap, or declare it in scripts/data/orphan-lessons.json with a reason.'
+      );
+    }
+    return;
+  }
+
+  logSuccess('Check 6 (Orphan Lessons)', `Every lesson file is listed by a roadmap or declared (${allowed.size} declared).`);
+}
+
+// ---------------------------------------------------------------------------
 // Main Runner
 // ---------------------------------------------------------------------------
 function main() {
@@ -315,6 +389,7 @@ function main() {
   checkManifestFilesExist();
   checkOrphanCurriculums();
   checkActiveCatalogRoadmaps();
+  checkOrphanLessonFiles();
 
   console.log('\n---------------------------------------------------');
   if (hasErrors) {

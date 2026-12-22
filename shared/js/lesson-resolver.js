@@ -73,6 +73,20 @@
     }
 
     if (client) {
+      // 0. A deck published from the catalog wins over the repository file: the founder edits it in
+      // the browser, publish_lesson_draft stores it, and this is where a learner picks it up.
+      if (studentView) {
+        try {
+          const { data: published, error: publishedError } = await client
+            .rpc('get_published_lesson', { p_lesson_id: lessonPath });
+          if (!publishedError && typeof published === 'string' && published.trim()) {
+            return published;
+          }
+        } catch (e) {
+          // Not published, or the function is not installed yet: read the tables below.
+        }
+      }
+
       // 1. Try student_lesson_content for student role (RLS-guarded sanitized student body)
       if (studentView) {
         try {
@@ -165,6 +179,30 @@
     return data;
   }
 
+  /**
+   * Publish an edited deck from the catalog: one row for staff, one for learners, written together by
+   * `publish_lesson_draft`. The server checks that the caller may author lessons; this function only
+   * carries the body and its two labels.
+   */
+  async function publishLessonDraft(payload) {
+    const client = global.CosyAuth ? global.CosyAuth.client : null;
+    if (!client) throw new Error('Supabase client is not initialized.');
+    const lessonId = payload && payload.lesson_id;
+    const body = payload && payload.body;
+    if (!lessonId || !body) throw new Error('Missing required lesson data.');
+    const { data, error } = await client.rpc('publish_lesson_draft', {
+      p_lesson_id: lessonId,
+      p_body: body,
+      p_language: payload.language || null,
+      p_level: payload.level || null
+    });
+    if (error) {
+      console.error('[CosyLessons] Error publishing lesson:', error);
+      throw error;
+    }
+    return data;
+  }
+
   const CosyLessons = {
     loadLessonContent(lessonPath, role) {
       const client = global.CosyAuth ? global.CosyAuth.client : null;
@@ -173,6 +211,10 @@
 
     saveLessonToSupabase(payload) {
       return saveLessonToSupabase(payload);
+    },
+
+    publishLesson(payload) {
+      return publishLessonDraft(payload);
     },
 
     getLessonState(item, role) {

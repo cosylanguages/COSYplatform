@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="fr-a1-w1-hw-mots-de-la-classe" level="A1" language="fr" homework-order="1"
+             title="Semaine 1 · Devoir — Les quatre mots de la classe" unit="Semaine 1 — Premier contact">
+  <cosy-slide id="fr-a1-w1-hw-mots-de-la-classe-s1" title="Devoir : les quatre verbes du cours" stage="warm-up" homework="true">
+    <cosy-instruction>🏠 Devoir — tu travailles seul, sans professeur. Compte 10 minutes.</cosy-instruction>
+    <p>Sur chaque page du cours, quatre consignes reviennent : <strong>écoute</strong>, <strong>lis</strong>, <strong>écris</strong>, <strong>parle</strong>. Si tu comprends ces quatre verbes, tu sais toujours ce que le professeur attend de toi.</p>
+    <cosy-instruction>📋 Ce que tu vas faire</cosy-instruction>
+    <ul>
+          <li>1. Quatre images, quatre verbes.</li>
+          <li>2. Le verbe et la partie du corps.</li>
+          <li>3. Les quatre consignes du cours, à l’impératif.</li>
+          <li>4. Tu écoutes, tu répètes, tu t’enregistres.</li>
+          <li>5. Tu écris quatre phrases.</li>
+          <li>6. Tu vérifies ce que tu sais.</li>
+        </ul>
+    <cosy-instruction>🔁 Tu peux recommencer chaque étape autant de fois que tu veux. Rien n’est chronométré.</cosy-instruction>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-hw-mots-de-la-classe-s2" title="1. Quatre images, quatre verbes" stage="input" homework="true">
+    <cosy-instruction>🔗 Image → mot. Clique un mot, puis l’image.</cosy-instruction>
+    <cosy-match id="fr-hw1-classe-match">
+      <cosy-match-item src="lessons/_media/skills/listen.png" alt="1" answer="écouter"/>
+      <cosy-match-item src="lessons/_media/skills/read.png" alt="2" answer="lire"/>
+      <cosy-match-item src="lessons/_media/skills/write.png" alt="3" answer="écrire"/>
+      <cosy-match-item src="lessons/_media/skills/speak.png" alt="4" answer="parler"/>
+      </cosy-match>
+    <cosy-instruction>📖 Quatre verbes, quatre gestes.</cosy-instruction>
+    <cosy-vocabulary title="Les quatre verbes de la classe" language="fr">
+      <cosy-vocabulary-item word="écouter" pos="verbe" cosydata="fr:ecouter:verb" definition="entendre et faire attention aux sons" example="Écoutez la question."/>
+      <cosy-vocabulary-item word="lire" pos="verbe" cosydata="fr:lire:verb" definition="regarder des mots écrits et les comprendre" example="Je lis le menu."/>
+      <cosy-vocabulary-item word="écrire" pos="verbe" cosydata="fr:ecrire:verb" definition="faire des lettres avec un crayon ou un clavier" example="J’écris mon nom."/>
+      <cosy-vocabulary-item word="parler" pos="verbe" cosydata="fr:parler:verb" definition="dire des mots avec la bouche" example="Je parle français."/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Le verbe et ce qu’on utilise.</cosy-instruction>
+    <cosy-pairs id="fr-hw1-classe-pairs">
+      <cosy-pair left="écouter" right="les oreilles"/>
+      <cosy-pair left="lire" right="les yeux"/>
+      <cosy-pair left="écrire" right="la main"/>
+      <cosy-pair left="parler" right="la bouche"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-hw-mots-de-la-classe-s3" title="2. Les quatre consignes du cours" stage="practice" homework="true">
+    <p>En classe, le professeur ne dit pas « écouter » : il dit <strong>« Écoutez »</strong>. C’est l’impératif, et c’est la forme que tu lis sur les pages du cours.</p>
+    <cosy-instruction>👀 Remets l’impératif dans chaque trou.</cosy-instruction>
+    <cosy-table id="fr-hw1-classe-table" caption="De l’infinitif à la consigne" hint="👆 Choisis la forme, puis pose-la dans le trou.">
+      <cosy-table-head>
+        <cosy-table-cell>Le verbe</cosy-table-cell>
+        <cosy-table-cell>À l’impératif (vous)</cosy-table-cell>
+        <cosy-table-cell>Avec…</cosy-table-cell>
+      </cosy-table-head>
+      <cosy-table-row>
+        <cosy-table-cell>écouter</cosy-table-cell>
+        <cosy-table-cell gap="Écoutez"/>
+        <cosy-table-cell>la question</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>lire</cosy-table-cell>
+        <cosy-table-cell gap="Lisez"/>
+        <cosy-table-cell>le menu</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>écrire</cosy-table-cell>
+        <cosy-table-cell gap="Écrivez"/>
+        <cosy-table-cell>votre nom</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>parler</cosy-table-cell>
+        <cosy-table-cell gap="Parlez"/>
+        <cosy-table-cell>français</cosy-table-cell>
+      </cosy-table-row>
+    </cosy-table>
+    <cosy-instruction>✅ Trois questions.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Le professeur dit « Lisez le menu ». Tu …</cosy-test-question-text>
+            <cosy-test-item correct="true">regardes des mots écrits</cosy-test-item>
+            <cosy-test-item>parles</cosy-test-item>
+            <cosy-test-item>écoutes</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>« Parlez français » veut dire …</cosy-test-question-text>
+            <cosy-test-item correct="true">tu utilises la bouche</cosy-test-item>
+            <cosy-test-item>tu utilises les yeux</cosy-test-item>
+            <cosy-test-item>tu utilises les oreilles</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Pour écrire, tu utilises …</cosy-test-question-text>
+            <cosy-test-item correct="true">la main</cosy-test-item>
+            <cosy-test-item>les oreilles</cosy-test-item>
+            <cosy-test-item>les yeux</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-hw-mots-de-la-classe-s4" title="3. Écoute, répète, enregistre" stage="pronunciation" homework="true">
+    <cosy-instruction>🎧 Dis chaque verbe trois fois, lentement, puis à vitesse normale.</cosy-instruction>
+    <cosy-blockquote>écouter [ekute]
+    lire [liʁ]
+    écrire [ekʁiʁ]
+    parler [paʁle]</cosy-blockquote>
+    <p>Les quatre verbes finissent par <strong>-er</strong> ou <strong>-re</strong> : le <strong>e</strong> final ne s’entend pas. <em>écouter</em> [ekute], pas « écoutez-r ».</p>
+    <cosy-record time="30"/>
+    <cosy-instruction>🔁 Réécoute-toi : entends-tu les quatre verbes séparément ?</cosy-instruction>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-hw-mots-de-la-classe-s5" title="4. À toi : lis les consignes à voix haute" stage="practice" homework="true">
+    <cosy-instruction>🗣️ Lis les quatre consignes du cours. Ce sont celles que tu verras toute l’année.</cosy-instruction>
+    <cosy-blockquote>Écoutez la question.
+    Lisez le menu.
+    Écrivez votre nom.
+    Parlez français.</cosy-blockquote>
+    <p>Quatre phrases, quatre verbes : <strong>écoutez</strong>, <strong>lisez</strong>, <strong>écrivez</strong>, <strong>parlez</strong>.</p>
+    <cosy-record time="45"/>
+    <cosy-instruction>📤 C’est cet enregistrement que tu envoies au professeur.</cosy-instruction>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-hw-mots-de-la-classe-s6" title="5. Vérifie" stage="freer-practice" homework="true">
+    <cosy-instruction>✅ Quatre questions, puis quatre phrases à écrire.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Tu entends des mots : tu …</cosy-test-question-text>
+            <cosy-test-item correct="true">écoutes</cosy-test-item>
+            <cosy-test-item>lis</cosy-test-item>
+            <cosy-test-item>écris</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Tu regardes des mots écrits : tu …</cosy-test-question-text>
+            <cosy-test-item correct="true">lis</cosy-test-item>
+            <cosy-test-item>parles</cosy-test-item>
+            <cosy-test-item>écoutes</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Tu fais des lettres avec un crayon : tu …</cosy-test-question-text>
+            <cosy-test-item correct="true">écris</cosy-test-item>
+            <cosy-test-item>parles</cosy-test-item>
+            <cosy-test-item>écoutes</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>« Écrivez votre nom » : tu prends …</cosy-test-question-text>
+            <cosy-test-item correct="true">la main</cosy-test-item>
+            <cosy-test-item>les oreilles</cosy-test-item>
+            <cosy-test-item>la bouche</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-essay>
+          <cosy-essay-topic>Écris quatre phrases : une avec « écouter », une avec « lire », une avec « écrire », une avec « parler ». Exemple : « J’écoute le professeur. Je lis le menu. J’écris mon nom. Je parle français. »</cosy-essay-topic>
+        </cosy-essay>
+  </cosy-slide>
+
+  <cosy-slide id="fr-a1-w1-hw-mots-de-la-classe-s7" title="6. La fin" stage="wrap-up" homework="true">
+    <cosy-instruction>✅ Maintenant tu sais :</cosy-instruction>
+    <ul>
+          <li><strong>écouter</strong> — les oreilles : <em>Écoutez la question.</em></li>
+          <li><strong>lire</strong> — les yeux : <em>Lisez le menu.</em></li>
+          <li><strong>écrire</strong> — la main : <em>Écrivez votre nom.</em></li>
+          <li><strong>parler</strong> — la bouche : <em>Parlez français.</em></li>
+        </ul>
+    <p>Ces quatre mots sont la consigne de toutes les pages du cours : si tu les reconnais, tu sais toujours quoi faire.</p>
+    <cosy-instruction>🏠 Devoir terminé. Envoie ton enregistrement au professeur.</cosy-instruction>
+  </cosy-slide>
+</cosy-lesson>

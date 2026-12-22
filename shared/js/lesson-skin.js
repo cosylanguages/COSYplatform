@@ -104,9 +104,29 @@
   }
 
   var DIALOGUE_LINE = /^\s*([A-Z])\s*:\s*(.+)$/;
+  // A deck may name a speaker with a picture instead of a letter (`🤵 Un café, s'il vous plaît.`),
+  // which is how lesson 1's dialogues are written: at A1 a letter is a label to decode and a face is
+  // not. One marker is a base pictograph plus any skin tone, variation selector or ZWJ join.
+  var PICTURE_LINE = /^\s*((?:\p{Extended_Pictographic}|\p{Emoji_Modifier}|\uFE0F|\u200D)+)\s+(.+)$/u;
   var NUMBERED_LINE = /^\s*(\d+)\s*[.)]\s*(.+)$/;
   var BULLET_LINE = /^\s*[-•*]\s+(.+)$/;
   var CHUNK_LINE = /(\.\.\.|…)\s*$/;
+
+  /** One turn: who speaks and what they say, from either kind of marker. */
+  function turn(line) {
+    var letter = DIALOGUE_LINE.exec(line);
+    if (letter) return { who: letter[1], text: letter[2] };
+    var picture = PICTURE_LINE.exec(line);
+    if (picture) return { who: picture[1], text: picture[2], picture: true };
+    return null;
+  }
+
+  /** Every line is a turn and at least two people speak. One emoji marker is a note, not a dialogue. */
+  function pictureDialogue(turns) {
+    if (!turns.length || turns.some(function (t) { return !t; })) return false;
+    var who = turns.map(function (t) { return t.who; }).filter(function (w, i, all) { return all.indexOf(w) === i; });
+    return who.length >= 2;
+  }
 
   function lines(text) {
     return String(text || '').split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
@@ -117,6 +137,7 @@
     var ls = lines(text);
     if (!ls.length) return { kind: 'empty', lines: ls };
     if (ls.length >= 2 && ls.every(function (l) { return DIALOGUE_LINE.test(l); })) return { kind: 'dialogue', lines: ls };
+    if (ls.length >= 2 && pictureDialogue(ls.map(turn))) return { kind: 'dialogue', lines: ls };
     if (ls.length >= 2 && ls.every(function (l) { return NUMBERED_LINE.test(l); })) return { kind: 'questions', lines: ls };
     var withHead = /^[^:\n]{2,40}:\s*$/.test(ls[0]) && ls.slice(1).every(function (l) { return BULLET_LINE.test(l); });
     if (withHead) return { kind: 'overview', lines: ls };
@@ -126,22 +147,28 @@
     return { kind: 'note', lines: ls };
   }
 
-  function dialogue(ls) {
+  /**
+   * `inline(text)` turns a line's text into HTML, and defaults to escaping it. A caller passes one
+   * when the line carries something to draw: a dialogue blank is a box the learner types into, so
+   * the text arrives with `\u0001<n>\u0001` placeholders and the caller swaps them for controls.
+   */
+  function dialogue(ls, inline) {
     var speakers = [];
     var out = ls.map(function (l) {
-      var m = DIALOGUE_LINE.exec(l);
-      var who = m[1];
+      var m = turn(l);
+      var who = m.who;
       if (speakers.indexOf(who) === -1) speakers.push(who);
       var side = speakers.indexOf(who) % 2 === 0 ? 'a' : 'b';
-      return '<div class="ls-bubble ls-bubble--' + side + '"><span class="ls-bubble__who">' + esc(who) + '</span>' +
-        '<p>' + esc(m[2]) + '</p></div>';
+      var face = m.picture ? ' ls-bubble__who--picture' : '';
+      return '<div class="ls-bubble ls-bubble--' + side + '"><span class="ls-bubble__who' + face + '">' + esc(who) + '</span>' +
+        '<p>' + inline(m.text) + '</p></div>';
     });
     return '<div class="ls-dialogue" role="list">' + out.join('') + '</div>';
   }
 
-  function questions(ls) {
+  function questions(ls, inline) {
     return '<ol class="ls-questions">' + ls.map(function (l) {
-      return '<li>' + esc(NUMBERED_LINE.exec(l)[2]) + '</li>';
+      return '<li>' + inline(NUMBERED_LINE.exec(l)[2]) + '</li>';
     }).join('') + '</ol>';
   }
 
@@ -167,15 +194,16 @@
   /** Blockquote element -> the best-fitting component. */
   function blockquote(text, opts) {
     opts = opts || {};
+    var inline = typeof opts.inline === 'function' ? opts.inline : esc;
     var c = classify(text);
     switch (c.kind) {
       case 'empty': return '';
-      case 'dialogue': return dialogue(c.lines);
-      case 'questions': return questions(c.lines);
+      case 'dialogue': return dialogue(c.lines, inline);
+      case 'questions': return questions(c.lines, inline);
       case 'overview': return overview(c.lines);
       case 'bullets': return '<ul class="ls-bullets">' + c.lines.map(function (l) { return '<li>' + esc(BULLET_LINE.exec(l)[1]) + '</li>'; }).join('') + '</ul>';
       case 'wordlist': return wordlist(c.lines, opts.title || (c.lines.some(function (l) { return CHUNK_LINE.test(l); }) ? L('chunks', 'Useful chunks') : ''));
-      default: return '<div class="ls-note">' + c.lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>';
+      default: return '<div class="ls-note">' + c.lines.map(function (l) { return '<p>' + inline(l) + '</p>'; }).join('') + '</div>';
     }
   }
 
@@ -541,7 +569,7 @@
   /** Wrap a card's body so the stylesheet can scope itself. */
   function slideShell(slide, index, total, bodyHtml, opts) {
     return '<article class="ls-slide">' + slideHeader(slide, index, total, opts) + slideBanner(slide) +
-      '<div class="ls-body">' + bodyHtml + '</div></article>';
+      '<div class="ls-body">' + bodyHtml + '</div>' + slideCredits(slide, bodyHtml) + '</article>';
   }
 
   /** Wide artwork across the top of a slide; the deck sets it with `banner="lessons/_media/..."`. */
@@ -549,6 +577,67 @@
     var src = safeMediaSrc(slide && slide.banner);
     if (!src) return '';
     return '<figure class="ls-banner"><img src="' + esc(src) + '" alt="' + esc((slide && slide.bannerAlt) || '') + '" data-slide-banner></figure>';
+  }
+
+  // ── Picture credits ────────────────────────────────────────────────────────────
+  // Where the pictures in a lesson come from. A slide states the sources it actually shows, the way
+  // a published page lists its photographs, so the line is a fact about this slide rather than a
+  // licence block pasted on every page. Only our own media is classified: a deck that points at a
+  // stock photo gets no line, because naming a source we cannot verify would be worse than silence.
+  var PICTURE_SOURCES = [
+    // The owner's artwork: the slide banners and the commissioned week-1 word pictures.
+    { key: 'gemini', test: /^lessons\/_media\/banners\// },
+    { key: 'gemini', test: /^lessons\/_media\/week1\/(?:greeting-[1-7]-|cafe-)/ },
+    // The four classroom verbs of the week-1 homework: listen, read, write, speak.
+    { key: 'gemini', test: /^lessons\/_media\/skills\// },
+    // OpenMoji, unmodified, CC BY-SA 4.0 — see lessons/_media/CREDITS.md.
+    { key: 'openmoji', test: /^lessons\/_media\/week2\// },
+    { key: 'openmoji', test: /^lessons\/_media\/week1\/greeting-(?:8|9)-/ },
+    // Everything else under lessons/_media is drawn by scripts/lesson-build/make_*_media.py.
+    { key: 'cosy', test: /^lessons\/_media\// }
+  ];
+  var SOURCE_LABELS = {
+    gemini: ['srcGemini', 'Images generated with Gemini'],
+    openmoji: ['srcOpenMoji', 'OpenMoji (CC BY-SA 4.0)'],
+    cosy: ['srcCosy', 'Drawn for COSY']
+  };
+
+  /** Source keys used by one slide, in a stable order, once each. */
+  function pictureSources(slide, html) {
+    var srcs = [];
+    if (slide && slide.banner) srcs.push(String(slide.banner));
+    var body = String(html || '');
+    var re = /\bsrc\s*=\s*"([^"]+)"/g, m;
+    while ((m = re.exec(body))) srcs.push(m[1]);
+    var seen = {}, out = [];
+    for (var i = 0; i < srcs.length; i += 1) {
+      var path = srcs[i].split(/[?#]/)[0];
+      for (var j = 0; j < PICTURE_SOURCES.length; j += 1) {
+        if (!PICTURE_SOURCES[j].test.test(path)) continue;
+        if (!seen[PICTURE_SOURCES[j].key]) { seen[PICTURE_SOURCES[j].key] = true; out.push(PICTURE_SOURCES[j].key); }
+        break;
+      }
+    }
+    return out;
+  }
+
+  /**
+   * The closing slide of a deck already carries its own `lesson-credit` paragraph naming the
+   * pictures, so that page only adds what it does not already say: the banner.
+   */
+  function slideCredits(slide, html) {
+    var body = String(html || '');
+    var keys = pictureSources(slide, body);
+    if (/lesson-credit/.test(body)) {
+      keys = keys.filter(function (k) { return k === 'gemini'; });
+    }
+    if (!keys.length) return '';
+    var labels = keys.map(function (k) {
+      var pair = SOURCE_LABELS[k];
+      return esc(L(pair[0], pair[1]));
+    }).join(' · ');
+    return '<footer class="ls-credit"><span class="ls-credit__h">' + esc(L('sources', 'Sources')) +
+      '</span><span class="ls-credit__v">' + labels + '</span></footer>';
   }
 
   // A banner is decoration. If the artwork is not deployed the figure is dropped, so a deck that
@@ -614,6 +703,7 @@
     stageInfo: stageInfo, cleanTitle: cleanTitle, classify: classify,
     slideHeader: slideHeader, instruction: instruction, blockquote: blockquote, reading: reading, embed: embed, sources: sources, embedSrc: embedSrc, embedWatch: embedWatch,
     slideShell: slideShell, label: L, block: block, hasBlock: hasBlock, cardList: cardList, lessonOverview: lessonOverview, teacherNotes: teacherNotes, choiceCards: choiceCards, wheel: wheel, hydrate: hydrate, escapeHtml: esc,
-    safeMediaSrc: safeMediaSrc, imageFigure: imageFigure, slideBanner: slideBanner
+    safeMediaSrc: safeMediaSrc, imageFigure: imageFigure, slideBanner: slideBanner,
+    slideCredits: slideCredits, pictureSources: pictureSources
   };
 }));

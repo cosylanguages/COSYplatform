@@ -1,0 +1,41 @@
+{
+  "_note": "Lesson files that no roadmap lists on purpose. scripts/check-content-integrity.js fails on any deck outside this list, because a deck nobody lists is material no learner can reach. Add an entry with a reason rather than deleting the file.",
+  "allowed": [
+    {
+      "path": "lessons/english-b2/relaxation-and-hygge.json",
+      "reason": "Legacy single-deck folder. Still indexed by data/lesson-index.json, so the material picker can open it by path, but no course lists it."
+    },
+    {
+      "path": "lessons/english-c1/opposites-attract.json",
+      "reason": "Legacy single-deck folder, same as english-b2: indexed, not part of any roadmap."
+    },
+    {
+      "path": "lessons/spoken-en/always-watched-in-a-crowd.json",
+      "reason": "Club deck dropped when the spoken-en roadmaps were rebuilt from the curriculum; kept for reference."
+    },
+    {
+      "path": "lessons/spoken-en/as-it-was.json",
+      "reason": "Song lesson dropped when the spoken-en roadmaps were rebuilt from the curriculum; kept for reference."
+    },
+    {
+      "path": "lessons/spoken-en/california-dreaming.json",
+      "reason": "Song lesson dropped when the spoken-en roadmaps were rebuilt from the curriculum; kept for reference."
+    },
+    {
+      "path": "lessons/spoken-en/einstein-passionately-curious-quote.json",
+      "reason": "Quote lesson dropped when the spoken-en roadmaps were rebuilt from the curriculum; kept for reference."
+    },
+    {
+      "path": "lessons/spoken-en/its-getting-better.json",
+      "reason": "Song lesson dropped when the spoken-en roadmaps were rebuilt from the curriculum; kept for reference."
+    },
+    {
+      "path": "lessons/spoken-en/make-your-own-kind-of-music.json",
+      "reason": "Song lesson dropped when the spoken-en roadmaps were rebuilt from the curriculum; kept for reference."
+    },
+    {
+      "path": "lessons/spoken-fr/l-aide-active-a-mourir.json",
+      "reason": "Discussion deck dropped when the spoken-fr roadmap was rebuilt; kept for reference."
+    }
+  ]
+}

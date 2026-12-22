@@ -67,6 +67,25 @@
 .ls-bubble--b { align-self: flex-end; flex-direction: row-reverse; }
 .ls-bubble--b p { background: #f9e6df; border-radius: 16px 16px 4px 16px; }
 .ls-bubble--b .ls-bubble__who { background: #c4623f; }
+/* A picture speaker is the picture, not a badge: no disc behind it, and big enough to read as a face. */
+.ls-bubble .ls-bubble__who--picture { background: none; width: 34px; height: 34px; font-size: 1.6rem; color: var(--ls-ink, #2b2b2b); }
+
+/* A blank in a sentence is a box: the learner types the missing word where it belongs, so the box
+   sits on the line's baseline and grows with its content rather than pushing the text down. */
+.cosy-gap { display: inline-flex; align-items: baseline; gap: 4px; vertical-align: baseline; }
+.cosy-gap__input {
+  font: inherit; line-height: 1.3; color: inherit;
+  background: rgba(0, 0, 0, 0.04);
+  border: 0; border-bottom: 2px dashed var(--ls-sage, #4c7c6b);
+  border-radius: 4px 4px 0 0;
+  padding: 0 6px; margin: 0 2px; min-width: 4.5em; max-width: 14em;
+  text-align: center; vertical-align: baseline;
+}
+.cosy-gap__input:focus { outline: none; background: #fff; border-bottom-style: solid; box-shadow: 0 0 0 3px rgba(76, 124, 107, 0.18); }
+.cosy-gap__input:disabled { opacity: 0.9; color: var(--ls-ink, #2b2b2b); background: rgba(76, 124, 107, 0.08); border-bottom-style: solid; }
+.cosy-gap__input.is-correct { background: #e8f5ec; border-bottom-color: #2f7a4f; }
+.cosy-gap__input.is-wrong { background: #fdecec; border-bottom-color: #b4453c; }
+.cosy-gap__key { font-size: 0.78em; font-weight: 700; color: var(--ls-sage, #4c7c6b); }
 
 /* ── Overview & note ──────────────────────────────────── */
 .ls-overview { background: var(--ls-cream); border: 1px solid var(--ls-rule); border-radius: var(--ls-radius); padding: 14px 20px; }
@@ -222,7 +241,7 @@
 .cosy-table__cell.is-head { font-weight: 700; color: var(--ls-sage-dark, #375742); }
 .cosy-table__cell.is-gap { width: 1%; white-space: nowrap; background: rgba(12, 162, 176, .06); }
 .cosy-table__slot {
-  width: 7.5em; max-width: 100%; padding: 5px 8px; border: 0; border-bottom: 2px dashed rgba(12, 162, 176, .55);
+  width: auto; min-width: 7.5em; max-width: 100%; padding: 5px 8px; border: 0; border-bottom: 2px dashed rgba(12, 162, 176, .55);
   border-radius: 4px 4px 0 0; background: transparent; font: inherit; font-weight: 650; text-align: center;
   color: var(--ls-ink, #16323a);
 }
@@ -248,6 +267,40 @@
 .cosy-table__btn.is-ghost { background: transparent; color: var(--ls-soft, #6b6b6b); font-weight: 600; }
 .cosy-table__score { font-size: .9rem; font-weight: 700; color: var(--ls-sage-dark, #375742); }
 .cosy-table__score.is-full { color: #2f9e57; }
+
+/* Put the words in order (cosy-order) — the line is the sentence, the bank is the word box.
+   The line only colours when the last word lands, so a half-built sentence is never marked. */
+.cosy-order { margin: 18px 0 6px; }
+.cosy-order__hint { margin: 0 0 12px; font-size: .88rem; color: var(--ls-soft, #6b6b6b); }
+.cosy-order__item { margin: 0 0 12px; padding: 10px 12px 8px; border-radius: var(--ls-radius, 14px);
+  background: var(--ls-paper, #fffdf7); border: 1px solid var(--ls-rule, rgba(65, 107, 73, .14)); }
+.cosy-order__line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  min-height: 46px; margin: 0 0 10px; padding: 4px 6px 8px;
+  border-bottom: 2px dashed rgba(12, 162, 176, .45); }
+.cosy-order__line:empty::before { content: '…'; color: rgba(12, 162, 176, .45); font-weight: 700; }
+.cosy-order__line.is-ok { border-bottom-color: #2f9e57; background: #f1faf4; border-radius: 10px 10px 0 0; }
+.cosy-order__line.is-bad { border-bottom-color: #d9534f; background: #fdf2f2; border-radius: 10px 10px 0 0; }
+.cosy-order__bank { display: flex; flex-wrap: wrap; gap: 8px; }
+.cosy-order__chip {
+  padding: 7px 14px; border-radius: 10px; border: 1px solid #e2dfd4; background: #fff;
+  color: var(--ls-ink, #16323a); font: inherit; font-size: .95rem; cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.cosy-order__chip:hover { border-color: #b7e3e8; }
+.cosy-order__chip.is-placed { background: #e6f4f5; border-color: #b7e3e8; }
+.cosy-order__chip:focus-visible { outline: 2px solid #0CA2B0; outline-offset: 1px; }
+.cosy-order__feedback { margin: 8px 0 0; min-height: 1.1em; font-size: .88rem; font-weight: 600; }
+.cosy-order__feedback.is-ok { color: #2f9e57; }
+.cosy-order__feedback.is-bad { color: #c0504d; }
+.cosy-order__answer { margin: 6px 0 0; font-size: .9rem; font-weight: 700; color: var(--ls-sage-dark, #375742); }
+.cosy-order__foot { display: flex; align-items: center; gap: 12px; }
+.cosy-order__clear {
+  padding: 6px 16px; border-radius: 999px; border: 0; background: transparent;
+  color: var(--ls-soft, #6b6b6b); font: inherit; font-weight: 600; font-size: .88rem; cursor: pointer;
+}
+.cosy-order__clear:hover { background: rgba(65, 107, 73, .08); }
+.cosy-order__score { font-size: .9rem; font-weight: 700; color: var(--ls-sage-dark, #375742); }
+.cosy-order__score.is-full { color: #2f9e57; }
 
 /* Match the pictures (cosy-match) */
 .cosy-match { margin: 18px 0 6px; }
@@ -585,3 +638,84 @@ body:has([data-ecosystem-strip]) .cosy-teach { bottom: 84px; }
 .ls-sources__t { font-weight: 600; }
 .ls-sources__m { display: block; color: #7d857b; font-size: .78rem; }
 .ls-sources__note { margin: 8px 0 0; font-size: .74rem; color: #8a9187; font-style: italic; }
+
+/* Wide artwork across the top of a slide. The deck names a 1344 x 756 picture and the slide shows
+   it whole: the artwork carries a sentence, so a fixed-height crop would cut the words the lesson
+   is about. A card that wants it edge to edge sets `overflow: hidden` and no padding. */
+.ls-banner { margin: 0; }
+.ls-banner img { display: block; width: 100%; height: auto; }
+
+/* Picture credit under a slide that shows pictures: quiet, two lines, the shape a published page
+   uses ("Sources:" then the credit). Never a box — it is a footnote, not a task. */
+.ls-credit { margin: 22px 0 0; padding-top: 10px; border-top: 1px solid var(--ls-rule); color: #8a8577; font-size: .76rem; line-height: 1.45; }
+.ls-credit__h { display: block; font-weight: 600; }
+.ls-credit__v { display: block; }
+
+/* Instant grading: an answer is marked the moment it is given, never by a Check button. */
+.cosy-feedback { display: block; margin-top: 4px; font-size: .78rem; font-weight: 600; min-height: 1em; }
+.cosy-feedback.is-correct { color: var(--cosy-semantic-success); }
+.cosy-feedback.is-wrong { color: var(--cosy-semantic-error); }
+input.is-correct, select.is-correct { border-color: var(--cosy-semantic-success) !important; background: var(--cosy-semantic-success-light); }
+input.is-wrong, select.is-wrong { border-color: var(--cosy-semantic-error) !important; background: var(--cosy-semantic-error-light); }
+.cosy-select-box { display: inline-flex; flex-direction: column; gap: 2px; }
+
+/* The wordlist row is the word and its meaning; the rest of the entry is one tap away. */
+.cosy-vocab-item__term {
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+}
+.cosy-vocab-item__term:hover { color: var(--ls-teal-strong, #0f766e); }
+
+/* The COSYdata card a word opens. */
+.cosy-word-card {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483001;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, .45);
+}
+.cosy-word-card[hidden] { display: none; }
+.cosy-word-card__sheet {
+  position: relative;
+  width: min(520px, 100%);
+  max-height: 80vh;
+  overflow: auto;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, .28);
+  padding: 22px 24px 20px;
+}
+.cosy-word-card__close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: #f1f5f9;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.cosy-word-card__title { margin: 0 0 10px; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: #64748b; }
+.cosy-word-card__head { margin: 0; font-size: 1.5rem; }
+.cosy-word-card__ipa { color: #64748b; font-size: 1rem; }
+.cosy-word-card__meta { margin: 2px 0 12px; color: #64748b; font-size: .9rem; }
+.cosy-word-card__senses { margin: 0 0 12px 18px; padding: 0; }
+.cosy-word-card__senses li { margin-bottom: 6px; }
+.cosy-word-card__examples { margin: 0 0 14px 18px; padding: 0; color: #334155; font-style: italic; }
+.cosy-word-card__examples li { margin-bottom: 6px; }
+.cosy-word-card__link { color: #0f766e; font-size: .9rem; }
+.cosy-word-card__empty { color: #64748b; }

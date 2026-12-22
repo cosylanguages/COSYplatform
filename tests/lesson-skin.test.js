@@ -13,6 +13,23 @@ test('classify recognises dialogue, questions, overview, wordlist and notes', ()
   assert.equal(Skin.classify('   ').kind, 'empty');
 });
 
+test('a picture can name the speaker, and it is drawn as the bubble label', () => {
+  const turns = '🤵 Un café, s\'il vous plaît.\n👨🏻‍💼 Un thé ?\n🤵 Non, un café.';
+  assert.equal(Skin.classify(turns).kind, 'dialogue');
+  const html = Skin.blockquote(turns);
+  assert.match(html, /ls-bubble--a"><span class="ls-bubble__who ls-bubble__who--picture">🤵<\/span><p>Un café, s&#39;il vous plaît\.<\/p>/);
+  assert.match(html, /ls-bubble--b"><span class="ls-bubble__who ls-bubble__who--picture">👨🏻‍💼<\/span><p>Un thé \?<\/p>/);
+  assert.match(html, /ls-bubble--a"><span class="ls-bubble__who ls-bubble__who--picture">🤵<\/span><p>Non, un café\.<\/p>/);
+  // The face is drawn as a face: no coloured disc behind it (see lesson-skin.css).
+  assert.match(html, /ls-bubble__who--picture/);
+  // One marker is a note: an emoji at the start of every line does not make two people talk.
+  assert.equal(Skin.classify('🤵 Un café.\n🤵 Et un thé.').kind, 'note');
+  // A letter dialogue is untouched by the picture rule.
+  assert.equal(Skin.classify('A: Hi\nB: Hello').kind, 'dialogue');
+  assert.match(Skin.blockquote('A: Hi\nB: Hello'), /ls-bubble__who">A<\/span>/);
+  assert.ok(!Skin.blockquote('A: Hi\nB: Hello').includes('ls-bubble__who--picture'), 'a letter keeps its badge');
+});
+
 test('everything user-supplied is escaped', () => {
   const evil = '<img src=x onerror=alert(1)>';
   assert.ok(!Skin.instruction(evil).includes('<img'));
@@ -177,4 +194,17 @@ test('card list has a list/grid toggle and the pages render the overview on card
     const html = fs.readFileSync(path.join(__dirname, '..', page), 'utf8');
     assert.match(html, new RegExp('lessonOverview\\(.*' + meta), page);
   }
+});
+
+// A dialogue line can carry something to draw (a blank is a box), so the skin takes an inline
+// renderer. It must be used for the words and the speaker label must stay escaped.
+test('a dialogue can hand each line to an inline renderer', () => {
+  const html = Skin.blockquote('A: J’ai \u00010\u0001 frères.\nB: Bien !', {
+    inline: (text) => text.replace(/\u0001(\d+)\u0001/g, '<input data-gap="$1">'),
+  });
+  assert.match(html, /<p>J’ai <input data-gap="0"> frères\.<\/p>/);
+  assert.match(html, /<span class="ls-bubble__who">A<\/span>/);
+  // The renderer owns the words, so it must escape them itself.
+  const escaped = Skin.blockquote('A: <b>hi</b>\nB: ok', { inline: (t) => t });
+  assert.match(escaped, /<p><b>hi<\/b><\/p>/, 'the inline renderer was not used');
 });

@@ -37,11 +37,12 @@ test('every week deck is listed in its course roadmap', () => {
 test('weeks 1 to 3 lead the roadmap, one unit per week', () => {
   for (const course of Object.keys(COURSES)) {
     const sequence = readRoadmap(course).sequence;
-    const weeks = sequence.slice(0, 13);
+    const weeks = sequence.slice(0, 14);
     assert.equal(new Set(weeks.map((item) => item.unit)).size, 3, `${course} week units`);
     assert.deepEqual(
       weeks.map((item) => item.title.split(' ')[0]),
-      ['1.1', '1.2', '1.3', '1.4', '1.5', '1.6', '1.7', '2.1', '2.2', '3.1', '3.2', '3.3', '3.4'],
+      ['1.1', '1.2', '1.3', '1.4', '1.5', '1.6', '1.7', '2.1', '2.2', '2.3',
+       '3.1', '3.2', '3.3', '3.4'],
       course
     );
     assert.ok(weeks.every((item) => item.lessonFile.endsWith('.xml')));

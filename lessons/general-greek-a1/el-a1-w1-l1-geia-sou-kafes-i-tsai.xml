@@ -2,18 +2,8 @@
 <cosy-lesson id="el-a1-w1-l1-geia-sou-kafes-i-tsai" level="A1" language="el"
              title="Εβδομάδα 1 · Μάθημα 1 — Γεια σου! Καφές ή τσάι;" unit="Εβδομάδα 1 — Γεια σου! Καφές ή τσάι;">
   <cosy-slide id="el-w1l1-s1" title="1. Γεια σου! Με λένε …" stage="warm-up" banner="lessons/_media/banners/el-a1-w1-l1-hello.jpg">
-    <cosy-instruction>👀 Κοίτα. 🎧 Άκου.</cosy-instruction>
-    <cosy-image src="lessons/_media/week1/greeting-1-hello.png" alt="Δύο άνθρωποι χαιρετούν ο ένας τον άλλο" caption="Γεια σου!"/>
-    <cosy-blockquote>A: Γεια σου!
-    B: Γεια σου!
-    A: Με λένε Άννα. Εσύ;
-    B: Με λένε Νίκο.
-    A: Χάρηκα!
-    B: Χάρηκα!</cosy-blockquote>
-    <cosy-instruction>🙋 Χαιρέτα. Πες το όνομά σου.</cosy-instruction>
-    <cosy-input placeholder="Γεια σου, με λένε …"></cosy-input>
-    <cosy-instruction>🔁 Άλλη μια φορά. Αργά.</cosy-instruction>
-    <cosy-record time="60"/>
+    <cosy-blockquote>🧑 Γεια σου! Με λένε Τζέιμς. Εσύ;
+    🙋 Γεια σου! Με λένε <cosy-gap/>.</cosy-blockquote>
   </cosy-slide>
 
   <cosy-slide id="el-w1l1-s2" title="2. Οι πρώτες λέξεις" stage="input" banner="lessons/_media/banners/el-vocabulary.jpg">
@@ -93,27 +83,27 @@
 
   <cosy-slide id="el-w1l1-s4" title="4. Ο διάλογος" stage="reading-listening" banner="lessons/_media/banners/el-dialogue.jpg">
     <cosy-instruction>💬 Διάβασε. 🎧 Άκου.</cosy-instruction>
-    <cosy-blockquote>A: Γεια σου!
-    B: Γεια σας, καφές ή τσάι;
-    A: Έναν καφέ, παρακαλώ.
-    B: Ένα τσάι;
-    A: Όχι, έναν καφέ, παρακαλώ.
-    B: Συγνώμη, έναν καφέ;
-    A: Ναι, παρακαλώ.
-    B: Εντάξει!
-    A: Ευχαριστώ.
-    B: Παρακαλώ. Μετρητά ή κάρτα;
-    A: Κάρτα, παρακαλώ.
-    B: Συγνώμη, κάρτα;
-    A: Ναι, παρακαλώ.
-    B: Εντάξει.
-    A: Ευχαριστώ!
-    B: Παρακαλώ. Αντίο!
-    A: Αντίο!</cosy-blockquote>
+    <cosy-blockquote>🤵 Γεια σου!
+    👨🏻‍💼 Γεια σας, καφές ή τσάι;
+    🤵 Έναν καφέ, παρακαλώ.
+    👨🏻‍💼 Ένα τσάι;
+    🤵 Όχι, έναν καφέ, παρακαλώ.
+    👨🏻‍💼 Συγνώμη, έναν καφέ;
+    🤵 Ναι, παρακαλώ.
+    👨🏻‍💼 Εντάξει!
+    🤵 Ευχαριστώ.
+    👨🏻‍💼 Παρακαλώ. Μετρητά ή κάρτα;
+    🤵 Κάρτα, παρακαλώ.
+    👨🏻‍💼 Συγνώμη, κάρτα;
+    🤵 Ναι, παρακαλώ.
+    👨🏻‍💼 Εντάξει.
+    🤵 Ευχαριστώ!
+    👨🏻‍💼 Παρακαλώ. Αντίο!
+    🤵 Αντίο!</cosy-blockquote>
     <cosy-instruction>❓ Ποιος λέει «ευχαριστώ»; Ποιος «παρακαλώ»;</cosy-instruction>
   </cosy-slide>
 
-  <cosy-slide id="el-w1l1-s5" title="5. Πρακτική: ο διάλογος" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+  <cosy-slide id="el-w1l1-s5" title="5. Πρακτική: ο διάλογος" stage="practice" banner="lessons/_media/banners/el-practice.jpg">
     <cosy-instruction>✅ Κατάλαβες;</cosy-instruction>
     <cosy-test>
           <cosy-test-question>
@@ -145,57 +135,42 @@
     <cosy-record time="120"/>
   </cosy-slide>
 
-  <cosy-slide id="el-w1l1-s6" title="6. Τι είναι; — Είναι …" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
-    <cosy-instruction>🔑 Τι είναι; — Είναι …</cosy-instruction>
+  <cosy-slide id="el-w1l1-s6" title="6. Η σειρά των λέξεων" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
+    <cosy-instruction>🔑 Η σειρά των λέξεων</cosy-instruction>
     <p><strong>Τι είναι;</strong> — <em>Είναι καφές.</em></p>
-    <p><strong>Τι είναι;</strong> — <em>Είναι τσάι.</em></p>
-    <p><strong>Δεν είναι τσάι.</strong> <strong>Δεν είναι τσάι, αλλά είναι καφές.</strong></p>
-    <p><strong>Καφές ή τσάι;</strong> — <em>Είναι καφές ή τσάι;</em></p>
-    <p>Το <strong>δεν</strong> μπαίνει πριν από το ρήμα: δεν είναι. Το <strong>αλλά</strong> φέρνει την αντίθεση, το <strong>ή</strong> την επιλογή.</p>
-    <cosy-instruction>✍️ Συμπλήρωσε.</cosy-instruction>
-    <cosy-test>
-          <cosy-test-question>
-            <cosy-test-question-text>… είναι; — Είναι καφές.</cosy-test-question-text>
-            <cosy-test-item correct="true">Τι</cosy-test-item>
-            <cosy-test-item>Ποιος</cosy-test-item>
-            <cosy-test-item>Πού</cosy-test-item>
-          </cosy-test-question>
-          <cosy-test-question>
-            <cosy-test-question-text>Δεν είναι τσάι, … είναι καφές.</cosy-test-question-text>
-            <cosy-test-item correct="true">αλλά</cosy-test-item>
-            <cosy-test-item>ή</cosy-test-item>
-            <cosy-test-item>και</cosy-test-item>
-          </cosy-test-question>
-          <cosy-test-question>
-            <cosy-test-question-text>Είναι καφές … τσάι;</cosy-test-question-text>
-            <cosy-test-item correct="true">ή</cosy-test-item>
-            <cosy-test-item>αλλά</cosy-test-item>
-            <cosy-test-item>όχι</cosy-test-item>
-          </cosy-test-question>
-        </cosy-test>
-    <cosy-input placeholder="Κάνε την ερώτηση: … είναι;"></cosy-input>
-    <cosy-table id="el-w1l1-table" caption="Τι είναι; — Είναι …" hint="👆 Σύρε τη λέξη στο κενό.">
+    <cosy-table id="el-w1l1-table" caption="Σειρά των λέξεων" hint="👆 Σύρε τη λέξη στο κενό.">
       <cosy-table-head>
-        <cosy-table-cell>Ερώτηση</cosy-table-cell>
+        <cosy-table-cell></cosy-table-cell>
         <cosy-table-cell>Ρήμα</cosy-table-cell>
         <cosy-table-cell>Συνέχεια</cosy-table-cell>
       </cosy-table-head>
       <cosy-table-row>
-        <cosy-table-cell>Τι είναι;</cosy-table-cell>
-        <cosy-table-cell gap="Είναι"/>
-        <cosy-table-cell>ένας καφές.</cosy-table-cell>
+        <cosy-table-cell>?</cosy-table-cell>
+        <cosy-table-cell>Είναι</cosy-table-cell>
+        <cosy-table-cell>καφές;</cosy-table-cell>
       </cosy-table-row>
       <cosy-table-row>
-        <cosy-table-cell>Είναι τσάι;</cosy-table-cell>
-        <cosy-table-cell gap="Δεν είναι"/>
+        <cosy-table-cell>ναι</cosy-table-cell>
+        <cosy-table-cell gap="είναι"/>
+        <cosy-table-cell>καφές.</cosy-table-cell>
+      </cosy-table-row>
+      <cosy-table-row>
+        <cosy-table-cell>όχι</cosy-table-cell>
+        <cosy-table-cell gap="δεν είναι"/>
         <cosy-table-cell>τσάι.</cosy-table-cell>
       </cosy-table-row>
       <cosy-table-row>
-        <cosy-table-cell>Καφές ή τσάι;</cosy-table-cell>
-        <cosy-table-cell gap="Είναι"/>
+        <cosy-table-cell>όχι</cosy-table-cell>
+        <cosy-table-cell gap="δεν είναι"/>
         <cosy-table-cell>καφές.</cosy-table-cell>
       </cosy-table-row>
     </cosy-table>
+    <cosy-instruction>🔗 Βάλε τις λέξεις στη σειρά.</cosy-instruction>
+    <cosy-order id="el-w1l1-order">
+      <cosy-order-item answer="Είναι καφές ή τσάι;" words="Είναι | καφές | ή | τσάι;"/>
+      <cosy-order-item answer="Ναι, είναι καφές." words="Ναι, | είναι | καφές."/>
+      <cosy-order-item answer="Όχι, δεν είναι τσάι, αλλά καφές." words="Όχι, | δεν | είναι | τσάι, | αλλά | καφές."/>
+    </cosy-order>
   </cosy-slide>
 
   <cosy-slide id="el-w1l1-s7" title="7. Το άρθρο: ο, η, το · ένας, μια, ένα" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
@@ -231,7 +206,7 @@
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/el/grammar/a1/topics/arthra-oristiko-kai-aoristo.html" label="Ολόκληρος ο κανόνας: το οριστικό και το αόριστο άρθρο"/>
   </cosy-slide>
 
-  <cosy-slide id="el-w1l1-s8" title="8. Οι ήχοι των σημερινών λέξεων" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+  <cosy-slide id="el-w1l1-s8" title="8. Οι ήχοι των σημερινών λέξεων" stage="pronunciation" banner="lessons/_media/banners/el-pronunciation.jpg">
     <cosy-instruction>🔊 Ένας κανόνας για κάθε λέξη που ξέρετε ήδη.</cosy-instruction>
     <ul>
           <li><strong>γεια σου</strong> [ˈʝa su] — το <strong>γ</strong> πριν από ε = [ʝ], όχι [g].</li>
@@ -270,7 +245,7 @@
     <cosy-record time="60"/>
   </cosy-slide>
 
-  <cosy-slide id="el-w1l1-s9" title="9. Στο καφέ: το μενού" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+  <cosy-slide id="el-w1l1-s9" title="9. Στο καφέ: το μενού" stage="freer-practice" banner="lessons/_media/banners/el-speaking.jpg">
     <cosy-instruction>📋 Μενού. Διάβασε τα ροφήματα.</cosy-instruction>
     <cosy-image src="lessons/_media/week1/menu-el.svg" alt="Μενού καφέ με μαύρο τσάι, πράσινο τσάι, εσπρέσο, καπουτσίνο και λάτε" caption="Το μενού"/>
     <cosy-vocabulary title="Στο μενού" language="el">
@@ -281,14 +256,14 @@
       <cosy-vocabulary-item word="ένα λάτε" icon="lessons/_media/week1/cafe-3-coffee.png" pos="ουσιαστικό" cosydata="" definition="καφές με πολύ ζεστό γάλα" example="Ένα λάτε, παρακαλώ."/>
       </cosy-vocabulary>
     <cosy-instruction>🗣️ Εσύ = πελάτης. Παραγγείλε.</cosy-instruction>
-    <cosy-blockquote>A: Γεια σου!
-    B: Γεια σας! Καφές ή τσάι;
-    A: Έναν καπουτσίνο, παρακαλώ.
-    B: Μετρητά ή κάρτα;
-    A: Κάρτα, παρακαλώ.
-    B: Ευχαριστώ. Εντάξει!
-    A: Αντίο!
-    B: Αντίο!</cosy-blockquote>
+    <cosy-blockquote>🤵 Γεια σου!
+    👨🏻‍💼 Γεια σας! Καφές ή τσάι;
+    🤵 Έναν καπουτσίνο, παρακαλώ.
+    👨🏻‍💼 Μετρητά ή κάρτα;
+    🤵 Κάρτα, παρακαλώ.
+    👨🏻‍💼 Ευχαριστώ. Εντάξει!
+    🤵 Αντίο!
+    👨🏻‍💼 Αντίο!</cosy-blockquote>
     <cosy-instruction>👥 Διάβασε ξανά τον διάλογο: ο A παραγγέλνει, ο B απαντά. Μετά αλλάξτε.</cosy-instruction>
     <cosy-test>
           <cosy-test-question>
@@ -313,7 +288,7 @@
     <cosy-record time="120"/>
   </cosy-slide>
 
-  <cosy-slide id="el-w1l1-s10" title="10. Το τέλος" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+  <cosy-slide id="el-w1l1-s10" title="10. Το τέλος" stage="cool-down" banner="lessons/_media/banners/el-outro.jpg">
     <cosy-instruction>✅ Σήμερα ξέρεις:</cosy-instruction>
     <ul>
           <li>να λες γεια σου και αντίο·</li>

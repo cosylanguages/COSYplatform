@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cosy-lesson id="it-a1-w2-l1-adoro-il-mio-lavoro" level="A1" language="it"
+             title="Settimana 2 · Lezione 1 — Adoro il mio lavoro" unit="Settimana 2 — I mestieri">
+  <cosy-slide id="it-a1-w2-l1-adoro-il-mio-lavoro-s1" title="1. Sono insegnante e adoro il mio lavoro" stage="warm-up" banner="lessons/_media/banners/it-a1-w2-l1-i-love-my-job.jpg">
+    <cosy-blockquote>A: Ciao! Sono insegnante e adoro il mio lavoro! E tu?
+    B: Ciao! Sono <cosy-gap/> e adoro il mio lavoro anch’io.</cosy-blockquote>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w2-l1-adoro-il-mio-lavoro-s2" title="2. Dodici mestieri" stage="input" banner="lessons/_media/banners/it-vocabulary.jpg">
+    <cosy-instruction>🔗 Parola → immagine.</cosy-instruction>
+    <cosy-match id="it-w2l1-match">
+      <cosy-match-item src="lessons/_media/jobs/job-teacher.svg" alt="1" answer="insegnante"/>
+      <cosy-match-item src="lessons/_media/jobs/job-firefighter.svg" alt="2" answer="pompiere"/>
+      <cosy-match-item src="lessons/_media/jobs/job-cook.svg" alt="3" answer="cuoco"/>
+      <cosy-match-item src="lessons/_media/jobs/job-actor.svg" alt="4" answer="attore"/>
+      <cosy-match-item src="lessons/_media/jobs/job-profession.svg" alt="5" answer="professione"/>
+      <cosy-match-item src="lessons/_media/jobs/job-singer.svg" alt="6" answer="cantante"/>
+      <cosy-match-item src="lessons/_media/jobs/job-entrepreneur.svg" alt="7" answer="imprenditore"/>
+      <cosy-match-item src="lessons/_media/jobs/job-doctor.svg" alt="8" answer="medico"/>
+      <cosy-match-item src="lessons/_media/jobs/job-waiter.svg" alt="9" answer="cameriere"/>
+      <cosy-match-item src="lessons/_media/jobs/job-programmer.svg" alt="10" answer="programmatore"/>
+      <cosy-match-item src="lessons/_media/jobs/job-shop-assistant.svg" alt="11" answer="commesso"/>
+      <cosy-match-item src="lessons/_media/jobs/job-police-officer.svg" alt="12" answer="poliziotto"/>
+      </cosy-match>
+    <cosy-instruction>📚 12 parole. Leggi cosa significano.</cosy-instruction>
+    <cosy-vocabulary title="I mestieri" language="it">
+      <cosy-vocabulary-item word="insegnante" icon="lessons/_media/jobs/job-teacher.svg" pos="noun" cosydata="" definition="la persona che insegna"/>
+      <cosy-vocabulary-item word="pompiere" icon="lessons/_media/jobs/job-firefighter.svg" pos="noun" cosydata="" definition="la persona che spegne gli incendi"/>
+      <cosy-vocabulary-item word="cuoco" icon="lessons/_media/jobs/job-cook.svg" pos="noun" cosydata="" definition="la persona che cucina"/>
+      <cosy-vocabulary-item word="attore" icon="lessons/_media/jobs/job-actor.svg" pos="noun" cosydata="" definition="la persona che recita in un film"/>
+      <cosy-vocabulary-item word="professione" icon="lessons/_media/jobs/job-profession.svg" pos="noun" cosydata="" definition="il lavoro che fai"/>
+      <cosy-vocabulary-item word="cantante" icon="lessons/_media/jobs/job-singer.svg" pos="noun" cosydata="" definition="la persona che canta"/>
+      <cosy-vocabulary-item word="imprenditore" icon="lessons/_media/jobs/job-entrepreneur.svg" pos="noun" cosydata="" definition="la persona che crea un’impresa"/>
+      <cosy-vocabulary-item word="medico" icon="lessons/_media/jobs/job-doctor.svg" pos="noun" cosydata="" definition="la persona che cura i malati"/>
+      <cosy-vocabulary-item word="cameriere" icon="lessons/_media/jobs/job-waiter.svg" pos="noun" cosydata="" definition="la persona che porta i piatti"/>
+      <cosy-vocabulary-item word="programmatore" icon="lessons/_media/jobs/job-programmer.svg" pos="noun" cosydata="" definition="la persona che scrive programmi"/>
+      <cosy-vocabulary-item word="commesso" icon="lessons/_media/jobs/job-shop-assistant.svg" pos="noun" cosydata="" definition="la persona che lavora in un negozio"/>
+      <cosy-vocabulary-item word="poliziotto" icon="lessons/_media/jobs/job-police-officer.svg" pos="noun" cosydata="" definition="la persona che protegge la gente"/>
+      </cosy-vocabulary>
+    <cosy-instruction>↔️ Unisci le coppie.</cosy-instruction>
+    <cosy-pairs id="it-w2l1-pairs">
+      <cosy-pair left="insegnante" right="scuola"/>
+      <cosy-pair left="medico" right="ospedale"/>
+      <cosy-pair left="cuoco" right="bar"/>
+      <cosy-pair left="cantante" right="musica"/>
+      </cosy-pairs>
+    <cosy-instruction>↔️ Dodici mestieri: unisci ogni persona a ciò che fa.</cosy-instruction>
+    <cosy-pairs id="it-w2l1-definitions">
+      <cosy-pair left="insegnante" right="insegna agli alunni"/>
+      <cosy-pair left="pompiere" right="spegne gli incendi"/>
+      <cosy-pair left="cuoco" right="prepara i piatti"/>
+      <cosy-pair left="attore" right="recita in un film"/>
+      <cosy-pair left="professione" right="il lavoro che fai per vivere"/>
+      <cosy-pair left="cantante" right="canta sul palco"/>
+      <cosy-pair left="imprenditore" right="crea un’impresa"/>
+      <cosy-pair left="medico" right="cura i malati"/>
+      <cosy-pair left="cameriere" right="porta i piatti al tavolo"/>
+      <cosy-pair left="programmatore" right="scrive programmi"/>
+      <cosy-pair left="commesso" right="vende in un negozio"/>
+      <cosy-pair left="poliziotto" right="protegge le persone"/>
+      </cosy-pairs>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w2-l1-adoro-il-mio-lavoro-s3" title="3. Sono insegnante" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">
+    <cosy-instruction>🔑 Leggi la regola.</cosy-instruction>
+    <ul>
+          <li>Sono <strong>insegnante</strong>. · È <strong>medico</strong>.</li>
+          <li>È <strong>attore</strong>. · È <strong>poliziotto</strong>.</li>
+          <li>Che cosa fai? — Sono cameriere.</li>
+        </ul>
+    <p>Con il mestiere <strong>non si usa l’articolo</strong>: « Sono insegnante », non « un insegnante ».</p>
+    <cosy-instruction>✍️ Scegli.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Sono … .</cosy-test-question-text>
+            <cosy-test-item correct="true">insegnante</cosy-test-item>
+            <cosy-test-item>un insegnante</cosy-test-item>
+            <cosy-test-item>l’insegnante</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Lei è … .</cosy-test-question-text>
+            <cosy-test-item correct="true">medico</cosy-test-item>
+            <cosy-test-item>una medico</cosy-test-item>
+            <cosy-test-item>la medico</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Che cosa … ?</cosy-test-question-text>
+            <cosy-test-item correct="true">fai</cosy-test-item>
+            <cosy-test-item>fai tu</cosy-test-item>
+            <cosy-test-item>sei</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/it/grammar/a1/topics/essere-avere.html" label="La regola: essere e avere"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w2-l1-adoro-il-mio-lavoro-s4" title="4. Lavora con le persone" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">
+    <cosy-instruction>🔑 Leggi la regola.</cosy-instruction>
+    <ul>
+          <li>Un insegnante lavora <strong>con le persone</strong>. · Un cuoco lavora <strong>con il cibo</strong>.</li>
+          <li>Un programmatore lavora <strong>con i computer</strong>.</li>
+          <li>Lui <strong>lavora</strong> in un ospedale. · Lei <strong>lavora</strong> in una scuola.</li>
+        </ul>
+    <p><strong>lavorare</strong>: lavoro, lavori, lavora, lavoriamo, lavorate, lavorano. « Con le persone » o « con le cose » descrive il mestiere.</p>
+    <cosy-instruction>✍️ Scegli.</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Lei … in una scuola.</cosy-test-question-text>
+            <cosy-test-item correct="true">lavora</cosy-test-item>
+            <cosy-test-item>lavori</cosy-test-item>
+            <cosy-test-item>lavorano</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Un cuoco lavora con … .</cosy-test-question-text>
+            <cosy-test-item correct="true">il cibo</cosy-test-item>
+            <cosy-test-item>le persone</cosy-test-item>
+            <cosy-test-item>i computer</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Un programmatore lavora con … .</cosy-test-question-text>
+            <cosy-test-item correct="true">i computer</cosy-test-item>
+            <cosy-test-item>il cibo</cosy-test-item>
+            <cosy-test-item>i bambini</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/it/grammar/a1/topics/presente-regolare.html" label="La regola: il presente regolare"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w2-l1-adoro-il-mio-lavoro-s5" title="5. Esercizio: il mio mestiere" stage="practice" banner="lessons/_media/banners/it-practice.jpg">
+    <cosy-instruction>✅ Hai capito?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>— Che cosa fai? — Sono … .</cosy-test-question-text>
+            <cosy-test-item correct="true">insegnante</cosy-test-item>
+            <cosy-test-item>un insegnante</cosy-test-item>
+            <cosy-test-item>l’insegnante</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Lui … in un ospedale.</cosy-test-question-text>
+            <cosy-test-item correct="true">lavora</cosy-test-item>
+            <cosy-test-item>lavori</cosy-test-item>
+            <cosy-test-item>lavorano</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Un poliziotto lavora con … .</cosy-test-question-text>
+            <cosy-test-item correct="true">le persone</cosy-test-item>
+            <cosy-test-item>il cibo</cosy-test-item>
+            <cosy-test-item>la musica</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>✍️ Scegli.</cosy-instruction>
+    <cosy-select>
+      <cosy-select-item-title correct="true">Sono medico.</cosy-select-item-title>
+      <cosy-select-item-title>Sono un medico.</cosy-select-item-title>
+      <cosy-select-item-title>Sono il medico.</cosy-select-item-title>
+      </cosy-select>
+    <cosy-instruction>👥 Leggi: A + B. Poi scambiatevi.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w2-l1-adoro-il-mio-lavoro-s6" title="6. I suoni: « gn », « gl », le doppie" stage="pronunciation" banner="lessons/_media/banners/it-pronunciation.jpg">
+    <cosy-instruction>🔊 Ascolta. Ripeti con me.</cosy-instruction>
+    <cosy-blockquote>insegnante /in.seɲˈɲan.te/ — « gn » = /ɲ/
+    lavoro /laˈvo.ro/ — « v » dolce
+    medico /ˈmɛ.di.ko/ — « c » dura
+    cuoco /ˈkwɔ.ko/ — « cuo » una sillaba
+    attore /atˈto.re/ — « tt » doppia</cosy-blockquote>
+    <ul>
+          <li><strong>gn</strong> = /ɲ/ : insegnante.</li>
+          <li><strong>c</strong> davanti a o, a è dura /k/: cuoco, medico.</li>
+          <li><strong>tt</strong> in attore è doppia.</li>
+        </ul>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>Come si pronuncia « gn » in « insegnante » ?</cosy-test-question-text>
+            <cosy-test-item correct="true">/ɲ/</cosy-test-item>
+            <cosy-test-item>/ŋ/</cosy-test-item>
+            <cosy-test-item>/n/</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>In « attore » le « tt » sono:</cosy-test-question-text>
+            <cosy-test-item correct="true">doppie</cosy-test-item>
+            <cosy-test-item>una sola</cosy-test-item>
+            <cosy-test-item>mute</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-record time="60"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w2-l1-adoro-il-mio-lavoro-s7" title="7. Persone o cose?" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">
+    <cosy-instruction>📦 Metti ogni parola nella sua casella.</cosy-instruction>
+    <cosy-sort id="it-w2l1-sort">
+      <cosy-sort-box label="con le persone" emoji="🧑"/>
+      <cosy-sort-box label="con le cose" emoji="🔧"/>
+      <cosy-sort-item box="0">insegnante</cosy-sort-item>
+      <cosy-sort-item box="1">programmatore</cosy-sort-item>
+      <cosy-sort-item box="0">medico</cosy-sort-item>
+      <cosy-sort-item box="1">cuoco</cosy-sort-item>
+      <cosy-sort-item box="0">cameriere</cosy-sort-item>
+      <cosy-sort-item box="0">attore</cosy-sort-item>
+      <cosy-sort-item box="0">poliziotto</cosy-sort-item>
+      <cosy-sort-item box="1">pompiere</cosy-sort-item>
+      </cosy-sort>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w2-l1-adoro-il-mio-lavoro-s8" title="8. Il dialogo: a una festa" stage="input" banner="lessons/_media/banners/it-dialogue.jpg">
+    <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>A: Che cosa fai?
+    B: Sono infermiera. Lavoro in un ospedale.
+    A: Ti piace?
+    B: Sì, adoro il mio lavoro. Mi piacciono le persone. E tu?
+    A: Sono programmatore. Lavoro con i computer, non con le persone!
+    B: Ah! Ma sei qui, con le persone.</cosy-blockquote>
+    <cosy-instruction>📚 4 parole. Leggi cosa significano.</cosy-instruction>
+    <cosy-vocabulary title="Parole nuove" language="it">
+      <cosy-vocabulary-item word="infermiere" pos="noun" cosydata="" definition="la persona che cura in ospedale" example="È infermiera."/>
+      <cosy-vocabulary-item word="lavoro" pos="noun" cosydata="" definition="quello che fai" example="Mi piace il mio lavoro."/>
+      <cosy-vocabulary-item word="festa" pos="noun" cosydata="" definition="persone, musica, cibo" example="Siamo a una festa."/>
+      <cosy-vocabulary-item word="computer" pos="noun" cosydata="" definition="una macchina per lavorare" example="Lavoro con i computer."/>
+      </cosy-vocabulary>
+    <cosy-instruction>✅ Hai capito?</cosy-instruction>
+    <cosy-test>
+          <cosy-test-question>
+            <cosy-test-question-text>— Che cosa …? — Sono infermiera.</cosy-test-question-text>
+            <cosy-test-item correct="true">fai</cosy-test-item>
+            <cosy-test-item>sei</cosy-test-item>
+            <cosy-test-item>lavori</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Lei lavora in un … .</cosy-test-question-text>
+            <cosy-test-item correct="true">ospedale</cosy-test-item>
+            <cosy-test-item>ospedali</cosy-test-item>
+            <cosy-test-item>ospedalo</cosy-test-item>
+          </cosy-test-question>
+          <cosy-test-question>
+            <cosy-test-question-text>Lavoro … i computer.</cosy-test-question-text>
+            <cosy-test-item correct="true">con</cosy-test-item>
+            <cosy-test-item>su</cosy-test-item>
+            <cosy-test-item>di</cosy-test-item>
+          </cosy-test-question>
+        </cosy-test>
+    <cosy-instruction>🔁 Leggi il dialogo con l’insegnante.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w2-l1-adoro-il-mio-lavoro-s9" title="9. Chiedi dei mestieri" stage="practice" banner="lessons/_media/banners/it-practice.jpg">
+    <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>A: Che cosa fa tua madre?
+    B: È medico.
+    A: E tuo padre?
+    B: È pompiere.
+    A: Adorano il loro lavoro?
+    B: Sì.</cosy-blockquote>
+    <cosy-instruction>✍️ Scrivi.</cosy-instruction>
+    <cosy-input placeholder="Mia madre è … . Mio padre è … ."></cosy-input>
+    <cosy-instruction>👥 Leggi: A + B. Poi scambiatevi.</cosy-instruction>
+    <cosy-record time="90"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w2-l1-adoro-il-mio-lavoro-s10" title="10. I mestieri nella mia famiglia" stage="freer-practice" banner="lessons/_media/banners/it-speaking.jpg">
+    <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
+    <cosy-blockquote>Mia madre è … . Lavora in … .
+    Mio padre è … . Lavora con … .
+    Voglio fare … .
+    Un … lavora con le persone.</cosy-blockquote>
+    <cosy-instruction>✍️ Scrivi.</cosy-instruction>
+    <cosy-input placeholder="Mia madre è … ."></cosy-input>
+    <cosy-instruction>🗣️ Dillo ad alta voce.</cosy-instruction>
+    <cosy-record time="120"/>
+  </cosy-slide>
+
+  <cosy-slide id="it-a1-w2-l1-adoro-il-mio-lavoro-s11" title="11. La fine" stage="cool-down" banner="lessons/_media/banners/it-outro.jpg">
+    <cosy-instruction>✅ Oggi sai:</cosy-instruction>
+    <ul>
+          <li>dodici parole: insegnante, pompiere, cuoco, attore, professione, cantante, imprenditore, medico, cameriere, programmatore, commesso, poliziotto;</li>
+          <li>sono insegnante — senza articolo;</li>
+          <li>lui lavora, lei lavora;</li>
+          <li>« Che cosa fai? », « con le persone », « con le cose », « adoro il mio lavoro ».</li>
+        </ul>
+    <cosy-instruction>✍️ Scrivi.</cosy-instruction>
+    <cosy-essay>
+          <cosy-essay-topic>Sono … . Adoro il mio lavoro. Mia madre è … .</cosy-essay-topic>
+        </cosy-essay>
+    <cosy-instruction>🏠 A casa: scrivere i dodici mestieri. Due volte.</cosy-instruction>
+    <p class="lesson-credit"><small>Pictures: drawn for COSY; OpenMoji, CC BY-SA 4.0 (openmoji.org).</small></p>
+  </cosy-slide>
+</cosy-lesson>

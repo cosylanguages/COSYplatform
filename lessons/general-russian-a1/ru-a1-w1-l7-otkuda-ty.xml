@@ -1,18 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <cosy-lesson id="ru-a1-w1-l7-otkuda-ty" level="A1" language="ru"
-             title="Неделя 1 · Урок 7 — Откуда ты?" unit="Неделя 1 — Откуда ты?">
-  <cosy-slide id="ru-a1-w1-l7-otkuda-ty-s1" title="1. Откуда ты?" stage="warm-up" banner="lessons/_media/banners/task-warm-up.jpg">
-    <cosy-instruction>👀 Смотри. 🎧 Слушай.</cosy-instruction>
-    <cosy-blockquote>A: Откуда ты?
-    B: Я из Греции. А ты?
-    A: Я из Англии.
-    B: Ты говоришь по-гречески?
-    A: Немного.
-    B: Твой греческий хороший!</cosy-blockquote>
-    <cosy-instruction>🙋 Скажи.</cosy-instruction>
-    <cosy-input placeholder="Я из … ."></cosy-input>
-    <cosy-instruction>🔁 Ещё раз. Медленно.</cosy-instruction>
-    <cosy-record time="60"/>
+             title="Неделя 1 · Урок 7 — Страны, национальности и языки" unit="Неделя 1 — Страны, национальности и языки">
+  <cosy-slide id="ru-a1-w1-l7-otkuda-ty-s1" title="1. Я из Франции и говорю по-французски" stage="warm-up" banner="lessons/_media/banners/ru-a1-w1-l7-where-are-you-from.jpg">
+    <cosy-blockquote>A: Здравствуйте! Я из Франции и говорю по-французски.
+    B: Здравствуйте! Я из <cosy-gap/> и говорю <cosy-gap/>.</cosy-blockquote>
   </cosy-slide>
 
   <cosy-slide id="ru-a1-w1-l7-otkuda-ty-s2" title="2. Восемь стран" stage="input" banner="lessons/_media/banners/ru-vocabulary.jpg">
@@ -29,13 +20,13 @@
       </cosy-match>
     <cosy-instruction>📚 8 слов. Прочитай, что они значат.</cosy-instruction>
     <cosy-vocabulary title="Страны" language="ru">
-      <cosy-vocabulary-item word="Греция" icon="lessons/_media/countries/flag-greece.svg" pos="noun" cosydata="ru:gretsiya:noun" definition="Государство на юге Европы, столица — Афины." example="В Греции очень тёплое красивое море."/>
-      <cosy-vocabulary-item word="Франция" icon="lessons/_media/countries/flag-france.svg" pos="noun" cosydata="ru:frantsiya:noun" definition="Государство в Западной Европе, столица — Париж." example="Париж — это столица красивой Франции."/>
-      <cosy-vocabulary-item word="Италия" icon="lessons/_media/countries/flag-italy.svg" pos="noun" cosydata="ru:italiya:noun" definition="Государство на юге Европы на полуострове, столица — Рим." example="В Италии делают вкусную пиццу."/>
-      <cosy-vocabulary-item word="Россия" icon="lessons/_media/countries/flag-russia.svg" pos="noun" cosydata="ru:rossiya:noun" definition="Крупнейшее государство на материке Евразия, столица — Москва." example="Москва — это главный город России."/>
-      <cosy-vocabulary-item word="Испания" icon="lessons/_media/countries/flag-spain.svg" pos="noun" cosydata="ru:ispaniya:noun" definition="Государство на юго-западе Европы, столица — Мадрид." example="Летом многие люди едут в Испанию."/>
-      <cosy-vocabulary-item word="Германия" icon="lessons/_media/countries/flag-germany.svg" pos="noun" cosydata="ru:germaniya:noun" definition="Государство в Центральной Европе, столица — Берлин." example="Берлин — это столица современной Германии."/>
-      <cosy-vocabulary-item word="Португалия" icon="lessons/_media/countries/flag-portugal.svg" pos="noun" cosydata="ru:portugaliya:noun" definition="Государство на юго-западе Европы, столица — Лиссабон." example="Португалия находится на западе Европы."/>
+      <cosy-vocabulary-item word="Греция" icon="lessons/_media/countries/flag-greece.svg" pos="noun" cosydata="" definition="страна на юге Европы"/>
+      <cosy-vocabulary-item word="Франция" icon="lessons/_media/countries/flag-france.svg" pos="noun" cosydata="" definition="страна на западе Европы"/>
+      <cosy-vocabulary-item word="Италия" icon="lessons/_media/countries/flag-italy.svg" pos="noun" cosydata="" definition="страна на юге Европы"/>
+      <cosy-vocabulary-item word="Россия" icon="lessons/_media/countries/flag-russia.svg" pos="noun" cosydata="" definition="самая большая страна мира"/>
+      <cosy-vocabulary-item word="Испания" icon="lessons/_media/countries/flag-spain.svg" pos="noun" cosydata="" definition="страна на юго-западе Европы"/>
+      <cosy-vocabulary-item word="Германия" icon="lessons/_media/countries/flag-germany.svg" pos="noun" cosydata="" definition="страна в центре Европы"/>
+      <cosy-vocabulary-item word="Португалия" icon="lessons/_media/countries/flag-portugal.svg" pos="noun" cosydata="" definition="страна рядом с Испанией"/>
       <cosy-vocabulary-item word="Великобритания" icon="lessons/_media/countries/flag-uk.svg" pos="noun" cosydata="" definition="страна Лондона"/>
       </cosy-vocabulary>
     <cosy-instruction>↔️ Соедини пары.</cosy-instruction>
@@ -138,7 +129,7 @@
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/tvoritelnyy-padezh-professii.html" label="Правило: кем работать"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l7-otkuda-ty-s5" title="5. Практика: моя страна" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+  <cosy-slide id="ru-a1-w1-l7-otkuda-ty-s5" title="5. Практика: моя страна" stage="practice" banner="lessons/_media/banners/ru-practice.jpg">
     <cosy-instruction>✅ Понятно?</cosy-instruction>
     <cosy-test>
           <cosy-test-question>
@@ -170,7 +161,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l7-otkuda-ty-s6" title="6. Звуки: «г», «ц», мягкие согласные" stage="pronunciation" banner="lessons/_media/banners/task-pronunciation.jpg">
+  <cosy-slide id="ru-a1-w1-l7-otkuda-ty-s6" title="6. Звуки: «г», «ц», мягкие согласные" stage="pronunciation" banner="lessons/_media/banners/ru-pronunciation.jpg">
     <cosy-instruction>🔊 Слушай. Повторяй за мной.</cosy-instruction>
     <cosy-blockquote>Греция /ˈɡrʲetsɨjə/ — «г» твёрдое
     Россия /rɐˈsʲijə/ — мягкое «с»
@@ -226,10 +217,10 @@
     A: Ха! Это правда.</cosy-blockquote>
     <cosy-instruction>📚 4 слов. Прочитай, что они значат.</cosy-instruction>
     <cosy-vocabulary title="Новые слова" language="ru">
-      <cosy-vocabulary-item word="традиция" pos="noun" cosydata="ru:traditsiya:noun" definition="Обычай, который повторяется годами." example="Это семейная традиция."/>
+      <cosy-vocabulary-item word="традиция" pos="noun" cosydata="" definition="то, что страна делает давно" example="Чай — английская традиция."/>
       <cosy-vocabulary-item word="крепкий" pos="noun" cosydata="" definition="сильный — о кофе" example="Греческий кофе крепкий."/>
-      <cosy-vocabulary-item word="правда" pos="noun" cosydata="ru:pravda:noun" definition="Истина, которая может резать глаза." example="Правда режет глаза, но дарует ясность."/>
-      <cosy-vocabulary-item word="немного" pos="adverb" cosydata="ru:nemnogo:adverb" definition="В небольшом количестве или степени." example="Я немного говорю по-русски."/>
+      <cosy-vocabulary-item word="правда" pos="noun" cosydata="" definition="верно" example="Это правда."/>
+      <cosy-vocabulary-item word="немного" pos="noun" cosydata="" definition="не много" example="Я говорю немного по-гречески."/>
       </cosy-vocabulary>
     <cosy-instruction>✅ Понятно?</cosy-instruction>
     <cosy-test>
@@ -256,7 +247,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l7-otkuda-ty-s9" title="9. Спроси о странах" stage="practice" banner="lessons/_media/banners/task-practice.jpg">
+  <cosy-slide id="ru-a1-w1-l7-otkuda-ty-s9" title="9. Спроси о странах" stage="practice" banner="lessons/_media/banners/ru-practice.jpg">
     <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
     <cosy-blockquote>A: Откуда ты?
     B: Я из Португалии.
@@ -270,7 +261,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l7-otkuda-ty-s10" title="10. Моя страна" stage="freer-practice" banner="lessons/_media/banners/task-speaking.jpg">
+  <cosy-slide id="ru-a1-w1-l7-otkuda-ty-s10" title="10. Моя страна" stage="freer-practice" banner="lessons/_media/banners/ru-speaking.jpg">
     <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
     <cosy-blockquote>Я из … . Я говорю … .
     Моя страна … .
@@ -282,7 +273,7 @@
     <cosy-record time="120"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l7-otkuda-ty-s11" title="11. Конец" stage="cool-down" banner="lessons/_media/banners/task-outro.jpg">
+  <cosy-slide id="ru-a1-w1-l7-otkuda-ty-s11" title="11. Конец" stage="cool-down" banner="lessons/_media/banners/ru-outro.jpg">
     <cosy-instruction>✅ Сегодня ты знаешь:</cosy-instruction>
     <ul>
           <li>восемь стран: Греция, Франция, Италия, Россия, Испания, Германия, Португалия, Великобритания;</li>

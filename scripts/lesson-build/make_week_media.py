@@ -326,6 +326,9 @@ OPENMOJI = {
     'likes/like-film.svg': '1F3AC',
     'likes/like-music.svg': '1F3B5',
     'likes/like-family.svg': '1F468-200D-1F469-200D-1F467',
+    # Only the book is OpenMoji now: the five verbs of lesson 6 arrived as commissioned drawings
+    # (like-read/listen/watch/drink/eat.png), so they must not be downloaded over.
+    'likes/like-book.svg': '1F4D6',
     # Week 2 · lesson 1 — jobs
     'jobs/job-teacher.svg': '1F3EB',
     'jobs/job-firefighter.svg': '1F692',

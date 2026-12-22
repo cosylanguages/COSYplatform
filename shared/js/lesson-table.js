@@ -95,7 +95,9 @@
           answers.push(cell.gap);
           var value = saved[index] || '';
           return '<td class="cosy-table__cell is-gap">' +
-            '<input class="cosy-table__slot" type="text" data-table-slot data-index="' + index + '"' +
+            // The slot is as wide as its answer: a French gap is «Est-ce que c'est», not «It is».
+            '<input class="cosy-table__slot" type="text" size="' +
+            Math.max(8, String(cell.gap || '').length + 2) + '" data-table-slot data-index="' + index + '"' +
             ' data-answer="' + esc(cell.gap) + '" data-save-key="' + esc(id + '_gap_' + index) + '"' +
             ' value="' + esc(value) + '" placeholder="' + esc(opts.showAnswers ? cell.gap : '…') + '"' +
             ' aria-label="' + esc((spec.caption || labels.caption) + ' ' + (index + 1)) + '"' +

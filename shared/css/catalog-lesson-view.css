@@ -1,0 +1,113 @@
+/* The catalog's lesson view: a deck, and its homework, read where the course is listed. */
+.clv-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2147482900;
+  background: rgba(16, 32, 38, .55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.clv-backdrop[hidden] { display: none; }
+
+.clv-panel {
+  width: min(1080px, 100%);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ls-paper, #fffdf7);
+  border-radius: 18px;
+  box-shadow: 0 30px 70px rgba(11, 32, 38, .35);
+  overflow: hidden;
+  font-family: var(--cosy-font-sans, "Nunito", system-ui, sans-serif);
+  color: var(--ls-ink, #16323a);
+}
+
+.clv-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px 12px;
+  border-bottom: 1px solid var(--ls-rule, rgba(65, 107, 73, .14));
+}
+.clv-head h2 { margin: 2px 0 4px; font-size: 1.18rem; }
+.clv-eyebrow { margin: 0; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ls-soft, #6b6b6b); }
+.clv-path { margin: 0; font-size: .76rem; color: var(--ls-soft, #6b6b6b); word-break: break-all; }
+.clv-close {
+  border: 0; background: transparent; font-size: 1.5rem; line-height: 1;
+  color: var(--ls-soft, #6b6b6b); cursor: pointer; padding: 4px 8px; border-radius: 8px;
+}
+.clv-close:hover { background: rgba(12, 162, 176, .1); }
+
+.clv-tabs { display: flex; gap: 4px; padding: 8px 18px 0; border-bottom: 1px solid var(--ls-rule, rgba(65, 107, 73, .14)); }
+.clv-tab {
+  border: 0; background: transparent; padding: 8px 14px; border-radius: 10px 10px 0 0;
+  font: inherit; font-size: .88rem; font-weight: 700; color: var(--ls-soft, #6b6b6b); cursor: pointer;
+}
+.clv-tab[aria-selected="true"] { color: var(--ls-ink, #16323a); background: var(--ls-cream, #faf7f2); box-shadow: inset 0 -2px 0 var(--ls-teal, #2a8f8f); }
+
+.clv-body { padding: 16px 22px 22px; overflow: auto; }
+.clv-stage .ls-slide { box-shadow: none; margin: 0; }
+.clv-loading, .clv-empty { color: var(--ls-soft, #6b6b6b); font-size: .92rem; }
+.clv-error { color: #b3261e; font-size: .92rem; }
+
+.clv-hint { margin: 0 0 12px; font-size: .84rem; color: var(--ls-soft, #6b6b6b); }
+.clv-note { margin: 14px 0 0; font-size: .78rem; color: var(--ls-soft, #6b6b6b); }
+.clv-status { margin: 10px 0 0; font-size: .84rem; font-weight: 700; color: var(--ls-sage-dark, #375742); }
+
+.clv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.clv-open {
+  width: 100%; text-align: left; display: grid; gap: 2px;
+  padding: 10px 14px; border-radius: 12px; border: 1px solid var(--ls-rule, rgba(65, 107, 73, .16));
+  background: #fff; font: inherit; cursor: pointer;
+}
+.clv-open:hover { border-color: var(--ls-teal, #2a8f8f); }
+.clv-list-title { font-weight: 700; font-size: .92rem; }
+.clv-list-path { font-size: .74rem; color: var(--ls-soft, #6b6b6b); word-break: break-all; }
+
+.clv-field { display: block; margin: 0 0 10px; }
+.clv-field-tag { display: block; font-size: .7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ls-soft, #6b6b6b); margin-bottom: 4px; }
+.clv-field textarea, .clv-field input {
+  width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 10px;
+  border: 1px solid var(--ls-rule, rgba(65, 107, 73, .2)); font: inherit; font-size: .9rem; background: #fff;
+}
+.clv-field textarea:focus, .clv-field input:focus { outline: 2px solid var(--ls-teal, #2a8f8f); outline-offset: 1px; }
+
+.clv-readonly {
+  margin: 0; padding: 8px 10px; border-radius: 10px; font-size: .86rem; line-height: 1.5;
+  background: rgba(65, 107, 73, .06); color: var(--ls-soft, #6b6b6b); white-space: pre-wrap;
+}
+
+.clv-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.clv-primary, .clv-secondary {
+  border-radius: 999px; padding: 8px 16px; font: inherit; font-size: .86rem; font-weight: 700; cursor: pointer;
+}
+.clv-primary { border: 0; background: var(--ls-teal, #2a8f8f); color: #fff; }
+.clv-primary[disabled] { opacity: .6; cursor: progress; }
+.clv-secondary { border: 1px solid var(--ls-rule, rgba(65, 107, 73, .22)); background: #fff; color: var(--ls-ink, #16323a); }
+
+.clv-foot {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  padding: 10px 18px 16px; border-top: 1px solid var(--ls-rule, rgba(65, 107, 73, .14));
+}
+.clv-step {
+  width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--ls-rule, rgba(65, 107, 73, .22));
+  background: #fff; font-size: 1.1rem; line-height: 1; cursor: pointer; color: var(--ls-ink, #16323a);
+}
+.clv-step[disabled] { opacity: .4; cursor: default; }
+.clv-count { font-size: .84rem; font-weight: 700; color: var(--ls-soft, #6b6b6b); min-width: 56px; text-align: center; }
+
+/* The roadmap row's own button, so a lesson can be read without leaving the catalog. */
+.roadmap-slides-btn {
+  border: 1px solid var(--ls-rule, rgba(65, 107, 73, .2));
+  background: #fff; color: var(--teacher-primary, #047857);
+  font: inherit; font-size: .78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; cursor: pointer;
+}
+.roadmap-slides-btn:hover { border-color: var(--teacher-primary, #047857); }
+
+@media (max-width: 720px) {
+  .clv-backdrop { padding: 0; }
+  .clv-panel { max-height: 100vh; border-radius: 0; }
+}

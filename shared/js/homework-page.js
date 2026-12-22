@@ -183,11 +183,17 @@
     const item = (state.roadmap.sequence || []).find((lesson) => String(lesson.id) === String(state.lessonParam) || String(lesson.lessonNumber) === String(state.lessonParam) || String(lesson.lessonFile) === String(state.lessonParam));
     const lesson = item || { id: state.lessonParam, title: state.lessonParam, lessonFile: state.lessonParam };
     let deck = null;
-    if (lesson.lessonFile && /\.json($|\?)/.test(lesson.lessonFile)) {
+    // Every homework deck is `<cosy-lesson>` XML; the page used to load `.json` only and so fell back
+    // to a stub deck with no slides. The body decides the format, not the path: a lesson keeps its id
+    // while its stored body moves between the two.
+    if (lesson.lessonFile && /\.(json|xml)($|\?)/.test(lesson.lessonFile)) {
       try {
         const raw = await global.CosyLessons.loadLessonContent(lesson.lessonFile, 'student');
-        deck = typeof raw === 'string' ? JSON.parse(raw) : raw;
+        const body = typeof raw === 'string' ? raw : JSON.stringify(raw);
+        const xml = global.CosyXmlDeck && global.CosyXmlDeck.isXml(body);
+        deck = xml ? global.CosyXmlDeck.fromXml(body) : JSON.parse(body);
       } catch (e) {
+        console.warn('[Homework] lesson body could not be read', lesson.lessonFile, e);
         deck = null;
       }
     }

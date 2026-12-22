@@ -16,6 +16,10 @@ const path = require('node:path');
 
 const root = path.join(__dirname, '..');
 
+// Who speaks, in pictures: the client orders and the waiter answers.
+const CLIENT = '🤵';
+const WAITER = '👨🏻‍💼';
+
 const DECKS = {
   en: {
     file: 'lessons/general-english-a1/en-a1-w1-l1-hello-coffee-or-tea.xml',
@@ -88,27 +92,31 @@ for (const [lang, deck] of Object.entries(DECKS)) {
       .split('\n')
       .map((turn) => turn.trim());
     assert.ok(turns.length >= 14, `${turns.length} turns`);
+    // Each turn opens with the picture of who speaks, so a beginner does not have to decode a label.
+    const speakers = turns.map((turn) => turn.split(' ')[0]);
+    assert.ok(speakers.every((who) => who === CLIENT || who === WAITER), `a turn has no speaker: ${turns.find((turn) => ![CLIENT, WAITER].includes(turn.split(' ')[0]))}`);
+    assert.equal(new Set(speakers).size, 2, 'two people speak');
     // Greek writes its question mark as «;», so both are a question here.
-    const asked = turns.filter((turn) => /^B: .*[?;\u037e]$/.test(turn));
+    const asked = turns.filter((turn) => turn.startsWith(WAITER + ' ') && /[?;\u037e]$/.test(turn));
     assert.ok(asked.length >= 2, 'the waiter never repeats the order back');
   });
 }
 
-// Lesson 3 has eleven family words, so the board is eleven pairs. The glosses are the definitions the
+// Lesson 4 has eleven family words, so the board is eleven pairs. The glosses are the definitions the
 // word list already prints on the same page: the board rehearses the sentence the learner just read,
 // and « frère » against « sœur » can only be matched by reading it.
 const FAMILY = {
-  en: 'lessons/general-english-a1/en-a1-w1-l3-my-family.xml',
-  fr: 'lessons/general-french-a1/fr-a1-w1-l3-ma-famille.xml',
-  it: 'lessons/general-italian-a1/it-a1-w1-l3-la-mia-famiglia.xml',
-  ru: 'lessons/general-russian-a1/ru-a1-w1-l3-moya-semya.xml',
-  el: 'lessons/general-greek-a1/el-a1-w1-l3-i-oikogeneia-mou.xml'
+  en: 'lessons/general-english-a1/en-a1-w1-l4-my-family.xml',
+  fr: 'lessons/general-french-a1/fr-a1-w1-l4-ma-famille.xml',
+  it: 'lessons/general-italian-a1/it-a1-w1-l4-la-mia-famiglia.xml',
+  ru: 'lessons/general-russian-a1/ru-a1-w1-l4-moya-semya.xml',
+  el: 'lessons/general-greek-a1/el-a1-w1-l4-i-oikogeneia-mou.xml'
 };
 
 for (const [lang, file] of Object.entries(FAMILY)) {
-  test(`${lang}: lesson 3 matches the eleven family words to their own definitions`, () => {
+  test(`${lang}: lesson 4 matches the eleven family words to their own definitions`, () => {
     const xml = read(file);
-    const board = new RegExp(`<cosy-pairs id="${lang}-w1l3-definitions">([\\s\\S]*?)</cosy-pairs>`)
+    const board = new RegExp(`<cosy-pairs id="${lang}-w1l4-definitions">([\\s\\S]*?)</cosy-pairs>`)
       .exec(xml);
     assert.ok(board, 'no definition board on the family page');
     const pairs = [...board[1].matchAll(/<cosy-pair left="([^"]*)" right="([^"]*)"\/>/g)]
@@ -124,21 +132,21 @@ for (const [lang, file] of Object.entries(FAMILY)) {
   });
 }
 
-// Lesson 4's vocabulary is the ten digits, so a gloss board would have nothing to gloss. The sums
+// Lesson 3's vocabulary is the ten digits, so a gloss board would have nothing to gloss. The sums
 // board does the next thing instead: eight additions written in words, each with a different result,
 // so the learner reads « trois + quatre » and answers « sept ».
 const NUMBERS = {
-  en: ['lessons/general-english-a1/en-a1-w1-l4-one-coffee-two-coffees.xml', 'two', 'nine'],
-  fr: ['lessons/general-french-a1/fr-a1-w1-l4-un-cafe-deux-cafes.xml', 'deux', 'neuf'],
-  it: ['lessons/general-italian-a1/it-a1-w1-l4-un-caffe-due-caffe.xml', 'due', 'nove'],
-  ru: ['lessons/general-russian-a1/ru-a1-w1-l4-odin-kofe-dva-kofe.xml', 'два', 'девять'],
-  el: ['lessons/general-greek-a1/el-a1-w1-l4-enan-kafe-dyo-kafedes.xml', 'δύο', 'εννέα']
+  en: ['lessons/general-english-a1/en-a1-w1-l3-one-coffee-two-coffees.xml', 'two', 'nine'],
+  fr: ['lessons/general-french-a1/fr-a1-w1-l3-un-cafe-deux-cafes.xml', 'deux', 'neuf'],
+  it: ['lessons/general-italian-a1/it-a1-w1-l3-un-caffe-due-caffe.xml', 'due', 'nove'],
+  ru: ['lessons/general-russian-a1/ru-a1-w1-l3-odin-kofe-dva-kofe.xml', 'два', 'девять'],
+  el: ['lessons/general-greek-a1/el-a1-w1-l3-enan-kafe-dyo-kafedes.xml', 'δύο', 'εννέα']
 };
 
 for (const [lang, [file, first, last]] of Object.entries(NUMBERS)) {
-  test(`${lang}: lesson 4 matches eight sums to their results`, () => {
+  test(`${lang}: lesson 3 matches eight sums to their results`, () => {
     const xml = read(file);
-    const board = new RegExp(`<cosy-pairs id="${lang}-w1l4-sums">([\\s\\S]*?)</cosy-pairs>`).exec(xml);
+    const board = new RegExp(`<cosy-pairs id="${lang}-w1l3-sums">([\\s\\S]*?)</cosy-pairs>`).exec(xml);
     assert.ok(board, 'no sums board on the numbers page');
     const pairs = [...board[1].matchAll(/<cosy-pair left="([^"]*)" right="([^"]*)"\/>/g)]
       .map((m) => [m[1], m[2]]);
@@ -154,16 +162,16 @@ for (const [lang, [file, first, last]] of Object.entries(NUMBERS)) {
 // there. Both boards must cover the whole word list, so a word added to the lesson cannot silently
 // fall off the review.
 const WEEK2 = {
-  en: ['lessons/general-english-a1/en-a1-w2-l1-what-do-you-do.xml',
-       'lessons/general-english-a1/en-a1-w2-l2-where-is-the-bank.xml'],
-  fr: ['lessons/general-french-a1/fr-a1-w2-l1-quest-ce-que-tu-fais.xml',
-       'lessons/general-french-a1/fr-a1-w2-l2-ou-est-la-banque.xml'],
-  it: ['lessons/general-italian-a1/it-a1-w2-l1-che-cosa-fai.xml',
-       'lessons/general-italian-a1/it-a1-w2-l2-dove-e-la-banca.xml'],
-  ru: ['lessons/general-russian-a1/ru-a1-w2-l1-kto-ty-po-professii.xml',
-       'lessons/general-russian-a1/ru-a1-w2-l2-gde-bank.xml'],
-  el: ['lessons/general-greek-a1/el-a1-w2-l1-ti-douleia-kaneis.xml',
-       'lessons/general-greek-a1/el-a1-w2-l2-pou-einai-i-trapeza.xml']
+  en: ['lessons/general-english-a1/en-a1-w2-l1-i-love-my-job.xml',
+       'lessons/general-english-a1/en-a1-w2-l2-i-work-at-a-university.xml'],
+  fr: ['lessons/general-french-a1/fr-a1-w2-l1-jadore-mon-metier.xml',
+       'lessons/general-french-a1/fr-a1-w2-l2-jenseigne-a-luniversite.xml'],
+  it: ['lessons/general-italian-a1/it-a1-w2-l1-adoro-il-mio-lavoro.xml',
+       'lessons/general-italian-a1/it-a1-w2-l2-insegno-alluniversita.xml'],
+  ru: ['lessons/general-russian-a1/ru-a1-w2-l1-ya-lyublyu-svoyu-rabotu.xml',
+       'lessons/general-russian-a1/ru-a1-w2-l2-ya-prepodayu-v-universitete.xml'],
+  el: ['lessons/general-greek-a1/el-a1-w2-l1-agapo-ti-douleia-mou.xml',
+       'lessons/general-greek-a1/el-a1-w2-l2-didasko-sto-panepistimio.xml']
 };
 
 for (const [lang, files] of Object.entries(WEEK2)) {
