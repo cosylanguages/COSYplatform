@@ -134,6 +134,13 @@ test('a blank with an authored answer is graded, a personal one is not', () => {
   assert.match(html, /data-answer="deux\|2"/, 'a keyed blank lost its answer');
 });
 
+test('a personal blank stays typeable for the teacher, a keyed one shows its key', () => {
+  const html = teacher('<cosy-blockquote>A: Bonjour, je m’appelle James.\nB: Bonjour, je m’appelle <cosy-gap/>.</cosy-blockquote>');
+  assert.match(html, /class="cosy-gap__input"[^>]*aria-label/, 'the teacher got no box to demonstrate with');
+  assert.ok(!/disabled/.test(html), 'a blank with no key cannot be answered, so a teacher must be able to type in it');
+  assert.ok(!/saveStudentInput/.test(html), 'the teacher view must never save an answer');
+});
+
 test('the teacher sees the answer in the box and cannot type in it', () => {
   const xml = '<cosy-blockquote>A: J’ai <cosy-gap answer="deux"/> frères.\nB: Bien !</cosy-blockquote>';
   const html = teacher(xml);

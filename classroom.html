@@ -2517,7 +2517,10 @@
           if (answer) answersMap[key] = answer;
           const label = lessonText('lesson.gapLabel', 'Your answer');
           if (currentRole === 'teacher') {
-            out += '<span class="cosy-gap"><input type="text" class="cosy-gap__input" size="' + size + '" value="' + escapeHtml(answer || '') + '" disabled aria-label="' + escapeHtml(label) + '" />' +
+            // A keyed blank shows its answer. A personal one stays typeable so the teacher can
+            // demonstrate it on the board; it saves nothing and sends nothing.
+            out += '<span class="cosy-gap"><input type="text" class="cosy-gap__input" size="' + size + '" value="' + escapeHtml(answer || '') + '"' +
+              (answer ? ' disabled' : '') + ' aria-label="' + escapeHtml(label) + '" />' +
               (answer ? '<span class="cosy-gap__key">' + escapeHtml(answer) + '</span>' : '') + '</span>';
           } else {
             out += '<span class="cosy-gap"><input id="' + escapeHtml(key) + '" type="text" class="cosy-gap__input" size="' + size + '"' +

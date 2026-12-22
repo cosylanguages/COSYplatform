@@ -65,9 +65,13 @@
         const label = lessonText('lesson.gapLabel', 'Your answer');
         const saved = String(getSavedInput(key) || '');
         if (mode === 'teacher') {
-          const shown = answer || saved;
-          return `<span class="cosy-gap cosy-gap--teacher"><input class="cosy-gap__input" type="text" size="${size}" value="${escapeHtml(shown)}" disabled aria-label="${escapeHtml(label)}" />` +
-            (answer ? `<span class="cosy-gap__key">${escapeHtml(answer)}</span>` : '') + '</span>';
+          // A keyed blank shows the answer a teacher would reveal. A personal blank has no key, so it
+          // stays typeable: a teacher typing a name into it is demonstrating the task, not answering it.
+          if (!answer) {
+            return `<span class="cosy-gap"><input class="cosy-gap__input" type="text" size="${size}" value="${escapeHtml(saved)}" aria-label="${escapeHtml(label)}" /></span>`;
+          }
+          return `<span class="cosy-gap cosy-gap--teacher"><input class="cosy-gap__input" type="text" size="${size}" value="${escapeHtml(answer)}" disabled aria-label="${escapeHtml(label)}" />` +
+            `<span class="cosy-gap__key">${escapeHtml(answer)}</span></span>`;
         }
         return `<span class="cosy-gap"><input class="cosy-gap__input" type="text" size="${size}" value="${escapeHtml(saved)}"` +
           `${answer ? ` data-answer="${escapeHtml(answer)}"` : ''} aria-label="${escapeHtml(label)}"` +
