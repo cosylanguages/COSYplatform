@@ -19,6 +19,7 @@ STAGE = {
     'warm-up': 'warm-up', 'input': 'input', 'grammar': 'grammar', 'pronunciation': 'pronunciation',
     'practice': 'controlled-practice', 'freer-practice': 'freer-practice', 'cool-down': 'cool-down',
     'wrap-up': 'cool-down', 'reading': 'reading-listening', 'reading-listening': 'reading-listening',
+    'recycling': 'recycling',
 }
 INLINE = {'strong', 'em', 'small'}
 ID_OK = re.compile(r'^[A-Za-z0-9][A-Za-z0-9._-]*$')
@@ -62,13 +63,22 @@ def block(src, slide, slide_id, ctx):
     if t == 'cosy-instruction':
         copy_inline(src, E(slide, 'instruction'))
     elif t == 'cosy-blockquote':
+        GAP = '\ue000'                                  # placeholder for an inline <cosy-gap/> blank
+        raw = src.text or ''
+        for ch in src:
+            if ch.tag != 'cosy-gap': raise ValueError(f'unexpected <{ch.tag}> inside cosy-blockquote')
+            raw += GAP + (ch.tail or '')
         d = E(slide, 'dialogue')
-        for line in (src.text or '').split('\n'):
+        for line in raw.split('\n'):
             line = line.strip()
             if not line: continue
             m = SPEAKER.match(line)
-            if m: E(d, 'turn', m.group(2), speaker=m.group(1))
-            else: E(d, 'turn', line)
+            turn = E(d, 'turn', speaker=m.group(1)) if m else E(d, 'turn')
+            body = m.group(2) if m else line
+            pieces = body.split(GAP)
+            turn.text = pieces[0]
+            for piece in pieces[1:]:
+                g = E(turn, 'gap', id=ctx.mkid(None, f'{slide_id}-dg')); g.tail = piece
     elif t == 'p':
         tag = 'credit' if src.get('class') == 'lesson-credit' else 'p'
         copy_inline(src, E(slide, tag))
@@ -107,6 +117,13 @@ def block(src, slide, slide_id, ctx):
             E(qe, 'prompt', (qq.find('cosy-test-question-text').text or '').strip())
             for it in qq.findall('cosy-test-item'):
                 E(qe, 'option', (it.text or '').strip(), correct='true' if it.get('correct') == 'true' else None)
+    elif t == 'cosy-order':
+        w = E(slide, 'word-order', id=ctx.mkid(src.get('id'), f'{slide_id}-order'))
+        for it in src:
+            ans, words = it.get('answer'), it.get('words', '')
+            if ' '.join(x.strip() for x in words.split('|')) != ans:
+                raise ValueError('cosy-order-item @words is not redundant with @answer')
+            E(w, 'sentence', ans)
     elif t == 'cosy-select':
         items = src.findall('cosy-select-item-title')
         q = E(slide, 'quiz', id=ctx.mkid(None, f'{slide_id}-select'))
@@ -193,8 +210,10 @@ def payload_legacy(root):
                 if m: texts += [m.group(1) + ':', norm(m.group(2))]
                 else: texts.append(norm(line))
         elif el.text and norm(el.text): texts.append(norm(el.text))
+        if el.tag == 'cosy-order-item': texts.append(norm(el.get('answer')))   # attr -> <sentence> text; @words is redundant
         for k, v in el.attrib.items():
             if k in STRUCT: continue
+            if el.tag == 'cosy-order-item': continue
             if v: attrs[norm(v)] += 1
         if el.tail and norm(el.tail) and el is not root: texts.append(norm(el.tail))
     return ' '.join(texts), attrs

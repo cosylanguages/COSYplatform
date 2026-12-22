@@ -35,11 +35,17 @@ def t_nocorrect(r):
 def t_gapout(r):
     g = etree.Element('gap'); g.set('id', 'zz'); g.set('answer', 'x'); first(r, 'instruction').append(g)
 def t_format(r): r.set('format', 'cosy-lesson/2')
+def t_video(r):
+    v = etree.Element('video'); v.set('provider', 'youtube'); r.find('slide').insert(0, v)   # provider without ref
+def t_gapfill_noanswer(r):
+    g = etree.Element('gap-fill'); g.set('id', 'gf-test'); p = etree.SubElement(g, 'p'); p.text = 'I '
+    gap = etree.SubElement(p, 'gap'); gap.set('id', 'gf-test-g1'); r.find('slide').insert(0, g)
 
 tests = [('stage spelled "Warm-up & Context"', t_stage, 'XSD'), ('level "D9"', t_level, 'XSD'),
          ('duplicate slide id', t_dupid, 'XSD'), ('unknown block <quizz>', t_unknown, 'XSD'),
          ('<image> without alt', t_noalt, 'XSD'), ('sort item pointing at missing box', t_badbox, 'XSD'),
          ('pair with both left and image', t_pair, 'lint'), ('question with no correct option', t_nocorrect, 'lint'),
-         ('gap inside <instruction>', t_gapout, 'XSD'), ('wrong format version', t_format, 'XSD')]
+         ('gap inside <instruction>', t_gapout, 'XSD'), ('wrong format version', t_format, 'XSD'),
+         ('video with provider but no ref', t_video, 'lint'), ('gap-fill gap without an answer', t_gapfill_noanswer, 'lint')]
 results = [run(*t) for t in tests]
 print(f"\n{sum(results)}/{len(results)} negative tests behaved as expected"); sys.exit(0 if all(results) else 1)

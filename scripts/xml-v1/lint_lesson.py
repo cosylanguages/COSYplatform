@@ -35,9 +35,15 @@ def lint(path, profile):
             if n == 0: errs.append(f'{at(q)} has no correct option')
             if n > 1 and q.get('kind') != 'multiple': errs.append(f'{at(q)} has {n} correct options but kind is not "multiple"')
     for g in root.iter('gap'):
-        if profile == 'authoring':
-            if not (g.get('answer') or '').strip(): errs.append(f'{at(g)} has no answer')
-            elif any(not a.strip() for a in g.get('answer').split('|')): errs.append(f'{at(g)} answer has an empty alternative')
+        anc = [a.tag for a in g.iterancestors()]
+        in_task = 'gap-fill' in anc or 'table' in anc
+        if profile == 'authoring' and not (g.get('answer') or '').strip():
+            (errs if in_task else warns).append(f'{at(g)} has no answer' + ('' if in_task else ' (dialogue blank: not recorded in the source)'))
+        elif g.get('answer') and any(not a.strip() for a in g.get('answer').split('|')):
+            errs.append(f'{at(g)} answer has an empty alternative')
+        if not in_task and 'dialogue' not in anc: errs.append(f'{at(g)} gap outside gap-fill/table/dialogue')
+    for v in root.iter('video'):
+        if not (v.get('src') or (v.get('provider') and v.get('ref'))): errs.append(f'{at(v)} needs src or provider+ref')
     for p in root.iter('pair'):
         has_l, has_i = p.get('left') is not None, p.get('image') is not None
         if has_l == has_i: errs.append(f'{at(p)} needs exactly one of left | image')
@@ -47,9 +53,6 @@ def lint(path, profile):
         if len(rights) != len(set(rights)): errs.append(f'{at(m)} duplicate right values make the task ambiguous')
         if len(rights) < 2: errs.append(f'{at(m)} needs at least 2 pairs')
     for s in root.iter('slide'):
-        for ch in s.iter('gap'):
-            anc = [a.tag for a in ch.iterancestors()]
-            if 'gap-fill' not in anc and 'table' not in anc: errs.append(f'{at(ch)} gap outside gap-fill/table')
         if s.get('stage') == 'homework' and s.get('homework') == 'false': warns.append(f'{at(s)} stage=homework but homework=false')
     g = root.find('.//grammar')
     for g in root.iter('grammar'):

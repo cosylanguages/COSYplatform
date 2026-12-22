@@ -196,7 +196,8 @@
         <xs:element name="turn" maxOccurs="unbounded">
           <xs:complexType mixed="true">
             <xs:complexContent mixed="true">
-              <xs:extension base="RichType"><xs:attribute name="speaker" type="xs:string"/></xs:extension>
+              <!-- A turn may contain blanks the learner types into (gap without answer is allowed here). -->
+              <xs:extension base="GapRichType"><xs:attribute name="speaker" type="xs:string"/></xs:extension>
             </xs:complexContent>
           </xs:complexType>
         </xs:element>
@@ -237,7 +238,10 @@
   </xs:element>
   <xs:element name="video">
     <xs:complexType>
-      <xs:attribute name="src" type="xs:string" use="required"/>
+      <!-- Either src, or provider + ref (e.g. provider="youtube" ref="Pl74ybpyNLk"); lint_lesson.py enforces one of. -->
+      <xs:attribute name="src" type="xs:string"/>
+      <xs:attribute name="provider" type="xs:string"/>
+      <xs:attribute name="ref" type="xs:string"/>
       <xs:attribute name="title" type="xs:string"/>
       <xs:attribute name="poster" type="xs:string"/>
     </xs:complexType>

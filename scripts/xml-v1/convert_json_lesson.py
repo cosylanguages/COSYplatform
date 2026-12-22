@@ -170,7 +170,7 @@ ALLOWED_EL = {
     'reading-insight': {'source', 'title', 'text', 'takeaway'}, 'lead-in': {'title', 'context', 'questions'},
     'discussion-prompts': {'prompts'}, 'grammar-spotlight': {'title', 'content'}, 'vocab-cards': {'items'},
     'error-correction': {'pairs'}, 'headline-builder': {'prompt', 'headline'}, 'image': {'resourceId'},
-    'record': {'time', 'counts', 'fieldKey'}, 'iframe': {'src'},
+    'record': {'time', 'counts', 'fieldKey'}, 'iframe': {'src'}, 'video-embed': {'provider', 'id', 'caption'},
 }
 
 
@@ -272,6 +272,8 @@ def element(slide, sid, e, n, ctx):
         E(slide, 'record', id=ctx.mk(re.sub(r'[^A-Za-z0-9._-]', '-', e['fieldKey'])), time=e['time'], takes=e.get('counts'))
     elif t == 'iframe':
         E(slide, 'embed', src=e['src'])
+    elif t == 'video-embed':
+        E(slide, 'video', provider=e['provider'], ref=e['id'], title=e.get('caption'))
 
 
 def convert(d, folder):
@@ -376,6 +378,9 @@ def src_tokens(d):
 
     def walk(o, key=None, in_bq=False):
         if isinstance(o, dict):
+            if o.get('type') == 'video-embed':       # here 'id' is content (the video reference), not a structural id
+                for k in ('provider', 'id', 'caption'): c.update(words(str(o.get(k) or '')))
+                return
             if o.get('type') == 'blockquote':
                 for kind, items in classify(o['content']):
                     for it in items:

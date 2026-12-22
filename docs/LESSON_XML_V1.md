@@ -9,7 +9,7 @@ Today the repo has four content vocabularies that cannot talk to each other.
 | Vocabulary | Where | Count |
 |---|---|---|
 | JSON slide elements | `lessons/**/*.json` | 4,042 lessons |
-| `<cosy-*>` XML | `lessons/**/*.xml` | 111 decks |
+| `<cosy-*>` XML | `lessons/**/*.xml` | 118 decks (111 when first measured) |
 | `<lesson>` XML | `public/data/lessons/demo-en-b1.xml` | 1 file |
 | Studio blocks (JSON, Supabase) | `lesson-studio.js` | n/a |
 
@@ -20,11 +20,11 @@ Studio read and write the same thing.
 
 | Claim | How | Result |
 |---|---|---|
-| Every legacy deck fits v1 | `scripts/xml-v1/convert_legacy_deck.py` on all 111 decks | 111/111 convert, validate, and keep identical text and attribute payload |
+| Every legacy deck fits v1 | `scripts/xml-v1/convert_legacy_deck.py` on all 118 decks | 118/118 convert, validate, and keep identical text and attribute payload |
 | Every Studio block fits v1 | `scripts/xml-v1/studio_to_xml.py`, all block types except media | valid |
-| The schema is not vacuous | `scripts/xml-v1/test_schema.py` | 10/10 invalid mutations rejected |
-| Authoring rules XSD 1.0 can't express | `scripts/xml-v1/lint_lesson.py authoring` | 0 errors on all 111 |
-| The student-safe profile is not met today | `scripts/xml-v1/lint_lesson.py student` | **111/111 fail** |
+| The schema is not vacuous | `scripts/xml-v1/test_schema.py` | 12/12 invalid mutations rejected |
+| Authoring rules XSD 1.0 can't express | `scripts/xml-v1/lint_lesson.py authoring` | 0 errors on all 118 (45 warnings: dialogue blanks whose answer is not recorded) |
+| The student-safe profile is not met today | `scripts/xml-v1/lint_lesson.py student` | **118/118 fail** |
 
 | Every JSON lesson fits v1 | `scripts/xml-v1/convert_json_lesson.py` on all 4,042 lessons | **4,030 (99.7%)** convert, validate and keep the same words; 12 do not, see section 10 |
 | The parity check can fail | 5 injected faults (delete an option, alter a word, delete a note, ...) | 5/5 caught |
@@ -62,14 +62,14 @@ wrap-up to cool-down. In the JSON lessons 98.6% of the 38,641 slides already use
 | v1 block | Replaces |
 |---|---|
 | `instruction`, `p`, `ul`/`ol`, `heading`, `credit` | cosy-instruction, `<p>`, `<ul>`, Studio text/heading, `<p class="lesson-credit">` |
-| `dialogue` with `turn@speaker` | cosy-blockquote (JSON `blockquote`) |
-| `reading`, `image`, `audio`, `video`, `pdf`, `embed`, `link` | cosy-reading, cosy-image, cosy-link, JSON image/iframe, Studio media |
+| `dialogue` with `turn@speaker`, blanks as `<gap>` | cosy-blockquote with `<cosy-gap/>` (JSON `blockquote` is a generic text block, split into `p` / `ul` / `ol` / `dialogue`) |
+| `reading`, `image`, `audio`, `video`, `pdf`, `embed`, `link` | cosy-reading, cosy-image, cosy-link, JSON image / iframe / video-embed (`video@provider`+`ref`), Studio media |
 | `vocab-list`, `grammar`, `table` | cosy-vocabulary / JSON vocab-cards / Studio vocab_list; cosy-table; JSON grammar-focus / Studio grammar_focus |
 | `input`, `essay`, `record`, `speaking`, `discussion` | cosy-input/essay/record; `<speaking>`; JSON discussion-prompts / Studio discussion |
 | `quiz` | cosy-test, cosy-select, Studio quiz (three representations of one thing) |
 | `gap-fill` with inline `gap` | `<gap-fill>`; Studio fill_blank; cosy-table `gap=` |
 | `matching`, `memory` | cosy-match (picture), cosy-pairs (text), Studio matching / memory_match |
-| `sort`, `order`, `word-order`, `true-false`, `correction` | cosy-sort, Studio sort_columns / put_in_order / word_order / true_false, JSON error-correction |
+| `sort`, `order`, `word-order`, `true-false`, `correction` | cosy-sort, cosy-order (word order), Studio sort_columns / put_in_order / word_order / true_false, JSON error-correction |
 | `flashcards`, `hangman`, `anagram`, `word-search`, `crossword` | Studio games (no curriculum equivalent) |
 | `teacher-note` | JSON `teacher_notes`, Studio teacher_note, `<teacher-note>` |
 
@@ -79,20 +79,26 @@ shape; `<teacher-note>` is a slide-level block next to the task it explains inst
 
 ## 5. The answer-key problem is structural
 
-The guard today only looks for three literal keys. In v1 form, the legacy decks contain, per lesson corpus:
+The guard today only looks for three literal keys. Measured on the 118 legacy decks (clean run):
 
 | Leak | Count | Why it leaks |
 |---|---|---|
-| `option@correct` | 1,749 | marks the answer |
-| `item@box` (sort) | 831 | the key is the structure |
-| `gap@answer` | 270 | marks the answer |
-| matching blocks | 270 | the pair adjacency is the answer |
-| sort blocks | 106 | item to box |
+| `option@correct` | 1,867 | marks the answer |
+| `item@box` (sort) | 880 | the key is the structure |
+| `gap@answer` | 286 | marks the answer |
+| matching blocks | 292 | the pair adjacency is the answer |
+| sort blocks | 112 | item to box |
+| word-order blocks | 5 | the sentence text is the answer |
 
 So stripping attributes is **not enough**: in matching, sort, order, word-order and memory the structure itself is
 the key. A student file therefore has to be *compiled* (shuffled, keys removed, key stored separately), not
 just filtered. `lint_lesson.py student` (or `auto` with `audience="student"`) flags both kinds and refuses a block that lacks `compiled="true"`.
 The compile step is **not built**; it is step 3.
+
+**The legacy dialect is still changing.** While this analysis ran, `main` went from 111 to 118 decks and gained
+`<cosy-order>` (word order), `<cosy-gap/>` blanks inside dialogue lines (PR #262), and the `recycling` stage. A converter
+written against a snapshot goes stale within days; the parity check caught the dropped dialogue blanks, which is why
+it exists. Practical consequence: freeze changes to the legacy dialect, or convert once and cut over.
 
 ## 6. Where files live (proposal, not validated)
 
@@ -173,10 +179,10 @@ Needs Python 3 with `lxml` (`pip install lxml`) and `xmllint` (libxml2-utils).
 xmllint --noout --schema schemas/xml/cosy-lesson.xsd path/to/lesson.xml
 python3 scripts/xml-v1/lint_lesson.py authoring path/to/lesson.xml
 python3 scripts/xml-v1/lint_lesson.py student   path/to/lesson.xml   # fails today for every legacy deck
-python3 scripts/xml-v1/test_schema.py                                 # 10 negative tests
-python3 scripts/xml-v1/convert_legacy_deck.py lessons /tmp/cosy-xml-converted   # 111/111 expected
+python3 scripts/xml-v1/test_schema.py                                 # 12 negative tests
+python3 scripts/xml-v1/convert_legacy_deck.py lessons /tmp/cosy-xml-converted   # 118/118 expected
 python3 scripts/xml-v1/convert_json_lesson.py lessons [--out /tmp/json-xml]       # 4,030/4,042 expected, report of the rest
 python3 scripts/xml-v1/studio_demo.py /tmp/studio-demo.json && python3 scripts/xml-v1/studio_to_xml.py /tmp/studio-demo.json /tmp/out.xml
 ```
 
-The 111 converted decks are generated output and deliberately **not** committed; regenerate them with the converter.
+The 118 converted decks are generated output and deliberately **not** committed; regenerate them with the converter.
