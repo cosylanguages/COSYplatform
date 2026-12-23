@@ -118,24 +118,18 @@ SLIDE_IDS = {
 }
 
 
-# The opening page is the banner and one exchange, nothing else. The banner already introduces the
-# boy by name, so the dialogue continues it: he says hello, the learner answers with their own name
-# in the blank, and the two swap "nice to meet you" — the phrase the lesson's listening and the café
-# dialogue both use. Four turns, two pictures, one box.
-# The words of the first two turns match the cover art, which is lettered in all five languages, so a
-# wording change there means re-lettering the banner; turns three and four are not on it. The `A:`/
-# `B:` prefix is what `quote()` swaps for the two pictures.
+# The opening page is the banner and one exchange, nothing else: he says hello, the learner answers
+# with their own name in the blank. Two turns, two pictures, one box - the owner cut the "nice to
+# meet you" pair so the page holds nothing but the picture and the sentence it sets up.
+# These two turns are the words the cover art carries, lettered in all five languages, so a wording
+# change here means re-lettering the banner. The `A:`/`B:` prefix is what `quote()` swaps for the two
+# pictures.
 HELLO = {
-    'en': ('A: Hello, my name is James. And you?', 'B: Hello, my name is ______.',
-           'A: Nice to meet you!', 'B: Nice to meet you too!'),
-    'fr': ('A: Bonjour, je m’appelle James. Et toi ?', 'B: Bonjour, je m’appelle ______.',
-           'A: Enchanté !', 'B: Enchanté aussi !'),
-    'it': ('A: Ciao, mi chiamo James. E tu?', 'B: Ciao, mi chiamo ______.',
-           'A: Piacere!', 'B: Piacere mio!'),
-    'ru': ('A: Здравствуйте! Меня зовут Джеймс. А вас?', 'B: Здравствуйте! Меня зовут ______.',
-           'A: Рад знакомству!', 'B: Рад знакомству тоже!'),
-    'el': ('A: Γεια σου! Με λένε Τζέιμς. Εσύ;', 'B: Γεια σου! Με λένε ______.',
-           'A: Χάρηκα!', 'B: Κι εγώ χάρηκα!'),
+    'en': ('A: Hello, my name is James. And you?', 'B: Hello, my name is ______.'),
+    'fr': ('A: Bonjour, je m’appelle James. Et toi ?', 'B: Bonjour, je m’appelle ______.'),
+    'it': ('A: Ciao, mi chiamo James. E tu?', 'B: Ciao, mi chiamo ______.'),
+    'ru': ('A: Здравствуйте! Меня зовут Джеймс. А вас?', 'B: Здравствуйте! Меня зовут ______.'),
+    'el': ('A: Γεια σου! Με λένε Τζέιμς. Εσύ;', 'B: Γεια σου! Με λένε ______.'),
 }
 
 SLIDES = {
