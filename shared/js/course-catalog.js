@@ -308,7 +308,7 @@
         var active = language.code === state.lang;
         return '<button type="button" class="cosy-explorer__lang' + (active ? ' is-active' : '') + '" data-lang="' + esc(language.code) + '" aria-pressed="' + active + '">' +
           '<span class="cosy-explorer__flag" aria-hidden="true">' + esc(language.flag) + '</span>' +
-          '<span class="cosy-explorer__lang-copy"><strong>' + esc(language.name) + '</strong><small>' + esc(language.native) + '</small></span>' +
+          '<span class="cosy-explorer__lang-copy"><strong>' + esc(language.native) + '</strong></span>' +
           '<span class="cosy-explorer__lang-count">' + count + '</span></button>';
       }).join('') || '<p class="cosy-explorer__empty">' + esc(labels.noLanguages) + '</p>';
     }
@@ -353,7 +353,7 @@
         var body = rows.map(function (course) {
           var open = canOpen(course);
           var language = languageInfo(langOf(course));
-          var meta = [familyLabel, language.name, levelLabel(course.level)].filter(Boolean).join(' · ');
+          var meta = [familyLabel, language.native, levelLabel(course.level)].filter(Boolean).join(' · ');
           return '<div class="cosy-explorer__row"><button type="button" class="cosy-explorer__course' + (open ? '' : ' is-locked') + '" data-course-id="' + esc(course.id) + '"' + (open ? '' : ' disabled') + '>' +
             '<span class="cosy-explorer__level">' + esc(levelLabel(course.level)) + '</span>' +
             '<span class="cosy-explorer__course-copy"><strong>' + esc(course.title || course.id) + '</strong><small>' + esc(meta) + '</small></span>' +
