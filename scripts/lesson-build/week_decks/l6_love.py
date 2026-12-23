@@ -334,7 +334,7 @@ T['en'] = dict(
 )
 
 T['fr'] = dict(
-    title='Semaine 1 · Leçon 6 — J’adore ces choses',
+    title='Semaine 1 · Leçon 6 — Mais j’adore ces choses !',
     unit='Semaine 1 — J’adore ces choses',
     s1='1. J’adore ces choses',
     s1_quote=['A : Bonjour ! J’adore la musique. Et toi ? Qu’est-ce que tu adores ?', 'B : J’adore ______.'],

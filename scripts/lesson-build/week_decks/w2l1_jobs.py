@@ -163,7 +163,7 @@ T['en'] = dict(
 )
 
 T['fr'] = dict(
-    title='Semaine 2 · Leçon 1 — J’adore mon métier', unit='Semaine 2 — Les métiers',
+    title='Semaine 2 · Leçon 1 — J’adore ma profession !', unit='Semaine 2 — Les métiers',
     s1='1. Je suis professeur et j’adore mon métier',
     s1_quote=[
         'A : Bonjour ! Je suis professeur et j’adore mon métier ! Et toi ?',
