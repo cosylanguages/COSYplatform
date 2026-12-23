@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<cosy-lesson id="el-a1-w1-l4-i-oikogeneia-mou" level="A1" language="el"
-             title="Εβδομάδα 1 · Μάθημα 4 — Η μεγάλη μου οικογένεια" unit="Εβδομάδα 1 — Η μεγάλη μου οικογένεια">
-  <cosy-slide id="el-a1-w1-l4-i-oikogeneia-mou-s1" title="1. Είναι η μεγάλη μου οικογένεια" stage="warm-up" banner="lessons/_media/banners/el-a1-w1-l4-big-family.jpg">
+<cosy-lesson id="el-a1-w1-l3-i-oikogeneia-mou" level="A1" language="el"
+             title="Εβδομάδα 1 · Μάθημα 3 — Η μεγάλη μου οικογένεια" unit="Εβδομάδα 1 — Η μεγάλη μου οικογένεια">
+  <cosy-slide id="el-a1-w1-l3-i-oikogeneia-mou-s1" title="1. Είναι η μεγάλη μου οικογένεια" stage="warm-up" banner="lessons/_media/banners/el-a1-w1-l3-big-family.jpg">
     <cosy-blockquote>A: Γεια σου! Είναι η μεγάλη μου οικογένεια.
     B: Ουάου! Πόσους αδερφούς και πόσες αδερφές έχεις;
     A: Έχω δύο αδερφούς και τρεις αδερφές. Και δύο γάτες!
     B: Έχω <cosy-gap/> αδερφούς και <cosy-gap/> αδερφές.</cosy-blockquote>
   </cosy-slide>
 
-  <cosy-slide id="el-a1-w1-l4-i-oikogeneia-mou-s2" title="2. Οι λέξεις της οικογένειας: έντεκα λέξεις" stage="input" banner="lessons/_media/banners/el-vocabulary.jpg">
+  <cosy-slide id="el-a1-w1-l3-i-oikogeneia-mou-s2" title="2. Οι λέξεις της οικογένειας: έντεκα λέξεις" stage="input" banner="lessons/_media/banners/el-vocabulary.jpg">
     <cosy-instruction>🔗 Λέξη → εικόνα.</cosy-instruction>
-    <cosy-match id="el-w1l4-match">
+    <cosy-match id="el-w1l3-match">
       <cosy-match-item src="lessons/_media/family/dog.png" alt="1" answer="σκύλος"/>
       <cosy-match-item src="lessons/_media/family/cat.png" alt="2" answer="γάτα"/>
       <cosy-match-item src="lessons/_media/family/family.png" alt="3" answer="οικογένεια"/>
@@ -38,14 +38,14 @@
       <cosy-vocabulary-item word="μητέρα" icon="lessons/_media/family/mother.png" pos="ουσιαστικό (θηλυκό)" cosydata="" definition="η γυναίκα που έχει παιδιά" example="Η μητέρα της είναι γιατρός."/>
       </cosy-vocabulary>
     <cosy-instruction>↔️ Ένωσε τα ζευγάρια.</cosy-instruction>
-    <cosy-pairs id="el-w1l4-pairs">
+    <cosy-pairs id="el-w1l3-pairs">
       <cosy-pair left="πατέρας" right="μητέρα"/>
       <cosy-pair left="γιος" right="κόρη"/>
       <cosy-pair left="αδερφός" right="αδερφή"/>
       <cosy-pair left="άντρας" right="γυναίκα"/>
       </cosy-pairs>
     <cosy-instruction>↔️ Έντεκα λέξεις: ένωσε κάθε πρόσωπο μ’ αυτό που είναι.</cosy-instruction>
-    <cosy-pairs id="el-w1l4-definitions">
+    <cosy-pairs id="el-w1l3-definitions">
       <cosy-pair left="σκύλος" right="γαβγίζει"/>
       <cosy-pair left="γάτα" right="νιαουρίζει"/>
       <cosy-pair left="οικογένεια" right="γονείς και παιδιά"/>
@@ -60,7 +60,7 @@
       </cosy-pairs>
   </cosy-slide>
 
-  <cosy-slide id="el-a1-w1-l4-i-oikogeneia-mou-s3" title="3. έχω, έχεις, έχει" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
+  <cosy-slide id="el-a1-w1-l3-i-oikogeneia-mou-s3" title="3. έχω, έχεις, έχει" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
     <cosy-instruction>🔑 Διάβασε τον κανόνα.</cosy-instruction>
     <ul>
           <li><strong>Έχω</strong> έναν αδερφό. · <strong>Έχεις</strong> μια αδερφή.</li>
@@ -92,7 +92,7 @@
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/el/grammar/a1/topics/to-rima-echo.html" label="Ο κανόνας: το ρήμα έχω"/>
   </cosy-slide>
 
-  <cosy-slide id="el-a1-w1-l4-i-oikogeneia-mou-s4" title="4. μου, σου, του, της, μας" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
+  <cosy-slide id="el-a1-w1-l3-i-oikogeneia-mou-s4" title="4. μου, σου, του, της, μας" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
     <cosy-instruction>🔑 Διάβασε τον κανόνα.</cosy-instruction>
     <ul>
           <li><strong>ο πατέρας μου</strong> · <strong>η μητέρα μου</strong></li>
@@ -122,7 +122,7 @@
           </cosy-test-question>
         </cosy-test>
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/el/grammar/a1/topics/tinos-i-ktitiki-ptosi.html" label="Ο κανόνας: η κτητική"/>
-    <cosy-table id="el-w1l4-table" caption="μου, σου, του, της" hint="👆 Σύρε τη λέξη στο κενό.">
+    <cosy-table id="el-w1l3-table" caption="μου, σου, του, της" hint="👆 Σύρε τη λέξη στο κενό.">
       <cosy-table-head>
         <cosy-table-cell>Πρόσωπο</cosy-table-cell>
         <cosy-table-cell>Ουσιαστικό</cosy-table-cell>
@@ -151,7 +151,7 @@
     </cosy-table>
   </cosy-slide>
 
-  <cosy-slide id="el-a1-w1-l4-i-oikogeneia-mou-s5" title="5. Εξάσκηση: οικογένεια και έχω" stage="practice" banner="lessons/_media/banners/el-practice.jpg">
+  <cosy-slide id="el-a1-w1-l3-i-oikogeneia-mou-s5" title="5. Εξάσκηση: οικογένεια και έχω" stage="practice" banner="lessons/_media/banners/el-practice.jpg">
     <cosy-instruction>✅ Το κατάλαβες;</cosy-instruction>
     <cosy-test>
           <cosy-test-question>
@@ -183,7 +183,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="el-a1-w1-l4-i-oikogeneia-mou-s6" title="6. Οι ήχοι: γ, δ, θ, χ" stage="pronunciation" banner="lessons/_media/banners/el-pronunciation.jpg">
+  <cosy-slide id="el-a1-w1-l3-i-oikogeneia-mou-s6" title="6. Οι ήχοι: γ, δ, θ, χ" stage="pronunciation" banner="lessons/_media/banners/el-pronunciation.jpg">
     <cosy-instruction>🔊 Άκου. Επανάλαβε μαζί μου.</cosy-instruction>
     <cosy-blockquote>πατέρας — ο τόνος στο «έ», καθαρό /e/
     μητέρα — το «η» ακούγεται /i/
@@ -212,9 +212,9 @@
     <cosy-record time="60"/>
   </cosy-slide>
 
-  <cosy-slide id="el-a1-w1-l4-i-oikogeneia-mou-s7" title="7. Ο ή η; Ένας ή μια;" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
+  <cosy-slide id="el-a1-w1-l3-i-oikogeneia-mou-s7" title="7. Ο ή η; Ένας ή μια;" stage="grammar" banner="lessons/_media/banners/el-grammar.jpg">
     <cosy-instruction>📦 Βάλε κάθε λέξη στο κουτί της.</cosy-instruction>
-    <cosy-sort id="el-w1l4-sort">
+    <cosy-sort id="el-w1l3-sort">
       <cosy-sort-box label="ο · ένας" emoji="👨"/>
       <cosy-sort-box label="η · μια" emoji="👩"/>
       <cosy-sort-item box="0">πατέρας</cosy-sort-item>
@@ -228,9 +228,9 @@
       </cosy-sort>
   </cosy-slide>
 
-  <cosy-slide id="el-a1-w1-l4-i-oikogeneia-mou-s8" title="8. Διάβασε: η οικογένειά μου" stage="reading" banner="lessons/_media/banners/el-reading.jpg">
+  <cosy-slide id="el-a1-w1-l3-i-oikogeneia-mou-s8" title="8. Διάβασε: η οικογένειά μου" stage="reading" banner="lessons/_media/banners/el-reading.jpg">
     <cosy-instruction>👀 Κοίτα τον τίτλο. Ποιοι είναι στο κείμενο;</cosy-instruction>
-    <cosy-reading id="el-w1l4-reading" title="Η οικογένειά μου" words="60">
+    <cosy-reading id="el-w1l3-reading" title="Η οικογένειά μου" words="60">
       <cosy-reading-line>Με λένε Λέα. Αυτή είναι η οικογένειά μου.</cosy-reading-line>
       <cosy-reading-line>Είμαστε τέσσερις στο σπίτι: ο πατέρας μου, η μητέρα μου, ο αδερφός μου και εγώ.</cosy-reading-line>
       <cosy-reading-line>Τον πατέρα μου τον λένε Μαρκ. Είναι σαράντα χρονών.</cosy-reading-line>
@@ -277,7 +277,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="el-a1-w1-l4-i-oikogeneia-mou-s9" title="9. Ο διάλογος: μια οικογενειακή φωτογραφία" stage="input" banner="lessons/_media/banners/el-dialogue.jpg">
+  <cosy-slide id="el-a1-w1-l3-i-oikogeneia-mou-s9" title="9. Ο διάλογος: μια οικογενειακή φωτογραφία" stage="input" banner="lessons/_media/banners/el-dialogue.jpg">
     <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
     <cosy-blockquote>A: Είναι η οικογένειά σου;
     B: Ναι. Αυτός είναι ο άντρας μου, και αυτός είναι ο γιος μου.
@@ -318,7 +318,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="el-a1-w1-l4-i-oikogeneia-mou-s10" title="10. Ρώτα και απάντησε" stage="practice" banner="lessons/_media/banners/el-practice.jpg">
+  <cosy-slide id="el-a1-w1-l3-i-oikogeneia-mou-s10" title="10. Ρώτα και απάντησε" stage="practice" banner="lessons/_media/banners/el-practice.jpg">
     <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
     <cosy-blockquote>A: Έχεις αδερφό;
     B: Ναι, έχω έναν αδερφό.
@@ -332,7 +332,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="el-a1-w1-l4-i-oikogeneia-mou-s11" title="11. Η οικογένειά μου" stage="freer-practice" banner="lessons/_media/banners/el-speaking.jpg">
+  <cosy-slide id="el-a1-w1-l3-i-oikogeneia-mou-s11" title="11. Η οικογένειά μου" stage="freer-practice" banner="lessons/_media/banners/el-speaking.jpg">
     <cosy-instruction>👀 Διάβασε. 🎧 Άκου.</cosy-instruction>
     <cosy-blockquote>Αυτή είναι η οικογένειά μου.
     Αυτή είναι η μητέρα μου. Τη λένε …
@@ -344,7 +344,7 @@
     <cosy-record time="120"/>
   </cosy-slide>
 
-  <cosy-slide id="el-a1-w1-l4-i-oikogeneia-mou-s12" title="12. Το τέλος" stage="cool-down" banner="lessons/_media/banners/el-outro.jpg">
+  <cosy-slide id="el-a1-w1-l3-i-oikogeneia-mou-s12" title="12. Το τέλος" stage="cool-down" banner="lessons/_media/banners/el-outro.jpg">
     <cosy-instruction>✅ Σήμερα ξέρεις:</cosy-instruction>
     <ul>
           <li>έντεκα λέξεις: σκύλος, γάτα, οικογένεια, σύζυγος, γυναίκα, αδερφός, αδερφή, κόρη, γιος, πατέρας, μητέρα·</li>

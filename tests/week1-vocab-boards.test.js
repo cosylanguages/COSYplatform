@@ -106,17 +106,17 @@ for (const [lang, deck] of Object.entries(DECKS)) {
 // word list already prints on the same page: the board rehearses the sentence the learner just read,
 // and « frère » against « sœur » can only be matched by reading it.
 const FAMILY = {
-  en: 'lessons/general-english-a1/en-a1-w1-l4-my-family.xml',
-  fr: 'lessons/general-french-a1/fr-a1-w1-l4-ma-famille.xml',
-  it: 'lessons/general-italian-a1/it-a1-w1-l4-la-mia-famiglia.xml',
-  ru: 'lessons/general-russian-a1/ru-a1-w1-l4-moya-semya.xml',
-  el: 'lessons/general-greek-a1/el-a1-w1-l4-i-oikogeneia-mou.xml'
+  en: 'lessons/general-english-a1/en-a1-w1-l3-my-family.xml',
+  fr: 'lessons/general-french-a1/fr-a1-w1-l3-ma-famille.xml',
+  it: 'lessons/general-italian-a1/it-a1-w1-l3-la-mia-famiglia.xml',
+  ru: 'lessons/general-russian-a1/ru-a1-w1-l3-moya-semya.xml',
+  el: 'lessons/general-greek-a1/el-a1-w1-l3-i-oikogeneia-mou.xml'
 };
 
 for (const [lang, file] of Object.entries(FAMILY)) {
   test(`${lang}: lesson 4 matches the eleven family words to their own definitions`, () => {
     const xml = read(file);
-    const board = new RegExp(`<cosy-pairs id="${lang}-w1l4-definitions">([\\s\\S]*?)</cosy-pairs>`)
+    const board = new RegExp(`<cosy-pairs id="${lang}-w1l3-definitions">([\\s\\S]*?)</cosy-pairs>`)
       .exec(xml);
     assert.ok(board, 'no definition board on the family page');
     const pairs = [...board[1].matchAll(/<cosy-pair left="([^"]*)" right="([^"]*)"\/>/g)]
@@ -136,17 +136,17 @@ for (const [lang, file] of Object.entries(FAMILY)) {
 // board does the next thing instead: eight additions written in words, each with a different result,
 // so the learner reads « trois + quatre » and answers « sept ».
 const NUMBERS = {
-  en: ['lessons/general-english-a1/en-a1-w1-l3-one-coffee-two-coffees.xml', 'two', 'nine'],
-  fr: ['lessons/general-french-a1/fr-a1-w1-l3-un-cafe-deux-cafes.xml', 'deux', 'neuf'],
-  it: ['lessons/general-italian-a1/it-a1-w1-l3-un-caffe-due-caffe.xml', 'due', 'nove'],
-  ru: ['lessons/general-russian-a1/ru-a1-w1-l3-odin-kofe-dva-kofe.xml', 'два', 'девять'],
-  el: ['lessons/general-greek-a1/el-a1-w1-l3-enan-kafe-dyo-kafedes.xml', 'δύο', 'εννέα']
+  en: ['lessons/general-english-a1/en-a1-w1-l4-one-coffee-two-coffees.xml', 'two', 'nine'],
+  fr: ['lessons/general-french-a1/fr-a1-w1-l4-un-cafe-deux-cafes.xml', 'deux', 'neuf'],
+  it: ['lessons/general-italian-a1/it-a1-w1-l4-un-caffe-due-caffe.xml', 'due', 'nove'],
+  ru: ['lessons/general-russian-a1/ru-a1-w1-l4-odin-kofe-dva-kofe.xml', 'два', 'девять'],
+  el: ['lessons/general-greek-a1/el-a1-w1-l4-enan-kafe-dyo-kafedes.xml', 'δύο', 'εννέα']
 };
 
 for (const [lang, [file, first, last]] of Object.entries(NUMBERS)) {
   test(`${lang}: lesson 3 matches eight sums to their results`, () => {
     const xml = read(file);
-    const board = new RegExp(`<cosy-pairs id="${lang}-w1l3-sums">([\\s\\S]*?)</cosy-pairs>`).exec(xml);
+    const board = new RegExp(`<cosy-pairs id="${lang}-w1l4-sums">([\\s\\S]*?)</cosy-pairs>`).exec(xml);
     assert.ok(board, 'no sums board on the numbers page');
     const pairs = [...board[1].matchAll(/<cosy-pair left="([^"]*)" right="([^"]*)"\/>/g)]
       .map((m) => [m[1], m[2]]);

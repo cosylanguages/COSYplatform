@@ -3618,6 +3618,17 @@ resume from `classroom_homework.responses`; answers save after a short debounce 
 `tests/classroom-tables-migration.test.js`.
 
 
+## Week 1 lesson order: the family comes third
+
+The owner's numbering puts the family lesson third and the numbers lesson fourth, which is the order
+the reading ladder and the French week-1 homework titles already assumed. All five decks moved, not
+just the French one: the family deck is now `xx-a1-w1-l3-<family slug>.xml` and the numbers deck
+`xx-a1-w1-l4-<numbers slug>.xml`, and with them the lesson number inside the title, the `w1lN` widget
+ids, the family cover art (`xx-a1-w1-l3-big-family.jpg`), the roadmap entries and the two French
+homework orders. `build_week_decks.LESSONS` now maps `l3` to `l4_family` and `l4` to `l3_numbers`, so a
+rebuild keeps the order. A lesson's slug and its lesson number are one identity: moving one without the
+other leaves slide ids, widget ids and homework pairs pointing at the wrong page.
+
 ## Week 1 content and the catalog roadmap (2026-12-19)
 - Week 1 Lesson 1 opens on the banner and **one exchange, nothing else** (owner decision, 2026-12-21):
   the boy introduces himself and the learner answers with their own name. The banner already says

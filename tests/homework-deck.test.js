@@ -147,7 +147,7 @@ test('the roadmap hands out the week 1 homework in lesson order', () => {
   const homework = roadmap.sequence.filter((item) => /-hw-/.test(item.id));
   assert.deepEqual(homework.map((item) => item.id),
     ['fr-a1-w1-hw-mots-de-la-classe', 'fr-a1-w1-hw-phonetique-ou-u', 'fr-a1-w1-hw-elision-e-muet',
-     'fr-a1-w1-hw-nombres-prix-age', 'fr-a1-w1-hw-possessifs-mon-ma-mes',
+     'fr-a1-w1-hw-possessifs-mon-ma-mes', 'fr-a1-w1-hw-nombres-prix-age',
      'fr-a1-w2-hw-metiers-feminin', 'fr-a1-w2-hw-travail-a-dans-en-ligne',
      'fr-a1-w2-hw-ville-il-y-a',
      'fr-a1-w3-hw-routine-pronominaux-heure', 'fr-a1-w3-hw-logement-il-y-a-accord',
@@ -230,9 +230,9 @@ const POSS = join(ROOT, 'lessons', 'general-french-a1', 'fr-a1-w1-hw-possessifs-
 const possSource = readFileSync(POSS, 'utf8');
 const possDoc = parse(possSource);
 
-test('the possessive deck is a homework deck that follows lesson 4', () => {
+test('the possessive deck is a homework deck that follows lesson 3', () => {
   assert.equal(possDoc.documentElement.getAttribute('id'), 'fr-a1-w1-hw-possessifs-mon-ma-mes');
-  assert.equal(possDoc.documentElement.getAttribute('homework-order'), '4');
+  assert.equal(possDoc.documentElement.getAttribute('homework-order'), '3');
   const list = [...possDoc.querySelectorAll('cosy-slide')];
   assert.ok(list.length >= 6, `${list.length} slides`);
   for (const slide of list) assert.equal(slide.getAttribute('homework'), 'true');
@@ -267,8 +267,8 @@ test('the possessive deck transcribes seven phrases and warns about mon amie', (
 const NUMBERS = join(ROOT, 'lessons', 'general-french-a1', 'fr-a1-w1-hw-nombres-prix-age.xml');
 const numbersDoc = parse(readFileSync(NUMBERS, 'utf8'));
 
-test('the numbers deck is a homework deck that follows lesson 3', () => {
-  assert.equal(numbersDoc.documentElement.getAttribute('homework-order'), '3');
+test('the numbers deck is a homework deck that follows lesson 4', () => {
+  assert.equal(numbersDoc.documentElement.getAttribute('homework-order'), '4');
   const list = [...numbersDoc.querySelectorAll('cosy-slide')];
   assert.ok(list.length >= 5, `${list.length} slides`);
   for (const slide of list) assert.equal(slide.getAttribute('homework'), 'true');

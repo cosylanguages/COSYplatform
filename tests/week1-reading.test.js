@@ -7,22 +7,22 @@ const { JSDOM } = require('jsdom');
 const root = path.join(__dirname, '..');
 const skin = require('../shared/js/lesson-skin.js');
 
-// The reading strand starts at lesson 3, the numbers, and grows a line per lesson. A passage that a
+// The reading strand starts at lesson 3, the family, and grows a line per lesson. A passage that a
 // learner cannot check themselves against is a wall of words, so every one carries three true/false
 // checks and two questions whose answers are in the text.
 const LADDER = [
   { lesson: 3, lines: 6, files: {
-    en: 'lessons/general-english-a1/en-a1-w1-l3-one-coffee-two-coffees.xml',
-    fr: 'lessons/general-french-a1/fr-a1-w1-l3-un-cafe-deux-cafes.xml',
-    it: 'lessons/general-italian-a1/it-a1-w1-l3-un-caffe-due-caffe.xml',
-    ru: 'lessons/general-russian-a1/ru-a1-w1-l3-odin-kofe-dva-kofe.xml',
-    el: 'lessons/general-greek-a1/el-a1-w1-l3-enan-kafe-dyo-kafedes.xml' } },
+    en: 'lessons/general-english-a1/en-a1-w1-l3-my-family.xml',
+    fr: 'lessons/general-french-a1/fr-a1-w1-l3-ma-famille.xml',
+    it: 'lessons/general-italian-a1/it-a1-w1-l3-la-mia-famiglia.xml',
+    ru: 'lessons/general-russian-a1/ru-a1-w1-l3-moya-semya.xml',
+    el: 'lessons/general-greek-a1/el-a1-w1-l3-i-oikogeneia-mou.xml' } },
   { lesson: 4, lines: 6, files: {
-    en: 'lessons/general-english-a1/en-a1-w1-l4-my-family.xml',
-    fr: 'lessons/general-french-a1/fr-a1-w1-l4-ma-famille.xml',
-    it: 'lessons/general-italian-a1/it-a1-w1-l4-la-mia-famiglia.xml',
-    ru: 'lessons/general-russian-a1/ru-a1-w1-l4-moya-semya.xml',
-    el: 'lessons/general-greek-a1/el-a1-w1-l4-i-oikogeneia-mou.xml' } },
+    en: 'lessons/general-english-a1/en-a1-w1-l4-one-coffee-two-coffees.xml',
+    fr: 'lessons/general-french-a1/fr-a1-w1-l4-un-cafe-deux-cafes.xml',
+    it: 'lessons/general-italian-a1/it-a1-w1-l4-un-caffe-due-caffe.xml',
+    ru: 'lessons/general-russian-a1/ru-a1-w1-l4-odin-kofe-dva-kofe.xml',
+    el: 'lessons/general-greek-a1/el-a1-w1-l4-enan-kafe-dyo-kafedes.xml' } },
   { lesson: 5, lines: 7, files: {
     en: 'lessons/general-english-a1/en-a1-w1-l5-good-coffee-cold-tea.xml',
     fr: 'lessons/general-french-a1/fr-a1-w1-l5-bon-cafe-the-froid.xml',

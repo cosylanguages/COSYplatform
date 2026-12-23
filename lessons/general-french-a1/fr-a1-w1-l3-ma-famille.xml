@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<cosy-lesson id="fr-a1-w1-l4-ma-famille" level="A1" language="fr"
-             title="Semaine 1 · Leçon 4 — Ma grande famille" unit="Semaine 1 — Ma grande famille">
-  <cosy-slide id="fr-a1-w1-l4-ma-famille-s1" title="1. C’est ma grande famille" stage="warm-up" banner="lessons/_media/banners/fr-a1-w1-l4-big-family.jpg">
+<cosy-lesson id="fr-a1-w1-l3-ma-famille" level="A1" language="fr"
+             title="Semaine 1 · Leçon 3 — Ma grande famille" unit="Semaine 1 — Ma grande famille">
+  <cosy-slide id="fr-a1-w1-l3-ma-famille-s1" title="1. C’est ma grande famille" stage="warm-up" banner="lessons/_media/banners/fr-a1-w1-l3-big-family.jpg">
     <cosy-blockquote>A : Bonjour ! C’est ma grande famille.
     B : Waouh ! Tu as combien de frères et de sœurs ?
     A : J’ai deux frères et trois sœurs. Et deux chats !
     B : J’ai <cosy-gap/> frères et <cosy-gap/> sœurs.</cosy-blockquote>
   </cosy-slide>
 
-  <cosy-slide id="fr-a1-w1-l4-ma-famille-s2" title="2. Les mots de la famille : onze mots" stage="input" banner="lessons/_media/banners/fr-vocabulary.jpg">
+  <cosy-slide id="fr-a1-w1-l3-ma-famille-s2" title="2. Les mots de la famille : onze mots" stage="input" banner="lessons/_media/banners/fr-vocabulary.jpg">
     <cosy-instruction>🔗 Mot → image.</cosy-instruction>
-    <cosy-match id="fr-w1l4-match">
+    <cosy-match id="fr-w1l3-match">
       <cosy-match-item src="lessons/_media/family/dog.png" alt="1" answer="chien"/>
       <cosy-match-item src="lessons/_media/family/cat.png" alt="2" answer="chat"/>
       <cosy-match-item src="lessons/_media/family/family.png" alt="3" answer="famille"/>
@@ -38,14 +38,14 @@
       <cosy-vocabulary-item word="mère" icon="lessons/_media/family/mother.png" pos="nom féminin" cosydata="" definition="le parent féminin" example="Sa mère est médecin."/>
       </cosy-vocabulary>
     <cosy-instruction>↔️ Relie les paires.</cosy-instruction>
-    <cosy-pairs id="fr-w1l4-pairs">
+    <cosy-pairs id="fr-w1l3-pairs">
       <cosy-pair left="père" right="mère"/>
       <cosy-pair left="fils" right="fille"/>
       <cosy-pair left="frère" right="sœur"/>
       <cosy-pair left="mari" right="femme"/>
       </cosy-pairs>
     <cosy-instruction>↔️ Onze mots : relie chaque personne à ce qu’elle est.</cosy-instruction>
-    <cosy-pairs id="fr-w1l4-definitions">
+    <cosy-pairs id="fr-w1l3-definitions">
       <cosy-pair left="chien" right="il aboie"/>
       <cosy-pair left="chat" right="il miaule"/>
       <cosy-pair left="famille" right="les parents et les enfants"/>
@@ -60,7 +60,7 @@
       </cosy-pairs>
   </cosy-slide>
 
-  <cosy-slide id="fr-a1-w1-l4-ma-famille-s3" title="3. j’ai, tu as, il a" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
+  <cosy-slide id="fr-a1-w1-l3-ma-famille-s3" title="3. j’ai, tu as, il a" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
     <cosy-instruction>🔑 Lis la règle.</cosy-instruction>
     <ul>
           <li><strong>J’ai</strong> un frère. · <strong>Tu as</strong> une sœur.</li>
@@ -92,7 +92,7 @@
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/avoir-pour-exprimer-la-possession-et-les-liens-familiaux.html" label="La règle complète : le verbe avoir"/>
   </cosy-slide>
 
-  <cosy-slide id="fr-a1-w1-l4-ma-famille-s4" title="4. mon, ma, mes · ton, ta, tes · son, sa, ses" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
+  <cosy-slide id="fr-a1-w1-l3-ma-famille-s4" title="4. mon, ma, mes · ton, ta, tes · son, sa, ses" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
     <cosy-instruction>🔑 Lis la règle.</cosy-instruction>
     <ul>
           <li><strong>mon</strong> père · <strong>ma</strong> mère · <strong>mes</strong> frères</li>
@@ -122,7 +122,7 @@
           </cosy-test-question>
         </cosy-test>
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/fr/grammar/a1/topics/adjectifs-possessifs.html" label="La règle complète : mon, ma, mes"/>
-    <cosy-table id="fr-w1l4-table" caption="mon, ton, son, sa" hint="👆 Fais glisser le mot dans le trou.">
+    <cosy-table id="fr-w1l3-table" caption="mon, ton, son, sa" hint="👆 Fais glisser le mot dans le trou.">
       <cosy-table-head>
         <cosy-table-cell>Personne</cosy-table-cell>
         <cosy-table-cell>Possessif</cosy-table-cell>
@@ -151,7 +151,7 @@
     </cosy-table>
   </cosy-slide>
 
-  <cosy-slide id="fr-a1-w1-l4-ma-famille-s5" title="5. Entraînement : la famille et avoir" stage="practice" banner="lessons/_media/banners/fr-practice.jpg">
+  <cosy-slide id="fr-a1-w1-l3-ma-famille-s5" title="5. Entraînement : la famille et avoir" stage="practice" banner="lessons/_media/banners/fr-practice.jpg">
     <cosy-instruction>✅ Tu as compris ?</cosy-instruction>
     <cosy-test>
           <cosy-test-question>
@@ -183,7 +183,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="fr-a1-w1-l4-ma-famille-s6" title="6. Les sons : le « è » ouvert et le « ll »" stage="pronunciation" banner="lessons/_media/banners/fr-pronunciation.jpg">
+  <cosy-slide id="fr-a1-w1-l3-ma-famille-s6" title="6. Les sons : le « è » ouvert et le « ll »" stage="pronunciation" banner="lessons/_media/banners/fr-pronunciation.jpg">
     <cosy-instruction>🔊 Écoute. Répète avec moi.</cosy-instruction>
     <cosy-blockquote>père /pɛʁ/ — le « è » est ouvert
     mère, frère — le même son /ɛ/
@@ -212,9 +212,9 @@
     <cosy-record time="60"/>
   </cosy-slide>
 
-  <cosy-slide id="fr-a1-w1-l4-ma-famille-s7" title="7. Le ou la ? Un ou une ?" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
+  <cosy-slide id="fr-a1-w1-l3-ma-famille-s7" title="7. Le ou la ? Un ou une ?" stage="grammar" banner="lessons/_media/banners/fr-grammar.jpg">
     <cosy-instruction>📦 Mets chaque mot dans sa case.</cosy-instruction>
-    <cosy-sort id="fr-w1l4-sort">
+    <cosy-sort id="fr-w1l3-sort">
       <cosy-sort-box label="le · un" emoji="👨"/>
       <cosy-sort-box label="la · une" emoji="👩"/>
       <cosy-sort-item box="0">père</cosy-sort-item>
@@ -228,9 +228,9 @@
       </cosy-sort>
   </cosy-slide>
 
-  <cosy-slide id="fr-a1-w1-l4-ma-famille-s8" title="8. Lis : ma famille" stage="reading" banner="lessons/_media/banners/fr-reading.jpg">
+  <cosy-slide id="fr-a1-w1-l3-ma-famille-s8" title="8. Lis : ma famille" stage="reading" banner="lessons/_media/banners/fr-reading.jpg">
     <cosy-instruction>👀 Regarde le titre. Qui est dans le texte ?</cosy-instruction>
-    <cosy-reading id="fr-w1l4-reading" title="Ma famille" words="62">
+    <cosy-reading id="fr-w1l3-reading" title="Ma famille" words="62">
       <cosy-reading-line>Je m’appelle Léa. Voici ma famille.</cosy-reading-line>
       <cosy-reading-line>Nous sommes quatre à la maison : mon père, ma mère, mon frère et moi.</cosy-reading-line>
       <cosy-reading-line>Mon père s’appelle Marc. Il a quarante ans.</cosy-reading-line>
@@ -277,7 +277,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="fr-a1-w1-l4-ma-famille-s9" title="9. Le dialogue : une photo de famille" stage="input" banner="lessons/_media/banners/fr-dialogue.jpg">
+  <cosy-slide id="fr-a1-w1-l3-ma-famille-s9" title="9. Le dialogue : une photo de famille" stage="input" banner="lessons/_media/banners/fr-dialogue.jpg">
     <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
     <cosy-blockquote>A : C’est ta famille ?
     B : Oui. Voici mon mari, et voici mon fils.
@@ -318,7 +318,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="fr-a1-w1-l4-ma-famille-s10" title="10. Demande et réponds" stage="practice" banner="lessons/_media/banners/fr-practice.jpg">
+  <cosy-slide id="fr-a1-w1-l3-ma-famille-s10" title="10. Demande et réponds" stage="practice" banner="lessons/_media/banners/fr-practice.jpg">
     <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
     <cosy-blockquote>A : Tu as un frère ?
     B : Oui, j’ai un frère.
@@ -332,7 +332,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="fr-a1-w1-l4-ma-famille-s11" title="11. Ma famille" stage="freer-practice" banner="lessons/_media/banners/fr-speaking.jpg">
+  <cosy-slide id="fr-a1-w1-l3-ma-famille-s11" title="11. Ma famille" stage="freer-practice" banner="lessons/_media/banners/fr-speaking.jpg">
     <cosy-instruction>👀 Lis. 🎧 Écoute.</cosy-instruction>
     <cosy-blockquote>Voici ma famille.
     Voici ma mère. Elle s’appelle …
@@ -344,7 +344,7 @@
     <cosy-record time="120"/>
   </cosy-slide>
 
-  <cosy-slide id="fr-a1-w1-l4-ma-famille-s12" title="12. La fin" stage="cool-down" banner="lessons/_media/banners/fr-outro.jpg">
+  <cosy-slide id="fr-a1-w1-l3-ma-famille-s12" title="12. La fin" stage="cool-down" banner="lessons/_media/banners/fr-outro.jpg">
     <cosy-instruction>✅ Aujourd’hui, tu sais :</cosy-instruction>
     <ul>
           <li>onze mots de la famille : chien, chat, famille, mari, femme, frère, sœur, fille, fils, père, mère ;</li>

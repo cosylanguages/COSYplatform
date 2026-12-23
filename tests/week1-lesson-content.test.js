@@ -11,7 +11,7 @@ const DECKS = [
   {
     lang: 'en',
     lesson2: 'lessons/general-english-a1/en-a1-w1-l2-who-is-it.xml',
-    lesson4: 'lessons/general-english-a1/en-a1-w1-l4-my-family.xml',
+    lesson3: 'lessons/general-english-a1/en-a1-w1-l3-my-family.xml',
     question: 'How are you?',
     answer: "I'm alright, thank you.",
     words: ['dog', 'cat', 'family', 'husband', 'wife', 'brother', 'sister', 'daughter', 'son',
@@ -20,7 +20,7 @@ const DECKS = [
   {
     lang: 'fr',
     lesson2: 'lessons/general-french-a1/fr-a1-w1-l2-qui-est-ce.xml',
-    lesson4: 'lessons/general-french-a1/fr-a1-w1-l4-ma-famille.xml',
+    lesson3: 'lessons/general-french-a1/fr-a1-w1-l3-ma-famille.xml',
     question: 'Comment vas-tu ?',
     answer: 'Je vais bien, merci.',
     words: ['chien', 'chat', 'famille', 'mari', 'femme', 'frère', 'sœur', 'fille', 'fils',
@@ -29,7 +29,7 @@ const DECKS = [
   {
     lang: 'it',
     lesson2: 'lessons/general-italian-a1/it-a1-w1-l2-chi-e.xml',
-    lesson4: 'lessons/general-italian-a1/it-a1-w1-l4-la-mia-famiglia.xml',
+    lesson3: 'lessons/general-italian-a1/it-a1-w1-l3-la-mia-famiglia.xml',
     question: 'Come stai?',
     answer: 'Sto bene, grazie.',
     words: ['cane', 'gatto', 'famiglia', 'marito', 'moglie', 'fratello', 'sorella', 'figlia',
@@ -38,7 +38,7 @@ const DECKS = [
   {
     lang: 'ru',
     lesson2: 'lessons/general-russian-a1/ru-a1-w1-l2-kto-eto.xml',
-    lesson4: 'lessons/general-russian-a1/ru-a1-w1-l4-moya-semya.xml',
+    lesson3: 'lessons/general-russian-a1/ru-a1-w1-l3-moya-semya.xml',
     question: 'Как дела?',
     answer: 'Нормально, спасибо.',
     words: ['собака', 'кошка', 'семья', 'муж', 'жена', 'брат', 'сестра', 'дочь', 'сын', 'отец',
@@ -47,7 +47,7 @@ const DECKS = [
   {
     lang: 'el',
     lesson2: 'lessons/general-greek-a1/el-a1-w1-l2-poios-einai.xml',
-    lesson4: 'lessons/general-greek-a1/el-a1-w1-l4-i-oikogeneia-mou.xml',
+    lesson3: 'lessons/general-greek-a1/el-a1-w1-l3-i-oikogeneia-mou.xml',
     question: 'Τι κάνεις;',
     answer: 'Μια χαρά, ευχαριστώ.',
     words: ['σκύλος', 'γάτα', 'οικογένεια', 'σύζυγος', 'γυναίκα', 'αδερφός', 'αδερφή', 'κόρη',
@@ -73,13 +73,13 @@ for (const deck of DECKS) {
   });
 
   test(`${deck.lang}: lesson 4 teaches eleven words in the agreed order`, () => {
-    const words = slide(read(deck.lesson4), 's2');
+    const words = slide(read(deck.lesson3), 's2');
     const listed = [...words.matchAll(/<cosy-vocabulary-item\b[^>]*\bword="([^"]*)"/g)].map((m) => m[1]);
     assert.deepEqual(listed, deck.words);
   });
 
   test(`${deck.lang}: lesson 4 shows one picture per word, in the same order`, () => {
-    const s2 = slide(read(deck.lesson4), 's2');
+    const s2 = slide(read(deck.lesson3), 's2');
     const pictures = [...s2.matchAll(/<cosy-match-item\b[^>]*\bsrc="([^"]*)"[^>]*\banswer="([^"]*)"/g)]
       .map((m) => m[2]);
     assert.deepEqual(pictures, deck.words);
@@ -191,7 +191,7 @@ test('each language has its three section banners', () => {
 // learner completes about themselves, and the box to type it in. Nothing else - no second picture,
 // no stage instruction, no recording task, because the banner is the picture.
 const OPENINGS = [
-  { lesson: 'w1-l4', cover: 'a1-w1-l4-big-family' },
+  { lesson: 'w1-l3', cover: 'a1-w1-l3-big-family' },
   { lesson: 'w1-l6', cover: 'a1-w1-l6-i-love-these-things' },
   { lesson: 'w1-l7', cover: 'a1-w1-l7-where-are-you-from' },
   { lesson: 'w2-l1', cover: 'a1-w2-l1-i-love-my-job' },
