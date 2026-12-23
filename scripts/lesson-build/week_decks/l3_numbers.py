@@ -42,7 +42,7 @@ SLUGS = {
 T = {}
 
 T['en'] = dict(
-    title='Week 1 · Lesson 3 — One coffee, two coffees', unit='Week 1 — One coffee, two coffees',
+    title='Week 1 · Lesson 4 — One coffee, two coffees', unit='Week 1 — One coffee, two coffees',
     cover='At the café', s1='1. Two coffees, please',
     s1_quote=['A: Two coffees, please.', 'B: Two coffees. Anything else?', 'A: No, thank you.',
               'B: Four euros, please.', 'A: Here you are.', 'B: Thank you!'],
@@ -133,7 +133,7 @@ T['en'] = dict(
 )
 
 T['fr'] = dict(
-    title='Semaine 1 · Leçon 3 — Un café, deux cafés', unit='Semaine 1 — Un café, deux cafés',
+    title='Semaine 1 · Leçon 4 — Un café, deux cafés', unit='Semaine 1 — Un café, deux cafés',
     cover='Au café', s1='1. Deux cafés, s’il vous plaît',
     s1_quote=['A : Deux cafés, s’il vous plaît.', 'B : Deux cafés. Et avec ceci ?', 'A : Non, merci.',
               'B : Quatre euros, s’il vous plaît.', 'A : Voilà.', 'B : Merci !'],
@@ -225,7 +225,7 @@ T['fr'] = dict(
 )
 
 T['it'] = dict(
-    title='Settimana 1 · Lezione 3 — Un caffè, due caffè', unit='Settimana 1 — Un caffè, due caffè',
+    title='Settimana 1 · Lezione 4 — Un caffè, due caffè', unit='Settimana 1 — Un caffè, due caffè',
     cover='Al bar', s1='1. Due caffè, per favore',
     s1_quote=['A: Due caffè, per favore.', 'B: Due caffè. Altro?', 'A: No, grazie.',
               'B: Quattro euro, per favore.', 'A: Ecco.', 'B: Grazie!'],
@@ -318,7 +318,7 @@ T['it'] = dict(
 )
 
 T['ru'] = dict(
-    title='Неделя 1 · Урок 3 — Один кофе, два кофе', unit='Неделя 1 — Один кофе, два кофе',
+    title='Неделя 1 · Урок 4 — Один кофе, два кофе', unit='Неделя 1 — Один кофе, два кофе',
     cover='В кафе', s1='1. Два кофе, пожалуйста',
     s1_quote=['A: Два кофе, пожалуйста.', 'B: Два кофе. Что-нибудь ещё?', 'A: Нет, спасибо.',
               'B: Четыре евро, пожалуйста.', 'A: Вот, возьмите.', 'B: Спасибо!'],
@@ -413,7 +413,7 @@ T['ru'] = dict(
 )
 
 T['el'] = dict(
-    title='Εβδομάδα 1 · Μάθημα 3 — Έναν καφέ, δύο καφέδες', unit='Εβδομάδα 1 — Έναν καφέ, δύο καφέδες',
+    title='Εβδομάδα 1 · Μάθημα 4 — Έναν καφέ, δύο καφέδες', unit='Εβδομάδα 1 — Έναν καφέ, δύο καφέδες',
     cover='Στο καφέ', s1='1. Δύο καφέδες, παρακαλώ',
     s1_quote=['A: Δύο καφέδες, παρακαλώ.', 'B: Δύο καφέδες. Τίποτα άλλο;', 'A: Όχι, ευχαριστώ.',
               'B: Τέσσερα ευρώ, παρακαλώ.', 'A: Ορίστε.', 'B: Ευχαριστώ!'],
@@ -546,7 +546,7 @@ def _with_sums(slides, lang):
     assert len({right for _, right in sums}) == len(sums), f'{lang}: two sums share a result'
     index = next(i for i, (_, stage, _) in enumerate(slides) if stage == 'practice')
     title, stage, elements = slides[index]
-    extra = [ins(SUM_LABEL[lang]), pairs(f'{lang}-w1l3-sums', sums)]
+    extra = [ins(SUM_LABEL[lang]), pairs(f'{lang}-w1l4-sums', sums)]
     return slides[:index] + [(title, stage, list(elements) + extra)] + slides[index + 1:]
 
 
@@ -569,13 +569,13 @@ def build(lang):
         ]),
         (t['s2'], 'input', [
             ins(s['match']),
-            match(f'{lang}-w1l3-match', [
+            match(f'{lang}-w1l4-match', [
                 (f'{NUM}number-{i}-{DIGITS[i]}.svg', str(i), names[i]) for i in range(10)
             ]),
             ins(s['words'].format(n=10)),
             vocab(t['list1'], lang, words),
             ins(s['pairs']),
-            pairs(f'{lang}-w1l3-pairs', t['pairs']),
+            pairs(f'{lang}-w1l4-pairs', t['pairs']),
         ]),
         (t['g1'], 'grammar', [
             ins(s['rule']),
@@ -610,11 +610,11 @@ def build(lang):
         ]),
         (t['srt'], 'grammar', [
             ins(s['sort']),
-            sort(f'{lang}-w1l3-sort', t['srt_boxes'], t['srt_items']),
+            sort(f'{lang}-w1l4-sort', t['srt_boxes'], t['srt_items']),
         ]),
         (t['rd'], 'reading', [
             ins(s['preread']),
-            reading(f'{lang}-w1l3-reading', t['rd_title'], t['rd_lines']),
+            reading(f'{lang}-w1l4-reading', t['rd_title'], t['rd_lines']),
             ins(s['readsilent']),
             rec(90),
             ins(s['comprehension']),
@@ -661,6 +661,6 @@ def build(lang):
             CREDIT,
         ]),
     ]
-    slides = with_table(slides, table(f'{lang}-w1l3-table', hint=TABLE_HINTS[lang], **TABLE[lang]), 0)
+    slides = with_table(slides, table(f'{lang}-w1l4-table', hint=TABLE_HINTS[lang], **TABLE[lang]), 0)
     slides = _with_sums(slides, lang)
-    return Deck(lang, 'w1-l3', SLUGS[lang], t['title'], t['unit'], slides)
+    return Deck(lang, 'w1-l4', SLUGS[lang], t['title'], t['unit'], slides)

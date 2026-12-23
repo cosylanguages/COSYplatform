@@ -19,8 +19,8 @@ from week_decks.common import Deck, LANGUAGES, apply_section_banners  # noqa: E4
 LESSONS = {
     'l1': 'week_decks.l1_hello',
     'l2': 'week_decks.l2_people',
-    'l3': 'week_decks.l3_numbers',
-    'l4': 'week_decks.l4_family',
+    'l3': 'week_decks.l4_family',
+    'l4': 'week_decks.l3_numbers',
     'l5': 'week_decks.l5_adjectives',
     'l6': 'week_decks.l6_love',
     'l7': 'week_decks.l7_countries',

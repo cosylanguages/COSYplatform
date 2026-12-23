@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<cosy-lesson id="ru-a1-w1-l4-moya-semya" level="A1" language="ru"
-             title="Неделя 1 · Урок 4 — Это моя большая семья" unit="Неделя 1 — Это моя большая семья">
-  <cosy-slide id="ru-a1-w1-l4-moya-semya-s1" title="1. Это моя большая семья" stage="warm-up" banner="lessons/_media/banners/ru-a1-w1-l4-big-family.jpg">
+<cosy-lesson id="ru-a1-w1-l3-moya-semya" level="A1" language="ru"
+             title="Неделя 1 · Урок 3 — Это моя большая семья" unit="Неделя 1 — Это моя большая семья">
+  <cosy-slide id="ru-a1-w1-l3-moya-semya-s1" title="1. Это моя большая семья" stage="warm-up" banner="lessons/_media/banners/ru-a1-w1-l3-big-family.jpg">
     <cosy-blockquote>A: Здравствуйте! Это моя большая семья.
     B: Ого! Сколько у тебя братьев и сестёр?
     A: У меня два брата и три сестры. И две кошки!
     B: У меня <cosy-gap/> брата и <cosy-gap/> сестры.</cosy-blockquote>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l4-moya-semya-s2" title="2. Слова семьи: одиннадцать слов" stage="input" banner="lessons/_media/banners/ru-vocabulary.jpg">
+  <cosy-slide id="ru-a1-w1-l3-moya-semya-s2" title="2. Слова семьи: одиннадцать слов" stage="input" banner="lessons/_media/banners/ru-vocabulary.jpg">
     <cosy-instruction>🔗 Слово → картинка.</cosy-instruction>
-    <cosy-match id="ru-w1l4-match">
+    <cosy-match id="ru-w1l3-match">
       <cosy-match-item src="lessons/_media/family/dog.png" alt="1" answer="собака"/>
       <cosy-match-item src="lessons/_media/family/cat.png" alt="2" answer="кошка"/>
       <cosy-match-item src="lessons/_media/family/family.png" alt="3" answer="семья"/>
@@ -38,14 +38,14 @@
       <cosy-vocabulary-item word="мать" icon="lessons/_media/family/mother.png" pos="существительное (ж. р.)" cosydata="" definition="женщина по отношению к своим детям" example="Её мать — врач."/>
       </cosy-vocabulary>
     <cosy-instruction>↔️ Соедини пары.</cosy-instruction>
-    <cosy-pairs id="ru-w1l4-pairs">
+    <cosy-pairs id="ru-w1l3-pairs">
       <cosy-pair left="отец" right="мать"/>
       <cosy-pair left="сын" right="дочь"/>
       <cosy-pair left="брат" right="сестра"/>
       <cosy-pair left="муж" right="жена"/>
       </cosy-pairs>
     <cosy-instruction>↔️ Одиннадцать слов: соедини человека с тем, кто он.</cosy-instruction>
-    <cosy-pairs id="ru-w1l4-definitions">
+    <cosy-pairs id="ru-w1l3-definitions">
       <cosy-pair left="собака" right="она лает"/>
       <cosy-pair left="кошка" right="она мяукает"/>
       <cosy-pair left="семья" right="родители и дети"/>
@@ -60,7 +60,7 @@
       </cosy-pairs>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l4-moya-semya-s3" title="3. У меня есть …" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
+  <cosy-slide id="ru-a1-w1-l3-moya-semya-s3" title="3. У меня есть …" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
     <cosy-instruction>🔑 Прочитай правило.</cosy-instruction>
     <ul>
           <li><strong>У меня есть</strong> брат. · <strong>У тебя есть</strong> сестра.</li>
@@ -92,7 +92,7 @@
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/u-menya-est.html" label="Полное правило: у меня есть"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l4-moya-semya-s4" title="4. мой, твой, его, её, наш, их" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
+  <cosy-slide id="ru-a1-w1-l3-moya-semya-s4" title="4. мой, твой, его, её, наш, их" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
     <cosy-instruction>🔑 Прочитай правило.</cosy-instruction>
     <ul>
           <li><strong>мой</strong> отец · <strong>моя</strong> мать · <strong>мои</strong> братья</li>
@@ -122,7 +122,7 @@
           </cosy-test-question>
         </cosy-test>
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/prityazhatelnye-mestoimeniya.html" label="Полное правило: мой, твой, наш"/>
-    <cosy-table id="ru-w1l4-table" caption="мой, твой, его, её" hint="👆 Перетащите слово в пропуск.">
+    <cosy-table id="ru-w1l3-table" caption="мой, твой, его, её" hint="👆 Перетащите слово в пропуск.">
       <cosy-table-head>
         <cosy-table-cell>Кто</cosy-table-cell>
         <cosy-table-cell>Чей</cosy-table-cell>
@@ -151,7 +151,7 @@
     </cosy-table>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l4-moya-semya-s5" title="5. Практика: семья и «есть»" stage="practice" banner="lessons/_media/banners/ru-practice.jpg">
+  <cosy-slide id="ru-a1-w1-l3-moya-semya-s5" title="5. Практика: семья и «есть»" stage="practice" banner="lessons/_media/banners/ru-practice.jpg">
     <cosy-instruction>✅ Понятно?</cosy-instruction>
     <cosy-test>
           <cosy-test-question>
@@ -183,7 +183,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l4-moya-semya-s6" title="6. Звуки: ударение и редукция" stage="pronunciation" banner="lessons/_media/banners/ru-pronunciation.jpg">
+  <cosy-slide id="ru-a1-w1-l3-moya-semya-s6" title="6. Звуки: ударение и редукция" stage="pronunciation" banner="lessons/_media/banners/ru-pronunciation.jpg">
     <cosy-instruction>🔊 Слушай. Повторяй за мной.</cosy-instruction>
     <cosy-blockquote>отец /ɐˈtʲets/ — «о» без ударения звучит как «а»
     молоко /məlɐˈko/ — два «о» без ударения
@@ -211,9 +211,9 @@
     <cosy-record time="60"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l4-moya-semya-s7" title="7. Он или она? Мой или моя?" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
+  <cosy-slide id="ru-a1-w1-l3-moya-semya-s7" title="7. Он или она? Мой или моя?" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
     <cosy-instruction>📦 Положи каждое слово в свою коробку.</cosy-instruction>
-    <cosy-sort id="ru-w1l4-sort">
+    <cosy-sort id="ru-w1l3-sort">
       <cosy-sort-box label="он · мой" emoji="👨"/>
       <cosy-sort-box label="она · моя" emoji="👩"/>
       <cosy-sort-item box="0">отец</cosy-sort-item>
@@ -227,9 +227,9 @@
       </cosy-sort>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l4-moya-semya-s8" title="8. Читай: моя семья" stage="reading" banner="lessons/_media/banners/ru-reading.jpg">
+  <cosy-slide id="ru-a1-w1-l3-moya-semya-s8" title="8. Читай: моя семья" stage="reading" banner="lessons/_media/banners/ru-reading.jpg">
     <cosy-instruction>👀 Посмотри на название. Кто в тексте?</cosy-instruction>
-    <cosy-reading id="ru-w1l4-reading" title="Моя семья" words="45">
+    <cosy-reading id="ru-w1l3-reading" title="Моя семья" words="45">
       <cosy-reading-line>Меня зовут Леа. Это моя семья.</cosy-reading-line>
       <cosy-reading-line>Нас четверо дома: папа, мама, брат и я.</cosy-reading-line>
       <cosy-reading-line>Папу зовут Марк. Ему сорок лет.</cosy-reading-line>
@@ -276,7 +276,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l4-moya-semya-s9" title="9. Диалог: семейное фото" stage="input" banner="lessons/_media/banners/ru-dialogue.jpg">
+  <cosy-slide id="ru-a1-w1-l3-moya-semya-s9" title="9. Диалог: семейное фото" stage="input" banner="lessons/_media/banners/ru-dialogue.jpg">
     <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
     <cosy-blockquote>A: Это твоя семья?
     B: Да. Это мой муж, а это мой сын.
@@ -317,7 +317,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l4-moya-semya-s10" title="10. Спроси и ответь" stage="practice" banner="lessons/_media/banners/ru-practice.jpg">
+  <cosy-slide id="ru-a1-w1-l3-moya-semya-s10" title="10. Спроси и ответь" stage="practice" banner="lessons/_media/banners/ru-practice.jpg">
     <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
     <cosy-blockquote>A: У тебя есть брат?
     B: Да, у меня есть брат.
@@ -331,7 +331,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l4-moya-semya-s11" title="11. Моя семья" stage="freer-practice" banner="lessons/_media/banners/ru-speaking.jpg">
+  <cosy-slide id="ru-a1-w1-l3-moya-semya-s11" title="11. Моя семья" stage="freer-practice" banner="lessons/_media/banners/ru-speaking.jpg">
     <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
     <cosy-blockquote>Это моя семья.
     Это моя мать. Её зовут …
@@ -343,7 +343,7 @@
     <cosy-record time="120"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l4-moya-semya-s12" title="12. Конец" stage="cool-down" banner="lessons/_media/banners/ru-outro.jpg">
+  <cosy-slide id="ru-a1-w1-l3-moya-semya-s12" title="12. Конец" stage="cool-down" banner="lessons/_media/banners/ru-outro.jpg">
     <cosy-instruction>✅ Сегодня ты знаешь:</cosy-instruction>
     <ul>
           <li>одиннадцать слов семьи: собака, кошка, семья, муж, жена, брат, сестра, дочь, сын, отец, мать;</li>

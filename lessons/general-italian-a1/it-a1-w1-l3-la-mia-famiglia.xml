@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<cosy-lesson id="it-a1-w1-l4-la-mia-famiglia" level="A1" language="it"
-             title="Settimana 1 · Lezione 4 — La mia grande famiglia" unit="Settimana 1 — La mia grande famiglia">
-  <cosy-slide id="it-a1-w1-l4-la-mia-famiglia-s1" title="1. È la mia grande famiglia" stage="warm-up" banner="lessons/_media/banners/it-a1-w1-l4-big-family.jpg">
+<cosy-lesson id="it-a1-w1-l3-la-mia-famiglia" level="A1" language="it"
+             title="Settimana 1 · Lezione 3 — La mia grande famiglia" unit="Settimana 1 — La mia grande famiglia">
+  <cosy-slide id="it-a1-w1-l3-la-mia-famiglia-s1" title="1. È la mia grande famiglia" stage="warm-up" banner="lessons/_media/banners/it-a1-w1-l3-big-family.jpg">
     <cosy-blockquote>A: Ciao! È la mia grande famiglia.
     B: Wow! Quanti fratelli e sorelle hai?
     A: Ho due fratelli e tre sorelle. E due gatti!
     B: Io ho <cosy-gap/> fratelli e <cosy-gap/> sorelle.</cosy-blockquote>
   </cosy-slide>
 
-  <cosy-slide id="it-a1-w1-l4-la-mia-famiglia-s2" title="2. Le parole della famiglia: undici parole" stage="input" banner="lessons/_media/banners/it-vocabulary.jpg">
+  <cosy-slide id="it-a1-w1-l3-la-mia-famiglia-s2" title="2. Le parole della famiglia: undici parole" stage="input" banner="lessons/_media/banners/it-vocabulary.jpg">
     <cosy-instruction>🔗 Parola → immagine.</cosy-instruction>
-    <cosy-match id="it-w1l4-match">
+    <cosy-match id="it-w1l3-match">
       <cosy-match-item src="lessons/_media/family/dog.png" alt="1" answer="cane"/>
       <cosy-match-item src="lessons/_media/family/cat.png" alt="2" answer="gatto"/>
       <cosy-match-item src="lessons/_media/family/family.png" alt="3" answer="famiglia"/>
@@ -38,14 +38,14 @@
       <cosy-vocabulary-item word="madre" icon="lessons/_media/family/mother.png" pos="nome femminile" cosydata="" definition="la genitrice femmina" example="Sua madre è medico."/>
       </cosy-vocabulary>
     <cosy-instruction>↔️ Unisci le coppie.</cosy-instruction>
-    <cosy-pairs id="it-w1l4-pairs">
+    <cosy-pairs id="it-w1l3-pairs">
       <cosy-pair left="padre" right="madre"/>
       <cosy-pair left="figlio" right="figlia"/>
       <cosy-pair left="fratello" right="sorella"/>
       <cosy-pair left="marito" right="moglie"/>
       </cosy-pairs>
     <cosy-instruction>↔️ Undici parole: unisci ogni persona a ciò che è.</cosy-instruction>
-    <cosy-pairs id="it-w1l4-definitions">
+    <cosy-pairs id="it-w1l3-definitions">
       <cosy-pair left="cane" right="abbaia"/>
       <cosy-pair left="gatto" right="miagola"/>
       <cosy-pair left="famiglia" right="genitori e figli"/>
@@ -60,7 +60,7 @@
       </cosy-pairs>
   </cosy-slide>
 
-  <cosy-slide id="it-a1-w1-l4-la-mia-famiglia-s3" title="3. ho, hai, ha" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">
+  <cosy-slide id="it-a1-w1-l3-la-mia-famiglia-s3" title="3. ho, hai, ha" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">
     <cosy-instruction>🔑 Leggi la regola.</cosy-instruction>
     <ul>
           <li><strong>Ho</strong> un fratello. · <strong>Hai</strong> una sorella.</li>
@@ -92,7 +92,7 @@
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/it/grammar/a1/topics/essere-avere.html" label="La regola completa: essere e avere"/>
   </cosy-slide>
 
-  <cosy-slide id="it-a1-w1-l4-la-mia-famiglia-s4" title="4. mio, mia, miei · tuo, tua, tuoi · suo, sua, suoi" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">
+  <cosy-slide id="it-a1-w1-l3-la-mia-famiglia-s4" title="4. mio, mia, miei · tuo, tua, tuoi · suo, sua, suoi" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">
     <cosy-instruction>🔑 Leggi la regola.</cosy-instruction>
     <ul>
           <li><strong>mio</strong> padre · <strong>mia</strong> madre · <strong>miei</strong> fratelli</li>
@@ -122,7 +122,7 @@
           </cosy-test-question>
         </cosy-test>
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/it/grammar/a1/topics/pronomi-possessivi.html" label="La regola completa: mio, tuo, suo"/>
-    <cosy-table id="it-w1l4-table" caption="mio, tuo, suo, sua" hint="👆 Trascina la parola nello spazio.">
+    <cosy-table id="it-w1l3-table" caption="mio, tuo, suo, sua" hint="👆 Trascina la parola nello spazio.">
       <cosy-table-head>
         <cosy-table-cell>Persona</cosy-table-cell>
         <cosy-table-cell>Possessivo</cosy-table-cell>
@@ -151,7 +151,7 @@
     </cosy-table>
   </cosy-slide>
 
-  <cosy-slide id="it-a1-w1-l4-la-mia-famiglia-s5" title="5. Esercizio: la famiglia e avere" stage="practice" banner="lessons/_media/banners/it-practice.jpg">
+  <cosy-slide id="it-a1-w1-l3-la-mia-famiglia-s5" title="5. Esercizio: la famiglia e avere" stage="practice" banner="lessons/_media/banners/it-practice.jpg">
     <cosy-instruction>✅ Hai capito?</cosy-instruction>
     <cosy-test>
           <cosy-test-question>
@@ -183,7 +183,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="it-a1-w1-l4-la-mia-famiglia-s6" title="6. I suoni: le doppie e il « gl »" stage="pronunciation" banner="lessons/_media/banners/it-pronunciation.jpg">
+  <cosy-slide id="it-a1-w1-l3-la-mia-famiglia-s6" title="6. I suoni: le doppie e il « gl »" stage="pronunciation" banner="lessons/_media/banners/it-pronunciation.jpg">
     <cosy-instruction>🔊 Ascolta. Ripeti con me.</cosy-instruction>
     <cosy-blockquote>padre /ˈpa.dre/ — la « e » finale è debole
     fratello /fraˈtɛl.lo/ — « tt » e « ll » sono doppie
@@ -212,9 +212,9 @@
     <cosy-record time="60"/>
   </cosy-slide>
 
-  <cosy-slide id="it-a1-w1-l4-la-mia-famiglia-s7" title="7. Il o la? Un o una?" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">
+  <cosy-slide id="it-a1-w1-l3-la-mia-famiglia-s7" title="7. Il o la? Un o una?" stage="grammar" banner="lessons/_media/banners/it-grammar.jpg">
     <cosy-instruction>📦 Metti ogni parola nella sua casella.</cosy-instruction>
-    <cosy-sort id="it-w1l4-sort">
+    <cosy-sort id="it-w1l3-sort">
       <cosy-sort-box label="il · un" emoji="👨"/>
       <cosy-sort-box label="la · una" emoji="👩"/>
       <cosy-sort-item box="0">padre</cosy-sort-item>
@@ -228,9 +228,9 @@
       </cosy-sort>
   </cosy-slide>
 
-  <cosy-slide id="it-a1-w1-l4-la-mia-famiglia-s8" title="8. Leggi: la mia famiglia" stage="reading" banner="lessons/_media/banners/it-reading.jpg">
+  <cosy-slide id="it-a1-w1-l3-la-mia-famiglia-s8" title="8. Leggi: la mia famiglia" stage="reading" banner="lessons/_media/banners/it-reading.jpg">
     <cosy-instruction>👀 Guarda il titolo. Chi c’è nel testo?</cosy-instruction>
-    <cosy-reading id="it-w1l4-reading" title="La mia famiglia" words="55">
+    <cosy-reading id="it-w1l3-reading" title="La mia famiglia" words="55">
       <cosy-reading-line>Mi chiamo Lea. Questa è la mia famiglia.</cosy-reading-line>
       <cosy-reading-line>Siamo in quattro a casa: mio padre, mia madre, mio fratello e io.</cosy-reading-line>
       <cosy-reading-line>Mio padre si chiama Marc. Ha quarant’anni.</cosy-reading-line>
@@ -277,7 +277,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="it-a1-w1-l4-la-mia-famiglia-s9" title="9. Il dialogo: una foto di famiglia" stage="input" banner="lessons/_media/banners/it-dialogue.jpg">
+  <cosy-slide id="it-a1-w1-l3-la-mia-famiglia-s9" title="9. Il dialogo: una foto di famiglia" stage="input" banner="lessons/_media/banners/it-dialogue.jpg">
     <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
     <cosy-blockquote>A: È la tua famiglia?
     B: Sì. Questo è mio marito, e questo è mio figlio.
@@ -318,7 +318,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="it-a1-w1-l4-la-mia-famiglia-s10" title="10. Chiedi e rispondi" stage="practice" banner="lessons/_media/banners/it-practice.jpg">
+  <cosy-slide id="it-a1-w1-l3-la-mia-famiglia-s10" title="10. Chiedi e rispondi" stage="practice" banner="lessons/_media/banners/it-practice.jpg">
     <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
     <cosy-blockquote>A: Hai un fratello?
     B: Sì, ho un fratello.
@@ -332,7 +332,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="it-a1-w1-l4-la-mia-famiglia-s11" title="11. La mia famiglia" stage="freer-practice" banner="lessons/_media/banners/it-speaking.jpg">
+  <cosy-slide id="it-a1-w1-l3-la-mia-famiglia-s11" title="11. La mia famiglia" stage="freer-practice" banner="lessons/_media/banners/it-speaking.jpg">
     <cosy-instruction>👀 Leggi. 🎧 Ascolta.</cosy-instruction>
     <cosy-blockquote>Questa è la mia famiglia.
     Questa è mia madre. Si chiama …
@@ -344,7 +344,7 @@
     <cosy-record time="120"/>
   </cosy-slide>
 
-  <cosy-slide id="it-a1-w1-l4-la-mia-famiglia-s12" title="12. La fine" stage="cool-down" banner="lessons/_media/banners/it-outro.jpg">
+  <cosy-slide id="it-a1-w1-l3-la-mia-famiglia-s12" title="12. La fine" stage="cool-down" banner="lessons/_media/banners/it-outro.jpg">
     <cosy-instruction>✅ Oggi sai:</cosy-instruction>
     <ul>
           <li>undici parole della famiglia: cane, gatto, famiglia, marito, moglie, fratello, sorella, figlia, figlio, padre, madre;</li>

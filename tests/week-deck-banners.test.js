@@ -46,7 +46,7 @@ test('every slide of a week deck shows a picture, and the file exists', () => {
 });
 
 test('the reading page takes the reading art, not the generic task art', () => {
-  const file = path.join(ROOT, 'lessons/general-english-a1/en-a1-w1-l4-my-family.xml');
+  const file = path.join(ROOT, 'lessons/general-english-a1/en-a1-w1-l3-my-family.xml');
   const xml = fs.readFileSync(file, 'utf8');
   const slide = xml.match(/<cosy-slide\b[^>]*stage="reading"[^>]*>/)[0];
   assert.match(slide, /banner="lessons\/_media\/banners\/task-reading\.jpg"/);

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<cosy-lesson id="ru-a1-w1-l3-odin-kofe-dva-kofe" level="A1" language="ru"
-             title="Неделя 1 · Урок 3 — Один кофе, два кофе" unit="Неделя 1 — Один кофе, два кофе">
-  <cosy-slide id="ru-a1-w1-l3-odin-kofe-dva-kofe-s1" title="1. Два кофе, пожалуйста" stage="warm-up" banner="lessons/_media/banners/ru-warm-up.jpg">
+<cosy-lesson id="ru-a1-w1-l4-odin-kofe-dva-kofe" level="A1" language="ru"
+             title="Неделя 1 · Урок 4 — Один кофе, два кофе" unit="Неделя 1 — Один кофе, два кофе">
+  <cosy-slide id="ru-a1-w1-l4-odin-kofe-dva-kofe-s1" title="1. Два кофе, пожалуйста" stage="warm-up" banner="lessons/_media/banners/ru-warm-up.jpg">
     <cosy-instruction>👀 Смотри. 🎧 Слушай.</cosy-instruction>
     <cosy-image src="lessons/_media/numbers/number-2-two.svg" alt="В кафе" caption="В кафе"/>
     <cosy-blockquote>A: Два кофе, пожалуйста.
@@ -16,9 +16,9 @@
     <cosy-record time="60"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l3-odin-kofe-dva-kofe-s2" title="2. Числа от 0 до 9" stage="input" banner="lessons/_media/banners/ru-vocabulary.jpg">
+  <cosy-slide id="ru-a1-w1-l4-odin-kofe-dva-kofe-s2" title="2. Числа от 0 до 9" stage="input" banner="lessons/_media/banners/ru-vocabulary.jpg">
     <cosy-instruction>🔗 Слово → картинка.</cosy-instruction>
-    <cosy-match id="ru-w1l3-match">
+    <cosy-match id="ru-w1l4-match">
       <cosy-match-item src="lessons/_media/numbers/number-0-zero.svg" alt="0" answer="ноль"/>
       <cosy-match-item src="lessons/_media/numbers/number-1-one.svg" alt="1" answer="один"/>
       <cosy-match-item src="lessons/_media/numbers/number-2-two.svg" alt="2" answer="два"/>
@@ -44,7 +44,7 @@
       <cosy-vocabulary-item word="девять" icon="lessons/_media/numbers/number-9-nine.svg" pos="numeral" cosydata="" definition="число 9"/>
       </cosy-vocabulary>
     <cosy-instruction>↔️ Соедини пары.</cosy-instruction>
-    <cosy-pairs id="ru-w1l3-pairs">
+    <cosy-pairs id="ru-w1l4-pairs">
       <cosy-pair left="0" right="ноль"/>
       <cosy-pair left="1" right="один"/>
       <cosy-pair left="2" right="два"/>
@@ -53,7 +53,7 @@
       </cosy-pairs>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l3-odin-kofe-dva-kofe-s3" title="3. Один и много" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
+  <cosy-slide id="ru-a1-w1-l4-odin-kofe-dva-kofe-s3" title="3. Один и много" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
     <cosy-instruction>🔑 Прочитай правило.</cosy-instruction>
     <ul>
           <li><strong>один студент</strong> · <strong>два студента</strong> · <strong>пять студентов</strong></li>
@@ -83,7 +83,7 @@
           </cosy-test-question>
         </cosy-test>
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/mnozhestvennoe-chislo-sushchestvitelnykh.html" label="Правило: единственное и множественное число"/>
-    <cosy-table id="ru-w1l3-table" caption="Один и много" hint="👆 Перетащите слово в пропуск.">
+    <cosy-table id="ru-w1l4-table" caption="Один и много" hint="👆 Перетащите слово в пропуск.">
       <cosy-table-head>
         <cosy-table-cell>Один</cosy-table-cell>
         <cosy-table-cell>Много</cosy-table-cell>
@@ -107,7 +107,7 @@
     </cosy-table>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l3-odin-kofe-dva-kofe-s4" title="4. Сколько?" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
+  <cosy-slide id="ru-a1-w1-l4-odin-kofe-dva-kofe-s4" title="4. Сколько?" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
     <cosy-instruction>🔑 Прочитай правило.</cosy-instruction>
     <ul>
           <li><strong>Сколько стоит?</strong> — Четыре евро.</li>
@@ -139,7 +139,7 @@
     <cosy-link href="https://cosylanguages.github.io/COSYmanuals/manuals/ru/grammar/a1/topics/kolichestvennye-chislitelnye-1-100.html" label="Правило: числительные"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l3-odin-kofe-dva-kofe-s5" title="5. Практика: числа и цены" stage="practice" banner="lessons/_media/banners/ru-practice.jpg">
+  <cosy-slide id="ru-a1-w1-l4-odin-kofe-dva-kofe-s5" title="5. Практика: числа и цены" stage="practice" banner="lessons/_media/banners/ru-practice.jpg">
     <cosy-instruction>✅ Понятно?</cosy-instruction>
     <cosy-test>
           <cosy-test-question>
@@ -170,7 +170,7 @@
     <cosy-instruction>👥 Читай: A + B. Потом поменяйтесь.</cosy-instruction>
     <cosy-record time="90"/>
     <cosy-instruction>➕ Восемь примеров: прочитай слова и найди результат.</cosy-instruction>
-    <cosy-pairs id="ru-w1l3-sums">
+    <cosy-pairs id="ru-w1l4-sums">
       <cosy-pair left="один + один" right="два"/>
       <cosy-pair left="один + два" right="три"/>
       <cosy-pair left="два + два" right="четыре"/>
@@ -182,7 +182,7 @@
       </cosy-pairs>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l3-odin-kofe-dva-kofe-s6" title="6. Звуки: числа" stage="pronunciation" banner="lessons/_media/banners/ru-pronunciation.jpg">
+  <cosy-slide id="ru-a1-w1-l4-odin-kofe-dva-kofe-s6" title="6. Звуки: числа" stage="pronunciation" banner="lessons/_media/banners/ru-pronunciation.jpg">
     <cosy-instruction>🔊 Слушай. Повторяй за мной.</cosy-instruction>
     <cosy-blockquote>один /ɐˈdʲin/ — «о» без ударения звучит как «а»
     четыре /tɕɪˈtɨrʲɪ/ — «ы» после «т»
@@ -210,9 +210,9 @@
     <cosy-record time="60"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l3-odin-kofe-dva-kofe-s7" title="7. Один или много?" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
+  <cosy-slide id="ru-a1-w1-l4-odin-kofe-dva-kofe-s7" title="7. Один или много?" stage="grammar" banner="lessons/_media/banners/ru-grammar.jpg">
     <cosy-instruction>📦 Положи каждое слово в свою коробку.</cosy-instruction>
-    <cosy-sort id="ru-w1l3-sort">
+    <cosy-sort id="ru-w1l4-sort">
       <cosy-sort-box label="один" emoji="1️⃣"/>
       <cosy-sort-box label="много" emoji="3️⃣"/>
       <cosy-sort-item box="0">один кофе</cosy-sort-item>
@@ -226,9 +226,9 @@
       </cosy-sort>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l3-odin-kofe-dva-kofe-s8" title="8. Читай: цены в кафе" stage="reading" banner="lessons/_media/banners/ru-reading.jpg">
+  <cosy-slide id="ru-a1-w1-l4-odin-kofe-dva-kofe-s8" title="8. Читай: цены в кафе" stage="reading" banner="lessons/_media/banners/ru-reading.jpg">
     <cosy-instruction>👀 Посмотри на название. Кто в тексте?</cosy-instruction>
-    <cosy-reading id="ru-w1l3-reading" title="В кафе" words="48">
+    <cosy-reading id="ru-w1l4-reading" title="В кафе" words="48">
       <cosy-reading-line>В кафе на моей улице кофе стоит два евро.</cosy-reading-line>
       <cosy-reading-line>Чай стоит три евро. Бутерброд стоит пять евро.</cosy-reading-line>
       <cosy-reading-line>Вода стоит один евро. Торт стоит четыре евро.</cosy-reading-line>
@@ -275,7 +275,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l3-odin-kofe-dva-kofe-s9" title="9. Диалог: сколько стоит?" stage="input" banner="lessons/_media/banners/ru-dialogue.jpg">
+  <cosy-slide id="ru-a1-w1-l4-odin-kofe-dva-kofe-s9" title="9. Диалог: сколько стоит?" stage="input" banner="lessons/_media/banners/ru-dialogue.jpg">
     <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
     <cosy-blockquote>A: Доброе утро! Один кофе и один чай, пожалуйста.
     B: Один кофе, один чай. Что-нибудь ещё?
@@ -315,7 +315,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l3-odin-kofe-dva-kofe-s10" title="10. Спроси цену" stage="practice" banner="lessons/_media/banners/ru-practice.jpg">
+  <cosy-slide id="ru-a1-w1-l4-odin-kofe-dva-kofe-s10" title="10. Спроси цену" stage="practice" banner="lessons/_media/banners/ru-practice.jpg">
     <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
     <cosy-blockquote>A: Сколько стоит кофе?
     B: Два евро.
@@ -329,7 +329,7 @@
     <cosy-record time="90"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l3-odin-kofe-dva-kofe-s11" title="11. Мои числа" stage="freer-practice" banner="lessons/_media/banners/ru-speaking.jpg">
+  <cosy-slide id="ru-a1-w1-l4-odin-kofe-dva-kofe-s11" title="11. Мои числа" stage="freer-practice" banner="lessons/_media/banners/ru-speaking.jpg">
     <cosy-instruction>👀 Читай. 🎧 Слушай.</cosy-instruction>
     <cosy-blockquote>Мой номер телефона … .
     Кофе стоит … евро.
@@ -341,7 +341,7 @@
     <cosy-record time="120"/>
   </cosy-slide>
 
-  <cosy-slide id="ru-a1-w1-l3-odin-kofe-dva-kofe-s12" title="12. Конец" stage="cool-down" banner="lessons/_media/banners/ru-outro.jpg">
+  <cosy-slide id="ru-a1-w1-l4-odin-kofe-dva-kofe-s12" title="12. Конец" stage="cool-down" banner="lessons/_media/banners/ru-outro.jpg">
     <cosy-instruction>✅ Сегодня ты знаешь:</cosy-instruction>
     <ul>
           <li>числа 0–9: ноль, один, два, три, четыре, пять, шесть, семь, восемь, девять;</li>
