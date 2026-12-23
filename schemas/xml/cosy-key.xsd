@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  COSY answer key, format "cosy-key/1"
+
+  The PRIVATE counterpart of a compiled student lesson (cosy-lesson/1 with audience="student").
+  Never publish this file. It holds every answer and every teacher note, each addressed by the stable
+  ids that the compiler put on the student file.
+
+  student-digest binds the key to ONE exact student file (SHA-256 of its canonical XML), so a key
+  can never be paired with a different build by mistake.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="unqualified">
+
+  <xs:simpleType name="IdType">
+    <xs:restriction base="xs:string"><xs:pattern value="[A-Za-z0-9][A-Za-z0-9._-]*"/></xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="RefType">
+    <xs:attribute name="ref" type="IdType" use="required"/>
+  </xs:complexType>
+
+  <xs:element name="lesson-key">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+
+        <!-- quiz: the correct option ids of one question -->
+        <xs:element name="quiz-key">
+          <xs:complexType>
+            <xs:sequence><xs:element name="correct" type="RefType" maxOccurs="unbounded"/></xs:sequence>
+            <xs:attribute name="for" type="IdType" use="required"/>
+          </xs:complexType>
+        </xs:element>
+
+        <!-- true-false: one statement -->
+        <xs:element name="truth-key">
+          <xs:complexType>
+            <xs:attribute name="for" type="IdType" use="required"/>
+            <xs:attribute name="value" type="xs:boolean" use="required"/>
+          </xs:complexType>
+        </xs:element>
+
+        <!-- gap-fill / table: accepted answers, separated by "|" -->
+        <xs:element name="gap-key">
+          <xs:complexType>
+            <xs:attribute name="for" type="IdType" use="required"/>
+            <xs:attribute name="answer" type="xs:string" use="required"/>
+          </xs:complexType>
+        </xs:element>
+
+        <!-- matching: prompt id to choice id -->
+        <xs:element name="match-key">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="pair" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:attribute name="prompt" type="IdType" use="required"/>
+                  <xs:attribute name="choice" type="IdType" use="required"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+            <xs:attribute name="for" type="IdType" use="required"/>
+          </xs:complexType>
+        </xs:element>
+
+        <!-- sort: item id to box id -->
+        <xs:element name="sort-key">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="place" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:attribute name="item" type="IdType" use="required"/>
+                  <xs:attribute name="box" type="IdType" use="required"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+            <xs:attribute name="for" type="IdType" use="required"/>
+          </xs:complexType>
+        </xs:element>
+
+        <!-- order: item ids in the correct order -->
+        <xs:element name="order-key">
+          <xs:complexType>
+            <xs:sequence><xs:element name="item" type="RefType" minOccurs="2" maxOccurs="unbounded"/></xs:sequence>
+            <xs:attribute name="for" type="IdType" use="required"/>
+          </xs:complexType>
+        </xs:element>
+
+        <!-- word-order: the correct sentence -->
+        <xs:element name="sentence-key">
+          <xs:complexType>
+            <xs:attribute name="for" type="IdType" use="required"/>
+            <xs:attribute name="answer" type="xs:string" use="required"/>
+          </xs:complexType>
+        </xs:element>
+
+        <!-- correction: the corrected sentence -->
+        <xs:element name="correction-key">
+          <xs:complexType>
+            <xs:attribute name="for" type="IdType" use="required"/>
+            <xs:attribute name="answer" type="xs:string" use="required"/>
+          </xs:complexType>
+        </xs:element>
+
+        <!-- teacher notes, moved out of the student file.
+             for = slide id (or the lesson id for a lesson-level note); position = index among the
+             authoring slide's children, so a merge can put the note back exactly where it was. -->
+        <xs:element name="teacher-note">
+          <xs:complexType mixed="true">
+            <xs:complexContent mixed="true">
+              <xs:extension base="NoteContent">
+                <xs:attribute name="for" type="IdType" use="required"/>
+                <xs:attribute name="position" type="xs:nonNegativeInteger" use="required"/>
+                <xs:attribute name="title" type="xs:string"/>
+                <xs:attribute name="kind">
+                  <xs:simpleType><xs:restriction base="xs:string">
+                    <xs:enumeration value="instruction"/><xs:enumeration value="speech"/><xs:enumeration value="additional"/>
+                  </xs:restriction></xs:simpleType>
+                </xs:attribute>
+              </xs:extension>
+            </xs:complexContent>
+          </xs:complexType>
+        </xs:element>
+
+      </xs:choice>
+      <xs:attribute name="format" use="required">
+        <xs:simpleType><xs:restriction base="xs:string"><xs:enumeration value="cosy-key/1"/></xs:restriction></xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="lesson" type="IdType" use="required"/>
+      <xs:attribute name="student-digest" use="required">
+        <xs:simpleType><xs:restriction base="xs:string"><xs:pattern value="[0-9a-f]{64}"/></xs:restriction></xs:simpleType>
+      </xs:attribute>
+    </xs:complexType>
+
+    <!-- one key entry per target -->
+    <xs:unique name="oneEntryPerTarget">
+      <xs:selector xpath="quiz-key|truth-key|gap-key|match-key|sort-key|order-key|sentence-key|correction-key"/>
+      <xs:field xpath="@for"/>
+    </xs:unique>
+  </xs:element>
+
+  <!-- Teacher notes keep the same inline markup as lessons: text, strong, em, small, br. -->
+  <xs:complexType name="NoteContent" mixed="true">
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="strong" type="NoteContent"/>
+      <xs:element name="em" type="NoteContent"/>
+      <xs:element name="small" type="NoteContent"/>
+      <xs:element name="br"><xs:complexType/></xs:element>
+      <xs:element name="term"><xs:complexType mixed="true"><xs:attribute name="lookup" type="xs:string"/></xs:complexType></xs:element>
+    </xs:choice>
+  </xs:complexType>
+
+</xs:schema>

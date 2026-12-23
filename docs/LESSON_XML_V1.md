@@ -27,6 +27,8 @@ Studio read and write the same thing.
 | The student-safe profile is not met today | `scripts/xml-v1/lint_lesson.py student` | **118/118 fail** |
 
 | Every JSON lesson fits v1 | `scripts/xml-v1/convert_json_lesson.py` on all 4,042 lessons | **4,030 (99.7%)** convert, validate and keep the same words; 12 do not, see section 10 |
+| An authoring lesson can be split into student file + key and merged back losslessly | `scripts/xml-v1/test_compile.py` on 120 lessons | 120/120; a perfect student scores 100% on 5,582 graded units |
+| The compiled student file resists guessing | 7 informed attackers (first option, grouped sort, as-listed order, and 4 that read the ids) | all at chance (33-47%); the same attacks on a file with only the flags stripped score 65-100% |
 | The parity check can fail | 5 injected faults (delete an option, alter a word, delete a note, ...) | 5/5 caught |
 
 Limit: parity compares the multiset of words, so it would not notice two blocks being reordered. Order is preserved
@@ -93,7 +95,7 @@ The guard today only looks for three literal keys. Measured on the 118 legacy de
 So stripping attributes is **not enough**: in matching, sort, order, word-order and memory the structure itself is
 the key. A student file therefore has to be *compiled* (shuffled, keys removed, key stored separately), not
 just filtered. `lint_lesson.py student` (or `auto` with `audience="student"`) flags both kinds and refuses a block that lacks `compiled="true"`.
-The compile step is **not built**; it is step 3.
+The compile step is built (section 11).
 
 **The legacy dialect is still changing.** While this analysis ran, `main` went from 111 to 118 decks and gained
 `<cosy-order>` (word order), `<cosy-gap/>` blanks inside dialogue lines (PR #262), and the `recycling` stage. A converter
@@ -129,6 +131,9 @@ gap-fill/table; grammar needs `ref` or `explanation`; duplicate matching answers
    Recommended: authoring XML in a private location, compiled student XML plus key published separately.
 2. **Stable ids.** The migration generated positional ids for blocks that had none. That is fine once; for
    authored content ids must be assigned by the Studio and never renumbered, or saved student answers break.
+   The same applies to the compiler: option, item and choice ids are derived from the shuffle salt, and saved
+   answers refer to them. **Changing the salt, or recompiling a lesson with a different one, orphans every saved
+   answer for that lesson.** Treat the salt like a key you cannot rotate casually.
 3. **Teacher notes adjacent, not nested.** Simpler schema and simpler stripping; it changes the demo dialect.
 4. **`format` attribute vs XML namespace.** I used the attribute (no namespace) because the browser parser and
    CSS selectors stay simple. A namespace is more standard but costs author convenience.
@@ -138,7 +143,10 @@ gap-fill/table; grammar needs `ref` or `explanation`; duplicate matching answers
    `grammar-practice`, `input` vs `listening` vs `reading-listening`) and `docs/lesson-stage-taxonomy.md` refers to a
    `schemas/lesson.schema.json` that does not exist. This XSD can serve as that missing XML half. Merging the overlapping
    values is a content decision for you; v1 does not change them.
-6. **The Studio needs a stage per slide.** It has none today, and the schema requires one.
+6. **Which `<meta>` fields are teacher-only?** (see section 11)
+7. **Games stay public by design?** Confirm, or name the ones that must be assessed.
+8. **Who holds the shuffle salt and the keys**, and where are keys stored and served from? (Supabase `lesson_protected` is the obvious home.)
+9. **The Studio needs a stage per slide.** It has none today, and the schema requires one.
 
 ## 10. JSON lessons: measured conversion (4,042 lessons)
 
@@ -168,10 +176,60 @@ the converter, and applied only to display-name values from two templates (57 sc
 
 Run on the converted corpus (`lint_lesson.py auto`): **139 of 4,030 lessons carry student-visible secrets**:
 4,264 teacher notes (the repo's own audit lists this as an open P0) and 57 lessons whose `error-correction` blocks include
-the corrected sentences. Quiz options carry no answer: the JSON `test` element has none, so those 17,000+ quizzes are
-already safe, and the answer keys live outside the repo.
+the corrected sentences.
 
-## 9. Commands
+**Correction to an earlier version of this document.** It said the 17,000+ JSON `test` quizzes were "already safe"
+because they carry no `correct` flag. That is not established. In the XML decks the correct option is first in 95%
+of questions, and every JSON quiz I inspected follows the same convention ("mother" before "airport" and "umbrella").
+If the JSON quizzes do too, "always pick option 1" scores about 95% from the public files. I cannot measure it
+exhaustively because the real keys are not in the repo (they live in the git-ignored `student-workbooks/`).
+
+## 11. The compile step: student file + private key
+
+```
+authoring lesson ──compile(salt)──▶ <id>.student.xml   publishable
+                                    <id>.key.xml       PRIVATE (answers, teacher notes)
+                 ◀──merge(student, key)── (used by the tests to prove nothing is lost)
+```
+
+| Block | What the student file gets | What goes to the key |
+|---|---|---|
+| quiz | options shuffled, `@correct` removed, opaque option ids | `quiz-key` with the correct option ids |
+| true-false | `@correct` removed | `truth-key` |
+| gap-fill / table | `@answer` removed | `gap-key` |
+| matching | two independent lists (`prompt`, `choice`), choices shuffled | `match-key` prompt to choice |
+| sort | items shuffled, `@box` removed | `sort-key` item to box |
+| order | items shuffled (never left in the right order) | `order-key` |
+| word-order | the sentence's words shuffled and joined by ` | ` | `sentence-key` |
+| correction | `@correct` removed | `correction-key` |
+| teacher notes | removed | `teacher-note` with its original position |
+| memory, flashcards, hangman, anagram, word-search, crossword | **unchanged** | none |
+
+Design points that came from measuring, not from assumption:
+
+1. **Shuffling is mandatory.** Removing `@correct` leaves "pick option 1" at 93%.
+2. **Ids must be opaque.** My first version used positional ids (`...-o1`), and the id suffix gave the answer away
+   (93% on quizzes, 100% on ordering and matching). Ids on shuffled elements are now keyed hashes. The test-suite has
+   attackers that read ids specifically so this cannot regress.
+3. **The salt is a secret.** A shuffle seeded from public ids can be recomputed and undone. The salt comes from
+   `COSY_SHUFFLE_SALT` (or `--random-salt`), has no default, and must never be committed. Same salt gives
+   byte-identical output; keep it with the key, or builds are not reproducible.
+4. **The key is bound to one student file** by SHA-256 of its canonical XML. A key cannot be paired with another build,
+   and a tampered student file is rejected.
+5. **The classroom must grade on the server, from the key.** `grade_lesson.py` is a reference for that; the key must never
+   be sent to the browser.
+
+Limits (not solved here):
+
+- **Client-side games are public by design.** Hangman's word or a crossword's answers are in the file because the browser needs
+  them to play. If any of these should be assessed, they need a server-checked variant.
+- **True-false order is not shuffled.** There is no legacy data to show whether authors bias it. Cheap to add once measured.
+- **Content bias cannot be compiled away.** If the right option is consistently the longest, no shuffle fixes that.
+- **`<meta>` is copied to the student file as is.** It holds `assessment`, `differentiation`, `materials`, `recycling`
+  and objectives. Some of that is probably teacher-facing. That is a decision for you, not for the compiler.
+- **JSON lessons cannot be compiled from the repo alone**: their keys are in `student-workbooks/`.
+
+## 12. Commands
 
 Needs Python 3 with `lxml` (`pip install lxml`) and `xmllint` (libxml2-utils).
 
@@ -180,6 +238,8 @@ xmllint --noout --schema schemas/xml/cosy-lesson.xsd path/to/lesson.xml
 python3 scripts/xml-v1/lint_lesson.py authoring path/to/lesson.xml
 python3 scripts/xml-v1/lint_lesson.py student   path/to/lesson.xml   # fails today for every legacy deck
 python3 scripts/xml-v1/test_schema.py                                 # 12 negative tests
+COSY_SHUFFLE_SALT=<secret> python3 scripts/xml-v1/compile_lesson.py lesson.xml --out-dir build/   # student file + PRIVATE key
+python3 scripts/xml-v1/test_compile.py lessons                        # compile, round trip, grading, 7 attackers
 python3 scripts/xml-v1/convert_legacy_deck.py lessons /tmp/cosy-xml-converted   # 118/118 expected
 python3 scripts/xml-v1/convert_json_lesson.py lessons [--out /tmp/json-xml]       # 4,030/4,042 expected, report of the rest
 python3 scripts/xml-v1/studio_demo.py /tmp/studio-demo.json && python3 scripts/xml-v1/studio_to_xml.py /tmp/studio-demo.json /tmp/out.xml

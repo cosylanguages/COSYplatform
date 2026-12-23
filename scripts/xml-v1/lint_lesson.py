@@ -14,10 +14,12 @@ from lxml import etree
 # Attributes / nodes that carry an answer. A student file may contain none of them.
 KEY_ATTRS = [('gap', 'answer'), ('option', 'correct'), ('statement', 'correct'),
              ('correction', None), ('item', 'box')]
-# Blocks whose STRUCTURE is the answer: a student file needs a compiled (shuffled) form instead.
-STRUCTURAL_KEYS = {'matching': 'pair adjacency', 'memory': 'pair adjacency', 'order': 'document order',
-                   'sort': 'item@box', 'word-order': 'sentence text', 'crossword': 'entry/word',
-                   'hangman': 'word', 'anagram': 'word', 'word-search': 'word'}
+# Assessed blocks whose STRUCTURE (or option order) is the answer: a student file needs the compiled, shuffled form.
+STRUCTURAL_KEYS = {'quiz': 'option order (the correct option is first in 95% of legacy questions)',
+                   'matching': 'pair adjacency', 'order': 'document order',
+                   'sort': 'item order / item@box', 'word-order': 'sentence text'}
+# Client-side practice games: not assessed, and the browser needs their content to play. Exempt on purpose.
+GAMES = {'memory', 'flashcards', 'hangman', 'anagram', 'word-search', 'crossword'}
 
 def lint(path, profile):
     errs, warns = [], []
@@ -49,9 +51,16 @@ def lint(path, profile):
         if has_l == has_i: errs.append(f'{at(p)} needs exactly one of left | image')
         if has_i and p.get('alt') is None: errs.append(f'{at(p)} picture pair needs alt')
     for m in list(root.iter('matching')) + list(root.iter('memory')):
-        rights = [p.get('right') for p in m.findall('pair')]
-        if len(rights) != len(set(rights)): errs.append(f'{at(m)} duplicate right values make the task ambiguous')
-        if len(rights) < 2: errs.append(f'{at(m)} needs at least 2 pairs')
+        pairs, prompts, choices = m.findall('pair'), m.findall('prompt'), m.findall('choice')
+        if pairs:
+            rights = [p.get('right') for p in pairs]
+            if len(rights) != len(set(rights)): errs.append(f'{at(m)} duplicate right values make the task ambiguous')
+            if len(rights) < 2: errs.append(f'{at(m)} needs at least 2 pairs')
+        else:
+            if len(prompts) != len(choices): errs.append(f'{at(m)} has {len(prompts)} prompts but {len(choices)} choices')
+            if len(prompts) < 2: errs.append(f'{at(m)} needs at least 2 prompts')
+            rights = [c.get('right') for c in choices]
+            if len(rights) != len(set(rights)): errs.append(f'{at(m)} duplicate choices make the task ambiguous')
     for s in root.iter('slide'):
         if s.get('stage') == 'homework' and s.get('homework') == 'false': warns.append(f'{at(s)} stage=homework but homework=false')
     g = root.find('.//grammar')
@@ -69,6 +78,10 @@ def lint(path, profile):
             for el in root.iter(tag):
                 if el.get('compiled') != 'true':
                     errs.append(f'{at(el)} structure leaks the answer ({why}); needs the compiled student form')
+        for el in root.iter('matching'):
+            if el.findall('pair'): errs.append(f'{at(el)} still contains <pair>: the pairing is the answer')
+        for el in root.iter('sort'):
+            if any(i.get('box') is not None for i in el.findall('item')): errs.append(f'{at(el)} items still carry @box')
     return errs, warns
 
 if __name__ == '__main__':

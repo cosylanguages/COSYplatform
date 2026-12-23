@@ -377,8 +377,11 @@
               <xs:element name="option" maxOccurs="unbounded">
                 <xs:complexType mixed="true">
                   <xs:complexContent mixed="true">
-                    <!-- KEY: correct -->
-                    <xs:extension base="RichType"><xs:attribute name="correct" type="xs:boolean"/></xs:extension>
+                    <!-- KEY: correct. @id is the stable handle the answer key refers to (assigned by the compiler). -->
+                    <xs:extension base="RichType">
+                      <xs:attribute name="id" type="IdType"/>
+                      <xs:attribute name="correct" type="xs:boolean"/>
+                    </xs:extension>
                   </xs:complexContent>
                 </xs:complexType>
               </xs:element>
@@ -390,6 +393,8 @@
       </xs:sequence>
       <xs:attribute name="id" type="IdType" use="required"/>
       <xs:attribute name="title" type="xs:string"/>
+      <!-- true: option order was shuffled by the compiler, so position carries no information. -->
+      <xs:attribute name="compiled" type="xs:boolean"/>
     </xs:complexType>
   </xs:element>
 
@@ -422,7 +427,8 @@
 
   <!-- Text pairs (left+right) and picture pairs (image+right). Same element for Memory. -->
   <xs:complexType name="MatchingType">
-    <xs:sequence>
+    <xs:choice>
+      <!-- authoring form: the pairing IS the key -->
       <xs:element name="pair" maxOccurs="unbounded">
         <xs:complexType>
           <xs:attribute name="left" type="xs:string"/>
@@ -431,7 +437,24 @@
           <xs:attribute name="right" type="xs:string" use="required"/>
         </xs:complexType>
       </xs:element>
-    </xs:sequence>
+      <!-- compiled student form: two independent lists, the pairing lives only in the key file -->
+      <xs:sequence>
+        <xs:element name="prompt" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:attribute name="id" type="IdType" use="required"/>
+            <xs:attribute name="left" type="xs:string"/>
+            <xs:attribute name="image" type="xs:string"/>
+            <xs:attribute name="alt" type="xs:string"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="choice" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:attribute name="id" type="IdType" use="required"/>
+            <xs:attribute name="right" type="xs:string" use="required"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:choice>
     <xs:attribute name="id" type="IdType" use="required"/>
     <xs:attribute name="title" type="xs:string"/>
     <xs:attribute name="compiled" type="xs:boolean"/>
@@ -452,8 +475,11 @@
         <xs:element name="item" maxOccurs="unbounded">
           <xs:complexType mixed="true">
             <xs:complexContent mixed="true">
-              <!-- KEY: box -->
-              <xs:extension base="RichType"><xs:attribute name="box" type="IdType" use="required"/></xs:extension>
+              <!-- KEY: box (required in authoring, absent in the compiled student form) -->
+              <xs:extension base="RichType">
+                <xs:attribute name="id" type="IdType"/>
+                <xs:attribute name="box" type="IdType"/>
+              </xs:extension>
             </xs:complexContent>
           </xs:complexType>
         </xs:element>
@@ -473,7 +499,15 @@
   <!-- KEY: the document order of <item> IS the correct order. -->
   <xs:element name="order">
     <xs:complexType>
-      <xs:sequence><xs:element name="item" type="RichType" minOccurs="2" maxOccurs="unbounded"/></xs:sequence>
+      <xs:sequence>
+        <xs:element name="item" minOccurs="2" maxOccurs="unbounded">
+          <xs:complexType mixed="true">
+            <xs:complexContent mixed="true">
+              <xs:extension base="RichType"><xs:attribute name="id" type="IdType"/></xs:extension>
+            </xs:complexContent>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
       <xs:attribute name="id" type="IdType" use="required"/>
       <xs:attribute name="title" type="xs:string"/>
       <xs:attribute name="compiled" type="xs:boolean"/>
@@ -482,7 +516,16 @@
 
   <xs:element name="word-order">
     <xs:complexType>
-      <xs:sequence><xs:element name="sentence" type="xs:string" maxOccurs="unbounded"/></xs:sequence>
+      <xs:sequence>
+        <xs:element name="sentence" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:simpleContent>
+              <!-- authoring: the sentence. compiled: its words shuffled and joined by " | ". -->
+              <xs:extension base="xs:string"><xs:attribute name="id" type="IdType"/></xs:extension>
+            </xs:simpleContent>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
       <xs:attribute name="id" type="IdType" use="required"/>
       <xs:attribute name="compiled" type="xs:boolean"/>
     </xs:complexType>
@@ -493,6 +536,7 @@
       <xs:sequence>
         <xs:element name="item" maxOccurs="unbounded">
           <xs:complexType>
+            <xs:attribute name="id" type="IdType"/>
             <xs:attribute name="incorrect" type="xs:string" use="required"/>
             <!-- KEY: correct -->
             <xs:attribute name="correct" type="xs:string"/>
