@@ -39,6 +39,14 @@ match board and the word-list row of one word each, and the dictionary carries t
 | `jobs/job-actress.png` | actress / actrice — the feminine row is not in the deck yet | `actress-f.png` |
 | `jobs/job-singer.png` | singer / chanteur / cantante / певец / τραγουδιστής | `singer-m.png` |
 
+Seven more drawings arrived on 2026-12-23: `jobs/job-singer-f.png` (the English row, whose word is
+genderless), `jobs/job-police-officer-m.png`, `jobs/job-shop-assistant-m.png`,
+`jobs/job-programmer-m.png` and `jobs/job-waiter-m.png` (the masculine rows of all five languages),
+and `jobs/job-police-officer-f.png` / `jobs/job-shop-assistant-f.png`, which are in the tree and in the
+dictionary but have no lesson row yet because the word list is masculine. `singer` moved from the male
+drawing to the female one: the owner files that picture under the female sense. The three trades still
+on OpenMoji are `job-profession`, `job-entrepreneur` and `job-doctor`.
+
 `job-actress.png` is in the tree and in the dictionary (`en:actress:noun`) but no lesson row uses it:
 the jobs word list is masculine, so the feminine picture waits for the `actrice` row. The other seven
 pictures of the set (`job-profession`, `job-entrepreneur`, `job-doctor`, `job-waiter`,
