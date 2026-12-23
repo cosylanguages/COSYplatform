@@ -1095,10 +1095,17 @@ Two rules came out of writing it in five languages:
 **Lesson 1's first slide is the cover and the exchange, and nothing else (user decision, 2026-12-21).**
 It carried a `cosy-input` under the dialogue asking for the learner's name, which repeated the blank
 that is already in the second turn; slide 1 is a warm-up, so the name is said, not typed. The words
-are the ones lettered into `{lang}-a1-w1-l1-hello.jpg` («Hello, my name is James. And you?» and its
-four translations), so the page and its picture agree — change one and the other needs re-lettering,
-and `tests/week1-lesson-content.test.js` holds the shape: a banner, one `cosy-blockquote`, two turns,
-a `______` in the second, and no other element.
+of the first two turns are the ones lettered into `{lang}-a1-w1-l1-hello.jpg` («Hello, my name is
+James. And you?» and its four translations), so the page and its picture agree — change one and the
+other needs re-lettering.
+
+The exchange is **four turns**, added on the user's request the same day: the two names, then
+«Nice to meet you!» and «Nice to meet you too!» — Enchanté ! / Enchanté aussi !, Piacere! /
+Piacere mio!, Рад знакомству! / Рад знакомству тоже!, Χάρηκα! / Κι εγώ χάρηκα!. Turns three and four are not on
+the banner, so localising them needs no artwork; they are the phrase the lesson's listening and the
+café dialogue reuse, which is why they belong in the first thing the learner reads.
+`tests/week1-lesson-content.test.js` holds the shape: a banner, one `cosy-blockquote`, four pinned
+turns, exactly one `<cosy-gap/>` in the second, and no other element.
 
 ## Exercise types
 

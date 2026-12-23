@@ -138,8 +138,11 @@ test('a blank in the opening dialogue is a box the learner types into', async ({
     await page.goto(`/student.html?lesson=${encodeURIComponent(deck)}`);
     const boxes = page.locator('.slide-card').first().locator('.cosy-gap__input');
     await expect(boxes, deck).toHaveCount(gaps);
-    // The sentence around the box is untouched: only the underscore became a control.
-    await expect(page.locator('.ls-bubble').last()).toContainText(sentence);
+    // The sentence around the box is untouched: only the underscore became a control. The box's own
+    // bubble is the one to read, not the last one — lesson 1 closes the exchange on "nice to meet
+    // you too", which carries no blank.
+    const bubble = page.locator('.ls-bubble').filter({ has: page.locator('.cosy-gap__input') }).first();
+    await expect(bubble).toContainText(sentence);
     await expect(page.locator('.ls-dialogue')).not.toContainText('______');
 
     await boxes.first().fill('Maria');

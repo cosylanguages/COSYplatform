@@ -119,24 +119,29 @@ SLIDE_IDS = {
 
 
 # The opening page is the banner and one exchange, nothing else. The banner already introduces the
-# boy by name, so the dialogue continues it: he says hello, and the learner answers with their own
-# name in the second turn. `name` is the input's placeholder, not a sentence — the turn above it
-# already carries the frame the learner is completing.
-# The opening exchange, and nothing else on slide 1: the learner says their name into the blank.
-# The words match the cover art, which is lettered in all five languages, so a wording change here
-# means re-lettering the banner. The `A:`/`B:` prefix is what `quote()` swaps for the two pictures.
+# boy by name, so the dialogue continues it: he says hello, the learner answers with their own name
+# in the blank, and the two swap "nice to meet you" — the phrase the lesson's listening and the café
+# dialogue both use. Four turns, two pictures, one box.
+# The words of the first two turns match the cover art, which is lettered in all five languages, so a
+# wording change there means re-lettering the banner; turns three and four are not on it. The `A:`/
+# `B:` prefix is what `quote()` swaps for the two pictures.
 HELLO = {
-    'en': ('A: Hello, my name is James. And you?', 'B: Hello, my name is ______.'),
-    'fr': ('A: Bonjour, je m’appelle James. Et toi ?', 'B: Bonjour, je m’appelle ______.'),
-    'it': ('A: Ciao, mi chiamo James. E tu?', 'B: Ciao, mi chiamo ______.'),
-    'ru': ('A: Здравствуйте! Меня зовут Джеймс. А вас?', 'B: Здравствуйте! Меня зовут ______.'),
-    'el': ('A: Γεια σου! Με λένε Τζέιμς. Εσύ;', 'B: Γεια σου! Με λένε ______.'),
+    'en': ('A: Hello, my name is James. And you?', 'B: Hello, my name is ______.',
+           'A: Nice to meet you!', 'B: Nice to meet you too!'),
+    'fr': ('A: Bonjour, je m’appelle James. Et toi ?', 'B: Bonjour, je m’appelle ______.',
+           'A: Enchanté !', 'B: Enchanté aussi !'),
+    'it': ('A: Ciao, mi chiamo James. E tu?', 'B: Ciao, mi chiamo ______.',
+           'A: Piacere!', 'B: Piacere mio!'),
+    'ru': ('A: Здравствуйте! Меня зовут Джеймс. А вас?', 'B: Здравствуйте! Меня зовут ______.',
+           'A: Рад знакомству!', 'B: Рад знакомству тоже!'),
+    'el': ('A: Γεια σου! Με λένε Τζέιμς. Εσύ;', 'B: Γεια σου! Με λένε ______.',
+           'A: Χάρηκα!', 'B: Κι εγώ χάρηκα!'),
 }
 
 SLIDES = {
     'en': [
         ('1. Hello! I am …', 'warm-up', [
-          ('quote', [HELLO['en'][0], HELLO['en'][1]], (JAMES, YOU)),
+          ('quote', list(HELLO['en']), (JAMES, YOU)),
         ]),
         ('2. First words', 'input', [
           ('ins', '🔗 Word → picture.'),
@@ -297,7 +302,7 @@ SLIDES = {
     ],
     'fr': [
         ("1. Bonjour ! Je m'appelle …", 'warm-up', [
-          ('quote', [HELLO['fr'][0], HELLO['fr'][1]], (JAMES, YOU)),
+          ('quote', list(HELLO['fr']), (JAMES, YOU)),
         ]),
         ('2. Les premiers mots', 'input', [
           ('ins', '🔗 Mot → image.'),
@@ -465,7 +470,7 @@ SLIDES = {
     ],
     'it': [
         ('1. Ciao! Mi chiamo …', 'warm-up', [
-          ('quote', [HELLO['it'][0], HELLO['it'][1]], (JAMES, YOU)),
+          ('quote', list(HELLO['it']), (JAMES, YOU)),
         ]),
         ('2. Le prime parole', 'input', [
           ('ins', '🔗 Parola → immagine.'),
@@ -638,7 +643,7 @@ SLIDES = {
     ],
     'ru': [
         ('1. Здравствуйте! Меня зовут …', 'warm-up', [
-          ('quote', [HELLO['ru'][0], HELLO['ru'][1]], (JAMES, YOU)),
+          ('quote', list(HELLO['ru']), (JAMES, YOU)),
         ]),
         ('2. Первые слова', 'input', [
           ('ins', '🔗 Слово → картинка.'),
@@ -807,7 +812,7 @@ SLIDES = {
     ],
     'el': [
         ('1. Γεια σου! Με λένε …', 'warm-up', [
-          ('quote', [HELLO['el'][0], HELLO['el'][1]], (JAMES, YOU)),
+          ('quote', list(HELLO['el']), (JAMES, YOU)),
         ]),
         ('2. Οι πρώτες λέξεις', 'input', [
           ('ins', '🔗 Λέξη → εικόνα.'),

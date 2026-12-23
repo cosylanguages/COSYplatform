@@ -199,9 +199,20 @@ const OPENINGS = [
 ];
 const LANGS = { en: 'english', fr: 'french', it: 'italian', ru: 'russian', el: 'greek' };
 
+// The four turns of the opening, in the learner's language: two names, then the greeting they swap.
+const OPENING_TURNS = {
+  en: ['Hello, my name is James. And you?', 'Hello, my name is <cosy-gap/>.', 'Nice to meet you!', 'Nice to meet you too!'],
+  fr: ['Bonjour, je m\u2019appelle James. Et toi ?', 'Bonjour, je m\u2019appelle <cosy-gap/>.', 'Enchant\u00e9 !', 'Enchant\u00e9 aussi !'],
+  it: ['Ciao, mi chiamo James. E tu?', 'Ciao, mi chiamo <cosy-gap/>.', 'Piacere!', 'Piacere mio!'],
+  ru: ['\u0417\u0434\u0440\u0430\u0432\u0441\u0442\u0432\u0443\u0439\u0442\u0435! \u041c\u0435\u043d\u044f \u0437\u043e\u0432\u0443\u0442 \u0414\u0436\u0435\u0439\u043c\u0441. \u0410 \u0432\u0430\u0441?', '\u0417\u0434\u0440\u0430\u0432\u0441\u0442\u0432\u0443\u0439\u0442\u0435! \u041c\u0435\u043d\u044f \u0437\u043e\u0432\u0443\u0442 <cosy-gap/>.', '\u0420\u0430\u0434 \u0437\u043d\u0430\u043a\u043e\u043c\u0441\u0442\u0432\u0443!', '\u0420\u0430\u0434 \u0437\u043d\u0430\u043a\u043e\u043c\u0441\u0442\u0432\u0443 \u0442\u043e\u0436\u0435!'],
+  el: ['\u0393\u03b5\u03b9\u03b1 \u03c3\u03bf\u03c5! \u039c\u03b5 \u03bb\u03ad\u03bd\u03b5 \u03a4\u03b6\u03ad\u03b9\u03bc\u03c2. \u0395\u03c3\u03cd;', '\u0393\u03b5\u03b9\u03b1 \u03c3\u03bf\u03c5! \u039c\u03b5 \u03bb\u03ad\u03bd\u03b5 <cosy-gap/>.', '\u03a7\u03ac\u03c1\u03b7\u03ba\u03b1!', '\u039a\u03b9 \u03b5\u03b3\u03ce \u03c7\u03ac\u03c1\u03b7\u03ba\u03b1!'],
+};
+
 test('lesson 1 opens on its cover and the exchange, and nothing else', () => {
-  // The user asked for the cover and the two turns only: a separate answer box under the dialogue
-  // repeated the blank that is already in it, and a warm-up is spoken, not typed.
+  // The user asked for the cover and the dialogue only: a separate answer box under the dialogue
+  // repeated the blank that is already in it, and a warm-up is spoken, not typed. The exchange is
+  // four turns — two names, then "nice to meet you" and its answer — so the learner meets the
+  // phrase they will use all week, not only "my name is".
   for (const [lang, folder] of Object.entries(LANGS)) {
     const dir = path.join(root, 'lessons', `general-${folder}-a1`);
     const deck = fs.readdirSync(dir).find((f) => f.includes('-a1-w1-l1-'));
@@ -210,9 +221,12 @@ test('lesson 1 opens on its cover and the exchange, and nothing else', () => {
     // The exchange and the blank inside it: a box is part of the sentence, not a second element.
     const elements = (body.match(/<cosy-[a-z-]+/g) || []).filter((tag) => tag !== '<cosy-gap');
     assert.deepEqual(elements, ['<cosy-blockquote'], `${deck} carries more than the exchange`);
-    const turns = /<cosy-blockquote>([\s\S]*?)<\/cosy-blockquote>/.exec(body)[1].split('\n');
-    assert.equal(turns.length, 2, `${deck} is not two turns`);
+    const turns = /<cosy-blockquote>([\s\S]*?)<\/cosy-blockquote>/.exec(body)[1]
+      .split('\n').map((line) => line.trim().replace(/^[^ ]+ /, ''));
+    assert.deepEqual(turns, OPENING_TURNS[lang], `${deck} does not carry the four opening turns`);
     assert.match(turns[1], /<cosy-gap\/>/, `${deck} gives the learner no box to say their name into`);
+    assert.equal((turns.join(' ').match(/<cosy-gap\/>/g) || []).length, 1,
+      `${deck} asks for one name, so it carries one box`);
   }
 });
 
