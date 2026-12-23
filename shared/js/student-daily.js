@@ -20,6 +20,7 @@
     de: 'German', es: 'Spanish', pt: 'Portuguese', hy: 'Armenian',
     ka: 'Georgian', tt: 'Tatar', ba: 'Bashkir', cv: 'Chuvash', br: 'Breton'
   };
+  const langName = (code) => (typeof CosyLanguageNames !== 'undefined' ? CosyLanguageNames.native(code) : (LANGUAGE_NAMES[code] || String(code || '').toUpperCase()));
 
   const state = {
     container: null,
@@ -79,7 +80,7 @@
   }
 
   function productLabel(product) {
-    const language = LANGUAGE_NAMES[product.language] || product.language.toUpperCase();
+    const language = langName(product.language);
     const level = String(product.level || '').toUpperCase();
     const track = core.courseLabel(product.track);
     return `${language} · ${level} · ${track}`;
