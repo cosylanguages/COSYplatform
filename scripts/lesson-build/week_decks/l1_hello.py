@@ -81,7 +81,7 @@ SLUGS = {
 
 TITLES = {
     'en': 'Week 1 · Lesson 1 — Hello! Coffee or tea?',
-    'fr': 'Semaine 1 · Leçon 1 — Bonjour ! Un café ou un thé ?',
+    'fr': 'Semaine 1 · Leçon 1 — Un café ou un thé ?',
     'it': 'Settimana 1 · Lezione 1 — Ciao! Un caffè o un tè?',
     'ru': 'Неделя 1 · Урок 1 — Здравствуйте! Кофе или чай?',
     'el': 'Εβδομάδα 1 · Μάθημα 1 — Γεια σου! Καφές ή τσάι;',
@@ -89,7 +89,7 @@ TITLES = {
 
 UNITS = {
     'en': 'Week 1 — Hello! Coffee or tea?',
-    'fr': 'Semaine 1 — Bonjour ! Un café ou un thé ?',
+    'fr': 'Semaine 1 — Un café ou un thé ?',
     'it': 'Settimana 1 — Ciao! Un caffè o un tè?',
     'ru': 'Неделя 1 — Здравствуйте! Кофе или чай?',
     'el': 'Εβδομάδα 1 — Γεια σου! Καφές ή τσάι;',

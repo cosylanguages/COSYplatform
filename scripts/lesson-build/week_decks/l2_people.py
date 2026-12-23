@@ -27,7 +27,7 @@ SLUGS = {
 
 TITLES = {
     'en': 'Week 1 · Lesson 2 — How are you? Who is it?',
-    'fr': 'Semaine 1 · Leçon 2 — Comment vas-tu ? Qui est-ce ?',
+    'fr': 'Semaine 1 · Leçon 2 — Qui est-ce ?',
     'it': 'Settimana 1 · Lezione 2 — Come stai? Chi è?',
     'ru': 'Неделя 1 · Урок 2 — Как дела? Кто это?',
     'el': 'Εβδομάδα 1 · Μάθημα 2 — Τι κάνεις; Ποιος είναι;',

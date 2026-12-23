@@ -139,8 +139,8 @@ T['en'] = dict(
 )
 
 T['fr'] = dict(
-    title='Semaine 1 · Leçon 7 — Pays, nationalités et langues',
-    unit='Semaine 1 — Pays, nationalités et langues',
+    title='Semaine 1 · Leçon 7 — Tu viens d’où ?',
+    unit='Semaine 1 — Tu viens d’où ?',
     s1='1. Je viens de France et je parle français',
     s1_quote=['A : Bonjour ! Je viens de France et je parle français.',
               'B : Bonjour ! Je viens de ______ et je parle ______.'],
