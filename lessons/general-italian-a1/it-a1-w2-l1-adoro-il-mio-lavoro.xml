@@ -9,12 +9,12 @@
   <cosy-slide id="it-a1-w2-l1-adoro-il-mio-lavoro-s2" title="2. Dodici mestieri" stage="input" banner="lessons/_media/banners/it-vocabulary.jpg">
     <cosy-instruction>🔗 Parola → immagine.</cosy-instruction>
     <cosy-match id="it-w2l1-match">
-      <cosy-match-item src="lessons/_media/jobs/job-teacher.svg" alt="1" answer="insegnante"/>
-      <cosy-match-item src="lessons/_media/jobs/job-firefighter.svg" alt="2" answer="pompiere"/>
-      <cosy-match-item src="lessons/_media/jobs/job-cook.svg" alt="3" answer="cuoco"/>
-      <cosy-match-item src="lessons/_media/jobs/job-actor.svg" alt="4" answer="attore"/>
+      <cosy-match-item src="lessons/_media/jobs/job-teacher.png" alt="1" answer="insegnante"/>
+      <cosy-match-item src="lessons/_media/jobs/job-firefighter.png" alt="2" answer="pompiere"/>
+      <cosy-match-item src="lessons/_media/jobs/job-cook.png" alt="3" answer="cuoco"/>
+      <cosy-match-item src="lessons/_media/jobs/job-actor.png" alt="4" answer="attore"/>
       <cosy-match-item src="lessons/_media/jobs/job-profession.svg" alt="5" answer="professione"/>
-      <cosy-match-item src="lessons/_media/jobs/job-singer.svg" alt="6" answer="cantante"/>
+      <cosy-match-item src="lessons/_media/jobs/job-singer.png" alt="6" answer="cantante"/>
       <cosy-match-item src="lessons/_media/jobs/job-entrepreneur.svg" alt="7" answer="imprenditore"/>
       <cosy-match-item src="lessons/_media/jobs/job-doctor.svg" alt="8" answer="medico"/>
       <cosy-match-item src="lessons/_media/jobs/job-waiter.svg" alt="9" answer="cameriere"/>
@@ -24,18 +24,18 @@
       </cosy-match>
     <cosy-instruction>📚 12 parole. Leggi cosa significano.</cosy-instruction>
     <cosy-vocabulary title="I mestieri" language="it">
-      <cosy-vocabulary-item word="insegnante" icon="lessons/_media/jobs/job-teacher.svg" pos="noun" cosydata="" definition="la persona che insegna"/>
-      <cosy-vocabulary-item word="pompiere" icon="lessons/_media/jobs/job-firefighter.svg" pos="noun" cosydata="" definition="la persona che spegne gli incendi"/>
-      <cosy-vocabulary-item word="cuoco" icon="lessons/_media/jobs/job-cook.svg" pos="noun" cosydata="" definition="la persona che cucina"/>
-      <cosy-vocabulary-item word="attore" icon="lessons/_media/jobs/job-actor.svg" pos="noun" cosydata="" definition="la persona che recita in un film"/>
+      <cosy-vocabulary-item word="insegnante" icon="lessons/_media/jobs/job-teacher.png" pos="noun" cosydata="it:insegnante:noun" definition="Persona che insegna una materia o disciplina a scuola." example="L'insegnante d'italiano spiega la lezione alla classe."/>
+      <cosy-vocabulary-item word="pompiere" icon="lessons/_media/jobs/job-firefighter.png" pos="noun" cosydata="" definition="la persona che spegne gli incendi"/>
+      <cosy-vocabulary-item word="cuoco" icon="lessons/_media/jobs/job-cook.png" pos="noun" cosydata="it:cuoco:noun" definition="Persona specializzata nella preparazione professionale dei cibi." example="Il cuoco prepara piatti squisiti nel ristorante."/>
+      <cosy-vocabulary-item word="attore" icon="lessons/_media/jobs/job-actor.png" pos="noun" cosydata="it:attore:noun" definition="Persona che recita ruoli al teatro o nel cinema." example="Quel famoso attore ha recitato benissimo nel film."/>
       <cosy-vocabulary-item word="professione" icon="lessons/_media/jobs/job-profession.svg" pos="noun" cosydata="" definition="il lavoro che fai"/>
-      <cosy-vocabulary-item word="cantante" icon="lessons/_media/jobs/job-singer.svg" pos="noun" cosydata="" definition="la persona che canta"/>
+      <cosy-vocabulary-item word="cantante" icon="lessons/_media/jobs/job-singer.png" pos="noun" cosydata="" definition="la persona che canta"/>
       <cosy-vocabulary-item word="imprenditore" icon="lessons/_media/jobs/job-entrepreneur.svg" pos="noun" cosydata="" definition="la persona che crea un’impresa"/>
-      <cosy-vocabulary-item word="medico" icon="lessons/_media/jobs/job-doctor.svg" pos="noun" cosydata="" definition="la persona che cura i malati"/>
-      <cosy-vocabulary-item word="cameriere" icon="lessons/_media/jobs/job-waiter.svg" pos="noun" cosydata="" definition="la persona che porta i piatti"/>
+      <cosy-vocabulary-item word="medico" icon="lessons/_media/jobs/job-doctor.svg" pos="noun" cosydata="it:medico:noun" definition="Una persona che aiuta le persone malate." example="Il medico è all'ospedale."/>
+      <cosy-vocabulary-item word="cameriere" icon="lessons/_media/jobs/job-waiter.svg" pos="noun" cosydata="it:cameriere:noun" definition="Una persona che serve cibo e bevande in un ristorante." example="Il cameriere porta il menu."/>
       <cosy-vocabulary-item word="programmatore" icon="lessons/_media/jobs/job-programmer.svg" pos="noun" cosydata="" definition="la persona che scrive programmi"/>
-      <cosy-vocabulary-item word="commesso" icon="lessons/_media/jobs/job-shop-assistant.svg" pos="noun" cosydata="" definition="la persona che lavora in un negozio"/>
-      <cosy-vocabulary-item word="poliziotto" icon="lessons/_media/jobs/job-police-officer.svg" pos="noun" cosydata="" definition="la persona che protegge la gente"/>
+      <cosy-vocabulary-item word="commesso" icon="lessons/_media/jobs/job-shop-assistant.svg" pos="noun" cosydata="it:commesso:noun" definition="Lavoratore che aiuta i clienti nel negozio" example="Il commesso gentile mostra la maglietta."/>
+      <cosy-vocabulary-item word="poliziotto" icon="lessons/_media/jobs/job-police-officer.svg" pos="noun" cosydata="it:poliziotto:noun" definition="Membro delle forze dell'ordine per la sicurezza pubblica." example="Il poliziotto controlla il traffico della strada in centro."/>
       </cosy-vocabulary>
     <cosy-instruction>↔️ Unisci le coppie.</cosy-instruction>
     <cosy-pairs id="it-w2l1-pairs">
@@ -212,10 +212,10 @@
     B: Ah! Ma sei qui, con le persone.</cosy-blockquote>
     <cosy-instruction>📚 4 parole. Leggi cosa significano.</cosy-instruction>
     <cosy-vocabulary title="Parole nuove" language="it">
-      <cosy-vocabulary-item word="infermiere" pos="noun" cosydata="" definition="la persona che cura in ospedale" example="È infermiera."/>
-      <cosy-vocabulary-item word="lavoro" pos="noun" cosydata="" definition="quello che fai" example="Mi piace il mio lavoro."/>
-      <cosy-vocabulary-item word="festa" pos="noun" cosydata="" definition="persone, musica, cibo" example="Siamo a una festa."/>
-      <cosy-vocabulary-item word="computer" pos="noun" cosydata="" definition="una macchina per lavorare" example="Lavoro con i computer."/>
+      <cosy-vocabulary-item word="infermiere" pos="noun" cosydata="it:infermiere:noun" definition="Operatore sanitario che assiste i malati in ospedale." example="L'infermiere aiuta i pazienti con tanta cura e pazienza."/>
+      <cosy-vocabulary-item word="lavoro" pos="noun" cosydata="it:lavoro:noun" definition="Attività professionale o occupazione svolta abitualmente." example="Vado al lavoro ogni mattina alle otto in punto."/>
+      <cosy-vocabulary-item word="festa" pos="noun" cosydata="it:festa:noun" definition="Ricorrenza o ritrovo lieto per celebrare un evento." example="Ci divertiamo molto alla festa di laurea del nostro amico."/>
+      <cosy-vocabulary-item word="computer" pos="noun" cosydata="it:computer:noun" definition="Macchina elettronica per elaborare dati e navigare in rete." example="Lavoro al computer per tre ore ogni pomeriggio."/>
       </cosy-vocabulary>
     <cosy-instruction>✅ Hai capito?</cosy-instruction>
     <cosy-test>

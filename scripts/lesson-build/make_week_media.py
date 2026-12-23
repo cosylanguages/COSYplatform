@@ -330,12 +330,9 @@ OPENMOJI = {
     # (like-read/listen/watch/drink/eat.png), so they must not be downloaded over.
     'likes/like-book.svg': '1F4D6',
     # Week 2 · lesson 1 — jobs
-    'jobs/job-teacher.svg': '1F3EB',
-    'jobs/job-firefighter.svg': '1F692',
-    'jobs/job-cook.svg': '1F373',
-    'jobs/job-actor.svg': '1F3AD',
+    # Five of the jobs arrived as commissioned drawings on 2026-12-23 (teacher, firefighter,
+    # cook, actor, singer), so they live as .png beside these and must not be downloaded over.
     'jobs/job-profession.svg': '1F4BC',
-    'jobs/job-singer.svg': '1F3A4',
     'jobs/job-entrepreneur.svg': '1F4C8',
     'jobs/job-doctor.svg': '1FA7A',
     'jobs/job-waiter.svg': '1F374',
@@ -389,12 +386,9 @@ OPENMOJI = {
     'countries/flag-spain.svg': '1F1EA-1F1F8',
     'countries/flag-germany.svg': '1F1E9-1F1EA',
     'countries/flag-portugal.svg': '1F1F5-1F1F9',
-    'jobs/job-teacher.svg': '1F469-200D-1F3EB',
-    'jobs/job-firefighter.svg': '1F9D1-200D-1F692',
-    'jobs/job-cook.svg': '1F468-200D-1F373',
-    'jobs/job-actor.svg': '1F3AD',
+    # Five of the jobs arrived as commissioned drawings on 2026-12-23 (teacher, firefighter,
+    # cook, actor, singer), so they live as .png beside these and must not be downloaded over.
     'jobs/job-profession.svg': '1F4BC',
-    'jobs/job-singer.svg': '1F9D1-200D-1F3A4',
     'jobs/job-entrepreneur.svg': '1F468-200D-1F4BC',
     'jobs/job-doctor.svg': '1F9D1-200D-2695-FE0F',
     'jobs/job-waiter.svg': '1F481-200D-2640-FE0F',
