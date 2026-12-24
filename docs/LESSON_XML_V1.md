@@ -26,9 +26,10 @@ Studio read and write the same thing.
 | Authoring rules XSD 1.0 can't express | `scripts/xml-v1/lint_lesson.py authoring` | 0 errors on all 118 (45 warnings: dialogue blanks whose answer is not recorded) |
 | The student-safe profile is not met today | `scripts/xml-v1/lint_lesson.py student` | **118/118 fail** |
 
-| Every JSON lesson fits v1 | `scripts/xml-v1/convert_json_lesson.py` on all 4,042 lessons | **4,030 (99.7%)** convert, validate and keep the same words; 12 do not, see section 10 |
+| Every JSON lesson fits v1 | `scripts/xml-v1/convert_json_lesson.py` on all 4,042 lessons | **4,030 (99.7%)** convert, validate and keep the same words; 12 do not, see section 9 |
 | An authoring lesson can be split into student file + key and merged back losslessly | `scripts/xml-v1/test_compile.py` on 120 lessons | 120/120; a perfect student scores 100% on 5,582 graded units |
 | The compiled student file resists guessing | 7 informed attackers (first option, grouped sort, as-listed order, and 4 that read the ids) | all at chance (33-47%); the same attacks on a file with only the flags stripped score 65-100% |
+| Roadmaps + curriculums merge into `course.xml` and the manifest into `product.xml` without loss | `scripts/xml-v1/test_course.py` | 159/159 courses and every manifest entry round-trip exactly; 10 invalid mutations rejected |
 | The parity check can fail | 5 injected faults (delete an option, alter a word, delete a note, ...) | 5/5 caught |
 
 Limit: parity compares the multiset of words, so it would not notice two blocks being reordered. Order is preserved
@@ -95,30 +96,29 @@ The guard today only looks for three literal keys. Measured on the 118 legacy de
 So stripping attributes is **not enough**: in matching, sort, order, word-order and memory the structure itself is
 the key. A student file therefore has to be *compiled* (shuffled, keys removed, key stored separately), not
 just filtered. `lint_lesson.py student` (or `auto` with `audience="student"`) flags both kinds and refuses a block that lacks `compiled="true"`.
-The compile step is built (section 11).
+The compile step is built (section 10).
 
 **The legacy dialect is still changing.** While this analysis ran, `main` went from 111 to 118 decks and gained
 `<cosy-order>` (word order), `<cosy-gap/>` blanks inside dialogue lines (PR #262), and the `recycling` stage. A converter
 written against a snapshot goes stale within days; the parity check caught the dropped dialogue blanks, which is why
 it exists. Practical consequence: freeze changes to the legacy dialect, or convert once and cut over.
 
-## 6. Where files live (proposal, not validated)
+## 6. Where files live (dry-run validated, nothing moved)
 
 ```
 materials/
-  <lang>/                       one product per language (en, fr, ru, it, el, de, es, pt, ...)
-    product.xml                 levels, tracks, status, language-level settings
-    <track>/<level>/
-      course.xml                replaces curriculums/ + roadmaps/ + data/lesson-index entries for this course
-      lessons/NNN-<slug>.xml
-      homework/NNN-<slug>.xml
-    media/                      owned by the language
+  <lang>/                       one product per language
+    product.xml                 the catalogue for that language (cosy-product/1)
+    <track>/<level>/            a "group": lang + track + level
+      course.xml                the main course (cosy-course/1): plan + sequence
+      course.<variant>.xml      alternative sequences over the same lesson pool (foundations, inspired ...)
+      lessons/<file>            the lesson pool of the group
   _shared/{media,schemas}/
 ```
 
-Folder = product, so a language can be shipped, hidden, or sold on its own. `course.xml` and `product.xml` need
-their own XSDs (next step). The author-time source should be **private**; the public tree receives only
-compiled student files.
+`scripts/xml-v1/plan_layout.py` computes the move without doing it: **4,151 lesson files, 8 languages, 93 groups, 0 destination
+name collisions, 0 ambiguous owners** (one file is used by courses of two groups; its owner is chosen by folder-name match).
+Variants share their group's pool, which removes the need for per-variant lesson copies.
 
 ## 7. What XSD 1.0 cannot enforce (done in `lint_lesson.py`)
 
@@ -143,12 +143,15 @@ gap-fill/table; grammar needs `ref` or `explanation`; duplicate matching answers
    `grammar-practice`, `input` vs `listening` vs `reading-listening`) and `docs/lesson-stage-taxonomy.md` refers to a
    `schemas/lesson.schema.json` that does not exist. This XSD can serve as that missing XML half. Merging the overlapping
    values is a content decision for you; v1 does not change them.
-6. **Which `<meta>` fields are teacher-only?** (see section 11)
+6. **Which `<meta>` fields are teacher-only?** (see section 10)
 7. **Games stay public by design?** Confirm, or name the ones that must be assessed.
 8. **Who holds the shuffle salt and the keys**, and where are keys stored and served from? (Supabase `lesson_protected` is the obvious home.)
-9. **The Studio needs a stage per slide.** It has none today, and the schema requires one.
+9. **Duplicate lesson ids.** 58 ids name two different lessons. Prefix ids with the product/course, or rename one side? Verify first whether `lesson_protected` is keyed by id.
+10. **Catalogue source of truth.** `product.xml` is ready, but `auth-guard.js` and the manifest still hold the list. Switching is a front-end change, not done here.
+11. **Unbuilt content.** 15 placeholder catalogue entries and 1,625 planned lessons in plan-only courses: keep listed, hide, or archive?
+12. **The Studio needs a stage per slide.** It has none today, and the schema requires one.
 
-## 10. JSON lessons: measured conversion (4,042 lessons)
+## 9. JSON lessons: measured conversion (4,042 lessons)
 
 `convert_json_lesson.py` is strict: an unknown lesson key, slide key, element type or field makes the lesson
 UNMAPPED instead of being dropped. Result: **4,030 ok**, 12 not converted.
@@ -184,7 +187,7 @@ of questions, and every JSON quiz I inspected follows the same convention ("moth
 If the JSON quizzes do too, "always pick option 1" scores about 95% from the public files. I cannot measure it
 exhaustively because the real keys are not in the repo (they live in the git-ignored `student-workbooks/`).
 
-## 11. The compile step: student file + private key
+## 10. The compile step: student file + private key
 
 ```
 authoring lesson ──compile(salt)──▶ <id>.student.xml   publishable
@@ -229,6 +232,39 @@ Limits (not solved here):
   and objectives. Some of that is probably teacher-facing. That is a decision for you, not for the compiler.
 - **JSON lessons cannot be compiled from the repo alone**: their keys are in `student-workbooks/`.
 
+## 11. Courses, products and the per-language layout
+
+`course.xml` merges `roadmaps/<course>.json` (the **sequence**: ordered lesson files and their flags) and
+`curriculums/<lang>/<track>/<level>.json` (the **plan**: units, and what each lesson should teach). `product.xml`
+replaces the course list in `public/data/course-manifest.json` and the one inside `shared/js/auth-guard.js`.
+
+**Proof (`test_course.py`, 14 checks): all 159 courses convert, validate, and round-trip exactly.** The XML is turned back into
+the original roadmap and curriculum JSON and compared structurally; the manifest round-trips for every entry. The public build moves
+5,116 curriculum teacher notes out and restores them exactly. 10 invalid mutations are rejected.
+
+Roadmaps and curriculums share no key. They agree by position (title similarity >= 0.6 at >= 90% of positions, in all 82 comparable
+courses), so the link is now explicit (`slot/@plan`), by one of four rules recorded on the course: explicit (1 course), positional (80),
+title (7), none (2). 3,737 of 4,583 slots are linked. The roadmap title is stored only when it differs from the plan title.
+
+### What the structure exposed in the existing data
+
+| Finding | Count | Why it matters |
+|---|---|---|
+| Lesson ids that point at **two different files with different content** (`science-en` / `spoken-en`, 57; `discussion-en` / `spoken-en`, 1) | 58 | Not copies: titles, can-dos, durations differ. Anything keyed by lesson id (e.g. `lesson_protected`) can collide. **Check your database.** |
+| A lesson id with a non-ASCII letter | 1 | `fr-pron-b2-07-mots-rares-littéraires`; also fails the lesson schema |
+| Slot numbers that do not run 1..n | 1 | `general-en-a2` is numbered 5..97 |
+| Courses where the delivery list and the plan diverge | 7 of 90 | Five A1 courses have 19 more lessons than their plan (37 in French): the newer XML week decks exist only in the roadmap. `general-en-a2` has 83 planned lessons with no file |
+| Plan-only courses (curriculum, no roadmap) | 43 | 1,625 planned lessons not yet built |
+| Courses with a roadmap but no curriculum | 26 | free-standing products (cinema, vocabulary, grammar ...) |
+| Orphan lesson files (no course points at them) | 10 | dead content |
+| Catalogue entries that are placeholders (`content="none"`) | 15 | listed, nothing behind them |
+| `teacher_notes` in public curriculum files | 5,116 | a text blob with structured data inside (`code:`, `cando:`); moved to the private side by the public build |
+
+Limits: lesson-level extras with irregular shapes (`growingTask`, `exampleTask`, `assessments`, `orientation`) are kept as typed
+`<data>` entries, which is lossless but is schema debt. Plan-lesson ids are positional (`p1..pn`), fine for a one-time conversion
+but they need to be stable once authors edit courses (decision 2). The `introductory-english` diagnostic spans several levels, so a
+course `level` is optional and each slot carries its own.
+
 ## 12. Commands
 
 Needs Python 3 with `lxml` (`pip install lxml`) and `xmllint` (libxml2-utils).
@@ -240,6 +276,10 @@ python3 scripts/xml-v1/lint_lesson.py student   path/to/lesson.xml   # fails tod
 python3 scripts/xml-v1/test_schema.py                                 # 12 negative tests
 COSY_SHUFFLE_SALT=<secret> python3 scripts/xml-v1/compile_lesson.py lesson.xml --out-dir build/   # student file + PRIVATE key
 python3 scripts/xml-v1/test_compile.py lessons                        # compile, round trip, grading, 7 attackers
+python3 scripts/xml-v1/convert_course.py .                            # 159 courses + 13 products, exact round trip
+python3 scripts/xml-v1/test_course.py .                               # 14 checks (positive + 10 negative)
+python3 scripts/xml-v1/lint_materials.py .                            # repo-level defects (exits 1 while the 3 error classes exist)
+python3 scripts/xml-v1/plan_layout.py . --map /tmp/layout-map.tsv     # dry run of the per-language layout
 python3 scripts/xml-v1/convert_legacy_deck.py lessons /tmp/cosy-xml-converted   # 118/118 expected
 python3 scripts/xml-v1/convert_json_lesson.py lessons [--out /tmp/json-xml]       # 4,030/4,042 expected, report of the rest
 python3 scripts/xml-v1/studio_demo.py /tmp/studio-demo.json && python3 scripts/xml-v1/studio_to_xml.py /tmp/studio-demo.json /tmp/out.xml

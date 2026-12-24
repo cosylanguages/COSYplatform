@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  COSY course, format "cosy-course/1"
+
+  One file per course (language + track + level [+ variant]). It replaces, for that course:
+    roadmaps/<course>.json                     -> <sequence>  (the ordered lesson files and their flags)
+    curriculums/<lang>/<track>/<level>.json    -> <plan>      (units, and what each lesson should teach)
+  and makes the link between the two explicit (slot/@plan), where before it was only a positional convention.
+
+  The roadmap title is stored on a slot only when it differs from the plan title it is linked to.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="unqualified">
+
+  <xs:simpleType name="IdType">
+    <xs:restriction base="xs:string"><xs:pattern value="[A-Za-z0-9][A-Za-z0-9._-]*"/></xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TrackType">
+    <xs:restriction base="xs:string"><xs:pattern value="[a-z][a-z0-9-]*"/></xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="LevelType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="A1"/><xs:enumeration value="A2"/><xs:enumeration value="B1"/>
+      <xs:enumeration value="B2"/><xs:enumeration value="C1"/><xs:enumeration value="C2"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="AlignmentType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="explicit"/><xs:enumeration value="positional"/>
+      <xs:enumeration value="title"/><xs:enumeration value="none"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="SkillType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="speaking"/><xs:enumeration value="listening"/><xs:enumeration value="reading"/>
+      <xs:enumeration value="writing"/><xs:enumeration value="task"/><xs:enumeration value="cando"/>
+      <xs:enumeration value="hw"/><xs:enumeration value="recycled"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Irregular structured values kept as data (assessments, orientation, example tasks ...). Schema debt, but lossless. -->
+  <xs:complexType name="DataType" mixed="true">
+    <xs:sequence>
+      <xs:element name="entry" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType mixed="true">
+          <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element name="field">
+              <xs:complexType><xs:simpleContent><xs:extension base="xs:string"><xs:attribute name="key" type="xs:string" use="required"/></xs:extension></xs:simpleContent></xs:complexType>
+            </xs:element>
+            <xs:element name="item" type="xs:string"/>
+          </xs:choice>
+          <xs:attribute name="key" type="xs:string"/>
+          <xs:attribute name="flag" type="xs:boolean"/>
+          <xs:attribute name="kind" type="xs:string"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="name" type="xs:string" use="required"/>
+    <xs:attribute name="kind" type="xs:string"/>
+  </xs:complexType>
+
+  <xs:complexType name="TermList"><xs:sequence><xs:element name="term" type="xs:string" maxOccurs="unbounded"/></xs:sequence></xs:complexType>
+  <xs:complexType name="TypeList"><xs:sequence><xs:element name="type" type="xs:string" maxOccurs="unbounded"/></xs:sequence></xs:complexType>
+  <xs:complexType name="RefList"><xs:sequence><xs:element name="ref" type="xs:string" maxOccurs="unbounded"/></xs:sequence></xs:complexType>
+  <xs:complexType name="ObjectiveList"><xs:sequence><xs:element name="objective" type="xs:string" maxOccurs="unbounded"/></xs:sequence></xs:complexType>
+  <xs:complexType name="ItemList"><xs:sequence><xs:element name="item" type="xs:string" maxOccurs="unbounded"/></xs:sequence></xs:complexType>
+
+  <xs:element name="course">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="meta" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="duration" minOccurs="0" maxOccurs="unbounded">
+                <xs:complexType><xs:simpleContent><xs:extension base="xs:string"><xs:attribute name="int" type="xs:boolean"/></xs:extension></xs:simpleContent></xs:complexType>
+              </xs:element>
+              <xs:element name="roadmap-levels" minOccurs="0">
+                <xs:complexType><xs:sequence><xs:element name="level" type="xs:string" maxOccurs="unbounded"/></xs:sequence></xs:complexType>
+              </xs:element>
+              <xs:element name="data" type="DataType" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+            <xs:attribute name="legacy-curriculum-id" type="xs:string"/>
+            <xs:attribute name="teacher-led" type="xs:boolean"/>
+            <xs:attribute name="total-lessons" type="xs:nonNegativeInteger"/>
+            <xs:attribute name="roadmap-level" type="xs:string"/>
+            <xs:attribute name="curriculum-age-restriction" type="xs:string"/>
+            <xs:attribute name="alignment" type="AlignmentType"/>
+          </xs:complexType>
+        </xs:element>
+
+        <!-- ================= PLAN (from the curriculum) ================= -->
+        <xs:element name="plan" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="unit" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="title" type="xs:string"/>
+                    <xs:element name="label" type="xs:string" minOccurs="0"/>
+                    <xs:element name="arc" type="xs:string" minOccurs="0"/>
+                    <xs:element name="macro-function" type="xs:string" minOccurs="0"/>
+                    <xs:element name="secondary-theme" minOccurs="0" maxOccurs="unbounded">
+                      <xs:complexType><xs:attribute name="ref" type="xs:string" use="required"/></xs:complexType>
+                    </xs:element>
+                    <xs:element name="lesson" minOccurs="0" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="title" type="xs:string"/>
+                          <xs:element name="grammar" minOccurs="0" maxOccurs="unbounded">
+                            <xs:complexType><xs:simpleContent><xs:extension base="xs:string"><xs:attribute name="form" type="xs:string"/></xs:extension></xs:simpleContent></xs:complexType>
+                          </xs:element>
+                          <xs:element name="vocabulary" type="TermList" minOccurs="0"/>
+                          <xs:element name="practice-types" type="TypeList" minOccurs="0"/>
+                          <xs:element name="grammar-ids" type="RefList" minOccurs="0"/>
+                          <xs:element name="vocabulary-ids" type="RefList" minOccurs="0"/>
+                          <xs:element name="theme-ids" type="RefList" minOccurs="0"/>
+                          <xs:element name="recycled-ids" type="RefList" minOccurs="0"/>
+                          <xs:element name="objectives" type="ObjectiveList" minOccurs="0"/>
+                          <xs:element name="discourse" type="ItemList" minOccurs="0"/>
+                          <xs:element name="focus" minOccurs="0" maxOccurs="unbounded">
+                            <xs:complexType><xs:simpleContent><xs:extension base="xs:string"><xs:attribute name="skill" type="SkillType" use="required"/></xs:extension></xs:simpleContent></xs:complexType>
+                          </xs:element>
+                          <xs:element name="data" type="DataType" minOccurs="0" maxOccurs="unbounded"/>
+                          <!-- Teacher-facing. A public build must drop it (see strip_teacher_notes in compile_course.py). -->
+                          <xs:element name="teacher-note" type="xs:string" minOccurs="0"/>
+                        </xs:sequence>
+                        <xs:attribute name="id" type="IdType" use="required"/>
+                        <xs:attribute name="number" type="xs:integer" use="required"/>
+                        <xs:attribute name="type" type="xs:string"/>
+                        <xs:attribute name="duration" type="xs:positiveInteger"/>
+                        <xs:attribute name="speaking-percent" type="xs:nonNegativeInteger"/>
+                        <xs:attribute name="code" type="xs:string"/>
+                        <xs:attribute name="slug" type="xs:string"/>
+                        <xs:attribute name="num" type="xs:integer"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                  <xs:attribute name="number" type="xs:integer" use="required"/>
+                  <xs:attribute name="section" type="xs:integer"/>
+                  <xs:attribute name="status" type="xs:string"/>
+                  <xs:attribute name="source" type="xs:string"/>
+                  <xs:attribute name="theme" type="xs:string"/>
+                  <xs:attribute name="vertical" type="xs:string"/>
+                  <xs:attribute name="ref" type="xs:string"/>
+                  <xs:attribute name="position" type="xs:integer"/>
+                  <xs:attribute name="color" type="xs:string"/>
+                  <xs:attribute name="lessons-count" type="xs:integer"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <!-- ================= SEQUENCE (from the roadmap) ================= -->
+        <xs:element name="sequence" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="slot" minOccurs="0" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:attribute name="number" type="xs:integer" use="required"/>
+                  <!-- the lesson id; lint_course.py checks it equals the id inside the lesson file -->
+                  <xs:attribute name="lesson" type="xs:string" use="required"/>
+                  <xs:attribute name="file" type="xs:string"/>
+                  <xs:attribute name="plan" type="IdType"/>
+                  <xs:attribute name="title" type="xs:string"/>
+                  <xs:attribute name="status" type="xs:string"/>
+                  <xs:attribute name="optional" type="xs:boolean"/>
+                  <xs:attribute name="teacher-led" type="xs:boolean"/>
+                  <xs:attribute name="milestone" type="xs:boolean"/>
+                  <xs:attribute name="exam" type="xs:boolean"/>
+                  <xs:attribute name="age-restriction" type="xs:string"/>
+                  <xs:attribute name="module" type="xs:string"/>
+                  <xs:attribute name="section" type="xs:integer"/>
+                  <xs:attribute name="unit-label" type="xs:string"/>
+                  <xs:attribute name="level" type="xs:string"/>
+                  <xs:attribute name="duration" type="xs:positiveInteger"/>
+                  <xs:attribute name="type" type="xs:string"/>
+                  <xs:attribute name="speaking-percent" type="xs:nonNegativeInteger"/>
+                  <!-- legacy explicit link fields, kept verbatim (unit by title or number) -->
+                  <xs:attribute name="curriculum-unit" type="xs:string"/>
+                  <xs:attribute name="curriculum-lesson" type="xs:integer"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+
+      <xs:attribute name="format" use="required">
+        <xs:simpleType><xs:restriction base="xs:string"><xs:enumeration value="cosy-course/1"/></xs:restriction></xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="audience" default="authoring">
+        <xs:simpleType><xs:restriction base="xs:string"><xs:enumeration value="authoring"/><xs:enumeration value="student"/></xs:restriction></xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="id" type="IdType" use="required"/>
+      <xs:attribute name="lang" use="required">
+        <xs:simpleType><xs:restriction base="xs:string"><xs:pattern value="[a-z]{2,3}"/></xs:restriction></xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="track" type="TrackType" use="required"/>
+      <!-- optional: the introductory diagnostic spans several levels, each slot carries its own -->
+      <xs:attribute name="level" type="LevelType"/>
+      <xs:attribute name="variant" type="xs:string"/>
+      <xs:attribute name="title" type="xs:string" use="required"/>
+      <xs:attribute name="origin">
+        <xs:simpleType><xs:restriction base="xs:string"><xs:enumeration value="curriculum-only"/></xs:restriction></xs:simpleType>
+      </xs:attribute>
+    </xs:complexType>
+
+    <!-- every slot/@plan points at a real plan lesson -->
+    <xs:key name="planLessonKey">
+      <xs:selector xpath="plan/unit/lesson"/><xs:field xpath="@id"/>
+    </xs:key>
+    <xs:keyref name="slotPlanRef" refer="planLessonKey">
+      <xs:selector xpath="sequence/slot"/><xs:field xpath="@plan"/>
+    </xs:keyref>
+    <!-- a plan lesson is delivered by at most one slot -->
+    <xs:unique name="onePlanLessonPerSlot">
+      <xs:selector xpath="sequence/slot"/><xs:field xpath="@plan"/>
+    </xs:unique>
+  </xs:element>
+</xs:schema>
