@@ -643,7 +643,10 @@ body:has([data-ecosystem-strip]) .cosy-teach { bottom: 84px; }
    it whole: the artwork carries a sentence, so a fixed-height crop would cut the words the lesson
    is about. A card that wants it edge to edge sets `overflow: hidden` and no padding. */
 .ls-banner { margin: 0; }
-.ls-banner img { display: block; width: 100%; height: auto; }
+/* A banner is decoration. Uncapped, a 16:9 cover fills most of a 900 px laptop and pushes the
+   exercise under it below the fold, which on the opening slide is the whole point of the page.
+   The crop keeps the centre, where the artwork puts the face and the word. */
+.ls-banner img { display: block; width: 100%; height: auto; max-height: min(34vh, 340px); object-fit: cover; object-position: center; }
 
 /* Picture credit under a slide that shows pictures: quiet, two lines, the shape a published page
    uses ("Sources:" then the credit). Never a box — it is a footnote, not a task. */

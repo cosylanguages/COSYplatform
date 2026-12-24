@@ -111,7 +111,7 @@ SLUGS = {
 T = {}
 
 T['en'] = dict(
-    title='Week 1 · Lesson 4 — It’s my big family', unit='Week 1 — It’s my big family',
+    title='Week 1 · Lesson 3 — It’s my big family', unit='Week 1 — It’s my big family',
     s1='1. It’s my big family',
     s1_quote=['A: Hello! It’s my big family.',
               'B: Wow! How many brothers and sisters do you have?',
@@ -210,7 +210,7 @@ T['en'] = dict(
 )
 
 T['fr'] = dict(
-    title='Semaine 1 · Leçon 4 — Ma grande famille', unit='Semaine 1 — Ma grande famille',
+    title='Semaine 1 · Leçon 3 — Ma grande famille', unit='Semaine 1 — Ma grande famille',
     s1='1. C’est ma grande famille',
     s1_quote=['A : Bonjour ! C’est ma grande famille.',
               'B : Waouh ! Tu as combien de frères et de sœurs ?',
@@ -310,7 +310,7 @@ T['fr'] = dict(
 )
 
 T['it'] = dict(
-    title='Settimana 1 · Lezione 4 — La mia grande famiglia', unit='Settimana 1 — La mia grande famiglia',
+    title='Settimana 1 · Lezione 3 — La mia grande famiglia', unit='Settimana 1 — La mia grande famiglia',
     s1='1. È la mia grande famiglia',
     s1_quote=['A: Ciao! È la mia grande famiglia.',
               'B: Wow! Quanti fratelli e sorelle hai?',
@@ -410,7 +410,7 @@ T['it'] = dict(
 )
 
 T['ru'] = dict(
-    title='Неделя 1 · Урок 4 — Это моя большая семья', unit='Неделя 1 — Это моя большая семья',
+    title='Неделя 1 · Урок 3 — Это моя большая семья', unit='Неделя 1 — Это моя большая семья',
     s1='1. Это моя большая семья',
     s1_quote=['A: Здравствуйте! Это моя большая семья.',
               'B: Ого! Сколько у тебя братьев и сестёр?',
@@ -509,7 +509,7 @@ T['ru'] = dict(
 )
 
 T['el'] = dict(
-    title='Εβδομάδα 1 · Μάθημα 4 — Η μεγάλη μου οικογένεια', unit='Εβδομάδα 1 — Η μεγάλη μου οικογένεια',
+    title='Εβδομάδα 1 · Μάθημα 3 — Η μεγάλη μου οικογένεια', unit='Εβδομάδα 1 — Η μεγάλη μου οικογένεια',
     s1='1. Είναι η μεγάλη μου οικογένεια',
     s1_quote=['A: Γεια σου! Είναι η μεγάλη μου οικογένεια.',
               'B: Ουάου! Πόσους αδερφούς και πόσες αδερφές έχεις;',
@@ -646,7 +646,7 @@ def _with_definition_review(slides, lang, words):
     glosses = GLOSS[lang]
     assert len(glosses) == len(words), f'{lang}: {len(glosses)} glosses for {len(words)} words'
     board = [(row['word'], gloss) for row, gloss in zip(words, glosses)]
-    return add_board(slides, 1, f'{lang}-w1l4-definitions', REVIEW[lang], board, words)
+    return add_board(slides, 1, f'{lang}-w1l3-definitions', REVIEW[lang], board, words)
 
 
 def build(lang):
@@ -665,13 +665,13 @@ def build(lang):
         ]),
         (t['s2'], 'input', [
             ins(s['match']),
-            match(f'{lang}-w1l4-match', [
+            match(f'{lang}-w1l3-match', [
                 (scenes[i], str(i + 1), text) for i, (text, _, _, _) in enumerate(WORDS[lang])
             ]),
             ins(s['words'].format(n=n)),
             vocab(t['list1'], lang, words),
             ins(s['pairs']),
-            pairs(f'{lang}-w1l4-pairs', t['pairs']),
+            pairs(f'{lang}-w1l3-pairs', t['pairs']),
         ]),
         (t['g1'], 'grammar', [
             ins(s['rule']),
@@ -706,11 +706,11 @@ def build(lang):
         ]),
         (t['srt'], 'grammar', [
             ins(s['sort']),
-            sort(f'{lang}-w1l4-sort', t['srt_boxes'], t['srt_items']),
+            sort(f'{lang}-w1l3-sort', t['srt_boxes'], t['srt_items']),
         ]),
         (t['rd'], 'reading', [
             ins(s['preread']),
-            reading(f'{lang}-w1l4-reading', t['rd_title'], t['rd_lines']),
+            reading(f'{lang}-w1l3-reading', t['rd_title'], t['rd_lines']),
             ins(s['readsilent']),
             rec(90),
             ins(s['comprehension']),
@@ -757,8 +757,8 @@ def build(lang):
             CREDIT,
         ]),
     ]
-    slides = with_table(slides, table(f'{lang}-w1l4-table', hint=TABLE_HINTS[lang], **TABLE[lang]), 1)
+    slides = with_table(slides, table(f'{lang}-w1l3-table', hint=TABLE_HINTS[lang], **TABLE[lang]), 1)
     slides = _with_definition_review(slides, lang, words)
-    deck = Deck(lang, 'w1-l4', SLUGS[lang], t['title'], t['unit'], slides)
-    deck.banners = {0: f'{MEDIA}banners/{lang}-a1-w1-l4-big-family.jpg'}
+    deck = Deck(lang, 'w1-l3', SLUGS[lang], t['title'], t['unit'], slides)
+    deck.banners = {0: f'{MEDIA}banners/{lang}-a1-w1-l3-big-family.jpg'}
     return deck

@@ -3618,6 +3618,17 @@ resume from `classroom_homework.responses`; answers save after a short debounce 
 `tests/classroom-tables-migration.test.js`.
 
 
+## Week 1 lesson order: the family comes third
+
+The owner's numbering puts the family lesson third and the numbers lesson fourth, which is the order
+the reading ladder and the French week-1 homework titles already assumed. All five decks moved, not
+just the French one: the family deck is now `xx-a1-w1-l3-<family slug>.xml` and the numbers deck
+`xx-a1-w1-l4-<numbers slug>.xml`, and with them the lesson number inside the title, the `w1lN` widget
+ids, the family cover art (`xx-a1-w1-l3-big-family.jpg`), the roadmap entries and the two French
+homework orders. `build_week_decks.LESSONS` now maps `l3` to `l4_family` and `l4` to `l3_numbers`, so a
+rebuild keeps the order. A lesson's slug and its lesson number are one identity: moving one without the
+other leaves slide ids, widget ids and homework pairs pointing at the wrong page.
+
 ## Week 1 content and the catalog roadmap (2026-12-19)
 - Week 1 Lesson 1 opens on the banner and **one exchange, nothing else** (owner decision, 2026-12-21):
   the boy introduces himself and the learner answers with their own name. The banner already says
@@ -3904,6 +3915,29 @@ Three of this audit's own instruments had holes, and each was found by using it.
   ship as JPEG at 1344×756 (≈180 KB each, re-encoded from the user's PNGs with a canvas at q92):
   the PNG originals were 930 KB, and a deck holds seven banners, so PNG would have put ~6 MB on every
   lesson page.
+
+## The jobs drawings, and the one that waits for a row
+
+The owner's jobs set started arriving on 2026-12-23: teacher (male), firefighter, cook/chef, actor
+(male), actress and singer. They are commissioned art in the lesson style, not OpenMoji, and each one
+is byte-identical in `lessons/_media/jobs/job-*.png` and COSYdata `images/words/`, so the word card in
+the dictionary and the card in the deck are the same picture.
+
+Five of them replaced an OpenMoji file outright: the deck names the same semantic file with `.png`, the
+`.svg` was deleted, and `make_week_media.py` no longer downloads them (both OpenMoji tables, or a later
+run of the downloader would put the emoji back). The sixth, `job-actress.png`, has no row to sit in:
+the jobs word list is masculine (`acteur`, `professeur`, `chanteur`), the feminine is taught by the
+rule on slide 3 (`Elle est actrice`) and drilled in the homework, so the drawing waits for an `actrice`
+row. It is in the dictionary already (`en:actress:noun`), which costs nothing and keeps the two copies
+in step.
+
+`teacher` is the male drawing only. The female teacher existed before the set arrived
+(`teacher-f.png`), and a deck that shows both genders takes one file each, the way lesson 2 does with
+`student-m` / `student-f`.
+
+A full figure is right on the 260 px match card and small in the 56 x 42 word-list row: the class is
+the one the week-1 pictures already have, and `prepare-word-image.py --square --focus` is the tool for
+a bust crop if the owner wants the row icons larger.
 
 ## The wordlist row, and where the dictionary lives
 

@@ -51,7 +51,7 @@ COVERS = {
         'el': ['Γεια σου,', 'Τι κάνεις;'],
     },
     # Three lines: the number line is the largest, the other two share the smaller size.
-    'a1-w1-l4-big-family': {
+    'a1-w1-l3-big-family': {
         'en': ['Hello,', "It's my", 'big family'],
         'fr': ['Bonjour,', 'ma grande', 'famille'],
         'it': ['Ciao,', 'la mia', 'grande famiglia'],

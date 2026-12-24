@@ -19,6 +19,7 @@
     es: 'Spanish',
     pt: 'Portuguese'
   };
+  const langName = (code) => (window.CosyLanguageNames ? window.CosyLanguageNames.native(code) : (LANGUAGE_NAMES[code] || String(code || '').toUpperCase()));
 
   const LEVELS = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'];
 
@@ -167,7 +168,7 @@
     const level = LEVELS.indexOf(rawLevel) === -1 ? '' : rawLevel;
     const courseId = session.courseId || (lang && level ? `general-${lang}-${level}` : '');
     const courseLabel = session.course ||
-      (lang && level ? `${LANGUAGE_NAMES[lang] || lang.toUpperCase()} ${level.toUpperCase()}` : '');
+      (lang && level ? `${langName(lang)} ${level.toUpperCase()}` : '');
 
     return { courseId, courseLabel, lang, level };
   }

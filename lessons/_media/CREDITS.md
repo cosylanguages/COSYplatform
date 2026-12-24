@@ -23,6 +23,35 @@ so a deck does not change when its picture arrives; only the extension moves fro
 | `week1/cafe-4-tea.png` | tea | new illustration (2026-12-18) |
 | `week1/greeting-8-sorry.svg`, `week1/greeting-9-ok.svg` | sorry, alright | still OpenMoji, waiting for their drawings |
 
+## Week 2 · Lesson 1 · the jobs pictures
+
+The first six drawings of the trades arrived on 2026-12-23, in the same commissioned style (black
+line art, brand teal, white flood-filled to transparent). They replace the OpenMoji picture on the
+match board and the word-list row of one word each, and the dictionary carries the identical bytes in
+`images/words/` so the word card shows the same drawing.
+
+| File | Words | Dictionary file |
+| --- | --- | --- |
+| `jobs/job-teacher.png` | teacher / professeur / insegnante / учитель / δάσκαλος (masculine) | `teacher-m.png` |
+| `jobs/job-firefighter.png` | firefighter / pompier / pompiere / пожарный / πυροσβέστης | `firefighter.png` |
+| `jobs/job-cook.png` | cook / chef — cuisinier / cuoco / повар / μάγειρας | `cook.png` |
+| `jobs/job-actor.png` | actor / acteur / attore / актёр / ηθοποιός (masculine) | `actor-m.png` |
+| `jobs/job-actress.png` | actress / actrice — the feminine row is not in the deck yet | `actress-f.png` |
+| `jobs/job-singer.png` | singer / chanteur / cantante / певец / τραγουδιστής | `singer-m.png` |
+
+Seven more drawings arrived on 2026-12-23: `jobs/job-singer-f.png` (the English row, whose word is
+genderless), `jobs/job-police-officer-m.png`, `jobs/job-shop-assistant-m.png`,
+`jobs/job-programmer-m.png` and `jobs/job-waiter-m.png` (the masculine rows of all five languages),
+and `jobs/job-police-officer-f.png` / `jobs/job-shop-assistant-f.png`, which are in the tree and in the
+dictionary but have no lesson row yet because the word list is masculine. `singer` moved from the male
+drawing to the female one: the owner files that picture under the female sense. The three trades still
+on OpenMoji are `job-profession`, `job-entrepreneur` and `job-doctor`.
+
+`job-actress.png` is in the tree and in the dictionary (`en:actress:noun`) but no lesson row uses it:
+the jobs word list is masculine, so the feminine picture waits for the `actrice` row. The other seven
+pictures of the set (`job-profession`, `job-entrepreneur`, `job-doctor`, `job-waiter`,
+`job-programmer`, `job-shop-assistant`, `job-police-officer`) are still OpenMoji.
+
 ## Week 1 · Homework · the four classroom verbs
 
 `skills/listen.png`, `skills/read.png`, `skills/write.png`, `skills/speak.png` are the same kind of

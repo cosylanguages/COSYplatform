@@ -11,11 +11,11 @@ const { SupabaseMock } = require('./support/supabase-mock');
 // The family lesson is week 1 lesson 4: the plural lesson moved into slot 3 when the week was
 // reshaped, and this list kept the old names, so every run opened a file that does not exist.
 const DECKS = [
-  'lessons/general-english-a1/en-a1-w1-l4-my-family.xml',
-  'lessons/general-french-a1/fr-a1-w1-l4-ma-famille.xml',
-  'lessons/general-italian-a1/it-a1-w1-l4-la-mia-famiglia.xml',
-  'lessons/general-russian-a1/ru-a1-w1-l4-moya-semya.xml',
-  'lessons/general-greek-a1/el-a1-w1-l4-i-oikogeneia-mou.xml',
+  'lessons/general-english-a1/en-a1-w1-l3-my-family.xml',
+  'lessons/general-french-a1/fr-a1-w1-l3-ma-famille.xml',
+  'lessons/general-italian-a1/it-a1-w1-l3-la-mia-famiglia.xml',
+  'lessons/general-russian-a1/ru-a1-w1-l3-moya-semya.xml',
+  'lessons/general-greek-a1/el-a1-w1-l3-i-oikogeneia-mou.xml',
 ];
 
 test('each language opens its week-1 lesson in the student player', async ({ browser }) => {
@@ -63,7 +63,7 @@ delete window.CosyLessonSkin.sources;`,
   await page.click('#submit-btn');
   await page.waitForSelector('.cosy-shell__nav a[data-view]');
 
-  await page.goto('/student.html?lesson=lessons%2Fgeneral-french-a1%2Ffr-a1-w1-l4-ma-famille.xml');
+  await page.goto('/student.html?lesson=lessons%2Fgeneral-french-a1%2Ffr-a1-w1-l3-ma-famille.xml');
   await expect(page.locator('#app-root')).not.toContainText('This lesson could not be loaded');
   await expect(page.locator('.slide-card').first()).toBeVisible();
   await page.getByRole('button', { name: 'Scroll All' }).click();
@@ -119,9 +119,9 @@ test('lesson 1 shows the word-order practice under its table, and it grades', as
 // still hold it after a reload, because that box is the lesson's first act of production.
 const OPENING_GAPS = [
   { deck: 'lessons/general-english-a1/en-a1-w1-l1-hello-coffee-or-tea.xml', gaps: 1, sentence: 'Hello, my name is' },
-  { deck: 'lessons/general-french-a1/fr-a1-w1-l4-ma-famille.xml', gaps: 2, sentence: 'frères et' },
-  { deck: 'lessons/general-russian-a1/ru-a1-w1-l4-moya-semya.xml', gaps: 2, sentence: 'брата и' },
-  { deck: 'lessons/general-greek-a1/el-a1-w1-l4-i-oikogeneia-mou.xml', gaps: 2, sentence: 'αδερφούς και' },
+  { deck: 'lessons/general-french-a1/fr-a1-w1-l3-ma-famille.xml', gaps: 2, sentence: 'frères et' },
+  { deck: 'lessons/general-russian-a1/ru-a1-w1-l3-moya-semya.xml', gaps: 2, sentence: 'брата и' },
+  { deck: 'lessons/general-greek-a1/el-a1-w1-l3-i-oikogeneia-mou.xml', gaps: 2, sentence: 'αδερφούς και' },
 ];
 
 test('a blank in the opening dialogue is a box the learner types into', async ({ browser }) => {

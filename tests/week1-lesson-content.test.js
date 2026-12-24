@@ -11,7 +11,7 @@ const DECKS = [
   {
     lang: 'en',
     lesson2: 'lessons/general-english-a1/en-a1-w1-l2-who-is-it.xml',
-    lesson4: 'lessons/general-english-a1/en-a1-w1-l4-my-family.xml',
+    lesson3: 'lessons/general-english-a1/en-a1-w1-l3-my-family.xml',
     question: 'How are you?',
     answer: "I'm alright, thank you.",
     words: ['dog', 'cat', 'family', 'husband', 'wife', 'brother', 'sister', 'daughter', 'son',
@@ -20,7 +20,7 @@ const DECKS = [
   {
     lang: 'fr',
     lesson2: 'lessons/general-french-a1/fr-a1-w1-l2-qui-est-ce.xml',
-    lesson4: 'lessons/general-french-a1/fr-a1-w1-l4-ma-famille.xml',
+    lesson3: 'lessons/general-french-a1/fr-a1-w1-l3-ma-famille.xml',
     question: 'Comment vas-tu ?',
     answer: 'Je vais bien, merci.',
     words: ['chien', 'chat', 'famille', 'mari', 'femme', 'frère', 'sœur', 'fille', 'fils',
@@ -29,7 +29,7 @@ const DECKS = [
   {
     lang: 'it',
     lesson2: 'lessons/general-italian-a1/it-a1-w1-l2-chi-e.xml',
-    lesson4: 'lessons/general-italian-a1/it-a1-w1-l4-la-mia-famiglia.xml',
+    lesson3: 'lessons/general-italian-a1/it-a1-w1-l3-la-mia-famiglia.xml',
     question: 'Come stai?',
     answer: 'Sto bene, grazie.',
     words: ['cane', 'gatto', 'famiglia', 'marito', 'moglie', 'fratello', 'sorella', 'figlia',
@@ -38,7 +38,7 @@ const DECKS = [
   {
     lang: 'ru',
     lesson2: 'lessons/general-russian-a1/ru-a1-w1-l2-kto-eto.xml',
-    lesson4: 'lessons/general-russian-a1/ru-a1-w1-l4-moya-semya.xml',
+    lesson3: 'lessons/general-russian-a1/ru-a1-w1-l3-moya-semya.xml',
     question: 'Как дела?',
     answer: 'Нормально, спасибо.',
     words: ['собака', 'кошка', 'семья', 'муж', 'жена', 'брат', 'сестра', 'дочь', 'сын', 'отец',
@@ -47,7 +47,7 @@ const DECKS = [
   {
     lang: 'el',
     lesson2: 'lessons/general-greek-a1/el-a1-w1-l2-poios-einai.xml',
-    lesson4: 'lessons/general-greek-a1/el-a1-w1-l4-i-oikogeneia-mou.xml',
+    lesson3: 'lessons/general-greek-a1/el-a1-w1-l3-i-oikogeneia-mou.xml',
     question: 'Τι κάνεις;',
     answer: 'Μια χαρά, ευχαριστώ.',
     words: ['σκύλος', 'γάτα', 'οικογένεια', 'σύζυγος', 'γυναίκα', 'αδερφός', 'αδερφή', 'κόρη',
@@ -73,13 +73,13 @@ for (const deck of DECKS) {
   });
 
   test(`${deck.lang}: lesson 4 teaches eleven words in the agreed order`, () => {
-    const words = slide(read(deck.lesson4), 's2');
+    const words = slide(read(deck.lesson3), 's2');
     const listed = [...words.matchAll(/<cosy-vocabulary-item\b[^>]*\bword="([^"]*)"/g)].map((m) => m[1]);
     assert.deepEqual(listed, deck.words);
   });
 
   test(`${deck.lang}: lesson 4 shows one picture per word, in the same order`, () => {
-    const s2 = slide(read(deck.lesson4), 's2');
+    const s2 = slide(read(deck.lesson3), 's2');
     const pictures = [...s2.matchAll(/<cosy-match-item\b[^>]*\bsrc="([^"]*)"[^>]*\banswer="([^"]*)"/g)]
       .map((m) => m[2]);
     assert.deepEqual(pictures, deck.words);
@@ -191,7 +191,7 @@ test('each language has its three section banners', () => {
 // learner completes about themselves, and the box to type it in. Nothing else - no second picture,
 // no stage instruction, no recording task, because the banner is the picture.
 const OPENINGS = [
-  { lesson: 'w1-l4', cover: 'a1-w1-l4-big-family' },
+  { lesson: 'w1-l3', cover: 'a1-w1-l3-big-family' },
   { lesson: 'w1-l6', cover: 'a1-w1-l6-i-love-these-things' },
   { lesson: 'w1-l7', cover: 'a1-w1-l7-where-are-you-from' },
   { lesson: 'w2-l1', cover: 'a1-w2-l1-i-love-my-job' },
@@ -199,20 +199,20 @@ const OPENINGS = [
 ];
 const LANGS = { en: 'english', fr: 'french', it: 'italian', ru: 'russian', el: 'greek' };
 
-// The four turns of the opening, in the learner's language: two names, then the greeting they swap.
+// The two turns of the opening, in the learner's language: his name, then the blank for theirs.
 const OPENING_TURNS = {
-  en: ['Hello, my name is James. And you?', 'Hello, my name is <cosy-gap/>.', 'Nice to meet you!', 'Nice to meet you too!'],
-  fr: ['Bonjour, je m\u2019appelle James. Et toi ?', 'Bonjour, je m\u2019appelle <cosy-gap/>.', 'Enchant\u00e9 !', 'Enchant\u00e9 aussi !'],
-  it: ['Ciao, mi chiamo James. E tu?', 'Ciao, mi chiamo <cosy-gap/>.', 'Piacere!', 'Piacere mio!'],
-  ru: ['\u0417\u0434\u0440\u0430\u0432\u0441\u0442\u0432\u0443\u0439\u0442\u0435! \u041c\u0435\u043d\u044f \u0437\u043e\u0432\u0443\u0442 \u0414\u0436\u0435\u0439\u043c\u0441. \u0410 \u0432\u0430\u0441?', '\u0417\u0434\u0440\u0430\u0432\u0441\u0442\u0432\u0443\u0439\u0442\u0435! \u041c\u0435\u043d\u044f \u0437\u043e\u0432\u0443\u0442 <cosy-gap/>.', '\u0420\u0430\u0434 \u0437\u043d\u0430\u043a\u043e\u043c\u0441\u0442\u0432\u0443!', '\u0420\u0430\u0434 \u0437\u043d\u0430\u043a\u043e\u043c\u0441\u0442\u0432\u0443 \u0442\u043e\u0436\u0435!'],
-  el: ['\u0393\u03b5\u03b9\u03b1 \u03c3\u03bf\u03c5! \u039c\u03b5 \u03bb\u03ad\u03bd\u03b5 \u03a4\u03b6\u03ad\u03b9\u03bc\u03c2. \u0395\u03c3\u03cd;', '\u0393\u03b5\u03b9\u03b1 \u03c3\u03bf\u03c5! \u039c\u03b5 \u03bb\u03ad\u03bd\u03b5 <cosy-gap/>.', '\u03a7\u03ac\u03c1\u03b7\u03ba\u03b1!', '\u039a\u03b9 \u03b5\u03b3\u03ce \u03c7\u03ac\u03c1\u03b7\u03ba\u03b1!'],
+  en: ['Hello, my name is James. And you?', 'Hello, my name is <cosy-gap/>.'],
+  fr: ['Bonjour, je m\u2019appelle James. Et toi ?', 'Bonjour, je m\u2019appelle <cosy-gap/>.'],
+  it: ['Ciao, mi chiamo James. E tu?', 'Ciao, mi chiamo <cosy-gap/>.'],
+  ru: ['\u0417\u0434\u0440\u0430\u0432\u0441\u0442\u0432\u0443\u0439\u0442\u0435! \u041c\u0435\u043d\u044f \u0437\u043e\u0432\u0443\u0442 \u0414\u0436\u0435\u0439\u043c\u0441. \u0410 \u0432\u0430\u0441?', '\u0417\u0434\u0440\u0430\u0432\u0441\u0442\u0432\u0443\u0439\u0442\u0435! \u041c\u0435\u043d\u044f \u0437\u043e\u0432\u0443\u0442 <cosy-gap/>.'],
+  el: ['\u0393\u03b5\u03b9\u03b1 \u03c3\u03bf\u03c5! \u039c\u03b5 \u03bb\u03ad\u03bd\u03b5 \u03a4\u03b6\u03ad\u03b9\u03bc\u03c2. \u0395\u03c3\u03cd;', '\u0393\u03b5\u03b9\u03b1 \u03c3\u03bf\u03c5! \u039c\u03b5 \u03bb\u03ad\u03bd\u03b5 <cosy-gap/>.'],
 };
 
 test('lesson 1 opens on its cover and the exchange, and nothing else', () => {
   // The user asked for the cover and the dialogue only: a separate answer box under the dialogue
   // repeated the blank that is already in it, and a warm-up is spoken, not typed. The exchange is
-  // four turns — two names, then "nice to meet you" and its answer — so the learner meets the
-  // phrase they will use all week, not only "my name is".
+  // two turns — his name, then the blank for theirs — and the "nice to meet you" pair that used to
+  // close it was cut on 2026-12-23: the page holds the picture and the sentence it sets up.
   for (const [lang, folder] of Object.entries(LANGS)) {
     const dir = path.join(root, 'lessons', `general-${folder}-a1`);
     const deck = fs.readdirSync(dir).find((f) => f.includes('-a1-w1-l1-'));
@@ -223,7 +223,7 @@ test('lesson 1 opens on its cover and the exchange, and nothing else', () => {
     assert.deepEqual(elements, ['<cosy-blockquote'], `${deck} carries more than the exchange`);
     const turns = /<cosy-blockquote>([\s\S]*?)<\/cosy-blockquote>/.exec(body)[1]
       .split('\n').map((line) => line.trim().replace(/^[^ ]+ /, ''));
-    assert.deepEqual(turns, OPENING_TURNS[lang], `${deck} does not carry the four opening turns`);
+    assert.deepEqual(turns, OPENING_TURNS[lang], `${deck} does not carry the two opening turns`);
     assert.match(turns[1], /<cosy-gap\/>/, `${deck} gives the learner no box to say their name into`);
     assert.equal((turns.join(' ').match(/<cosy-gap\/>/g) || []).length, 1,
       `${deck} asks for one name, so it carries one box`);

@@ -168,7 +168,7 @@ T['en'] = dict(
 )
 
 T['fr'] = dict(
-    title='Semaine 1 · Leçon 5 — Un bon café, un thé froid', unit='Semaine 1 — Un bon café, un thé froid',
+    title='Semaine 1 · Leçon 5 — Un café chaud ou un thé froid ?', unit='Semaine 1 — Un café chaud ou un thé froid ?',
     s1='1. Le café est chaud !',
     s1_quote=['A : Comment est ton café ?', 'B : Il est chaud. Très bon !', 'A : Et le thé ?',
               'B : Le thé est froid. Pas bon.', 'A : Pardon ! Un thé chaud ?', 'B : Oui, merci !'],
