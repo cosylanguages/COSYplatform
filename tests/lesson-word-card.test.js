@@ -58,14 +58,14 @@ test('a word with an id is located by that id, not by the first row that shares 
   assert.equal(win.CosyWordCard.locate('nothing', ''), null);
 });
 
-// The wordlist row is the word and its meaning. Position, example, synonyms and the raw COSYdata id
+// The wordlist row is the word and its meaning. Position, example, synonyms and the raw COSYdictionary id
 // used to be printed in the row, which is the dictionary's job, not the lesson's.
 test('the row prints the word and its meaning, and the word opens the card', () => {
   const dom = new JSDOM('<!doctype html><body></body>', { runScripts: 'outside-only' });
   dom.window.eval(RENDER);
   const xml = `<?xml version="1.0"?>
 <cosy-lesson><cosy-slide><cosy-vocabulary title="Words" language="en">
-  <cosy-vocabulary-item word="tea" pos="noun" cosydata="en:tea:noun" definition="a hot drink" example="Two teas, please." synonyms="cha, chai" icon="lessons/_media/week1/cafe-4-tea.png"/>
+  <cosy-vocabulary-item word="tea" pos="noun" cosydictionary="en:tea:noun" definition="a hot drink" example="Two teas, please." synonyms="cha, chai" icon="lessons/_media/week1/cafe-4-tea.png"/>
 </cosy-vocabulary></cosy-slide></cosy-lesson>`;
   const doc = new dom.window.DOMParser().parseFromString(xml, 'application/xml');
   const html = dom.window.CosyLessonRenderXml.render(doc.querySelector('cosy-slide'), { mode: 'student', lessonText: (k, f) => f, getSavedInput: () => '' }, 'k');

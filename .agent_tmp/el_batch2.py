@@ -1,6 +1,6 @@
 import json, os, glob, unicodedata
 
-ROOT = '/workspace/COSYdata'
+ROOT = '/workspace/COSYdictionary'
 TODAY = '2026-11-28'
 
 def fold(s):

@@ -2,7 +2,7 @@ import { loadJson, loadText } from '../lib/data.js';
 import { parseLessonXml, toStudentLesson } from '../utils/parseLessonXml.js';
 import { dictionaryUrl } from './cosyLookup.js';
 
-export const COSYDATA_DICTIONARY = 'https://cosylanguages.github.io/COSYdata/';
+export const COSYDICTIONARY_DICTIONARY = 'https://cosylanguages.github.io/COSYdictionary/';
 
 function isHomeworkSlide(slide) {
   if (!slide) return false;
@@ -39,7 +39,7 @@ export function normaliseSavedWords(words) {
 }
 
 export function savedWordUrl(term) {
-  return dictionaryUrl(term) || `${COSYDATA_DICTIONARY}?q=${encodeURIComponent(String(term || '').trim())}`;
+  return dictionaryUrl(term) || `${COSYDICTIONARY_DICTIONARY}?q=${encodeURIComponent(String(term || '').trim())}`;
 }
 
 export function homeworkLessonCandidates(lessonId) {

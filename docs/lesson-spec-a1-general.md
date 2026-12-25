@@ -492,7 +492,7 @@ m<XX>-l<YY>-<slug>.json
 
 ### Link Verification
 Lesson JSON files reference external indexes and manual pages in the `"links"` object:
-- `vocabulary`: Keys indexed in COSYdata vocabulary repositories.
+- `vocabulary`: Keys indexed in COSYdictionary vocabulary repositories.
 - `grammar`: `topic_id` and canonical `manual_url` pointing to `https://cosylanguages.github.io/COSYmanuals/...`.
 - `communication`: Functional phrase objects with `phrase_id` and `manual_url`.
 - `phonetics`: Phonetic topic references.

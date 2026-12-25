@@ -783,7 +783,7 @@ The universal layer above is identical for all 14 languages. Each language needs
 | **Adaptations to scales** | Script- or language-specific notes (e.g. `CMP-ORT` for non-Latin scripts, `CMP-PHO` for tonal/tense-vowel systems) |
 
 ### 8.1 Coverage status (snapshot of the repos, 2026-09-30)
-| Language | Universal layer | Vocabulary entries (COSYdata) | General curriculum levels (COSYplatform) |
+| Language | Universal layer | Vocabulary entries (COSYdictionary) | General curriculum levels (COSYplatform) |
 |---|---|---|---|
 | English | full | 11,419 (A1 to C2) | A1–C2 |
 | French | full | 1,881 | A1–C2 |
@@ -817,11 +817,11 @@ The repos' existing `domain` (course track), `theme` (lexical field) and `sub_th
 | Repo | Use |
 |---|---|
 | **cosyplatform** | **Canonical home of this file and its JSON version (`cefr/`).** Courses by language + level; lesson objectives = descriptor IDs; placement/diagnostic (7.5); student profile (7.9); access by language, course, level. |
-| **cosydata** | Read-only mirror of the CEFR JSON. Vocabulary and phrase lists tagged by level, theme, function; existing `theme` fields unchanged. |
+| **cosydictionary** | Read-only mirror of the CEFR JSON. Vocabulary and phrase lists tagged by level, theme, function; existing `theme` fields unchanged. |
 | **cosylanguages** | Level explainer pages, self-check ("I can" grid), practice filters by level/skill/theme, magazine articles on levels; course-type catalog pages with level labels. |
 | **cosytools** | Verbs, verbs + prepositions and grammar entries tagged by level of introduction; interactive practice filtered by level. |
 | **cosymanuals** | Manual skeletons per language and level: chapters organised by theme, function and can-do; grammar sequence from the language layer. |
-| **cosyevents** | Sessions tagged with level range, theme, use_domain, skill focus; converted into lessons with same tags; vocabulary duplicated to cosydata under correct level folder. |
+| **cosyevents** | Sessions tagged with level range, theme, use_domain, skill focus; converted into lessons with same tags; vocabulary duplicated to cosydictionary under correct level folder. |
 | **cosygames** | Games tagged by level, skill, theme, function so teachers can filter (e.g. "B1 listening, travel"). |
 
 ### 9.3 Suggested data model
@@ -871,9 +871,9 @@ These are the [CoE-2001] canonical layers and should stay verbatim.
 
 ## Appendix B: Theme crosswalk (master themes ↔ repo fields) [Gen]
 
-The repos' `theme` field (COSYdata) names lexical fields and word classes; the master's `theme_id` names communicative topics. Keep both.
+The repos' `theme` field (COSYdictionary) names lexical fields and word classes; the master's `theme_id` names communicative topics. Keep both.
 
-| Master theme | COSYdata canonical theme(s) | Platform A1 module |
+| Master theme | COSYdictionary canonical theme(s) | Platform A1 module |
 |---|---|---|
 | t01 Identity | descriptors, communication, geography | 1 First contact & identity |
 | t02 Family & relationships | family, emotions | 2 People & relationships |
@@ -898,4 +898,4 @@ The repos' `theme` field (COSYdata) names lexical fields and word classes; the m
 | t21 Values & ethics | philosophy (live data: ethics) | n/a |
 | t22 Language & communication | communication | 10, 20 |
 
-Gap: t16–t21 have no canonical COSYdata theme yet.
+Gap: t16–t21 have no canonical COSYdictionary theme yet.

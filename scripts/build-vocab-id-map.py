@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Map a course's human-readable vocabulary to COSYdata ids.
+"""Map a course's human-readable vocabulary to COSYdictionary ids.
 
 Produces two review artifacts without modifying the curriculum or the dictionary:
   docs/vocab-id-map/mapping-<course>.json  every item with status, matched id and candidates
@@ -10,10 +10,10 @@ Statuses:
   normalized  equal after dropping a leading article or diacritics
   related     one headword is a short-ended variant of the item (nuancer/nuancé); the
               reviewer decides whether it is the same entry
-  missing     nothing close; the item must be authored in COSYdata or replaced
+  missing     nothing close; the item must be authored in COSYdictionary or replaced
 
 Usage:
-  python3 scripts/build-vocab-id-map.py --cosydata /tmp/COSYdata --course general-fr-b1 --write
+  python3 scripts/build-vocab-id-map.py --cosydictionary /tmp/COSYdictionary --course general-fr-b1 --write
 """
 from __future__ import annotations
 
@@ -103,8 +103,8 @@ def distance(a: str, b: str, limit: int = 2) -> int:
     return previous[-1]
 
 
-def load_dictionary(cosydata: str, lang: str) -> list[dict]:
-    pattern = os.path.join(cosydata, "vocabulary", lang, "**", "*.json")
+def load_dictionary(cosydictionary: str, lang: str) -> list[dict]:
+    pattern = os.path.join(cosydictionary, "vocabulary", lang, "**", "*.json")
     entries, seen = [], set()
     for path in sorted(glob.glob(pattern, recursive=True)):
         if path.endswith("index.json"):
@@ -201,7 +201,7 @@ def match_item(item: str, exact: dict, bare: dict, plain: dict, entries: list[di
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cosydata", required=True)
+    parser.add_argument("--cosydictionary", required=True)
     parser.add_argument("--curricula", default=os.path.join(ROOT, "curriculums"))
     parser.add_argument("--course", required=True, help="course id (general-fr-b1) or path")
     parser.add_argument("--lang", help="language code; derived from the course id when omitted")
@@ -210,7 +210,7 @@ def main() -> int:
     parser.add_argument("--form-lemmas", default=os.path.join(ROOT, "data", "form-lemmas"),
                         help="form -> lemma maps built by scripts/build-form-lemmas.py")
     parser.add_argument("--write", action="store_true")
-    parser.add_argument("--backlog-out", help="also write the items with no COSYdata entry, grouped by unit")
+    parser.add_argument("--backlog-out", help="also write the items with no COSYdictionary entry, grouped by unit")
     args = parser.parse_args()
 
     path = course_path(args.curricula, args.course)
@@ -222,9 +222,9 @@ def main() -> int:
     track, level = parts[-2], parts[-1][:-5].upper()
     course = f"{track}-{lang}-{level.lower()}"
 
-    entries = load_dictionary(args.cosydata, lang)
+    entries = load_dictionary(args.cosydictionary, lang)
     if not entries:
-        print(f"no dictionary entries for {lang} under {args.cosydata}", file=sys.stderr)
+        print(f"no dictionary entries for {lang} under {args.cosydictionary}", file=sys.stderr)
         return 2
     exact = {e["key"]: e for e in entries}
     bare: dict = {}
@@ -290,7 +290,7 @@ def main() -> int:
         "course": course,
         "lang": lang,
         "level": level,
-        "source": {"cosydata_entries": len(entries), "curriculum": os.path.relpath(path, ROOT)},
+        "source": {"cosydictionary_entries": len(entries), "curriculum": os.path.relpath(path, ROOT)},
         "summary": summary,
         "lessons": lessons_out,
     }

@@ -31,7 +31,7 @@
 | Manuals material | `teacher-guides/index.html`, `reference/manuals/` | COSYmanuals | Misplaced; no platform navigation links to it |
 | Legacy hub | `hub.html` | Old platform hub | Orphan; referenced only by tests |
 | CEFR research | `cefr/` | Research reference | Not loaded by the app |
-| External products | COSYlanguages login, COSYdata vocabulary, COSYtools grammar, COSYmanuals | Separate products | Linked by URL only; no code imports |
+| External products | COSYlanguages login, COSYdictionary vocabulary, COSYtools grammar, COSYmanuals | Separate products | Linked by URL only; no code imports |
 
 `shared/js/tools-resolver.js`, `manuals-resolver.js` and `vocab-resolver.js` have no runtime import in this repository. They are integration helpers, not part of the deployed page load path. `vocab-index.js` is loaded lazily and is used.
 
@@ -65,7 +65,7 @@ Four roadmaps remain outside the manifest: `general-en-a1-foundations`, `general
 
 ### P2 — broken links and missing assets
 
-- All five `curriculums/*/general/A1.html` previews linked to `lesson.html`, `vocabulary-reference.html` and `grammar-reference.html`, none of which exist. Links now go to `student.html`, COSYdata vocabulary and COSYtools.
+- All five `curriculums/*/general/A1.html` previews linked to `lesson.html`, `vocabulary-reference.html` and `grammar-reference.html`, none of which exist. Links now go to `student.html`, COSYdictionary vocabulary and COSYtools.
 - Four templates referenced `images/logos/cosylanguages.png`, which does not exist. They now use `shared/img/logo.png`.
 - `student.html` linked to `https://cosylanguages.github.io/`, which returns 404. It now links to the COSYlanguages product home.
 - `profile.html`, `shared/js/access-rules.js`, `shared/js/auth-sso.js`, `shared/js/grammar-focus.js` and similar scan hits are string names, not broken file links.

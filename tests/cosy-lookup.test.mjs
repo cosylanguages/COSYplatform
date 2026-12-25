@@ -20,7 +20,7 @@ function createFetch(routes, calls) {
   };
 }
 
-test('COSYdata definitions are joined with COSYtools conjugation forms', async () => {
+test('COSYdictionary definitions are joined with COSYtools conjugation forms', async () => {
   clearLookupCache();
   const calls = [];
   const fetchImpl = createFetch({
@@ -90,7 +90,7 @@ test('COSYtools supplies verb + preposition collocations for a phrasal verb', as
   assert.match(result.prepositions[0].mistake, /look forward to meeting/);
 });
 
-test('a non-Latin term resolves through the COSYdata flat index', async () => {
+test('a non-Latin term resolves through the COSYdictionary flat index', async () => {
   clearLookupCache();
   const fetchImpl = createFetch({
     '/vocabulary/ru/index.json': { 'ru:chitat:verb': 'a1/verbs.json' },

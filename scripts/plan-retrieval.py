@@ -186,7 +186,7 @@ def render(result: dict) -> str:
         f"- lessons with nothing due: **{s['lessons_empty']}**",
         f"- blocks introduced too late to return: **{s['blocks_never_returned']}**",
         f"- unresolved blocks appearing in the plan: **{s['unresolved_in_plan']}** "
-        f"(teachable, but not yet linked to COSYdata)",
+        f"(teachable, but not yet linked to COSYdictionary)",
         "",
         f"## Capacity: what {s['cap']} questions a lesson can carry",
         "",

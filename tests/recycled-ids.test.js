@@ -6,7 +6,7 @@ const path = require('node:path');
 const root = path.join(__dirname, '..');
 const curriculumPath = path.join(root, 'curriculums', 'it', 'general', 'B1.json');
 const roadmapPath = path.join(root, 'roadmaps', 'general-it-b1.json');
-const prefixes = ['grammar:', 'cosydata:', 'pending:'];
+const prefixes = ['grammar:', 'cosydictionary:', 'pending:'];
 
 function lessons() {
   const data = JSON.parse(fs.readFileSync(curriculumPath, 'utf8'));

@@ -14,7 +14,7 @@ LANG = 'fr'
 TITLE = 'Semaine 1 · Devoir — Les quatre mots de la classe'
 UNIT = 'Semaine 1 — Premier contact'
 
-# word, part of speech, definition, example, what the body part is for, COSYdata id
+# word, part of speech, definition, example, what the body part is for, COSYdictionary id
 WORDS = [
     ('écouter', 'verbe', 'entendre et faire attention aux sons', 'Écoutez la question.', 'les oreilles',
      'fr:ecouter:verb'),
@@ -65,7 +65,7 @@ SLIDES = [
         ]),
         ins('📖 Quatre verbes, quatre gestes.'),
         vocab('Les quatre verbes de la classe', LANG, [
-            {'word': word, 'pos': pos, 'definition': definition, 'example': example, 'cosydata': ident}
+            {'word': word, 'pos': pos, 'definition': definition, 'example': example, 'cosydictionary': ident}
             for word, pos, definition, example, _, ident in WORDS
         ]),
         ins('↔️ Le verbe et ce qu’on utilise.'),

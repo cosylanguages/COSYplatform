@@ -1,7 +1,7 @@
 /**
  * CosyLessonVocab — sends words from a lesson wordlist to the learner's own vocabulary.
  *
- * A lesson wordlist carries the COSYdata id, a definition and an example; the profile's
+ * A lesson wordlist carries the COSYdictionary id, a definition and an example; the profile's
  * vocabulary workspace reads the same shape ({id, term, meaning, example, pos, source}).
  * Signed-in learners get the words in `vocabulary_lists`; everyone else keeps them on the
  * device under `cosy_vocab_words:<lang>` so the button still works before sign-in.

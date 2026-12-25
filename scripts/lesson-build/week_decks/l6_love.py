@@ -591,11 +591,11 @@ def build(lang):
             # book, the notes, the film frame are the picture the word row already uses.
             image(page['art'], page['list']),
             ins(s['words'].format(n=len(page['words']))),
-            # No COSYdata id on a genre row: the dictionary files «rock» as a piece of stone and
+            # No COSYdictionary id on a genre row: the dictionary files «rock» as a piece of stone and
             # «action» as something you do, and a genre page that says «rock — a hard piece of stone»
             # is worse than one with no link at all. The genre senses have to be authored in
-            # COSYdata before these rows can point at them.
-            vocab(page['list'], lang, [dict(word=w, icon='', pos='noun', definition=d, cosydata='')
+            # COSYdictionary before these rows can point at them.
+            vocab(page['list'], lang, [dict(word=w, icon='', pos='noun', definition=d, cosydictionary='')
                                        for w, d in page['words']]),
             ins(s['choose']),
             test(page['test']),

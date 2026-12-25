@@ -162,7 +162,7 @@ test('the roadmap hands out the week 1 homework in lesson order', () => {
 
 // Lesson 1's other page is the vocabulary of the classroom itself: écouter, lire, écrire, parler are the
 // four instructions every later page is written in. The four drawings are one set and the dictionary
-// holds the same four words, so the deck links each row to its COSYdata id.
+// holds the same four words, so the deck links each row to its COSYdictionary id.
 const CLASSE = join(ROOT, 'lessons', 'general-french-a1', 'fr-a1-w1-hw-mots-de-la-classe.xml');
 const classeSource = readFileSync(CLASSE, 'utf8');
 const classeDoc = parse(classeSource);
@@ -194,7 +194,7 @@ test('the classroom-verbs deck links every row to the dictionary', () => {
   const rows = [...classeDoc.querySelectorAll('cosy-vocabulary-item')];
   assert.deepEqual(rows.map((row) => row.getAttribute('word')),
     ['écouter', 'lire', 'écrire', 'parler']);
-  assert.deepEqual(rows.map((row) => row.getAttribute('cosydata')),
+  assert.deepEqual(rows.map((row) => row.getAttribute('cosydictionary')),
     ['fr:ecouter:verb', 'fr:lire:verb', 'fr:ecrire:verb', 'fr:parler:verb']);
   for (const row of rows) {
     assert.equal(row.getAttribute('pos'), 'verbe');

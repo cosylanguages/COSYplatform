@@ -85,7 +85,7 @@ def resolve(item, index, forms):
 def main():
     ap = argparse.ArgumentParser()
     sibling = os.path.dirname(ROOT)
-    ap.add_argument('--cosydata', default=os.environ.get('COSYDATA', os.path.join(sibling, 'COSYdata')))
+    ap.add_argument('--cosydictionary', default=os.environ.get('COSYDICTIONARY', os.path.join(sibling, 'COSYdictionary')))
     ap.add_argument('--manuals', default=os.environ.get('COSYMANUALS', os.path.join(sibling, 'COSYManuals')))
     ap.add_argument('--write', action='store_true')
     args = ap.parse_args()
@@ -96,7 +96,7 @@ def main():
     for course in COURSES:
         _, lang, level = course.split('-')
         if lang not in dictionaries:
-            dictionaries[lang] = folded_index(matcher.load_dictionary(args.cosydata, lang))
+            dictionaries[lang] = folded_index(matcher.load_dictionary(args.cosydictionary, lang))
             path = os.path.join(ROOT, 'data', 'form-lemmas', f'{lang}.json')
             table = json.load(open(path, encoding='utf-8')) if os.path.exists(path) else {}
             forms_by_lang[lang] = table.get('forms', table)

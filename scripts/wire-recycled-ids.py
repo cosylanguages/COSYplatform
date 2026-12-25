@@ -11,7 +11,7 @@ a check can read.
 
     python3 scripts/wire-recycled-ids.py --course general-it-b1            # dry run
     python3 scripts/wire-recycled-ids.py --course general-it-b1 --write
-    python3 scripts/wire-recycled-ids.py --course general-it-b1 --verify --cosydata ../COSYdata
+    python3 scripts/wire-recycled-ids.py --course general-it-b1 --verify --cosydictionary ../COSYdictionary
 """
 from __future__ import annotations
 
@@ -49,8 +49,8 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--course", default="general-it-b1")
     parser.add_argument("--write", action="store_true")
-    parser.add_argument("--verify", action="store_true", help="resolve every block against the manual registry and COSYdata")
-    parser.add_argument("--cosydata", default="/workspace/COSYdata")
+    parser.add_argument("--verify", action="store_true", help="resolve every block against the manual registry and COSYdictionary")
+    parser.add_argument("--cosydictionary", default="/workspace/COSYdictionary")
     parser.add_argument("--manuals", default="/workspace/COSYmanuals")
     args = parser.parse_args()
 
@@ -62,8 +62,8 @@ def main() -> int:
 
     lang = data.get("language") or "it"
     dictionary = set()
-    if args.verify and os.path.isdir(args.cosydata):
-        for entry_file in glob.glob(os.path.join(args.cosydata, "vocabulary", lang, "**", "*.json"),
+    if args.verify and os.path.isdir(args.cosydictionary):
+        for entry_file in glob.glob(os.path.join(args.cosydictionary, "vocabulary", lang, "**", "*.json"),
                                     recursive=True):
             if entry_file.endswith("index.json"):
                 continue
@@ -99,7 +99,7 @@ def main() -> int:
                             unknown.append((lesson_key(unit, lesson), block + " (no page)"))
                     elif kind == "pending":
                         pending_blocks.add(block)
-                    elif kind == "cosydata":
+                    elif kind == "cosydictionary":
                         if dictionary and rest not in dictionary:
                             unknown.append((lesson_key(unit, lesson), block + " (no entry)"))
                     else:

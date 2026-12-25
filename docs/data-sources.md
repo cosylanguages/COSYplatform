@@ -14,21 +14,21 @@ This document details the external data integrations wired into **COSYplatform**
       ┌──────────────────┬──────────────┴──────────────┬──────────────────┐
       ▼                  ▼                             ▼                  ▼
 ┌───────────┐      ┌───────────┐                 ┌───────────┐      ┌───────────┐
-│ COSYdata  │      │ COSYtools │                 │COSYmanuals│      │COSYevents │
+│ COSYdictionary  │      │ COSYtools │                 │COSYmanuals│      │COSYevents │
 │(Vocab)    │      │(Grammar)  │                 │(Manuals)  │      │(Sessions) │
 └───────────┘      └───────────┘                 └───────────┘      └───────────┘
 ```
 
 ---
 
-## 1. Vocabulary → COSYdata
+## 1. Vocabulary → COSYdictionary
 
-- **Source Repository**: `cosylanguages/COSYdata`
+- **Source Repository**: `cosylanguages/COSYdictionary`
 - **Integration Client**: `shared/js/vocab-resolver.js` (not loaded by the deployed pages; retained as an integration helper)
 - **Client Helper**: `CosyVocabResolver` (`resolveWord(term, lang)`, `search(query, lang)`)
 - **Data Resolution Mechanism**:
   1. Primary resolution checks local index loaded in browser (`window.CosyVocabIndex` from `shared/js/vocab-index.js`).
-  2. Fallback resolution fetches live term definitions directly from `https://raw.githubusercontent.com/cosylanguages/COSYdata/main/vocabulary/{lang}/index.json`.
+  2. Fallback resolution fetches live term definitions directly from `https://raw.githubusercontent.com/cosylanguages/COSYdictionary/main/vocabulary/{lang}/index.json`.
 - **Usage in Platform**:
   - Powers word searches in student & teacher workspace utility rails.
   - Linked in lesson markup via `<cosy-vocabulary>` tags and `links.vocabulary` arrays in lesson JSON files.

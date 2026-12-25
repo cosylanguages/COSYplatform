@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Give the four classroom verbs the same artwork in COSYdata that the lesson decks show.
+"""Give the four classroom verbs the same artwork in COSYdictionary that the lesson decks show.
 
 The dictionary already holds écouter, lire, écrire and parler (and their English, Italian, Russian
 and Greek counterparts) at A1, and none of them carries a picture. The lesson's homework page does,
@@ -7,8 +7,8 @@ so a learner meets one object twice and it looks like two. This copies the four 
 `images/words/` and stamps `"image"` on each entry, which is the field `shared/dictionary-ui.js`
 renders in the entry card's plate.
 
-    python3 scripts/content/attach-cosydata-word-images.py --cosydata ../COSYdata
-    python3 scripts/content/attach-cosydata-word-images.py --cosydata ../COSYdata --write
+    python3 scripts/content/attach-cosydictionary-word-images.py --cosydictionary ../COSYdictionary
+    python3 scripts/content/attach-cosydictionary-word-images.py --cosydictionary ../COSYdictionary --write
 
 Dry run by default. The copies are byte-identical to `lessons/_media/skills/` on purpose: the two
 repositories must not drift, and the file name is the word's, not the lesson's.
@@ -51,14 +51,14 @@ def dump(data):
 
 def main(argv=None):
     parser = argparse.ArgumentParser()
-    parser.add_argument('--cosydata', required=True, help='path to the COSYdata checkout')
+    parser.add_argument('--cosydictionary', required=True, help='path to the COSYdictionary checkout')
     parser.add_argument('--write', action='store_true', help='copy the pictures and stamp the entries')
     args = parser.parse_args(argv)
 
-    vocabulary = os.path.join(args.cosydata, 'vocabulary')
-    image_dir = os.path.join(args.cosydata, 'images', 'words')
+    vocabulary = os.path.join(args.cosydictionary, 'vocabulary')
+    image_dir = os.path.join(args.cosydictionary, 'images', 'words')
     if not os.path.isdir(vocabulary):
-        sys.exit(f'{args.cosydata}: no vocabulary/ directory')
+        sys.exit(f'{args.cosydictionary}: no vocabulary/ directory')
 
     wanted = {(lang, word): concept
               for lang, concepts in WORDS.items() for concept, word in concepts.items()}
@@ -94,7 +94,7 @@ def main(argv=None):
                     touched = True
                 if touched:
                     changed_files += 1
-                    print(f'{os.path.relpath(path, args.cosydata)}: stamped')
+                    print(f'{os.path.relpath(path, args.cosydictionary)}: stamped')
                     if args.write:
                         open(path, 'w', encoding='utf-8').write(dump(data))
 

@@ -8,7 +8,7 @@ question that names a person or a thing. English needs no gender, so its deck sw
 gendered pairs for «student» and «teacher»; the other four carry both forms as separate pictures.
 
 The slide list is data, not code, because this deck was written by hand before the builder
-existed and its order is its own. `LINKS` carries the COSYdata record for every word the export
+existed and its order is its own. `LINKS` carries the COSYdictionary record for every word the export
 files with the sense taught here.
 """
 from .common import (Deck, MEDIA, TABLE_HINTS, banner_path, block_element, check_links, ins, pairs, table,
@@ -1105,7 +1105,7 @@ def build(lang):
         for block in spec:
             if block[0] == 'vocab':
                 _, name, rows = block
-                rows = [dict(row, cosydata=links[row['word']]) if row['word'] in links else row
+                rows = [dict(row, cosydictionary=links[row['word']]) if row['word'] in links else row
                         for row in rows]
                 elements.append(vocab(name, lang, rows))
             else:

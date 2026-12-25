@@ -1,7 +1,7 @@
 # Vocabulary level audit
 
 Whether the words a lesson teaches sit at the level of the lesson, measured against the band each
-word is filed under in COSYdata. An item the dictionary does not contain is left out of the shares,
+word is filed under in COSYdictionary. An item the dictionary does not contain is left out of the shares,
 so coverage sits beside them: 60 % correct out of 10 resolved items is not the same as 60 % of 500.
 
 `below` is a review item and is healthy in a spiral course; `above` is the lesson reaching past its
@@ -161,7 +161,7 @@ Items the el general course teaches above their dictionary band, first 12:
 
 - A word filed at A2 that a B2 lesson reviews counts as `below`, which is what a spiral wants; it
   cannot tell a useful review from a filler item.
-- The dictionary band is where COSYdata files the word, not a CEFR judgement of its difficulty: a
+- The dictionary band is where COSYdictionary files the word, not a CEFR judgement of its difficulty: a
   badly filed word makes the curriculum look wrong here.
 - Multi-word items only resolve when the dictionary holds the same phrase, so idiom-heavy lessons have
   a low resolved count and their shares rest on few items.

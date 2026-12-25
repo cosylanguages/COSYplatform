@@ -1,14 +1,14 @@
 import {
-  COSYDATA_BASE,
+  COSYDICTIONARY_BASE,
   COSYTOOLS_BASE,
   dictionaryUrl,
   ecosystemUrl
 } from '../config/ecosystem.js';
 
 /**
- * Live COSYdata / COSYtools lookup service.
+ * Live COSYdictionary / COSYtools lookup service.
  *
- * COSYdata owns dictionary content (word, form, definition, examples).
+ * COSYdictionary owns dictionary content (word, form, definition, examples).
  * COSYtools owns conjugation tables and verb + preposition patterns. This
  * module never copies one repository's data into the other; it joins the two
  * responses by the lookup term and keeps the source links on the result.
@@ -137,11 +137,11 @@ async function lookupDictionary(term, lang, level, fetchImpl) {
   const clean = String(term || '').trim();
   if (!clean) return [];
 
-  const index = await getJson(ecosystemUrl('COSYdata', `vocabulary/${lang}/index.json`), fetchImpl);
+  const index = await getJson(ecosystemUrl('COSYdictionary', `vocabulary/${lang}/index.json`), fetchImpl);
   let ids = findDictionaryIds({}, index, clean, lang);
   if (!ids.length) {
     const flatIndex = await getJson(
-      ecosystemUrl('COSYdata', `vocabulary/${lang}/flat-index.json`),
+      ecosystemUrl('COSYdictionary', `vocabulary/${lang}/flat-index.json`),
       fetchImpl
     ).catch(() => ({}));
     ids = findDictionaryIds(flatIndex, index, clean, lang);
@@ -150,7 +150,7 @@ async function lookupDictionary(term, lang, level, fetchImpl) {
 
   const files = [...new Set(ids.map((id) => index[id]))];
   const fileEntries = await Promise.all(files.map((file) =>
-    getJson(ecosystemUrl('COSYdata', `vocabulary/${lang}/${file}`), fetchImpl)
+    getJson(ecosystemUrl('COSYdictionary', `vocabulary/${lang}/${file}`), fetchImpl)
   ));
   const entriesById = new Map();
   for (const entries of fileEntries) {
@@ -202,7 +202,7 @@ function dictionaryResult(entry, clean, level) {
       .slice(0, 6),
     dictionaryUrl: dictionaryUrl(clean),
     toolsUrl: COSYTOOLS_BASE,
-    source: 'COSYdata'
+    source: 'COSYdictionary'
   };
 }
 
@@ -347,7 +347,7 @@ function mergeResult(dictionaryEntries, tools, term, lang, level) {
 }
 
 /**
- * Look up a term in COSYdata and enrich it with COSYtools verb data.
+ * Look up a term in COSYdictionary and enrich it with COSYtools verb data.
  * The returned promise is cached per language, level and normalised term.
  */
 export async function lookupCosyEntry(term, { lang = 'en', level = '', fetchImpl = null } = {}) {
@@ -383,4 +383,4 @@ export function clearLookupCache() {
   LOOKUP_CACHE.clear();
 }
 
-export { dictionaryUrl, COSYDATA_BASE, COSYTOOLS_BASE };
+export { dictionaryUrl, COSYDICTIONARY_BASE, COSYTOOLS_BASE };

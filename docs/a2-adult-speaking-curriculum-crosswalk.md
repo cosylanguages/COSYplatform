@@ -10,7 +10,7 @@ The existing course already covers the attached grammar scope and more:
 
 - 82 authored teaching lessons across 15 units: 67 core lessons (including 7 gap lessons) and 15 speaking labs.
 - 32 A2 grammar topics grounded in COSYmanuals.
-- 2,929-word A2 vocabulary slice from COSYdata.
+- 2,929-word A2 vocabulary slice from COSYdictionary.
 - Reading, listening, speaking, and writing on every lesson.
 - 3–6 teacher notes per slide, including at least two discussion prompts.
 - 11 assessment lessons built on the A2 speaking rubric and checkpoints.
@@ -141,7 +141,7 @@ The roadmap now contains 93 entries: 67 core lessons, 15 speaking labs, and 11 a
 ### Keep
 
 - Keep the 15-unit structure and all existing lesson IDs.
-- Keep the COSYmanuals grammar IDs and COSYdata vocabulary grounding.
+- Keep the COSYmanuals grammar IDs and COSYdictionary vocabulary grounding.
 - Keep the existing four-skill slide structure.
 
 ### Three phases (completed)

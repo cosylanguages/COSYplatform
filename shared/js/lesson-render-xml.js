@@ -339,14 +339,14 @@
             const definition = v.getAttribute("definition") || "";
             const example = v.getAttribute("example") || "";
             const pos = v.getAttribute("pos") || "";
-            const cosyId = v.getAttribute("cosydata") || v.getAttribute("id") || "";
+            const cosyId = v.getAttribute("cosydictionary") || v.getAttribute("id") || "";
             const payload = escapeHtml(JSON.stringify({
               id: cosyId,
               term: word,
               meaning: definition,
               example: example,
               pos: pos,
-              source: cosyId ? "COSYdata · " + cosyId : "Lesson wordlist"
+              source: cosyId ? "COSYdictionary · " + cosyId : "Lesson wordlist"
             }));
             const icon = v.getAttribute("icon") || "";
             output += `<div class="cosy-vocab-item" data-word="${payload}">

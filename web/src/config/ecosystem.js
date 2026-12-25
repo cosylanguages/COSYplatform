@@ -8,17 +8,17 @@
  */
 
 const PRODUCTION_URLS = Object.freeze({
-  COSYdata: 'https://cosylanguages.github.io/COSYdata/',
+  COSYdictionary: 'https://cosylanguages.github.io/COSYdictionary/',
   COSYtools: 'https://cosylanguages.github.io/COSYtools/'
 });
 
 const DEV_URLS = Object.freeze({
-  COSYdata: 'http://localhost:3008/',
+  COSYdictionary: 'http://localhost:3008/',
   COSYtools: 'http://localhost:3005/'
 });
 
 const PREVIEW_URLS = Object.freeze({
-  COSYdata: 'https://preview-data.cosylanguages.com/',
+  COSYdictionary: 'https://preview-data.cosylanguages.com/',
   COSYtools: 'https://preview-tools.cosylanguages.com/'
 });
 
@@ -58,7 +58,7 @@ function buildEcosystem(env) {
       : { ...PRODUCTION_URLS };
 
   const overrides = {
-    COSYdata: env.VITE_COSY_DATA_URL || env.COSY_DATA_URL,
+    COSYdictionary: env.VITE_COSY_DICTIONARY_URL || env.COSY_DICTIONARY_URL,
     COSYtools: env.VITE_COSY_TOOLS_URL || env.COSY_TOOLS_URL
   };
 
@@ -77,7 +77,7 @@ function buildEcosystem(env) {
 
 const env = readRuntimeEnv();
 export const ECOSYSTEM = buildEcosystem(env);
-export const COSYDATA_BASE = ECOSYSTEM.COSYdata;
+export const COSYDICTIONARY_BASE = ECOSYSTEM.COSYdictionary;
 export const COSYTOOLS_BASE = ECOSYSTEM.COSYtools;
 
 export function ecosystemUrl(repo, path = '') {
@@ -88,7 +88,7 @@ export function ecosystemUrl(repo, path = '') {
 }
 
 export function dictionaryUrl(term) {
-  return `${COSYDATA_BASE}?q=${encodeURIComponent(String(term || '').trim())}`;
+  return `${COSYDICTIONARY_BASE}?q=${encodeURIComponent(String(term || '').trim())}`;
 }
 
 export function toolsUrl(path = '') {

@@ -1,9 +1,9 @@
 {
   "_schema": "theme-crosswalk/1",
-  "_note": "Platform theme ids (cefr/data/themes.json, t01-t22) mapped to the COSYdata taxonomy v1.1 vocabulary themes (taxonomy/themes.json, V01-V24). The platform grid stays the key used by curricula, unit-slots, recuts and audits; the dictionary key decides which entries a unit can draw from. A platform theme may need more than one dictionary theme (split); a dictionary theme may have no platform slot of its own and be reached through several (diffuse). Verified by tests/theme-crosswalk.test.js and scripts/check-theme-crosswalk.py.",
+  "_note": "Platform theme ids (cefr/data/themes.json, t01-t22) mapped to the COSYdictionary taxonomy v1.1 vocabulary themes (taxonomy/themes.json, V01-V24). The platform grid stays the key used by curricula, unit-slots, recuts and audits; the dictionary key decides which entries a unit can draw from. A platform theme may need more than one dictionary theme (split); a dictionary theme may have no platform slot of its own and be reached through several (diffuse). Verified by tests/theme-crosswalk.test.js and scripts/check-theme-crosswalk.py.",
   "sources": {
     "platform": "cefr/data/themes.json",
-    "dictionary": "COSYdata taxonomy/themes.json, domain vocabulary",
+    "dictionary": "COSYdictionary taxonomy/themes.json, domain vocabulary",
     "dictionary_version": "1.2",
     "measured": "2026-11-29"
   },

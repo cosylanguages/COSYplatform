@@ -32,18 +32,18 @@
       </cosy-match>
     <cosy-instruction>📚 12 parole. Leggi cosa significano.</cosy-instruction>
     <cosy-vocabulary title="Il tempo" language="it">
-      <cosy-vocabulary-item word="orologio" icon="lessons/_media/time/time-clock.svg" pos="noun" cosydata="it:orologio:noun" definition="Strumento che indica l'ora." example="L'orologio sul muro segna le tre."/>
-      <cosy-vocabulary-item word="sveglia" icon="lessons/_media/time/time-alarm-clock.svg" pos="noun" cosydata="it:sveglia:noun" definition="Orologio impostato per suonare all'ora desiderata al mattino." example="La sveglia suona puntuale alle sei e mezza ogni mattina."/>
-      <cosy-vocabulary-item word="orologio da polso" icon="lessons/_media/time/time-watch.svg" pos="noun" cosydata="it:orologio-da-polso:noun" definition="Strumento indossato sul braccio per leggere l'ora" example="Guardo l'ora sull'orologio da polso."/>
-      <cosy-vocabulary-item word="ora" icon="lessons/_media/time/time-hour.svg" pos="noun" cosydata="it:ora:noun" definition="Unità di tempo pari a sessanta minuti." example="Aspetto il treno da un'ora."/>
-      <cosy-vocabulary-item word="minuto" icon="lessons/_media/time/time-minute.svg" pos="noun" cosydata="it:minuto:noun" definition="Unità di tempo pari a sessanta secondi." example="Arrivo tra un minuto."/>
-      <cosy-vocabulary-item word="mezzogiorno" icon="lessons/_media/time/time-midday.svg" pos="noun" cosydata="it:mezzogiorno:noun" definition="Le dodici del giorno." example="È mezzogiorno."/>
-      <cosy-vocabulary-item word="mezzanotte" icon="lessons/_media/time/time-midnight.svg" pos="noun" cosydata="it:mezzanotte:noun" definition="Le dodici di notte." example="È mezzanotte."/>
-      <cosy-vocabulary-item word="mattina" icon="lessons/_media/time/time-morning.svg" pos="noun" cosydata="it:mattina:noun" definition="La prima parte del giorno, dall'alba a mezzogiorno." example="Mio padre beve il caffè ogni mattina."/>
-      <cosy-vocabulary-item word="pomeriggio" icon="lessons/_media/time/time-afternoon.svg" pos="noun" cosydata="it:pomeriggio:noun" definition="La parte del giorno tra mezzogiorno e la sera." example="Nel pomeriggio studio in biblioteca."/>
-      <cosy-vocabulary-item word="sera" icon="lessons/_media/time/time-evening.svg" pos="noun" cosydata="it:sera:noun" definition="La parte del giorno tra il tramonto e la notte." example="La sera mangiamo insieme in famiglia."/>
-      <cosy-vocabulary-item word="notte" icon="lessons/_media/time/time-night.svg" pos="noun" cosydata="it:notte:noun" definition="Il periodo di oscurità tra il tramonto e l'alba." example="Di notte le strade della città sono silenziose."/>
-      <cosy-vocabulary-item word="in ritardo" icon="lessons/_media/time/time-late.svg" pos="noun" cosydata="" definition="dopo l’ora"/>
+      <cosy-vocabulary-item word="orologio" icon="lessons/_media/time/time-clock.svg" pos="noun" cosydictionary="it:orologio:noun" definition="Strumento che indica l'ora." example="L'orologio sul muro segna le tre."/>
+      <cosy-vocabulary-item word="sveglia" icon="lessons/_media/time/time-alarm-clock.svg" pos="noun" cosydictionary="it:sveglia:noun" definition="Orologio impostato per suonare all'ora desiderata al mattino." example="La sveglia suona puntuale alle sei e mezza ogni mattina."/>
+      <cosy-vocabulary-item word="orologio da polso" icon="lessons/_media/time/time-watch.svg" pos="noun" cosydictionary="it:orologio-da-polso:noun" definition="Strumento indossato sul braccio per leggere l'ora" example="Guardo l'ora sull'orologio da polso."/>
+      <cosy-vocabulary-item word="ora" icon="lessons/_media/time/time-hour.svg" pos="noun" cosydictionary="it:ora:noun" definition="Unità di tempo pari a sessanta minuti." example="Aspetto il treno da un'ora."/>
+      <cosy-vocabulary-item word="minuto" icon="lessons/_media/time/time-minute.svg" pos="noun" cosydictionary="it:minuto:noun" definition="Unità di tempo pari a sessanta secondi." example="Arrivo tra un minuto."/>
+      <cosy-vocabulary-item word="mezzogiorno" icon="lessons/_media/time/time-midday.svg" pos="noun" cosydictionary="it:mezzogiorno:noun" definition="Le dodici del giorno." example="È mezzogiorno."/>
+      <cosy-vocabulary-item word="mezzanotte" icon="lessons/_media/time/time-midnight.svg" pos="noun" cosydictionary="it:mezzanotte:noun" definition="Le dodici di notte." example="È mezzanotte."/>
+      <cosy-vocabulary-item word="mattina" icon="lessons/_media/time/time-morning.svg" pos="noun" cosydictionary="it:mattina:noun" definition="La prima parte del giorno, dall'alba a mezzogiorno." example="Mio padre beve il caffè ogni mattina."/>
+      <cosy-vocabulary-item word="pomeriggio" icon="lessons/_media/time/time-afternoon.svg" pos="noun" cosydictionary="it:pomeriggio:noun" definition="La parte del giorno tra mezzogiorno e la sera." example="Nel pomeriggio studio in biblioteca."/>
+      <cosy-vocabulary-item word="sera" icon="lessons/_media/time/time-evening.svg" pos="noun" cosydictionary="it:sera:noun" definition="La parte del giorno tra il tramonto e la notte." example="La sera mangiamo insieme in famiglia."/>
+      <cosy-vocabulary-item word="notte" icon="lessons/_media/time/time-night.svg" pos="noun" cosydictionary="it:notte:noun" definition="Il periodo di oscurità tra il tramonto e l'alba." example="Di notte le strade della città sono silenziose."/>
+      <cosy-vocabulary-item word="in ritardo" icon="lessons/_media/time/time-late.svg" pos="noun" cosydictionary="" definition="dopo l’ora"/>
       </cosy-vocabulary>
     <cosy-instruction>↔️ Unisci le coppie.</cosy-instruction>
     <cosy-pairs id="it-w4l1-pairs">
@@ -223,10 +223,10 @@
     B: Ecco. Buona giornata!</cosy-blockquote>
     <cosy-instruction>📚 4 parole. Leggi cosa significano.</cosy-instruction>
     <cosy-vocabulary title="Parole nuove" language="it">
-      <cosy-vocabulary-item word="treno" pos="noun" cosydata="it:treno:noun" definition="Mezzo di trasporto su rotaie composto da locomotiva e vagoni." example="Il treno regionale arriva al binario tre in orario."/>
-      <cosy-vocabulary-item word="veloce" pos="adjective" cosydata="it:veloce:adjective" definition="Che si muove con molta rapidità." example="Il treno ad alta velocità è molto veloce."/>
-      <cosy-vocabulary-item word="adesso" pos="adverb" cosydata="it:adesso:adverb" definition="In questo momento preciso." example="Adesso dobbiamo uscire di casa subito."/>
-      <cosy-vocabulary-item word="avere bisogno di" pos="phrase" cosydata="it:avere-bisogno-di:phrase" definition="Necessitare di qualcosa o qualcuno." example="Ho bisogno di un bicchiere d'acqua adesso."/>
+      <cosy-vocabulary-item word="treno" pos="noun" cosydictionary="it:treno:noun" definition="Mezzo di trasporto su rotaie composto da locomotiva e vagoni." example="Il treno regionale arriva al binario tre in orario."/>
+      <cosy-vocabulary-item word="veloce" pos="adjective" cosydictionary="it:veloce:adjective" definition="Che si muove con molta rapidità." example="Il treno ad alta velocità è molto veloce."/>
+      <cosy-vocabulary-item word="adesso" pos="adverb" cosydictionary="it:adesso:adverb" definition="In questo momento preciso." example="Adesso dobbiamo uscire di casa subito."/>
+      <cosy-vocabulary-item word="avere bisogno di" pos="phrase" cosydictionary="it:avere-bisogno-di:phrase" definition="Necessitare di qualcosa o qualcuno." example="Ho bisogno di un bicchiere d'acqua adesso."/>
       </cosy-vocabulary>
     <cosy-instruction>✅ Hai capito?</cosy-instruction>
     <cosy-test>

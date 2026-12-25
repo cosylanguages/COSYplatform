@@ -48,7 +48,7 @@ test('the elements the homework model reads survive the conversion', () => {
   }
   const vocabulary = elements.find((el) => el.type === 'vocabulary');
   assert.deepEqual(vocabulary.items.map((item) => item.word), ['écouter', 'lire', 'écrire', 'parler']);
-  assert.deepEqual(vocabulary.items.map((item) => item.cosydata),
+  assert.deepEqual(vocabulary.items.map((item) => item.cosydictionary),
     ['fr:ecouter:verb', 'fr:lire:verb', 'fr:ecrire:verb', 'fr:parler:verb']);
   assert.deepEqual(deck.links.vocabulary, ['écouter', 'lire', 'écrire', 'parler']);
 });

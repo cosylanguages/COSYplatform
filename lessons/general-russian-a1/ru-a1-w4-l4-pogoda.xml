@@ -33,18 +33,18 @@
       </cosy-match>
     <cosy-instruction>📚 12 слов. Прочитай, что они значат.</cosy-instruction>
     <cosy-vocabulary title="Погода" language="ru">
-      <cosy-vocabulary-item word="солнце" icon="lessons/_media/weather/weather-sun.svg" pos="noun" cosydata="ru:solntse:noun" definition="Яркая звезда, дающая свет и тепло Земле." example="Сегодня на небе светит яркое солнце."/>
-      <cosy-vocabulary-item word="облако" icon="lessons/_media/weather/weather-cloud.svg" pos="noun" cosydata="ru:oblako:noun" definition="Белое туманное скопление пара в небе." example="На синем небе плывёт белое облако."/>
-      <cosy-vocabulary-item word="дождь" icon="lessons/_media/weather/weather-rain.svg" pos="noun" cosydata="ru:dozhd:noun" definition="Вода, падающая в каплях с облаков." example="На улице идёт сильный осенний дождь."/>
-      <cosy-vocabulary-item word="снег" icon="lessons/_media/weather/weather-snow.svg" pos="noun" cosydata="ru:sneg:noun" definition="Осадки в виде белых пушистых хлопьев." example="Зимой на улице падает белый снег."/>
-      <cosy-vocabulary-item word="ветер" icon="lessons/_media/weather/weather-wind.svg" pos="noun" cosydata="ru:veter:noun" definition="Движение потока воздуха в атмосфере." example="Сегодня дует сильный холодный осенний ветер."/>
-      <cosy-vocabulary-item word="гроза" icon="lessons/_media/weather/weather-storm.svg" pos="noun" cosydata="ru:groza:noun" definition="Атмосферное явление с дождём, молнией и громом." example="Летом часто бывает гроза."/>
-      <cosy-vocabulary-item word="туман" icon="lessons/_media/weather/weather-fog.svg" pos="noun" cosydata="ru:tuman:noun" definition="Густое облако пара около самой земли." example="Густой белый туман опустился на город ранним утром."/>
-      <cosy-vocabulary-item word="жарко" icon="lessons/_media/weather/weather-hot.svg" pos="noun" cosydata="" definition="тридцать градусов, хочется пить"/>
-      <cosy-vocabulary-item word="холодно" icon="lessons/_media/weather/weather-cold.svg" pos="adverb" cosydata="ru:kholodno:adverb" definition="О низкой температуре." example="Зимой в России очень холодно."/>
-      <cosy-vocabulary-item word="зонт" icon="lessons/_media/weather/weather-umbrella.svg" pos="noun" cosydata="ru:zont:noun" definition="Приспособление для защиты человека от проливного дождя." example="Возьми большой чёрный зонт, потому что идет дождь."/>
-      <cosy-vocabulary-item word="радуга" icon="lessons/_media/weather/weather-rainbow.svg" pos="noun" cosydata="" definition="семь цветов после дождя"/>
-      <cosy-vocabulary-item word="прогноз погоды" icon="lessons/_media/weather/weather-forecast.svg" pos="noun" cosydata="" definition="по телевизору, после новостей"/>
+      <cosy-vocabulary-item word="солнце" icon="lessons/_media/weather/weather-sun.svg" pos="noun" cosydictionary="ru:solntse:noun" definition="Яркая звезда, дающая свет и тепло Земле." example="Сегодня на небе светит яркое солнце."/>
+      <cosy-vocabulary-item word="облако" icon="lessons/_media/weather/weather-cloud.svg" pos="noun" cosydictionary="ru:oblako:noun" definition="Белое туманное скопление пара в небе." example="На синем небе плывёт белое облако."/>
+      <cosy-vocabulary-item word="дождь" icon="lessons/_media/weather/weather-rain.svg" pos="noun" cosydictionary="ru:dozhd:noun" definition="Вода, падающая в каплях с облаков." example="На улице идёт сильный осенний дождь."/>
+      <cosy-vocabulary-item word="снег" icon="lessons/_media/weather/weather-snow.svg" pos="noun" cosydictionary="ru:sneg:noun" definition="Осадки в виде белых пушистых хлопьев." example="Зимой на улице падает белый снег."/>
+      <cosy-vocabulary-item word="ветер" icon="lessons/_media/weather/weather-wind.svg" pos="noun" cosydictionary="ru:veter:noun" definition="Движение потока воздуха в атмосфере." example="Сегодня дует сильный холодный осенний ветер."/>
+      <cosy-vocabulary-item word="гроза" icon="lessons/_media/weather/weather-storm.svg" pos="noun" cosydictionary="ru:groza:noun" definition="Атмосферное явление с дождём, молнией и громом." example="Летом часто бывает гроза."/>
+      <cosy-vocabulary-item word="туман" icon="lessons/_media/weather/weather-fog.svg" pos="noun" cosydictionary="ru:tuman:noun" definition="Густое облако пара около самой земли." example="Густой белый туман опустился на город ранним утром."/>
+      <cosy-vocabulary-item word="жарко" icon="lessons/_media/weather/weather-hot.svg" pos="noun" cosydictionary="" definition="тридцать градусов, хочется пить"/>
+      <cosy-vocabulary-item word="холодно" icon="lessons/_media/weather/weather-cold.svg" pos="adverb" cosydictionary="ru:kholodno:adverb" definition="О низкой температуре." example="Зимой в России очень холодно."/>
+      <cosy-vocabulary-item word="зонт" icon="lessons/_media/weather/weather-umbrella.svg" pos="noun" cosydictionary="ru:zont:noun" definition="Приспособление для защиты человека от проливного дождя." example="Возьми большой чёрный зонт, потому что идет дождь."/>
+      <cosy-vocabulary-item word="радуга" icon="lessons/_media/weather/weather-rainbow.svg" pos="noun" cosydictionary="" definition="семь цветов после дождя"/>
+      <cosy-vocabulary-item word="прогноз погоды" icon="lessons/_media/weather/weather-forecast.svg" pos="noun" cosydictionary="" definition="по телевизору, после новостей"/>
       </cosy-vocabulary>
     <cosy-instruction>↔️ Соедини пары.</cosy-instruction>
     <cosy-pairs id="ru-w4l4-pairs">
@@ -225,10 +225,10 @@
     B: Возьми зонт!</cosy-blockquote>
     <cosy-instruction>📚 4 слов. Прочитай, что они значат.</cosy-instruction>
     <cosy-vocabulary title="Новые слова" language="ru">
-      <cosy-vocabulary-item word="у тебя" pos="noun" cosydata="" definition="в твоём городе, в твоём доме" example="Какая у тебя погода?"/>
-      <cosy-vocabulary-item word="тебе везёт" pos="noun" cosydata="" definition="у тебя удача" example="Тебе везёт!"/>
-      <cosy-vocabulary-item word="встречаться" pos="verb" cosydata="ru:vstrechatsya:verb" definition="Видеться с кем-либо, сходиться в одном месте." example="Мы встречаемся в кафе по пятницам."/>
-      <cosy-vocabulary-item word="если" pos="conjunction" cosydata="ru:esli:conjunction" definition="Подчинительный союз для указания важного условия." example="Если завтра будет хорошая погода, мы пойдём гулять."/>
+      <cosy-vocabulary-item word="у тебя" pos="noun" cosydictionary="" definition="в твоём городе, в твоём доме" example="Какая у тебя погода?"/>
+      <cosy-vocabulary-item word="тебе везёт" pos="noun" cosydictionary="" definition="у тебя удача" example="Тебе везёт!"/>
+      <cosy-vocabulary-item word="встречаться" pos="verb" cosydictionary="ru:vstrechatsya:verb" definition="Видеться с кем-либо, сходиться в одном месте." example="Мы встречаемся в кафе по пятницам."/>
+      <cosy-vocabulary-item word="если" pos="conjunction" cosydictionary="ru:esli:conjunction" definition="Подчинительный союз для указания важного условия." example="Если завтра будет хорошая погода, мы пойдём гулять."/>
       </cosy-vocabulary>
     <cosy-instruction>✅ Понятно?</cosy-instruction>
     <cosy-test>

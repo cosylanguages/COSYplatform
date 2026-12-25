@@ -123,7 +123,7 @@ Children: exactly one `<question>` (inline content), optional `<teacher-note>`.
 | `definition` | no | Short learner-facing definition. |
 
 The parser does not call the network. It preserves `word` and `lookup`; the runtime
-resolver (COSYdata dictionary, COSYtools verb + preposition engine) can resolve the
+resolver (COSYdictionary dictionary, COSYtools verb + preposition engine) can resolve the
 word when the lesson is rendered. A word without a dictionary entry stays a plain
 word card.
 
@@ -225,7 +225,7 @@ I'm <term lookup="phrasal verb">looking forward to</term> the trip.
 ```
 
 The renderer underlines terms and links them to the dictionary site. The `lookup`
-value is a hint for a future COSYdata/COSYtools resolver, not a URL.
+value is a hint for a future COSYdictionary/COSYtools resolver, not a URL.
 
 Unknown block or inline tags are validation errors, not silently dropped content.
 

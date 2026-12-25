@@ -118,7 +118,7 @@ test('the roadmap is grouped into unit sections with their lessons', () => {
 });
 
 // Lessons 1 and 2 were hand-written XML until they moved into week_decks/; the move is only worth
-// anything if their words reach COSYdata. Every row must carry a record id, and the few words the
+// anything if their words reach COSYdictionary. Every row must carry a record id, and the few words the
 // export does not file (or files as another sense: «carte» is a map, «latte» is milk) are named here
 // so a regeneration cannot quietly drop a link.
 const UNLINKED = {
@@ -139,7 +139,7 @@ const UNLINKED = {
 
 for (const deck of DECKS) {
   for (const lesson of ['1', '2']) {
-    test(`${deck.lang}: lesson ${lesson} links its words to COSYdata`, () => {
+    test(`${deck.lang}: lesson ${lesson} links its words to COSYdictionary`, () => {
       const found = fs.readdirSync(path.dirname(path.join(root, deck.lesson2)))
         .find((name) => name.startsWith(`${deck.lang}-a1-w1-l${lesson}-`) && name.endsWith('.xml'));
       assert.ok(found, `no lesson ${lesson} deck for ${deck.lang}`);
@@ -149,7 +149,7 @@ for (const deck of DECKS) {
       const unlinked = [];
       for (const attrs of rows) {
         const word = /word="([^"]*)"/.exec(attrs);
-        const ident = /cosydata="([^"]*)"/.exec(attrs);
+        const ident = /cosydictionary="([^"]*)"/.exec(attrs);
         if (!ident || !ident[1]) unlinked.push(word && word[1]);
       }
       assert.deepEqual(unlinked.sort(), (UNLINKED[`${deck.lang}-a1-w1-l${lesson}`] || []).sort(),

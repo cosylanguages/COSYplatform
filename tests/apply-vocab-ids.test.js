@@ -122,7 +122,7 @@ test('unknown or malformed ids stop the run before writing', { skip: !hasPython 
   fs.writeFileSync(csv, [header, '1,1,FR-B1-001,Exiger,exact,fr:exiger:verb,exiger,A2,,accept',
     '1,1,FR-B1-001,Nuancer,related,,, ,,accept fr:notthere:verb'].join('\n') + '\n');
   const before = fs.readFileSync(courseFile, 'utf8');
-  const result = run(['--course', courseFile, '--csv', csv, '--cosydata', dir, '--write']);
+  const result = run(['--course', courseFile, '--csv', csv, '--cosydictionary', dir, '--write']);
   assert.equal(result.status, 2, result.stdout);
   assert.match(result.stderr, /unknown id 'fr:notthere:verb'/);
   assert.equal(fs.readFileSync(courseFile, 'utf8'), before);

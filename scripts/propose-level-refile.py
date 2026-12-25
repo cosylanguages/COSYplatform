@@ -4,7 +4,7 @@
 The dictionary's `level` is an editorial decision; the curricula are the evidence of what learners actually meet.
 Where a word is filed at B2 and taught by two or more A1 lessons and by no B2 lesson, the two sources disagree, and
 the disagreement is worth a proposal rather than a silent mismatch. This script writes that proposal; it never
-edits COSYdata.
+edits COSYdictionary.
 
 The rule, deliberately conservative:
 
@@ -15,7 +15,7 @@ The rule, deliberately conservative:
 A word taught below its band but also taught at its own band is a spiral, not a misfiling, and is left alone. A word
 filed above and taught nowhere is unmeasured, not wrong.
 
-    python3 scripts/propose-level-refile.py --cosydata /workspace/COSYdata --write
+    python3 scripts/propose-level-refile.py --cosydictionary /workspace/COSYdictionary --write
 """
 from __future__ import annotations
 
@@ -64,7 +64,7 @@ def refile_target(filed: str, taught: dict[str, int], floor: float = 99.0) -> st
     return lowest
 
 
-def taught_by_level(cosydata: str, curricula: str, lang: str, vocab_level) -> tuple[dict, dict]:
+def taught_by_level(cosydictionary: str, curricula: str, lang: str, vocab_level) -> tuple[dict, dict]:
     """word -> {level: lessons} from the general track, and word -> {id: filed band} from the dictionary."""
     lessons = collections.defaultdict(collections.Counter)
     filed = collections.defaultdict(dict)
@@ -82,7 +82,7 @@ def taught_by_level(cosydata: str, curricula: str, lang: str, vocab_level) -> tu
                     word = vocab_level.headword(item)
                     if word:
                         lessons[word][level] += 1
-    for path in glob.glob(os.path.join(cosydata, "vocabulary", lang, "*", "**", "*.json"), recursive=True):
+    for path in glob.glob(os.path.join(cosydictionary, "vocabulary", lang, "*", "**", "*.json"), recursive=True):
         if path.endswith("index.json"):
             continue
         band = os.path.basename(os.path.dirname(path))
@@ -99,7 +99,7 @@ def taught_by_level(cosydata: str, curricula: str, lang: str, vocab_level) -> tu
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--cosydata", default="/workspace/project/COSYdata")
+    parser.add_argument("--cosydictionary", default="/workspace/project/COSYdictionary")
     parser.add_argument("--curricula", default=os.path.join(ROOT, "curriculums"))
     parser.add_argument("--languages", default=",".join(LANGS))
     parser.add_argument("--write", action="store_true")
@@ -110,7 +110,7 @@ def main() -> int:
                 for row in json.load(open(EXCEPTIONS, encoding="utf-8")).get("entries", [])}
     proposal, summary, refused = [], collections.Counter(), []
     for lang in [item.strip() for item in args.languages.split(",") if item.strip()]:
-        lessons, filed = taught_by_level(args.cosydata, args.curricula, lang, vocab_level)
+        lessons, filed = taught_by_level(args.cosydictionary, args.curricula, lang, vocab_level)
         per_lang = 0
         for word, ids in filed.items():
             taught = dict(lessons.get(word, {}))
@@ -140,8 +140,8 @@ def main() -> int:
             handle.write("\n")
 
     lines = ["# Level re-file proposal", "",
-             "Words the general courses teach below the band they are filed under in COSYdata. This is a proposal",
-             "written from evidence, not an edit: COSYdata still holds the bands below until someone accepts one.", "",
+             "Words the general courses teach below the band they are filed under in COSYdictionary. This is a proposal",
+             "written from evidence, not an edit: COSYdictionary still holds the bands below until someone accepts one.", "",
              "The rule is conservative on purpose. A move is proposed only when the word appears in at least two",
              "lessons at the lower level, in **no** lesson at its filed band, and at least one band lower. A word",
              "taught below its band *and* at its band is a spiral, which is what the method wants, and is left alone.",

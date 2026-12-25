@@ -67,14 +67,14 @@
       </cosy-match>
     <cosy-instruction>📚 8 mots. Lis ce qu'ils veulent dire.</cosy-instruction>
     <cosy-vocabulary title="Les personnes autour de nous" language="fr">
-      <cosy-vocabulary-item word="la fille" icon="lessons/_media/people/girl.png" pos="nom féminin" cosydata="" definition="une jeune enfant féminine" example="La fille est étudiante."/>
-      <cosy-vocabulary-item word="le garçon" icon="lessons/_media/people/boy.png" pos="nom masculin" cosydata="fr:garcon:noun" definition="un jeune enfant masculin" example="Le garçon est étudiant."/>
-      <cosy-vocabulary-item word="la femme" icon="lessons/_media/people/woman.png" pos="nom féminin" cosydata="fr:femme:noun" definition="une adulte féminine" example="La femme est professeure."/>
-      <cosy-vocabulary-item word="l'homme" icon="lessons/_media/people/man.png" pos="nom masculin" cosydata="fr:homme:noun" definition="un adulte masculin" example="L'homme est professeur."/>
-      <cosy-vocabulary-item word="l'étudiant" icon="lessons/_media/people/student-m.png" pos="nom masculin" cosydata="" definition="un homme qui apprend dans une école" example="L'étudiant lit."/>
-      <cosy-vocabulary-item word="la professeure" icon="lessons/_media/people/teacher-f.png" pos="nom féminin" cosydata="" definition="une femme qui enseigne" example="La professeure parle."/>
-      <cosy-vocabulary-item word="l'étudiante" icon="lessons/_media/people/student-f.png" pos="nom féminin" cosydata="" definition="une femme qui apprend dans une école" example="L'étudiante écrit."/>
-      <cosy-vocabulary-item word="le professeur" icon="lessons/_media/people/teacher-m.png" pos="nom masculin" cosydata="fr:professeur:noun" definition="un homme qui enseigne" example="Le professeur parle."/>
+      <cosy-vocabulary-item word="la fille" icon="lessons/_media/people/girl.png" pos="nom féminin" cosydictionary="" definition="une jeune enfant féminine" example="La fille est étudiante."/>
+      <cosy-vocabulary-item word="le garçon" icon="lessons/_media/people/boy.png" pos="nom masculin" cosydictionary="fr:garcon:noun" definition="un jeune enfant masculin" example="Le garçon est étudiant."/>
+      <cosy-vocabulary-item word="la femme" icon="lessons/_media/people/woman.png" pos="nom féminin" cosydictionary="fr:femme:noun" definition="une adulte féminine" example="La femme est professeure."/>
+      <cosy-vocabulary-item word="l'homme" icon="lessons/_media/people/man.png" pos="nom masculin" cosydictionary="fr:homme:noun" definition="un adulte masculin" example="L'homme est professeur."/>
+      <cosy-vocabulary-item word="l'étudiant" icon="lessons/_media/people/student-m.png" pos="nom masculin" cosydictionary="" definition="un homme qui apprend dans une école" example="L'étudiant lit."/>
+      <cosy-vocabulary-item word="la professeure" icon="lessons/_media/people/teacher-f.png" pos="nom féminin" cosydictionary="" definition="une femme qui enseigne" example="La professeure parle."/>
+      <cosy-vocabulary-item word="l'étudiante" icon="lessons/_media/people/student-f.png" pos="nom féminin" cosydictionary="" definition="une femme qui apprend dans une école" example="L'étudiante écrit."/>
+      <cosy-vocabulary-item word="le professeur" icon="lessons/_media/people/teacher-m.png" pos="nom masculin" cosydictionary="fr:professeur:noun" definition="un homme qui enseigne" example="Le professeur parle."/>
       </cosy-vocabulary>
     <cosy-instruction>↔️ Relie les paires : masculin ↔ féminin.</cosy-instruction>
     <cosy-pairs id="fr-w1l2-s2-pairs">
@@ -256,10 +256,10 @@
     <p>Le genre dit masculin ou féminin. La question dit personne ou chose. Ce n'est pas la même chose : <em>le café</em> est masculin, mais ce n'est pas une personne — on demande « C'est quoi ? ».</p>
     <cosy-instruction>📚 4 mots.</cosy-instruction>
     <cosy-vocabulary title="Questions et mots" language="fr">
-      <cosy-vocabulary-item word="qui" icon="lessons/_media/week2/word-who.svg" pos="pronom interrogatif" cosydata="fr:qui:pronoun" definition="question sur une personne" example="Qui est-ce ? C'est le professeur."/>
-      <cosy-vocabulary-item word="quoi" icon="lessons/_media/week2/word-what.svg" pos="pronom interrogatif" cosydata="fr:quoi:pronoun" definition="question sur une chose" example="C'est quoi ? C'est un thé."/>
-      <cosy-vocabulary-item word="la chose" icon="lessons/_media/week2/word-thing.svg" pos="nom (féminin)" cosydata="fr:chose:noun" definition="ce qui n'est pas une personne" example="Le thé est une chose."/>
-      <cosy-vocabulary-item word="la personne" icon="lessons/_media/week2/word-person.svg" pos="nom (féminin)" cosydata="fr:personne:noun" definition="un être humain" example="Le professeur est une personne."/>
+      <cosy-vocabulary-item word="qui" icon="lessons/_media/week2/word-who.svg" pos="pronom interrogatif" cosydictionary="fr:qui:pronoun" definition="question sur une personne" example="Qui est-ce ? C'est le professeur."/>
+      <cosy-vocabulary-item word="quoi" icon="lessons/_media/week2/word-what.svg" pos="pronom interrogatif" cosydictionary="fr:quoi:pronoun" definition="question sur une chose" example="C'est quoi ? C'est un thé."/>
+      <cosy-vocabulary-item word="la chose" icon="lessons/_media/week2/word-thing.svg" pos="nom (féminin)" cosydictionary="fr:chose:noun" definition="ce qui n'est pas une personne" example="Le thé est une chose."/>
+      <cosy-vocabulary-item word="la personne" icon="lessons/_media/week2/word-person.svg" pos="nom (féminin)" cosydictionary="fr:personne:noun" definition="un être humain" example="Le professeur est une personne."/>
       </cosy-vocabulary>
     <cosy-instruction>📦 Mets chaque mot dans sa boîte. Personne → Qui ? Chose → Quoi ?</cosy-instruction>
     <cosy-sort id="fr-w1l2-s7-sort">
@@ -326,10 +326,10 @@
     B: Au revoir ! À bientôt !</cosy-blockquote>
     <cosy-instruction>📚 4 nouvelles expressions.</cosy-instruction>
     <cosy-vocabulary title="Nouvelles expressions" language="fr">
-      <cosy-vocabulary-item word="Enchanté / Enchantée" icon="lessons/_media/week2/talk-meet.svg" pos="expression" cosydata="" definition="on le dit quand on rencontre quelqu'un" example="Enchanté ! Je suis Nicolas."/>
-      <cosy-vocabulary-item word="Pas de problème" icon="lessons/_media/week2/talk-noproblem.svg" pos="expression" cosydata="fr:pas-de-probleme:phrase" definition="il n'y a pas de problème" example="— Par carte ? — Pas de problème."/>
-      <cosy-vocabulary-item word="la boisson" icon="lessons/_media/week2/word-drink.svg" pos="nom (féminin)" cosydata="fr:boisson:noun" definition="ce qu'on boit" example="Le thé est une boisson."/>
-      <cosy-vocabulary-item word="pour moi" icon="lessons/_media/week2/talk-forme.svg" pos="expression" cosydata="" definition="pour ma personne" example="Un thé pour moi, s'il vous plaît."/>
+      <cosy-vocabulary-item word="Enchanté / Enchantée" icon="lessons/_media/week2/talk-meet.svg" pos="expression" cosydictionary="" definition="on le dit quand on rencontre quelqu'un" example="Enchanté ! Je suis Nicolas."/>
+      <cosy-vocabulary-item word="Pas de problème" icon="lessons/_media/week2/talk-noproblem.svg" pos="expression" cosydictionary="fr:pas-de-probleme:phrase" definition="il n'y a pas de problème" example="— Par carte ? — Pas de problème."/>
+      <cosy-vocabulary-item word="la boisson" icon="lessons/_media/week2/word-drink.svg" pos="nom (féminin)" cosydictionary="fr:boisson:noun" definition="ce qu'on boit" example="Le thé est une boisson."/>
+      <cosy-vocabulary-item word="pour moi" icon="lessons/_media/week2/talk-forme.svg" pos="expression" cosydictionary="" definition="pour ma personne" example="Un thé pour moi, s'il vous plaît."/>
       </cosy-vocabulary>
     <cosy-instruction>✅ Compris ?</cosy-instruction>
     <cosy-test>

@@ -98,7 +98,7 @@ breaks links, so it stays behind an explicit decision.
 
 ## 7. What the dictionary gets out of it
 
-Backlog of items that exist in the curriculum but not in COSYdata, by theme:
+Backlog of items that exist in the curriculum but not in COSYdictionary, by theme:
 
 | theme | items | |
 |---|---|---|
@@ -108,7 +108,7 @@ Backlog of items that exist in the curriculum but not in COSYdata, by theme:
 | **t01, t06, t21** | **0** | no unit, so no vocabulary demand was ever expressed |
 
 Creating the three units creates the demand: roughly 30–35 items per theme, about 100 new entries
-in COSYdata, which is also where the missing B1 manual pages come from.
+in COSYdictionary, which is also where the missing B1 manual pages come from.
 
 ## 8. One open design question
 

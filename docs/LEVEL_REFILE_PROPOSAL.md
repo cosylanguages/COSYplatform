@@ -1,7 +1,7 @@
 # Level re-file proposal
 
-Words the general courses teach below the band they are filed under in COSYdata. This is a proposal
-written from evidence, not an edit: COSYdata still holds the bands below until someone accepts one.
+Words the general courses teach below the band they are filed under in COSYdictionary. This is a proposal
+written from evidence, not an edit: COSYdictionary still holds the bands below until someone accepts one.
 
 The rule is conservative on purpose. A move is proposed only when the word appears in at least two
 lessons at the lower level, in **no** lesson at its filed band, and at least one band lower. A word

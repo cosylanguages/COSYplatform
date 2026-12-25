@@ -6,7 +6,7 @@ café dialogue the learner has been rehearsing since the first slide.
 
 The slide list is data, not code, because this deck was written by hand before the builder
 existed and its order is its own: the menu picture comes before the word list, and the first
-quiz comes before the rule it checks. `SLIDES` keeps that order; `LINKS` carries the COSYdata
+quiz comes before the rule it checks. `SLIDES` keeps that order; `LINKS` carries the COSYdictionary
 record for every word the export files with the sense taught here.
 """
 from .common import (Deck, block_element, check_links, ins, pairs, test, vocab, table, order, TABLE_HINTS,
@@ -1148,7 +1148,7 @@ def build(lang):
         for block in spec:
             if block[0] == 'vocab':
                 _, name, rows = block
-                rows = [dict(row, cosydata=links[row['word']]) if row['word'] in links else row
+                rows = [dict(row, cosydictionary=links[row['word']]) if row['word'] in links else row
                         for row in rows]
                 elements.append(vocab(name, lang, rows))
             elif block[0] == 'rule_table':

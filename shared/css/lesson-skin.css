@@ -425,7 +425,7 @@
   .cosy-pairs__item { padding: 12px 10px; font-size: .92rem; }
 }
 
-/* Wordlist with COSYdata definitions and the learner's "add" action */
+/* Wordlist with COSYdictionary definitions and the learner's "add" action */
 .cosy-vocab { background: color-mix(in srgb, var(--ls-teal, #2a8f8f) 7%, var(--ls-paper, #fffdf7)); border-radius: var(--ls-radius, 14px); padding: 10px 14px; margin: 14px 0; }
 .cosy-vocab__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 4px 0 8px; }
 .cosy-vocab__title { font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ls-sage-dark, #4f6b57); font-weight: 700; }
@@ -678,7 +678,7 @@ input.is-wrong, select.is-wrong { border-color: var(--cosy-semantic-error) !impo
 }
 .cosy-vocab-item__term:hover { color: var(--ls-teal-strong, #0f766e); }
 
-/* The COSYdata card a word opens. */
+/* The COSYdictionary card a word opens. */
 .cosy-word-card {
   position: fixed;
   inset: 0;

@@ -5,7 +5,7 @@ A block is one thing a learner can say - a word, a collocation, a set phrase, or
 The registry gives each block a stable id so that "was this asked about again?" becomes a query
 rather than an opinion, and so the retrieval planner can schedule returns.
 
-Ids come from COSYdata where the vocabulary mapping resolved them (`docs/vocab-id-map/`). Where it
+Ids come from COSYdictionary where the vocabulary mapping resolved them (`docs/vocab-id-map/`). Where it
 did not - Italian B1 resolves 26% - the block gets a provisional `pending:` id, is marked
 `unresolved`, and still takes part in planning. A provisional id is replaced, never reused.
 
@@ -31,7 +31,7 @@ CODE_RE = re.compile(r'code:\s*"([^"]+)"')
 KIND_BY_WORDS = {1: "word", 2: "collocation"}
 
 # Which blocks are meant to be produced, and so must be returned on schedule. Grammar frames
-# always are. A word's part of speech, where COSYdata tells us, decides the rest: function words
+# always are. A word's part of speech, where COSYdictionary tells us, decides the rest: function words
 # and verbs get used by the learner, nouns and adjectives are more often read.
 HOLD_POS = ("adverb", "adverbial", "conjunction", "preposition", "pronoun", "verb", "interjection",
             "phrase", "expression", "idiom")
@@ -124,7 +124,7 @@ def build(course: str) -> dict:
                     continue
                 entry = mapped.get(text.lower().strip(), {})
                 if entry.get("id"):
-                    block_id = f"cosydata:{entry['id']}"
+                    block_id = f"cosydictionary:{entry['id']}"
                     status = entry.get("status", "exact")
                 else:
                     block_id = f"pending:{lang}:{slug(text)}"
@@ -220,7 +220,7 @@ def render_report(registry: dict) -> str:
         "",
         f"- lessons: **{s['lessons']}**",
         f"- blocks: **{s['blocks']}** ({s['frames']} grammar frames)",
-        f"- resolved against COSYdata: **{s['resolved']}** ({s['resolution_pct']}%)",
+        f"- resolved against COSYdictionary: **{s['resolved']}** ({s['resolution_pct']}%)",
         f"- unresolved: **{s['unresolved']}**, carrying a provisional `pending:` id",
         f"- blocks the curriculum already repeats in a later lesson: **{s['repeat_mentions']}** "
         f"(accidental recycling, not scheduled)",
@@ -231,7 +231,7 @@ def render_report(registry: dict) -> str:
         "",
         "## Unresolved blocks by lesson",
         "",
-        "These exist in the curriculum but not in COSYdata, so they cannot be linked to the vocabulary",
+        "These exist in the curriculum but not in COSYdictionary, so they cannot be linked to the vocabulary",
         "manual yet. They are still planned and can still be taught; what they cannot do is be",
         "counted across languages.",
         "",

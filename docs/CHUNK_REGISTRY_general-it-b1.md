@@ -6,7 +6,7 @@ what the retrieval planner reads.
 
 - lessons: **65**
 - blocks: **500** (48 grammar frames)
-- resolved against COSYdata: **107** (21%)
+- resolved against COSYdictionary: **107** (21%)
 - unresolved: **345**, carrying a provisional `pending:` id
 - blocks the curriculum already repeats in a later lesson: **106** (accidental recycling, not scheduled)
 - hand-triaged: **6** blocks (the rest by rule)
@@ -15,7 +15,7 @@ what the retrieval planner reads.
 
 ## Unresolved blocks by lesson
 
-These exist in the curriculum but not in COSYdata, so they cannot be linked to the vocabulary
+These exist in the curriculum but not in COSYdictionary, so they cannot be linked to the vocabulary
 manual yet. They are still planned and can still be taught; what they cannot do is be
 counted across languages.
 

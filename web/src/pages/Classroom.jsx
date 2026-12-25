@@ -510,7 +510,7 @@ export default function Classroom() {
 
         <footer className="mt-5 flex flex-wrap items-center justify-between gap-2 px-1 font-sans text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-ink-faint">
           <span>{lesson.lang.toUpperCase()} · {lesson.level} · {lesson.id}</span>
-          <span>Dictionary by COSYdata · verbs by COSYtools</span>
+          <span>Dictionary by COSYdictionary · verbs by COSYtools</span>
         </footer>
       </main>
 

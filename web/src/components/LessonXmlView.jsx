@@ -3,7 +3,7 @@ import { BookOpen, Check, Clock3, RotateCcw } from 'lucide-react';
 import Badge from './Badge.jsx';
 import { normalizeAnswer, validateGapBlock } from '../utils/answers.js';
 
-const DICTIONARY_URL = 'https://cosylanguages.github.io/COSYdata/';
+const DICTIONARY_URL = 'https://cosylanguages.github.io/COSYdictionary/';
 
 function lookupHref(term) {
   return `${DICTIONARY_URL}?q=${encodeURIComponent(term)}`;

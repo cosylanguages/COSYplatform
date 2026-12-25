@@ -2,20 +2,20 @@
  * COSYplatform - the word card a lesson opens when a learner taps a word.
  *
  * A wordlist row shows two things, the word and its meaning. Everything else a dictionary holds -
- * the other senses, the examples, the gender, the article - is one tap away and comes from COSYdata,
+ * the other senses, the examples, the gender, the article - is one tap away and comes from COSYdictionary,
  * so the lesson never carries a second copy of the dictionary.
  *
  *   CosyWordCard.open({ word: 'tea', id: 'en:tea:noun' })
  *
- * The id is the `cosydata` attribute of the row; without it the word is looked up in the shipped
+ * The id is the `cosydictionary` attribute of the row; without it the word is looked up in the shipped
  * index (`shared/js/vocab-index.js`), and a word the dictionary does not hold says so.
  */
 (function (global) {
   'use strict';
 
-  var REPO = 'https://raw.githubusercontent.com/cosylanguages/COSYdata/main';
+  var REPO = 'https://raw.githubusercontent.com/cosylanguages/COSYdictionary/main';
   var DATA = REPO + '/vocabulary';
-  var SITE = 'https://cosylanguages.github.io/COSYdata/?q=';
+  var SITE = 'https://cosylanguages.github.io/COSYdictionary/?q=';
   var files = {};
 
   function esc(text) {
@@ -43,7 +43,7 @@
     return typeof item === 'string' ? item : (item.sentence || item.text || '');
   }
 
-  /** Everything the card prints, from one COSYdata entry. Pure, so it can be tested. */
+  /** Everything the card prints, from one COSYdictionary entry. Pure, so it can be tested. */
   function model(entry, level) {
     if (!entry) return null;
     var v = view(entry, level);
@@ -80,7 +80,7 @@
     var key = lang + '/' + file;
     if (!files[key]) {
       files[key] = fetch(DATA + '/' + key).then(function (r) {
-        if (!r.ok) throw new Error('COSYdata ' + r.status);
+        if (!r.ok) throw new Error('COSYdictionary ' + r.status);
         return r.json();
       }).catch(function (error) {
         delete files[key];
@@ -97,7 +97,7 @@
   function cardHtml(data, word) {
     if (!data) {
       return '<div class="cosy-word-card__body"><p class="cosy-word-card__empty">' +
-        esc(word) + ' is not in COSYdata yet.</p></div>';
+        esc(word) + ' is not in COSYdictionary yet.</p></div>';
     }
     var meta = [data.pos, data.gender, data.article ? 'article ' + data.article : '', data.plural ? 'pl. ' + data.plural : '']
       .filter(Boolean).join(' · ');
@@ -113,7 +113,7 @@
         return '<li>' + esc(e) + '</li>';
       }).join('') + '</ul>' : '') +
       '<a class="cosy-word-card__link" href="' + esc(SITE + encodeURIComponent(data.word || word)) +
-        '" target="_blank" rel="noopener">Open in COSYdata</a>' +
+        '" target="_blank" rel="noopener">Open in COSYdictionary</a>' +
       '</div>';
   }
 

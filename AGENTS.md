@@ -45,9 +45,9 @@ have. `tests/environment-skips.test.js` fails if the guard is removed or placed 
   per-language instructions live in `week_decks/common.py`, content in `week_decks/l<N>_<topic>.py`.
   Slide order is fixed at eleven: warm-up, words (match + dictionary + pairs), grammar ×2, practice,
   sounds, sort, dialogue (+4 new words), guided speaking, free writing, close.
-- Vocabulary definitions and examples are **pulled from COSYdata** at build time
-  (`exports/vocabulary.jsonl`, `COSYDATA` env overrides the sibling checkout) and written into the
-  XML as plain text; each row keeps its `cosydata="<lang>:<word>:<pos>"` id. A word COSYdata does not
+- Vocabulary definitions and examples are **pulled from COSYdictionary** at build time
+  (`exports/vocabulary.jsonl`, `COSYDICTIONARY` env overrides the sibling checkout) and written into the
+  XML as plain text; each row keeps its `cosydictionary="<lang>:<word>:<pos>"` id. A word COSYdictionary does not
   have falls back to the definition in the lesson module and gets no id.
 - Pictures: `scripts/lesson-build/make_week_media.py` draws the family trees, digits, flags and
   covers into `lessons/_media/{family,numbers,countries}/` and downloads the OpenMoji ones into
@@ -71,7 +71,7 @@ have. `tests/environment-skips.test.js` fails if the guard is removed or placed 
   primitives on the same 72 px grid, stroke and teal accent as the family and digit sets
   (`lessons/_media/homes/`, `lessons/_media/furniture/`). Do not mix an OpenMoji icon into those
   two slides: the two styles read as two lessons.
-- A word slide's row may pass `key=` to look up a different COSYdata headword than the one it
+- A word slide's row may pass `key=` to look up a different COSYdictionary headword than the one it
   displays: the French row «regarder la télé» reads `regarder la télévision`, the Russian «занят»
   reads `занятый`. Rows whose phrase has no honest headword (aller au travail, se coucher,
   πηγαίνω για ύπνο, andare al lavoro, идти на работу) keep the lesson's own definition and no id.
@@ -373,7 +373,7 @@ Latin letters outnumber the ones in the deck's own script, which the three-Latin
 `data/chunks/<course>-plan.json` plus `docs/RETRIEVAL_PLAN_<course>.md`. Neither writes to the
 curriculum or the decks.
 
-Italian B1 is 500 blocks over 65 lessons: 21% resolve to COSYdata ids, 345 carry `pending:` ids
+Italian B1 is 500 blocks over 65 lessons: 21% resolve to COSYdictionary ids, 345 carry `pending:` ids
 (the dictionary lacks most B1 vocabulary - intanto, racconto, episodio are all missing). The plan
 returned the capacity finding that shapes the method: 7.7 blocks per lesson against a five-question
 slot means 2,378 returns demanded and 320 available, so a 65-lesson course can hold ~64 blocks at
@@ -389,7 +389,7 @@ curriculum `teacher_notes`, and the same questions on deck slide 2 in a blockquo
 The retrieval set now reaches the curriculum's own field. `scripts/wire-recycled-ids.py` (npm
 `wire:recycled-ids`, `--course`) parses `returns:` out of `teacher_notes` and writes the same block list into
 `recycledIds`, so the record is not prose: 14 Italian B1 lessons carry 3-8 blocks each. `--verify` resolves every
-block - `grammar:<id>` against the manual's topics page, `cosydata:<id>` against the dictionary - and finds 0
+block - `grammar:<id>` against the manual's topics page, `cosydictionary:<id>` against the dictionary - and finds 0
 unresolved; 9 blocks carry a `pending:` id, the same gap the chunk registry records. `tests/recycled-ids.test.js`
 holds the three-way agreement (curriculum field, parsed note, and the deck's `recycling.priorBlocks`, joined by
 title because lesson numbers restart inside every unit). The committed Italian B1 decks already carry the sets, so a
@@ -707,7 +707,7 @@ practice, `What is it? It is …` with `but`/`or`, gender, sounds, the menu + fr
   hand) and thank you/please (both hands at the chest).
   `shared/css/lesson-skin.css` centres a `cosy-image` (`margin-inline: auto`); the classroom's
   global `img { display: block }` used to leave the picture left-aligned under a centred caption.
-- **The same words carry the same artwork in COSYdata.** A vocabulary entry may hold
+- **The same words carry the same artwork in COSYdictionary.** A vocabulary entry may hold
   `"image": "images/words/greeting-1-hello.png"`; `shared/dictionary-ui.js` renders it in the entry
   card's framed plate (`40 px`, `object-fit: contain`) and falls back to the emoji. The field is in
   the schema already and `build-search-index.js` now copies it into the lightweight entries, so
@@ -735,7 +735,7 @@ practice, `What is it? It is …` with `but`/`or`, gender, sounds, the menu + fr
   French and Russian already used unit 0, so every existing unit number *and* roadmap `section` there
   was shifted by one; `scripts/data/unit-metadata.json` was shifted with them, and
   `tests/curriculum-metadata.test.js` now expects 24 French A1 units.
-- Only English carries `vocabularyIds` on the lesson; the id map for the other four needs COSYdata,
+- Only English carries `vocabularyIds` on the lesson; the id map for the other four needs COSYdictionary,
   which is not checked out here.
 
 ## "This lesson could not be loaded" — how to read it
@@ -876,7 +876,7 @@ the main list. A `EXTRA_WORDS` table that made the lesson thirteen words (adding
 upstream and dropped here; `tests/week1-lesson-content.test.js` now asserts the eleven-word order for
 the word list and the picture row, so a later edit cannot reshuffle one without the other. `WORDS` in `week_decks/l4_family.py` carries `(word, (scene, icon), definition,
 example)` and `POS` carries the gender for fr/it/ru/el — the deck shows «nom masculin», not «noun»,
-because a COSYdata id ends in `:noun` for every noun in the export and that tag never overrides an
+because a COSYdictionary id ends in `:noun` for every noun in the export and that tag never overrides an
 authored one. Where the sense matters and the export files two records, name it in `_SENSE` in
 `week_decks/common.py` — `('en', 'cold')` is the only entry, because the export lists the illness
 before the temperature and the last record wins.
@@ -938,14 +938,14 @@ They are the only two that use `SLIDES`, a list of `(title, stage, [blocks])`, b
 order is not the order the other lessons use: lesson 1 puts the menu picture before its word list and
 a quiz before the rule. `common.block_element()` renders one block; the block list keeps the order
 verbatim. The transcription is verified by rebuilding and comparing the XML trees — the only
-differences allowed are the added `cosydata` attribute, `cosy-text type=strong` written as
+differences allowed are the added `cosydictionary` attribute, `cosy-text type=strong` written as
 `<strong>` (the renderer emits the same tag), an empty `<cosy-input/>` written with a closing tag,
 and whitespace inside a blockquote (`lesson-skin.lines()` trims it).
 **Slide ids are data.** Lessons 1 and 2 shipped with `w1l1-s3`, and `classroom-persistence` asserts
 the cool-down id because homework assignments and saved answers store those strings. `Deck(..., ids=)`
 lets a module keep its published ids; do not let a rebuild renumber them.
 **The links are the point of the port.** 15/18, 15/16, 13/18, 10/16, 14/19, 10/16, 11/18, 10/16,
-11/18, 9/16 rows carry a COSYdata id (en/fr/it/ru/el for lesson 1, then lesson 2). Six ids in the old
+11/18, 9/16 rows carry a COSYdictionary id (en/fr/it/ru/el for lesson 1, then lesson 2). Six ids in the old
 lesson 1 pointed at records that do not exist (`en:hello:phrase`, `en:goodbye:phrase`, `en:yes:phrase`,
 `en:no:adverb`, `en:please:phrase`, `en:sorry:phrase`); the export files those words as
 `interjection`, and `check_links()` now fails the build on any id the export lacks. The rows left
@@ -993,7 +993,7 @@ now `<cosy-gap/>`, an inline element, and the duplicate box is gone: the learner
   `scripts/content/gap_boxes_in_dialogues.py --write` (idempotent, 30 decks): it converts the
   underscores and removes the unkeyed `cosy-input` whose placeholder repeated the same sentence.
   Do not rebuild the week decks to fix a blank: `build_week_decks.py` pulls definitions and examples
-  from the COSYdata checkout, so a full rebuild also rewrites vocabulary lines (and can change a
+  from the COSYdictionary checkout, so a full rebuild also rewrites vocabulary lines (and can change a
   sense — `name` comes back as the verb). Land that as its own change, with the diff read.
 - **The founder's lesson editor carries it both ways**: `catalog-lesson-view.js` shows a gap as
   `______` in the edit field and writes `<cosy-gap/>` back, so an edit cannot turn the box into
@@ -1229,7 +1229,7 @@ thing that separates the two A2 courses now, so retiring the coursebook is a man
 
 The theme id registry is `cefr/data/themes.json`: 22 themes, `t01` (Identity and personal details) to `t22`
 (Language and communication). Curricula use exactly those 22 ids, none missing and none unused — the earlier
-doubt about `t15`, `t17`, `t19` and `t22` came from looking them up in COSYdata, which numbers a *different*
+doubt about `t15`, `t17`, `t19` and `t22` came from looking them up in COSYdictionary, which numbers a *different*
 taxonomy the same way: its `macro_domains` run `t01`-`t13` and mean other things (`t05` is Food on the platform
 and SOCIETY there). Never join the two repositories by theme id; go through the name or a written mapping.
 
@@ -1257,12 +1257,12 @@ did.
 The theme spine is `scripts/data/theme-crosswalk.json`: the platform's 22 themes on one side, the
 dictionary's 25 vocabulary themes on the other, with `exact`, `split`, `diffuse` or `gap` on every row.
 `tests/theme-crosswalk.test.js` checks the file's structure, `npm run audit:theme-crosswalk` checks it
-against a COSYdata checkout. The split it records is a division of labour, not a defect: `t01–t22` is the
+against a COSYdictionary checkout. The split it records is a division of labour, not a defect: `t01–t22` is the
 course key (a unit declares `theme: "t15"`) and the dictionary taxonomy is the supply key (which entries
 the unit may draw), and `cefr/data/themes.json` is a level-by-level gloss of the first, not a copy of the
 second. `t21` looked like the only gap and was not: the dictionary already held 183 `philosophy /
 ethics_morality` entries, but the legacy crosswalk sent `philosophy` to `V20.01–V20.03` (everyday gadgets)
-and `religion` to `V21.01–V21.02` (recycling), so the B1 ethics unit could not find its own words. COSYdata
+and `religion` to `V21.01–V21.02` (recycling), so the B1 ethics unit could not find its own words. COSYdictionary
 taxonomy v1.2 added `V25 Values, ethics & beliefs` and re-pointed both. A crosswalk generated by keyword
 overlap reports a missing theme where it has mis-filed one.
 
@@ -1534,7 +1534,7 @@ B2 is still 7/13 slots because t13 was already
 claimed by unit 8, so this change buys coherence, not coverage - which is the point of a recut and the reason
 the slot count is the wrong instrument for judging one.
 
-Two reports regenerate with unrelated drift and were left alone: `audit:themes` drops the COSYdata macro-domain
+Two reports regenerate with unrelated drift and were left alone: `audit:themes` drops the COSYdictionary macro-domain
 table and `status:coverage` reports `general-ru-a1` grammar-only as 0 and adds `general-it-a1`. Only the t13
 count was corrected by hand. Refresh them in their own change.
 
@@ -1542,7 +1542,7 @@ count was corrected by hand. Refresh them in their own change.
 
 `npm run build:vocab-manual -- --lang it --level a2 --write` -> `manuals/it/vocabulary/a2/generated/`. One page per
 theme, every entry of that level, every row carrying `data-vocab-id`; the word, form, gender, transcription,
-definition and example come from COSYdata, so the page cannot drift from the dictionary. Theme titles come from
+definition and example come from COSYdictionary, so the page cannot drift from the dictionary. Theme titles come from
 `scripts/data/theme-labels.json`; a theme without a label prints its slug and is reported, rather than becoming an
 English heading on a monolingual page.
 
@@ -1585,7 +1585,7 @@ flashcards found that directory to be the only one affected.
 
 `npm run audit:spiral` -> `docs/THEME_SPIRAL.md` compares the spiral `cefr/data/themes.json` declares with the one the
 curricula deliver. A unit carries one `theme`, so the delivered spiral is countable: which levels of which language
-have a unit for each of the 22 themes, how many words that unit teaches, and where those words are filed in COSYdata.
+have a unit for each of the 22 themes, how many words that unit teaches, and where those words are filed in COSYdictionary.
 `Nw N↓` is N words with N % of them filed below the lesson's band; `–↓` means fewer than 20 resolved items, which
 cannot carry a verdict.
 
@@ -1602,7 +1602,7 @@ units per level next to the grid so the two causes stay apart.
 ## The vocabulary manual is a slice, not the book
 
 `scripts/audit-vocab-manual-links.py` (`npm run audit:vocab-manual`) asks the question the architecture rests on:
-does a vocabulary manual row point at the COSYdata entry it restates? The manual has three markup families -
+does a vocabulary manual row point at the COSYdictionary entry it restates? The manual has three markup families -
 `span.vocab-word` table rows (English), `div.v-word` cards (French, Greek, Russian) and `div.word` flashcards
 (Italian) - and until this run **none of them carried an id**. The script now writes `data-vocab-id` on every row the
 dictionary resolves and `data-vocab-ids` (one id per word) on a row that holds several, and never touches the text.
@@ -1610,7 +1610,7 @@ dictionary resolves and `data-vocab-ids` (one id per word) on a row that holds s
 The measurement is the finding: **2 740 rows over 267 pages, 2 271 linked (83%)**, 179 merged rows whose 493 words
 resolve 332 times, 432 words the dictionary does not hold. English holds 1 877 of the rows from A1 alone and Italian,
 Spanish and Portuguese 100 each, while the curricula declare 16 062 vocabulary items. A vocabulary reference for
-A1-C2 cannot be a few hundred hand-listed rows: it has to be projected from COSYdata, which already holds the words,
+A1-C2 cannot be a few hundred hand-listed rows: it has to be projected from COSYdictionary, which already holds the words,
 their levels and their themes. `docs/VOCAB_MANUAL_LINKS.md` carries the per-language table.
 
 **1 298 of the English rows sit on pages whose definitions are the generator's filler** - `Essential A1 vocabulary
@@ -1625,27 +1625,27 @@ in `build-vocab-id-map.py`, then sorts every unresolved item into inflected (the
 metalanguage (the words a grammar syllabus uses about itself) and content (a real gap).
 
 The result is not a matcher problem. Inflection accounts for 36 items across five courses; the gaps are content:
-1 325 items, including 378 of Italian B1's 520 and 357 of Greek A2's. COSYdata holds 13 473 English entries, 3 728
+1 325 items, including 378 of Italian B1's 520 and 357 of Greek A2's. COSYdictionary holds 13 473 English entries, 3 728
 Italian and 1 684 Greek -- and the Greek dictionary lacks even *άλφα* and *ήχος*. No rule matches a word that was
 never written, so the fix is authoring entries, not tightening the matcher.
 
 105 of the gap items are grammar metalanguage (87 in Greek A1, 13 in Greek A2, 5 in Italian A1/A2). They do not
-belong in the learner dictionary: no COSYdata language has an entry for *conjugaison* or *πτώση*, and an A1 word
+belong in the learner dictionary: no COSYdictionary language has an entry for *conjugaison* or *πτώση*, and an A1 word
 list that offers *υποτακτική* is not an A1 word list. They are scaffolding, their home is the glossary of the
 grammar manual page that teaches the term, and the report therefore also gives `resolved of linkable`, which
 leaves them out of the denominator (Greek A1 52 % instead of 43 %). The rest -- 1 325 content items -- is the
 real dictionary backlog.
 
-Two batches of that backlog are written: 34 Greek A1 entries in COSYdata (`vocabulary/el/a1/{education,general,
+Two batches of that backlog are written: 34 Greek A1 entries in COSYdictionary (`vocabulary/el/a1/{education,general,
 communication,descriptors,grammar}`, commit 9014162) -- the 24 letters plus ήχος, θέση, νόημα, ρόλος, σειρά,
 άνθρωπος, ομάδα, λέγομαι, έτοιμος, καλά. That moved Greek A1 from 40 % to 43 % resolved and 48 % to 52 % of
-linkable, and cut its content gap from 219 to 201. Two COSYdata rules cost a round trip each: a countable noun at
+linkable, and cut its content gap from 219 to 201. Two COSYdictionary rules cost a round trip each: a countable noun at
 A1 must carry `plural_form` and an invariable noun must not, and a transcription equal to the id slug is
 flagged as pseudo-transcription (Greek letter names take a stress mark anyway: `/ˈmi/`). Any branch that
 regenerates the indexes must be cut from current main -- a branch built on stale indexes conflicts on every
 generated file.
 
-The second batch (COSYdata d0e58df) added 96 more Greek A1 entries -- the particles να θα δεν μην ας and the
+The second batch (COSYdictionary d0e58df) added 96 more Greek A1 entries -- the particles να θα δεν μην ας and the
 pronoun τίποτα, the connectors, 20 adverbs, the time words, the abstract nouns the units name, the culture
 shelf and the everyday words -- and moved Greek A1 from 43 % to 64 % resolved, 48 % to 77 % of linkable, and
 its content gap from 201 to 92; Greek A2 went from 30 % to 41 %. Two traps: a Greek lemma may already exist
@@ -1654,15 +1654,15 @@ under the other spelling (`άνδρας` in `vocabulary/el/a1/family.json`, so `
 they sit in the quality baseline rather than carrying false IPA. Writing entries changes resolution only: the
 course vocabulary count stays at 520 items per level, so the percentages move while the basis does not.
 
-A third Greek batch (COSYdata 38cc50) added the quantifiers, `δικός`, `κατάληξη`, `χρόνος`' neighbourhood and
+A third Greek batch (COSYdictionary 38cc50) added the quantifiers, `δικός`, `κατάληξη`, `χρόνος`' neighbourhood and
 the feminine/neuter forms of `εύκολος`/`δύσκολος`: Greek A1 is now 72 % resolved and 85 % of linkable, 63
-content gaps, after 40 % at the start. COSYdata schema traps, each one a wasted validation cycle: `theme` and
+content gaps, after 40 % at the start. COSYdictionary schema traps, each one a wasted validation cycle: `theme` and
 `sub_theme` must be a pair listed in `schemas/themes.json` (not invented sub-themes such as `grammar/quantifiers`);
 `plural_form` is rejected on a determiner, which keeps its plural in `related_forms`; an entry needs `antonyms`
 unless it carries `status: needs_review` or `no_antonym`; and the `a1` shelf is easy to miss -- `χρόνος`
 lived there with the regular plural `χρόνοι`, so the course form `χρόνια` belongs in `related_forms`.
 
-The first Italian batch (COSYdata bfd1d0d, 36 entries) went into the existing `vocabulary/it/a2/*.json` files, one
+The first Italian batch (COSYdictionary bfd1d0d, 36 entries) went into the existing `vocabulary/it/a2/*.json` files, one
 theme pair per file, and took Italian A2 from 54 % to 63 % resolved and from 230 to 184 content gaps; Italian A1
 rose with it, 75 % to 77 %, because A1 recycles A2 words. Italian adds three rules to the Greek list: an
 uncountable noun may not carry `plural_form`, `aspect` is `imperfective|perfective|biaspectual|stative|action|both`
@@ -1677,7 +1677,7 @@ imperatives) and went 72 -> 74 % resolved, 85 -> 88 % of linkable, gaps 63 -> 50
 `scripts/build-form-lemmas.py` already read every table the registry offers. That is the pattern to reach for:
 extend the registry, re-run the form build, and the matcher follows.
 
-A fifth round (COSYdata 32 997 entries) added the comparison words (`πιο`, `τόσο`, `όσο`, `καλύτερος`,
+A fifth round (COSYdictionary 32 997 entries) added the comparison words (`πιο`, `τόσο`, `όσο`, `καλύτερος`,
 `χειρότερος`), `εκείνος` with its forms, `αρχαίος`/`σύγχρονος` and `απαγορεύω`: Greek A1 is 76 % resolved, 90 %
 of linkable, 41 content gaps, against 40 % and 219 gaps at the start.
 
@@ -1691,7 +1691,7 @@ Remaining Greek A1 gaps are metalanguage (`κτήση`, `υπερθετικός`
 (`δικός μου`, `μου αρέσουν`, `ποιος από`, `θέλω να`), the article and pronoun forms (`τον`, `την`, `σας`, `τους`),
 and `έλα`, whose verb `έρχομαι` is not in the top-40 concepts.
 
-The first Italian B1 batch (COSYdata 6edd0ec, 42 entries) took B1 from 29 % to 40 % resolved and from 364 to 308
+The first Italian B1 batch (COSYdictionary 6edd0ec, 42 entries) took B1 from 29 % to 40 % resolved and from 364 to 308
 content gaps; A2 followed to 65 %. Reading B1's 364 items before writing was the useful step: they were not a
 random hole but three groups -- the vocabulary of narration (`racconto`, `sfondo`, `svolta`, `antefatto`), the
 vocabulary of the press (`conferma`, `smentita`, `indiscrezione`, `secondo le fonti`), and the connectors that hold
@@ -1704,9 +1704,9 @@ double consonant must spell it (`sopraˈttutto`), which the pseudo-transcription
 
 `shared/top10-verbs.json` now allows `languages[<lang>].variants`, a list of single-verb tables beside the merged one,
 because a shared concept often merges two verbs of a language (`parlare / dire`, `guardare / vedere`,
-`κοιτάζω / βλέπω`). Twenty variants landed in COSYdata b813a94 and cleared exactly the four items the merged tables
+`κοιτάζω / βλέπω`). Twenty variants landed in COSYdictionary b813a94 and cleared exactly the four items the merged tables
 had blocked (Greek *είδα, είπα, κοίτα, πες*). The registry carries six form slots: `present`, `past`, `imperative`,
-`congiuntivo_presente`, `congiuntivo_imperfetto`, `condizionale` -- 634 tables after COSYdata c1e7bc0 gave eleven
+`congiuntivo_presente`, `congiuntivo_imperfetto`, `condizionale` -- 634 tables after COSYdictionary c1e7bc0 gave eleven
 Italian verbs their moods.
 
 The Italian mood round moved B1 only 40 -> 42 % for thirty-three tables, and the reason is worth keeping: B1's
@@ -1714,7 +1714,7 @@ remaining items are mostly **phrases** built on those forms (`che io sia`, `avre
 a form map cannot match a phrase. Paradigms are still the right investment -- every drill and comparison reads
 them -- but the audit number will not show it, so do not judge a table by the percentage it moves.
 
-Italian B1 then went 42 -> 68 % in one round of 123 entries (COSYdata 1a5a40f), because the 293 gaps turned out to be
+Italian B1 then went 42 -> 68 % in one round of 123 entries (COSYdictionary 1a5a40f), because the 293 gaps turned out to be
 thirteen units of ordinary thematic vocabulary: degree words (`piuttosto`, `alquanto`, `notevole`), the alterati the
 u07 lesson teaches as word formation (`librone`, `gattino`, `giornataccia` -- each entry noting its suffix), the
 work-application lexicon, the news lexicon, the environment and heritage lexicon, the study and writing lexicon, and
@@ -1726,7 +1726,7 @@ Four validator traps in that round, worth having in one place: `plural_form` is 
 file is reported as such, which caught a doubled `riassunto` from two inconsistent tuples in my own script.
 
 The audit now covers Russian A1 (`general-ru-a1`), which had never been measured: 868 items, 69 % resolved, 262
-content gaps at the first run, 83 % and 138 gaps after 96 entries (COSYdata b364968). Russian needed three things in
+content gaps at the first run, 83 % and 138 gaps after 96 entries (COSYdictionary b364968). Russian needed three things in
 `scripts/audit-vocab-links.py`: a `METALANGUAGE['ru']` list, a `ENDINGS['ru']` table (nominal plurals and cases,
 adjective endings, verb present and past) and the course id in `COURSES`. Russian entries live in the flat
 `vocabulary/ru/a1/` folder, not in per-theme directories like Italian and Greek.
@@ -1777,7 +1777,7 @@ The report's prose is generated from the run, not typed. It used to carry hardco
 next round -- the same failure mode as a deck that copies a manual page at build time.
 
 Russian A2 was the largest single block in that sweep (332 gaps of 518 items) and the first one written after it:
-110 entries (COSYdata 6851a85), 33 -> 67 %, gaps 332 -> 156. The batch follows the course's units -- time and past
+110 entries (COSYdictionary 6851a85), 33 -> 67 %, gaps 332 -> 156. The batch follows the course's units -- time and past
 narrative, plans and results, routes, housing, health, consumer and repairs, work, education, theatre and film,
 weather and ecology -- and every entry takes its theme pair from the file it goes into rather than naming one.
 Reading the pair out of the target file is what stops the two mistakes that have cost rounds before this: the Greek
@@ -1788,7 +1788,7 @@ Russian slugs are also a trap in a way Italian and Greek are not: I wrote nine i
 both. The ids are `dlitelnost`, `pereyti`, `podekhat`, `pereutomleniye`, `kvitantsiya`, `obsuzhdeniye`,
 `kursovaya`, `stsena`, `syuzhet`.
 
-French B1 was next and it was the weakest published level: 127 entries (COSYdata 023a19d), 23 -> 49 %, gaps
+French B1 was next and it was the weakest published level: 127 entries (COSYdictionary 023a19d), 23 -> 49 %, gaps
 383 -> 245. Its nine units are argumentation, feelings, discourse frames, argument verbs, job application, media,
 film and heritage, and environment. The batch moved the neighbouring French courses too -- A2 41 -> 45, B2 11 -> 16,
 C1 18 -> 24, C2 11 -> 15 -- because a dictionary entry is not level-bound: *priorité* written for B1 also resolves
@@ -1948,7 +1948,7 @@ lesson for lesson.
 
 `scripts/audit-vocabulary-level.py` (`npm run audit:vocabulary-level`) asks a question the resolution count
 cannot: the words a lesson teaches, are they at the lesson's level? 8 634 of 16 062 general-track items resolve
-to a COSYdata entry, and each entry names the band it is filed under.
+to a COSYdictionary entry, and each entry names the band it is filed under.
 
 The two drifts it finds are opposite. At the entry band the curriculum reaches past the dictionary: 34 % of
 French A1 items are filed at A2 or above, 30 % of Russian, 18 % of English and Italian. Above B2 the direction
@@ -1977,7 +1977,7 @@ which is the "functional CEFR" argument, now with a list behind it.
 A proposal is a question to the editor, not a verdict: `accent` at A1 is the regional accent and the B2 entry is the
 metalinguistic one, and only a reader can say whether to move the entry, split it, or leave it.
 
-**Applied.** 107 of the 111 rows were accepted in COSYdata (`scripts/relevel-entries.cjs` +
+**Applied.** 107 of the 111 rows were accepted in COSYdictionary (`scripts/relevel-entries.cjs` +
 `scripts/data/relevel-plan.json`, which carries a reason per row) and the four refused ones are recorded with their
 reasons in `scripts/data/level-refile-exceptions.json`, so the report reads **0 proposed, 4 refused** and the drift
 audit's `above` share fell with it: en 10 % -> 9 %, fr 23 % -> 17 %, ru 16 % -> 12 %, it 15 % -> 13 %, el 4 % -> 3 %.
@@ -2037,7 +2037,7 @@ The hand-written `topics/` layer was measured as 4 rows until the family pattern
 mark the headword `<strong class="word">…</strong>`, and `FAMILIES` knew only `span.vocab-word`, `div.v-word` and
 `div.word`, so 413 of 414 pages read as empty. With the pattern widened the layer is 7 171 rows over 361 pages and
 `--write` stamped 4 321 ids in one run (fr 237 -> 2 619 linked, ru 88 -> 2 027): 6 593 of 7 171 rows carry
-`data-vocab-id`, and the 615 that do not are words COSYdata lacks - the same gap `VOCAB_LINKS` counts from the other
+`data-vocab-id`, and the 615 that do not are words COSYdictionary lacks - the same gap `VOCAB_LINKS` counts from the other
 side. `tests/vocab-manual-links.test.js` now has a fixture in the house markup, because a report that says "the link
 does not exist" is the one thing an audit must not get wrong in the quiet direction.
 
@@ -2045,14 +2045,14 @@ Two more shapes were read as words and are not: `<span class="antonym">≠ small
 its opposite, and the extractor stops at the first `</span`, so the annotation arrives unterminated) and a `UK`/`US`
 tag after the headword (`cinema UK`). Stripping both took English from 1 684 to 1 760 linked rows and its unresolved
 count from 164 to 88. The 513 words that remain are `docs/MANUAL_VOCAB_BACKLOG.md`, written by the same run: the
-authoring list for COSYdata, grouped by language and level, which is the manual's side of the gap `VOCAB_LINKS`
+authoring list for COSYdictionary, grouped by language and level, which is the manual's side of the gap `VOCAB_LINKS`
 counts from the courses' side. It also exposes page defects rather than dictionary gaps - French rows whose headword
 is the placeholder `Terme`, `la food_drink`, `l' algorithmes` - so read the list before authoring from it.
 
 `scripts/build-vocab-manual.py --lang <l> --level <v> --write` writes `manuals/<l>/vocabulary/<v>/generated/`: one page
 per theme, one flashcard per dictionary entry, each carrying `data-vocab-id`. Twenty-three sets are projected - every
 level the dictionary can fill: en a1-c2, fr a1-c2, ru a1-c2, it a1-b1, el a1-a2 - 549 files (526 word pages plus 23
-theme indexes), 25 768 rows, and 0 rows naming an id that COSYdata does not hold. `npm run audit:vocab-manual` now
+theme indexes), 25 768 rows, and 0 rows naming an id that COSYdictionary does not hold. `npm run audit:vocab-manual` now
 measures the other direction too, which nothing did before: every entry at those levels appears in its level's pages,
 25 768 of 25 768, 0 missing. A1 is folded into A1 on both sides - `OWN_BANDS` in the builder, the same table copied in
 the audit - because the platform has no A1 course and the entry band is A1. English is 13 605 of those rows over 201 pages, and it is the only language
@@ -2081,7 +2081,7 @@ which exists for Italian and Greek only, so French, Russian and English anchors 
 
 `npm run audit:unit-themes` -> `docs/UNIT_THEME_LEXICON.md`. A unit declares one of the 22 CEFR themes; this asks
 whether that theme is the one its words actually belong to, walking unit vocabulary -> dictionary entry -> theme slug
--> V code -> platform theme through COSYdata's `taxonomy/crosswalk-themes.json` and `scripts/data/theme-crosswalk.json`.
+-> V code -> platform theme through COSYdictionary's `taxonomy/crosswalk-themes.json` and `scripts/data/theme-crosswalk.json`.
 291 units carry a theme, 194 are judged (at least 8 attributable words), and in 98 of them (51 %) the declared theme is
 the dominant one. The 97 unjudged units are the honest part: a share computed on three words is not evidence.
 
@@ -2106,11 +2106,11 @@ section that lists units waiting for a filing is short: one unit, Russian C1 `П
 `general/miscellaneous`. The 6 356 missing words are the authoring backlog, and it is the largest single number in the
 report.
 
-The first run of this audit read 17 % and was measuring a broken crosswalk rather than the curricula. COSYdata's
+The first run of this audit read 17 % and was measuring a broken crosswalk rather than the curricula. COSYdictionary's
 `taxonomy/crosswalk-themes.json` had been written against an earlier numbering of `taxonomy/themes.json`: `housing`
 named V03.01/V03.02 (cardinal numbers, prices) with the note "Home, rooms, furniture, chores", and 22 of the 46 slugs
 pointed at the wrong theme. Every id existed, so schema validation and referential integrity both passed. The fix is
-`scripts/check-crosswalk-themes.cjs` in COSYdata, which compares the *name* of each target with the slug it is meant
+`scripts/check-crosswalk-themes.cjs` in COSYdictionary, which compares the *name* of each target with the slug it is meant
 to describe and runs inside `npm run validate`; against the old file it reported 22 problems.
 
 `communication` was the second finding: 5 634 entries across en/fr/it/ru, 96 % of them sub-theme `general`, and the
@@ -2165,9 +2165,9 @@ Lesson 1 has two pages, and the first is the vocabulary the classroom itself is 
 `fr-a1-w1-hw-mots-de-la-classe.xml` (order 1, `week_decks/hw_fr_mots_de_la_classe.py`) teaches
 `écouter, lire, écrire, parler` with four commissioned drawings in `lessons/_media/skills/`
 (`listen.png`, `read.png`, `write.png`, `speak.png`, in the order the owner gave them). One figure per
-verb, black line art with the teal accent; the same four files are copied into COSYdata
+verb, black line art with the teal accent; the same four files are copied into COSYdictionary
 `images/words/`, and the four entries carry `"image"` so the word card shows the same picture. The
-page is the standard homework shape: match board → four rows with `cosydata` ids → verb ↔ body-part
+page is the standard homework shape: match board → four rows with `cosydictionary` ids → verb ↔ body-part
 pairs → the `vous` imperative table (`Écoutez, Lisez, Écrivez, Parlez`, the form every later page uses)
 → pairs of the four instructions → a listening check → seven self-checks → the essay (four sentences,
 one per verb). `lesson-skin.js` credits `lessons/_media/skills/` to Gemini like the other commissioned
@@ -2255,7 +2255,7 @@ place, « est » locates a known one, plus the five prepositions and « de + le 
 
 Every vocabulary page ends with a word ↔ gloss matching built by `add_board()` in
 `week_decks/common.py`; it fails the build if a board uses a word the slide does not teach or two
-words share a gloss. The glosses are authored, not taken from COSYdata: the export's definitions are
+words share a gloss. The glosses are authored, not taken from COSYdictionary: the export's definitions are
 dictionary prose («Mammifère domestique fidèle ami de l'homme») and too hard for A1. Lesson 4 cannot use a gloss board — its words
 are the ten digits — so it carries eight sums in words instead (`xx-w1l4-sums`), each with a different
 result so the board cannot be solved by elimination. Lessons 5 and 6 (week 2) gloss what the person
@@ -2682,14 +2682,14 @@ committed copies had drifted for four datasets before this existed. Never hand-e
 `docs/cefr-syllabus-and-vocabulary-architecture.md` holds the measured state of the three
 repositories plus the proposed level model. Facts worth remembering before touching vocabulary:
 
-- COSYdata is theme-organised at every level for English only. FR/RU/IT/EL collapse above A2 into
+- COSYdictionary is theme-organised at every level for English only. FR/RU/IT/EL collapse above A2 into
   POS buckets (`noun.json`, `verb.json`, `idiom.json`), and B1+ is mostly a fixed idiom quota of
   about 160 per level: FR B1 278 entries of which 164 idioms, so 114 real items for a 65-lesson B1.
 - The curriculum and the dictionary are parallel lexicons. Exact-form overlap between curriculum
   `vocabulary` items and the dictionary: EN 97/84/83/80/74/61 % (A1→C2), FR 38/19/6/12/9 % (A2→C2),
   RU 25/25/14/6/11/7 %, IT 69/51/25 % (A1→B1), EL 39/28 % (A1→A2). RU survives 5-char stemming,
   so it is not an inflection artefact.
-- The COSYdata -> vocabulary manual id link exists, and the earlier note that `data-vocab-id` is "absent everywhere"
+- The COSYdictionary -> vocabulary manual id link exists, and the earlier note that `data-vocab-id` is "absent everywhere"
   was wrong. The audit now counts both layers separately, so the number is a measurement: 526 generated word pages,
   25 768 rows, every row stamped, and all 25 768 dictionary entries at those levels projected (the only generated
   pages without an id are the 23 `generated/index.html` theme lists, which hold no words). The hand-written
@@ -2718,7 +2718,7 @@ repositories plus the proposed level model. Facts worth remembering before touch
   deletions. Inserting metadata must not move pre-existing unit keys: A1 units carry `num`, `id`,
   `label`, `color`, `arc`, `lessons_count` around `title`, and rebuilding the dict naively
   reorders them (that produced 119 deletions on the first attempt).
-- `scripts/build-vocab-id-map.py --cosydata ../COSYdata --course general-fr-b1 --write` produces
+- `scripts/build-vocab-id-map.py --cosydictionary ../COSYdictionary --course general-fr-b1 --write` produces
   `docs/vocab-id-map/mapping-<course>.json` and `review-<course>.csv`, keyed by
   `<lang>/<track>/<LEVEL>/uNN-lNN` like the grammar-id reviews. Statuses: exact, normalized,
   related, missing.
@@ -2728,7 +2728,7 @@ repositories plus the proposed level model. Facts worth remembering before touch
 - `related` matching is deliberately strict (prefix + known ending) after edit-distance candidates
   produced noise (raison->raisin, pétition->petit). Precision over recall.
 - Tests `tests/curriculum-metadata.test.js` and `tests/vocab-id-map.test.js` guard the metadata,
-  the artifact shape and the FR B1 pilot; `npm run audit:lexicon` needs the COSYdata/COSYmanuals
+  the artifact shape and the FR B1 pilot; `npm run audit:lexicon` needs the COSYdictionary/COSYmanuals
   checkouts and is not part of `validate`.
 - B1 theming extended to English (units 1-10; unit 11 "Additional Legacy Topics & Draft Lessons"
   is deliberately left unthemed, 40 lessons) and Russian (13 units, native macro-functions).
@@ -2864,13 +2864,13 @@ cannot drift again. Applying
   (only units 8-13 carry a topic), so IT covers 5/13 slots. Do not invent a theme to fill a cell.
 - Pipeline is now closed: `scripts/apply-vocab-ids.py` reads the `decision` column of a review
   sheet and writes `vocabularyIds` after `vocabulary`, dry-run by default, idempotent, rejecting
-  unknown ids with `--cosydata` (exit 2, nothing written). Decisions: empty=pending, `accept`,
+  unknown ids with `--cosydictionary` (exit 2, nothing written). Decisions: empty=pending, `accept`,
   `accept <id>`, `author`, `replace`, `skip`. Tests spawn the script on a temp copy
   (`tests/apply-vocab-ids.test.js`, skipped when python3 is absent).
 - `build-vocab-id-map.py --backlog-out` exports the unresolved items grouped by unit and theme
-  (`docs/vocab-id-map/backlog-general-fr-b1.json`, 423 items) for COSYdata authoring.
+  (`docs/vocab-id-map/backlog-general-fr-b1.json`, 423 items) for COSYdictionary authoring.
 - `npm run audit:vocab-ids-curriculum` -> `docs/VOCAB_IDS_CURRICULUM.md` measures the third leg: **0 of
-  5 188 lessons in 123 curricula cited a COSYdata id**, because `vocabularyIds` was optional and nothing
+  5 188 lessons in 123 curricula cited a COSYdictionary id**, because `vocabularyIds` was optional and nothing
   counted it. The pilot is now real rather than planned: the French B1 review sheet was reviewed for the
   exact and normalised rows (288 of 520 accepted, the 12 `related` left for a reader and 220 missing) and
   `apply-vocab-ids.py --write` put them on 64 lessons, so the platform leg reads 64 lessons and 288 ids,
@@ -3521,8 +3521,8 @@ gap-fill and matching are gated the same way. The default demo URL is
 `#/deck?file=data%2Flessons%2Fdemo-en-b1.xml`.
 
 Inline `<term lookup="…">` becomes `{ type: 'term', value, lookup }`; the renderer links it to
-`https://cosylanguages.github.io/COSYdata/?q=<term>`. The parser deliberately does not fetch the
-dictionary: resolution belongs to the runtime, and `lookup` is its hint (COSYdata dictionary,
+`https://cosylanguages.github.io/COSYdictionary/?q=<term>`. The parser deliberately does not fetch the
+dictionary: resolution belongs to the runtime, and `lookup` is its hint (COSYdictionary dictionary,
 COSYtools verb + preposition engine). `<vocab-list>` items keep `word`, `pos`, `lookup` and
 `definition` for the same reason.
 
@@ -3572,13 +3572,13 @@ Deck page link to the demo (`demo-en-b1`).
 - **Keyboard.** ArrowLeft/ArrowRight move the class for teachers only, except while an input,
   textarea, select or contenteditable has focus. Student navigation is through the buttons/stepper.
 - **Dictionary and verbs.** `web/src/config/ecosystem.js` mirrors
-  `COSYlanguages/js/core/config.js` (`COSYdata` and `COSYtools` production bases, local/preview
-  bases, `VITE_COSY_DATA_URL` / `VITE_COSY_TOOLS_URL` and `window.COSY_CONFIG.urls` overrides).
-  `web/src/services/cosyLookup.js` reads COSYdata `vocabulary/<lang>/index.json` plus entry files
+  `COSYlanguages/js/core/config.js` (`COSYdictionary` and `COSYtools` production bases, local/preview
+  bases, `VITE_COSY_DICTIONARY_URL` / `VITE_COSY_TOOLS_URL` and `window.COSY_CONFIG.urls` overrides).
+  `web/src/services/cosyLookup.js` reads COSYdictionary `vocabulary/<lang>/index.json` plus entry files
   for definitions, POS, transcription and examples; it reads COSYtools `shared/data/verbs-<lang>.json`
   for conjugation tables and the per-language verb + preposition engine
   (`tools/en/verb-prep`, `tools/fr/regime`, `tools/it/reggenza`, `tools/el/syntaxi`) for patterns,
-  rules and mistakes. A non-Latin term falls back to COSYdata `flat-index.json`. The service keeps
+  rules and mistakes. A non-Latin term falls back to COSYdictionary `flat-index.json`. The service keeps
   promise caches for JSON files and completed lookups, so a repeated lookup in the same lesson is
   immediate. The sidebar shows a loading skeleton and a “not found in either repository” state.
   Lookups are runtime-only; the XML keeps `lookup` as a hint and never embeds a definition.
@@ -3611,7 +3611,7 @@ student's own session, then shows the target and assigned slide ids in the teach
 says persistence is unavailable rather than failing silently.
 
 `/dashboard` (`web/src/pages/Dashboard.jsx`) shows past lessons with saved-word flashcards linked to
-COSYdata, pending homework and the assigned slides through the same `SlideStage`. Homework passes
+COSYdictionary, pending homework and the assigned slides through the same `SlideStage`. Homework passes
 `instantCheck` and `initialResponses`, so gap-fill and matching validate as the learner types and
 resume from `classroom_homework.responses`; answers save after a short debounce and
 `Mark homework done` writes `completed_at`. Tests: `tests/classroom-persistence.test.mjs` and
@@ -3920,7 +3920,7 @@ Three of this audit's own instruments had holes, and each was found by using it.
 
 The owner's jobs set started arriving on 2026-12-23: teacher (male), firefighter, cook/chef, actor
 (male), actress and singer. They are commissioned art in the lesson style, not OpenMoji, and each one
-is byte-identical in `lessons/_media/jobs/job-*.png` and COSYdata `images/words/`, so the word card in
+is byte-identical in `lessons/_media/jobs/job-*.png` and COSYdictionary `images/words/`, so the word card in
 the dictionary and the card in the deck are the same picture.
 
 Five of them replaced an OpenMoji file outright: the deck names the same semantic file with `.png`, the
@@ -3943,7 +3943,7 @@ a bust crop if the owner wants the row icons larger.
 
 A wordlist row prints **the word and its meaning**, nothing else. The word is a button
 (`data-word-card`, `data-word-card-id`); tapping it opens `shared/js/lesson-word-card.js`
-(`CosyWordCard`), which reads the entry from COSYdata by id through the shipped
+(`CosyWordCard`), which reads the entry from COSYdictionary by id through the shipped
 `shared/js/vocab-index.js` and shows the headword, transcription, part of speech, gender and
 article, every sense and up to three examples. Position, example, synonyms and the raw
 `en:tea:noun` id used to be printed in the row; that is dictionary content, and it made an A1
@@ -4021,10 +4021,10 @@ its thing, then a `cosy-vocabulary` of the genres, two `cosy-test` questions tha
 how a deck ends up with two card 9s. `tests/week1-genres.test.js` holds the shape (three pages,
 5/5/6, one right answer per question, a recording, no dictionary id on a genre row).
 
-**A genre row carries no COSYdata id, on purpose.** The dictionary files «rock» as *a hard piece of
+**A genre row carries no COSYdictionary id, on purpose.** The dictionary files «rock» as *a hard piece of
 stone* and «action» as *something that you do*, so linking the row would put the wrong sense on the
-page; the row keeps its authored definition until COSYdata has the genre senses. Two words the
-deck *does* teach needed the opposite fix: COSYdata files the verb after the noun, so `_SENSE` in
+page; the row keeps its authored definition until COSYdictionary has the genre senses. Two words the
+deck *does* teach needed the opposite fix: COSYdictionary files the verb after the noun, so `_SENSE` in
 `common.py` pins `('en', 'film')` and `('en', 'book')` to `noun` — without them the rebuilt deck
 read «film — to record moving pictures with a camera» and «book — to reserve a seat».
 
@@ -4047,19 +4047,19 @@ it: `read`, `listen` and `drink` are three standing figures in the same teal shi
 the book, the headphones and the cup are what tell them apart.
 
 **The dictionary shows the same drawing, and one script writes that copy.**
-`scripts/publish-word-images.py --cosydata <path>` copies the five PNGs to `<cosydata>/images/words/`
+`scripts/publish-word-images.py --cosydictionary <path>` copies the five PNGs to `<cosydictionary>/images/words/`
 and stamps `"image": "images/words/like-<verb>.png"` on the entry whose headword matches, per
 language (`read/lire/leggere/читать/διαβάζω`, and the same five verbs in the other four languages).
 Dry run is the default, it rewrites only a file it matched, reuses that file's own indentation, and
 leaves an entry alone when the drawing is not in the source — `tests/publish-word-images.test.js`
-runs it against a fixture COSYdata tree for the stamp, the copy, the dry run, the idempotent second
+runs it against a fixture COSYdictionary tree for the stamp, the copy, the dry run, the idempotent second
 run and the missing-drawing report. It skips the generated indexes
 (`search-index.json` and friends — the next `npm run build` would overwrite a stamp written there)
 and it refuses a headword that is not a verb, which is what keeps `en:watch:noun` (a wristwatch)
 and `en:read:noun` (a reading) on their emoji; those matches are printed as `skipped (not a verb)`
 rather than dropped silently.
 
-**Run and published (COSYdata f9189b1, e35b12f):** 45 entries — five verbs and four nouns × five
+**Run and published (COSYdictionary f9189b1, e35b12f):** 45 entries — five verbs and four nouns × five
 languages — now carry `images/words/like-*.png`, with `npm run build` regenerating the search
 indexes, the PWA service workers, `stats.json` and the exports. The dictionary's own
 `npm run validate` passes. The script now takes the form each drawing belongs to

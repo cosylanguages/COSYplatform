@@ -1,18 +1,18 @@
-# Vocabulary IDs: COSYdata -> COSYplatform (first pass, French B1)
+# Vocabulary IDs: COSYdictionary -> COSYplatform (first pass, French B1)
 
 ## Result
 
 - 520 vocabulary items across the 65 lessons of `general-fr-b1`.
 - **107 resolved (19 %)**: 97 exact headword matches and 10 short-ended variants
   (`nuancer`/`nuancé`, `droit`/`droits`).
-- **413 items have no COSYdata entry.** They are either to be authored in the dictionary or
+- **413 items have no COSYdictionary entry.** They are either to be authored in the dictionary or
   replaced in the curriculum; the review sheet carries one row per item with an empty `decision`
   column.
 - 75 of the 107 resolved items sit at a level other than B1, almost all at A2. That is expected :
   a B1 lesson recycles A2 words. It is recorded so the level review can tell "recycled
   deliberately" from "mis-levelled".
 
-Why so low: COSYdata holds 278 French B1 entries of which 164 are idioms, so only 114 non-idiom
+Why so low: COSYdictionary holds 278 French B1 entries of which 164 are idioms, so only 114 non-idiom
 items exist for a 65-lesson level, and its B1 files are organised by part of speech, not by theme.
 The curriculum was written independently, so the two lexicons overlap only by accident. Numbers per
 language and level are in `docs/cefr-syllabus-and-vocabulary-architecture.md`.
@@ -64,8 +64,8 @@ column, one row per item.
 ## Workflow
 
 ```bash
-# 1. generate (read-only on COSYdata and on the curriculum)
-python3 scripts/build-vocab-id-map.py --cosydata ../COSYdata --course general-fr-b1 --write
+# 1. generate (read-only on COSYdictionary and on the curriculum)
+python3 scripts/build-vocab-id-map.py --cosydictionary ../COSYdictionary --course general-fr-b1 --write
 #    any course id works: general-fr-a1, general-en-b2, ...
 
 # 2. review: fill `decision` in review-general-fr-b1.csv (syntax below)
@@ -73,7 +73,7 @@ python3 scripts/build-vocab-id-map.py --cosydata ../COSYdata --course general-fr
 # 3. write the accepted ids into the lesson
 python3 scripts/apply-vocab-ids.py --course general-fr-b1            # dry run, exit 1 if pending
 python3 scripts/apply-vocab-ids.py --course general-fr-b1 --write    # apply
-python3 scripts/apply-vocab-ids.py --course general-fr-b1 --cosydata ../COSYdata --write
+python3 scripts/apply-vocab-ids.py --course general-fr-b1 --cosydictionary ../COSYdictionary --write
 ```
 
 `decision` column:
@@ -83,19 +83,19 @@ python3 scripts/apply-vocab-ids.py --course general-fr-b1 --cosydata ../COSYdata
 | *(empty)* | not reviewed; left pending |
 | `accept` | use the matched id from the sheet |
 | `accept fr:nuancer:verb` | use this id (usually one of the `candidates`) |
-| `author` | the item must be created in COSYdata; goes to the backlog |
+| `author` | the item must be created in COSYdictionary; goes to the backlog |
 | `replace` | the curriculum item should change; goes to the backlog |
 | `skip` | deliberately left without an id |
 
 The applier inserts `vocabularyIds` right after `vocabulary`, appends without touching existing
-entries, and is idempotent; a dry run never writes. With `--cosydata` it rejects ids that do not
+entries, and is idempotent; a dry run never writes. With `--cosydictionary` it rejects ids that do not
 exist in the dictionary and stops before writing.
 
 `--backlog-out` on the generator writes the items still without an entry, grouped by unit and
-theme, ready to be authored in COSYdata:
+theme, ready to be authored in COSYdictionary:
 
 ```bash
-python3 scripts/build-vocab-id-map.py --cosydata ../COSYdata --course general-fr-b1 \
+python3 scripts/build-vocab-id-map.py --cosydictionary ../COSYdictionary --course general-fr-b1 \
   --write --backlog-out docs/vocab-id-map/backlog-general-fr-b1.json
 ```
 
@@ -106,7 +106,7 @@ python3 scripts/build-vocab-id-map.py --cosydata ../COSYdata --course general-fr
   committed metadata does not drift from `scripts/data/unit-metadata.json`.
 - `tests/vocab-id-map.test.js`: the mapping artifact is internally consistent (counts, statuses,
   ids, lesson keys, CSV row count).
-- `npm run audit:lexicon`: cross-repository report (needs the COSYdata and COSYmanuals checkouts).
+- `npm run audit:lexicon`: cross-repository report (needs the COSYdictionary and COSYmanuals checkouts).
 
 ## Applying unit metadata
 
