@@ -15,9 +15,9 @@ function words(prefix, count) {
 function fixture(a2Items) {
   const base = fs.mkdtempSync(path.join(os.tmpdir(), 'cosy-spiral-'));
   fs.mkdirSync(path.join(base, 'curriculums', 'en', 'general'), { recursive: true });
-  fs.mkdirSync(path.join(base, 'COSYdata', 'vocabulary', 'en', 'a1'), { recursive: true });
+  fs.mkdirSync(path.join(base, 'COSYdictionary', 'vocabulary', 'en', 'a1'), { recursive: true });
   const entries = words('word', 40).map((word) => ({ id: `en:${word}:noun`, word, level: 'A1' }));
-  fs.writeFileSync(path.join(base, 'COSYdata', 'vocabulary', 'en', 'a1', 'x.json'),
+  fs.writeFileSync(path.join(base, 'COSYdictionary', 'vocabulary', 'en', 'a1', 'x.json'),
     JSON.stringify(entries), 'utf8');
   fs.writeFileSync(path.join(base, 'themes.json'),
     JSON.stringify([{ id: 't01', name: 'Identity', by_level: { a1: 'name', a2: 'age' } }]), 'utf8');
@@ -37,7 +37,7 @@ function fixture(a2Items) {
 function run(base) {
   return spawnSync('python3', ['scripts/audit-theme-spiral.py',
     '--curricula', path.join(base, 'curriculums'),
-    '--cosydata', path.join(base, 'COSYdata'),
+    '--cosydictionary', path.join(base, 'COSYdictionary'),
     '--themes', path.join(base, 'themes.json'),
     '--languages', 'en'], { cwd: root, encoding: 'utf8' });
 }

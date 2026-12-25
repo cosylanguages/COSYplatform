@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Publish a commissioned word drawing to COSYdata, so the dictionary and the deck show one picture.
+"""Publish a commissioned word drawing to COSYdictionary, so the dictionary and the deck show one picture.
 
 The deck reads `lessons/_media/likes/like-<verb>.png`; the dictionary entry carries the same file as
 `"image": "images/words/like-<verb>.png"`, which `shared/dictionary-ui.js` renders in the entry card
 and `build-search-index.js` copies into the lightweight index. Copying the file and stamping the
 field by hand is how the two copies drift, so this script does both from one list.
 
-    python3 scripts/publish-word-images.py --cosydata /workspace/COSYdata            # dry run
-    python3 scripts/publish-word-images.py --cosydata /workspace/COSYdata --write
+    python3 scripts/publish-word-images.py --cosydictionary /workspace/COSYdictionary            # dry run
+    python3 scripts/publish-word-images.py --cosydictionary /workspace/COSYdictionary --write
 
 Dry run is the default and prints every entry it would touch. An entry is matched by its headword,
 inside the files under `vocabulary/<lang>/`, and only the `image` field is written: nothing else in
@@ -87,17 +87,17 @@ def form(entry):
     return ''
 
 
-# COSYdata generates these from the level files (`npm run build:*`), so a stamp written into one is
+# COSYdictionary generates these from the level files (`npm run build:*`), so a stamp written into one is
 # thrown away by the next build — and would conflict with it until then.
 GENERATED = {'index.json', 'flat-index.json', 'search-index.json', 'themes-index.json',
              'definition-index.json'}
 
 
-def scan(cosydata):
+def scan(cosydictionary):
     """Yield (path, language, index, entry) for every entry under vocabulary/<lang>/."""
-    root = os.path.join(cosydata, 'vocabulary')
+    root = os.path.join(cosydictionary, 'vocabulary')
     if not os.path.isdir(root):
-        sys.exit(f'{root} is not a COSYdata vocabulary folder')
+        sys.exit(f'{root} is not a COSYdictionary vocabulary folder')
     for language in sorted(os.listdir(root)):
         folder = os.path.join(root, language)
         if not os.path.isdir(folder):
@@ -130,7 +130,7 @@ def drawing_path(source, folder, image):
     return flat if os.path.exists(flat) else ''
 
 
-def plan(cosydata, source):
+def plan(cosydictionary, source):
     """Every (path, index, entry, image) the run would stamp."""
     wanted = {}
     for stem, kind, folder, by_language in WORDS:
@@ -139,7 +139,7 @@ def plan(cosydata, source):
             wanted.setdefault((language, word), []).append(
                 (f'images/words/{stem}.png', kind, level, folder))
     found, missing, skipped = [], {}, []
-    for path, language, index, entry in scan(cosydata):
+    for path, language, index, entry in scan(cosydictionary):
         word = headword(entry)
         images = wanted.get((language, word))
         if not images:
@@ -168,8 +168,8 @@ def detect_indent(text):
     return 2
 
 
-def apply(cosydata, source, rows):
-    targets = os.path.join(cosydata, 'images', 'words')
+def apply(cosydictionary, source, rows):
+    targets = os.path.join(cosydictionary, 'images', 'words')
     os.makedirs(targets, exist_ok=True)
     copied = set()
     for _, _, _, image, folder in rows:
@@ -197,16 +197,16 @@ def apply(cosydata, source, rows):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument('--cosydata', default=os.environ.get('COSYDATA', '/workspace/COSYdata'))
+    ap.add_argument('--cosydictionary', default=os.environ.get('COSYDICTIONARY', '/workspace/COSYdictionary'))
     ap.add_argument('--source', default=SOURCE)
     ap.add_argument('--write', action='store_true')
     args = ap.parse_args(argv)
 
-    rows, missing, skipped = plan(args.cosydata, args.source)
+    rows, missing, skipped = plan(args.cosydictionary, args.source)
     for path, _, entry, image, _folder in rows:
-        print(f'{os.path.relpath(path, args.cosydata)}: {entry.get("id")} -> {image}')
+        print(f'{os.path.relpath(path, args.cosydictionary)}: {entry.get("id")} -> {image}')
     for path, entry in skipped:
-        print(f'skipped (wrong form): {entry.get("id")} in {os.path.relpath(path, args.cosydata)}')
+        print(f'skipped (wrong form): {entry.get("id")} in {os.path.relpath(path, args.cosydictionary)}')
     for image, count in sorted(missing.items()):
         print(f'missing drawing: {image} ({count} entries left alone)')
 
@@ -216,7 +216,7 @@ def main(argv=None):
     if not rows:
         print('nothing to write')
         return 1
-    copied, written = apply(args.cosydata, args.source, rows)
+    copied, written = apply(args.cosydictionary, args.source, rows)
     print(f'\nwrote {written} image fields and {len(copied)} drawings')
     return 0
 

@@ -62,7 +62,7 @@ Two places, kept in step by construction — the deck text was read from the cur
 typed twice:
 
 - `curriculums/it/general/B1.json`, `teacher_notes`, one added line:
-  `returns: [{"block": "cosydata:it:gia:adverb", "q": "Che cosa avevi già fatto oggi prima di arrivare a lezione?"}, …]`
+  `returns: [{"block": "cosydictionary:it:gia:adverb", "q": "Che cosa avevi già fatto oggi prima di arrivare a lezione?"}, …]`
 - the deck's stage-2 slide: an instruction, a blockquote carrying the numbered questions with
   `usesChunk` listing the ids, a second instruction, and the input. `recycling.prior` now names the
   blocks instead of naming a level, and `recycling.priorBlocks` carries the ids.

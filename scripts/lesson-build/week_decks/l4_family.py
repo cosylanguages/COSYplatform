@@ -609,7 +609,7 @@ T['el'] = dict(
 )
 
 
-# Eleven short glosses, in the order of WORDS. The word list's definitions come from COSYdata, which
+# Eleven short glosses, in the order of WORDS. The word list's definitions come from COSYdictionary, which
 # is dictionary prose («Mammifère domestique fidèle ami de l'homme») — too hard for A1 and too alike
 # to match. These are what a beginner can read: the pet barks, the sibling shares the parents.
 GLOSS = {

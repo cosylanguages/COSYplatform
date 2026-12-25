@@ -7,7 +7,7 @@ const ECOSYSTEM = [
   { href: 'https://cosylanguages.github.io/COSYlanguages/', label: 'COSYlanguages' },
   { href: 'https://cosylanguages.github.io/COSYmanuals/', label: 'COSYmanuals' },
   { href: 'https://cosylanguages.github.io/COSYpractice/', label: 'COSYpractice' },
-  { href: 'https://cosylanguages.github.io/COSYdata/', label: 'COSYdata' }
+  { href: 'https://cosylanguages.github.io/COSYdictionary/', label: 'COSYdictionary' }
 ];
 
 export default function Footer() {

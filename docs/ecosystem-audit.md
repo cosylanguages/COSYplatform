@@ -1,7 +1,7 @@
 # Ecosystem Architectural Consistency Audit & Structural Recommendations
 
 **Target Repository:** `COSYplatform`
-**Ecosystem Context:** `cosylanguages` Interconnected Suite (`COSYplatform`, `COSYmanuals`, `COSYtools`, `COSYdata`, `COSYgames`, `COSYevents`, `COSYlanguages`)
+**Ecosystem Context:** `cosylanguages` Interconnected Suite (`COSYplatform`, `COSYmanuals`, `COSYtools`, `COSYdictionary`, `COSYgames`, `COSYevents`, `COSYlanguages`)
 **Audit Date:** May 2026
 **Status:** Complete Architectural Report & Structural Recommendations
 
@@ -42,8 +42,8 @@ Historically, platform code resided in a legacy repository (`COSYplatform-source
 | :--- | :--- | :--- | :--- |
 | `shared/js/manuals-resolver.js` | `https://cosylanguages.github.io/COSYmanuals` | Grammar, vocabulary, & communication manual HTML | HTTP `fetch` to static GitHub Pages endpoints |
 | `shared/js/tools-resolver.js` | `https://cosylanguages.github.io/COSYtools` | Embedded practice exercises & grammar references | Direct link/iframe URLs to `COSYtools` subpaths |
-| `shared/js/vocab-resolver.js` | `https://raw.githubusercontent.com/cosylanguages/COSYdata/main` | Dictionary entries, POS tags, word metadata | Memory cache (`window.CosyVocabIndex`) with HTTP fallback |
-| `shared/js/vocab-index.js` | COSYdata vocabulary index | In-memory term lookup map (`window.CosyVocabIndex`) | Pre-loaded global object |
+| `shared/js/vocab-resolver.js` | `https://raw.githubusercontent.com/cosylanguages/COSYdictionary/main` | Dictionary entries, POS tags, word metadata | Memory cache (`window.CosyVocabIndex`) with HTTP fallback |
+| `shared/js/vocab-index.js` | COSYdictionary vocabulary index | In-memory term lookup map (`window.CosyVocabIndex`) | Pre-loaded global object |
 
 ### 1.3 Ecosystem Single Sign-On (SSO) & Session Transfer
 * `shared/js/auth-sso.js` handles cross-repository SSO:
@@ -69,7 +69,7 @@ Historically, platform code resided in a legacy repository (`COSYplatform-source
 
 1. **Vocabulary Resolution Logic (`vocab-resolver.js` & `vocab-index.js`):**
    * **Issue:** `vocab-resolver.js` and `vocab-index.js` are duplicated across `COSYplatform`, `COSYtools`, and `COSYgames`.
-   * **Impact:** Any schema change or index optimization in `COSYdata` requires manual sync across multiple client repositories.
+   * **Impact:** Any schema change or index optimization in `COSYdictionary` requires manual sync across multiple client repositories.
 2. **Internationalization (`i18n.js` & `shared/i18n/*.json`):**
    * **Issue:** Five JSON locale files (`en.json`, `fr.json`, `ru.json`, `it.json`, `el.json`) reside in `COSYplatform/shared/i18n/`.
    * **Impact:** `COSYtools` and `COSYmanuals` maintain separate, partially divergent translation dictionaries, leading to UI terminology mismatches.

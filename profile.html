@@ -1648,13 +1648,13 @@
 <footer class="cosy-ecosystem-strip-footer">
   Part of the COSY ecosystem •
   <a href="https://cosylanguages.github.io/COSYlanguages/" target="_blank" rel="noopener">COSYlanguages</a> •
-  <a href="https://cosylanguages.github.io/COSYdata/" target="_blank" rel="noopener">COSYdata</a> •
+  <a href="https://cosylanguages.github.io/COSYdictionary/" target="_blank" rel="noopener">COSYdictionary</a> •
   <a href="https://cosylanguages.github.io/COSYtools/" target="_blank" rel="noopener">COSYtools </a> •
   <a href="https://cosylanguages.github.io/COSYgames/" target="_blank" rel="noopener">COSYgames </a> •
   <a href="https://cosylanguages.github.io/COSYevents/" target="_blank" rel="noopener">COSYevents </a>
 </footer>
 
-<script src="shared/vendor/js/daily-strip.js?v=20261206-8" defer></script>
+<script src="shared/vendor/js/daily-strip.js?v=20261206-9" defer></script>
 <script>
 (async function () {
   'use strict';
@@ -3559,7 +3559,7 @@
       const source = vocabResultSource(item.file, item.id);
       return '<div class="vocab-result"><div><strong>' + esc(item.word) + '</strong>' +
         (item.pos ? '<span class="vocab-pos">' + esc(item.pos) + '</span>' : '') +
-        '<small>' + esc(source || 'COSYdata vocabulary') + '</small></div>' +
+        '<small>' + esc(source || 'COSYdictionary vocabulary') + '</small></div>' +
         '<div class="vocab-result__actions"><button type="button" class="vocab-btn" ' +
           'data-vocab-save="' + esc(item.word) + '" data-vocab-pos="' + esc(item.pos || '') + '" data-vocab-source="' + esc(source) + '">+ Save</button></div></div>';
     }).join('');

@@ -2,7 +2,7 @@
 """Check a unit's declared theme against the themes of the words the unit actually teaches.
 
 The platform themes a unit with one of the 22 CEFR ids, the dictionary files each entry under one of 46 theme slugs,
-and COSYdata's `taxonomy/crosswalk-themes.json` plus `scripts/data/theme-crosswalk.json` join the two. This walks the
+and COSYdictionary's `taxonomy/crosswalk-themes.json` plus `scripts/data/theme-crosswalk.json` join the two. This walks the
 whole chain: unit vocabulary -> entry -> slug -> V code -> platform theme, and asks whether the theme the unit declares
 is the theme its words mostly belong to.
 
@@ -30,7 +30,7 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOC = os.path.join(ROOT, 'docs', 'UNIT_THEME_LEXICON.md')
 ANCHOR = os.path.join(ROOT, 'scripts', 'audit-lesson-lexicon-anchor.py')
-COSYDATA = os.path.join(os.path.dirname(ROOT), 'COSYdata')
+COSYDICTIONARY = os.path.join(os.path.dirname(ROOT), 'COSYdictionary')
 MIN_WORDS = 8
 
 COURSES = [
@@ -49,14 +49,14 @@ def load_anchor():
     return module
 
 
-def slug_to_platform(cosydata):
+def slug_to_platform(cosydictionary):
     """slug -> set of platform theme ids, through the V codes of both crosswalks.
 
     A platform theme that names a sub-theme (`V01.07`) claims only that sub-theme; one that names a theme (`V19`)
     claims every sub-theme under it. Without that distinction a unit of feelings (V01.06) would inherit the ethics
     theme, because t21 names V01.07.
     """
-    legacy = json.load(open(os.path.join(cosydata, 'taxonomy', 'crosswalk-themes.json'), encoding='utf-8'))
+    legacy = json.load(open(os.path.join(cosydictionary, 'taxonomy', 'crosswalk-themes.json'), encoding='utf-8'))
     platform = json.load(open(os.path.join(ROOT, 'scripts', 'data', 'theme-crosswalk.json'), encoding='utf-8'))
     exact = collections.defaultdict(set)
     whole = collections.defaultdict(set)
@@ -78,17 +78,17 @@ def slug_to_platform(cosydata):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--cosydata', default=os.environ.get('COSYDATA', COSYDATA))
+    ap.add_argument('--cosydictionary', default=os.environ.get('COSYDICTIONARY', COSYDICTIONARY))
     ap.add_argument('--write', action='store_true')
     args = ap.parse_args()
 
     anchor = load_anchor()
     matcher = anchor.load_matcher()
-    slugs = slug_to_platform(args.cosydata)
+    slugs = slug_to_platform(args.cosydictionary)
     attributable = {slug: next(iter(themes)) for slug, themes in slugs.items() if len(themes) == 1}
     crosswalk = json.load(open(os.path.join(ROOT, 'scripts', 'data', 'theme-crosswalk.json'), encoding='utf-8'))
     unscheduled_codes = set(crosswalk.get('dictionary_only') or {})
-    legacy = json.load(open(os.path.join(args.cosydata, 'taxonomy', 'crosswalk-themes.json'), encoding='utf-8'))
+    legacy = json.load(open(os.path.join(args.cosydictionary, 'taxonomy', 'crosswalk-themes.json'), encoding='utf-8'))
     unscheduled = {slug for slug, spec in legacy['legacy_schema_mappings'].items()
                    if any(target.split('.')[0] in unscheduled_codes for target in spec['targets'])}
     # `general` is the only catch-all that means "not filed yet"; the others name no topic by nature, so a unit built
@@ -98,7 +98,7 @@ def main():
     rows, disagreements, refile = [], [], []
     for course in COURSES:
         _, lang, _ = course.split('-')
-        index = anchor.folded_index(matcher.load_dictionary(args.cosydata, lang))
+        index = anchor.folded_index(matcher.load_dictionary(args.cosydictionary, lang))
         forms_path = os.path.join(ROOT, 'data', 'form-lemmas', f'{lang}.json')
         forms = {}
         if os.path.exists(forms_path):

@@ -63,7 +63,7 @@ Two details worth fixing regardless of the tier decision:
 | COSYlanguages (index, placement quiz, privacy) | public; `login.html` is the ecosystem sign-in |
 | COSYevents (876 pages, localised landings, `account.html`) | public; account page shows passes |
 | COSYmagazine (131 pages) | public; `editor.html` and the CMS need a founder session |
-| COSYmanuals (4,866 pages), COSYgames, COSYtools, COSYpractice, COSYdata, COSYworld | public, no gate |
+| COSYmanuals (4,866 pages), COSYgames, COSYtools, COSYpractice, COSYdictionary, COSYworld | public, no gate |
 
 ## 4. What is already public whether we like it or not
 
@@ -91,7 +91,7 @@ official".
 |---|---|
 | COSYlanguages marketing, placement quiz, price calculator | top of funnel, already open |
 | COSYevents calendar, past events, speaking clubs | already open; booking asks for an account at the last step |
-| COSYmagazine issues, COSYmanuals reference pages, COSYgames, COSYtools, COSYdata | crawlable, and they are the reason people find the brand |
+| COSYmagazine issues, COSYmanuals reference pages, COSYgames, COSYtools, COSYdictionary | crawlable, and they are the reason people find the brand |
 | Platform catalog: language, track, level, lesson titles, can-do objectives, duration, mode | exactly what `course_preview` already exposes |
 | Course roadmap page (lesson list with published / taught-live / planned states) | the syllabus is the sales argument |
 | First lesson of each course in full, plus a few slides of any other lesson | the decks are already fetchable; making it explicit costs nothing and is honest |

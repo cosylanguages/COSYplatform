@@ -13,7 +13,7 @@ a substitute for it: a row here is a block to ask about, the question still has 
 - lessons at the cap of 8: **18**
 - lessons with nothing due: **1**
 - blocks introduced too late to return: **1**
-- unresolved blocks appearing in the plan: **40** (teachable, but not yet linked to COSYdata)
+- unresolved blocks appearing in the plan: **40** (teachable, but not yet linked to COSYdictionary)
 
 ## Capacity: what 8 questions a lesson can carry
 

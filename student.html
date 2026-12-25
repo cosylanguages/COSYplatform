@@ -9,7 +9,7 @@
   <link rel="icon" href="shared/img/favicon.svg" type="image/svg+xml">
   <title>Student Workspace · COSYlanguages</title>
   <link rel="stylesheet" href="shared/css/tokens.css?v=20261207-1">
-  <link rel="stylesheet" href="shared/css/lesson-skin.css?v=20261223-1">
+  <link rel="stylesheet" href="shared/css/lesson-skin.css?v=20261223-2">
   <link rel="stylesheet" href="shared/styles/style.css?v=20261207-2">
   <link rel="stylesheet" href="shared/css/dashboard-shell.css?v=20261208-1">
   <link rel="stylesheet" href="shared/css/student-continue.css?v=20261207-1">
@@ -450,14 +450,14 @@
   <script src="shared/js/grammar-focus.js?v=20261207-3"></script>
   <script src="shared/js/lesson-skin.js?v=20261221-7"></script>
   <script src="shared/js/lesson-resolver.js?v=20261222-1"></script>
-  <script src="shared/js/lesson-vocab.js?v=20261218-3"></script>
+  <script src="shared/js/lesson-vocab.js?v=20261218-4"></script>
   <script src="shared/js/lesson-sound.js?v=20261218-1"></script>
-  <script src="shared/js/lesson-word-card.js?v=20261220-2"></script>
+  <script src="shared/js/lesson-word-card.js?v=20261220-3"></script>
   <script src="shared/js/lesson-match.js?v=20261218-2"></script>
   <script src="shared/js/lesson-table.js?v=20261218-3"></script>
   <script src="shared/js/lesson-order.js?v=20261221-6"></script>
   <script src="shared/js/grammar-spotlight.js?v=20261220-1"></script>
-  <script src="shared/js/lesson-render-xml.js?v=20261221-8"></script>
+  <script src="shared/js/lesson-render-xml.js?v=20261221-9"></script>
   <script src="shared/js/lesson-grading.js?v=20261220-1"></script>
   <script src="shared/js/language-names.js?v=20261221-1"></script>
   <script src="shared/js/course-catalog.js?v=20261218-2"></script>
@@ -1825,7 +1825,7 @@
       const currentQuery = currentInput ? currentInput.value : query;
       const q = (currentQuery !== undefined ? currentQuery : query).trim().toLowerCase();
       if (!q) {
-        resultsDiv.innerHTML = `<p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;">Type a word to search COSYdata vocabulary index...</p>`;
+        resultsDiv.innerHTML = `<p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;">Type a word to search COSYdictionary vocabulary index...</p>`;
         return;
       }
 
@@ -1852,7 +1852,7 @@
       }
 
       if (allMatches.length === 0) {
-        resultsDiv.innerHTML = `<p style="color: #ef4444;">No matching COSYdata key found for "${window.cosyEscapeHtml(q)}".</p>`;
+        resultsDiv.innerHTML = `<p style="color: #ef4444;">No matching COSYdictionary key found for "${window.cosyEscapeHtml(q)}".</p>`;
         return;
       }
 
@@ -1891,7 +1891,7 @@
               ${meta.synonyms.length > 0 ? `<div style="margin-top: 4px;"><strong>Synonyms:</strong> ${meta.synonyms.join(', ')}</div>` : ''}
               ${meta.antonyms.length > 0 ? `<div style="margin-top: 4px;"><strong>Antonyms:</strong> ${meta.antonyms.join(', ')}</div>` : ''}
               <div style="font-family: monospace; font-size: 0.75rem; color: var(--accent-ink, #0369a1); background: var(--accent-tint, #f0f9ff); padding: 4px 6px; border-radius: 4px; margin-top: 6px; word-break: break-all;">
-                COSYdata ID: ${m.id} | File: ${m.file}
+                COSYdictionary ID: ${m.id} | File: ${m.file}
               </div>
             </div>
           </div>
@@ -2171,7 +2171,7 @@
         <div class="edvibe-workspace">
           <!-- Left Utility Rail -->
           <div class="left-utility-rail">
-            <button class="rail-btn ${window.activeDrawer==='dict'?'active':''}" onclick="toggleUtilityDrawer('dict')" title="COSYdata Dictionary"></button>
+            <button class="rail-btn ${window.activeDrawer==='dict'?'active':''}" onclick="toggleUtilityDrawer('dict')" title="COSYdictionary Dictionary"></button>
             <button class="rail-btn ${window.activeDrawer==='verbs'?'active':''}" onclick="toggleUtilityDrawer('verbs')" title="Irregular Verbs">V1</button>
             <button class="rail-btn ${window.activeDrawer==='timer'?'active':''}" onclick="toggleUtilityDrawer('timer')" title="Lesson Timer">Timer</button>
           </div>
@@ -2180,12 +2180,12 @@
           <div style="position: relative;">
             <div id="dict-drawer" style="display: ${window.activeDrawer==='dict'?'block':'none'}; background: var(--card-bg, white); border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
               <h3 style="font-size: 1rem; color: var(--cosy-color-ink, #0f172a); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;">
-                <span>COSYdata Dictionary Lookup</span>
+                <span>COSYdictionary Dictionary Lookup</span>
                 <button onclick="toggleUtilityDrawer(null)" style="border:none; background:none; cursor:pointer; font-size: 1.1rem;">&times;</button>
               </h3>
               <input type="text" id="dictSearchInput" placeholder="Type a word (e.g. mother, family)..." oninput="searchCosyDict(this.value)" style="width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.9rem; margin-bottom: 12px;" />
               <div id="dictSearchResults" style="max-height: 250px; overflow-y: auto; font-size: 0.88rem;">
-                <p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;">Type a word to search COSYdata vocabulary index...</p>
+                <p style="color: var(--cosy-color-ink-muted, #64748b); font-style: italic;">Type a word to search COSYdictionary vocabulary index...</p>
               </div>
             </div>
 
@@ -3022,7 +3022,7 @@
 
     /**
      * "+ Add" on a lesson wordlist: copies the selected words (or the whole list) into the
-     * learner's own vocabulary, using the COSYdata definition carried by the item.
+     * learner's own vocabulary, using the COSYdictionary definition carried by the item.
      */
     async function addLessonWords(button) {
       const box = button.closest('.cosy-vocab');

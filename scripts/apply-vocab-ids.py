@@ -2,21 +2,21 @@
 """Turn reviewed vocabulary decisions into lesson `vocabularyIds`.
 
 Reads the review sheet produced by build-vocab-id-map.py (one row per item, `decision` column) and
-writes the accepted COSYdata ids onto the lesson, right after `vocabulary`. Everything else in the
+writes the accepted COSYdictionary ids onto the lesson, right after `vocabulary`. Everything else in the
 file is left as it is; the run is idempotent and defaults to a dry run.
 
 Decision syntax in the `decision` column:
   (empty)          not reviewed yet        -> left pending
   accept           use the matched id
   accept <id>      use this id (usually an alternative from the candidates column)
-  author           the item must be created in COSYdata  -> backlog
+  author           the item must be created in COSYdictionary  -> backlog
   replace          the item should change in the curriculum -> backlog
   skip             deliberately left without an id
 
 Usage:
   python3 scripts/apply-vocab-ids.py --course general-fr-b1
   python3 scripts/apply-vocab-ids.py --course general-fr-b1 --write
-  python3 scripts/apply-vocab-ids.py --course general-fr-b1 --cosydata ../COSYdata --write
+  python3 scripts/apply-vocab-ids.py --course general-fr-b1 --cosydictionary ../COSYdictionary --write
 """
 from __future__ import annotations
 
@@ -50,8 +50,8 @@ def course_id(path: str) -> str:
     return f"{parts[-2]}-{parts[-3]}-{parts[-1][:-5].lower()}"
 
 
-def load_dictionary_ids(cosydata: str, lang: str) -> set[str] | None:
-    pattern = os.path.join(cosydata, "vocabulary", lang, "**", "*.json")
+def load_dictionary_ids(cosydictionary: str, lang: str) -> set[str] | None:
+    pattern = os.path.join(cosydictionary, "vocabulary", lang, "**", "*.json")
     files = [p for p in glob.glob(pattern, recursive=True) if not p.endswith("index.json")]
     if not files:
         return None
@@ -131,7 +131,7 @@ def main() -> int:
     parser.add_argument("--course", required=True)
     parser.add_argument("--curricula", default=os.path.join(ROOT, "curriculums"))
     parser.add_argument("--csv", help="review sheet; defaults to docs/vocab-id-map/review-<course>.csv")
-    parser.add_argument("--cosydata", help="dictionary checkout used to reject unknown ids")
+    parser.add_argument("--cosydictionary", help="dictionary checkout used to reject unknown ids")
     parser.add_argument("--backlog-out", help="write unresolved author/replace rows as JSON")
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
@@ -149,9 +149,9 @@ def main() -> int:
     data = json.load(open(path, encoding="utf-8"), object_pairs_hook=collections.OrderedDict)
     parts = os.path.normpath(path).split(os.sep)
     lang = data.get("language") or (parts[-3] if len(parts) > 1 else "")
-    valid = load_dictionary_ids(args.cosydata, lang) if args.cosydata else None
-    if args.cosydata and not valid:
-        print(f"no dictionary entries for {lang} under {args.cosydata}", file=sys.stderr)
+    valid = load_dictionary_ids(args.cosydictionary, lang) if args.cosydictionary else None
+    if args.cosydictionary and not valid:
+        print(f"no dictionary entries for {lang} under {args.cosydictionary}", file=sys.stderr)
         return 2
     problems: list[str] = []
     rows = read_decisions(csv_path)

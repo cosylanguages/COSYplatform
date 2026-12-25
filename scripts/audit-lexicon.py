@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Audit the lexicon across COSYdata, COSYmanuals and COSYplatform.
+"""Audit the lexicon across COSYdictionary, COSYmanuals and COSYplatform.
 
 Reports the numbers used in docs/cefr-syllabus-and-vocabulary-architecture.md:
 vocabulary supply per level, curriculum-vocabulary resolution against the dictionary,
 grammar-page utilisation and cross-level recycling.
 
 Usage:
-  python3 scripts/audit-lexicon.py --cosydata ../COSYdata --manuals ../COSYmanuals
-  python3 scripts/audit-lexicon.py --cosydata ../COSYdata --manuals ../COSYmanuals --json
+  python3 scripts/audit-lexicon.py --cosydictionary ../COSYdictionary --manuals ../COSYmanuals
+  python3 scripts/audit-lexicon.py --cosydictionary ../COSYdictionary --manuals ../COSYmanuals --json
 
 Exit code is 0 even when gaps exist: this is a report, not a gate. Wire it into CI as a
 report first, then turn the thresholds on once the backlog is closed.
@@ -48,16 +48,16 @@ def load_entries(path: str) -> list[dict]:
     return [e for e in data if isinstance(e, dict)]
 
 
-def data_files(cosydata: str, lang: str, band: str) -> list[str]:
-    pattern = os.path.join(cosydata, "vocabulary", lang, band, "**", "*.json")
+def data_files(cosydictionary: str, lang: str, band: str) -> list[str]:
+    pattern = os.path.join(cosydictionary, "vocabulary", lang, band, "**", "*.json")
     return [f for f in glob.glob(pattern, recursive=True) if not f.endswith("index.json")]
 
 
-def vocab_supply(cosydata: str, langs: list[str]) -> list[dict]:
+def vocab_supply(cosydictionary: str, langs: list[str]) -> list[dict]:
     rows = []
     for lang in langs:
         for band in BANDS:
-            files = data_files(cosydata, lang, band)
+            files = data_files(cosydictionary, lang, band)
             if not files:
                 continue
             forms, themes = Counter(), Counter()
@@ -82,9 +82,9 @@ def vocab_supply(cosydata: str, langs: list[str]) -> list[dict]:
     return rows
 
 
-def dictionary_words(cosydata: str, lang: str) -> set[str]:
+def dictionary_words(cosydictionary: str, lang: str) -> set[str]:
     words: set[str] = set()
-    pattern = os.path.join(cosydata, "vocabulary", lang, "**", "*.json")
+    pattern = os.path.join(cosydictionary, "vocabulary", lang, "**", "*.json")
     for f in glob.glob(pattern, recursive=True):
         if f.endswith("index.json"):
             continue
@@ -120,10 +120,10 @@ def curriculum_items(path: str) -> list[str]:
     return items
 
 
-def curriculum_resolution(cosydata: str, curricula: str, langs: list[str]) -> list[dict]:
+def curriculum_resolution(cosydictionary: str, curricula: str, langs: list[str]) -> list[dict]:
     rows = []
     for lang in langs:
-        words = dictionary_words(cosydata, lang)
+        words = dictionary_words(cosydictionary, lang)
         for level, track, path in curriculum_files(curricula, lang):
             items = curriculum_items(path)
             if not items:
@@ -228,7 +228,7 @@ def table(rows: list[dict], columns: list[tuple[str, str]]) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cosydata", required=True, help="path to the COSYdata checkout")
+    parser.add_argument("--cosydictionary", required=True, help="path to the COSYdictionary checkout")
     parser.add_argument("--manuals", required=True, help="path to the COSYmanuals checkout")
     parser.add_argument(
         "--curricula",
@@ -241,7 +241,7 @@ def main() -> int:
 
     langs = [x.strip() for x in args.langs.split(",") if x.strip()]
     for path, label in [
-        (args.cosydata, "COSYdata"),
+        (args.cosydictionary, "COSYdictionary"),
         (args.manuals, "COSYmanuals"),
         (args.curricula, "curriculums"),
     ]:
@@ -249,8 +249,8 @@ def main() -> int:
             print(f"missing {label} directory: {path}", file=sys.stderr)
             return 2
 
-    supply = vocab_supply(args.cosydata, langs)
-    resolution = curriculum_resolution(args.cosydata, args.curricula, langs)
+    supply = vocab_supply(args.cosydictionary, langs)
+    resolution = curriculum_resolution(args.cosydictionary, args.curricula, langs)
     grammar = grammar_usage(args.manuals, args.curricula, langs)
     recycle = recycling(args.curricula, langs)
 
@@ -269,7 +269,7 @@ def main() -> int:
         )
         return 0
 
-    print("## Vocabulary supply (COSYdata)\n")
+    print("## Vocabulary supply (COSYdictionary)\n")
     print(
         table(
             supply,

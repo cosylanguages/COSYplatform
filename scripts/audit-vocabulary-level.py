@@ -2,7 +2,7 @@
 """Measure whether the vocabulary a lesson teaches sits at the level of the lesson.
 
 An item resolves to the dictionary entry or entries that carry the same headword. Each entry names the band it is
-filed under in COSYdata, so the question "is this A2 word being taught at B1, or a C1 word at B1?" can be
+filed under in COSYdictionary, so the question "is this A2 word being taught at B1, or a C1 word at B1?" can be
 answered with counts rather than opinion.
 
 Three outcomes per item, relative to the lesson's level:
@@ -14,7 +14,7 @@ Three outcomes per item, relative to the lesson's level:
 An item the dictionary does not contain is not counted either way; coverage is reported next to the shares so a
 high "at" percentage on a small base is not read as health.
 
-    python3 scripts/audit-vocabulary-level.py --cosydata /workspace/COSYdata --write
+    python3 scripts/audit-vocabulary-level.py --cosydictionary /workspace/COSYdictionary --write
 """
 from __future__ import annotations
 
@@ -51,9 +51,9 @@ def load_entries(path: str) -> list[dict]:
     return [e for e in data if isinstance(e, dict)]
 
 
-def dictionary_bands(cosydata: str, lang: str) -> dict[str, set[str]]:
+def dictionary_bands(cosydictionary: str, lang: str) -> dict[str, set[str]]:
     bands: dict[str, set[str]] = defaultdict(set)
-    pattern = os.path.join(cosydata, "vocabulary", lang, "*", "**", "*.json")
+    pattern = os.path.join(cosydictionary, "vocabulary", lang, "*", "**", "*.json")
     for path in glob.glob(pattern, recursive=True):
         if path.endswith("index.json"):
             continue
@@ -78,7 +78,7 @@ def curriculum_files(lang: str) -> list[tuple[str, str, str]]:
     return sorted(out)
 
 
-# COSYdata files the entry band as a1/a1/a1; an A1 lesson is at its level in any of the three
+# COSYdictionary files the entry band as a1/a1/a1; an A1 lesson is at its level in any of the three
 OWN_BANDS = {"a1": {"a1", "a1", "a1"}}
 
 
@@ -96,10 +96,10 @@ def classify(item_bands: set[str], level: str) -> str:
     return "spans"
 
 
-def collect(cosydata: str, langs: list[str]) -> dict:
+def collect(cosydictionary: str, langs: list[str]) -> dict:
     result = {}
     for lang in langs:
-        bands = dictionary_bands(cosydata, lang)
+        bands = dictionary_bands(cosydictionary, lang)
         per_group = defaultdict(lambda: Counter())
         above_examples = defaultdict(list)
         for level, track, path in curriculum_files(lang):
@@ -131,7 +131,7 @@ def render(result: dict) -> str:
         "# Vocabulary level audit",
         "",
         "Whether the words a lesson teaches sit at the level of the lesson, measured against the band each",
-        "word is filed under in COSYdata. An item the dictionary does not contain is left out of the shares,",
+        "word is filed under in COSYdictionary. An item the dictionary does not contain is left out of the shares,",
         "so coverage sits beside them: 60 % correct out of 10 resolved items is not the same as 60 % of 500.",
         "",
         "`below` is a review item and is healthy in a spiral course; `above` is the lesson reaching past its",
@@ -220,7 +220,7 @@ def render(result: dict) -> str:
         "## What this cannot tell you", "",
         "- A word filed at A2 that a B2 lesson reviews counts as `below`, which is what a spiral wants; it",
         "  cannot tell a useful review from a filler item.",
-        "- The dictionary band is where COSYdata files the word, not a CEFR judgement of its difficulty: a",
+        "- The dictionary band is where COSYdictionary files the word, not a CEFR judgement of its difficulty: a",
         "  badly filed word makes the curriculum look wrong here.",
         "- Multi-word items only resolve when the dictionary holds the same phrase, so idiom-heavy lessons have",
         "  a low resolved count and their shares rest on few items.",
@@ -231,13 +231,13 @@ def render(result: dict) -> str:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cosydata", default="/workspace/COSYdata")
+    parser.add_argument("--cosydictionary", default="/workspace/COSYdictionary")
     parser.add_argument("--langs", default=",".join(DEFAULT_LANGS))
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
-    if not os.path.isdir(os.path.join(args.cosydata, "vocabulary")):
-        raise SystemExit(f"no COSYdata checkout at {args.cosydata}")
-    result = collect(args.cosydata, [l for l in args.langs.split(",") if l])
+    if not os.path.isdir(os.path.join(args.cosydictionary, "vocabulary")):
+        raise SystemExit(f"no COSYdictionary checkout at {args.cosydictionary}")
+    result = collect(args.cosydictionary, [l for l in args.langs.split(",") if l])
     for lang, data in result.items():
         groups = [c for (t, l), c in data["groups"].items() if t == "general" and c["items"]]
         items = sum(c["items"] for c in groups)

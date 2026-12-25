@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Check scripts/data/theme-crosswalk.json against a COSYdata checkout.
+"""Check scripts/data/theme-crosswalk.json against a COSYdictionary checkout.
 
 The crosswalk maps the platform theme grid (t01-t22) onto the dictionary taxonomy. The unit
 test only proves the file is internally consistent; this script proves the dictionary still
 says what the crosswalk claims, which needs the other repository.
 
-    python3 scripts/check-theme-crosswalk.py --cosydata ../COSYdata
+    python3 scripts/check-theme-crosswalk.py --cosydictionary ../COSYdictionary
 """
 import argparse
 import json
@@ -18,10 +18,10 @@ CROSSWALK = os.path.join(ROOT, 'scripts', 'data', 'theme-crosswalk.json')
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--cosydata', default=os.environ.get('COSYDATA', '/tmp/COSYdata'))
+    ap.add_argument('--cosydictionary', default=os.environ.get('COSYDICTIONARY', '/tmp/COSYdictionary'))
     a = ap.parse_args()
 
-    taxonomy_path = os.path.join(a.cosydata, 'taxonomy', 'themes.json')
+    taxonomy_path = os.path.join(a.cosydictionary, 'taxonomy', 'themes.json')
     if not os.path.exists(taxonomy_path):
         sys.exit(f'no taxonomy at {taxonomy_path}')
     taxonomy = json.load(open(taxonomy_path, encoding='utf-8'))

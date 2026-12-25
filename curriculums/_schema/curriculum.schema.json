@@ -132,7 +132,7 @@
                     "type": "string",
                     "pattern": "^[a-z]{2}:[a-z0-9-]+:(noun|verb|adjective|adverb|phrase|idiom|number|pronoun|preposition|determiner|conjunction|article)$"
                   },
-                  "description": "COSYdata ids parallel to the human-readable vocabulary array; optional while the dictionary is backfilled."
+                  "description": "COSYdictionary ids parallel to the human-readable vocabulary array; optional while the dictionary is backfilled."
                 },
                 "recycledIds": {
                   "type": "array",

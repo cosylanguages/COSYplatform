@@ -1,7 +1,7 @@
 // The five commissioned verb drawings live in two places: the deck reads them from
 // `lessons/_media/likes/`, and the dictionary entry carries the same file as `images/words/…`.
 // `scripts/publish-word-images.py` is the only thing that writes the second copy, so this test runs
-// it against a fixture COSYdata tree: the stamp, the copied drawing, the dry run that writes
+// it against a fixture COSYdictionary tree: the stamp, the copied drawing, the dry run that writes
 // nothing, and an entry whose drawing is absent.
 const test = require('node:test');
 const assert = require('node:assert');
@@ -17,7 +17,7 @@ const LIKES = join(ROOT, 'lessons', '_media', 'likes');
 const python = spawnSync('python3', ['--version']).status === 0;
 
 function fixture() {
-  const dir = mkdtempSync(join(tmpdir(), 'cosydata-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cosydictionary-'));
   const vocabulary = join(dir, 'vocabulary', 'en', 'a1');
   mkdirSync(vocabulary, { recursive: true });
   writeFileSync(join(vocabulary, 'actions.json'), JSON.stringify({
@@ -41,7 +41,7 @@ function run(args) {
 test('the drawing is stamped on the entry that has the headword', { skip: !python && 'python3 absent' }, () => {
   const dir = fixture();
   try {
-    const dry = run(['--cosydata', dir]);
+    const dry = run(['--cosydictionary', dir]);
     assert.equal(dry.status, 0, dry.stderr);
     assert.match(dry.stdout, /actions\.json: en:read:verb -> images\/words\/like-read\.png/);
     assert.match(dry.stdout, /run with --write to apply/);
@@ -49,7 +49,7 @@ test('the drawing is stamped on the entry that has the headword', { skip: !pytho
     assert.equal(before.entries[0].image, undefined, 'a dry run writes nothing');
     assert.equal(existsSync(join(dir, 'images')), false, 'a dry run copies nothing');
 
-    const write = run(['--cosydata', dir, '--write']);
+    const write = run(['--cosydictionary', dir, '--write']);
     assert.equal(write.status, 0, write.stderr);
     const after = JSON.parse(readFileSync(join(dir, 'vocabulary', 'en', 'a1', 'actions.json'), 'utf8'));
     assert.equal(after.entries[0].image, 'images/words/like-read.png');
@@ -69,10 +69,10 @@ test('the file keeps its own indentation and a second run changes nothing', { sk
   try {
     const path = join(dir, 'vocabulary', 'en', 'a1', 'actions.json');
     const before = readFileSync(path, 'utf8');
-    run(['--cosydata', dir, '--write']);
+    run(['--cosydictionary', dir, '--write']);
     const once = readFileSync(path, 'utf8');
     assert.equal(once.split('\n')[1], before.split('\n')[1], 'the two-space indent survives');
-    const second = run(['--cosydata', dir, '--write']);
+    const second = run(['--cosydictionary', dir, '--write']);
     assert.match(second.stdout, /wrote 0 image fields/);
     assert.equal(readFileSync(path, 'utf8'), once, 'idempotent');
   } finally {
@@ -89,7 +89,7 @@ test('a language with no drawing is reported, not stamped', { skip: !python && '
       { entries: [{ id: 'el:read:verb', word: 'διαβάζω', pos: 'verb' }] }, null, 2) + '\n');
     const source = mkdtempSync(join(tmpdir(), 'drawings-'));
     copyFileSync(join(LIKES, 'like-read.png'), join(source, 'like-read.png'));
-    const result = run(['--cosydata', dir, '--source', source, '--write']);
+    const result = run(['--cosydictionary', dir, '--source', source, '--write']);
     const greek = JSON.parse(readFileSync(join(vocabulary, 'actions.json'), 'utf8'));
     assert.equal(greek.entries[0].image, 'images/words/like-read.png', 'the Greek headword matches');
     const english = JSON.parse(readFileSync(join(dir, 'vocabulary', 'en', 'a1', 'actions.json'), 'utf8'));

@@ -309,7 +309,7 @@ def vocab(title, lang, items):
         if item.get('icon'):
             attrs.append(f'icon="{MEDIA}{item["icon"]}"')
         attrs.append(f'pos="{e(item.get("pos", "noun"))}"')
-        attrs.append(f'cosydata="{e(item.get("cosydata", ""))}"')
+        attrs.append(f'cosydictionary="{e(item.get("cosydictionary", ""))}"')
         attrs.append(f'definition="{e(item["definition"])}"')
         if item.get('example'):
             attrs.append(f'example="{e(item["example"])}"')
@@ -461,16 +461,16 @@ def add_board(slides, index, board_id, label, board_pairs, words):
     return slides[:index] + [(title, stage, list(elements) + extra)] + slides[index + 1:]
 
 
-# --- COSYdata ---------------------------------------------------------------------------------
+# --- COSYdictionary ---------------------------------------------------------------------------------
 
-_COSYDATA = None
+_COSYDICTIONARY = None
 
-# A word can have one COSYdata record per part of speech, and the first one is not always the sense
+# A word can have one COSYdictionary record per part of speech, and the first one is not always the sense
 # the deck teaches: «cold» is filed as the illness before the temperature. A module that depends on
 # the sense names it here rather than guessing from the default `pos`.
 _SENSE = {
     ('en', 'cold'): 'adjective',
-    # lesson 6 teaches the things, and COSYdata files the verb after the noun: without these two the
+    # lesson 6 teaches the things, and COSYdictionary files the verb after the noun: without these two the
     # deck reads «film — to record moving pictures with a camera» and «book — to reserve a seat».
     ('en', 'film'): 'noun',
     ('en', 'book'): 'noun',
@@ -592,16 +592,16 @@ def lesson_banner_path(ident, kind):
     return f'{MEDIA}banners/{name}' if name else ''
 
 
-def _load_cosydata():
+def _load_cosydictionary():
     """{lang: {word: {id, definition, example}}} from the vocabulary export, loaded once."""
-    global _COSYDATA
-    if _COSYDATA is not None:
-        return _COSYDATA
-    _COSYDATA = {}
-    path = os.environ.get('COSYDATA') or os.path.join(REPO, '..', 'COSYdata')
+    global _COSYDICTIONARY
+    if _COSYDICTIONARY is not None:
+        return _COSYDICTIONARY
+    _COSYDICTIONARY = {}
+    path = os.environ.get('COSYDICTIONARY') or os.path.join(REPO, '..', 'COSYdictionary')
     export = os.path.join(path, 'exports', 'vocabulary.jsonl')
     if not os.path.exists(export):
-        return _COSYDATA
+        return _COSYDICTIONARY
     import ast
     import json
     with open(export, encoding='utf-8') as handle:
@@ -626,14 +626,14 @@ def _load_cosydata():
                 continue
             # a word can carry one record per part of speech (en:cold:adjective, en:cold:noun);
             # the last one wins, as it always has, unless _SENSE asks for a different one
-            bucket = _COSYDATA.setdefault(lang, {}).setdefault(word, [])
+            bucket = _COSYDICTIONARY.setdefault(lang, {}).setdefault(word, [])
             if not any(item['id'] == row.get('id', '') for item in bucket):
                 bucket.append({
                     'id': row.get('id', ''),
                     'definition': definitions[0],
                     'example': (view.get('examples') or [''])[0],
                 })
-    return _COSYDATA
+    return _COSYDICTIONARY
 
 
 _ARTICLES = {
@@ -654,12 +654,12 @@ def _bare(lang, text):
 
 
 def word(lang, text, icon, fallback, example=None, pos='noun', key=None):
-    """One vocabulary row. The definition and example come from COSYdata when it has the word.
+    """One vocabulary row. The definition and example come from COSYdictionary when it has the word.
 
-    ``key`` looks up a different headword than the one displayed: COSYdata files «regarder la
+    ``key`` looks up a different headword than the one displayed: COSYdictionary files «regarder la
     télévision» as a phrase, so a deck row «regarder la télé» passes the phrase as its key.
     """
-    data = _load_cosydata().get(lang, {})
+    data = _load_cosydictionary().get(lang, {})
     records = data.get(key or text) or []
     if not records and not key:
         bare = _bare(lang, text)
@@ -676,7 +676,7 @@ def word(lang, text, icon, fallback, example=None, pos='noun', key=None):
             'pos': tagged if tagged and tagged != 'noun' else pos,
             'definition': record['definition'],
             'example': record['example'] or example or '',
-            'cosydata': record['id'],
+            'cosydictionary': record['id'],
         }
     return {'word': text, 'icon': icon, 'pos': pos, 'definition': fallback, 'example': example or ''}
 
@@ -728,16 +728,16 @@ def block_element(block, lang):
 
 
 def check_links(lang, links):
-    """Refuse to ship a cosydata id the export does not contain.
+    """Refuse to ship a cosydictionary id the export does not contain.
 
     Six ids in lesson 1 pointed at records that were never in the export (`en:hello:phrase` and
     five more), so the dictionary could not resolve the word at all. The check is silent when the
     export is absent, because CI builds without it.
     """
-    data = _load_cosydata().get(lang) or {}
+    data = _load_cosydictionary().get(lang) or {}
     known = {rec['id'] for bucket in data.values() for rec in bucket}
     if not known:
         return
     dead = {word: ident for word, ident in links.items() if ident and ident not in known}
     if dead:
-        raise SystemExit(f'{lang}: cosydata id not in the export: {dead}')
+        raise SystemExit(f'{lang}: cosydictionary id not in the export: {dead}')

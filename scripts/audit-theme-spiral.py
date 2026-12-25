@@ -8,11 +8,11 @@ written down. Whether the courses walk it is a separate question, and nothing me
 This script answers three things:
 
   delivered   which levels of which language carry a unit tagged with the theme
-  growth      the vocabulary of those units against the band each word is filed under in COSYdata, so a theme
+  growth      the vocabulary of those units against the band each word is filed under in COSYdictionary, so a theme
               that returns at B2 with A2 words shows as `below` rather than as coverage
   silence     themes the plan declares and no curriculum delivers, and themes a language teaches at one level only
 
-    python3 scripts/audit-theme-spiral.py --cosydata /workspace/COSYdata --write
+    python3 scripts/audit-theme-spiral.py --cosydictionary /workspace/COSYdictionary --write
 """
 from __future__ import annotations
 
@@ -49,12 +49,12 @@ def general_files(curricula: str, lang: str) -> list[tuple[str, str]]:
     return out
 
 
-def collect(curricula: str, cosydata: str, langs: list[str], vocab) -> dict:
+def collect(curricula: str, cosydictionary: str, langs: list[str], vocab) -> dict:
     """theme -> language -> level -> counters."""
     grid = defaultdict(lambda: defaultdict(dict))
     theming = defaultdict(Counter)
     for lang in langs:
-        bands = vocab.dictionary_bands(cosydata, lang) if cosydata else {}
+        bands = vocab.dictionary_bands(cosydictionary, lang) if cosydictionary else {}
         for level, path in general_files(curricula, lang):
             try:
                 data = json.load(open(path, encoding="utf-8"))
@@ -95,7 +95,7 @@ def render(result: dict, catalogue: list[dict]) -> str:
         "`cefr/data/themes.json` states what each level should do with each of the 22 themes. A unit carries one",
         "theme (`t01`-`t22`), so the delivered spiral is countable: which levels of which language have a unit",
         "tagged with the theme, how many vocabulary items that unit teaches, and where those items are filed in",
-        "COSYdata. `below` means the item is filed at a lower band than the lesson, which is what a review should",
+        "COSYdictionary. `below` means the item is filed at a lower band than the lesson, which is what a review should",
         "look like and what a spiral that stopped growing also looks like - the counts separate the two.",
         "",
         "| | |",
@@ -194,7 +194,7 @@ def render(result: dict, catalogue: list[dict]) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--cosydata", default="/tmp/COSYdata")
+    parser.add_argument("--cosydictionary", default="/tmp/COSYdictionary")
     parser.add_argument("--curricula", default=os.path.join(ROOT, "curriculums"))
     parser.add_argument("--themes", default=os.path.join(ROOT, "cefr", "data", "themes.json"))
     parser.add_argument("--languages", default="en,fr,ru,it,el")
@@ -202,7 +202,7 @@ def main() -> int:
     args = parser.parse_args()
     vocab = load_module("audit_vocab_level", "audit-vocabulary-level.py")
     langs = [lang.strip() for lang in args.languages.split(",") if lang.strip()]
-    result = collect(args.curricula, args.cosydata if os.path.isdir(args.cosydata) else "", langs, vocab)
+    result = collect(args.curricula, args.cosydictionary if os.path.isdir(args.cosydictionary) else "", langs, vocab)
     text = render(result, themes(args.themes))
     print(text)
     if args.write:

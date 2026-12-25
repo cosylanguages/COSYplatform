@@ -22,7 +22,7 @@
         return value || fallback;
     };
 
-    const COSY_DATA_DAILY_BASE = 'https://cosylanguages.github.io/COSYdata/daily/';
+    const COSY_DICTIONARY_DAILY_BASE = 'https://cosylanguages.github.io/COSYdictionary/daily/';
 
     // Inline line-art icons keep the strip independent of emoji fonts.
     const ICON_SVG = {
@@ -63,7 +63,7 @@
     const missingCalendarKeys = new Set();
 
     // Each daily file has exactly one owner: COSYpractice publishes the speaking and
-    // writing prompts, this repository publishes the fun facts. COSYdata holds the
+    // writing prompts, this repository publishes the fun facts. COSYdictionary holds the
     // vocabulary calendars only, so it is not a fallback for any of them.
     const DAILY_SOURCES = {
         speaking: [COSY_PRACTICE_BASE + 'data/daily/'],
@@ -72,7 +72,7 @@
     };
 
     // Every tab a strip can show. A host picks and orders them with data-slots="word,phrasal-verb";
-    // without it a strip shows the default four below. `calendar` names the COSYdata calendar slot a tab reads.
+    // without it a strip shows the default four below. `calendar` names the COSYdictionary calendar slot a tab reads.
     const TAB_REGISTRY = {
         speaking: { id: 'speaking', label: 'Speaking Prompt', labelKey: 'strip_tab_speaking', icon: 'speak' },
         writing: { id: 'writing', label: 'Writing Prompt', labelKey: 'strip_tab_writing', icon: 'write' },
@@ -189,7 +189,7 @@
         }
 
         const remoteCategory = category === 'fact' ? 'facts' : category;
-        const bases = DAILY_SOURCES[remoteCategory] || [COSY_DATA_DAILY_BASE];
+        const bases = DAILY_SOURCES[remoteCategory] || [COSY_DICTIONARY_DAILY_BASE];
 
         for (const base of bases) {
             try {
@@ -273,7 +273,7 @@
         }
     }
 
-    // ---- Dictionary-backed calendar (COSYdata/daily/<lang>/calendar/<slot>/YYYY-MM.json) ----
+    // ---- Dictionary-backed calendar (COSYdictionary/daily/<lang>/calendar/<slot>/YYYY-MM.json) ----
     const CALENDAR_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
     // Calendar levels to try for a strip level band, most wanted first. Each of the six
@@ -318,7 +318,7 @@
         if (!cal) {
             if (missingCalendarKeys.has(cacheKey)) return null;
             try {
-                const res = await fetch(`${COSY_DATA_DAILY_BASE}${lang}/calendar/${slot}/${month}.json`, { cache: 'no-store' });
+                const res = await fetch(`${COSY_DICTIONARY_DAILY_BASE}${lang}/calendar/${slot}/${month}.json`, { cache: 'no-store' });
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 cal = await res.json();
             } catch (err) {
@@ -588,7 +588,7 @@
     }
 
     // Last-resort content when no data file could be fetched. Real content comes from the data files
-    // (COSYpractice for prompts, the hub for facts, COSYdata for vocabulary), never from this function.
+    // (COSYpractice for prompts, the hub for facts, COSYdictionary for vocabulary), never from this function.
     function getLocalFallback(lang, category, selectedLevel, dayIdx) {
         const lvl = normalizeBand(selectedLevel) || 'a1';
         if (category === 'fact') {
@@ -1021,7 +1021,7 @@
                     }
                 }
 
-                // Data files first (COSYpractice prompts, hub facts, COSYdata vocabulary), built-in last resort after
+                // Data files first (COSYpractice prompts, hub facts, COSYdictionary vocabulary), built-in last resort after
                 const isPrompt = config.id === 'speaking' || config.id === 'writing';
                 const levelAware = isPrompt;
                 const pickFrom = (list) => (levelAware

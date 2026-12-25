@@ -95,7 +95,7 @@
             pos: attr(item, 'pos'),
             definition: attr(item, 'definition'),
             example: attr(item, 'example'),
-            cosydata: attr(item, 'cosydata')
+            cosydictionary: attr(item, 'cosydictionary')
           };
         }).filter(function (item) { return item.word; })
       };

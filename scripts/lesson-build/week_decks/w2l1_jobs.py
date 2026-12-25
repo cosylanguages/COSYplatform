@@ -493,7 +493,7 @@ T['el'] = dict(
 
 
 # Twelve glosses in the order of WORDS: what the person does, not what the job is called. The word
-# list's definitions come from COSYdata and read like a dictionary; these are what a beginner can act
+# list's definitions come from COSYdictionary and read like a dictionary; these are what a beginner can act
 # out, and « il chante sur scène » can only be the singer.
 GLOSS = {
     'en': ['teaches pupils', 'puts out fires', 'makes the food', 'plays in a film',

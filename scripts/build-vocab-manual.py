@@ -2,18 +2,18 @@
 """Project a level's dictionary entries into vocabulary manual pages.
 
 The vocabulary manual is the place the architecture wants to be the reference: one page per theme, every row an
-entry that exists once in COSYdata and carries its id. Today's pages were written by hand (2 740 rows over the
+entry that exists once in COSYdictionary and carries its id. Today's pages were written by hand (2 740 rows over the
 whole shelf, two thirds of them English A1) and each row restates the word with a definition of its own. This
 script builds the other kind of page: the dictionary is the content, the page is the projection.
 
 One page per theme, every entry of the level that names that theme, each row carrying `data-vocab-id`. Nothing is
-invented: the word, its form and gender, its transcription, its definition and its example all come from COSYdata,
+invented: the word, its form and gender, its transcription, its definition and its example all come from COSYdictionary,
 and a language with no entry in `scripts/data/theme-labels.json` for a theme gets the slug and a line in the report
 rather than an English heading on a monolingual page.
 
-    python3 scripts/build-vocab-manual.py --cosydata /tmp/COSYdata --manuals /tmp/COSYManuals --lang it --level a2
-    python3 scripts/build-vocab-manual.py --cosydata /tmp/COSYdata --manuals /tmp/COSYManuals --lang it --level a2 --write
-    python3 scripts/build-vocab-manual.py --cosydata /tmp/COSYdata --check-labels
+    python3 scripts/build-vocab-manual.py --cosydictionary /tmp/COSYdictionary --manuals /tmp/COSYManuals --lang it --level a2
+    python3 scripts/build-vocab-manual.py --cosydictionary /tmp/COSYdictionary --manuals /tmp/COSYManuals --lang it --level a2 --write
+    python3 scripts/build-vocab-manual.py --cosydictionary /tmp/COSYdictionary --check-labels
 """
 from __future__ import annotations
 
@@ -33,23 +33,23 @@ def labels() -> dict:
     return json.load(open(os.path.join(ROOT, "scripts", "data", "theme-labels.json"), encoding="utf-8"))
 
 
-def schema_themes(cosydata: str) -> list[str] | None:
-    path = os.path.join(cosydata, "schemas", "themes.json")
+def schema_themes(cosydictionary: str) -> list[str] | None:
+    path = os.path.join(cosydictionary, "schemas", "themes.json")
     if not os.path.exists(path):
         return None
     return sorted(json.load(open(path, encoding="utf-8"))["themes"])
 
 
-def check_labels(cosydata: str) -> int:
+def check_labels(cosydictionary: str) -> int:
     """Every schema theme needs a label in every language the table serves.
 
     A theme without one is printed as its slug, which on a monolingual page is a foreign heading. That is how
     `administration` and `customs` arrived: they were added to the dictionary and nothing asked whether the manual
     could name them.
     """
-    themes = schema_themes(cosydata)
+    themes = schema_themes(cosydictionary)
     if themes is None:
-        print(f"no {os.path.join(cosydata, 'schemas', 'themes.json')}: point --cosydata at a COSYdata checkout")
+        print(f"no {os.path.join(cosydictionary, 'schemas', 'themes.json')}: point --cosydictionary at a COSYdictionary checkout")
         return 2
     table = labels()
     languages = [lang for lang in table if lang not in ("_note", "forms", "ui")]
@@ -69,10 +69,10 @@ def check_labels(cosydata: str) -> int:
     return 1 if problems else 0
 
 
-def entries(cosydata: str, lang: str, level: str) -> list[dict]:
+def entries(cosydictionary: str, lang: str, level: str) -> list[dict]:
     wanted = OWN_BANDS.get(level, {level})
     out, seen = [], set()
-    for path in sorted(glob.glob(os.path.join(cosydata, "vocabulary", lang, "**", "*.json"), recursive=True)):
+    for path in sorted(glob.glob(os.path.join(cosydictionary, "vocabulary", lang, "**", "*.json"), recursive=True)):
         if path.endswith(("index.json", "-index.json")):
             continue
         try:
@@ -243,7 +243,7 @@ def index_page(lang: str, level: str, groups: dict[str, list[dict]], names: dict
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--cosydata", default="/tmp/COSYdata")
+    parser.add_argument("--cosydictionary", default="/tmp/COSYdictionary")
     parser.add_argument("--manuals", default="/tmp/COSYManuals")
     parser.add_argument("--lang")
     parser.add_argument("--level")
@@ -252,7 +252,7 @@ def main() -> int:
                         help="verify that every theme in the dictionary schema has a label in every language")
     args = parser.parse_args()
     if args.check_labels:
-        return check_labels(args.cosydata)
+        return check_labels(args.cosydictionary)
     if not args.lang or not args.level:
         parser.error("--lang and --level are required unless --check-labels is given")
     level = args.level.lower()
@@ -263,7 +263,7 @@ def main() -> int:
         print(f"no ui strings in scripts/data/theme-labels.json for '{args.lang}': add them rather than "
               "printing one language's headings on another language's page")
         return 2
-    entries_here = entries(args.cosydata, args.lang, level)
+    entries_here = entries(args.cosydictionary, args.lang, level)
     groups = collections.defaultdict(list)
     for entry in entries_here:
         theme = entry.get("theme") or "general"

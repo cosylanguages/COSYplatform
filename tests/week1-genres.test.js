@@ -41,10 +41,10 @@ for (const [lang, file] of Object.entries(DECKS)) {
       assert.equal(lists[0].querySelectorAll('cosy-vocabulary-item').length, WORDS[index],
         `page ${index + 1} teaches ${WORDS[index]} genres`);
 
-      // No dictionary link on a genre row: COSYdata files «rock» as a piece of stone, so the page
+      // No dictionary link on a genre row: COSYdictionary files «rock» as a piece of stone, so the page
       // keeps its own definition until the genre sense is authored there.
       for (const row of lists[0].querySelectorAll('cosy-vocabulary-item')) {
-        assert.equal(row.getAttribute('cosydata'), '',
+        assert.equal(row.getAttribute('cosydictionary'), '',
           `${row.getAttribute('word')} carries no dictionary id`);
         assert.ok((row.getAttribute('definition') || '').length > 5,
           `${row.getAttribute('word')} says what it means`);

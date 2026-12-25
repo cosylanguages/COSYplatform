@@ -12,16 +12,16 @@ const python = process.env.PYTHON || 'python3';
 
 function fixture(themes) {
   const base = fs.mkdtempSync(path.join(os.tmpdir(), 'theme-labels-'));
-  fs.mkdirSync(path.join(base, 'COSYdata', 'schemas'), { recursive: true });
+  fs.mkdirSync(path.join(base, 'COSYdictionary', 'schemas'), { recursive: true });
   fs.writeFileSync(
-    path.join(base, 'COSYdata', 'schemas', 'themes.json'),
+    path.join(base, 'COSYdictionary', 'schemas', 'themes.json'),
     JSON.stringify({ themes: Object.fromEntries(themes.map(theme => [theme, ['general']])) }),
   );
   return base;
 }
 
 function check(base) {
-  return spawnSync(python, [script, '--cosydata', path.join(base, 'COSYdata'), '--check-labels'], {
+  return spawnSync(python, [script, '--cosydictionary', path.join(base, 'COSYdictionary'), '--check-labels'], {
     encoding: 'utf8',
   });
 }
@@ -51,11 +51,11 @@ test('a label for a theme the schema does not have is reported', () => {
 });
 
 test('the shipped table labels every theme of the shipped schema when both checkouts are present', t => {
-  const cosydata = process.env.COSYDATA || path.join(__dirname, '..', '..', 'COSYdata');
-  if (!fs.existsSync(path.join(cosydata, 'schemas', 'themes.json'))) {
-    t.skip('no COSYdata checkout beside the platform');
+  const cosydictionary = process.env.COSYDICTIONARY || path.join(__dirname, '..', '..', 'COSYdictionary');
+  if (!fs.existsSync(path.join(cosydictionary, 'schemas', 'themes.json'))) {
+    t.skip('no COSYdictionary checkout beside the platform');
     return;
   }
-  const run = spawnSync(python, [script, '--cosydata', cosydata, '--check-labels'], { encoding: 'utf8' });
+  const run = spawnSync(python, [script, '--cosydictionary', cosydictionary, '--check-labels'], { encoding: 'utf8' });
   assert.equal(run.status, 0, run.stdout + run.stderr);
 });

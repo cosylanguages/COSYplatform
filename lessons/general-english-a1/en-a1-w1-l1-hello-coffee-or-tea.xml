@@ -19,13 +19,13 @@
       </cosy-match>
     <cosy-instruction>📚 7 words. Read what they mean.</cosy-instruction>
     <cosy-vocabulary title="Words for today" language="en">
-      <cosy-vocabulary-item word="hello" icon="lessons/_media/week1/greeting-1-hello.png" pos="phrase" cosydata="en:hello:interjection" definition="a word you say when you meet someone" example="Hello, Anna!" synonyms="hi, hey"/>
-      <cosy-vocabulary-item word="goodbye" icon="lessons/_media/week1/greeting-2-goodbye.png" pos="phrase" cosydata="en:goodbye:interjection" definition="a word you say when you leave" example="Goodbye, Nico!" synonyms="bye"/>
-      <cosy-vocabulary-item word="thank you" icon="lessons/_media/week1/greeting-3-thank-you.png" pos="phrase" cosydata="en:thank-you:phrase" definition="a word you say when someone helps you" example="Thank you, Anna." synonyms="thanks"/>
-      <cosy-vocabulary-item word="you're welcome" icon="lessons/_media/week1/greeting-4-welcome.png" pos="phrase" cosydata="en:you-re-welcome:phrase" definition="a polite answer to “thank you”" example="You're welcome!"/>
-      <cosy-vocabulary-item word="yes" icon="lessons/_media/week1/greeting-5-yes.png" pos="phrase" cosydata="en:yes:interjection" definition="a word to agree" example="Yes, please."/>
-      <cosy-vocabulary-item word="no" icon="lessons/_media/week1/greeting-6-no.png" pos="adverb" cosydata="en:no:interjection" definition="a word to disagree" example="No, thank you."/>
-      <cosy-vocabulary-item word="please" icon="lessons/_media/week1/greeting-7-please.png" pos="phrase" cosydata="en:please:interjection" definition="a polite word you use when you ask for something" example="A coffee, please."/>
+      <cosy-vocabulary-item word="hello" icon="lessons/_media/week1/greeting-1-hello.png" pos="phrase" cosydictionary="en:hello:interjection" definition="a word you say when you meet someone" example="Hello, Anna!" synonyms="hi, hey"/>
+      <cosy-vocabulary-item word="goodbye" icon="lessons/_media/week1/greeting-2-goodbye.png" pos="phrase" cosydictionary="en:goodbye:interjection" definition="a word you say when you leave" example="Goodbye, Nico!" synonyms="bye"/>
+      <cosy-vocabulary-item word="thank you" icon="lessons/_media/week1/greeting-3-thank-you.png" pos="phrase" cosydictionary="en:thank-you:phrase" definition="a word you say when someone helps you" example="Thank you, Anna." synonyms="thanks"/>
+      <cosy-vocabulary-item word="you're welcome" icon="lessons/_media/week1/greeting-4-welcome.png" pos="phrase" cosydictionary="en:you-re-welcome:phrase" definition="a polite answer to “thank you”" example="You're welcome!"/>
+      <cosy-vocabulary-item word="yes" icon="lessons/_media/week1/greeting-5-yes.png" pos="phrase" cosydictionary="en:yes:interjection" definition="a word to agree" example="Yes, please."/>
+      <cosy-vocabulary-item word="no" icon="lessons/_media/week1/greeting-6-no.png" pos="adverb" cosydictionary="en:no:interjection" definition="a word to disagree" example="No, thank you."/>
+      <cosy-vocabulary-item word="please" icon="lessons/_media/week1/greeting-7-please.png" pos="phrase" cosydictionary="en:please:interjection" definition="a polite word you use when you ask for something" example="A coffee, please."/>
       </cosy-vocabulary>
     <cosy-instruction>↔️ Opposites. Join the pairs.</cosy-instruction>
     <cosy-pairs id="en-a1-w1-l1-s2-pairs">
@@ -46,12 +46,12 @@
       <cosy-match-item src="lessons/_media/week1/greeting-8-sorry.svg" alt="6" answer="sorry"/>
       </cosy-match>
     <cosy-vocabulary title="At the café" language="en">
-      <cosy-vocabulary-item word="cash" icon="lessons/_media/week1/cafe-1-cash.png" pos="noun" cosydata="en:cash:noun" definition="money in coins and notes" example="Cash or card?"/>
-      <cosy-vocabulary-item word="card" icon="lessons/_media/week1/cafe-2-card.png" pos="noun" cosydata="en:card:noun" definition="a small plastic card you pay with" example="Card, please."/>
-      <cosy-vocabulary-item word="coffee" icon="lessons/_media/week1/cafe-3-coffee.png" pos="noun" cosydata="en:coffee:noun" definition="a hot brown drink made from beans" example="One coffee, please."/>
-      <cosy-vocabulary-item word="tea" icon="lessons/_media/week1/cafe-4-tea.png" pos="noun" cosydata="en:tea:noun" definition="a hot drink made from leaves" example="Tea or coffee?"/>
-      <cosy-vocabulary-item word="alright" icon="lessons/_media/week1/greeting-9-ok.svg" pos="adverb" cosydata="" definition="a word for “okay”, “fine”" example="Alright! One coffee." synonyms="OK"/>
-      <cosy-vocabulary-item word="sorry" icon="lessons/_media/week1/greeting-8-sorry.svg" pos="phrase" cosydata="en:sorry:interjection" definition="a word for “excuse me” or “I feel bad about it”" example="Sorry, a coffee?"/>
+      <cosy-vocabulary-item word="cash" icon="lessons/_media/week1/cafe-1-cash.png" pos="noun" cosydictionary="en:cash:noun" definition="money in coins and notes" example="Cash or card?"/>
+      <cosy-vocabulary-item word="card" icon="lessons/_media/week1/cafe-2-card.png" pos="noun" cosydictionary="en:card:noun" definition="a small plastic card you pay with" example="Card, please."/>
+      <cosy-vocabulary-item word="coffee" icon="lessons/_media/week1/cafe-3-coffee.png" pos="noun" cosydictionary="en:coffee:noun" definition="a hot brown drink made from beans" example="One coffee, please."/>
+      <cosy-vocabulary-item word="tea" icon="lessons/_media/week1/cafe-4-tea.png" pos="noun" cosydictionary="en:tea:noun" definition="a hot drink made from leaves" example="Tea or coffee?"/>
+      <cosy-vocabulary-item word="alright" icon="lessons/_media/week1/greeting-9-ok.svg" pos="adverb" cosydictionary="" definition="a word for “okay”, “fine”" example="Alright! One coffee." synonyms="OK"/>
+      <cosy-vocabulary-item word="sorry" icon="lessons/_media/week1/greeting-8-sorry.svg" pos="phrase" cosydictionary="en:sorry:interjection" definition="a word for “excuse me” or “I feel bad about it”" example="Sorry, a coffee?"/>
       </cosy-vocabulary>
     <cosy-test>
           <cosy-test-question>
@@ -213,11 +213,11 @@
     <cosy-instruction>📋 The menu.</cosy-instruction>
     <cosy-image src="lessons/_media/week1/menu-en.svg" alt="A café menu with black tea, green tea, espresso, cappuccino and latte" caption="The menu"/>
     <cosy-vocabulary title="On the menu" language="en">
-      <cosy-vocabulary-item word="black tea" icon="lessons/_media/week1/cafe-4-tea.png" pos="noun" cosydata="en:black-tea:noun" definition="tea without milk" example="One black tea, please."/>
-      <cosy-vocabulary-item word="green tea" icon="lessons/_media/week1/cafe-4-tea.png" pos="noun" cosydata="en:green-tea:noun" definition="tea from green leaves" example="Green tea, please."/>
-      <cosy-vocabulary-item word="espresso" icon="lessons/_media/week1/cafe-3-coffee.png" pos="noun" cosydata="en:espresso:noun" definition="a small, strong coffee" example="An espresso, please."/>
-      <cosy-vocabulary-item word="cappuccino" icon="lessons/_media/week1/cafe-3-coffee.png" pos="noun" cosydata="" definition="coffee with hot milk on top" example="A cappuccino, please."/>
-      <cosy-vocabulary-item word="latte" icon="lessons/_media/week1/cafe-3-coffee.png" pos="noun" cosydata="" definition="coffee with a lot of hot milk" example="A latte, please."/>
+      <cosy-vocabulary-item word="black tea" icon="lessons/_media/week1/cafe-4-tea.png" pos="noun" cosydictionary="en:black-tea:noun" definition="tea without milk" example="One black tea, please."/>
+      <cosy-vocabulary-item word="green tea" icon="lessons/_media/week1/cafe-4-tea.png" pos="noun" cosydictionary="en:green-tea:noun" definition="tea from green leaves" example="Green tea, please."/>
+      <cosy-vocabulary-item word="espresso" icon="lessons/_media/week1/cafe-3-coffee.png" pos="noun" cosydictionary="en:espresso:noun" definition="a small, strong coffee" example="An espresso, please."/>
+      <cosy-vocabulary-item word="cappuccino" icon="lessons/_media/week1/cafe-3-coffee.png" pos="noun" cosydictionary="" definition="coffee with hot milk on top" example="A cappuccino, please."/>
+      <cosy-vocabulary-item word="latte" icon="lessons/_media/week1/cafe-3-coffee.png" pos="noun" cosydictionary="" definition="coffee with a lot of hot milk" example="A latte, please."/>
       </cosy-vocabulary>
     <cosy-instruction>🗣️ You = customer. Order.</cosy-instruction>
     <cosy-blockquote>🤵 Hello!

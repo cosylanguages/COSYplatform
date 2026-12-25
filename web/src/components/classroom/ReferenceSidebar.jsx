@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { BookOpen, Check, ExternalLink, Languages, Plus, Search, Sparkles, Trash2, X } from 'lucide-react';
 import { lookupCosyEntry } from '../../services/cosyLookup.js';
-import { COSYDATA_BASE as DICTIONARY_SITE, COSYTOOLS_BASE as TOOLS_SITE } from '../../config/ecosystem.js';
+import { COSYDICTIONARY_BASE as DICTIONARY_SITE, COSYTOOLS_BASE as TOOLS_SITE } from '../../config/ecosystem.js';
 
 function savedWord(words, term) {
   const clean = String(term || '').trim().toLowerCase();
@@ -127,7 +127,7 @@ function DictionaryResult({ result, words, onSaveWord }) {
           rel="noreferrer"
           className="inline-flex items-center gap-1 rounded-full border border-border-soft bg-warm-white px-2.5 py-1 text-[0.65rem] font-semibold text-sage-dark hover:border-sage-soft"
         >
-          COSYdata <ExternalLink size={10} />
+          COSYdictionary <ExternalLink size={10} />
         </a>
         <a
           href={result.toolsUrl}
@@ -290,7 +290,7 @@ export default function ReferenceSidebar({
           {loading ? (
             <div>
               <p className="mb-2 inline-flex items-center gap-1 font-sans text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-sage-dark">
-                Searching COSYdata and COSYtools…
+                Searching COSYdictionary and COSYtools…
               </p>
               <LoadingSkeleton />
             </div>
@@ -302,7 +302,7 @@ export default function ReferenceSidebar({
               <p className="mt-1 font-reading text-sm text-ink-muted">{error}</p>
               <div className="mt-2 flex flex-wrap gap-2">
                 <a href={DICTIONARY_SITE} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-semibold text-sage-dark hover:underline">
-                  Open COSYdata <ExternalLink size={11} />
+                  Open COSYdictionary <ExternalLink size={11} />
                 </a>
                 <a href={TOOLS_SITE} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-semibold text-sage-dark hover:underline">
                   Open COSYtools <ExternalLink size={11} />
@@ -314,11 +314,11 @@ export default function ReferenceSidebar({
           {!loading && !error && searched && !result ? (
             <div className="rounded-xl border border-border-soft bg-cream/50 px-3 py-3">
               <p className="font-reading text-sm text-ink-muted">
-                No COSYdata or COSYtools entry for <span className="font-semibold text-ink">“{searched}”</span> yet.
+                No COSYdictionary or COSYtools entry for <span className="font-semibold text-ink">“{searched}”</span> yet.
               </p>
               <div className="mt-2 flex flex-wrap gap-2">
                 <a href={`${DICTIONARY_SITE}?q=${encodeURIComponent(searched)}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-semibold text-sage-dark hover:underline">
-                  Search COSYdata <ExternalLink size={11} />
+                  Search COSYdictionary <ExternalLink size={11} />
                 </a>
                 <a href={TOOLS_SITE} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-semibold text-sage-dark hover:underline">
                   Open COSYtools <ExternalLink size={11} />

@@ -128,18 +128,18 @@ All additive; nothing here breaks a deck that lacks it.
 ```jsonc
 // curriculum lesson
 "chunks": [
-  {"id": "cosydata:it:temo-che", "kind": "set-phrase", "text": "temo che", "rung": 4},
-  {"id": "cosydata:it:cong-congiuntivo", "kind": "frame", "text": "temo che + congiuntivo", "rung": 3}
+  {"id": "cosydictionary:it:temo-che", "kind": "set-phrase", "text": "temo che", "rung": 4},
+  {"id": "cosydictionary:it:cong-congiuntivo", "kind": "frame", "text": "temo che + congiuntivo", "rung": 3}
 ],
-"returns": ["cosydata:it:penso-che", "cosydata:it:se-potessi"],  // scheduled by the generator
+"returns": ["cosydictionary:it:penso-che", "cosydictionary:it:se-potessi"],  // scheduled by the generator
 ```
 
 ```jsonc
 // deck slide element
-{"type": "input", "prompt": "Cosa temi che succeda quest'estate?", "usesChunk": ["cosydata:it:temo-che"]}
+{"type": "input", "prompt": "Cosa temi che succeda quest'estate?", "usesChunk": ["cosydictionary:it:temo-che"]}
 ```
 
-Why ids from COSYdata rather than the literal string: the vocabulary manual and the dictionary are
+Why ids from COSYdictionary rather than the literal string: the vocabulary manual and the dictionary are
 already meant to be linked by id, and a string cannot be counted reliably across a language with
 inflection. The id is what makes "was this used again?" a query rather than an opinion.
 
@@ -205,7 +205,7 @@ rebuild.
 ## Order of work
 
 1. **Chunk registry, one course.** Done for Italian B1: `npm run chunks:build -- --course general-it-b1`
-   writes `data/chunks/general-it-b1.json`, 500 blocks in 65 lessons. Only 21% resolve to COSYdata
+   writes `data/chunks/general-it-b1.json`, 500 blocks in 65 lessons. Only 21% resolve to COSYdictionary
    ids; the rest carry provisional `pending:` ids so planning is not blocked. Report:
    `docs/CHUNK_REGISTRY_general-it-b1.md`.
 2. **Retrieval generator, read-only.** Done: `npm run chunks:plan -- --course general-it-b1` prints

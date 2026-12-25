@@ -1,12 +1,12 @@
 /**
- * COSYplatform - COSYdata Vocabulary Resolver Client
- * Resolves vocabulary data, levels, and lexical theme categories from COSYdata repository indexes.
+ * COSYplatform - COSYdictionary Vocabulary Resolver Client
+ * Resolves vocabulary data, levels, and lexical theme categories from COSYdictionary repository indexes.
  */
 
 (function (global) {
   'use strict';
 
-  const COSYDATA_BASE_URL = 'https://raw.githubusercontent.com/cosylanguages/COSYdata/main';
+  const COSYDICTIONARY_BASE_URL = 'https://raw.githubusercontent.com/cosylanguages/COSYdictionary/main';
 
   const SUB_THEME_CATEGORY_MAP = {
     clothes: "everyday_basics", colors: "everyday_basics", common_nouns: "everyday_basics",
@@ -134,10 +134,10 @@
   ];
 
   const CosyVocabResolver = {
-    COSYDATA_BASE_URL: COSYDATA_BASE_URL,
+    COSYDICTIONARY_BASE_URL: COSYDICTIONARY_BASE_URL,
 
     /**
-     * Resolves a word or vocabulary ID against local COSYdata index or remote fallback.
+     * Resolves a word or vocabulary ID against local COSYdictionary index or remote fallback.
      */
     async resolveWord(term, lang = 'en') {
       if (!term) return null;
@@ -148,7 +148,7 @@
       }
 
       try {
-        const indexUrl = `${COSYDATA_BASE_URL}/vocabulary/${lang}/index.json`;
+        const indexUrl = `${COSYDICTIONARY_BASE_URL}/vocabulary/${lang}/index.json`;
         const res = await fetch(indexUrl);
         if (res.ok) {
           const remoteIndex = await res.json();

@@ -10,7 +10,7 @@ const hasPython = !spawnSync('python3', ['-c', 'import sys'], { encoding: 'utf8'
 
 function fixture() {
   const base = fs.mkdtempSync(path.join(os.tmpdir(), 'cosy-vocab-manual-'));
-  const dir = path.join(base, 'COSYdata', 'vocabulary', 'it', 'a2');
+  const dir = path.join(base, 'COSYdictionary', 'vocabulary', 'it', 'a2');
   fs.mkdirSync(dir, { recursive: true });
   const level = path.join(base, 'COSYManuals', 'manuals', 'it', 'vocabulary', 'a2');
   fs.mkdirSync(path.join(level, 'assets'), { recursive: true });
@@ -33,7 +33,7 @@ function fixture() {
 
 function run(base, extra = []) {
   return spawnSync('python3', ['scripts/build-vocab-manual.py',
-    '--cosydata', path.join(base, 'COSYdata'),
+    '--cosydictionary', path.join(base, 'COSYdictionary'),
     '--manuals', path.join(base, 'COSYManuals'),
     '--lang', 'it', '--level', 'a2', ...extra], { cwd: root, encoding: 'utf8' });
 }
@@ -102,7 +102,7 @@ test('a language without page strings is refused rather than printing another la
   if (!hasPython) { t.skip('python3 is not available'); return; }
   const base = fixture();
   const out = spawnSync('python3', ['scripts/build-vocab-manual.py',
-    '--cosydata', path.join(base, 'COSYdata'), '--manuals', path.join(base, 'COSYManuals'),
+    '--cosydictionary', path.join(base, 'COSYdictionary'), '--manuals', path.join(base, 'COSYManuals'),
     '--lang', 'de', '--level', 'a2'], { cwd: root, encoding: 'utf8' });
   assert.equal(out.status, 2);
   assert.match(out.stdout, /no ui strings/);

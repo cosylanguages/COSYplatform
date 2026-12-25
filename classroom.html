@@ -28,9 +28,9 @@
   <script src="shared/js/auth-sso.js?v=20261207-2"></script>
   <script src="shared/js/ui-toast.js?v=20261207-3"></script>
   <script src="shared/js/lesson-resolver.js?v=20261222-1"></script>
-  <script src="shared/js/lesson-vocab.js?v=20261218-3"></script>
+  <script src="shared/js/lesson-vocab.js?v=20261218-4"></script>
   <script src="shared/js/lesson-sound.js?v=20261218-1"></script>
-  <script src="shared/js/lesson-word-card.js?v=20261220-2"></script>
+  <script src="shared/js/lesson-word-card.js?v=20261220-3"></script>
   <script src="shared/js/lesson-match.js?v=20261218-2"></script>
   <script src="shared/js/lesson-table.js?v=20261218-3"></script>
   <script src="shared/js/lesson-order.js?v=20261221-6"></script>
@@ -68,7 +68,7 @@
   <script src="shared/js/classroom-help-log.js?v=20261214-1"></script>
   <!-- Design Tokens -->
   <link rel="stylesheet" href="shared/css/tokens.css?v=20261207-1">
-  <link rel="stylesheet" href="shared/css/lesson-skin.css?v=20261223-1">
+  <link rel="stylesheet" href="shared/css/lesson-skin.css?v=20261223-2">
   <link rel="stylesheet" href="shared/css/classroom-journey.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/classroom-media-check.css?v=20261207-1">
   <link rel="stylesheet" href="shared/css/classroom-session-clock.css?v=20261207-1">
@@ -2613,7 +2613,7 @@
             const definition = v.getAttribute("definition") || "";
             const example = v.getAttribute("example") || "";
             const pos = v.getAttribute("pos") || "";
-            const cosyId = v.getAttribute("cosydata") || v.getAttribute("id") || "";
+            const cosyId = v.getAttribute("cosydictionary") || v.getAttribute("id") || "";
             const icon = v.getAttribute("icon") || "";
             const payload = escapeHtml(JSON.stringify({
               id: cosyId,
@@ -2621,7 +2621,7 @@
               meaning: definition,
               example: example,
               pos: pos,
-              source: cosyId ? "COSYdata · " + cosyId : "Lesson wordlist"
+              source: cosyId ? "COSYdictionary · " + cosyId : "Lesson wordlist"
             }));
             output += `<div class="cosy-vocab-item" data-word="${payload}">
               ${icon ? `<img class="cosy-vocab-item__icon" src="${escapeHtml(icon)}" alt="" loading="lazy">` : ""}
@@ -3181,7 +3181,7 @@
 
       const q = query.trim().toLowerCase();
       if (!q) {
-        resultsDiv.innerHTML = `<p class="text-gray-400 italic text-[11px]">Type a word to search COSYdata vocabulary index...</p>`;
+        resultsDiv.innerHTML = `<p class="text-gray-400 italic text-[11px]">Type a word to search COSYdictionary vocabulary index...</p>`;
         return;
       }
 
@@ -3218,7 +3218,7 @@
       }
 
       if (allMatches.length === 0) {
-        resultsDiv.innerHTML = `<p class="text-red-500 text-[11px]">No matching COSYdata key found for "${escapeHtml(query)}".</p>`;
+        resultsDiv.innerHTML = `<p class="text-red-500 text-[11px]">No matching COSYdictionary key found for "${escapeHtml(query)}".</p>`;
         return;
       }
 
@@ -3273,7 +3273,7 @@
               ${meta.synonyms.length > 0 ? `<div class="text-[11px] text-gray-600"><strong class="text-gray-700 font-bold">Synonyms:</strong> ${safeSyns}</div>` : ''}
               ${meta.antonyms.length > 0 ? `<div class="text-[11px] text-gray-600"><strong class="text-gray-700 font-bold">Antonyms:</strong> ${safeAnts}</div>` : ''}
               <div class="font-mono text-[10px] text-cosy-600 bg-cosy-50 p-1 rounded break-all mt-1">
-                COSYdata ID: ${safeId} | File: ${safeFile}
+                COSYdictionary ID: ${safeId} | File: ${safeFile}
               </div>
             </div>
           </div>

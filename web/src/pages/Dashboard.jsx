@@ -69,7 +69,7 @@ function SavedWords({ words }) {
             <span className="font-sans text-sm font-semibold text-ink group-hover:text-sage-dark">{term}</span>
             <ExternalLink size={12} className="mt-0.5 shrink-0 text-ink-faint group-hover:text-sage-dark" />
           </span>
-          <span className="mt-0.5 block font-reading text-[0.68rem] text-ink-faint">Open in COSYdata</span>
+          <span className="mt-0.5 block font-reading text-[0.68rem] text-ink-faint">Open in COSYdictionary</span>
         </a>
       ))}
     </div>

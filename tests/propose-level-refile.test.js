@@ -20,7 +20,7 @@ function fixture() {
     ],
   }), 'utf8');
 
-  const data = path.join(base, 'COSYdata', 'vocabulary', 'fr', 'b2');
+  const data = path.join(base, 'COSYdictionary', 'vocabulary', 'fr', 'b2');
   fs.mkdirSync(data, { recursive: true });
   fs.writeFileSync(path.join(data, 'animals.json'), JSON.stringify([
     // taught by two A1 lessons, nothing at A1 -> proposed A1
@@ -40,7 +40,7 @@ function fixture() {
 }
 
 function run(base) {
-  return spawnSync('python3', ['scripts/propose-level-refile.py', '--cosydata', path.join(base, 'COSYdata'),
+  return spawnSync('python3', ['scripts/propose-level-refile.py', '--cosydictionary', path.join(base, 'COSYdictionary'),
     '--curricula', path.join(base, 'curriculums'), '--languages', 'fr'],
   { cwd: root, encoding: 'utf8' });
 }

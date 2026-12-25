@@ -1,9 +1,9 @@
 # CEFR Universal Master vs. the Real Repos: Comparison Report
 
-**Date:** 2026-09-30 · **Compared:** `CEFR_Universal_Master.md` (v1.0) against the `main` branches of COSYdata, COSYevents, COSYplatform, COSYmanuals.
+**Date:** 2026-09-30 · **Compared:** `CEFR_Universal_Master.md` (v1.0) against the `main` branches of COSYdictionary, COSYevents, COSYplatform, COSYmanuals.
 
 > **Decisions taken after this report (2026-09-30)**
-> 1. The CEFR master lives in **COSYplatform** (`cefr/`). Other repos use read-only mirrors. This replaces the recommendation to use COSYdata.
+> 1. The CEFR master lives in **COSYplatform** (`cefr/`). Other repos use read-only mirrors. This replaces the recommendation to use COSYdictionary.
 > 2. **There is no separate A1 level.** A1 is the starter part of the combined A1 band. Data stores `level: A1` plus `sublevel: start`; `A1` is only a folder/display label. This replaces the recommendation in section 2.1 to keep `A1` as a repo code; read every "A1" recommendation below with this in mind.
 > 3. The master's `domain` field is renamed **`use_domain`**; the repos' `domain` (course track) stays as is.
 
@@ -20,7 +20,7 @@ I downloaded full snapshots of the four repos and read READMEs, docs, schemas an
 1. **The repos already have a CEFR skeleton, but no shared descriptor layer.** Every repo tags by level, yet nothing links a lesson, word, session or manual to a can-do descriptor. Platform lessons have free-text `cando` strings, not IDs.
 2. **Level labels disagree.** Vocabulary, platform and events use `A1` (or `A1`); the CEFR name is Pre-A1; the platform and manuals curriculum schemas accept only `A1`–`C2`, so they cannot validate A1 files.
 3. **Coverage is very uneven.** English is near-complete; French and Russian are strong in the platform; the other 11 languages are mostly A1 only.
-4. **Three theme systems exist** (COSYdata themes, platform modules/units, event clubs), plus the master's 22. They describe different things and need a crosswalk.
+4. **Three theme systems exist** (COSYdictionary themes, platform modules/units, event clubs), plus the master's 22. They describe different things and need a crosswalk.
 5. **The `domain` field means something different in the repos** (course track) than in the master (personal/public/occupational/educational). Rename the master field.
 6. **Authority statements conflict across repos.** Each of four documents names a different "source of truth". This must be settled before wiring in a new canonical layer.
 7. **Several gaps match what the master provides:** empty `curriculum/en/` and empty `teacher-guides/assessment-tools/` and `progress-trackers/` folders, 51% of event sessions with no level, and no C2 events.
@@ -33,7 +33,7 @@ I downloaded full snapshots of the four repos and read READMEs, docs, schemas an
 | Where | What it uses | Issue |
 |---|---|---|
 | Master | `PA1, A1 … C2`, plus `A2p, B1p, B2p` | |
-| COSYdata vocabulary / phrases / competency schema | enum `A1, A1, A2, B1, B2, C1, C2`; folder `a1` merges A1+A1 | EN a1 holds 266 `A1` and 1,374 `A1` entries in one folder |
+| COSYdictionary vocabulary / phrases / competency schema | enum `A1, A1, A2, B1, B2, C1, C2`; folder `a1` merges A1+A1 | EN a1 holds 266 `A1` and 1,374 `A1` entries in one folder |
 | COSYplatform | `A1` roadmaps; curriculum files `A1`–`C2`; diagnostic roadmap `A1` | Curriculum schema enum has no `A1`; coverage report lists A1 missing for all languages |
 | COSYmanuals | `A1` in README, folders `a1`–`c2`; curriculum schema `A1`–`C2` | Same gap |
 | COSYevents | `A1`, `A1`…`C1` (no `C2`); vocabulary-export doc says `A1–C2` | Range value not in any enum |
@@ -48,11 +48,11 @@ Minor data glitch: in EN vocabulary, 12 entries sit in a folder that doesn't mat
 **Recommendation:** rename the master field to `use_domain`. Keep repo `domain` as is.
 
 ### 2.3 Themes: crosswalk
-COSYdata has 30 canonical themes (`shared/themes.json`, grouped into macro-domains SELF, HOME, DAILY_LIFE, FOOD, SOCIETY, WORLD, LEISURE, …), written for A1. The live English data above A1 uses **251 distinct theme values** (e.g. politics 300, business 252, society 228, concepts 201, ethics 145), most outside the 30. Platform A1 has 22 modules; B1 has 10 thematic units.
+COSYdictionary has 30 canonical themes (`shared/themes.json`, grouped into macro-domains SELF, HOME, DAILY_LIFE, FOOD, SOCIETY, WORLD, LEISURE, …), written for A1. The live English data above A1 uses **251 distinct theme values** (e.g. politics 300, business 252, society 228, concepts 201, ethics 145), most outside the 30. Platform A1 has 22 modules; B1 has 10 thematic units.
 
-Several COSYdata themes are lexical or grammatical categories (`grammar`, `actions`, `descriptors`, `numbers`, `shapes`, `measurement`, `general`), not communicative topics. So the two systems are different axes. Keep both; add the master `theme_id` as a separate field.
+Several COSYdictionary themes are lexical or grammatical categories (`grammar`, `actions`, `descriptors`, `numbers`, `shapes`, `measurement`, `general`), not communicative topics. So the two systems are different axes. Keep both; add the master `theme_id` as a separate field.
 
-| Master theme | COSYdata canonical theme(s) | Platform A1 module |
+| Master theme | COSYdictionary canonical theme(s) | Platform A1 module |
 |---|---|---|
 | T01 Identity | descriptors, communication, geography (nationalities) | 1 First contact & identity |
 | T02 Family & relationships | family, emotions | 2 People & relationships |
@@ -77,7 +77,7 @@ Several COSYdata themes are lexical or grammatical categories (`grammar`, `actio
 | T21 Values & ethics | philosophy *(live data: ethics)* | n/a |
 | T22 Language & communication | communication | 10, 20 |
 
-**Gap:** T16–T21 have no canonical COSYdata theme. Either extend `themes.json` beyond A1 or map the live B1+ values to these.
+**Gap:** T16–T21 have no canonical COSYdictionary theme. Either extend `themes.json` beyond A1 or map the live B1+ values to these.
 
 ### 2.4 IDs
 Repo patterns are lowercase: vocabulary `<lang>:<slug>:<form>`; functional phrase `<lang>:<domain>:<situation>:<slug>`; competency `<lang>:<domain>:competency:<slug>` (regex `[a-z0-9-]`). The master's `IN-CONV-B1` uses uppercase.
@@ -86,19 +86,19 @@ Repo patterns are lowercase: vocabulary `<lang>:<slug>:<form>`; functional phras
 ### 2.5 Authority conflicts
 | Document | Claim |
 |---|---|
-| COSYdata README | Single source of truth for vocabulary |
+| COSYdictionary README | Single source of truth for vocabulary |
 | COSYmanuals `CANON_SOURCE_OF_TRUTH.md` | COSYlanguages holds the sole writable vocabulary (A1) and general-curriculum master; others are read-only mirrors |
 | COSYplatform README / manuals README | Platform is the "canonical curriculum authority" |
 | COSYmanuals `CONTENT_ARCHITECTURE.md` | Manuals are "primary content authority" for manuals and grammar topics |
-| Your brief | COSYdata principal for data; manuals content drawn from platform |
+| Your brief | COSYdictionary principal for data; manuals content drawn from platform |
 
-**Recommendation:** decide where the CEFR master lives (I suggest COSYdata, in a `cefr/` folder) and declare every other repo a read-only consumer of it. Update `CANON_SOURCE_OF_TRUTH.md` accordingly.
+**Recommendation:** decide where the CEFR master lives (I suggest COSYdictionary, in a `cefr/` folder) and declare every other repo a read-only consumer of it. Update `CANON_SOURCE_OF_TRUTH.md` accordingly.
 
 ---
 
 ## 3. Repo-by-repo
 
-### 3.1 COSYdata
+### 3.1 COSYdictionary
 **What exists:** `vocabulary/<lang>/<level>/*.json` for all 14 languages; `functional-phrases/`; `schemas/` including `vocabulary`, `functional-phrase`, `lesson` and **`curriculum-competency`** schemas; `docs/theme-taxonomy.md`; `shared/themes.json`; and an empty `curriculum/en/` (only `.gitkeep`).
 
 **Vocabulary entries by language and level folder:**
@@ -117,7 +117,7 @@ The identical 9 / 21 / 14 counts at B2/C1/C2 in fr, it, ru, el look like a share
 **Functional phrases:** EN A1 118, A2 36, B1 29, B2 44, C1–C2 15. FR, IT, RU, EL have A1 only (118 each). They are organised by *situation* (e.g. `food-and-ordering`), not by communicative function.
 
 **Fit with the master**
-| Master element | Status in COSYdata |
+| Master element | Status in COSYdictionary |
 |---|---|
 | Level field | Present (`A1`–`C2`), single plus optional `levels` array |
 | Themes | Partly: 30 canonical, A1-oriented (see 2.3) |
@@ -174,7 +174,7 @@ Wording styles differ ("I can…" vs "Can…"). 108 A1 lessons also carry per-sk
 5. Note the platform is monolingual English (zero L1); keep master descriptors English-only at the source, with translations as a separate UI layer.
 
 ### 3.3 COSYevents
-**What exists:** 645 sessions in `data/sessions.json` (EN 560, FR 44, RU 41), 19 scheduled events, taxonomy of 12 clubs/formats, public/gated model, and two export specs (vocabulary to COSYdata, session to platform lesson).
+**What exists:** 645 sessions in `data/sessions.json` (EN 560, FR 44, RU 41), 19 scheduled events, taxonomy of 12 clubs/formats, public/gated model, and two export specs (vocabulary to COSYdictionary, session to platform lesson).
 
 **Level metadata is weak:**
 | Level | Sessions |
@@ -192,12 +192,12 @@ All 142 Karaoke and 4 Long Read sessions, and 85 of 113 Cinema sessions, have no
 
 **Fit with the master:** events carry one level and no skill, theme or function tags. Each speaking club could be tagged with the master's interaction/production scales and themes (for example, *If You Were* → hypothetical language, B1–B2; *Debatable & Relatable* → `sp-case`, `in-disc-i`, B2+).
 
-**Interchange mismatch to fix:** `vocabulary-export.json` uses `term`, `pos`, `definition`, `example`, `translation`, `tags`. COSYdata requires `id`, `word`, `language` (2-letter code), `form`, `transcription`, `definitions[]`, `examples[]`, `level`, `domain`, `theme`. The export also uses `"language": "English"` and its doc names a target path `COSYdata/en/B2/vocabulary/` that doesn't match the real `vocabulary/en/b2/*.json`. COSYdata already has `scripts/import-events-vocab.cjs` and a `reports/events-import-needs-review.json`; check what that script expects before changing the export.
+**Interchange mismatch to fix:** `vocabulary-export.json` uses `term`, `pos`, `definition`, `example`, `translation`, `tags`. COSYdictionary requires `id`, `word`, `language` (2-letter code), `form`, `transcription`, `definitions[]`, `examples[]`, `level`, `domain`, `theme`. The export also uses `"language": "English"` and its doc names a target path `COSYdictionary/en/B2/vocabulary/` that doesn't match the real `vocabulary/en/b2/*.json`. COSYdictionary already has `scripts/import-events-vocab.cjs` and a `reports/events-import-needs-review.json`; check what that script expects before changing the export.
 
 **Recommended actions**
 1. Replace single `level` with `level_from` / `level_to` (events often span levels) and fill the 327 missing ones; Cinema and Karaoke can be levelled by content difficulty.
 2. Add `skills[]`, `theme_id`, `function_ids[]`, `descriptor_ids[]` to `sessions.json`, the session-export spec and the vocabulary export.
-3. Align the vocabulary export with the COSYdata schema (language codes, IPA transcription, array fields).
+3. Align the vocabulary export with the COSYdictionary schema (language codes, IPA transcription, array fields).
 4. Consider a C2 track, since none exists.
 
 ### 3.4 COSYmanuals
@@ -242,7 +242,7 @@ Other findings:
 
 ## 5. Suggested order of work
 1. **Decisions:** home of the master; `A1` vs `PA1` naming; `use_domain` rename; one curriculum schema (sections 2.1, 2.2, 2.5).
-2. **COSYdata:** build `cefr/` and the descriptor schema; extend `themes.json`.
+2. **COSYdictionary:** build `cefr/` and the descriptor schema; extend `themes.json`.
 3. **COSYplatform:** add `A1` to the schema, `descriptor_ids` to lessons, migrate `cando`.
 4. **COSYevents:** level ranges and tags; fix the vocabulary export.
 5. **COSYmanuals:** toolkit into `assessment-tools`, descriptor links in checklists, regenerate the catalog.

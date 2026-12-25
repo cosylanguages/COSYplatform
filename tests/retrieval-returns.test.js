@@ -39,7 +39,7 @@ test('a retrieval set becomes numbered questions carrying their block ids', { sk
   const code = `
 t = b.SCAFFOLD['it']
 returns = [{"block": "pending:it:intanto", "q": "Che cosa facevi?"},
-           {"block": "cosydata:it:gia:adverb", "q": "Hai gia mangiato?"}]
+           {"block": "cosydictionary:it:gia:adverb", "q": "Hai gia mangiato?"}]
 print(json.dumps(b.recycling_elements(t, returns, ['a', 'b'], 'Ripasso')))
 `;
   const elements = run(code);
@@ -47,7 +47,7 @@ print(json.dumps(b.recycling_elements(t, returns, ['a', 'b'], 'Ripasso')))
   assert.equal(elements[0].type, 'instruction');
   assert.equal(elements[1].type, 'blockquote');
   assert.equal(elements[1].content, '1. Che cosa facevi?\n2. Hai gia mangiato?');
-  assert.deepEqual(elements[1].usesChunk, ['pending:it:intanto', 'cosydata:it:gia:adverb']);
+  assert.deepEqual(elements[1].usesChunk, ['pending:it:intanto', 'cosydictionary:it:gia:adverb']);
   assert.equal(elements[3].type, 'input');
 });
 

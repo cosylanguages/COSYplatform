@@ -12,13 +12,13 @@ function fixture() {
   const base = fs.mkdtempSync(path.join(os.tmpdir(), 'cosy-vocab-links-'));
   const topics = path.join(base, 'manuals', 'en', 'vocabulary', 'a1', 'topics');
   fs.mkdirSync(topics, { recursive: true });
-  fs.mkdirSync(path.join(base, 'COSYdata', 'vocabulary', 'en', 'a1'), { recursive: true });
+  fs.mkdirSync(path.join(base, 'COSYdictionary', 'vocabulary', 'en', 'a1'), { recursive: true });
   const entries = [
     { id: 'en:dog:noun', word: 'dog', level: 'A1' },
     { id: 'en:cat:noun', word: 'cat', level: 'A1' },
     { id: 'en:bird:noun', word: 'bird', level: 'A1' },
   ];
-  fs.writeFileSync(path.join(base, 'COSYdata', 'vocabulary', 'en', 'a1', 'animals.json'),
+  fs.writeFileSync(path.join(base, 'COSYdictionary', 'vocabulary', 'en', 'a1', 'animals.json'),
     JSON.stringify(entries), 'utf8');
   fs.writeFileSync(path.join(topics, 'animals.html'), `<html><body><main>
     <span class="vocab-word">bird</span>
@@ -31,7 +31,7 @@ function fixture() {
 
 function run(base) {
   return spawnSync('python3', ['scripts/audit-vocab-manual-links.py', '--manuals', base,
-    '--cosydata', path.join(base, 'COSYdata'), '--languages', 'en', '--write'],
+    '--cosydictionary', path.join(base, 'COSYdictionary'), '--languages', 'en', '--write'],
   { cwd: root, encoding: 'utf8' });
 }
 
@@ -69,14 +69,14 @@ test('the house markup - class="word" on a strong - is read, not only the older 
   const base = fs.mkdtempSync(path.join(os.tmpdir(), 'cosy-vocab-house-'));
   const topics = path.join(base, 'manuals', 'fr', 'vocabulary', 'b1', 'topics');
   fs.mkdirSync(topics, { recursive: true });
-  fs.mkdirSync(path.join(base, 'COSYdata', 'vocabulary', 'fr', 'b1'), { recursive: true });
-  fs.writeFileSync(path.join(base, 'COSYdata', 'vocabulary', 'fr', 'b1', 'adjectives.json'),
+  fs.mkdirSync(path.join(base, 'COSYdictionary', 'vocabulary', 'fr', 'b1'), { recursive: true });
+  fs.writeFileSync(path.join(base, 'COSYdictionary', 'vocabulary', 'fr', 'b1', 'adjectives.json'),
     JSON.stringify([{ id: 'fr:independant:adjective', word: 'indépendant', level: 'B1' }]), 'utf8');
   fs.writeFileSync(path.join(topics, 'adjectives.html'), `<html><body><main>
     <div class="word-line"><strong class="word">indépendant</strong><span class="emoji">👨‍💻</span></div>
   </main></body></html>`, 'utf8');
   const result = spawnSync('python3', ['scripts/audit-vocab-manual-links.py', '--manuals', base,
-    '--cosydata', path.join(base, 'COSYdata'), '--languages', 'fr', '--write'],
+    '--cosydictionary', path.join(base, 'COSYdictionary'), '--languages', 'fr', '--write'],
   { cwd: root, encoding: 'utf8' });
   assert.equal(result.status, 0, result.stderr);
   const page = fs.readFileSync(path.join(topics, 'adjectives.html'), 'utf8');
@@ -90,8 +90,8 @@ test('an antonym annotation and a UK/US variant tag are not part of the headword
   const base = fs.mkdtempSync(path.join(os.tmpdir(), 'cosy-vocab-annotation-'));
   const topics = path.join(base, 'manuals', 'en', 'vocabulary', 'a1', 'topics');
   fs.mkdirSync(topics, { recursive: true });
-  fs.mkdirSync(path.join(base, 'COSYdata', 'vocabulary', 'en', 'a1'), { recursive: true });
-  fs.writeFileSync(path.join(base, 'COSYdata', 'vocabulary', 'en', 'a1', 'adjectives.json'),
+  fs.mkdirSync(path.join(base, 'COSYdictionary', 'vocabulary', 'en', 'a1'), { recursive: true });
+  fs.writeFileSync(path.join(base, 'COSYdictionary', 'vocabulary', 'en', 'a1', 'adjectives.json'),
     JSON.stringify([
       { id: 'en:big:adjective', word: 'big', level: 'A1' },
       { id: 'en:cinema:noun', word: 'cinema', level: 'A1' },
@@ -101,7 +101,7 @@ test('an antonym annotation and a UK/US variant tag are not part of the headword
     <div class="word-line"><strong class="word">cinema UK</strong></div>
   </main></body></html>`, 'utf8');
   const result = spawnSync('python3', ['scripts/audit-vocab-manual-links.py', '--manuals', base,
-    '--cosydata', path.join(base, 'COSYdata'), '--languages', 'en', '--write'],
+    '--cosydictionary', path.join(base, 'COSYdictionary'), '--languages', 'en', '--write'],
   { cwd: root, encoding: 'utf8' });
   assert.equal(result.status, 0, result.stderr);
   const page = fs.readFileSync(path.join(topics, 'adjectives.html'), 'utf8');
@@ -114,7 +114,7 @@ test('an antonym annotation and a UK/US variant tag are not part of the headword
 
 function generatedFixture() {
   const base = fs.mkdtempSync(path.join(os.tmpdir(), 'cosy-vocab-generated-'));
-  const data = path.join(base, 'COSYdata', 'vocabulary', 'fr');
+  const data = path.join(base, 'COSYdictionary', 'vocabulary', 'fr');
   fs.mkdirSync(path.join(data, 'a1'), { recursive: true });
   fs.writeFileSync(path.join(data, 'a1', 'animals.json'),
     JSON.stringify([
@@ -134,7 +134,7 @@ test('the generated layer is measured, and the A1 shelf counts towards A1', (t) 
   if (!hasPython) { t.skip('python3 is not available'); return; }
   const base = generatedFixture();
   const run = spawnSync('python3', ['scripts/audit-vocab-manual-links.py', '--manuals', base,
-    '--cosydata', path.join(base, 'COSYdata'), '--languages', 'fr'],
+    '--cosydictionary', path.join(base, 'COSYdictionary'), '--languages', 'fr'],
   { cwd: root, encoding: 'utf8' });
   assert.equal(run.status, 0, run.stderr);
   assert.match(run.stdout, /\| fr \| 1 \| A1 \| 2 \| 1 \| 2 \| 50\.0% \| 1 \|/,
@@ -147,7 +147,7 @@ test('a language with no generated pages reports zero missing, not the whole dic
   if (!hasPython) { t.skip('python3 is not available'); return; }
   const base = fixture();
   const run = spawnSync('python3', ['scripts/audit-vocab-manual-links.py', '--manuals', base,
-    '--cosydata', path.join(base, 'COSYdata'), '--languages', 'en'],
+    '--cosydictionary', path.join(base, 'COSYdictionary'), '--languages', 'en'],
   { cwd: root, encoding: 'utf8' });
   assert.equal(run.status, 0, run.stderr);
   assert.match(run.stdout, /\| en \| 0 \| - \| 0 \| 0 \| 0 \| 0\.0% \| 0 \|/);

@@ -5,7 +5,7 @@ Generated 2026-12-05 from the repositories, not from the product brief. Sources:
 - `COSYplatform/data/course-family-matrix.json`, `curriculums/`, `roadmaps/`, `shared/js/auth-guard.js`
 - `COSYmanuals/manuals/<lang>/<course>/<level>/`
 - `COSYlanguages/js/data/languages.js`, `data/course-plan.json`
-- `COSYdata/vocabulary/`, `COSYpractice/data/daily/`, `COSYtools/catalog.json`
+- `COSYdictionary/vocabulary/`, `COSYpractice/data/daily/`, `COSYtools/catalog.json`
 - `COSYevents/data/sessions.json`, `COSYmagazine/content/issues/`, `COSYgames/games/index.json`, `COSYworld/data/languages/languages.json`
 
 ## Legend
@@ -27,8 +27,8 @@ A cell can contain both platform and manuals evidence, separated by `<br>`. `G`/
 
 | Product line | Repositories | What the learner gets |
 | --- | --- | --- |
-| Teacher-led courses | COSYplatform, COSYmanuals, COSYtools, COSYdata, COSYpractice | Live 1:1/group lessons, lesson decks, manuals, reference tools, vocabulary and practice. |
-| Speaking and daily use | COSYevents, COSYdata, COSYpractice, COSYlanguages | Speaking clubs, cinema/karaoke/discussion sessions, daily words, prompts and facts. |
+| Teacher-led courses | COSYplatform, COSYmanuals, COSYtools, COSYdictionary, COSYpractice | Live 1:1/group lessons, lesson decks, manuals, reference tools, vocabulary and practice. |
+| Speaking and daily use | COSYevents, COSYdictionary, COSYpractice, COSYlanguages | Speaking clubs, cinema/karaoke/discussion sessions, daily words, prompts and facts. |
 | Magazine | COSYmagazine | Articles, long reads, podcast and issue archive. |
 | Discovery and support | COSYlanguages, COSYgames, COSYworld, COSYstudio | Course catalogue, placement, games, immersion world and content tooling. |
 | Retired | COSYplatform-source | Archived content factory; excluded from delivery counts. |
@@ -79,7 +79,7 @@ Notes:
 - Italian A2/B1 and Greek A2 now have derived general manuals as well as live grammar, vocabulary and communication tracks. Italian B1 has 5 communication topics; Greek A2 has 5.
 - Italian and Greek have no spoken, relocation, professional or travelling courses in the platform, and no derived manuals for them. Greek has one legacy exam C1 manual page, but no platform exam course.
 - French exam manuals use one page per level (`M1`), not the four-page pattern used elsewhere.
-- Cinema and vocabulary were removed from `FULL_MANIFEST` on 2026-12-06. Cinema remains a COSYevents format and vocabulary remains a COSYdata/COSYmanuals practice track. Grammar remains a practice track (`grammar-en-*` is hidden) and is not a standalone course.
+- Cinema and vocabulary were removed from `FULL_MANIFEST` on 2026-12-06. Cinema remains a COSYevents format and vocabulary remains a COSYdictionary/COSYmanuals practice track. Grammar remains a practice track (`grammar-en-*` is hidden) and is not a standalone course.
 
 ### Manual track coverage
 
@@ -194,7 +194,7 @@ These are the languages outside the five taught languages. They have vocabulary,
 
 | Daily surface | Owner | Language coverage |
 | --- | --- | --- |
-| Word, verb, verb + preposition, phrasal verb, idiom | COSYdata | 14 languages; monthly calendars per language. |
+| Word, verb, verb + preposition, phrasal verb, idiom | COSYdictionary | 14 languages; monthly calendars per language. |
 | Speaking and writing prompts, Daily Challenge | COSYpractice | 14 languages; 90–170 prompts per language. |
 | Fun fact and hub daily strip | COSYlanguages | 14 languages. |
 | Cultural spotlights | COSYevents | Event-owned; language coverage is not yet normalized to the same 14-language matrix. |
@@ -209,7 +209,7 @@ This is the strongest cross-language layer in the ecosystem: the daily surfaces 
 | `COSYmanuals/data/courses/courses.json` | Resolved on 2026-12-06 | The registry now matches the curriculum folders: `ba` A1/B2, `br` A1–B2, `de` A1–C1, `el` A1–B1, `es` A1–C1, `fr` general/spoken/exam/travelling/professional, `it` A1–B1, `pt` A1–C1, `tt` A1/B2. `tests/course-registry.test.mjs` fails if the registry drifts from `curriculums/{iso}/{course_type}/{level}.json`. |
 | `COSYplatform/AGENTS.md` | “There is no A0 level and no A0 curriculum file anywhere; the entry band is A1” | Correct after the A0→A1 reclassification. A1 is the entry band and A1 curricula exist. |
 | `COSYplatform/shared/js/auth-guard.js` | `general-en-a1-entry` has `"levels":["a1"]` | Resolved: the duplicate A1 token is gone. |
-| `COSYdata/README.md` | `a1/, a1/` and `A1, A1` | Resolved: the duplicate level tokens are gone. |
+| `COSYdictionary/README.md` | `a1/, a1/` and `A1, A1` | Resolved: the duplicate level tokens are gone. |
 
 These are documentation and registry defects, not missing content, but they make the matrix look inconsistent and will mislead the next content pass.
 
@@ -260,7 +260,7 @@ The repeatable path is `.github/workflows/sync-course-catalog.yml`, which runs `
 - **English** is the reference implementation: 23 active platform courses, 27 manual course-levels, all six course types represented in the manuals (five active in the platform), A1–C2 general and spoken, and the only complete leveled speaking-club ladder.
 - **French** is close behind: 23 active platform courses and 23 manual course-levels; only relocation is missing.
 - **Italian and Greek are stronger than the first matrix pass showed.** Italian has grammar topics for A1–B1 (29/36/41), vocabulary pages (25/6/24) and communication topics (17/5/5); Greek has grammar topics for A1–B1 (56/45/26), vocabulary topics (23/4/5 plus a 278-word B1 generated lexicon) and communication topics (17/5/5). Derived general manuals are live for Italian A1–B1 and Greek A1–B1.
-- **COSYdata** covers 14 languages and 37,656 vocabulary entries; **COSYpractice** has daily speaking and writing prompts in all 14; **COSYmagazine** publishes in all 14.
+- **COSYdictionary** covers 14 languages and 37,656 vocabulary entries; **COSYpractice** has daily speaking and writing prompts in all 14; **COSYmagazine** publishes in all 14.
 - **COSYtools** has 33 tools across 14 languages, 16 of them stable; **COSYgames** offers 18 games, with English, French, Russian, Greek and Italian offered in 15–17 games each.
 - **COSYevents** has 705 sessions, but the depth is concentrated in English (533 sessions) and in B1–C2 material.
 

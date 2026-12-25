@@ -1,6 +1,6 @@
 # CEFR syllabus and vocabulary architecture
 
-Scope: how COSYdata (dictionary), COSYmanuals (grammar / vocabulary / communication manuals) and
+Scope: how COSYdictionary (dictionary), COSYmanuals (grammar / vocabulary / communication manuals) and
 COSYplatform (curricula and decks) should describe levels A1–C2 for English, French, Russian,
 Italian (A1–B1) and Greek (A1-A2), so that the three repositories describe the *same* word and the
 *same* level, in a modern, necessity-led order rather than a copy of the traditional A1→C2 list.
@@ -21,12 +21,12 @@ order.
 
 ## 1. Measured baseline
 
-Snapshots used: `COSYplatform` @ `d8736bd`, `COSYdata` `main` (2026-11-27), `COSYmanuals` `main`
+Snapshots used: `COSYplatform` @ `d8736bd`, `COSYdictionary` `main` (2026-11-27), `COSYmanuals` `main`
 (2026-11-28). Counting method: JSON entries read from `vocabulary/<iso>/<band>/**/*.json`
 (index files excluded), manual pages counted from `manuals/<iso>/<section>/<level>/topics/*.html`,
 curriculum numbers from `curriculums/<iso>/<track>/<LEVEL>.json`.
 
-### 1.1 COSYdata: supply per language and level
+### 1.1 COSYdictionary: supply per language and level
 
 | lang | A1 | A1 | A1 | A2 | B1 | B2 | C1 | C2 | total |
 |---|---|---|---|---|---|---|---|---|---|
@@ -95,15 +95,15 @@ Other measured defects:
 
 - Grammar pages are written for all French levels (1 101), for English to C2, for Russian to C2,
   for Italian to B1 and for Greek to A2. That matches the intended publication ceiling.
-- Vocabulary manual pages are **not independent content**: they are generated from COSYdata.
+- Vocabulary manual pages are **not independent content**: they are generated from COSYdictionary.
   French B1 has 7 pages holding 238 entries for 278 data entries; Russian B2 has 5 pages holding
-  205 for 228. Where COSYdata is thin, the manual is thin — the B1+ problem is inherited, not
+  205 for 228. Where COSYdictionary is thin, the manual is thin — the B1+ problem is inherited, not
   separate.
-- Manual vocabulary pages carry **no COSYdata identifier**. A generated page has
+- Manual vocabulary pages carry **no COSYdictionary identifier**. A generated page has
   `data-key="adjectives"`, `<strong class="word">indépendant</strong>`, a definition and an
   example, and nothing that points back to `fr:indépendant:adjective`. Grep for
   `lang:slug:form` across `manuals/**/*.html` returns zero hits. The link the ecology needs —
-  "ids from COSYdata are extracted into the vocabulary manual" — does not exist yet.
+  "ids from COSYdictionary are extracted into the vocabulary manual" — does not exist yet.
 - Vocabulary page density is high per page (French A1 15 entries/page, B1 34, C2 57; Russian C2 88),
   so a manual page is a bucket, not a lesson unit. There is no mapping from a page to a unit.
 - Grammar topics are assigned to exactly one level. Only 1 French slug, 6 English slugs and 1
@@ -125,7 +125,7 @@ Other measured defects:
   Italian and Greek curricula carry exactly 8 items per lesson (520 per 65-lesson level), English
   A2–C1 carry about 10, A1 6.8, C2 7.1. This is half of the 10–20 core items + 5–10 chunks that
   `docs/lesson-spec-a1-general.md` requires.
-- **Vocabulary overlap with COSYdata is the headline number.** Matching each curriculum item
+- **Vocabulary overlap with COSYdictionary is the headline number.** Matching each curriculum item
   against the dictionary of the same language (exact form, case-folded):
 
 | lang | A1 | A2 | B1 | B2 | C1 | C2 |
@@ -175,7 +175,7 @@ decays to 63 % at C2.
 
 Four breakages, in order of impact:
 
-1. **COSYdata stops being a thematic dictionary after A2** for FR/RU/IT/EL. B1+ is a POS dump
+1. **COSYdictionary stops being a thematic dictionary after A2** for FR/RU/IT/EL. B1+ is a POS dump
    plus an idiom quota. The supply table says the same thing in counts: French B1 holds 246
    non-idiom entries for a curriculum teaching 520 items, and French C1 holds 31.
 2. **The curriculum and the dictionary are two parallel lexicons** (8–25 % overlap above A2 in
@@ -278,7 +278,7 @@ judgement* to be recorded on an entry, never a syllabus to reproduce.
   *Επικοινωνήστε ελληνικά*. Greek courses are grammar-led early (aspect, clitics, genitive) and
   vocabulary-led late; a Greek A1–A2 that pretends otherwise will not work.
 - Since Greek stops at A2, only the Α1/Α2 specifications and the first two coursebook levels are
-  in scope. The B1–C2 COSYdata Greek folders exist but are out of the planned catalogue; they
+  in scope. The B1–C2 COSYdictionary Greek folders exist but are out of the planned catalogue; they
   should be marked as such rather than counted as supply.
 
 ---
@@ -356,7 +356,7 @@ A1 lesson spec.
 - Implement as `recycledFrom: [lessonId, …]` on the lesson and `recycled: "…"` (already in the
   schema) at paragraph level; validate that the quota is met.
 
-### 4.3 COSYdata schema additions
+### 4.3 COSYdictionary schema additions
 
 Additive only, so existing consumers keep working:
 
@@ -404,7 +404,7 @@ entries by hand.
 The platform's `cefr/data/themes.json` already gives a level-by-level gloss for each theme (for
 example `t15 Media and technology`: A1 "devices, basic apps" → C2 "digital ethics, platform
 power"). Use it as the unit skeleton, and require every unit to declare `theme: "t15"` plus a
-sub-theme. Then COSYdata can be queried as "give me the t15 items at B1" — which is impossible
+sub-theme. Then COSYdictionary can be queried as "give me the t15 items at B1" — which is impossible
 today for FR/RU/IT/EL because the B1 files are POS buckets.
 
 Recommended quota per theme per level (items, excluding chunks):
@@ -433,7 +433,7 @@ use it. Three grids exist.
 2. **Entry strings** — each vocabulary entry carries `theme` + `sub_theme` as free text. 46
    top-level values, dominated by `communication` (11 268 entries) and `general` (5 596), then
    `actions`, `descriptors`, `housing`. These are lexical buckets, not themes.
-3. **COSYdata `taxonomy/themes.json` v1.2** — ten domains with a CEFR range on every sub-theme:
+3. **COSYdictionary `taxonomy/themes.json` v1.2** — ten domains with a CEFR range on every sub-theme:
    vocabulary 25 themes / 152 sub-themes, grammar 14 / 97, speaking 10 / 50, situational 16 / 61,
    writing 11 / 49, culture 7 / 21, receptive 3 / 19, mediation 2 / 10.
 
@@ -446,7 +446,7 @@ one-theme-per-level model cannot express.
 So the platform grid stays the **course key** (a unit must still declare `theme: "t15"`) and the
 dictionary theme becomes the **supply key** (which entries the unit may draw). The bridge is
 `scripts/data/theme-crosswalk.json`, checked by `tests/theme-crosswalk.test.js` (structure) and
-`python3 scripts/check-theme-crosswalk.py --cosydata ../COSYdata` (against the live taxonomy).
+`python3 scripts/check-theme-crosswalk.py --cosydictionary ../COSYdictionary` (against the live taxonomy).
 
 | platform | dictionary | shape |
 |---|---|---|
@@ -836,7 +836,7 @@ satellite lessons rather than living in an orphan folder.
 
 ---
 
-## 8. The vocabulary-manual ↔ COSYdata contract
+## 8. The vocabulary-manual ↔ COSYdictionary contract
 
 What "linked" should mean, concretely:
 
@@ -844,17 +844,17 @@ What "linked" should mean, concretely:
 
    ```jsonc
    { "lang": "fr", "level": "B1", "theme": "t13",
-     "cosydata_files": ["vocabulary/fr/b1/work.json"],
+     "cosydictionary_files": ["vocabulary/fr/b1/work.json"],
      "entry_ids": ["fr:licenciement:noun", "fr:entretien-embauche:noun", "..."] }
    ```
 2. **Every rendered entry carries its id** — `data-vocab-id="fr:licenciement:noun"` on the card,
    so the page can highlight a word, deep-link to the dictionary and feed the exercises.
 3. **The page is generated, not authored twice.** The generator writes both HTML and the sidecar
-   JSON from COSYdata; the manual repo never holds a private copy of the entry.
-4. **The reverse link exists too**: `manual_refs` on the COSYdata entry, so the dictionary page can
+   JSON from COSYdictionary; the manual repo never holds a private copy of the entry.
+4. **The reverse link exists too**: `manual_refs` on the COSYdictionary entry, so the dictionary page can
    say "seen in Lexique B1 · Travail".
 5. **Coverage is a build check**: for each level, `entries_in_manual == entries with level in
-   COSYdata`, and every curriculum `vocabulary` string resolves to an id. Today that check would
+   COSYdictionary`, and every curriculum `vocabulary` string resolves to an id. Today that check would
    fail at 6–51 % for FR/RU/IT/EL; after the rebuild it should be ≥ 95 %.
 
 That single contract turns three parallel lists into one lexicon with three views, which is the
@@ -864,13 +864,13 @@ stated goal of the ecosystem.
 
 ## 9. Remediation backlog (ordered by impact)
 
-### 9.1 COSYdata
+### 9.1 COSYdictionary
 
 | priority | work | size |
 |---|---|---|
 | P0 | Re-theme FR/RU/IT/EL B1–C2: replace POS buckets with theme files, keep idioms as `form: idiom` inside the theme | 4 langs × 4 levels × 12 themes ≈ 190 files |
 | P0 | Fill the missing themes per level (the 4.5 quotas). Counting the real idiom banks as chunks, FR B1–C2 needs ≈ 3 700 more items; counting only core items, ≈ 4 400. Russian ≈ 3 500 / ≈ 4 000. Italian B1 ≈ 550, B2 ≈ 950. Greek B2–C2 is out of scope: mark it unpublished rather than filling it; B1 is built | 4 langs |
-| P0 | Fix curriculum↔dictionary mismatch. Unique items taught by the curricula but absent from the dictionary: FR 1 628 of 2 352, RU 1 909 of 2 262, IT 641 of 1 122, EL 488 of 693, EN 905 of 3 203. Each one is either added to COSYdata or replaced by a dictionary item | 5 571 unique |
+| P0 | Fix curriculum↔dictionary mismatch. Unique items taught by the curricula but absent from the dictionary: FR 1 628 of 2 352, RU 1 909 of 2 262, IT 641 of 1 122, EL 488 of 693, EN 905 of 3 203. Each one is either added to COSYdictionary or replaced by a dictionary item | 5 571 unique |
 | P1 | Add `frequency`, `difficulty`, `register`, `defining_level`, `first_needed_by`, `manual_refs` | schema + backfill |
 | P1 | Merge overlapping theme files (`food*`, `health*`, `leisure*`, `noun/common_nouns`) | EN ≈ 40 files |
 | P2 | Aspect pairs (RU), derivational families (EL), gender (FR/IT) as linked entries | per language |
@@ -881,7 +881,7 @@ stated goal of the ecosystem.
 | priority | work | size |
 |---|---|---|
 | P0 | Vocabulary generator emits `data-vocab-id` + sidecar JSON; regenerate all 414 vocabulary pages | 414 pages |
-| P0 | Regenerate FR/RU/IT vocabulary pages after the COSYdata re-theming (page count will grow from 106/67/29 to ~120/80/60) | – |
+| P0 | Regenerate FR/RU/IT vocabulary pages after the COSYdictionary re-theming (page count will grow from 106/67/29 to ~120/80/60) | – |
 | P1 | Add `thread`, `level_role`, `prereq`, `next` to the grammar registry and pages | 1 878 pages (metadata only) |
 | P1 | Map the 300 orphan pages to threads; wire the 20 English C2 pages or declare C2 grammar-free | 300 |
 | P2 | Communication manual: English has 114 pages, FR/RU 60–62, IT/EL 17 — bring IT/EL to parity for A1–A2 only | – |
@@ -890,7 +890,7 @@ stated goal of the ecosystem.
 
 | priority | work | size |
 |---|---|---|
-| P0 | Raise per-lesson vocabulary to 12–16 items + 4–6 chunks, drawn by id from COSYdata | all 65-lesson courses; 2 470 lessons |
+| P0 | Raise per-lesson vocabulary to 12–16 items + 4–6 chunks, drawn by id from COSYdictionary | all 65-lesson courses; 2 470 lessons |
 | P0 | Dissolve the English legacy units and retire the A1 duplicate course | 5 units, 182 lessons |
 | P1 | Add `theme` (t01–t22) to every unit, `focus` to every lesson, `grammarThread` to every grammar id reference | curriculum schema |
 | P1 | Normalise FR C-level ids (92-char slugs) and unit titles across languages | FR/EN/RU B2–C2 |
@@ -936,10 +936,10 @@ Two decisions need sign-off before step 3, because they change the numbers:
 Every table in Part 1 is produced by `scripts/audit-lexicon.py`:
 
 ```bash
-git clone --depth 1 https://github.com/cosylanguages/COSYdata.git /tmp/COSYdata
+git clone --depth 1 https://github.com/cosylanguages/COSYdictionary.git /tmp/COSYdictionary
 git clone --depth 1 https://github.com/cosylanguages/COSYmanuals.git /tmp/COSYmanuals
-python3 scripts/audit-lexicon.py --cosydata /tmp/COSYdata --manuals /tmp/COSYmanuals
-python3 scripts/audit-lexicon.py --cosydata /tmp/COSYdata --manuals /tmp/COSYmanuals --json
+python3 scripts/audit-lexicon.py --cosydictionary /tmp/COSYdictionary --manuals /tmp/COSYmanuals
+python3 scripts/audit-lexicon.py --cosydictionary /tmp/COSYdictionary --manuals /tmp/COSYmanuals --json
 ```
 
 The script is read-only, has no third-party dependencies and exits 0 even when gaps exist, so it
@@ -949,7 +949,7 @@ can run in CI as a report before the thresholds are enforced.
 
 Verified in this session: *Français fondamental* counts (fr.wikipedia, "Français fondamental"),
 De Mauro VdB total ≈ 7 000 (it.wikipedia, "Vocabolario di base"), Greek certification portal
-reachable at `greek-language.gr`, COSYdata/COSYmanuals/COSYplatform contents.
+reachable at `greek-language.gr`, COSYdictionary/COSYmanuals/COSYplatform contents.
 
 Consulted as frameworks (not re-verified here): Council of Europe CEFR 2001 + Companion Volume
 2020; English Vocabulary Profile; CEFR-J Wordlist; Oxford 3000/5000; Cambridge KET/PET/FCE/CAE/CPE
