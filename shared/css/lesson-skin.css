@@ -489,7 +489,6 @@ body.classroom-shell .slide-content label.is-wrong { border-color: #d9534f !impo
 .cosy-teach__all[aria-pressed="true"] { border-color: #0CA2B0; color: #0a7c87; background: #effafa; }
 .cosy-teach__mode[hidden], .cosy-teach__all[hidden] { display: none !important; }
 /* The ecosystem dock owns the bottom-right corner (z-index above everything); the lesson bar sits over it. */
-body:has([data-ecosystem-strip]) .cosy-teach { bottom: 84px; }
 .cosy-teach__sound {
   padding: 4px 8px; border: 1px solid #dfe5ef; border-radius: 999px; background: #fff;
   font-size: 1rem; line-height: 1.1; cursor: pointer;

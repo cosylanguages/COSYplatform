@@ -163,7 +163,6 @@ def page(lang: str, level: str, theme: str, title: str, rows: list[dict], table:
 <link rel="stylesheet" href="../../../../../shared/styles/manual-look.css">
 </head>
 <body>
-<div data-ecosystem-strip data-self="manuals"></div>
 <nav id="cosy-nav"></nav>
 <header class="sd-sticky-header">
   <div class="sd-header-inner">
@@ -217,7 +216,6 @@ def index_page(lang: str, level: str, groups: dict[str, list[dict]], names: dict
 <link rel="stylesheet" href="../../../../../shared/styles/manual-look.css">
 </head>
 <body>
-<div data-ecosystem-strip data-self="manuals"></div>
 <nav id="cosy-nav"></nav>
 <main data-level="{LEVEL_NAMES.get(level, level.upper())}" class="container">
   <div class="page-head">
