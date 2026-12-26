@@ -237,33 +237,6 @@
     --transition-speed:                  0.3s;
 }
 
-/* ── 11. Shared Ecosystem Strip & Footer Component Styles ─────────────── */
-.cosy-ecosystem-strip-footer {
-    background: #233827;
-    color: #C9DCCB;
-    font-family: var(--cosy-font-sans);
-    font-size: 0.8rem;
-    padding: 14px 1.5rem;
-    border-top: 1px solid #3A5640;
-    width: 100%;
-    box-sizing: border-box;
-    text-align: center;
-    margin-top: auto;
-}
-
-.cosy-ecosystem-strip-footer a {
-    color: #E8F0E9;
-    text-decoration: none;
-    font-weight: 600;
-    margin: 0 4px;
-    transition: color 0.2s ease;
-}
-
-.cosy-ecosystem-strip-footer a:hover {
-    color: #F3C969;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
 
 /* Light-only policy: dark mode removed; hide now-inert theme toggles. */
 #cosy-theme-toggle, .cosy-theme-toggle-btn, .cosy-theme-fab, #theme-btn,
